@@ -1,6 +1,6 @@
 # 39. Online assessments and screening tests, 2026-12-23
 
-This note lists the sources behind [the report](../reports/Online%20assessments%20and%20screening%20tests.md) on online tests and screens, test by test, with each source's date and kind.
+This note lists the sources behind [the report](../reports/Online%20assessments%20and%20screening%20tests.md), test by test, with each source's date and kind.
 
 **To study, you don't need this note. Open [the guide](../site/interview.html?guide=oa).** Its title is Online tests and screens.
 
@@ -320,7 +320,7 @@ OPM's timed tests for federal applicants. **Can skip**: the competitive service 
 - **Vendors:** none is named for Coinbase's cognitive test, Capital One's automated assessment, Amazon's support test, Keeper or Navy Federal; only candidates name HireVue at Hilton and Optum; Sovos names Criteria, not the test.
 - **Formats:** Shopify's online assessment, the Talkdesk and vCluster challenges, Tailscale's customer reliability engineer track, whether the Sovos and Penn Foster videos are one-way, what a Fairfax exercise holds, and whether county tests are taken at home.
 - **Scoring:** partial credit within a HackerRank or CoderPad question, the GCA's order of difficulty, CCAT ranges for analyst, data and IT jobs, how a missing AI Fluency grade is read, whether Karat's Redo still exists, and Harver's game list and retake wait.
-- **Not reached:** vendor customer pages, HireVue at Verizon, the tests Robert Half and TEKsystems send, bank situational judgment tests, research on forced choice and faking, EEOC guidance, and Salesforce's Candidate Privacy Statement.
+- **Not reached:** vendor customer pages, HireVue at Verizon, Robert Half's and TEKsystems' tests, bank situational judgment tests, research on forced choice and faking, EEOC guidance, and Salesforce's Candidate Privacy Statement.
 
 ## Evidence
 

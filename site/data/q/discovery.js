@@ -176,7 +176,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "GitLab's variant adds a second P, Partner, to MEDDPICC: validating the partner landscape and what it means for the deal. Its questions ask which cloud platforms the customer uses and which integrator, reseller, or advisor influences the decision or the order.",
+    "e": "GitLab's variant adds another P, Partner, to MEDDPICC: validating the partner landscape and what it means for the deal. Its questions ask which cloud platforms the customer uses and which integrator, reseller, or advisor influences the decision or the order.",
     "w": [
       "",
       "Paper Process covers contracts, purchase orders, and signers, not who influences the choice.",

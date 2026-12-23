@@ -109,6 +109,7 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery` and [Break down a vague problem](../../site/subject.html?id=vague) `vague`: the final round on requirements.
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`, [Online tests](../../site/subject.html?id=tests) `tests` and [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the HackerRank step; confirm the test with the recruiter before spending much time.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integration code; the design topic holds the site's notes on Salesforce API limits.
+- More important: [Salesforce platform basics for consultants and forward deployed engineers](../../site/interview.html?guide=se#t-sfdc), a topic in the solutions interview guide: Apex triggers on 200 records, governor limits, test coverage, async Apex, the sharing model, Platform Events and Change Data Capture, MuleSoft's three API layers and Agentforce's parts (on the site as of 2026-12-23). A 2026 report says managers test the platform ([13]).
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a reported prep tip, and the STAR rounds.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend` (the model-choice scenario), [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`.
 - Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Snowflake, Databricks), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai` (the test's AI rule).
@@ -116,11 +117,10 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 - Can skip: none. No source shows a round that leaves out a listed topic. Networking, Linux and data center topics are left off because the posting does not ask for them; there are no reports either way.
 
 Missing from the site:
-- Salesforce platform basics: objects, permission sets and sharing, governor limits, bulk-safe Apex. A 2026 report says managers test the platform ([13]).
-- Agentforce building blocks: topics, instructions, actions, the reasoning engine, Agentforce Builder and Agent Script, testing, Observability and the trust layer.
+- Agentforce in depth: the reasoning engine, Agentforce Builder and Agent Script, testing, Observability and the trust layer. The site's Salesforce topic gives Agentforce one row (subagents, instructions and actions).
 - Data 360 and zero-copy access to Snowflake and Databricks: the posting's data pipelines.
-- Flow: Salesforce's no-code automation, which agents call next to Apex.
-- MuleSoft and Informatica, one paragraph each: the integration and data products in the same family.
+- Flow: Salesforce's no-code automation, which agents call next to Apex. The site's Salesforce topic names a flow only as one kind of Agentforce action.
+- Informatica in one paragraph: the data product in the same family. MuleSoft has a row in the site's Salesforce topic.
 - Agentic Work Units: the agent metric Salesforce now reports.
 
 Where the site differs: `rounds-fde` lists Salesforce's timed coding test on one report; the 2026 engineering roadmap supports it ([3]), but the FDE evidence is still two reports ([13]). The site does not say that an on-site is required before any offer ([2]).

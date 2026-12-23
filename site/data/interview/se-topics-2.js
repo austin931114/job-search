@@ -1090,7 +1090,7 @@
       table: {
         head: ["What they ask you to do", "Sources, of 12", "What it looks like"],
         rows: [
-          ["Teach", "4", "A short teaching session or training presentation, such as 15 minutes on a topic that you choose"],
+          ["Teach", "4", "A short teaching session or training presentation, such as 15 minutes on a topic that you choose (that length is from one candidate report, and none of 11 enablement postings prints its steps) [[enable_jobs]]"],
           ["Build, then explain", "4", "A simple AI flow in a low-code tool such as Make or n8n, an AI sales agent built at home, or a talk about a prompt sent ahead"],
           ["Plan the training", "2", "How you would measure training, grow it, or design a workshop"],
           ["A technical test", "1", "An online SQL test"],
@@ -1103,7 +1103,7 @@
         "**Copilot Studio.** A senior automation enablement posting open in December 2026 names Microsoft's Copilot Studio, and asks you to lead governance of the Power Platform, with data loss prevention policies. [[conagra_aae]] Microsoft's controls for Copilot Studio agents include data policies in the Power Platform admin center, which decide which connectors, knowledge sources and channels an agent may use. [[ms_cps_gov]] (Product names as of December 2026; Microsoft's AI names and bundles changed often in 2025 and 2026.) We found no report that tests it, so learn it only if your posting names it. [[tally_fde]]"
       ],
       breaks: [
-        "A teaching session that tries to cover the whole product in 15 minutes.",
+        "A teaching session that tries to cover the whole product in 15 minutes (the length in one report).",
         "Slides with no exercise. They want to see that the learners can do something at the end.",
         "A build that works on your machine, but that you cannot explain step by step.",
         "No answer to \"How would you know that the training worked?\""

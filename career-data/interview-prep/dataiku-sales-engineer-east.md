@@ -23,61 +23,71 @@ Typical: 4 or 5 steps over a few weeks; summaries range from about one day to fi
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter or HR screen | Zoom, the only video tool Dataiku uses (as of 2026-12-15; [1]); length not reported | A recruiter or HR | Why pre-sales, territory, travel and pay [inferred from JD] | [8] [9] [12] candidate reports |
-| 2 | Hiring manager | Zoom; length not reported | Likely a pre-sales manager [inferred from JD] | How you run discovery, prepare a demo and work with sales | [9] candidate reports |
+| 1 | Recruiter or HR screen | Zoom, the only video tool Dataiku uses (as of 2026-12-15; [1]); length not reported | A recruiter or HR | Your experience with Dataiku (reported); why pre-sales, territory, travel and pay [inferred from JD] | [8] [9] [12] [17] candidate reports |
+| 2 | Hiring manager | Zoom; length not reported | Likely a pre-sales manager [inferred from JD] | How you run discovery, prepare a demo and work with sales; behavioral questions reported for nearby roles | [9] [15] [17] candidate reports |
 | 3 | Peer interview | Not reported in detail | A sales engineer | Not reported; one summary mentions a deep technical conversation | [8] [9] candidate reports |
 | 4 | Online test | Not reported | Not reported | Not reported | none found |
-| 5 | Demo or role-play (the only take-home is the demo you prepare) | A prepared demo run as a mock sales meeting; length not reported | A manager or senior sales engineers; two senior engineers in the Amsterdam report | Speaking to competing personas and to the platform's value | [9] [12] [2] candidate reports; [10] guide |
-| 6 | Final | Not reported in detail | A director, or a global director | Culture fit and the values | [8] [9] candidate reports |
+| 5 | Demo or role-play (the only take-home is the demo you prepare) | A prepared demo run as a mock sales meeting; length not reported by candidates (prep sites say 5 or 15 minutes) | A manager or senior sales engineers; two senior engineers in the Amsterdam report | Speaking to competing personas and to the platform's value | [9] [12] [16] [2] candidate reports; [10] [20] prep sites |
+| 6 | Final | Not reported in detail | A director, or a global director; the hiring manager's own manager in one French-language review | Culture fit and the values | [8] [9] [16] candidate reports |
 
 - Bravado (search summary): HR screening; manager and peer interviews; a second-level manager with a demo; a final screen with a global director ([8] [candidate reports only]).
 - Glassdoor summaries: recruiter screen, hiring manager, a sales meeting role-play, a culture interview and a roundtable ([9] [candidate reports only]). Implementation Manager, Jan 2022, about 2 weeks: recruiter, team lead, a presentation to the team lead and a director, a Sales Engineer interview, then a director ([9] [candidate reports only]).
+- The order may differ: a French-language review lists the hiring manager, a recruiter, a role-play, a Solutions Engineer, then the hiring manager's own manager ([16] [candidate reports only]). That puts the role-play before the sales engineer interview, while this table puts the peer interview first. A search summary may not keep the order, so treat it as a possible difference, not a correction, and ask the recruiter.
+- Competency-based hiring: in a Glassdoor reply, Dataiku said it had introduced competency-based hiring that year (the year was not shown; [18]). That means structured questions, each scored against a skill set in advance.
 - Likely steps for this job [inferred from JD]: a recruiter screen; a pre-sales manager; a peer sales engineer; a prepared demo or role-play for a manager and senior sales engineers; a final with a director or regional leader.
 - Dataiku interviews only on Zoom, never asks for payment, and never asks candidates to buy or download other apps (as of 2026-12-15; [1]).
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter or HR screen (More important)
+- Reported: what is your experience with Dataiku? Several candidates were asked this, roles and dates not shown; a Customer Success Manager was asked to describe their background in customer success ([17] [candidate reports only]). Say plainly that you have not used Dataiku hands-on, and what you have used for the same work (see Tools in the posting that you have not used).
 - Likely topics [inferred from JD]: why pre-sales; the East territory and travel, which the posting does not state; pay. The posted base is $128,000 to $160,000, and commission or other variable pay may apply to eligible roles (as of 2026-12-15; [1]). The tracker records no pay answer from the form; if you gave one, give the same number again.
 - Follow-up depth: not reported.
 - Ask: which requisition fits a first-time sales engineer, since a Sales Engineer II (East) posting carried the same text and pay [2]; what the technical round covers; the demo brief (length, persona, product), which no source gives.
 
 ### Hiring manager (More important)
 - Reported: how you run a discovery call and prepare a demo, and how you work with the sales team ([9] [candidate reports only]).
+- Reported behavioral questions, round not named: how do you handle a misalignment of expectations (role and date not shown; [15]); walk me through how you work with senior stakeholders and build credibility with them (Solutions Consultant, the nearest role, date not shown; [17]) ([candidate reports only]).
 - Likely questions [inferred from JD]: how you qualify an opportunity; a deal you helped win; which use case you would lead with in one of the three verticals (all predicted by the evaluation, 2026-12-15; [2]).
-- Follow-up depth: not reported.
+- Follow-up depth: not reported. If the competency-based hiring in Dataiku's reply still applies [18], each answer is scored against a set skill, so give the whole story, with your own part, a number and the result (an inference from the reply, not a reported rule).
 - A strong answer: learn one qualification framework (MEDDICC or BANT) before the call, and bring one true story per vertical [2]: Manufacturing, the support classifier at Volvo Cars (processing time down 90%); Financial Services, the Proptimal model in which a deterministic engine computes every number; Life Sciences, the cancer-detection model deployed on AWS (91% accuracy).
 
 ### Peer interview (More important)
 - What the posting names (as of 2026-12-15; [1]): the modern AI lifecycle (LLM fine-tuning, prompt engineering, RAG pipelines, agentic orchestration) and the classic one (feature engineering, model training, model deployment); cloud AI services (AWS Bedrock, Azure Foundry, GCP Vertex AI); frameworks (LangChain, LlamaIndex, Hugging Face, TensorFlow, PyTorch, Scikit-learn). Expect probing questions on these [inferred from JD].
 - Platform basics: Flow, recipes, engines, scenarios, nodes and LLM Mesh (as of 2026-12-16; [12]). Scenarios start by hand, through the public API, or by triggers: time-based, a dataset change, a SQL query change, after another scenario, or Python (checked 2026-12-16; [11] [12]).
-- Follow-up depth: not reported for this round. One summary pairs a deep technical conversation with a live demo, and a 2023 Solutions Consultant was turned down over technical skills the posting did not name, so expect questions past the posting ([9] [candidate reports only]).
-- A strong answer: QLoRA fine-tuning that raised patent classification accuracy from 62% to 71%, the multi-agent LangGraph chatbot, the tool-calling agent with human-in-the-loop approval, and prompt caching that cut uncached prompt tokens 69% per agent turn (as of 2026-12-15; [2]). Say which named services and frameworks you have not used, and tie each to one you know (see Tools in the posting that you have not used).
+- Reported for nearby roles: Kubernetes experience (Technical Support Engineer, Tokyo, date not shown; [17] [candidate reports only]). A prep site adds a design question: how you would build a solution on the platform for the best performance, given SQL, Spark or Kubernetes ([10] [prep-site retelling]).
+- Follow-up depth: not reported for this round. One summary pairs a deep technical conversation with a live demo, and two candidates were turned down over technical or AI depth: the 2023 Solutions Consultant over skills the posting did not name [9], and a candidate told Dataiku wanted more AI experience and someone who could contribute at once [15] ([candidate reports only]). Expect questions past the posting's headline terms; no report says how many follow-ups came.
+- A strong answer: one worked example each for RAG, agents and fine-tuning. QLoRA fine-tuning that raised patent classification accuracy from 62% to 71%, the multi-agent LangGraph chatbot, the tool-calling agent with human-in-the-loop approval, and prompt caching that cut uncached prompt tokens 69% per agent turn (as of 2026-12-15; [2]). Say which named services and frameworks you have not used, and tie each to one you know (see Tools in the posting that you have not used).
 
 ### Demo or role-play (More important)
-- Reported: a mock sales meeting in which you speak to several competing personas and to the value of the platform; in another summary, a deep technical conversation plus a live demo on the platform itself ([9] [candidate reports only]); a final-round role-play demo for two senior engineers in Amsterdam ([2] [candidate reports only]). A third-party guide says interviewers may play a skeptical client and gives a 15-minute demo for a retail customer as its example (unverified aggregator; [10]).
-- Prepare [inferred from JD]: two minutes of discovery questions; one problem in one vertical; data to model to result; where a person stays in control; cost per run and monitoring, which fit Dataiku's governance message. The evaluation's case study fits here: the human-in-the-loop agent at Proptimal, told as a small proof of concept [2].
-- Follow-up depth: how hard the personas push back is not reported; one summary pairs the demo with a deep technical conversation ([9] [candidate reports only]).
+- Reported: a mock sales meeting in which you speak to several competing personas and to the value of the platform; in another summary, a deep technical conversation plus a live demo on the platform itself ([9] [candidate reports only]); a final-round role-play demo for two senior engineers in Amsterdam ([2] [candidate reports only]). A French-language reviewer rated the process difficult because of its many steps and the role-play [16]; another summary pairs a mock sale with several interviews with C-suite executives, tied to the Jan 2022 Implementation Manager review [9]; a 2025 Solutions Consultant review reports a positive process and mentions no role-play [17] ([candidate reports only]).
+- Prep sites only, not candidate reports [prep-site retelling]: Dataford says interviewers may play a skeptical client and gives a 15-minute demo for a retail customer as its example [10]. JobMentis, written for Dataiku sales roles in general, gives a 5-minute pitch to a mock VP of Data Science at a large retailer; the objection that the buyer already has a data science team and open-source tools, so why Dataiku; and a prospect who says they are happy with their current setup [20]. The two disagree on length, so ask for the brief.
+- Prepare [inferred from JD]: two minutes of discovery questions; one problem in one vertical; data to model to result; where a person stays in control; cost per run and monitoring, which fit Dataiku's governance message. The evaluation's case study fits here: the human-in-the-loop agent at Proptimal, told as a small proof of concept [2]. Also a short answer to the open-source objection; the row on "We can build this ourselves" in Objections, competitors and salespeople is the closest drill.
+- Follow-up depth: no candidate describes how hard the personas push back (none found, as of 2026-12-23; [23]); only the prep sites above do. The role-play was hard enough for one reviewer to call the process difficult [16], and one summary pairs the demo with a deep technical conversation [9] ([candidate reports only]).
 - Whether the demo must use Dataiku, or any product, is unclear; ask the recruiter. A practice demo on Dataiku may need a trial account, which the owner would create.
 
-### Final with a director (Less important)
-- Reported: culture fit and the values ([8] [9] [candidate reports only]).
+### Final with a director (More important)
+- Reported: culture fit and the values ([8] [9] [candidate reports only]); in the French-language review the last step was the hiring manager's own manager ([16] [candidate reports only]), which fits if that manager is a director. Changed on 2026-12-23 from Less important: several reports show this round, and a round that reports show is tested is More important.
 - Speak about results, cost and risk in a few sentences. Know that Maxwell Long joined as President and Chief Revenue Officer on 2026-06-01 [4].
 - Follow-up depth: not reported.
 
 ### Online test (Less important)
-- No reports either way: none is reported, and no report for these customer-facing roles mentions a SQL, API or scripting screen (as of 2026-12-16; [12]). The posting names no test, but it does ask for knowledge of ML and agent frameworks such as PyTorch and Scikit-learn (as of 2026-12-15; [1]), so ask the recruiter.
+- No reports either way: none is reported, and no report for these customer-facing roles mentions a SQL, API or scripting screen (as of 2026-12-23; [12] [23]). Prep sites describe a long take-home for engineering roles only [22]. The posting names no test, but it does ask for knowledge of ML and agent frameworks such as PyTorch and Scikit-learn (as of 2026-12-15; [1]), so ask the recruiter.
 - Follow-up depth: not reported.
 
-## Values and the behavioral round (Less important)
+## Values and the behavioral round (More important)
+
+- Changed on 2026-12-23 from Less important: two behavioral questions are now reported for nearby roles ([15] [17] [candidate reports only]), and Dataiku said in a reply that it had moved to competency-based hiring, which scores structured answers against set skills [18].
 
 - Six values on the careers page: Diversity of people & perspective; Tolerance & open-mindedness; Accountable camaraderie (trusting and supporting each other regardless of function); Work-life balance (counting progress, not hours); Dedicated to learning; Conscious long-term responsibility (as of 2026-12-23; [3]). An earlier check removed an invented gloss for Accountable camaraderie, so use the page's own wording (as of 2026-12-16; [13]).
-- No scoring is published (as of 2026-12-16; [12]). A culture interview appears in reports ([9] [candidate reports only]).
+- No scoring guide is published (as of 2026-12-23; [12] [23]); the reply above is the only hint of how answers are scored. A culture interview appears in reports ([9] [candidate reports only]).
 - Stories to have ready [inferred from JD]:
   - Conscious long-term responsibility, choosing control over speed: "[Agentic] Human-in-the-loop LLM agent at Proptimal".
   - Accountable camaraderie, helping people outside your own team: "[Community] Guiding the Aden/Hive open-source project".
   - Business value in one number: "[Efficiency] Support processing time at Volvo Cars".
   - Dedicated to learning: a time you learned a new domain fast; no story-bank entry is written for this yet, so pick one true example.
+  - Credibility with senior stakeholders (reported for a Solutions Consultant): "[Leadership] Technical lead and product owner at Proptimal", told around presenting to executives [2].
+  - A misalignment of expectations (reported, role not shown): a true case in which a client or teammate expected something other than what was agreed; no story-bank heading names one yet, so pick one true example.
 
 ## Company facts (Less important)
 

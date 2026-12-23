@@ -1477,5 +1477,258 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "se-fde:sef-s11"
     ]
+  },
+  {
+    "id": "sef-s12",
+    "type": "script",
+    "roles": ["solutions"],
+    "imp": {"solutions": "more"},
+    "topics": ["livecoding"],
+    "area": "Python",
+    "level": "Easy",
+    "title": "Dice rounds: count the wins",
+    "scenario": "A board game company logs each round of a dice game. Write a Python function `wins(rolls)`. `rolls` maps each player to a list of their rolls, one for each round, and all the lists have the same length. The highest roll wins the round. If two or more players share the highest roll, nobody wins that round. Return a dictionary with the number of rounds that each player won, with every player in it, also those who won none.",
+    "exhibit": "wins({\"Ana\": [3, 6, 2], \"Ben\": [5, 6, 1], \"Cy\": [1, 2, 6]})  ->  {\"Ana\": 0, \"Ben\": 1, \"Cy\": 1}\nwins({\"Ana\": [4, 4], \"Ben\": [1, 2]})                          ->  {\"Ana\": 2, \"Ben\": 0}\nwins({})                                                      ->  {}",
+    "hint": "Go round by round. Find the highest roll first, then count how many players have it.",
+    "checks": [
+      {"label": "Starts every player at zero", "re": "0 for |fromkeys|defaultdict|\\.get\\("},
+      {"label": "Finds the highest roll of each round", "re": "max\\("},
+      {"label": "Gives nobody the round on a tie", "re": "== ?1\\b|count\\("},
+      {"label": "Handles a game with no players", "re": "if not \\w+|len\\(\\w+\\) ?== ?0"}
+    ],
+    "model": "def wins(rolls):\n    if not rolls:\n        return {}\n    result = {player: 0 for player in rolls}\n    rounds = len(next(iter(rolls.values())))\n    for i in range(rounds):\n        best = max(r[i] for r in rolls.values())\n        top = [p for p, r in rolls.items() if r[i] == best]\n        if len(top) == 1:\n            result[top[0]] += 1\n    return result",
+    "result": "wins({\"Ana\": [3, 6, 2], \"Ben\": [5, 6, 1], \"Cy\": [1, 2, 6]})  ->  {'Ana': 0, 'Ben': 1, 'Cy': 1}\nwins({\"Ana\": [4, 4], \"Ben\": [1, 2]})                          ->  {'Ana': 2, 'Ben': 0}\nwins({})                                                      ->  {}",
+    "e": "The pattern is one pass for each round. The trap is the tie: taking the first player with the highest roll gives the round to whoever comes first in the dictionary. Say the rule for ties out loud before you code, and ask for it if the task does not give it. This is the warm-up. In reports of this shape, the real test is the rule that comes next, so keep the code easy to change.",
+    "rubric": [
+      "Did you ask what happens on a tie before you wrote the code?",
+      "Did you try the game with no players, and a round where everyone ties?"
+    ],
+    "basis": "original",
+    "from": ["se-fde:sef-s12"]
+  },
+  {
+    "id": "sef-s13",
+    "type": "script",
+    "roles": ["solutions"],
+    "imp": {"solutions": "more"},
+    "topics": ["livecoding"],
+    "area": "Python",
+    "level": "Medium",
+    "title": "A tile hand, then a joker",
+    "scenario": "A game studio scores hands of three number tiles, each from 1 to 9.\n\nPart 1: write `score(hand)`. Three of the same number scores 30. A run, three numbers in a row in any order such as 4, 5 and 6, scores 20. A pair scores 10. Anything else scores its highest tile.\n\nPart 2, once part 1 works: a tile can now be a joker, written \"J\", which can stand for any number from 1 to 9. Write `best_score(hand)`, which returns the best score that the hand can reach.",
+    "exhibit": "score([4, 4, 4])           ->  30\nscore([6, 4, 5])           ->  20\nscore([2, 9, 2])           ->  10\nscore([1, 5, 8])           ->  8\nbest_score([7, \"J\", 7])    ->  30\nbest_score([3, \"J\", 5])    ->  20\nbest_score([\"J\", \"J\", 2])  ->  30",
+    "hint": "Sort the hand first, and each rule becomes one line. For the joker, try every number from 1 to 9 and keep the best score. Nine tries for each joker cost nothing.",
+    "checks": [
+      {"label": "Sorts the hand", "re": "sorted\\(|\\.sort\\("},
+      {"label": "Checks three of the same before the pair", "re": "\\w+ ?== ?\\w+ ?== ?\\w+|len\\(set\\("},
+      {"label": "Checks a run", "re": "\\+ ?1"},
+      {"label": "Tries every number for a joker", "re": "range\\(1, ?10\\)"},
+      {"label": "Reuses score() in part 2", "re": "max\\([^\\n]*score\\("}
+    ],
+    "model": "from itertools import product\n\ndef score(hand):\n    a, b, c = sorted(hand)\n    if a == b == c:\n        return 30\n    if b == a + 1 and c == b + 1:\n        return 20\n    if a == b or b == c:\n        return 10\n    return c\n\ndef best_score(hand):\n    jokers = [i for i, tile in enumerate(hand) if tile == \"J\"]\n    best = 0\n    for values in product(range(1, 10), repeat=len(jokers)):\n        tiles = list(hand)\n        for i, v in zip(jokers, values):\n            tiles[i] = v\n        best = max(best, score(tiles))\n    return best",
+    "result": "score([4, 4, 4])           ->  30\nscore([6, 4, 5])           ->  20\nscore([2, 9, 2])           ->  10\nscore([1, 5, 8])           ->  8\nbest_score([7, \"J\", 7])    ->  30\nbest_score([3, \"J\", 5])    ->  20\nbest_score([\"J\", \"J\", 2])  ->  30",
+    "e": "The pattern is to build part 1 so that the next rule fits. Part 2 decides the round: if `score()` takes a clean hand of three numbers, the joker is a loop around it, and nothing in part 1 changes. Order matters in part 1. Three of the same must come before the pair, or 4, 4, 4 scores 10. With two jokers there are 81 tries, which is still nothing. Say that cost out loud.",
+    "rubric": [
+      "Did part 2 leave part 1 unchanged?",
+      "Did you say the cost of trying every joker value, and when it would stop being cheap?"
+    ],
+    "basis": "original",
+    "from": ["se-fde:sef-s13"]
+  },
+  {
+    "id": "sef-s14",
+    "type": "script",
+    "roles": ["solutions"],
+    "imp": {"solutions": "more"},
+    "topics": ["livecoding"],
+    "area": "Python",
+    "level": "Medium",
+    "title": "A parking garage, then monthly passes",
+    "scenario": "Write a class `Garage` for a parking garage. `enter(plate, time)` records a car that comes in. `leave(plate, time)` returns the fee: 3 dollars for each hour that has started, and at most 24 dollars. Times are hours as numbers, such as 9.5 for half past nine, all on one day. `revenue()` returns the total of all fees so far. A car that enters twice without leaving, or leaves without entering, is an error.\n\nPart 2: the garage now sells monthly passes. `add_pass(plate)` adds one, and a car with a pass pays nothing.",
+    "exhibit": "g = Garage()\ng.enter(\"ABC1\", 9.0);  g.leave(\"ABC1\", 11.5)   ->  9\ng.enter(\"XYZ9\", 8.0);  g.leave(\"XYZ9\", 20.0)   ->  24\ng.add_pass(\"PASS7\")\ng.enter(\"PASS7\", 7.0); g.leave(\"PASS7\", 18.0)  ->  0\ng.revenue()                                    ->  33\ng.leave(\"NOPE\", 12.0)                          ->  ValueError",
+    "hint": "Keep a dictionary of the cars inside, from plate to the time they came in. Work out the fee in one place, so that the pass is one more line there.",
+    "checks": [
+      {"label": "Keeps the cars that are inside", "re": "self\\.\\w+ ?= ?(\\{\\}|dict\\(\\))"},
+      {"label": "Counts each hour that has started", "re": "ceil|//"},
+      {"label": "Caps the fee at 24", "re": "min\\(|24"},
+      {"label": "Raises an error for a wrong enter or leave", "re": "raise"},
+      {"label": "Lets a car with a pass pay nothing", "re": "in self\\.\\w*pass"}
+    ],
+    "model": "import math\n\nclass Garage:\n    RATE = 3\n    DAY_CAP = 24\n\n    def __init__(self):\n        self.inside = {}\n        self.passes = set()\n        self.total = 0\n\n    def add_pass(self, plate):\n        self.passes.add(plate)\n\n    def enter(self, plate, time):\n        if plate in self.inside:\n            raise ValueError(plate + \" is already inside\")\n        self.inside[plate] = time\n\n    def leave(self, plate, time):\n        if plate not in self.inside:\n            raise ValueError(plate + \" is not inside\")\n        start = self.inside.pop(plate)\n        if plate in self.passes:\n            return 0\n        fee = min(math.ceil(time - start) * self.RATE, self.DAY_CAP)\n        self.total += fee\n        return fee\n\n    def revenue(self):\n        return self.total",
+    "result": "g.leave(\"ABC1\", 11.5)   ->  9\ng.leave(\"XYZ9\", 20.0)   ->  24\ng.leave(\"PASS7\", 18.0)  ->  0\ng.revenue()             ->  33\ng.leave(\"NOPE\", 12.0)   ->  ValueError: NOPE is not inside",
+    "e": "The pattern is a class that holds state, and then a new rule. Part 2 is the real test: if the fee is worked out in one place, the pass is two lines. Say what you assumed: a car with a pass still has to enter before it leaves, and revenue counts only fees that were paid. Then ask what happens to a car that is still inside at midnight, because the task does not say.",
+    "rubric": [
+      "Did you name the errors before writing the happy path?",
+      "Did you ask about the case the task leaves open, such as a car inside at midnight?"
+    ],
+    "basis": "original",
+    "from": ["se-fde:sef-s14"]
+  },
+  {
+    "id": "sef-s15",
+    "type": "script",
+    "roles": ["solutions"],
+    "imp": {"solutions": "less"},
+    "topics": ["livecoding"],
+    "area": "Python",
+    "level": "Hard",
+    "title": "A robot on the warehouse floor",
+    "scenario": "A warehouse floor is a list of strings. \"S\" is the robot, \"E\" is the shelf that it must reach, \"#\" is a wall, \".\" is a free square that costs 1 to enter, and \"~\" is a wet square that costs 2. The robot moves up, down, left or right.\n\nPart 1: write `fewest(grid)`, which returns the lowest total cost to reach \"E\", or -1 if it can't.\n\nPart 2: the robot may now break through walls, at most `breaks` of them, and entering a wall costs 3. Change it to `fewest(grid, breaks=0)`, so that part 1 still works.",
+    "exhibit": "fewest([\"S..#\", \".#..\", \"...E\"])           ->  5\nfewest([\"S#E\"])                            ->  -1\nfewest([\"S~~~E\", \".....\"])                 ->  6\nfewest([\"S#E\"], breaks=1)                  ->  4\nfewest([\"S#...\", \".#.#.\", \"...#E\"])        ->  10\nfewest([\"S#...\", \".#.#.\", \"...#E\"], 1)     ->  8",
+    "hint": "With costs of 1 only, a queue would do: breadth-first search. With wet squares, always take the cheapest square next, which is what a heap gives you. That is Dijkstra's method. For part 2, a square is no longer enough as the state: it is the square and the walls used so far.",
+    "checks": [
+      {"label": "Uses a heap", "re": "heapq|heappush|PriorityQueue"},
+      {"label": "Remembers what is done", "re": "seen|done|visited|dist"},
+      {"label": "Stays inside the grid", "re": "0 ?<= ?\\w+ ?< ?\\w+"},
+      {"label": "Keeps the walls used in the state", "re": "used|broke|walls"},
+      {"label": "Allows a wall only while breaks are left", "re": "<= ?breaks|< ?breaks"},
+      {"label": "Returns -1 when there is no way", "re": "-1"}
+    ],
+    "model": "import heapq\n\ndef fewest(grid, breaks=0):\n    cost = {\"S\": 1, \".\": 1, \"E\": 1, \"~\": 2, \"#\": 3}\n    rows, cols = len(grid), len(grid[0])\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == \"S\":\n                start = (r, c)\n    heap = [(0, start[0], start[1], 0)]\n    done = set()\n    while heap:\n        spent, r, c, used = heapq.heappop(heap)\n        if (r, c, used) in done:\n            continue\n        done.add((r, c, used))\n        if grid[r][c] == \"E\":\n            return spent\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols:\n                now = used + (grid[nr][nc] == \"#\")\n                if now <= breaks and (nr, nc, now) not in done:\n                    heapq.heappush(heap, (spent + cost[grid[nr][nc]], nr, nc, now))\n    return -1",
+    "result": "fewest([\"S..#\", \".#..\", \"...E\"])           ->  5\nfewest([\"S#E\"])                            ->  -1\nfewest([\"S~~~E\", \".....\"])                 ->  6\nfewest([\"S#E\"], breaks=1)                  ->  4\nfewest([\"S#...\", \".#.#.\", \"...#E\"])        ->  10\nfewest([\"S#...\", \".#.#.\", \"...#E\"], 1)     ->  8",
+    "e": "The pattern is a shortest path where steps cost different amounts. Breadth-first search counts steps, so in the third example it would take the wet path along the top, which costs 7. The heap always takes the cheapest place next, so the first time \"E\" comes out, its cost is the lowest. Part 2 is what makes it hard: the same square is a different place with one wall left than with none, so the walls used go into the state and into the done set. Cost: the squares times the breaks plus one, times log of that, for the heap.",
+    "rubric": [
+      "Did you say why breadth-first search is not enough once squares cost different amounts?",
+      "Did you change part 1 without breaking it, with breaks=0 as the default?"
+    ],
+    "src": "https://docs.python.org/3/library/heapq.html",
+    "from": ["se-fde:sef-s15"]
+  },
+  {
+    "id": "sef-s16",
+    "type": "script",
+    "roles": ["solutions"],
+    "imp": {"solutions": "less"},
+    "topics": ["livecoding"],
+    "area": "Python",
+    "level": "Easy",
+    "title": "The ten busiest bike stations",
+    "scenario": "A city bike service gives you its trips as a list of `(start, end)` station names. Write `busiest(trips, k)`, which returns the k busiest stations with their counts, busiest first. A trip counts once for its start and once for its end. When two stations have the same count, the name that comes first in the alphabet goes first. The real list has five million trips and 900 stations, so say what each step costs.",
+    "exhibit": "trips = [(\"Pier\", \"Park\"), (\"Park\", \"Mall\"), (\"Mall\", \"Pier\"), (\"Park\", \"Zoo\"), (\"Zoo\", \"Park\")]\nbusiest(trips, 2)   ->  [(\"Park\", 4), (\"Mall\", 2)]\nbusiest(trips, 10)  ->  [(\"Park\", 4), (\"Mall\", 2), (\"Pier\", 2), (\"Zoo\", 2)]\nbusiest([], 3)      ->  []",
+    "hint": "First count, in one pass. Then take the top k. Put the tie rule into the sort key: minus the count first, then the name.",
+    "checks": [
+      {"label": "Counts with a dictionary", "re": "Counter|defaultdict|\\.get\\("},
+      {"label": "Counts both ends of each trip", "re": "for \\(?\\w+, ?\\w+\\)? in"},
+      {"label": "Takes the top k", "re": "nsmallest|nlargest|heapq|sorted\\(|\\.sort\\("},
+      {"label": "Breaks ties by name", "re": "\\(-\\w+"}
+    ],
+    "model": "import heapq\nfrom collections import Counter\n\ndef busiest(trips, k):\n    counts = Counter()\n    for start, end in trips:\n        counts[start] += 1\n        counts[end] += 1\n    return heapq.nsmallest(k, counts.items(), key=lambda item: (-item[1], item[0]))",
+    "result": "busiest(trips, 2)   ->  [('Park', 4), ('Mall', 2)]\nbusiest(trips, 10)  ->  [('Park', 4), ('Mall', 2), ('Pier', 2), ('Zoo', 2)]\nbusiest([], 3)      ->  []",
+    "e": "The pattern is to count, then take the top k. Counting is one pass over five million trips, and that is most of the work. Sorting 900 stations after that costs almost nothing, and a heap of size k pays off only when there are many keys and a small k. Say that trade-off instead of reaching for the heap by habit. `nsmallest` with minus the count gives the largest counts, with the names in order on a tie.",
+    "rubric": [
+      "Did you say which step costs the most with five million trips?",
+      "Did you check the tie rule with an example?"
+    ],
+    "src": "https://docs.python.org/3/library/heapq.html",
+    "from": ["se-fde:sef-s16"]
+  },
+  {
+    "id": "sef-s17",
+    "type": "script",
+    "roles": ["solutions"],
+    "imp": {"solutions": "less"},
+    "topics": ["livecoding"],
+    "area": "Python",
+    "level": "Medium",
+    "title": "Fill the van",
+    "scenario": "A delivery van can carry at most `limit` kilograms. Each parcel has a weight in whole kilograms and a value in dollars, and a parcel goes whole or not at all. Write `fill(parcels, limit)`, which returns the highest total value that fits. `parcels` is a list of `(weight, value)`.",
+    "exhibit": "fill([(3, 40), (4, 50), (2, 30)], 6)  ->  80\nfill([(5, 10)], 4)                    ->  0\nfill([], 10)                          ->  0",
+    "hint": "Taking the parcel with the best value for each kilogram first fails here. Keep a list `best`, where `best[w]` is the most value that fits in w kilograms, and go through the parcels one at a time.",
+    "checks": [
+      {"label": "Keeps the best value for each weight", "re": "\\[0\\] ?\\* ?\\(?\\w+ ?\\+ ?1"},
+      {"label": "Goes from the highest weight down", "re": ", ?-1\\)|reversed\\("},
+      {"label": "Takes the better of with and without the parcel", "re": "max\\("}
+    ],
+    "model": "def fill(parcels, limit):\n    best = [0] * (limit + 1)\n    for weight, value in parcels:\n        for room in range(limit, weight - 1, -1):\n            best[room] = max(best[room], best[room - weight] + value)\n    return best[limit]",
+    "result": "fill([(3, 40), (4, 50), (2, 30)], 6)  ->  80\nfill([(5, 10)], 4)                    ->  0\nfill([], 10)                          ->  0",
+    "e": "The pattern is dynamic programming: save the answer to a smaller question, here the best value for each weight, and build on it. The greedy try takes the 2 kilogram parcel first, because it has the best value for each kilogram, then the 3 kilogram one, and ends at 70. The answer is 80, with 4 and 2. Going from the highest weight down matters: going up would let one parcel be taken twice. Cost: the number of parcels times the limit.",
+    "rubric": [
+      "Did you show why the greedy try fails, with numbers?",
+      "Did you say why the inner loop goes down?"
+    ],
+    "basis": "original",
+    "from": ["se-fde:sef-s17"]
+  },
+  {
+    "id": "sef-s18",
+    "type": "script",
+    "roles": ["solutions"],
+    "imp": {"solutions": "less"},
+    "topics": ["livecoding"],
+    "area": "Python",
+    "level": "Easy",
+    "title": "Two parcels to a crate",
+    "scenario": "Parcels go into crates that hold at most `limit` kilograms. A crate holds one or two parcels, and no parcel is heavier than the limit. Write `crates(weights, limit)`, which returns the fewest crates needed.",
+    "exhibit": "crates([3, 5, 3, 4], 8)  ->  2\ncrates([5, 5, 5], 8)     ->  3\ncrates([2], 3)           ->  1\ncrates([], 5)            ->  0",
+    "hint": "Sort the weights. Put the heaviest parcel in a crate, and add the lightest one if it fits. Move in from both ends.",
+    "checks": [
+      {"label": "Sorts first", "re": "sorted\\(|\\.sort\\("},
+      {"label": "Moves in from both ends", "re": "left|right|\\blo\\b|\\bhi\\b"},
+      {"label": "Counts one crate for each heaviest parcel", "re": "\\+= ?1"}
+    ],
+    "model": "def crates(weights, limit):\n    w = sorted(weights)\n    left, right = 0, len(w) - 1\n    count = 0\n    while left <= right:\n        if left < right and w[left] + w[right] <= limit:\n            left += 1\n        right -= 1\n        count += 1\n    return count",
+    "result": "crates([3, 5, 3, 4], 8)  ->  2\ncrates([5, 5, 5], 8)     ->  3\ncrates([2], 3)           ->  1\ncrates([], 5)            ->  0",
+    "e": "The pattern is two pointers on a sorted list. The heaviest parcel needs a crate anyway, and the lightest parcel is its best partner: if even the lightest one does not fit with it, nothing does. Cost: n log n for the sort, then one pass. Test the case where one parcel is left in the middle, where left equals right, so that it is not put in a crate twice.",
+    "rubric": [
+      "Did you say why pairing the heaviest with the lightest is safe?",
+      "Did you test an odd number of parcels?"
+    ],
+    "basis": "original",
+    "from": ["se-fde:sef-s18"]
+  },
+  {
+    "id": "sef-s19",
+    "type": "script",
+    "roles": ["solutions"],
+    "imp": {"solutions": "less"},
+    "topics": ["livecoding"],
+    "area": "Python",
+    "level": "Easy",
+    "title": "Group the codes that use the same letters",
+    "scenario": "A warehouse finds that some product codes were typed with their letters in the wrong order, such as RTX and XRT. Write `groups(codes)`, which puts the codes that use exactly the same letters together. Keep the codes in the order in which they first appear, and keep repeats.",
+    "exhibit": "groups([\"RTX\", \"XRT\", \"MPA\", \"TRX\", \"PAM\", \"Q\"])  ->  [[\"RTX\", \"XRT\", \"TRX\"], [\"MPA\", \"PAM\"], [\"Q\"]]\ngroups([\"AB\", \"BA\", \"AB\"])                        ->  [[\"AB\", \"BA\", \"AB\"]]\ngroups([])                                        ->  []",
+    "hint": "Give each code a key that all codes with the same letters share. Its letters in sorted order are one such key.",
+    "checks": [
+      {"label": "Builds a key from the letters", "re": "sorted\\(|Counter|count"},
+      {"label": "Groups in a dictionary", "re": "setdefault|defaultdict|\\{\\}"},
+      {"label": "Returns the groups", "re": "values\\(\\)"}
+    ],
+    "model": "def groups(codes):\n    by_key = {}\n    for code in codes:\n        key = \"\".join(sorted(code))\n        by_key.setdefault(key, []).append(code)\n    return list(by_key.values())",
+    "result": "groups([\"RTX\", \"XRT\", \"MPA\", \"TRX\", \"PAM\", \"Q\"])  ->  [['RTX', 'XRT', 'TRX'], ['MPA', 'PAM'], ['Q']]\ngroups([\"AB\", \"BA\", \"AB\"])                        ->  [['AB', 'BA', 'AB']]\ngroups([])                                        ->  []",
+    "e": "The pattern is one clean key for each group, as in One person, written in three ways. Sorting each code costs k log k for k letters. Counting the letters costs k, which matters only for long codes, and the counts must be a tuple to be a key. The order comes for free, because a Python dictionary keeps the order in which its keys were added. Expect \"Are there other ways?\" before you finish, and have the slow one ready too: comparing every pair costs n times n.",
+    "rubric": [
+      "Did you name two keys and say what each costs?",
+      "Did you say why the groups come out in the order of first appearance?"
+    ],
+    "basis": "original",
+    "from": ["se-fde:sef-s19"]
+  },
+  {
+    "id": "sef-s20",
+    "type": "script",
+    "roles": ["solutions"],
+    "imp": {"solutions": "more"},
+    "topics": ["livecoding"],
+    "area": "Python",
+    "level": "Medium",
+    "title": "Fix it, then add a feature",
+    "scenario": "A colleague wrote `slowest(deliveries)` for a delivery firm. It should return the driver with the highest average minutes for each delivery, and on a tie the name that comes first in the alphabet. `deliveries` is a list of `(driver, minutes)`. It gives wrong answers. Find the faults, show a case that fails for each one, and fix them. Then add the feature that the firm asked for: `average_minutes(deliveries)`, which returns each driver's average, and make `slowest` use it.",
+    "exhibit": "def slowest(deliveries):\n    totals = {}\n    for driver, minutes in deliveries:\n        totals[driver] = totals.get(driver, 0) + minutes\n    return max(totals, key=totals.get)\n\ndata = [(\"Ana\", 30), (\"Ben\", 20), (\"Ana\", 50), (\"Ben\", 40), (\"Cy\", 35)]\nslowest(data)                                    ->  \"Ana\", right, but by luck\nslowest([(\"Ben\", 30), (\"Ben\", 30), (\"Al\", 50)])  ->  \"Ben\", should be \"Al\"\nslowest([(\"Bo\", 30), (\"Al\", 30)])                ->  \"Bo\", should be \"Al\"\nslowest([])                                      ->  ValueError, should be None",
+    "hint": "Run it on small cases before you read it closely. One driver with many short trips shows the first fault at once.",
+    "checks": [
+      {"label": "Divides by the number of deliveries", "re": "/ ?\\w*count|/ ?len\\("},
+      {"label": "Breaks ties by name", "re": "\\(-\\w+"},
+      {"label": "Returns None when there are no deliveries", "re": "return None"},
+      {"label": "Adds average_minutes, and slowest uses it", "re": "= ?average_minutes\\("}
+    ],
+    "model": "def average_minutes(deliveries):\n    totals = {}\n    counts = {}\n    for driver, minutes in deliveries:\n        totals[driver] = totals.get(driver, 0) + minutes\n        counts[driver] = counts.get(driver, 0) + 1\n    return {d: totals[d] / counts[d] for d in totals}\n\ndef slowest(deliveries):\n    averages = average_minutes(deliveries)\n    if not averages:\n        return None\n    return min(averages, key=lambda d: (-averages[d], d))",
+    "result": "average_minutes(data)                            ->  {'Ana': 40.0, 'Ben': 30.0, 'Cy': 35.0}\nslowest(data)                                    ->  'Ana'\nslowest([(\"Ben\", 30), (\"Ben\", 30), (\"Al\", 50)])  ->  'Al'\nslowest([(\"Bo\", 30), (\"Al\", 30)])                ->  'Al'\nslowest([])                                      ->  None",
+    "e": "There are three faults: it adds the minutes instead of averaging them, it gives a tie to whoever came first in the list, and it fails on an empty list. Say each one in a sentence, with the case that shows it, before you change anything. Then keep those cases as tests and run them again after the feature, so that the feature does not undo a fix. That order is what a review round listens for.",
+    "rubric": [
+      "Did you show a failing case for each fault before fixing it?",
+      "Did you run the same cases again after adding the feature?"
+    ],
+    "basis": "original",
+    "from": ["se-fde:sef-s20"]
   }
 ]);

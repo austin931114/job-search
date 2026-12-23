@@ -107,7 +107,7 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Integration platforms and patterns: Workato, MuleSoft and Boomi; point to point against a hub; batch against events; the site names none of these tools ([27]).
+- Integration platforms and patterns: Workato, MuleSoft and Boomi; point to point against a hub; batch against events. The site has no text on these tools: Boomi appears only as the source of one integration question, MuleSoft as one row in a Salesforce topic, and Workato not at all (as of 2026-12-23; [27]).
 - HR to identity to finance data flows: joiner, mover and leaver, and Workday feeding an identity platform through SCIM.
 - GitHub organization administration: branch protection, rulesets, required reviews and audit logs; the site mentions them only in passing ([27]).
 - Self-driving truck basics for "why Torc": Level 4, hub-to-hub lanes, safety drivers and driver-out, the safety case; the site has nothing on self-driving ([27]).
