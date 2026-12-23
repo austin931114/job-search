@@ -69,7 +69,7 @@ Take-home: not reported. Interviews are never by text message or chat app (as of
 - End by restating your interest and asking about next steps; send a thank-you email to the recruiter the next day (as of 2026-12-23; [1]).
 
 ### Offer and background check (Less important)
-- The panel picks, the recruiter calls with a verbal offer, a letter follows by email, and the start date waits on a background check of employment, education, criminal and credit history (as of 2026-12-23; [2]).
+- The panel picks, the recruiter calls with a verbal offer, a letter follows by email, and the start date waits on a background check of employment, education, criminal and credit history (as of 2026-12-23; [2]). The FAQ says the check may cover these, criminal or credit history only for some roles, and that most checks finish within several business days (as of 2026-12-23; [2]).
 
 ## Values and the behavioral round (More important)
 

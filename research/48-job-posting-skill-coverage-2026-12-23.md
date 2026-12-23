@@ -172,8 +172,8 @@ The full answer, with sources, is `reports/Posting skill gaps interview question
 | 23 | Escalation management | 49 | 49 | 82 | implementation 16, support 12, pm 3 | reply incident | Covered | Covered |
 | 24 | Data analysis | 46 | 44 | 82 | implementation 11, data-analyst 7, bizops 7 | bizcase | Covered | Covered |
 | 25 | Monitoring and observability | 45 | 43 | 77 | support 8, ai-eng 5, implementation 5 | monitoring | Covered | Covered |
-| 26 | AI agents and agentic workflows | 44 | 38 | 79 | ai-eng 10, bizops 6, implementation 4 | agents | Covered | Covered |
-| 27 | AI tools at work | 42 | 39 | 79 | ai-eng 7, bizops 6, support 4 | ai-tools | Covered | Covered |
+| 26 | AI tools at work | 42 | 39 | 79 | ai-eng 7, bizops 6, support 4 | ai-tools | Covered | Covered |
+| 27 | AI agents and agentic workflows | 42 | 36 | 76 | ai-eng 10, bizops 6, implementation 4 | agents | Covered | Covered |
 | 28 | Explaining technical ideas to non-technical people | 41 | 38 | 72 | implementation 10, support 6, data-eng 4 | explain | Covered | Covered |
 | 29 | Metrics and KPIs | 39 | 39 | 71 | implementation 11, data-analyst 5, analytics-eng 4 | metrics | Covered | Covered |
 | 30 | Customer communication | 39 | 37 | 68 | implementation 14, support 8, solutions 6 | reply roleplay | Covered | Covered |
