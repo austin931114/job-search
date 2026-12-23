@@ -843,6 +843,37 @@
       ],
       fix: "Explain that this router does not answer test messages.",
       s: "man-traceroute vpc-path-mtu-discovery"
+    },
+    {
+      id: "nsc-51",
+      group: "remote",
+      imp: "more",
+      title: "A user's laptop has no internet",
+      says: "My laptop says connected, but nothing opens.",
+      steps: [
+        "Ask: does anyone near you have the same problem? Everyone: the network. Only you: the laptop.",
+        "`ipconfig /all`: an address that starts with 169.254 means no DHCP server answered. Run `ipconfig /release` and `ipconfig /renew`.",
+        "A normal address: ping the default gateway. No reply means the trouble is between the laptop and the router: Wi-Fi, cable or port.",
+        "The gateway answers: try a site by IP address, then by name. Only the name fails: DNS. Read the DNS servers in the same output, and try `ipconfig /flushdns`.",
+        "Wi-Fi drops again and again: power saving on the adapter, the driver, or the band. Forget the network and join it again."
+      ],
+      fix: "Fix the step that failed: the lease, the link, or the DNS servers. Then open the page the user needs, while they watch.",
+      s: "man-ipconfig rfc-3927 man-ping man-wifiwin"
+    },
+    {
+      id: "nsc-52",
+      group: "remote",
+      imp: "less",
+      title: "On the VPN, internal sites do not open",
+      says: "The VPN says connected, but I cannot open our internal sites.",
+      steps: [
+        "Try an internal server by IP address. It works, and the name does not: DNS. The laptop asks a server that does not know internal names.",
+        "The IP address fails too: is that network on the VPN's list of routes? With split tunnel, a network that is missing goes out to the internet.",
+        "The internet fails as well: the VPN probably sends all traffic into the tunnel, and the other side gives it no way out.",
+        "Ask what changed: a new network, a new VPN profile, or a change to the endpoint's routes, which resets every connection."
+      ],
+      fix: "Add the missing route or the internal DNS server to the VPN's settings, then have the user connect again.",
+      s: "cvpn-split-tunnel-vpn cvpn-no-internet-access man-resolvedns"
     }
   ];
 })();

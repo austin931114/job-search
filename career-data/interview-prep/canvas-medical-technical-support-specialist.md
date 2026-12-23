@@ -5,7 +5,7 @@
 **Report:** [101](../reports/101-canvas-medical-2026-12-22.md)
 **Tracker:** #101, score 4.2/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([3], [4])
 **Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews (Glassdoor searched, read as search summaries: no Canvas Medical interview reviews), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 6 employer pages, 13 news and other (0 candidate reports in all, 0 of them from 2025 or 2026); plus 4 files in this repository
+**Sources:** 0 Glassdoor reviews (Glassdoor searched, read as search summaries: no Canvas Medical interview reviews), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 6 employer pages, 13 news and other (0 candidate reports in all, 0 of them from 2025 or 2026); plus 4 source entries that are files in this repository
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Canvas publishes no interview steps and no candidate report exists for any Canvas Medical role, so every step and question here is inferred from the posting.
 
@@ -14,7 +14,7 @@
 - Evidence is thin. The posting lists no interview steps, the careers page has no process text, and no candidate report turned up for any Canvas Medical role (as of 2026-12-23; [1], [19], [21], [23]). Every step and question on this card is [inferred from JD]. Ask the recruiter for the steps, and whether AI tools are allowed in any exercise.
 - What will likely decide it: hands-on troubleshooting with the tools the posting names (Sentry, Elastic ES|QL, read-only SQL, REST and FHIR API responses), and writing that both clinicians and engineers can act on (as of 2026-12-22; [1]) [inferred from JD].
 - The one exercise to practice: one ticket from start to end, out loud. Read the symptom, query the logs, confirm the data with a read-only SQL query, read the stack trace, then write the escalation: steps to reproduce, expected and actual result, and the evidence [inferred from JD].
-- Biggest gap: healthcare. The posting requires EMR workflows, FHIR, HL7 or CCDA, and medical billing, and your CV shows none of them (as of 2026-12-22; [3]). Honest answer: "Healthcare is new to me. I learn a domain fast, as I did with commercial real estate at Proptimal." Add what you studied (FHIR resources, HL7 versus FHIR, EPCS, claims) only after you have studied it.
+- Biggest gap: healthcare. The posting requires EMR workflows, FHIR, HL7 or CCDA, and medical billing, and your CV shows none of them (as of 2026-12-22; [3]). Honest answer: "Healthcare is new to me. I learn a domain fast, as I did with commercial real estate at Proptimal." Add what you studied (FHIR resources, HL7 versus FHIR, EPCS, claims) only after you have studied it; the site's `health` subject covers HIPAA, FHIR, HL7 v2 and claims basics.
 - For "why us": Canvas Studio, in beta since 2026-05-21, lets clinicians and staff build EMR workflows that run as plugins, powered by Claude Code and the Canvas SDK ([5]). Your Python and AI coding agent work fits the plugin tickets that will bring. Canvas was also named 2026 Best in KLAS for Ambulatory Specialty EHR (as of 2026-02-04; [9], [10]).
 
 ## Interview steps, in order (More important)
@@ -38,6 +38,7 @@ Typical: about 3 to 5 talks after the application; time from application to offe
 - What they probe: not reported. Likely your background, why healthcare, remote setup and start date [inferred from JD].
 - Pay: the form asked no pay question ([3]); the posted estimate is $80,000 to $100,000 a year plus equity (as of 2026-12-22; [1]).
 - Ask which steps follow, whether the exercise is live or take-home, and the rules on AI tools. The posting asks for stack tracing with an AI co-pilot, so AI may be allowed ([1]).
+- Follow-up depth: not reported. No reports either way, so the tag follows the posting, which does not describe this step.
 
 ### Hiring manager talk (More important)
 - What they probe: how you rank many open issues, how you write for two audiences, and how fast you learn a new field. The posting asks for 10 to 20 open issues at once, and 2+ years in technical support or a solutions builder role (as of 2026-12-22; [1]).
@@ -45,6 +46,7 @@ Typical: about 3 to 5 talks after the application; time from application to offe
   - "Here are 15 open tickets. Put them in order." Patient care comes first: an ePrescribing or EPCS failure goes ahead of a report request.
   - "Tell me about a bug you traced from the symptom to the root cause."
   - "How would you learn our clinical workflows in your first month?"
+- Follow-up depth: not reported. No reports either way, so the tag follows the posting, which names ranking 10 to 20 open issues and writing for two audiences.
 - A strong answer names its ranking rule (patient safety, then how many users are blocked, then deadlines), and tells [Data Accuracy] Lost rows in the Proptimal extraction pipeline as the root-cause story ([3]).
 
 ### Troubleshooting exercise (More important)
@@ -56,11 +58,13 @@ Typical: about 3 to 5 talks after the application; time from application to offe
   - "Write the escalation for engineering": steps to reproduce, expected and actual result, the Sentry issue, the ES|QL query and the SQL rows.
   - "A customer's plugin broke after an update." Likely now that Studio lets customers build plugins ([5]).
   - Account work: unlock an account, set up SSO, change a permission.
+- Follow-up depth: not reported. No reports either way, so the tag follows the posting, which names every tool in this round.
 - A strong answer checks logs, data and code before it names a cause, in the order the posting describes ([1]). It says what each status code points to (401: who you are; 403: what you may do; 422: what you sent), and it ends with a written escalation. Your SQL, REST API and Python work (a FastAPI backend, ETL from OAuth REST APIs) is the base to cite ([3]).
 
 ### Panel or senior leader talk (Less important)
 - Not reported. Engineers or implementation staff will likely check that you can work with them, and a leader will likely check motivation [inferred from JD].
 - Have one sentence on why healthcare, and one idea for the AI-assisted guidance flywheel the posting mentions ([1]).
+- Follow-up depth: not reported. No reports either way, so the tag follows the posting, which does not describe these talks.
 
 ## Values and the behavioral round (Less important)
 

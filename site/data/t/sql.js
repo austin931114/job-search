@@ -1094,7 +1094,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "QUALIFY"
     ],
     "short": "A clause that filters rows on window function results, the way HAVING filters aggregates.",
-    "more": "Supported in Snowflake, BigQuery, Databricks SQL (Databricks Runtime 10.4 LTS and above), Amazon Redshift and DuckDB, not in PostgreSQL (still missing in version 19) or SQLite. A window function must appear in the SELECT list or in the QUALIFY predicate. In Redshift, give the table an alias when QUALIFY comes right after FROM, as in `FROM raw r QUALIFY ...`. Snowflake evaluates it after the window step and before DISTINCT, ORDER BY and LIMIT.",
+    "more": "Supported in Snowflake, BigQuery, Databricks SQL (Databricks Runtime 10.4 LTS and above), open-source Apache Spark SQL from version 4.2.0, Amazon Redshift and DuckDB. Not in PostgreSQL (still missing in version 19, as of December 2026), SQLite, or Spark 4.1 and older. AWS Glue 5.x runs Spark 3.5 and Glue 6.x runs Spark 4.1, so plan on a subquery there unless you have tested QUALIFY on that Glue version. A window function must appear in the SELECT list or in the QUALIFY predicate. In Redshift, give the table an alias when QUALIFY comes right after FROM, as in `FROM raw r QUALIFY ...`. Snowflake evaluates it after the window step and before DISTINCT, ORDER BY and LIMIT.",
     "ex": "`SELECT * FROM raw r QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY loaded DESC) = 1`",
     "vs": "HAVING filters groups after GROUP BY, before window functions run.",
     "test": "Without QUALIFY, compute the window value in a subquery or CTE and filter in the outer query.",

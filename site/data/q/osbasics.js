@@ -844,5 +844,36 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "from": [
    "support-reports:os-27"
   ]
+ },
+ // Added 2026-12-23: Windows and Linux processes, and interrupts.
+ {
+  "id": "os-28", "t": "osbasics", "topics": ["osbasics"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "less" },
+  "q": "How does starting a new program differ between Linux and Windows?",
+  "o": ["Linux usually copies the caller with fork and then loads the program with exec. Windows makes the new process and its first thread in one call, CreateProcess", "Both use fork and then exec", "Windows uses fork, and Linux uses CreateProcess", "Only Windows can start a program from another program"],
+  "a": [0],
+  "e": "On Linux the two steps let the shell set up redirection and other settings in the child before exec. On Windows, CreateProcess takes the program, its arguments and settings in one call, and the new process runs with the security context of the caller.",
+  "w": ["", "Windows has no fork. It creates the new process directly.", "It is the other way round.", "Both systems start programs from other programs all the time."],
+  "s": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessw",
+  "from": ["linux-bank-2026-12-23:os-28"]
+ },
+ {
+  "id": "os-29", "t": "osbasics", "topics": ["osbasics"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "less" },
+  "q": "On Windows, a stuck program started helper processes. Which command ends it together with everything it started?",
+  "o": ["`taskkill /pid 4242 /t /f`", "`taskkill /pid 4242`", "`tasklist /fi \"pid eq 4242\"`", "`shutdown /r /t 0`"],
+  "a": [0],
+  "e": "`/t` ends the process and the child processes it started, and `/f` forces it, much like `kill -9` on Linux. Without `/f`, taskkill asks the program to close, and a stuck program may not react.",
+  "w": ["", "This asks only that one process to end, and a stuck one may ignore it.", "tasklist only lists processes.", "A restart of the whole computer is far too much for one program."],
+  "s": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/taskkill",
+  "from": ["linux-bank-2026-12-23:os-29"]
+ },
+ {
+  "id": "os-30", "t": "osbasics", "topics": ["osbasics"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "more" },
+  "q": "Which statement about interrupts and signals is right?",
+  "o": ["Interrupts go from hardware to the kernel. Signals go from the kernel to a process", "Signals go from hardware to the CPU", "They are two names for the same thing", "A program can install a handler for hardware interrupts in its own code"],
+  "a": [0],
+  "e": "A network card or the timer raises an interrupt, and the kernel handles it. The kernel then may tell a process about an event with a signal, such as SIGCHLD when a child ends. A process sees a signal when it goes from kernel code back to its own code.",
+  "w": ["", "That describes interrupts, not signals.", "They work at different levels and for different receivers.", "Interrupt handlers live in the kernel and its drivers. Programs handle signals."],
+  "s": "https://man7.org/linux/man-pages/man7/signal.7.html",
+  "from": ["linux-bank-2026-12-23:os-30"]
  }
 ]);

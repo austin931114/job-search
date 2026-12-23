@@ -423,7 +423,7 @@ window.MEDIA = {
       {
         "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
         "title": "What is AWS CloudTrail?",
-        "why": "CloudTrail records account activity, meaning the API calls, for auditing: event history, trails, and CloudTrail Lake."
+        "why": "CloudTrail records account activity, meaning the API calls, for auditing: event history, trails, and CloudTrail Lake, which takes no new customers since May 31, 2026."
       },
       {
         "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
@@ -590,7 +590,7 @@ window.MEDIA = {
         "channel": "Amazon Web Services",
         "seconds": 120,
         "published": "2025-12-02",
-        "why": "The plans since December 2025: Business Support+, Enterprise Support, and Unified Operations."
+        "why": "The plans since December 2025, unchanged as of December 2026: Business Support+, Enterprise Support, and Unified Operations."
       },
       {
         "id": "QYMZnMg2Iuw",
