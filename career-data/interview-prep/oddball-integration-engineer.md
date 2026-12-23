@@ -54,6 +54,7 @@ Typical: four interview steps, "measured in weeks, not months" (as of 2026-12-23
 ### Skills test or exercise (More important)
 - One software engineer report mentions a skills test, with no detail (date not shown; [5]) [candidate reports only, 1 of 1].
 - Platform, length and tasks: not reported.
+- Follow-up depth: not reported.
 - Prepare: Python with pytest, a small FastAPI service, reading CSV and JSON files, and git; these match the posting's tested code and code review lines (as of 2026-12-23; [1]) [inferred from JD].
 
 ### AI-assisted development (More important)

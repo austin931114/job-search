@@ -25,11 +25,11 @@ Typical: about 2 to 4 rounds [inferred from JD and source 12]; the time to offer
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application | ADP Workforce Now form, with an optional AI resume review | none | Fit on paper | [2] |
 | 2 | Recruiter or HR screen | About 30 minutes; past experience, with short answers on technical skills; one candidate's interview times were set without asking for availability | Recruiter or HR | Motivation, experience, values | [12] [candidate reports only] |
-| 3 | Hiring manager and a colleague | About a week after the screen; two interviewers; the questions felt scripted at first and improved once the candidate asked questions (October 2025) | The hiring manager and another staff member; here likely the VP of Data Science & Innovation and a DSI engineer or program lead | Experience, values, data design | [12] [candidate reports only]; who [inferred from JD] |
+| 3 | Hiring manager and a colleague | About a week after the screen; two interviewers; the questions felt robotic at first, and the talk improved once the candidate asked questions (October 2025) | The hiring manager and another staff member; here likely the VP of Data Science & Innovation and a DSI engineer or program lead | Experience, values, data design | [12] [candidate reports only]; who [inferred from JD] |
 | 4 | Practical exercise | not reported; possibly design an Airtable base, clean a messy table, or plan a sync | not reported | Data design | none; [inferred from JD] |
 | 5 | Final talk with leadership | not reported | not reported | not reported | none; [inferred from JD] |
 
-Candidates also describe HR as disorganized and poor at communicating (May 2024); 80 percent applied online and 20 percent through a recruiter ([12]) [candidate reports only].
+One candidate found HR disorganized and poor at communicating (May 2024), and a 2024 candidate for a carbon projects role reported a 30-minute screen and a negative experience; on the company page, 80 percent applied online and 20 percent through a recruiter ([12]) [candidate reports only].
 
 ## What each round tests, and how to prepare (More important)
 

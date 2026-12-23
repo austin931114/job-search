@@ -18,7 +18,7 @@ The other Affirm application has its own card: [Affirm, Analyst (Risk & Analytic
 - The case to practice: a business review for a merchant whose Affirm sales fell: which numbers (conversion at checkout, average order value, approval rate, Affirm's share of the merchant's sales) and which next steps [inferred from JD] ([1]).
 - The biggest gap: no account management title and no Salesforce, and a recruiter may ask why a technical person wants this job (as of 2026-12-22; [2]). Honest answer: you like solving client problems with data and making support faster with automation, and you can show it (a GPT classifier that cut support processing time 90 percent; KPI dashboards) ([2]). Do not oversell account management.
 - For "why us": active merchants grew 48 percent to 620.8 thousand in the quarter ended 2026-09-30 ([4]), so the merchant base this team supports is growing fast [inferred].
-- This is your second Affirm application in 30 days, and it uses the last slot until 2027-01-21 (as of 2026-12-22; [2]).
+- This is your second Affirm application in 30 days, and it uses the last slot until 2027-01-21 (as of 2026-12-23; [2] [13]).
 
 ## Interview steps, in order (More important)
 
@@ -63,7 +63,7 @@ Other reports: one called the process very smooth, and one complained of being g
   - [Efficiency] Support processing time at Volvo Cars: a faster answer for the people you served, with the 90 percent number ([2]).
   - [Reporting] KPI dashboards for Aden: data-informed recommendations.
   - [Leadership] Technical lead and product owner at Proptimal: turning a client's needs into a plan.
-  - A difficult or unhappy client: no story heading fits, so prepare one true story with the problem, what you did and the result ([2]).
+  - A difficult or unhappy client, the most reported theme ([11]) [candidate reports only]: no story heading fits, so prepare one true story with the problem, what you did and the result.
 - No fine print and It's on us map well to stories about telling someone an uncomfortable number and owning a mistake [inferred from source 3].
 
 ## Company facts (Less important)

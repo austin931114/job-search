@@ -64,6 +64,7 @@ No reports either way on how deep this goes; the posting names all three (as of 
 
 ### Customer working sessions and training (Less important)
 - The posting asks FDEs to run working sessions and training with customer engineers and to bring a clear recommendation to each decision (as of 2026-12-23; [1]). No reports either way.
+- Follow-up depth: not reported.
 - A strong answer: the CI/CD practices you set for outside contributors on the Aden/Hive project, told as teaching (report 009).
 
 ## Values and the behavioral round (More important)
