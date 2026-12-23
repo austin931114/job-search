@@ -104,6 +104,12 @@ CEO or final round:
 - The search summaries merge review pages, so which page holds which account is unclear, and some accounts may be the same person.
 - Mandarin: the platforms that hold most such posts (Xiaohongshu, Maimai) cannot be read without the app or a sign-in, so the count of 0 reflects what search engines index.
 
+### Review 2026-12-23
+- The "right after shortlisting" report [P3] is a Product Designer's, not an AI role's: review dated 2026-04-25, a 3-day design task sent right after shortlisting, the 3 days counted from the moment the email was sent, no feedback after it, then a short HR talk that stressed efficiency and overtime. The "HR screen first" reports are also product designers', from October 2025 (reviews dated 2025-10-17 and 2025-12-11). Source: Glassdoor review page https://www.glassdoor.com/Interview/Bjak-Interview-E3055055-RVW101778068.htm, read in full by the coordinator 2026-12-23. So the HR order in point 1 above holds as candidate reports, but its "before" cases are design roles.
+- For AI roles: the 30-minute quote comes from the same AI Engineer as the November 2025 min-heap report (review dated 2025-11-19, where HR made first contact on LinkedIn), and "not at all" rests on the postings printing no HR call plus one AI Engineer whose booked HR interview never took place; no report describes a loop without HR by design (https://www.glassdoor.com/Interview/Bjak-Interview-E3055055-RVW99283010.htm, read as a search summary 2026-12-23) [candidate reports only].
+- The AI and ML candidate asked about Node.js: August 2025 in one search summary (same page). The Product Designer dates above replace "November 2025 and April 2026".
+- The US product designer's loop ended with an executive director and the chairman, and a verbal offer was withdrawn a day later when the job was canceled (interviewed October 2025; same RVW101778068 page).
+
 ---
 
 ## 2. Backblaze: Solutions Engineer (row 8)

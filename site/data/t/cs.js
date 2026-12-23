@@ -13,10 +13,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "customer success managers"
     ],
     "short": "The named post-sale owner of a customer's adoption, outcomes, and satisfaction.",
-    "more": "At GitLab the CSM owns the success plan, cadence calls, executive business reviews, and risk management for customers on the Essentials Success Tier. The role is advisory: the CSM guides and enables but does not change the customer's systems.",
+    "more": "At GitLab the CSM owns the success plan, cadence calls, executive business reviews, and risk management for customers on the Essentials Success Tier. There the role is advisory: the CSM guides and enables but does not change the customer's systems. Other employers ask for more. UserGems' posting asks its CSM to drive renewals and find upsell, and by day 60 to be meeting a net retention target. Ping Identity's posting asks for a hands-on technical resource for day-to-day operational needs, who also manages customer communication in major incidents.",
     "ex": "A CSM runs a weekly call during onboarding, then a call every two weeks, and holds an EBR around month 6 of the contract.",
     "vs": "A Customer Success Engineer gives short, technical, topic-scoped help at scale. The CSM keeps an ongoing relationship with one book of accounts.",
-    "test": "Describe the CSM as accountable for adoption and outcomes, with renewal strategy in support of the AE or Renewals Manager, not as a salesperson.",
+    "test": "Read the posting first. Where the AE or a renewals team owns the renewal, as at GitLab and Ping Identity, describe the CSM as accountable for adoption and outcomes, with renewal strategy in support of them, not as a salesperson. Where the posting gives the CSM a net retention target, as UserGems' does, talk about renewals and expansion as part of your own number.",
     "see": [
       "cse",
       "success-plan",
@@ -109,8 +109,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A paid, project-based team that does hands-on implementation, migration, and training under a statement of work.",
     "more": "At GitLab, Professional Services Engineers can be hands on keyboard, unlike the Customer Success roles. Engagements are scoped and sold by the PS Engagement Management team with the account team.",
     "ex": "A customer buys a fixed-scope migration of 300 repositories from another tool; a Professional Services Engineer runs the import with the customer's admins.",
-    "vs": "Customer Success roles advise and recommend. Professional Services does the work in the customer's environment.",
-    "test": "If a customer asks you to configure or migrate something for them, offer guidance and tell the account team the hands-on part is a Professional Services engagement.",
+    "vs": "At GitLab, Customer Success roles advise and recommend, and Professional Services does the work in the customer's environment. Some CSM postings ask for more: Ping Identity's wants a hands-on contributor.",
+    "test": "If a customer asks you to configure or migrate something for them, offer guidance and tell the account team the hands-on part is a Professional Services engagement. If the posting asks for a hands-on CSM, also say which small parts you would do yourself.",
     "see": [
       "cse",
       "csm",
@@ -139,7 +139,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The person who owns the renewal transaction and customer retention on the commercial side.",
     "more": "At GitLab the Renewals Manager runs the renewal pipeline, contracts, and renewal plays, including risk and expansion. When one is involved, they contact the customer about the renewal 10 weeks before the renewal date.",
     "ex": "The CSM tells the RM the customer may drop 200 seats, so the RM plans the renewal conversation around that risk.",
-    "vs": "The CSM drives adoption and asks the early, soft renewal question. The RM owns the commercial renewal itself.",
+    "vs": "Where both roles exist, as at GitLab, the CSM drives adoption and asks the early, soft renewal question, and the RM owns the commercial renewal itself. Some postings give the renewal to the CSM instead: UserGems' posting asks its CSM to drive renewals and meet a net retention target.",
     "test": "Show that you would pass renewal risk to the RM early, because they need months, not weeks, to act on it.",
     "see": [
       "csm",

@@ -491,7 +491,10 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sources": [
       { "title": "CA/Browser Forum ballot SC-081", "url": "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/", "why": "The schedule of 200, 100 and 47 days." },
       { "title": "ACM document history", "url": "https://docs.aws.amazon.com/acm/latest/userguide/dochistory.html", "why": "198 days, renewal timing, ACME endpoints and email validation." },
-      { "title": "Let's Encrypt: upcoming features", "url": "https://letsencrypt.org/upcoming-features/", "why": "OCSP, expiry emails, client authentication and short-lived certificates." },
+      { "title": "AWS What's New: ACM moves from email to DNS validation", "url": "https://aws.amazon.com/about-aws/whats-new/2026/08/AWS-Certificate-Manager-Email-DNS-Switch/", "why": "No new email-validated certificates from March 31, 2027, and no renewals from September 30, 2027." },
+      { "title": "Let's Encrypt: upcoming features", "url": "https://letsencrypt.org/upcoming-features/", "why": "OCSP, expiry emails, client authentication (February and July 2026) and the 64-day and 45-day dates." },
+      { "title": "Let's Encrypt: decreasing certificate lifetimes to 45 days", "url": "https://letsencrypt.org/2025/12/02/from-90-to-45", "why": "Why a fixed 60-day renewal will fail, and renewing at two thirds or with ARI." },
+      { "title": "Let's Encrypt: 6-day and IP address certificates are generally available", "url": "https://letsencrypt.org/2026/01/15/6day-and-ip-general-availability", "why": "Short-lived and IP address certificates, January 2026." },
       { "title": "Cloudflare Radar 2026 year in review", "url": "https://blog.cloudflare.com/radar-2026-year-in-review/", "why": "The share of post-quantum connections." },
       { "title": "Apple: post-quantum TLS and legacy servers", "url": "https://support.apple.com/en-us/122756", "why": "Why some old servers fail on the larger first message." },
       { "title": "Chrome Root Program policy", "url": "https://googlechrome.github.io/chromerootprogram/crp/policy", "why": "Server-only certificates from March 15, 2027." }
@@ -1767,9 +1770,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Model access on the first call (October 2025) is explained in \"AI and machine learning\"; Anthropic models older than Opus 4.7 still need the one-time use case form.",
+          "Model access on the first call (October 2025) is explained in \"AI and machine learning\"; Anthropic models older than Opus 4.7 still need the one-time use case form, except through bedrock-mantle. The first call to a third-party model starts a subscription in the background that takes up to 15 minutes, so calls can work at first and then fail with `AccessDeniedException` if the AWS Marketplace permissions or a payment method are missing (as of December 2026).",
           "Bedrock has two endpoints: bedrock-runtime, which AWS recommends for most apps and which alone has Guardrails, prompt routing and cross-Region inference, and bedrock-mantle (December 2025), which adds server-side tools, background requests and Projects. A customer who adds Guardrails must call bedrock-runtime.",
-          "A request first reserves its input tokens plus `max_tokens` against the quota, Claude output tokens can count several times (the burndown rate on each model card), and cache reads don't count (as of December 2026). So a large `max_tokens` can cause throttling even when real use is low."
+          "A request first reserves its input tokens plus `max_tokens` against the quota and gets the unused part back at the end. On bedrock-runtime, each output token of a Claude model can count several times (the burndown rate on each model card, such as 5x), cache reads don't count, and the bill covers only real use (as of December 2026). So a large `max_tokens` can cause throttling even when real use is low."
         ],
         "tier": "more"
       },
@@ -1950,17 +1953,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Skype retired on May 5, 2025, and Teams Free replaced it.",
-          "Microsoft 365 suites are sold with and without Teams, and without it Teams needs its own license, so a new user with no Teams may simply lack that license. Prices rose on July 1, 2026: E3 is $39, E5 $60 and Business Standard $14 per user per month for suites with Teams (as of December 2026).",
-          "Opsgenie, Atlassian's alerting and on-call tool, stops on April 5, 2027, and data not moved to Jira Service Management is deleted."
+          "Microsoft 365 suites are sold with and without Teams, and without it Teams needs its own license, so a new user with no Teams may simply lack that license. Prices rose on July 1, 2026: E3 is $39, E5 $60 and Business Standard $14 per user per month for suites with Teams (as of December 2026)."
         ],
         "tier": "more"
       },
       {
         "h": "Good to know",
         "ul": [
-          "Microsoft 365 Copilot Business costs $21 per user per month for organizations with fewer than 300 users (December 2025).",
-          "Rovo, Atlassian's AI, has been part of paid cloud plans since April 2025, and use beyond the monthly credit allowance has been billed since December 3, 2026.",
-          "Zendesk charges for its AI agents only per resolution it can verify (May 2026)."
+          "Opsgenie, Atlassian's alerting and on-call tool, was taken off sale on June 4, 2025 and shuts down on December 15, 2027. Data not moved to Jira Service Management by then is deleted (Atlassian's migration page, read 2026-12-23).",
+          "Microsoft 365 Copilot Business costs $21 per user per month for organizations with fewer than 300 users, available since December 1, 2025.",
+          "Rovo, Atlassian's AI, comes with paid cloud plans: Atlassian announced this in April 2025 and added it plan by plan during 2025. Use beyond the monthly credit allowance has been billed since December 3, 2026.",
+          "Zendesk prices its AI agents only on the resolutions it can verify, and said in May 2026 that it is widening this outcome-based pricing."
         ],
         "tier": "less"
       }

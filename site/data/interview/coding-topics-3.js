@@ -277,8 +277,10 @@
             "    out, t = [], day_start",
             "    for s, e in merge(busy):",
             "        if s > t:",
-            "            out.append([t, s])",
+            "            out.append([t, min(s, day_end)])     # a meeting after hours ends the day",
             "        t = max(t, e)",
+            "        if t >= day_end:",
+            "            break",
             "    if t < day_end:",
             "        out.append([t, day_end])",
             "    return out"
@@ -298,7 +300,7 @@
         { q: "Merge the overlapping intervals.",
           a: "Sort by start, then extend the last merged interval or start a new one: 1 to 7, 8 to 10 and 15 to 18 on the example (tested)." },
         { q: "Find the free slots in a working day.",
-          a: "Merge the busy times, then take the gaps between them and the ends of the day. 9.5 to 10, 12 to 14 and 15 to 17 on the example (tested)." },
+          a: "Merge the busy times, then take the gaps between them and the ends of the day. With busy times 9 to 9.5, 10 to 11, 10.5 to 12 and 14 to 15 in a day from 9 to 17, `free_slots` gave 9.5 to 10, 12 to 14 and 15 to 17; a meeting from 16 to 18 ended the last slot at 16 (tested)." },
         { q: "Total busy time for each courier.",
           a: "Merge each courier's intervals, then add up the lengths. The same idea in SQL took one driver from 98 raw minutes to 70; see Runs of days: gaps and islands when days repeat." }
       ],

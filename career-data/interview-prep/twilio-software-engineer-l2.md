@@ -54,11 +54,11 @@ Typical: about 5 to 7 sessions after the test [inferred from [1] and reports]. A
 
 ### Coding: practical builds (More important)
 - The only reported chain: Staff, January 2025, 120 minutes, a chat server on your own machine. The candidate proposed WebSockets; the interviewer wanted a working in-memory app with message APIs; the candidate finished "just in time", was rejected, and guessed group chat was next (as of 2025-01-29; [20]) [candidate reports only].
-- Also reported: a REST API with create, read, update and delete for stock price points, plus latest, minimum and maximum (as of 2025-06-18; [19]); "simple real-life scenarios" rather than LeetCode (US, as of 2025-06; [10]); a method that pulls data from a backend service and filters it (L2, older source, 2024, in line with 2025 build reports; [6]); an LRU cache in three reports (2022, 2025 and undated; [6] [7] [21]) [candidate reports only].
+- Also reported: a REST API with create, read, update and delete for stock price points, plus latest, minimum and maximum (as of 2025-06-18; [19]); "simple real-life scenarios" rather than LeetCode (US, as of 2025-06; [10]); a method that pulls data from a backend service and filters it (L2, interviewed December 2023; [6]); a REST and backend round on data fetched from a given API, and a React round from boilerplate (SWE II, Toronto, autumn 2024; [6]); an LRU cache in 2020 and 2022 reports, plus a 2025 search summary not matched to a review ([7] [21]) [candidate reports only].
 - Prepare: build a small HTTP API with in-memory storage in Python (FastAPI or Flask) in 60 to 90 minutes, with tests, then add one extension (pagination, validation, group chat).
 
 ### Debugging and pair programming (More important)
-- Reported: a 60-minute debugging round, web search and print statements allowed, no AI, problem type not described (April, probably 2026; [12]); pair programming with a bug fix, then unit tests (L2, older source, 2022, the only report of this follow-up; [13]); pair programming as the technical round (London, as of 2025-01; [6]) [candidate reports only]. The follow-up went from "fix it" to "prove it with tests".
+- Reported: a 60-minute debugging round after the HR screen and hiring manager, web search and print statements allowed, no AI, problem type not described (April 2026; Blind omits the year for current-year posts; [12]); pair programming with a bug fix, then unit tests (L2, older source, 2022, the only report of this follow-up; [13]); a 60-minute technical screen where an easy problem grew in complexity to see how you adapt (SWE II, Toronto, autumn 2024; [6]) [candidate reports only]. The follow-up went from "fix it" to "prove it with tests".
 - Prepare: open an unfamiliar repo with failing tests, without AI, and say each guess out loud before you check it.
 
 ### System design (More important)
@@ -66,12 +66,12 @@ Typical: about 5 to 7 sessions after the test [inferred from [1] and reports]. A
 - For this seat, expect platform pieces [inferred from JD]: a shared eval service with an LLM judge; an LLM gateway (routing, rate limits, fallbacks, cost); training and eval data on AWS (S3, DynamoDB, Aurora PostgreSQL) shared by many teams. Likely follow-ups [inferred from JD]: does the judge agree with people, and what number blocks a launch; how is one team kept out of another's data, and how is that audited.
 
 ### ML and evals (Less important)
-- A March 2026 ML Engineer loop, mostly in Bengaluru, had DSA, SQL, ML coding, ML system design and a manager round (as of 2026-03; [7]) [candidate reports only]; no report shows an ML round for this SWE seat.
+- A March 2026 Staff ML Engineer loop in Bengaluru had DSA, SQL, ML coding, ML system design and a manager round (as of 2026-03-20; [7]) [candidate reports only]; no report shows an ML round for this SWE seat.
 - Twilio's published method: step-by-step judge scoring raised agreement with human raters from about 89% to 92% (older source, 2024, kept because it is Twilio's own method; [23]).
 
 ## Values and the behavioral round (More important)
 
-- The values round, as reported: how you would handle "specific situations encompassing the company values" (undated; [6]); hypothetical customer situations (undated; [7]) [candidate reports only].
+- The values round, as reported: how you would handle "specific situations encompassing the company values" (interviewed March 2022; [6]); hypothetical customer situations (undated; [7]) [candidate reports only].
 - Values, in page order: Wear the customers' shoes; Ask "what if?"; Own the outcome; We > me (debate openly, then fully commit once a decision is made); No shenanigans (as of 2026-12-23; [2]). Twilio asks you to "bring them to life with real stories" and recommends STAR ([1]). A 2022 Twilio-tagged commenter called values fit the most important factor across rounds (older source, 2022, in line with Twilio's own advice; [15]) [candidate reports only]. A 2026 prep site lists different values; Twilio's page wins ([2] [22]).
 - Stories (story bank tags): [Efficiency] for Wear the customers' shoes (support processing time down 90%); [Fine-Tuning] for Ask "what if?"; [Data Accuracy] for Own the outcome; [Leadership] for We > me, plus a disagree-and-commit story, which the story bank still lacks; [Agentic] for No shenanigans (a deterministic engine computes every number).
 

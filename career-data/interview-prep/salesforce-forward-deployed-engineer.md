@@ -37,7 +37,7 @@ The posting's Job Category is Sales (as of 2026-12-23; [1]), so the loop may fol
 | 6 | Final round | Not reported; prep guides say a panel | Not reported | Requirements (2025); Salesforce experience (2026) | [13] [candidate reports only]; [22] |
 | 7 | On-site at a Salesforce office, possibly the same step as 6 | Required before any offer; half a day for engineers, travel paid | Not stated for FDE | A demo and a project in one December 2026 report | [2] [3]; [13] [candidate reports only] |
 
-Typical: 4 to 5 rounds; Glassdoor FDE reports list 4 rounds (a test and 2 interviews) and 5 rounds including HackerRank [candidate reports only] (as of 2026-03-03 and 2026-03-25; [13]). Time to offer: Glassdoor's FDE page averages 29 days across 8 reviews (35 for Salesforce overall), and candidates report 4 weeks to 2 months [candidate reports only] (read 2026-12-23; [13]); engineering decisions come 1 to 2 weeks after the loop ([3]).
+Typical: 4 to 5 rounds; Glassdoor FDE reports list 4 rounds (a test and 2 interviews) and 5 rounds including HackerRank [candidate reports only] (as of 2026-03-03 and 2026-03-25; [13]). Time to offer: Glassdoor's FDE page averages 29 days across 8 reviews (35 for Salesforce overall), and candidates report 4 weeks to 2 months [candidate reports only] (read 2026-12-23; [13]); decisions come 1 to 2 weeks after the loop ([3]).
 
 ## What each round tests, and how to prepare (More important)
 
@@ -46,7 +46,7 @@ Typical: 4 to 5 rounds; Glassdoor FDE reports list 4 rounds (a test and 2 interv
 - Your angle: get five answers: the level, the test, the written AI rules, which office hosts the on-site (the posting lists Herndon and Mclean), and the travel pattern; then ask which part of the pay band fits your level and give a narrow range inside it.
 
 ### Hiring manager (More important)
-- What they probe: one AI delivery end to end, from the business problem to design, testing, production issues and results, and how you work with others (as of 2026-10-28 and 2026-12-23; [22] [3]). Likely: a prompt that failed, why, and what you changed [inferred from JD] ([1]).
+- What they probe: one AI delivery end to end, from the business problem to testing and results, and how you work with others (as of 2026-10-28 and 2026-12-23; [22] [3]). Likely: a prompt that failed, why, and what you changed [inferred from JD] ([1]).
 - Reported (1 report, September 2025): your experience with AI and the challenges in your AI projects; follow-ups not reported [candidate reports only] ([14]). A nearby AI Engineer loop (August 2025) asked how you built an AI agent system [candidate reports only] ([17]).
 - Your angle: lead with the human-in-the-loop LLM agent at Proptimal ([Agentic] in the story bank), then prompt caching ([Cost]: uncached tokens down 69%).
 
@@ -68,7 +68,7 @@ Typical: 4 to 5 rounds; Glassdoor FDE reports list 4 rounds (a test and 2 interv
 ## Values and the behavioral round (More important)
 
 - Values: Trust (called the #1 value), Customer Success, Innovation, Equality and Sustainability (read 2026-12-23; [5]). Questions are behavioral, competency-based or situational ([2]).
-- The engineering roadmap asks for STAR answers and 3 to 5 story types: a hard technical challenge, an innovation, cross-team work, quality, and ambiguity ([3]); the sales roadmap asks for an AI story ([4]). Salesforce's people chief said hiring looks for "builder archetypes" (as of 2026-09-18; [32]).
+- The engineering roadmap asks for STAR answers and 3 to 5 story types: a hard technical challenge, an innovation, cross-team work, quality, and ambiguity ([3]); the sales roadmap asks for an AI story ([4]). Its people chief says hiring seeks "builder archetypes" (as of 2026-09-18; [32]).
 
 Stories to have ready: Trust, the approval step on an AI action before it touched customer data ([Agentic]); Customer Success, support time at Volvo Cars ([Efficiency]); Innovation, prompt caching ([Cost]); ambiguity and quality, the lost rows ([Data Accuracy]); cross-team work, leading 4 engineers at Proptimal ([Leadership]); a builder story, the Aden/Hive open-source project ([Community]).
 
@@ -101,7 +101,7 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integration code and Salesforce API limits.
 - More important: [Salesforce platform basics for consultants and forward deployed engineers](../../site/interview.html?guide=se#t-sfdc), a topic in the solutions interview guide (Apex, governor limits, sharing, Platform Events, MuleSoft, Agentforce's parts): two 2026 reports say the final interviewer wanted Salesforce experience ([13]).
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a reported prep tip, and the STAR rounds.
-- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Salesforce's agent prices, its latest quarter and the Braze deal, for "What do you know about our industry?".
+- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Salesforce's agent prices and latest quarter, for "What do you know about our industry?".
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend` (the model-choice scenario), [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`.
 - Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Snowflake, Databricks), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`, [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`, [Negotiating and comparing offers](../../site/subject.html?id=hire-offer) `hire-offer` (a 2025 report of a first offer one level down).
