@@ -902,7 +902,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "t": "livecoding",
     "topics": ["livecoding", "python"],
     "roles": ["support", "devops"],
-    "imp": { "support": "skip", "devops": "less" },
+    "imp": { "support": "less", "devops": "less" },
     "q": "A function lists every word that a pattern can make, where each `?` is one of 26 letters. How many words does a pattern with 10 wildcards make, and what should the function return?",
     "o": [
       "26 to the power 10, about 141 trillion, so time is O(26^k) for k wildcards. Return a generator or a count, never a full list",
@@ -942,7 +942,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It fails as soon as the list holds a 0.",
       "Each division is one step. The problem is the zero, not the cost."
     ],
-    "s": "https://docs.python.org/3/library/functions.html",
+    "s": "https://docs.python.org/3/library/stdtypes.html",
     "from": ["support-infra-2026-12-23:lc-infra-05"]
   },
   {

@@ -354,7 +354,7 @@
     { id: "cs-big", group: "box", imp: "less", title: "No space left, but only in CI",
       says: "The image for our model service builds on a laptop. On GitHub's machine it ends with no space left on device.",
       steps: [
-        { do: "How much room is there?", cmd: "df -h", tells: "GitHub's standard Linux machine comes with 14 GB. [[g-runref]]" },
+        { do: "How much room is there?", cmd: "df -h", tells: "GitHub's standard Linux machine comes with 14 GB (as of December 2026). [[g-runref]]" },
         { do: "Which step is the big one?", cmd: "docker history IMAGE", tells: "On the laptop you can see it: several gigabytes for the AI framework. [[d-history]]" },
         { do: "Does the service need a GPU?", tells: "If not, it doesn't need the GPU build. PyTorch has a smaller one for the CPU. [[torch-prev]]" }
       ],
