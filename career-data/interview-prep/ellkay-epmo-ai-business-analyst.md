@@ -48,7 +48,7 @@ Typical: 2 or 3 rounds; about 2 weeks in a 2021 report ([10] [candidate reports 
 - Likely questions [inferred from JD]: how you would automate project intake and send exceptions to a person; how you set a baseline and prove time saved; a dashboard you built and who used it; how you gather requirements when stakeholders disagree; how you control access and review for AI workflows [2] [15].
 - Follow-up depth: not reported. The Sep 2024 project manager questions were general (a work situation, project methods), and a project manager review dated 2026-01-28 called the difficulty average ([10] [candidate reports only, 2 of about 5]).
 - A strong answer: map the process as it runs today, count the manual steps and the time they take (the baseline), design the rules and the review step, pilot with one team, and report before and after numbers. Tie it to "[Agentic] Human-in-the-loop LLM agent at Proptimal" for review steps and to "[Reporting] KPI dashboards for Aden" for dashboards.
-- Less important, healthcare rules: no reports either way. The posting names healthcare technology experience only as a plus and names no privacy rule, but it does ask you to keep access controls and oversight on AI workflows [1]. Know what ELLKAY sells (see Company facts) and what HIPAA means for project data, which a third-party guide flags for ELLKAY project roles ([11], an aggregator).
+- More important, healthcare rules: no reports either way. The posting names healthcare technology experience as a plus, and it asks you to keep access controls and oversight on AI workflows [1]. It names no privacy rule. Know what ELLKAY sells (see Company facts) and what HIPAA means for project data, which a third-party guide flags for ELLKAY project roles ([11], an aggregator).
 
 ### Case or working session (More important)
 - No reports either way: none is reported. The posting names workflow design and testing and dashboards for leaders, so a working session or case on an Asana workflow or a dashboard is possible [1] [inferred from JD].
@@ -111,12 +111,12 @@ In order of importance:
 - More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: analyzing delivery metrics, which the posting names, and explaining a change.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: prompting and human review are preferred skills.
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: strong problem-solving is required; for an open case such as "automate our project intake".
+- More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA, PHI, HL7 and FHIR. ELLKAY is a healthcare data company, and the posting names healthcare technology experience as a plus.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: preferred, and not in your CV.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: a preferred analytics tool.
 - Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how project office interviews run at other employers.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the work-situation questions reported for project managers.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why a project office role, and why healthcare data.
-- Less important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA, PHI, HL7 and FHIR. ELLKAY is a healthcare data company, but the posting names healthcare technology only as a plus and names no privacy rule.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: one candidate said the recruiter stopped replying, and 824 people applied.
 
 Missing from the site:

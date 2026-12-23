@@ -527,7 +527,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Did you read the failing test before you changed the function?",
       "Should an empty box count as 0? Who decides that?"
     ],
-    "src": "https://docs.python.org/3/library/stdtypes.html#truth-value-testing",
+    "src": "https://docs.python.org/3/builtins/stdtypes.html#truth-value-testing",
     "from": [
       "data-ai-verify:pd-11"
     ]
@@ -579,7 +579,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Did you run the last command on the real file, not only the tests?",
       "Who should hear that the new provider writes refunds in another way?"
     ],
-    "src": "https://docs.python.org/3/library/stdtypes.html#str.lower",
+    "src": "https://docs.python.org/3/builtins/stdtypes.html#str.lower",
     "from": [
       "data-ai-verify:pd-12"
     ]

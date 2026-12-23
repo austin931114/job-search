@@ -68,8 +68,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "REST APIs gained streaming, JWT authorizers and a private path to load balancers.",
     "when": "About 3 minutes",
     "summary": [
-      "REST APIs can stream a response for up to 15 minutes since November 2025.",
-      "REST APIs accept JWT authorizers since November 2026.",
+      "Since November 2025, REST APIs can stream a response for up to 15 minutes.",
+      "Since November 2026, REST APIs accept JWT authorizers.",
       "The 29-second default and the 10 MB payload limit did not change."
     ],
     "blocks": [
@@ -77,8 +77,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Response streaming for REST APIs (November 2025) runs up to 15 minutes and gets past the 29-second and 10 MB limits, as \"The 29-second limit and the 504\" mentions. It needs a proxy integration (HTTP_PROXY or AWS_PROXY), ends after 5 idle minutes, and can't be combined with caching or mapping templates.",
-          "REST APIs accept JWT authorizers since November 2026, which used to be an HTTP API feature. A JWT (JSON Web Token) authorizer checks a signed token from an identity provider without any code of your own.",
-          "A REST API can send requests to an internal Application Load Balancer through a private integration (a connection from API Gateway into your VPC) since November 2025."
+          "Since November 2026, REST APIs accept JWT authorizers, which used to be an HTTP API feature. A JWT (JSON Web Token) authorizer checks a signed token from an identity provider without any code of your own.",
+          "Since November 2025, a REST API can send requests to an internal Application Load Balancer through a private integration (a connection from API Gateway into your VPC)."
         ],
         "tier": "more"
       },
@@ -93,7 +93,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "check": [
       {
-        "q": "A REST API returns 504 after 29 seconds for a report that takes 2 minutes. Name an option that is new since 2025.",
+        "q": "A REST API returns 504 after 29 seconds for a report that takes 2 minutes. Name an option that is new in 2025 or 2026.",
         "a": "Response streaming, if the integration is a Lambda or HTTP proxy and the answer can be sent in parts: it can run up to 15 minutes. Otherwise ask for a longer timeout on a Regional or private API, or make the work asynchronous and let the client fetch the result later."
       }
     ],
@@ -113,7 +113,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "Bigger S3 objects, closed S3 features, a new Amplify and the Node.js lines to build on.",
     "when": "About 3 minutes",
     "summary": [
-      "S3 objects can be up to 50 TB since December 2025, uploaded in parts.",
+      "Since December 2025, an S3 object can be up to 50 TB, uploaded in parts.",
       "Node.js 20 has been out of support since April 30, 2026.",
       "A new Amplify for web apps arrived in November 2026."
     ],
@@ -121,7 +121,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "S3 objects can be up to 50 TB since December 2025, up from 5 TB. They must be uploaded with multipart upload (parts of 5 MiB to 5 GiB, up to 10,000 parts), and one GET still returns at most 5 TB (as of December 2026).",
+          "Since December 2025, an S3 object can be up to 50 TB, up from 5 TB. They must be uploaded with multipart upload (parts of 5 MiB to 5 GiB, up to 10,000 parts), and one GET still returns at most 5 TB (as of December 2026).",
           "Node.js 20 has been out of support since April 30, 2026. The supported lines are 22 (to April 30, 2027), 24 (to April 30, 2028) and 26 (to April 30, 2029) (as of December 2026), so a build that pins Node 20 needs a move.",
           "The new Amplify (November 2026) is explained in \"Amplify hosting and build settings\" and \"The Amplify backend\"."
         ],
@@ -130,7 +130,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "S3 Object Lambda takes no new customers since November 2025, and S3 Select and S3 Glacier Select closed to new customers in 2024.",
+          "S3 Object Lambda has taken no new customers since November 2025, and S3 Select and S3 Glacier Select closed to new customers in 2024.",
           "Other S3 changes: conditional deletes (September 2025), Intelligent-Tiering (a storage class that moves objects to cheaper tiers when nobody reads them) as a bucket's default (November 2026), and the end of the old SOAP API (November 2026).",
           "From Node.js 27 there is one new release line a year, and every line becomes LTS (long-term support)."
         ],
@@ -144,7 +144,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A customer can't set up S3 Object Lambda in a new account. Why?",
-        "a": "S3 Object Lambda takes no new customers since November 2025; only accounts that already used it keep it. For a new design, change the data in a Lambda function in front of S3 instead, for example behind CloudFront or in the app."
+        "a": "S3 Object Lambda has taken no new customers since November 2025; only accounts that already used it keep it. For a new design, change the data in a Lambda function in front of S3 instead, for example behind CloudFront or in the app."
       }
     ],
     "sources": [
@@ -168,7 +168,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "summary": [
       "Every account's root user must have MFA.",
       "`aws login` gives the CLI short-lived credentials from a console sign-in.",
-      "Trust policies for GitHub Actions and other shared OIDC providers must check token claims since June 2025."
+      "Since June 2025, trust policies for GitHub Actions and other shared OIDC providers must check token claims."
     ],
     "blocks": [
       {
@@ -176,7 +176,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "The root user of every account type (standalone, management and member) must register MFA within 14 days of the first console sign-in attempt (as of December 2026). AWS recommends passkeys or security keys.",
           "`aws login` (AWS CLI 2.32.0 or later) turns a console sign-in into temporary CLI credentials, refreshed every 15 minutes, for a session of up to 12 hours (as of December 2026). IAM Identity Center users still run `aws sso login`, and neither needs long-lived access keys on a laptop.",
-          "Trust policies for shared OIDC providers such as GitHub Actions must check specific token claims since June 2025, and `job_workflow_ref` is accepted in place of `sub` since May 2026. OIDC (OpenID Connect) lets a pipeline trade its own token for AWS credentials, and the provider is shared by everyone on GitHub, so a policy must name the repository.",
+          "Since June 2025, trust policies for shared OIDC providers such as GitHub Actions must check specific token claims, and since May 2026 `job_workflow_ref` is accepted in place of `sub`. OIDC (OpenID Connect) lets a pipeline trade its own token for AWS credentials, and the provider is shared by everyone on GitHub, so a policy must name the repository.",
           "Inside one AWS Organization, S3 Access Denied (403) messages have named the policy type and the reason since June 2025, and in more cases the policy itself since August 2026; \"AccessDenied in an app (IAM)\" shows how to read them."
         ],
         "tier": "more"
@@ -185,7 +185,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "IAM Access Analyzer added internal access analyzers (June 2025), which look at access from inside your organization, not only from outside it.",
-          "Agent and workload identity in IAM is a preview since December 2026."
+          "Since December 2026, IAM has a preview of identity for AI agents and workloads."
         ],
         "tier": "less"
       }
@@ -221,7 +221,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "CloudTrail Lake, the SQL store for CloudTrail events, has taken no new customers since May 31, 2026. Trails, CloudTrail Insights and the 90-day event history are not affected, and AWS points new customers to CloudWatch.",
-          "The X-Ray SDKs and daemon get only security fixes since February 2026, as \"X-Ray: following one request\" explains; new code uses OpenTelemetry."
+          "Since February 2026 the X-Ray SDKs and daemon get only security fixes, as \"X-Ray: following one request\" explains; new code uses OpenTelemetry."
         ],
         "tier": "more"
       },
@@ -255,14 +255,14 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "gp3 volumes grew, and a volume can be changed again sooner.",
     "when": "About 3 minutes",
     "summary": [
-      "gp3 reaches 64 TiB, 80,000 IOPS and 2,000 MiB/s since September 2025.",
-      "A volume can be changed up to four times in 24 hours since January 2026."
+      "Since September 2025, gp3 reaches 64 TiB, 80,000 IOPS and 2,000 MiB/s.",
+      "Since January 2026, a volume can be changed up to four times in 24 hours."
     ],
     "blocks": [
       {
         "h": "Most likely to come up",
         "ul": [
-          "gp3 volumes reach 64 TiB, 80,000 IOPS and 2,000 MiB/s since September 2025, while gp2 still stops at 16 TiB and 16,000 IOPS (as of December 2026). IOPS means input and output operations per second, so a customer near gp2's ceiling may only need a change to gp3.",
+          "Since September 2025, gp3 volumes reach 64 TiB, 80,000 IOPS and 2,000 MiB/s, while gp2 still stops at 16 TiB and 16,000 IOPS (as of December 2026). IOPS means input and output operations per second, so a customer near gp2's ceiling may only need a change to gp3.",
           "Since January 2026 a volume can be changed again as soon as the last change completes, up to four times in 24 hours. \"EBS volumes: make a disk bigger\" shows the steps inside Linux after each change."
         ],
         "tier": "more"
@@ -301,14 +301,14 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "Bigger messages in SQS and SNS, and a new kind of EventBridge bus.",
     "when": "About 3 minutes",
     "summary": [
-      "SQS takes messages up to 1 MiB since August 2025, and SNS since September 2026.",
+      "SQS has taken messages up to 1 MiB since August 2025, and SNS since September 2026.",
       "EventBridge has a new kind of custom event bus since September 2026."
     ],
     "blocks": [
       {
         "h": "Most likely to come up",
         "ul": [
-          "SQS messages can be up to 1 MiB since August 2025, up from 256 KiB. SNS followed in September 2026, but only after the topic's MaximumMessageSize is raised, so a large message can fail on one topic and pass on another.",
+          "Since August 2025, an SQS message can be up to 1 MiB, up from 256 KiB. SNS followed in September 2026, but only after the topic's MaximumMessageSize is raised, so a large message can fail on one topic and pass on another.",
           "The newer custom event buses (September 2026), which keep events and have their own quotas, are explained in \"EventBridge, and choosing between SNS, SQS and Step Functions\"; the older kind is now called a classic bus."
         ],
         "tier": "more"
@@ -324,7 +324,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A 600 KB message goes into SQS fine but fails on SNS. Why?",
-        "a": "SQS takes up to 1 MiB since August 2025. SNS takes 1 MiB since September 2026 only after the topic's MaximumMessageSize is raised, so this topic still has the old limit. Raise it, or put the payload in S3 and send its address."
+        "a": "SQS has taken up to 1 MiB since August 2025. Since September 2026 SNS takes 1 MiB too, but only after the topic's MaximumMessageSize is raised, so this topic still has the old limit. Raise it, or put the payload in S3 and send its address."
       }
     ],
     "sources": [
@@ -345,7 +345,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "when": "About 3 minutes",
     "summary": [
       "CloudFront has offered flat-rate pricing plans since November 2025.",
-      "CloudFront Functions can call other services with cf.fetch() since November 2026.",
+      "Since November 2026, CloudFront Functions can call other services with `cf.fetch()`.",
       "Viewer mutual TLS and TLS 1.3-only policies arrived in 2025."
     ],
     "blocks": [
@@ -353,7 +353,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Since November 2025, a distribution can subscribe to a flat-rate pricing plan instead of paying by usage. So a CloudFront billing question now starts with whether the distribution is on a plan.",
-          "CloudFront Functions, the small functions that run at the edge on every request, can call other services with `cf.fetch()` since November 2026. Before, they could only change the request or the response.",
+          "Since November 2026, CloudFront Functions, the small functions that run at the edge on every request, can call other services with `cf.fetch()`. Before, they could only change the request or the response.",
           "CloudFront can check a certificate from the viewer (mutual TLS, November 2025) and offers TLS 1.3-only security policies (2025). A security policy sets which TLS versions viewers may use, so an old client can fail after a change."
         ],
         "tier": "more"
@@ -430,7 +430,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "Shorter certificates, no OCSP at Let's Encrypt, and post-quantum key exchange in normal use.",
     "when": "About 3 minutes",
     "summary": [
-      "Public certificates last at most 200 days since March 15, 2026, and 100 days from March 15, 2027.",
+      "Since March 15, 2026, public certificates last at most 200 days, and from March 15, 2027 at most 100 days.",
       "Let's Encrypt ended OCSP and its expiry emails in 2025.",
       "Most browser traffic now uses a post-quantum key exchange, which makes the first TLS message larger."
     ],
@@ -438,7 +438,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "The shrinking lifetimes (200 days since March 2026, 100 in 2027, 47 in 2029) are explained in \"On the way: certificates, DNS, CDNs, proxies and load balancers\"; ACM public certificates last 198 days since February 2026, and ACM starts renewing 45 days before expiry.",
+          "The shrinking lifetimes (200 days from March 2026, 100 from 2027, 47 from 2029) are explained in \"On the way: certificates, DNS, CDNs, proxies and load balancers\"; since February 2026, ACM public certificates last 198 days, and ACM starts renewing them 45 days before expiry.",
           "Let's Encrypt turned off OCSP in 2025, so revocation goes through CRLs (lists of revoked certificates), and it stopped expiry emails on June 4, 2025. Watching expiry is now the owner's job: automatic renewal, plus an alarm such as ACM's DaysToExpiry metric.",
           "Post-quantum key exchange (X25519MLKEM768) protected nearly 73% of human HTTPS connections to Cloudflare at the end of 2026. Apple warns that some old servers fail because they can't read the larger first message, so a failure that hits only new clients points there."
         ],
@@ -449,7 +449,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Public certificates are becoming server-only: Let's Encrypt dropped client authentication in February 2026, and Chrome requires server-only certificates issued from March 15, 2027. Mutual TLS, where the client also shows a certificate, then needs a private CA.",
           "ACM has ACME endpoints since June 2026, so standard ACME clients can get certificates from it, and its email validation is deprecated during 2027.",
-          "Let's Encrypt offers 6-day certificates, also for IP addresses, since January 2026."
+          "Since January 2026, Let's Encrypt offers 6-day certificates, also for IP addresses."
         ],
         "tier": "less"
       },
@@ -484,7 +484,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "when": "About 3 minutes",
     "summary": [
       "Chrome keeps third-party cookies, and Google retired most Privacy Sandbox APIs in October 2025.",
-      "Safari still blocks third-party cookies, with one exception for partitioned cookies since Safari 26.2."
+      "Safari still blocks third-party cookies, but since Safari 26.2 it accepts partitioned ones."
     ],
     "blocks": [
       {
@@ -537,7 +537,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Amazon Linux 2 support ended on June 30, 2026, with no extension, and Amazon Linux 2023 is supported until June 2029. Amazon Linux 2027 is a preview since September 2026 with SELinux enforcing, as \"SELinux and AppArmor (basics)\" explains.",
+          "Amazon Linux 2 support ended on June 30, 2026, with no extension, and Amazon Linux 2023 is supported until June 2029. Amazon Linux 2027 has been a preview since September 2026, with SELinux enforcing, as \"SELinux and AppArmor (basics)\" explains.",
           "Ubuntu 26.04 LTS (April 2026) brought sudo-rs, Rust coreutils, chrony with NTS, Dracut and APT 3.1 without apt-key; \"Amazon Linux or Ubuntu: what matters\" compares the two.",
           "systemd 259 (December 2025) keeps the journal on disk by default; Amazon Linux 2023 has systemd 252, so the older rule in \"Logs: journalctl, /var/log and app logs\" still applies there."
         ],
@@ -599,7 +599,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "Engine 29 removed Docker Content Trust from the CLI and deprecated cgroup v1.",
-          "Docker Hardened Images are free since December 2025; \"Image security: scan, list, sign\" covers where they fit."
+          "Docker Hardened Images have been free since December 2025; \"Image security: scan, list, sign\" covers where they fit."
         ],
         "tier": "less"
       }
@@ -628,7 +628,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "Ingress NGINX retired, cgroup v1 refused, Helm 4, and features that became generally available.",
     "when": "About 3 minutes",
     "summary": [
-      "Ingress NGINX is retired since March 2026; new work goes to the Gateway API.",
+      "Ingress NGINX was retired in March 2026; new work goes to the Gateway API.",
       "Since 1.35 the kubelet refuses cgroup v1 nodes by default, and 1.35 is the last version for containerd 1.x.",
       "Helm 3 gets security fixes only until February 10, 2027."
     ],
@@ -637,7 +637,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Version 1.38 (December 2026) is the newest, and 1.35 reaches end of life on February 28, 2027 (as of December 2026); \"Drains, upgrades and disruption budgets\" explains the support window.",
-          "The retirement of Ingress NGINX (March 2026) is in \"Ingress and Gateway: traffic from outside\"; its replacement is the Gateway API (GatewayClass, Gateway and HTTPRoute), at v1.7 since October 2026.",
+          "The retirement of Ingress NGINX (March 2026) is in \"Ingress and Gateway: traffic from outside\"; its replacement is the Gateway API (GatewayClass, Gateway and HTTPRoute), whose v1.7 came out in October 2026.",
           "Since 1.35 (December 2025) the kubelet refuses to start on a node with cgroup v1, the old way Linux limits a group of processes, and 1.35 is the last version that supports containerd 1.x. So an old node image can fail to join after an upgrade.",
           "Helm 4 (November 2025) renamed flags, as \"Helm: charts, values and a failed release\" shows, and Helm 3 gets only security fixes until February 10, 2027."
         ],
@@ -646,7 +646,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "Sidecar containers are generally available since 1.33 (April 2025): an init container with `restartPolicy: Always` that runs beside the app. In-place Pod resize, which changes CPU and memory without a restart, is generally available since 1.35.",
+          "Sidecar containers have been generally available since 1.33 (April 2025): an init container with `restartPolicy: Always` that runs beside the app. In-place Pod resize, which changes CPU and memory without a restart, has been generally available since 1.35.",
           "The HPA can scale to zero as a beta in 1.37, kube-proxy's IPVS mode and kube-dns are deprecated, and kube-proxy's nftables mode is generally available."
         ],
         "tier": "less"
@@ -677,7 +677,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "ECS logs no longer block the app, ECS runs blue/green by itself, and EKS can roll back an upgrade.",
     "when": "About 3 minutes",
     "summary": [
-      "ECS uses the non-blocking log mode by default since June 2025, so log lines can be dropped.",
+      "Since June 2025, ECS uses the non-blocking log mode by default, so log lines can be dropped.",
       "EKS can roll a cluster back one minor version within 7 days of an in-place upgrade."
     ],
     "blocks": [
@@ -721,7 +721,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "when": "About 3 minutes",
     "summary": [
       "Pin each GitHub Action to a full commit SHA; the March 2025 tj-actions attack is the reason.",
-      "pull_request_target is blocked by default in public repositories since December 2, 2026.",
+      "Since December 2, 2026, `pull_request_target` is blocked by default in public repositories.",
       "OIDC subjects for repositories created or renamed after July 15, 2026 contain IDs."
     ],
     "blocks": [
@@ -729,7 +729,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "A popular action, tj-actions/changed-files, was compromised in March 2025 (CVE-2025-30066). It is the standard reason to pin each action to a full commit SHA instead of a tag, and since August 2025 admins can require that by policy.",
-          "The block on `pull_request_target` in public repositories (December 2026) is in \"Secrets in a pipeline, and OIDC\"; `actions/checkout` also refuses a fork's code under that trigger since v7 (June 2026), with a backport in July 2026.",
+          "The block on `pull_request_target` in public repositories (December 2026) is in \"Secrets in a pipeline, and OIDC\"; since v7 (June 2026, backported in July 2026), `actions/checkout` also refuses a fork's code under that trigger.",
           "For repositories created, renamed or transferred after July 15, 2026, the OIDC `sub` claim includes IDs. An AWS trust policy written for the old repo:owner/name pattern then stops matching, and the deploy fails with AccessDenied."
         ],
         "tier": "more"
@@ -737,9 +737,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "`ubuntu-latest` means Ubuntu 26.04 since November 2026, and actions run on Node 24 because Node 20 was removed from runners in September 2026.",
+          "Since November 2026, `ubuntu-latest` means Ubuntu 26.04, and actions run on Node 24 because Node 20 was removed from runners in September 2026.",
           "Jenkins needs Java 21 or 25 from LTS 2.555.1 (April 2026).",
-          "CodeCommit takes new customers again since November 2025, as \"Comparisons people confuse\" notes, while CodeCatalyst takes none since November 2025."
+          "CodeCommit has taken new customers again since November 2025, as \"Comparisons people confuse\" notes, while CodeCatalyst has taken none since November 2025."
         ],
         "tier": "less"
       }
@@ -1003,7 +1003,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "PostgreSQL 13 and 14 reached end of life, PostgreSQL 18 and 19 changed defaults, and MySQL changed its version numbers.",
     "when": "About 3 minutes",
     "summary": [
-      "PostgreSQL 15 is the oldest supported version since November 2026.",
+      "Since November 2026, PostgreSQL 15 is the oldest supported version.",
       "PostgreSQL 19 (November 2026) adds REPACK, which can rebuild a table without blocking it.",
       "MySQL's long-term lines are 8.4 and 9.7, and new versions use year.month numbers from 26.7."
     ],
@@ -1202,7 +1202,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "A new Snowflake standard warehouse is Gen2 by default where Gen2 exists, as \"Query speed and warehouse cost\" says; existing warehouses stay Gen1.",
-          "Databricks Lakebase, a managed Postgres, is generally available on AWS since January 2026, and Community Edition gave way to the serverless Free Edition.",
+          "Databricks Lakebase, a managed Postgres, has been generally available on AWS since January 2026, and Community Edition gave way to the serverless Free Edition.",
           "Delta Lake 4.0 (September 2025) runs on Spark 4.0 with a VARIANT type, and Apache Polaris, an Iceberg REST catalog, became a top-level Apache project in February 2026."
         ],
         "tier": "less"
@@ -1249,7 +1249,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "The free-threaded build of Python, without the GIL (the lock that lets only one thread run Python code at a time), is officially supported since 3.14 (October 2025); the normal build still has the GIL.",
+          "The free-threaded build of Python, without the GIL (the lock that lets only one thread run Python code at a time), has been officially supported since 3.14 (October 2025); the normal build still has the GIL.",
           "Python 3.15 (October 2026) added lazy imports and made UTF-8 the default text encoding.",
           "Polars 2.0 (October 2026) runs lazy queries on its streaming engine by default, and OpenAI announced in March 2026 that it will buy Astral, the maker of uv and Ruff."
         ],
@@ -1341,8 +1341,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Looker Studio's return to the name Data Studio (April 2026) is in \"Looker and LookML\".",
-          "Conversational Analytics, plain-language questions answered through the LookML model, is generally available since late 2025, and data agents on dashboards since October 2026. Seeing the SQL it writes needs the `see_sql` permission since December 2026.",
-          "A Looker-managed MCP server is generally available since October 2026, so AI tools can query Looker through its semantic layer; MCP (Model Context Protocol) is a standard way for AI tools to call other systems. Gemini use beyond an instance's token allocation is billed from February 1, 2027."
+          "Conversational Analytics, plain-language questions answered through the LookML model, has been generally available since late 2025, and data agents on dashboards since October 2026. Since December 2026, seeing the SQL it writes needs the `see_sql` permission.",
+          "A Looker-managed MCP server has been generally available since October 2026, so AI tools can query Looker through its semantic layer; MCP (Model Context Protocol) is a standard way for AI tools to call other systems. Gemini use beyond an instance's token allocation is billed from February 1, 2027."
         ],
         "tier": "more"
       },
@@ -1443,7 +1443,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "Google's gemini-embedding-2, which also embeds images, is generally available since April 2026, and text-embedding-004 was shut down on January 14, 2026; OpenAI's embedding models did not change.",
+          "Google's gemini-embedding-2, which also embeds images, has been generally available since April 2026, and text-embedding-004 was shut down on January 14, 2026; OpenAI's embedding models did not change.",
           "pgvector 1.0.0 (December 2026) turns on iterative index scans for HNSW by default and drops Postgres 13 and 14.",
           "The Azure AI Search docs now read Foundry IQ (Azure AI Search); its agentic retrieval plans several subqueries and merges them, and document-level permission filtering is generally available in REST API version 2026-10-01."
         ],
@@ -1587,7 +1587,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "Claude's tokenizer since Opus 4.7 (April 2026) turns the same text into about 30 percent more tokens, so a cost estimate made on an older model comes out low.",
+          "The tokenizer that came with Claude Opus 4.7 (April 2026) turns the same text into about 30 percent more tokens, so a cost estimate made on an older model comes out low.",
           "Claude API version 2026-10-21 removes temperature, top_p and top_k, and several newer Claude models reject a prefilled reply, so use structured outputs to get JSON."
         ],
         "tier": "less"
@@ -1596,7 +1596,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Your cost estimate came from an older Claude model. Why might the real bill be higher?",
-        "a": "The tokenizer since Opus 4.7 makes about 30 percent more tokens for the same text, and some prices rise past a prompt size, such as Haiku 5.5 past 100,000 tokens. I'd measure tokens on the model we will use, then add caching and batches where they fit."
+        "a": "The tokenizer that came with Opus 4.7 makes about 30 percent more tokens for the same text, and some prices rise past a prompt size, such as Haiku 5.5 past 100,000 tokens. I'd measure tokens on the model we will use, then add caching and batches where they fit."
       }
     ],
     "sources": [
@@ -1662,7 +1662,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "Bedrock has two endpoints, and its token quotas can count output more than once.",
     "when": "About 3 minutes",
     "summary": [
-      "Bedrock models are enabled on the first call since October 2025.",
+      "Since October 2025, Bedrock models are enabled on the first call.",
       "Bedrock has two endpoints: bedrock-runtime, with Guardrails, and bedrock-mantle.",
       "A request reserves its input plus max_tokens against the token quota."
     ],
@@ -1710,7 +1710,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "summary": [
       "Agentforce 360 (October 2025) is Salesforce's agent product, and Data Cloud is now Data 360.",
       "Since September 2025 users can't use a connected app that the org has not installed.",
-      "HubSpot Credits pay for usage-based AI since June 2025."
+      "Since June 2025, HubSpot Credits pay for usage-based AI."
     ],
     "blocks": [
       {
@@ -1862,7 +1862,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "Microsoft 365 Copilot Business costs $21 per user per month for organizations with fewer than 300 users (December 2025).",
-          "Rovo, Atlassian's AI, is part of paid cloud plans since April 2025, and use beyond the monthly credit allowance is billed since December 3, 2026.",
+          "Rovo, Atlassian's AI, has been part of paid cloud plans since April 2025, and use beyond the monthly credit allowance has been billed since December 3, 2026.",
           "Zendesk charges for its AI agents only per resolution it can verify (May 2026)."
         ],
         "tier": "less"

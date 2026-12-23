@@ -100,6 +100,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       "aced-st2": { g: BANK, t: "Aced: statistics and experimentation questions, page 2 (prep vendor)", u: "https://www.aced.io/questions?type=statistics-and-experimentation&page=2" },
       "gd-meta": { g: BANK, t: "Glassdoor: a Meta data scientist, product analytics interview (candidate report)", u: "https://www.glassdoor.com/Interview/Meta-Interview-E40772-RVW95061171.htm" },
       "aced-meta": { g: BANK, t: "Aced: a Meta staff data analyst interview (candidate report)", u: "https://www.aced.io/experiences/meta-facebook-staff-data-analyst-interview-181203" },
+      "gd-meta2": { g: BANK, t: "Glassdoor: a Meta data scientist interview on North Star and guardrail metrics (candidate report)", u: "https://static.glassdoor.de/Interview/Meta-Interview-E40772-RVW95219147.htm" },
+      "gd-affirm": { g: BANK, t: "Glassdoor: an Affirm analyst interview, one metric for the company (candidate report)", u: "https://www.glassdoor.com/Interview/Affirm-Interview-E823564-RVW92265702.htm" },
       "pc-meta-pa": { g: BANK, t: "PracHub: Meta product analyst questions (candidate reports)", u: "https://prachub.com/companies/meta/positions/product-analyst" },
       "pc-meta-l5": { g: BANK, t: "PracHub: a Meta data scientist screen with SQL and an A/B test (candidate report)", u: "https://prachub.com/interview-experiences/meta-senior-data-scientist-interview-experience-45-minute-sql-and-a-b-test-screen-for-l5-product-analytics" },
       "blind-meta": { g: BANK, t: "Blind: a Meta product data scientist interview, with the feedback (candidate thread)", u: "https://www.teamblind.com/post/need-meta-interview-feedback-after-a-rejection-xqy5lkvo" },
