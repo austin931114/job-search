@@ -49,10 +49,16 @@ Prep.ready(function (R) {
     // so one tap on "Open my plan" is enough.
     var SP = window.StudyPlan, PLS = window.PLANS, lp = SP.last();
     var CARDS = (window.CARDS || []).slice().sort(function (a, b) { return a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title); });
-    var pick = { src: lp && lp.card && SP.card(lp.card) ? 'card:' + lp.card : lp && M.job(lp.job) ? 'job:' + lp.job : 'job:' + (home && M.job(home.job) ? home.job : 'aws-support'),
+    // A mix (plan.js) is a plan whose subjects the owner chose; 'new:' starts an empty one when "Open my plan" is tapped.
+    var MIXES = SP.mixes(), mixNames = Object.keys(MIXES).sort(function (a, b) { return a.localeCompare(b); });
+    var pick = { src: lp && lp.mix && MIXES[lp.mix] ? 'mix:' + lp.mix : lp && lp.card && SP.card(lp.card) ? 'card:' + lp.card : lp && M.job(lp.job) ? 'job:' + lp.job : 'job:' + (home && M.job(home.job) ? home.job : 'aws-support'),
       kind: lp && SP.kind(lp.kind) ? lp.kind : 'tech', time: lp && SP.time(lp.time) ? lp.time : '1d' };
     function planO(p) {
-      var x = p.src.split(':'), o = { kind: p.kind, time: p.time };
+      var at = p.src.indexOf(':'), x = [p.src.slice(0, at), p.src.slice(at + 1)], o = { kind: p.kind, time: p.time };
+      if (x[0] === 'mix' || x[0] === 'new') {
+        var mx = MIXES[x[1]], fam = mx && (mx.card && SP.card(mx.card) ? SP.card(mx.card).job : mx.job);
+        return { mix: x[1] || 'My mix', time: p.time, role: fam && M.job(fam) ? M.job(fam).role : P.role };
+      }
       if (x[0] === 'card') { o.card = x[1]; o.job = SP.card(x[1]).job; } else o.job = x[1];
       o.role = M.job(o.job).role;
       return o;
@@ -62,15 +68,18 @@ Prep.ready(function (R) {
     }
     var picker = '<section class="card plan-pick" id="pick" aria-labelledby="pickTitle"><h2 id="pickTitle">Get a plan</h2>' +
       '<label class="eyebrow" for="pjob">The job</label><select id="pjob">' +
+      (mixNames.length ? '<optgroup label="Your mixes">' + mixNames.map(function (n) { return '<option value="mix:' + esc(n) + '">' + esc(n) + '</option>'; }).join('') + '</optgroup>' : '') +
       '<optgroup label="Jobs you applied to">' + CARDS.map(function (c) { return '<option value="card:' + esc(c.id) + '">' + esc(c.employer + ': ' + c.title) + '</option>'; }).join('') + '</optgroup>' +
-      '<optgroup label="Job families">' + window.PATHS.groups.map(function (g) { return g.jobs.map(function (id) { return '<option value="job:' + esc(id) + '">' + esc(M.job(id).name) + '</option>'; }).join(''); }).join('') + '</optgroup></select>' +
-      '<span class="eyebrow">The round</span>' + buttons(PLS.kinds, 'kind') + '<span class="eyebrow">Time left</span>' + buttons(PLS.times, 'time') +
+      '<optgroup label="Job families">' + window.PATHS.groups.map(function (g) { return g.jobs.map(function (id) { return '<option value="job:' + esc(id) + '">' + esc(M.job(id).name) + '</option>'; }).join(''); }).join('') + '</optgroup>' +
+      '<optgroup label="Make your own"><option value="new:">My own mix: start empty, pick the subjects</option></optgroup></select>' +
+      '<div id="pround"><span class="eyebrow">The round</span>' + buttons(PLS.kinds, 'kind') + '</div><p class="small muted hidden" id="pmixnote">A mix keeps its own subjects. You change them on its plan page.</p>' +
+      '<span class="eyebrow">Time left</span>' + buttons(PLS.times, 'time') +
       '<div class="row go"><a class="btn primary" id="popen" href="#">Open my plan <span class="arrow" aria-hidden="true">→</span></a></div></section>';
-    if (lp && (lp.card ? SP.card(lp.card) : M.job(lp.job))) {
-      var lo = planO({ src: lp.card ? 'card:' + lp.card : 'job:' + lp.job, kind: lp.kind, time: lp.time }), nd = Object.keys((s.planDone || {})[SP.key(lo)] || {}).length;
+    if (lp && (lp.mix ? MIXES[lp.mix] : lp.card ? SP.card(lp.card) : M.job(lp.job))) {
+      var lo = planO({ src: lp.mix ? 'mix:' + lp.mix : lp.card ? 'card:' + lp.card : 'job:' + lp.job, kind: lp.kind, time: lp.time }), nd = Object.keys((s.planDone || {})[SP.key(lo)] || {}).length;
       cont = '<div class="card goal"><span class="eyebrow">Go on with your plan</span><p class="what"><b>' + esc(SP.name(lo)) + '</b>. ' + (nd ? M.plural(nd, 'block') + ' done.' : 'Not started yet.') + '</p>' +
         '<div class="row"><a class="btn primary" href="' + esc(SP.href(lo)) + '">Go on <span class="arrow" aria-hidden="true">→</span></a></div></div>';
-      if (home && home.href && /kind=/.test(home.href)) home = null;
+      if (home && home.href && /kind=|mix=/.test(home.href)) home = null;
     }
     if (sheet) {
       var more = sheet.items.filter(function (x) { return x.tier === 'more'; }), left = sheet.items.filter(function (x) { return !M.done(x.id); });
@@ -103,8 +112,20 @@ Prep.ready(function (R) {
     function paintPick() {
       pjob.value = pick.src;
       Array.prototype.forEach.call(main.querySelectorAll('[data-pick] button'), function (b) { b.setAttribute('aria-pressed', String(pick[b.parentNode.getAttribute('data-pick')] === b.getAttribute('data-v'))); });
-      popen.href = SP.href(planO(pick));
+      var mixy = /^(mix|new):/.test(pick.src);
+      document.getElementById('pround').classList.toggle('hidden', mixy);
+      document.getElementById('pmixnote').classList.toggle('hidden', !/^mix:/.test(pick.src));
+      popen.href = pick.src === 'new:' ? '#' : SP.href(planO(pick));
+      popen.firstChild.nodeValue = pick.src === 'new:' ? 'Start my mix ' : 'Open my plan ';
     }
+    // An empty mix gets a free name, then its plan page opens on the part where subjects are added.
+    popen.addEventListener('click', function (e) {
+      if (pick.src !== 'new:') return;
+      e.preventDefault();
+      var n = SP.freeName('My mix');
+      SP.saveMix({ name: n, add: [], drop: [] });
+      location.href = SP.href({ mix: n, time: pick.time, role: P.role }, '#mix');
+    });
     pjob.addEventListener('change', function () { pick.src = pjob.value; paintPick(); });
     main.addEventListener('click', function (e) {
       var b = e.target.closest('[data-pick] button');
