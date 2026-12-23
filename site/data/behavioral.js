@@ -7916,6 +7916,8 @@ window.BEHAVIORAL = {
    "cluster": "mistake",
    "q": "Tell me about a time you were sure you were right, convinced others, and then found out you were wrong. What did you do, and what do you do differently now?",
    "theme": "Wrong after convincing others",
+   "emp": [],
+   "values": [],
    "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). End with the Reflection: one habit you use since, and a later time it helped.",
    "look": [
     "You said so quickly and plainly.",
@@ -7937,6 +7939,8 @@ window.BEHAVIORAL = {
    "cluster": "diff-style",
    "q": "Tell me about a disagreement with a colleague about the work. How was it settled, and how do you work together now?",
    "theme": "A disagreement with a colleague",
+   "emp": [],
+   "values": [],
    "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). End with the Reflection: what you would do the same way next time, and what you would change.",
    "look": [
     "You described their view fairly.",
@@ -7958,6 +7962,8 @@ window.BEHAVIORAL = {
    "cluster": "bad-news",
    "q": "Tell me about a goal or target you missed. When did you see it coming, and whom did you tell?",
    "theme": "A missed target",
+   "emp": [],
+   "values": [],
    "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). End with the Reflection: how you set targets since.",
    "look": [
     "You told people early, with a new date or plan.",
@@ -7979,6 +7985,8 @@ window.BEHAVIORAL = {
    "cluster": "learn-fast",
    "q": "Tell me about feedback on your work that was hard to hear. What did you do with it?",
    "theme": "Hard feedback",
+   "emp": [],
+   "values": [],
    "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). Microsoft's careers page asks for this kind of growth mindset story.",
    "look": [
     "You checked whether it was right before you reacted.",
@@ -8000,6 +8008,8 @@ window.BEHAVIORAL = {
    "cluster": "not-my-job",
    "q": "Tell me about a time you had little help and had to get unstuck on your own. When did you ask for help?",
    "theme": "Getting unstuck with little help",
+   "emp": [],
+   "values": [],
    "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). Say what you had ruled out before you asked.",
    "look": [
     "You tried, read and tested first.",

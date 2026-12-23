@@ -395,6 +395,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         "trap": "Leaving a job on time and materials after the scope becomes clear. T&M gives the vendor no profit incentive to control cost, so once experience gives a basis for firmer pricing, move to a fixed price."
       },
       {
+        "h": "Government contracts, and answering with little federal experience",
+        "tier": "less",
+        "ul": [
+          "**Only the contracting officer changes the contract.** Under the federal construction changes clause, an informal order counts as a change only if the contractor gives written notice, as in Submittals, change orders and acceptance. Nobody else's say-so changes the scope or the price.",
+          "**Notice clauses run the job.** Differing site conditions need written notice before the conditions are disturbed (FAR 52.236-2). A contractor behind the approved schedule catches up without extra cost to the government, and the contracting officer may require more shifts or overtime (FAR 52.236-15).",
+          "**Quality and acceptance.** The contractor controls the quality of its work, and the government's quality assurance checks it (FAR Part 46). Acceptance is final except for latent defects, fraud, gross mistakes amounting to fraud, and warranty rights (FAR 52.246-12).",
+          "**Savings are shared.** A value engineering proposal splits the saving between the government and the contractor (FAR 52.248-3); the numbers are in Value engineering when the client wants to cut cost, in Change orders and cost reports.",
+          "**If your federal experience is small**, say so in one line, then map what you did to these habits: changes only in writing from the person with authority, notice deadlines met, inspection and test records kept, and the contract type known and respected. Tell one story of working to a strict written contract."
+        ]
+      },
+      {
         "h": "What a statement of work contains",
         "ul": [
           "Title and scope: the breadth and limits of the requirement.",
@@ -543,6 +554,31 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "FAR Overhaul: Part 42 deviation guide",
         "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-42",
         "why": "The overhaul text keeps the past performance rules, renumbered"
+      },
+      {
+        "title": "FAR 52.236-2, Differing Site Conditions",
+        "url": "https://www.acquisition.gov/far/52.236-2",
+        "why": "Written notice before the conditions are disturbed"
+      },
+      {
+        "title": "FAR 52.236-15, Schedules for Construction Contracts",
+        "url": "https://www.acquisition.gov/far/52.236-15",
+        "why": "A contractor behind schedule catches up at no extra cost to the government"
+      },
+      {
+        "title": "FAR Part 46, Quality Assurance",
+        "url": "https://www.acquisition.gov/far/part-46",
+        "why": "The contractor controls quality; government quality assurance checks it"
+      },
+      {
+        "title": "FAR 52.246-12, Inspection of Construction",
+        "url": "https://www.acquisition.gov/far/52.246-12",
+        "why": "When acceptance is final"
+      },
+      {
+        "title": "FAR 52.248-3, Value Engineering, Construction",
+        "url": "https://www.acquisition.gov/far/52.248-3",
+        "why": "How value engineering savings are shared"
       }
     ]
   },

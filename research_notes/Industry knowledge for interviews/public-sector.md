@@ -1,6 +1,6 @@
 # Industry knowledge for public sector interviews: counties, civic tech nonprofits and companies that sell to government (as of 2026-12-23)
 
-For: data analyst, IT, integration, BI, growth operations and deployment interviews at Fairfax County, Loudoun County, Recidiviz, Oddball, Onebrief, Leidos, Ethicrithm and American Forests. The job seeker lives in Loudoun County, holds a green card and cannot hold a security clearance.
+For: data analyst, IT, integration, BI, growth operations and deployment interviews at Fairfax County, Loudoun County, Recidiviz, Oddball, Onebrief, Leidos, Ethicrithm and American Forests.
 
 How to read the tags:
 - **More important**: touches several of these employers, or is the core of one employer's work, and interviewers in this industry bring it up.

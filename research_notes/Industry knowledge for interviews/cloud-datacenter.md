@@ -1,6 +1,6 @@
 # Cloud, data center, network and memory chip employers: industry knowledge for interviews (as of 2026-12-23)
 
-For: capacity analyst, data and systems, forward deployed, technical program manager, logistics planning, product enablement, software, solutions, procurement, support and industrial engineering interviews at CoreSite, Vantage Data Centers, Vultr, Nebius, OVHcloud US, Lumen Technologies, Backblaze, Micron Technology and Legrand, with Microsoft and Amazon Web Services (AWS) for the hyperscaler view. A hyperscaler is one of the few companies that run cloud computing at the largest scale, such as Microsoft, Amazon, Google and Meta. The job seeker is an AI and data engineer with about 4 years of Python, SQL, data pipelines and ML and LLM apps, and lives in Loudoun County, Virginia.
+For: capacity analyst, data and systems, forward deployed, technical program manager, logistics planning, product enablement, software, solutions, procurement, support and industrial engineering interviews at CoreSite, Vantage Data Centers, Vultr, Nebius, OVHcloud US, Lumen Technologies, Backblaze, Micron Technology and Legrand, with Microsoft and Amazon Web Services (AWS) for the hyperscaler view. A hyperscaler is one of the few companies that run cloud computing at the largest scale, such as Microsoft, Amazon, Google and Meta. The job seeker is an AI and data engineer with about 4 years of Python, SQL, data pipelines and ML and LLM apps.
 
 How to read the tags:
 - **More important**: touches several of these employers, or is the core of one employer's business, and comes up in postings or industry talk.
@@ -620,7 +620,7 @@ No posting names any of these, so know each in two sentences and spend your stud
 - **Status, December 2026:** the SCC held its evidentiary hearing from November 17, 2026. Its final order is due January 11, 2027 ([SCC, merger updates](https://www.scc.virginia.gov/about-the-scc/dominion-nextera-merger-updates/); [SCC release, September 22, 2026](https://www.scc.virginia.gov/about-the-scc/newsreleases/release/scc-schedules-public-hearings-in-hampton-roads/and-northern-virginia-on-dominion-nextera-case.html)).
 
 **Loudoun County data center zoning (Data Center Standards and Locations, CPAM-2024-0001 and ZOAM-2024-0001)** (**More important**)
-- **Tag reason:** it governs where CoreSite, Vantage, Microsoft and AWS can add buildings in the county where the job seeker lives. Interviewers in Northern Virginia raise it.
+- **Tag reason:** it governs where CoreSite, Vantage, Microsoft and AWS can add buildings in Loudoun County. Interviewers in Northern Virginia raise it.
 - **What it is:** a county plan and zoning change in two phases.
   - The project started February 6, 2024, and the two-phase plan was approved July 2, 2024.
   - **Phase 1 was adopted March 18, 2025.** It made data centers a conditional use that needs a special exception, a case-by-case approval vote by the Board of Supervisors, in areas where they had been allowed by right. By right means allowed under existing zoning without a vote.

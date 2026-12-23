@@ -14,13 +14,13 @@
 
 ## The 15-minute version (More important)
 
-- What decides it: post-sale technical ownership of a security rollout. You drive usage, which here means segmenting the customer's assets and users, train their admins after purchase, hold regular check-ins, and lead technical issues to resolution with support and R&D (as of 2026-12-22; [1]). Must-haves: Active Directory, REST APIs, Python or PowerShell, and Windows, Linux and Mac ([1]).
+- What decides it: post-sale technical ownership of a security rollout: drive segmentation of the customer's assets and users, train their admins, hold regular check-ins, and lead technical issues to resolution with support and R&D (as of 2026-12-22; [1]). Must-haves: Active Directory, REST APIs, Python or PowerShell, and Windows, Linux and Mac ([1]).
 - The one question reported, twice: at which OSI layer firewalls, or Windows Firewall, work (Customer Engineer, 2 reports, 2024; [19]) [candidate reports only]. Follow-ups were not reported; prepare the ladder: layers 3 and 4, stateful; Windows Firewall's domain, private and public profiles; why a block rule beats an allow rule; Group Policy rules versus local rules; proving a drop (a timeout rather than "refused", the firewall log, Test-NetConnection); what a layer 7 control adds.
-- The product in one breath: it controls the firewalls already built into Windows and Linux machines from one place, without an agent; it learns every connection for about 30 days, then writes and enforces the rules, and keeps admin ports closed until a just-in-time MFA check (as of 2026-12-23; [9]; design per a 2023 review, older; [24]).
-- The one exercise: "A customer enforced last week, and a nightly backup job now fails." Find the blocked connection, choose between adding a rule and moving the asset back to learning, stop a repeat, and tell the customer. Zero Networks' public PowerShell scripts name the real moves: put assets into learning, extend learning, list simulated blocks, reset break-glass access (as of 2026-12-23; [13]).
+- The product in one breath: it manages the firewalls already built into Windows and Linux machines from one place; it learns every connection for about 30 days, then writes and enforces the rules, and keeps admin ports closed until a just-in-time check (as of 2026-12-23; [9]).
+- The one exercise: "A customer enforced last week, and a nightly backup job now fails." Find the blocked connection, choose between adding a rule and moving the asset back to learning, stop a repeat, and tell the customer. Its public PowerShell scripts name the real moves: put assets into learning, extend learning, list simulated blocks, reset break-glass access (as of 2026-12-23; [13]).
 - Biggest gap: Active Directory, PowerShell and Windows administration are missing from your CV; REST APIs, Python and Linux fit (as of 2026-12-23; [3]). Answer: "I have not run Active Directory or written PowerShell at work. I use REST APIs and Python every day, and your PowerShell module wraps the same REST API, so I am learning PowerShell through it." Then show the AD basics you have studied.
 - Ask about the level and location at the first call. Comeet's experience-level field says Senior, the posting asks 3+ years, the Israel twin asks 5+ years, and base pay is $130,000 to $160,000; "Ideal candidate is based in Charlotte, but we are open to other remote locations" (as of 2026-12-23; [1], [5]). You skip senior jobs and ask on mixed ones: ask whether this is a senior role, and whether remote from Virginia is fine.
-- Why us, and the CEO: two of three customer-facing reports went up to the CEO ([19], [20]) [candidate reports only]. Revenue rose 100% in a year, net dollar retention is above 120%, and the median time to a segmented asset is 45 days (company figures; as of 2026-09-04; [27]). Your CrowdStrike security data work is a real link.
+- Why us, and the CEO: two of three customer-facing reports went up to the CEO (as of 2026-12-23; [19], [20]) [candidate reports only]. Revenue rose 100% in a year, net dollar retention is above 120%, and the median time to a segmented asset is 45 days (company figures; as of 2026-09-04; [27]). Your CrowdStrike security data work is a real link.
 
 ## Interview steps, in order (More important)
 
@@ -28,37 +28,38 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | HR or recruiter screen | Phone or video | HR | Background, level, location, pay | [18], [19] [candidate reports only] |
+| 1 | HR or recruiter screen (likely) | Phone or video | HR | Background, level, location, pay | [inferred from JD]; phone is 28% of company stages ([18]) |
 | 2 | Hiring manager | Call | A technical lead or manager in Customer Engineering | Firewall and OSI basics; the job's scope | [19] (2 reports, 2024) [candidate reports only] |
-| 3 | Senior director | Not reported | A senior director | Not reported | [19] (June 2024) [candidate reports only] |
-| 4 | CEO | Not reported | Co-Founder and CEO Benny Lakunishok | Fit, pressure, motivation [inferred] | [19], [20] [candidate reports only]; [8] |
-| 5 | HR | Not reported | HR | Offer details | [19] (June 2024) [candidate reports only] |
+| 3 | Technical or scenario round (possible) | Not reported | Not reported | Troubleshooting after enforcement, scripting | [inferred from JD]; skills tests are 30% of company stages ([18]) |
+| 4 | Senior director | Not reported | A senior director | Not reported | [19] (June 2024) [candidate reports only] |
+| 5 | CEO | Not reported | Co-Founder and CEO Benny Lakunishok | Fit, pressure, motivation [inferred] | [19], [20] [candidate reports only]; [8] |
+| 6 | HR | Not reported | HR | Offer details | [19] (June 2024) [candidate reports only] |
 
-- The June 2024 Customer Engineer loop ran these steps over 4 weeks with good communication, and the candidate declined the offer ([19]). A 2026 sales hire met people up to the founder and CEO and ended with a pitch to a panel meant to test pressure and objections ([20]) [candidate reports only].
+- The June 2024 Customer Engineer loop (a technical lead or manager, a senior director, the CEO, then HR) took 4 weeks with good communication; the candidate declined the offer (as of 2024-06-26; [19]). A 2026 sales loop went up to the founder and CEO and ended with a pitch to a panel that tested pressure and objections (as of 2026-08-18; [20]) [candidate reports only].
 - A training or presentation exercise: no reports either way; training is a core duty ([1]).
-- Zero Networks prints no hiring process (as of 2026-12-23; [5], [6]). R&D candidates in Israel in 2025 and 2026 report no answer after final rounds ([21], [22]) [candidate reports only].
+- Zero Networks prints no hiring process (as of 2026-12-23; [5], [6]). R&D candidates in 2025 and 2026 report no answer after final rounds ([21], [22]) [candidate reports only].
 
 ## What each round tests, and how to prepare (More important)
 
 ### HR or recruiter screen (More important)
 - What they probe [inferred from JD]: background, Charlotte or remote, pay, start date.
 - Ask here: whether the level is senior, whether remote from Virginia works, and how much travel and on-call the job has; the 2026 posting names neither ([1]).
-- Pay: $130,000 to $160,000 base plus stock options and an annual bonus ([1]); the $145,000 midpoint is under your ceiling ([3]). Follow-up depth: not reported.
+- Pay: $130,000 to $160,000 base plus stock options and an annual bonus (as of 2026-12-22; [1]); the $145,000 midpoint is under your ceiling ([3]). Follow-up depth: not reported.
 
 ### Hiring manager: firewalls, Windows and scope (More important)
 - Reported (2 reports, 2024, Customer Engineer): "What OSI layer do firewalls operate at?" and "At what OSI layer does Windows Firewall operate?"; follow-ups not reported (as of 2024-09-12; [19]) [candidate reports only].
 - Likely follow-ups [inferred from JD]: the ladder in the 15-minute version, then Active Directory: "Explain users, groups, OUs and Group Policy. What is a service account, and why do attackers want one?" and the admin protocols attackers use to move between machines (RDP, SMB, WinRM, SSH).
-- Scope: in 2024 one hiring manager described a job mixing presales, post-sales, customer success, support, scripting, trade shows and travel, and that candidate stopped there; Zero Networks replied that it outlines daily duties to candidates ([19]) [candidate reports only]. Ask how this job splits.
+- Scope: a 2024 hiring manager described a job mixing presales, post-sales, customer success, support, scripting, trade shows and travel, and the candidate stopped there; Zero Networks replied that it outlines daily duties to candidates (as of 2024-09-12; [19]) [candidate reports only]. Ask how this job splits.
 - Follow-up depth: not reported. Rehearse two or three steps below each first answer: the check, the expected result, the next action.
 
 ### Technical or scenario round (More important)
-- Reported: no customer-facing question beyond the OSI one; skills tests are 30% of company stages ([18]). For this job: no reports either way.
+- Reported: no customer-facing question beyond the OSI one; skills tests are 30% of company stages (as of 2026-09-28; [18]). For this job: no reports either way.
 - Likely questions [inferred from JD and the product pages]:
   - The backup job that fails after enforcement. Likely follow-ups: how you find the blocked connection, a rule or a return to learning, how you stop a repeat, what you tell the customer.
   - "An admin cannot RDP to a server since MFA went live." Follow-ups: where the MFA prompt comes from, the identity provider, break-glass access.
   - "Write or describe a script that lists every asset still in learning and exports a CSV through the REST API." Follow-ups: the API token, paging, rate limits, errors, PowerShell or Python.
   - "Plan the first training for a new customer's admins." "Only 30% of assets are protected after three months. What do you do?"
-- Practice material: the public scripts, almost all PowerShell, also find Group Policy objects that carry firewall rules, read WinRM entries in server logs, purge Kerberos tickets, test connectivity, enroll Linux assets and sign in through Azure AD SAML ([13]).
+- Practice material: the public scripts (almost all PowerShell) also find Group Policy objects that carry firewall rules, read WinRM entries in server logs, purge Kerberos tickets and enroll Linux assets (as of 2026-12-23; [13]).
 
 ### Senior director and CEO (More important)
 - Reported question (1 report, 2026, sales): "Talk about a loss that you learned from"; follow-ups not reported (as of 2026-08-18; [20]) [candidate reports only].
@@ -77,12 +78,12 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: Network Segmentation, Identity Segmentation (admin and service accounts limited to what operations need), Secure Remote Access (a VPN replacement), AI Segmentation (launched 2026-04-21), network-layer just-in-time MFA and an RPC Firewall (as of 2026-12-23; [10], [11]). It uses Active Directory to classify systems and can put MFA in front of protocols such as RDP (older source, 2023, used for the design; [24]); it segments OT devices through existing switches and routers (as of 2026-12-23; [9]); rules can be simulated before enforcement (secondary source; [25]).
+- (More important) What it sells: Network Segmentation, Identity Segmentation (admin and service accounts limited to what operations need), Secure Remote Access (a VPN replacement), AI Segmentation (launched 2026-04-21), network-layer just-in-time MFA and an RPC Firewall (as of 2026-12-23; [10], [11]). It uses Active Directory to classify systems and puts MFA in front of protocols such as RDP (2023 review, older, used for the design; [24]); OT devices are segmented through existing switches and routers (as of 2026-12-23; [10]); rules can be simulated before enforcement (secondary source; [25]).
 - (More important) Growth: a $55 million Series C led by Highland Europe in June 2025, more than $100 million raised in all, with customers such as Evercore, Vermeer, B. Riley Financial, Greenhill & Co. and Baron Capital Group (as of 2025-06-03; [26]). On 2026-09-03 it reported enterprise customers up 230%, 99% customer retention, 15 Fortune 500 customers and 97% of policies written by the platform (company figures; as of 2026-09-04; [27]). OT customers rose 80% in a year (as of 2026-06-01; [28]).
-- (More important) The team: Customer Engineering holds this job, a Ramat Gan CSE (hybrid, 5+ years) and a Chicago presales Customer Engineer (travel, $160,000 to $180,000). Technical support is a separate team "building a new support practice", whose US and Israel engineers need Active Directory, Group Policy, Windows, Linux and PowerShell or Python; R&D is in Ramat Gan, and the sales development team works in the Charlotte office (as of 2026-12-23; [5]).
-- Leadership and size: Co-Founder and CEO Benny Lakunishok; a new CFO in September 2026; "100s" of customers and an NPS of +76 (company claims; as of 2026-12-23; [8], [12]). 51 to 200 employees, headquarters Tel Aviv-Yafo, rated 4.4 of 5 by 21 employees (as of 2026-12-23; [23]).
-- 2026 news: a Lateral Movement Exposure Report (2026-06-10); least-privilege controls for AI agents (2026-08-03); an expanded Palo Alto Networks integration (2026-08-20); Anthropic's Cyber Verification Program (2026-10-21); rising demand from law firms (2026-12-22) (as of 2026-12-23; [12]).
-- Tools for customers: a PowerShell module (updated 2026-12-07; [14]), a Python SDK whose README says it is not ready for production (updated 2026-11-17; [15]), and a Terraform provider (updated 2026-04-30; [16]).
+- (More important) The team: Customer Engineering holds this job, a Ramat Gan CSE (hybrid, 5+ years) and a Chicago presales Customer Engineer (travel, $160,000 to $180,000). Technical support is a separate team "building a new support practice" whose engineers need Active Directory, Group Policy, Windows, Linux and PowerShell or Python, so CSEs probably absorb some support work for now [inference]. R&D is in Ramat Gan; sales development works in the Charlotte office (as of 2026-12-23; [5]).
+- Leadership and size: Co-Founder and CEO Benny Lakunishok; a new CFO in September 2026; "100s" of customers and an NPS of +76 (company claims; as of 2026-12-23; [8], [12]). 51 to 200 employees, headquarters Tel Aviv-Yafo, rated 4.4 of 5 from 21 ratings (as of 2026-12-23; [23]).
+- 2026 news: a Lateral Movement Exposure Report (2026-06-10); controls that enforce least agency for AI agents (2026-08-03); an expanded Palo Alto Networks integration (2026-08-20); Anthropic's Cyber Verification Program (2026-10-21); rising demand from law firms (2026-12-22) (as of 2026-12-23; [12]).
+- Tools for customers: a PowerShell module (updated 2026-12-07; [14]), a Python SDK its README calls not ready for production (2026-11-17; [15]), and a Terraform provider (2026-04-30; [16]).
 - Hours: R&D and some support sit in Israel, 7 hours ahead of US Eastern, so escalations may mean early meetings [inferred; [5]].
 
 ## Five questions to ask (More important)
@@ -109,7 +110,7 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: CEO rounds in 2 of 3 customer-facing reports.
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: Active Directory depth.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (MFA and identity providers), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, [Connected networks: peering, VPN, Direct Connect](../../site/subject.html?id=hybrid) `hybrid` (VPN), [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`, [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`, [The mock demo](../../site/subject.html?id=demo) `demo` (presales overlap in 2024), [After the incident](../../site/subject.html?id=postmortem) `postmortem`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`, [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`.
+- Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (MFA and identity providers), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, [Connected networks: peering, VPN, Direct Connect](../../site/subject.html?id=hybrid) `hybrid` (VPN), [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`, [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`, [The mock demo](../../site/subject.html?id=demo) `demo` (presales overlap in 2024), [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`, [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no customer-facing report mentions an algorithm round, but Customer Engineer stages include a skills test ([19]), so it is not Can skip.
 - Can skip: none; no report shows what the CSE rounds leave out.
 
@@ -152,15 +153,15 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/zero-networks.m
 16. GitHub, zeronetworks/terraform-provider-zeronetworks, https://github.com/zeronetworks/terraform-provider-zeronetworks, updated 2026-04-30. employer page
 17. Repository file: research_notes/Employer cards Onebrief to vCluster/zero-networks.md (the searches run, the GitHub API listing, and what was not found).
 18. Glassdoor, Zero Networks interview questions (24 interviews, updated 2026-09-28), https://www.glassdoor.com/Interview/Zero-Networks-Interview-Questions-E4266763.htm. news and other
-19. Glassdoor review, Customer Engineer, interviewed August 2024, dated 2024-09-12 (older; the page also holds the June 2024 Customer Engineer review and the Customer Engineer statistics), https://www.glassdoor.com/Interview/Zero-Networks-Interview-E4266763-RVW90973074.htm. candidate reports
+19. Glassdoor review, Customer Engineer, dated 2024-09-12 (older; the page also holds the 2024-06-26 Customer Engineer review and the role's statistics), https://www.glassdoor.com/Interview/Zero-Networks-Interview-E4266763-RVW90973074.htm. candidate reports
 20. Glassdoor review, Regional Sales Manager, dated 2026-08-18, https://www.glassdoor.com/Interview/Zero-Networks-Interview-E4266763-RVW105236364.htm. candidate report
 21. Glassdoor review, QA Engineer, dated 2026-09-03 (the page also holds a February 2025 QA Engineer review), https://www.glassdoor.com/Interview/Zero-Networks-Interview-E4266763-RVW105439348.htm. candidate reports
 22. Glassdoor review, Software Engineer, interviewed June 2026 (the page also holds a 2026-09-28 Software Developer review and a 2025-01-19 Software Engineer review), https://www.glassdoor.com/Interview/Zero-Networks-Interview-E4266763-RVW105188503.htm. candidate reports
 23. Glassdoor, Working at Zero Networks (overview), https://www.glassdoor.com/Overview/Working-at-Zero-Networks-EI_IE4266763.11,24.htm. news and other
 24. SANS, "First Look: Zero Networks" (sponsored review), https://em360tech.com/sites/default/files/2023-10/SANS_ZeroNetworks_FirstLook.pdf, October 2023 (older). news and other
 25. Sacra, Zero Networks profile (secondary), https://sacra.com/c/zero-networks/. news and other
-26. SiliconANGLE, "Zero Networks raises $55 million to expand microsegmentation and zero trust solutions", https://siliconangle.com/2025/06/03/zero-networks-raises-55-million-expand-microsegmentation-zero-trust-solutions/, 2025-06-03. news
-27. TechIntelPro, "Zero Networks accelerates growth as AI-speed attacks reshape segmentation", https://techintelpro.com/news/cybersecurity/ai/zero-networks-accelerates-growth-as-ai-speed-attacks-reshape-segmentation, 2026-09-04. news
-28. SecurityBrief UK, "Zero Networks OT customer base rises 80% amid demand", https://securitybrief.co.uk/story/zero-networks-ot-customer-base-rises-80-amid-demand, 2026-06-01. news
+26. SiliconANGLE, Zero Networks raises $55 million, https://siliconangle.com/2025/06/03/zero-networks-raises-55-million-expand-microsegmentation-zero-trust-solutions/, 2025-06-03. news
+27. TechIntelPro, Zero Networks growth release coverage, https://techintelpro.com/news/cybersecurity/ai/zero-networks-accelerates-growth-as-ai-speed-attacks-reshape-segmentation, 2026-09-04. news
+28. SecurityBrief UK, Zero Networks OT customer base rises 80%, https://securitybrief.co.uk/story/zero-networks-ot-customer-base-rises-80-amid-demand, 2026-06-01. news
 
 The 7 reports from 2025 or 2026: [20], the two QA reviews on [21], the three engineering reviews on [22], and a December 2025 Lead Frontend Engineer report seen only as a search summary (https://www.glassdoor.com.au/Interview/Zero-Networks-Interview-E4266763-RVW102980161.htm; 7 rounds with live coding). Two 2024 engineering summaries are counted but not used. R&D questions (Python, data structures, API tests) do not apply to this job.

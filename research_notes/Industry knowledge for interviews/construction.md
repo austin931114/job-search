@@ -1,6 +1,6 @@
 # Construction, electrical contracting and engineering employers: industry knowledge for interviews (as of 2026-12-23)
 
-For: project controls engineer, scheduler, procurement agent, capital projects and BI developer interviews at Holder Construction, M.C. Dean, Woolpert and Hilton (owner's side only). The job seeker is an AI and data engineer with about 4 years of Python, SQL, data pipelines and ML and LLM apps, an M.Eng. in Industrial Engineering and Operations Research, no construction experience, and lives in Loudoun County, Virginia.
+For: project controls engineer, scheduler, procurement agent, capital projects and BI developer interviews at Holder Construction, M.C. Dean, Woolpert and Hilton (owner's side only). The job seeker is an AI and data engineer with about 4 years of Python, SQL, data pipelines and ML and LLM apps, and no construction experience.
 
 How to read the tags:
 - **More important**: touches two or more of these employers, or is the core of one employer's posting, and the postings name it.
