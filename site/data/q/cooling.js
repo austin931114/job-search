@@ -389,7 +389,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-capacity"
     ],
     "imp": {
-      "dc-capacity": "more"
+      "dc-capacity": "less"
     },
     "q": "In the refrigeration cycle, where does the refrigerant take heat from the room?",
     "o": [
@@ -429,7 +429,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "It adds refrigerant to the chilled water",
       "It mixes cooling tower water into the chilled water loop",
-      "Passes heat between the loops, keeping them apart",
+      "It passes heat between the loops, keeping them apart",
       "It replaces the cooling towers in hot weather"
     ],
     "a": [

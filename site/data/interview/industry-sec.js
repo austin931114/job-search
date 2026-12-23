@@ -1,7 +1,7 @@
 // Industry knowledge guide: security and identity. Facts from research_notes/Industry knowledge for interviews/security-identity.md, checked 2026-12-23.
-// Ping Identity, ArmorCode, Chainguard, Tevora, Verisign, Exiger, Alarm.com and Evolv. Sources whose title ends in
-// "(seen only in a search summary)" back facts that the text marks "reported by ..., not checked". Two facts in the notes are
-// left out on purpose because they rest on weak evidence. The CMMC source sec_hunton is the same page as sec_hunton in industry-gov.js.
+// Ping Identity, ArmorCode, Chainguard, Tevora, Verisign, Exiger, Alarm.com and Evolv; the review of 2026-12-23 added rows for
+// Keeper Security, Zero Networks and Shift5 and opened every source first seen only in a search summary. Two facts in the notes are
+// left out on purpose because they rest on weak evidence. The CMMC source sec_hunton is the same page as gov_hunton in industry-gov.js.
 // Dates are written as December 23, 2026.
 (function () {
   var G = window.INTERVIEW.industry;
@@ -14,13 +14,17 @@
     sec_cg_job: { g: OWN, t: "Chainguard: Technical Support Engineer, AMER East posting, saved December 18, 2026", u: "https://job-boards.greenhouse.io/chainguard/jobs/4728655006" },
     sec_tevora: { g: OWN, t: "Tevora: home page, opened December 23, 2026", u: "https://www.tevora.com/" },
     sec_tevora_job: { g: OWN, t: "Tevora: Project Manager posting, open December 22, 2026", u: "https://jobs.lever.co/tevora/da5652da-afe8-4e3e-8a96-690a31dfe134" },
-    sec_vrsn: { g: OWN, t: "Verisign: third quarter 2026 results release on Morningstar, October 22, 2026 (seen only in a search summary)", u: "https://www.morningstar.com/news/business-wire/20261022472995/verisign-reports-third-quarter-2026-results" },
+    sec_vrsn: { g: OWN, t: "Verisign: third quarter 2026 results release, filed with the SEC on Form 8-K, October 22, 2026", u: "https://www.sec.gov/Archives/edgar/data/1014473/000101447326000038/q32026earningsrelease.htm" },
+    sec_vrsn_q1: { g: OWN, t: "Verisign: first quarter 2026 results release, filed with the SEC on Form 8-K, April 23, 2026", u: "https://www.sec.gov/Archives/edgar/data/1014473/000101447326000019/q12026earningsrelease.htm" },
+    sec_vrsn_net: { g: OWN, t: "Verisign: Form 8-K on the .net registry price, August 27, 2026", u: "https://www.sec.gov/Archives/edgar/data/1014473/000101447326000030/vrsn-20260827.htm" },
     sec_vrsn_job: { g: OWN, t: "Verisign: Site Reliability Engineer, AI Platform posting, saved December 18, 2026", u: "https://job-boards.greenhouse.io/verisign/jobs/8010830003" },
     sec_exiger_job: { g: OWN, t: "Exiger: Technical Account Manager posting, December 21, 2026", u: "https://www.exiger.com/careers/?gh_jid=6303893004" },
     sec_alarm: { g: OWN, t: "Alarm.com: Form 8-K Exhibit 99.1, Alarm.com Reports Third Quarter 2026 Results, November 5, 2026", u: "https://www.sec.gov/Archives/edgar/data/0001459200/000145920026000018/ex991earningsreleaseseptem.htm" },
+    sec_alarm_10k: { g: OWN, t: "Alarm.com: Form 10-K for 2025, filed February 19, 2026", u: "https://www.sec.gov/Archives/edgar/data/1459200/000145920026000005/alrm-20251231.htm" },
     sec_alarm_pm_job: { g: OWN, t: "Alarm.com: Program Manager, Corporate IT posting, December 9, 2026", u: "https://job-boards.greenhouse.io/alarmcom/jobs/8967031002" },
     sec_alarm_devops_job: { g: OWN, t: "Alarm.com: DevOps Engineer posting, December 2, 2026", u: "https://job-boards.greenhouse.io/alarmcom/jobs/8936184002" },
     sec_evolv: { g: OWN, t: "Evolv Technologies: Form 10-K for fiscal 2025, filed in 2026", u: "https://www.sec.gov/Archives/edgar/data/1805385/000180538526000012/evlv-20251231.htm" },
+    sec_evolv_q3: { g: OWN, t: "Evolv Technologies: Form 10-Q for the third quarter of 2026, note on commitments and contingencies, filed November 10, 2026", u: "https://www.sec.gov/Archives/edgar/data/1805385/000180538526000058/R19.htm" },
     sec_evolv_job: { g: OWN, t: "Evolv Technology: Customer Success Manager, Sports and Entertainment posting, December 18, 2026", u: "https://apply.workable.com/evolv-technology/j/761ECA3985" },
     sec_fedramp15: { g: REG, t: "FedRAMP: FedRAMP at 15, Same Mission, Brighter Path, December 9, 2026", u: "https://www.fedramp.gov/2026-12-09-fedramp-at-15/" },
     sec_kev: { g: REG, t: "CISA: Known Exploited Vulnerabilities Catalog, live page, newest entry December 22, 2026", u: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog" },

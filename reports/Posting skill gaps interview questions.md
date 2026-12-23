@@ -10,26 +10,26 @@ This report uses four evidence levels. **Strong** means several first-hand candi
 
 | Skill area | Saved postings that name it (of 170) | Best interview evidence found | Strength | Overall tag |
 |---|---|---|---|---|
-| AI coding tools (Claude Code, Copilot, Cursor) | Copilot 11, Claude Code 9, Cursor 5 | 4 candidate reports; 7 employers that score verification of AI output | Strong | More important |
-| Agent frameworks (LangChain, LangGraph, LlamaIndex) | AI agents 44; LangChain 6, LangGraph 4, LlamaIndex 2 | 1 full candidate loop; prep banks | Weak to moderate | More important for agent design; Less important for framework details |
-| Code review | 15 | 5 sources for the disagreement question; employer pages on AI-assisted rounds | Moderate | More important |
+| AI coding tools (Claude Code, Copilot, Cursor) | 24 in all: Claude Code 9, GitHub Copilot 6, Cursor 5 | 4 candidate reports; 7 employers that score verification of AI output | Strong | More important |
+| Agent frameworks (LangChain, LangGraph, LlamaIndex) | AI agents 42; LangChain 6, LangGraph 4, LlamaIndex 2 | 1 full candidate loop; prep banks | Weak to moderate | More important for agent design; Less important for framework details |
+| Code review | 17 | 5 sources for the disagreement question; employer pages on AI-assisted rounds | Moderate | More important |
 | Google Cloud for an AWS person | 20 | 2 to 3 prep guides, 2 forum threads | Weak | More important (four differences) |
-| Languages other than Python | Java 18, JavaScript or TypeScript 17, Go 9, Ruby, PHP or Perl 9, C# 7 | prep sites on language choice; 5 sources on the JavaScript event loop; 4 on Go concurrency | Weak to moderate | More important (honest level); Less important (language internals) |
-| PyTorch | 7 (with TensorFlow) | 3 question banks; no first-hand report for AI application roles | Weak | Less important overall; basics More important where named |
-| HIPAA, PHI, GDPR, PII | Chooch, ELLKAY and other healthcare postings | 2 candidate reports, 2 prep guides | Weak | More important for healthcare postings |
-| HL7, FHIR, EHR, claims | Canvas Medical and other healthcare postings | 5 Glassdoor reports, 5 prep or hiring sources | Moderate | More important for healthcare postings |
-| Consulting skills | not counted | 5 sources for scope creep, 4 for discovery, 3 for saying no | Weak to moderate | More important |
-| Customer feedback to product teams | not counted | 4 sources | Weak to moderate | More important |
+| Languages other than Python | Java 18, JavaScript or TypeScript 17, Go 9, Ruby, PHP or Perl 9, C# or .NET 7 | prep sites on language choice; 5 sources on the JavaScript event loop; 4 on Go concurrency | Weak to moderate | More important (honest level); Less important (language internals) |
+| PyTorch | 2 (with TensorFlow), and Hugging Face in 2 more | 3 question banks; no first-hand report for AI application roles | Weak | Less important overall; basics More important where named |
+| HIPAA, PHI, GDPR, PII | 12 name data privacy or a privacy law; HIPAA by name 5 (Chooch, EverHealth, Evio, Inovalon, TherapyNotes); GDPR none | 2 candidate reports, 2 prep guides | Weak | More important for healthcare postings |
+| HL7, FHIR, EHR, claims | 9, among them Canvas Medical; healthcare itself 24 | 5 Glassdoor reports, 5 prep or hiring sources | Moderate | More important for healthcare postings |
+| Consulting skills | 34 | 5 sources for scope creep, 4 for discovery, 3 for saying no | Weak to moderate | More important |
+| Customer feedback to product teams | 27 (18 of them implementation jobs) | 4 sources | Weak to moderate | More important |
 | Documentation and technical writing | 82 | 8 sources describe a writing exercise in support hiring | Moderate to strong | More important for support |
 | Jira, Confluence, Slack or Teams | 12, 6, 10 | 3 prep guides for Jira; none for the others | Weak or none | Jira More important; others Less important |
-| Ticketing tools (Zendesk and similar) | 11 | 5 sources | Weak to moderate | More important |
-| HubSpot, Salesforce basics, Gainsight | HubSpot 9, Gainsight 5 | 6 sources for CRM; 2 for Gainsight | Weak | More important for RevOps, CS and solutions; Gainsight Less important |
-| Google Sheets | 11 | 4 sources plus 3 assessment vendors | Moderate | More important |
-| Sigma, Domo and other BI tools | 9 | none | None | Less important |
+| Ticketing tools (Zendesk and similar) | 12 | 5 sources | Weak to moderate | More important |
+| HubSpot, Salesforce basics, Gainsight | HubSpot 9, Gainsight or another customer success tool 3 | 6 sources for CRM; 2 for Gainsight | Weak | More important for RevOps, CS and solutions; Gainsight Less important |
+| Google Sheets | 10 name Google Sheets or Google Workspace (Sheets by name 1, Apps Script 1, Workspace 8) | 4 sources plus 3 assessment vendors | Moderate | More important |
+| Sigma, Domo and other BI tools | 8 | none | None | Less important |
 | SharePoint and Power Platform | 6 | about 7 prep sources on delegation | Weak | More important where named |
 | No-code automation (Zapier, n8n, Make) | 8 | 3 sources written for hiring | Weak | More important for operations postings that name it |
 | File feeds (SFTP, CSV, EDI) | 8 | 7 sources | Moderate | More important for implementation |
-| Ad tech basics | ad tech postings (FreeWheel, Freestar, OpenX) | old candidate reports; prep guides; postings | Weak | More important only for ad tech postings |
+| Ad tech basics | 4 (FreeWheel, Freestar, OpenX, Confiant) | old candidate reports; prep guides; postings | Weak | More important only for ad tech postings |
 | Ecommerce basics | 10 | 1 candidate report and about 8 prep sites; 2 Shopify solutions engineer reports (2025) | Weak to moderate | More important (metrics) |
 | Virtualization | 5 | 4 prep sources on hypervisor types; about 6 VMware question banks | Weak | More important (three distinctions) where named |
 | CMMS and DCIM | 5 | about 3 prep sites; 1 candidate write-up | Weak | Less important; More important for data center capacity postings |
@@ -94,7 +94,7 @@ Google's public reviewer guide gives the order of a good review: **design, funct
 
 ### Google Cloud: four differences matter most to an AWS person
 
-When a posting says "AWS, Azure or GCP", the evidence says interviewers mostly test cloud concepts that carry over. An AWS solutions architect who interviewed at Google Cloud reported getting the same questions as when applying to AWS ([Blind](https://www.teamblind.com/post/solutions-architect-role-in-aws-vs-google-cloud-qwzkpsxf)), and a May 2025 data engineering thread put it as basics transferring while the pitfalls do not, with one commenter willing to hire an AWS person as the second engineer on a Google Cloud team but not the first ([r/dataengineering mirror](https://redlib.hackliberty.org/r/dataengineering/comments/1kc2mff/guess_skills_are_not_transferable)). The opposite view deserves weight: Google's own career blog says a cloud engineering role almost always needs significant expertise on one specific cloud ([Google Cloud blog](https://cloud.google.com/blog/topics/training-certifications/how-to-begin-building-a-cloud-career)). The honest reading is that a support, data or solutions role can be won with AWS depth plus a correct mapping, while a pure cloud engineering role on Google Cloud expects hands-on work there.
+When a posting says "AWS, Azure or GCP", the evidence says interviewers mostly test cloud concepts that carry over. An AWS solutions architect who interviewed at Google Cloud reported getting the same questions as when applying to AWS ([Blind](https://www.teamblind.com/post/solutions-architect-role-in-aws-vs-google-cloud-qwzkpsxf)), and a May 2025 data engineering thread put it as basics transferring while the pitfalls do not, with one commenter willing to hire an AWS person as the second engineer on a Google Cloud team but not the first ([r/dataengineering mirror](https://redlib.hackliberty.org/r/dataengineering/comments/1kc2mff/guess_skills_are_not_transferable)). That thread is also the warning: the pitfalls are cloud-specific, so a pure cloud engineering role on Google Cloud likely expects hands-on work there (an inference; an earlier version cited a Google blog for this, but the quoted sentence is not on that page, checked 2026-12-23). The honest reading is that a support, data or solutions role can be won with AWS depth plus a correct mapping.
 
 | Question | Usual follow-ups | Sources found | Strength | Tag |
 |---|---|---|---|---|
@@ -113,18 +113,18 @@ Google's comparison page, last updated December 8, 2026, calls its entries "simi
 | Organizations | Resource Manager (organization, folders, projects) |
 | IAM roles on a workload | Service accounts attached to the workload |
 | EC2, S3, EKS | Compute Engine, Cloud Storage, GKE |
-| Lambda; Fargate and App Runner | Cloud Run functions; Cloud Run |
+| Lambda; Fargate and ECS Express Mode (App Runner closed to new customers on April 30, 2026) | Cloud Run functions; Cloud Run |
 | Redshift and Athena | BigQuery |
-| Kinesis Data Streams; SNS and SQS | Pub/Sub; Cloud Tasks |
+| Kinesis Data Streams, SQS and SNS; also SQS, SNS and EventBridge | Pub/Sub; Cloud Tasks |
 | CloudWatch; CloudWatch Logs; CloudTrail | Cloud Monitoring; Cloud Logging; Cloud Audit Logs |
 | RDS and Aurora; DynamoDB | Cloud SQL (Aurora also AlloyDB and Spanner); Firestore and Bigtable |
-| SageMaker; Step Functions | Vertex AI; Workflows |
+| SageMaker AI; Step Functions | Gemini platform (Vertex AI until April 22, 2026, then Gemini Enterprise Agent Platform); Workflows |
 | Secrets Manager; KMS; ECR | Secret Manager; Cloud KMS; Artifact Registry |
 | CodeBuild, CodeDeploy, CodePipeline | Cloud Build |
-| EMR; Glue | Managed Service for Apache Spark; Cloud Data Fusion |
+| EMR; Glue | Managed Service for Apache Spark (Dataproc until 2026); Cloud Data Fusion |
 | Route 53; CloudFront; Elastic Load Balancing | Cloud DNS; Cloud CDN; Cloud Load Balancing |
 
-Four differences matter most. First, **the project, not the account, is the main boundary**: the organization is the root, folders and projects sit under it, and an allow policy set on a container also applies to everything inside it; basic roles are advised against in production, and deny policies block a permission even when a role grants it ([Google Cloud IAM overview](https://docs.cloud.google.com/iam/docs/overview)). Second, **workloads run as service accounts**, an identity for a program rather than a person; Google lists credential leakage, privilege escalation and other risks for downloaded service account keys, says to use attached service accounts or Workload Identity Federation (a way for outside code or GKE pods to act as a service account without a key file) instead, and blocks key creation by default for organizations created on or after May 3, 2024 ([Google Cloud, service account keys](https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys)). Third, **the VPC is global and only subnets are regional**: routes and firewall rules belong to the global network, firewall rules apply at the VM level, each new project starts with an auto mode "default" network with one subnet per region, auto to custom mode is a one-way conversion, and Google recommends custom mode for production ([Google Cloud VPC](https://docs.cloud.google.com/vpc/docs/vpc)). Fourth, **BigQuery takes the place of both Redshift and Athena** on the comparison page. Names also change: Cloud Functions is now Cloud Run functions ([Google Cloud blog](https://cloud.google.com/blog/products/serverless/google-cloud-functions-is-now-cloud-run-functions)). A good answer to any "how would you do X on GCP" question gives the concept in one sentence, how you did it on AWS with a real example, the Google Cloud name plus the one difference that matters ("a service account attached to the Cloud Run service, no key file"), and your honest level ("read the docs and done a lab, not run it in production").
+Four differences matter most. First, **the project, not the account, is the main boundary**: the organization is the root, folders and projects sit under it, and an allow policy set on a container also applies to everything inside it; basic roles are advised against in production, and deny policies block a permission even when a role grants it ([Google Cloud IAM overview](https://docs.cloud.google.com/iam/docs/overview)). Second, **workloads run as service accounts**, an identity for a program rather than a person; Google lists credential leakage, privilege escalation and other risks for downloaded service account keys, says to use attached service accounts or Workload Identity Federation (a way for outside code or GKE pods to act as a service account without a key file) instead, and blocks key creation by default for organizations created on or after May 3, 2024 ([Google Cloud, service account keys](https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys)). Third, **the VPC is global and only subnets are regional**: routes and firewall rules belong to the global network, firewall rules apply at the VM level, each new project starts with an auto mode "default" network with one subnet per region, auto to custom mode is a one-way conversion, and Google calls custom mode better suited to production ([Google Cloud VPC](https://docs.cloud.google.com/vpc/docs/vpc)). Fourth, **BigQuery takes the place of both Redshift and Athena** on the comparison page. Names also change: Cloud Functions is now Cloud Run functions ([Google Cloud blog](https://cloud.google.com/blog/products/serverless/google-cloud-functions-is-now-cloud-run-functions)). A good answer to any "how would you do X on GCP" question gives the concept in one sentence, how you did it on AWS with a real example, the Google Cloud name plus the one difference that matters ("a service account attached to the Cloud Run service, no key file"), and your honest level ("read the docs and done a lab, not run it in production").
 
 ### Other languages: Python is usually allowed, but say your real level
 

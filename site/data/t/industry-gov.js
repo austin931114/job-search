@@ -34,7 +34,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "imp": { "analyst": "more", "support": "less", "solutions": "less", "bi-ae": "less", "data-ai": "less" },
     "match": ["outcome measure", "outcome measures", "output measure", "output measures", "performance measure", "performance measures", "outcome tracking"],
     "short": "A number that shows whether a program changed something for the people it serves, not just how much work it did.",
-    "ex": "Recidiviz counts more than 350,000 people who earned release, early discharge or lower supervision with the help of its tools, up from 250,000 a year earlier.",
+    "ex": "Recidiviz counts more than 350,000 people who earned release, early discharge or lower supervision with the help of its tools since its founding, up from 250,000 a year earlier.",
     "vs": "An output measure counts work done, such as cases opened or reports sent, and an efficiency measure divides that work by cost or staff time. Fairfax groups its Key County Metrics under 10 Community Outcome Areas.",
     "test": "A funder asks for outcomes and you only have outputs. Say so, and propose a way to follow up, such as matching records, that keeps clients' data private.",
     "see": ["public-grant", "rate-per-population"], "from": ["industry-2026-12-23:outcome-measure"] },

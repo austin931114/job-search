@@ -36,20 +36,20 @@ No take-home and no separate behavioral round are reported (as of 2026-11; [3]).
 
 ### Recruiter screen (More important)
 - They probe background, projects, motivation and autonomy (as of 2026-11; [3]).
-- Questions reported: what you personally built, as opposed to the team (as of 2025; [4]) [candidate reports only, 1 of 1]. Likely: why forward deployed, why voice AI, and how much customer travel you can do [inferred from JD].
+- Questions reported: the project you are proudest of, and what you personally built in it, as opposed to the team (as of 2025; [4]) [candidate reports only, 1 of 1]. Likely: why forward deployed, why voice AI, and how much customer travel you can do [inferred from JD].
 - Follow-up depth: the recruiter kept pressing on individual contributions (as of 2025; [4]) [candidate reports only].
 - A strong answer: a 2-minute version of the Proptimal agent with your own part and one number; a clear yes to regular customer onsites, which the posting promises (as of 2026-12-23; [1]). Ask for the pay range and the travel share (report 079). The form did not ask for pay; if asked, use the standing answer in report 079, section D.
 
 ### Online test (More important)
 - Shape: CodeSignal, 60 minutes, medium pattern-based tasks with runnable tests, graded on fluency, correctness, clarity and use of time; no behavioral part (as of 2026-11; [3]).
-- Reported: 3 tasks in about an hour that felt like a sanity check (as of 2025; [4]) [candidate reports only, 1 of 1]; 3 Python problems from easy to hard, with grid, tree and graph topics; some went on after scoring 30 to 50% when the third failed, and some were offered a second try (as of 2026-06; [5]) [candidate reports only, unnamed quotes].
+- Reported: 3 tasks in about an hour that felt like a sanity check, on a test the writer called CodeSignal-style (as of 2025; [4]) [candidate reports only, 1 of 1]; on CoderPad or Codility, 3 Python problems that ramp from easy to hard, with grid, tree and graph topics; candidates who failed the third scored 30 to 50%, partial scores have not been enough to pass, and some were allowed a second attempt (as of 2026-06; [5]) [candidate reports only, unnamed quotes].
 - Follow-up depth: none (automated).
-- A strong result: two tasks finished cleanly beats three half done. Run the tests after each small step, and practice timed medium tasks on arrays, strings, grids and trees in Python [inferred].
+- A strong result: finish the first two tasks quickly and cleanly to leave real time for the third, since partial scores have reportedly not been enough [5]. Run the tests after each small step, and practice timed medium tasks on arrays, strings, grids and trees in Python [inferred].
 
 ### Live coding in a Google Doc (More important)
 - They probe a Python task with several rules that interact (as of 2026-11; [3]).
-- Questions reported: compute folder access rights that pass down a tree from parent folders (as of 2025; [4]) [candidate reports only, 1 of 1]; a permission system shaped as a tree, where one candidate was told more autonomy was expected (as of 2026-06; [5]) [candidate reports only].
-- Follow-up depth: three levels: inherited rights, then changes that conflict over time, then the latest effective access at a moment; the candidate solved the last level with timestamps (as of 2025; [4]) [candidate reports only].
+- Questions reported: compute folder access rights that pass down a tree from parent folders (as of 2025; [4]) [candidate reports only, 1 of 1]; a permission system shaped as a tree, where one candidate was told more autonomy was expected (as of 2026-06; [5]) [candidate reports only]; the Madrid Glassdoor review (interview 2025-07) describes the same kind of task, solved with help, and the same "more autonomy" feedback (as of 2025-10; [6]) [candidate reports only, read as a search summary].
+- Follow-up depth: three follow-ups: inherited rights, then changes that conflict over time, then the latest effective access at a moment; the candidate solved the last level with timestamps (as of 2025; [4]) [candidate reports only].
 - A strong answer: state the data model first (a node, its parent, its own grants, a time on each change), write a small version that works, then extend it when the rule changes. Drive the next step yourself, since "more autonomy" was the stated miss [5]. Nothing runs in a Google Doc, so test by walking one example out loud [inferred].
 
 ### Customer case study (More important)
@@ -60,15 +60,15 @@ No take-home and no separate behavioral round are reported (as of 2026-11; [3]).
 
 ### CTO or founder round (More important)
 - They probe past projects, depth and fit (as of 2026-11; [3]).
-- Question reported: how a forward deployed engineer differs from a solutions architect (as of 2025; [4]) [candidate reports only, 1 of 1].
-- Follow-up depth: not reported.
+- Questions reported: why ElevenLabs, and how you think about the customer side of the work (as of 2025; [4]) [candidate reports only, 1 of 1].
+- Follow-up depth: the follow-ups compared the job with a solutions architect's and asked what a forward deployed engineer owns; the writer felt the round drifted (as of 2025; [4]) [candidate reports only].
 - A strong answer: an FDE writes and ships code in the customer's systems and owns the outcome; a solutions architect designs and advises. Then one project in 3 minutes: problem, your choice, result, what you would change [inferred].
 
 ## Values and the behavioral round (Less important)
 
 - Values, from the posting's section on how the company works: High-velocity; Impact not job titles; AI first; Excellence everywhere; Global team (as of 2026-12-23; [1]).
 - Style: no separate behavioral round; each technical round opens with a few behavioral questions (as of 2026-11; [3]). ElevenLabs suggests that candidates use AI to research the company and to practice with an agent (as of 2025-08; [7]).
-- AI rules for the test and live rounds are not stated (as of 2026-11; [3]). Ask the recruiter before each round.
+- AI rules for the test and live rounds are not stated (as of 2026-11; [3]). Ask the recruiter before each round. The same guide says some candidates were asked how they use AI in their own work (as of 2026-11; [3]).
 - Stories to have ready:
   - [Agentic] Human-in-the-loop LLM agent at Proptimal (AI first, owning a customer outcome).
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline (excellence; how agents fail on weak data).
@@ -80,7 +80,7 @@ No take-home and no separate behavioral round are reported (as of 2026-11; [3]).
 - What it sells, and to whom (More important): AI audio for businesses and developers: ElevenAgents (voice and chat agents), ElevenCreative (speech, music, image and video in 70+ languages) and ElevenAPI (as of 2026-12-23; [1]). About $600 million in revenue (as of 2026-11; [11]); 800+ people (as of 2026-09; [10]).
 - The team (More important): Enterprise, Field Engineering, inside Engineering and Product; remote US, with New York and San Francisco preferred; regular customer onsites (as of 2026-12-23; [1] [2]).
 - Money and owners (More important): Series D of $500 million at $11 billion led by Sequoia (as of 2026-02; [8]); over $500 million ARR, with BlackRock, Wellington and NVIDIA's NVentures among new investors (as of 2026-05; [9]); a $300 million employee tender at $22 billion (as of 2026-09; [10]).
-- Recent news: Series C of $180 million at $3.3 billion (as of 2025-01; [12]); a multi-year agreement with Universal Music Group (as of 2026-09; [13]); at its New York summit, custom models trained on customer conversation data, the ElevenAI work app, a partner program with 550+ partners, and agent Memory and Routines in preview (as of 2026-11; [11]); an agreement to buy Kotoba Technologies in Japan, reported at over $100 million, closing expected in Q4 2026 (as of 2026-11; [14] [15]). No layoffs found (as of 2026-12-23).
+- Recent news: Series C of $180 million at $3.3 billion (as of 2025-01; [12]); a multi-year agreement with Universal Music Group (as of 2026-09; [13]); at its New York summit, custom models trained on customer conversation data, the ElevenAI work app, a partner program with 550+ partners, and agent Memory and Routines in preview (as of 2026-11; [11]); it bought Kotoba Technologies in Japan, and the deal closed on 2026-12-17 (as of 2026-12-21; [18]); the price was not disclosed, and reports put it at about $100 million (as of 2026-11; [14] [15]). No layoffs found (as of 2026-12-23).
 - Hiring volume (Less important): 31,000+ applications in July 2025 and 143 hires in the first half of 2025 (as of 2025-08; [7]), so a referral helps.
 
 ## Five questions to ask (More important)

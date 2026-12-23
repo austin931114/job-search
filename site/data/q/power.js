@@ -501,7 +501,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "What does a static transfer switch do when its primary UPS feed fails?",
     "o": [
       "It starts the generators",
-      "Moves the load to its second feed in 4 to 8 ms",
+      "It moves the load to its second feed in 4 to 8 ms",
       "It shuts the load down safely",
       "It splits the load evenly across both of its feeds"
     ],

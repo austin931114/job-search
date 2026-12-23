@@ -65,7 +65,7 @@ Typical: 3 to 4 rounds over 3 to 4 weeks; Glassdoor averages 28 days for the PM 
 
 - (More important) What it sells: cybersecurity and compliance consulting: assessments (PCI, SOC, ISO including ISO 42001, HITRUST and HIPAA, FedRAMP, CMMC), penetration testing, risk services, vCISO support and AI security; 2,000+ clients and 10,000+ audits (as of 2026-12-23; [5]). Founded in 2003 and based in Irvine; Ray Zadjmool is CEO (as of 2026-09-14; [7]). Its pages name no owner or investor (as of 2026-12-23; [4]).
 - (More important) The team: a Level 1 PM in the Project Management Office, in Operations; a bachelor's degree required, coordinator years, CAPM and security interest preferred (as of 2026-12-22; [1]). A sister Project Coordinator supports a Program Manager. Practices in the 21 open postings: Payments (PCI), SOC, Federal (FISMA, FedRAMP, DFARS, NERC, NYDFS, CMMC, StateRAMP), ISO, Healthcare, Threat, Enterprise Risk Management, Solutions, vGRC and AI security. A Managing Director's KPIs are pipeline, sold consulting revenue and utilization (as of 2026-12-23; [2]).
-- (More important) CMMC now: Tevora can run Level 2 certification assessments for companies that handle Controlled Unclassified Information, after doing readiness work (as of 2026-09-14; [7]). On 2026-07-13 the Defense Department suspended CMMC Phase II, due 2026-11-10, and set up a reform task force. The program stays in Phase 1 (begun 2025-11-10), with self-assessments: Level 1 yearly, Level 2 every three years against 110 NIST SP 800-171 Rev 2 requirements (as of 2026-12-23; [9]).
+- (More important) CMMC now: Tevora can run Level 2 certification assessments for companies that handle Controlled Unclassified Information, after doing readiness work (as of 2026-09-14; [7]). On 2026-07-13 the Defense Department suspended CMMC Phase II, due 2026-11-10, and set up a reform task force. The program stays in Phase 1 (begun 2025-11-10), with self-assessments: Level 1 yearly, Level 2 every three years against 110 NIST SP 800-171 Rev 2 requirements (as of 2026-07-14; [27], [28]). A search on 2026-12-23 found no new Phase II date; the Defense Department page [9] could not be read.
 - News: Atlas Unified Compliance (2026-10-05); a Trust Center, Atlas, Fast Company's Best Workplaces for Innovators (No. 12) and a twelfth Inc. 5000 listing (all 2026); CREST accreditation (2025-06-09); a Scottsdale office (2025-01-21). No acquisitions, investors or layoffs listed (as of 2026-12-23; [6]).
 - Fairfax: 4114 Legato Road, Suite 850 (as of 2026-12-23; [4]), a larger space for Washington, D.C. and East Coast clients (release dated 2025-06-03 in its text, 2026-06-02 on the list; [8]).
 
@@ -73,9 +73,9 @@ Typical: 3 to 4 rounds over 3 to 4 weeks; Glassdoor averages 28 days for the PM 
 
 1. "How many engagements does a Level 1 PM run at once, and in which practices?" ([1])
 2. "Which tools does the PMO use: MS Project, Salesforce, Atlas?" ([1], [2], [6])
-3. "With CMMC Phase II paused in July, how is the federal practice planning its C3PAO work for 2027?" ([7], [9])
+3. "With CMMC Phase II paused in July, how is the federal practice planning its C3PAO work for 2027?" ([7], [27])
 4. "What does hybrid mean for the Fairfax team: how many days a week in the office?" ([1])
-5. For the recruiter: "Would this PM role coordinate CMMC Level 2 certification assessments? If so, does Tevora count the PM as taking part under 32 CFR 170.9, and does it accept the Defense Department's Tier 3 equivalent for people who are not U.S. citizens?" ([10])
+5. For the recruiter: "Would this role take part in CMMC Level 2 assessments, and what background investigation would that need?" ([7], [10])
 
 ## Site topics to study for this job (More important)
 

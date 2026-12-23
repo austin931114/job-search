@@ -4437,16 +4437,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
-        "p": "On a campus built in phases, the halls already in use must keep their redundancy while the next phase is tied in. Each tie-in to live equipment needs a planned shutdown of one path with a written method of procedure, while the other path carries the load."
+        "p": "On a campus built in phases, the halls already in use must keep running while the next phase is tied in. Each tie-in to live equipment needs a planned shutdown of one path with a written method of procedure, while the other path carries the load. For that window the live halls run on one path, so keep it short and agree it with the customer."
       },
       {
         "h": "Live electrical work during a build or an emergency",
         "tier": "less",
         "ul": [
-          "**The rule**: OSHA's rule for general industry, 29 CFR 1910.333, says live parts must be deenergized before anyone works on or near them, unless the employer can show that deenergizing adds or increases hazards, or is infeasible because of the equipment's design or operational limits.",
-          "**What counts**: OSHA's examples of added hazards are cutting off life support equipment, emergency alarm systems, ventilation of hazardous locations, or the lighting of an area. Its examples of infeasibility include testing that can only be done with the circuit energized. A wish to avoid downtime is not on the list.",
+          "**The rule**: OSHA's rule for general industry, 29 CFR 1910.333, says live parts must be deenergized before anyone works on or near them, unless the employer can show that deenergizing adds or increases hazards, or is infeasible because of the equipment's design or operational limits. Construction work falls under 29 CFR 1926.416, which requires deenergizing and grounding a circuit, or guarding it, before work near it.",
+          "**What counts**: OSHA's examples of added hazards are cutting off life support equipment, emergency alarm systems, ventilation of hazardous locations, or the lighting of an area. Its examples of infeasibility are testing that can only be done with the circuit energized, and work on circuits that are an integral part of a continuous industrial process in a chemical plant that would otherwise have to shut down completely. OSHA has written that a shutdown that would only interrupt production does not make deenergizing infeasible.",
           "**In a data center**, redundancy is the way out: move the load to the other path and deenergize the one you work on, with lockout and tagout, under a written method of procedure.",
-          "**If work truly must be done live**: only qualified persons, a written justification approved by the person with authority under the site's energized work procedure, the protective equipment named on the arc flash label, and other safe work practices, as OSHA requires when parts stay energized.",
+          "**If work truly must be done live**: OSHA requires qualified persons, other safe work practices and suitable protective equipment. The site's energized work procedure, usually built on the NFPA 70E standard, adds a written justification approved by the person with authority and the protective equipment named on the arc flash label.",
           "**In an emergency**: make the area safe and call the qualified electrical staff and the site's emergency procedure. The program manager's part is to keep people out, inform the customer, and record what happened; never to direct live work. The technician side is in Safety and procedure."
         ]
       },
@@ -4548,6 +4548,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "OSHA 29 CFR 1910.333, Selection and use of work practices",
         "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
         "why": "Deenergize before work unless it adds hazards or is infeasible, with OSHA's examples; other safe practices when parts stay live; lockout and tagging"
+      },
+      {
+        "title": "OSHA letter of interpretation, 19 December 2006: continuous industrial processes",
+        "url": "https://www.osha.gov/laws-regs/standardinterpretations/2006-12-19",
+        "why": "A shutdown that would only interrupt production does not make deenergizing infeasible"
+      },
+      {
+        "title": "OSHA 29 CFR 1926.416, General requirements (construction electrical safety)",
+        "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.416",
+        "why": "On construction work, deenergize and ground a circuit, or guard it, before work near it"
       }
     ]
   }

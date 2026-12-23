@@ -1746,6 +1746,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
+          "Anthropic's prices per million tokens, in and out: Fable 5.2 $8 and $40, Opus 5.6 $4 and $20, Sonnet 5.6 $2 and $10, Haiku 5.5 $0.10 and $0.50 for prompts up to 100,000 tokens and more past that (as of December 2026).",
           "The tokenizer that came with Claude Opus 4.7 (April 2026) turns the same text into about 30 percent more tokens, so a cost estimate made on an older model comes out low.",
           "Claude API version 2026-10-21 removes `temperature`, `top_p` and `top_k`, and several newer Claude models reject a prefilled reply, so use structured outputs to get JSON.",
           "OpenAI's current GPT-6.x models are Astra ($8 in and $40 out per million tokens), Sol ($2 and $10), Terra ($1 and $5) and Luna ($0.10 and $0.50), each with about 1.05M tokens of context; a request with more than 272,000 input tokens is billed at a higher rate for the whole request (as of December 2026)."

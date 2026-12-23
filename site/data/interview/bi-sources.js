@@ -370,7 +370,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       "pbi-visuals": { g: DOC, t: "Power BI, built-in visuals: Overview of visualizations in Power BI", u: "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview" },
       "pbi-custom": { g: DOC, t: "Power BI, custom visuals: Main sources for acquiring Power BI custom visuals", u: "https://learn.microsoft.com/en-us/power-bi/developer/visuals/power-bi-custom-visuals" },
       "pbi-filters": { g: DOC, t: "Power BI, Filters pane: Format filters in Power BI reports", u: "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-report-filter" },
-      "xl-cf": { g: DOC, t: "Excel, conditional formatting: Use formulas to apply conditional formatting", u: "https://support.microsoft.com/en-us/office/use-formulas-to-apply-conditional-formatting-fed60dfa-1d3f-4e13-9ecb-f1951ff89d7f" }
+      "xl-cf": { g: DOC, t: "Excel, conditional formatting: Use conditional formatting to highlight information in Excel", u: "https://support.microsoft.com/en-us/office/use-formulas-to-apply-conditional-formatting-fed60dfa-1d3f-4e13-9ecb-f1951ff89d7f" }
     }
   };
 })();

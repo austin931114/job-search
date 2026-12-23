@@ -93,8 +93,8 @@ These are the Quick review ideas of each industry on the site, word for word wit
 **Ad tech**
 
 - **The money path carries a big fee stack** (Less important). In the ANA benchmark for Q3 2026, transaction costs took 28.5% of programmatic spend before agency fees, and only 43.1% of spend reached a quality impression. Programmatic buying reached $162.4 billion in 2025 by the IAB and PwC count.
-- **Google keeps AdX but must open up to Prebid** (Less important). On September 2, 2026 the court in the US ad tech case rejected a sale of AdX. It ordered Prebid integrations, AdX bids into rival ad servers, published auction rules and bid data for publishers, under a court-appointed monitor for six years; Google is expected to appeal.
-- **Cookies stayed, so privacy runs on laws and signals** (Less important). Google kept third-party cookies in Chrome, and on October 17, 2025 it retired most of the tools it had built to replace them. MultiState counted 24 states with comprehensive privacy laws on October 28, 2026, counting Florida's narrow one, and ad requests carry each user's choices as GPP or TCF strings.
+- **Google keeps AdX but must open up to Prebid** (Less important). On September 2, 2026 the court in the US ad tech case rejected a sale of AdX. It ordered Prebid integrations, AdX bids into rival ad servers, published auction rules and bid data for publishers, under a court-appointed monitor for six years. None of it applies until the judge signs a final judgment, and Google says it will appeal after that.
+- **Cookies stayed, so privacy runs on laws and signals** (Less important). Google decided on April 22, 2025 to keep third-party cookies in Chrome, and on October 17, 2025 it said it would retire most of the tools it had built to replace them. MultiState counted 24 states with comprehensive privacy laws on October 28, 2026, counting Florida's narrow one, and ad requests carry each user's choices as GPP or TCF strings.
 
 **Construction and engineering**
 
@@ -442,6 +442,41 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `saas_fedramp3` | [FedRAMP: FedRAMP Certification, rules reference, changelog to December 3, 2026](https://www.fedramp.gov/2026/reference/fedramp-certification/) | December 3, 2026 |
 | `saas_focus` | [FinOps Foundation: Introducing FOCUS 1.5, December 10, 2026](https://www.finops.org/insights/introducing-focus-1-5/) | December 10, 2026 |
 | `saas_mcp` | [Model Context Protocol blog: The 2026-07-28 Specification, July 28, 2026](https://blog.modelcontextprotocol.io/posts/2026-07-28/) | July 28, 2026 |
+| `saas_reuters` | [Reuters, via The Star: Selloff wipes out nearly $1 trillion from software and services stocks as investors debate AI's existential threat, February 4, 2026](https://www.thestar.com.my/tech/tech-news/2026/02/04/us-software-stocks-hit-by-anthropic-wake-up-call-on-ai-disruption) | February 4, 2026 |
+| `saas_sfagents` | [Salesforce: How Agents Will Work with Salesforce, and What It Will Cost, December 2, 2026](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/) | December 2, 2026 |
+| `saas_futurum` | [Futurum: Salesforce Agent Pricing Meters Outside AI, December 4, 2026](https://futurumgroup.com/insights/salesforce-agent-pricing-meters-outside-ai/) | December 4, 2026 |
+| `saas_constellation` | [Constellation Research: news story on Salesforce's third quarter results, December 2, 2026](https://www.constellationr.com/insights/news/salesforce-delivers-strong-q3-q4-outlook-hit-strong-us-dollar) | December 2, 2026 |
+| `saas_cmswire` | [CMSWire: Salesforce & OpenAI Launch ChatGPTforce Integration, December 3, 2026](https://www.cmswire.com/customer-experience/salesforce-openai-launch-chatgptforce-integration/) | December 3, 2026 |
+| `saas_finout` | [Finout (a FinOps software vendor): FOCUS 1.5 for AI Costs, What Changes and How to Use It, December 17, 2026, updated December 22, 2026](https://www.finout.io/blog/focus-1-5-for-ai-costs-what-changes-and-how-to-use-it) | December 22, 2026 |
+| `saas_stripe` | [Stripe: Essential SaaS metrics, What your business should be tracking to optimize growth, last updated April 13, 2026](https://stripe.com/resources/more/essential-saas-metrics) | April 13, 2026 |
+| `saas_gitlab` | [GitLab Handbook: Customer Onboarding (customer success managers), no date shown, read December 23, 2026](https://handbook.gitlab.com/handbook/customer-experience/csm/onboarding/) | December 23, 2026 |
+| `saas_telnyx` | [Telnyx: home page, read December 23, 2026](https://telnyx.com/) | December 23, 2026 |
+| `saas_hologram` | [Hologram: home page, read December 23, 2026](https://www.hologram.io/) | December 23, 2026 |
+| `saas_boomi` | [Boomi: home page, read December 23, 2026](https://boomi.com/) | December 23, 2026 |
+| `saas_appfire` | [Appfire: Customer Success Manager posting, published December 23, 2026](https://job-boards.greenhouse.io/appfire/jobs/4766281005) | December 23, 2026 |
+| `saas_deepgram` | [Deepgram: home page, read December 23, 2026](https://deepgram.com/) | December 23, 2026 |
+| `saas_acquia` | [Acquia: home page, read December 23, 2026](https://www.acquia.com/) | December 23, 2026 |
+| `saas_nash` | [Nash: home page, read December 23, 2026](https://www.nash.ai/) | December 23, 2026 |
+| `saas_lattice` | [Lattice: home page, read December 23, 2026](https://lattice.com/) | December 23, 2026 |
+| `saas_rainfocus` | [RainFocus: home page, read December 23, 2026](https://www.rainfocus.com/) | December 23, 2026 |
+| `saas_roo` | [Roo: home page, read December 23, 2026](https://roo.vet/) | December 23, 2026 |
+| `saas_sovos` | [Sovos: home page, read December 23, 2026](https://sovos.com/) | December 23, 2026 |
+| `saas_fieldguide` | [Fieldguide: home page, read December 23, 2026](https://www.fieldguide.com/) | December 23, 2026 |
+| `saas_imanage` | [iManage: home page, read December 23, 2026](https://imanage.com/) | December 23, 2026 |
+| `saas_ecrs` | [ECRS: home page, read December 23, 2026](https://www.ecrs.com/) | December 23, 2026 |
+| `saas_trackit` | [Trackit: home page, read December 23, 2026](https://www.trackittransit.com/) | December 23, 2026 |
+| `saas_solen` | [Solen Software Group: home page, read December 23, 2026](https://www.solensoftwaregroup.com/) | December 23, 2026 |
+| `saas_cordance` | [Cordance: About us, read December 23, 2026](https://cordance.co/about-us/) | December 23, 2026 |
+| `saas_chooch` | [Chooch: home page, read December 23, 2026](https://www.chooch.com/) | December 23, 2026 |
+| `saas_lonewolf` | [Lone Wolf Technologies: home page, read December 23, 2026](https://www.lwolf.com/) | December 23, 2026 |
+| `saas_launchmetrics` | [Launchmetrics: home page, read December 23, 2026](https://www.launchmetrics.com/) | December 23, 2026 |
+| `saas_rfa` | [RFA (Richard Fleischman & Associates): home page, read December 23, 2026](https://www.rfa.com/) | December 23, 2026 |
+| `saas_testlio` | [Testlio: home page, read December 23, 2026](https://testlio.com/) | December 23, 2026 |
+| `saas_evio` | [Evio Pharmacy Solutions: home page, read December 23, 2026](https://www.evio.com/) | December 23, 2026 |
+| `saas_pennfoster` | [Penn Foster: home page, read December 23, 2026](https://www.pennfoster.edu/) | December 23, 2026 |
+| `saas_yipit` | [YipitData: home page, read December 23, 2026](https://www.yipitdata.com/) | December 23, 2026 |
+| `saas_torc` | [Torc Robotics: home page, read December 23, 2026](https://torc.ai/) | December 23, 2026 |
+| `saas_sereact` | [Sereact: home page, read December 23, 2026](https://sereact.ai/) | December 23, 2026 |
 
 ### Public sector (38 sources)
 
