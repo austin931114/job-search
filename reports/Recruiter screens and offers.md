@@ -54,3 +54,134 @@ The middle sentence changes by job family. The table below gives a researcher's 
 | AI engineering | An LLM or machine learning feature you shipped, and how you measured quality | More important |
 | Operations | A process you automated or a metric you moved | Less important |
 | Supply chain | Only a true link, such as forecasting, inventory or logistics data work | Less important |
+
+## Two or three true sentences answer each hard question
+
+A 2026 layoff is ordinary news to a recruiter. US employers announced **1,206,374 job cuts in 2025, up 58%, including 154,445 in tech** ([Challenger, 2026-01-08](https://www.challengergray.com/blog/2025-year-end-challenger-report-highest-q4-layoffs-since-2008-lowest-ytd-hiring-since-2010/)); from January to November 2026 total cuts fell 41% to 692,510 while **tech cuts rose 16% to 178,450**, so tech went from about 13% of announced cuts to about 26% ([Challenger, 2026-12-03](https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/)). In November 2026, **1,921,000 people had been unemployed for 27 weeks or more, 28.0% of all unemployed** ([BLS, 2026-12-10](https://www.bls.gov/opub/ted/2026/number-of-people-unemployed-for-less-than-5-weeks-declined-by-253000-in-november-2026.htm)). The pressure to hide it is real: in a survey of 1,000 laid-off workers, **50% had told someone they resigned** and only 28% were always upfront, 36% felt the layoff made them look less desirable (48% in tech), and 65% of those who found work took a pay cut, 41% slight and 24% significant ([Resume Genius, 2026-09-04, vendor survey](https://resumegenius.com/blog/career-advice/human-impact-layoffs-report)). Hiding it is the wrong call. Only 12% of hiring managers call a gap a significant negative, while 63% simply want it explained ([Resume Genius, 2026-07-30, vendor survey](https://resumegenius.com/blog/job-hunting/hiring-trends-report-2026)), and a study of 294 Belgian recruiters found the penalty for a long gap "appears to be neutralised" when the time was filled with productive activity ([IZA DP 18927, 2026-09, non-US study](https://docs.iza.org/dp18927.pdf)). Western Governors University's career office advises 2 to 3 sentences and lists "Position eliminated" and "Reduction in force" as accurate status choices on forms ([WGU, 2026-01-24](https://careers.wgu.edu/blog/2026/01/24/how-to-talk-about-a-layoff-in-job-applications-and-interviews/)), and LinkedIn found 51% of hirers more likely to contact a candidate who gives context for a career break ([LinkedIn, 2022-03-01, older](https://news.linkedin.com/2022/march/new-way-to-represent-career-breaks-on-linkedin)).
+
+### The layoff and the months since
+
+The pattern for every answer below is the same: one sentence of fact, one sentence of what has happened since, one sentence that turns to this job. Never say "I resigned" when the job was eliminated; reference calls and employment checks can contradict it, and on forms the accurate choice is "Position eliminated", "Laid off" or "Reduction in force".
+
+**"Why did you leave your last job?" (More important).**
+
+> **Draft:** "My full-time role at [Company] ended in [month] 2026, when the company eliminated [my team / a group of positions] in a restructuring. I've kept working on contract projects since then, and now I'm looking for a full-time [role] because [true reason tied to this job]."
+
+**"Were you laid off?" (More important).**
+
+> **Draft:** "Yes. My position was eliminated in a reduction that affected [scope, if known]. [Only if true: It wasn't about performance, and my manager there is one of my references.]"
+
+**"What have you been doing since [month]?" (More important).**
+
+> **Draft:** "Since [month] I've done contract work for [client types], about [true hours] a week, mostly [tasks]. I've also [completed a course or certification / built a project] to prepare for [target field], and I've been choosing carefully which full-time roles to apply for, which is why this has taken [N] months."
+
+### A new job family, a lower-paid role, or "overqualified"
+
+Applying across six job families means some interviewers will see a career change, and some will see a candidate who could earn more elsewhere. Their worries are specific. Boston University's career office lists the employer side as doubts about commitment, about transferable skills and about the time to ramp up ([Boston University, 2025-02-03](https://careers.bu.edu/blog/2025/02/03/how-to-address-concerns-about-a-career-change-during-an-interview/)). On overqualified applicants, **70% of employers say they will consider them, but 74% fear they will leave and 75% fear low motivation** ([Express Employment Professionals, 2025-10-08, vendor survey](https://www.expresspros.com/newsroom/news-releases/news-releases/2025/10/70-percent-of-employers-say-theyll-hire-overqualified-candidates-but-theres-a-catch)); in the 2026 hiring manager survey, 47% feared the candidate's pay expectations exceed the budget, 43% feared an early exit, 36% had passed on one as hard to manage, and only 20% judged overqualified candidates like anyone else ([Resume Genius, 2026-07-30, vendor survey](https://resumegenius.com/blog/job-hunting/hiring-trends-report-2026)). Taking less is common, not suspicious: 27% of new hires took a pay cut in late 2025 ([Fortune, 2026-01-15](https://fortune.com/2026/01/15/job-seekers-abandoning-dream-jobs/)). So each answer below has to settle one of three fears (money, leaving, fit) with a reason the interviewer can believe.
+
+**"Why move from AI and data engineering into [support / solutions / data analysis / operations / supply chain]?" (More important).**
+
+> **Draft:** "In my engineering work, the part I did best and enjoyed most was [true example]. I want a job where that is the center of the work. I've already [true example], and I'm [studying or practicing X] to close the gap on [Y]. I'm looking for a team to grow with, not a stopgap."
+
+The "true example" changes by family: a hard customer problem solved for support, a scoped client build for solutions, a report that changed a decision for data analysis, an automated process for operations, and for supply chain only a real link such as forecasting or inventory data.
+
+**"Why not stay in AI engineering?" (More important).**
+
+> **Draft:** "The market for [old role] pushed me to think hard about what I want, and I found I'm happiest doing [new work]." (Use the market clause only if it is true.)
+
+**"Won't you go back to engineering when the market recovers?" (More important for lower-paid roles).**
+
+> **Draft:** "I've thought about that. What I'm choosing is [the work itself], and my engineering background makes me better at it, not restless. I'd like to grow here into [a realistic next step inside this job family]."
+
+Do not promise never to leave; interviewers hear that as a line, and it can come back at a review.
+
+**"This role pays less than your last one. Is that OK?" (More important).**
+
+> **Draft:** "Yes. I saw the posted range of [X to Y] before I applied, and it works for me. I'm choosing this role for [the work, the team, the growth path], and I've planned for the change."
+
+**"You seem overqualified. Won't you be bored or leave?" (More important).**
+
+> **Draft:** "I understand the concern. I'm applying because [specific part of this job] is the work I want to do every day, and I'd like to stay and grow into [realistic step]. My background means I'll ramp up fast on [tools or systems], and I'm glad to learn this team's way of doing things from people who know the product better than I do."
+
+**"Why would someone with your background want this job?" (Less important).**
+
+> **Draft:** "My background gave me [true skill], which I'd use every day in [this kind of work]. What I want now is [the work], and this role is where that happens."
+
+### Freelance work that reads like a job
+
+Freelance years help only if they are described as what they were. Resume Worded's 2026 guidance is to label the work as freelance or contract and never present it as a permanent job ([Resume Worded, 2026](https://resumeworded.com/blog/freelance-work-on-resume-post)). Background check firms verify it with paper: HireRight asks for **1099 forms covering the start and end years, a DBA (doing business as) record, a business license, or a Schedule C completed by an outside preparer** ([HireRight, no date](https://support.hireright.com/en-US/articles/self-employment)). One 2026 change matters here: for payments after 2025, the 1099-NEC reporting threshold rose to **$2,000** ([IRS, 2026-12](https://www.irs.gov/instructions/i1099mec)), so a small 2026 client may send no form at all, and invoices, bank deposits and a prepared Schedule C become the proof. It is worth gathering them before the offer stage, not after.
+
+**"Tell me about your freelance work." (More important).**
+
+> **Draft:** "Since 2023 I've done contract work as [title] under [business name / self-employed]. My clients have included [named client, or 'a regional retailer' when under a confidentiality agreement]. A typical engagement was [length] doing [tasks], for example [true result]. I can share references from [N] clients."
+
+**"Was that full time?" (More important).**
+
+> **Draft:** "[It was part-time, about N hours a week, alongside my full-time job until (month) 2026, and since then it has been (true level).]"
+
+**"Did that overlap with your full-time job?" (Less important).**
+
+> **Draft:** "I took small projects outside work hours. [Only if true: It was allowed under my employer's policy and didn't involve competitors or the employer's clients.]"
+
+**"Can we verify it?" (Less important at the screen, More important at the offer).**
+
+> **Draft:** "Yes. I have 1099s [or invoices and tax filings] for those years and client contacts who can confirm the work."
+
+### Citizenship questions close cleared roles, not export-controlled ones
+
+Federal enforcers limit what employers should ask before an offer. The Justice Department's Immigrant and Employee Rights Section (IER) says the two appropriate questions are whether the applicant is legally authorized to work in the United States and whether the applicant will now or in the future require sponsorship for an employment visa ([IER, 2022-09-09, older](https://www.justice.gov/media/1248166/dl)). It advises employers not to ask about citizenship unless a law, regulation, government contract or executive order requires it, and calls postings that say "Only U.S. Citizens" or "Only U.S. Citizens or Green Card Holders" a risk ([IER, 2024-04, older](https://www.justice.gov/crt/page/file/1080256/download); [EEOC, no date](https://www.eeoc.gov/pre-employment-inquiries-and-citizenship)). Under the federal statute a permanent resident is a "protected individual" against citizenship status discrimination, a status that ends for one who does not apply to naturalize within six months of becoming eligible (with exceptions); the same law lets an employer prefer a citizen over an equally qualified noncitizen, and it covers national origin claims at employers with 4 to 14 employees ([8 U.S.C. 1324b](https://www.law.cornell.edu/uscode/text/8/1324b)). Enforcement is active: a staffing firm paid **$313,420** in April 2026 in the ninth settlement since the Protecting U.S. Workers Initiative restarted in 2025 ([DOJ, 2026-04-07](https://www.justice.gov/opa/pr/civil-rights-division-obtains-settlement-company-discouraged-us-workers-applying-jobs)), and the EEOC sued another over an "ONLY H-1B" email ([EEOC, 2026-09-30](https://www.eeoc.gov/newsroom/eeoc-sues-sibitalent-h-1b-visa-based-national-origin-discrimination)). The new $100,000 fee on many H-1B petitions, effective September 21, 2025 for 12 months unless extended ([DLA Piper, 2025-09-23](https://www.dlapiper.com/en-us/insights/publications/2025/09/white-house-proclamation-introduces-100000-h-1b-visa-fee)), makes "no sponsorship needed" a stronger plus; whether it was extended was not checked.
+
+The hard limit is clearance work. Executive Order 12968 limits security clearances to US citizens ([ClearanceJobs, 2025-07-31](https://news.clearancejobs.com/2025/07/31/can-you-ask-about-citizenship-for-national-security-positions/)); the exception for noncitizens, a Limited Access Authorization, is granted only in rare cases and never for Top Secret or intelligence information ([32 CFR 117.10](https://www.law.cornell.edu/cfr/text/32/117.10)), so it is not a plan. Most federal jobs in the competitive service also require citizenship ([5 CFR 7.3, rule from 1976, older](https://www.law.cornell.edu/cfr/text/5/7.3)), and Virginia's anti-discrimination law has a national security exception and does not list citizenship as a protected class ([Va. Code 2.2-3905](https://law.lis.virginia.gov/vacode/title2.2/chapter39/section2.2-3905/)). Export controls are different, and many recruiters confuse the two. Both the ITAR and the EAR define a lawful permanent resident as a **US person** ([22 CFR 120.62](https://www.law.cornell.edu/cfr/text/22/120.62); [15 CFR 772.1](https://www.law.cornell.edu/cfr/text/15/772.1)), and IER states that "The ITAR and the EAR don't contain employment or hiring requirements" ([IER, rev. 2024-03, older](https://www.justice.gov/crt/media/1287536/dl)). Whether a green card holder can get a Public Trust position (a non-clearance suitability check for some federal contract work) varies by agency, and the notes found no clear rule, so the right move is to ask.
+
+**The two standard questions (More important).**
+
+> **Draft:** "Are you legally authorized to work in the United States?" "Yes." "Will you now or in the future require sponsorship?" "No." Optional add-on: "I'm a permanent resident, so I won't need sponsorship."
+
+**"Are you a US citizen?" (More important in Northern Virginia).**
+
+> **Draft:** "No. I'm a US permanent resident, authorized to work for any employer without sponsorship. Is citizenship a requirement for this role, for example because of a clearance or a federal contract?"
+
+If the answer is yes: "Then I'm not eligible for this one. If the team has roles without a clearance requirement, or commercial accounts, I'd like to be considered for those." If the reason given is ITAR or the EAR: "As a permanent resident I'm a US person under ITAR and the EAR, so export-controlled data shouldn't be a barrier." (Both lines are drafts.)
+
+**"Can you obtain a security clearance?" (More important in Northern Virginia).**
+
+> **Draft:** "No. Clearances require US citizenship, and I'm a permanent resident. I can do all non-classified work, and I'm a US person for export control purposes." [Only if true: "I plan to apply for citizenship when I become eligible in (year), but I can't promise a date."]
+
+**"Do you hold a Public Trust?" (Less important).**
+
+> **Draft:** "I don't have one. Is a permanent resident eligible for this position?"
+
+**A request for a copy of the green card before any offer (Less important).**
+
+> **Draft:** "I'm glad to complete Form I-9 when I start, and I'll bring documents from the I-9 list then. For now I can confirm I'm authorized to work for any employer without sponsorship."
+
+### Personal questions employers should not ask
+
+Federal law does not ban every personal question, but it bans using the answers to discriminate, and the EEOC warns employers that questions about national origin, marital status, children and age invite that inference ([EEOC, no date](https://www.eeoc.gov/prohibited-employment-policiespractices); [EEOC, no date](https://www.eeoc.gov/pre-employment-inquiries-and-marital-status-or-number-children); [EEOC, 2008-09-08, older](https://www.eeoc.gov/fact-sheet/facts-about-age-discrimination)). Virginia widened its own law in 2026: SB 637 lowered the Virginia Human Rights Act's employer threshold **from 15 employees to 5** and extended the time to file from 300 days to 2 years ([Crowell and Moring, 2026-05-04](https://www.crowell.com/en/insights/client-alerts/virginia-goes-to-work-how-the-commonwealths-sweeping-new-employment-protections-impact-employers)), which matters for the small consulting firms common in the region. The practical goal in the room is not to win a legal point but to answer the concern behind the question without giving information that should not be weighed.
+
+**"Where are you from originally?" (Less important).**
+
+> **Draft:** "I grew up in [place, if you are comfortable saying], and I've lived and worked in the US since [year]. For this role, I'm authorized to work for any employer without sponsorship."
+
+**Questions about children or marriage (Less important).**
+
+> **Draft:** "Nothing in my personal life gets in the way of the schedule this role needs. Is there a particular schedule or on-call pattern I should know about?"
+
+**"How old are you?" or "When did you graduate?" (Can skip).**
+
+> **Draft:** "I have about [N] years of professional experience."
+
+**Health questions before an offer (Can skip).**
+
+> **Draft:** "I can perform the duties of this role. Is there a specific requirement you'd like me to speak to?"
+
+| Item | Tag | How often it comes up |
+|---|---|---|
+| Why you left, and what you've done since | More important | Every process in 2027 |
+| Why this job family, and won't you leave | More important | Most processes outside AI engineering |
+| Lower pay and "overqualified" | More important | Support, operations and lower-banded roles |
+| Freelance details and proof | More important | Screens ask; background checks verify |
+| Authorization and sponsorship | More important | Every application form |
+| Citizenship and clearance | More important | Most Northern Virginia contractors |
+| Public Trust eligibility | Less important | Some federal contract roles |
+| Personal and illegal questions | Less important | Rare, but worth one rehearsed line |

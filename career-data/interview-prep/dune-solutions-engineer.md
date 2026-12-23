@@ -5,8 +5,8 @@
 **Report:** [059](../reports/059-dune-2026-12-21.md)
 **Tracker:** #59, score 4.2/5, status Applied (as of 2026-12-23); applied 2026-12-22, in the "Top 10 tonight" batch the owner approved in chat
 **Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews read in full and 2 read as search summaries; 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched); 0 other candidate reports; 8 employer pages and docs, the posting included, plus 1 old posting copy; 2 news; 2 local research files (2 candidate reports in all, 1 of them from 2025 or 2026)
-**Audiences covered:** hiring-manager, peer-tech, panel-mixed (no recruiter screen is reported at Dune)
+**Sources:** 0 Glassdoor reviews read in full and 2 read as search summaries; 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched); 0 1point3acres or other Mandarin posts (not searched); 0 other candidate reports; 8 employer pages and docs, the posting included, plus 1 old posting copy; 2 news; 2 local research files (2 candidate reports in all, 1 of them from 2025 or 2026)
+**Audiences covered:** hiring-manager, peer-tech, panel-mixed (the one Dune report with steps describes no recruiter screen)
 **Evidence strength:** Weak: no candidate report exists for any Dune go-to-market role; the only report with steps is a software engineer's from October 2024, seen as a search summary, so this card rests mostly on the posting.
 
 ## The 15-minute version (More important)
@@ -39,23 +39,30 @@ Typical: not reported for this role. The one Dune report with steps took about t
 ### Intro call with the Solutions Engineering Lead (More important)
 - What the posting asks for (as of 2026-12-21; [1]): agency, owning a problem to the end without being asked; clear writing and calls with engineers and business people; working SQL, Python and APIs; blockchain data (transactions, logs, tokens, DEXs, stablecoins) or proof you learn it fast; fluent use of AI tools such as Claude, Cursor or Amp. Nice to have: cloud warehouses, dbt or pipelines, and work with financial institutions.
 - Likely questions [inferred from JD]: a problem you drove to the end without being asked; how you use AI tools and check what they produce; how you would learn onchain data in your first weeks.
+- Follow-up depth: not reported.
 - A strong answer: the Aden solution engineer work (a backend API and data pipelines), Spark ETL from OAuth REST APIs, and the crypto market data agent, each told with what you built and how you checked it (as of 2026-12-21; [2]).
 
 ### Practical exercise (More important)
 - The format is unknown. Plausible tasks [inferred from JD]: a DuneSQL query or dashboard on stablecoin volume or DEX trades; a coverage statement for a bank's use case; a mock call that onboards a bank to a BigQuery datashare, or debugs a missing-data complaint [1] [2]. The evaluation suggests writing one Dune query on stablecoin volume to show [2].
 - Delivery facts to use: customers get data through the API, datashares (Dune's tables delivered into Snowflake, BigQuery, Databricks or S3) and data feeds (as of 2026-12-21; [1]); the Databricks datashare uses Delta Sharing and refreshes every five minutes by default (as of Oct 2026; [9]); the dbt connector runs customers' dbt projects on Dune's warehouse (as of 2025-11-19; [8]).
 - More DuneSQL advice from the docs: put time filters in join conditions, use CTEs, avoid large sorts, use materialized views and incremental queries, and check EXPLAIN ANALYZE for full scans (read 2026-12-23; [11]). Query views and materialized views exist [10].
+- Follow-up depth: not reported; the 2024 engineering summary names its pair programming and system design rounds but not how far they pushed ([12] [candidate reports only]).
 - A strong answer [inferred from JD]: say your plan, filter on time first, use a curated table, check the result against a second source, and end with what you would tell the customer.
 
-### Talks with Account Executives, Customer Success, Engineering and Product (Less important)
-- Likely topics [inferred from JD]: how you split a deal with an Account Executive, how you close the loop on a data issue with Engineering, and how you bring feedback to Product as clear, prioritized themes (as of 2026-12-21; [1]).
+### Talks with Account Executives, Customer Success, Engineering and Product (More important)
+- No reports either way, but the posting names this work: running trials and POCs with senior SEs and Account Executives, closing the loop on data issues with Engineering, and bringing structured customer feedback to Product as clear, prioritized themes (as of 2026-12-21; [1]).
+- Likely topics [inferred from JD]: how you split a deal with an Account Executive, how you close the loop on a data issue with Engineering, how you bring feedback to Product, and what you do when a customer asks for more than a trial covers.
+- Follow-up depth: not reported.
 - An earlier Dune solutions role (Solutions Architect, Sim IDX, removed 2025-07-21) listed technical discovery calls, quick prototypes, security and architecture reviews with customer engineers, and tracking engagements in HubSpot [14].
+- A strong answer: one piece of feedback you took to a product team, with the evidence behind it and what changed; the subject Consulting, scope, and feedback to the product team covers the method.
 
 ### Founder call (Less important)
 - In the 2024 engineering loop, the last call was with the founders ([12] [candidate reports only]). Prepare a short "why onchain finance" answer tied to the institutional customers: banks, asset managers, regulators and government agencies (as of 2026-12-21; [1]).
+- Follow-up depth: not reported.
 
-### Recruiter screen, online test and take-home (Can skip)
-- None is reported at Dune. If a recruiter does call, ask which rounds come next and what the exercise is.
+### Recruiter screen, online test and take-home (Less important)
+- No reports either way: none is reported at Dune, and the 2024 engineering candidate met no recruiters or HR at any point ([12] [candidate reports only, 1 of 2]). The posting names none of them [1]. If a recruiter does call, ask which rounds come next and what the exercise is.
+- Follow-up depth: not reported.
 
 ## Values and the behavioral round (Less important)
 
@@ -98,30 +105,34 @@ In order of importance:
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: missing-data complaints and freshness checks.
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: queries, dashboards and demos that prove a use case.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: fluent AI tool use is a must-have, and the GTM team is AI first.
-- More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when a customer's figure differs from Dune's.
+- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: clear writing is a must-have, coverage statements and long-form guides are duties, and its text now covers help articles and guides.
+- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: feedback to Product as prioritized themes, and a request beyond what a trial covers; the posting names the first.
+- Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when a customer's figure differs from Dune's.
 - Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: trials and POCs with senior SEs and Account Executives.
 - Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the first call with an institution.
 - Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: Dune Agent writes DuneSQL, and you will check AI-written SQL.
 - Less important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: delivery issues to investigate with Engineering.
 - Less important: [dbt](../../site/subject.html?id=dbt) `dbt`: a nice-to-have, and Dune has a dbt connector.
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for Snowflake, Databricks and dbt, which are not in your CV.
+- Less important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: BigQuery and Google Cloud access (projects, IAM, service accounts), for a BigQuery datashare.
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, so ask for the range first.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: if the exercise is hands-on Python.
-- Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: clear writing is a must-have, and the job includes long-form guides.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the founder call.
-- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the only Dune report used pair programming, not puzzles.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for this role; the posting names SQL, Python and APIs, and the one Dune report, for an engineer, describes pair programming and system design.
 
 Missing from the site:
 - Onchain data basics: how a blockchain transaction, its event logs and traces, token transfers, DEX trades and stablecoin transfers appear as table rows. No site file mentions blockchain, onchain data, Ethereum or stablecoins.
 - DuneSQL as a dialect: Trino SQL with addresses and hashes as varbinary, UINT256 and INT256 types, and block_time or block_date filters on curated tables such as dex.trades. Trino appears on the site only as an engine name in two term entries, and varbinary nowhere.
-- Data delivery by warehouse share: how a customer receives data as a Snowflake, BigQuery or Databricks share (Delta Sharing) or in S3, and what to check when a share is stale or missing rows. No subject mentions data shares.
+- Data delivery by warehouse share: how a customer receives data as a Snowflake, BigQuery or Databricks share (Delta Sharing) or in S3, and what to check when a share is stale or missing rows. Google Cloud for an AWS person now covers BigQuery and Google Cloud access, and Warehouses covers query speed and cost, but no subject covers data shares.
 
 ## Gaps and how to answer them (Less important)
 
 From the evaluation report (as of 2026-12-21; [2]):
 - Blockchain data (required, partial): "My crypto work is an AI agent on real-time market data APIs, with an MCP server and RAG. I have not worked with onchain tables yet; here is what I have learned so far." Your application answer already called your blockchain data experience limited and pointed to the crypto agent, so keep the same line.
-- Cloud data warehouses, dbt and pipelines (nice to have, partial): BigQuery, Azure Synapse and Spark ETL are in your CV; Snowflake, Databricks and dbt are not. Say so.
+- Cloud data warehouses, dbt and pipelines (nice to have, partial): BigQuery, Azure Synapse and Spark ETL are in your CV; Snowflake, Databricks and dbt are not. Say so; the method is in Tools in the posting that you have not used.
 - Financial institutions (nice to have, missing): Proptimal is real estate finance software, not a bank or a fund; say that plainly.
 - Location and travel: the posting prefers NYC or London and has quarterly offsites (as of 2026-12-21; [1]). Ask whether the city preference matters for a remote US East hire.
-- Pay is not posted: ask for the range early.
+- Pay is not posted: ask for the range early (see The pay question, Virginia's pay law and market pay).
 
 ## Sources (Can skip)
 
