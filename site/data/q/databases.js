@@ -1528,11 +1528,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "support",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "support": "more",
-      "devops": "less"
+      "devops": "less",
+      "data-ai": "less"
     },
     "q": "A PostgreSQL table with 200 million old log rows fills the disk. Nobody needs any of them, but the app still writes to the table. The customer runs `DELETE FROM logs;`. It takes hours, and afterwards the disk is just as full. What fits better?",
     "o": [

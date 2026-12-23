@@ -15,7 +15,7 @@ window.INTERVIEW = window.INTERVIEW || {};
     FIN = "Finance and government pages", AGILE = "Agile, requirements and tool references",
     OWN = "Employers' own pages", BANK = "Where the questions were reported (candidate reports and prep sites)";
   var PSU = "https://online.stat.psu.edu/";
-  window.INTERVIEW.analytics = { id: "analytics", roles: ["analyst", "data-ai"], topic: "stats", name: "Statistics, tests and cases",
+  window.INTERVIEW.analytics = { id: "analytics", roles: ["analyst", "data-ai", "bi-ae"], topic: "stats", name: "Statistics, tests and cases",
     title: "Statistics, tests, metrics and cases",
     lead: "The follow-up questions that analyst and data scientist interviews ask after the first answer: business cases with numbers read aloud, A/B tests and what goes wrong in them, statistics explained to a business partner, product metrics, user stories and agile, and the rounds that ask them. Each topic has the opening question, an answer to say out loud, and the deeper questions in the order an interviewer asks them.",
     checked: "2026-12-23",

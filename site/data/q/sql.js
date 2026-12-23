@@ -509,7 +509,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "q": "The session `TimeZone` is `UTC` and `created_at` is `timestamptz`. Your daily counts from `date_trunc('day', created_at)` do not match the dashboard of a customer in New York. What is the best fix?",
     "o": [
@@ -533,7 +534,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-prep:sql-07"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "less"
     }
   },
   {

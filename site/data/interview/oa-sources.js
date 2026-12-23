@@ -80,7 +80,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       // Laws and government hiring rules
       ffx_board: { g: LAW, t: "Fairfax County job board: 63 of 70 open postings say the panel may include an exercise", u: GJ + "fairfaxcounty" },
       ffx_hiring: { g: LAW, t: "Fairfax County HR: hiring process overview", u: "https://www.fairfaxcounty.gov/hr/hiring-process-overview" },
-      ffx_faq: { g: LAW, t: "Fairfax County HR: frequently asked questions, including eligibility", u: "https://www.fairfaxcounty.gov/hr/frequently-asked-questions-faqs" },
       ffx_tips: { g: LAW, t: "Fairfax County HR: job application guidelines and tips", u: "https://www.fairfaxcounty.gov/hr/job-application-guidelines-and-tips" },
       ffx_ch5: { g: LAW, t: "Fairfax County Personnel Regulations, Chapter 5 (PDF)", u: "https://www.fairfaxcounty.gov/hr/sites/hr/files/Assets/documents/HR/Chap5.pdf" },
       ffx_equiv: { g: LAW, t: "Fairfax County HR: equivalencies of education and experience", u: "https://www.fairfaxcounty.gov/hr/equivalencies-education-and-experience" },
@@ -102,7 +101,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       va_veto: { g: LAW, t: "IAPP: Virginia's governor vetoes the AI bill (March 2025)", u: "https://iapp.org/news/a/virginia-governor-vetoes-ai-bill" },
       ada_ai: { g: LAW, t: "US Justice Department: AI and disability discrimination in hiring", u: "https://www.ada.gov/resources/ai-guidance/" },
       usahire: { g: LAW, t: "OPM: USA Hire", u: "https://www.opm.gov/agency-services/talent-systems/usa-hire/" },
-      cfr73: { g: LAW, t: "5 CFR 7.3: citizenship in the competitive federal service", u: "https://www.law.cornell.edu/cfr/text/5/7.3" },
 
       // Test vendors' own pages and fact sheets: CodeSignal
       cs_gca_rules: { g: VEND, t: "CodeSignal: General Coding Assessment rules and setup", u: CS + "360051960134-General-Coding-Assessment-GCA-Rules-and-Setup" },

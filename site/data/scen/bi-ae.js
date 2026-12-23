@@ -746,7 +746,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "ae-des-02",
     "type": "design",
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "topics": [
       "metrics"
@@ -771,14 +772,16 @@ window.SCEN = (window.SCEN || []).concat([
       "bi-ae:ae-des-02"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "less"
     }
   },
   {
     "id": "ae-des-03",
     "type": "design",
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "topics": [
       "dashboards"
@@ -804,7 +807,8 @@ window.SCEN = (window.SCEN || []).concat([
       "bi-ae:ae-des-03"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "less"
     }
   },
   {

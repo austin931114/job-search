@@ -525,7 +525,8 @@ window.SCEN = (window.SCEN || []).concat([
     "type": "sql",
     "roles": [
       "data-ai",
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "topics": [
       "sql"
@@ -552,7 +553,8 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "imp": {
       "bi-ae": "less",
-      "data-ai": "less"
+      "data-ai": "less",
+      "analyst": "less"
     }
   },
   {

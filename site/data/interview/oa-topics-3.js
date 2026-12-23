@@ -150,7 +150,7 @@
           ["Arlington County", "A person reviews every application, with no AI [[arl_careers]]", "Written exams only for sworn jobs"]
         ]
       },
-      why: "Five local government rows are in your tracker, and the jobs are open to you: Fairfax states that lawful permanent residents are eligible, and outside sheriff, police and 911 units the professional, data and IT postings don't mention citizenship [[ffx_faq]].",
+      why: "Local government jobs are in your tracker: Fairfax, Loudoun (two), Prince William and Alexandria, and the Town of Vienna, added on 2026-12-23 and not yet checked. At each of the first five, the form is the first screen.",
       more: [
         "**Count experience their way.** Fairfax counts 2,080 hours as a year, prorates part-time work, ignores hours over 40 a week, and needs dates to give credit. [[ffx_equiv]]",
         "**Claim only what the history proves.** Fairfax checks answers against the application and can reject false statements [[ffx_ch5]]. When a supplemental question asks for years with a tool, the duties for each job must show it.",
@@ -226,8 +226,8 @@
       table: {
         head: ["Can skip", "Why"],
         rows: [
-          ["Federal USA Hire tests", "OPM sends them at more than 80 agencies, but the competitive federal service admits only US citizens and nationals, except in narrow cases OPM approves [[usahire cfr73]]"],
-          ["Police, sheriff and 911 exams", "Outside your target roles, and some require citizenship [[pwc_teletype]]"],
+          ["Federal USA Hire tests", "OPM sends them to applicants for jobs at more than 80 federal agencies, and no federal job is in your tracker [[usahire]]"],
+          ["Police, sheriff and 911 exams", "Typing, skills and polygraph steps for public safety jobs, which are outside your target roles [[pwc_teletype]]"],
           ["A validated, scored state written test", "Virginia doesn't use these for most jobs. Prepare the simulated exercise instead [[va_210]]"],
           ["IBM Kenexa Assess as its own platform", "Closed at the end of 2021. Its content now runs on SHL [[riotiq]]"],
           ["Indeed Assessments", "Ended in October 2024, according to a secondary source [[ophy_indeed]]"],

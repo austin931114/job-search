@@ -19,7 +19,7 @@
     { imp: "less", t: "Personality tests catch patterns, not single answers", d: "Answer the way you work, the same way each time. Blanket extreme answers are the signature of faking. [[landers2011]]" },
     { imp: "less", t: "Ask for an accommodation before you start", d: "Virginia gives a right to a reasonable accommodation, and HireVue shows its request button before the interview starts. [[va_accom hv_faq]]" },
     { imp: "less", t: "A flag goes to a person", d: "Every vendor says a person makes the decision. If you're flagged, offer to walk through your work live. [[hr_detect]]" },
-    { imp: "skip", t: "Skip only with evidence", d: "USA Hire is out of reach without citizenship, and HireVue's AI ignores face and tone. Everything else stays in. [[cfr73 hv_explain]]" }
+    { imp: "skip", t: "Skip only with evidence", d: "USA Hire tests only federal applicants, and no federal job is in your tracker. HireVue's AI ignores face and tone. Everything else stays in. [[usahire hv_explain]]" }
   ];
 
   G.method = {
