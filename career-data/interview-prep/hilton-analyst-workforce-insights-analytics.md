@@ -66,15 +66,15 @@ Typical: 3 to 4 steps after the application (sometimes a recorded video, a recru
 
 ### Case or exercise with the team (More important)
 - What they probe: analysis of a small data set, a clear story and a recommendation, and calm answers to follow-ups [candidate reports only, 4 of 9] (as of 2023 to 2025; [4] [5] [6] [7]).
-- Questions reported: a take-home case on a small data set, presented with follow-up questions (LAUNCH, 2023) ([4]); dummy HR data sets like those the HR team uses, with analysis and presentations, plus a question on analyzing several data sets at once with DAX in Power BI (HR Data Analyst, EMEA, 2024) ([5]); a final case building a PowerPoint from data (Launch Analyst, 2025) ([7]); a case with the broader team (Analyst, Nov 2025) ([6]) [candidate reports only].
-- Follow-up depth: four follow-up questions after the LAUNCH case presentation, topics not given (as of 2023-11; [4]); for the DAX question, how far it went is not reported (as of 2024-11; [5]).
+- Questions reported: a take-home case on a small data set, presented with follow-up questions (LAUNCH, 2023) ([4]); dummy HR data sets like those the HR team uses, with analysis and presentations, plus a question on analyzing several data sets at once with DAX in Power BI (HR Data Analyst, EMEA, 2024) ([5]); a final case building a PowerPoint from data (Launch Analyst, 2025) ([7]); a case with the broader team (Analyst, Aug 2026 or Nov 2025: search summaries disagree) ([6]) [candidate reports only].
+- Follow-up depth: four follow-up questions after the LAUNCH case presentation; two reported were which strategies you used for the case and whether anything in the data surprised you (as of 2023-11; [4]) [candidate reports only]; for the DAX question, how far it went is not reported (as of 2024-11; [5]).
 - What a strong answer shows:
   - Data checks first (duplicates, rehires, missing departments, dates), then the trend, then one recommendation with its number.
   - Hide or group very small counts so that no person can be identified [inferred from JD: HR data].
   - In Power BI terms: an employee table and an events table joined on employee ID, and a measure for headcount on a date [inferred from JD].
 
 ### Online Excel or SQL test (Less important)
-- No Hilton candidate report mentions one; an undated third-party prep site claims a 45-minute SQL and Excel video round (as of 2026-12-23, date read; [8]). No reports either way for this team.
+- No Hilton candidate report mentions one. A third-party prep site's AI-generated practice page, which says it is not a verified candidate account, mentions on-the-spot problem solving with complex data sets and gives no length or platform (as of 2025-06-04; [8]). No reports either way for this team.
 - The topics are still More important, because the posting requires Excel and names SQL (as of 2026-12-23; [1]).
 - Follow-up depth: not reported.
 
@@ -91,8 +91,8 @@ Typical: 3 to 4 steps after the application (sometimes a recorded video, a recru
 ## Company facts (Less important; first three bullets More important)
 
 - More important: Hilton is a hotel company with 28 brands, more than 9,600 properties and about 1.4 million rooms in 144 countries and territories; comparable RevPAR rose 5.8% and net unit growth was 6.0% in Q3 2026 (as of 2026-09-30; [11]). Its team members work in managed and franchised hotels and in corporate offices (as of 2026-11-12; [12]).
-- More important: The team is Corporate HR's Insights & Analytics team, under the Director, HR Analytics & Forecasting. It serves HR teams, the HR Analytics team and HR Technology, from Oracle HCM, Oracle Recruiting Cloud and OTBI (as of 2026-12-23; [1]). Hilton has about 500,000 team members and expects about 130,000 hires in 2026 across managed, franchised and corporate (as of 2026-11-12; [12]).
-- More important: Recent news: No. 1 on the World's Best Workplaces list for the second year in a row (Nov 2026; [12]); Jeff Moore named EVP and CTO, with AI agents in Hilton's tech plans (Oct 2026; [11] [14]); the stock listing moved to Nasdaq, ticker HLT, from 2026-11-05 (as of 2026-10-20; [13]); Apartment Collection by Hilton launched (Jan 2026; [17]). Layoffs: none found for Hilton in 2026 (as of 2026-12-23; [15]).
+- More important: The team is Corporate HR's Insights & Analytics team, under the Director, HR Analytics & Forecasting. It serves HR teams, the HR Analytics team and HR Technology, from Oracle HCM, Oracle Recruiting Cloud and OTBI (as of 2026-12-23; [1]). Hilton has about 500,000 team members and estimates that about 130,000 were hired in 2026 across managed, franchised and corporate (as of 2026-11-12; [12]).
+- More important: Recent news: No. 1 on the World's Best Workplaces list for the second year in a row (Nov 2026; [12]); a new EVP and CTO named, with AI agents in Hilton's tech plans (Oct 2026; [11] [14]); the stock listing moved to Nasdaq, ticker HLT, from 2026-11-05 (as of 2026-10-20; [13]); Apartment Collection by Hilton launched (Jan 2026; [17]). Layoffs: none found for Hilton in 2026 (as of 2026-12-23; [15]).
 - Less important: Marriott confirmed corporate job cuts in October 2026 (as of 2026-10-28; [15]) while Hilton keeps hiring; use it only as background for "why Hilton".
 - Less important: A Hilton HR data listing describes preparing HR and labor data for upload into Oracle HCM Cloud and reporting vacancy rates (as of 2026-12-23; [16]) [search summary].
 
@@ -100,7 +100,7 @@ Typical: 3 to 4 steps after the application (sometimes a recorded video, a recru
 
 1. Which systems feed the recurring reports today, Oracle HCM, Oracle Recruiting Cloud or OTBI, and where do their numbers most often disagree? [the posting names all three, [1]]
 2. How does the team define turnover: which denominator, and does the data cover managed hotel team members or corporate only? [the posting names turnover; Hilton counts team members across managed, franchised and corporate, [1] [12]]
-3. With about 130,000 hires expected in 2026, which recruiting measures does leadership watch most, such as time to fill or offer acceptance? [[12]]
+3. With an estimated 130,000 team members hired in 2026, which recruiting measures does leadership watch most, such as time to fill or offer acceptance? [[12]]
 4. Which weekly or monthly report takes the most manual work today, and could automating it be a first project? [automation is a core duty, [1]]
 5. Hilton named a new CTO and talks about AI agents. Does the HR analytics team use AI tools in reporting yet, and under what rules? [[11] [14]]
 

@@ -109,7 +109,6 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topic": "iac",
     "match": [
       "tainted",
-      "taint",
       "untaint"
     ],
     "short": "A resource Terraform plans to destroy and create again, because its creation may not have finished cleanly.",

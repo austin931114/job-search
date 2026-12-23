@@ -21,7 +21,9 @@
     "m-syscall2": { t: "man page: syscall(2)", u: "https://man7.org/linux/man-pages/man2/syscall.2.html" },
     "n-procstat": { t: "man page: proc_pid_stat(5)", u: "https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html" },
     "n-vdso": { t: "man page: vdso(7)", u: "https://man7.org/linux/man-pages/man7/vdso.7.html" },
-    "k-kthreads": { t: "Linux kernel docs: Reducing OS jitter due to per-cpu kthreads", u: "https://docs.kernel.org/admin-guide/kernel-per-CPU-kthreads.html" }
+    "k-kthreads": { t: "Linux kernel docs: Reducing OS jitter due to per-cpu kthreads", u: "https://docs.kernel.org/admin-guide/kernel-per-CPU-kthreads.html" },
+    // Added by the review on 2026-12-23.
+    "k-dpath": { t: "Linux kernel source: fs/d_path.c (a deleted file's path gets \" (deleted)\")", u: "https://raw.githubusercontent.com/torvalds/linux/master/fs/d_path.c" }
   });
   G.topicGroups.push({ id: "inside", title: "Inside Linux: what SRE screens ask" });
   G.topics = G.topics.concat([
@@ -65,7 +67,7 @@
         "A program starts another program and passes on descriptors it should not have, such as a listening socket, so the port stays busy after a restart. Opening with `O_CLOEXEC` prevents it. [[m-open m-execve]]"
       ],
       cmds: [
-        { c: "sudo ls -l /proc/PID/fd", m: "Every descriptor of the process and what it points to. `socket:[12345]` is a connection, `(deleted)` a removed file. [[v-procfd]]" },
+        { c: "sudo ls -l /proc/PID/fd", m: "Every descriptor of the process and what it points to. `socket:[12345]` is a socket, such as a network connection, and `(deleted)` after a path is a removed file. [[v-procfd k-dpath]]" },
         { c: "sudo lsof -p PID", m: "The same, with file names, ports and types. [[m-lsof]]" },
         { c: "sudo lsof +L1", m: "Open files that were deleted. [[m-lsof]]" },
         { c: "stat FILE", m: "The inode number, the number of links, the size and the times. [[m-stat]]" }

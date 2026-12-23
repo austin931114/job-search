@@ -566,7 +566,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "The OAuth rules to cite now, where OAuth 2.1 stands, and why passkeys come up more often.",
     "when": "About 3 minutes",
     "summary": [
-      "Cite RFC 9700 (January 2025) as today's OAuth best practice: no implicit grant, never the password grant, and PKCE in every public client.",
+      "Cite RFC 9700 (January 2025) as today's OAuth best practice: don't use the implicit grant, never use the password grant, and use PKCE in every public client.",
       "OAuth 2.1 is still an IETF draft (as of December 2026), so say \"OAuth 2.0 with the RFC 9700 rules\".",
       "Passkeys are now common at large consumer services, so a sign-in case can involve one."
     ],
@@ -574,7 +574,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "RFC 9700, the OAuth 2.0 Security Best Current Practice, came out in January 2025. It drops the implicit grant (the token came back in the address bar) and the password grant (the app asks for the user's password itself), and asks for PKCE in every public client, meaning an app that can't keep a secret. The topic \"OAuth 2.0 and OpenID Connect\" has the spoken answer.",
+          "RFC 9700, the OAuth 2.0 Security Best Current Practice, came out in January 2025. It says clients should not use the implicit grant (the token came back in the address bar) and must never use the password grant (the app asks for the user's password itself). Every public client, meaning an app that can't keep a secret, must use PKCE, and it is recommended for the others. The topic \"OAuth 2.0 and OpenID Connect\" has the spoken answer.",
           "A passkey is a key pair made for one site: the site keeps only the public key, and the private key stays on the device or in the user's password manager. It works only on the domain it was made for, so a fake site can't phish it. In a support case, ask which device or password manager holds it: a synced passkey follows the user's account to a new phone, a device-bound one does not."
         ],
         "tier": "more"
@@ -595,7 +595,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Which document do you cite for OAuth best practice, and what are its three main rules?",
-        "a": "RFC 9700 from January 2025: no implicit grant, never the password grant, and PKCE in every public client. OAuth 2.1 puts the same rules in one place, but it is still a draft."
+        "a": "RFC 9700 from January 2025: don't use the implicit grant, never use the password grant, and use PKCE in every public client. OAuth 2.1 puts the same rules in one place, but it is still a draft."
       },
       {
         "q": "Why is a passkey hard to phish?",
@@ -884,8 +884,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "IBM completed its purchase of HashiCorp in February 2025, and Terraform is still under BUSL 1.1 (Business Source License), which is source-available rather than open source. OpenTofu is the open-source fork, so ask which one the customer runs.",
-          "S3 state locking with `use_lockfile = true` (Terraform 1.11) is in \"Terraform state and the lock\"; DynamoDB locking is deprecated but still works in 1.17 (as of December 2026).",
-          "HashiCorp reported a credential issue in its CI systems in December 2026 (HCSEC-2026-64) and found no compromised releases; OpenTofu advised lock files and pausing automatic provider upgrades. A committed `.terraform.lock.hcl` fixes each provider's version and checksums, so a changed download fails instead of running."
+          "S3 state locking with `use_lockfile = true` (generally available since Terraform 1.11, February 2025) is in \"Terraform state and the lock\"; DynamoDB locking is deprecated but still works in 1.17 (as of December 2026).",
+          "In December 2026 HashiCorp found that credentials in its internal CI systems had been exposed (HCSEC-2026-64). It found no sign that published releases or its signing keys were compromised, and self-managed Terraform wasn't affected. But it suspended HCP Terraform, its hosted service, from December 9 to December 15, and brought it back with auto-apply (applying a plan without a person approving it) turned off, so each customer turns it back on. HashiCorp and OpenTofu both advised lock files and pausing automatic provider upgrades. A committed `.terraform.lock.hcl` fixes each provider's version and checksums, so a changed download fails instead of running."
         ],
         "tier": "more"
       },
@@ -894,7 +894,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Ephemeral values and write-only arguments (Terraform 1.10 and 1.11, OpenTofu 1.11) keep secrets out of state.",
           "Terraform 1.16 (August 2026) allows import blocks in child modules, and 1.17 (October 2026) is the newest (as of December 2026).",
-          "CDK for Terraform was deprecated in December 2025, and HCP Terraform's legacy free plan ended in March 2026."
+          "CDK for Terraform was deprecated on December 10, 2025, and HCP Terraform's legacy free plan ended on March 31, 2026, when organizations still on it moved to the newer free tier."
         ],
         "tier": "less"
       }
@@ -909,7 +909,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "IBM completes acquisition of HashiCorp", "url": "https://newsroom.ibm.com/2025-02-27-ibm-completes-acquisition-of-hashicorp,-creates-comprehensive,-end-to-end-hybrid-cloud-platform", "why": "February 27, 2025." },
       { "title": "Terraform license", "url": "https://github.com/hashicorp/terraform/blob/main/LICENSE", "why": "BUSL 1.1." },
       { "title": "Terraform S3 backend", "url": "https://developer.hashicorp.com/terraform/language/backend/s3", "why": "`use_lockfile` and the deprecated DynamoDB locking." },
-      { "title": "HCSEC-2026-64", "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844", "why": "The CI security issue, December 2026." },
+      { "title": "HCSEC-2026-64", "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844", "why": "The CI security issue and the HCP Terraform suspension, December 2026." },
+      { "title": "CDK for Terraform repository", "url": "https://github.com/hashicorp/terraform-cdk", "why": "Its end on December 10, 2025." },
+      { "title": "HashiCorp: HCP Terraform's free tier", "url": "https://www.hashicorp.com/blog/continuing-hcp-terraform-s-enhanced-free-tier-experience", "why": "The legacy free plan's end on March 31, 2026." },
       { "title": "OpenTofu: supply chain advice", "url": "https://opentofu.org/blog/supply-chain-26-12-05/", "why": "Relying on lock files." },
       { "title": "Terraform 1.16", "url": "https://www.hashicorp.com/blog/terraform-116-completes-actions-lifecycles-and-brings-imports-into-child-modules", "why": "Imports in child modules." }
     ]
@@ -1033,8 +1035,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "New accounts get $100 in credits at sign-up and up to $100 more, on a free plan with select services, and a free-plan account closes after 6 months or when the credits run out unless it moves to a paid plan (as of December 2026). A billing case about a closed new account often starts here.",
-          "AWS keeps two public lists: services in maintenance take no new customers (for example Cloud9, CloudSearch and Kendra), and services in sunset have an end date (for example WorkMail on March 31, 2027) (as of December 2026). The maintenance page mixes announcement and closing dates, so open the service's own page before you quote a date."
+          "Since July 2025, new accounts get $100 in credits at sign-up and up to $100 more, on a free plan with select services, and a free-plan account closes after 6 months or when the credits run out unless it moves to a paid plan. AWS keeps the content of a closed account for 90 days, and an upgrade in that time keeps the account (as of December 2026). A billing case about a closed new account often starts here.",
+          "AWS keeps two public lists: services in maintenance take no new customers (for example Cloud9, CloudSearch and Kendra), and services in sunset have an end date (for example WorkMail on March 31, 2027) (as of December 2026). The maintenance page gives the day of the announcement, which can come before the day a service stops taking new customers, so open the service's own page before you quote a date."
         ],
         "tier": "more"
       },
@@ -1050,14 +1052,19 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A customer's new account was closed after a few months. They never picked a paid plan. Why?",
-        "a": "On the free plan, an account closes after 6 months or when its credits run out, unless it moves to a paid plan. I'd check the plan and the credit balance, then explain how to move to a paid plan."
+        "a": "On the free plan, an account closes after 6 months or when its credits run out, unless it moves to a paid plan. I'd check the plan and the credit balance. AWS keeps the content for 90 days after the closure, so if they upgrade to a paid plan within that time they keep the account and its resources."
       }
     ],
     "sources": [
       { "title": "AWS Free Tier", "url": "https://aws.amazon.com/free/", "why": "Credits and the free plan." },
+      { "title": "AWS What's New: the new Free Tier", "url": "https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/", "why": "Announced July 16, 2025." },
+      { "title": "AWS Billing: Free Tier plans", "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html", "why": "What happens when a free plan ends, and the 90 days." },
       { "title": "AWS services in maintenance", "url": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html", "why": "Services that take no new customers." },
       { "title": "AWS services in sunset", "url": "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html", "why": "Services with an end date." },
-      { "title": "AWS Certification: coming soon", "url": "https://aws.amazon.com/certification/coming-soon/", "why": "SOA-C03 and other exam changes." },
+      { "title": "AWS Certification: coming soon", "url": "https://aws.amazon.com/certification/coming-soon/", "why": "SOA-C03 and its dates." },
+      { "title": "AWS Training and Certification: the CloudOps exam", "url": "https://aws.amazon.com/blogs/training-and-certification/exam-update-and-new-name-for-operations-certification/", "why": "Containers are in scope for SOA-C03." },
+      { "title": "AWS Certified Advanced Networking - Specialty", "url": "https://aws.amazon.com/certification/certified-advanced-networking-specialty/", "why": "The last day, December 31, 2026." },
+      { "title": "AWS Certification FAQs", "url": "https://aws.amazon.com/certification/faqs/", "why": "Exam fees, and recertification every three years." },
       { "title": "AWS Training and Certification: AI certifications and security update", "url": "https://aws.amazon.com/blogs/training-and-certification/big-news-aws-expands-ai-certification-portfolio-and-updates-security-certification/", "why": "AIP-C01 and the end of Machine Learning Specialty." },
       { "title": "AWS Training and Certification: September 2026 offerings", "url": "https://aws.amazon.com/blogs/training-and-certification/september-2026-new-offerings/", "why": "SAP-C03 and DVA-C03." }
     ]

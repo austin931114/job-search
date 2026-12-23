@@ -39,10 +39,10 @@ Some skills scored Shallow only because the tool looked for the wrong words or h
 
 ### Second check of the counts
 
-A second review on 2026-12-23 read the lines each pattern matched and found patterns that counted the wrong words. The tool now has word boundaries and skips these cases:
+A second review on 2026-12-23 read the lines each pattern matched and found patterns that counted the wrong words. The tool now has word boundaries and skips these cases. The numbers after "now" are the ones this check found. The review at the end of this note ("Review 2026-12-23") read every matched line again and changed several of them; the rest of this note uses the review's numbers.
 
 - "ad tech" matched "broad technical" and "Lead technical", "programmatic" matched grant and program text, and "SSP" matched "System Security Plans". Ad tech: 8 postings, now 4.
-- "hospital" matched "Hospitality", benefits lines such as "Critical Illness, Accident, and Hospital" counted, and so did "patient" as a trait and an industry list. Healthcare: 34, now 24. Two of the 24 are weak: a veterinary staffing firm and a lab supplier's buyer.
+- "hospital" matched "Hospitality", benefits lines such as "Critical Illness, Accident, and Hospital" counted, and so did "patient" as a trait and an industry list. Healthcare: 34, now 24. (The review below found a veterinary staffing firm among these 24 and a health insurer missing from them, so the count stays 24 with different postings.)
 - "data privacy" matched an employer's arbitration notice for applicants. Privacy rules: 13, now 10. HIPAA is named in 5, PII and PHI in 1 each, GDPR in none.
 - "Copilot" counted Microsoft 365 Copilot and Copilot Studio. AI coding tools: 22, now 20.
 - "feedback to" and "feedback loop" matched general feedback lines. Product feedback and voice of the customer: 26, now 18.

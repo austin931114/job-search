@@ -451,7 +451,7 @@ Backblaze
 25. Backblaze jobs page (older values list), https://www.backblaze.com/company/jobs, undated, snippet. Employer page.
 26. Backblaze, Q3 2026 results, SEC 8-K exhibit 99.1, https://www.sec.gov/Archives/edgar/data/1462056/000162828026068866/ex991blze20260930earningsp.htm, 2026-11-02, read. Investor relations.
 27. Backblaze, "Backblaze Announces Second Quarter 2026 Financial Results", https://ir.backblaze.com/news/news-details/2026/Backblaze-Announces-Second-Quarter-2026-Financial-Results/default.aspx, 2026-08-03, read. Investor relations.
-28. Backblaze, "Backblaze Appoints Anuj Kumar as Chief Revenue Officer", https://ir.backblaze.com/news/news-details/2026/Backblaze-Appoints-Anuj-Kumar-as-Chief-Revenue-Officer/default.aspx, 2026-04-13, snippet. Investor relations.
+28. Backblaze, release on the new Chief Revenue Officer (title shortened), Business Wire, https://www.businesswire.com/news/home/20260413964416/en, 2026-04-13, snippet. Investor relations. (Changed on 2026-12-23, review: the earlier title and link carried the executive's name.)
 29. Blocks and Files, "Backblaze doubles up on sales chiefs to chase AI storage demand", https://www.blocksandfiles.com/public-cloud/2026/04/15/backblaze-doubles-up-on-sales-chiefs-to-chase-ai-storage-demand/5217702, 2026-04-15, snippet (paywall redirect). News.
 30. Blocks and Files, "Backblaze gets $335 million CoreWeave bonanza", https://www.blocksandfiles.com/public-cloud/2026/06/23/backblaze-gets-335-million-coreweave-bonanza/5260288, 2026-06-23, snippet. News.
 31. SDxCentral, "CoreWeave enlists Backblaze for massive cloud storage expansion", https://www.sdxcentral.com/news/coreweave-enlists-backblaze-for-massive-cloud-storage-expansion/, 2026-06, snippet. News.

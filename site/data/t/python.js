@@ -270,6 +270,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Late binding in closures",
     "full": "",
     "topic": "python",
+    "local": true,
     "match": [
       "late binding",
       "closure"

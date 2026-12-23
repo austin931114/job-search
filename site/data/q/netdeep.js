@@ -2872,7 +2872,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "less"
     },
-    "q": "Under heavy load, new clients of a Linux server sometimes get \"connection refused\" or must try again, while existing users are fine and the CPU is calm. The app takes new connections from its socket slowly. What is the likely cause?",
+    "q": "Under heavy load, new clients of a Linux server sometimes need one or more extra seconds to connect, or time out and try again, while existing users are fine and the CPU is calm. The app takes new connections from its socket slowly. What is the likely cause?",
     "o": [
       "The queue of connections waiting for the app to accept them is full",
       "A security group blocks the new clients",
@@ -2882,10 +2882,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A listening socket keeps a queue of connections that finished the handshake but that the app has not accepted yet. Its length is the backlog that the app passes to `listen`, capped by `net.core.somaxconn`. When the queue is full, a new client may get \"connection refused\", or its request is ignored so that a retry may succeed. The lasting fix is an app that accepts faster, then a larger backlog.",
+    "e": "A listening socket keeps a queue of connections that finished the handshake but that the app has not accepted yet. Its length is the backlog that the app passes to `listen`, capped by `net.core.somaxconn`. When the queue is full, Linux by default does not refuse a new TCP client: it ignores the request, the client sends it again a second or more later, and that later try may get in. That is the wait the clients see. The lasting fix is an app that accepts faster, then a larger backlog.",
     "w": [
       "",
-      "A blocking rule would stop the clients every time, not only under load, and it would cause a timeout, not \"refused\".",
+      "A blocking rule would stop those clients every time, not only under load.",
       "A TTL decides how long others keep the DNS answer. The clients already reached the server.",
       "An MTU problem makes large packets vanish. It does not depend on how many clients connect at once."
     ],

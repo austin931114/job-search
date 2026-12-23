@@ -28,20 +28,20 @@
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application review | CV, a questionnaire and skills assessments | Nobody | Basic fit | Solen [2] |
-| 2 | Recruiter conversation | Video; a Solen screen was 30 minutes on Microsoft Teams | Recruiter | Experience, pay, remote setup | Solen [2]; Solen recruiting job [10] |
+| 2 | Recruiter conversation | Video; a Solen screen was 30 minutes on Microsoft Teams | Recruiter | Experience, pay, remote setup | Solen [2]; Solen recruiting job, 2025 [10] |
 | 3 | Functional interview | Not reported | Likely someone from Trackit's support or implementation side | How you would do the job | Solen [2] |
-| 4 | Case study | An assignment you present; the brief for this job is not reported | Interviewers | Ownership, clear thinking | Solen [2]; Solen sourcing job [10] |
+| 4 | Case study | An assignment you present; the brief for this job is not reported | Interviewers | Ownership, clear thinking | Solen [2]; Solen intern, 2025 [10] |
 | 5 | Career-history deep dive | Not reported | Not reported | Your record, job by job | Solen [2] |
 | 6 | Offer | Solen says it moves quickly at this stage | Recruiter | Terms | Solen [2] |
 
-Typical: 4 conversations after the application review. Solen publishes no timeline, and no report gives the time to offer (as of 2026-12-23; [2], [10]). Whether the six steps apply to portfolio companies such as Trackit, or only to Solen's own staff, is not stated ([2]).
+Typical: 4 conversations after the application review. Solen publishes no timeline, and no report gives the time to offer (as of 2026-12-23; [2], [10]). Glassdoor's stages for Solen's 4 interviews: one on one 40%, skills test 20%, phone 20%, personality test 20% (as of 2026-06-26; [10]) [candidate reports only]. Whether the six steps apply to portfolio companies such as Trackit, or only to Solen's own staff, is not stated ([2]).
 
 ## What each round tests, and how to prepare (More important)
 
 ### Application review and recruiter conversation (More important)
 - Solen says it wants to know who you are before it asks to meet you (as of 2026-12-23; [2]). Only candidates selected for an interview are contacted. Official mail comes only from Solen's own company domain (solensoftwaregroup.com), and Solen never asks for payment or bank details (as of 2026-12-22; [1]).
 - Pay is not posted (as of 2026-12-22; [1]), so expect the pay question on the call: ask for the range first, then answer with a range of your own (`hire-pay`). A separate skills assessment may still come by email [inferred].
-- Reported (1 report, a Solen recruiting job, year not shown): a 30-minute Teams video call with basic questions: your experience in the field, the hardest role you had recruited for, and whether you had used a named recruiting tool; follow-ups: not reported (as of 2026-12-23; [10]) [candidate reports only]. For this job, expect the same shape: your support experience, your hardest case, the ticket tools you know [inferred].
+- Reported (2 reports): a Talent Acquisition Specialist in Toronto had a 30-minute Teams video call with basic questions and no behavioral or situational ones: tell me about yourself, your experience in the field, the hardest role you had recruited for, and whether you had used a named recruiting tool; follow-ups: not reported (as of 2025-09-05; [10]). An Account Executive had a phone screen, then the hiring manager, who asked how to structure a go-to-market strategy, then a personality assessment and 5 essay questions (as of 2026-06-26; [10]) [candidate reports only]. For this job, expect the same shape: your support experience, your hardest case, the ticket tools you know, and possibly a written assessment [inferred].
 - Your angle: 60 seconds on why customer success after data and AI engineering, and a clear pay answer.
 
 ### Functional interview (More important)
@@ -51,7 +51,7 @@ Typical: 4 conversations after the application review. Solen publishes no timeli
 - One level deeper: for an escalation, what you checked first and how you updated the agency while waiting; for training, how you checked that people could do the task afterward.
 
 ### Case study (More important)
-- Reported (1 report, a Solen sourcing job, year not shown): the candidate completed a company sourcing assignment and presented it; one question asked how a company fits Solen's "Strike Zone", which appears to be Solen's word for the companies it wants to buy; follow-ups: not reported (as of 2026-12-23; [10]) [candidate reports only].
+- Reported (1 report, a Solen intern who accepted the offer): the candidate got Solen's criteria for the companies it targets, completed a company sourcing assignment and presented it, explaining why each company fit; one question asked how a company fits Solen's "Strike Zone", which appears to be Solen's word for the companies it wants to buy; follow-ups: not reported (as of 2025-09-11; [10]) [candidate reports only].
 - For this job [inferred from JD]: an agency's drivers cannot log attendance after a release. Write the first reply, the escalation ticket, and the closing note. Then outline a module rollout: who to train in what order, how to check they can do the task, and which guide or short video to leave behind.
 - Ask the recruiter for the format, the time allowed, and who will be in the room.
 
@@ -60,7 +60,7 @@ Typical: 4 conversations after the application review. Solen publishes no timeli
 - Prepare [inferred]: for each job, the goal, the result with a number, the low point and what you learned, what your manager would say, and why you left. Keep the dates in order and the layoff account short and calm.
 
 ### Offer (Less important)
-- Solen says it moves quickly at the offer stage when you match (as of 2026-12-23; [2]). One Solen candidate was promised a follow-up within 1 to 2 weeks that never came, so follow up politely if a date passes (as of 2026-12-23; [10]) [candidate reports only].
+- Solen says it moves quickly at the offer stage when you match (as of 2026-12-23; [2]). One Solen candidate was promised a follow-up within 1 to 2 weeks that never came (as of 2025-09-05; [10]), and another heard nothing after the essays (as of 2026-06-26; [10]) [candidate reports only], so follow up politely if a date passes.
 
 ## Values and the behavioral round (Less important)
 

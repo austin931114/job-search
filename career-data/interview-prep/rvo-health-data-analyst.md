@@ -5,10 +5,10 @@
 **Report:** [050](../reports/050-rvo-health-2026-12-18.md)
 **Tracker:** #50, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-18 ([20])
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (interview reports, read as search summaries) plus 2 Glassdoor reports from other health employers used for shape only, 0 Blind posts (not searched), 0 Reddit threads (searched; none returned), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched with "面经"), 0 other candidate reports, 7 employer pages, 8 news and other (6 candidate reports in all, 1 of them from 2025 or 2026); plus 2 repository files. Blind and Indeed were not searched.
+**Sources:** 4 Glassdoor reviews (interview reports, read as search summaries) plus 2 Glassdoor reports from other health employers used for shape only, 0 Blind posts (not searched), 0 Reddit threads (searched; none returned), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched with "面经"), 0 other candidate reports, 7 employer pages, 8 news and other (6 candidate reports in all, 2 of them from 2025 or 2026); plus 2 repository files. Blind and Indeed were not searched.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: one April 2026 analyst report gives the steps but no questions; the other reports are for other roles or undated.
-**Process in one line:** recruiter call, hiring manager, team interview, a technical interview rated average, then an executive interview, about 5 rounds (1 analyst report, April 2026); a marketing candidate's 4 rounds took over a month; one round may be in person in Charlotte, NC.
+**Evidence strength:** Weak: one April 2026 analyst report gives the steps but no questions; the other reports are for other roles (marketing in June 2026, UX research in 2023) or undated.
+**Process in one line:** recruiter call, hiring manager, team interview, a technical interview rated average, then an executive interview, about 5 rounds (1 analyst report, April 2026); a June 2026 marketing candidate's 4 rounds took over a month; one round may be in person in Charlotte, NC.
 **Study first:** [SQL](../../site/subject.html?id=sql), [Statistics and experiments](../../site/subject.html?id=stats), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics)
 **Biggest risk:** the strategic half of the job (experiments, decision engines, LTV, retention and churn) is missing from your CV, and the hiring manager and executive rounds are where it will be tested.
 
@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: about 4 to 5 rounds; a marketing candidate's process took over a month and felt a little long (year not visible; [5]), and a Senior UX Researcher had interviews cancelled several times before hearing that someone else was hired (year not visible; [6]) [candidate reports only]. Dataford, an aggregator, rates RVO Health interviews 5.1 out of 10 for difficulty from 40 reports (as of 2026; [9]). RVO plans to fill this job by 2027-02-18 (as of 2026-12-18; [1]).
+Typical: about 4 to 5 rounds; a marketing candidate's process took about four rounds over more than a month and felt a little long (as of 2026-06; [5]), and a Senior UX Researcher had interviews cancelled several times before hearing that someone else was hired (as of 2023-07; [6]) [candidate reports only]. Dataford, an aggregator, rates RVO Health interviews 5.1 out of 10 for difficulty from 40 reports (as of 2026; [9]). RVO plans to fill this job by 2027-02-18 (as of 2026-12-18; [1]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -125,8 +125,8 @@ Missing from the site:
 2. Evaluation report 050, [../reports/050-rvo-health-2026-12-18.md](../reports/050-rvo-health-2026-12-18.md), 2026-12-18 (form questions, CV match, news search). repository file
 3. RVO Health, Company, https://www.rvohealth.com/company, accessed 2026-12-23. employer page
 4. Glassdoor, review RVW103531738 (analyst, April 2026), https://www.glassdoor.com/Interview/RVO-Health-Interview-E7975232-RVW103531738.htm, search summary, 2026-12-23. candidate report
-5. Glassdoor, RVO Health interview questions (marketing role; a basic screen with a repeating third round), https://www.glassdoor.com/Interview/RVO-Health-Interview-Questions-E7975232.htm, search summaries, 2026-12-23. candidate reports
-6. Glassdoor Italy, review RVW78166195 (Senior UX Researcher, interviews cancelled several times), https://www.glassdoor.it/Colloquio/RVO-Health-Colloquio-E7975232-RVW78166195.htm, search summary. candidate report
+5. Glassdoor, RVO Health interview questions (marketing role; a basic screen with a repeating third round), https://www.glassdoor.com/Interview/RVO-Health-Interview-Questions-E7975232.htm, with review RVW104220754 (marketing, 2026-06-02, about four rounds over more than a month), https://www.glassdoor.co.uk/Interview/RVO-Health-Interview-E7975232-RVW104220754.htm, search summaries, 2026-12-23. candidate reports
+6. Glassdoor Italy, review RVW78166195 (Senior UX Researcher, interviews cancelled several times), https://www.glassdoor.it/Colloquio/RVO-Health-Colloquio-E7975232-RVW78166195.htm, 2023-07-12, search summary. candidate report
 7. Glassdoor, Ro Health RVW93846490 and Health Catalyst RVW21644156 (other employers, shape only), https://www.glassdoor.co.uk/Interview/Ro-Health-Interview-E785590-RVW93846490.htm and https://www.glassdoor.com/Interview/Health-Catalyst-Interview-E746219-RVW21644156.htm, search summaries. candidate reports
 8. Glassdoor, RVO Health employee reviews RVW100235093 and RVW104648182, https://www.glassdoor.de/Bewertungen/Bewertungen-RVO-Health-E7975232-RVW100235093.htm and https://www.glassdoor.nl/Reviews/Werknemer-review-RVO-Health-E7975232-RVW104648182.htm, search summary. other
 9. Dataford, RVO Health interview guide (aggregate of 40 reports), https://dataford.io/interview-guides/rvo-health, 2026, search summary. other

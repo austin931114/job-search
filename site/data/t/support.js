@@ -6,6 +6,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Case severity",
     "full": "AWS Support",
     "topic": "support",
+    "local": true,
     "match": [
       "severity",
       "case severity"
@@ -22,7 +23,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "support-case"
     ],
     "topics": [
-      "support"
+      "support",
+      "customers",
+      "itsupport",
+      "cs",
+      "k8s",
+      "netdeep"
     ],
     "roles": [
       "support"
@@ -618,8 +624,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "blameless review",
       "blameless postmortem",
       "postmortem",
-      "post-incident review",
-      "retrospective"
+      "post-incident review"
     ],
     "short": "A review culture that assumes people acted reasonably with what they knew, and asks why the system allowed an error rather than who made it.",
     "more": "People share facts openly only when they are not punished for them. Blameless does not mean hiding facts: the wrong command is recorded, along with the missing check that let it run.",

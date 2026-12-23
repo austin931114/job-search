@@ -2410,6 +2410,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "service-quota",
     "term": "Service quota",
     "topic": "aws-core",
+    "local": true,
     "match": [
       "quota",
       "service quota",
@@ -2427,7 +2428,20 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "lambda"
     ],
     "topics": [
-      "aws-core"
+      "aws-core",
+      "support",
+      "customers",
+      "netdeep",
+      "networking",
+      "deploy",
+      "deployops",
+      "deploytrouble",
+      "iac",
+      "containers",
+      "serverless",
+      "web",
+      "webbase",
+      "design"
     ],
     "roles": [
       "support"

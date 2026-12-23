@@ -242,6 +242,8 @@ No candidate report exists for this exact title or for IT's Governance and Analy
 - The posting's removal from Greenhouse could mean filled, paused or moved; nothing says which.
 - What EE stands for is not stated.
 
+**Review 2026-12-23.** What was wrong, and the correct facts: (1) Row 4 left out a round: the Senior Analytics Engineer's final round lists Tech Execution, Domain, Foundational and a Systems Design Presentation; what Foundational covered is not reported ([32], read in full again 2026-12-23). (2) Row 4's Manager rounds are the round descriptions the candidate received before the onsite, posted as a request for advice, not a report of what was asked ([33]). (3) Both Blind posts show only a month and day, but their page data dates them 2026-07-25 (Senior, replies to 2026-09-04) and 2026-01-31 (Manager) (read 2026-12-23). Confirmed on 2026-12-23: job 8447396 still returns 404 on the Greenhouse API, and its Greenhouse job page, https://job-boards.greenhouse.io/coinbase/jobs/8447396, redirects to the board with an error flag; the board then listed 216 jobs, none titled Data Analytics Engineer (https://boards-api.greenhouse.io/v1/boards/coinbase/jobs, read about 16:10); none of the 216 postings mentions CodeSignal, HackerRank or a timed test (same API with content); coinbase.com still refuses automated reads, and the Wayback Machine has no copy of this posting.
+
 ---
 
 ## 4. Coinbase, Specialist, Custody Product Operations (tracker row 138, score 3.4, Applied 2026-12-23)
