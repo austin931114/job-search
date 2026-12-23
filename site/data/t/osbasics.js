@@ -342,5 +342,66 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "from": [
    "support-reports:group-policy"
   ]
+ },
+ {
+  "id": "smb",
+  "term": "SMB",
+  "full": "Server Message Block",
+  "topic": "osbasics",
+  "match": [
+   "SMB",
+   "SMB signing"
+  ],
+  "short": "The protocol Windows uses for shared folders, on TCP port 445.",
+  "more": "Signing protects each message from tampering. Windows 11 24H2 requires it by default, and Windows Server 2025 for outgoing connections. It costs some speed, but Microsoft advises keeping it on. Over the network a user needs both the share permission and the folder's NTFS permission, and the stricter one counts.",
+  "ex": "`Get-SmbConnection` shows each connection's server, share and SMB version (the dialect).",
+  "vs": "NFS is the usual way to share folders between Linux machines.",
+  "test": "Many small files copy slowly: try `robocopy /MT`, which uses several threads, before you blame the network.",
+  "see": [
+   "ntfs-permission",
+   "nfs"
+  ],
+  "topics": [
+   "osbasics"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "less",
+   "devops": "less"
+  },
+  "from": [
+   "infra-bank-2026-12-23:smb"
+  ]
+ },
+ {
+  "id": "execution-policy",
+  "term": "Execution policy",
+  "topic": "osbasics",
+  "match": [
+   "execution policy",
+   "RemoteSigned",
+   "Set-ExecutionPolicy"
+  ],
+  "short": "The PowerShell setting that decides which scripts may run on a Windows computer.",
+  "more": "The default is Restricted on Windows clients and RemoteSigned on Windows servers. RemoteSigned runs local scripts but asks for a signature on scripts marked as downloaded. Microsoft says it is not a security boundary.",
+  "ex": "`Get-ExecutionPolicy -List` shows the policy for each scope, and `Unblock-File .\\setup.ps1` clears the downloaded mark on a script you trust.",
+  "test": "A downloaded script won't start on a server: check the policy and the downloaded mark before anything else.",
+  "topics": [
+   "osbasics"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "less",
+   "devops": "less"
+  },
+  "from": [
+   "infra-bank-2026-12-23:execution-policy"
+  ]
  }
 ]);

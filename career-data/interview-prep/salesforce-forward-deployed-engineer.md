@@ -116,7 +116,7 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 - Can skip: none. No source shows a round that leaves out a listed topic. Networking, Linux and data center topics are left off because the posting does not ask for them; there are no reports either way.
 
 Missing from the site:
-- Salesforce platform basics: objects, permission sets and sharing, governor limits, bulk-safe Apex. A 2026 report says managers test the platform.
+- Salesforce platform basics: objects, permission sets and sharing, governor limits, bulk-safe Apex. A 2026 report says managers test the platform ([13]).
 - Agentforce building blocks: topics, instructions, actions, the reasoning engine, Agentforce Builder and Agent Script, testing, Observability and the trust layer.
 - Data 360 and zero-copy access to Snowflake and Databricks: the posting's data pipelines.
 - Flow: Salesforce's no-code automation, which agents call next to Apex.

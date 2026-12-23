@@ -27,8 +27,8 @@
         rows: [
           ["A case on business data", "16 of 21 descriptions, 9 of them as a take-home [[count]]", "Whether you find what matters in the data and recommend one thing"],
           ["Walkthrough or presentation of your work", "7 of 21 [[count]]", "Whether you can defend your choices, and change the work when asked"],
-          ["Hiring manager", "30 minutes at Clipboard [[clip_job]]", "Ownership, judgment, and how you work when the task is unclear"],
-          ["Panel or senior leader", "A panel in 4 of 21, a senior leader in 2 of 21 [[count]]", "Fit with the team and the business"],
+          ["Hiring manager", "3 of 21, and 30 minutes at Clipboard [[count clip_job]]", "Ownership, judgment, and how you work when the task is unclear"],
+          ["Panel or senior leader", "A panel or onsite in 4 of 21, a senior leader in 2 of 21 [[count]]", "Fit with the team and the business"],
           ["Timed SQL or Excel test", "1 of 21, at LinkedIn [[count g_linkedin]]", "Speed with the tools"]
         ]
       },
@@ -36,7 +36,7 @@
       more: [
         "**Clipboard prints its steps.** First a review of your application, looking for things you built, automated or owned. Then a take-home of about 2 hours, with 48 hours to hand it in, on a fictional company with a mock website and a CRM. AI tools are encouraged. Then a 30-minute walkthrough: you demo what you built, explain your decisions and make a small live change. Then 30 minutes with the manager. Some people also talk with an executive, and then come references. [[clip_job]]",
         "**Kin** names interviews with recruiters, hiring managers and team members, and a skills assessment \"if applicable\", without saying what kind. [[kin_job]]",
-        "**Leidos** reports, all for other jobs, describe panels of two to four people with questions about your resume. None mentions a take-home. [[count g_leidos]]",
+        "**Leidos** reports, all for other jobs, describe behavioral and resume questions. Three of the four describe panels: interviewers in pairs in one report, three or more people in another. None mentions a take-home. [[count g_leidos]]",
         "**People read the work.** Clipboard says that people, not AI, review every case. They look for ownership, clarity and judgment, and say there is rarely one right answer. [[clip_hire]]"
       ],
       breaks: [
@@ -54,7 +54,7 @@
         { q: "\"Why sales operations?\"", a: "One reason from your past (you liked fixing the data and the process behind a number), and one about this team." }
       ],
       q: "The recruiter asks: \"Do you have any questions about our process?\"",
-      a: "Yes, three. First, what is the case like? Is it a file and a question, or something that I build? Second, how long do you expect it to take, and may I use AI tools? If I may, would you like a short note on how I used them and how I checked the results? Third, who is in the walkthrough, and will they ask me to change something live? That tells me whether to bring a few slides or a running system. I'd also like to know what the manager round focuses on, and whether there's a talk with a senior leader at the end. And one about the job itself: what does a great first three months look like? That tells me which part of the case matters most to you.",
+      a: "Yes, a few. First, what is the case like? Is it a file and a question, or something that I build? Second, how long do you expect it to take, and may I use AI tools? If I may, would you like a short note on how I used them and how I checked the results? Third, who is in the walkthrough, and will they ask me to change something live? That tells me whether to bring a few slides or a running system. I'd also like to know what the manager round focuses on, and whether there's a talk with a senior leader at the end. And one about the job itself: what does a great first three months look like? That tells me which part of the case matters most to you.",
       basis: "sample",
       s: "clip_job count"
     },
@@ -72,13 +72,13 @@
           ["What you get", "A file of accounts, deals or activity, and a question", "A fictional company: a mock website, a CRM, and a task [[clip_job]]"],
           ["What you hand in", "A short answer with numbers, a few slides or a sheet", "Something that runs, a readme, and a note on your choices"],
           ["Where it goes wrong", "Counting duplicates twice, then a confident wrong number", "A script that writes bad data, or runs twice and doubles it"],
-          ["What they grade", "Structure, thought process and a data mindset [[b_linkedin]], and a clear thesis backed by the data [[count]]", "Ownership, clarity and judgment [[clip_hire]], plus care with data and how you checked the AI's work [[clip_job]]"]
+          ["What they look for", "Structure, thought process and a data mindset, in advice on Blind for a LinkedIn case [[b_linkedin]], and a clear thesis backed by the data, in a prep guide [[count]]", "Ownership, clarity and sound judgment, which Clipboard looks for in every case [[clip_hire]], and care with data and with checking AI work, which its posting asks for [[clip_job]]"]
         ]
       },
       why: "A take-home is in 9 of 21 descriptions, and a case of some kind in 16. [[count]] The build kind is the one at Clipboard, where it is the second of five published steps, before the walkthrough. [[clip_job]]",
       more: [
         "**Time.** Clipboard asks for about 2 hours, within 48 hours. [[clip_job]] One other report names about 6 hours, and another says 8 to 12 hours for thorough work. [[count]] Stop near the time they asked for, and write down what you would do next.",
-        "**A published practice task.** One hiring vendor publishes a small fictional CRM file with planted problems: a possible duplicate, a missing lead status, an owner change without a note, a routing case with no rule, an activity date before the created date, and one approved exception that is not a defect. You sort each record and plan a safe change. [[opus_ws]] It is a good model of what a build or a data cleanup case looks for.",
+        "**A published practice task.** One hiring vendor publishes a small fictional CRM file with planted problems: a possible duplicate, a missing lead status, a lead with no company, a customer whose open status the policy does not cover, an owner change without a note, a routing case with no rule, an activity date before the created date, and one approved exception that is not a defect. You sort each record and plan a safe change. [[opus_ws]] It is a good model of what a build or a data cleanup case looks for.",
         "**No employer publishes a score sheet** in what we read. The vendor above rates four things as Strong, Adequate or Weak, to guide a discussion rather than to give a score: telling a defect from a decision, applying the policy exactly, testing and recovery, and the note to a sales leader. [[opus_ws]]"
       ],
       breaks: [
@@ -123,7 +123,7 @@
       more: [
         "**Build so that a change is quick.** Keep rules, thresholds and mappings in one place, such as one settings file or the top of the script. Name things plainly. Keep your test cases with known answers, so you can show that a change broke nothing.",
         "**Show a before and after.** \"I changed the rule, ran it again, and 14 accounts moved. Here they are, and here's why.\" A change that moves 2,000 rows when you expected 14 is a finding, not a failure, if you notice it.",
-        "**Expect questions on authorship.** A guide from a GTM recruiter suggests that interviewers ask which parts you wrote, which tools you used, and why you designed it that way. It also says that in live exercises an interviewer may change a fact halfway to see how you adapt. [[gtmsearch]]"
+        "**Expect questions on authorship.** A guide from a GTM recruiter suggests that interviewers ask which parts you wrote, which tools you used, and why you designed it that way. It also suggests an exercise in which you present a plan you prepared, and the interviewer stops you to change one fact, to see whether you can let go of part of the plan. [[gtmsearch]]"
       ],
       breaks: [
         "The project only runs on your computer in one order of steps, and nobody can say which.",
@@ -196,7 +196,7 @@
       title: "AI at work: specs, agents and checking the output",
       terms: ["ai-agent", "eval-set", "golden-case", "ab-test"],
       see: "support#t-y-ai se#t-evals",
-      what: "All three postings in our sample make AI part of the job. Clipboard wants you to write specs and prompts, supervise AI agents, and check their output before it touches production data. [[clip_job]] Kin wants QA of AI agents and A/B tests of models, prompts or workflows. [[kin_job]] Leidos lists ChatGPT and Claude among the required skills. [[leidos_job]]",
+      what: "All three postings we read in full make AI part of the job. Clipboard wants you to write specs and prompts, supervise AI agents, and check their output before it touches production data. [[clip_job]] Kin wants QA of AI agents and A/B tests of models, prompts or workflows. [[kin_job]] Leidos lists ChatGPT and Claude among the required skills. [[leidos_job]]",
       table: {
         head: ["Step", "What you do", "What it catches"],
         rows: [
@@ -207,9 +207,9 @@
           ["Measure", "Report accuracy on labeled cases, with how many cases", "A claim of 95% that rests on 10 examples"]
         ]
       },
-      why: "AI work is in 3 of 3 of the postings we read, and in none of the 18 candidate reports in our count, which are mostly older than these postings. [[count]] Expect at least one question on how you check AI output.",
+      why: "AI work is in all 3 of the postings we read in full (Clipboard, Kin and Leidos), and in none of the 18 candidate reports in our count, which are mostly older than these postings. [[count]] Expect at least one question on how you check AI output.",
       more: [
-        "**Separate what the source says from what the model added.** A guide on GTM case interviews rewards exactly this, and marks down accuracy claims without labeled data. [[gtmsearch]]",
+        "**Separate what the source says from what the model added.** A guide on GTM case interviews rewards exactly this, and in another exercise marks down accuracy measured against labels written after reading the output. [[gtmsearch]]",
         "**A/B tests of prompts** need clean test and control environments, as Kin's posting puts it. [[kin_job]] Split the cases at random, decide the measure before you look, and run both versions on the same kind of cases.",
         "**Leidos** speaks of \"approved AI tools\" and \"responsible AI adoption\". [[leidos_job]] Ask which tools are approved, and keep customer and contract data out of the others."
       ],
@@ -249,13 +249,13 @@
           ["Founder or CEO", "6, and a VP at a seventh [[gtmcount]]", "15 to 60 minutes, often first: why you and why this company, and fit with its mission and pace"],
           ["Take-home or timed task", "4", "From a few hours of work to about 8 to 10 hours, handed in within 48 hours to 7 days [[bluejay_job lemlist_job lumana_job secfix_job]]"],
           ["Work trial", "3", "1 to 5 days with the team, paid at two of them [[hud_job weave_job folsom_job]]"],
-          ["Live build", "3", "A live session on a systems problem, thinking out loud [[bluejay_job]]"],
+          ["Live build", "3", "Live work while you think out loud: a systems problem at Bluejay, a 45-minute launch and video sprint at Reason, live coding in a 90-minute interview at Secfix [[bluejay_job folsom_job secfix_job]]"],
           ["Debrief of the take-home", "2 say so", "Your choices, where it breaks and how it would scale; at Bluejay this shares a 30-minute round with a live problem [[bluejay_job lemlist_job]]"]
         ]
       },
-      why: "7 of the 8 printed loops have a take-home, a timed task or a multi-day trial, and 6 of 8 include a founder. [[gtmcount]] The sample is small and comes from startups, so read it as a pattern, not a rule.",
+      why: "7 of the 8 printed loops have a take-home, a timed task or a multi-day trial, and 6 of 8 include a founder or the CEO. [[gtmcount]] The sample is small and comes from startups, so read it as a pattern, not a rule.",
       more: [
-        "**The title means two jobs.** Often it is an internal builder. Adaption's posting asks for Clay enrichment across providers, SQL with Python or TypeScript, APIs and webhooks, daily building with an AI coding tool, and work measured in meetings booked, pipeline and hours saved. [[adaption_job]] At Clay, the title is also used for a customer-facing technical seller, and then the solutions engineer rounds apply. [[gtmcount]]",
+        "**The title means two jobs.** Often it is an internal builder. Adaption's posting asks for Clay enrichment across providers, SQL with Python or TypeScript, APIs and webhooks, daily building with an AI coding tool, and work measured in meetings booked, pipeline and hours saved. [[adaption_job]] At Clay, the title is also used for a customer-facing technical seller, and the posting for that team's manager names discovery methods, demo structures and qualification, so for that job prepare the solutions engineer material too. [[gtmcount]]",
         "**Clay's own hiring guide** suggests take-homes such as: find what drives reply rates in an outbound data set, build a campaign from GTM data in 60 minutes, form a hypothesis about target accounts and find matches, or find which inbound leads convert. Its red flags: tunnel vision, chasing new tools, ignoring deliverability or data quality, over-building, and no sense of the business. [[clay_hire]]",
         "**Rules on AI differ.** Lumana forbids real-time AI help in interviews without permission. [[lumana_job]] A recruiter's guide for employers says to assume candidates use AI in take-homes, to say whether that is allowed, and to ask for a short account of the tools used. [[gtmsearch_ai]] Ask every time."
       ],
@@ -337,7 +337,7 @@
           ["Pipeline created", "The value of new opportunities linked to the campaign"],
           ["Reply rate", "Replies divided by emails delivered, not sent"],
           ["Hours saved", "Time per task before and after, times the people who do it"],
-          ["Spam rate", "Spam reports divided by email delivered to the inbox. Google asks senders to stay below 0.3%, and advises below 0.1% [[gmail_rules gmail_pm]]"]
+          ["Spam rate", "The share of mail delivered to engaged recipients' inboxes that they mark as spam, as Postmaster Tools counts it for DKIM-authenticated mail to Gmail. Google asks senders to stay below 0.3%, and advises below 0.1% [[gmail_rules gmail_pm]]"]
         ]
       },
       why: "Adaption measures the job in meetings booked, pipeline and hours saved. [[adaption_job]] Clay's guide lists ignoring deliverability or data quality as a red flag, [[clay_hire]] and a GTM career site names not tying the work to revenue as a common reason for a no. [[gtmepulse]]",
@@ -383,7 +383,7 @@
           ["Bookings", "As Finance defines them", "Use Finance's definition, and say so"]
         ]
       },
-      why: "Pipeline reporting is named in 6 of 8 analyst postings for growth or business development operations, and it is the first duty in the Leidos posting. [[count leidos_job]]",
+      why: "Pipeline reporting is named in 7 of 8 growth operations postings, and it is the first duty in the Leidos posting. [[count leidos_job]]",
       more: [
         "**Ceilings are not money yet.** An indefinite-delivery, indefinite-quantity contract (IDIQ) sets limits, and the government then places orders under it. [[far_idiq]] So the award of a large IDIQ may bring little money until task orders come. Ask how the company counts it.",
         "**Awards often come months after submissions.** Compare a period's awards with the submissions that were decided in it, not with what was sent that month.",
@@ -419,7 +419,7 @@
       table: {
         head: ["Word", "What it means", "What the analyst does"],
         rows: [
-          ["Capture plan", "How the company will win this one contract: the customer, the competitors, the team, the price strategy", "Keeps it current and ready for the gate"],
+          ["Capture plan", "How the company will win this one contract: the customer, the competitors, the solution, the team and the price strategy [[shipley_capture]]", "Keeps it current and ready for the gate"],
           ["Gate review", "A decision to go on or stop. Shipley puts the color team reviews between the gates [[shipley]]", "Prepares the materials and tracks the actions"],
           ["Bid or no bid", "The decision to write a proposal at all", "Brings the numbers: value, PWin, cost to bid, fit"],
           ["PWin", "Estimated chance of winning", "Keeps it current in the CRM, and flags old values"]

@@ -926,5 +926,55 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "infra-bank-2026-12-23:phishing"
     ]
+  },
+  {
+    "id": "registry",
+    "term": "Windows registry",
+    "topic": "itsupport",
+    "match": [
+      "Windows registry",
+      "Registry Editor",
+      "regedit",
+      "HKLM",
+      "HKCU"
+    ],
+    "short": "The database where Windows and programs keep their settings, in keys under roots such as HKEY_LOCAL_MACHINE (the computer) and HKEY_CURRENT_USER (the signed-in user).",
+    "more": "Most of its files, the hives, are in `%SystemRoot%\\System32\\Config`. Microsoft warns that a wrong change can cause serious problems, so export a key before you change it. `reg.exe` edits it from a script.",
+    "ex": "Turning on crash dumps for apps means creating the key `HKLM\\SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting\\LocalDumps`.",
+    "test": "Before any change, use File, Export in Registry Editor, so that you can put the key back.",
+    "see": [
+      "group-policy"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:registry"
+    ]
+  },
+  {
+    "id": "sysprep",
+    "term": "Sysprep",
+    "full": "System Preparation tool",
+    "topic": "itsupport",
+    "match": [
+      "Sysprep"
+    ],
+    "short": "The Windows tool that prepares an installation to be copied to many PCs, by removing what ties it to one computer.",
+    "more": "`/generalize` removes details that belong to one computer, such as the security identifier (SID) and installed drivers. One image can be generalized up to 1001 times. The logs are in `%WINDIR%\\System32\\Sysprep\\Panther`.",
+    "ex": "`sysprep.exe /generalize /shutdown /oobe`, then capture the image with DISM.",
+    "test": "Sysprep fails on a reference PC: look for Store app updates installed after setup, and read the Panther logs.",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:sysprep"
+    ]
   }
 ]);

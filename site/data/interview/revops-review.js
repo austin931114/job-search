@@ -8,20 +8,20 @@
     { imp: "more", t: "Prepare the live change", d: "Clipboard's walkthrough is 30 minutes: demo what you built, explain your decisions, and make a small live change. Keep rules in one place, and run a dry run before you change anything. [[clip_job]]" },
     { imp: "more", t: "Show your work, not one right answer", d: "Clipboard says there is rarely one right answer. It asks you to show your work, explain trade-offs, state assumptions and note the questions you would ask, and people, not AI, read every case. [[clip_hire]]" },
     { imp: "more", t: "Say what one row means", d: "Before you count, say whether a row is a company, a location, a person or a deal. One customer entered three times gets three calls and triples a count." },
-    { imp: "more", t: "Win rate leaves open deals out", d: "Won divided by won plus lost. Say whether you count deals or dollars, and from which stage. 12 won, 11 lost and 6 open is 12 / 23 = 52.2%. [[sf_winrate]]" },
-    { imp: "less", t: "Coverage needs about one over the win rate", d: "Open pipeline divided by what is left of the target. At a 25% win rate you need about 4x. The famous 3x fits a win rate of about 33%. [[hs_coverage]]" },
+    { imp: "more", t: "Win rate leaves open deals out", d: "Won divided by won plus lost, counted from the same stage as your pipeline, as HubSpot does it. [[hs_coverage]] Say whether you count deals or dollars. 12 won, 11 lost and 6 open is 12 / 23 = 52.2%. Salesforce's page divides won deals by all qualified opportunities in the period instead. If the 6 open deals were in that base, the rate would be 12 / 29 = 41.4%, so say which base you use. [[sf_winrate]]" },
+    { imp: "less", t: "Coverage needs about one over the win rate", d: "Open pipeline divided by the target for the period, usually a quarter, as HubSpot defines it. The coverage you need is 1 divided by the win rate: at a 25% win rate, about 4x. [[hs_coverage]] By the same math, a 3x rule of thumb fits only a win rate of about 33%. Once the quarter is under way, compare the open pipeline with what is left of the target." },
     { imp: "more", t: "A wrong merge is worse than a missed one", d: "Locations of one operator can share a website, and Salesforce's standard rule never matches on the website alone. Send close calls to a review list, and give locations a parent account. [[sf_stdmatch]]" },
     { imp: "more", t: "Every bulk change has a backup, a dry run and a small first batch", d: "And an upsert on an External ID makes a rerun safe: it updates instead of creating copies, and returns 300 and writes nothing when several records match. [[sf_upsert]]" },
     { imp: "more", t: "An owner change by API moves only that record", d: "Contacts and open deals stay with the old owner unless your script moves them too. [[sf_owner]]" },
-    { imp: "more", t: "Check AI output before it touches the CRM", d: "All 3 postings in our sample make AI part of the job. Write a spec, keep test cases with known answers, send unsure cases to a person, and report accuracy with the number of cases behind it. [[count clip_job]]" },
+    { imp: "more", t: "Check AI output before it touches the CRM", d: "All 3 postings we read in full (Clipboard, Kin and Leidos) make AI part of the job. Write a spec, keep test cases with known answers, send unsure cases to a person, and report accuracy with the number of cases behind it. [[count clip_job]]" },
     { imp: "more", t: "Start the presentation with the answer", d: "The recommendation and the one number behind it, then how you got there, then the risks and what you would ask the sales team." },
     { imp: "less", t: "Forecast error uses the actual as its base", d: "Forecast $2.0M, actual $1.7M: the error is minus $300K, or minus 17.6% of the actual. Say which base you use. [[fpp]]" },
     { imp: "less", t: "Count ramping sellers as fractions", d: "Sellers needed = target / (quota x attainment). In a 2026 survey of 158 companies, 48% of account executives reached quota and ramp took 6.2 months. [[bridge]]" },
     { imp: "less", t: "Match to the account before you rotate", d: "Route a new lead in a fixed order: the owner of the account it belongs to, then territory rules, then a rotation among available sellers, then a queue someone watches. [[leandata]]" },
-    { imp: "more", t: "GTM engineer loops are built around a build", d: "7 of 8 printed loops have a take-home, a timed task or a multi-day trial, and 6 of 8 include a founder. None has a mock discovery call. [[gtmcount]]" },
+    { imp: "more", t: "GTM engineer loops are built around a build", d: "7 of 8 printed loops have a take-home, a timed task or a multi-day trial, and 6 of 8 include a founder or the CEO. None has a mock discovery call. [[gtmcount]]" },
     { imp: "less", t: "Protect the sending domain", d: "Google asks bulk senders for SPF, DKIM and DMARC, one-click unsubscribe, and a low spam rate. Frequent spam reports lower the domain's reputation, and then more of the company's email, not only that campaign, can land in spam. [[gmail_rules]]" },
-    { imp: "less", t: "At a government contractor, know the capture words", d: "Gate review, PWin, bid or no bid, the Win Plan and color teams. The Leidos reports we found, all for other jobs, describe behavioral panels and no take-home. [[leidos_job count]]" },
-    { imp: "skip", t: "Leave commission math out", d: "It shows up in 0 of 21 descriptions, only in tests for commission analysts. Know what OTE, accelerators and clawbacks mean, and stop there. [[count]]" }
+    { imp: "more", t: "At a government contractor, know the capture words", d: "Gate review, PWin, bid or no bid, the Win Plan and color teams. [[leidos_job capture_job count]] The Leidos reports we found, all for other jobs, describe behavioral and resume questions, mostly in panels, and no take-home. [[count]]" },
+    { imp: "skip", t: "Leave commission math out", d: "It shows up in 0 of 21 descriptions, and we found it only as an exercise in general Excel practice tests. Know what OTE, accelerators and clawbacks mean, and stop there. [[count]]" }
   ];
 
   G.method = {
@@ -39,7 +39,7 @@
       ["Case presentation", "10 to 15 minutes, then questions", "The recommendation and the number behind it"],
       ["Walkthrough with a live change", "30 minutes at Clipboard [[clip_job]]", "What it does, then the two or three decisions that mattered"],
       ["Manager", "2 to 3 minutes per story", "Your own part, then the result"],
-      ["Panel at a government contractor", "Short stories, for two to four people [[count]]", "A specific example from your past work"],
+      ["Panel at a government contractor", "Short stories, for a panel of two or more people [[count]]", "A specific example from your past work"],
       ["GTM founder call", "15 to 60 minutes [[gtmcount]]", "Something you built, and what it changed"]
     ] },
     phrases: [

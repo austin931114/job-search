@@ -66,7 +66,7 @@ Typical: Glassdoor's summary of 88 YipitData data specialist reports gives one-o
 
 - YipitData names ten values: Impact, Judgment, Protective, Efficiency, Transparency, Self-Improvement, Experimental, Selflessness, Inclusivity and Positivity, and three pillars: Ownership, Mastery and Purpose (read 2026-12-23; [4] [5]).
 - The posting's selling points are "Ownership That Matters", "Rapid Growth", "Merit Over Titles" and "Velocity with Purpose"; it says Inc. named YipitData a Best Workplace three years in a row and that "YipitData isn't a place for coasting" (as of 2026-12-23; [1]).
-- No behavioral rubric is published.
+- No behavioral rubric is published (read 2026-12-23; [1] [4] [5]).
 
 Stories to have ready:
 - Ownership: the lost rows in the Proptimal extraction pipeline, owned to the end ([Data Accuracy]).

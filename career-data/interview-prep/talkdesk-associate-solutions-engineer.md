@@ -65,7 +65,7 @@ Typical: 4 to 5 conversations. Time to offer: 4 weeks in April 2023 ([12]) to mo
 - Talkdesk names five values: COURAGEOUS INNOVATION, CUSTOMER OBSESSED, DIVERSITY, EQUITY & INCLUSION, TRUST AND TRANSPARENCY, and COMMUNITY AND ENVIRONMENTAL GIVING (page published 2026-11-10; [3]).
 - The posting wants someone "curious, coachable, customer-focused, technically minded" and says a go-getter attitude "is a must" (as of 2026-12-17; [1]).
 - The hiring page calls interviews "a two-way street" and says "Come with questions." (read 2026-12-23; [2]).
-- No behavioral rubric was found.
+- No behavioral rubric was found (read 2026-12-23; [2] [3]).
 
 Stories to have ready:
 - Curiosity, learning fast: patent classification at UC Berkeley Haas ([Fine-Tuning]: 62% to 71%).

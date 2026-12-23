@@ -42,7 +42,7 @@ Typical: 4 to 6 steps. Time to offer: single reviews report about 2 to 4 weeks; 
 
 ### Online assessment (More important)
 - What it is: reports from 2025 and 2026 describe "online assessment, personality test, cognitive test" before the Life Story (Toronto, 2026), an assessment that came first, before a recruiter screen, a hiring manager call, a mock call and the Life Story (New York, January 2026), and an initial assessment that resembled an IQ test (London, 2025); one report names a "Criteria Corp assessment" [candidate reports only] ([12] [13]). Engineering posts on 1point3acres say their test mixed coding with IQ-type questions [candidate reports only] ([15]). Format only; no test items are recorded here.
-- Length and pass mark: not reported. Whether Shopify still uses Criteria in 2026: not confirmed by Shopify.
+- Length and pass mark: not reported. Whether Shopify still uses Criteria in 2026: not confirmed by Shopify, whose pages describe no test (read 2026-12-23; [1] [4] [5]).
 - Prepare: one timed practice set of verbal, number and logic items, and answer a personality test honestly and consistently.
 
 ### Life Story (More important)
@@ -68,7 +68,7 @@ Typical: 4 to 6 steps. Time to offer: single reviews report about 2 to 4 weeks; 
 - Shopify publishes no single named values list. Its "Are you ready?" guide has headings such as "Great products come from great craftsmanship.", "To grow entrepreneurship, you have to decrease friction." and "Reflexive AI usage is now a baseline expectation at Shopify.", and says employees must "re-qualify for our jobs every year" (read 2026-12-23; [2]).
 - CEO Tobi Lütke's March 2025 memo, reproduced on Shopify's AI usage page, says AI usage questions go into performance and peer reviews and that teams must show why AI cannot do the work before asking for more headcount (read 2026-12-23; [3]); it became public in April 2025 (as of 2025-04-08; [19] [20]).
 - The posting: "You build with AI: hands-on experience using, building, and shipping with AI tools and models", and "High learning aptitude" (as of 2026-12-17; [28]).
-- The Life Story is the behavioral round; no rubric is published.
+- The Life Story is the behavioral round; no rubric is published (read 2026-12-23; [1] [2]).
 
 Stories to have ready:
 - AI at work: the human-in-the-loop LLM agent at Proptimal ([Agentic]) and prompt caching ([Cost]).

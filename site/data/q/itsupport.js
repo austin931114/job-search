@@ -1022,5 +1022,141 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "infra-bank-2026-12-23:its-30"
     ]
+  },
+  {
+    "id": "its-31",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A laptop can browse the web, but says no domain controller can be contacted. Its network card was set by hand to a public DNS server. Why does that break the domain sign-in?",
+    "o": [
+      "Computers find domain controllers through SRV records in the domain's own DNS, which a public DNS server does not have",
+      "Public DNS servers block Kerberos",
+      "The laptop needs a public IP address to join the domain",
+      "Domain controllers answer only over IPv6"
+    ],
+    "a": [
+      0
+    ],
+    "e": "At sign-in a computer asks DNS for SRV records such as `_ldap._tcp` under the domain's name, and the domain controllers register those records in the domain's DNS. Set the card back to the organization's DNS servers, check with `ipconfig /all`, and try again.",
+    "w": [
+      "",
+      "DNS servers don't carry Kerberos traffic. A public one simply doesn't know the domain's records.",
+      "Sign-in works over private addresses, inside the network or over a VPN.",
+      "Domain controllers work over IPv4 as well."
+    ],
+    "s": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/dc-locator",
+    "from": [
+      "infra-bank-2026-12-23:its-31"
+    ]
+  },
+  {
+    "id": "its-32",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Before you capture one Windows image for 200 new PCs, what does `sysprep /generalize` do?",
+    "o": [
+      "Removes what ties the installation to one computer, such as its security identifier (SID) and installed drivers",
+      "Installs the latest Windows updates",
+      "Joins the PC to the domain",
+      "Turns on BitLocker"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Generalizing strips the details that belong to one computer. A common run is `sysprep.exe /generalize /shutdown /oobe`, and DISM then captures the image. Store app updates installed after setup can make Sysprep fail, and its logs are in `%WINDIR%\\System32\\Sysprep\\Panther`.",
+    "w": [
+      "",
+      "Updates come from Windows Update or the management tool.",
+      "Joining the domain is a separate step after setup.",
+      "BitLocker is turned on separately."
+    ],
+    "s": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/sysprep--generalize--a-windows-installation",
+    "from": [
+      "infra-bank-2026-12-23:its-32"
+    ]
+  },
+  {
+    "id": "its-33",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A Mac is slow, and Activity Monitor shows kernel_task using most of the CPU. What does that tell you?",
+    "o": [
+      "macOS is holding the CPU back from busy processes to manage its temperature, so look for what makes the Mac hot",
+      "kernel_task is malware and must be removed",
+      "The startup disk is full",
+      "The memory pressure graph is red"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Apple says kernel_task helps manage the CPU's temperature by making the CPU less available to processes that use it heavily. It does not cause the heat. Find the app that uses a lot of CPU, or the reason the Mac runs hot.",
+    "w": [
+      "",
+      "kernel_task is part of macOS.",
+      "A full disk shows in System Settings, General, Storage, not as CPU use.",
+      "Memory pressure is a separate graph, on the Memory tab."
+    ],
+    "s": "https://support.apple.com/en-us/102172",
+    "from": [
+      "infra-bank-2026-12-23:its-33"
+    ]
+  },
+  {
+    "id": "its-34",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A customer's admin thinks a user's account was taken over and asks support, \"Were we breached?\" What should support do?",
+    "o": [
+      "Help with the first steps, such as revoking sessions and checking for new forwarding rules, report what was seen, and leave the verdict to the security team",
+      "Say no, because the user had a strong password",
+      "Say yes, so that the customer acts fast",
+      "Wait until the customer has proof before doing anything"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Support does not decide on its own whether it is a breach. It helps contain it: disable the account or revoke its sessions, reset the password, and remove MFA devices, rules and app grants that the attacker added. Then it states the facts it saw and hands the verdict to the security team.",
+    "w": [
+      "",
+      "A strong password can still be phished or reused on another site.",
+      "A verdict needs an investigation. Support reports facts.",
+      "Waiting leaves the attacker in. Containment comes first."
+    ],
+    "s": "https://learn.microsoft.com/en-us/defender-office-365/responding-to-a-compromised-email-account",
+    "from": [
+      "infra-bank-2026-12-23:its-34"
+    ]
   }
 ]);

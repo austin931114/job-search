@@ -3877,5 +3877,37 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": ["support", "devops"],
     "imp": { "support": "less", "devops": "more" },
     "from": ["linux-bank-2026-12-23:listen-backlog"]
+  },
+  {
+    "id": "kernel-thread",
+    "term": "Kernel thread",
+    "topic": "linux",
+    "match": ["kernel thread", "kernel threads", "kworker", "ksoftirqd"],
+    "short": "A task that the kernel runs for its own work. It has no command line, so `ps` shows its name in square brackets, such as `[kworker/0:1]`.",
+    "more": "kworker threads run queued kernel work requests, and ksoftirqd runs softirq handlers when they are under heavy load. State `I` in ps is an idle kernel thread.",
+    "ex": "`[kworker/2:1]` high in `top`: the cause is what keeps the kernel busy, such as a device or the disk, not a program you can restart.",
+    "vs": "A user process runs a program in user mode, in its own memory. A kernel thread runs only kernel code.",
+    "see": ["kernel", "system-call", "context-switch"],
+    "topics": ["linux"],
+    "roles": ["support", "devops"],
+    "imp": { "support": "less", "devops": "more" },
+    "from": ["infra-bank-2026-12-23:kernel-thread"]
+  },
+  {
+    "id": "nfs",
+    "term": "NFS",
+    "full": "Network File System",
+    "topic": "linux",
+    "match": ["NFS", "nfs4"],
+    "short": "A way to mount a folder from a server over the network, so that it looks like a local folder on each client.",
+    "more": "By default a mount is `hard`: a request is retried until the server answers, so programs wait while it is away. Over TCP the client waits 60 seconds (`timeo=600`) and tries twice before it logs \"server not responding\". The read and write sizes are agreed with the server, and `/proc/mounts` shows the real values.",
+    "ex": "`nfsiostat 5 /mnt/share` shows, for reads and writes, avg RTT (the network and the server) and avg exe (the whole time).",
+    "vs": "SMB is the Windows way to share folders.",
+    "test": "`findmnt -t nfs4,nfs` lists the NFS mounts and the options in effect.",
+    "see": ["mount", "fstab", "smb"],
+    "topics": ["linux"],
+    "roles": ["support", "devops"],
+    "imp": { "support": "less", "devops": "less" },
+    "from": ["infra-bank-2026-12-23:nfs"]
   }
 ]);

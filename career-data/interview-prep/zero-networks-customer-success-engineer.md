@@ -42,13 +42,13 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 ## What each round tests, and how to prepare (More important)
 
 ### HR or recruiter screen (More important)
-- What they probe [inferred from JD]: background, location, pay, start date. Ask here whether the level is senior, whether remote from Virginia works, and how much travel and on-call there is; the posting names neither ([1]).
+- What they probe [inferred from JD]: background, location, pay, start date. Ask here whether the level is senior, whether Virginia works, and how much travel and on-call there is; the posting names neither ([1]).
 - Pay: $130,000 to $160,000 base plus stock options and a bonus (as of 2026-12-22; [1]), under your ceiling ([3]). Follow-up depth: not reported.
 
 ### Hiring manager: firewalls, Windows and scope (More important)
 - Reported (2 reports, 2024, Customer Engineer): "What OSI layer do firewalls operate at?" and "At what OSI layer does Windows Firewall operate?"; follow-ups not reported (as of 2024-09-12; [19]) [candidate reports only].
 - Likely follow-ups [inferred from JD]: the firewall ladder in the 15-minute version; "Explain users, groups, OUs and Group Policy. What is a service account, and why do attackers want one?"; the admin protocols attackers use to move between machines (RDP, SMB, WinRM, SSH).
-- Scope: a 2024 hiring manager described a job mixing presales, post-sales, customer success, support, scripting, trade shows and travel, and the candidate stopped there; Zero Networks replied that it outlines daily duties to candidates (as of 2024-09-12; [19]) [candidate reports only]. Ask how this job splits.
+- Scope: a 2024 hiring manager described a job mixing presales, post-sales, customer success, support, scripting, trade shows and travel, and the candidate stopped there; the company replied that it outlines daily duties (as of 2024-09-12; [19]) [candidate reports only]. Ask how this job splits.
 - Follow-up depth: not reported; rehearse two steps below each first answer.
 
 ### Technical or scenario round (More important)
@@ -72,18 +72,18 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: Network Segmentation, Identity Segmentation (admin and service accounts limited to what operations need), Secure Remote Access (a VPN replacement), AI Segmentation (launched 2026-04-21), network-layer just-in-time MFA and an RPC Firewall (as of 2026-12-23; [10], [11]). It uses Active Directory to classify systems (2023 review, older, design only; [24]), segments OT devices through existing switches and routers (as of 2026-12-23; [10]), and can simulate rules before enforcing them (secondary source; [25]).
+- (More important) What it sells: Network Segmentation, Identity Segmentation (limits admin and service accounts), Secure Remote Access (a VPN replacement), AI Segmentation (launched 2026-04-21), network-layer just-in-time MFA and an RPC Firewall (as of 2026-12-23; [10], [11]). It uses Active Directory to classify systems (2023 review, older, design only; [24]), segments OT devices through existing switches and routers (as of 2026-12-23; [10]), and can simulate rules before enforcing them (secondary source; [25]).
 - (More important) Growth: a $55 million Series C led by Highland Europe in June 2025, more than $100 million raised in all, with customers such as Evercore and Vermeer (as of 2025-06-03; [26]). On 2026-09-03 it reported enterprise customers up 230%, 99% customer retention, 15 Fortune 500 customers and 97% of policies written by the platform (company figures; as of 2026-09-04; [27]). OT customers rose 80% in a year (as of 2026-06-01; [28]).
 - (More important) The team: Customer Engineering holds this job, a Ramat Gan CSE (hybrid, 5+ years) and a Chicago presales Customer Engineer (travel, $160,000 to $180,000). Technical support is a separate team "building a new support practice" whose engineers need Active Directory, Group Policy, Windows, Linux and PowerShell or Python, so CSEs probably absorb some support work for now [inference]. R&D is in Ramat Gan, 7 hours ahead of US Eastern; sales development works in the Charlotte office (as of 2026-12-23; [5]).
 - Leadership and size: Co-Founder and CEO Benny Lakunishok; "100s" of customers and an NPS of +76 (company claims; as of 2026-12-23; [8]); 51 to 200 employees, headquarters Tel Aviv-Yafo, 4.4 of 5 from 21 ratings ([23]).
-- 2026 news: a Lateral Movement Exposure Report (June), least-agency controls for AI agents (August), a wider Palo Alto Networks integration (August), Anthropic's Cyber Verification Program (October), rising law firm demand (December) (as of 2026-12-23; [12]).
+- 2026 news also includes a Palo Alto Networks integration (August), Anthropic's Cyber Verification Program (October) and rising law firm demand (December) (as of 2026-12-23; [12]).
 
 ## Five questions to ask (More important)
 
 1. "How many accounts does a CSE carry, and where does the work pass from the presales Customer Engineers and to Technical Support?" [2024 scope report; [19]; team postings; [5]]
 2. "Your September release cited a median of 45 days to a segmented asset. What does a good first 90 days look like, and what slows the slow ones?" [growth release; [27]]
 3. "Which problems reach R&D most often, and how do CSEs work with R&D across the time difference?" [team postings; [5]]
-4. "Do CSEs write scripts for customers with the PowerShell module, the Python SDK (its README says it is not production-ready) or the Terraform provider?" [GitHub, 2026; [13], [14], [15], [16]]
+4. "Do CSEs write scripts for customers with the PowerShell module, the Python SDK (not yet production-ready) or the Terraform provider?" [GitHub, 2026; [13], [14], [15], [16]]
 5. "Is the CSE team in Charlotte, and how often would a remote CSE travel to the office, to customers or to trade shows?" [posting; [1]]
 
 ## Site topics to study for this job (More important)
@@ -92,14 +92,12 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 
 - More important: [Networking in short](../../site/subject.html?id=net-short) `net-short`, [Layers, IP addresses and subnet math](../../site/subject.html?id=ip) `ip` and [TCP, UDP and ports](../../site/subject.html?id=tcp) `tcp`: the OSI question, twice; a drop gives a timeout, a closed port "refused".
 - More important: [Security groups, network ACLs and flow logs](../../site/subject.html?id=firewalls) `firewalls`: written for AWS; stateful filtering and proving a block carry over.
-- More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk` and [Operating system basics](../../site/subject.html?id=os) `os`: AD accounts and groups, a few AD PowerShell commands, Windows differences.
-- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer on AD and PowerShell.
+- More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk` and [Operating system basics](../../site/subject.html?id=os) `os`: AD accounts and groups, a few AD PowerShell commands, Windows differences; [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` for the honest answer.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: the REST API and scripting must-haves.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: from purchase to protected assets.
 - More important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns` and [Lead an incident](../../site/subject.html?id=incident) `incident`: a block rule that stops a business system.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: training and calming an admin.
-- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: CEO rounds in 2 of 3 customer-facing reports.
-- More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: Active Directory depth.
+- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (CEO rounds in 2 of 3 customer-facing reports) and [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit` (Active Directory depth).
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (MFA and identity providers), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`, [The mock demo](../../site/subject.html?id=demo) `demo` (presales overlap in 2024), [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no customer-facing report mentions one, but Customer Engineer stages include a skills test ([19]).
@@ -154,4 +152,4 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/zero-networks.m
 27. TechIntelPro, Zero Networks growth release coverage, https://techintelpro.com/news/cybersecurity/ai/zero-networks-accelerates-growth-as-ai-speed-attacks-reshape-segmentation, 2026-09-04. news
 28. SecurityBrief UK, Zero Networks OT customer base rises 80%, https://securitybrief.co.uk/story/zero-networks-ot-customer-base-rises-80-amid-demand, 2026-06-01. news
 
-The 7 reports from 2025 or 2026: [20], two on [21], three on [22], and a December 2025 Lead Frontend Engineer search summary (7 rounds with live coding; [17]). Two 2024 engineering summaries are counted, not used; R&D questions do not apply to this job.
+The 7 reports from 2025 or 2026: [20], two on [21], three on [22], and a December 2025 Lead Frontend Engineer search summary (7 rounds with live coding; [17]). Two 2024 engineering summaries are counted, not used.
