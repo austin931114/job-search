@@ -18,7 +18,7 @@ No question text from any real test or interview is reproduced here. Case and te
 
 ### Takeaway
 
-Across these seven role types, SQL plus a business case plus behavioral questions is the common core. What differs is the gate in front. Capital One uses a timed online data test, Recidiviz has live SQL and pandas coding, and Affirm gives a SQL round and then a case. Fairfax County uses a structured panel that may include a written or performance exercise, Hilton starts some analyst hiring with a one-way video, and Navy Federal runs panel interviews with behavioral, hypothetical and opinion questions. Counts are small (1 to 9 accounts per employer) because the big report sites block automated reading.
+Across these seven role types, SQL plus a business case plus behavioral questions is the common core. What differs is the first test. Capital One uses a timed online data test, Recidiviz has live SQL and pandas coding for the impact analytics job after a 30-minute intro call with people operations (its careers page lets other roles do a take-home with a follow-up interview instead; corrected 2026-12-23), and Affirm gives a SQL round and then a case. Fairfax County uses a structured panel that may include a written or performance exercise, Hilton starts some analyst hiring with a one-way video, and Navy Federal runs panel interviews with behavioral, hypothetical and opinion questions. Counts are small (1 to 9 accounts per employer) because the big report sites block automated reading.
 
 ### Cited Findings
 
