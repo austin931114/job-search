@@ -259,7 +259,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 195 | Cordance | Onboarding Specialist | 3.6 | Greenhouse | Applied |
 | 196 | Best Friends Animal Society | National Operations Data Analyst | 3.6 | Workday (sign-in) | Prepared |
 | 197 | Town of Vienna | ERP Systems & Operations Specialist | 3.6 | governmentjobs (account) | Prepared |
-| 198 | Zero Networks | Customer Success Engineer | 3.6 | Comeet | Prepared |
+| 198 | Zero Networks | Customer Success Engineer | 3.6 | Comeet | Applied |
 | 199 | Assured Data Protection | Technical Account Manager | 3.5 | JazzHR | Prepared |
 | 200 | Quest Analytics | Product Operations Manager | 3.4 | Lever | Prepared |
 | 201 | Roo | Revenue Operations Analyst | 3.5 | Greenhouse | Prepared |

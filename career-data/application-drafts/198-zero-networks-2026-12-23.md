@@ -1,4 +1,4 @@
-Not submitted yet (prepared 2026-12-23 for the owner's batch 5).
+Submitted 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Comeet: Thank you Yong Nan! Your application has been submitted (confirmation page).
 
 # Application draft: Zero Networks, Customer Success Engineer (Comeet F5.778)
 

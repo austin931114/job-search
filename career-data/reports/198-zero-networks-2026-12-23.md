@@ -13,7 +13,7 @@
 **Closing date:** not stated. Last updated on Comeet 2026-12-22.
 **PDF:** output/198-zero-networks-cse-cv-yong-nan-chang-2026-12-23.pdf
 **Batch ID:** 198
-**Status:** Evaluated 2026-12-23; not submitted yet.
+**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Comeet; Comeet form opened directly (the careers page embeds it); no privacy checkbox on the form, only a link to the policy
 
 **Apply.** A post-sale technical customer success job at a network security software company: training, deployment support, regular check-ins, and owning technical issues with support and R&D. REST APIs, Python, Linux and your CrowdStrike security data work fit. Active Directory, PowerShell and Windows are listed under "Must have" and are not in cv.md. Pay is $130,000 to $160,000 base (midpoint $145,000, under your ceiling).
 
