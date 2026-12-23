@@ -222,6 +222,23 @@ The main risks are a possible timed coding test, a platform the candidate has no
 ### Gaps
 - Whether the on-site can be at a Virginia office: not found.
 
+## 10. Rules on AI tool use during interviews
+
+### Takeaway
+Salesforce prints no rule on AI tools during FDE interviews. Its 2026 sales page lets candidates say which AI tools they used to prepare a presentation; its engineering page sets no AI rule beyond camera on. Salesforce itself screens resumes with an automated tool, and candidates may opt out.
+
+### Cited Findings
+- Sales roadmap: in a presentation you may discuss the AI tools you used to prepare, your prompts and the decisions you made (read 2026-12-23; [Trailhead sales](https://trailhead.salesforce.com/content/learn/modules/strategies-for-a-successful-sales-team-interview/ace-your-sales-interview)).
+- Engineering roadmap: no AI tool rule is stated; cameras must be on in all virtual interviews (read 2026-12-23; [Trailhead engineering](https://trailhead.salesforce.com/content/learn/modules/strategies-for-successful-software-engineer-interviews-26/explore-your-interview-roadmap)).
+- How we hire: Salesforce "uses an automated employment decision tool to help our recruiters assess and evaluate candidates' resumes", and candidates can opt out through a separate form; candidates are expected to be on camera in each virtual interview (read 2026-12-23; [How we hire](https://www.salesforce.com/company/careers/culture/how-we-hire/)).
+- The posting: AI tools help recruiters assess resumes; humans make every selection and hiring decision (as of 2026-12-16; posting archived in report 017).
+
+### Inferences
+- Assume no AI help in live coding or in any HackerRank test unless the recruiter says otherwise. In a case or presentation, saying how you used AI to prepare fits the sales page and the posting's own tools (Cursor, Claude, Vibes).
+
+### Gaps
+- No FDE-specific rule found.
+
 ## Coverage
 
 - **Candidate reports counted (5):** Glassdoor 3 for the FDE title (seen only through search summaries: one dated October 2025; two on the Italian site whose review numbers are higher than the October 2025 one, so probably late 2025 or 2026, an inference; which detail belongs to which review is partly uncertain) plus Glassdoor's FDE page summary of 2 interviews (not counted again); Glassdoor 1 for Solution Engineer (date uncertain); Glassdoor 1 page for Associate Solutions Engineer (partly 2017 and 2018). Blind 0. Reddit 0 (a search found no FDE threads). LeetCode Discuss 0. Indeed 0. 1point3acres 0: not searched, because this session's web search budget, shared by all agents, ran out. **From 2025 or 2026: 3** (the FDE reports: one by its stated date, two by review number).

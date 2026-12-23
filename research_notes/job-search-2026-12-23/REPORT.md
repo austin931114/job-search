@@ -223,7 +223,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 158 | Deepgram | People AI Operations Specialist | 4.2 | Ashby | Applied |
 | 159 | Boomi | Data Engineer I | 3.9 | Greenhouse | Prepared |
 | 160 | Infinitive | Consultant, Data Engineer | 4.0 | JazzHR | Prepared |
-| 161 | Databento | Technical Support Engineer (L1) | 4.0 | Greenhouse | Prepared |
+| 161 | Databento | Technical Support Engineer (L1) | 4.0 | Greenhouse | Applied |
 | 162 | Keeper Security | Technical Implementation Specialist | 3.6 | Greenhouse | Prepared |
 | 163 | Hologram | Solutions Engineer I | 3.8 | Greenhouse | Prepared |
 | 164 | Navy Federal Credit Union | Business Transform Analyst I | 3.8 | Oracle (sign-in) | Prepared |
