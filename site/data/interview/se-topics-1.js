@@ -613,7 +613,7 @@
       more: [
         "**The last row matters most.** It shows which number the decision depends on. Here it is the share that needs no person. So that is what a pilot has to measure.",
         "**Saved hours are not always money.** They count when people do other useful work with them, or when overtime and temporary staff go away. Say which of the two you mean.",
-        "**Why this tag.** In the survey, about 52% of managers used a business case exercise, and 42% a separate discovery exercise. [[survey]] Postings rarely say \"business case\", only 3% of them for solutions engineers. But 42% talk about business value, return on investment, total cost or the like. For forward deployed jobs it is 15%. [[tally]] Mistral has a talk of 45 minutes on business sense for both kinds of job. [[mistral tally]]"
+        "**Why this tag.** In the survey, about 52% of managers used a business case exercise, and 42% a separate discovery exercise. [[survey]] Postings rarely say \"business case\", only 3% of them for solutions engineers. But 42% talk about business value, return on investment, total cost or the like. For forward deployed jobs it is 15%. [[tally]] Mistral has a talk of 45 minutes on business sense in its solution architect postings. [[tally]]"
       ],
       breaks: [
         "A number that you made up. If you have to guess, say so: \"I'll assume $30. Please correct me.\"",

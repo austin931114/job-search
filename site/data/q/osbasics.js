@@ -875,5 +875,45 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "w": ["", "That describes interrupts, not signals.", "They work at different levels and for different receivers.", "Interrupt handlers live in the kernel and its drivers. Programs handle signals."],
   "s": "https://man7.org/linux/man-pages/man7/signal.7.html",
   "from": ["linux-bank-2026-12-23:os-30"]
+ },
+ {
+  "id": "os-31", "t": "osbasics", "topics": ["osbasics"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "less" },
+  "q": "A folder inherits Deny Write for the group Staff from its parent. On the folder itself, an admin adds Allow Write for Staff. Can Staff write in the folder?",
+  "o": ["Yes. Entries set on the folder itself come before inherited ones, so the allow is read first", "No. A deny always beats an allow", "Only after the deny on the parent is removed", "Only for files created after the change"],
+  "a": [0],
+  "e": "Windows keeps the entries in this order and reads them from the top: explicit deny, explicit allow, inherited deny, inherited allow. An allow set on the folder itself is read before the inherited deny. A deny set on the folder itself would beat everything.",
+  "w": ["", "That holds for a deny set at the same level. An inherited deny comes after the explicit entries.", "The explicit allow already wins, so the parent can stay as it is.", "The permissions of a folder pass down to old and new files alike."],
+  "s": "https://learn.microsoft.com/en-us/windows/win32/secauthz/order-of-aces-in-a-dacl",
+  "from": ["infra-bank-2026-12-23:os-31"]
+ },
+ {
+  "id": "os-32", "t": "osbasics", "topics": ["osbasics"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "less" },
+  "q": "In PowerShell, how do you list only the services that are stopped?",
+  "o": ["`Get-Service | Where-Object Status -EQ Stopped`", "`Get-Service | grep Stopped`", "`Get-Service | cut -f2`", "`Get-Service -Stopped`"],
+  "a": [0],
+  "e": "The pipe passes service objects, not lines of text, so you filter on a property by its name. `Get-Member` shows which properties an object has, such as Status. The long form, `Where-Object { $_.Status -eq 'Stopped' }`, does the same.",
+  "w": ["", "Windows has no grep, and matching text ignores the Status property. Select-String is the nearest command.", "There are no text columns to cut. The output is objects.", "Get-Service has no switch for that. Filter with Where-Object."],
+  "s": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/where-object",
+  "from": ["infra-bank-2026-12-23:os-32"]
+ },
+ {
+  "id": "os-33", "t": "osbasics", "topics": ["osbasics"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "less" },
+  "q": "A script downloaded from the internet won't run on a Windows server. Which statement about the execution policy is right?",
+  "o": ["The default on Windows servers is RemoteSigned, so a downloaded script needs a signature or Unblock-File, and the policy is not a security boundary", "The default is Unrestricted, so the script must be damaged", "The policy is a security boundary that stops attackers", "Only a domain admin can run scripts on a server"],
+  "a": [0],
+  "e": "RemoteSigned runs local scripts but asks for a signature on scripts marked as downloaded. `Unblock-File` clears the mark on a script you trust. Microsoft says the policy is not a security boundary: it helps users keep basic rules, and it can be bypassed easily.",
+  "w": ["", "On Windows the default is Restricted on clients and RemoteSigned on servers.", "Microsoft says plainly that it is not one.", "Any user may run scripts that the policy allows."],
+  "s": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies",
+  "from": ["infra-bank-2026-12-23:os-33"]
+ },
+ {
+  "id": "os-34", "t": "osbasics", "topics": ["osbasics"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "less" },
+  "q": "Copying 50,000 small files to a Windows share in File Explorer takes hours. What is a good first change?",
+  "o": ["Copy with `robocopy /MT`, which uses several threads where File Explorer uses one", "Turn off SMB signing on all computers", "Move the share to FTP", "Defragment the server's disk"],
+  "a": [0],
+  "e": "Many small files are slow on one thread. `robocopy /MT` uses 8 threads by default and up to 128. Signing costs speed as well, but new Windows versions require it by default, and Microsoft does not advise turning it off.",
+  "w": ["", "Signing protects the messages from tampering, and Microsoft advises keeping it on.", "That changes the protocol and the security, not the cause.", "Nothing points to the disk layout. Fix the one-thread copy first."],
+  "s": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/slow-smb-file-transfer",
+  "from": ["infra-bank-2026-12-23:os-34"]
  }
 ]);
