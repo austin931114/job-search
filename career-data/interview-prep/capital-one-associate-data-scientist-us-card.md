@@ -5,7 +5,7 @@
 **Report:** [042](../reports/042-capital-one-ds-2026-12-18.md)
 **Tracker:** #42, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-18 ([4])
 **Researched:** 2026-12-23
-**Sources:** about 6 Glassdoor reviews (read as search summaries), 1 Blind post (read as a search summary), 0 Reddit threads, 0 LeetCode Discuss posts, 7 other candidate reports (aced.io and PracHub: 4 read in full, 1 read in full by an earlier session, 2 read as search summaries), 12 employer pages, 7 news and other (about 14 candidate reports in all, at least 6 of them from 2025 or 2026); plus 6 files in this repository
+**Sources:** about 6 Glassdoor reviews (read as search summaries), 1 Blind post (read as a search summary), 0 Reddit threads, 0 LeetCode Discuss posts, 7 other candidate reports (aced.io and PracHub: 4 read in full, 1 read in full by an earlier session, 2 read as search summaries), 12 employer pages, 7 news and other (about 14 candidate reports in all, at least 6 of them from 2025 or 2026); plus 6 source entries that are files in this repository
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Strong: Capital One publishes the outline of its process, and 4 data scientist reports read in full (3 dated 2025 or 2026) describe a 90-minute notebook test and a Power Day of three or four interviews; none is for this requisition, and the Power Day mix differs between reports.
 
@@ -33,11 +33,12 @@ Typical: 4 to 6 steps after the application: an online test, a recruiter call, o
 - Glassdoor search text gave Capital One's Data Scientist interviews 3.2 of 5 for difficulty and 53% positive experiences. Seen only in search results on 2026-12-23, not checked on the page, and the number of reports was not shown ([29]). The aced.io report rated the process Moderate, the PracHub report Medium ([23], [26]).
 - Results came fast after Power Day in two reports, the same day or the next night ([24], [26]); one August 2026 candidate had no reply about two weeks after the online test ([25]) [candidate reports only].
 - Ask the recruiter which assessment applies: the Virtual Job Tryout, the CodeSignal notebook, the take-home Data Science Challenge, or more than one. Capital One's pages do not settle it for this team (as of 2026-12-23; [5], [7]).
+- Nearest families: a senior data analyst on Blind describes a Power Day of one technical, one role play, one business case and one job fit interview (search summary; [31]); a data analyst in July 2026 felt the final business case, the longest at about two hours, decided the result ([32]) [candidate reports only].
 
 ## What each round tests, and how to prepare (More important)
 
 ### Online assessment (More important)
-- Reported format: CodeSignal, 90 minutes, four tasks in Jupyter-style notebooks, scored by hidden tests; pacing was the hard part (2025 and 2026; [23], [25]) [candidate reports only, 2 read in full].
+- Reported format: CodeSignal, 90 minutes, four tasks in Jupyter-style notebooks, scored by hidden tests; pacing was the hard part (probably 2025, and 2026-08; [23], [25]) [candidate reports only, 2 read in full].
 - Reported topic areas: cleaning and merging tables in pandas (CSV files, SQL-style merges), computing metrics and summary statistics, feature preparation (missing values, ordinal encoding, fitting versus transforming), and a basic model with a train and test split, judged on imbalanced data by precision and recall ([23], [25]) [candidate reports only].
 - An intern report: three of the four tasks were pandas work on a real-world table (search summary, date not shown; [28]). A November 2026 principal-level candidate lost about 20 of the 90 minutes when the notebook did not load, and still passed (search summary; [27]) [candidate reports only].
 - Strong preparation: timed pandas drills (merge, groupby, missing values, encoding); a scikit-learn split with the transform fitted on the training data only; then precision and recall on an imbalanced target.

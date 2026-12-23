@@ -1,0 +1,147 @@
+# Interview Intel: Freestar, Data Support Engineer
+
+**URL:** https://freestar.io/careers/?gh_jid=8989841002
+**Legitimacy:** High Confidence
+**Report:** [045](../reports/045-freestar-2026-12-18.md)
+**Tracker:** #45, score 4.2/5, status Applied (as of 2026-12-23)
+**Researched:** 2026-12-23
+**Sources:** 4 Glassdoor reviews (read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 4 employer pages, 14 news and other (4 candidate reports in all, 3 of them from 2025 or 2026)
+**Audiences covered:** recruiter-screen, hiring-manager, peer-tech
+**Evidence strength:** Weak: Freestar publishes no interview steps; 4 Glassdoor reports read as search summaries, none for a data role; the posting is very specific about the skills, and the technical points come from Prebid, Google and Airflow documentation.
+
+## The 15-minute version (More important)
+
+- What decides this loop [inferred from JD]: can you take a revenue number in a dashboard, trace it back to raw feeds and pipeline jobs, find why it is wrong, late or disputed, and write up what is confirmed and what is not. Advanced BigQuery SQL is the first requirement ([1]).
+- Is there a SQL test? No source says. The posting's list (window functions, deduplication, join grain and fan-out, cost-aware querying of partitioned tables) is specific enough to prepare for a live SQL exercise, as report 045 also judged [inferred from JD].
+- The one case to practice: "Yesterday's revenue in our dashboard is 4% below a partner's report." Align date range, time zone, currency and the revenue definition; compare at the lowest shared grain; check that day's pipeline run; look for duplicates and fan-out; then write it up. Google says gaps of up to 20% are common for third-party ad tags ([10]).
+- Biggest gaps: Airflow, finance reconciliation and ad tech (report 045). Honest answer: Airflow is new on paper but you read and debug Python pipeline code; ad tech is listed as "can be learned on the job" ([1]); reconciliation is the same root cause method with money attached.
+- Know the news: Stagwell bought Freestar on 2026-10-26, kept all employees and leaders, and plans to use Freestar's inventory and data to help train its agentic "Media Machine" ([5]). Trustworthy data is now worth even more.
+- The application asked whether you completed the Culture Index Survey ([18]). It is a self-report survey of work traits, not a test of ability ([13]); answer it honestly, nothing to study.
+
+## Interview steps, in order (More important)
+
+Typical: 3 steps (screen, written assignment, final interview), about 4 weeks, from one marketing report (March 2025; [14]) [candidate reports only, 1 of 4]. No report covers a data role; the steps below come from marketing, account manager and screening reports, the form, and the posting.
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | HR screen | Call; described as relaxed (2025) and friendly (2026) | HR or recruiter | Background and fit | [14] [15] candidate reports |
+| 2 | Culture Index Survey | Online self-report survey; when it comes is not reported | None | Work traits | [18] form question; [13] |
+| 3 | Technical or SQL round | Not reported | Not reported | Not reported | No source; see the round notes |
+| 4 | Written assignment | Reported for a marketing role, between the screen and the final (2025) | | Not reported for data roles | [14] candidate report |
+| 5 | Final interview | Reported for a marketing role (2025) | Not reported | Not reported | [14] candidate report |
+
+## What each round tests, and how to prepare (More important)
+
+### HR screen (More important)
+- What they probe: background and fit. Reported as relaxed (marketing, 2025; [14]) and friendly, with an automated rejection later (2026; [15]) [candidate reports only, 2 of 4].
+- Likely questions [inferred from JD]: Why data support after engineering work? How do you work in a fully remote team across countries? What have you done in BigQuery?
+- Follow-up depth: not reported.
+- What a strong answer shows: "I like finding out why a number is wrong and explaining it" in one sentence, then one example with a count. If pay comes up, give the same number you gave on the form (see the tracker note).
+
+### Technical or SQL round (More important)
+- What they probe [inferred from JD]: BigQuery SQL; Python to read and debug Airflow DAGs and to pull APIs; Zendesk and Jira tickets on revenue discrepancies, mapping gaps and partner feed differences; monitoring Airflow DAGs and Dataflow jobs; month-end revenue share, payout and invoice reconciliation; Claude Code with output checked before any number is shared ([1]).
+- Likely questions [inferred from JD]:
+  - Remove duplicate partner rows and keep the latest row per key.
+  - A join of impressions to partner line items doubled revenue. Why, and how do you prove it?
+  - Running total and day-over-day change of revenue per publisher.
+  - This daily query scans the whole table. How do you cut its cost?
+  - One SSP's revenue for yesterday is missing. Is it our DAG or their feed?
+- Follow-up depth: not reported. Prepare each answer three levels deep: how you detect it, how you fix it, and how you prove the total is right.
+- What a strong answer shows:
+  - Grain first: "one row per what?" before any join; count rows before and after the join to catch fan-out.
+  - BigQuery cost: filter on the partition column. Functions, arithmetic, subqueries or an OR with another column on the partition column stop pruning; "require partition filter" blocks unfiltered queries; a dry run shows bytes before running ([11]).
+  - Airflow: each DAG run covers a data interval; catchup is off by default; a backfill re-runs past dates; clearing a failed task re-runs it ([12]). Do backfills with Engineering, as the posting says ([1]).
+  - Stories that fit: [Data Accuracy] Lost rows in the Proptimal extraction pipeline; [Performance] Warehouse performance at Yatta Ops; [Standards] Normalized CVE database at CrowdStrike (BigQuery).
+
+### Ad tech basics, for any round (More important, basics only)
+- The posting lists ad tech as nice to have and learnable on the job ([1]), but every ticket in this job is about ad revenue, so learn the flow:
+  - Header bidding: the page asks several demand partners for bids before the ad server is called; bids that arrive before a timeout go to the ad server as key-values; matching line items let the ad server weigh them against other demand and pick the winner ([7]).
+  - Prebid sends the price as key-values (hb_pb is the main one). If the price granularity does not match the line items, no line item matches the bid; a setup can need thousands of line items ([8], [9]).
+  - Discrepancies: different counting and invalid traffic filtering, latency, a server failing to log, ad blockers, passbacks, frequency caps. First align the date range, time zone and line items, and compare day by day ([10]).
+- Follow-up depth: not reported.
+
+### Written assignment or final interview (Less important)
+- Reported for a marketing role only (2025; [14]) [candidate reports only, 1 of 4]. For a data role, a written task would most likely be a root cause write-up [inferred from JD]: what happened, what is confirmed, what is not, the fix, and how to stop it recurring.
+
+### Culture Index Survey (Less important)
+- A self-report survey of work traits used in hiring; it does not measure cognitive ability ([13]). Freestar's use of it shows only in the form question ([18]).
+
+## Values and the behavioral round (Less important)
+
+- Stated culture: "Publisher First" and a "We Not Me" attitude; weekly catch-ups and monthly all-hands; fully remote (as of 2026-12-23; [3]). A separate values page was not found.
+- Style: not reported for any role.
+- Stories to have ready:
+  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: root cause proven with counts.
+  - [Automation] Validation automation at Stampin' Up!: catching problems before stakeholders do.
+  - [Agentic] Human-in-the-loop LLM agent at Proptimal: AI output checked before anyone relies on it.
+  - [Reporting] KPI dashboards for Aden: a BI tool and numbers that trace back to a query.
+
+## Company facts (Less important; first three bullets More important)
+
+- (More important) What it sells: monetization for publishers (header bidding and programmatic ads); more than 1,000 publishers and nearly a billion ad requests a day (as of 2026-10-26; [5]). Fully remote, 170+ employees in over 10 countries (as of 2026-12-23; [3]).
+- (More important) The team: Data Support Engineering explains how revenue and performance data are produced, reported and reconciled, and finds why a number is wrong, late or disputed, for Finance, Engineering, Customer Success, Yield, Demand and Product. Tools named: Zendesk, Jira, Airflow, Dataflow, BigQuery, Python, Claude Code (as of 2026-12-16; [1]).
+- (More important) Ownership: Stagwell acquired Freestar on 2026-10-26 (closed; price not disclosed) into its Owned Media group. All employees and the leadership team stay; CEO Kurt Donnell said publishers keep the same account, yield and support people ([5], [6]).
+- Product: pubOS (2026-02-26) has a custom Prebid wrapper, an AI yield optimization engine and unified analytics at its core, plus a partner marketplace and managed services that include support engineers ([4]).
+- Employee reviews: Glassdoor shows 3.8 of 5 from 76 reviews; a February 2025 review complained of repeated layoffs. No layoff news was found (read as a search summary; [17]).
+
+## Five questions to ask (More important)
+
+1. After the Stagwell deal, will Freestar's revenue data feed Stagwell's Media Machine, and does that change what DSE checks, or how fast? [5]
+2. Which discrepancies take the team the most time today: partner feeds against our numbers, mapping gaps, or late pipeline runs? [1]
+3. pubOS has unified analytics. Does DSE own the lineage behind those numbers, and where is it documented? [1], [4]
+4. At month end, which reconciliations does DSE run with Finance, and what size of gap is accepted with a partner? [1], [10]
+5. How does the team use Claude Code day to day, and what is the rule for checking a number before it goes to Finance? [1]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Support engineer at a software company](../../site/prepare.html?job=support). For the SQL side, also: [Data analyst](../../site/prepare.html?job=data-analyst)
+
+In order of importance:
+- More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: the heart of the job.
+- More important: [SQL](../../site/subject.html?id=sql) `sql`: window functions, deduplication, join grain and fan-out.
+- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: BigQuery partitions and bytes scanned.
+- More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: Airflow runs, late rows and backfills.
+- More important: [Data quality](../../site/subject.html?id=quality) `quality`: validating data before stakeholders find problems.
+- More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: root cause investigation.
+- More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: reading DAG code and Python scripts.
+- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: root cause write-ups for non-technical readers.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Claude Code with checked output is required.
+- More important: [Data modeling](../../site/subject.html?id=model) `model`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [Tableau and Looker](../../site/subject.html?id=looker) `looker`: data modeling, third-party API pulls and a BI tool are named.
+- Less important: [dbt](../../site/subject.html?id=dbt) `dbt`: named only as nice to have.
+- Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`; no reports either way.
+- Can skip: none. No source shows a round that leaves a topic out.
+
+Missing from the site:
+- The ad revenue chain: header bidding, Prebid, Google Ad Manager and AdX, SSPs and DSPs, key-values and line items. No subject mentions them.
+- Revenue share, payout and invoice reconciliation at month end with partners (`reconcile` is general).
+- Google Dataflow jobs: not mentioned anywhere on the site.
+
+## Gaps and how to answer them (Less important)
+
+- Advanced SQL depth: practice five patterns aloud: ROW_NUMBER to deduplicate, row counts before and after a join, SUM OVER for running totals, LAG for day-over-day change, and a partition filter in BigQuery (report 045).
+- Airflow and Dataflow: "Airflow is new on paper. I have built Spark pipelines and run services with logs and metrics, and I read Python pipeline code. I would check the run state, the task log and row counts by load date."
+- Finance reconciliation: "Same date range, time zone, currency and definition first, then compare at the lowest shared grain and put a figure on each cause."
+- Ad tech: "Not yet. I have read how header bidding, key-values and line items work, and why ad servers disagree by a few percent."
+
+## Sources (Can skip)
+
+1. Freestar (Greenhouse), "Data Support Engineer", https://freestar.io/careers/?gh_jid=8989841002, first published 2026-12-16, updated 2026-12-23, read 2026-12-23 (saved copy in career-data/jds/). employer page
+2. Freestar, Greenhouse job list, https://boards-api.greenhouse.io/v1/boards/freestar/jobs?content=true, read 2026-12-23. employer page
+3. Freestar, "Careers", https://freestar.com/careers/, read 2026-12-23. employer page
+4. Freestar, "Introducing pubOS: A Toolkit for the Future of Publishing in the AI Age", https://freestar.com/introducing-pubos-a-toolkit-for-the-future-of-publishing-in-the-ai-age/, 2026-02-26, read 2026-12-23. employer page
+5. AdExchanger, Stagwell acquires publisher monetization network Freestar, https://www.adexchanger.com/agencies/stagwell-acquires-publisher-monetization-network-freestar/, 2026-10-26, read 2026-12-23. news
+6. Axios, Stagwell buys publisher ad tech firm Freestar, https://www.axios.com/2026/10/26/stagwell-publisher-ad-tech-freestar, 2026-10-26, read as a search summary 2026-12-23. news
+7. Prebid, "Introduction to Header Bidding", https://docs.prebid.org/overview/intro-to-header-bidding.html, read 2026-12-23. other
+8. Prebid, "Ad Server Key Values", https://docs.prebid.org/features/adServerKvps.html, read as a search summary 2026-12-23. other
+9. Prebid, "Line Item Considerations", https://docs.prebid.org/adops/line-item-creation.html, read as a search summary 2026-12-23. other
+10. Google Ad Manager Help, "Investigate report discrepancies", https://support.google.com/admanager/answer/6160380?hl=en, read 2026-12-23. other
+11. Google Cloud, BigQuery, "Query partitioned tables", https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables, read 2026-12-23. other
+12. Apache Airflow (docs 3.4.1), "DAG Runs", https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html, read 2026-12-23. other
+13. Fingerprint For Success, Culture Index explained, https://fingerprintforsuccess.com/blog/culture-index, read as a search summary 2026-12-23. other
+14. Glassdoor, Freestar interview review (marketing, New York), https://www.glassdoor.com/Interview/Freestar-Interview-E1918852-RVW101431340.htm, 2025-03, read as a search summary 2026-12-23. candidate report
+15. Glassdoor (French site), Freestar interview reviews (an HR screen in April 2026; a yield analyst in 2021), https://www.glassdoor.fr/Entretien/Freestar-Entretien-E1918852-RVW43353267.htm, read as a search summary 2026-12-23. candidate report
+16. Glassdoor, Freestar interview review (account manager, no steps shown), https://www.glassdoor.co.in/Interview/Freestar-Interview-E1918852-RVW45167296.htm, 2025-03, read as a search summary 2026-12-23. candidate report
+17. Glassdoor, Freestar employee reviews, https://www.glassdoor.com/Reviews/Employee-Review-Freestar-E1918852-RVW94956616.htm, read as a search summary 2026-12-23. other
+18. This repository, evaluation report 045 (application form questions read from Greenhouse's form API on 2026-12-18), ../reports/045-freestar-2026-12-18.md. other
+
+Searches with no result: no Glassdoor report for a data role at Freestar; a 1point3acres search covering Freestar found no thread about it (2026-12-23). Separate Zhihu and Xiaohongshu searches were not run because the shared web search budget ran out.
