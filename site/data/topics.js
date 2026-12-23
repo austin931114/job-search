@@ -447,5 +447,29 @@ window.TOPIC_LIST = [
   {
     "id": "timetoevent",
     "name": "Time-to-event analysis"
+  },
+  {
+    "id": "mkt-meridianlink",
+    "name": "Employer market: MeridianLink"
+  },
+  {
+    "id": "mkt-rfa",
+    "name": "Employer market: RFA"
+  },
+  {
+    "id": "mkt-appfire",
+    "name": "Employer market: Appfire"
+  },
+  {
+    "id": "mkt-lone-wolf",
+    "name": "Employer market: Lone Wolf"
+  },
+  {
+    "id": "mkt-penn-foster",
+    "name": "Employer market: Penn Foster Group"
+  },
+  {
+    "id": "mkt-launchmetrics",
+    "name": "Employer market: Launchmetrics"
   }
 ];

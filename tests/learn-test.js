@@ -57,9 +57,11 @@ attempt('study.html and review.js agree on 4,000 made-up answers', () => {
   let seed = 54;
   const r = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const ids = []; for (let i = 0; i < 300; i++) ids.push('q' + i);
-  const log = [];
+  // Some questions are answered often over 3 weeks, others once or twice in the last day or two, so that every status
+  // and the due dates come up. q280 to q299 get no answers, and q260 to q264 get repeats only.
+  const span = ids.map(() => (0.05 + Math.pow(r(), 2) * 20) * D), log = [];
   for (let i = 0; i < 4000; i++) {
-    const k = Math.floor(r() * 280), at = NOW - r() * 20 * D; // q280 to q299 get no answers
+    const k = Math.floor(Math.pow(r(), 3) * 280), at = NOW - r() * span[k];
     log.push(e(ids[k], at, r() < 0.65, { guess: r() < 0.1, repeat: k >= 260 && k < 265 ? true : r() < 0.12 }));
     if (r() < 0.03) log.push(Object.assign(e(ids[k], at, true), { kind: 'scen' })); // other kinds are left out
   }

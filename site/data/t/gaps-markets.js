@@ -703,6 +703,114 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ]
   },
   {
+    "id": "indirect-lending",
+    "term": "indirect lending",
+    "full": "indirect lending (dealer-arranged loans)",
+    "topic": "mkt-meridianlink",
+    "topics": [
+      "mkt-meridianlink"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "indirect lending"
+    ],
+    "short": "Loans a bank or credit union makes through a dealer: the dealer takes the application, sends it to lenders and sells the signed contract to the one it picks.",
+    "ex": "Credit unions held $495.4 billion of auto loans at September 30, 2026 (NCUA); indirect lending through dealers is one way they make them.",
+    "vs": "In direct lending the borrower applies to the lender, in a branch or online, and the lender deals with the borrower from the start.",
+    "test": "Ask how fast the lender answers dealers: dealers usually take the fastest good answer, so decision speed is market share.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:indirect-lending"
+    ]
+  },
+  {
+    "id": "dealer-reserve",
+    "term": "dealer reserve",
+    "full": "dealer reserve (dealer markup or participation)",
+    "topic": "mkt-meridianlink",
+    "topics": [
+      "mkt-meridianlink"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "dealer reserve"
+    ],
+    "short": "The gap between the contract rate the dealer writes and the lender's buy rate, collected by the lender and paid to the dealer under the dealer agreement.",
+    "ex": "Buy rate 6.0%, contract rate 7.5%: the 1.5-point gap builds the dealer reserve (example; the OCC booklet of May 23, 2018 defines the term).",
+    "vs": "The buy rate is what the lender earns; dealer reserve is the dealer's pay for arranging the loan, often cut back after early payoffs or defaults.",
+    "test": "In a configuration, check the rate cap and how reserve is paid back when a loan pays off early, because both sit in the dealer agreement.",
+    "see": [
+      "indirect-lending"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:dealer-reserve"
+    ]
+  },
+  {
+    "id": "stipulation",
+    "term": "stipulation",
+    "full": "stipulation (stip), a condition of a loan approval",
+    "topic": "mkt-meridianlink",
+    "topics": [
+      "mkt-meridianlink"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "stipulation"
+    ],
+    "short": "A condition attached to a loan approval, such as proof of income or residence, that must be cleared before the lender funds the loan.",
+    "ex": "MeridianLink's Doc Agent, announced May 12, 2026, turns underwriting conditions into clear requests to the borrower.",
+    "vs": "A counteroffer changes the loan terms; a stipulation keeps the terms but adds proof the lender needs.",
+    "test": "Count stipulations per approval and days to clear them by dealer: they explain much of the gap between approvals and funded loans.",
+    "see": [
+      "indirect-lending"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:stipulation"
+    ]
+  },
+  {
+    "id": "loan-origination-system",
+    "term": "loan origination system",
+    "full": "loan origination system (LOS)",
+    "topic": "mkt-meridianlink",
+    "topics": [
+      "mkt-meridianlink"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "loan origination system"
+    ],
+    "short": "Software that takes a loan from application to closing: credit pull, decision, pricing, documents and hand-off to the core system.",
+    "ex": "MeridianLink Consumer is the loan origination system MeridianLink sells to banks and credit unions for indirect auto, personal and home equity loans (10-K for 2024, filed March 13, 2025).",
+    "vs": "The core system keeps the accounts and loans once they exist; the loan origination system creates them.",
+    "test": "Map every field the loan origination system sends to the core before go-live, because a missing field shows up only when the first loan books.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:loan-origination-system"
+    ]
+  },
+  {
     "id": "ngc2",
     "term": "NGC2",
     "full": "Next Generation Command and Control",
@@ -1391,6 +1499,129 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ]
   },
   {
+    "id": "managed-service-provider",
+    "term": "MSP",
+    "full": "Managed service provider",
+    "topic": "mkt-rfa",
+    "topics": [
+      "mkt-rfa"
+    ],
+    "roles": [
+      "devops",
+      "data-ai"
+    ],
+    "imp": {
+      "devops": "more",
+      "data-ai": "more"
+    },
+    "match": [
+      "managed service provider",
+      "MSP"
+    ],
+    "short": "A company that runs other firms' IT for a recurring fee: help desk, monitoring, patching, security and cloud, under a service agreement.",
+    "ex": "RFA says it serves 700+ financial firms as an MSP (home page, read December 23, 2026).",
+    "vs": "An MSP runs IT day to day for a recurring fee; a consultant or project firm delivers one piece of work and leaves.",
+    "test": "Ask what the fee covers: per user or per device, which services, and what counts as a separate project.",
+    "see": [
+      "tenant",
+      "service-level-agreement"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:managed-service-provider"
+    ]
+  },
+  {
+    "id": "rmm",
+    "term": "RMM",
+    "full": "Remote monitoring and management",
+    "topic": "mkt-rfa",
+    "topics": [
+      "mkt-rfa"
+    ],
+    "roles": [
+      "devops",
+      "data-ai"
+    ],
+    "imp": {
+      "devops": "more",
+      "data-ai": "more"
+    },
+    "match": [
+      "RMM",
+      "remote monitoring and management"
+    ],
+    "short": "Software that watches and manages many client machines from one console: alerts, patches, scripts and remote access, through a small program installed on each machine.",
+    "ex": "RFA's Automation Engineer posting names NinjaOne and ConnectWise Automate as its RMM platforms (open December 23, 2026).",
+    "vs": "RMM acts on machines; PSA tracks the work itself: tickets, agreements, time and billing.",
+    "test": "Ask how a script is tried on a few machines before it runs for every client, and who can stop it.",
+    "see": [
+      "intune"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:rmm"
+    ]
+  },
+  {
+    "id": "psa",
+    "term": "PSA",
+    "full": "Professional services automation",
+    "topic": "mkt-rfa",
+    "topics": [
+      "mkt-rfa"
+    ],
+    "roles": [
+      "devops",
+      "data-ai"
+    ],
+    "imp": {
+      "devops": "more",
+      "data-ai": "more"
+    },
+    "match": [
+      "PSA",
+      "professional services automation"
+    ],
+    "short": "The MSP's system for running its business: tickets, service agreements, time tracking, SLA clocks and billing for every client.",
+    "ex": "ConnectWise PSA links tickets, projects, time, agreements and billing, and tracks SLA targets (product page, read December 23, 2026).",
+    "vs": "PSA records the work and bills for it; RMM does work on the machines.",
+    "test": "If a client disputes a bill, the PSA should show the agreement, the tickets and the time behind it.",
+    "see": [
+      "service-level-agreement"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:psa"
+    ]
+  },
+  {
+    "id": "regulation-s-p",
+    "term": "Regulation S-P",
+    "topic": "mkt-rfa",
+    "topics": [
+      "mkt-rfa"
+    ],
+    "roles": [
+      "devops",
+      "data-ai"
+    ],
+    "imp": {
+      "devops": "more",
+      "data-ai": "more"
+    },
+    "match": [
+      "Regulation S-P"
+    ],
+    "short": "The SEC's privacy rule for broker-dealers, funds, registered advisers and transfer agents. Since the 2024 amendments it requires an incident response program, customer notice within 30 days and vendor breach reports within 72 hours.",
+    "ex": "Larger firms had to comply by December 3, 2025 and smaller ones by June 3, 2026 (rule published June 3, 2024).",
+    "vs": "Regulation S-P binds the financial firm; its IT vendors are bound through the firm's contracts and oversight.",
+    "test": "Ask a client which data counts as customer information and how fast its contract says you must report a breach.",
+    "see": [
+      "incident"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:regulation-s-p"
+    ]
+  },
+  {
     "id": "goods-to-person",
     "term": "Goods-to-person (GTP)",
     "topic": "mkt-sereact",
@@ -1506,6 +1737,126 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ]
   },
   {
+    "id": "atlassian-marketplace",
+    "term": "Atlassian Marketplace",
+    "topic": "mkt-appfire",
+    "topics": [
+      "mkt-appfire"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "Atlassian Marketplace",
+      "Marketplace partner",
+      "Marketplace partners"
+    ],
+    "short": "Atlassian's app store, where outside vendors sell apps that add features to Jira, Confluence and its other tools. Atlassian bills the customer and pays the vendor a share.",
+    "ex": "It lists more than 6,000 apps and integrations (Atlassian annual report, 2026-08-14). Since 2026-10-01 Atlassian pays vendors 83% of gross revenue on Forge apps and 75% on Connect and Data Center apps.",
+    "vs": "A Marketplace partner makes apps; a solution partner is a consultant that resells, sets up and migrates Atlassian tools.",
+    "test": "Asked how Appfire earns, say: app subscriptions sold and billed through the Marketplace, less Atlassian's share.",
+    "see": [
+      "forge-platform",
+      "data-center-eol"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:atlassian-marketplace"
+    ]
+  },
+  {
+    "id": "forge-platform",
+    "term": "Forge",
+    "full": "Atlassian Forge",
+    "topic": "mkt-appfire",
+    "topics": [
+      "mkt-appfire"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "Forge",
+      "Atlassian Forge",
+      "Forge app",
+      "Forge apps"
+    ],
+    "short": "Atlassian's platform for building cloud apps that run on Atlassian's own hosting, storage and functions.",
+    "ex": "From 2025-09-17 only Forge apps can be submitted as new Marketplace apps, and from 2026-01-01 vendors keep 100% of their first $1 million of lifetime Forge revenue.",
+    "vs": "Connect, the older cloud framework, runs the app on the vendor's own servers; its end of support began in the fourth quarter of 2026, with only critical and security fixes.",
+    "test": "If a customer's app is still a Connect app, ask the vendor when its Forge version ships.",
+    "see": [
+      "atlassian-marketplace"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:forge-platform"
+    ]
+  },
+  {
+    "id": "jcma",
+    "term": "Jira Cloud Migration Assistant",
+    "full": "JCMA",
+    "topic": "mkt-appfire",
+    "topics": [
+      "mkt-appfire"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "Jira Cloud Migration Assistant",
+      "JCMA",
+      "Cloud Migration Assistant"
+    ],
+    "short": "Atlassian's tool that copies Jira users, projects and issues from Server or Data Center into a Jira Cloud site.",
+    "ex": "Appfire's Cloud Advantage Alliance (2025-04-07) pairs it with Appfire's own Configuration Manager for Jira for large, multi-instance moves.",
+    "vs": "It moves an app's data only when the app's vendor built an automated migration path; dashboards, cross-project filters and global permissions stay behind.",
+    "test": "Before a move, list each app, whether it has a cloud version, and whether it has a migration path.",
+    "see": [
+      "data-center-eol"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:jcma"
+    ]
+  },
+  {
+    "id": "data-center-eol",
+    "term": "Data Center end of life",
+    "topic": "mkt-appfire",
+    "topics": [
+      "mkt-appfire"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "Data Center end of life",
+      "Data Center end-of-life"
+    ],
+    "short": "Atlassian's phased end of its self-managed Data Center products: no new customers from 2026-03-30, no new licenses or expansions after 2028-03-30, and read-only licenses from 2029-03-28.",
+    "ex": "Atlassian announced it in September 2025; its annual report of 2026-08-14 adds about three years of extended maintenance for certain customers with unique needs.",
+    "vs": "Cloud is hosted by Atlassian; Data Center runs on the customer's own servers. Bitbucket Data Center is exempt and stays on sale.",
+    "test": "For each Data Center account, know its renewal date against 2028-03-30 and 2029-03-28.",
+    "see": [
+      "jcma",
+      "atlassian-marketplace"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:data-center-eol"
+    ]
+  },
+  {
     "id": "closing-checklist",
     "term": "Closing checklist",
     "topic": "mkt-imanage",
@@ -1613,6 +1964,317 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "see": [],
     "from": [
       "gaps-markets-2026-12-23:am-law-100"
+    ]
+  },
+  {
+    "id": "member-benefit",
+    "term": "Member benefit",
+    "topic": "mkt-lone-wolf",
+    "topics": [
+      "mkt-lone-wolf"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "member benefit",
+      "member benefits"
+    ],
+    "short": "A product an association pays for so every member can use it at no extra cost, as part of what dues buy.",
+    "ex": "C.A.R. keeps Lone Wolf Transactions (zipForm Edition) as a member benefit for all its members, while non-members can buy access (C.A.R. page, read 2026-12-23).",
+    "vs": "In a direct sale one agent or brokerage pays its own subscription; with a member benefit the association pays and its board decides on renewal.",
+    "test": "In a renewal answer, show member use and value, because the board weighs the benefit against the dues members pay.",
+    "see": [
+      "mls"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:member-benefit"
+    ]
+  },
+  {
+    "id": "clear-cooperation-policy",
+    "term": "Clear Cooperation Policy",
+    "topic": "mkt-lone-wolf",
+    "topics": [
+      "mkt-lone-wolf"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "Clear Cooperation Policy",
+      "Clear Cooperation"
+    ],
+    "short": "NAR's MLS rule that a listing must be filed with the MLS within one business day of being marketed to the public.",
+    "ex": "Adopted in November 2019 and kept in 2025; since 2025-03-25 sellers may also choose a delayed marketing listing, filed in the MLS but kept off websites for a period the MLS sets (NAR).",
+    "vs": "A delayed marketing listing is still filed with the MLS and only waits before it appears on websites; the Clear Cooperation Policy decides when a listing must reach the MLS at all.",
+    "test": "State the rule in one line, then say what 2025 added (delayed marketing) and who sets how long the delay lasts (each MLS).",
+    "see": [
+      "mls"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:clear-cooperation-policy"
+    ]
+  },
+  {
+    "id": "comparative-market-analysis",
+    "term": "Comparative market analysis",
+    "full": "Comparative market analysis (CMA)",
+    "topic": "mkt-lone-wolf",
+    "topics": [
+      "mkt-lone-wolf"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "comparative market analysis",
+      "comparative market analyses",
+      "CMA"
+    ],
+    "short": "An agent's report comparing a home with recent nearby sales and listings from the MLS, used to suggest a list or offer price.",
+    "ex": "Lone Wolf says 650,000 agents made more than 5.4 million Cloud CMA reports in a year (vendor claim, read 2026-12-23).",
+    "vs": "An appraisal is a licensed appraiser's opinion of value, usually ordered for a lender; a portal's estimate comes from a model, not from sales an agent picks.",
+    "test": "Name what a CMA shows (comparable sales, days on market, price per square foot) and where its data comes from (the MLS).",
+    "see": [
+      "mls"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:comparative-market-analysis"
+    ]
+  },
+  {
+    "id": "vtne",
+    "term": "VTNE",
+    "full": "Veterinary Technician National Examination",
+    "topic": "mkt-penn-foster",
+    "topics": [
+      "mkt-penn-foster"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "VTNE"
+    ],
+    "short": "The national exam that most US states and Canadian provinces require before a veterinary technician can be credentialed; the AAVSB owns and runs it.",
+    "ex": "In 2025, 69.81% of Penn Foster's first-time takers passed, against 67.83% nationally (Penn Foster, citing AAVSB data, read 2026-12-23).",
+    "vs": "The VTNE is an exam, not a license: the credential and its title, such as RVT, LVT or CVT, come from the state.",
+    "test": "Give a program's first-time pass rate with its period, next to the national rate for the same period.",
+    "see": [
+      "cvtea-accreditation",
+      "credentialed-vet-tech"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:vtne"
+    ]
+  },
+  {
+    "id": "cvtea-accreditation",
+    "term": "CVTEA accreditation",
+    "full": "accreditation by the AVMA Committee on Veterinary Technician Education and Activities",
+    "topic": "mkt-penn-foster",
+    "topics": [
+      "mkt-penn-foster"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "CVTEA"
+    ],
+    "short": "Approval of a veterinary technician program by the AVMA's committee for technician education; most states require a degree from such a program before the credential.",
+    "ex": "About 217 programs were accredited in December 2025, 11 of them by distance learning (press report, 2025-12-09); Penn Foster's associate degree is one.",
+    "vs": "DEAC accreditation covers Penn Foster College as a school; CVTEA accreditation covers the vet tech program itself.",
+    "test": "Before counting a program's graduates as ready for the credential, check that the program is CVTEA accredited.",
+    "see": [
+      "vtne",
+      "credentialed-vet-tech"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:cvtea-accreditation"
+    ]
+  },
+  {
+    "id": "credentialed-vet-tech",
+    "term": "Credentialed veterinary technician",
+    "full": "RVT, LVT or CVT, depending on the state",
+    "topic": "mkt-penn-foster",
+    "topics": [
+      "mkt-penn-foster"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "credentialed technicians",
+      "credentialed technician",
+      "RVT",
+      "LVT",
+      "CVT"
+    ],
+    "short": "A technician who meets the state's rules, usually an accredited degree plus the VTNE, and may use the state's title: RVT, LVT or CVT.",
+    "ex": "From 2026-01-01, Illinois lets only people certified by its regulator use titles such as veterinary technician, vet tech or CVT (Public Act 104-0299).",
+    "vs": "A veterinary assistant needs no credential. In 31 of 53 jurisdictions NAVTA reviewed in 2024, no task is reserved for credentialed technicians, so the difference is often training and title more than tasks.",
+    "test": "Name the state and its title when you talk about credentials; the words differ by state.",
+    "see": [
+      "vtne",
+      "cvtea-accreditation"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:credentialed-vet-tech"
+    ]
+  },
+  {
+    "id": "section-127-plan",
+    "term": "Section 127 plan",
+    "full": "educational assistance program under section 127 of the US tax code",
+    "topic": "mkt-penn-foster",
+    "topics": [
+      "mkt-penn-foster"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "section 127"
+    ],
+    "short": "A written employer plan that lets an employer pay up to $5,250 a year of an employee's education tax-free.",
+    "ex": "The 2025 tax law (P.L. 119-21, 2025-07-04) made student loan payments a permanent part of it and indexed the cap; it is $5,400 for 2027 (Rev. Proc. 2026-35).",
+    "vs": "Tuition reimbursement and direct billing are ways to pay; a section 127 plan is the tax rule either can run under.",
+    "test": "Check the calendar year: the cap is per year, and unused amounts do not carry forward.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:section-127-plan"
+    ]
+  },
+  {
+    "id": "media-impact-value",
+    "term": "MIV",
+    "full": "Media Impact Value",
+    "topic": "mkt-launchmetrics",
+    "topics": [
+      "mkt-launchmetrics"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "MIV",
+      "Media Impact Value"
+    ],
+    "short": "Launchmetrics' trademarked money value for a post, article or interaction, used to compare brands, voices and events.",
+    "ex": "Polo Ralph Lauren led the fashion, lifestyle and beauty brands at the 2026 US Open with $5.3 million of MIV (Launchmetrics, edited 2026-11-30).",
+    "vs": "EMV tools mostly price social engagement; MIV also covers print, online media, partners and owned media, weighted by source and content quality.",
+    "test": "Use it to compare a brand with its rivals in one method, not as revenue.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:media-impact-value"
+    ]
+  },
+  {
+    "id": "earned-media-value",
+    "term": "EMV",
+    "full": "Earned media value",
+    "topic": "mkt-launchmetrics",
+    "topics": [
+      "mkt-launchmetrics"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "EMV",
+      "earned media value"
+    ],
+    "short": "A money value a vendor puts on coverage a brand did not pay for, mostly social posts by creators.",
+    "ex": "Lefty's Beauty Intelligence Report counted $33.4 billion of EMV across 500 beauty brands (2026-07-20).",
+    "vs": "Earned media is the coverage itself; EMV is one vendor's price for it; MIV is Launchmetrics' version across five voices.",
+    "test": "Ask which posts, platforms, dates and prices the number uses before you compare it.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:earned-media-value"
+    ]
+  },
+  {
+    "id": "share-of-voice",
+    "term": "Share of voice",
+    "topic": "mkt-launchmetrics",
+    "topics": [
+      "mkt-launchmetrics"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "share of voice"
+    ],
+    "short": "One brand's share of all the coverage, or all the media value, that a set of rival brands earned in the same period.",
+    "ex": "Against Nike alone, Polo Ralph Lauren's share of voice at the 2026 US Open was 53%: $5.3 million of $10.0 million MIV (our arithmetic from Launchmetrics' figures, edited 2026-11-30).",
+    "vs": "Share by voice splits one brand's value into celebrities, media, influencers, partners and owned media; share of voice compares brands.",
+    "test": "Name the rival set and the dates first; a different set gives a different share.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:share-of-voice"
+    ]
+  },
+  {
+    "id": "advertising-value-equivalent",
+    "term": "AVE",
+    "full": "Advertising value equivalent",
+    "topic": "mkt-launchmetrics",
+    "topics": [
+      "mkt-launchmetrics"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "AVE",
+      "AVEs",
+      "advertising value equivalent",
+      "advertising value equivalents"
+    ],
+    "short": "What the space a piece of coverage fills would have cost as an advertisement.",
+    "ex": "AMEC's Barcelona Principles 3.0 (July 2020) say AVEs are not the value of communication.",
+    "vs": "MIV starts from advertising rates for print and an AVE-based value online, then adds source and content weights.",
+    "test": "If a number is called the value of PR, ask whether it is an advertising equivalent.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:advertising-value-equivalent"
     ]
   }
 ]);

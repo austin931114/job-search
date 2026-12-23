@@ -1188,6 +1188,161 @@ window.GUIDE = (window.GUIDE || []).concat([
     ]
   },
   {
+    "id": "mkt-meridianlink",
+    "title": "MeridianLink: lending and account-opening software for banks and credit unions",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "mkt-meridianlink"
+    ],
+    "order": 60,
+    "from": "research/53-gaps-markets-2026-12-23.md",
+    "cards": [
+      "meridianlink-implementation-analyst.md"
+    ],
+    "sub": "The software behind community lending: how MeridianLink earns, who competes, how an indirect auto loan moves from dealer to funding, and what changed after the 2025 take-private.",
+    "when": "About 5 minutes",
+    "blocks": [
+      {
+        "h": "Short answer",
+        "p": "MeridianLink sells cloud software that banks and credit unions use to open accounts and make loans: consumer, auto, mortgage and business. About 2,000 institutions used it at the end of 2024, mostly community banks and credit unions. It earns subscription fees with monthly minimums plus fees per application or funded loan, so revenue follows loan volume. Centerbridge Partners took it private for about $2.0 billion on October 24, 2025.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "**The market.** Software for community lenders: 4,205 FDIC-insured banks reported for Q3 2026, and federally insured credit unions fell to 4,186 at 2026-09-30 from 4,331 a year earlier, which NCUA calls long-running consolidation. Mergers among customers are a standing risk in MeridianLink's filings.",
+          "**How it earns.** 2024 revenue was $316.3 million, up 4%: $249.3 million from lending software and $67.0 million from data verification (credit, income and property checks). 84% was subscription fees, and $39.5 million was professional services, the implementation work this job does (10-K for 2024).",
+          "**Indirect auto.** DecisionLender, the product in this posting, takes auto loan applications that dealers send through portals such as Dealertrack, RouteOne and CUDL, decides them by the lender's rules, sets stipulations, rate and dealer reserve, and funds by e-contract and ACH. Credit unions alone held $495.4 billion of auto loans at 2026-09-30, up 2.7% in a year.",
+          "**What changed.** Private since 2025-10-24 at $20.00 a share, so there are no quarterly reports after Q2 2025. In 2026 it launched AI agents under the name Millie (2026-05-12), starting with a document agent, and bought Credit Mountain (closed 2026-07-31), whose Pathway gives declined borrowers a plan toward approval."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Why us?** In indirect auto, speed wins: dealers usually take the fastest answer or the best buy rate, so the rules I set up in DecisionLender decide whether a credit union gets the loan. I want to own that setup with clients from kickoff to go-live.",
+          "**Who are our competitors?** In consumer lending, the core banking vendors (Fiserv, FIS, Jack Henry, Temenos), nCino and Q2, and narrower players such as Origence and Sync1; in mortgage, ICE, Calyx and Mortgage Cadence. Some core vendors also resell MeridianLink (10-K for 2024).",
+          "**What would you improve?** I would ask first. Then I would track each deployment from contract to first funded loan: days to go-live, integrations that failed testing, and pull-through (approved loans that fund) in the first 90 days, so a slow core connection shows up before the client escalates.",
+          "**How do the lender and the dealer each earn?** The lender earns its buy rate; the dealer may write a higher contract rate, up to the lender's cap, and the gap builds the dealer reserve, paid under the dealer agreement (OCC)."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Don't call MeridianLink a lender. It never holds the loans; it earns software and per-transaction fees, and the credit rules in it belong to the client.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Don't quote a share price or guidance: guidance was suspended in August 2025 and the stock was delisted at the deal. The last quarterly report covers Q2 2025: revenue $84.6 million, up 8%.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Don't treat a decline as the end of the flow. Decline reasons must meet the rules in \"Fintech rules: what each one changes in your work\", and Pathway now follows up with the borrower.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Deep dive: how the market works",
+        "tier": "less",
+        "p": "A bank or credit union keeps its accounts on a core system and buys separate software to open accounts and originate loans: a loan origination system takes the application, pulls credit, decides, prices, prepares documents and hands the loan to the core. MeridianLink sells three-year contracts with a monthly minimum that covers a set number of applications; past that, consumer loans pay per application, approved or denied, and mortgages per funded loan. Its customers are mostly institutions with $100 million to $10 billion in assets, for which lending was about 70% of revenue in 2023 (FDIC data cited in the 10-K). How the lender itself earns is in \"Lending, identity and insurance: how they make money\"; delinquency and loss are in \"Credit and fraud risk\".",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: an indirect auto loan, step by step",
+        "tier": "less",
+        "ol": [
+          "The buyer applies at the dealer, and the dealer sends the application through a portal to several lenders at once.",
+          "Each lender's software pulls credit, checks the car's value in a guide such as Kelley Blue Book, and approves, declines or counteroffers, often automatically. Dealers favor the fastest answer and the best buy rate.",
+          "An approval carries stipulations, such as proof of income or residence, to be cleared before funding.",
+          "The dealer picks a lender and writes the contract at a rate up to the lender's cap; any gap over the buy rate goes to the dealer reserve.",
+          "The dealer sends the signed contract and documents, often as an e-contract; the lender checks them and pays the dealer. Pull-through is the share of approvals that reach this step."
+        ],
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: where this job sits",
+        "tier": "less",
+        "p": "The Implementation Analyst runs DecisionLender deployments: the project plan, configuration of decision rules and dealer settings, connections to the core and third-party services, training and go-live. That work is billed as professional services, and a clean go-live starts the subscription and volume fees. For the delivery method, see \"Implementation delivery: test, go live, hand over\"; utilization and billable hours are in \"Budget and earned value\".",
+        "part": "deep"
+      }
+    ],
+    "check": [
+      {
+        "q": "How does MeridianLink earn money?",
+        "a": "Multi-year subscriptions with a monthly minimum that covers a set number of applications, then fees per application for consumer loans or per funded loan for mortgages, plus professional services for implementation. In 2024 revenue was $316.3 million, 84% of it subscription fees."
+      },
+      {
+        "q": "What is dealer reserve, and who holds it?",
+        "a": "The gap between the contract rate the dealer writes and the lender's buy rate. The lender collects it in an account and pays it to the dealer under the dealer agreement, often adjusted for early payoffs or defaults."
+      },
+      {
+        "q": "Give two dated numbers on MeridianLink's customer base.",
+        "a": "4,205 FDIC-insured banks reported for Q3 2026, and there were 4,186 federally insured credit unions at September 30, 2026, down from 4,331 a year earlier."
+      }
+    ],
+    "sources": [
+      {
+        "title": "MeridianLink, Inc., Form 10-K for 2024 (SEC), filed March 13, 2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1834494/000183449425000018/mlnk-20241231.htm",
+        "why": "2024 revenue by segment and type, about 2,000 customers, pricing per application or funded loan, and the competitors it names."
+      },
+      {
+        "title": "MeridianLink, Inc., Form 8-K, completion of the merger, October 24, 2025 (SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1834494/000114036125039178/ef20057538_8k.htm",
+        "why": "The take-private closed on October 24, 2025 at $20.00 a share in cash."
+      },
+      {
+        "title": "MeridianLink to Be Acquired by Centerbridge Partners for $2.0 Billion, August 11, 2025 (exhibit 99.1, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1834494/000119312525177535/d949966dex991.htm",
+        "why": "Buyer, an enterprise value of about $2.0 billion, and a 26% premium."
+      },
+      {
+        "title": "MeridianLink second quarter 2025 results, August 11, 2025 (exhibit 99.1, SEC)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1834494/000119312525177557/d450945dex991.htm",
+        "why": "The last quarterly report: revenue $84.6 million, up 8%; lending software up 12%; guidance suspended."
+      },
+      {
+        "title": "MeridianLink, DecisionLender product page, read December 23, 2026",
+        "url": "https://www.meridianlink.com/products/decisionlender/",
+        "why": "Dealer portals (Dealertrack, RouteOne, CUDL), decision rules, stipulations, dealer reserve, e-contracts, ACH funding and pull-through reporting."
+      },
+      {
+        "title": "OCC, Comptroller's Handbook, Installment Lending, version 1.3, May 23, 2018",
+        "url": "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/installment-lending/pub-ch-installment-lending.pdf",
+        "why": "How indirect loans work: rate sheets with a buy rate and a maximum customer rate, dealer reserve accounts, and funding after document checks."
+      },
+      {
+        "title": "FDIC, Quarterly Banking Profile for Q3 2026, press release, November 24, 2026",
+        "url": "https://www.fdic.gov/news/press-releases/2026/fdic-insured-institutions-reported-return-assets-128-percent-and-net",
+        "why": "4,205 insured commercial banks and savings institutions reporting."
+      },
+      {
+        "title": "NCUA, Quarterly Credit Union Data Summary, 2026 Q3",
+        "url": "https://ncua.gov/files/publications/analysis/quarterly-data-summary-2026-Q3.pdf",
+        "why": "4,186 federally insured credit unions at September 30, 2026, down from 4,331; auto loans of $495.4 billion, up 2.7%."
+      },
+      {
+        "title": "MeridianLink, Meet Millie: MeridianLink Intelligence Agents Embed AI Within MeridianLink One Platform, May 12, 2026",
+        "url": "https://www.meridianlink.com/press-release/meet-millie-meridianlink-intelligence-agents-embed-ai-within-meridianlink-one-platform/",
+        "why": "The AI agents, starting with Doc Agent for mortgage and consumer lending."
+      },
+      {
+        "title": "MeridianLink Acquires Credit Mountain, August 3, 2026 (PDF)",
+        "url": "https://www.meridianlink.com/wp-content/uploads/2026/08/MeridianLink-to-Acquire-Credit-Mountain-FINAL-08012026.pdf",
+        "why": "The deal closed July 31, 2026; Pathway for declined borrowers; more than 1,800 community financial institutions served."
+      }
+    ]
+  },
+  {
     "id": "mkt-onebrief",
     "title": "Onebrief: planning software for military staffs",
     "roles": [
@@ -2396,6 +2551,198 @@ window.GUIDE = (window.GUIDE || []).concat([
     ]
   },
   {
+    "id": "mkt-rfa",
+    "title": "RFA: managed IT and security for investment firms",
+    "roles": [
+      "devops",
+      "data-ai"
+    ],
+    "topics": [
+      "mkt-rfa"
+    ],
+    "order": 140,
+    "from": "research/53-gaps-markets-2026-12-23.md",
+    "cards": [
+      "rfa-automation-engineer.md"
+    ],
+    "sub": "How an MSP for hedge funds and private equity earns its fee, why automation pays under a flat fee, the SEC rules behind demand, the rivals, and the tools of the trade: RMM, PSA and IT Glue.",
+    "when": "About 5 minutes",
+    "blocks": [
+      {
+        "h": "Short answer",
+        "p": "RFA is a managed service provider (MSP) for investment firms such as hedge funds, private equity firms, family offices and fund administrators. For a monthly fee it runs their help desk, networks, cloud and 24/7 security, and keeps them ready for exams by the SEC, the US markets regulator, and for investors' security questionnaires. Titan, an AI company backed by General Catalyst, bought RFA in 2025, and RFA relaunched in August 2026 as an \"AI-native MSP\".",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "**How an MSP earns:** a monthly fee per user or per device, plus paid projects such as office moves (NinjaOne pricing guide, 2026-10-01). RFA describes a per-user monthly fee (2026-01-21) and publishes no prices. Labor is the largest cost (General Catalyst, 2025-08-12), so each ticket a script prevents adds margin.",
+          "**The market:** the analyst firm Grand View Research put global managed services at $401.2 billion in 2025, a broad count that includes outsourced back-office work (analyst estimate, 2026-06). Finance is a niche with specialist MSPs.",
+          "**Competitors:** ECI (Eze Castle Integration), Options Technology, and Abacus Technology, formed when Abacus Group merged with Medicus IT in 2025. Agio's old web address now opens the site of Netrio, another MSP (checked 2026-12-23). All now sell AI services.",
+          "**Rules:** the SEC's 2024 amendments to Regulation S-P make registered advisers, broker-dealers and funds keep an incident response program, notify affected customers within 30 days, and get vendors such as their MSP to report breaches within 72 hours. Larger firms complied by 2025-12-03, smaller ones by 2026-06-03. The SEC withdrew its 2022 cyber rule proposal for advisers on 2025-06-17."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Why us?** RFA is rebuilding an MSP around AI agents whose actions engineers approve and log. That is the human-in-the-loop automation I want to build, for clients where a mistake can reach a regulator.",
+          "**Who are our competitors?** Specialist MSPs for finance such as ECI, Abacus Technology, Options Technology and Netrio, general MSPs, and the in-house IT teams of larger funds.",
+          "**What would you improve?** I would rank the ticket types that repeat across many clients, such as low disk space, password resets and failed patches, automate the safest first, and report tickets per user before and after.",
+          "**What does Regulation S-P change for us?** Clients must make vendors like RFA report a breach of customer information within 72 hours, so every automated action needs a log a client can show an examiner."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Calling RFA a software company. It sells a service run by engineers; Titan's platform is how RFA delivers it, not what clients buy.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Saying the SEC adopted a cyber rule for advisers. It withdrew that 2022 proposal in June 2025; the rule in force is the amended Regulation S-P.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Assuming automation cuts the client's bill. Under a flat fee the bill holds until the contract is renegotiated; the client gains speed, and RFA gains margin.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Forgetting that clients are separate. One change can reach every client tenant at once, so a mistake spreads across hundreds of firms.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Deep dive: how the market works",
+        "p": "A small investment firm rarely employs a full IT and security team. It signs a service agreement with an MSP: a monthly fee per user or per device for the help desk, monitoring, patching, security and backups, with response targets (SLAs). Projects such as moves or cloud migrations cost extra. In co-managed deals the MSP shares the work with the client's own IT staff (general practice). The MSP runs every client from shared tools, so its margin depends on tickets per user and minutes per ticket.",
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: words to know",
+        "ul": [
+          "**RMM** (remote monitoring and management), such as NinjaOne or ConnectWise Automate: watches client machines through a small installed program, raises alerts, and runs patches and scripts.",
+          "**PSA** (professional services automation), such as ConnectWise PSA: tickets, service agreements, time, SLA clocks and billing in one system.",
+          "**IT Glue**, owned by Kaseya: each client's documentation, such as settings, passwords and procedures.",
+          "**Tenant:** each client's own Microsoft 365 space. An MSP works in hundreds of them, so access rights and logs matter.",
+          "**vCISO:** a part-time security chief rented from the MSP.",
+          "Also in the posting, not market terms: Intune, PowerShell, SOAR, Rewst, Azure Logic Apps and Microsoft Graph."
+        ],
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: the rules behind demand",
+        "table": {
+          "head": [
+            "Rule",
+            "What it asks",
+            "Dates"
+          ],
+          "rows": [
+            [
+              "Regulation S-P, as amended (SEC)",
+              "Incident response program; customer notice within 30 days; vendors report breaches within 72 hours",
+              "Published 2024-06-03; larger firms (advisers with $1.5 billion or more under management) by 2025-12-03, the rest by 2026-06-03"
+            ],
+            [
+              "SEC cyber proposal for advisers and funds",
+              "Written cyber policies and incident reports to the SEC",
+              "Proposed 2022; withdrawn 2025-06-17"
+            ],
+            [
+              "Investor due diligence questionnaires",
+              "Investors ask how the fund protects data and oversees vendors",
+              "Ongoing; RFA's compliance service includes ten hours of help (2026-12)"
+            ]
+          ]
+        },
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: where this job sits",
+        "p": "The Automation team builds scripts, monitors and self-healing fixes in RFA's RMM tools, AI workflows for ticket triage, and links between the PSA, RMM and IT Glue through APIs, with human review, testing and logs as guardrails. It works with the service desk, security and project teams. Titan's rule fits the job: \"Agents draft; RFA engineers approve and escalate.\" The topic Security and identity covers which flaws to fix first.",
+        "tier": "less",
+        "part": "deep"
+      }
+    ],
+    "check": [
+      {
+        "q": "Why does automation pay for an MSP under a flat per-user fee?",
+        "a": "The fee stays the same while labor is the largest cost, so each ticket a script prevents or closes adds margin."
+      },
+      {
+        "q": "What did the 2024 Regulation S-P amendments add, and when did every covered firm have to comply?",
+        "a": "An incident response program, customer notice within 30 days and vendor breach reports within 72 hours; larger firms by December 3, 2025, all others by June 3, 2026."
+      },
+      {
+        "q": "What do RMM, PSA and IT Glue each do?",
+        "a": "RMM watches and acts on client machines; PSA holds tickets, agreements, time and billing; IT Glue stores each client's documentation."
+      }
+    ],
+    "sources": [
+      {
+        "title": "RFA: Automation Engineer posting on Lever, open December 23, 2026",
+        "url": "https://jobs.lever.co/rfa-2/865ae573-f2bb-457f-be9c-d2a62effd498",
+        "why": "The team, the RMM and PSA tools, the AI guardrails and the goal to reduce ticket volume"
+      },
+      {
+        "title": "RFA: home page, read December 23, 2026",
+        "url": "https://www.rfa.com/",
+        "why": "Services, client types, offices, and its claims of 700+ firms and 40% fewer tickets"
+      },
+      {
+        "title": "RFA: About, read December 23, 2026",
+        "url": "https://www.rfa.com/about",
+        "why": "Founded 1989; bought by Titan in 2025 after a $74 million round led by General Catalyst; 2026 relaunch"
+      },
+      {
+        "title": "RFA: Titan platform, read December 23, 2026",
+        "url": "https://www.rfa.com/titan",
+        "why": "Agents draft, engineers approve, and every action is logged"
+      },
+      {
+        "title": "RFA: Build vs. Buy vs. Outsource, January 21, 2026",
+        "url": "https://www.rfa.com/post/build-vs-buy-vs-outsource-an-it-decision-framework-for-investment-managers",
+        "why": "RFA describes outsourced IT as a per-user monthly fee"
+      },
+      {
+        "title": "Federal Register: Regulation S-P amendments, June 3, 2024",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-06-03/html/2024-11116.htm",
+        "why": "30-day customer notice, 72-hour vendor reports, compliance periods and the larger-firm test"
+      },
+      {
+        "title": "Federal Register: SEC Withdrawal of Proposed Regulatory Actions, June 17, 2025",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-17/html/2025-11110.htm",
+        "why": "The 2022 cyber proposal for advisers and funds was withdrawn"
+      },
+      {
+        "title": "General Catalyst: Our investment in Titan, August 12, 2025",
+        "url": "https://www.generalcatalyst.com/stories/our-investment-in-titan",
+        "why": "The investor's case: labor is an MSP's largest cost"
+      },
+      {
+        "title": "Grand View Research: Managed Services Market Size and Share Report, 2026-2033, June 2026",
+        "url": "https://www.grandviewresearch.com/industry-analysis/managed-services-market",
+        "why": "Analyst estimate: $401.2 billion of global managed services in 2025"
+      },
+      {
+        "title": "Abacus Technology: About, read December 23, 2026",
+        "url": "https://abacustechnology.com/about/",
+        "why": "Abacus Group and Medicus IT merged in 2025"
+      }
+    ]
+  },
+  {
     "id": "mkt-sereact",
     "title": "Sereact: AI robots that pick single items in warehouses",
     "roles": [
@@ -2592,6 +2939,201 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "MassRobotics: Sereact opens Massachusetts headquarters in US expansion, June 12, 2026",
         "url": "https://www.massrobotics.org/sereact-opens-massachusetts-headquarters-in-u-s-expansion/",
         "why": "Boston office, first-grasp claim, remote help rate, customers' pilot to production time"
+      }
+    ]
+  },
+  {
+    "id": "mkt-appfire",
+    "title": "Appfire: apps for Jira and Confluence as Atlassian moves to Cloud",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "mkt-appfire"
+    ],
+    "order": 155,
+    "from": "research/53-gaps-markets-2026-12-23.md",
+    "cards": [
+      "appfire-customer-success-manager.md"
+    ],
+    "sub": "How the Atlassian Marketplace works and pays, the dates up to Data Center end of life, how app makers move customers to Cloud, and where a customer success manager fits.",
+    "when": "About 5 minutes",
+    "blocks": [
+      {
+        "h": "Short answer",
+        "p": "Appfire makes apps that add features to Atlassian's Jira and Confluence, such as workflow rules, document approvals, time tracking and portfolio planning, and sells them mostly through the Atlassian Marketplace to more than 25,000 companies (2026-11-18). Its market is being reshaped by the end of Data Center, the self-managed version: closed to new customers since March 2026 and read-only from 2029-03-28, so those customers must move to Cloud, apps included, or leave.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "**The market:** more than 6,000 apps and integrations (Atlassian annual report, 2026-08-14) from over 2,000 vendors, with more than $6 billion in lifetime sales (Atlassian, read 2026-12-23). Atlassian's own cut, booked as Marketplace and other revenue, was $331 million in the year to June 2026, up 10%.",
+          "**Competitors:** other app makers, app by app: Tempo (time tracking and planning, 30,000+ companies), the Adaptavist Group and Elevatic, maker of the Elements apps; and Atlassian when it builds a feature into Jira (inferred).",
+          "**Its place:** on the Marketplace since 2012 and owned by private equity (TA Associates, since 2021); 700+ staff in 28 countries; over $200 million of annual recurring revenue in January 2024, the newest figure found. Best-known apps: JXL, Comala Document Management, 7pace Timetracker, Jira Misc Workflow Extensions and BigPicture.",
+          "**What changed:** new Marketplace apps must be Forge apps since 2025-09-17; Data Center closed to new customers on 2026-03-30; and on 2026-10-01 Atlassian's cut rose to 17% on Forge apps and 25% on older Connect apps."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Why us?** Appfire's apps sit in the daily work of more than 25,000 companies, and the next three years decide which come along to Cloud. I want to help mid-market customers make that move and keep the value they bought.",
+          "**Who are our competitors?** Other Marketplace vendors app by app, such as Tempo, the Adaptavist Group and Elevatic; Atlassian's own features; and customers who drop an app when they move to Cloud.",
+          "**What would you improve?** For each Data Center account I would track which apps have a cloud version and a migration path, and start the renewal talk well before the move, after asking how the team tracks this now.",
+          "**How does Appfire get paid?** Atlassian bills the customer and pays Appfire a share of gross revenue: since 2026-10-01, 83% for Forge apps and 75% for Connect and Data Center apps."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Treating 2029-03-28 as the only date. New customers could not buy Data Center from 2026-03-30, and existing ones cannot buy new licenses, apps or expansions after 2028-03-30.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Assuming a move to Cloud carries every app. The Jira Cloud Migration Assistant moves an app's data only if its vendor built a migration path.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Mixing up the two kinds of partner. Marketplace partners such as Appfire make apps; solution partners are consultants who resell, set up and migrate Atlassian tools.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Deep dive: how the market works",
+        "p": "Atlassian sells Jira, Confluence and its other tools; outside vendors sell apps for them on the Atlassian Marketplace. Atlassian bills the customer, keeps its share and pays the vendor the rest, except on a vendor's first $1 million of lifetime Forge revenue, which it passes on in full (since 2026-01-01). Customers run the tools in Cloud, hosted by Atlassian, or on Data Center, on their own servers. In the year to June 2026, Atlassian's Cloud revenue grew 28% to $4.41 billion and Data Center still grew 25% to $1.83 billion. Renewals, churn and NRR work as in B2B SaaS: seats, usage and outcome prices.",
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: the road to Data Center end of life",
+        "table": {
+          "head": [
+            "Date",
+            "What happens"
+          ],
+          "rows": [
+            [
+              "2025-09-17",
+              "Only Forge apps can be submitted as new Marketplace apps"
+            ],
+            [
+              "2025-12-16",
+              "No new Data Center apps can be submitted"
+            ],
+            [
+              "2026-03-30",
+              "No Data Center subscriptions or apps for new customers"
+            ],
+            [
+              "Late 2026",
+              "Connect apps lose support: only critical and security fixes"
+            ],
+            [
+              "2028-03-30",
+              "Last day for existing customers to buy Data Center licenses, apps and expansions"
+            ],
+            [
+              "2029-03-28",
+              "End of life: Data Center and app licenses become read-only; some customers with unique needs get about three years of extended maintenance"
+            ],
+            [
+              "Exception",
+              "Bitbucket Data Center and its apps stay on sale"
+            ]
+          ]
+        },
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: how app makers move customers to Cloud",
+        "ul": [
+          "**The tool:** Atlassian's Jira Cloud Migration Assistant copies users, groups, projects and issues with comments, attachments and history; dashboards, cross-project filters, global permissions and webhooks stay behind.",
+          "**App data:** moves only if the vendor built an automated migration path. Vendors also publish a cloud version, list what differs from Data Center and write a migration FAQ.",
+          "**Appfire's offer:** its Configuration Manager for Jira handles large or multi-instance moves, and its Cloud Advantage Alliance (2025-04-07) is an invitation-only group of solution partners for big migrations.",
+          "**A second move:** vendors also rebuild Connect apps on Forge, where all new app features now arrive."
+        ],
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: where this job sits",
+        "p": "The customer success manager owns a mid-market portfolio: renewals, adoption and growth, tracked as GRR, NRR and ARR in Salesforce and Sigma, with Sales, Support and partners. Through 2029 much of that work is Data Center to Cloud. Each customer that moves decides again which apps it needs, so a move is both a renewal risk and a chance to sell more (inferred). Knowing the dates, what the migration assistant carries and which apps have a cloud version lets the manager plan each renewal around the move.",
+        "tier": "less",
+        "part": "deep"
+      }
+    ],
+    "check": [
+      {
+        "q": "What are the three Data Center dates for customers?",
+        "a": "2026-03-30: no sales to new customers. 2028-03-30: last day for existing customers to buy licenses, apps and expansions. 2029-03-28: end of life; licenses become read-only."
+      },
+      {
+        "q": "How does an app vendor such as Appfire get paid on the Atlassian Marketplace?",
+        "a": "Atlassian bills the customer and pays the vendor a share of gross revenue: since 2026-10-01, 83% for Forge apps and 75% for Connect and Data Center apps, after 100% of the first $1 million of lifetime Forge revenue."
+      },
+      {
+        "q": "What does the Jira Cloud Migration Assistant leave behind?",
+        "a": "Dashboards, cross-project filters, global permissions, webhooks, and the data of any Marketplace app whose vendor built no migration path."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Atlassian developer blog: From Data Center to Cloud, the next chapter for Marketplace apps (2025-09-08)",
+        "url": "https://www.atlassian.com/blog/developer/from-data-center-to-cloud-the-next-chapter-for-marketplace-apps",
+        "why": "Data Center dates for apps and customers, the Bitbucket exception, and 100% of the first $1 million of Forge revenue from 2026-01-01"
+      },
+      {
+        "title": "Atlassian developer docs: Pricing, payment and billing",
+        "url": "https://developer.atlassian.com/platform/marketplace/pricing-payment-and-billing/",
+        "why": "Revenue share by hosting type, effective 2026-04-01 and changed on 2026-10-01, and payment models (read 2026-12-23)"
+      },
+      {
+        "title": "Atlassian Corp: annual report on Form 10-K for the year ended 2026-06-30 (filed 2026-08-14)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm",
+        "why": "Revenue by deployment, Marketplace fees booked net, 6,000+ apps, the Data Center end-of-life plan and extended maintenance"
+      },
+      {
+        "title": "Atlassian developer blog: Connect end-of-support timeline and next steps (2025-03-17)",
+        "url": "https://www.atlassian.com/blog/developer/announcing-connect-end-of-support-timeline-and-next-steps",
+        "why": "Only Forge apps from 2025-09-17; Connect end of support from the fourth quarter of 2026"
+      },
+      {
+        "title": "Atlassian Support: What gets migrated with the Jira Cloud Migration Assistant",
+        "url": "https://support.atlassian.com/migration/docs/what-gets-migrated-with-the-jira-cloud-migration-assistant/",
+        "why": "What the assistant moves and leaves behind; app data needs the vendor's migration path"
+      },
+      {
+        "title": "Atlassian developer docs: Marketplace",
+        "url": "https://developer.atlassian.com/platform/marketplace/",
+        "why": "More than $6 billion in lifetime sales and more than 2,000 vendors (read 2026-12-23)"
+      },
+      {
+        "title": "Appfire release: fifth Deloitte Technology Fast 500 listing (2026-11-18)",
+        "url": "https://www.prnewswire.com/news-releases/appfires-continued-growth-earns-fifth-consecutive-deloitte-technology-fast-500-recognition-302943094.html",
+        "why": "More than 25,000 customers; 2026 products; Atlassian, Salesforce and Microsoft as platforms"
+      },
+      {
+        "title": "Appfire release: Cloud Advantage Alliance (2025-04-07)",
+        "url": "https://www.prnewswire.com/news-releases/appfire-launches-cloud-advantage-alliance-to-optimize-atlassian-ecosystem-transitions-and-drive-customers-sustained-success-in-the-cloud-302421328.html",
+        "why": "Invitation-only solution partner group for moves to Cloud, its two migration tools, and Appfire on the Marketplace since 2012"
+      },
+      {
+        "title": "TA Associates: Appfire portfolio page",
+        "url": "https://www.ta.com/portfolio/investments/appfire/",
+        "why": "A current investment since 2021, with more than 200,000 active installations (read 2026-12-23)"
+      },
+      {
+        "title": "Appfire: Customer Success Manager posting",
+        "url": "https://job-boards.greenhouse.io/appfire/jobs/4766281005",
+        "why": "The job: a mid-market portfolio, renewals, GRR, NRR and ARR in Salesforce and Sigma; 700+ staff in 28 countries"
       }
     ]
   },
@@ -2801,6 +3343,604 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Thomson Reuters Institute: Law Firm Financial Index Q3 2026, 2026-11-03",
         "url": "https://www.thomsonreuters.com/en/institute/reports/lffi-q3-2026-expense-pressure",
         "why": "Q3 2026 demand up 3.2% and direct expenses up 8.9%"
+      }
+    ]
+  },
+  {
+    "id": "mkt-lone-wolf",
+    "title": "Lone Wolf: home sale software bought by REALTOR associations and MLSs",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "mkt-lone-wolf"
+    ],
+    "order": 170,
+    "from": "research/53-gaps-markets-2026-12-23.md",
+    "cards": [
+      "lone-wolf-customer-success-manager-mls-associations.md"
+    ],
+    "sub": "What Lone Wolf sells, how MLSs and REALTOR associations work, pay and renew, the rule changes of 2024 to 2026, and where the MLS and Associations customer success job fits.",
+    "when": "About 5 minutes",
+    "blocks": [
+      {
+        "h": "Short answer",
+        "p": "Lone Wolf sells software for the paperwork of a home sale: state contract forms, e-signature, an online file for each deal, and comparative market analyses, the reports agents use to price a home. It says over 1.5 million agents use it. Brokerages and agents subscribe, and many REALTOR associations (agents' trade groups) and MLSs (their shared listing databases) pay so every member gets the tools at no extra cost. This job keeps those customers seeing member value, so their boards renew.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "**Lone Wolf in 2026:** private, based in Dallas, with Stone Point Capital as lead investor since 2020-10-23, so revenue is not public; CEO Matt Fischer since 2026-02-17.",
+          "**Member benefits at scale:** 76 associations gave its forms product to 665,000+ agents (2022-05-02), and the California Association of REALTORS (C.A.R.) signed a five-year deal for 190,000+ members (2025-10-01).",
+          "**A shrinking, merging base:** NAR, the national REALTOR association, had 1,438,569 members (2026-06-25); 484 MLSs and 991 local associations were left at the end of 2025 (press report, 2026-03-04); November 2026 home sales ran at a 3.49 million yearly pace, down 14.7% (NAR).",
+          "**What changed:** MLSs stopped showing offers of pay to buyers' agents (2024-08-17), sellers may delay online display (2025-03-25), and portals and big brokerages now fight over private listings.",
+          "**Competitors:** SkySlope, dotloop (Zillow), BoldTrail BackOffice (formerly Brokermint), DocuSign, and RPR, NAR's data and report tool, included with membership. MLS system makers are partners: Lone Wolf's Boost ad tool runs inside ICE's Paragon Connect (2026-03-30)."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Why us?** One association contract reaches thousands of agents, and Lone Wolf is rebuilding in 2026 (new CEO, Foundation platform, AI tools); showing boards what members gain is work I want.",
+          "**Who are our competitors?** SkySlope and dotloop for brokers; NAR's RPR for association members; and a board's choice to drop the benefit.",
+          "**What would you improve?** Once I know the data, I would send each association a short member value report (active users, forms and signatures per member) timed to its board calendar.",
+          "**How do these customers renew?** Staff recommend and a committee or the board approves within the yearly budget, sometimes after a formal review or a request for proposals (RFP); raise risk with Sales months ahead."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Treating agents as the customer: the association or MLS signs and renews, and judges you by what its members get.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Saying NAR's 2024 settlement set commissions: it took pay offers off the MLS and required written buyer agreements; pay stays negotiable (NAR).",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Saying NAR dropped the Clear Cooperation Policy (a listing must reach the MLS within one business day of public marketing): it still stands; 2025 added a delayed marketing option.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Deep dive: how the market works",
+        "p": "A REALTOR association is a membership-governed trade group. Agents pay yearly dues to local, state and national levels; NAR's 2027 share ($156 plus a $45 assessment) is billed through the local association, due January 1. Many associations own an MLS, alone or jointly, and charge MLS fees for access. Associations and MLSs buy tools for all members as a member benefit; brokerages and agents also buy directly. Seats and renewals work as in \"B2B SaaS: seats, usage and outcome prices\".",
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: customers and buyers",
+        "ul": [
+          "**Users:** agents and brokers; association or MLS staff train and support members.",
+          "**Deciders:** the chief executive and staff choose, committees review, and a board of members approves budgets and contracts.",
+          "**Buying:** multi-year deals (C.A.R.'s runs five years), then a formal review or an RFP; answering one is in \"Proof of concept, business case and questionnaires\".",
+          "**Judging:** members pay dues and elect the board, so it asks what members got; the general method is in \"Onboarding and customer success\"."
+        ],
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: home sale software in plain words",
+        "ol": [
+          "**Pricing:** a comparative market analysis (CMA) uses recent nearby sales from the MLS to suggest a price (Cloud CMA).",
+          "**Contracts:** listing agreements and offers are the state association's standard forms, filled in online (Transactions, zipForm Edition), with MLS-Connect pulling in listing details.",
+          "**Signatures:** e-signature for sellers and buyers (Authentisign, Inkless).",
+          "**Transaction management:** one online file per sale with documents, tasks and deadlines that the broker checks (Transact).",
+          "**Closing:** a title or escrow company closes and moves the money; unlike a corporate closing, the papers are standard forms."
+        ],
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: what changed in 2024 to 2026",
+        "ul": [
+          "**2024-08-17:** MLSs stopped showing offers of pay to buyers' agents, and agents need a written agreement with a buyer before touring (NAR's settlement, approved November 2024).",
+          "**2025-03-25:** sellers may file in the MLS but delay display on IDX (MLS listing feeds to brokers' websites) for a period the MLS sets.",
+          "**November 2025:** NAR repealed or amended rules linking association membership and MLS access; press reports say more MLSs may serve non-members, which could cut dues.",
+          "**2026:** Zillow dropped its ban on listings first marketed on Compass or Redfin sites (2026-03-17); Washington's MLS settled with Compass over phased marketing (2026-08-31).",
+          "**Mergers and data:** Rocket, the mortgage lender, bought Redfin (2025-07-01), Compass combined with Anywhere Real Estate (2026-01-09), and NAR's MLS data rules change in 2027."
+        ],
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: where this job sits",
+        "p": "The job is on the Success team in Operations, remote in the US with up to 20% travel. You own a portfolio of MLS and association customers: success plans from their goals and governance, usage and health tracking, recovery plans, renewal readiness with executives and boards, and an honest health view for Sales. Boards renew on member use.",
+        "tier": "less",
+        "part": "deep"
+      }
+    ],
+    "check": [
+      {
+        "q": "What does an MLS do, who often owns it, and why does an association buy software as a member benefit?",
+        "a": "An MLS is the shared database where brokers in a region file listings and get sales data; one or more REALTOR associations often own it; an association buys tools for every member at no extra cost, as part of what dues pay for, so members see value and stay."
+      },
+      {
+        "q": "Name three rule changes since 2024 that affect MLS customers, with dates.",
+        "a": "Offers of pay to buyers' agents off the MLS and written buyer agreements before touring (2024-08-17); delayed marketing next to the Clear Cooperation Policy (2025-03-25, in place by 2025-09-30); new NAR rules on MLS data feeds, data use and copyright with the 2027 handbook (approved November 2026)."
+      },
+      {
+        "q": "A statewide association renews in six months. Who decides, what do you bring, and when?",
+        "a": "Staff recommend, a committee reviews and the board approves within its yearly budget, sometimes after a formal review or an RFP; bring member use and value against its goals, the risks and a recovery plan, and give Sales an honest health view months before the board meets."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Lone Wolf Technologies: Customer Success Manager, MLS and Associations, posting on Lever, created 2026-11-11, read 2026-12-23",
+        "url": "https://jobs.lever.co/lwolf/fea7dc03-ad94-4b84-91f7-8e2f93b50ace",
+        "why": "The duties, the Success team in Operations, remote US, travel up to 20%; boards, committees, budget cycles and formal review timelines; value delivered to members"
+      },
+      {
+        "title": "Lone Wolf Technologies: home page, read 2026-12-23",
+        "url": "https://www.lwolf.com/",
+        "why": "Products, and the claims of over 1.5 million agents and 11 million transactions a year"
+      },
+      {
+        "title": "Lone Wolf Technologies: Lone Wolf Technologies and California Association of REALTORS expand partnership, 2025-10-01",
+        "url": "https://lwolf.com/press-releases/lone-wolf-technologies-and-california-association-of-realtors-r-expand-partnership-to-equip-over-190-000-california-realtors-r-with-a-simplified-tech-stack",
+        "why": "A five-year association deal for more than 190,000 members, with the Foundation tools"
+      },
+      {
+        "title": "Lone Wolf Technologies: Over 665,000 real estate agents in the US get Lone Wolf Transactions as a member benefit, 2022-05-02",
+        "url": "https://lwolf.com/press-releases/over-665000-real-estate-agents-in-the-us-get-lone-wolf-transactions-as-a-member-benefit",
+        "why": "76 associations giving the forms product to their members, and what the benefit includes"
+      },
+      {
+        "title": "Stone Point Capital: Lone Wolf announces strategic investment from Stone Point Capital to accelerate growth, 2020-10-23",
+        "url": "https://www.stonepoint.com/news/lone-wolf-announces-strategic-investment-from-stone-point-capital-to-accelerate-growth/",
+        "why": "Ownership: Stone Point funds became lead institutional investor, buying out Vista Equity Partners"
+      },
+      {
+        "title": "National Association of REALTORS: What the NAR settlement means for home buyers and sellers, updated 2024-05-24",
+        "url": "https://www.nar.realtor/the-facts/what-the-nar-settlement-means-for-home-buyers-and-sellers",
+        "why": "The practice changes of 2024-08-17: no offers of pay on the MLS, written buyer agreements, pay not set by law"
+      },
+      {
+        "title": "National Association of REALTORS: NAR introduces new MLS policy to expand choice for consumers, 2025-03-25",
+        "url": "https://www.nar.realtor/press-releases/nar-introduces-new-mls-policy-to-expand-choice-for-consumers",
+        "why": "Clear Cooperation kept; delayed marketing exempt listings, in place at MLSs by 2025-09-30"
+      },
+      {
+        "title": "National Association of REALTORS: Dues information, read 2026-12-23",
+        "url": "https://www.nar.realtor/dues-information",
+        "why": "2027 national dues of $156 and a $45 assessment, billed through the local association and due by January 1"
+      },
+      {
+        "title": "National Association of REALTORS: Experienced REALTORS anchor the industry as housing affordability remains top hurdle, 2026-06-25",
+        "url": "https://www.nar.realtor/newsroom/experienced-realtors-anchor-the-industry-as-housing-affordability-remains-top-hurdle-new-nar-report",
+        "why": "NAR membership of 1,438,569"
+      },
+      {
+        "title": "Compass: Compass to dismiss lawsuit following Zillow ban reversal, 2026-03-18",
+        "url": "https://investors.compass.com/news-events/press-releases/detail/87/compass-to-dismiss-lawsuit-following-zillow-ban-reversal",
+        "why": "Zillow's 2026-03-17 reversal of its ban on listings first marketed on Compass or Redfin sites, as Compass tells it"
+      }
+    ]
+  },
+  {
+    "id": "mkt-penn-foster",
+    "title": "Penn Foster Group: online career training paid by employers",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "mkt-penn-foster"
+    ],
+    "order": 180,
+    "from": "research/53-gaps-markets-2026-12-23.md",
+    "cards": [
+      "penn-foster-group-client-success-manager-veterinary.md"
+    ],
+    "sub": "How employers pay for staff training, how a vet tech gets credentialed, the tax rule behind tuition benefits, and who competes",
+    "when": "About 5 minutes",
+    "blocks": [
+      {
+        "h": "Short answer",
+        "p": "Penn Foster Group runs online career schools, such as Penn Foster, CareerStep and Ashworth College, for over 133,000 active students, paid by the learners or by more than 1,000 partner organizations. In the veterinary vertical, hospital groups such as Banfield, VCA and Petco pay for staff to earn an accredited vet tech degree online while they keep working. The employer pays tuition for each learner, so renewals ride on how many staff enroll, finish and pass the national credential exam.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "**The credential path:** a vet tech finishes a program accredited by CVTEA (the AVMA committee that approves technician schools), passes the VTNE (the national exam, run by the AAVSB) and applies to the state, which grants the title: RVT, LVT or CVT, depending on the state.",
+          "**Penn Foster's position:** about 78,000 learners finished its programs in 2025, up 23%, and the CEO's goal is 150,000 a year by 2029. In vet tech, 1,400 of its graduates took the VTNE for the first time in 2023 to 2025, roughly a tenth of all US first-time takers (my arithmetic from AAVSB figures), and 69.81% passed in 2025 against 67.83% nationally.",
+          "**Who pays and why:** hospital groups fund staff training to attract and keep people, the case Penn Foster makes to employers. Under section 127 of the tax code, an employer can pay up to $5,250 a year of an employee's education tax-free.",
+          "**Competitors:** for the employer's budget, education benefit firms. Bright Horizons, whose EdAssist runs tuition programs, names EdCor, Guild, InStride and Tuition.io as rivals; its education segment grew 9% in 2025, then held flat through September 2026 (SEC filings). For vet techs, the other accredited programs; assistants need no credential at all.",
+          "**What changed:** the 2025 tax law (P.L. 119-21, 2025-07-04) made student loan payments a permanent part of section 127 and tied the cap to inflation: $5,400 for 2027. Illinois reserved technician titles for state-certified people from 2026-01-01, and Minnesota's technician license law was set to start on 2026-07-01 (press report, 2024)."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Why us?** Penn Foster lets clinic staff move up without quitting work, and this job turns that into results a hospital group renews for: enrollments, progress, completions and VTNE passes.",
+          "**Who are our competitors?** For the employer's budget, Guild, InStride and EdAssist; for vet tech training, other accredited distance and campus programs. Penn Foster's case is a self-paced accredited degree with a pass rate above the national rate.",
+          "**What would you improve?** I would first learn where each client's learners stall, for example between semesters or at the externship, and then build business reviews around that stage.",
+          "**How does a client know it works?** Progress data by learner or cohort, completions, VTNE results and the staff who stay. Penn Foster's pay-raise figures are self-reported, so use them with care."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Calling the VTNE a national license. The AAVSB runs the exam but says it does not license anyone; each state grants the credential and its title.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Saying techs are now \"veterinary nurses\" by law. NAVTA, the technicians' association, promotes that title, but no state law adopting it was found (as of 2026-12); Illinois instead protects \"veterinary technician\" from 2026-01-01.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Treating $5,250 as fixed. The cap now rises with inflation: $5,400 for 2027.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Leading a business review with enrollments. Clients judge completions, VTNE passes and the staff they keep.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Deep dive: how the market works",
+        "p": "Employers fund staff education in three main ways: paying the school directly each term (sponsorship or direct billing), paying the employee back after a course is passed (tuition reimbursement), or awarding scholarships. A written section 127 plan keeps up to $5,250 a year tax-free for the employee. Schools sell to employers directly, as Penn Foster does, or through benefit platforms that run the program and offer a catalog of schools. Each vet tech learner also needs two supervised externships at an approved clinic, which the learner finds; Penn Foster does not place students. The law protects the title more than the work: in 31 of 53 jurisdictions NAVTA reviewed in 2024, no task is reserved for credentialed technicians.",
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: customers and buyers",
+        "ul": [
+          "**Hospital groups:** companies that own many clinics. Banfield, BluePearl, NVA, Petco, Thrive and VCA are among Penn Foster's listed partners (read 2026-12-23). Banfield has worked with it since 2013, and Petco enrolled 671 students in 2021 to 2025.",
+          "**Who signs and renews:** not public. At a hospital group, expect HR or learning leaders, with medical and operations leaders as sponsors.",
+          "**Learners:** vet assistants and other clinic staff who study while working. The degree is self-paced: 4 semesters, about 2 years at the fastest, with an average of 13 months per semester (Penn Foster, read 2026-12-23). The labor market they work in is covered in Roo: a marketplace for veterinary shifts and hires."
+        ],
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: words to know",
+        "ul": [
+          "**Enrollment:** a learner who started a program in the period.",
+          "**Active learner:** enrolled and still making progress, the number to watch between start and finish.",
+          "**Completion rate:** the share of one starting group that finishes within a set time. Do not divide this year's completions by this year's starts.",
+          "**Title protection:** a law that lets only credentialed people use a title such as \"veterinary technician\"."
+        ],
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: numbers to know",
+        "table": {
+          "head": [
+            "Number",
+            "Value",
+            "As of"
+          ],
+          "rows": [
+            [
+              "Active students; partners",
+              "133,000+; 1,000+",
+              "read 2026-12-23, Penn Foster"
+            ],
+            [
+              "Completions, all programs",
+              "about 78,000, up 23%",
+              "2025, Penn Foster report"
+            ],
+            [
+              "VTNE pass rate: Penn Foster; national",
+              "69.81%; 67.83%",
+              "2025, AAVSB data via Penn Foster"
+            ],
+            [
+              "CVTEA programs; by distance",
+              "217; 11",
+              "2025-12, press report"
+            ],
+            [
+              "Tax-free cap per employee",
+              "$5,250; $5,400",
+              "2026; 2027, IRS"
+            ]
+          ]
+        },
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: where this job sits",
+        "p": "The Client Success Manager owns a book of strategic veterinary accounts with the Director of Strategic Accounts, and is measured on net revenue retention and renewals, lower churn risk, client outcomes and adoption, account plans, and forecast and CRM accuracy. Because a degree takes years, business reviews must show progress in between: new enrollments, active learners, externships done, completions and VTNE results. The review skills are in Technical account manager rounds: accounts, reviews and presentations.",
+        "tier": "less",
+        "part": "deep"
+      }
+    ],
+    "check": [
+      {
+        "q": "What three steps make a vet tech credentialed, and who runs each?",
+        "a": "A program accredited by CVTEA (the AVMA committee); the VTNE, owned and run by the AAVSB; then the state credential and title (RVT, LVT or CVT), granted by the state."
+      },
+      {
+        "q": "What is the section 127 limit, and what did the 2025 tax law change?",
+        "a": "Up to $5,250 a year per employee, tax-free. P.L. 119-21 (2025-07-04) made student loan payments a permanent part of it and tied the cap to inflation after 2026: $5,400 for 2027."
+      },
+      {
+        "q": "Which numbers would a veterinary client judge in a business review?",
+        "a": "Enrollments, active learners and their progress, externships done, completions, VTNE passes, and how many sponsored staff stay."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Penn Foster Group: Client Success Manager, Veterinary Vertical, Dayforce job 4688, posted 2026-11-12",
+        "url": "https://jobs.dayforcehcm.com/en-US/pennfostercarrus/PENNFOSTERGROUPCAREERSITE/jobs/4688",
+        "why": "The job: a book of strategic veterinary accounts, measured on NRR, renewals, churn risk, adoption, account plans and forecasts; the group's brands (read 2026-12-23, open)"
+      },
+      {
+        "title": "Penn Foster: Veterinary Technician Associate Degree",
+        "url": "https://www.pennfoster.edu/programs/veterinary/veterinary-technician-associate-degree",
+        "why": "CVTEA and DEAC accreditation; 2025 VTNE pass rate against the national rate; 1,400 first-time takers 2023 to 2025; semesters, pace and externships (read 2026-12-23)"
+      },
+      {
+        "title": "Penn Foster: Veterinary Technician Associate Degree for organizations",
+        "url": "https://www.pennfoster.edu/programs/veterinary/veterinary-technician-associate-degree/for-organizations",
+        "why": "133,000+ active students, 1,000+ partners, progress data by learner or cohort, and the veterinary partner logos (read 2026-12-23)"
+      },
+      {
+        "title": "Penn Foster blog: 78K learners completed Penn Foster programs in 2025, 2026-11-02",
+        "url": "https://www.pennfoster.edu/blog/78000-learners-completed-penn-foster-programs-in-2025",
+        "why": "About 78,000 completions in 2025, up 23%; Petco enrolled 671 students 2021 to 2025; pay gains are self-reported survey results"
+      },
+      {
+        "title": "Penn Foster Group: CEO on the DisruptED podcast, 2025-08-12",
+        "url": "https://www.pennfostergroup.com/news/penn-foster-ceo-on-disrupted-podcast",
+        "why": "The goal of 150,000 completions a year by 2029"
+      },
+      {
+        "title": "IRS: Updates to frequently asked questions about educational assistance programs, 2026",
+        "url": "https://www.irs.gov/newsroom/updates-to-frequently-asked-questions-about-educational-assistance-programs",
+        "why": "Section 127: up to $5,250 a year, what it covers, loan payments, the written plan, no carry forward, inflation indexing after 2026"
+      },
+      {
+        "title": "IRS: Rev. Proc. 2026-35, inflation adjustments for 2027 (released 2026-11-05)",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+        "why": "The section 127 limit is $5,400 for 2027; cites P.L. 119-21 of July 4, 2025"
+      },
+      {
+        "title": "AAVSB: VTNE overview",
+        "url": "https://www.aavsb.org/vtne-overview/",
+        "why": "The AAVSB owns and runs the VTNE but does not license; most states and provinces require a passing score (read 2026-12-23)"
+      },
+      {
+        "title": "NAVTA Corner, Today's Veterinary Nurse, Spring 2026",
+        "url": "https://todaysveterinarynurse.com/wp-content/uploads/sites/3/2026/03/TVN-2026-02_NAVTA-Corner.pdf",
+        "why": "NAVTA's 2024 review of 53 jurisdictions: 31 reserve no task for credentialed technicians"
+      },
+      {
+        "title": "Illinois General Assembly: HB 3360, Public Act 104-0299",
+        "url": "https://www.ilga.gov/legislation/BillStatus.asp?DocNum=3360&GAID=18&DocTypeID=HB&SessionID=114",
+        "why": "Technician titles reserved for people certified by the state from 2026-01-01; approved 2025-08-15"
+      }
+    ]
+  },
+  {
+    "id": "mkt-launchmetrics",
+    "title": "Launchmetrics: brand performance data for fashion, luxury and beauty",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "mkt-launchmetrics"
+    ],
+    "order": 190,
+    "from": "research/53-gaps-markets-2026-12-23.md",
+    "cards": [
+      "launchmetrics-customer-success-manager.md"
+    ],
+    "sub": "What Launchmetrics sells, how MIV and other media values are built and why vendors' numbers differ, the fashion week calendar, and where a customer success manager fits",
+    "when": "About 5 minutes",
+    "blocks": [
+      {
+        "h": "Short answer",
+        "p": "Launchmetrics, 76% owned by the French group Lectra, sells software and data to more than 1,700 fashion, lifestyle and beauty brands and agencies. Its tools run samples, shows and digital showrooms, then value the coverage in MIV (Media Impact Value), a money value per post or article that brands use to compare launches and rivals. This job helps clients use that data, renew and buy more.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "**Size:** more than 1,700 clients, 450+ staff, 700,000+ voices tracked, 8,000 brands monitored daily, and tools behind 85% of the world's fashion shows, it says (2026-06-03). Its revenue is not published; Lectra's SaaS ARR (annual recurring revenue), which includes it, was EUR 106.5 million on 2026-09-30.",
+          "**Competitors:** Lefty, CreatorIQ and Traackr in influencer measurement; Meltwater and Cision, which owns Brandwatch, in media monitoring. Lefty publishes its own EMV (earned media value) for fashion weeks.",
+          "**What changed:** Lectra raised its stake from 63.2% (June 2025) to 76.0% (June 2026), with the rest due in later stages. AI Visibility, a 0 to 100 score of how brands appear in AI assistants' answers, launched 2026-09-09; Meltwater also sells AI visibility tracking.",
+          "**Its edge:** one platform from samples and shows to measurement, with CFDA (Council of Fashion Designers of America), CNMI (Camera Nazionale della Moda Italiana) and FHCM (Fédération de la Haute Couture et de la Mode) as partners (2026-06-03)."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Why us?** Launchmetrics holds data built for fashion, from samples and shows to MIV; this job turns it into decisions a PR team can defend.",
+          "**Who are our competitors?** Lefty, CreatorIQ, Traackr, Meltwater, and Cision with Brandwatch; the pitch is one platform from pre-launch to measurement.",
+          "**What would you improve?** From the outside: a one-line note on each report saying what MIV counts, so clients stop comparing it with EMV.",
+          "**MIV fell 30% after Paris. Why?** Split it by voice, market and channel (fewer celebrity posts, less media pickup, a show outside the tracked dates), then check rivals in the same week, as in Business cases: why did this number move?"
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Calling MIV revenue or ROI. AMEC's Barcelona Principles 3.0 (2020) say AVEs (advertising value equivalents) are not the value of communication, and MIV's online base is rooted in AVE.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Comparing numbers across vendors, brands or windows. The 2026 US Open earned $960.5 million of MIV in all; its top fashion brand earned $5.3 million.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Mixing up seasons. Fall/Winter ready-to-wear is shown in January (men) and February to March (women); haute couture runs the other way, Spring/Summer in January.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Deep dive: how the market works",
+        "p": "Fashion, luxury and beauty brands spend on shows, samples, celebrities and creators to win coverage, and want proof it worked; coverage a brand did not pay for is called earned media. Their PR and marketing teams, and their agencies, buy modules as SaaS subscriptions: tools for before and during a launch (samples, events, showrooms, contacts) and for after it (monitoring, MIV benchmarks, AI visibility), with services such as Brand Insights reports on top. Prices are not published.",
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: how MIV is built, and why vendors differ",
+        "ul": [
+          "**Base value:** print from publications' rate cards; online rooted in advertising value equivalents; social from account influence such as followers, likes and shares (MIV guide, 2026-06-09).",
+          "**Weights:** source factors (media type, relevance, a quality score across 4,000+ sources, in effect media tiers) and content factors (engagement, placement, size, images or video). Since October 2026, MIV splits by product, region, campaign and media tier (press report).",
+          "**Voices:** celebrities, media, influencers, partners and owned media; at the 2026 US Open, traditional media made up 74.6% of MIV and influencers 5.5%. Engagement rate: interactions divided by the people who may have seen a post.",
+          "**Why two vendors differ:** EMV tools mostly price social engagement, and each counts different accounts, sites, markets and dates. When two numbers disagree has the general check."
+        ],
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: the fashion calendar",
+        "table": {
+          "head": [
+            "Week",
+            "Collections shown",
+            "Dates",
+            "Set by"
+          ],
+          "rows": [
+            [
+              "London Fashion Week",
+              "Spring/Summer 2027",
+              "Sep 17 to 21, 2026",
+              "British Fashion Council"
+            ],
+            [
+              "Milan, then Paris men's",
+              "Fall/Winter 2027",
+              "Jan 15 to 19; Jan 19 to 24, 2027",
+              "CNMI; FHCM"
+            ],
+            [
+              "Paris haute couture",
+              "Spring/Summer 2027",
+              "Jan 25 to 28, 2027",
+              "FHCM"
+            ],
+            [
+              "New York Fashion Week",
+              "Fall-Winter 2027",
+              "Feb 9 to 16, 2027",
+              "CFDA"
+            ],
+            [
+              "Milan, then Paris women's",
+              "Fall/Winter 2027",
+              "Feb 23 to Mar 1; Mar 1 to 9, 2027",
+              "CNMI; FHCM"
+            ]
+          ]
+        },
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: samples, showrooms and agencies",
+        "ul": [
+          "**Samples:** brands lend pieces to editors, stylists and celebrities and track each one out and back; Launchmetrics says it tracks over $5 billion of samples a season (2026-06-03). Its Sample Performance Ratio is the share of send-outs that produce a mention.",
+          "**Showrooms:** a digital showroom is an online lookbook where editors and other contacts download images and request samples.",
+          "**Agencies:** a fashion PR agency, such as KCD, runs samples, shows and press for several brands at once."
+        ],
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: where this job sits",
+        "p": "The CSM sits in Post-Sales and looks after the Metrics products for a set of brands: account reviews of adoption and value, training, early risks, product feedback, and upsell to Insights & Advisory services, all logged in Gainsight. The hiring steps include a skills assessment; an account review built from MIV data is a likely exercise. Onboarding and customer success and Technical account manager rounds: accounts, reviews and presentations cover the general method.",
+        "tier": "less",
+        "part": "deep"
+      }
+    ],
+    "check": [
+      {
+        "q": "Name MIV's five voices, and say why the split matters in an account review.",
+        "a": "Celebrities, media, influencers, partners and owned media. The split shows where a result came from, so a drop can be traced, for example to fewer celebrity posts, and next season's effort moved to the voices that worked."
+      },
+      {
+        "q": "Why can two vendors' media values for the same fashion week differ?",
+        "a": "They use different base values, weights, voices, sources, markets and dates. Compare a brand with its rivals inside one method."
+      },
+      {
+        "q": "When are Fall/Winter collections shown, and what is the exception?",
+        "a": "Men's in January, women's from New York in February to Paris in early March. Haute couture runs the other way: Spring/Summer in January, Fall/Winter in July."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Launchmetrics (Teamtailor): Customer Success Manager, talent pool, posted December 22, 2026",
+        "url": "https://careers.launchmetrics.com/jobs/8937514-customer-success-manager",
+        "why": "The job's duties, team, hiring steps and locations"
+      },
+      {
+        "title": "Launchmetrics: Launchmetrics marks 10 years, June 3, 2026",
+        "url": "https://www.launchmetrics.com/newsroom/launchmetrics-10-years",
+        "why": "Size, voices, shows and samples tracked, MIV's five voices, history, partners"
+      },
+      {
+        "title": "Launchmetrics: What is MIV or Media Impact Value? A Complete Guide, edited June 9, 2026",
+        "url": "https://www.launchmetrics.com/resources/blog/what-is-miv",
+        "why": "How MIV is built, and how it differs from AVE and EMV"
+      },
+      {
+        "title": "Launchmetrics: Launchmetrics introduces AI Visibility (AIV), September 9, 2026",
+        "url": "https://www.launchmetrics.com/newsroom/launchmetrics-ai-visibility",
+        "why": "The 0 to 100 AI visibility score and the engines it tracks"
+      },
+      {
+        "title": "Launchmetrics: US Open 2026, the brands that won $960.5M in Media Impact Value, edited November 30, 2026",
+        "url": "https://www.launchmetrics.com/resources/blog/us-open-2026",
+        "why": "Event total, top brand and the split by voice"
+      },
+      {
+        "title": "Lectra: Quarterly financial report as of September 30, 2026, published October 28, 2026",
+        "url": "https://www.lectra.com/sites/default/files/investors_files/Lectra_Q39M2026_Financial%20Report_EN.pdf",
+        "why": "Lectra's stake in Launchmetrics (63.2% in June 2025, 76.0% in June 2026) and its SaaS ARR"
+      },
+      {
+        "title": "AMEC: Barcelona Principles 3.0, July 2020",
+        "url": "https://amecorg.com/barcelona-principles-3-0-translations/",
+        "why": "Principle 5: AVEs are not the value of communication"
+      },
+      {
+        "title": "FHCM: Paris Fashion Week next dates, read December 23, 2026",
+        "url": "https://fhcm.paris/en/next-dates",
+        "why": "Paris men's, women's and haute couture dates and seasons"
+      },
+      {
+        "title": "Camera Nazionale della Moda Italiana: Milano Fashion Week calendar, read December 23, 2026",
+        "url": "https://www.cameramoda.it/en/",
+        "why": "Milan men's and women's dates and seasons"
+      },
+      {
+        "title": "CFDA: Fashion Calendar, read December 23, 2026",
+        "url": "https://fashioncalendar.com/fashion-calendar",
+        "why": "New York Fashion Week dates; CFDA runs the official schedule"
       }
     ]
   }

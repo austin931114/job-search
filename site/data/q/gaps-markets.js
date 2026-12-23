@@ -808,6 +808,142 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
+    "id": "mkt-meridianlink-1",
+    "t": "mkt-meridianlink",
+    "topics": [
+      "mkt-meridianlink"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A credit union's consumer loan applications rise 20% in a month, but approvals stay flat. Under MeridianLink's usual consumer pricing, what happens to its fees?",
+    "o": [
+      "They can rise once applications pass the monthly minimum, because consumer applications are charged whether approved or denied.",
+      "They stay flat, because consumer fees are charged only on funded loans.",
+      "They fall, because denied applications earn refunds.",
+      "They do not change, because MeridianLink charges one flat yearly license."
+    ],
+    "a": [
+      0
+    ],
+    "e": "The 10-K for 2024 says pricing usually sets a monthly minimum that covers an allowable number of applications, with per-transaction fees beyond it. For non-mortgage consumer loans, customers pay per application whether it is accepted or denied; mortgage is priced per funded loan.",
+    "w": [
+      "",
+      "Per funded loan is the mortgage pricing; consumer loans are charged per application.",
+      "A denied application is charged like an approved one; there is no refund for a decline.",
+      "There are annual base fees, but volume past the minimum is charged per transaction."
+    ],
+    "s": "https://www.sec.gov/Archives/edgar/data/1834494/000183449425000018/mlnk-20241231.htm",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-meridianlink-1"
+    ]
+  },
+  {
+    "id": "mkt-meridianlink-2",
+    "t": "mkt-meridianlink",
+    "topics": [
+      "mkt-meridianlink"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A credit union's buy rate on a used-car loan is 6.0%, and its rate sheet lets dealers charge up to 8.0%. The dealer writes the contract at 7.5%. What happens to the 1.5 points?",
+    "o": [
+      "The credit union keeps them as extra margin.",
+      "They build the dealer reserve, which the credit union holds and pays to the dealer under the dealer agreement.",
+      "They go to the portal, such as RouteOne, as its fee.",
+      "They are set aside and returned to the borrower at payoff."
+    ],
+    "a": [
+      1
+    ],
+    "e": "The OCC's Installment Lending booklet defines the buy rate as the rate the bank charges for loans bought through dealers, and dealer reserves as bank-controlled accounts funded by the difference between the customer's contract rate and the buy rate, paid out under the dealer agreement and often adjusted for early payoffs or defaults.",
+    "w": [
+      "The lender earns its buy rate; the spread over it is the dealer's pay.",
+      "",
+      "Portals charge their own fees; the rate spread is not theirs.",
+      "The borrower pays the contract rate; an early payoff can cut the dealer's payout, but the spread is not saved for the borrower."
+    ],
+    "s": "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/installment-lending/pub-ch-installment-lending.pdf",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-meridianlink-2"
+    ]
+  },
+  {
+    "id": "mkt-meridianlink-3",
+    "t": "mkt-meridianlink",
+    "topics": [
+      "mkt-meridianlink"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "An auto loan is approved at 10:05 with two stipulations: proof of income and proof of residence. The dealer delivers the car at 11:00 and sends the contract. When does the lender pay the dealer?",
+    "o": [
+      "At approval, because the decision is final.",
+      "When the stipulations are cleared and the documents check out.",
+      "When the borrower makes the first monthly payment.",
+      "At month end, when the portal pays out all loans together."
+    ],
+    "a": [
+      1
+    ],
+    "e": "Stipulations are conditions of the approval. The OCC booklet says the bank pays the loan proceeds to the dealer after it verifies the documents, and DecisionLender lets lenders set stipulation requirements and fund by e-contract and ACH.",
+    "w": [
+      "An approval with stipulations is conditional; funding waits for the conditions.",
+      "",
+      "The first payment comes weeks later; the dealer is paid when the contract is funded.",
+      "Each contract is funded by the lender on its own, not in a month-end batch by the portal."
+    ],
+    "s": "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/installment-lending/pub-ch-installment-lending.pdf",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-meridianlink-3"
+    ]
+  },
+  {
+    "id": "mkt-meridianlink-4",
+    "t": "mkt-meridianlink",
+    "topics": [
+      "mkt-meridianlink"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "Why do core banking vendors such as Fiserv and Jack Henry count as both competitors and partners of MeridianLink?",
+    "o": [
+      "They sell their own loan origination tools to the same banks and credit unions, and some also resell or white label MeridianLink.",
+      "They own MeridianLink since the 2025 deal.",
+      "They run the dealer portals that send auto applications.",
+      "They are the credit bureaus that MeridianLink buys reports from."
+    ],
+    "a": [
+      0
+    ],
+    "e": "MeridianLink's 10-K for 2024 names the customer's core banking provider (Fiserv, FIS, Jack Henry, Temenos) as its main competition in non-mortgage consumer lending, and says some of them are also partners or white label its solutions.",
+    "w": [
+      "",
+      "Funds advised by Centerbridge Partners bought MeridianLink in 2025; core vendors do not own it.",
+      "Dealertrack, RouteOne and CUDL are the portals; core vendors run the institution's accounts and records.",
+      "Core vendors are software companies; the credit data comes from bureaus such as Equifax, Experian and TransUnion."
+    ],
+    "s": "https://www.sec.gov/Archives/edgar/data/1834494/000183449425000018/mlnk-20241231.htm",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-meridianlink-4"
+    ]
+  },
+  {
     "id": "mkt-onebrief-1",
     "t": "mkt-onebrief",
     "topics": [
@@ -1494,6 +1630,150 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
+    "id": "mkt-rfa-1",
+    "t": "mkt-rfa",
+    "topics": [
+      "mkt-rfa"
+    ],
+    "roles": [
+      "devops",
+      "data-ai"
+    ],
+    "imp": {
+      "devops": "more",
+      "data-ai": "more"
+    },
+    "q": "A client pays RFA a flat monthly fee per user. A new script stops 200 repeat disk-space tickets a month across clients. Who gains most directly?",
+    "o": [
+      "RFA, because revenue stays the same while engineer time falls",
+      "The client, because its bill drops automatically each month",
+      "The RMM vendor, which bills the MSP per ticket",
+      "No one, because tickets cost nothing under a flat fee"
+    ],
+    "a": [
+      0
+    ],
+    "e": "RFA describes outsourced IT as a per-user monthly fee (2026-01-21), and General Catalyst says labor is usually an MSP's largest cost (2025-08-12). Fewer tickets at the same fee raise RFA's margin; the client gains fewer interruptions.",
+    "w": [
+      "",
+      "The fee is set in the service agreement and changes when the contract is renegotiated, not ticket by ticket.",
+      "RMM tools are priced by device or user; NinjaOne, for one, says it bills per device.",
+      "Each ticket costs engineer time, the largest cost an MSP has."
+    ],
+    "s": "https://www.rfa.com/post/build-vs-buy-vs-outsource-an-it-decision-framework-for-investment-managers",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-rfa-1"
+    ]
+  },
+  {
+    "id": "mkt-rfa-2",
+    "t": "mkt-rfa",
+    "topics": [
+      "mkt-rfa"
+    ],
+    "roles": [
+      "devops",
+      "data-ai"
+    ],
+    "imp": {
+      "devops": "more",
+      "data-ai": "more"
+    },
+    "q": "Since June 3, 2026, even small SEC-registered advisers must comply with amended Regulation S-P. What does that mean for RFA as an adviser's IT provider?",
+    "o": [
+      "The adviser's policies must make RFA report a breach of customer information within 72 hours",
+      "RFA must register with the SEC as an investment adviser",
+      "RFA must notify each of the adviser's customers itself within 30 days",
+      "Nothing, because Regulation S-P covers only banks"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The 2024 amendments require covered firms to ensure their vendors notify them as soon as possible and within 72 hours of a breach; the firm itself notifies affected customers within 30 days. Larger firms had 18 months from publication on 2024-06-03 and smaller firms 24 months.",
+    "w": [
+      "",
+      "The rule binds the financial firm, which oversees its vendors through policies and contracts; vendors do not register.",
+      "Customer notice is the covered firm's duty, though the vendor's quick report makes it possible.",
+      "It covers broker-dealers, funds, registered advisers and transfer agents."
+    ],
+    "s": "https://www.govinfo.gov/content/pkg/FR-2024-06-03/html/2024-11116.htm",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-rfa-2"
+    ]
+  },
+  {
+    "id": "mkt-rfa-3",
+    "t": "mkt-rfa",
+    "topics": [
+      "mkt-rfa"
+    ],
+    "roles": [
+      "devops",
+      "data-ai"
+    ],
+    "imp": {
+      "devops": "more",
+      "data-ai": "more"
+    },
+    "q": "An interviewer says the SEC's cyber rule for advisers will soon drive security spending. What is the accurate reply?",
+    "o": [
+      "The SEC withdrew that 2022 proposal in June 2025; demand now comes from Regulation S-P, exams and investors",
+      "The rule took effect in 2024 and requires a SOC 2 report from every MSP",
+      "The rule was adopted in 2025 with a 2027 compliance date",
+      "The rule applies only to public companies"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The SEC's notice effective 2025-06-17 withdrew 14 proposals, including the cyber risk rule for advisers and funds proposed in 2022, and said it does not intend to issue final rules on them. Any new attempt would need a new proposal.",
+    "w": [
+      "",
+      "It was never adopted; a SOC 2 report is an audit a firm chooses to commission.",
+      "It was withdrawn, not adopted.",
+      "The proposal covered registered advisers and funds, not public companies."
+    ],
+    "s": "https://www.govinfo.gov/content/pkg/FR-2025-06-17/html/2025-11110.htm",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-rfa-3"
+    ]
+  },
+  {
+    "id": "mkt-rfa-4",
+    "t": "mkt-rfa",
+    "topics": [
+      "mkt-rfa"
+    ],
+    "roles": [
+      "devops",
+      "data-ai"
+    ],
+    "imp": {
+      "devops": "more",
+      "data-ai": "more"
+    },
+    "q": "RFA runs hundreds of client firms, each with its own Microsoft 365 tenant, from shared RMM and PSA tools. Why does that shape how it automates?",
+    "o": [
+      "One change can reach every client at once, so automated actions need staging, approval and logs",
+      "Each client needs its own RMM vendor, so scripts are never shared",
+      "All clients share one tenant, so their data cannot be kept apart",
+      "The PSA runs scripts on machines, so the RMM is not needed"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Shared tools make an MSP efficient, and they also let a bad change spread. RFA's Titan page says consequential actions wait for an engineer's approval and every action is logged (read 2026-12-23).",
+    "w": [
+      "",
+      "The posting names a small set of RMM platforms, NinjaOne and ConnectWise Automate, used across clients.",
+      "Each client has its own tenant; keeping them apart is the point.",
+      "The PSA holds tickets, agreements and billing; the RMM runs scripts on machines."
+    ],
+    "s": "https://www.rfa.com/titan",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-rfa-4"
+    ]
+  },
+  {
     "id": "mkt-sereact-1",
     "t": "mkt-sereact",
     "topics": [
@@ -1602,6 +1882,108 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
+    "id": "mkt-appfire-1",
+    "t": "mkt-appfire",
+    "topics": [
+      "mkt-appfire"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "In December 2026 a customer pays $10,000 through the Atlassian Marketplace for a Forge cloud app. The vendor is already past its first $1 million of lifetime Forge revenue. How much does Atlassian pay the vendor?",
+    "o": [
+      "$8,300",
+      "$7,500",
+      "$10,000",
+      "$8,400"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Atlassian's pricing page sets the vendor's share of gross revenue from 2026-10-01 at 83% for Forge apps and 75% for Connect and Data Center apps (84%, 80% and 75% from 2026-04-01). The 100% rate covers only a vendor's first $1 million of lifetime Forge revenue, from 2026-01-01.",
+    "w": [
+      "",
+      "75% is the rate for Connect and Data Center apps, not Forge apps.",
+      "100% applies only to a vendor's first $1 million of lifetime Forge revenue.",
+      "84% was the Forge rate from 2026-04-01 to 2026-09-30."
+    ],
+    "s": "https://developer.atlassian.com/platform/marketplace/pricing-payment-and-billing/",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-appfire-1"
+    ]
+  },
+  {
+    "id": "mkt-appfire-2",
+    "t": "mkt-appfire",
+    "topics": [
+      "mkt-appfire"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A customer has run Jira Data Center since 2023. In June 2028 it asks to add 500 users to its Data Center license. What can it do?",
+    "o": [
+      "Nothing on Data Center: the last day for existing customers to buy licenses, apps and expansions was 2028-03-30, so growth means Cloud",
+      "Add the users, because Data Center sales go on until end of life on 2029-03-28",
+      "Nothing since 2026-03-30, when every Data Center sale ended",
+      "Open a second Data Center site as a new customer and buy there"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Atlassian's timeline (2025-09-08): new customers could not buy Data Center from 2026-03-30; existing customers could buy new licenses, Marketplace apps and expansions until 2028-03-30; on 2029-03-28 the licenses expire and become read-only. Bitbucket Data Center is the exception.",
+    "w": [
+      "",
+      "Sales end a year before end of life; 2029-03-28 is when licenses become read-only.",
+      "2026-03-30 ended sales to new customers only; existing ones could buy until 2028-03-30.",
+      "A new customer could not buy Data Center at all after 2026-03-30."
+    ],
+    "s": "https://www.atlassian.com/blog/developer/from-data-center-to-cloud-the-next-chapter-for-marketplace-apps",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-appfire-2"
+    ]
+  },
+  {
+    "id": "mkt-appfire-3",
+    "t": "mkt-appfire",
+    "topics": [
+      "mkt-appfire"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A customer moves Jira from Data Center to Cloud with the Jira Cloud Migration Assistant. Its projects and issues arrive, but one Marketplace app's data is missing. What is the most likely reason?",
+    "o": [
+      "The app's vendor has not built an automated migration path, so the assistant cannot carry that app's data",
+      "The assistant moves only users, never projects or issues",
+      "Marketplace apps cannot run in Cloud",
+      "App data moves only after the Data Center license becomes read-only"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Atlassian's page on what the assistant moves lists users and groups, projects, and issues with comments, attachments and history. For Marketplace apps, the vendor must provide an automated migration path; without one, the app's data is not moved.",
+    "w": [
+      "",
+      "It moves projects and issues too, with comments, attachments and history.",
+      "Thousands of apps run in Cloud; since 2025-09-17 new ones must be built on Forge.",
+      "Read-only licenses mark the end of life in 2029, not a migration step."
+    ],
+    "s": "https://support.atlassian.com/migration/docs/what-gets-migrated-with-the-jira-cloud-migration-assistant/",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-appfire-3"
+    ]
+  },
+  {
     "id": "mkt-imanage-1",
     "t": "mkt-imanage",
     "topics": [
@@ -1701,6 +2083,346 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://imanage.com/products/security-policy-manager/",
     "from": [
       "gaps-markets-2026-12-23:mkt-imanage-3"
+    ]
+  },
+  {
+    "id": "mkt-lone-wolf-1",
+    "t": "mkt-lone-wolf",
+    "topics": [
+      "mkt-lone-wolf"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "An association gives Lone Wolf's forms software to its members as a member benefit. Who pays, and who decides the renewal?",
+    "o": [
+      "Each agent pays a monthly fee and decides alone whether to renew",
+      "The association pays from its budget, funded by dues and MLS fees, and its staff and board decide, weighing the value members got",
+      "NAR buys it for every association in the country, so local boards have no say",
+      "The MLS system vendor bundles it free, so no one has to renew it"
+    ],
+    "a": [
+      1
+    ],
+    "e": "With a member benefit the association pays so members use the tool at no extra cost: C.A.R. keeps Lone Wolf Transactions (zipForm Edition) as a benefit for all its members, and non-members can buy access (C.A.R. page, read 2026-12-23). The posting says each customer is judged by its own health and by the value it gives its members, and that renewals follow governance, budget cycles and formal reviews.",
+    "w": [
+      "Agents can buy their own copy, but with a member benefit the association pays and renews (C.A.R. page, read 2026-12-23).",
+      "",
+      "NAR does not buy forms software for local associations; each one signs its own deal, such as C.A.R.'s five-year contract (2025-10-01).",
+      "MLS system makers leave it to each MLS to vet, choose and contract with providers (ICE's statement in a Lone Wolf release, 2026-03-30)."
+    ],
+    "s": "https://car.org/transactions/zipform/zf",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-lone-wolf-1"
+    ]
+  },
+  {
+    "id": "mkt-lone-wolf-2",
+    "t": "mkt-lone-wolf",
+    "topics": [
+      "mkt-lone-wolf"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "Which change took effect on 2024-08-17 under the NAR settlement?",
+    "o": [
+      "Commissions are now set by federal law at a fixed percentage",
+      "MLSs may no longer show offers of pay to buyers' agents, and agents need a written agreement with a buyer before touring a home",
+      "MLSs were closed, and listings now go straight to public portals",
+      "Sellers must pay the buyer's agent in every sale"
+    ],
+    "a": [
+      1
+    ],
+    "e": "NAR says that from 2024-08-17 offers of compensation may not appear on the MLS (they may still be made off it), and agents working with buyers need a written agreement before touring, with pay that is negotiable and not set by law (NAR settlement page, updated 2024-05-24).",
+    "w": [
+      "NAR says pay stays fully negotiable and is not set by law.",
+      "",
+      "MLSs still run; only the pay offers left them.",
+      "Sellers may still offer to pay off the MLS, or give buyers concessions; nothing requires it."
+    ],
+    "s": "https://www.nar.realtor/the-facts/what-the-nar-settlement-means-for-home-buyers-and-sellers",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-lone-wolf-2"
+    ]
+  },
+  {
+    "id": "mkt-lone-wolf-3",
+    "t": "mkt-lone-wolf",
+    "topics": [
+      "mkt-lone-wolf"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A seller wants a new listing kept off public websites for two weeks. What does NAR's 2025 MLS policy allow?",
+    "o": [
+      "Market it publicly on the brokerage's own website but never file it with the MLS",
+      "Nothing, because NAR repealed the Clear Cooperation Policy in 2025",
+      "File it with the MLS so other MLS members see it, but delay display on IDX and other websites for a period the MLS sets, with the seller's signed consent",
+      "Publish it on the MLS with an offer of pay to the buyer's agent"
+    ],
+    "a": [
+      2
+    ],
+    "e": "NAR's Multiple Listing Options for Sellers (2025-03-25, in place at MLSs by 2025-09-30) added delayed marketing exempt listings: filed with the MLS and seen by its participants, but kept off IDX and syndication for a period the MLS sets, after the seller signs a disclosure. The Clear Cooperation Policy still requires filing within one business day of public marketing.",
+    "w": [
+      "Public marketing triggers the Clear Cooperation Policy: the listing must reach the MLS within one business day.",
+      "NAR kept the policy and added options next to it.",
+      "",
+      "Offers of pay to buyers' agents have been barred from the MLS since 2024-08-17."
+    ],
+    "s": "https://www.nar.realtor/press-releases/nar-introduces-new-mls-policy-to-expand-choice-for-consumers",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-lone-wolf-3"
+    ]
+  },
+  {
+    "id": "mkt-lone-wolf-4",
+    "t": "mkt-lone-wolf",
+    "topics": [
+      "mkt-lone-wolf"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "What is a comparative market analysis (CMA) in a home sale?",
+    "o": [
+      "A licensed appraiser's valuation, ordered by the buyer's lender",
+      "A portal's automatic price estimate, made by a model",
+      "An agent's report comparing a home with recent nearby sales and listings from the MLS, used to suggest a price",
+      "The broker's report of commissions paid on closed sales"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Cloud CMA, for example, turns MLS data and comparable sales into a branded report with days on market, price per square foot and a suggested list price; Lone Wolf says 650,000 agents made more than 5.4 million reports in a year (vendor claim, read 2026-12-23).",
+    "w": [
+      "That is an appraisal: a licensed appraiser's opinion of value, usually for a lender.",
+      "That is an automated estimate, which comes from a model, not from comparable sales an agent picks.",
+      "",
+      "That is a commission or production report, not a pricing tool."
+    ],
+    "s": "https://www.lwolf.com/engage/cma",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-lone-wolf-4"
+    ]
+  },
+  {
+    "id": "mkt-penn-foster-1",
+    "t": "mkt-penn-foster",
+    "topics": [
+      "mkt-penn-foster"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A vet assistant at a hospital group wants to become a credentialed technician. In most states, which path fits?",
+    "o": [
+      "Pass the VTNE, and the AAVSB issues a national license",
+      "Finish a CVTEA accredited program, pass the VTNE, then meet the state's rules for the credential",
+      "Work two years in a clinic, and the title follows automatically",
+      "Finish any online course, then use the title veterinary nurse"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The AAVSB owns and runs the VTNE but says it does not license or credential; most states and provinces require a passing score, and NAVTA's 2024 review found most jurisdictions also require an accredited program. The state then grants the credential and title, such as RVT, LVT or CVT.",
+    "w": [
+      "The AAVSB says it does not license or credential technicians; the state or province does.",
+      "",
+      "Most jurisdictions require an accredited program and the VTNE; experience alone does not give the title.",
+      "The program must be CVTEA accredited, and no state law adopting the veterinary nurse title was found (as of 2026-12)."
+    ],
+    "s": "https://www.aavsb.org/vtne-overview/",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-penn-foster-1"
+    ]
+  },
+  {
+    "id": "mkt-penn-foster-2",
+    "t": "mkt-penn-foster",
+    "topics": [
+      "mkt-penn-foster"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "In 2026 a hospital group pays $6,000 toward one employee's vet tech tuition under a written section 127 plan. What does section 127 do?",
+    "o": [
+      "It makes all $6,000 tax-free, because education benefits have no cap",
+      "It makes nothing tax-free, because it covers only four-year college degrees",
+      "It keeps up to $5,250 tax-free for the employee; the other $750 falls outside it",
+      "It allows $10,500 tax-free if the employee used none of the benefit in 2025"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Section 127 excludes up to $5,250 a year of employer-paid education from the employee's income, covering tuition, fees, books, supplies and equipment, and since 2020 student loan payments. Unused amounts do not carry forward. The cap is indexed for years after 2026 and is $5,400 for 2027 (IRS, 2026).",
+    "w": [
+      "The exclusion has a yearly cap: $5,250 in 2026.",
+      "Section 127 covers tuition and fees for courses generally, not only four-year degrees.",
+      "",
+      "The limit is per calendar year, and unused amounts do not carry forward."
+    ],
+    "s": "https://www.irs.gov/newsroom/updates-to-frequently-asked-questions-about-educational-assistance-programs",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-penn-foster-2"
+    ]
+  },
+  {
+    "id": "mkt-penn-foster-3",
+    "t": "mkt-penn-foster",
+    "topics": [
+      "mkt-penn-foster"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A hospital group renews in three months. Its staff enrolled steadily, but few have finished. What best supports the renewal?",
+    "o": [
+      "The count of new enrollments alone",
+      "Progress for its own learners: active learners by semester, externships done, completions so far and VTNE results, against the goals set at the start",
+      "Penn Foster's company-wide count of about 78,000 completions in 2025",
+      "The self-reported pay gains of learners at other employers"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A vet tech degree takes years (Penn Foster lists an average of 13 months for each of 4 semesters, read 2026-12-23), so a client renews before most learners finish. Penn Foster offers partners progress data by learner or cohort, which shows whether the client's own investment is on track.",
+    "w": [
+      "Enrollments show interest, not results; the client pays for staff who progress, finish and pass.",
+      "",
+      "A company-wide total says nothing about this client's own learners.",
+      "Self-reported figures from other employers are weak evidence for this client."
+    ],
+    "s": "https://www.pennfoster.edu/programs/veterinary/veterinary-technician-associate-degree/for-organizations",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-penn-foster-3"
+    ]
+  },
+  {
+    "id": "mkt-launchmetrics-1",
+    "t": "mkt-launchmetrics",
+    "topics": [
+      "mkt-launchmetrics"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A beauty client says its influencer platform reports a higher EMV for its show than Launchmetrics' MIV. What is the best first answer?",
+    "o": [
+      "One of the two tools must have a bug",
+      "The two use different methods, so compare the brand with its rivals inside one method",
+      "MIV is always lower because it leaves out social media",
+      "Add the two numbers to get the full value"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Launchmetrics builds MIV from rate cards, advertising equivalents and social influence, weighted by source and content quality, across five voices; its guide says EMV focuses mainly on social engagement and varies by platform (2026-06-09). Different base values, voices, sources and dates explain a gap without any error.",
+    "w": [
+      "A gap between two methods is expected; it is not evidence of a bug.",
+      "",
+      "MIV counts social posts too, valued by account influence.",
+      "The two overlap, so adding them counts the same posts twice."
+    ],
+    "s": "https://www.launchmetrics.com/resources/blog/what-is-miv",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-launchmetrics-1"
+    ]
+  },
+  {
+    "id": "mkt-launchmetrics-2",
+    "t": "mkt-launchmetrics",
+    "topics": [
+      "mkt-launchmetrics"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A client's marketing head wants to tell the board that a show earned $12 million of revenue, because its MIV was $12 million. What should the CSM say?",
+    "o": [
+      "Agree, because MIV is revenue",
+      "MIV is a media value for comparing brands, voices and seasons, not revenue; pair it with the client's own sales or traffic data",
+      "Keep MIV out of board reports",
+      "Double it to add organic reach"
+    ],
+    "a": [
+      1
+    ],
+    "e": "AMEC's Barcelona Principles 3.0 (July 2020) state that AVEs are not the value of communication, and Launchmetrics' own guide says MIV's online base is rooted in AVE (2026-06-09). MIV is strongest as a benchmark against rivals, so label it as a media value and add the client's own outcomes.",
+    "w": [
+      "MIV values coverage; it is not money the brand received.",
+      "",
+      "MIV belongs in a board pack when it is labelled as a media value.",
+      "There is no basis for doubling; MIV already values the posts it counts."
+    ],
+    "s": "https://amecorg.com/barcelona-principles-3-0-translations/",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-launchmetrics-2"
+    ]
+  },
+  {
+    "id": "mkt-launchmetrics-3",
+    "t": "mkt-launchmetrics",
+    "topics": [
+      "mkt-launchmetrics"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "In February and March 2027, which collections do the New York, Milan and Paris womenswear weeks show?",
+    "o": [
+      "Spring/Summer 2027",
+      "Fall/Winter 2027 (autumn/winter 2027 to 2028)",
+      "Haute couture only",
+      "Resort 2028"
+    ],
+    "a": [
+      1
+    ],
+    "e": "CFDA lists New York Fashion Week Fall-Winter 2027 for February 9 to 16, 2027; CNMI lists Milan's women's Autumn/Winter 2027/2028 for February 23 to March 1; FHCM lists Paris womenswear Fall/Winter 2027-2028 for March 1 to 9. Spring/Summer 2027 was shown in September and October 2026.",
+    "w": [
+      "Spring/Summer 2027 was shown in September and October 2026.",
+      "",
+      "Paris haute couture has its own week, in January and July.",
+      "Resort is a pre-collection; these official weeks list Fall/Winter."
+    ],
+    "s": "https://fhcm.paris/en/next-dates",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-launchmetrics-3"
     ]
   }
 ]);
