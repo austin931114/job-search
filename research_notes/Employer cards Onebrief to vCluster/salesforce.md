@@ -239,7 +239,7 @@ Salesforce prints no rule on AI tools during FDE interviews. Its 2026 sales page
 - The posting: AI tools help recruiters assess resumes; humans make every selection and hiring decision (as of 2026-12-16; posting archived in report 017).
 
 ### Inferences
-- Assume no AI help in live coding or in any HackerRank test unless the recruiter says otherwise. In a case or presentation, saying how you used AI to prepare fits the sales page and the posting's own tools (Cursor, Claude, Vibes).
+- Assume no AI help in live coding or in any HackerRank test unless the recruiter says otherwise. (Review, 2026-12-23: a 2025-10-21 Glassdoor FDE review says Salesforce sent written guidance on how to use AI and how not to, and an August 2026 HackerRank test had an AI-assisted coding part; ask for the written rules. See `salesforce-followup.md` section 6.) In a case or presentation, saying how you used AI to prepare fits the sales page and the posting's own tools (Cursor, Claude, Vibes).
 
 ### Gaps
 - No FDE-specific rule found.

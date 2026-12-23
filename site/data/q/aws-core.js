@@ -704,7 +704,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Lambda caps how long a single invocation can run, and that cap cannot be raised by a quota request. Work that runs longer belongs on a service without that cap, such as a container task on Amazon ECS or an AWS Batch job; Step Functions can start it and wait for it to finish. Lambda MicroVMs, a separate kind of Lambda compute since July 2026, run for up to 8 hours (as of December 2026), so they are another way out for work this long.",
+    "e": "Lambda caps how long a single invocation can run, and that cap cannot be raised by a quota request. Work that runs longer belongs on a service without that cap, such as a container task on Amazon ECS or an AWS Batch job; Step Functions can start it and wait for it to finish. Lambda MicroVMs, a separate kind of Lambda compute since June 2026, run for up to 8 hours (as of December 2026), so they are another way out for work this long.",
     "w": [
       "",
       "The function timeout maximum is a fixed limit, not an adjustable quota, so Service Quotas cannot raise it.",

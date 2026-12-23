@@ -110,6 +110,7 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 
 In order of importance:
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: pivot tables and VLOOKUP are the one required tool.
+- More important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: a one-way video (HireVue in three reports) opens some Hilton processes, with about 3 days to finish in several reports [candidate reports only], so prepare it before the link comes.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: headcount and turnover defined so two people get the same number; the site's turnover term and question are here.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: data audits and validations are a core duty.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: HR and recruiting systems disagree.
@@ -119,7 +120,6 @@ In order of importance:
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: preferred; a 2024 Hilton HR analyst report asked about DAX.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: named in the posting; no reports either way.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: behavioral answers with numbers.
-- More important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: a one-way video (HireVue in three reports) opens some Hilton processes.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Oracle HCM, Oracle Recruiting Cloud and OTBI are preferred and new to you.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the recruiter asks why Hilton and why hospitality.
 - Less important: [Application analyst work: reports, audits, testing and records requests](../../site/subject.html?id=it-analyst) `it-analyst`: OTBI subject areas, for the Oracle gap.

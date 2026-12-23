@@ -5,17 +5,20 @@
 **Report:** [041](../reports/041-loudoun-county-2026-12-18.md)
 **Tracker:** #41, score 3.6/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 2 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 9 employer pages, 1 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
+**Sources:** 2 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 10 employer pages, 2 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
 **Audiences covered:** HR qualifications screen, hiring-manager (phone screen for some jobs), panel-mixed (department, HR and stakeholders)
 **Evidence strength:** Medium: the county publishes its 11 hiring steps and its handbook rules; only 2 candidate reports (2024 and undated), none for this title or department.
+**Process in one line:** the posting is Continuous and still open (2026-12-23): HR reviews new applications weekly, everyone who meets the minimum qualifications goes on the eligible list for the hiring manager, who may take up to two weeks to pick whom to interview; some jobs add a phone screen; then one or more panels with the department, HR and other stakeholders, virtual or in person; then background checks on the final candidate, 3 professional references and a formal offer (from the county's process guide; no candidate report covers this title or department).
+**Study first:** [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [Statistics and experiments](../../site/subject.html?id=stats), [Power BI](../../site/subject.html?id=powerbi)
+**Biggest risk:** the hiring manager chooses whom to call from everyone who meets the minimum, and program evaluation and Power BI, both named in the posting, are gaps in report 041.
 
 ## The 15-minute version (More important)
 
-- The posting is "Continuous": HR reviews new applications weekly and sends everyone who meets the minimum qualifications to the hiring manager, who picks whom to call (as of 2025-07; [1]). A call can come any week.
+- The posting is "Continuous" and still open (as of 2026-12-23; [5]). For Continuous postings HR reviews new applications weekly and sends everyone who meets the minimum qualifications to the hiring manager, who picks whom to call (as of 2025-07; [1]). A call can come any week.
 - What decides it: one or more panel interviews with the department, HR and other stakeholders, virtual or in person (as of 2025-07; [1]). The 2024 Loudoun report describes one in-person panel of just under an hour (as of 2024-03; [10]) [candidate reports only, 1 of 2].
 - Practice this: "How would you show whether a program improved outcomes?" Answer with a before and after measure, a comparison group if one exists, the data checks you run first, and how you would explain the result to clinicians.
 - Biggest gaps: program evaluation, Power BI and behavioral health settings (report 041). Honest answer: you have measured results for models and dashboards; name one evaluation method you would use here, and say what you would need to learn about the services.
-- "Why us": the county opened its $16.6 million Crisis Receiving and Stabilization Center in Leesburg in September 2026 (as of 2026-09; [8]). A new service needs new measures, which is this team's work.
+- "Why us": the county finished building its Crisis Receiving and Stabilization Center in Leesburg, with a total budget of about $20.9 million, and held the ribbon cutting on September 19, 2026 (as of 2026-09; [8]). The operator says adult crisis stabilization is now open and walk-in urgent care and 23-hour observation will follow, dates not yet set (as of 2026-12-23; [14]). A new service needs new measures, which is this team's work.
 
 ## Interview steps, in order (More important)
 
@@ -24,7 +27,7 @@ Typical: an HR screen, a hiring manager review of up to two weeks, sometimes a p
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application and supplemental questions | GovernmentJobs.com; every field must be filled; the resume is "supplemental information only" | Nobody yet | Years of data analysis or program evaluation, Power BI, SQL, health care or government settings (report 041) | [5] employer page; [12] |
-| 2 | Minimum qualifications screen and eligible list | HR check; Continuous postings reviewed weekly | HR | Everyone who meets the minimum "is placed on the eligible list" and sent to the hiring manager | [1] employer page |
+| 2 | Minimum qualifications screen and eligible list | HR check; Continuous postings reviewed weekly | HR | Everyone who meets the minimum is "placed on the eligible list" and sent to the hiring manager | [1] employer page |
 | 3 | Hiring manager review | Up to two weeks | Hiring manager | Picks the top applicants to interview | [1] employer page |
 | 4 | Phone screen | For some positions | Hiring manager or HR | Basics, interest, availability | [1] employer page |
 | 5 | Panel interview | In person or virtual; possibly more than one panel; about an hour in a 2024 report | Department staff, HR and other stakeholders | The posting's skills; behavioral questions | [1] [3] employer pages; [10] [11] candidate reports |
@@ -79,14 +82,14 @@ How long the eligible list lasts is not stated on the pages read (as of 2026-12-
 ## Company facts (Less important; first three bullets More important)
 
 - (More important) The team: the Quality Assurance Program of the Department of Mental Health, Substance Abuse and Developmental Services (MHSADS), at 1 Harrison Street SE, Leesburg; the analyst works under the O&E Program Manager and serves internal and external stakeholders (as of 2026-10; [5]).
-- (More important) New service: the $16.6 million Crisis Receiving and Stabilization Center at 16480 Meadowview Court, Leesburg, run under contract by Connections Health Services, opened with a ribbon cutting on September 19, 2026 (as of 2026-09; [8]).
+- (More important) New service: the Crisis Receiving and Stabilization Center at 16480 Meadowview Court, Leesburg, a 20,500 square foot building with a total budget of about $20.9 million ($9.7 million of it from federal, state and regional grants), overseen by MHSADS and run under contract by Connections Health Services. The ribbon cutting on September 19, 2026 marked the end of construction, and the county then expected it to open in October (as of 2026-09; [8] [13]). The operator, which calls itself Connections Health Solutions, says phase one, adult crisis stabilization, is now open, and phase two, adult walk-in urgent care and 23-hour observation, has no date yet (as of 2026-12-23; [14]).
 - (More important) Budget and pay: the FY 2027 budget, adopted April 7, 2026, is about $5.4 billion, keeps the real property tax rate at $0.805, adds 188 positions in 18 departments, and funds a 4.25 percent merit increase plus a 2 percent scale increase (as of 2026-04; [7]). No hiring freeze found.
 - Labor contract: the county's agreement with SEIU Virginia 512 runs July 1, 2025 to June 30, 2028, with scale increases of 3, 2 and 2 percent, merit increases of 4, 4.25 and 4.5 percent, a $1,500 bilingual stipend for authorized classes, and telework decided by the department director (as of 2025-07; [6]).
-- Pay plan: open range; the county targets 95 to 105 percent of the market midpoint (as of 2025; [4] [6]).
+- Pay plan: open range. The HR handbook sets an aspirational target of 100 to 105 percent of the official comparator market (Arlington, Prince William and Fairfax counties, Alexandria, three Maryland counties and DC), while the labor contract says 95 to 105 percent of the average midpoint (as of 2026-04; [4]; as of 2025-07; [6]).
 
 ## Five questions to ask (More important)
 
-1. With the crisis center open since September 2026, which new measures will the Quality Assurance Program report on? [8]
+1. With the crisis center's adult stabilization services now open and walk-in care still to come, which new measures will the Quality Assurance Program report on? [8] [14]
 2. Which electronic health record does MHSADS use, and do analysts query it directly, use exports, or work from a warehouse? [posting: EHR familiarity and SQL, [5]]
 3. Which program evaluations are planned for next year, and does the team use logic models or plan-do-study-act cycles? [posting: program evaluation and quality improvement, [5]]
 4. How is the week split between recurring reports and ad hoc requests, and who are the external stakeholders? [5]
