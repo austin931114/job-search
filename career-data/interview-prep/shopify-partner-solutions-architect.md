@@ -101,16 +101,16 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 - More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: the site's partner architect text, including Shopify's printed steps.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the craft deep dives and the spine of the Life Story.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect` and [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: partner integrations on Shopify's APIs; the site's webhook text uses Shopify's own retry rules.
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: "exploring a dataset using SQL".
+- More important: [SQL](../../site/subject.html?id=sql) `sql`: the SQL dataset option.
 - More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed` and [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: the cognitive and personality test in the 2025 and 2026 reports; [Online tests](../../site/subject.html?id=tests) `tests` for the overview.
 - More important: [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend`: the design critique.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: the Life Story's decisions, moves and lessons.
-- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Break down a vague problem](../../site/subject.html?id=vague) `vague`: "You build with AI" and "solving a problem with an interviewer".
-- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names Shopify among go-to-market software, and gives the 2026 software selloff and how seat, usage and outcome prices work; it has nothing on merchants, payments or cross-border selling (added to the site 2026-12-23).
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Break down a vague problem](../../site/subject.html?id=vague) `vague`: AI at work, and solving a problem with an interviewer.
+- More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: no pay posted and the level unknown.
 - Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`, [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`, [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`, [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`, [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: a partner timeline and its status.
-- Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Payment networks](../../site/subject.html?id=payments) `payments`, [Agents that act, and their limits](../../site/subject.html?id=agents) `agents` (agentic commerce), [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (app sign-in), [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`, [How to answer a design question](../../site/subject.html?id=design-how) `design-how`, [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` (Liquid or JavaScript is a nice-to-have).
-- Less important: [Freight cost analysis](../../site/subject.html?id=freight) `freight` (its HS code and Incoterms terms are written for freight, not ecommerce), [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`, [Pay, references and the offer](../../site/subject.html?id=offer) `offer` (Mastery level and Flex Comp).
-- Can skip: none. There is no evidence about which topics this loop leaves out. Algorithm puzzles, networking, Linux and data center topics are left off because the posting does not ask for them; there are no reports either way.
+- Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Payment networks](../../site/subject.html?id=payments) `payments`, [Agents that act, and their limits](../../site/subject.html?id=agents) `agents` (agentic commerce), [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (app sign-in), [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`, [How to answer a design question](../../site/subject.html?id=design-how) `design-how`, [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` (Liquid is a nice-to-have), [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai` (ask the AI rule before each assessment), [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas` (names Shopify, but not merchants or cross-border selling).
+- Less important: [Freight cost analysis](../../site/subject.html?id=freight) `freight` (HS codes and Incoterms), [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [Pay, references and the offer](../../site/subject.html?id=offer) `offer` (Mastery level and Flex Comp).
+- Can skip: none (no reports either way). Algorithm puzzles, networking, Linux and data center topics are left off because the posting does not ask for them.
 
 Missing from the site:
 - Ecommerce and Shopify platform basics: the Admin GraphQL API, apps and app extensions, checkout extensibility, Shopify Functions, webhooks and Markets.
@@ -119,22 +119,22 @@ Missing from the site:
 - Agentic commerce: the Universal Commerce Protocol, the Catalog API, Checkout MCP and Agentic Storefronts.
 - The Shopify partner program: how partners are paid and listed.
 
-Where the site and the record differ: the site's AI-rounds table says Shopify runs coding rounds in your own editor with your own AI tools ([28]); that rests on secondary sources ([22] [23] [24]) and covers engineering roles only. Report 024 says The Logic and BetaKit both reported at least 53 cuts; BetaKit says Shopify gave no number, so the figure is The Logic's alone ([17] [25]).
+Where the site and the record differ: the site's AI-rounds table says Shopify's coding rounds allow your own editor and AI tools ([28]); that rests on secondary sources about engineering roles ([22] [23] [24]). Report 024 says The Logic and BetaKit both reported at least 53 cuts; BetaKit gives no number ([17] [25]).
 
 ## Gaps and how to answer them (Less important)
 
 - No ecommerce, Shopify or cross-border tax work (report 024, section B; [25]). Answer: the honest line above, then the one-page order walk-through, then one question that shows you read the Fall '26 Edition.
-- Level unknown: the posting states no years, and report 024 reads the scope as mid to senior ([25]). If the band Shopify quotes sits mostly above $150,000, that is your Hard Limit 4, so decide before the recruiter call what you will do if it does.
+- Level unknown (see Limits in the 15-minute version): decide before the recruiter call what you will do if the band sits mostly above $150,000 ([25]).
 - Travel up to 20%, possibly international ([27]): ask how often and where before the craft rounds.
 - No partner-facing title yet: frame customer and contributor work (Volvo Cars support, Aden/Hive) as partner work [inferred from JD].
 
 ## Sources (Can skip)
 
-1. Partner Solutions Architect, Shopify careers, no posting date shown, read 2026-12-23 (still open), https://www.shopify.com/careers/partner-solutions-architect_f02c8627-ec22-4151-bc8c-6edb6b886539 (employer page)
+1. Partner Solutions Architect, Shopify careers, no posting date shown, read 2026-12-23 (still open; the embedded form has the required NDA checkbox), https://www.shopify.com/careers/partner-solutions-architect_f02c8627-ec22-4151-bc8c-6edb6b886539 (employer page)
 2. Are you ready?, Shopify candidate guide, accessed 2026-12-23, https://www.shopify.com/careers/candidate-guide/are-you-ready (employer page)
 3. AI usage (with the March 2025 memo), Shopify candidate guide, accessed 2026-12-23, https://www.shopify.com/careers/candidate-guide/ai-usage (employer page)
 4. Candidate guide, Shopify, accessed 2026-12-23, https://www.shopify.com/careers/candidate-guide (employer page; describes no interview steps)
-5. Careers FAQ, Shopify, accessed 2026-12-23 (the page showed no process when fetched; a search excerpt gave 60 to 75 minutes for the Life Story), https://www.shopify.com/careers/faq (employer page)
+5. Careers FAQ, Shopify, accessed 2026-12-23 (the page showed no process when fetched; a search excerpt gave 60 to 75 minutes for the Life Story; on 2026-12-23 it redirects to the careers home page), https://www.shopify.com/careers/faq (employer page)
 6. Nail your technical Shopify interview, Shopify Engineering, 2022-07 (older source), https://shopify.engineering/nail-your-technical-shopify-interview (employer page)
 7. Winter '26 Edition, Shopify Editions, accessed 2026-12-23, https://www.shopify.com/editions/winter2026 (employer page)
 8. Fall '26 Edition, Shopify Editions, accessed 2026-12-23 (the newsroom dates its feature 2026-10-28), https://www.shopify.com/editions/fall2026 (employer page)
@@ -145,12 +145,12 @@ Where the site and the record differ: the site's AI-rounds table says Shopify ru
 13. Shopify engineering or unnamed-role interview reviews (including London 2025, an IQ-like initial assessment), Glassdoor, read as search summaries 2026-12-23, https://www.glassdoor.co.in/Interview/Shopify-Interview-E675933-RVW86601410.htm and https://www.glassdoor.com.au/Interview/Shopify-Interview-E675933-RVW74282812.htm; which detail belongs to which review is not known (candidate reports)
 14. Shopify Partner Manager interview reviews (April 2025 and October 2025), Glassdoor, read as a search summary 2026-12-23; the summary did not name the review pages (candidate reports, stand-in role)
 15. Shopify interview threads, 1point3acres tag page, 2019 to 2026, read as search summaries 2026-12-23 (threads not opened: human check not attempted), https://www.1point3acres.com/bbs/tag/shopify-6047-1.html (candidate reports)
-16. How to ace the Shopify Life Story interview, Blind, 2021 (older source), https://www.teamblind.com/post/how-to-ace-shopify-life-story-interview-wwro4rdz (candidate report)
+16. How to ace the Shopify Life Story interview, Blind, 2021 (older source; not re-read in review: fetch rule), https://www.teamblind.com/post/how-to-ace-shopify-life-story-interview-wwro4rdz (candidate report)
 17. Shopify makes more job cuts, this time targeting partnerships division, BetaKit, 2026-01-22, https://betakit.com/shopify-makes-more-job-cuts-this-time-targeting-partnerships-division/ (news)
 18. Shopify partnerships division layoffs, The Logic, 2026-01, cited in report 024 and not re-read, https://thelogic.co/news/shopify-partnerships-division-layoffs-future/ (news)
 19. Shopify CEO on AI and new hires, Fortune, 2025-04-08, https://fortune.com/2025/04/08/shopify-ceo-ai-automation-no-new-hires-tech-jobs/ (news)
 20. Shopify CEO: teams must prove AI can't do a task before asking for new hires, Tom's Hardware, 2025-04, https://www.tomshardware.com/tech-industry/artificial-intelligence/shopify-ceo-teams-must-prove-ai-cant-do-a-task-before-asking-for-new-hires-resources (news)
-21. Shopify interview process, Exponent, read as a search summary 2026-12-23, https://tryexponent.com/blog/shopify-interview-process (other: prep site)
+21. Shopify interview process, a prep guide; the Exponent address now redirects to aced.io, read 2026-12-23, https://tryexponent.com/blog/shopify-interview-process (other: prep site)
 22. How AI is changing software engineering, The Pragmatic Engineer, read as a search summary 2026-12-23, https://newsletter.pragmaticengineer.com/p/how-ai-is-changing-software-engineering (other: engineering roles only)
 23. Shopify AI coding interview, algo.monster, read as a search summary 2026-12-23, https://algo.monster/ai-coding-interview/shopify (other: engineering roles only)
 24. Shopify AI-enabled coding interview, Hello Interview, 2026, read as a search summary 2026-12-23, https://www.hellointerview.com/blog/shopify-ai-enabled-coding (other: engineering roles only)
@@ -158,3 +158,4 @@ Where the site and the record differ: the site's AI-rounds table says Shopify ru
 26. Repository file: career-data/application-drafts/024-shopify-2026-12-17.md, the form questions (the candidate NDA and question 11), read 2026-12-23
 27. Repository file: career-data/jds/024-2026-12-17_shopify_partner-solutions-architect.md, the posting text, saved 2026-12-17
 28. Repository file: site/data/guide/ai-rounds.js, the AI-rounds table, read 2026-12-23
+29. Shopify Candidates Non-Disclosure Agreement, Shopify careers, read 2026-12-23, https://www.shopify.com/careers/nda (employer page)

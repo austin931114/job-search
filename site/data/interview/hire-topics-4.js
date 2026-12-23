@@ -96,14 +96,14 @@
       imp: "more",
       title: "The hourly rate, and turning it into a salary",
       terms: ["bill-rate"],
-      what: "Divide a salary by 2,080 hours (52 weeks of 40 hours) for a base hourly figure. To match a salaried job with typical benefits, a W2 contract with no benefits needs about 1.33 to 1.37 times that figure, and 1099 or C2C about 1.43 to 1.47 times, based on the federal data on employer benefit costs for September 2026. [[ecec ecec_t4]] Comparing 1099 with W2 alone, a 1099 rate must be about 7.65% higher just to cover the employer half of Social Security and Medicare. That holds up to the Social Security wage base, $184,500 of earnings in 2026; above it, the gap falls to about 1.5%. [[irs_554]] The agency's bill rate to the client is your pay rate plus its markup.",
+      what: "Divide a salary by 2,080 hours (52 weeks of 40 hours) for a base hourly figure. To match a salaried job with typical benefits, a W2 contract with no benefits needs about 1.33 to 1.38 times that figure, and 1099 or C2C about 1.43 to 1.47 times, based on the federal data on employer benefit costs for September 2026. [[ecec ecec_t4]] Comparing 1099 with W2 alone, a 1099 rate must be about 7.65% higher just to cover the employer half of Social Security and Medicare. That holds up to the Social Security wage base, $184,500 of earnings in 2026; above it, the gap falls to about 1.5%. [[irs_554]] The agency's bill rate to the client is your pay rate plus its markup.",
       table: {
         head: ["Step", "Example (made up)"],
         rows: [
           ["Salary target, divided by 2,080", "$140,000 is $67.31 an hour"],
-          ["W2 with no benefits: times 1.33 to 1.37", "About $89.50 to $92.20 an hour"],
+          ["W2 with no benefits: times 1.33 to 1.38", "About $89.50 to $92.90 an hour"],
           ["1099 or C2C: times 1.43 to 1.47", "About $96.25 to $98.95 an hour"],
-          ["The other way: W2 hourly times 2,080, divided by 1.33 to 1.37", "$75 on W2 is like a salary of about $113,900 to $117,300"],
+          ["The other way: W2 hourly times 2,080, divided by 1.33 to 1.38", "$75 on W2 is like a salary of about $113,000 to $117,300"],
           ["C2C to W2: divide by 1.0765", "$86.12 on C2C equals about $80 on W2, before benefits"]
         ]
       },
@@ -124,7 +124,7 @@
         "Ask whether holidays and time off are paid, and how many hours a year you will really bill."
       ],
       next: [
-        { q: "\"The client's budget is $70 an hour on W2.\"", a: "Turn it into a salary: $70 times 2,080, divided by 1.33 to 1.37, is about $106,300 to $109,500 with benefits. Decide on that number, not on $145,600." },
+        { q: "\"The client's budget is $70 an hour on W2.\"", a: "Turn it into a salary: $70 times 2,080, divided by 1.33 to 1.38, is about $105,500 to $109,500 with benefits. Decide on that number, not on $145,600." },
         { q: "\"What's the lowest rate you'd take?\"", a: "Give your range, not your floor: \"My range for this role is X to Y on W2. Where does the client's budget sit?\"" }
       ],
       q: "\"What rate are you looking for on this contract?\"",

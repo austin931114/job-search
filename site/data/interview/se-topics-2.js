@@ -416,7 +416,7 @@
         "Before you submit code, run your own edge cases: an empty input, one item, two equal items, the largest size in the task. Hidden tests decide many of these tests. [[qb2_pal_hr]]",
         "Split the time before you start. With three problems in 105 minutes, give each about 30 minutes and keep 15 to check. Move on when one is stuck.",
         "For an aptitude test, do one free practice set of number and logic questions with a timer, to learn the pace. Do not try to learn the questions.",
-        "Do not assume that a test comes. Two 2026 Amazon architect candidates were not given one. [[qb2_amz_cloud]]"
+        "Ask the recruiter whether a test comes, and which kind. Both 2026 Amazon architect reports on one prep site had one: an online assessment on how you approach a problem, customers and behavior, and a test where you pick which of two statements fits you better. [[qb2_amz_cloud]]"
       ],
       next: [
         { q: "\"May I use notes or AI?\"", a: "Read the rules of that test. If they say nothing, ask the recruiter in writing." },
