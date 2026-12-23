@@ -41,7 +41,7 @@ C/S/M = Covered / Shallow / Missing counts.
 | T19 Terraform layout | 2 | DEV-85, DEV-91 | DevOps-platform 2 | 0/2/0 | 2/0/0 | devops#state (layout follow-up) | More / More |
 | T20 Ansible | 2 | DEV-59, TSED-30 | DevOps-platform 1, TSE 1 | 0/2/0 | 2/0/0 | devops#ansible (5 new follow-ups) | Less / Less |
 | T24 What to watch | 2 | DEV-44, SRE-33 | DevOps-platform 1, SRE 1 | 0/2/0 | 2/0/0 | devops#signals (2 new follow-ups) | More / More |
-| T27 Metrics design | 2 | SRE-94, SRE-95 | SRE 2 | 0/1/1 | 1/1/0 | devops#mlt (missing or late), sre-14; devops#design | More / More |
+| T27 Metrics design | 2 | SRE-94, SRE-95 | SRE 2 | 0/1/1 | 2/0/0 | devops#mlt (missing or late), sre-14; devops#design; devops#sre-metricsys (rescored by the coordinator) | More / More |
 | T30 Splunk | 2 | TAM-07, TSED-39 | TAM 1, TSE 1 | 0/1/1 | 2/0/0 | devops#splunk (new), obs-16 | new: Less |
 | T8 GitOps | 1 | DEV-51 | DevOps-platform 1 | 0/1/0 | 1/0/0 | devops#gitops (2 new follow-ups) | Less / Less |
 | T12 Container exits | 1 | DEV-37 | DevOps-platform 1 | 1/0/0 | 1/0/0 | devops#dexit | More / More |
@@ -132,7 +132,7 @@ C/S/M = Covered / Shallow / Missing counts.
 | SRE-33 | A site goes down often. CPU, disk and I/O metrics are already given. What else do you... | T24 What to watch | devops#signals, linux#memory, linux#oom | S | devops#signals next: what else to collect | C |
 | DEV-84 | Design alerting that does not drown the team in noise. | T25 Alerts | devops#alert | C | devops#alert | C |
 | SRE-84 | SLI and SLO concepts, and how you would implement them. | T26 SLO | devops#slo, devops#alert | S | devops#slo next: put the SLO in place | C |
-| SRE-94 | Design a metrics ingestion and alerting system at scale. | T27 Metrics design | devops#design, devops#mlt | S | = (design part left to the design round) | S |
+| SRE-94 | Design a metrics ingestion and alerting system at scale. | T27 Metrics design | devops#design, devops#mlt | S | devops#sre-metricsys (Design metrics and alerting: pull or push, series count, dead or quiet, grouped alerts, alerting that stays up; rescored by the coordinator after the design pass) | C |
 | SRE-95 | Follow-up: how does the system tell a missing metric from one that arrived late over... | T27 Metrics design | none | M | devops#mlt next: missing or late metric; quiz sre-14 | C |
 | TSED-02 | Online test task: install Docker and the Datadog Agent on a VM, then do configuration... | T28 Datadog | support s-agent | S | devops#ddagent (new topic), next: the Agent in Docker | C |
 | TSED-03 | Pair troubleshooting: fix a broken Agent integration (one case used the PostgreSQL... | T28 Datadog | none | M | devops#ddagent (new topic): broken PostgreSQL integration; quiz obs-15 | C |
@@ -272,7 +272,7 @@ If a Datadog or New Relic interview comes up, study devops#ddagent or devops#new
 Gaps outside my files, for other owners:
 
 - **Network guide (AWS networking), rows DEV-13, DEV-15, DEV-16 stay Shallow.** DEV-13: pointing a domain at an EC2 server, an A record to an Elastic IP compared with an alias record, which works only for some AWS targets. DEV-15: why two VPCs can't simply talk through an internet gateway or a NAT gateway, and what peering or a transit gateway changes. DEV-16: whether a new EC2 instance gets a public IP (the subnet's auto-assign setting, which is on in a default VPC's subnets and off in a new subnet) and that a security group allows no inbound traffic until a rule says so. These are AWS-service questions, so I did not write them in the devops guide.
-- **Design round, rows SRE-94 and DEV-67 stay Shallow.** SRE-94 asks for a metrics ingestion and alerting system at scale; DEV-67 for a platform where users upload a runtime and it scales by itself. The new follow-ups on missing or late metrics (devops#mlt) and autoscaling (devops#scale) give the building blocks; the design answer belongs in the design guide or devops-topics-5.js.
+- **Design round: DEV-67 stays Shallow; SRE-94 is now Covered.** SRE-94 asks for a metrics ingestion and alerting system at scale; DEV-67 for a platform where users upload a runtime and it scales by itself. The new follow-ups on missing or late metrics (devops#mlt) and autoscaling (devops#scale) give the building blocks. After this map was written, the design pass added devops#sre-metricsys (Design metrics and alerting) to devops-topics-5.js, and the coordinator rescored SRE-94 as Covered against it. DEV-67 still has no worked design.
 - **TAM-25 stays Missing.** It asks what you know about IoT, SaaS and on-premises Microsoft products, which is product knowledge for a Microsoft account job and fits none of my files.
 - **DEV-59** also asks .NET development questions, which are outside this area.
 

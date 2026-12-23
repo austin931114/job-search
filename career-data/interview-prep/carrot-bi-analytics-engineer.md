@@ -112,6 +112,8 @@ In order of importance:
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: claims data, claims that arrive late, HIPAA and Safe Harbor de-identification; healthcare data is a nice-to-have in the posting.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Looker, DOMO or Power BI, which you have not used, with a short part on DOMO.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: another tool the posting lists; which BI tool Carrot uses is not stated.
+- More important: [Git](../../site/subject.html?id=git) `git`: the posting names Git as its preferred version control.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting's note on AI asks you to use AI responsibly at work.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: two teams with two numbers.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: timed tasks and the rules on AI at other employers.
 - Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: its small cell terms fit reports that employers see.

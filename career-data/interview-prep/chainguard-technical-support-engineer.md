@@ -127,6 +127,7 @@ In order of importance:
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`: Linux is a requirement; read its logs when a container will not start.
 - More important: [Git](../../site/subject.html?id=git) `git`: GitHub is named in the posting.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about EKS, a vulnerability scanner or a knowledge base tool you have not used.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: frontier models are among the tools the posting names.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual rounds, since Chainguard publishes none.
 
 Missing from the site:

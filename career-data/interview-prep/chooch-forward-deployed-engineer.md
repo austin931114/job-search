@@ -135,6 +135,7 @@ In order of importance:
 - More important: [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`: reorder points, the nearest idea to PAR levels and replenishment.
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure Container Registry, AKS, and a dedicated Microsoft cloud.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA awareness, a nice-to-have; the product processes no patient data.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting names AI coding tools used with strong testing and review.
 - Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how FDE loops run elsewhere, since Chooch publishes none.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: ERP counts against Chooch's counts.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a talk with the CEO of a small company.

@@ -127,6 +127,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       kafka_design: { g: KAF, t: "Kafka 4.4: design, consumer position and message delivery semantics", u: "https://kafka.apache.org/44/design/design/" },
       kafka_cons: { g: KAF, t: "Kafka 4.4: consumer configs", u: "https://kafka.apache.org/44/configuration/consumer-configs/" },
       kafka_mon: { g: KAF, t: "Kafka 4.4: monitoring, consumer fetch metrics", u: "https://kafka.apache.org/44/operations/monitoring/" },
+      kafka_ops: { g: KAF, t: "Kafka 4.4: basic operations, adding partitions to a topic", u: "https://kafka.apache.org/44/operations/basic-kafka-operations/" },
       kafka_topic: { g: KAF, t: "Kafka 4.4: topic configs, retention", u: "https://kafka.apache.org/44/configuration/topic-configs/" },
       sr_evo: { g: KAF, t: "Confluent: schema evolution and compatibility for Schema Registry", u: "https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html" },
       // Apache Airflow documentation

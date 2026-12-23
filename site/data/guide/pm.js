@@ -60,6 +60,28 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Case and panel rounds",
+        "tier": "more",
+        "ol": [
+          "**Read the brief twice.** Write down the goal, the limits such as the date and the budget, and exactly what you must hand in.",
+          "**Ask one or two clarifying questions** if the format allows; otherwise state your assumptions out loud and write them on the first page.",
+          "**Lead with the recommendation**, then the three facts that drive it, then the risks, each with an owner and a response, then the first steps.",
+          "**Fit the plan on one page**: phases, milestones, dependencies, the critical path and the top risks, as a short RAID list. Leave time to check your numbers.",
+          "**When the panel describes its own problems** and asks how you would help: ask one or two questions to find the real problem, tell one past story that matches it, and say the first thing you would do in the job.",
+          "For a vague brief about a whole program, the method is in Program sense: plan a program from a vague brief."
+        ]
+      },
+      {
+        "h": "Follow-up chain: a case you present",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Here is a case. Work it and present it. **You say:** I start with the recommendation in one sentence, then the facts that drive it, then the risks, then the first steps. For example: phase the fit-out in two parts, because the long-lead switchgear only supports the first hall by the target date.",
+          "**Then:** What are the risks in this scenario? **You say:** Three specific ones, each with an owner and a response: for example, late switchgear, owned by procurement, mitigated by a weekly check of the factory test date and a backup slot with a second supplier.",
+          "**Then:** Draft a high-level plan or a RAID log. **You say:** One page: phases with dates, the milestones, the dependencies that drive the critical path, and the top risks, assumptions, issues and dependencies, each with an owner.",
+          "**Then:** How would your experience help with our current problems? **You say:** I ask one or two questions to find the real problem, tell one past story that matches it with my own part and a number, and name the first step I would take."
+        ]
+      },
+      {
         "h": "What the employers you may meet publish",
         "tier": "less",
         "table": {
@@ -148,6 +170,37 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**You take over a project that is already running. What do you do in your first two weeks?** I listen and read before I change anything. I read the charter, the schedule, the budget, the RAID log and the main contracts, and I meet the sponsor and each lead one on one. I ask three questions: what is late, what worries you, and which decisions are waiting. Then I test the plan against the facts. Is the schedule updated to a recent date? Does its critical path make sense? Is the cost forecast current? By the end of the second week I send a short status with the real dates, the top risks and the decisions I need, so leaders hear bad news early and from me. I keep the team's rhythm unless something is broken."
+      },
+      {
+        "h": "A 30, 60 and 90 day plan",
+        "tier": "less",
+        "table": {
+          "head": [
+            "By day",
+            "Focus",
+            "What you can show"
+          ],
+          "rows": [
+            [
+              "30",
+              "Learn: meet the sponsor and each lead, read the plans, find the real dates, risks and open decisions",
+              "A short status with the real dates, the top risks and the decisions needed, and one small fix done"
+            ],
+            [
+              "60",
+              "Take over the rhythm: status reports, the RAID log, a forecast you trust, and the priorities agreed with the sponsor",
+              "A re-forecast schedule and budget, and a meeting and reporting cadence that people use"
+            ],
+            [
+              "90",
+              "Deliver: the first improvement you proposed, with a measure",
+              "One result in numbers, such as a milestone met or a cycle time cut, and the plan for the next quarter"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "Keep it honest: a plan written before you start is a set of guesses. Say what you would learn first and how you would check your plan with your manager after the first month."
       },
       {
         "h": "Key terms",
@@ -261,6 +314,18 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Review: rate the vendor on a scorecard and let it respond."
         ],
         "tier": "less"
+      },
+      {
+        "h": "Choosing a tool or technology",
+        "tier": "less",
+        "ol": [
+          "**Start from the need**: the problem, who will use the tool and what they must be able to do. Write the must-have criteria before you look at products.",
+          "**Shortlist and score** two or three options on the same criteria, as in Evaluating bids on more than price.",
+          "**Try it on real work**: a short trial with a few real users and real data, with a pass line agreed in advance.",
+          "**Count the whole cost**: licenses, setup, connection to the systems you already have, training, support, and the cost to leave later.",
+          "**Plan the adoption**: who trains the users, which old tool or file is retired and when, and the measure that shows people use it, such as active users or work done in the new tool.",
+          "**Record the decision**: the options, the scores, the trial result and who approved it."
+        ]
       },
       {
         "h": "RFI, RFP and RFQ",
@@ -586,6 +651,16 @@ window.GUIDE = (window.GUIDE || []).concat([
           ]
         },
         "tier": "more"
+      },
+      {
+        "h": "Follow-up chain: the electrical chain",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Briefly walk me through the electrical chain. **You say:** The utility at medium voltage, switchgear, transformers down to low voltage, an automatic transfer switch with the generator on its other input, the UPS, floor PDUs, rack PDUs A and B, and dual-corded servers. Large sites duplicate the chain as an A path and a B path.",
+          "**Then:** What happens when the utility fails? **You say:** The UPS carries the critical load for the seconds the generators need to start. The automatic transfer switch moves the load to the generator, and back to the utility when it returns. Loads not on the UPS must restart on their own.",
+          "**Then:** What do N+1 and 2N buy you? **You say:** N+1 survives one unit out, for failure or maintenance; 2N survives a whole set out. If the load needs 4 UPS modules, N+1 is 5 modules and 2N is 8, in two sets of 4.",
+          "**Then:** The requirements change during the build. What do you do? **You say:** I log it as a change request and check what it does to the design, the equipment already on order, the schedule and the cost, starting with the long-lead gear. Nothing changes in the field until the owner decides."
+        ]
       },
       {
         "h": "Uptime Institute Tiers",
@@ -1179,6 +1254,33 @@ window.GUIDE = (window.GUIDE || []).concat([
         "trap": "Crashing a task with float, or forgetting the next-longest path. In the example, cutting E from 6 to 4 days saves only 1 day, because A-B-D-F-G (14 days) becomes critical. Cutting B by 2 days shortens both long paths and gets the project to day 13."
       },
       {
+        "h": "Follow-up chain: critical path",
+        "tier": "more",
+        "ol": [
+          "**They ask:** What is the critical path? **You say:** The longest chain of linked activities through the schedule. It sets the earliest finish. Without date constraints its activities have zero total float, so a day lost on any of them moves the finish by a day.",
+          "**Then:** How is it calculated? **You say:** A forward pass gives each activity its early start and early finish; a backward pass from the finish gives its late start and late finish. Total float is late start minus early start, and the chain with the lowest float is critical. In the worked example that is A-B-E-G, 15 days.",
+          "**Then:** Do you value schedule health checks, and why? **You say:** Yes, because a critical path is only as good as the logic under it. Open ends, hard constraints and links that are missing can hide the real path, so I check the schedule before I trust its dates. The checks are in Primavera P6: build, update and check a schedule."
+        ]
+      },
+      {
+        "h": "Follow-up chain: accelerating a schedule",
+        "tier": "more",
+        "ol": [
+          "**They ask:** How do you accelerate a schedule? **You say:** Only time saved on the critical path helps. I crash critical work with more crews or shifts, fast-track by overlapping work, split long activities, and remove lags or constraints that are not real. Each option gets a cost and a risk.",
+          "**Then:** You cut E by 2 days in the worked example. How much earlier do you finish? **You say:** Only 1 day, on day 14, because A-B-D-F-G at 14 days becomes critical. To gain more I must shorten work that both long paths share, such as B, or both paths at once.",
+          "**Then:** Have you used what-if analysis? **You say:** I test each option in a copy of the schedule, which P6 calls a reflection, schedule it, and compare the finish and the critical path. Only the option the project manager approves goes into the live schedule."
+        ]
+      },
+      {
+        "h": "Follow-up chain: float",
+        "tier": "more",
+        "ol": [
+          "**They ask:** What is the difference between total float and free float? **You say:** Total float is how long an activity can slip before the project finish moves; free float is how long it can slip before the next activity's early start moves. In the worked example C can slip 1 day before F moves, and 2 days before the finish moves.",
+          "**Then:** How do you build the critical path in P6? **You say:** Every activity gets a predecessor and a successor, hard constraints only for real contract dates, then I schedule. P6 marks critical work by a total float threshold or by the longest path. With several calendars I use the longest path, because float is then counted in different working days.",
+          "**Then:** The update shows negative float. What does it mean, and what do you do? **You say:** An imposed date cannot be met as planned: -5 days means 5 working days must be recovered on that path, or the date must move through change control. I first check that it is real and not a wrong constraint, then price recovery options on the driving path."
+        ]
+      },
+      {
         "h": "Resource leveling",
         "p": "Leveling moves activities or assignments so demand fits the resources you have. If one crew must do C (days 3 to 8) and D (days 7 to 9), delay D to start at day 8: it uses D's 1 day of float and the finish holds at day 15. Delaying C to day 9 instead pushes the finish to day 19. PMI uses two names here: resource smoothing moves work only within its float, so the finish date and the critical path stay the same, while resource leveling may move the finish date and change the critical path. Delaying D within its float is smoothing in PMI's terms. GAO calls both leveling.",
         "tier": "less"
@@ -1212,6 +1314,29 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "less"
       },
       {
+        "h": "Estimating with no past data",
+        "tier": "less",
+        "ul": [
+          "**Ask the people who will do the work.** GAO calls this expert opinion, or engineering judgment: useful when there are no data, but subjective. Use it sparingly, ask for the reasoning behind each number, and probe for any real data, such as a similar job they remember.",
+          "**Give a range, not one number**: optimistic, most likely and pessimistic. GAO notes that expert ranges have been shown to cover only 60 to 85 percent of the possible outcomes, so estimators widen them.",
+          "**Break it down.** Estimate the parts of the WBS, not the whole. Small parts are easier to judge, and a missing part shows.",
+          "**Buy data with a spike.** PMI defines a spike as a timeboxed story or task created to research a question or resolve a problem. A week of real work on the hardest part gives you a first actual.",
+          "**Write down the assumptions and set points to re-estimate**: after the spike, at design approval, and after the first part of the real work. Report the estimate as a range until then."
+        ]
+      },
+      {
+        "h": "Checking an estimate you are given",
+        "tier": "less",
+        "ul": [
+          "**Scope**: what is in it and what is out? Are reviews, tests and rework in it? GAO's first test of a reliable estimate is that it is comprehensive: nothing left out and nothing counted twice.",
+          "**Assumptions**: which ones, and are they written down? What happens to the number if the main one is wrong? GAO calls an estimate credible when its major assumptions are varied to see how sensitive it is.",
+          "**Basis**: past actuals from similar work, or judgment? Who made it, and will that person do the work? GAO wants the method and the source data documented, so that someone else could repeat the estimate.",
+          "**Range**: what is the low and the high, and how sure is the estimator?",
+          "**Cross-check**: compare it with a second method, such as the last similar task or a rate per unit. GAO cross-checks major elements with another method.",
+          "Example: an engineer says three weeks. Ask what is included, what it assumes, what the last similar task took and what the range is. Then agree on the number, write the assumptions down, and set the day you will check it against progress."
+        ]
+      },
+      {
         "h": "Three-point (PERT) estimate",
         "tier": "skip",
         "p": "PERT gives an expected duration of `(O + 4M + P) / 6` from optimistic, most likely and pessimistic values; the standard deviation is about `(P - O) / 6`. It fits uncertain or new work. For O = 2, M = 5 and P = 14 days: (2 + 20 + 14) / 6 = 6 days, with a standard deviation of (14 - 2) / 6 = 2 days. A long pessimistic tail pulls the expected value above the most likely one."
@@ -1220,6 +1345,27 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Milestones, baselines and change control",
         "p": "A **milestone** has zero duration and uses no resources; it marks an event such as power energized. The **baseline** is the approved schedule. Change it only for new or reduced scope or for formal replanning, through a documented change control process. When teams quietly move baseline dates to match their forecast, variance vanishes and performance is hidden. Added work that skips change control is **scope creep**.",
         "tier": "more"
+      },
+      {
+        "h": "Re-forecast or re-baseline",
+        "tier": "more",
+        "ul": [
+          "**Re-forecast at every update.** Keep the baseline, move the forecast dates and the estimate at completion to what you now expect, and report the gap against the baseline. This is the normal case.",
+          "**Re-baseline only for new or reduced scope, or a formal replan.** GAO's reason for a replan is to restore management's control of the remaining work, when the old baseline no longer gives a meaningful basis to measure it. GAO says a re-baseline should be rare; frequent ones suggest the scope is not understood or discipline is missing.",
+          "**A slip on its own is not a reason**, however large. It is variance: report it with its cause and the recovery options.",
+          "**Who approves**: whoever approved the baseline, through a change request. PMI defines the schedule baseline as the approved version that changes only through formal change control.",
+          "**In P6**: keep the old baseline. Project, Maintain Baselines, Add saves a copy of the current project as a new baseline; Project, Assign Baselines makes it the project baseline. Write the change request number, the date and the reason in the narrative.",
+          "**What it does to reports**: GAO notes that a re-baseline normally wipes out the historical variances. Show the old and new baselines side by side once, and keep the old one assigned as a secondary baseline, so the history stays visible."
+        ]
+      },
+      {
+        "h": "Follow-up chain: baselines",
+        "tier": "more",
+        "ol": [
+          "**They ask:** When do you change the initial baseline, and how? **You say:** Only for new or reduced scope or a formal replan, through an approved change request. In P6 I save the current schedule as a new baseline, assign it as the project baseline, keep the old one, and record the change number and the reason in the narrative.",
+          "**Then:** The job is six weeks late. Is it time to re-baseline? **You say:** Not because of the slip alone. A slip is variance: I re-forecast the dates and report the six weeks against the baseline, with the cause and the recovery options. If the sponsor approves a formal replan, I re-baseline and keep the old baseline so the history stays visible.",
+          "**Then:** How do you handle sudden changes during the project? **You say:** I log each one as a change request, model it in a copy of the schedule as a fragnet, and show the decision maker the days and the cost. Only an approved change goes into the live schedule, and into the baseline only if it changes scope."
+        ]
       },
       {
         "h": "RACI",
@@ -1261,13 +1407,21 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "The customer imposes a finish date 3 days before the network's earliest finish. What is the total float on the critical path, and what does it mean?",
         "a": "-3 days. Negative float means the date cannot be met as planned: recover 3 days on the critical path, or move the date through change control."
+      },
+      {
+        "q": "The project is 6 weeks late and the team asks to re-baseline. What do you say?",
+        "a": "A slip alone is variance, not a reason. Re-forecast and report the 6 weeks against the baseline with the cause and recovery options. Re-baseline only for a scope change or a formal replan the sponsor approves, and keep the old baseline."
+      },
+      {
+        "q": "There are no past data for a new kind of task. How do you estimate it?",
+        "a": "Ask the people who will do it for a range, with their reasoning; break the work down; run a short spike to get a first actual; write the assumptions down and set points to re-estimate."
       }
     ],
     "sources": [
       {
         "title": "GAO Schedule Assessment Guide (GAO-16-89G)",
         "url": "https://www.gao.gov/assets/gao-16-89g.pdf",
-        "why": "Logic links, lags, forward and backward pass, float, rolling wave, leveling, crashing and fast-tracking, baselines"
+        "why": "Logic links, lags, forward and backward pass, float, rolling wave, leveling, crashing and fast-tracking, baselines, when and why to re-baseline"
       },
       {
         "title": "NASA Work Breakdown Structure Handbook",
@@ -1282,7 +1436,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "GAO Cost Estimating and Assessment Guide (GAO-20-195G)",
         "url": "https://www.gao.gov/assets/gao-20-195g.pdf",
-        "why": "Analogy, parametric and engineering build-up estimates compared"
+        "why": "Analogy, parametric and engineering build-up estimates compared; expert opinion and its ranges; the four characteristics of a reliable estimate"
       },
       {
         "title": "MIT ESD.36 Lecture 9: Probabilistic scheduling",
@@ -1303,6 +1457,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "PMI Lexicon of Project Management Terms",
         "url": "https://www.pmi.org/pmbok-guide-standards/lexicon",
         "why": "PMI definitions, Version 4.0 (2024). A public copy: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
+      },
+      {
+        "title": "Oracle Primavera P6 help: Maintain Baselines dialog box",
+        "url": "https://docs.oracle.com/cd/F88968_01/client_help/en_US/maintain_baselines_dialog_box.htm",
+        "why": "Adding, copying, updating and restoring baselines"
+      },
+      {
+        "title": "Oracle Primavera P6 help: Assign Baselines dialog box",
+        "url": "https://docs.oracle.com/cd/F88968_01/client_help//en_US/assign_baselines_dialog_box.htm",
+        "why": "Project, primary, secondary and tertiary baselines"
       }
     ]
   },
@@ -1420,6 +1584,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "trap": "Reading SPI = 1.0 at the end as \"on time\". When all work is done, EV equals PV, so SPI returns to 1.0 even for a late project. SV is in dollars. Check the dates and the critical path for real schedule slip."
       },
       {
+        "h": "Follow-up chain: earned value",
+        "tier": "more",
+        "ol": [
+          "**They ask:** What is earned value, and what do CPI and SPI tell you? **You say:** Earned value is the budget of the work actually done. CPI = EV / AC and SPI = EV / PV, and below 1.0 means over budget or behind plan. In the worked example, a CPI of 0.80 means each dollar spent bought 80 cents of planned work.",
+          "**Then:** Which estimate at completion would you report? **You say:** BAC / CPI, $625,000 here, if the cause of the overrun will continue. AC + (BAC - EV) / (CPI x SPI), about $669,444, if being late also costs money. A bottom-up estimate if the plan for the rest has changed. I give the range and say which assumption each one makes.",
+          "**Then:** What does TCPI tell you? **You say:** The cost efficiency the remaining work must reach. Here (500,000 - 180,000) / (500,000 - 225,000) is about 1.16, against a CPI of 0.80 so far. That gap says the budget will not hold, so I report a new estimate at completion instead of promising the budget.",
+          "**Then:** What exactly did you do with earned value? **You say:** Name your own part: for example, I set the earned value method for each work package, collected progress from the control account managers each month, and took every control account below a CPI of 0.90 to the project manager with its cause and a fix."
+        ]
+      },
+      {
         "h": "Measuring EV honestly",
         "table": {
           "head": [
@@ -1450,7 +1624,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             ]
           ]
         },
-        "tier": "less"
+        "tier": "more"
       },
       {
         "h": "Contingency reserve and management reserve",
@@ -1482,6 +1656,44 @@ window.GUIDE = (window.GUIDE || []).concat([
         "trap": "Moving reserve into an overrun account to bring its CV back to zero before a review. That hides real performance. Report the variance and its cause; reserve funds unplanned work ahead, not past overruns."
       },
       {
+        "h": "When the money changes: a cut, an overrun, the reserve",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Situation",
+            "First step",
+            "Options to put to the sponsor"
+          ],
+          "rows": [
+            [
+              "The budget is cut in the middle of the project",
+              "Re-forecast what the remaining work will cost and compare it with the new budget",
+              "Cut or defer scope, ranked by the value it gives; phase the work so part ships now and the rest when funded; stretch the dates to lower the monthly spend, which can raise the total. Then re-baseline through change control and log the new risks"
+            ],
+            [
+              "On schedule but over budget, and the sponsor holds the date",
+              "The estimate at completion, the variance at completion and the cause",
+              "Use reserve if this is a risk it was held for; cut or phase scope that the goal does not need now; ask for more funds. Each option with its cost, date and risk, and one recommendation"
+            ],
+            [
+              "The reserve is being used up",
+              "Compare the reserve left with the risk left and the work left",
+              "Release reserve only for named risks in the register, with an approver agreed in advance, and log every draw. If it is going faster than the work, say so now. The worked example is in Contingency drawdown from exposure, in Cost forecasting, billing and month-end"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Follow-up chain: budget changes",
+        "tier": "more",
+        "ol": [
+          "**They ask:** You are on schedule but over budget, and the sponsor wants the date held. What do you do? **You say:** First the numbers: the estimate at completion, the variance at completion and the cause. With a CPI of 0.80 on a $500,000 budget, the estimate is about $625,000, so $125,000 over. Then the options.",
+          "**Then:** Which options would you put to the sponsor? **You say:** Two or three, each with cost, date and risk: use reserve if this is a risk it was held for, cut or phase scope that the goal does not need now, or add funds. I recommend one and ask for a decision by a date.",
+          "**Then:** A cost code is trending over. When do you tell leadership? **You say:** As soon as it crosses the agreed threshold, not at month end. I re-estimate that code's cost to complete, find the cause, and bring the new forecast with it.",
+          "**Then:** How do you keep the contingency from being spent too early? **You say:** Each month I compare the reserve left with the risk left and the work left. It is released only for named risks, by the agreed approver, and every draw is logged. If 60 percent is gone at 45 percent complete, I raise it before it runs out."
+        ]
+      },
+      {
         "h": "The cost baseline",
         "tier": "less",
         "p": "The **performance measurement baseline (PMB)** is the time-phased budget that performance is measured against: control account budgets plus undistributed budget. PMB plus management reserve gives the total allocated budget. These terms matter mostly in government earned value work."
@@ -1495,6 +1707,17 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Watch utilization targets. In a simple M/M/1 queue, time in system is 1 / (mu - lambda), so pushing utilization toward 100% makes waits grow without bound."
         ],
         "tier": "less"
+      },
+      {
+        "h": "Profit and loss on a services project",
+        "tier": "less",
+        "ul": [
+          "**Revenue** is what the client pays: a fixed price, hours times billing rates, or milestone payments. Approved change orders add revenue; work done without one is cost with no revenue.",
+          "**Cost** is labor at cost rates, subcontractors, materials and travel.",
+          "**Margin** = (revenue - cost) / revenue. $1,000,000 of revenue and $780,000 of forecast cost give a 22% margin. If the cost to complete grows by $50,000, the margin falls to (1,000,000 - 830,000) / 1,000,000 = 17%.",
+          "Margin erodes through change work done before a change order is signed, scope creep on a fixed price, rework, and, on time and materials work, hours that cannot be billed. A falling expected profit is called fade; the monthly review of it is in Cost forecasting, billing and month-end.",
+          "Each month, forecast revenue, cost and margin at completion against the plan, and explain each move, the same way as a cost report."
+        ]
       },
       {
         "h": "Say it in 60 seconds",
@@ -1669,6 +1892,25 @@ window.GUIDE = (window.GUIDE || []).concat([
         "trap": "Averaging the ratings of five experts into a 2.4 likelihood looks rigorous but is not. Agree on one level and record the data behind it."
       },
       {
+        "h": "Putting numbers on risk",
+        "tier": "less",
+        "ul": [
+          "**Expected monetary value (EMV)**: probability times cost impact. PMI defines EMV as the estimated value of an outcome expressed in money. A 30% chance of a $200,000 redesign has an EMV of $60,000. Add up the EMVs of the open risks and compare the total with the reserve left.",
+          "**A schedule range**: a Monte Carlo simulation runs the schedule many times with ranges on durations and risks, and gives a date for each level of confidence. GAO describes choosing a finish date with, for example, a 70 percent chance of being met. For an 80 percent target, the schedule contingency is the gap between the 80th percentile date and the schedule's own finish date, and the program manager holds it and releases it through change control.",
+          "**Leading indicators**: measures that move before the risk happens, such as float shrinking on a near-critical path, a vendor missing its interim milestones, or open RFIs getting older. Set the trigger on one of them, so you act on the early sign and not on the miss."
+        ]
+      },
+      {
+        "h": "Follow-up chain: risk",
+        "tier": "more",
+        "ol": [
+          "**They ask:** How do you track risks before they hit the critical path? **You say:** One RAID log. Each risk has an owner, a score, a trigger and a planned response, and I link it to the activities it would hit. We review it in every status meeting.",
+          "**Then:** How do you put numbers on a risk? **You say:** Probability times impact on the team's scale to rank them. For the large ones, the expected cost, for example a 30% chance of $200,000 is $60,000, and a schedule range from a Monte Carlo run, so the reserve matches the risk.",
+          "**Then:** Early data says a launch is in danger. What do you do? **You say:** I act on the trigger, not on the miss: the owner runs the planned response, and I tell the sponsor with the options and the dates. If it has happened, it moves to the issue log.",
+          "**Then:** How do you know the response worked? **You say:** The trigger measure recovers and the score drops. Then I lower or close the risk and record what we learned."
+        ]
+      },
+      {
         "h": "Responses to threats",
         "table": {
           "head": [
@@ -1737,6 +1979,27 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Controls and compliance in the plan",
+        "tier": "more",
+        "ul": [
+          "**Treat each control as a requirement**: give it an owner, the evidence it needs and the gate it blocks. PMI's PMP outline of July 2026 asks a project manager to confirm the compliance requirements, such as security, health and safety and regulation, and to measure how far the project complies.",
+          "**Put the reviews in the schedule** as activities with durations and predecessors. A security review or a sign-off often sits on the critical path, so it cannot be a checkbox in the last week.",
+          "**Federal systems**: NIST's Risk Management Framework (SP 800-37) builds security and privacy into the system development life cycle: categorize the system, select, implement and assess the controls, authorize the system, then monitor it. The authorization is a milestone that go-live depends on, so plan its evidence early.",
+          "**Data quality**: agree the checks before the data moves, such as record counts, totals and a sample of records compared by hand, and name the person who signs.",
+          "**If someone wants to skip a control** to hit a date: keep the control and offer a faster path, such as starting the evidence earlier or adding a reviewer. An exception goes in writing to the person who owns that risk."
+        ]
+      },
+      {
+        "h": "Follow-up chain: compliance",
+        "tier": "more",
+        "ol": [
+          "**They ask:** How do you balance fast delivery with regulatory requirements and data quality controls? **You say:** The control is a requirement, not an obstacle. I give each one an owner, plan its evidence and sign-off as tasks in the schedule, and find speed elsewhere, for example by starting the evidence early.",
+          "**Then:** Which security and compliance checks go into the plan? **You say:** For each control: who owns it, what evidence it needs, when it is reviewed, and which gate it blocks. On a federal system that includes the security assessment and the authorization before go-live.",
+          "**Then:** A stakeholder wants to skip a control to hit the date. **You say:** I keep the control and offer a faster path. If they still want an exception, it goes in writing to the person who owns that risk; it is not mine to waive.",
+          "**Then:** How do you know the data is good enough to ship? **You say:** Checks agreed in advance, such as record counts, totals and a sample compared by hand, and a named owner who signs them off."
+        ]
+      },
+      {
         "h": "Decision log and lessons learned",
         "p": "A decision record states the decision, who decided and who was consulted, the alternatives and the reasoning, so settled questions are not reopened without new facts. Lessons learned are captured throughout the project and applied at the start of new work, not only written at closeout.",
         "tier": "less"
@@ -1784,6 +2047,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "What are the steps of change control?",
         "a": "Request, impact assessment, decision by the authorized person or board, record of the decision, and update of the baseline and plan."
+      },
+      {
+        "q": "A risk has a 30% chance of costing $200,000. What is its expected monetary value, and what is it used for?",
+        "a": "$60,000. Added to the EMVs of the other open risks, it shows whether the reserve left covers the risk left."
       }
     ],
     "sources": [
@@ -1836,6 +2103,26 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "AWS Well-Architected OPS07-BP01 Perform post-incident analysis",
         "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops07-bp01.html",
         "why": "Blameless review practice"
+      },
+      {
+        "title": "PMI Lexicon of Project Management Terms",
+        "url": "https://www.pmi.org/pmbok-guide-standards/lexicon",
+        "why": "Expected monetary value and Monte Carlo simulation, Version 4.0 (2024). A public copy: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
+      },
+      {
+        "title": "GAO Schedule Assessment Guide (GAO-16-89G)",
+        "url": "https://www.gao.gov/assets/gao-16-89g.pdf",
+        "why": "Schedule risk analysis, confidence levels and schedule contingency"
+      },
+      {
+        "title": "PMI: PMP Examination Content Outline, July 2026",
+        "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf?rev=af7ae1c6006f43009fee4f613a350f9b",
+        "why": "Plan and manage project compliance, among the exam tasks"
+      },
+      {
+        "title": "NIST SP 800-37 Rev. 2: Risk Management Framework",
+        "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+        "why": "Security built into the system development life cycle: categorize, select, implement, assess, authorize, monitor"
       }
     ]
   },
@@ -1900,6 +2187,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Teams in other time zones and locations",
+        "tier": "less",
+        "ul": [
+          "**Write it down in one place.** Decisions, status and owners go where everyone can read them, so nobody waits for a meeting to learn what was decided.",
+          "**Use the overlap hours for what needs talk**, and rotate the meeting time so the same team does not always meet at night. GitLab's handbook says to check every participant's time zone before scheduling, to record meetings that span time zones, and, when a meeting falls outside some people's hours, to consider leaving its decisions open for 24 to 48 hours so they can add their view.",
+          "**End each location's day with a handoff note**: what was done, what is blocked, what the next location should pick up, and who to ask.",
+          "**Onshore and offshore teams**: give each location whole pieces of work with one owner, not halves of a task; agree how fast each side answers; keep one plan and one board for both.",
+          "**Spread critical news the same way every time**: a short written note first to the people it affects, then the wider list, with the decision or the ask in the first line."
+        ]
+      },
+      {
         "h": "Status report structure",
         "ol": [
           "**Status and bottom line**: on track, at risk or off track, and the one sentence a reader must know.",
@@ -1952,12 +2250,78 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "One person: low performance, low morale, resistance or doubt",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Situation",
+            "First step",
+            "Then"
+          ],
+          "rows": [
+            [
+              "A teammate keeps missing dates, and you are not their manager",
+              "Talk to them alone: what you see, with dates and what it does to the plan, and ask what is in the way",
+              "Agree one small step with a date, and offer help such as pairing or a clearer task. If it is missed and the plan is at risk, tell them first, then give their manager the facts and the effect on the dates"
+            ],
+            [
+              "Someone hurts the team's morale",
+              "The same private talk, about the behavior and its effect, not the person",
+              "Agree working rules with the whole team and hold everyone to them. PMI's PMP outline lists setting ground rules, and dealing with breaks of them, under managing conflict"
+            ],
+            [
+              "People resist a change",
+              "Find out why: what it costs them and what they fear losing",
+              "Involve a few of them early, try it first on real work, lower their cost with training or templates, and measure how many use it. For users who resist a new system at go-live, see Users resist the new system, in Implementation delivery: test, go live, hand over"
+            ],
+            [
+              "A stakeholder doubts your expertise",
+              "Listen first and ask what worries them",
+              "Show a small proof early, say clearly what you do not know and who does, and deliver what you promised"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "**Your leadership or management style** is the same skill asked directly. Name your style in one line and prove it with one story. PMI's PMP outline describes leading a team as setting expectations, giving the team room to decide, solving problems, speaking for the team, and choosing a leadership style that fits. For example: I make goals and roles clear, let people choose how they do the work, check progress in the open every week, and step in early when a date or the quality is at risk."
+      },
+      {
+        "h": "Follow-up chain: a teammate who underperforms",
+        "tier": "more",
+        "ol": [
+          "**They ask:** A teammate keeps missing dates, and you are not their manager. What do you do? **You say:** I talk to them alone first: what I see, with dates and what it does to the plan, and I ask what is in the way. Often it is a blocker or a priority from somebody else.",
+          "**Then:** What do you say first? **You say:** Facts and their effect, not a judgment: the test plan was due Tuesday and is still open, and integration starts Monday; what is getting in the way? Then we agree one small step with a date.",
+          "**Then:** When do you bring in their manager? **You say:** When the agreed step is missed and the plan is at risk. I tell the person first, then give the manager the facts and the effect on the dates, as a problem to solve, not a complaint.",
+          "**Then:** What changed afterward? **You say:** Give the result in numbers: for example, the next three deliveries were on time, or the work moved to someone with the right skill and the date held."
+        ]
+      },
+      {
         "h": "Saying no or negotiating scope",
         "p": "Do not say yes or no to a new request on the spot. Log it, estimate the schedule and cost impact, and offer trade-offs: add it and move the date, swap it for other scope, or defer it. No change should be approved without a trade-off, and the decision is recorded.",
         "tier": "more"
       },
       {
         "trap": "Agreeing to a request in a hallway or chat and planning to \"file the paperwork later\". Informal changes are a main source of scope creep."
+      },
+      {
+        "h": "Ranking competing work",
+        "tier": "more",
+        "ul": [
+          "**Start from the goal and the dates that cannot move.** Work on the critical path, or work that unblocks other teams, comes first. Work with float can wait.",
+          "**Weigh impact, urgency and effort.** Ask what each item is worth and what one more week of waiting costs in money, risk or customers. This is called the cost of delay. Do first the items whose delay costs most for the effort they take.",
+          "**A new request against repeat bugs**: put numbers on both, such as the hours and tickets the bugs cost each week and the value of the new request. Fixing the cause of a repeat bug often pays back fast, so propose a share of capacity for fixes and let the owner of the priorities decide.",
+          "**Make the ranking visible** and let the person who owns the priorities decide: the Product Owner in Scrum, the sponsor in a project. MoSCoW, which sorts scope into must, should, could and won't have, is one way to agree it with stakeholders.",
+          "**When two leaders both say first**, do not pick for them. Show the trade-off and take it to the leader they share."
+        ]
+      },
+      {
+        "h": "Follow-up chain: competing priorities",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Several priorities are due at once. How do you juggle them? **You say:** I rank them by impact, urgency and the critical path: what moves the finish date or blocks other teams goes first. I write the ranking down and share it, so everyone works from the same order.",
+          "**Then:** Business wants a new feature, but engineering keeps hitting the same bugs. **You say:** I put numbers on both: the hours and tickets the bugs cost each week, against the value of the feature. Fixing the cause of the repeat bugs often pays back quickly, so I propose a split of capacity and let the product owner decide.",
+          "**Then:** When do you bring in other stakeholders? **You say:** As soon as the ranking hurts someone's date. I tell them early and show the trade-off, and if two leaders both need to be first, I take it to the leader they share."
+        ]
       },
       {
         "h": "Say it in 60 seconds",
@@ -1991,6 +2355,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A RACI row shows two people as A. What do you do?",
         "a": "Agree on one accountable person and move the other to responsible or consulted, so there is one final say."
+      },
+      {
+        "q": "A teammate you do not manage has missed two dates. What is your first step?",
+        "a": "A private talk: the facts with dates, what they do to the plan, and what is in the way. Agree one small dated step. Bring in their manager only if that is missed, and tell the person first."
       }
     ],
     "sources": [
@@ -2053,6 +2421,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Atlassian: Scope creep",
         "url": "https://www.atlassian.com/work-management/project-management/scope-creep",
         "why": "Trade-off options for change requests"
+      },
+      {
+        "title": "GitLab Handbook: All-remote meetings",
+        "url": "https://handbook.gitlab.com/handbook/company/culture/all-remote/meetings/",
+        "why": "Time zones before scheduling, recordings, decisions left open 24 to 48 hours"
+      },
+      {
+        "title": "PMI: PMP Examination Content Outline, July 2026",
+        "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf?rev=af7ae1c6006f43009fee4f613a350f9b",
+        "why": "People domain: manage conflicts and ground rules, lead the project team, choose a leadership style"
       }
     ]
   },
@@ -2105,6 +2483,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Follow-up chain: choosing and running a method",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Waterfall or Agile: how do you choose? **You say:** By how well the scope is known. Fixed requirements and proven technology get a predictive plan, with a baseline and change control. Users who cannot yet say what they need get short cycles with a review at the end of each. Many programs mix both.",
+          "**Then:** Walk me through the Scrum events and how you run them. **You say:** Planning sets the Sprint Goal and the work; the Daily Scrum is 15 minutes for the Developers to adjust the plan; the Review shows the Increment to stakeholders as a working session; the Retrospective picks the improvements. I bring the dependencies and dates of other teams into Planning and the Review.",
+          "**Then:** How do the Sprints fit your milestone dates? **You say:** The hardware or construction keeps a schedule with gates. The teams' finished Increments and test results are the evidence at each gate, judged on criteria agreed in advance, not on velocity.",
+          "**Then:** Explain the SDLC and how it applied to your last project. **You say:** Initiation, development, implementation, operation and disposal, with requirements, design, build and test inside development. Then I name where my project's test and release gates sat and who signed them."
+        ]
+      },
+      {
         "h": "Program, project and life cycle",
         "tier": "more",
         "ul": [
@@ -2115,6 +2503,11 @@ window.GUIDE = (window.GUIDE || []).concat([
           "An example for interviews: one data hall build is a project. A regional capacity expansion that coordinates five hall builds, the network and the supply contracts is a program, judged by the capacity it delivers.",
           "A program manager owns the shared goal, the dependencies between projects and the shared risks. Each project manager owns the scope, schedule and cost of one project."
         ]
+      },
+      {
+        "h": "The system development life cycle",
+        "tier": "less",
+        "p": "The **system development life cycle (SDLC)** is the series of phases a system passes through. NIST's glossary, quoting CNSSI 4009, names them: initiation, development and acquisition, implementation, operation and maintenance, and disposal. Teams often split development into requirements, design, build and test. The gates sit between them: test entry and exit criteria, user acceptance, and a go or no-go decision before implementation. In Agile delivery the same steps repeat inside each Sprint. Security work is part of every phase, not a step at the end; NIST's Risk Management Framework is built that way (see Controls and compliance in the plan, in Risk, issues and change control). To answer how it applied to your last project, name the phases, where testing and release were approved, and who signed."
       },
       {
         "h": "Scrum accountabilities",
@@ -2194,6 +2587,59 @@ window.GUIDE = (window.GUIDE || []).concat([
         "p": "For shorter Sprints, Planning, Review and Retrospective are usually shorter. A two-week Sprint with a 10-hour planning session is a warning sign."
       },
       {
+        "h": "Running each Scrum event",
+        "tier": "less",
+        "table": {
+          "head": [
+            "Event",
+            "What goes in",
+            "What happens",
+            "What comes out",
+            "What a program manager adds"
+          ],
+          "rows": [
+            [
+              "Sprint Planning",
+              "The ordered Product Backlog and the team's capacity",
+              "Three topics: why this Sprint is valuable, what can be Done, and how the work will get done",
+              "The Sprint Goal and the Sprint Backlog",
+              "Dates and dependencies from other teams"
+            ],
+            [
+              "Daily Scrum",
+              "The Sprint Backlog",
+              "A 15-minute event for the Developers, at the same time and place every working day, on progress toward the Sprint Goal",
+              "An adjusted plan for the next day",
+              "Remove the blockers named, after the event"
+            ],
+            [
+              "Sprint Review",
+              "The Increment",
+              "The team shows its results to key stakeholders and they discuss progress toward the Product Goal. The Scrum Guide calls it a working session, not only a presentation",
+              "An adjusted Product Backlog",
+              "Bring the right stakeholders and the program dates"
+            ],
+            [
+              "Sprint Retrospective",
+              "How the last Sprint went",
+              "The team inspects people, interactions, processes, tools and its Definition of Done",
+              "The most helpful changes, addressed as soon as possible",
+              "Track cross-team problems to closure"
+            ],
+            [
+              "Backlog refinement (not an event)",
+              "Product Backlog items",
+              "Ongoing work to split items and add detail, such as description, order and size",
+              "Items ready for a later Sprint Planning",
+              "Flag items that wait on other teams"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "In Scrum the Scrum Master makes sure the events take place, stay useful and stay in their timebox. A program manager is not a Scrum role; the part you add is the link to other teams and to the program's dates."
+      },
+      {
         "h": "Artifacts and commitments",
         "table": {
           "head": [
@@ -2271,6 +2717,33 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tip": "In interviews, describe one gate you ran: the criteria, the evidence you checked, one item that failed, and how it was closed."
       },
       {
+        "h": "Design reviews and the quality plan",
+        "tier": "less",
+        "ul": [
+          "**Before a design review**, set its purpose and its entry and success criteria, as NASA does for each review: which documents must be ready, such as requirements, drawings, calculations and the list of open issues.",
+          "**Who attends**: the designers, the people who will build, test and run the system, a reviewer from outside the team, and the one person who decides.",
+          "**The decision record**: approved, approved with actions, or not approved, with each action's owner and date. NASA records the results, recommendations and actions against the success criteria, and tracks the actions to closure.",
+          "**How often**: at the phase points, such as the preliminary and the critical design reviews NASA names, and again for a change that touches an interface.",
+          "**Quality assurance and quality control**: in federal contracts the contractor controls the quality of its own work, and the government's quality assurance checks, by inspection, whether the contract's quality terms are met (FAR Part 46). Many teams also use QA for checks of the process that prevent defects, such as reviews and audits, and QC for checks of the product that find them, such as inspections and tests. PMI calls an independent check of whether the project follows its processes a quality audit.",
+          "**Acceptance criteria**: PMI defines them as the conditions that are met before deliverables are accepted. **Verification** asks whether the result meets the requirement or specification; **validation** asks whether it meets the customer's needs.",
+          "**Defect tracking**: one log with severity, owner, status and the test that proves each fix."
+        ]
+      },
+      {
+        "h": "Closing a project or phase",
+        "tier": "less",
+        "ol": [
+          "**Acceptance**: the sponsor or the customer confirms in writing that the deliverables meet the acceptance criteria.",
+          "**Handover**: to operations or to the next phase, with documents, training and support contacts. Check that the receiving team is ready before you leave.",
+          "**Contracts and money**: final invoices and payments, release of any money held back, and closing the purchase orders and cost codes so that no new charges land.",
+          "**People and equipment**: release them, with feedback to their managers.",
+          "**Lessons learned and the archive**: hold the final lessons-learned session, and archive the records, including the final as-built schedule."
+        ]
+      },
+      {
+        "p": "PMI's PMP outline of July 2026 lists the same steps under managing project closure: approval of completion by stakeholders, the criteria to close, readiness for transition to operations or the next phase, and closing the lessons learned, procurement, financials and resources. For a construction job, Closeout, from punch list to final payment, in The owner's side of capital projects, has the full list."
+      },
+      {
         "h": "Say it in 60 seconds",
         "tier": "more",
         "tip": "**Which delivery method do you use, and how do you choose?** It depends on how well the scope is known. When the requirements are fixed and the technology is proven, such as the fourth copy of an electrical fit-out, I plan predictively: a full schedule, a baseline and change control. When users cannot yet say what they need, such as a new internal tool, I work in short cycles, with a backlog that the product owner orders and a review at the end of each cycle, so we learn early. Many programs mix both. The construction or hardware keeps a fixed schedule with milestone gates, and the software teams run Sprints, with their finished work as evidence at the gates. Whatever the method, I keep one plan that shows dates, dependencies and risks across teams, and I report against it every week."
@@ -2302,6 +2775,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A director wants to compare two teams by velocity. What do you say?",
         "a": "Velocity is team-specific and does not measure value or quality, so it cannot compare teams. Use each team's own trend to plan."
+      },
+      {
+        "q": "What is the difference between verification and validation?",
+        "a": "Verification checks that a result meets its requirement or specification; validation checks that it meets the customer's needs. A part can pass verification and still fail validation."
       }
     ],
     "sources": [
@@ -2343,7 +2820,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "NASA Systems Engineering Handbook 6.7 Technical Assessment",
         "url": "https://www.nasa.gov/reference/6-7-technical-assessment/",
-        "why": "Entry and success criteria for milestone reviews"
+        "why": "Entry and success criteria for milestone reviews, review records and action items, PDRs and CDRs"
       },
       {
         "title": "PMI Lexicon of Project Management Terms",
@@ -2354,6 +2831,26 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "J. D. C. Little, A proof for the queuing formula L = lambda W, Operations Research 9(3), 1961",
         "url": "https://doi.org/10.1287/opre.9.3.383",
         "why": "Little's law (not opened; standard queueing theory)"
+      },
+      {
+        "title": "NIST glossary: system development life cycle",
+        "url": "https://csrc.nist.gov/glossary/term/system_development_life_cycle",
+        "why": "The SDLC phases, from CNSSI 4009"
+      },
+      {
+        "title": "FAR Part 46, Quality Assurance",
+        "url": "https://www.acquisition.gov/far/part-46",
+        "why": "Government contract quality assurance; the contractor controls the quality of its own work"
+      },
+      {
+        "title": "GAO Schedule Assessment Guide (GAO-16-89G)",
+        "url": "https://www.gao.gov/assets/gao-16-89g.pdf",
+        "why": "Archiving the final as-built schedule at closeout"
+      },
+      {
+        "title": "PMI: PMP Examination Content Outline, July 2026",
+        "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf?rev=af7ae1c6006f43009fee4f613a350f9b",
+        "why": "Manage project closure, among the exam tasks"
       }
     ]
   },
@@ -2396,6 +2893,91 @@ window.GUIDE = (window.GUIDE || []).concat([
         "p": "The basics of total float, free float and the critical path are in Scope, schedule and critical path. Three points come up with P6. First, an imposed finish date can give the whole critical path **negative float**: -5 days means 5 days must be recovered, or the date must move through change control. GAO counts any activity with zero or negative total float as critical. Second, P6 can mark activities critical by a total float threshold or by the **longest path**, the chain that drives the finish. Third, when activities use different calendars, their float is counted in different working days, so a float threshold can mark the wrong chain. GAO says the longest path is the only sure way to find the driving path in that case."
       },
       {
+        "h": "Layouts, filters and grouping, step by step",
+        "tier": "more",
+        "ol": [
+          "Open the activities: Project, Activities.",
+          "Open, create or save a layout from View, Layout. A **layout** keeps the columns, bars, filters, grouping and timescale together, so one view can be reopened for one audience.",
+          "**Columns**: View, Columns. Pick what this audience needs, for example activity ID and name, remaining duration, start, finish, total float and the baseline dates.",
+          "**Filters**: View, Filter By. P6 has default, global, layout and user-defined filters, and a layout filter is saved with the layout. Several filters can be combined so that an activity must pass all of them, or any of them. Example: activities that start in the next three weeks.",
+          "**Group and sort**: View, Group and Sort By. Group by WBS or by an activity code such as area or trade, and sort by start date. When both are used, P6 groups first and then sorts.",
+          "**Bars**: View, Bars sets the style and labels of the Gantt bars, for example a baseline bar under the current bar.",
+          "**For an update**: View, Progress Line draws progress against the baseline, and View, Progress Spotlight highlights the activities between the last data date and the new one.",
+          "Save the layout with a name the audience knows, such as Hall 2, three-week look-ahead."
+        ]
+      },
+      {
+        "h": "Loading resources and cost",
+        "tier": "less",
+        "ul": [
+          "A **resource-loaded** schedule has labor, significant materials, equipment and other costs assigned to its activities. GAO says that, fully loaded, it becomes the basis of the performance measurement baseline used for earned value. Milestones never get resources.",
+          "In P6, assign resources in Project, Activities, on the Resources tab of the Activity Details. Enter the budgeted units; as work goes on, P6 holds the actual units, and the remaining units for work in progress.",
+          "Check the load in the **Resource Usage Profile** at the bottom of the Activities window: units or cost per period as bars, with a cumulative curve. It shows where a resource is overloaded.",
+          "Resolve overloads with resource leveling (see Resource leveling in Scope, schedule and critical path), run from Tools, Level Resources. It can take other projects' assignments into account by priority, and it does not use resource curves.",
+          "Cross-check the total loaded cost against the budget before you save the baseline, as GAO advises."
+        ]
+      },
+      {
+        "h": "Earned value inside P6",
+        "tier": "less",
+        "ul": [
+          "Earned value needs a baseline loaded with resources or cost. The project's settings choose whether earned value is measured against the project baseline or your primary baseline.",
+          "Admin Preferences, Earned Value tab, sets how work earns value: activity percent complete, WBS milestones, 0/100, 50/50 or a custom percentage. These are the methods in Measuring EV honestly, in Budget, earned value and KPIs.",
+          "The same tab sets the estimate to complete (ETC): either the remaining cost of the remaining units at their rates, or the formula ETC = PF x (BAC - EV), where the performance factor PF is 1, 1 / CPI, 1 / (CPI x SPI) or a custom value. With PF = 1 / CPI, AC + ETC equals BAC / CPI.",
+          "Many controls teams run earned value in a separate tool fed by the schedule. Deltek Cobra, for example, is earned value software that integrates with Primavera P6, MS Project and Open Plan."
+        ]
+      },
+      {
+        "h": "Other tools: MS Project and the tools around P6",
+        "tier": "less",
+        "table": {
+          "head": [
+            "Task",
+            "Primavera P6",
+            "Microsoft Project"
+          ],
+          "rows": [
+            [
+              "Mark the critical path",
+              "Total float threshold or longest path, in the schedule options",
+              "View, Gantt Chart Format, then the Critical Tasks box. File, Options, Advanced holds 'Tasks are critical if slack is less than or equal to' (0 days by default) and 'Calculate multiple critical paths'"
+            ],
+            [
+              "Float",
+              "Total float and free float",
+              "Total Slack: the smaller of late finish minus early finish and late start minus early start. Negative slack is the time that must be saved to hold the finish"
+            ],
+            [
+              "Baseline",
+              "Project, Maintain Baselines, then Project, Assign Baselines",
+              "Project tab, Set Baseline. Up to 11 baselines; the Tracking Gantt view shows baseline against current"
+            ],
+            [
+              "Status date",
+              "The data date, set when you schedule (Tools, Schedule)",
+              "Project, Status Date. Actual work is placed before it and remaining work after it"
+            ]
+          ]
+        }
+      },
+      {
+        "tip": "Tools also sit around the schedule. Deltek Acumen, for example, runs checks such as the DCMA 14 points (see Checking a schedule's health), Deltek Cobra runs earned value, and Procore holds the field records such as RFIs and change events. If a posting names a tool you have not used, say so, then name the tool you know that does the same job and what you did in it."
+      },
+      {
+        "h": "If they ask whether you had P6 training",
+        "tier": "less",
+        "p": "Answer with what is true, a course or self-taught on real projects, and then prove it with tasks: I can build a schedule from a WBS, link it, load resources, save a baseline, update it on a data date, handle out-of-sequence progress, and report the critical path and float. Offer to show it in a practical test. Hands-on practice: build, baseline and update a small schedule gives you a project to rehearse on."
+      },
+      {
+        "h": "Follow-up chain: P6 layouts and tools",
+        "tier": "more",
+        "ol": [
+          "**They ask:** What do you know about P6 layouts? **You say:** A layout is a saved view: columns, bars, filters, grouping and sorting, and the timescale. I keep one per audience, such as a three-week look-ahead filtered on start dates and grouped by area for the field, and a critical path view for the owner.",
+          "**Then:** How do earned value concepts work with P6? **You say:** I load the activities with resources or cost and save the baseline. The baseline gives planned value and progress gives earned value. The earned value settings choose the method, such as 0/100 or percent complete, and how the estimate to complete is worked out.",
+          "**Then:** Which newer tools do you know? **You say:** I name what I have used and what it did, and say plainly which ones I know only by name. Common ones sit around P6: schedule checkers such as Deltek Acumen, earned value tools such as Deltek Cobra, and Procore for field records."
+        ]
+      },
+      {
         "h": "A monthly update, step by step",
         "tier": "more",
         "ol": [
@@ -2416,8 +2998,128 @@ window.GUIDE = (window.GUIDE || []).concat([
         "trap": "Moving the baseline to match the forecast. The baseline changes only through change control, for new or reduced scope or a formal replan. Report the slip against the baseline instead, with its cause and the recovery options."
       },
       {
-        "h": "Checking a schedule's health",
+        "h": "Getting update data you can trust",
+        "tier": "more",
+        "ul": [
+          "**Ask for dates, not feelings**: actual start, actual finish and remaining duration, from the people who do or manage the work. GAO calls percent complete subjective, more so on long activities, and asks for actual and remaining durations instead.",
+          "**Send one turnaround sheet each period**: each activity with its forecast or actual start, actual finish and remaining duration. The owner fills it in and sends it back. GAO uses the same name for this form.",
+          "**Check before you enter**: daily reports, photos, inspection records or a site walk. Challenge a remaining duration that has not moved for two updates.",
+          "**When data is late or wrong**, enter only what you can verify, say in the narrative what was not statused, and tell the project manager whose input is missing and by when it is needed. Never guess progress into the schedule.",
+          "**After you schedule**, check as GAO does: finished work lies in the past, unfinished work in the future, out-of-sequence work is handled on purpose, and every constraint is still needed."
+        ]
+      },
+      {
+        "h": "One update rhythm for many project managers",
         "tier": "less",
+        "ul": [
+          "One data date and one input cut-off for every project, for example inputs by Tuesday noon and the update out on Thursday. Publish the calendar.",
+          "GAO advises tracking progress more often than you report it, for example updating weekly and reporting monthly.",
+          "A request between updates gets a copy or a reflection, not a change to the live update. A what-if for a decision this week can run in a copy the same day.",
+          "If every request is urgent, rank them with the person who sets priorities, by the decision each one supports and its date. Say what an extra update costs: the other projects' updates move."
+        ]
+      },
+      {
+        "h": "The three-week look-ahead",
+        "tier": "more",
+        "p": "A look-ahead is a short window of the schedule, broken into the tasks crews will do, so that each task can be made ready before its week comes. In the Last Planner System of the Lean Construction Institute (LCI), the look-ahead is where the team finds and removes **constraints**: anything that would stop a task, such as a missing drawing, material, approval or inspection. LCI puts the window at 3 to 12 weeks, with 6 preferred on most projects; interview questions often say three weeks."
+      },
+      {
+        "ul": [
+          "**Who builds it**: the people who direct the work in the field, such as the superintendent and the trade foremen, with the scheduler.",
+          "**From the master schedule**: take the activities that fall in the window, split them into tasks of a few days, and keep each task tied to its master activity ID, so its progress flows back into the update. Do not keep a second plan that disagrees with the master.",
+          "**Every week**: roll the window forward a week, check each task for constraints, and log each constraint with an owner and a date. LCI calls this list the constraint log. Only work free of constraints goes on next week's plan.",
+          "**Measure it**: percent plan complete (PPC) is the tasks completed as planned divided by the tasks planned for the week. 18 of 22 is about 82%. LCI puts high performing teams at 75 to 90 percent.",
+          "**In P6**: a layout filtered to the next three weeks from the data date, grouped by area or trade."
+        ]
+      },
+      {
+        "h": "Schedule KPIs to report each update",
+        "tier": "more",
+        "table": {
+          "head": [
+            "KPI",
+            "How to read it",
+            "Warning sign"
+          ],
+          "rows": [
+            [
+              "Finish date trend",
+              "The forecast finish at each update, against the baseline finish",
+              "A slip that grows update after update"
+            ],
+            [
+              "Total float trend",
+              "Float on the critical and near-critical paths, this update against the last",
+              "Float shrinking on a near-critical path means it is slipping. GAO: a quick draw-down of float early in a program may signal more serious delays and overruns later"
+            ],
+            [
+              "Critical path changes",
+              "Which activities joined or left the critical path",
+              "A new driver that nobody planned for"
+            ],
+            [
+              "BEI",
+              "Activities finished / activities the baseline planned to finish by the status date",
+              "Below 1.0: fewer finished than planned"
+            ],
+            [
+              "CPLI",
+              "(critical path length + total float) / critical path length",
+              "Below 1.0: the date is at risk. 200 days of critical path with -10 days of float gives 190 / 200 = 0.95"
+            ],
+            [
+              "Rate of work",
+              "Activities finished per period, against the rate the forecast needs",
+              "GAO's example: 15 activities finished every two weeks so far, but 30 needed every two weeks to finish on time. The forecast is most likely unrealistic"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "For each KPI that moves, say what it does to the milestone and what you propose. A number without an action is not a report."
+      },
+      {
+        "h": "A logic revision log",
+        "tier": "less",
+        "ul": [
+          "Log every change that is not progress: links added or removed, lags, constraints, calendars and durations. For each: the date, the activity IDs, the old and new logic, the reason, who agreed, and the effect on the finish and the critical path.",
+          "GAO asks that every change made in an update be documented, and that the narrative explain changes in logic, lags and constraints and their effect. The approved schedule gets a version number and is archived, so each update can be traced.",
+          "Do not delete activities from a baselined schedule. GAO advises setting the duration to zero, marking the activity complete and adding a note.",
+          "A large logic change may need change control, as the contract or your process requires."
+        ]
+      },
+      {
+        "h": "Defending your completion forecast",
+        "tier": "more",
+        "ul": [
+          "**Split fact from assumption.** Everything before the data date is actual and checked against field records. Everything after it rests on remaining durations and logic, each with an owner.",
+          "**Show the driving path** to the milestone and the float on the paths next to it.",
+          "**Compare rates**: the rate of work the forecast needs against the rate achieved so far, as in Schedule KPIs to report each update.",
+          "**Give a range, not only a date.** GAO describes choosing a date with, for example, a 70 percent chance of finishing on or before it, from a schedule risk analysis.",
+          "**Say what would change the date** and the trigger you watch, such as the switchgear ship date confirmed by a set day."
+        ]
+      },
+      {
+        "h": "Follow-up chain: logic revision and negative float",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Tell me about a logic revision you made. **You say:** The change, the reason and the effect. For example: cable pulling in every hall waited for all the cable trays, but the field could start each hall when its own trays were done. I changed it to hall-by-hall links, logged the old and new logic and who agreed, and the finish moved 6 days earlier.",
+          "**Then:** After an update the critical path shows -8 days of float. What does that mean? **You say:** The forecast misses the required date by 8 working days. First I check that it is real, not a wrong constraint or a missing link; then I find the activities that drive it.",
+          "**Then:** What goes into your recovery plan? **You say:** Options on the driving path, each with the days gained, the cost and the risk: resequence, add crews or shifts, overlap work, or remove lags and constraints that are not real. I model them in a copy and recommend one."
+        ]
+      },
+      {
+        "h": "Follow-up chain: after the P6 test",
+        "tier": "more",
+        "ol": [
+          "**They ask:** In your update, how did you handle out-of-sequence progress? **You say:** Case by case. Where the logic still held I used retained logic, so the remaining work waited for its predecessor; where the plan had really changed I fixed the links. I noted the setting in the narrative.",
+          "**Then:** Defend your completion forecast. **You say:** The dates before the data date are facts, checked against field records. After it, the forecast rests on remaining durations and logic. I show the driving path, its float and the near-critical paths, and compare the rate of work the forecast needs with the rate we have achieved.",
+          "**Then:** Which activities drive turnover? **You say:** The ones on the longest path to the turnover milestone, read from the schedule, not from memory. On a data center job these are usually the long-lead electrical deliveries, energization and the commissioning tests."
+        ]
+      },
+      {
+        "h": "Checking a schedule's health",
+        "tier": "more",
         "table": {
           "head": [
             "Check",
@@ -2517,13 +3219,37 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Progress override**: P6 ignores the open logic and lets the remaining work go on.",
           "**Longest path**: the chain of activities that drives the project finish; the safest way to find the critical path when calendars differ.",
           "**Open end**: an unfinished activity with no predecessor or no successor.",
-          "**DCMA 14-point assessment**: fourteen checks of how a schedule is built. A failed check is a reason to look, not a grade."
+          "**DCMA 14-point assessment**: fourteen checks of how a schedule is built. A failed check is a reason to look, not a grade.",
+          "**Look-ahead**: a short window of the schedule, often three to six weeks, broken into crew tasks so that each one can be made ready.",
+          "**Percent plan complete (PPC)**: tasks completed as planned divided by tasks planned for the week."
         ]
       },
       {
         "h": "If the interview has a practical test",
         "tier": "less",
         "p": "Some employers add a timed P6 task. No candidate report of one was found; this format is a recruiter's advice to employers that hire data center schedulers. Build a 12-week project of about 30 to 50 activities and save a baseline. Then enter progress: some activities finished early or late, one in progress with more remaining duration than planned, and one late and not started. Schedule again and explain the new finish. The task takes 90 to 120 minutes, plus a 30-minute walk-through. The reviewer checks open ends, unsupported links, too many constraints, calendar errors, float distortion, the data date, out-of-sequence progress and the driving path to turnover. Practice on a small project until you can do this without notes, and ask the recruiter whether the test is in P6 or in Excel."
+      },
+      {
+        "h": "Hands-on practice: build, baseline and update a small schedule",
+        "tier": "more",
+        "ol": [
+          "**Build.** Enter the seven activities of Worked example: critical path, in Scope, schedule and critical path: A 3, B 4, C 5, D 2, E 6, F 3 and G 2 working days. All links are finish to start: A to B and to C, B to D and to E, D and C to F, E and F to G. In P6 or MS Project, start on a Monday with a five-day calendar. On paper, count working days from 0.",
+          "**Schedule and check.** The finish should be day 15, with A, B, E and G critical and total float of 2 on C, 1 on D and 1 on F. If not, look for a missing or wrong link.",
+          "**Save the baseline.** In P6: Project, Maintain Baselines, Add, then Project, Assign Baselines. In MS Project: Project tab, Set Baseline. On paper: copy the dates into a baseline column.",
+          "**Status at the end of day 8.** A finished on days 0 to 3. B started on day 3 and has 1 day remaining. C started on day 3 and has 2 days remaining. D started on day 7, before B finished, and has 1 day remaining. E, F and G have not started. Set the data date (P6: Tools, Schedule, Current Data Date; MS Project: Project, Status Date), enter the actual starts, actual finishes and remaining durations, and schedule.",
+          "**Out-of-sequence work.** D started before its predecessor B finished. In P6, schedule once with retained logic and once with progress override, and compare D's dates. On paper, work both by hand.",
+          "**Read and write.** Compare the new finish and critical path with the baseline, and write a three-sentence narrative: what moved, why, and one recovery option with its cost.",
+          "**Recover in a copy.** In a copy or a reflection, shorten E from 6 to 4 days and schedule again."
+        ]
+      },
+      {
+        "code": "Baseline: finish day 15. Critical: A, B, E, G.\nTotal float: C 2, D 1, F 1.\n\nUpdate at the end of day 8, retained logic\nAct  Start  Finish  Total float\nB      3      9        0   (2 days later than planned)\nC      3     10        2\nD      7     10        2   (last day waits for B)\nE      9     15        0\nF     10     13        2\nG     15     17        0\nFinish: day 17, 2 days behind the baseline. Critical: B, E, G.\n\nProgress override: D finishes on day 9 (float 3).\nThe project finish stays at day 17.\n\nRecovery copy, E = 4 days: finish day 15 again, but C, D\nand F now have zero float: every remaining path is critical."
+      },
+      {
+        "p": "A narrative for this update: the forecast finish moved from day 15 to day 17 because B, on the critical path, needs 2 more days than planned. D started before B finished; we used retained logic, so D's last day waits for B, and D still has 2 days of float. A second crew on E would recover the 2 days, but every remaining path would then be critical, so any further slip moves the finish."
+      },
+      {
+        "tip": "Time yourself. A practical test of this kind runs about 90 to 120 minutes on a larger project (see If the interview has a practical test). When this small one takes you under 30 minutes without notes, build a 30-activity version of a job you know and repeat the steps."
       }
     ],
     "check": [
@@ -2538,6 +3264,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A third of a schedule's activities have more than 44 working days of total float. What do you suspect?",
         "a": "Missing logic. High float usually means an activity has no real successor, so a delay on it would not push the finish. Find and fix the links."
+      },
+      {
+        "q": "A superintendent reports an activity as 80 percent complete. What do you ask for instead?",
+        "a": "The actual start and the remaining duration (and the actual finish if it is done). GAO calls percent complete subjective, especially on long activities."
+      },
+      {
+        "q": "In the hands-on practice, B finishes 2 days late and D started before B finished. What happens to the finish date, and does the retained logic or progress override setting change it?",
+        "a": "The finish moves from day 15 to day 17, because B is on the critical path. The setting changes only D's dates (finish day 10 with retained logic, day 9 with progress override), because D has float."
       }
     ],
     "sources": [
@@ -2554,7 +3288,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "GAO Schedule Assessment Guide (GAO-16-89G)",
         "url": "https://www.gao.gov/assets/gao-16-89g.pdf",
-        "why": "Longest path, negative float, updating with actual progress, baselines, ways to recover time"
+        "why": "Longest path, negative float, updating with actual and remaining durations, turnaround documents, the narrative and change log, float trends, BEI, rate of work, baselines, ways to recover time"
       },
       {
         "title": "Deltek Acumen: DCMA 14-point assessment metric descriptions",
@@ -2590,6 +3324,91 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "PMI Lexicon of Project Management Terms",
         "url": "https://www.pmi.org/pmbok-guide-standards/lexicon",
         "why": "PMI definitions, Version 4.0 (2024). A public copy: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
+      },
+      {
+        "title": "Oracle Primavera P6 help: View menu",
+        "url": "https://docs.oracle.com/cd/F51303_01/client_help/en_US/49095.htm",
+        "why": "Layouts, columns, bars, filters, grouping, progress line and progress spotlight"
+      },
+      {
+        "title": "Oracle Primavera P6 help: Filters dialog box",
+        "url": "https://docs.oracle.com/cd/F37128_01/client_help/en_US/filters_dialog_box.htm",
+        "why": "Default, global, layout and user-defined filters; all or any selected filter"
+      },
+      {
+        "title": "Oracle Primavera P6 user guide: Sort activities",
+        "url": "https://docs.oracle.com/cd/F74771_01/English/User_Guides/p6_pro_user/sort_activities.htm",
+        "why": "Group and Sort By; grouping comes before sorting"
+      },
+      {
+        "title": "Oracle Primavera P6 help: Bars dialog box",
+        "url": "https://docs.oracle.com/cd/F74771_01/client_help/en_US/bars_dialog_box.htm",
+        "why": "Style and labels of the Gantt bars"
+      },
+      {
+        "title": "Oracle Primavera P6 help: Project menu",
+        "url": "https://docs.oracle.com/cd/F51303_01/client_help/en_US/49096.htm",
+        "why": "Assign Baselines, Maintain Baselines and the other project commands"
+      },
+      {
+        "title": "Oracle Primavera P6 help: Maintain Baselines dialog box",
+        "url": "https://docs.oracle.com/cd/F88968_01/client_help/en_US/maintain_baselines_dialog_box.htm",
+        "why": "Adding, copying, updating and restoring baselines"
+      },
+      {
+        "title": "Oracle Primavera P6 user guide: Schedule a project",
+        "url": "https://docs.oracle.com/cd/F88968_01/English/User_Guides/p6_pro_user/schedule_a_project.htm",
+        "why": "Tools, Schedule and the Current Data Date field"
+      },
+      {
+        "title": "Oracle Primavera P6 user guide: Enter unit information for resource assignments",
+        "url": "https://docs.oracle.com/cd/F51303_01/English/User_Guides/p6_pro_user/enter_unit_information_for_resource_assignments.htm",
+        "why": "Budgeted, actual and remaining units on the Resources tab"
+      },
+      {
+        "title": "Oracle Primavera P6 user guide: The Resource Usage Profile",
+        "url": "https://docs.oracle.com/cd/F74771_01/English/User_Guides/p6_pro_user/the_resource_usage_profile.htm",
+        "why": "Units or cost per period, cumulative curves, overloaded resources"
+      },
+      {
+        "title": "Oracle Primavera P6 help: Level Resources",
+        "url": "https://docs.oracle.com/cd/F88968_01/client_help/en_US/level_resources.htm",
+        "why": "Leveling steps, other projects by priority, curves not used"
+      },
+      {
+        "title": "Oracle Primavera P6 help: Earned Value tab, Admin Preferences",
+        "url": "https://docs.oracle.com/cd/F37128_01/client_help/en_US/earned_value_tab_-_admin_preferences_dialog_box.htm",
+        "why": "Earned value techniques and the ETC formula with performance factors"
+      },
+      {
+        "title": "Microsoft Support: Create or update a baseline in Project desktop",
+        "url": "https://support.microsoft.com/en-us/project/create-or-update-a-baseline-or-an-interim-plan-in-project-desktop",
+        "why": "Set Baseline, eleven baselines, the Tracking Gantt"
+      },
+      {
+        "title": "Microsoft Support: Show the critical path of your project in Project",
+        "url": "https://support.microsoft.com/en-us/project/show-the-critical-path-of-your-project-in-project",
+        "why": "Critical Tasks, multiple critical paths, the slack threshold"
+      },
+      {
+        "title": "Microsoft Support: Total Slack (task field)",
+        "url": "https://support.microsoft.com/en-us/project/total-slack-task-field",
+        "why": "How total slack is calculated and what negative slack means"
+      },
+      {
+        "title": "Microsoft Support: Set the status date for project reporting",
+        "url": "https://support.microsoft.com/en-us/project/set-the-status-date-for-project-reporting",
+        "why": "Project, Status Date and what it is used for"
+      },
+      {
+        "title": "Lean Construction Institute: Last Planner System standard work (2023)",
+        "url": "https://leanconstruction.org/wp-content/uploads/2023/10/2023_LCI_LeanConstructionPlannerStandard-Work.pdf",
+        "why": "Look-ahead window, make ready, constraint log, weekly work plan and PPC"
+      },
+      {
+        "title": "Deltek Cobra: earned value management software",
+        "url": "https://www.deltek.com/products/delivery-assurance/ppm/cobra/",
+        "why": "An earned value tool that integrates with P6, MS Project and Open Plan"
       }
     ]
   },
@@ -2629,6 +3448,73 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "When work must start before the price is agreed",
         "tier": "less",
         "p": "Sometimes changed work has to start before the price is agreed. Common practice is to get a written directive from someone with authority before the work starts, and to track the cost of that work from the first day, so it can be priced later. AIA contract forms call this a construction change directive. This is common practice, not a rule from one source: the change clause of your contract decides. Federal contracts have their own rule on written notice, described in Vendors, contracts and procurement."
+      },
+      {
+        "h": "Reviewing a change order: is it owed, and is the price right",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Check",
+            "What you ask",
+            "Records to look at"
+          ],
+          "rows": [
+            [
+              "Scope",
+              "Is the work already in the contract: the drawings, the specifications, the scope of work?",
+              "The contract documents and the bid, with its exclusions"
+            ],
+            [
+              "Cause",
+              "Who caused it: an owner request, a design error, a site condition, or the contractor's own mistake?",
+              "The RFI, the directive, meeting minutes"
+            ],
+            [
+              "Notice",
+              "Was written notice given within the time the contract sets?",
+              "The notice letter and its date"
+            ],
+            [
+              "Backup",
+              "Are the quantities, hours and materials supported?",
+              "Quotes, timesheets, invoices, daily reports"
+            ],
+            [
+              "Price",
+              "Do the rates and markups follow the contract?",
+              "The contract's rate and markup clauses, and your own estimate"
+            ],
+            [
+              "Time",
+              "Are the days claimed on the critical path, and not already absorbed by float?",
+              "A time impact analysis on the latest update"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "**A change for conditions nobody foresaw** gets the same checks, with more weight on the records. In federal construction contracts, FAR 52.236-2 covers two kinds of differing site conditions: hidden physical conditions at the site that differ materially from those shown in the contract, and unknown physical conditions of an unusual nature that differ materially from those ordinarily met in that kind of work. The contractor must give written notice promptly and before the conditions are disturbed; the contracting officer investigates, and if cost or time changes, the contract price or time is adjusted. Without that notice, no adjustment is allowed, unless the contracting officer extends the time. So compare the condition with the contract documents and the site data, such as the soil report, check the notice date against when the area was dug or opened, ask for photos and daily reports, and price it yourself. Other contracts have their own clause; read it."
+      },
+      {
+        "h": "Value engineering when the client wants to cut cost",
+        "tier": "less",
+        "ul": [
+          "**What it is**: a change that lowers cost without hurting what the work must do. FAR 52.248-3 defines a value engineering change proposal as one that needs a contract change and reduces the price or cost without impairing essential functions or characteristics.",
+          "**What the proposal shows**, in the FAR's list: what changes against the contract, which requirements must change, separate cost estimates before and after, what the owner pays to put it in place, such as redesign and testing, the effect on other costs such as operation and maintenance, the date a decision is needed, and any earlier submissions.",
+          "**What to weigh**: the saving against the risk to performance, the days lost to redesign and new submittals, the warranty, and the cost of running it for years. A cheaper part that raises maintenance can cost more over its life.",
+          "**Who decides**: the owner, after the designer of record checks it. Under the FAR clause, accepting a proposal is the contracting officer's decision alone, and a rejection is given in writing with reasons.",
+          "**Who keeps the saving**: under FAR 52.248-3, the government's share of the instant saving is 45% on a fixed-price contract and 75% on a cost-reimbursement contract; the contractor keeps the rest. Commercial contracts set their own split."
+        ]
+      },
+      {
+        "h": "Follow-up chain: reviewing change orders",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Walk me through how you manage a change order. **You say:** I log the event at once, get it priced, check it against the contract and for time, submit it, and bill only after a signed change order. The change log shows the status, amount, days and who must act next.",
+          "**Then:** Here are two pending change orders. How do you evaluate them? **You say:** For each: is the work already in the contract, who caused it, was notice on time, is the backup complete, do the rates and markups follow the contract, and are the days claimed on the critical path. Then I accept, reject or negotiate each item, in writing.",
+          "**Then:** One is for a field condition nobody foresaw. Is it valid? **You say:** I compare the condition with the contract documents and the site data, and check the notice. On a federal job, FAR 52.236-2 asks for written notice promptly and before the condition is disturbed. Then I ask for photos and daily reports and price it myself.",
+          "**Then:** The client refuses to sign. What then? **You say:** I keep the record and follow the contract's dispute steps. If the work must go on, I get a written directive and track its cost from day one, so it can be priced later."
+        ]
       },
       {
         "h": "The change log",
@@ -2704,7 +3590,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Cash flow, billing and retainage",
-        "tier": "less",
+        "tier": "more",
         "ul": [
           "**S-curve**: cost or progress added up over time. It is flat at the start and the end and steep in the middle. Spread the remaining cost and billing over the schedule to get the cash flow.",
           "**Schedule of values**: the contract price split into billable lines, approved before the first payment. Each monthly pay application bills progress against it. On AIA contracts the forms are G702, the cover sheet, and G703, the continuation sheet with the lines.",
@@ -2749,6 +3635,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "What is overbilling, and what do you do about it?",
         "a": "Billing ahead of the work done. Correct it in the next pay application, and tell the client if a report overstated progress."
+      },
+      {
+        "q": "On a federal job the contractor dug through rock not shown in the soil report and asks for a change order a month later. What do you check first?",
+        "a": "Whether written notice was given promptly and before the condition was disturbed, as FAR 52.236-2 requires, then whether the rock differs materially from the contract documents and site data, with photos and daily reports. Without notice, no adjustment is allowed unless the contracting officer extends the time."
       }
     ],
     "sources": [
@@ -2786,6 +3676,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "PMI Lexicon of Project Management Terms",
         "url": "https://www.pmi.org/pmbok-guide-standards/lexicon",
         "why": "PMI definitions, Version 4.0 (2024). A public copy: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
+      },
+      {
+        "title": "FAR 52.236-2, Differing Site Conditions",
+        "url": "https://www.acquisition.gov/far/52.236-2",
+        "why": "The two kinds of differing site conditions, notice before they are disturbed, the adjustment"
+      },
+      {
+        "title": "FAR 52.248-3, Value Engineering, Construction",
+        "url": "https://www.acquisition.gov/far/52.248-3",
+        "why": "What a value engineering proposal is and contains, who decides, how savings are shared"
       }
     ]
   },
@@ -2811,7 +3711,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Measure the impact: a time impact analysis",
-        "tier": "less",
+        "tier": "more",
         "ol": [
           "Make a copy of the latest updated schedule, or a reflection in P6, so the live schedule stays clean.",
           "Model the event as a **fragnet**: a small set of new or changed activities and links, such as \"switchgear delivery, 6 weeks late\", tied into the existing logic.",
@@ -2824,9 +3724,86 @@ window.GUIDE = (window.GUIDE || []).concat([
         "p": "AACE International's Recommended Practice 52R-06 describes time impact analysis as a forward-looking (prospective) method: you add a modeled event to a schedule that does not yet show it. The practice calls itself a guideline, not a standard. Contracts often define a fragnet as a fragmentary network that shows the sequence of new or revised activities."
       },
       {
+        "h": "Other delay analysis methods, and concurrent delay",
+        "tier": "less",
+        "table": {
+          "head": [
+            "Method",
+            "What it does",
+            "Limit"
+          ],
+          "rows": [
+            [
+              "Impacted as-planned",
+              "Adds the delay events to the baseline and schedules again",
+              "The simplest and cheapest, but it ignores actual progress"
+            ],
+            [
+              "Time impact analysis",
+              "Adds the delay events to the update current when they arose",
+              "Shows the likely delay at the time; does not capture what happened later"
+            ],
+            [
+              "Time slice windows",
+              "Uses a series of updates, often monthly, to find the critical delay in each window",
+              "Needs reliable updates"
+            ],
+            [
+              "As-planned versus as-built windows",
+              "Compares key dates on the actual critical path with the baseline, window by window, by practical analysis",
+              "Used when updates are few or not reliable; the reasoning must be written out"
+            ],
+            [
+              "Retrospective longest path",
+              "Traces the as-built critical path back from the actual finish",
+              "Does not see well when the critical path switched"
+            ],
+            [
+              "Collapsed as-built (but-for)",
+              "Takes the delay events out of a logic-linked as-built schedule, to see when work would have finished without them",
+              "Needs a detailed as-built schedule, which is rare"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "These are the six methods of the Society of Construction Law's Delay and Disruption Protocol (2nd edition, 2017), a UK guidance note; contracts, courts and AACE's practices elsewhere may differ, so read the contract first. The Protocol says not to wait and see: deal with time as the work goes on. It calls **concurrent delay** two or more delays at the same time, one the owner's risk and one the contractor's, both on the critical path, and says true concurrent delay is rare. Where it happens, the contractor's delay should not reduce the extension of time due, but the contractor recovers extra cost only if it can separate the costs the owner's delay caused. The Protocol also says float is not for the sole use of either party, unless the contract says so."
+      },
+      {
+        "h": "Follow-up chain: delay analysis",
+        "tier": "more",
+        "ol": [
+          "**They ask:** How do you measure the impact of a delay? **You say:** A time impact analysis: in a copy of the latest update I insert a fragnet for the event, schedule, and compare the finish and the critical path before and after. The difference is the time impact.",
+          "**Then:** The delay happened months ago. Is that still the right method? **You say:** Often not. After the fact, a windows analysis or an as-planned versus as-built comparison uses what really happened. The SCL Protocol says a forward-looking analysis may no longer be right when the work is long past the event.",
+          "**Then:** The owner says the contractor was late at the same time. **You say:** That is concurrent delay: two delays at the same time, one each side's risk, both on the critical path. Under the SCL Protocol it does not reduce the extension of time, but the contractor gets extra cost only for the costs it can separate. The contract decides, so I check it."
+        ]
+      },
+      {
         "h": "Recover the time",
         "tier": "more",
         "p": "Start from the driving path to the milestone you care about. The moves are in the table Shortening the schedule in Scope, schedule and critical path: crash (add crews or shifts), fast-track (overlap work), split long activities, and remove lags or constraints that are not real. A new sequence is often the cheapest move, for example installing first the halls whose equipment has arrived. Price each option in cost and risk, and recommend one. Teams use two words for the result: a **recovery schedule** keeps the contract finish by changing the sequence or adding resources, while a **revised schedule** accepts a new finish date. Contracts use these words differently, so check yours."
+      },
+      {
+        "h": "The first days after a trade falls behind",
+        "tier": "more",
+        "ol": [
+          "**Verify the cause and the size.** Walk it with the superintendent and the trade's foreman. Count the crew against the plan, and check materials, drawings, access and inspections.",
+          "**Measure it** in a copy of the schedule: what it does to the driving path and to the float on the paths next to it.",
+          "**Ask the trade for a written recovery plan**: crews, shifts, sequence, and dates you can check each week. The superintendent owns the recovery in the field; you track it.",
+          "**Check the contract**: notice to the subcontractor, or to the owner if the cause is theirs, and the deadline for written notice. On federal jobs, FAR 52.236-15 says a contractor behind the approved schedule must take steps to catch up without extra cost to the government, and the contracting officer may require more shifts, overtime, more days of work and a supplementary schedule showing how progress will be regained.",
+          "**Report** the facts, the days, the options and your recommendation. Protect inspections and testing: compress installation, not the tests.",
+          "**Absorb or claim**: a slip that float covers, at no cost, is absorbed and recorded. A slip on the critical path that is not your fault gets notice and records, for a request for more time."
+        ]
+      },
+      {
+        "h": "Follow-up chain: a late delivery on the critical path",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Tell me how you recovered a late delivery on the critical path. **You say:** Lead with the numbers: the original date, the new date, the float it used and the days recovered. Then the moves, such as resequencing the halls or adding a shift, and what they cost.",
+          "**Then:** What did you do in the first week after the milestone slipped? **You say:** I verified the cause and the crew numbers on site, measured the slip in a copy of the schedule, asked the trade for a written recovery plan, checked the notice rules, and reported the facts and options to the project manager.",
+          "**Then:** How does using float change the forecast, and how does total float differ from free float? **You say:** Using float does not move the finish, but it leaves less room: the path may become critical, so the next slip moves the finish. Total float protects the project finish; free float protects only the next activity's start.",
+          "**Then:** Did the recovery protect inspections and testing? **You say:** It should. I compress installation, not testing: tests and inspections keep their durations and their witnesses, because a skipped test comes back as rework at turnover."
+        ]
       },
       {
         "h": "Report it",
@@ -2872,6 +3849,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "What is the difference between a recovery schedule and a revised schedule?",
         "a": "A recovery schedule keeps the contract finish by resequencing or adding resources; a revised schedule accepts a new finish. Check how your contract uses the words."
+      },
+      {
+        "q": "The owner and the contractor each caused a delay in the same weeks, both on the critical path. What does the SCL Protocol call it, and what follows?",
+        "a": "Concurrent delay. The contractor's delay should not reduce the extension of time due, but the contractor recovers extra cost only if it can separate the costs the owner's delay caused. The Protocol says true concurrent delay is rare, and the contract decides."
       }
     ],
     "sources": [
@@ -2904,6 +3885,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "iRecruit: hiring construction schedulers for data centers",
         "url": "https://www.irecruit.co/insights/hiring-construction-schedulers-data-centers-p6-skills-pay",
         "why": "A recruiter's P6 build-and-update test and a switchgear delay scenario (advice to employers, not a candidate report)"
+      },
+      {
+        "title": "Society of Construction Law: Delay and Disruption Protocol, 2nd edition (2017)",
+        "url": "https://www.scl.org.uk/sites/default/files/documents/SCL_Delay_Protocol_2nd_Edition_Final.pdf",
+        "why": "The six delay analysis methods, concurrent delay, float, do not wait and see. The Protocol's page: https://www.scl.org.uk/resources/delay-disruption-protocol"
+      },
+      {
+        "title": "FAR 52.236-15, Schedules for Construction Contracts",
+        "url": "https://www.acquisition.gov/far/52.236-15",
+        "why": "A contractor behind schedule catches up at no extra cost; shifts, overtime and a supplementary schedule"
       }
     ]
   },
@@ -2980,6 +3971,16 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "trap": "Waiting for the invoice to record a cost. If a contractor finished $45,000 of work in June and invoices in July, June's actual cost looks $45,000 too low unless you accrue it."
+      },
+      {
+        "h": "Follow-up chain: capex and the monthly budget",
+        "tier": "more",
+        "ol": [
+          "**They ask:** What is the difference between capex and opex? **You say:** Capex buys or builds something that lasts more than a year and is depreciated over its life; opex runs the business now and is an expense at once. The accounting team sets the policy.",
+          "**Then:** A contractor finished $45,000 of work in June but invoices in July. What do you do for June? **You say:** Accrue it, so June shows its real cost. Otherwise June looks $45,000 too low and July too high.",
+          "**Then:** When does a variance need an explanation? **You say:** When it crosses the agreed threshold, for example 10% or $25,000. Fit-out at $20,000 over a $400,000 budget is 5%, below both, so I note it and watch the trend. If a change order will push it past, I explain it before it does.",
+          "**Then:** Who decides whether a cost is capital? **You say:** Accounting, by its policy. I tag each line and ask when I am unsure, for example on software, cloud services and small purchases."
+        ]
       },
       {
         "h": "Capital approval",
@@ -3095,6 +4096,26 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "h": "Follow-up chain: permissions and setup",
+        "tier": "more",
+        "ol": [
+          "**They ask:** What does a Procore administrator do? **You say:** I own who can see and do what, and I keep project setup the same across jobs, with permissions templates by role and project templates for new jobs.",
+          "**Then:** A superintendent cannot see the budget tool. Why? **You say:** I check the permissions template on that project for that tool, then whether the tool is turned on in the project's settings, then whether the task needs a granular permission. If everyone in that role has the gap, I fix the template, not the one user.",
+          "**Then:** How do you keep fifty projects set up the same way? **You say:** Every new job starts from a project template with the same tools, cost codes and workflows, and users get access only through role templates. When the standard changes, I change the template and the projects it feeds."
+        ]
+      },
+      {
+        "h": "A mock Procore demo for a construction team",
+        "tier": "less",
+        "ol": [
+          "**Start from their problem**, in one sentence: for example, an RFI that waited three weeks, or a change nobody logged until the invoice came.",
+          "**Show one path, end to end**: an RFI with its ball in court, the answer, a change event created from that RFI, its rough cost on the budget, then the change order and the updated budget.",
+          "**If they model in 3D**, show a coordination issue created from a clash, with its assignee, due date and location.",
+          "**Keep it short**: ten to fifteen minutes of demo, then their questions. Use their words, such as superintendent and subcontractor, and their own kind of project.",
+          "**End with the link to accounting**: which records flow to their ERP, and who owns the cost code mapping."
+        ]
+      },
+      {
         "h": "Certification",
         "tier": "less",
         "p": "As of December 2026, Procore's admin certification is a self-paced course in three parts: configure company settings; configure users and projects; manage tools and data. Each part ends with a final exam, and passing all three gives \"Procore Certified: Procore Admin\". The one administrator posting checked listed it as preferred, not required."
@@ -3173,6 +4194,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Procore: new AI innovations (Groundbreak 2025)",
         "url": "https://www.procore.com/press/procore-advances-the-future-of-construction-with-new-ai-innovations",
         "why": "Procore Helix, Procore Assist and Agent Builder"
+      },
+      {
+        "title": "Procore: About change events",
+        "url": "https://support.procore.com/products/online/user-guide/project-level/change-events/tutorials/about-change-events",
+        "why": "Change events, the budget ROM and the link to budget changes"
+      },
+      {
+        "title": "Procore: Create coordination issues from Clash Manager",
+        "url": "https://support.procore.com/products/online/user-guide/project-level/create_coordination_issues",
+        "why": "Coordination issues created from Navisworks clashes, with type, assignee, due date, location and trade"
       }
     ]
   },
@@ -3259,6 +4290,70 @@ window.GUIDE = (window.GUIDE || []).concat([
         "p": "Trace what the late item feeds: which halls, which systems and which tests. Model the delay in a copy of the schedule, as in Delays and recovery schedules. Then resequence: commission first the halls whose equipment has arrived, move crews, or overlap tests where the commissioning plan allows. Tell the customer early if a turnover date moves."
       },
       {
+        "h": "MEP coordination and clashes",
+        "tier": "more",
+        "ul": [
+          "**MEP** means mechanical, electrical and plumbing; on a data center it also covers the cooling plant, cable trays, busway and fire protection. The systems themselves are in MEP in one page, in The owner's side of capital projects.",
+          "**Model, then check for clashes.** Each trade models its systems in 3D in the building information model (BIM). A clash run finds places where ducts, trays, pipes and structure take the same space, or leave no room to work or maintain.",
+          "**Track each clash like an issue**: an assignee, a due date, a location and a trade. In Procore, coordination issues can be created straight from clashes found in Navisworks, with types such as Clash, Coordination and Design Review.",
+          "**Settle them in coordination meetings before install**, hall by hall, and check the field against the model, for example measured openings, embeds and equipment pads, before anything is fabricated.",
+          "**Records**: a fix that changes the design goes to the designer as an RFI; changed equipment goes through a submittal; cost or time goes through a change event. Keep the updated model and the meeting notes with them."
+        ]
+      },
+      {
+        "h": "Follow-up chain: a tight interface in a data hall",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Tell me about a tight MEP interface in a data hall that you resolved before install. **You say:** Name the spot and the systems, such as busway and chilled water pipe over the same aisle, how the clash was found, the fix, and the days it saved compared with fixing it after install.",
+          "**Then:** Which systems conflicted, and did the field match the model? **You say:** Be exact: the elevation, the clearances, and what the field measurements showed against the BIM model. If they differed, say which one you trusted and why.",
+          "**Then:** Who approved the fix, and what records back it up? **You say:** The designer of record answered the RFI, the trade resubmitted its shop drawing, and any cost went through a change event. I can name each record by number."
+        ]
+      },
+      {
+        "h": "Owner-furnished equipment, from receipt to warranty",
+        "tier": "less",
+        "p": "Under OFCI, owner furnished and contractor installed, the owner buys long-lead gear such as switchgear, generators and UPS systems, and the contractor installs it. Each handoff needs a named owner in the contract, agreed in writing before the gear ships: who witnesses the factory test, who books the delivery, who receives it and inspects it for damage, who stores and protects it on site, who sets and connects it, who brings the vendor's technician for startup, and when the warranty starts. The start of the warranty is a common dispute, because months can pass between delivery and use. The contract terms for equipment buys, such as OFCI, change orders and back charges, are in Procurement and sourcing."
+      },
+      {
+        "h": "Checking a design and judging materials",
+        "tier": "less",
+        "ul": [
+          "**Reviews at set points**, each with entry and success criteria, as in Design reviews and the quality plan, in Agile, Scrum and hybrid delivery.",
+          "**Shop drawings and submittals**: the contractor checks them for accuracy, completeness and compliance with the contract before submitting, and work done before approval is at its own risk. FAR 52.236-21 adds that approval does not relieve the contractor of errors or omissions in them.",
+          "**Materials**: compare product data and samples with the specification, ask for test reports, and build a mockup for anything seen or hard to change.",
+          "**Inspection**: under FAR 52.246-12, the contractor keeps an inspection system and records, government inspections do not take that duty away, and rejected work is fixed or replaced at the contractor's cost. Acceptance is final, except for hidden defects, fraud, gross mistakes amounting to fraud, and warranty rights."
+        ]
+      },
+      {
+        "h": "Follow-up chain: design, procurement and materials",
+        "tier": "less",
+        "ol": [
+          "**They ask:** How do you verify that a design is right? **You say:** Reviews at set points with criteria agreed beforehand, a second engineer checking the main calculations, and the people who will build, test and run it in the review. Each finding gets an owner and a date.",
+          "**Then:** A long-lead item is late from the supplier. What do you do? **You say:** Trace what it feeds, model the delay in a copy, and resequence. With the buyer, push the supplier for a firm date and look at other sources or a temporary unit.",
+          "**Then:** How do you judge construction materials? **You say:** Against the specification: product data, samples, test reports, and a mockup for anything that is seen or hard to change. Rejected material is replaced at the contractor's cost."
+        ]
+      },
+      {
+        "h": "Power and cooling: the order of work for a reliability target",
+        "tier": "less",
+        "p": "The redundancy target, such as N+1 or 2N, decides what must be built and tested before load arrives; the levels are in Redundancy: what each level survives, in Data center and colocation basics. Plan the order so each path can be energized and tested on its own and then together: path A, then path B, then the transfer between them in the integrated systems test. Cooling needs permanent power before its own functional tests, and the halls need cooling before load banks heat them, so the cooling plant's power comes early. On a campus built in phases, every tie-in to live equipment needs a planned shutdown with a written method of procedure, so that the halls in use keep their redundancy."
+      },
+      {
+        "h": "What makes a hyperscale program different",
+        "tier": "less",
+        "ul": [
+          "**Scale and repeats**: several large buildings on one campus, built from one standard design. One contractor's campus for a hyperscale client has five buildings of twelve data halls each, about 250 MW of IT load, and each building follows a standardized deployment model so it can be repeated quickly.",
+          "**Phased turnover**: halls and buildings are handed over in phases, so the owner adds capacity as demand grows, while the next phase is still being built.",
+          "**The owner buys early**: long-lead electrical and mechanical gear is bought by the owner or through an early procurement plan, often as OFCI.",
+          "**What it means for a project manager**: the same schedule logic repeats, so lessons from building 1 should shorten building 2, and supply of the standard equipment drives every phase."
+        ]
+      },
+      {
+        "h": "EPC sequencing in the schedule",
+        "tier": "less",
+        "p": "In engineering, procurement and construction (EPC) work, the schedule links the three. An equipment order cannot be placed before its specification is issued; the foundations and connections need the vendor's certified drawings; construction needs drawings issued for construction; and installation waits for delivery. So model engineering deliverables, the purchase order, vendor drawings, fabrication, the factory test and shipping as activities with links, not as dates on a list. A late drawing then shows its real effect on the delivery and the install."
+      },
+      {
         "h": "What interviewers look for",
         "tier": "less",
         "p": "Postings for data center TPM jobs ask for a working knowledge of construction milestones and of how they move other dates, such as network deployment. One forum account of a data center program manager loop (2023) says interviewers expect a solid grasp of the domain and of how your work affects other teams, not expert depth, and that a round may ask you to plan a program's phases and workstreams. That is one report, so treat it as a hint."
@@ -3316,6 +4411,26 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "iRecruit: hiring construction schedulers for data centers",
         "url": "https://www.irecruit.co/insights/hiring-construction-schedulers-data-centers-p6-skills-pay",
         "why": "A recruiter's P6 build-and-update test and a switchgear delay scenario (advice to employers, not a candidate report)"
+      },
+      {
+        "title": "Procore: Create coordination issues from Clash Manager",
+        "url": "https://support.procore.com/products/online/user-guide/project-level/create_coordination_issues",
+        "why": "Coordination issues created from Navisworks clashes, with type, assignee, due date, location and trade"
+      },
+      {
+        "title": "FAR 52.236-21, Specifications and Drawings for Construction",
+        "url": "https://www.acquisition.gov/far/52.236-21",
+        "why": "Shop drawings: the contractor's check before submitting; approval does not relieve errors"
+      },
+      {
+        "title": "FAR 52.246-12, Inspection of Construction",
+        "url": "https://www.acquisition.gov/far/52.246-12",
+        "why": "The contractor's inspection system, rejected work, when acceptance is final"
+      },
+      {
+        "title": "Haskell: campus for a confidential hyperscale technology provider",
+        "url": "https://www.haskell.com/project/confidential-hyperscale-technology-provider/",
+        "why": "One contractor's example: five standard buildings, phased turnover, long-lead procurement, CMAR"
       }
     ]
   }

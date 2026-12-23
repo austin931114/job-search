@@ -94,7 +94,7 @@
           ["0", "Story, task, bug", "One requirement from the user's view, a piece of work, or a problem"],
           ["-1", "Subtask", "A step inside one item"]
         ] },
-        "A level added above epic, often called an initiative, sits at the top. Atlassian calls these work types; older pages say issue types. [[jira-levels]]",
+        "On Premium and Enterprise plans, a new level is added at the top, above epic. Atlassian now calls these work types; its page addresses still say issue types. [[jira-levels]]",
         { title: "What a BRD usually holds", items: [
           "The goal and the business reason, and how success will be measured.",
           "Scope: what is in, and what is out.",
