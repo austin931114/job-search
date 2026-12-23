@@ -131,15 +131,22 @@ In order of importance:
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Bash or PowerShell scripting, and the likely test.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: troubleshooting escalations with limited direction.
 - More important: [Linux in short](../../site/subject.html?id=linux-short) `linux-short`: Windows Server or Linux administration is required, and Alarm.com engineering loops report Linux questions.
-- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the posting asks for a programming language, and HackerRank tests appear in Alarm.com engineering loops.
+- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the posting asks for a programming language, HackerRank tests appear in Alarm.com engineering loops, and one 2024 phone screen held two coding questions ([18]).
+- More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: HackerRank is the test platform named in Alarm.com engineering reports from 2019 to 2025 ([10], [13]).
+- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: ask which test this team sends and its rules; one reported test ran 90 minutes ([10]).
+- More important: [What happens when you open a website](../../site/subject.html?id=open) `open`: a May 2024 Alarm.com engineering phone screen asked how the internet works ([18]).
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: engineering loops end with a behavioral round, once led by a director ([12], [20]).
 - More important: [Docker](../../site/subject.html?id=docker) `docker`: containers in build and release environments.
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure and AKS are named; its Azure topic covers AKS, ACR and Azure Pipelines.
-- More important: [Operating system basics](../../site/subject.html?id=os) `os`: Windows Server and PowerShell are named; it includes the topic on them for a Linux person.
+- More important: [Operating system basics](../../site/subject.html?id=os) `os`: Windows Server and PowerShell are named, with a topic on them for a Linux person; it also covers threads and race conditions, which came up in Alarm.com intern and embedded loops ([21], [20]).
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: the on-call rotation.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: a recent Alarm.com phone screen asked how you use AI ([19]); the posting does not name AI.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Jenkins, Bamboo, ArgoCD, RKE2 and Grafana, which the posting names and your CV does not; its worked examples are support and sales tools, not build tools.
 - Less important: [After the incident](../../site/subject.html?id=postmortem) `postmortem`: blameless reviews.
 - Less important: [Git](../../site/subject.html?id=git) `git`: GitOps starts with Git; the GitOps topics themselves are in `pipeline`.
 - Less important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: defending tool choices.
+- Less important: [Inside Linux: signals, open files and tracing](../../site/subject.html?id=linux-inside) `linux-inside`: the posting asks for Linux administration and troubleshooting, which `linux-short` covers first; no Alarm.com report goes down to signals, file descriptors or strace; no reports either way.
+- Less important: [Infrastructure design for SRE rounds](../../site/subject.html?id=design-infra) `design-infra`: the posting asks you to design pipelines, not systems; a 2024 onsite covered higher-level topics ([12]), but no report names an infrastructure design prompt.
 - Less important: [DevOps and platform interviews, round by round](../../site/subject.html?id=rounds-devops) `rounds-devops`: how these loops run elsewhere.
 - Less important: [CloudFormation and CDK](../../site/subject.html?id=cfn) `cfn`: the posting names Terraform for infrastructure as code and Azure or AWS as clouds, not CloudFormation; no reports either way.
 
@@ -147,6 +154,7 @@ Missing from the site:
 - RKE2, Rancher's Kubernetes that you run yourself, next to AKS: who runs the control plane, upgrades and etcd backups on RKE2. The site covers AKS in its Azure topic but never names RKE2 or Rancher; `worktools` gives only the way to answer about a tool you have not used.
 - Atlassian Bamboo: build plans, stages and deployment projects. The posting lists it next to Jenkins and GitHub Actions; the site covers only those two, and `worktools` does not cover build tools.
 - .NET builds on Windows build agents (dotnet build or MSBuild, NuGet packages), if their builds are .NET, as the C#, PowerShell and Windows Server lines suggest [inferred from JD]. The site's Windows topic covers PowerShell commands and service checks, not builds.
+- Test design for a connected device: how you would test a smart door lock or a video doorbell (normal use, battery and network loss, a firmware update, security), asked in Alarm.com quality engineer loops ([22]) [candidate reports only]; the Tooling Team works with Quality Engineering ([1]). `pipeline` covers the test stages of a pipeline, and no page covers test design for a product.
 
 ## Gaps and how to answer them (Less important)
 

@@ -89,6 +89,7 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: daily Claude Code with tests and human review.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: REST, webhooks, files and error handling; code that reads logs and payload files; its small bank class is the OOP refresher.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`, [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [SQL](../../site/subject.html?id=sql) `sql`: shipped LLM apps; retrieval and RFP drafts "from approved sources"; "a working command of SQL".
+- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names Sovos as vertical software, where AI features must be accurate and easy to audit, and among the employers where AI laws matter more; it also explains seat, usage and outcome pricing and net revenue retention (added to the site 2026-12-23).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the coding warm-up; older engineering loops had a coding test.
 - Less important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`, [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: pilots to products, needs from internal teams, adoption numbers, security questionnaires.
 - Less important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`, [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`, [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`, [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: least privilege, and the nice-to-have GCP, Kubernetes and GitHub Actions; no reports either way.
@@ -97,8 +98,8 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 
 Missing from the site:
 - E-invoicing and tax compliance basics: UBL, CII, Factur-X and Peppol, clearance and e-reporting, France 2026 and ViDA dates. The site has no text on e-invoicing. This research did not verify definitions of the formats, so read the official pages before the live rounds.
-- Building an MCP server: the site explains connecting to and vetting MCP servers, with no build drill.
-- AI governance for internal tools (approved-model lists, data classification, a named owner per tool): partly in `ai-biz`, with little on the specifics.
+- Building an MCP server: the site explains connecting to and vetting MCP servers, and `ind-saas` notes the July 2026 MCP version, with no build drill.
+- AI governance for internal tools (approved-model lists, data classification, a named owner per tool): partly in `ai-biz`; `ind-saas` adds the outside AI laws, but neither covers the internal specifics.
 - Site disagreement that changes what you study: the AI rounds guide's "Probably an aptitude test, not code" guess for Sovos is likely right for step 1, but older loops had a coding test, so keep `code-puzzle` on the list.
 
 ## Gaps and how to answer them (Less important)

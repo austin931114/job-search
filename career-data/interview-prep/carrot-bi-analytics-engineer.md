@@ -5,13 +5,13 @@
 **Report:** [055](../reports/055-carrot-2026-12-21.md)
 **Tracker:** #55, score 4.4/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([3], [4])
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (read as search summaries; all for other Carrot jobs, none for BI or analytics engineering), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 9 employer pages, 9 news and other (4 candidate reports in all, 3 of them from 2025 or 2026); plus 4 source entries that are files in this repository
+**Sources:** 4 Glassdoor reviews (read as search summaries; all for other Carrot jobs, none for BI or analytics engineering), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports, 10 employer pages, 11 news and other (4 candidate reports in all, 3 of them from 2025 or 2026); plus 4 source entries that are files in this repository
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed, peer-tech
-**Evidence strength:** Medium: the posting prints this job's four steps and their lengths, but no candidate report covers a BI or analytics engineer job at Carrot, so what each round asks is inferred.
+**Evidence strength:** Medium: the posting prints this job's four steps and their lengths, and Carrot's feed shows a separate loop printed for each job, but no candidate report in English or Mandarin covers a BI or analytics engineer job at Carrot, so what each round asks is inferred.
 
 ## The 15-minute version (More important)
 
-- The loop is Carrot's own word: a 30-minute recruiter screen, a 45-minute hiring manager interview, 45-minute cross-functional panel interviews, and a 60-minute performance task (as of 2026-11-19; [1]). What each round asks is [inferred from JD]: no candidate report exists for a BI job at Carrot (as of 2026-12-23; [22]).
+- The loop is Carrot's own word: a 30-minute recruiter screen, a 45-minute hiring manager interview, 45-minute cross-functional panel interviews, and a 60-minute performance task (as of 2026-11-19; [1]). Carrot prints a separate loop on each posting, and this is the only open posting seen with a performance task (as of 2026-12-23; [24]). What each round asks is [inferred from JD]: no candidate report exists for a BI job at Carrot, in English or Mandarin (as of 2026-12-23; [22]).
 - The task to practice: 60 minutes of SQL with joins, CTEs and window functions on a table shaped like members or claims, then a small chart and a short written summary [inferred from JD]. First ask whether it is live or take-home, which tools it uses, and whether AI is allowed; the posting's note on AI welcomes careful use of it ([1]).
 - What decides it: SQL models that are correct and reusable, dashboards that leaders trust, basic statistics, and clear explanations for non-technical partners. All are must-haves in the posting ([1]).
 - Biggest gap: dbt and healthcare data, both nice to have; Tableau is the only BI tool named in your CV (as of 2026-12-21; [3]). Honest answer: "I have not used dbt. I already write tested, documented SQL with data quality checks, which is the core of what dbt does, so I expect to learn it fast."
@@ -20,17 +20,19 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 4 steps after the application, about 3 hours of live time; time from application to offer not reported (as of 2026-11-19; [1]). The order of the panel and the task is not stated, and the task may come before or after the panel [inferred from JD].
+Typical: 4 steps after the application, about 3 hours of live time; time from application to offer not reported (as of 2026-11-19; [1]). The order of the panel and the task is not stated: the posting lists the four steps as bullets, with the task last, and the task may come before or after the panel [inferred from JD] ([1]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter screen | 30 minutes | A recruiter | Mission fit, remote setup, pay [inferred from JD] | [1] employer page; [5] [6] employer pages |
+| 1 | Recruiter screen | 30 minutes | A recruiter | Mission fit, remote setup, pay [inferred from JD] | [1] employer page; [6] [24] employer pages |
 | 2 | Hiring manager interview | 45 minutes | The hiring manager | Data models you built, dashboards leaders used, how you check a metric [inferred from JD] | [1] employer page |
 | 3 | Cross-functional panel interviews | 45 minutes | Partners from teams that use reports [inferred from JD] | Conflicting requests, metric definitions, urgent analysis [inferred from JD] | [1] employer page |
 | 4 | Performance task | 60 minutes; live or take-home not stated | Not reported | SQL, a chart or small dashboard, a short summary [inferred from JD] | [1] employer page |
+| 5 | Possible: an executive talk or a hiring manager wrap-up | Not in this posting; 30 and 15 minutes in Carrot's Sr. Data Engineer loop | A leader, or the hiring manager | Fit, and your questions [inferred from JD] | [24] employer page (another job) |
 
 - Carrot says it will share context on the team, business priorities, customers and what success looks like during the process (as of 2026-11-19; [1]).
-- Carrot's candidate FAQ says every process starts with a recruiter talk; other steps may include a hiring manager interview, a performance task, leadership and team interviews, and possibly a cross-functional interview (search summary; the page returned 404 on 2026-12-23; [5]). Other Carrot postings use the same format, for example a 30-minute recruiter screen and then a 30 or 45-minute hiring manager interview (search summary; [6]).
+- Other Carrot postings print their own loops, each starting with a 30-minute recruiter screen and a 30 to 45-minute hiring manager interview (read 2026-12-23; [6], [24]). Carrot's other data loop, for a Sr. Data Engineer (updated 2026-09-17), adds a 45-minute cross-functional panel, a 30-minute executive leadership conversation and a 15-minute hiring manager wrap-up, with no task. This job's list has neither of the last two, so a short extra call is possible but not promised [inferred from JD] (the researcher's inference from that posting). An older Carrot Business Intelligence Analyst listing on job boards gave the same first two steps (search summary, date not shown; [26]).
+- Carrot's candidate FAQ, cited in earlier research, is gone: it returned HTTP 404 at both of its addresses ([5]). Pages at careers.carrot.com belong to a different company called Carrot, so do not use them for this process.
 - Glassdoor reports for other Carrot jobs (search summaries): a Data Engineer reached the hiring manager, then got a respectful rejection (June 2025); a candidate did a take-home and no final interview was set up (job and date not shown); a sales enablement candidate heard nothing after a follow-up call was offered (January 2026); one called the process OK, with a sour ending (July 2025) ([22]) [candidate reports only, 4].
 - Real messages come only from @get-carrot.com addresses ([1]). When you applied, Greenhouse said Carrot uses an AI talent matching tool (as of 2026-12-22; [3]).
 
@@ -115,6 +117,7 @@ In order of importance:
 - More important: [Git](../../site/subject.html?id=git) `git`: the posting names Git as its preferred version control.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting's note on AI asks you to use AI responsibly at work.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: two teams with two numbers.
+- Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: checking the SQL that an AI tool writes is what careful AI use means for a BI engineer; no reports either way, and the posting names AI use only in general.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: timed tasks and the rules on AI at other employers.
 - Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: its small cell terms fit reports that employers see.
 - Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is in Carrot's data engineering postings.
@@ -132,13 +135,13 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md (researched 2026-12-23). Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so every Glassdoor claim rests on search-result text.
+Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md and, for sources 24 to 26 and the FAQ check, pass-2-group-4-canvas-capital-one-carrot-chainguard-chooch.md in the same folder (both researched 2026-12-23). The second pass searched 1point3acres, Zhihu and Xiaohongshu for "Carrot Fertility" and found nothing. On 1point3acres, 胡萝卜 ("carrot") is a nickname for Instacart, so its "carrot" hits are not this employer ([25]). Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so every Glassdoor claim rests on search-result text.
 
 1. Carrot, "Business Intelligence Analytics Engineer" (Greenhouse posting), https://job-boards.greenhouse.io/carrotfertility/jobs/6144245004, updated 2026-11-19, read 2026-12-23 through the saved copy in [2]. employer page
 2. Repository file: career-data/jds/055-2026-12-21_carrot_business-intelligence-analytics-engineer.md (saved copy of [1], fetched 2026-12-21 from the Greenhouse API), read 2026-12-23.
 3. Repository file: career-data/reports/055-carrot-2026-12-21.md (evaluation report, 2026-12-21; status line 2026-12-22), read 2026-12-23.
 4. Repository file: career-data/data/applications.md, row 55 (tracker), read 2026-12-23.
-5. Carrot, Candidate FAQs, https://get-carrot.com/carrot-careers/candidate-faq, search-result text only; returned 404 when opened on 2026-12-23. employer page
+5. Carrot, Candidate FAQs, no longer online: HTTP 404 at get-carrot.com/carrot-careers/candidate-faq in the first pass and at web.get-carrot.com/carrot-careers/candidate-faq on 2026-12-23 (addresses left unlinked on purpose); its earlier text was seen only in search results and is no longer used here. employer page (gone)
 6. Carrot, job board on Greenhouse (other postings with the same step format), https://job-boards.greenhouse.io/carrotfertility, search-result text only, seen 2026-12-23. employer page
 7. Carrot, data engineering postings on Greenhouse, for example https://job-boards.greenhouse.io/carrotfertility/jobs/5686409004, search-result text only (stack named across several postings), seen 2026-12-23. employer page
 8. Carrot, careers page, https://get-carrot.com/company/careers, read 2026-12-23. employer page
@@ -157,3 +160,6 @@ Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-c
 21. CB Insights, Carrot Fertility, https://www.cbinsights.com/company/carrot-fertility, search-result text only, seen 2026-12-23. news and other (aggregator)
 22. Glassdoor, Carrot Fertility interview reviews (4 reviews for other jobs, search-result text only), https://www.glassdoor.com/Interview/Carrot-Fertility-Interview-E2522490-RVW102167033.htm, https://www.glassdoor.com.hk/Interview/Carrot-Fertility-Interview-E2522490-RVW102072009.htm and https://www.glassdoor.com.mx/Entrevista/Carrot-Fertility-Entrevista-E2522490-RVW101999696.htm, seen 2026-12-23. candidate reports
 23. Repository files: research/32-bi-analytics-engineer-interviews-2026-12-22.md and research_notes/bi-ae-interviews-2026-12-22/accounts.tsv (BI and analytics engineer rounds across employers, 2026-12-22).
+24. Carrot Fertility job board on Greenhouse, public API, https://boards-api.greenhouse.io/v1/boards/carrotfertility/jobs?content=true, postings updated 2026-08-08 to 2026-12-17, read 2026-12-23 in two parts (the Software Engineer section was cut); loops seen for a Sr. Data Engineer, a Sr. Security Operations Manager, a People Systems and Payroll Analyst and a Product Design Lead. employer page
+25. 1point3acres, Instacart threads found by the 胡萝卜 nickname, https://www.1point3acres.com/bbs/thread-1124265-1-1.html and https://www.1point3acres.com/bbs/thread-721278-1-1.html, search-result text only, seen 2026-12-23; not Carrot Fertility. news and other (false hits)
+26. Older Carrot Business Intelligence Analyst listings, https://weworkremotely.com/remote-jobs/carrot-business-intelligence-analyst and https://builtin.com/job/data/business-intelligence-analyst/73423, dates not shown, search-result text only, seen 2026-12-23; no longer in Carrot's feed. news and other (job boards)

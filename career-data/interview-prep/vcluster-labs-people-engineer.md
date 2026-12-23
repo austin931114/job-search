@@ -96,6 +96,7 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [Statistics and experiments](../../site/subject.html?id=stats) `stats`: weekly dashboards, and a useful forecast versus a misleading one.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the structured panel and the executive interview.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: the one report asked how the kubelet and the API server work.
+- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names vCluster Labs among developer software companies and among the employers where AI laws matter more; its rules topic covers GDPR and data processing agreements, the EU AI Act's rules for AI in hiring, and Colorado's 2027 law on automated employment decisions, which all bear on an HR agent (added to the site 2026-12-23).
 - Less important: [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks` (a webhook that fires twice), [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`, [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (its JavaScript and TypeScript part), [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: named in the posting; no reports either way.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; The Challenge may be a technical assessment of unknown kind.
@@ -103,10 +104,10 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 
 Missing from the site:
 - HR systems and people data: an applicant tracking system such as Ashby, an HR system such as Rippling, equity records in Carta, recruiting funnel numbers.
-- Privacy for employee data across countries (pay, performance, GDPR): GDPR appears only in passing in the healthcare data subject.
+- Privacy for employee data across countries (pay, performance): `ind-saas` now covers GDPR, data processing agreements and the AI laws on hiring from a vendor's side; how a company handles its own employees' data across countries is still missing.
 - Building on Cloudflare Workers.
 - A Slack bot with ticket hand-off (Jira Service Management or Zendesk).
-- Building an MCP server: the site covers connecting to and vetting one, not building one.
+- Building an MCP server: the site covers connecting to and vetting one, and `ind-saas` notes the July 2026 MCP version, but nothing covers building one.
 - Attrition and time-to-fill forecasting with small data.
 - Employer of record (EOR) basics.
 
