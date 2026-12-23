@@ -1853,8 +1853,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "The total rises with more requests at once, until the server is full. That is why servers batch requests.",
-      "Load does not change what the model writes. The length comes from the prompt and the limits you set.",
-      "The KV cache holds the keys and values of one request's own tokens. It does not hold answers for other users."
+      "Load does not make the answers longer. The length comes from the model, the prompt and the limits you set.",
+      "The KV cache holds the keys and values of the text processed so far. It does not hold finished answers to hand to other users."
     ],
     "s": "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html",
     "from": [

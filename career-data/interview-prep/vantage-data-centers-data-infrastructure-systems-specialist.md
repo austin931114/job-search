@@ -15,11 +15,11 @@
 ## The 15-minute version (More important)
 
 - What decides it: keeping power meter data correct from the building systems to each customer's monthly bill. That means SQL on large volumes of interval meter data, tracing a wrong number back through site meters, BMS and Ignition, the acquisition layers and PostgreSQL or SQL Server/Historian, approved fills for missing readings, safe schema changes through Liquibase and CI/CD, and mock bill checks for new buildings (as of 2026-12-15; [1]).
-- The steps: the closest report, an analyst, had an HR screen, a manager interview, a technical interview with a case study, then three competency-based behavioral interviews (CBBI) over several months (year not visible; [10]) [candidate reports only]. The case content is not reported.
+- The steps: the closest report, an analyst, had an HR screen, a manager interview, a technical interview with a case study, then three competency-based behavioral interviews (CBBI) over several months (September 2024; [10]) [candidate reports only]. The case content is not reported.
 - The one exercise: "Find the missing 15-minute readings for each meter in a billing month, then total each customer's energy." Build the expected list of intervals (generate_series in PostgreSQL), anti-join it to the readings, handle duplicates and the daylight saving days in March and November, and mark every filled value for the audit [inferred from JD].
 - Biggest gap and answer: the database years are partial, Go and Java are missing, and Liquibase and Azure DevOps are partial (as of 2026-12-15; [2]). Give the dated history plainly, then go to depth: the SQL Server ETL and 20% warehouse gain at Yatta Ops, the validation checks, the lost-rows fix ([2]). Then: "I have not written Go or Java; C# is my nearest typed language. For schema changes I have used Alembic, which works like Liquibase: an ordered list of changes and a table that records which ones ran."
 - Values, by their names: Trust, Accountability, Respect and Agility (as of 2026-12-23; [3]). The posting adds "We operate with No Ego and No Arrogance" (as of 2026-12-15; [1]). Reported questions ask for a time you showed one value to solve a problem ([10]) [candidate reports only].
-- Site and pay: the posting lists Denver, Ashburn VA, New Albany OH and Santa Clara CA, 3 days a week on site, and pays $110,000 to $115,000 base plus bonus on Colorado data; the Workday record lists VA11 (as of 2026-12-15; [1] [2]). Ask whether the job can be based at Ashburn (VA11) and what the Virginia range is.
+- Site, pay and status: still open and taking applications on 2026-12-23, posted 2026-12-15; based in Denver (CO11), Ashburn VA (VA11), New Albany OH or Santa Clara CA, 3 days a week on site; $110,000 to $115,000 base plus bonus on Colorado data, which may vary by location (as of 2026-12-23; [1] [17]). Ask whether the job can be based at Ashburn (VA11) and what the Virginia range is.
 - Why Vantage: 40 campuses in 26 markets (as of 2026-12-23; [5]), and a $2 billion, 192 MW Stafford County campus (VA4) whose first building is due in late 2027 (as of 2025-11-06; [6]). Every new building needs its meters mapped and mock bills checked before billing starts, which is this job [inferred].
 
 ## Interview steps, in order (More important)
@@ -31,7 +31,7 @@ Typical: 3 to 4 conversations for most roles; several months for the analyst; on
 | 1 | HR or recruiter screen | Phone; length not reported | HR or a recruiter | Background, site, pay, database years | [9] [10] [candidate reports only] |
 | 2 | Hiring manager | Not reported | Likely a Business Operations or Utility Billing manager [inferred] | How you find a wrong bill; the monthly cycle | [10]; [inferred from JD] |
 | 3 | Technical interview with a case study | Not reported | Not reported | SQL on meter data, tracing faults, a schema change [inferred from JD] | [10] [candidate reports only] |
-| 4 | Three CBBI interviews | Behavioral; one 2024 CBBI had a panel of four | Several interviewers | The four values | [10] [candidate reports only] |
+| 4 | Three CBBI interviews | Behavioral; in one July 2024 loop, 4 people, 45 minutes per conversation | Several interviewers | The four values | [10] [candidate reports only] |
 
 ## What each round tests, and how to prepare (More important)
 
@@ -45,7 +45,7 @@ Typical: 3 to 4 conversations for most roles; several months for the analyst; on
 - Your angle: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (counts compared with the source before trusting a report); [Automation] Validation automation at Stampin' Up! (checks on every load; validation time cut 50%).
 
 ### Technical interview and case study (More important)
-- Reported: a case study whose content is not described (analyst, year not visible; [10]); a Denver technical round in 2025 asked how you would handle a specific situation and was not difficult (as of 2025; [10]) [candidate reports only].
+- Reported: a case study whose content is not described (analyst, September 2024; [10]); a Denver technical round in 2025 asked how you would handle a specific situation and was not difficult (as of 2025; [10]) [candidate reports only].
 - The case is likely a data or process problem from the job, such as matching meter data to a utility bill or onboarding a new building's meters [inferred from JD].
 - Chains to prepare [inferred from JD]:
   - Missing readings and monthly totals (above). Follow-ups: interval energy versus a cumulative register; meter multipliers; time zones; peak demand as the highest 15-minute value; tying the total to the utility's invoice.

@@ -653,7 +653,7 @@
       group: "ai",
       imp: "more",
       title: "How a language model works",
-      why: "In the question bank of 2026-12-23, 4 of 417 rows ask how a model works or how it is served, all for forward deployed and applied AI roles [[qb3_bank]]. Databricks and Mistral AI asked what a transformer is [[qb3_dbx_ai qb3_mistral_arch]]. Mistral AI also asked what the KV cache is, in an intro call, and about latency against requests per second when you serve a model. Each of those two rests on one report [[qb3_mistral_kv qb3_mistral_rps]]. Two solutions architect screens asked what generative AI is, or how AI differs from machine learning. More important for forward deployed and AI roles. For other solutions rounds, the 60-second answer is enough.",
+      why: "In the question bank of 2026-12-23, 4 of 417 rows ask how a model works or how it is served, all for forward deployed and applied AI roles [[qb3_bank]]. Databricks and Mistral AI asked what a transformer is [[qb3_dbx_ai qb3_mistral_arch]]. Mistral AI also asked what the KV cache is, in an intro call, and about latency against requests per second when you serve a model. Each of those two rests on one report [[qb3_mistral_kv qb3_mistral_rps]]. Two solutions architect interviews asked what generative AI is, or how AI differs from machine learning, both seen only in search summaries. More important for forward deployed and AI roles. For other solutions rounds, the 60-second answer is enough.",
       what: "A language model reads text as tokens, which are pieces of words, and writes its answer one token at a time. In each layer, attention lets each token take in the tokens before it. Serving has two phases. Prefill reads the whole prompt in one pass and sets the time to the first token. Decode writes the answer one token per step and sets how fast the text flows. A server that runs many requests together gets more done in total, but each user waits a little longer.",
       terms: ["llm-token", "context-window", "ml-inference", "latency-and-throughput", "prompt-caching"],
       table: {
@@ -686,7 +686,7 @@
       ],
       checks: [
         "\"The model looks the answer up.\" It predicts the next token.",
-        "Calling the KV cache a cache of answers. It holds the keys and values of one request's tokens.",
+        "Calling the KV cache a cache of answers. It holds the keys and values of the text processed so far.",
         "Promising the lowest latency and the most requests per second at the same time."
       ],
       next: [
@@ -699,7 +699,7 @@
       basis: "know",
       deep: [
         "**The paper.** The transformer was built on attention alone, without the step-by-step loops of older models. That let the work run in parallel and made training faster [[qb3_attn]]. The math is in Transformers and self-attention, and how they differ from RNNs and LSTMs, in the applied AI engineer guide.",
-        "**The dials on a server you run.** In vLLM, fewer requests at once means less waiting for each and less in total. When the cache is full, the server pauses some requests and computes them again later. Its scheduler runs the decode steps first and fits prefill around them. A smaller token budget for each step helps the time between tokens, and a larger one helps the first token and the total [[qb3_vllm_tune]].",
+        "**The dials on a server you run.** Fewer requests at once means less waiting for each and less output in total [[qb3_nim]]. In vLLM, when the cache is full, the server pauses some requests and computes them again later. Its scheduler runs the decode steps first and fits prefill around them. A smaller token budget for each step helps the time between tokens, and a larger one helps the first token and the total [[qb3_vllm_tune]].",
         "**Hosted or your own.** On a hosted API, the provider's model and your prompt set the speed and the price. On your own GPUs, you choose the trade-off, and you pay for idle hours too. Ask which one they run before you talk about tuning."
       ],
       s: "qb3_attn qb3_hfcache qb3_paged qb3_vllm_tune qb3_nim qb3_bank",

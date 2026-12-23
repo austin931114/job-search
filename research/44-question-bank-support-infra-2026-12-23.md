@@ -2,7 +2,7 @@
 
 ## 1. The short version
 
-481 interview questions reported from 2024 to 2026 were each matched to the study site and scored. They cover 5 role groups: technical support engineers at software vendors other than Amazon, technical account managers (TAM), DevOps and platform engineers, site reliability engineers (SRE), and IT analysts and technicians. **Before today's fill the site had 229 Covered, 190 Shallow and 62 Missing. After it, the counts are 449 Covered, 19 Shallow and 13 Missing** ([counts][counts]). The most asked topic is **troubleshooting a broken system out loud, in 65 rows**, and all of them are now Covered. Of the 32 rows still open, the 2 largest groups are questions about a single employer's own product (11 rows: Salesforce Apex, Workday, Epic, Oracle CX sales and others) and harder or live coding (6 rows: writing a proxy and a load balancer, LeetCode medium to hard puzzles, timed tests). Amazon is covered in [research/43][r43] and is not repeated here.
+481 interview questions reported from 2024 to 2026 were each matched to the study site and scored. They cover 5 role groups: technical support engineers at software vendors other than Amazon, technical account managers (TAM), DevOps and platform engineers, site reliability engineers (SRE), and IT analysts and technicians. **Before today's fill the site had 229 Covered, 190 Shallow and 62 Missing. After it, the counts are 449 Covered, 19 Shallow and 13 Missing** ([counts][counts]). The review later the same day moved them to 460 Covered, 15 Shallow and 6 Missing ([Review 2026-12-23](#11-review-2026-12-23)). The most asked topic is **troubleshooting a broken system out loud, in 65 rows**, and all of them are now Covered. Of the 32 rows still open, the 2 largest groups are questions about a single employer's own product (11 rows: Salesforce Apex, Workday, Epic, Oracle CX sales and others) and harder or live coding (6 rows: writing a proxy and a load balancer, LeetCode medium to hard puzzles, timed tests). Amazon is covered in [research/43][r43] and is not repeated here.
 
 **To study, you don't need this note. Open [the start page](../site/index.html)** and choose the job and the round. The ranked lists are in [Study these first](#8-study-these-first).
 
@@ -16,7 +16,7 @@ Site items are written `guide#topic`. For example, `support#r-method` is the top
 **What this changes from [research/35][r35].** That check worked from the top down, asking what a support curriculum should hold. Its 10 first topics centered on AWS: Leadership Principle stories, TCP, DNS, load balancer 5xx errors, deployment strategies, CloudFormation and Terraform, ECS and EKS, IAM, and Linux under pressure. This check worked from the bottom up, counting what interviews outside Amazon really asked, and it changes the picture in 3 ways:
 1. **The order is different.** Troubleshooting out loud leads (65 rows). Next come Kubernetes and Linux (38 each), the resume walk-through (37) and the employer's own product (36). TCP and DNS are still asked, but inside networking basics (28 rows). Cloud services with Terraform rank 13th (28 rows, 23 of them DevOps and platform).
 2. **Gaps it kept on purpose are in fact asked.** research/35 left out kernel-depth OS internals for Google and Meta SRE, algorithm puzzles, HackerRank-style coding, Wi-Fi and VPN client problems, and TAM presentation practice. The bank has 22 rows on Linux internals (19 of them SRE), 32 on algorithm puzzles, 35 on practical scripts, 25 on IP, subnets, VPN, DHCP and Wi-Fi, and 16 on TAM account work. Today's fill added them: the subject `linux-inside`, the SRE coding and design topics with tested practice files, `network#usernet`, and the TAM account and presentation topics.
-3. **2 of its gaps stay open.** Power Platform is still Shallow (TAM-32), and no dated question from a Northern Virginia county interview was found.
+3. **1 of its gaps stays open.** No dated question from a Northern Virginia county interview was found. Power Platform (TAM-32), the second one, is now Covered by the guide section "SharePoint and the Power Platform" (`psk-power`), which another session wrote the same day.
 
 ## 2. Question counts
 
@@ -36,13 +36,13 @@ Rows by source type and role group ([counts][counts]):
 | Blind | 0 | 0 | 0 | 12 | 0 | 12 |
 | Employer page | 4 | 0 | 0 | 0 | 0 | 4 |
 
-- **By year:** 2024: 136 rows; 2025: 220; 2026: 125.
+- **By year:** 2024: 136 rows; 2025: 220; 2026: 125. A date written as a range "A to B" counts in year B and any other date in its first year, so the 21 TAM rows dated "2024-26" count as 2024. Counted by the first year of every date, the numbers are 138, 229 and 114.
 - **By how each row was read:** 163 from a fetched page, 135 read in the built-in browser, and **183 seen only as a search snippet**.
 - **Employers with 8 or more rows:**
   - Google 59, Microsoft 51, Meta 42, Cloudflare 18, Datadog 14.
   - Snowflake 13, Apple 13, MongoDB 12, Bloomberg 10, Atlassian 10.
   - Siemens 9, Salesforce 9, Redis 9, New Relic 8.
-  - Rows without a named employer: 29 marked "Not named" (28 from DevOps blogs, 1 from an SRE blog), 17 marked "not shown" (IT rows: 12 from a vendor, 5 from Glassdoor), and 9 from a vendor guide.
+  - Rows without a named employer: 30 marked "Not named" (29 from DevOps blogs, DEV-13 among them as "Not named (two interviews)", and 1 from an SRE blog), 17 marked "not shown" (IT rows: 12 from a vendor, 5 from Glassdoor), and 9 from a vendor guide.
 
 **How strong the evidence is.** Read the counts as a floor, and read the weak spots below before you lean on them:
 - **Glassdoor, Reddit, Blind and 1point3acres blocked automated reading**, so 183 rows come from search snippets. A snippet gives the opening question and seldom the follow-ups.
@@ -128,7 +128,7 @@ A row can count under several topics, so the row counts below add up to more tha
 - **Follow-ups:** the vendor chains go from `kubectl describe` to the last state and exit code (137 against 1), then `kubectl logs --previous`, then a liveness probe whose timeout keeps killing a healthy app (DEV-86, DEV-87). Platform loops add "why this design, what if it fails, how would you scale it" ([NVIDIA platform report][lc-nv]).
 
 **3. Linux commands, a slow server, a full disk.** Covered: all 38.
-- **Where:** `linux#commands`, `linux#load`, `linux#full`, `linux#zombie`, the scenarios `sc-cpu` and `sc-full`, the drill, and the guide section `sup-linux`.
+- **Where:** the Linux guide's "Commands by question" list, `linux#load`, `linux#full`, `linux#zombie`, the scenarios `sc-cpu` and `sc-full`, the drill, and the guide section `sup-linux`.
 - **Follow-ups:** `df` and `du` disagree, a process stuck in D state, exit code 137 (Google, vendor). A site is down, the interviewer changes the details as you go, and the root cause is a full disk (Meta, SRE-27). Hands-on: SSH into a test server and work with commands (PagerDuty, TSED-43).
 
 **4. Your resume, yourself, a project.** Covered: all 37.
@@ -302,7 +302,7 @@ New items were tagged by the same rule when they were written:
   - IT guide blocks: blue screens, Outlook and Exchange, phishing, and remote help.
 - **Less important:**
   - `azvm`, `splunk`, `redis`, `mongo` and `cap`, each with a `why` line; `redis` and `mongo` are More important if the employer makes that database.
-  - `sre-wildcard`, `sre-kv` and `sre-fleet`, which come from 1 report each.
+  - `sre-wildcard` and `sre-fleet`, which come from 1 report each, and `sre-kv`, which comes from 2 (one of them asks only for the `listen` call).
   - `sre-shortener`, which no row asks for. It stays as a warm-up.
   - The Teams and Power Platform block.
   - The `it-pc` block "A Mac that is slow" and the breach steps in `sup-websec`, 1 vendor row each. For an IT desk that supports Macs, treat the Mac block as More important.
@@ -341,7 +341,7 @@ Some tags were left alone on purpose. `network#switch` and `network#arp` stay Le
 | Rank | Topic | Rows | Where on the site |
 |---|---|---|---|
 | 1 | Troubleshooting out loud; named in 28 of 32 saved postings ([depth][depth]) | 65 | `support#r-method`, then `support#r-broken` and each guide's scenarios |
-| 2 | Linux under load, then Linux internals | 38 and 22 | `linux#load`, `linux#full`, `linux#commands`; then the subject `linux-inside` (`linux#kernel`, `linux#signals`, `linux#fds`, `linux#vmstat`, `linux#strace`) |
+| 2 | Linux under load, then Linux internals | 38 and 22 | `linux#load`, `linux#full`, the Linux guide's "Commands by question" list; then the subject `linux-inside` (`linux#kernel`, `linux#signals`, `linux#fds`, `linux#vmstat`, `linux#strace`) |
 | 3 | Your resume and project, and stories that end in a Reflection | 37 and 33 | `support#y-resume`, `support#y-stories`, `support#y-reflect`; prompts sup-b18 to sup-b22 |
 | 4 | The employer's own product | 36 | `devops#ddagent`, `devops#newrelic`, `devops#splunk`, `db#redis`, `db#mongo`, `devops#azvm`; plus a free account or local install before the loop ([q-tsea][q-tsea], an inference there) |
 | 5 | Practical scripts | 35 | `devops#sre-files`, `devops#sre-bigdata`, the `sup-scripts` cards; tasks 1 to 7 in `labs/support/coding_tasks.py` |
@@ -386,18 +386,18 @@ Some tags were left alone on purpose. `network#switch` and `network#arp` stay Le
 
 ## 9. Still open
 
-**32 rows are still open: 19 Shallow and 13 Missing.** They fall into 8 groups:
+**32 rows were still open after the fill: 19 Shallow and 13 Missing.** The review on 2026-12-23 closed 11 of them and moved 3 from Missing to Shallow, so **21 are open now: 15 Shallow and 6 Missing**. The Rows column marks each change ("now C" for Covered, "now S" for Shallow). They fall into 8 groups:
 
 | Group | Rows (status) | What is asked | Why it is still open | What would close it |
 |---|---|---|---|---|
-| Salesforce platform code | TSEA-27 (M), TSEA-28 (M), TSEA-29 (M) | An HTTP callout from Apex; Lightning Web Components lifecycle hooks; Apex triggers | 1 employer's own developer platform, left out on purpose | Salesforce's own docs, only if a Salesforce support loop comes up |
-| Programming basics | TSEA-23 (M), TSEA-24 (M), TSEC-44 (M) | Inheritance and polymorphism; overloading against overriding; "What is Java?" | Programming theory, asked by 2 employers; it belongs with the coding material | A short topic or term cards, if a developer support role comes up |
-| Other single-employer products and systems | IT-14 (S), IT-16 (M), TAM-25 (M), TAM-32 (S), TAM-44 (S), TSEC-60 (M), TSED-48 (S), SRE-97 (M) | Epic configuration; Workday security roles; Microsoft IoT, SaaS and on-premises products; Power Platform; Elastic partners; Oracle CX sales; a Redis lab; a low-latency network card brand | Each is 1 employer or 1 product. The Power Platform text covers environments and data policies, not licensing or customer use cases. For Redis the site gives a lab plan, not a written lab | Read the employer's product docs once an interview is booked. A Redis lab in `labs/support/` (1 primary, 1 replica, 3 Sentinels, a forced failover) would close TSED-48. TAM-44 belongs with `se#partner` in the solutions guide |
-| Harder and live coding | DEV-68 (S), DEV-70 (S), SRE-34 (S), SRE-89 (M), SRE-90 (M), TSEA-34 (S) | LeetCode medium to hard; 3 timed simulation tasks; a Robot Room Cleaner variant; write a transparent proxy, then a load balancer; the GitLab live bug-fix | The brief rules out a coding course, so the site stops at easy to medium tasks with tests and a tested key-value server. GitLab's bug-fix tasks are not public; `linux#sc-gitlab` covers the server side only | 3 simulation tasks with tests (a queue at a counter, an elevator, a rate limiter over time); a grid exploration task (depth-first search with backtracking); a proxy and balancer exercise built on `devops#sre-kv`, if live socket coding comes up |
+| Salesforce platform code | TSEA-27 (M, now S: `se#sfdc` explains Apex, not callouts), TSEA-28 (M, now C: a `se#sfdc` follow-up on the two hooks), TSEA-29 (M, now C: `se#sfdc` explains triggers and governor limits) | An HTTP callout from Apex; Lightning Web Components lifecycle hooks; Apex triggers | 1 employer's own developer platform, left out on purpose | Salesforce's own docs, only if a Salesforce support loop comes up |
+| Programming basics | TSEA-23 (M, now C), TSEA-24 (M, now C): two `web#code-cs` follow-ups from Oracle's Java tutorial; TSEC-44 (M) | Inheritance and polymorphism; overloading against overriding; "What is Java?" | Programming theory, asked by 2 employers; it belongs with the coding material | A short topic or term cards, if a developer support role comes up |
+| Other single-employer products and systems | IT-14 (S), IT-16 (M), TAM-25 (M), TAM-32 (S, now C: `psk-power`), TAM-44 (S), TSEC-60 (M), TSED-48 (S), SRE-97 (M) | Epic configuration; Workday security roles; Microsoft IoT, SaaS and on-premises products; Power Platform; Elastic partners; Oracle CX sales; a Redis lab; a low-latency network card brand | Each is 1 employer or 1 product. The Power Platform text covers environments and data policies, not licensing or customer use cases. For Redis the site gives a lab plan, not a written lab | Read the employer's product docs once an interview is booked. A Redis lab in `labs/support/` (1 primary, 1 replica, 3 Sentinels, a forced failover) would close TSED-48. TAM-44 belongs with `se#partner` in the solutions guide |
+| Harder and live coding | DEV-68 (S), DEV-70 (S, now C: simulations with tests in `coding#aitasks`, and `coding#ratelimit`), SRE-34 (S), SRE-89 (M, now S), SRE-90 (M, now S): `devops#sre-kv` explains the proxy and the balancing methods, with a written proxy answer, but no tested code; TSEA-34 (S) | LeetCode medium to hard; 3 timed simulation tasks; a Robot Room Cleaner variant; write a transparent proxy, then a load balancer; the GitLab live bug-fix | The brief rules out a coding course, so the site stops at easy to medium tasks with tests and a tested key-value server. GitLab's bug-fix tasks are not public; `linux#sc-gitlab` covers the server side only | 3 simulation tasks with tests (a queue at a counter, an elevator, a rate limiter over time); a grid exploration task (depth-first search with backtracking); a proxy and balancer exercise built on `devops#sre-kv`, if live socket coding comes up |
 | Design depth | DEV-67 (S), SRE-93 (S) | A self-scaling multi-tenant Kubernetes platform; low-level design patterns such as Factory | DEV-67 has only the building blocks in `devops#scale`; no primary source was checked for design patterns | A worked platform design in the design guide; a checked card on common design patterns |
-| AWS networking chain | DEV-13 (S), DEV-15 (S), DEV-16 (S) | A static and a dynamic site and the Route 53 record; 2 VPCs talking; is an instance public by default | The AWS-only network topics belong to another session, and 19 of them still lack a follow-up chain | Add `next` rows to `network#peer`, `network#subnet`, `network#eip` and the internet gateway topic |
+| AWS networking chain | DEV-13 (S, now C), DEV-15 (S, now C), DEV-16 (S, now C): the review added a `next` row to each of `network#eip`, `network#peer` and `network#subnet` | A static and a dynamic site and the Route 53 record; 2 VPCs talking; is an instance public by default | The AWS-only network topics belong to another session, and 19 of them still lack a follow-up chain | Add `next` rows to `network#peer`, `network#subnet`, `network#eip` and the internet gateway topic |
 | Single-report networking and security | SRE-49 (S), TSED-52 (S) | How a switch deals with poor packet quality (a named protocol); WebNFS exposed on a public site | 1 report each. The site now explains CRC errors on a link, but the protocol the report names is unknown. No primary source was read for WebNFS | Leave both unless they come up again |
-| Other one-off questions | TSEC-14 (S), TSEC-15 (S), TSEC-56 (S), IT-12 (S), SRE-09 (M) | Backup strategy types (incremental, differential, synthetic full, active full); AI and ML theory with an NLP question; the VMware market after the Broadcom purchase; which Google SRE track to choose | Each is a single row. The site has no NLP in `sup-ml`, and only a frame in `support#g-how` for "what do you think of a recent change" | The Google SRE track answer is in section 7 of this note. Backup types are worth term cards, because 1 saved TAM posting is about backup and recovery ([depth][depth]) |
+| Other one-off questions | TSEC-14 (S, now C), TSEC-15 (S, now C): two `db#backup` follow-ups on synthetic and active fulls, and incremental against differential; TSEC-56 (S), IT-12 (S), SRE-09 (M) | Backup strategy types (incremental, differential, synthetic full, active full); AI and ML theory with an NLP question; the VMware market after the Broadcom purchase; which Google SRE track to choose | Each is a single row. The site has no NLP in `sup-ml`, and only a frame in `support#g-how` for "what do you think of a recent change" | The Google SRE track answer is in section 7 of this note. Backup types are worth term cards, because 1 saved TAM posting is about backup and recovery ([depth][depth]) |
 
 **Evidence gaps:**
 - **No 2024 to 2026 report named error budgets** or gave an SLO calculation or alert design with follow-ups ([q-sre][q-sre] 5.7).

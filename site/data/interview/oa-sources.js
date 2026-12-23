@@ -316,7 +316,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       cards: { g: CAND, t: "Our notes: the employer interview cards, one for each application, with their sources (2026-12-23)", u: "https://github.com/austin931114/job-search/tree/main/career-data/interview-prep" },
       hilton_gd2: { g: CAND, t: "Glassdoor: Hilton interview reports, 2023 to 2025", u: "https://www.glassdoor.com/Interview/Hilton-Interview-Questions-E330.htm" },
       twilio_gd: { g: CAND, t: "Glassdoor: a Twilio software engineer II's test, Toronto, autumn 2024", u: "https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW96854786.htm" },
-      twilio_gd26: { g: CAND, t: "Glassdoor: Twilio reviews, one from October 2026 with a Karat round", u: "https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW98379308.htm" },
+      twilio_card: { g: CAND, t: "Our note: the Twilio employer card, with its candidate reports on the test (2026-12-23)", u: REPO + "career-data/interview-prep/twilio-software-engineer-l2.md" },
       twilio_lc: { g: CAND, t: "LeetCode Discuss: Twilio interview posts", u: "https://leetcode.com/discuss/topic/twilio/" },
       keeper_gd: { g: CAND, t: "Glassdoor: Keeper Security interview reports", u: "https://www.glassdoor.co.nz/Interview/Keeper-Security-Senior-Software-Engineer-Interview-Questions-EI_IE748901.0,15_KO16,40.htm" },
       leidos_us: { g: CAND, t: "Glassdoor: a Leidos interview report in the US", u: "https://www.glassdoor.sg/Interview/Leidos-Interview-E730545-RVW95108249.htm" },

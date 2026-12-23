@@ -232,7 +232,7 @@ window.PATHS = {
           more: [['dbt', 'For analytics engineers.'], ['powerbi', 'For BI.'], 'model', 'quality'], less: [['looker', 'Tableau and Looker, if the posting names one.'], 'metrics', 'warehouse', ['aidata', 'More important if the posting asks for SQL written with an AI helper that you check, as Onebrief does.'], 'git', 'pipes'], review: ['bi', 'dataeng'] },
         { id: 'case', name: 'Business case or stakeholder role play', short: 'Business case', time: '30 to 60 minutes', what: 'One candidate says that the final business case was the round they failed, and not SQL.', more: ['bizcase', 'metrics', 'reconcile'], less: ['dash', 'stats', 'roleplay', 'explain'], review: ['bi'] },
         { id: 'takehome', kind: 'takehome', time: '1 to 6 hours', what: 'Of ten published grading guides, all ten score how you explain the work, nine the data model or what one row means, and eight tests or checks of the data. The costliest mistake is a number that looks fine and is wrong.', more: ['takehome', 'reconcile', 'quality', 'model'], less: ['dash', 'dbt', 'metrics'] },
-        { id: 'final', kind: 'final', less: ['explain'] }
+        { id: 'final', kind: 'final', less: ['explain', ['leader', 'Explaining to leaders: row BI-090 asked a BI developer to present a dashboard to senior leaders.'], ['pm-people', 'For the topic Pushing back: urgent requests, conflicting dashboards, and Excel habits, which is More important: row BI-091 asked a BI developer to move a team from Excel to Power BI. The rest of this subject is about programs.']] }
       ] },
 
     { id: 'data-analyst', name: 'Data analyst', short: 'Data analyst', role: 'analyst',
@@ -249,7 +249,8 @@ window.PATHS = {
         { id: 'panel', name: 'Public sector: structured panel and written exercise', short: 'Public sector panel', time: '30 to 60 minutes', what: 'Fairfax County interviews with a panel of three or more people, who ask every candidate the same questions. Some hiring adds a written test or a data exercise. Some candidates got the questions a few minutes before the start.',
           more: ['gov', 'stories', 'explain'], less: [['writing', 'For a timed writing exercise: the same skill of a clear answer that needs no second one.'], 'excel', 'reconcile', 'ind-gov'] },
         { id: 'takehome', kind: 'takehome', more: ['takehome', 'reconcile', 'dash', ['explain', 'You present it: Capital One discusses the data challenge in its last round, and Affirm asked for slides.']], less: ['quality', 'stats'] },
-        { id: 'final', kind: 'final' }
+        { id: 'final', kind: 'final', more: ['stories', 'why', 'questions', ['leader', 'Explaining to leaders: 8 of the 13 saved analyst postings ask you to present findings to leaders or people without a technical job, and rows BI-090, BI-124, BI-125 and BI-149 ask it.']],
+          less: [['pm-people', 'For the topic Pushing back: urgent requests, conflicting dashboards, and Excel habits, which is More important: 3 of the 13 saved analyst postings ask you to manage multiple priorities, and rows BI-120 and BI-144 ask it. The rest of this subject is about programs.']] }
       ] },
 
     { id: 'data-eng', name: 'Data engineer', short: 'Data engineer', role: 'data-ai',
@@ -335,10 +336,11 @@ window.PATHS = {
           more: ['salesops', 'crm-data', 'sql', 'excel', 'reconcile', ['pm-agile', 'For business analyst titles: user stories, acceptance criteria and process maps.']], less: ['routing', 'metrics', 'dash', 'design-connect', 'powerbi', 'quality', ['ai-biz', 'For AI business analyst titles: use cases, value and rules. The postings ask for it; candidate reports are almost none.']], review: ['revops', 'bi'] },
         { id: 'case', name: 'Business case', what: 'A case is in 16 of 21 descriptions. A number moved or a team wants to grow: find where the deals get lost, and end with one recommendation and the number behind it.',
           more: ['ops-case', 'bizcase', 'salesops', 'metrics', 'explain'], less: [['pm-agile', 'More important for business analyst titles: a Leidos business analyst report names Agile and Scrum questions.'], 'routing', 'stats', 'dash', ['ind-health', 'For a health plan, provider or health data employer.']], review: ['revops'] },
-        { id: 'manager', kind: 'manager', what: 'At Clipboard: 30 minutes on communication, ownership, judgment, and how you work when the task is unclear.', more: ['rounds-revops'] },
+        { id: 'manager', kind: 'manager', what: 'At Clipboard: 30 minutes on communication, ownership, judgment, and how you work when the task is unclear.', more: ['rounds-revops'],
+          less: [['pm-people', 'For business analyst titles, the topic Pushing back: urgent requests, conflicting dashboards, and Excel habits is More important: row BI-120 (2 interviews) asks how you rank requests when every stakeholder says theirs is urgent. The rest of this subject is about programs.']] },
         { id: 'panel', name: 'Panel at a government contractor', short: 'Panel', time: 'about 45 minutes', what: 'Of the 4 Leidos reports we found, all for other jobs, 3 describe a panel with behavioral questions or questions on your resume, and the fourth calls the interview straightforward and behavioral. One, for a business analyst, adds a group case and a basic Excel question. None has a take-home. For a growth or capture job, also know the pipeline numbers and the capture words.',
           more: ['stories', 'growth-ops', 'project'], less: ['salesops', 'crm-data', 'ai-tools', 'ind-gov'], review: ['revops'] },
-        { id: 'final', kind: 'final' }
+        { id: 'final', kind: 'final', more: ['stories', 'why', 'questions', ['leader', 'For business analyst titles: rows BI-124 and BI-125 (2 interviews each) ask for a recommendation on one slide for a board and a decision a CEO can make, and a Navy Federal business analyst posting asks for executive summaries for senior stakeholders.']] }
       ] },
 
     { id: 'controls', name: 'Project controls and scheduling', short: 'Project controls', role: 'pm',
