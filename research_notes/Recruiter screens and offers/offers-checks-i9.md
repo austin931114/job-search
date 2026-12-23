@@ -1,4 +1,4 @@
-# Final steps of a US hiring process, as of December 2026: comparing and negotiating offers, sign-on bonuses, startup equity, background checks, references, Form I-9 (with the green card case in detail), the offer timeline, and contracts
+# Final steps of a US hiring process, as of December 2026: comparing and negotiating offers, sign-on bonuses, startup equity, background checks, references, Form I-9, the offer timeline, and contracts
 
 How to read each finding: it starts with [study tag; how often it comes up for a mid-level candidate; evidence strength]. Study tags are More important, Less important and Can skip. Evidence is Strong (statute, regulation or government data that I opened), Medium (a named survey or law firm analysis that I opened, or several secondary sources that agree), or Weak (vendor or aggregator page, or a fact seen only in a search result summary). "Opened 2026-12-23" means I read the page on 2026-12-23. "Not opened" means the page refused automated access (HTTP 403 or 404) or its fetch was rate limited, so the fact comes from the search result summary I saw on 2026-12-23 and should be checked before it is published as fact. The shared web search limit ran out before the end of this session, so some gaps below could not be closed. This is general information, not legal, tax or investment advice for any person.
 
@@ -235,7 +235,7 @@ References usually come at the end of the process. In a 2026 Zety survey, 37% of
 - Whether reference interviews done by a screening company count as FCRA "investigative consumer reports" (15 U.S.C. § 1681d) was not checked.
 - Swedish rules on what a former employer may say were not checked.
 
-## 7. Form I-9 and E-Verify, with the green card case in detail
+## 7. Form I-9 and E-Verify
 
 ### Takeaway
 A green card (Form I-551, Permanent Resident Card) is a List A document: by itself it proves both identity and permission to work. The employee chooses which acceptable documents to show, so an employer may not insist on the green card, and the form is started only after the job offer is accepted. Section 1 is due by the first day of work for pay and Section 2 within 3 business days after it. An employer must not reverify an employee who showed a green card when that card later expires (temporary I-551 stamps and conditional-resident extension receipts are the exceptions). The current edition is dated 01/20/25 and expires 05/31/2027. E-Verify employers create a case by the third business day; a green card triggers E-Verify photo matching; E-Verify employers may use a video-call remote check instead of an in-person look at the documents.

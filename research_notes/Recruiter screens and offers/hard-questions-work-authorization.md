@@ -225,7 +225,7 @@ Under federal law most personal questions (age, national origin, marital status,
 - The EEOC age fact sheet dates from 2008, and EEOC's separate page on age inquiries returned 404. The rule above is consistent with the current ADEA as described, but I did not open the regulation (29 CFR 1625.5).
 - I did not research local laws in Northern Virginia counties or cities, or other states' rules for remote jobs.
 
-## 7. 2025 and 2026 changes in immigration enforcement and E-Verify that affect hiring, with the green card case in detail
+## 7. 2025 and 2026 changes in immigration enforcement and E-Verify that affect hiring
 
 ### Takeaway
 The hiring rules for green card holders did not change in 2025 or 2026. Employers still may not use Form I-9 or E-Verify before an offer is accepted, the worker still chooses the documents, and employers should still not reverify a green card when it expires. What changed is the climate. The E-Verify Status Change Report (from June 2025) flags revoked work permits for other groups, not green card holders. ICE moved more Form I-9 errors into the "substantive" category, which is fined without a chance to correct, including a missing A-number when the permanent resident box is checked. A 2025 rule reminded permanent residents to carry their green card. The H-1B fee and DOJ and EEOC enforcement against employers that favor visa holders make "no sponsorship needed" more valuable. One reported 2025 policy, a re-review of green cards issued to people from 19 countries, could not be verified from a primary source. Tag: Can skip for interview answers, Less important for onboarding paperwork. Evidence: moderate (government pages and law firm alerts).

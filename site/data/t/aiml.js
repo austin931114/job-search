@@ -1240,7 +1240,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "A setting that controls how random a model's word choices are: low gives focused, repeatable answers; high gives more varied, creative ones.",
     "more": "The model scores every possible next token. A low temperature sharpens the odds toward the most likely token; a high one flattens them, so less likely tokens get picked more often.",
-    "ex": "A support bot that must quote policy exactly runs at a low temperature, such as 0 to 0.2. A slogan generator runs higher for variety.",
+    "ex": "On a model that accepts a temperature, a support bot that must quote policy exactly runs low, such as 0 to 0.2, and a slogan generator runs higher for variety. Some newer models, such as Claude models from Opus 4.7 on, take only the default, so the request leaves temperature out.",
     "vs": "Top-p cuts the candidate list to the most likely tokens whose probabilities add up to p. Temperature reshapes the odds; top-p limits the choices. On Claude models, set one or the other: a request with both returns a 400 error, even at the defaults (checked 2026-12-23).",
     "test": "Temperature controls randomness, not output length, cost, retrieval or throttling. Lowering it makes output more consistent but does not fix hallucinations caused by missing facts. Some newer models accept only the default temperature and return a 400 error for other values. Checked 2026-12-23: Claude models from Opus 4.7 on take only the default, and Claude API version 2026-10-21 returns a 400 error if temperature is sent at all. Check the model's docs before you rely on it.",
     "see": [
