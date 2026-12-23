@@ -552,3 +552,35 @@ Some sources are left out of this list because their links name a person; they a
 [gd-nr]: https://www.glassdoor.co.nz/Interview/New-Relic-Technical-Account-Manager-Interview-Questions-EI_IE461657.0,9_KO10,35.htm
 [meetassist]: https://meetassist.io/interview-questions/it-support
 [opsverse]: https://opsverse.hashnode.dev/my-devops-interview-experience-and-questions-2025
+
+## 11. Review 2026-12-23
+
+A second session checked this note and the site material behind it later the same day, trying to prove each claim wrong. Every claim it checked has a row, with its source and fix, in [findings.md](../research_notes/Support%20infra%20question%20bank%20review/findings.md). Not checked again: the five EC2 status check types, the sshd file mode rules, SYN retries from kernel 6.5 and Route 53 alias TTLs, which the coordinating session had checked, and the Amazon audit of [research/43][r43].
+
+**Counts.**
+- **852 facts** were checked against primary sources (AWS, Microsoft, Google, kernel docs and man pages, RFCs, Python, Docker, Kubernetes, Terraform, database and vendor docs) by 7 reviewers working in parallel: 688 Right, 51 Wrong, 10 Outdated, 89 Partly right, 11 Unsupported by their source, and 3 Not checkable (Glassdoor refused automated reading). **157 of the 164 that were not Right are fixed**, in every file where the same words stood. 7 are left, each with its reason.
+- 67 more claims: where the chains appear (11 claims, 6 fixed), the site files of section 5 (7, all right), 30 row scores done again (29 agree), 11 tags and sheet entries (10 changed), and 8 counts and wordings of this note (6 fixed).
+- **In all: 919 claims, 191 not right, 180 fixed, 11 left.**
+
+**The corrections that matter most:**
+1. **A full accept queue on Linux does not refuse new clients.** By default the kernel ignores the SYN or the final ACK, and the client sends it again, so clients see slow connects, not "connection refused". Fixed in 6 files.
+2. **PostgreSQL row level security:** `FORCE ROW LEVEL SECURITY` binds only the table's owner. Superusers and roles with BYPASSRLS always skip the policies.
+3. **systemd start limits:** with `RestartSec=5s`, the default limit (5 starts in 10 seconds) never trips, so a service that crashes at every start loops forever. The practice unit now sets `StartLimitIntervalSec=10min` and `StartLimitBurst=5`.
+4. **Kubernetes image pull policy:** when none is set, Kubernetes picks `Always` for `:latest` or no tag, and `IfNotPresent` for any other tag or a digest.
+5. **The December 2026 state:** the Kubernetes project recommends Gateway instead of Ingress, whose API is frozen, and the Ingress NGINX controller was retired in March 2026. Also, RFC 9846 (July 2026) replaced RFC 8446 for TLS 1.3, PowerShell 7 uses RemoteSigned on Windows clients and servers alike, and kube-proxy's ipvs mode has been deprecated since Kubernetes 1.35.
+
+Smaller ones: the 48 TAM questions fall into four kinds, not three (18 of them are technical or product questions); Windows 11 needs firmware that is Secure Boot capable, not Secure Boot turned on; in the NALSD model answer, six servers go in three zones, not two, so that losing a zone still leaves the four the peak needs; and a Cloudflare 522 also means no data within 90 seconds after the connection opened.
+
+**Where things appear.**
+- The county IT sheet now holds what its interviews ask most. `network#usernet` and the Outlook and phishing blocks of `it-m365` are in Read on the subject `it-desk`. The subject `method` (troubleshooting out loud) is More on the panel round, and `project` (the resume walk-through) Less. "Upset or difficult users" (`angry`) and "Several tickets at once" (`reply`) moved to More.
+- The `sup-scripts` cards moved into Read on the subject `scripts`.
+- DevOps: `vpc` (More) and `hybrid` (Less) on "Kubernetes, pipelines and Terraform"; `tcp` to More and `open` (Less) on "Linux, networks and a broken system"; `devops#jenkins` and 2 coding quiz items to More. Software support: `monitoring`, Less unless the employer makes a monitoring product. Cloud support: `azure`, Less, for Azure support jobs. Two DHCP and `ipconfig` quiz items went to More for support.
+- **"Only More important" now works on subject pages.** Study guide cards carried their tier only as a label in the heading, so the switch hid none of them. `site/sections.js` now tags each card.
+
+**Gaps filled.** 9 follow-up rows on 7 topics, each from a page opened the same day: backup types (`db#backup`, 2 rows), whether a new EC2 instance is public (`network#subnet`), why peering and not a gateway (`network#peer`), a Route 53 record for one server (`network#eip`), inheritance and overriding (`web#code-cs`, 2 rows), the Lightning web component hooks (`se#sfdc`), and a written proxy with Python asyncio (`devops#sre-kv`). With 5 rows that other sessions' work of the same day answers, **the totals are now 460 Covered, 15 Shallow and 6 Missing**. Section 9 marks each change.
+
+**Corrections to this note.** Section 2: the rule behind the year counts, and 30 "Not named" rows, not 29. Sections 4 and 8: `linux#commands` is the Linux guide's "Commands by question" list, not a topic. Section 6: the report counts of `sre-fleet` and `sre-kv`. Section 7: the GitLab, Datadog, Microsoft, Google, Meta, Capital One, NVIDIA, Fairfax and Arlington rows now say only what their sources say. Section 1, item 3, and section 9: Power Platform and 10 more rows are Covered.
+
+**Left open.** 21 rows (section 9). Not built: a tested proxy and balancer exercise (SRE-89, SRE-90), an HTTP callout from Apex, "What is Java?", a self-scaling multi-tenant platform design and a grid exploration task.
+
+**For the owner to decide.** One rule for product topics: `devops#ddagent` and `devops#newrelic` are More for DevOps on evidence from those vendors' own interviews only, while the Redis, MongoDB, Splunk, Azure VM and GitLab topics are Less. Also: whether "Automate a cloud task with Python" is More for DevOps, several More tags that rest on one report, and whether the 5 new support prompts should show for employers other than Amazon. All are listed in findings.md, section 6.3.

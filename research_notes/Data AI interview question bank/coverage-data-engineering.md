@@ -255,7 +255,7 @@ What the evidence does put in doubt is some importance tags. Source for each: th
 
 ## 5. After the new guides (2026-12-23)
 
-Second pass, the same day, after two new interview guides went up: `dataeng` (site/data/interview/dataeng-*.js, 33 topics in five groups plus 46 drills, roles data-ai and bi-ae) and `coding` (coding-*.js; its pydata group covers Python ETL; roles analyst, bi-ae and data-ai). Every row scored Shallow above was checked again against the full new topics (q, a, more, breaks and next) and drills, with the same strict rules. Covered rows stayed Covered, because none of their items was removed. Drills were first cited as dataeng#p0 to dataeng#p45, as in inventory-after.txt. Drills added later moved most numbers, so a review on 2026-12-23 changed the drill numbers in this section and in section 6 to the current list of 54 (dataeng#p0 to dataeng#p53). Still read only: no site file was changed.
+Second pass, the same day, after two new interview guides went up: `dataeng` (site/data/interview/dataeng-*.js, 33 topics in five groups plus 46 drills, roles data-ai and bi-ae) and `coding` (coding-*.js; its pydata group covers Python ETL; roles analyst, bi-ae and data-ai). Every row scored Shallow above was checked again against the full new topics (q, a, more, breaks and next) and drills, with the same strict rules. Covered rows stayed Covered, because none of their items was removed. Drills were first cited as dataeng#p0 to dataeng#p45, as in inventory-after.txt. Drills added later moved most numbers, so a review on 2026-12-23 changed the drill numbers in this section and in section 6 to the current list of 54 (dataeng#p1 to dataeng#p54). Still read only: no site file was changed.
 
 One added rule, used the same way on every row: a design row is Covered when its mechanics are taught at depth somewhere and some item says how they fit this case, even briefly. If the mechanics themselves are missing, or no item puts them together for this case, the row stays Shallow.
 
@@ -264,9 +264,9 @@ One added rule, used the same way on every row: a design row is Covered when its
 | Q-ID | Before | After | Items |
 |---|---|---|---|
 | DE-001 | Shallow | Covered | dataeng#method (next: keep the metric on the dashboard, why it dropped, what comes after the model), dataeng#sqlmodel, the coding guide for the Python part |
-| DE-002 | Shallow | Covered | dataeng#method, dataeng#rides, dataeng#supply, dataeng#sqlmodel, dataeng#p0, dataeng#p1 |
-| DE-003 | Shallow | Covered | dataeng#lakehouse (retail layers table; next: where the checks go), dataeng#supply (next: bronze, silver and gold), dataeng#p11 |
-| DE-004 | Shallow | Covered | dataeng#cumulative, dataeng#p40 |
+| DE-002 | Shallow | Covered | dataeng#method, dataeng#rides, dataeng#supply, dataeng#sqlmodel, dataeng#p1, dataeng#p2 |
+| DE-003 | Shallow | Covered | dataeng#lakehouse (retail layers table; next: where the checks go), dataeng#supply (next: bronze, silver and gold), dataeng#p12 |
+| DE-004 | Shallow | Covered | dataeng#cumulative, dataeng#p41 |
 | DE-005 | Shallow | Covered | dataeng#sfchange (stream, task and MERGE code; next: merge live point of sale sales with history), dataeng#answer |
 | DE-007 | Shallow | Covered | dataeng#lakehouse (warehouse against lakehouse table, when to pick each) |
 | DE-009 | Shallow | Covered | dataeng#fitness, dataeng#method |

@@ -301,7 +301,7 @@ window.SUBJECTS = [
 
   { id: 'db', name: 'SQL and databases', list: [
     { id: 'sql', name: 'SQL', can: 'Write a join, a grouping and a window function that you can trust, and say how you checked the total.',
-      read: 'db#joins db#grouping db#window bi#sql coding#having coding#fanout coding#dates coding#nth coding#latest coding#speed coding#islands coding#selfjoin coding#debug coding#strings coding#state coding#history', deeper: 'dai-sql ana-sql sol-sql', cases: 'db#s-revenue db#s-credits', links: [['SQL exercises, all roles', 'scenarios.html?types=sql&scope=all']], all: 'sql', term: 'half-open-range' },
+      read: 'db#joins db#grouping db#window bi#sql coding#having coding#fanout coding#dates coding#nth coding#latest coding#speed coding#islands coding#selfjoin coding#debug coding#strings coding#state coding#history', deeper: 'dai-sql ana-sql sol-sql sol-ch-dates', cases: 'db#s-revenue db#s-credits', links: [['SQL exercises, all roles', 'scenarios.html?types=sql&scope=all']], all: 'sql', term: 'half-open-range' },
     { id: 'db-slow', name: 'Slow queries, plans and indexes', can: 'Go from "the database is slow" to one query, read its plan, and choose an index.',
       read: 'db#slowcase db#plans db#indexes db#cpu db#stats db#nplus1', cases: 'db#s-lookup db#s-onecustomer db#s-today db#s-nplus1 db#s-cpuquiet db#s-upgradeslow web#r06 support#s-index', topics: 'databases sql', find: '\\bslow|query plan|\\bindex|EXPLAIN|full (table )?scan|statistics|sequential' },
     { id: 'db-locks', name: 'Locks and transactions', can: 'Find who blocks whom, and explain a deadlock and the isolation levels.',

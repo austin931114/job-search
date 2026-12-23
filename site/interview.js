@@ -106,15 +106,16 @@
       // The likely question with its answer. It comes last, or right after the first line in a guide with levels (G.answerFirst).
       var qa = '<h4>' + fmt(say('ask', 'Likely question')) + '</h4><p class="ask">' + fmt(t.q) + '</p>' + answer(t);
       var head = '<article class="card item" id="' + pre + 't-' + t.id + '" data-imp="' + t.imp + '"><div class="ih"><h3>' + fmt(t.title) + '</h3>' + tag(t.imp) + '</div>';
-      var why = t.why ? '<details class="why"><summary>Why this tag</summary><p>' + txt(t.why) + '</p></details>' : '';
+      // Sources are numbered in the order their texts are drawn, so the parts are drawn in the order they appear.
+      function why() { return t.why ? '<details class="why"><summary>Why this tag</summary><p>' + txt(t.why) + '</p></details>' : ''; }
       // The short view (page.short, for a step of a short plan): the short answer first (short, or else what), then the likely
       // question with its answer, and every other part closed under Details. What they ask next is left to the page, which
       // puts it in its own part for saying out loud.
       if (page.short) {
-        var rest = why + keyTerms(t.terms) + parts(t) + (has(t.deep) ? '<h4>' + fmt(say('deep', 'Go deeper')) + '</h4>' + list(t.deep) : '') + alsoSee(t.see);
-        return head + '<p class="what">' + txt(t.short || t.what) + '</p>' + qa + (rest ? '<details class="model more"><summary>Details <span class="how">open them only if you missed</span></summary>' + rest + '</details>' : '') + '</article>';
+        var first = '<p class="what">' + txt(t.short || t.what) + '</p>', rest = why() + keyTerms(t.terms) + parts(t) + (has(t.deep) ? '<h4>' + fmt(say('deep', 'Go deeper')) + '</h4>' + list(t.deep) : '') + alsoSee(t.see);
+        return head + first + qa + (rest ? '<details class="model more"><summary>Details <span class="how">open them only if you missed</span></summary>' + rest + '</details>' : '') + '</article>';
       }
-      return head + '<p class="what">' + txt(t.what) + '</p>' + why + keyTerms(t.terms) + (G.answerFirst ? qa : '') + parts(t) +
+      return head + '<p class="what">' + txt(t.what) + '</p>' + why() + keyTerms(t.terms) + (G.answerFirst ? qa : '') + parts(t) +
         // Two more parts a topic may have: what they ask next, with short answers, and a deeper level that stays closed until tapped.
         (has(t.next) ? '<h4>' + fmt(say('next', 'What they ask next')) + '</h4>' + table(say('nextHead', ['If they ask', 'Say']), t.next.map(function (x) { return ['<span class="see">' + fmt(x.q) + '</span>', txt(x.a)]; }), null, 'next') : '') +
         (G.answerFirst ? '' : qa) +

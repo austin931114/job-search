@@ -308,3 +308,36 @@ To add a skill, add one line to `SKILLS` in the tool: its name, a pattern for th
 - MCP and tool calling (12 postings, more than any agent framework) is Covered by the tool's rule, but the research found no interview evidence on MCP itself yet.
 - No interview source was found for Copilot Studio, Sigma, Domo, Confluence, or CMMS questions in project controls. Those topics rest on product documentation.
 - The 60-second answers have slots such as "[Your example: say what you built with it.]". Since the review, each slot is a whole sentence and many suggest a true story from the CV; the owner checks that each suggested story is true before using it. Uncleared work stories go in `private/`, not in these tracked files.
+
+## Review 2026-12-23
+
+A second review the same day tried to prove each count, fact and tag wrong. It read every line that the patterns matched for 12 skills (`--show NAME`), and six checkers read the sources behind the 16 sections. Every claim checked is a row in `research_notes/Posting skills second review/findings.md`: 698 in all, of which 259 were wrong, outdated, partly wrong or unsupported; 246 are fixed and 13 are left, each with its reason.
+
+**Counts.** The second check above had fixed patterns that counted the wrong words. Some of the fixed patterns also missed real lines, and the benefits filter dropped every line with the word "insurance", including industry lines such as "healthcare, insurance, or other regulated industries". The tool now keeps those lines and skips only benefit phrases. The counts that changed:
+
+| Skill | Second check | Review | What changed |
+|---|---|---|---|
+| Consulting | 25 | 34 | Consultant job titles, "consultancy" and "consulting" in the duties were missed; a team name was counted |
+| Product feedback and voice of the customer | 18 | 27 | "Feedback and insights to product", "translating customer feedback" and "advocate for customers" were missed. 18 of the 27 are implementation jobs |
+| AI coding tools | 20 | 24 | "Coding agents", "vibe coding", "co-pilots" and AI assistants that write SQL were missed; Claude and Copilot used for documents were counted |
+| AI agents | 44 | 42 | Procurement and call center agents, and "brokers and agents", were counted |
+| Code review | 15 | 17 | "Reviewing code" and "review of pull requests" were missed |
+| Data privacy | 10 | 12 | "Privacy for sensitive employee information" and "data governance, privacy, and security" were missed. HIPAA 5, PII 1, PHI 1, GDPR 0 |
+| Support ticketing tools | 10 | 12 | "Ticketing system" and "case management system" were missed |
+| Machine learning | 20 | 21 | An insurance line that the benefits filter dropped |
+| Healthcare | 24 | 24 | Same number, different postings: a veterinary staffing firm is out, a health insurer is in |
+
+Two counts outside the tool changed too: Copilot as an AI coding tool is named in 6 postings, not 11 (GitHub Copilot by name in 5), and 9 postings ask for evaluation of LLM, retrieval or agent output, not 2. The counts that held after reading every match: ad tech 4, Google Cloud 20 (about 5 alone), Java 18, JavaScript or TypeScript 17, Go 9, React 8, Ruby, PHP or Perl 9, C# or .NET 7 (C# by name in 5), ecommerce 8, Google Sheets or Workspace 10. The last one needed new words: Google Sheets by name is in 1 posting, Apps Script in 1 and Google Workspace in 8. Before the work, 93 of the 100 most named skills were Covered (not 94), because code review now ranks in the top 100.
+
+**Where the counts changed the study sheets.** Consulting moved to More important on the implementation customer round, because feedback to the product team (27 postings, 18 of them implementation jobs) and consulting (34) are both named often and question lists for implementation roles ask about scope creep.
+
+**Facts, tags and answers.** The main corrections:
+
+- Changes in 2025 and 2026: Vertex AI is now part of the Gemini platform, AWS App Runner is closed to new customers, Dataproc is Managed Service for Apache Spark, Cursor is Grok Build, GitHub's Copilot coding agent is the Copilot cloud agent, Google Sheets holds 20 million cells, Make renamed its error handlers, KCS is Knowledge-Centered Success, and the US Privacy string in OpenRTB is deprecated.
+- HIPAA Safe Harbor removes ages over 89 and any year that would reveal them, unless they are grouped as 90 or older. Fixed here, in the term cards, and in the analyst guide and the industry knowledge report, which had the same short form.
+- Seven sections sat only under "More, if there is time" on their subject pages, which tells the owner they can be skipped. They are now in each subject's Read list.
+- Tags: the code review disagreement topic is More important. 15 items that the report and notes tagged Can skip had no source showing the round leaves them out, so they are Less important now. Where the report or a note disagreed with the site, it now matches the site.
+- Sample answers: every slot is a whole sentence, no answer claims work the CV does not show, and the two missing answers (a task done with an AI agent, a disagreement in a code review) are written from the CV.
+- The sections now have 58 topics, one of them new on Google Workspace: 14 More important and 44 Less important. With it, Google Sheets is Covered, so all 24 gaps are, and the site scores 212 Covered, 11 Shallow and none Missing.
+
+**Open items after the review.** In other sessions' files: the old name Vertex AI in the solutions guide and the data science cards and questions, and "worldwide" for the ad tech remedies in the industry guide. Three pairs of overlapping topics could be merged (findings.md lists them). For the owner: check that each CV story a slot suggests is true, and decide whether the subject title "Languages in the posting that you do not use yet" should change, since C# and React are on the CV.

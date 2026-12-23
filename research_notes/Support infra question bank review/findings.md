@@ -954,7 +954,7 @@ One reviewer re-scored a sample of bank rows, checked the tags of the 15 most as
 
 The 30 rows were picked before their "after" scores were read: 8 TSE, 7 SRE, 6 DevOps and platform, 4 TAM and 5 IT, 27 of them from the 15 most asked topics. **29 of 30 agree (96.7 percent).** C means Covered, S Shallow, M Missing.
 
-| ID | Question (short) | Role group | Topic | Map before | Map after | Your score | Site items read | Why |
+| ID | Question (short) | Role group | Topic | Map before | Map after | Review score | Site items read | Why |
 |---|---|---|---|---|---|---|---|---|
 | TSED-44 | How does Redis AOF persistence work? | TSE | Product | M | C | C | `db#redis` (a, deep), quiz db-70 | AOF with `appendfsync everysec`, a cut-off AOF that still loads, `redis-check-aof`, and the AOF in several files since 7.0. |
 | TSED-03 | Pair session: fix a broken Datadog Agent integration (PostgreSQL) | TSE | Product, troubleshooting | M | C | C | `devops#ddagent`, quiz obs-15 | `datadog-agent status`, configcheck, a file still named conf.yaml.example, the pg_monitor role, a test run of the check, then the API key and the site. |

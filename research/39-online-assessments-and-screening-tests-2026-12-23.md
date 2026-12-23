@@ -19,11 +19,11 @@ This note lists the sources behind [the report](../reports/Online%20assessments%
 
 | Rank | Test | Employers in the tracker behind it | How sure |
 |---|---|---|---|
-| 1 | Take-home or work task | Clipboard (invited); Carrot, Hologram, BJAK, Capital One, Recidiviz, Shopify, Kin, vCluster Labs, Talkdesk and OVHcloud say so; Honeycomb and Dataiku by prep sites | High: employer pages, some only "where relevant" |
-| 2 | HackerRank coding and SQL | Twilio and Exiger say so; Comcast FreeWheel, Affirm, Salesforce and Micron by report or prep site | Medium: Exiger names no roles; reports are few |
-| 3 | CodeSignal | Capital One; Coinbase for product, engineering and design in 2024 (since March 2026 engineers start with an AI-assisted test, platform not named); ElevenLabs by a prep site | High for Capital One, medium for Coinbase, low for ElevenLabs |
-| 4 | One-way video, mostly HireVue | Hilton by about 6 reports; UnitedHealth Group (Optum) says so; Sovos lists a video step | Medium: snippets; no employer names the vendor |
-| 5 | 12 to 15 minute speed reasoning test | Coinbase's 2024 blog describes a 30-minute cognitive and culture test (the 15 minutes comes from a prep site); Sovos names Criteria; Keeper by reports | Medium: only Sovos names a vendor |
+| 1 | Take-home or work task | Clipboard (invited); Hologram, BJAK, Capital One, Shopify, Kin, vCluster Labs, Talkdesk and OVHcloud say so, and Carrot names a 60-minute performance task; Honeycomb's VP of Engineering describes a coding challenge with a time window (2025 interview); Dataiku by a prep site. The employer cards describe a task or a case at more than 20 employers in all | High: employer pages, some only "where relevant" |
+| 2 | HackerRank coding and SQL | Twilio says so, and an Exiger recruiting posting lists it; Salesforce's own engineering roadmap has a timed HackerRank take-home; Alarm.com and Yugabyte by report; Comcast FreeWheel in older reports; Affirm and Micron by prep sites | Medium: Exiger names no roles; reports are few |
+| 3 | CodeSignal | Capital One (its page for AI and machine learning engineers; data science candidates report it); Coinbase for product, engineering and design in 2024 (since March 2026 engineers start with an AI-assisted test, platform not named); ElevenLabs by one prep guide | High for Capital One, medium for Coinbase, low for ElevenLabs |
+| 4 | One-way video, mostly HireVue | Hilton in 4 of 9 analyst reports, 3 of them naming HireVue; UnitedHealth Group (Optum) says so; Sovos lists a video step | Medium: search summaries; no employer names the vendor |
+| 5 | 12 to 15 minute speed reasoning test | Coinbase's 2024 blog describes a 30-minute cognitive and culture test (the 15 minutes comes from a prep site); Sovos names Criteria; Keeper by one March 2025 report | Medium: only Sovos names a vendor |
 
 Just outside the five sit Lumen's Vervoe skills test for some roles, Amazon's work style survey and simulation for the delivery consultant role, the county panel exercise, and Karat at Exiger.
 

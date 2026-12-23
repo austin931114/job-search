@@ -62,15 +62,16 @@
           ["Social Security and Medicare", "You pay 7.65%, the agency pays 7.65%", "You pay 15.3% on 92.35% of net earnings", "Your company pays; for a single-member LLC, the same as 1099"],
           ["Unemployment insurance", "Covered", "Not covered", "Not covered"],
           ["Benefits and paid time off", "Often, after a waiting period", "None", "None"],
-          ["Paperwork", "Form I-9 and a W-4", "A W-9, and estimated taxes", "An LLC or corporation, an EIN, often insurance"]
+          ["Paperwork", "Form I-9 and a W-4", "A W-9, and estimated taxes", "An LLC or corporation, an EIN (free from the IRS; sites that charge for one are not the IRS) [[irs_ein]], often insurance"]
         ]
       },
       more: [
         "**W2 is the simple default.** The agency handles payroll taxes, unemployment coverage and workers' compensation, and you compare offers on one number. 1099 or C2C pays off only if the rate is clearly higher. \"The hourly rate, and turning it into a salary\" shows by how much.",
         "**A single-member LLC is still 1099 for tax.** If your LLC is a disregarded single-member LLC, the tax result is the same as 1099, with Schedule C and self-employment tax. The agency will usually still issue a 1099-NEC, because the corporate exemption covers only LLCs taxed as C or S corporations. [[irs_smllc irs_1099]]",
         "**Hours over 40.** Many W2 IT contractors are paid above $27.63 an hour for work that fits the computer employee exemption, so federal law may not require time and a half. [[dol_17e]] Ask how overtime is paid, and whether the client allows it at all.",
-        "**Misclassification.** Virginia presumes that a person paid for work is an employee unless the business shows otherwise under the IRS test. [[va_misclass]] Since July 1, 2026, a misclassified worker in Virginia can recover the lost pay as wages, with extra damages and attorney fees. [[hlc]] A 1099 arrangement in which the client controls your hours, tools and methods looks like employment.",
-        "**Pay timing.** Virginia requires employees paid by the hour to be paid at least every two weeks. [[va_payday]]"
+        "**Misclassification.** Virginia presumes that a person paid for work is an employee unless the business shows otherwise under the IRS test. [[va_misclass]] Since July 1, 2026 (HB 238), a worker whose employer knew it was wrongly treating them as a contractor can sue for the lost pay as wages, plus an equal amount in damages, interest and attorney fees, or three times the wages if the employer knowingly underpaid. An employer that acted in good faith and pays everything within 14 days of notice avoids the extra damages. [[va_misclass va_payday hlc]] A 1099 arrangement in which the client controls your hours, tools and methods looks like employment. This is general information, not legal advice.",
+        "**The federal test changes in January 2027.** A Labor Department rule, announced November 19, 2026 and in force January 22, 2027, replaces the 2024 test for the federal minimum wage and overtime law with one close to the 2021 rule. It rests on two core factors: control over the work, and the chance to make or lose money. [[dol_ic]] It does not change Virginia's own presumption above.",
+        "**Pay timing.** In Virginia, hourly employees must be paid at least every two weeks or twice a month, and salaried employees at least monthly. Hourly workers earning more than 150% of the state average weekly wage (about $2,260 a week) may agree to monthly pay. [[va_payday]]"
       ],
       breaks: [
         "Comparing a C2C rate with a W2 rate as if they were the same.",
