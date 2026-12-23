@@ -75,7 +75,7 @@ Other reads: 43 WebFetch calls; downloads of the public job board APIs (Ashby fo
 
 - Glassdoor: not fetched, because it refuses automated reads (HTTP 403, seen earlier today). Every Glassdoor fact here was read as a search summary. No Glassdoor report was read in full.
 - Appfire.com: WebFetch got HTTP 429 twice, and a plain download got a "Vercel Security Checkpoint" page, which is bot detection. I did not try to get past it. Appfire's join, careers and culture pages are search summaries only.
-- Comparably returned 403 for Deepgram, Boomi and Appfire. Databento's help center careers article returned 404. cordance.co/press_releases returned 404, so I used the news list on Cordance's home page. aldrichweb.com failed with a certificate error, so I used aldrichsolutions.com, the domain SourceForge gives.
+- Comparably returned 403 for Deepgram, Boomi and Appfire. Databento's help center careers article returned 404. cordance.co/press_releases returned 404, so I used the news list on Cordance's home page. aldrichweb.com failed with a certificate error, so I used aldrichsolutions.com, the domain SourceForge gives [S58].
 - Reddit and Blind: searched for Deepgram and Databento (searches 12, 16 and 45); nothing surfaced, and neither was read directly. Not searched for Boomi, Cordance or Appfire. Indeed: one combined search each for Boomi and Cordance found nothing; not searched for the others. LeetCode Discuss: not searched for any (none of these roles is a coding-puzzle role, and the budget was short).
 - Mandarin sources: 5 searches (13, 15, 30, 40 and 48) covered all five employers (Deepgram 2, Boomi 1, Databento 2, Appfire 1, Cordance 1). They found 0 Mandarin interview posts. Search 40 returned 1point3acres threads about other companies only.
 - Posting checks, 2026-12-23 at about 14:03 local, through the public APIs: all six postings were still open, and none had changed since its evaluation. Details are in each section.
@@ -197,7 +197,7 @@ Boomi publishes no interview steps (careers page and posting, 2026-12-23), but t
 - A closed Sr. Data Engineer posting for Boomi's IT Data Management team (shown as "6+ months ago" on an investor's job board) named Boomi, Boomi Data Hub and MDM, Snowflake, dbt, Airflow (a bonus), Rivery, Python, SQL, AWS, Azure, Tableau and Power BI (a bonus), and asked for 7+ years [S28]. It is probably the same IT data group [inferred], so Boomi's own MDM product (Data Hub) may come up.
 
 #### Values and the behavioral round
-- Values: Be Bold (pursue the vision, think beyond limits, own results); Be You (show up as yourself, value others' strengths); Be Boomi (commit to excellence, stay united, own the experience for customers and partners) (careers page, 2026-12-23) [S22]. The posting closes with the same three [L3].
+- Values: Be Bold (pursue the vision, think beyond limits, own results); Be You (show up as yourself, value others' strengths); Be Boomi (commit to excellence, stay focused and united, own the experience for customers and partners) (careers page, 2026-12-23) [S22]. The posting closes with the same three [L3].
 - Style: pre-written questions about unique experiences, and a conflict question (Sr Data Engineer, 2024) [S30] [candidate reports only]. Stories to have ready [inferred from JD]: a data quality issue fixed at the root cause; a pipeline made faster or cheaper; a new tool learned quickly; a disagreement with a business partner over a metric definition.
 
 #### Company, customers, recent news and the team

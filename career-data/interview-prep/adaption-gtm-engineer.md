@@ -4,14 +4,14 @@
 **Legitimacy:** High Confidence
 **Report:** [093](../reports/093-adaption-2026-12-22.md)
 **Tracker:** #93, score 3.5/5, status Applied, applied 2026-12-22 (as of 2026-12-23; [2] [15])
-**Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 3 employer pages, 10 news and other (0 candidate reports in all, 0 of them from 2025 or 2026). A search of Glassdoor, Blind and Reddit on 2026-12-23 found only other companies with similar names. Of the news and other items, 7 were read as search summaries and 3 in full. Also 2 local files: the evaluation report and the tracker.
+**Researched:** 2026-12-23 (two searches the same day)
+**Sources:** 0 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports, 3 employer pages, 10 news and other (0 candidate reports in all, 0 of them from 2025 or 2026). Two searches on 2026-12-23, of Glassdoor, Blind and Reddit and then of Glassdoor, Reddit and Mandarin sites, found only other companies with similar names, and all 10 postings on Adaption's Ashby board, read in full, describe no interview steps. Of the news and other items, 7 were read as search summaries and 3 in full. Also 2 local files: the evaluation report and the tracker.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: there are no candidate reports at all and the postings list no interview steps, so every step and question below is inferred from the posting.
+**Evidence strength:** Weak: there are no candidate reports at all, in English or Mandarin, and none of the 10 postings lists interview steps, so every step and question below is inferred from the posting.
 
 ## The 15-minute version (More important)
 
-- The evidence is the thinnest in this set: no candidate report exists for Adaption on Glassdoor, Blind or Reddit, and its postings describe no interview steps (searched 2026-12-23; [3]). Every round below is inferred from the posting [inferred from JD].
+- The evidence is the thinnest in this set: no candidate report exists for Adaption on Glassdoor, Blind, Reddit or Mandarin sites, and none of the 10 postings on its Ashby board describes interview steps, a take-home, a trial, references or an assessment (two searches and a full read of the board, 2026-12-23; [3] [16] [17]). Every round below is inferred from the posting [inferred from JD].
 - What decides it: proof that you build and ship. The postings say Adaption looks past the usual signs of experience and cares most about what you have built and the impact it had (as of 2026-12-23; [1] [3]). Bring one data pipeline and one agent that you can explain down to the tables and the checks.
 - The case to practice: score accounts from first-party signals (trial sign-ups, dataset uploads, AutoScientist runs) and third-party signals (funding, hiring of ML staff), route the best ones to a next step, and say how you would know within a week that the play works [inferred from JD].
 - The biggest gap: no GTM (go-to-market: how a company finds and wins customers), RevOps, Clay or CRM work, and no sales numbers, while the job is measured in meetings booked, pipeline created and hours saved (as of 2026-12-22; [1] [2]). Honest answer: say so, show that the engineering half is strong (Python, SQL, PostgreSQL, REST APIs, a tool-calling agent with human approval, an MCP server, Claude Code), and try Clay's free tier before any interview ([2]).
@@ -19,7 +19,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: not reported. No source gives the number of rounds, a take-home, a paid trial or the time to offer (as of 2026-12-23; [3]). The application was an Ashby form with six basic fields and no essays (applied 2026-12-22; [2]).
+Typical: not reported. No source gives the number of rounds, a take-home, a paid trial or the time to offer; none of the 10 postings on the Ashby board, read in full on 2026-12-23, describes steps, a take-home, a trial, references or an assessment, and the GTM Engineer posting was still listed that day ([3]). The application was an Ashby form with six basic fields and no essays (applied 2026-12-22; [2]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -109,7 +109,7 @@ A model from another company, not Adaption: a GTM engineering posting at Ashby, 
 Study sheet for the job family: [GTM engineer](../../site/prepare.html?job=gtm)
 
 In order of importance:
-- More important: [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build) `gtm-build`: the core of the job: enrich, score, route and measure.
+- More important: [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build) `gtm-build`: the core of the job: enrich, score, route and measure; it also explains how a build in Clay is shaped, with tables, waterfalls, credits and Claygent, the tool the posting names.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting asks for deep Clay fluency, and Clay is not on your CV; it shows how to answer for a tool you have not used.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: Adaption cares most about what you built and its impact.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: one clean source of truth for every account.
@@ -123,6 +123,7 @@ In order of importance:
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python or TypeScript on real account data.
 - More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: meetings booked and pipeline created are the scorecard.
 - More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the posting asks for experiments on every play; test each one against a holdout group.
+- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting measures the work in hours saved and asks you to know when automation should step aside for a human; this covers when an LLM is the wrong tool, ranking use cases by value and risk, and measuring a rollout.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why a GTM role after data and AI engineering; give the pull toward GTM, the parts you have built, and a reason to stay.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: one thing about Adaption you looked up, such as the AutoScientist launch.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a founding hire often meets the CEO [inferred from JD].
@@ -131,9 +132,9 @@ In order of importance:
 - Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: TypeScript is named only as an alternative to Python, which you use; have an honest answer ready if asked.
 - Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: no reports either way; the posting names no demo, and the job builds tools for sellers rather than selling.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; the posting asks for SQL plus Python or TypeScript but names no puzzle round.
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: no reports either way, and the posting names no pricing or retention topic; it explains why AI agents now do research and outreach that once needed more sales seats, and how software prices moved to usage and outcomes, which can help with why Adaption.
 
 Missing from the site:
-- Clay itself: building a table, adding enrichment columns, running a waterfall across providers and keeping the credit cost down: gtm-build teaches the waterfall idea and names Clay, and worktools shows how to answer for a tool you have not used, but no subject teaches Clay's tables, columns or credits.
 - A Claude Code skill, and an MCP server built to give sellers account research: the main text of ai-tools, AI coding agents at work, covers how Claude Code works, how to check its code and the risks of outside MCP servers, and its MCP term and quiz questions cover what a server offers and how it answers a bad tool call, but nothing shows how to write a skill or build a server; the site has no match for Claude Code skills.
 - Scoring accounts on product use in a self-serve trial (dataset uploads, runs, sign-ups): gtm-build covers intent signals and lead scoring, and onboarding uses product use in a health score, but nothing scores trial accounts on product use; no match for product-led or product-qualified.
 
@@ -150,7 +151,7 @@ Missing from the site:
 
 1. Adaption, "GTM Engineer" posting, Ashby, https://jobs.ashbyhq.com/adaption/86d5de09-a990-4bbf-90df-ae8243d650a3, published 2026-12-21; saved copy ../jds/093-2026-12-22_adaption_gtm-engineer.md (fetched 2026-12-22), read 2026-12-23. employer page
 2. Evaluation report 093, ../reports/093-adaption-2026-12-22.md, 2026-12-22, read 2026-12-23. local file
-3. Ashby public job board data for Adaption, https://api.ashbyhq.com/posting-api/job-board/adaption, postings dated 2026-11-10 to 2026-12-21, read 2026-12-23. employer page
+3. Ashby public job board data for Adaption, https://api.ashbyhq.com/posting-api/job-board/adaption, postings dated 2026-11-10 to 2026-12-21, read 2026-12-23 in the first search and read in full, in two parts, in the second: 10 postings, none describing interview steps, a take-home, a trial, references or an assessment. employer page
 4. Adaption Labs website, https://www.adaptionlabs.ai/, undated, read 2026-12-23. employer page
 5. Fortune, "Former Cohere exec Sara Hooker has raised $50 million for her AI startup Adaption Labs", https://fortune.com/2026/02/04/adaption-labs-50-million-seed-funding-emergence-captial-sara-hooker-sudip-roy-ai-models-that-learn-on-the-fly/, 2026-02-04, read 2026-12-23. news
 6. Wilson Sonsini, "Wilson Sonsini Advises Adaption Labs on $50 Million Seed Funding", https://www.wsgr.com/print/v2/content/49063812/Wilson-Sonsini-Advises-Adaption-Labs-on-%2450-Million-Seed-Funding.pdf, 2026-02-04 per the summary, seen 2026-12-23 as a search summary. news and other (law firm note)
@@ -163,3 +164,5 @@ Missing from the site:
 13. Ashby (the software company), GTM engineering listing with interview stages, https://jobs.foundationcapital.com/companies/ashby/jobs/73708432-gtm-engineering-and-systems-manager, date not seen, seen 2026-12-23 as a search summary; the summary did not say which Ashby GTM listing held the stage list. news and other (job listing at another employer)
 14. Dealroom, Adaption Labs profile, https://dealroom.co/companies/adaption-labs/, date not seen, seen 2026-12-23 as a search summary; the claim is unconfirmed. news and other (third-party profile)
 15. Tracker, ../data/applications.md, row 93 (Notes column), read 2026-12-23. local file
+16. A second search of Glassdoor and Reddit, with a Mandarin term, for Adaption Labs interviews, 2026-12-23: it returned only companies with similar names, for example https://www.glassdoor.com/Interview/Adaptive-Security-Interview-E10168186-RVW103490425.htm and https://www.glassdoor.com/Interview/Adapt-io-Interview-E1750274-RVW85093755.htm. Search summaries, not about Adaption; cited only to show what the search returned. search record
+17. A search for Mandarin interview write-ups on Adaption Labs, limited to 1point3acres, Zhihu and Xiaohongshu, 2026-12-23: it returned only other employers' threads, for example https://www.1point3acres.com/bbs/thread-1091976-1-1.html. Search summary, cited only to show what the search returned. search record
