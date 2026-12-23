@@ -24,14 +24,14 @@
 
 ## Interview steps, in order (More important)
 
-Intel for this title is absent; Solutions Engineer and Partner Manager loops are used as stand-ins and labeled. The posting's order is Life Story, then "an online assessment, followed by a craft assessment", then craft interviews (read 2026-12-23; [1]); a January 2026 New York report put the assessment first [candidate reports only] ([12]). Ask the recruiter for this seat's order.
+Intel for this title is absent; Solutions Engineer and Partner Manager loops are used as stand-ins and labeled. The posting's order is Life Story, then "an online assessment, followed by a craft assessment", then craft interviews (read 2026-12-23; [1]); a January 2026 New York report put the assessment first [candidate reports only] ([12]). Shopify's careers FAQ and candidate guide describe no steps (read 2026-12-23; [4] [5]). Ask the recruiter for this seat's order.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Read the culture guide | "Are you ready?" asks you to read it before booking the Life Story, and to opt out if the culture does not suit you | None | Fit, by self-selection | [2] employer page |
 | 2 | Recruiter screen | Not described by Shopify; stand-in loops start with one | Recruiter | Why Shopify, background | [11] [14] [candidate reports only, stand-in] |
 | 3 | Online assessment | Cognitive test, often with a personality test; Criteria Corp named once; length not reported | None | Reasoning under time pressure, work style | [1]; [12] [13] [candidate reports only] |
-| 4 | Life Story | About 1 hour (2022 article, older), 60 to 75 minutes (a search excerpt of the careers FAQ) or 30 minutes (a 2026 report) | Recruiter or HR | The themes of your career: problems solved, challenges, decisions, lessons | [1] [6]; [12] [15] [candidate reports only] |
+| 4 | Life Story | About 1 hour (2022 article, older), 60 to 75 minutes (a search excerpt of the careers FAQ) or 30 minutes (a 2026 report) | Recruiter or HR | The themes of your career: problems solved, challenges, decisions, lessons | [1] [5] [6]; [12] [15] [candidate reports only] |
 | 5 | Craft assessment | Not described | Not reported | Not reported | [1] |
 | 6 | Craft interviews | "Depending on the role": deep dives on past projects, a design critique, exploring a dataset using SQL, or solving a problem with an interviewer | Interviewers | Craft skill | [1] |
 | 7 | Hiring manager and a case or demo (stand-in) | Solutions Engineer loops: a hiring manager 1:1, then a final case study or a panel demo for a mock business | Hiring manager, panel | Platform limits, large integrations, ecommerce sense | [11] [candidate reports only, stand-in] |
@@ -118,7 +118,7 @@ Missing from the site:
 - Agentic commerce: the Universal Commerce Protocol, the Catalog API, Checkout MCP and Agentic Storefronts.
 - The Shopify partner program: how partners are paid and listed.
 
-Where the site and the record differ: the site's AI-rounds table says Shopify runs coding rounds in your own editor with your own AI tools ([29]); that rests on secondary sources and covers engineering roles only. Report 024 says The Logic and BetaKit both reported at least 53 cuts; BetaKit says Shopify gave no number, so the figure is The Logic's alone ([17] [25]).
+Where the site and the record differ: the site's AI-rounds table says Shopify runs coding rounds in your own editor with your own AI tools ([29]); that rests on secondary sources ([22] [23] [24]) and covers engineering roles only. Report 024 says The Logic and BetaKit both reported at least 53 cuts; BetaKit says Shopify gave no number, so the figure is The Logic's alone ([17] [25]).
 
 ## Gaps and how to answer them (Less important)
 
