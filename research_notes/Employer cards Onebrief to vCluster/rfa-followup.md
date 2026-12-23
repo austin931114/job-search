@@ -14,7 +14,7 @@ Still zero interview reports for RFA anywhere that could be read. Every "RFA" hi
 - Glassdoor and Indeed: searched "Richard Fleischman" with Glassdoor or Indeed, and RFA managed services reviews; results were a film director with a similar name and RFA Engineering (Glassdoor 3.9 rating; Indeed 4.0 from 58 reviews), none for this RFA (search summaries, 2026-12-23). [Glassdoor, RFA Engineering (excluded)](https://www.glassdoor.com/Reviews/RFA-Engineering-Reviews-E278951.htm)
 - CareerBliss: found 1 page for Richard Fleischman & Associates: 2.9 of 5 from 4 ratings; 3 salaries shared, highest IT Contracts Manager at $110,000 and lowest Accounting Clerk at $42,000; the summary says every respondent would recommend working there; no interview content; undated (search summary; the page returned HTTP 403, 2026-12-23). [CareerBliss](https://www.careerbliss.com/richard-fleischman/reviews/)
 - Reddit (r/msp, r/sysadmin): not reachable; one search found no Reddit thread on RFA or Titan (2026-12-23).
-- Blind and LeetCode Discuss: not searched for RFA (budget); round one also found nothing.
+- Blind and LeetCode Discuss: not searched (budget). Round one did not search Blind either.
 - Titan, the owner: one search for Titan MSP automation interviews; no Glassdoor reviews for Titan MSP; the hits were ServiceTitan and a Bengaluru company also named Titan, both unrelated (search summary, 2026-12-23). Titan's Built In page lists a Tech Lead role for "an AI-powered IT automation platform" (search summary). [Built In, Titan (titanmsp.ai)](https://builtin.com/company/titan-titanmspai/jobs)
 - Employer pages: RFA's Lever API re-read (2026-12-23). [Lever API](https://api.lever.co/v0/postings/rfa-2?mode=json)
 
@@ -76,7 +76,7 @@ Nothing changes. Record that Reddit could not be read, that Mandarin sources and
 - Round one counted 0 reports and had not searched Reddit or 1point3acres (2026-12-23). [rfa.md](rfa.md)
 
 ### Inferences
-- Card Sources line: Glassdoor 0 (RFA Engineering excluded), Indeed 0, CareerBliss 1 review page (4 ratings, no interview content), Reddit 0 (not reachable), Blind 0, LeetCode Discuss 0, 1point3acres 0 (searched, none found).
+- Card Sources line: Glassdoor 0 (RFA Engineering excluded), Indeed 0, CareerBliss 1 review page (4 ratings, no interview content), Reddit 0 (not reachable), Blind and LeetCode Discuss not searched, 1point3acres 0 (searched, none found).
 - Evidence strength for the process stays None: every step on the card is inference.
 
 ### Gaps
