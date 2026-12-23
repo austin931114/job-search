@@ -126,7 +126,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Prompt 3: a feed or recommendations",
         "tier": "more",
-        "p": "Reported prompts: a recommendation based news feed (Microsoft), a recommendation system judged on trade-offs (Netflix), and Instagram (Meta, undated)."
+        "p": "Reported prompts: a recommendation based news feed (Microsoft), a recommendation system judged on trade-offs (Netflix), and Instagram (Meta, undated). For the photos, the design round guide works A social app: posts, follows and the home feed."
       },
       {
         "ul": [
@@ -567,7 +567,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ol": [
           "**They ask:** Design a system that deploys software to servers in every region. **You say:** A build is stored once, then copied to each region. It goes out in waves: a few servers, one region, then the rest, with a health check and a wait between waves. A failed check stops the rollout on its own.",
           "**Then:** What are the failure cases? **You say:** A bad build, a wave that half finishes, a region the system cannot reach, and the deploy system itself going down. For each, I say what the servers do: keep the old version, stop the wave, or allow a manual path for an urgent fix.",
-          "**Then:** What about latency? **You say:** Two kinds. Copying the build across oceans is slow, so each region keeps its own copy. And the waits between waves make a global rollout take hours, which is the price of safety. An urgent fix can use shorter waits, with a person approving.",
+          "**Then:** What about latency? **You say:** Two kinds. Copying the build across oceans is slow, so each region keeps its own copy. And the waits between waves make a global rollout take days, which is the price of safety: Amazon describes about four or five business days to reach all its Regions. An urgent fix can use shorter waits, with a person approving.",
           "**Then:** How do rollbacks work? **You say:** Keep the last good version ready and roll back by deploying it, the same way as a release. Database changes go in two steps, add the new column first and remove the old one in a later release, so the old version still works after a rollback."
         ]
       },
@@ -614,7 +614,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ul": [
           "**Idempotency key**: an id sent with a request, so a repeat of the same request has no extra effect.",
-          "**Durable log**: a store such as Kafka that keeps events in order for days, so workers can read them again.",
+          "**Durable log**: a store such as Kafka that keeps events for a set time, often days, in order within each partition, so workers can read them again.",
           "**Event time**: when an event happened, as opposed to when it arrived.",
           "**Watermark**: a marker in a stream that event time has reached a point, so a time window can close.",
           "**Hold**: a reservation with an end time, released if payment does not follow.",
@@ -747,6 +747,26 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Play Console Help: release app updates with staged rollouts",
         "url": "https://support.google.com/googleplay/android-developer/answer/6346149",
         "why": "Choose the share of users; it does not rise on its own; a halt stops new users getting the version, and users who have it keep it."
+      },
+      {
+        "title": "Builders' Library: automating safe, hands-off deployments",
+        "url": "https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments",
+        "why": "Waves that start with one box, then one Region, a wait after each wave, automatic rollback on an alarm, and about four or five business days to reach all Regions."
+      },
+      {
+        "title": "Apache Kafka: introduction",
+        "url": "https://kafka.apache.org/intro",
+        "why": "Each topic keeps events for as long as its setting says, and a consumer reads each partition in the order it was written."
+      },
+      {
+        "title": "Google Ads Help: update to Political Content policy (September 2025)",
+        "url": "https://support.google.com/adspolicy/answer/16409999",
+        "why": "From September 2025, political ads as defined by EU Regulation 2024/900 are restricted in the EU."
+      },
+      {
+        "title": "Meta: ending political, electoral and social issue advertising in the EU",
+        "url": "https://about.fb.com/news/2025/07/ending-political-electoral-and-social-issue-advertising-in-the-eu/",
+        "why": "From early October 2025, Meta no longer runs political, electoral and social issue ads in the EU, in response to the EU's regulation."
       }
     ]
   },

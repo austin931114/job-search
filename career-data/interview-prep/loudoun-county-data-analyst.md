@@ -134,7 +134,7 @@ Missing from the site: program evaluation methods (logic models, plan-do-study-a
 2. Loudoun County, "Prospective Employees", https://www.loudoun.gov/1057/Prospective-Employees, no date shown, read 2026-12-23. employer page
 3. Loudoun County, "HR Handbook, Chapter 2", https://www.loudoun.gov/DocumentCenter/View/81435, effective 2025-07-01, read 2026-12-23. employer page
 4. Loudoun County, "HR Handbook, Chapter 5", https://www.loudoun.gov/DocumentCenter/View/81438, latest change shown approved 2026-04-07 (PDF created 2026-04-29), read 2026-12-23. employer page
-5. Loudoun County on GovernmentJobs, "Data Analyst" (job 27-00843), https://www.governmentjobs.com/careers/loudoun/jobs/5503455/data-analyst, posted 2026-10-05, Continuous; saved copy in career-data/jds/041 read 2026-12-23. employer page
+5. Loudoun County on GovernmentJobs, "Data Analyst" (job 27-00843), https://www.governmentjobs.com/careers/loudoun/jobs/5503455/data-analyst, posted 2026-10-05, Continuous and still open when read 2026-12-23 (saved copy in career-data/jds/041). employer page
 6. Loudoun County and SEIU Virginia 512, "Collective Bargaining Agreement, FY2026 to FY2028" (PDF), https://lfportal.loudoun.gov/LFPortalinternet/0/edoc/1970582/SEIU%20Final%20CBA%20Update.pdf, 2025, read 2026-12-23. employer page
 7. Loudoun County, news release on the adopted FY 2027 budget, https://www.loudoun.gov/CivicAlerts.aspx?AID=10535, 2026-04, read 2026-12-23. employer page
 8. Loudoun County, news release on the Crisis Receiving and Stabilization Center, https://www.loudoun.gov/CivicAlerts.aspx?AID=10883, 2026-09-21, read 2026-12-23. employer page

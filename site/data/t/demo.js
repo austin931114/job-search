@@ -128,6 +128,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Demo environment",
     "full": "",
     "topic": "demo",
+    "local": true,
     "match": [
       "demo environment",
       "demo environments",
@@ -143,7 +144,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "workshop"
     ],
     "topics": [
-      "demo"
+      "demo",
+      "seloop"
     ],
     "roles": [
       "solutions"
@@ -527,8 +529,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "security questionnaire",
       "security questionnaires",
-      "trust center",
-      "SOC 2"
+      "trust center"
     ],
     "short": "A list of security and compliance questions a customer sends a vendor before buying, as part of due diligence.",
     "more": "Many answers already exist in published documents such as a SOC 2 Type 2 report, which vendors share through a trust center, often after a click-through NDA. At GitLab the SA or CSM does a first pass with self-service sources, then asks the field security team, which commits to 10 business days for questionnaires.",

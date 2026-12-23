@@ -31,7 +31,7 @@ Typical: 3 to 5 rounds. A marketing hire had an offer about a week after a 15-mi
 | 1 | Application | Greenhouse; cover letter required; the form asks work authorization and sponsorship | Nobody | Fit on paper, how you frame the gaps | [1] [2] |
 | 2 | Recruiter or HR screen | Phone; about 15 minutes with the head of people in one 2020 report | A recruiter or the people team | Background, fit, logistics | [15] [candidate reports only] |
 | 3 | Hiring manager | Behavioral, mostly fit, with time for your questions (Data Analyst, 2025) | Probably from Growth, which this role partners with | Fit, expectations | [15] [16] [candidate reports only]; [inferred from JD] |
-| 4 | Case study or take-home, presented to the team | Data Analyst (2025): a case on materials Shift5 provided, presented to the team with a deliverable; Field Engineer (2024): homework, then a panel of several people | The team | Practical work, presenting | [15] [candidate reports only] |
+| 4 | Case study or take-home, presented to the team | Data Analyst (2025): a case on provided materials, presented with a deliverable; Field Engineer (2024): homework, then a panel | The team | Practical work, presenting | [15] [candidate reports only] |
 | 5 | Final | About 30 minutes in 2020 | The CEO (2020, 2024) or an engineering executive (2025) | Mission fit | [15] [16] [candidate reports only] |
 
 ## What each round tests, and how to prepare (More important)
@@ -70,10 +70,10 @@ Typical: 3 to 5 rounds. A marketing hire had an offer about a week after a 15-mi
 ## Company facts (Less important; the first three bullets More important)
 
 - (More important) What it does: "the data platform for onboard operational technology (OT)", delivering "cybersecurity, predictive maintenance, and compliance capabilities" for defense and commercial fleets ([1]). It listens passively to vehicle data buses (the wiring that carries messages between a vehicle's computers) such as MIL-STD-1553, ARINC 429 and CAN, in aviation, ground, maritime and rail (as of 2026-12-23; [5] [6]).
-- (More important) The team: the role sits in General & Administrative, partners with Growth, Mission and Finance, and must line RevOps up with Growth, Contracts and Finance ([1]). The leadership release of 2026-06-23 raised existing leaders to Chief Growth Officer (federal sales, marketing, external affairs), CFO and Chief Strategy Officer, and named a new Chief Legal Officer for government contracting (as of 2026-06-23; [11]). Who this role reports to is not stated.
-- (More important) Leaders: founded in 2019 by "Former officers who stood up U.S. Army Cyber Command"; Josh Lospinoso is listed as founder ([5]). Toby Magsig, a former L3Harris executive with a 26-year Army career, became President and Interim CEO on 2026-01-26, and Lospinoso left day-to-day leadership but stays as founder and board member ([10]); the board made Magsig the permanent CEO in June 2026 (as of 2026-06-24; [11] [12]).
+- (More important) The team: the role sits in General & Administrative, partners with Growth, Mission and Finance, and must line RevOps up with Growth, Contracts and Finance ([1]). On 2026-06-23 Shift5 named a Chief Growth Officer (federal sales, marketing, external affairs), a CFO, a Chief Strategy Officer and a new Chief Legal Officer (as of 2026-06-23; [11]). Who this role reports to is not stated.
+- (More important) Leaders: founded in 2019 by "Former officers who stood up U.S. Army Cyber Command", with Josh Lospinoso as founder ([5]). Toby Magsig (L3Harris, 26 years in the Army) became President and Interim CEO on 2026-01-26 and permanent CEO in June 2026; Lospinoso stays as founder and board member (as of 2026-06-24; [10] [11] [12]).
 - Size and money: 100+ employees across five time zones, $185M in venture funding, headquarters at 1100 Wilson Blvd in Rosslyn (as of 2026-12-23; [4] [5]). The $75M Series C was led by Hedosophia, with Insight Partners, Booz Allen Ventures and AE Industrial (as of 2025-09-03; [9]).
-- NGC2: a $99M IDIQ (indefinite delivery, indefinite quantity: a ceiling, with money arriving as task orders) to support the Army's Next Generation Command and Control. Shift5 feeds vehicle and weapon-system data through Anduril's Lattice; the Army received nine bids, and the award is a direct contract with the Army (as of 2026-10-16; [13] [14]).
+- NGC2: the $99M IDIQ (indefinite delivery, indefinite quantity) supports the Army's Next Generation Command and Control; Shift5 feeds vehicle and weapon-system data through Anduril's Lattice, under a direct contract with the Army after nine bids (as of 2026-10-16; [13] [14]).
 - Other 2026 items: a 12-month Army prototyping contract on predictive sustainment (with Gallatin AI and Chariot Defense), and partnerships with Raglan, Rune Technologies and Air (as of 2026-12-23; [7]).
 - Not found: revenue figures (searched 2026-12-23).
 
@@ -94,7 +94,7 @@ Study sheet for the job family: [Business, sales or revenue operations](../../si
 - More important: [Growth operations at a government contractor](../../site/subject.html?id=growth-ops) `growth-ops`: federal pipeline, capture, gates, GovWin, SAM.gov, IDIQs and task orders.
 - More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: the federal fiscal year, continuing resolutions that slow new awards, backlog and book-to-bill, for a defense seller's pipeline and forecast.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the Monday.com audit and the Salesforce move.
-- More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau dashboards and data models are required. The site's topic "What to keep short, and what you can leave out" tags Tableau and Salesforce limits Less important for sales operations, but a row moves up when the employer names it, and this posting names both ([1] [21]).
+- More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau dashboards and data models are required. The site's topic "What to keep short, and what you can leave out" tags Tableau and Salesforce limits Less important, but this posting names both ([1] [21]).
 - More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops` and [The sales operations case](../../site/subject.html?id=ops-case) `ops-case`: the dashboard and the forecast.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce administration, Monday.com, GovWin, TechnoMile, Usul and Belisar.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: mission fit is the one reported theme, and a clearance question is likely.
@@ -104,8 +104,8 @@ Study sheet for the job family: [Business, sales or revenue operations](../../si
 - Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people` and [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: rolling out playbooks and training.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`, [Excel](../../site/subject.html?id=excel) `excel` and [SQL](../../site/subject.html?id=sql) `sql`: a case is the most common round in this family.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` and [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: finals with the CEO are reported, and this is a new kind of job for you.
-- Less important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: a software engineer got a Codility test after applying (2020) and an embedded engineer a coding challenge (2021); no business role reports a test, so no reports either way for this role ([15]) [candidate reports only].
-- Can skip: none. No Shift5 report shows a round that leaves a topic out, and the "What to keep short, and what you can leave out" rows do not apply here.
+- Less important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: engineers got Codility or coding tests (2020, 2021); no reports either way for this role ([15]) [candidate reports only].
+- Can skip: none; no Shift5 report shows a round that leaves a topic out.
 
 Missing from the site (site search, 2026-12-23; [22]):
 - Sales enablement: playbooks, internal SLAs such as the marketing-to-sales handoff, sales training.
@@ -115,11 +115,10 @@ Missing from the site (site search, 2026-12-23; [22]):
 
 ## Gaps and how to answer them (Less important)
 
-- 3+ years of revenue operations (required; missing; [2]): "My work is the data and systems layer under revenue operations: models, dashboards, quality checks, integrations. The process side I would build here, with Growth."
-- Salesforce administration (required; missing; [2]): name the objects (leads, contacts, accounts, opportunities) and the controls (validation rules, required fields, sandboxes); say only what you have actually started, such as Trailhead modules.
-- Tableau (required; partial; [2]): Tableau and data modeling are in your skills; point to the KPI dashboards for Aden and the 20% warehouse performance gain at Yatta Ops.
-- Federal sales (required; missing; [2]): learn the capture words (IDIQ, task order, contract vehicle, GovWin, SAM.gov) and say you learned them for this interview.
-- Playbooks, SLAs and training (required; missing; [2]): walk through the marketing-to-sales SLA you would write, and cite the Volvo Cars support change as a process other people adopted.
+- 3+ years of revenue operations and Salesforce administration (required; missing; [2]): you built the data and systems layer under revenue operations, and would build the process side here with Growth. Name the Salesforce objects (leads, contacts, accounts, opportunities) and controls (validation rules, required fields, sandboxes), and claim only what you have started, such as Trailhead modules.
+- Tableau (required; partial; [2]): the KPI dashboards for Aden and the 20% warehouse performance gain at Yatta Ops.
+- Federal sales (required; missing; [2]): the capture words (IDIQ, task order, contract vehicle, GovWin, SAM.gov), learned for this interview.
+- Playbooks, SLAs and training (required; missing; [2]): the marketing-to-sales SLA you would write, and the Volvo Cars support change as a process others adopted.
 
 ## Sources (Can skip)
 

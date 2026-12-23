@@ -4341,7 +4341,7 @@ window.BEHAVIORAL = {
    "theme": "Over budget or over scope",
    "emp": [],
    "values": [],
-   "tip": "**Less important.** Asked of program candidates at Leidos and elsewhere, in reports without a clear date. Say how far over it went, in money, scope or weeks, when you saw it, who you told, and the options you offered. Be ready to say where each number came from. Use only real events.",
+   "tip": "**Less important.** Asked of project manager candidates at Leidos and elsewhere, mostly in reports without a clear date. Say how far over it went, in money, scope or weeks, when you saw it, who you told, and the options you offered. Be ready to say where each number came from. Use only real events.",
    "look": [
     "How far over it went, in money, scope or weeks.",
     "When you saw it, and who you told.",
@@ -4390,7 +4390,7 @@ window.BEHAVIORAL = {
    "theme": "Your leadership style",
    "emp": [],
    "values": [],
-   "tip": "**More important.** Asked at QTS for data center work, and at The Home Depot. A second QTS report asked 'Your favorite and least favorite kinds of project', then 'your management style'. Give two habits, each with one real example from work where the people did not report to you, then one thing you are still working on. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**More important.** Asked at QTS for data center work, and at The Home Depot. A second QTS report asked 'Your favorite and least favorite kinds of project', and 'your management style'. Give two habits, each with one real example from work where the people did not report to you, then one thing you are still working on. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
    "look": [
     "Two habits, each with one real example.",
     "Examples where the people did not report to you.",
@@ -4411,7 +4411,7 @@ window.BEHAVIORAL = {
    "follow": [
     {
      "q": "What are your favorite and least favorite kinds of project?",
-     "a": "One of each, said honestly, and what each says about how you lead. At QTS this came just before the question on management style."
+     "a": "One of each, said honestly, and what each says about how you lead. At QTS it was asked together with the question on management style."
     },
     {
      "q": "How do you lead people who do not report to you?",
@@ -4583,7 +4583,7 @@ window.BEHAVIORAL = {
    "theme": "How your work was measured",
    "emp": [],
    "values": [],
-   "tip": "**More important.** Implementation candidates were asked how their performance was measured, and how big a book of business or how much annual recurring revenue (ARR) they managed; other reports ask how many clients or projects you handle at once. Name the two or three measures you were held to and where you stood. Give your real scale in your own units, such as projects, users, data volume or people, and say plainly if you did not own revenue. Never round up to a number you cannot defend. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**More important.** An implementation specialist candidate was asked how their performance was measured, and how big a book of business or how much annual recurring revenue (ARR) they managed; another report asks how many clients or projects you handle at once. Name the two or three measures you were held to and where you stood. Give your real scale in your own units, such as projects, users, data volume or people, and say plainly if you did not own revenue. Never round up to a number you cannot defend. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
    "look": [
     "The two or three measures you were held to.",
     "Where you stood against them, with a number if you have one.",
@@ -4673,7 +4673,7 @@ window.BEHAVIORAL = {
    "theme": "Government contract experience",
    "emp": [],
    "values": [],
-   "tip": "**Less important.** More important for federal contractor jobs; asked at Peraton. If you have not worked on a government contract, say so in the first sentence. Then show the parts of your work that carry over: a written scope and deliverables, status reported on a schedule, records that someone audits, and security or compliance rules. Then say what you have learned about how federal contracts work, naming only what you can explain. The subject Vendors, contracts and buying has the basics. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**Less important.** More important for federal contractor jobs; a vendor list of Peraton questions has it. If you have not worked on a government contract, say so in the first sentence. Then show the parts of your work that carry over: a written scope and deliverables, status reported on a schedule, records that someone audits, and security or compliance rules. Then say what you have learned about how federal contracts work, naming only what you can explain. The subject Vendors, contracts and buying has the basics. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
    "look": [
     "An honest first sentence: what you have done, and what you have not.",
     "Work that carries over: a written scope and deliverables, status on a schedule, records someone audits, security or compliance rules.",

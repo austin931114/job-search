@@ -79,8 +79,8 @@ Candidates who describe an "AI interview" first are most likely describing the V
 
 ## Company facts (Less important)
 
-- (More important) Lumen sells networking to businesses and governments: fiber, network-as-a-service and connections for cloud and AI workloads (as of 2026-12-21; [1]). AT&T closed its $5.75 billion purchase of Lumen's consumer fiber business on 2026-02-02, so Lumen now serves enterprises only, with total debt below $13 billion (as of 2026-02-02; [5]).
-- (More important) The team and its tools: the posting places the role in Lumen's AI-driven change in how it builds software, with engineering and product teams (as of 2026-12-21; [1]). Chief technology and product officer Jim Fowler, who succeeded Dave Ward in early 2026, aims to cut new product development time by 50%; engineers use GitHub Copilot and may switch between OpenAI and Anthropic models; employees build their own agents on an internal dashboard (as of 2026-03-18; [8]).
+- (More important) Lumen sells networking to businesses and governments: fiber, network-as-a-service and connections for cloud and AI workloads (as of 2026-12-21; [1]). AT&T closed its $5.75 billion purchase of Lumen's consumer fiber business on 2026-02-02, so Lumen now centers on enterprise and wholesale customers, though it keeps copper-based consumer services, and it expected total debt to fall below $13 billion (as of 2026-02-02; [5]).
+- (More important) The team and its tools: the posting places the role in Lumen's AI-driven change in how it builds software, with engineering and product teams (as of 2026-12-21; [1]). The chief technology and product officer, who joined in late 2025 when the previous chief technology officer was leaving, aims to cut new product development time by 50%; engineers use GitHub Copilot and may switch between OpenAI and Anthropic models; employees build their own agents on an internal dashboard (as of 2026-03-18; [8]).
 - (More important) How AI work is judged: the Lumen Transformation Office gives every AI initiative one business case template with KPIs; Lumen reports $350 million in annualized savings in 2025 and targets $1 billion by 2027 (as of 2026-06-09; [9]).
 - Results: Q3 2026 revenue was $2.715 billion against $3.09 billion a year earlier (the drop includes the consumer sale); strategic revenue grew about 10%; AI installs grew fivefold; Private Connectivity Fabric deals passed $13.5 billion in total (as of 2026-11; [10]).
 - Job cuts: about 90 people in Global Partner Solutions plus voice portfolio staff, reported on 2026-07-09 as the second major workforce reduction of 2026, with no WARN notices filed (as of 2026-07-09; [11]). No engineering cuts found.
@@ -88,7 +88,7 @@ Candidates who describe an "AI interview" first are most likely describing the V
 
 ## Five questions to ask (More important)
 
-1. Jim Fowler's team aims to cut new product development time by 50%. Where does this rapid prototyping work fit in that goal? [Fortune, March 2026 [8]]
+1. The chief technology and product officer aims to cut new product development time by 50%. Where does this rapid prototyping work fit in that goal? [Fortune, March 2026 [8]]
 2. Engineers use Copilot and can switch between OpenAI and Anthropic models. Does this team also use Claude Code or Cursor, and how is AI-written code reviewed before it ships? [[8]; posting [1]]
 3. When a prototype works, what happens next: does this team take it to production, or hand it to a product team? [posting [1]]
 4. Do prototypes build on the internal agent framework that employees use, or start fresh each time? [[8]]
@@ -100,6 +100,7 @@ Study sheet for the job family: [Software engineer](../../site/prepare.html?job=
 
 In order of importance:
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: the Vervoe step comes first and is due within 3 days.
+- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: a known test with a deadline, about 2026-12-25; read its rules and set up a computer and a quiet room before you open it.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting names Copilot, Claude Code and Cursor; know how you check their output.
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: data structures and algorithms are named.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: a short coding task is likely in Vervoe and the technical round.
@@ -109,6 +110,8 @@ In order of importance:
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents` and [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: RAG and AI agents are named as preferred.
 - More important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: the Vervoe step mixes video answers with written and code tasks.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: most reports ask Java basics and OOP, and the posting accepts Java, JavaScript or TypeScript.
+- Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: its Lumen row gives the Vervoe step and the rounds; no Lumen rule on AI tools was found.
+- Less important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: Lumen's audit of its Vervoe scores lists five personality scales beside the skills, so a work style part is possible.
 - Less important: [Git](../../site/subject.html?id=git) `git`: modern engineering tools are preferred.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: not reported, but a prototype task would fit the role.
 - Less important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: for "how would you build it" questions.
@@ -118,7 +121,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- Now on the site: answering recorded video questions (90 seconds to 2 minutes, in STAR order, with clean sound) in [Recorded video and AI interviewers](../../site/subject.html?id=oa-video); it names HireVue and other one-way tools, not Vervoe.
+- Now on the site: answering recorded video questions (90 seconds to 2 minutes, in STAR order, with clean sound) in [Recorded video and AI interviewers](../../site/subject.html?id=oa-video), which names HireVue and other one-way tools, not Vervoe; and Lumen's Vervoe step (within 3 days of applying, a score reused for 6 months) in the Lumen row of [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai).
 - Building a user interface for a full-stack prototype: the posting names frontend work; no subject covers it. Now on the site: what React and TypeScript are (components, props, state and types) in [Languages in the posting that you do not use yet](../../site/subject.html?id=langs).
 
 ## Gaps and how to answer them (Less important)

@@ -131,7 +131,7 @@ In order of importance:
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: the job builds the pipelines and models behind analytics for every department, and OLAP came up ([1] [9]).
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: fixing data quality issues at the root cause is a duty ([1]).
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: Boomi's first round is up to about an hour, usually with the hiring manager ([21]) [2023 source].
-- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: Boomi's tips name "Tell me about a time" questions ([21]), and a conflict question was reported ([9]).
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: Boomi's tips name tell-me-about-a-time behavioral questions ([21]), and a conflict question was reported ([9]).
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a complex data integration project was a reported question ([9]).
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: Boomi's process starts with a recruiter call of about 30 minutes ([21]), and the 2023 recruiter checked skills closely against the posting ([9]).
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: at the easy level only: the 2023 report called its programming questions easy LeetCode-style ([9]); harder puzzles have no reports either way.
@@ -146,6 +146,7 @@ In order of importance:
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: clear communication with non-technical partners is required ([1]).
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: the team designs and delivers pipelines and transformations ([1]); no reports either way on a design round.
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: the 2023 candidate struggled when the questions went past their ETL experience ([9]).
+- Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: Boomi says you may be asked to prepare a presentation on an assignment ([21]) [2023 source]; no data-role report has one, and the posting names none, so it stays Less important.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: a common data engineer task; not named; no reports either way.
 - Less important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`: Snowflake tuning is in `warehouse`; this one covers plans and indexes; no reports either way.
 - Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: Spark is in your CV, not in the posting; no reports either way.
@@ -156,7 +157,6 @@ In order of importance:
 - Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: Boomi sells itself as the data company for AI ([6]); not in the duties; no reports either way.
 - Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: its answer on master data fits Boomi Data Hub and MDM, named in a closed senior posting ([8]); no reports either way.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Boomi sells a subscription platform ([4]); no reports either way.
-- Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: no data-role report; an aggregator says an assignment may come ([11]); no reports either way.
 - Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: fixing pipeline issues may mean reading code you did not write [inferred]; no reports either way.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: 2025 and 2026 reports describe slow processes and a freeze after several rounds ([10]).
 

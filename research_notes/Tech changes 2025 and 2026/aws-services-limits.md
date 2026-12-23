@@ -55,7 +55,7 @@ Dates are when AWS posted the change (the documentation history date where no Wh
 | Lambda tenant isolation | 2025-12-06 | https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html | Less important |
 | Lambda .NET 10 runtime | 2026-01-08 | https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html | Less important |
 | EBS Elastic Volumes: a new change can start as soon as the last one completes, up to four times in 24 hours | 2026-01-15 | https://docs.aws.amazon.com/ebs/latest/userguide/doc-history.html | More important |
-| Lambda durable functions (multi-step workflows inside a function) | 2026-01-27 (documentation history date) | https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html | More important |
+| Lambda durable functions (multi-step workflows inside a function) | 2025-12-02 (What's New; corrected 2026-12-23, 2026-01-27 is only the documentation history date) | https://aws.amazon.com/about-aws/whats-new/2025/12/lambda-durable-multi-step-applications-ai-workflows/ | More important |
 | EKS adds Kubernetes 1.35 | 2026-01-27 | https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html | Less important |
 | ACM public certificates last 198 days by default (was 395) | 2026-02-18 | https://aws.amazon.com/about-aws/whats-new/2026/02/aws-certificate-manager-updates-default/ | More important |
 | X-Ray SDKs and daemon in maintenance mode: security fixes only. AWS recommends OpenTelemetry | 2026-02-25 | https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html | More important |
@@ -69,7 +69,7 @@ Dates are when AWS posted the change (the documentation history date where no Wh
 | Amazon Linux 2 reached end of life. Lambda AL2 runtimes still get critical patches until their own deprecation dates | 2026-06-30 | https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html | More important |
 | Kendra, Q Business, Cognito Sync, Simple AD, myApplications, SSM Application Manager and several SageMaker features listed as in maintenance | 2026-06-30 | https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html | Less important |
 | EKS cluster version rollback, within 7 days of an in-place upgrade | 2026-07-01 | https://aws.amazon.com/about-aws/whats-new/2026/07/amazon-eks-version-rollback/ | More important |
-| Lambda MicroVMs, up to 8 hours per MicroVM | 2026-07-24 | https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html | More important |
+| Lambda MicroVMs, up to 8 hours per MicroVM | 2026-06-22 (What's New; corrected 2026-12-23, 2026-07-24 is a later documentation row) | https://aws.amazon.com/about-aws/whats-new/2026/06/aws-lambda-microvms/ | More important |
 | Lambda provided.al2 runtime deprecated, and AL2023 versions of the Java 8, 11 and 17 runtimes added | 2026-07-31 | https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html | Less important |
 | ACM is retiring email validation, so certificates must move to DNS validation. The site gives 2027-03-31 for the last new email-validated certificates and 2027-09-30 for the last renewals; this pass could not read those dates on the AWS post | Announced in 2026 (date not confirmed) | https://aws.amazon.com/blogs/security/aws-certificate-manager-will-discontinue-email-validation-to-prove-domain-validation-for-certificates/ | More important |
 | Lambda SnapStart for container images | 2026-09-02 | https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html | Less important |

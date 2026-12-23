@@ -1466,8 +1466,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Looker Studio's return to the name Data Studio (April 2026) is in \"Looker and LookML\".",
-          "Conversational Analytics, plain-language questions answered through the LookML model, has been generally available since late 2025, and data agents on dashboards since October 2026. Since December 2026, seeing the SQL it writes needs the `see_sql` permission.",
-          "A Looker-managed MCP server has been generally available since October 2026, so AI tools can query Looker through its semantic layer; MCP (Model Context Protocol) is a standard way for AI tools to call other systems. Gemini use beyond an instance's token allocation is billed from February 1, 2027."
+          "Conversational Analytics, plain-language questions answered through the LookML model, has been generally available since November 2025, and data agents on dashboards since October 2026.",
+          "A Looker-managed MCP server has been generally available since October 2026, so AI tools can query Looker through its semantic layer; MCP (Model Context Protocol) is a standard way for AI tools to call other systems. From February 1, 2027, Google plans to bill Gemini use, such as Conversational Analytics, beyond an instance's token allocation."
         ],
         "tier": "more"
       },
@@ -1475,7 +1475,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "Tableau Next (generally available in April 2025, sold with Tableau+) is a separate agent-based product on the Salesforce platform, with its own semantic layer, Tableau Semantics.",
-          "Tableau Studio (release 2026.3, rolling out from November 17, 2026) rebuilds Desktop around Tableau Agent for Tableau+, Cloud+ and Server+ customers, and classic Desktop continues."
+          "Tableau Studio, rolling out from November 17, 2026, brings Tableau Agent, Tableau's AI helper, into Tableau Desktop 2026.3.1 and later. It needs a Creator license, a site with Tableau+, Tableau Cloud+ or Tableau Server+, and Tableau Agent turned on for the site.",
+          "Since December 2026, getting the SQL that Looker writes for a query, through the API or for an embedded Look, needs the `see_sql` permission on that query's model. Without it Looker returns 404 Not Found, so a 404 there can mean a missing permission."
         ],
         "tier": "less"
       }

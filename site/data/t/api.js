@@ -243,8 +243,6 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "API key",
       "API keys",
-      "access token",
-      "access tokens",
       "personal access token",
       "personal access tokens"
     ],

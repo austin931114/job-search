@@ -494,6 +494,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "STAR",
     "full": "Support Ticket Attention Request",
     "topic": "cs",
+    "local": true,
     "match": [
       "STAR",
       "support ticket attention request",

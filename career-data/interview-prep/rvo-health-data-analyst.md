@@ -44,7 +44,7 @@ Which round, if any, happens in Charlotte is not reported (as of 2026-12-23; [2]
 - Your angle: the posted pay is $70,000 to $95,000 and depends on location (as of 2026-12-18; [1]). Ask for the band for a remote hire in Northern Virginia and aim at the upper part. Ask what the "#LI-Hybrid" tag beside "Remote- US" means (as of 2026-12-18; [1]).
 
 ### Hiring manager (More important)
-- Reported (1 report, marketing role): how you multitask and set priorities; follow-ups: not reported (year not visible; [5]) [candidate reports only].
+- Reported (1 report, marketing role): how you multitask and set priorities; follow-ups: not reported (as of 2026-06; [5]) [candidate reports only].
 - Likely [inferred from JD]: "Walk me through one project end to end." "How would you define retention and LTV for Optum Perks?" Follow-ups: what counts as retained for a free card that some people use once a year; revenue per fill; the churn window; cohorts; the range of uncertainty you would show.
 - Your angle: lead with the [Data Accuracy] Lost rows in the Proptimal extraction pipeline story (40 to all 301 rows). For priorities, a story is not in the story bank yet: a week when requests competed, the rule you used and who you told.
 

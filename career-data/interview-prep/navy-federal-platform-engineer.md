@@ -5,13 +5,16 @@
 **Report:** [040](../reports/040-navy-federal-platform-2026-12-18.md)
 **Tracker:** #40, score 3.7/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 5 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 7 employer pages, 4 news and other (5 candidate reports in all, 3 of them from 2025 or 2026)
+**Sources:** 5 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 7 employer pages, 5 news and other (5 candidate reports in all, 3 of them from 2025 or 2026; older reports on branch and contact-center tests not counted)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Navy Federal publishes its hiring steps and an interview guide, but no report covers a platform, DevOps or SRE interview there; the round content comes from the posting and from 5 general technical reports read as search summaries.
+**Process in one line:** Navy Federal's own steps: apply (a test only if a link came after you applied), a recruiter screen, interviews with the hiring manager and team (several rounds possible; the stage takes about 2 to 3 weeks), then a verbal offer, a letter and a background check. 2025 reports for other Vienna technical jobs describe a recruiter call, sometimes a video call with one team member, then a panel of three or four mixing technical and behavioral questions, up to about 3 months in all (candidate reports only; none for a platform job). The posting has closed; your application is in.
+**Study first:** [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad), [Kubernetes: how it works](../../site/subject.html?id=k8s), [Azure operations](../../site/subject.html?id=azure)
+**Biggest risk:** the core duty is running and repairing AKS clusters, and report 040 finds cluster administration depth and scale numbers the weakest part of the match, so the question whether your past clusters were AKS, and how big they were, needs a true and exact answer.
 
 ## The 15-minute version (More important)
 
-- The posting stopped taking applications at the end of 2026-12-22, Eastern time (as of 2026-12-18; [4]); your application from 2026-12-18 is already in.
+- The posting stopped taking applications at the end of 2026-12-22, Eastern time: its end time was 2026-12-23 05:00 UTC, and on 2026-12-23 the job feed had no record of it and the job page said the job is no longer available (as of 2026-12-23; [4]). Your application from 2026-12-18 is already in.
 - What decides it: a recruiter screen, then interviews with the hiring manager and team, often a panel of three or four mixing technical and behavioral questions (as of 2026-12-23; [1] [2]; 2025 reports in [11]) [candidate reports only, 3 of 5].
 - Practice this, out loud: "After an AKS upgrade, some pods are Pending and users get 502 errors through the ingress." Give your checks in order (events, node status, resource requests, ingress logs, DNS), what each result would mean, and how you would roll back.
 - Biggest gaps (report 040; [10]): cluster administration depth, scale numbers, Kubernetes networking and storage, RBAC, Azure DevOps, Bicep, Prometheus and Grafana. Honest answer: name the clusters you ran and at what size, only as they were, then show you know the AKS way of doing each task.
@@ -20,11 +23,11 @@
 
 ## Interview steps, in order (More important)
 
-Typical: a recruiter screen and one to three interviews; the interview stage "can typically take about 2-3 weeks" (as of 2026-12-23; [2]); 2025 reports from Vienna ran up to about 3 months (as of 2025; [11]) [candidate reports only, 1 of 5].
+Typical: a recruiter screen, then one or two interviews (as of 2025; [11]) [candidate reports only, 3 of 5]; the employer says the interview stage "can typically take about 2-3 weeks" and may have several rounds (as of 2026-12-23; [2]); 2025 reports from Vienna ran up to about 3 months (as of 2025; [11]) [candidate reports only, 1 of 5].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Online assessment | Only if the posting needs one; the link comes right after you apply | Nobody | Not reported for technical jobs | [2] [4] employer pages |
+| 1 | Online assessment | Only if the posting needs one; the link comes after you apply and must be done before the application counts | Nobody | Not reported for technical jobs | [2] [4] employer pages |
 | 2 | Recruiter screen | Phone | Talent Acquisition recruiter | Qualifications, interest, schedule | [1] [2] employer pages; [11] candidate reports |
 | 3 | Team or hiring manager interview | Microsoft Teams video or phone | Hiring manager or one team member | Your Kubernetes and cloud work | [1] employer page; [11] [candidate reports only, 1 of 5] |
 | 4 | Panel | Teams or on site in Vienna; "multiple rounds" possible | Hiring manager and team; 3 or 4 people in reports | Technical and behavioral, mixed | [1] [2] employer pages; [11] [candidate reports only, 3 of 5] |
@@ -35,7 +38,7 @@ Live coding or a hands-on lab: no reports either way at Navy Federal. Take-home:
 ## What each round tests, and how to prepare (More important)
 
 ### Online assessment (Less important)
-- The posting says an assessment "may be required" (as of 2026-12; [4]); the FAQ says the link arrives after you apply and must be done before the application counts (as of 2026-12-23; [2]). Reported assessments are for branch and contact-center jobs [11] [candidate reports only].
+- The posting says an assessment "may be required" (as of 2026-12; [4]); the FAQ says the link arrives after you apply and must be done before the application counts (as of 2026-12-23; [2]). Reported assessments are for branch and contact-center jobs (as of 2016 to 2024; [11]) [candidate reports only].
 - If no link came after you applied, this step is most likely not in your loop [inferred from the FAQ].
 
 ### Recruiter screen (More important)

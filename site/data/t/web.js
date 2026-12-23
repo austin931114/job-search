@@ -229,7 +229,13 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "test": "With a Cognito authorizer on a REST API, sending the wrong one gives a 401.",
   "local": true,
   "topics": [
-   "web"
+   "web",
+   "api",
+   "websec",
+   "itsupport",
+   "design",
+   "seloop",
+   "industry"
   ],
   "roles": [
    "support"
