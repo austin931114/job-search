@@ -625,7 +625,6 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "exactly-once",
       "exactly once",
-      "at-least-once",
       "at-most-once",
       "delivery semantics"
     ],
@@ -1014,8 +1013,6 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "tumbling window",
       "tumbling windows",
-      "sliding window",
-      "sliding windows",
       "session window",
       "session windows",
       "allowed lateness",

@@ -55,4 +55,23 @@ Two topics were split in two sections each, because they are different skills th
 - The task brief says: More important when the rounds of open applications test it, Less important when a posting names it but no known round tests it, Can skip only with evidence.
 - The owner's own rule (given 2026-12-23) is stricter on the low end: when the evidence is thin, tag by the posting. More important if an open posting names the topic, otherwise Less important. No cap on More important. "Nothing found" is a fact about the search, not proof that a test skips a topic.
 - Where the two differ, the owner's rule was used. So a topic an open posting of that role names is More important for that role, even when no candidate report shows a round that tests it.
-- Study sheets are per job family, and one family holds many employers. A topic only a few employers in a family need is tagged Less important on the family sheet, and the employer card is the place to say More important for that employer. The final report lists those cards for the card reviews.
+- Study sheets are per job family, and one family holds many employers. A new subject goes on a family's round as More important when an open posting in that family names the topic, at the end of the More list so the items already there keep their order, with the employers named in its reason. Otherwise it goes on as Less important.
+- Exceptions and judgment calls:
+  - GPU clusters is More important on the support and data center technician tech rounds, because the Vultr Forward Deployed Engineer card sends its prep to those two sheets. No support or technician posting names GPUs, so for other support interviews it is extra reading; change it to Less important if that gets in the way.
+  - A topic a posting names only as a plus, or as one of two choices, stays Less important: PowerShell for PointClickCare ("Bash or PowerShell", a plus), and Slurm or Kubernetes for Vultr's Forward Deployed Engineer (a plus). Under the owner's rule these could be More important.
+
+## Corrections after the sections were written
+
+The first counts came from keyword patterns. The section authors read each card and posting, and found these:
+
+- CI: 21 open postings name CI/CD or a CI tool by hand count, not 27. Deepgram (158) matched by keyword only; its Missing items are people systems and onboarding, and Access lifecycle covers the identity part.
+- Web app basics: Micron (46) matched only on a fab's "front end". Optum (47) lists "Angular basics", which Frontend basics now covers.
+- Access lifecycle: Coinbase (138) names asset lifecycle operations, not access.
+- Running Kubernetes yourself: NICE (184), Optum (47) and Zero Networks (198) have no Kubernetes item in their Missing lines. Zero Networks' Windows Firewall and service account items are in Windows administration.
+- Observability: Spreedly (56) lists Sentry with Rails and Sidekiq stack traces, which no section covers. SentiLink (135) matched by keyword only.
+- Building an MCP server: Databento (161) names MCP only in the owner's own experience, and Shopify's (24) Checkout MCP is a product, not a build skill.
+- Patch management: Micron (46) and Nash (85) matched only because "dispatch" contains "patch". The cards it covers are RFA (149), Sardine (168), TherapyNotes (91) and Verisign (39).
+- Object storage: Vantage (3) matched "minio" inside "Dominion"; its Missing line has nothing on object storage.
+- GPU infrastructure: 7 of the 13 cards have a GPU item in their Missing lines; the rest name GPUs only in passing.
+
+The order of the sections did not change.
