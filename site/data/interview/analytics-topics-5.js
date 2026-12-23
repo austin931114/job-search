@@ -1,4 +1,5 @@
-// Statistics, tests, metrics and cases, part 7: business analyst questions on user stories, Jira, Scrum, SAFe and UAT.
+// Statistics, tests, metrics and cases, part 7: business analyst questions on user stories, Jira, Scrum, SAFe and UAT,
+// and the stakeholder topics added on 2026-12-23: pushing back, data or sign-off that is not ready, leaders, and process time.
 // Most of the evidence for these comes from one prep vendor (MeetAssist), which says how many interviews reported each
 // question; each topic's why says so. The basics (INVEST, swimlanes, MoSCoW) are in the study guide section
 // "Requirements, delivery, and balance sheet risk".
@@ -212,6 +213,173 @@
         { q: "How do you handle requirements that are not clear?", a: "Ask for a real example, write back what you understood as a criterion with numbers, and get the business owner to confirm it in writing before the team builds it." }
       ],
       terms: ["user-acceptance-test", "definition-of-done"],
-      s: "uark-uat meet-ba" }
+      s: "uark-uat meet-ba" },
+
+    { id: "ba-push", group: "ba", imp: "less", title: "Pushing back: urgent requests, conflicting dashboards, and Excel habits",
+      why: "Rows BI-120 (every stakeholder says their item is urgent, 2 interviews), BI-144 (two stakeholders want conflicting things from one dashboard) and BI-091 (persuade a business to move a report from Excel to Power BI). Our count: 3 rows and 4 recorded interviews, all from MeetAssist, so tagged Less important. A KPI the data cannot support and a late sign-off are in When the data or the sign-off is not ready. [[meet-ba meet-da meet-pbi]]",
+      what: "Pushing back well means asking what decision or deadline sits behind a request, putting every request on one list, and letting the person who owns the priorities choose, with the trade-off written down. Cost of delay is the value lost for each week a piece of work waits. [[wiki-cod]]",
+      more: [
+        { title: "Three urgent requests, ranked by cost of delay (made up, tested in python3)", head: ["Request", "Cost of delay a week", "Weeks of work", "Cost of delay / weeks"], rows: [
+          ["Stock-out alert for operations", "$4,000", "1", "4,000"],
+          ["Fix to the month-end report for finance", "$6,000", "2", "3,000"],
+          ["New territory dashboard for sales", "$10,000", "5", "2,000"]
+        ] },
+        "Cost of delay divided by how long the work takes is sometimes called CD3, and it is how Weighted Shortest Job First (WSJF) orders work. [[wiki-cod]] Here it puts the small alert first. Adding up each request's cost of delay until it is done, this order costs $102,000; doing the biggest request first costs $124,000 (tested in python3). The estimates are rough, so use them to start the conversation, not to end it.",
+        { title: "Two stakeholders want conflicting things from one dashboard (BI-144)", head: ["Level", "They ask", "A short answer"], rows: [
+          ["Opening", "Sales wants bookings as the headline, finance wants recognized revenue. Same page. What do you do?", "Ask what decision each makes with it. Both numbers are valid, so give each its own clear name and definition, and never show two numbers under one name."],
+          ["Then", "Both want theirs as the headline.", "The dashboard has one main audience, and its owner picks the headline. The other team gets its own page or a saved view, with the same definitions."],
+          ["Then", "Your manager says just pick one and ship.", "Pick, write the choice and the reason into the definition, and tell both teams before release, so nobody finds out from the page."]
+        ] },
+        { title: "Moving a report from Excel to Power BI (BI-091)", head: ["Level", "They ask", "A short answer"], rows: [
+          ["Opening", "Finance rebuilds a weekly report in Excel by hand. How do you persuade them to move it?", "Start from their cost: the hours each week and the last time a number was wrong. Rebuild that one report, match it to their Excel to the cent, and let it refresh from the source on a schedule, up to 8 times a day on a Pro license. [[ms-refresh]]"],
+          ["Then", "They say Excel works fine.", "Agree that it works. Offer to run both side by side for a month, and let the numbers and the saved hours make the case."],
+          ["Then", "What do they lose?", "Changing a cell by hand, some quick one-off analysis, and money for licenses and training. Keep an export to Excel, and name one owner for the new report."]
+        ] },
+        "The steps in Power BI itself are in Power BI service, Power Query and Excel, in the BI guide."
+      ],
+      breaks: [
+        "**Saying yes to the loudest person.** Loud is not the same as urgent.",
+        "**Deciding the priorities yourself.** Lay out the trade-off; the owner of the priorities decides.",
+        "**Two numbers under one name on one page.**",
+        "**Selling the tool instead of the saved hours.**"
+      ],
+      checks: [
+        "Say what cost of delay is in one sentence, and rank three requests by it.",
+        "Have one sentence for when two teams want different headline numbers.",
+        "Prepare the Excel answer around the hours and the errors, not the features."
+      ],
+      q: "Three managers each tell you their request is the most urgent. How do you decide what to do first?",
+      a: "First I would put all three on one list, so everyone sees the same picture. Then I would ask each manager the same question: what happens if this waits two weeks? That tells me the cost of delay, such as overtime at month end, or missed sales. I would also estimate how long each takes. A small request with a high cost of delay usually goes first, because it stops the loss quickly. Then I would take the list, with my suggested order and the reasons, to the person who owns our priorities, usually my manager or the sponsor, and let them decide. Once they have, I would tell all three managers the order and the dates, in writing, so nobody is surprised. If one of them still disagrees, I invite them to make the case to the same decision maker, with the numbers.",
+      basis: "know",
+      next: [
+        { q: "What are cost of delay and WSJF?", a: "Cost of delay is what it costs to get something a week or a month later. Weighted Shortest Job First divides it by the size of the job, so small urgent work goes first. [[wiki-cod]]" },
+        { q: "A manager insists theirs is urgent, but nothing is lost if it waits.", a: "Ask for the date or the decision behind it. If there is none, say when it is planned and why, and offer the smallest piece that helps now." },
+        { q: "Two directors both claim the top spot, and your manager will not choose.", a: "Write down both requests, their cost of delay and the order you suggest, and ask your manager to confirm it by a set day. Say that without an answer you will start with the one that loses more each week." }
+      ],
+      terms: ["escalation", "kpi"],
+      see: "bi#t-semantic bi#t-service",
+      s: "wiki-cod ms-refresh meet-ba meet-da meet-pbi" },
+
+    { id: "ba-notready", group: "ba", imp: "less", title: "When the data or the sign-off is not ready",
+      why: "Rows BI-130 (the source data cannot support the revenue KPI a stakeholder asked for), BI-122 (client sign-off is late but the deadline has not moved) and BI-137 (a time business knowledge caught an error that validation rules missed, 4 interviews). Our count: 3 rows and 6 recorded interviews, all from MeetAssist, so tagged Less important. [[meet-ba meet-da]]",
+      what: "When the data cannot give the number someone asked for, or the client has not approved the plan, say so early, with evidence and dated options, and let the person who owns the decision choose. A KPI (key performance indicator) is one of the few numbers chosen to steer decisions.",
+      more: [
+        { title: "Late sign-off, and the date has not moved (BI-122)", head: ["Level", "They ask", "A short answer"], rows: [
+          ["Opening", "The client has not signed off the requirements, and go-live has not moved. How do you proceed?", "Lay out dated options: start at risk on the parts least likely to change, with the assumptions in writing; cut scope; or move the date. Ask the sponsor to choose by a set day, and log it as a risk."],
+          ["Then", "The sponsor will not choose.", "Write that without a decision by that day, the date slips by the days lost, and send it to the sponsor and your manager."],
+          ["Then", "You started at risk, and now the client changes a requirement.", "Treat it as a change request: size it, show what it costs in days, and let the sponsor decide. The written assumptions show what was agreed."]
+        ] },
+        { title: "A story where business knowledge caught what the checks missed (BI-137)", items: [
+          "Use your own true story. The order: the rule you knew from the business, the number that passed every automated check but broke that rule, how you showed it to the owner, and the check you added so it cannot happen again.",
+          "**An example of the kind of rule:** billing starts on the service date, not the signing date. A row with a service date before the signing date passes the not-null and unique tests, but it is wrong.",
+          "**If they ask why the rules missed it:** automated tests check shape (empty, duplicate, wrong type). Business rules check meaning, and someone has to know the rule first.",
+          "**If you have no such story:** say so, and describe how you would look for one: compare a total with a number the business already trusts, such as the bank statement."
+        ] }
+      ],
+      breaks: [
+        "**Building a number you know is wrong, and hoping nobody asks.**",
+        "**Saying no without an alternative.** Lead with what you can give this week.",
+        "**Waiting quietly for a late sign-off.** Silence makes the date your problem.",
+        "**Telling a made-up data story.** Interviewers ask follow-ups until a made-up story breaks."
+      ],
+      checks: [
+        "Have the three parts of the KPI answer: the evidence, the nearest measure you can support, and what the exact one would take.",
+        "Say the three options for a late sign-off.",
+        "Write down one true story where you caught a wrong number, in the order above."
+      ],
+      q: "A director wants monthly revenue by product line as a KPI, but the billing system records revenue only per invoice, not per product. What do you do?",
+      a: "I would tell the director early, before building anything, and show the evidence: a few real invoices with one amount and several products on them. Then I would offer what I can support now. The order system records each product and its price, so I can report ordered revenue by product line. I would explain how that differs from billed revenue, such as cancellations and discounts applied at billing, and compare the two totals for a recent month to show how close they are. Then I would say what the exact KPI would take: adding the product to each invoice line in billing, with the billing team's estimate of the time and cost. I would let the director choose between the two, and write the choice and its limits into the metric definition. That way the dashboard never shows a number that looks more exact than it is.",
+      basis: "know",
+      next: [
+        { q: "They say: just estimate it.", a: "Split each invoice by a stated rule, such as each product's share of the order, and label the number as an estimate on the page. Check it once against a month you can verify, and show the size of the error." },
+        { q: "How do you tell them without sounding like you are blocking?", a: "Lead with what you can give this week, then what the exact number would take. The director then chooses between two options instead of hearing a no." },
+        { q: "Tell me about a time business knowledge caught an error that validation rules missed.", a: "Answer with your own story in four parts: the business rule you knew, the number that passed every check but broke it, how you showed it to the owner, and the check you added. The frame is under A story where business knowledge caught what the checks missed." }
+      ],
+      terms: ["kpi", "change-request", "metric-definition"],
+      see: "bi#t-quality",
+      s: "meet-ba meet-da" },
+
+    { id: "ba-leaders", group: "ba", imp: "less", title: "Explaining to leaders: one slide, a dashboard, a CEO's decision",
+      why: "Rows BI-124 (put your recommendation on one slide for a board, 2 interviews), BI-125 (help a CEO, not only a CIO, make the decision, 2 interviews) and BI-090 (present a dashboard to senior leaders). Our count: 3 rows and 5 recorded interviews, all from MeetAssist, so tagged Less important. [[meet-ba meet-pbi]]",
+      what: "Leaders want the decision first, then the one number behind it, the main risk and the cost. Bottom line first means the answer comes in the first sentence, and the detail waits for their questions.",
+      more: [
+        { title: "One slide for a board (our layout)", head: ["Part of the slide", "Example (made up)"], rows: [
+          ["Title: the decision you ask for", "Approve $1.2M to replace the claims system this year"],
+          ["One number, against its target", "Claims take 18 days to pay; the target is 10"],
+          ["The main risk, and what you will do", "Staff training could slow the first quarter; we run both systems for 6 weeks"],
+          ["The cost and the ask", "$1.2M over two years; a yes today keeps the June start"]
+        ] },
+        "Everything else, the method, the other options and the data, goes in an appendix. Give one main risk, because a list of ten tells the board nothing about which one matters.",
+        { title: "The CEO decides, not the CIO (BI-125)", head: ["Level", "They ask", "A short answer"], rows: [
+          ["Opening", "The CIO likes your analysis, but the CEO makes the call. What changes?", "Drop the system detail. Speak in revenue, cost, risk and time, give two or three options with your recommendation, and say what you need from them."],
+          ["Then", "The CEO asks: so what?", "Tie the finding to a goal they already track, such as cost per claim or customers lost, with the size of the change."],
+          ["Then", "You get two minutes.", "The recommendation, one reason, the main risk and the ask. Offer the detail if they want it."]
+        ] },
+        { title: "Present a dashboard to senior leaders (BI-090)", head: ["Level", "They ask", "A short answer"], rows: [
+          ["Opening", "Present this dashboard to the leadership team.", "Start with the one message it shows this month, then how to read the main number: its definition and when it was updated. Then what changed and why, and the decision or the ask. Do not tour every chart."],
+          ["Then", "A leader asks for a number that is not on it.", "Say whether it exists and when you can send it, and note it as a request. Do not build it live in the meeting."],
+          ["Then", "Nobody opens the dashboard after the meeting.", "Ask what decision they make and when, and fit the page to that. A short weekly note with the one message and a link often works better than the page alone."]
+        ] },
+        "How to critique and improve the dashboard itself is in Critiquing and improving a dashboard, in the BI guide."
+      ],
+      breaks: [
+        "**Starting with the method.** Leaders want the answer first.",
+        "**A slide with ten numbers.** Pick the one that supports the decision.",
+        "**No ask.** End with what you need from them, and by when.",
+        "**Guessing when a number is challenged.** Give the definition and the source, or say when you will know."
+      ],
+      checks: [
+        "Write one board slide for a past project: a title that is a decision, one number, one risk, the cost.",
+        "Say one of your projects in money, risk and time, in under a minute.",
+        "Practice opening a dashboard review with its one message for this month."
+      ],
+      q: "Put your recommendation on one slide for the board.",
+      a: "The title of the slide is the decision I am asking for, written as a sentence, such as: approve $1.2 million to replace the claims system this year. Under it I put three things. First, the one number that supports it, against its target: claims take 18 days to pay, and the target is 10. Second, the main risk and what we will do about it: training could slow the first quarter, so we run both systems for six weeks. Third, the cost and the ask: $1.2 million over two years, and a yes today keeps the June start. Everything else, the method, the other options and the data, goes in an appendix, ready for questions. I would choose one main risk on purpose, because the board needs to know which risk matters most, not every risk there is.",
+      basis: "know",
+      next: [
+        { q: "A board member challenges your number.", a: "Give its definition and its source in one sentence. If that does not settle it, say when you will have the answer, and follow up in writing; do not guess in the room." },
+        { q: "What goes in the appendix?", a: "The method, the options you did not recommend and why, the data and its limits, and the detailed costs, so you can answer questions without crowding the slide." },
+        { q: "How would you turn messy data into a story for leaders?", a: "One message per slide, written as a sentence in the title, in the order situation, finding, so what, ask. Say once, plainly, what the data cannot tell." }
+      ],
+      terms: ["bottom-line-first"],
+      see: "bi#t-dashboard",
+      s: "meet-ba meet-pbi" },
+
+    { id: "ba-process", group: "ba", imp: "less", title: "Finding where a process loses time",
+      why: "Row BI-128 (how do you find inefficiencies in a process; the follow-up is to test a change and compare the results). Our count: 1 row, from MeetAssist, so tagged Less important. [[meet-ba]]",
+      what: "Map the steps as they happen today, time the work in each step and the wait between steps, and count the handoffs and rework. Most of the time is usually waiting. Change one thing at the biggest wait, and measure before and after. Value stream mapping is a Lean method that draws the current state of a process and designs a future one. [[wiki-vsm]]",
+      more: [
+        { title: "Paying a supplier invoice (made up, tested in python3)", head: ["Step", "Work", "Wait before the next step"], rows: [
+          ["Log the invoice", "10 minutes", "1 day"],
+          ["Match it to the purchase order", "15 minutes", "2 days"],
+          ["Manager approval", "5 minutes", "4 days"],
+          ["Weekly payment run", "10 minutes", "3 days"]
+        ] },
+        "The work adds up to 40 minutes, but the invoice takes about 10 working days from start to end, so the work is under 1% of the time (40 of 4,800 working minutes). The biggest wait is approval. Lean thinking counts waiting as waste that adds no value. [[wiki-vsm]]",
+        "**Test one change.** For example, approve invoices under $1,000 automatically, in one region first. If the median days to pay fall from 10 to 6 there, and from 10 to 9.5 in a region without the change, the change is worth about 3.5 days (worked out). That comparison is explained in Difference in differences, when you cannot run a test.",
+        "**Where to get the times.** Timestamps in the system (logged, matched, approved, paid) are better than estimates. Watch the work once to find the steps that leave no timestamp, such as emails to chase an approval."
+      ],
+      breaks: [
+        "**Mapping the process as the manual says it works.** Map what people do.",
+        "**Timing only the work.** The waits are usually the larger part.",
+        "**Changing three things at once.** Then you cannot tell which one helped.",
+        "**Measuring after the change only.** Without the before, there is no result."
+      ],
+      checks: [
+        "Map a process you know: steps, work time, wait time.",
+        "Work out the share of the total time that is work.",
+        "Say how you would test one change against a part that did not change."
+      ],
+      q: "How would you find where a process is losing time?",
+      a: "I would start by mapping the process as it really runs today, not as the manual says. I would sit with the people who do it, follow a few real cases from start to end, and write down each step, who does it, and the handoffs. Then I would time it, ideally from system timestamps: how long the work in each step takes, and how long the case waits before the next step. In most processes the waits are far longer than the work. For an invoice, the work might be 40 minutes and the whole trip ten working days. I would also count rework, such as invoices sent back for a missing purchase order. The biggest wait is the place to start. I would change one thing there, try it on part of the work, and compare the time before and after, against a part that did not change.",
+      basis: "know",
+      next: [
+        { q: "How do you know the change worked?", a: "Compare the same measure, such as the median days to pay, before and after in the pilot group, and against a group without the change over the same weeks. That removes changes that hit everyone, such as a holiday month." },
+        { q: "The team says the process is fine.", a: "Show them their own timestamps: the share of time a case spends waiting. Ask which wait bothers them most, and start there." },
+        { q: "The biggest wait is in another team.", a: "Bring that team the numbers and ask what slows them, because the wait often has a reason, such as a missing field. Agree on one change with their manager, and measure it together." }
+      ],
+      terms: ["lead-time", "bottleneck", "as-is-to-be"],
+      see: "analytics#t-ab-did",
+      s: "wiki-vsm meet-ba" }
   ]);
 })();

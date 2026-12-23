@@ -41,7 +41,15 @@
     { imp: "more", t: "In a buggy repo, run every test first and fix the shared cause.",
       d: "Read each error. Two failures with the same error usually share one fix. Change one thing, rerun everything. A green test can pass for the wrong reason. Repo debugging is 10 of 100 Python questions (our count)." },
     { imp: "less", t: "Puzzles are in the rounds, not in the postings.",
-      d: "Only 2 postings in our count name data structures and algorithms, and none prints a coding test. The banks still show them in software engineer II and AI engineer loops, so learn the patterns by their cue words, not by memorizing problems." }
+      d: "Only 2 postings in our count name data structures and algorithms, and none prints a coding test. The banks still show them in software engineer II and AI engineer loops, so learn the patterns by their cue words, not by memorizing problems." },
+    { imp: "more", t: "\"The three before this one\" is a frame that ends at 1 PRECEDING.",
+      d: "`ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING` leaves out the current row; check that the frame really has 3 rows, and say what an empty past means. Comparing a row with its own past is 8 of 87 SQL questions (our count)." },
+    { imp: "more", t: "A slow job gets an id at once; the work runs in the background.",
+      d: "A record per job, a queue of pending ids, a few workers with a time limit, and a status lookup. When the client leaves, cancel the task and close the upstream call. Small services are 7 of 100 Python questions (our count), mostly for AI engineers." },
+    { imp: "more", t: "Money calls carry an idempotency key, and API changes only add.",
+      d: "A retry with the same key returns the first answer instead of refunding twice. New response fields are extra, new request fields are optional with the old behavior as the default, and nothing is renamed." },
+    { imp: "more", t: "In an AI-allowed round, name the task's shape before you prompt.",
+      d: "Simulation, scheduler, inverted index, record matching or ranking: each has one core structure (a step function, unmet counts and a heap, a word-to-lines dict, union-find, a sortable key). Say it, write the tests, then let the tool type." }
   ];
   G.method = { intro: "Our reading of the reports: these rounds grade a habit more than a trick. You find out what is asked, you get a small version right, and you handle the twist that comes next. The steps below fit a live SQL round, a Python data task and an algorithm round.",
     steps: [

@@ -20,7 +20,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 3 stages over 3 to 8 weeks. Appian's guide for experienced hires, which says the steps may vary by team, lists a recruiter intro call; hiring manager, team and technical assessment interviews, in person at an office hub or on Google Meet, depending on the role; and a behavioral interview with an executive from outside the department you would join, centered on Appian's values (published 2024-02-14, read 2026-12-23; [27]) [employer page]. Appian describes its Super Day only for interns and early career roles ([28]). Reported times: 4 weeks (internship, January 2025, via a recruiter; [20]) and 2 months (intern, McLean, March 2025; [19]) [candidate reports only]. A Glassdoor summary of 7 software engineer interviews gave an average of 11 days, with stages one-on-one 28%, skills test 28% and background check 11% ([18]); which page it came from is unclear, so treat it with care [candidate reports only]. The only Appian cloud infrastructure reports are old: a Cloud Engineer in Reston (January 2016), a Senior Cloud Engineer (September 2019) and a cloud role from about 2019 with a networking knowledge test, used below only as a sign ([21], [33], [34]) [candidate reports only].
+Typical: 3 stages ([27]) over about 3 to 8 weeks [inferred from candidate reports]. Appian's guide for experienced hires, which says the steps may vary by team, lists a recruiter intro call; hiring manager, team and technical assessment interviews, in person at an office hub or on Google Meet, depending on the role; and a behavioral interview with an executive from outside the department you would join, centered on Appian's values (published 2024-02-14, read 2026-12-23; [27]) [employer page]. Appian describes its Super Day only for interns and early career roles ([28]). Reported times: 4 weeks (internship, January 2025, via a recruiter; [20]) and 2 months (intern, McLean, March 2025; [19]) [candidate reports only]. A Glassdoor summary of 7 software engineer interviews gave an average of 11 days, with stages one-on-one 28%, skills test 28% and background check 11% ([18]); which page it came from is unclear, so treat it with care [candidate reports only]. The only Appian cloud infrastructure reports are old: a Cloud Engineer in Reston (January 2016), a Senior Cloud Engineer (September 2019) and a cloud role from about 2019 with a networking knowledge test, used below only as a sign ([21], [33], [34]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -32,14 +32,17 @@ Typical: 3 stages over 3 to 8 weeks. Appian's guide for experienced hires, which
 
 ## What each round tests, and how to prepare (More important)
 
-### Recruiter screen (Less important)
-- Reported [candidate reports only]: resume and HR questions, once with one coding question ([18]); why Appian, what you know about Appian, and future goals ([17]).
-- Ask: which language the coding rounds allow, how many rounds there are, whether the final round is in McLean, and whether it includes a networking or design discussion.
+### Recruiter screen (More important)
+- Changed 2026-12-23 from Less to More important: Appian's own guide says this call covers your past work, what motivates you, environments where you thrived and your proudest accomplishments, and that you can ask about the team and the process ([27]) [employer page]. It is a first interview, not only logistics.
+- Reported [candidate reports only]: resume and HR questions, once with one coding question ([18]); why Appian, what you know about Appian, and future goals ([17]); for cloud roles, your day-to-day tasks at your last company (senior cloud engineer, 2019, older; [34]) and your experience with GCP or cloud in general (date not shown; [21]).
+- Ask: which language the coding rounds allow, how many interviews the second stage holds, whether they are in McLean or on Google Meet, and whether one is a networking or design discussion.
 - Follow-up depth: not reported.
+- A strong answer shows: one proud result told with its impact and what you learned, since that is how Appian frames the call ([27]); and "why Appian" tied to Stratus and your Crossplane and Kubernetes work ([1], [26]).
 
 ### Online test (Less important)
-- No Appian report names a test platform. An aggregator guide (TechPrep, not a candidate report) says junior and mid-level candidates usually get a remote live coding session, commonly on HackerRank, and that US interns often skip the online test ([24], search summary only; treat as unverified). No reports either way for this team.
-- Follow-up depth: not reported.
+- No US report names an online test; US reports describe live coding instead ([17], [23]). Chennai, India campus and developer loops (2024 and 2025) start with an online test, in one report of 2 coding questions, then a face-to-face round on data structures, algorithms and SQL, then HR ([30]); another loop, location not shown, had an online assessment, two technical rounds and a final HR interview ([31]) [candidate reports only, India campus loops]. Appian's early career guide says a coding exercise may be part of the virtual team interviews, and that the recruiter confirms it in the first call ([28]) [employer page].
+- An aggregator guide (TechPrep, not a candidate report) says junior and mid-level candidates usually get a remote live coding session, commonly on HackerRank, and that US interns often skip the online test ([24], search summary only; treat as unverified). No reports either way for this team: ask the recruiter.
+- Follow-up depth: in India, 2 coding questions in the test, then live data structures and SQL questions ([30]); not reported for US loops.
 
 ### Technical rounds: live coding (More important)
 - Reported [candidate reports only]: LeetCode-style easy to medium problems, live with an interviewer. Topics named: sliding window, graphs and DFS, heaps, stacks, linked lists, arrays, recursion (one candidate called it medium but tricky), sorting at different time complexities, and collections and hash map questions ([17], [23]). One software engineer was asked how HTTP and HTTPS work ([17]).

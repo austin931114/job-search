@@ -87,6 +87,9 @@ window.INTERVIEW = window.INTERVIEW || {};
       "jira-levels": { g: AGILE, t: "Atlassian: configure the work type hierarchy in Jira (epic, story, subtask, and levels above)", u: "https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/" },
       "jira-types": { g: AGILE, t: "Atlassian: what are work types in Jira (epic, story, task, bug, subtask)", u: "https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-types/" },
       "cfpb-dispute": { g: FIN, t: "CFPB: how do I dispute an error on my credit report? (the 30-day investigation)", u: "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/" },
+      "wiki-cod": { g: AGILE, t: "Wikipedia: cost of delay (the cost of getting something later, and CD3 in WSJF)", u: "https://en.wikipedia.org/wiki/Cost_of_delay" },
+      "wiki-vsm": { g: AGILE, t: "Wikipedia: value-stream mapping (current state, future state, and waiting as waste)", u: "https://en.wikipedia.org/wiki/Value-stream_mapping" },
+      "ms-refresh": { g: AGILE, t: "Microsoft Learn: configure scheduled refresh in Power BI (up to 8 a day on Pro)", u: "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh" },
       "jira-wf": { g: AGILE, t: "Atlassian: understand workflows in Jira (statuses and one-way transitions)", u: "https://support.atlassian.com/jira-cloud-administration/docs/work-with-issue-workflows/" },
       "wiki-elicit": { g: AGILE, t: "Wikipedia: requirements elicitation (interviews, workshops, user observation and other practices)", u: "https://en.wikipedia.org/wiki/Requirements_elicitation" },
       "safe-pi": { g: AGILE, t: "SAFe (Scaled Agile Framework): PI Planning", u: "https://framework.scaledagile.com/pi-planning" },
@@ -125,6 +128,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       "gd-fairfax": { g: BANK, t: "Glassdoor: Fairfax County interviews (candidate reports)", u: "https://www.glassdoor.ca/Interview/Fairfax-County-Virginia-Interview-Questions-E253855.htm" },
       "meet-ba": { g: BANK, t: "MeetAssist: business analyst interview questions (prep vendor, says reported in interviews)", u: "https://meetassist.io/interview-questions/business-analyst" },
       "gd-navy": { g: BANK, t: "Glassdoor: a Navy Federal Credit Union interview (candidate report)", u: "https://www.glassdoor.ca/Interview/Navy-Federal-Credit-Union-Interview-E7281-RVW91337743.htm" },
+      "meet-pbi": { g: BANK, t: "MeetAssist: Power BI interview questions (prep vendor, says reported in interviews)", u: "https://meetassist.io/interview-questions/power-bi" },
+      "meet-da": { g: BANK, t: "MeetAssist: data analyst interview questions (prep vendor, says reported in interviews)", u: "https://meetassist.io/interview-questions/data-analyst" },
       "meet-agile": { g: BANK, t: "MeetAssist: agile and Scrum interview questions (prep vendor)", u: "https://meetassist.io/interview-questions/agile-scrum" }
     }
   };
