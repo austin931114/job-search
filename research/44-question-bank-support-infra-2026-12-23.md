@@ -266,7 +266,11 @@ The incident guide's chains also got rows: `inc-lead` 4, `inc-sev` 1, `inc-escal
   - Getting a job done with little help.
 - **A guard at the top of both new interview files.** It creates the topic, group and source lists if they do not exist yet, so a subject page can load either file alone.
 
-`node check-data.js` on 2026-12-23 (after the fill) reports 198 subjects, 23 job families and 143 study sheets, with 3 problems. 2 are AI engineer guide files that `files.js` does not list yet (`aieng-review.js`, `aieng-sources.js`). The third is an unused database source, `pg_versions`. This note did not trace which session added them.
+**Checks at the end of the work (2026-12-23):**
+- `node tools/subject-picks.js` wrote 216 subjects in 1,291 places.
+- `node check-data.js` lists 216 subjects, 23 job families and 143 study sheets. Its problems all belong to other sessions that were still writing: unused source keys in the solutions, design and revenue operations guides, 4 missing term cards in the revenue operations guide, and `data/guide/changes.js`, which `files.js` does not list yet. None is in a file of this family. Because check-data runs its per-question and per-term subject checks only when there are no other problems, it was also run with those problems set aside, and the subject checks then pass for every question and term.
+- `node tests/serve-test.js`: 42 passed, 0 failed.
+- The subject pages for Inside Linux, the IT service desk, and web attacks were opened in the browser and show the new blocks.
 
 ## 6. Tag changes
 
