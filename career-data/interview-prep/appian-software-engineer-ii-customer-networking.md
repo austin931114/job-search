@@ -134,11 +134,13 @@ In order of importance:
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the short executive talk.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why Appian" is a reported question.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI coding tools are a required qualification.
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Prometheus, Grafana, Pulumi, Libreswan and strongSwan, which the posting names and your CV does not; its worked examples are support and sales tools.
+- Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: the posting asks for Go or Python; Python covers it, but be ready for "do you know Go?".
 
 Missing from the site:
 - Running IPsec yourself on Linux with Libreswan or strongSwan, BGP daemons such as FRR or Bird, and policy-based versus route-based tunnels. Appian Cloud runs LibreSwan, and static VPN uses policy-based tunnels ([5]); the `hybrid` topics on IKE and BGP describe AWS Site-to-Site VPN only.
-- Linux network namespaces, policy routing (ip rule with several route tables), NAT rules in iptables or nftables, and VRFs: the tools for overlapping customer addresses and tenant isolation. `linux-net` covers listening ports and firewall rules, not these.
-- Kubernetes controllers and operators, and Crossplane compositions and XRDs with their reconcile loops: the base of Stratus. The site's Kubernetes topics stop at Deployments, Services, Helm and drains, and no page mentions Crossplane.
+- Using Linux network namespaces, policy routing (ip rule with several route tables), NAT rules in iptables or nftables, and VRFs to keep customers with overlapping addresses apart. `linux-net` covers listening ports and firewall rules, and the site defines a network namespace only as a glossary term (the wall around a container's network).
+- Writing or running a Kubernetes controller, and Crossplane compositions and XRDs with their reconcile loops: the base of Stratus. The `k8s` page defines an operator (a controller loop for a resource type you add) only as a glossary term, and no page mentions Crossplane.
 
 ## Gaps and how to answer them (Less important)
 
@@ -147,7 +149,8 @@ Missing from the site:
 - Changing a live system with staged rollouts is partial: production platform work, but no named migration story ([26]). "I have run production platforms; I have not led a live migration. I would stage it with canary customers, a way back per customer, and metrics that prove nothing changed on their side."
 - Kubernetes controllers or operators are partial: Crossplane XRD APIs, no custom controllers ([26]). "I have defined XRDs for self-service infrastructure; I have not written a custom controller."
 - AWS networking is partial: S3, EC2, Lambda and SageMaker, no VPC networking at work ([26]). Say so, and name what you studied.
-- Linux, Prometheus and Grafana are partial: Linux yes, logging and metrics yes, the tools not named ([26]). Say exactly that.
+- Linux, Prometheus and Grafana are partial: Linux yes, logging and metrics yes, the tools not named ([26]). Say exactly that. Pulumi, Libreswan and strongSwan are not in the CV either: say how each works and which tool you know does the same job (Terraform for Pulumi).
+- Go: the posting asks for Go or Python, and Python is a strong match ([26]); Go is not in the CV. If asked, give a true level, what carries over from Python, and how you would learn it.
 - Pay: the posted base is $100,000 to $200,000 plus a discretionary bonus ([1]). If the recruiter asks for a number, keep it inside that range and the same in every round. The owner approved applying after weighing the range (tracker note).
 
 ## Sources (Can skip)

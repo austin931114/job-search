@@ -5,7 +5,7 @@
 **Report:** [036](../reports/036-chainguard-2026-12-18.md)
 **Tracker:** #36, score 3.9/5, status Applied (as of 2026-12-23); applied 2026-12-18 ([4])
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (read as search summaries: 2 for this job, 2 for other Chainguard jobs), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 7 employer pages, 4 news and other (4 candidate reports in all, 2 of them from 2025 or 2026); plus 4 source entries that are files in this repository
+**Sources:** 4 Glassdoor reviews (read as search summaries: 2 for this job, 2 for other Chainguard jobs), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 7 employer pages, 4 news and other (4 candidate reports in all, 2 of them from 2025 or 2026); plus 4 source entries that are files in this repository
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: Chainguard publishes no interview steps, and the only reports for this job are 2 Glassdoor reviews from 2025, seen as search summaries, that stop before the in-depth technical round.
 
@@ -41,14 +41,17 @@ Typical: not published. Together the two reports show at least 4 steps after the
 - Reported: questions about your background ([16]) [candidate reports only].
 - Pay: the application form had no salary question ([3]); the posted base is $100,000 to $120,000 (as of 2026-11-24; [1]).
 - Ask the AMER East working hours, and how often on-call comes around and whether it is paid, as the evaluation report suggests ([3]). Also ask what the technical assessment includes, since no report gives its format.
+- Follow-up depth: not reported.
 
 ### Hiring manager interview (More important)
 - Reported: behavioral with some light technical questions ([15]) [candidate reports only]. A search summary ties the difference between a container and an image to this job's process ([15]) [candidate reports only].
 - Likely questions [inferred from JD]: owning a hard issue until it was fixed; when and how you escalate; how you rank your own queue; how you explain a fix to someone who is not technical; on-call.
+- Follow-up depth: not reported; the one report gives only the format ([15]).
 - A strong answer explains a container and an image in two plain sentences each, then tells [Capacity] Platform capacity at Volvo Cars for Kubernetes depth and [Efficiency] Support processing time at Volvo Cars for the support side.
 
 ### Technical assessment and in-depth technical interview (More important)
-- Format: not reported ([15]). Follow-up depth: not reported, because no report reached the in-depth round.
+- Format: not reported ([15]).
+- Follow-up depth: not reported, because no report reached the in-depth round. No reports either way on its topics, so the tag follows the posting, which names every tool below.
 - What the posting asks you to do: triage, investigate and reproduce complex customer issues with Chainguard Images; escalate to Engineering; keep SLAs; write up new issues and knowledge base articles; manage your own queue; send bugs and feature requests to Engineering and the sales and customer teams; explain issues to technical and non-technical people (as of 2026-11-24; [1]).
 - Requirements: Linux, Docker and Kubernetes; CI/CD, GitHub, Helm and Terraform; AWS, Azure or GCP, with EKS a plus; bonus points for supply chain security, vulnerability scanning, and a KCNA or CKA certification ([1]).
 - The Senior TSE posting lists runtime debugging: images without a shell, permissions, package management, dynamic linking and entrypoints (search summary, as of 2026-12-23; [10]).
@@ -69,6 +72,7 @@ Typical: not published. Together the two reports show at least 4 steps after the
 
 ### Values or leadership talk (Less important)
 - Not reported. Use the four values below [inferred from JD].
+- Follow-up depth: not reported; no reports either way.
 
 ## Values and the behavioral round (More important)
 
@@ -110,29 +114,32 @@ In order of importance:
 - More important: [Docker](../../site/subject.html?id=docker) `docker`: what a container is, exit codes, multi-stage builds, and image scanning, SBOMs and signing.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Pods, Services and Helm, the posting's daily tools.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: one change at a time, said aloud.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: your answer to "no support title": the pull toward support, and proof that you have done some of it.
 - More important: [Processes, users and permissions](../../site/subject.html?id=process) `process`: non-root users and "Permission denied" in minimal images.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a container and an image, for two audiences.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: write-ups of new issues and knowledge base articles.
-- More important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual rounds, since Chainguard publishes none.
+- Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual rounds, since Chainguard publishes none.
 - Less important: [ECS, ECR and EKS](../../site/subject.html?id=ecs-eks) `ecs-eks`: EKS is a plus, and premium images are now in ECR Public.
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about EKS, a vulnerability scanner or a knowledge base tool you have not used.
 - Less important: [Terraform](../../site/subject.html?id=terraform) `terraform`: named in the requirements.
 - Less important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD and GitHub, and scanner terms such as SBOM.
 - Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: on-call shifts.
 - Less important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: keeping customers and SLAs informed.
+- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: bugs and feature requests passed on to Engineering with evidence.
 - Less important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`: Linux logs when a container will not start.
 - Less important: [Git](../../site/subject.html?id=git) `git`: GitHub is named in the posting.
 
 Missing from the site:
 - Package management and dynamic linking in minimal images: glibc versus musl, a binary that will not start because a shared library is missing, and the -dev variants that add a shell and a package manager. The Senior TSE posting names package management and dynamic linking ([10]); no subject covers them.
-- Why two vulnerability scanners report different CVE counts for one image, and how to explain the difference to a customer: a likely ticket [inferred from JD]; `docker` covers scanning basics, not disagreements between scanners.
+- Why two vulnerability scanners report different CVE counts for one image, and how to explain the difference to a customer: a likely ticket [inferred from JD]; `docker` covers what a scan finds and what a clean scan does not prove, not why two scanners disagree.
 
 ## Gaps and how to answer them (Less important)
 
 - Support work on container issues (critical, partial; [3]): the tools match; the gap is the support role itself. Before the screen, pull a few public Chainguard images, break and fix them (no shell, a non-root user, a missing library, a -dev multi-stage build), and describe it as practice, not job experience. The report also suggests a one-page case study: move a small Python app to a Chainguard image, scan both images with a free scanner, and write up what broke and how you fixed it ([3]).
-- 3+ years supporting enterprise customers (high, partial; [3]): no support title; client-facing work since August 2023; at Volvo Cars you built the classifier that cut support processing time 90% and a chatbot that answers support requests. Give the honest count.
+- 3+ years supporting enterprise customers (high, partial; [3]): no support title; client-facing work since August 2023; at Volvo Cars you built the classifier that cut support processing time 90% and a chatbot that answers support requests. Give the honest count; `hire-fit` shows how to frame a move into a new kind of job.
 - 3+ years with Linux, Docker and Kubernetes (high, partial; [3]): about 1 year 7 months of Kubernetes and Helm at Volvo Cars, plus Docker and Linux across roles. Review image pull and signature failures, `imagePullSecrets`, debugging images without a shell, and Helm value overrides.
 - On-call (missing; [3]): a willingness question, not a skill gap. You decide; ask how often it comes around and whether it is paid.
-- Knowledge base writing, EKS, a vulnerability scanner, CKA (not in your CV; [3]): say so plainly, then describe only practice you have done. Your normalized CVE database at CrowdStrike is the nearest experience.
+- Knowledge base writing, EKS, a vulnerability scanner, CKA (not in your CV; [3]): say so plainly, then describe only practice you have done (`worktools`). Your normalized CVE database at CrowdStrike is the nearest experience.
 
 ## Sources (Can skip)
 

@@ -5,7 +5,7 @@
 **Report:** [004](../reports/004-dataiku-2026-12-15.md)
 **Tracker:** #4, score 4.1/5, status Applied (as of 2026-12-23); applied about 2026-12-15 (the exact date was not recorded; the owner confirmed the application on 2026-12-17)
 **Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews read in full; about 11 Glassdoor fragments, all read as search summaries (about 6 this session, plus 4 summaries and 1 Amsterdam sales engineer review from earlier sessions; some may be the same review); 0 Blind posts and 0 LeetCode Discuss posts (not searched); 0 Reddit threads (searched, none found); 1 other candidate report (a Bravado search summary; the site did not load); 5 employer pages, the posting and the docs included; 2 news and other, plus 1 third-party guide not counted as a candidate report; 4 local research files (about 12 candidate reports in all, at least 1 of them from 2025 or 2026; most are older or undated)
+**Sources:** 0 Glassdoor reviews read in full; about 11 Glassdoor fragments, all read as search summaries (about 6 this session, plus 4 summaries and 1 Amsterdam sales engineer review from earlier sessions; some may be the same review); 0 Blind posts (not searched), 0 Reddit threads (searched, none found) and 0 LeetCode Discuss posts (not searched); 0 1point3acres or other Mandarin posts (not searched); 1 other candidate report (a Bravado search summary; the site did not load); 5 employer pages, the posting and the docs included; 2 news and other, plus 1 third-party guide not counted as a candidate report; 4 local research files (about 12 candidate reports in all, at least 1 of them from 2025 or 2026; most are older or undated)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: several independent sources agree on a role-play demo, but every candidate report is a search summary, none was read in full, and only 2 are in the Sales Engineer family (Dubai 2020, Amsterdam undated).
 
@@ -15,7 +15,7 @@
 - The one thing to practice: a discovery-led demo for one buyer in Financial Services, Life Sciences or Manufacturing, the three verticals the posting names (as of 2026-12-15; [1]). Ask a few discovery questions first, then show one flow from data to model to result built around one customer problem; that matters more than covering features [inferred from JD].
 - Biggest gap: no sales or pre-sales history, while the posting leads with experience selling tailored solutions (as of 2026-12-15; [1] [2]). Honest answer: "I have no quota or deal history. In client work, discovery was turning requirements into specs, the proof of concept was a human-in-the-loop agent, and the close was presenting to executives." Never invent a deal [2].
 - "Why us" fact: Dataiku's 2026 message is control of AI agents. Agent Management shipped on 2026-09-24 with a survey in which 81% of CIOs said they had lost oversight of their AI agents (as of 2026-12-23; [4]). Your human-in-the-loop agent story fits that message.
-- No coding round is reported for these customer-facing roles (as of 2026-12-16; [12]), but a 2023 Solutions Consultant was turned down over technical skills that were not in the posting and had not come up before ([9] [candidate reports only]). Ask the recruiter what the technical round covers, and whether the demo must use Dataiku itself.
+- No reports either way on a coding round: none is reported for these customer-facing roles (as of 2026-12-16; [12]), but a 2023 Solutions Consultant was turned down over technical skills that were not in the posting and had not come up before ([9] [candidate reports only]). Ask the recruiter what the technical round covers, and whether the demo must use Dataiku itself.
 
 ## Interview steps, in order (More important)
 
@@ -39,29 +39,35 @@ Typical: 4 or 5 steps over a few weeks; summaries range from about one day to fi
 
 ### Recruiter or HR screen (More important)
 - Likely topics [inferred from JD]: why pre-sales; the East territory and travel, which the posting does not state; pay. The posted base is $128,000 to $160,000, and commission or other variable pay may apply to eligible roles (as of 2026-12-15; [1]). The tracker records no pay answer from the form; if you gave one, give the same number again.
+- Follow-up depth: not reported.
 - Ask: which requisition fits a first-time sales engineer, since a Sales Engineer II (East) posting carried the same text and pay [2]; what the technical round covers; the demo brief (length, persona, product), which no source gives.
 
 ### Hiring manager (More important)
 - Reported: how you run a discovery call and prepare a demo, and how you work with the sales team ([9] [candidate reports only]).
 - Likely questions [inferred from JD]: how you qualify an opportunity; a deal you helped win; which use case you would lead with in one of the three verticals (all predicted by the evaluation, 2026-12-15; [2]).
+- Follow-up depth: not reported.
 - A strong answer: learn one qualification framework (MEDDICC or BANT) before the call, and bring one true story per vertical [2]: Manufacturing, the support classifier at Volvo Cars (processing time down 90%); Financial Services, the Proptimal model in which a deterministic engine computes every number; Life Sciences, the cancer-detection model deployed on AWS (91% accuracy).
 
 ### Peer interview (More important)
 - What the posting names (as of 2026-12-15; [1]): the modern AI lifecycle (LLM fine-tuning, prompt engineering, RAG pipelines, agentic orchestration) and the classic one (feature engineering, model training, model deployment); cloud AI services (AWS Bedrock, Azure Foundry, GCP Vertex AI); frameworks (LangChain, LlamaIndex, Hugging Face, TensorFlow, PyTorch, Scikit-learn). Expect probing questions on these [inferred from JD].
 - Platform basics: Flow, recipes, engines, scenarios, nodes and LLM Mesh (as of 2026-12-16; [12]). Scenarios start by hand, through the public API, or by triggers: time-based, a dataset change, a SQL query change, after another scenario, or Python (checked 2026-12-16; [11] [12]).
-- A strong answer: QLoRA fine-tuning that raised patent classification accuracy from 62% to 71%, the multi-agent LangGraph chatbot, the tool-calling agent with human-in-the-loop approval, and prompt caching that cut uncached prompt tokens 69% per agent turn (as of 2026-12-15; [2]). Say which named services and frameworks you have not used.
+- Follow-up depth: not reported for this round. One summary pairs a deep technical conversation with a live demo, and a 2023 Solutions Consultant was turned down over technical skills the posting did not name, so expect questions past the posting ([9] [candidate reports only]).
+- A strong answer: QLoRA fine-tuning that raised patent classification accuracy from 62% to 71%, the multi-agent LangGraph chatbot, the tool-calling agent with human-in-the-loop approval, and prompt caching that cut uncached prompt tokens 69% per agent turn (as of 2026-12-15; [2]). Say which named services and frameworks you have not used, and tie each to one you know (see Tools in the posting that you have not used).
 
 ### Demo or role-play (More important)
 - Reported: a mock sales meeting in which you speak to several competing personas and to the value of the platform; in another summary, a deep technical conversation plus a live demo on the platform itself ([9] [candidate reports only]); a final-round role-play demo for two senior engineers in Amsterdam ([2] [candidate reports only]). A third-party guide says interviewers may play a skeptical client and gives a 15-minute demo for a retail customer as its example (unverified aggregator; [10]).
 - Prepare [inferred from JD]: two minutes of discovery questions; one problem in one vertical; data to model to result; where a person stays in control; cost per run and monitoring, which fit Dataiku's governance message. The evaluation's case study fits here: the human-in-the-loop agent at Proptimal, told as a small proof of concept [2].
+- Follow-up depth: how hard the personas push back is not reported; one summary pairs the demo with a deep technical conversation ([9] [candidate reports only]).
 - Whether the demo must use Dataiku, or any product, is unclear; ask the recruiter. A practice demo on Dataiku may need a trial account, which the owner would create.
 
 ### Final with a director (Less important)
 - Reported: culture fit and the values ([8] [9] [candidate reports only]).
 - Speak about results, cost and risk in a few sentences. Know that Maxwell Long joined as President and Chief Revenue Officer on 2026-06-01 [4].
+- Follow-up depth: not reported.
 
-### Online test (Can skip)
-- None reported, and no SQL, API or scripting screen is reported for these customer-facing roles (as of 2026-12-16; [12]).
+### Online test (Less important)
+- No reports either way: none is reported, and no report for these customer-facing roles mentions a SQL, API or scripting screen (as of 2026-12-16; [12]). The posting names no test, but it does name Python ML frameworks (as of 2026-12-15; [1]), so ask the recruiter.
+- Follow-up depth: not reported.
 
 ## Values and the behavioral round (Less important)
 
@@ -100,10 +106,14 @@ In order of importance:
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the step before the demo; its longer text covers MEDDPICC and BANT qualification.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: skeptical personas, competitors, and splitting work with the Account Executive.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the POCs and evaluations the posting names, with an end date and a measure for success.
-- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: the classic ML lifecycle; its longer text is the site's Dataiku platform section (Flow, recipes, LLM Mesh, deployment).
-- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic orchestration with a person in control, Dataiku's 2026 message.
+- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: the classic ML lifecycle; its longer texts are the site's Dataiku platform section (Flow, recipes, LLM Mesh, deployment) and PyTorch basics.
+- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic orchestration with a person in control, Dataiku's 2026 message; its longer text covers LangChain, LangGraph and LlamaIndex, which the posting names.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: RAG pipelines are named in the posting.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why pre-sales, and why Dataiku.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the pull toward pre-sales and proof you have done some of it, for the biggest gap (no quota or deal history).
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for AWS Bedrock, Azure Foundry, GCP Vertex AI, TensorFlow and Hugging Face, which are not in your CV.
+- Less important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: the Google names for AWS services, Vertex AI among them.
+- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: a request beyond the agreed POC, a bad idea turned into options, and a customer need taken to the product team.
+- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why Dataiku.
 - Less important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: the usual order and what each round is judged on.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: practice for the persona part of the role-play.
 - Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: how to show an AI result is good enough in a POC.
@@ -111,21 +121,20 @@ In order of importance:
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the director final.
 - Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: for the business personas in the role-play.
 - Less important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: material for a Financial Services demo story.
-- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no coding round is reported.
-- Can skip: [Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric](../../site/subject.html?id=products) `products`: other employers' products.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; the posting names Python ML frameworks but no coding round.
 
 Missing from the site:
 - Feature engineering, the first step of the classic ML lifecycle the posting names: encoding categories, scaling, and building features from dates and history. No subject or site file mentions it; the `ml` subject covers splits, overfitting, and precision and recall.
-- LangChain and LlamaIndex: what each library does for RAG and agents, and how they compare with LangGraph. No site file names them or TensorFlow, and Hugging Face appears only as one term in the Dataiku section.
+- TensorFlow and Hugging Face by name: what each is for, in a sentence or two. LangChain, LangGraph and LlamaIndex are now in the longer text of Agents that act, and PyTorch in Machine learning basics, but that PyTorch section says TensorFlow was not researched, and Hugging Face appears only as one term and as a source.
 - AI use cases for Life Sciences and Manufacturing (for example equipment and quality data in a plant, or lab data), to pick a demo story for those two verticals. The `credit` subject gives Financial Services material; nothing covers the other two.
 
 ## Gaps and how to answer them (Less important)
 
 From the evaluation report (as of 2026-12-15; [2]):
-- Sales-cycle partnership with the AE and BDR, and winning against competitors (high, missing; the largest gap): "I have not carried a quota. I scoped and delivered client work, and I can show how each step maps to a sales cycle." Learn MEDDICC or BANT. If a freelance engagement began with a pitch, proposal or proof of concept that won the work, add it to cv.md first, and only then use it.
+- Sales-cycle partnership with the AE and BDR, and winning against competitors (high, missing; the largest gap): "I have not carried a quota. I scoped and delivered client work, and I can show how each step maps to a sales cycle." Learn MEDDICC or BANT, and see A new kind of job, less pay, or "overqualified" for the pull toward pre-sales. If a freelance engagement began with a pitch, proposal or proof of concept that won the work, add it to cv.md first, and only then use it.
 - Discovery, demos, POCs and evaluations (critical, partial): no sales demos or competitive evaluations in your CV; the solution engineer work for Aden and the technical lead and product owner role at Proptimal are the nearest proof. Build one practice demo before the loop.
 - Industry selling in Financial Services, Life Sciences or Manufacturing (high, partial): delivery only, no selling. Lead with Manufacturing (Volvo Cars) and keep one story per vertical.
-- Named cloud AI services and frameworks (AWS Bedrock, Azure Foundry, GCP Vertex AI, LangChain, LlamaIndex, Hugging Face, TensorFlow): not in your CV. Say what you have used instead: AWS SageMaker, Azure, GCP, PyTorch, Scikit-learn and LangGraph.
+- Named cloud AI services and frameworks (AWS Bedrock, Azure Foundry, GCP Vertex AI, LangChain, LlamaIndex, Hugging Face, TensorFlow): not in your CV. Say what you have used instead: AWS SageMaker, Azure, GCP, PyTorch, Scikit-learn and LangGraph. Google Cloud for an AWS person maps SageMaker and Bedrock's pieces to Vertex AI, and Agents that act covers LangChain and LlamaIndex.
 - Prior pre-sales, trade shows and campaigns, hands-on Dataiku: learnable on the job; ask how new sales engineers ramp (shadowing, training, demo environments).
 - Travel for the East territory is not stated: ask for the percentage.
 
