@@ -18,10 +18,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "What is the usual order of the Linux boot process?",
     "o": [
-      "Kernel, firmware (BIOS or UEFI), bootloader, init",
-      "Firmware (BIOS or UEFI), bootloader (GRUB), kernel with initramfs, init (systemd)",
-      "Bootloader, firmware, init, kernel",
-      "Init (systemd), kernel, bootloader, firmware"
+      "Kernel, firmware (BIOS or UEFI), bootloader (GRUB), init (systemd)",
+      "Firmware (BIOS or UEFI), bootloader (GRUB), kernel, init (systemd)",
+      "Bootloader (GRUB), firmware (BIOS or UEFI), init (systemd), kernel",
+      "Init (systemd), kernel, bootloader (GRUB), firmware (BIOS or UEFI)"
     ],
     "a": [
       1
@@ -54,10 +54,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A 4-CPU server shows a load average of `8.00 7.50 7.90`. What does this tell you?",
     "o": [
-      "CPU use is 8%",
-      "On average about 8 tasks are running or waiting, which is about twice what 4 CPUs can run at once",
-      "The server has 8 GB of free memory",
-      "Eight users are logged in"
+      "CPU use was about 8% on average over the last minute, so the server is mostly idle",
+      "About 8 tasks are running or waiting, twice what 4 CPUs can run at once",
+      "About 8 GB of memory was free on average over the last 1, 5 and 15 minutes",
+      "About 8 users are logged in, which is two for each CPU"
     ],
     "a": [
       1
@@ -127,9 +127,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "`df -h` shows that the file system holding `/var` is full. Which command shows which directories under `/var` use the most space?",
     "o": [
       "`du -sh /var/*`",
-      "`df -h /var`",
-      "`lsblk`",
-      "`free -h`"
+      "`df -h --total /var`",
+      "`lsblk -o NAME,SIZE`",
+      "`free -h -t`"
     ],
     "a": [
       0
@@ -162,15 +162,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A nightly job on a Linux server stopped partway through. Its own log shows no error, and the wrapper script recorded exit code `137`. What do you check first?",
     "o": [
-      "The kernel log, with `dmesg` or `journalctl -k`, for an \"Out of memory: Killed process\" line",
-      "`df -h`, to see whether the disk is full",
-      "`top`, to see how much CPU the job uses",
+      "The kernel log, to see whether the OOM killer ended the job",
+      "`df -h`, to see whether the disk was full and the job could not write",
+      "`top`, to see how much CPU the job uses and what else is running",
       "The security group, to see whether outbound traffic is blocked"
     ],
     "a": [
       0
     ],
-    "e": "Exit code `137` is 128 + 9: the process was ended by SIGKILL, which it cannot catch, so it had no chance to log anything. The usual sender is the kernel's OOM killer, which ends a process when memory runs out and records the kill in the kernel log.",
+    "e": "Exit code `137` is 128 + 9: the process was ended by SIGKILL, which it cannot catch, so it had no chance to log anything. The usual sender is the kernel's OOM killer, which ends a process when memory runs out and records the kill in the kernel log. Look there with `dmesg` or `journalctl -k` for an \"Out of memory: Killed process\" line.",
     "w": [
       "",
       "A full disk makes writes fail with \"No space left on device\", an error the job would log; it does not kill the process.",
@@ -234,10 +234,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "SSH fails with \"Permission denied (publickey)\". Which cause is most likely?",
     "o": [
-      "Port 22 is blocked by a firewall",
-      "The server rejected the key: wrong key, wrong user name, or wrong permissions on `~/.ssh/authorized_keys`",
-      "The server is powered off",
-      "DNS cannot resolve the host"
+      "A firewall blocks port 22, so the key does not reach the server",
+      "The server rejected the key or the user name",
+      "The server is stopped or powered off",
+      "DNS cannot resolve the host name to the server's address"
     ],
     "a": [
       1
@@ -272,7 +272,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Run `chmod 400` on the key file, so that only you can read it",
       "Run `chmod 777` on the key file, so that `ssh` can read it",
-      "Open port 22 in the instance's security group",
+      "Open port 22 in the security group for your own address",
       "Add the public key to `authorized_keys` on the instance again"
     ],
     "a": [
@@ -342,10 +342,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Two worker processes stopped overnight. The wrapper script logged exit code `143` for one and `137` for the other. What do the codes tell you?",
     "o": [
-      "`143`: it received SIGTERM, a stop request it could handle. `137`: SIGKILL ended it at once, often sent by the OOM killer",
-      "`143`: SIGKILL ended it at once. `137`: it received SIGTERM, a stop request it could handle",
+      "`143` means SIGTERM, a stop request. `137` means SIGKILL, a forced end",
+      "`143` means SIGKILL, a forced end. `137` means SIGTERM, a stop request it could handle",
       "Both are error codes from the programs' own logic, such as an unhandled exception",
-      "Both processes finished their work and exited normally"
+      "Both processes finished their work and exited normally, with their own result codes"
     ],
     "a": [
       0
@@ -379,9 +379,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A systemd service named `nginx` fails to start. Which command shows the error messages it logged?",
     "o": [
       "`journalctl -u nginx`",
-      "`dmesg`",
-      "`ss -tlnp`",
-      "`top`"
+      "`dmesg | grep nginx`",
+      "`ss -tlnp | grep nginx`",
+      "`top -u nginx`"
     ],
     "a": [
       0
@@ -414,9 +414,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A nightly cron job runs `/opt/backup.sh > /var/log/backup.log`. Last night the backup failed, but the log holds only the normal progress lines and no error message. Why?",
     "o": [
-      "The script writes errors to standard error, and the line redirects only standard output",
-      "cron keeps only the last line that a job prints",
-      "`>` writes to the file only when the job succeeds",
+      "Errors go to standard error, which `>` does not redirect",
+      "cron keeps the last lines that a job prints, and drops the rest",
+      "`>` writes the full output to the file only when the job succeeds",
       "Programs started by cron cannot print error messages"
     ],
     "a": [
@@ -451,9 +451,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A database server has two EBS volumes, and its queries became slow. `top` shows a high `wa`. Which command shows which of the two volumes is the busy one?",
     "o": [
       "`iostat -x 1`",
-      "`vmstat 1`",
-      "`df -h`",
-      "`free -m`"
+      "`vmstat -w 1 10`",
+      "`df -h --total`",
+      "`free -m -s 1`"
     ],
     "a": [
       0
@@ -461,7 +461,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "`iostat -x` reports each block device separately: reads and writes per second, how long reads and writes take (`r_await`, `w_await`) and how many requests wait (`aqu-sz`). Compare the busy volume with its provisioned IOPS and throughput in CloudWatch; a volume held at its limit needs a higher limit or a faster volume type.",
     "w": [
       "",
-      "`vmstat 1` shows I/O wait for the whole system, with no breakdown by device, so it cannot name the volume.",
+      "`vmstat` in this form shows I/O wait for the whole system, with no breakdown by device, so it cannot name the volume.",
       "`df` shows how full each file system is, not how busy the device under it is.",
       "`free` reports memory; it has no figures for disks."
     ],
@@ -486,10 +486,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A script works when you run it from your shell. When cron runs it, the job's log shows \"/opt/report.sh: line 4: aws: command not found\". What is the most likely cause?",
     "o": [
-      "cron runs jobs with a minimal environment whose `PATH` lacks the directory that holds `aws`",
-      "The script is not executable, so cron cannot run it",
+      "cron's `PATH` does not include the directory that holds `aws`",
+      "The script is not executable for the user that runs the cron job",
       "The cron daemon has stopped, so no jobs run",
-      "The instance's IAM role does not allow the AWS call"
+      "The instance's IAM role does not allow the call that `aws` makes"
     ],
     "a": [
       0
@@ -558,10 +558,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A log file was deleted with `rm`, but `df` still shows the disk as full. Why?",
     "o": [
-      "The file system needs a reboot to update",
-      "A running process still holds the deleted file open, so the space is not freed",
-      "`rm` only hides files",
-      "The inode table is corrupt"
+      "The file system updates its free space at the next reboot",
+      "A running process still has the deleted file open",
+      "`rm` moves files to a hidden trash folder until it is emptied",
+      "The inode table of the disk is corrupt"
     ],
     "a": [
       1
@@ -594,10 +594,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "SSH prints \"WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED\" and \"Host key verification failed\". What does this mean?",
     "o": [
-      "Your private key is wrong",
-      "The host key the server presents differs from the one saved in `known_hosts`",
+      "Your private key does not match the public key in `authorized_keys` on the server",
+      "The server's host key differs from the one saved in `known_hosts`",
       "Your private key file can be read by other users",
-      "Port 22 is closed"
+      "Port 22 is closed, so the host key cannot be checked"
     ],
     "a": [
       1
@@ -631,8 +631,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A process has stopped responding: it uses no CPU and writes nothing to its log. Which command traces the system calls it makes, to see where it is blocked?",
     "o": [
       "`strace -p <pid>`",
-      "`lsof -p <pid>`",
-      "`top -p <pid>`",
+      "`lsof -nP -p <pid>`",
+      "`top -H -p <pid>`",
       "`kill -9 <pid>`"
     ],
     "a": [
@@ -666,10 +666,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "You launch a new Linux instance in a public subnet. `ssh -i key.pem ec2-user@203.0.113.25` waits, then fails with \"Connection timed out\". What do you check first?",
     "o": [
-      "The security group: it must allow inbound TCP port 22 from your IP address",
-      "The permissions on `key.pem`, which must let only you read it",
-      "The public key in `~/.ssh/authorized_keys` on the instance",
-      "Whether `sshd` is running on the instance"
+      "The security group: does it allow port 22 from your address?",
+      "The file `key.pem`: can other users on your computer read it?",
+      "The file `authorized_keys`: does it hold your public key?",
+      "The SSH service: is `sshd` running and listening on port 22?"
     ],
     "a": [
       0
@@ -703,8 +703,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Every program on a Linux instance that uses an internet host name fails, for example with \"Could not resolve host\". Yet `dig @169.254.169.253 example.com` returns an address. What do you check next?",
     "o": [
       "The `nameserver` lines in `/etc/resolv.conf`",
-      "The entries in `/etc/hosts`",
-      "The TLS certificate of the site",
+      "The names and addresses in `/etc/hosts`",
+      "The TLS certificate that the site uses",
       "The IAM role attached to the instance"
     ],
     "a": [
@@ -738,10 +738,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An EC2 Linux instance fails to boot after someone edited `/etc/fstab`. What is the usual cause?",
     "o": [
-      "The security group blocks port 22",
-      "An entry points to a device or UUID that does not exist, so the boot stops while mounting",
-      "The instance ran out of CPU credits",
-      "The key pair expired"
+      "The security group blocks port 22, so the instance fails its status checks",
+      "An entry points to a missing device or UUID, so the boot stops",
+      "The instance ran out of CPU credits, so the boot stops halfway through",
+      "The key pair that the instance was launched with has expired"
     ],
     "a": [
       1
@@ -776,8 +776,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "In the firmware, before the bootloader could start the kernel",
       "In the kernel: it started but could not mount the root file system",
-      "In systemd, while it was starting services such as `sshd`",
-      "After boot: `sshd` rejected the login key"
+      "In systemd, while it was starting services such as `sshd` or cron",
+      "After the boot: `sshd` rejected the login key of the first user"
     ],
     "a": [
       1
@@ -812,9 +812,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "x": "               total        used        free      shared  buff/cache   available\nMem:           15800        4700         310         120       11390       11100\nSwap:           2047           0        2047",
     "o": [
       "Memory is fine: about 11 GB is available, because cache can be given back",
-      "Memory is almost gone: only 310 MB is free, so add more",
-      "Memory is leaking: 11 GB of cache belongs to a broken program",
-      "Memory is fine: the 2 GB of swap can hold the rest"
+      "Memory is almost gone: only 310 MB is free, so the server needs a larger type",
+      "Memory is leaking: 11 GB of cache belongs to a program that never frees it",
+      "Memory is fine: the 2 GB of swap can hold everything that does not fit"
     ],
     "a": [
       0
@@ -847,10 +847,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A web service started by systemd fails with \"Too many open files\". An admin raises the limit in `/etc/security/limits.conf` and restarts the service. Nothing changes. Why?",
     "o": [
-      "That file applies to login sessions. Set `LimitNOFILE=` in the service's unit file.",
+      "The file applies only to logins. Set `LimitNOFILE=` in the unit file",
       "The new limit needs a larger disk, because each open file uses space",
-      "The limit is fixed when Linux is installed. Rebuild the server.",
-      "The service must run as root to open more files"
+      "The limit is fixed when Linux is installed, so the server must be rebuilt",
+      "The service must run as root, because only root can open more files"
     ],
     "a": [
       0
@@ -885,7 +885,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Fix or restart the parent, which has not collected their exit status",
       "Reboot into rescue mode, because zombies damage the file system",
-      "Add memory, because each zombie keeps all of its memory",
+      "Add memory, because each zombie still holds the memory it had",
       "Run `kill -15` on them, because zombies ignore only signal 9"
     ],
     "a": [
@@ -920,9 +920,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "The unit file of `app.service` contains `Requires=postgresql.service`. After a reboot, the app sometimes starts before the database and fails. What is missing?",
     "o": [
       "`After=postgresql.service`, because `Requires=` does not set the order",
-      "`Restart=no`, so that the app waits for the database",
+      "`Restart=no`, so that the app waits until the database answers",
       "`Wants=postgresql.service`, because it is stricter than `Requires=`",
-      "`systemctl reload` in the boot script"
+      "`systemctl reload app` in the boot script, to start it again"
     ],
     "a": [
       0
@@ -955,10 +955,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "On a RHEL server, nginx gets \"Permission denied\" on a new folder. The owner and mode are right, and even `chmod 777` does not help. What do you check next?",
     "o": [
-      "SELinux: look for `avc: denied` in the audit log and check the folder's label",
-      "The disk: look for bad sectors with `fsck`",
-      "The firewall: look for a blocked port with `iptables -L`",
-      "The memory: look for the OOM killer in `dmesg`"
+      "SELinux: look for `avc: denied` in the audit log",
+      "Disk: look for bad sectors with `fsck`",
+      "Firewall: look for a block with `iptables -L`",
+      "Memory: look for the OOM killer in `dmesg`"
     ],
     "a": [
       0
@@ -1029,9 +1029,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "x": "NAME          SIZE TYPE MOUNTPOINTS\nnvme0n1       100G disk\n`-nvme0n1p1    50G part /",
     "o": [
       "Extend the partition with `growpart`, and then the file system",
-      "Extend the file system now, because the partition is already 100 GiB",
+      "Extend the file system now: the partition is already bigger",
       "Grow the EBS volume again, because the first change failed",
-      "Restart the instance, because volumes are resized only at boot"
+      "Restart the instance: a new size is only read at boot"
     ],
     "a": [
       0
@@ -1067,8 +1067,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "In the server, which takes about 4 seconds to begin its answer",
       "In DNS, which takes about 4 seconds to resolve the name",
-      "In the TLS handshake, which takes about 4 seconds",
-      "In the download, which takes about 4 seconds"
+      "In the TLS handshake, which takes about 4 seconds to finish",
+      "In the download, which takes about 4 seconds for all the data"
     ],
     "a": [
       0
@@ -1103,7 +1103,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "It has used up its CPU credits and is held to its baseline speed",
       "It has run out of memory, so it uses swap in the afternoon",
-      "Its EBS volume has run out of space by noon",
+      "Its EBS volume runs out of space at noon, so every write has to wait",
       "Another customer on the same host takes its CPU in the afternoon"
     ],
     "a": [
@@ -1137,10 +1137,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A colleague runs `nc -zvu 10.0.4.8 514`, sees \"succeeded\", and says that the UDP port is open. Why is this not proof?",
     "o": [
-      "UDP has no handshake, so `nc` can report success even when nothing answers",
-      "`nc` tests only port 80, whatever port you give it",
-      "`nc` needs root rights to test UDP, or it reports success",
-      "Port 514 is reserved, so `nc` always reports it as open"
+      "UDP has no handshake, so `nc` can succeed without an answer",
+      "`nc` tests port 80 when you add `-z`, whatever port you give it",
+      "`nc` needs root rights to test UDP, and reports success without them",
+      "Port 514 is reserved for syslog, so `nc` reports it as open on every host"
     ],
     "a": [
       0
@@ -1174,7 +1174,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A process in a container is killed. `dmesg` on the host shows \"Memory cgroup out of memory: Killed process 4711\". The host has 20 GB of memory available. Why was it killed?",
     "o": [
       "The container reached its own memory limit, not the limit of the host",
-      "The host was out of memory for a moment, and it recovered before you looked",
+      "The host was out of memory for a moment, and then it recovered",
       "The process used too much CPU, and the kernel stopped it",
       "The disk was full, and the kernel reports this as a memory problem"
     ],
@@ -1499,7 +1499,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "After a deployment, the app reports `No such file or directory` for `/srv/app/current/config.yml`. `ls -l /srv/app` shows `current -> releases/42`, but the folder `releases` has only `41` and `43`. What happened?",
     "o": [
       "The symbolic link points to a folder that is gone",
-      "The file rights are wrong, so nobody can follow the link",
+      "The rights are wrong, so the link is blocked",
       "The hard link `current` was deleted by mistake",
       "The disk is full, so the link could not be made"
     ],
@@ -1790,7 +1790,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "x": "lookup 5.01   connect 5.03   first byte 5.12",
     "o": [
       "The DNS servers in `/etc/resolv.conf`: does the first one still answer?",
-      "The server of the partner: it needs more than five seconds for its answer",
+      "The server of the partner: it needs more than 5 seconds to answer",
       "The size of the instance: its CPU is too slow",
       "The certificate of the partner: it may be too old"
     ],
@@ -1898,7 +1898,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "The kernel log shows `task postgres:2214 blocked for more than 120 seconds`. What does it tell you?",
     "o": [
       "A process waits very long, mostly for the disk. Look at `iostat`.",
-      "The CPU was at 100 percent for 120 seconds, so the database had to wait",
+      "The CPU was at 100 percent for 120 seconds, so it had to wait",
       "The kernel ended the database, because the memory was full",
       "Nobody used the database for two minutes, so it went to sleep"
     ],
@@ -1971,7 +1971,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "You started a long copy in an SSH session. After an hour, your connection broke. What happened to the copy?",
     "o": [
       "It probably ended, because the shell sends SIGHUP to its jobs",
-      "It goes on, because the server and its disks are still running",
+      "It goes on, because the server itself is still running",
       "It waits, and it goes on as soon as you log in again",
       "It goes on, but only if you are root"
     ],
@@ -2007,9 +2007,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "`top` shows a process `python3` with the number 2214. It uses a whole CPU. How do you find out most quickly which service it belongs to?",
     "o": [
       "`systemctl status 2214`",
-      "`which python3`",
-      "`journalctl -k`",
-      "`kill 2214`"
+      "`ls -l $(which python3)`",
+      "`journalctl -k | grep 2214`",
+      "`sudo kill -s TERM 2214`"
     ],
     "a": [
       0
