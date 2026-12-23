@@ -398,4 +398,43 @@ Gaps:
 
 ## 7. Sources
 
-SOURCES_PLACEHOLDER
+All read on 2026-12-23. "Date" is the post date (and the interview date where it differs).
+
+| Key | Source | Type | Date | Read how | Used for |
+|---|---|---|---|---|---|
+| LC-G1 | [Google SRE interview, Dublin (LeetCode Discuss)](https://leetcode.com/discuss/post/8301757/) | leetcode | 2026-05-29 | browser | SRE-01 to 07, process |
+| ACED-G1 | [Google SRE, L4 systems track (Aced, formerly Exponent)](https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4) | vendor (candidate report) | listed 2025-12; interview about 2025 | browser | SRE-08 to 10, process |
+| ACED-G2 | [Google SRE (Aced)](https://www.aced.io/experiences/google-site-reliability-engineer-interview-1cd797) | vendor (candidate report) | listed 2026-04 | browser | SRE-11 |
+| ACED-G3 | [Google SRE, L3 (Aced)](https://www.aced.io/experiences/google-site-reliability-engineer-interview-82ea20) | vendor (candidate report) | listed 2026-08 | browser | process |
+| ACED-GQ | [Google SRE questions list (Aced)](https://www.aced.io/guides/google-site-reliability-engineer-interview/questions) | vendor | item dated about 2026-10 | browser | SRE-101 |
+| PF-G | [Prepfully, Google SRE interview guide](https://prepfully.com/interview-guides/google-site-reliability-engineer.md) | vendor | updated 2026-11-25 | page | SRE-12 to 24, process |
+| RW-META | [Meta E4 production engineer, 2025 (The Reliability Whisperer)](https://reliabilitywhisperer.substack.com/p/2025meta-e4-production-engineer-interview) | blog | 2025-04-02; interviews Dec 2024 to Mar 2025 | page | SRE-25 to 30, process |
+| LC-M1 | [Meta production engineer phone screen](https://leetcode.com/discuss/post/7214157) | leetcode | 2025-09-22 | browser | SRE-31 to 33 |
+| LC-M2 | [Meta E5 production engineer, London](https://leetcode.com/discuss/post/6763822/) | leetcode | 2025-05-20 | browser | SRE-34 to 39, process |
+| LC-M3 | [Meta production engineer intern, London and Dublin](https://leetcode.com/discuss/post/6380204/meta-production-engineer-intern-london-d-irhs/) | leetcode | 2025-02-05; interviews Dec 2024 and Jan 2025 | browser | SRE-40 to 43, process |
+| LC-M4 | [Meta network production engineer, new grad](https://leetcode.com/discuss/post/6583407/meta-network-production-engineer-new-gra-6v64/) | leetcode | 2025-03-26 | browser | SRE-44 to 49 |
+| LC-M5 | [Meta production engineer, new grad (question post)](https://leetcode.com/discuss/post/6805017/) | leetcode | 2025-06-02 | browser | process |
+| PF-M | [Prepfully, Meta production engineer interview guide](https://prepfully.com/interview-guides/meta-production-engineer.md) | vendor | updated 2026-12-21 | page | SRE-50 to 54, process |
+| BL-META | [Meta production engineer interview (Blind thread)](https://www.teamblind.com/post/meta-production-engineer-interview-vomvzbxg) | blind | 2024-01-26 | browser | process, depth 5.3 |
+| BL-APL | [Apple SRE interview experience, offer (Blind)](https://www.teamblind.com/post/apple-sre-interview-experience-offer-uwt0l2vp) | blind | 2024-06-10; interviews Apr to May 2024 | browser | SRE-55 to 65, process |
+| RW-APL | [Apple SRE interview experience (The Reliability Whisperer)](https://reliabilitywhisperer.substack.com/p/06-2024apple-sre-interview-experience) | blog | 2025-04-30; interviews 2024 | page | confirms BL-APL screen |
+| RW-APL2 | [Apple iCloud SRE, London](https://reliabilitywhisperer.substack.com/p/05-2025apple-icloud-sre-interview) | blog | 2025-05-08 | page | SRE-66 to 67, process |
+| RW-BBG | [Bloomberg Senior SWE/SRE, 2025](https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview) | blog | 2025-04-02 | page | SRE-68 to 77, process |
+| RW-ETSY | [Etsy SRE-2, 2025](https://reliabilitywhisperer.substack.com/p/2025etsy-sre-2-interview-experience) | blog | 2025-04-16 | page | SRE-78 to 81, process |
+| RW-TE | [Cisco ThousandEyes production engineer (SRE)](https://reliabilitywhisperer.substack.com/p/05-2025cisco-thousandeyes-production) | blog | 2025-07-01; interview 2025-05 | page | SRE-82 to 86, process |
+| RW-NV | [NVIDIA SRE, 2025](https://reliabilitywhisperer.substack.com/p/06-2025nvidia-sre-interview-experience) | blog | 2025-06-04 | page | process |
+| RW-STATE | [The state of SRE/DevOps interviews in 2025](https://reliabilitywhisperer.substack.com/p/the-state-of-sredevops-interviews) | blog | 2025-05-31 | page | SRE-97 to 100, process |
+| BL-MER | [Cisco Meraki Sr SRE Unix interview (Blind)](https://www.teamblind.com/post/interview-tips-for-sr-sre-role-at-cisco-meraki-have-a-unix-interview-in-a-few-days-any-pointers-that-can-help-5wusz6bj) | blind | 2025-05-31 | browser | SRE-87, process |
+| BL-ADB | [SRE interview at Adobe (Blind)](https://www.teamblind.com/post/sre-interview-adobe-wphhervx) | blind | 2024-07-01 | browser | process |
+| LC-MN | [Media.net SRE, Bangalore](https://leetcode.com/discuss/post/8436269/medianet-sre-interview-experience-bangal-sap1/) | leetcode | 2026-08-02 | browser | SRE-88 to 93, process |
+| FR-DD | [Datadog SRE onsite 2026 (Final Round AI community forum)](https://www.finalroundai.com/community/t/datadog-sre-onsite-2026-the-observability-system-design-round-tests-a-mindset-shift-that-swe-candidates-almost-never-prep-for/258) | vendor (forum) | 2026-08-21 | page | SRE-94 to 96, process |
+| META-HP | [Meta hiring process page](https://www.metacareers.com/hiring-process/) | employer | undated, read 2026-12-23 | page | process |
+| SRE-WB | [SRE Workbook ch. 12, Non-Abstract Large System Design](https://sre.google/workbook/non-abstract-design/) | employer | 2018 | page | process, depth 5.4 |
+| SRE-CAR | [sre.google careers](https://sre.google/careers/) | employer | undated, read 2026-12-23 | page | process (nothing on interviews) |
+| MD-NFLX | [Netflix DevOps interview (Medium)](https://medium.com/@sre-devops-interview/netflix-devops-interview-experience-questions-2025-d3a973e93a05) | medium | 2025-09-17 | browser | SRE-O10, O11 (not counted: secondhand and promotional) |
+| SADS | [SadServers, Linux and networking screen interview](https://docs.sadservers.com/docs/interviews/linux-networking-filter-interview/) | vendor | undated | browser | SRE-O13, process |
+| GD-* | Glassdoor review pages linked in section 3 | glassdoor | various, mostly undated | snippet | section 3 only |
+| JT-LI | [Jointaro, LinkedIn SRE 2017](https://www.jointaro.com/interviews/companies/linkedin/experiences/sre-sunnyvale-ca-october-1-2017-no-offer-neutral-9204e956/) | other | 2017 | snippet | SRE-O01 |
+| JG-BLOG | [Google interview experience blog, 2024](https://jgao1025.gitlab.io/2024/02/04/Google-interview-experience.html) | blog | 2024-02-04 | snippet (page now 404) | process (60-minute NALSD) |
+
+Sources tried and not usable: 1point3acres Meta PE thread 1112020 (sign-in needed); Glassdoor pages (403 and sign-in wall); Reddit (refused by the browser); a 2024 Google DevOps Medium post (deleted, 410); LockedInAI Datadog page (says its content is AI-generated, so excluded); Blind posts after the first four (no text rendered).

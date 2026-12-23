@@ -236,7 +236,64 @@ Tags with no rows: cloud-gcp, cloud-cost (only in the older table), db-sql, db-t
 
 ## 5. Depth notes
 
-DEPTH_PLACEHOLDER
+The 8 most frequent tags: k8s, docker, cloud-aws, cicd, iac, ts-method, beh-resume and code-script. "Depth" below counts the levels a chain went in the report (level 1 is the opening question).
+
+### k8s (33 rows)
+- Opening forms seen: explain the architecture and each component (DEV-30); Service types and headless Services (DEV-08); why Kubernetes if you have Docker (DEV-19); Service versus pod (DEV-31); how service discovery and load balancing work (DEV-36); how to monitor a cluster (DEV-44).
+- CrashLoopBackOff is the most repeated named failure: DEV-07 (2025 blog), U-07 (Glassdoor, undated), DEV-77 and DEV-86 (vendors). The candidate reports record only the opening. The vendor chains go further:
+  - Level 2: what if the logs show nothing (DEV-77, hackajob).
+  - Level 2 and 3 (DEV-86, techinterview.org): run describe on the pod and read the last state and exit code; 137 suggests an out-of-memory kill, 1 or 2 an app start-up error; then `kubectl logs --previous`. On the "empty logs" follow-up, this source says the running container's logs during backoff are empty or misleading, which is why you read the previous container's.
+  - Level 4 (DEV-87): a liveness probe with too short a timeout keeps killing a healthy app, so the app logs look clean.
+- Related chains in the same vendor source: memory limit versus CPU limit, then eviction order under node pressure (BestEffort first, then Burstable, Guaranteed last) (DEV-90); traffic through ClusterIP, NodePort and LoadBalancer, then how the Service name resolves in DNS, then what an Ingress adds (DEV-89).
+- Platform level (NVIDIA, 2026-10, DEV-48 to DEV-51): five rounds. The author says most questions had the follow-ups "why this design", "what if it fails" and "how would you scale it". Topics reached multi-tenancy, quotas, NetworkPolicy, QoS classes and pod eviction. One commenter (not the candidate) suggests the next follow-up would be control plane fairness between tenants. That comment also advertises an AI mock interview service, so treat it as opinion.
+- Depth by level, as the reports show it: early-career reports (S1, S2, IBM, Siemens) stay at definitions, with at most one follow-up. Mid-level reports (PwC, dunnhumby, Palo Alto) go to a named failure (container exits at once, Cluster Autoscaler, CoreDNS). Platform reports (NVIDIA, CoreWeave) go to multi-tenant design with failure and scale follow-ups.
+
+### docker (15 rows)
+- Definitions: image versus container, VM versus container, Docker Compose (DEV-19, DEV-20); core components and container lifecycle, image registry (DEV-39, DEV-40); CMD versus ENTRYPOINT (DEV-43).
+- Hands-on: write a Dockerfile for a React app (DEV-09); multi-stage builds, with the follow-up "could the second stage serve as the first?" (DEV-05, depth 2); build images efficiently (DEV-32); image optimization (DEV-62); shrink an image (U-05, undated).
+- Troubleshooting: a container starts and exits at once (DEV-37); works locally but fails in the cluster (DEV-81, vendor).
+- One 2026 Wells Fargo report says the interviewer pressed on "expert-level" Docker questions (DEV-61) but gives no examples. Depth beyond 2 levels is not shown in any first-hand report.
+
+### cloud-aws (13 rows)
+- The deepest chain in the whole set is the junior AWS networking chain in S2 (2025), five levels:
+  1. Host a static and a dynamic site on AWS (DEV-13).
+  2. Why they differ; can S3 or Route 53 serve a site on one EC2 instance, and which DNS record points at it.
+  3. In a VPC with one public and two private subnets, do instances need an internet gateway to talk to each other? (DEV-14)
+  4. Instances in two different VPCs: how do they talk, and why peering or Transit Gateway rather than an internet or NAT gateway? (DEV-15)
+  5. Is an EC2 instance public by default, and how do you reach it? (DEV-16)
+- S1 asks VPC peering and how a private app reaches the internet (DEV-02, DEV-06). Optum's 2025 senior cloud round opened with "lots of networking" (DEV-57).
+- Capital One: in 2021, AWS at "basic to intermediate" level (O-01); in 2025, "what are RPO and RTO" (DEV-54). An undated Interview Query snippet says the Capital One cloud and platform round leaned on cloud trivia and low-level system design (S36).
+- Inference: in these reports, AWS follow-ups go into VPC networking (subnets, routes, gateways) rather than into service catalog trivia.
+
+### cicd (12 rows)
+- Walk-through form: from git push to deployment in your project, then Jenkins versus GitHub Actions (DEV-21, depth 2); stages of CI/CD (DEV-12); Jenkins architecture (DEV-45); continuous testing (DEV-46); lifecycle of a pipeline (DEV-58, Optum 2026).
+- Write or design form: write a pipeline that builds an image and pushes it to a registry (DEV-12); design an Azure DevOps pipeline for microservices (DEV-34, PwC); the hackajob guide gives the same design prompt.
+- Safety follow-ups: secrets, canary deployment, rollback (DEV-28); security in CI/CD for a regulated lender (DEV-93, vendor guide about Fannie Mae).
+- Troubleshooting: a pipeline became five times slower (DEV-80, vendor).
+- An older Capital One Lead DevOps report (2023, Taro, seen only as a search summary) mentions in-depth questions on git and building pipelines.
+
+### iac (11 rows)
+- Write Terraform: five EC2 instances with different names and sizes (DEV-03). Inference: this tests looping over a map (count or for_each), though the post does not say so.
+- Terraform state is the most common follow-up target: how state works and how a team manages it (DEV-35, PwC); state in a platform design round (DEV-49, NVIDIA); a remote state backend that times out (U-08, secondhand, not counted).
+- Read and predict: read a piece of Terraform code and explain it (DEV-57, Optum 2025); "what Terraform does in particular situations" (DEV-62, dunnhumby 2025).
+- Comparison: Terraform versus Helm (DEV-48).
+- Design: structure Terraform for a large system (DEV-85, vendor); a multi-region Terraform repository for a data pipeline (DEV-91, vendor guide about Capital One).
+- Ansible appears once (GEICO 2024, DEV-59), with no detail.
+
+### ts-method (10 rows)
+- Named-failure prompts: CrashLoopBackOff (DEV-07, DEV-77, DEV-86); a ReplicaSet not working (DEV-10); a container that exits at once (DEV-37); a NVIDIA troubleshooting round on resource limits and eviction (DEV-50); vendor scenarios: 500 errors after a good deploy, pods that will not scale when traffic doubles, a pipeline five times slower, a pod that fails only in the cluster (DEV-78 to DEV-81).
+- No first-hand report in this set describes a live broken-system exercise for a DevOps or platform role. GitLab says its 90-minute technical interview may come with about an hour of preparation work and varies by team (E2). Veeam's architecture round includes following a script, spotting improvements and troubleshooting with Docker, environment variables and SSH (E3).
+- Hiring-side view: a 2025 post quotes an unnamed hiring manager saying that candidates fast and fluent at the Linux command line and debugging almost always reach the next round (S37). The hackajob guide claims interviewers weigh reasoning over the final answer in troubleshooting (vendor claim, not tested).
+
+### beh-resume (9 rows)
+- "What do you do on your project" opens many technical rounds (DEV-01, DEV-60) and recruiter calls (DEV-73, DEV-47).
+- Depth comes in the project walk-through: Oracle's first technical round was on project experience with in-depth questions (DEV-76); PwC's director round asked about ownership, design decisions and the business impact of automation (DEV-38); Svitla's client rounds asked about your own contribution (DEV-75).
+- For a candidate with Python, SQL, data pipeline, Terraform and Docker experience, the reports suggest preparing one project told at three depths: what it does, why you built it that way, and what you would change. (Inference.)
+
+### code-script (9 rows)
+- Small practical scripts are the common form: find error lines in a log with shell, then with Python (DEV-23); a script that restarts a stopped service, then how to schedule it with cron (DEV-22); automate AWS with Python and say when shell is better (DEV-24); Linux and Python scripting for deployments and process checks (DEV-33, IBM); PowerShell (DEV-55, Leidos 2025; PwC round 1); two cloud-related coding questions at Capital One (DEV-52, 2025).
+- Employer description (Veeam, E3): a 60-minute session to build a small tool that automates an infrastructure or developer task, in JavaScript, Python or Go, scored on design, code quality, reliability, testing and communication. Its first step is a 15 to 30 minute multiple-choice check on Bash, PowerShell, Terraform and git.
+- Algorithm-style coding (code-algo, 5 rows) also appears, mostly at large tech and banks: Meta at LeetCode medium to hard (DEV-68); Verizon's three self-paced medium tasks (DEV-70); a basic data structures exercise at HelloFresh (DEV-63); an easy screen at Capgemini (DEV-66); coding and git at Palo Alto Networks (DEV-64). Capital One DevOps candidates reported a video-proctored test of 4 problems in 1 hour (2021, O-01's source); search summaries describe its problems as arrays and hashmaps at easy to hard levels. Veeva used a timed CodinGame test (DEV-71). A 2019 Microsoft DevOps loop was pure whiteboard algorithms (O-06).
 
 ## 6. Process facts
 
