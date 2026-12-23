@@ -204,6 +204,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       tg_guide: { g: VEND, t: "TestGorilla: a guide to taking your assessment", u: TGC + "19092940874395-Comprehensive-guide-to-taking-your-assessment" },
       tg_retake: { g: VEND, t: "TestGorilla: common questions about assessments", u: TGC + "30851898009115-Common-questions-about-assessments-and-tests" },
       tg_devices: { g: VEND, t: "TestGorilla: devices and connection", u: TGC + "30851909195675-Common-questions-about-devices-and-connectivity" },
+      tg_equip: { g: VEND, t: "TestGorilla: the equipment guide for candidates (marked updated 8 months ago, so about April 2026)", u: TGC + "19091812295323-Before-you-start-The-Assessment-Equipment-Guide" },
       tg_settings: { g: VEND, t: "TestGorilla: advanced assessment settings, with question counts and extra time", u: TGS + "9028441070619-Advanced-assessment-settings" },
       tg_coding: { g: VEND, t: "TestGorilla: reading a coding test report", u: TGS + "9028257950619-Interpreting-a-coding-test-report" },
       tg_cheat: { g: VEND, t: "TestGorilla: anti-cheating measures and behavior tiers", u: TGS + "9028797639451-Understanding-anti-cheating-measures-and-behavior-tiers" },
@@ -214,6 +215,12 @@ window.INTERVIEW = window.INTERVIEW || {};
       tg_excel: { g: VEND, t: "TestGorilla: Microsoft Excel (General) test", u: "https://www.testgorilla.com/test-library/software-skills-tests/microsoft-excel-general-test/" },
       tg_excel_adv: { g: VEND, t: "TestGorilla: Microsoft Excel (Advanced) test", u: "https://testgorilla.com/test-library/role-specific-skills-tests/microsoft-excel-advanced-test" },
       tg_sheets: { g: VEND, t: "TestGorilla: Google Sheets simulation test", u: "https://www.testgorilla.com/test-library/software-skills-tests/google-sheets-spreadsheet-simulation-test/" },
+
+      // A phone as a second camera (added 2026-12-23)
+      talview_2cam: { g: VEND, t: "Talview: the secondary camera setup guide", u: "https://docs.talview.com/candidates/system-diagnostics/secondary-camera-setup-guide" },
+      talview_2fail: { g: VEND, t: "Talview: what to do if the secondary camera fails to set up", u: "https://docs.talview.com/candidates/system-diagnostics/what-to-do-if-the-secondary-camera-fails-to-setup" },
+      mettl_dual: { g: VEND, t: "Mercer Mettl: the mobile pairing guide for dual camera proctoring (marked updated 3 years ago, so about 2023)", u: "https://support.mettl.com/portal/en/kb/articles/dual-camera-proctoring-mobile-pairing-guide" },
+      testlify_2cam: { g: VEND, t: "Testlify: how to set up dual camera proctoring for your assessment (updated 2026-12-01)", u: "https://help.testlify.com/article/749-dual-camera-proctoring-candidate-setup-and-troubleshooting" },
 
       // Speed, Excel and personality tests
       ccat_prep: { g: VEND, t: "Criteria: CCAT prep for candidates", u: "https://criteriacorp.com/candidates/ccat-prep" },
@@ -314,6 +321,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       ms_blind: { g: CAND, t: "Blind: Microsoft's Codility test for software engineers", u: "https://www.teamblind.com/post/microsoft-codility-test-for-senior-swe-gejqpvoc" },
       sovos_gd: { g: CAND, t: "Glassdoor: a Sovos analytics engineer applicant on the timed test and the video step (posted 2026-04-23)", u: "https://www.glassdoor.com/Interview/Sovos-Interview-E972182-RVW103695226.htm" },
       sovos_card: { g: CAND, t: "Our note: the Sovos employer card, with its 2026 candidate reports (2026-12-23)", u: REPO + "career-data/interview-prep/sovos-ai-growth-engineer.md" },
+      bjak_card: { g: CAND, t: "Our note: the BJAK employer card for the Applied AI Engineer job, with its candidate reports (2026-12-23)", u: REPO + "career-data/interview-prep/bjak-applied-ai-engineer.md" },
       cards: { g: CAND, t: "Our notes: the employer interview cards, one for each application, with their sources (2026-12-23)", u: "https://github.com/austin931114/job-search/tree/main/career-data/interview-prep" },
       hilton_gd2: { g: CAND, t: "Glassdoor: Hilton interview reports, 2023 to 2025", u: "https://www.glassdoor.com/Interview/Hilton-Interview-Questions-E330.htm" },
       twilio_gd: { g: CAND, t: "Glassdoor: a Twilio software engineer II's test, Toronto, autumn 2024", u: "https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW96854786.htm" },
