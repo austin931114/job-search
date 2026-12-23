@@ -1226,7 +1226,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "local": true,
    "short": "Two ways to name the bucket in an S3 request: in the host name (virtual-hosted) or in the path (path-style).",
-   "more": "Virtual-hosted: `https://BUCKET.s3.REGION.amazonaws.com/KEY`. Path-style: `https://s3.REGION.amazonaws.com/BUCKET/KEY`. Amazon S3 still accepts both. boto3's default, `auto`, tries virtual first; set `path` for stores without wildcard DNS, or for bucket names with dots, which a wildcard certificate does not match.",
+   "more": "Virtual-hosted: `https://BUCKET.s3.REGION.amazonaws.com/KEY`. Path-style: `https://s3.REGION.amazonaws.com/BUCKET/KEY`. Amazon S3 still accepts both. boto3's default, `auto`, tries virtual first; set `path` for a store whose DNS does not resolve bucket names as host names, or for bucket names with dots, which a wildcard certificate does not match.",
    "ex": "B2 accepts both `https://bucketname.s3.us-east-005.backblazeb2.com` and `https://s3.us-east-005.backblazeb2.com/bucketname`.",
    "vs": "The addressing style changes only the URL; the signing method stays SigV4.",
    "test": "Asked why HTTPS fails for a bucket named `logs.example.com`.",

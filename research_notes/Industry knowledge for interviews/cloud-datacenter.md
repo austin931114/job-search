@@ -1024,7 +1024,7 @@ One sentence per employer, to put in place of "That money flows ...":
 - **Backblaze:** "At Backblaze, storage costs 6.95 dollars per terabyte per month with free downloads up to three times the data stored, and B2 revenue grew 47% in the third quarter."
 - **Micron (Industrial Engineer, Manassas):** "At Micron, the Manassas fab is moving to 1-alpha DRAM for car, defense and industrial customers, so throughput and cycle time there matter."
 - **Micron (AI Product Engineer):** "At Micron, record demand makes every engineering and planning decision worth more, so AI tools that teams actually adopt pay off quickly."
-- **Legrand:** "At Legrand, data center sales grew close to 40% in the first nine months of 2026, so getting orders to data center customers on time is the job."
+- **Legrand:** "At Legrand, data center sales grew close to 40% in the first nine months of 2026, not counting acquisitions or currency changes, so getting orders to data center customers on time is the job."
 - **Microsoft:** "At Microsoft, about 170 billion dollars of capital spending in 2026 means every campus, including Dulles and Manassas, needs materials bought and delivered on the construction schedule."
 - **AWS:** "At AWS, revenue grew 39% in the third quarter of 2026 to 46 billion dollars, so support and delivery teams are scaling with customers' AI workloads."
 

@@ -14,7 +14,7 @@
     gov_ldnstory: { g: OWN, t: "Loudoun County: Data Centers, The Loudoun Story, no date shown", u: "https://www.loudoun.gov/6408/Data-Centers-The-Loudoun-Story" },
     gov_ldnpause: { g: OWN, t: "Loudoun County: News Flash on the board's pause of data center and substation applications, November 18, 2026", u: "https://www.loudoun.gov/m/newsflash/Home/Detail/10993" },
     gov_ldn_job: { g: OWN, t: "Loudoun County: Data Analyst posting (Mental Health, Substance Abuse and Developmental Services), opened October 5, 2026", u: "https://www.governmentjobs.com/careers/loudoun/jobs/5503455/data-analyst" },
-    gov_ldnit_job: { g: OWN, t: "Loudoun County: IT Technician posting (Parks, Recreation and Community Services), opened December 16, 2026", u: "https://www.governmentjobs.com/careers/loudoun/jobs/5583384/it-technician" },
+    gov_ldnit_job: { g: OWN, t: "Loudoun County: IT Technician posting (Parks, Recreation and Community Services), opened December 16, 2026, closed December 21, 2026", u: "https://www.governmentjobs.com/careers/loudoun/jobs/5583384/it-technician" },
     gov_leidos: { g: OWN, t: "Leidos: third quarter 2026 results release (Form 8-K, Exhibit 99.1, on SEC EDGAR), November 3, 2026", u: "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000290/ldos100226q3pressreleaseex.htm" },
     gov_leidos10q: { g: OWN, t: "Leidos: Form 10-Q for the quarter ended October 2, 2026, with revenues by contract type in Note 2 (SEC EDGAR), November 3, 2026", u: "https://www.sec.gov/Archives/edgar/data/1336920/000133692026000293/ldos-20261002.htm" },
     gov_leidos_job: { g: OWN, t: "Leidos: Growth Operations Analyst posting, December 16, 2026", u: "https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824" },

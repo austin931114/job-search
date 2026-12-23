@@ -873,7 +873,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "data-ai": "less",
     "support": "less"
    },
-   "q": "A customer points boto3 at Backblaze B2 for the first time. Every call fails with an authorization error, while the same code still works on Amazon S3. They copied the keys of the B2 account's master application key. What do you tell them?",
+   "q": "A customer points boto3 at Backblaze B2 for the first time. Every call is refused, while the same code still works on Amazon S3. They copied the keys of the B2 account's master application key. What do you tell them?",
    "o": [
     "Switch to path-style addressing, because B2 refuses the bucket in the host name.",
     "Sign with Signature Version 2, because B2 does not accept SigV4.",

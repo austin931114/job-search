@@ -27,7 +27,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    "order": 75,
    "from": "research/49-gaps-infra-2026-12-23.md#frontend",
    "sub": "How a single-page app sends a question to your backend and shows the AI answer as it streams, the Angular 22 pieces next to React, and the Node.js tools around them, for AI engineer, FDE and software interviews whose postings name React, Angular or Node.js.",
-   "when": "About 16 minutes",
+   "when": "About 15 minutes",
    "blocks": [
     {
      "part": "short",
@@ -92,7 +92,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: what it is",
      "tier": "more",
-     "p": "A frontend is the code that runs in the user's browser. Most AI prototypes use a single-page app (SPA): one HTML page whose JavaScript draws each screen and talks to a backend in JSON. For an AI feature the backend does the one thing the page cannot do safely: hold the model key and call the model. The page sends the question and reads the answer as a stream, so words appear as the model writes them. Angular and React are the two frameworks the open postings name; Node.js runs the backend and the build tools."
+     "p": "A frontend is the code that runs in the user's browser. Most AI prototypes are a single-page app (SPA): one HTML page whose JavaScript draws each screen and talks to a backend in JSON. The backend holds the model key and calls the model; the page sends the question and reads the answer as a stream, so words appear as the model writes them. The open postings name Angular and React for the page and Node.js for the backend and build tools."
     },
     {
      "part": "deep",
@@ -131,10 +131,8 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ul": [
       "Putting the model key in frontend code. Anything the browser downloads can be read.",
       "Parsing each network chunk as a whole message: it works on localhost and fails behind a proxy.",
-      "No error or empty state: a `400` or `500` leaves a spinner that never stops.",
       "Ignoring Stop on the server, so the model keeps generating, and billing, after the user leaves.",
-      "Opening an `EventSource` in every tab over HTTP/1.1: browsers allow only 6 open per browser and domain, so the seventh tab hangs.",
-      "In a zoneless Angular app, changing a plain field after an `await` and expecting the view to follow. Use a signal."
+      "Opening an `EventSource` in every tab over HTTP/1.1: browsers allow only 6 open per browser and domain, so the seventh tab hangs."
      ]
     },
     {
@@ -153,7 +151,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        ],
        [
         "Template and binding",
-        "HTML plus `{{ value }}` to show data, `[disabled]=\"busy()\"` to set a property, `(click)=\"send()\"` to handle an event, and `@if` and `@for` for control flow. `@for` takes a `track` expression that names a unique property of each item."
+        "HTML plus `{{ value }}` to show data, `[disabled]=\"busy()\"` to set a property, `(click)=\"send()\"` for events, and `@if` and `@for` for control flow; `@for` needs a `track` key, such as `track item.id`."
        ],
        [
         "Signal",
@@ -192,7 +190,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "React 19.3 for contrast",
      "tier": "less",
-     "p": "React 19.3 (released 2026-09-09) is the latest version as of December 2026. The subject Languages in the posting that you do not use yet covers components, props and state, so here is only what differs from Angular. React has no router, HTTP client or dependency injection of its own; react.dev recommends starting with a framework (Next.js App Router, React Router v7 with Vite, or Expo for native apps), or from scratch with a build tool such as Vite. In the page above, state moves to `useState`; the `fetch` and stream loop stay. For forms, pass a function to the form's `action` prop: React calls it with a `FormData` of the named inputs and resets uncontrolled fields when it succeeds, and `useFormStatus` gives a button inside the form a `pending` flag. A React version of the component is in the draft folder (not compiled)."
+     "p": "React 19.3 (released 2026-09-09) is the latest version as of December 2026. The subject Languages in the posting that you do not use yet covers components, props and state, so here is only what differs from Angular. React has no router, HTTP client or dependency injection of its own; react.dev recommends a framework (Next.js App Router, React Router v7 or Expo), or a build tool such as Vite. In the page above, state moves to `useState`; the `fetch` and stream loop stay. For forms, pass a function to the form's `action` prop: React calls it with a `FormData` of the named inputs and resets uncontrolled fields when it succeeds, and `useFormStatus` gives a button inside the form a `pending` flag. A React version of the component is in the draft folder (not compiled)."
     },
     {
      "part": "deep",
@@ -240,17 +238,11 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ul": [
       "Versions: nodejs.org lists 26 (the newest), 24 and 22 as LTS in December 2026. From Node.js 27 on, every major version becomes LTS after six months as Current. Run an LTS line in production.",
       "Scripts: `npm run dev` runs the `dev` entry of `scripts` in `package.json`; `npm start` and `npm test` run theirs. `pre` and `post` scripts run around the script with the matching name, and npm puts `node_modules/.bin` on the PATH, so project tools such as `ng` run by name. `node --run dev` is faster but skips `pre` and `post` scripts on purpose.",
-      "ES modules: `\"type\": \"module\"` in `package.json` makes `.js` files ES modules (`import`, `export`, top-level `await`); `.mjs` files are always ES modules and `.cjs` files always CommonJS (the older `require` format). Without a type field, Node.js tries CommonJS first and retries as ESM when it finds `import`, which costs time, so set the field.",
-      "Settings: `node --env-file=.env server.js` loads the file into `process.env`, and the flag is no longer experimental since 24.10 and 22.21. A variable already set in the environment wins over the file, a missing file is an error, and `--env-file-if-exists` skips a missing file. Keep `.env` out of git.",
+      "ES modules: `\"type\": \"module\"` in `package.json` makes `.js` files ES modules (`import` and `export`); `.mjs` is always ESM and `.cjs` always CommonJS, the older `require` format. Set the field: without it Node.js guesses, which costs time.",
+      "Settings: `node --env-file=.env server.js` loads the file into `process.env` (no longer experimental since 24.10 and 22.21). A variable already set in the environment wins, a missing file is an error, and `--env-file-if-exists` skips it. Keep `.env` out of git.",
       "`node --watch server.js` restarts when the entry file or anything it imports changes; watch mode is stable since 22.0 and 20.13.",
       "A small backend: the built-in `node:http`, as in the example, or Express 5, which adds routing and middleware: `app.get('/', (req, res) => { res.send('Hello World!'); })`, then `app.listen(3000)`."
      ]
-    },
-    {
-     "part": "deep",
-     "h": "Commands",
-     "tier": "less",
-     "code": "npm install -g @angular/cli\nng new my-app && cd my-app\nng serve --open        # http://localhost:4200/\nng build               # output under dist/ and the project name\n\n# src/proxy.conf.json: during ng serve, send /api to the Node.js backend\n{ \"/api/**\": { \"target\": \"http://localhost:3000\", \"secure\": false } }\n# then set \"proxyConfig\": \"src/proxy.conf.json\" on the serve target in angular.json"
     }
    ],
    "sources": [
@@ -1408,7 +1400,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**A customer wants to move from Amazon S3 to Backblaze B2, or keep data on premises in MinIO. How do they point their code at it, and what might break?** An S3-compatible service speaks the Amazon S3 API at its own address, so the same SDK and CLI work once you change the endpoint URL, the keys and usually the region. What breaks is what the service leaves out, such as object tagging on Backblaze B2, and headers newer than the service, such as the checksums AWS SDKs send by default since early 2025. MinIO offers the same API on a company's own servers."
+     "p": "**A customer wants to move from Amazon S3 to Backblaze B2, or keep data on premises in MinIO. How do they point their code at it, and what might break?** An S3-compatible service speaks the Amazon S3 API at its own address, so the same SDK and CLI work once you change the endpoint URL, the keys and usually the region. What breaks is what the service leaves out, such as object tagging on Backblaze B2, and headers newer than the service, such as the checksums AWS SDKs send by default since their releases of December 2024 and January 2025. MinIO offers the same API on a company's own servers."
     },
     {
      "part": "points",
@@ -1418,7 +1410,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Point the client.** Set the endpoint (`endpoint_url` in boto3, `--endpoint-url` in the CLI, or `AWS_ENDPOINT_URL_S3`), use the service's own keys, and set the region its endpoint names. A B2 endpoint looks like `https://s3.us-west-004.backblazeb2.com`, region `us-west-004`.",
       "**Keys differ.** In B2 the application key ID goes where the access key ID goes, and the application key where the secret goes. The master application key does not work with the S3 API, and a key limited to one bucket also needs `listAllBucketNames` to work with SDKs and integrations.",
       "**Partial APIs.** B2 does not support object tagging, IAM roles, website hosting or browser POST uploads, and its ACLs are only private or public-read per bucket. Its S3 lifecycle rules, added in December 2025, cannot change storage class.",
-      "**Newer headers.** Since boto3 1.36.0 (January 2025), AWS SDKs add a CRC checksum to uploads and check downloads by default. A store that does not understand them rejects the request; `request_checksum_calculation` and `response_checksum_validation` set to `when_required` turn the optional ones off.",
+      "**Newer headers.** Since their releases of December 2024 and January 2025 (boto3 1.36.0 for Python), AWS SDKs add a CRC checksum to uploads and check downloads by default. A store that does not understand them rejects the request; `request_checksum_calculation` and `response_checksum_validation` set to `when_required` turn the optional ones off.",
       "**Money and place.** Compare egress (download) and request charges, not only the price per terabyte: Amazon S3 bills data sent out to the internet, and Cloudflare R2 bills no egress. MinIO runs the same API on your own servers, for data that must stay on site."
      ]
     },
@@ -1601,7 +1593,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Wasabi",
         "Wasabi's regions",
-        "Says it is 100% bit-compatible with S3; one service URL per region, which must match the bucket's region"
+        "Calls itself 100% bit-compatible with S3; one service URL per region, which must match the bucket's region"
        ],
        [
         "Google Cloud Storage",
@@ -1625,7 +1617,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "MinIO on premises, as of December 2026",
      "tier": "more",
-     "p": "MinIO is an S3-compatible object store that a company runs on its own servers, under the GNU AGPL v3 license. It groups drives into erasure sets of 2 to 16 drives and splits each object into data and parity shards with Reed-Solomon erasure coding, so lost shards can be rebuilt from the rest, like RAID spread over many servers. With 16 drives at EC:4, the default in MinIO's table, each object becomes 12 data and 4 parity shards: 4 drives can fail and reads still work, and 75% of the raw space is usable. MinIO's current docs, written for AIStor, say production needs parity EC:3 or higher. The 2025 and 2026 changes matter for any plan: the README says the community edition is distributed as source code only and the old prebuilt binaries get no updates, and the GitHub repository was archived on April 25, 2026, with a note that it is no longer maintained. It points to AIStor Free, a standalone edition under a free license, and AIStor Enterprise, the distributed edition with commercial support. A team that picks the community edition today builds it from source and gets no more fixes from MinIO; the other path is AIStor. FreeWheel's posting puts minIO next to Teradata as the on-premises choice for sensitive data."
+     "p": "MinIO is an S3-compatible object store that a company runs on its own servers, under the GNU AGPL v3 license. It groups drives into erasure sets of 2 to 16 drives and splits each object into data and parity shards with Reed-Solomon erasure coding, so lost shards can be rebuilt from the rest, like RAID spread over many servers. With 16 drives at EC:4, the default in MinIO's table, each object becomes 12 data and 4 parity shards: 4 drives can fail and reads still work, and 75% of the raw space is usable. MinIO's current docs, written for AIStor, say production needs parity EC:3 or higher. Recent changes matter for any plan: the README says the community edition is distributed as source code only and the old prebuilt binaries get no updates, and the GitHub repository was archived on April 25, 2026, with a note that it is no longer maintained. It points to AIStor Free, a standalone edition under a free license, and AIStor Enterprise, the distributed edition with commercial support. A team that picks the community edition today builds it from source and gets no more fixes from MinIO; the other path is AIStor. FreeWheel's posting puts minIO next to Teradata as the on-premises choice for sensitive data."
     },
     {
      "part": "deep",
