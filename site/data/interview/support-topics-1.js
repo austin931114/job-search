@@ -45,7 +45,7 @@
         "Google, one account from 2020: a test, a coding round, a round on systems, a round of support scenarios, a talk about behavior, and four weeks later one more hour of debugging. [[c_gt20]]",
         "Google, a candidate with 4 years of experience, 2020: the first round was mostly Unix and networking, with a couple of questions on databases. There was code to read and debug, and none to write. What came in the later rounds isn't known. [[c_gtx]]",
         "Microsoft, support for Azure Linux, Europe, 2022: one technical round and one about behavior. [[c_msel]]",
-        "AWS's order is in the other guides on this site. It is a phone interview first, then a loop of usually four."
+        "AWS's order is in the other guides on this site. It is a phone interview first, then a loop of usually four. Reports from 2025 about AWS cloud support are in the guide \"Containers and pipelines\", in its topic \"What people report about these interviews\"."
       ],
       basis: "frame" },
 

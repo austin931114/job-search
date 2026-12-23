@@ -128,7 +128,7 @@ The guide has 28 topics, 30 pattern questions, 30 cases and 48 quick questions. 
 
 ## What stays unknown
 
-- How interviews for Amazon Support Engineer II in the United States run. Neither this work nor note 25 found an account from somebody who had one.
+- How interviews for Amazon Support Engineer II in the United States run. Neither this work nor note 25 found an account from somebody who had one. The closest are two reports from 2025 about AWS cloud support in Herndon, Virginia, read only as search summaries: a phone interview, then in one case four more. They're in the first rows of the table `#t-rounds` in `?guide=devops`.
 - What the rounds look like today for experienced hires in the United States at the vendors named above. Glassdoor has reviews from 2025 and 2026, but it refuses automated readers, and nothing here rests on them. On Blind, the questions are there and the answers mostly aren't.
 - How the written exercises are scored. Only [one designer][labs] of such exercises says it: accuracy first, then clear and professional writing.
 - Whether practice sites help. Employers told [the founder of an engineering school][school] that graduates lacked troubleshooting practice, but nobody has measured the effect.
