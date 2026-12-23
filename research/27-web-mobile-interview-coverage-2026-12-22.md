@@ -94,7 +94,7 @@ The tags follow this evidence. What a report or one of the two postings names is
 
 ## How the guides were checked
 
-Five agents, each with its own part, compared the texts with the pages they cite. They answered the quiz questions on their own before they looked at the key, and they ran the code. They found 280 places to correct, 39 of them in the longer private version. Most were loose or incomplete wording, and 7 were plain mistakes, for example about how many health checks a new server needs. All are corrected. One rule came out of it: AWS Support [has no remote access](https://aws.amazon.com/premiumsupport/faqs/) to a customer's systems. So in every customer case the customer's own team makes the change, and the engineer says what to do and why.
+Five agents, each with its own part, compared the texts with the pages they cite. They answered the quiz questions on their own before they looked at the key, and they ran the code. They found 281 places to correct, 40 of them in the longer private version. Most were loose or incomplete wording, and 7 were plain mistakes, for example about how many health checks a new server needs. All are corrected. One rule came out of it: AWS Support [has no remote access](https://aws.amazon.com/premiumsupport/faqs/) to a customer's systems. So in every customer case the customer's own team makes the change, and the engineer says what to do and why.
 
 ## What stays unknown
 

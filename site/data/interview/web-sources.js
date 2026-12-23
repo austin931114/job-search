@@ -211,6 +211,7 @@ window.INTERVIEW.web = { id: "web", roles: ["support"], topic: "web", name: "Web
     b_retry: { t: "Amazon Builders' Library: timeouts, retries and backoff",
       u: "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" },
     b_idem: { t: "Amazon Builders' Library: idempotent APIs", u: "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" },
+    fl_http: { t: "Floci, an open source AWS copy for testing: what real HTTP APIs answered", u: "https://github.com/floci-io/floci/pull/5935" },
     w_browser: { t: "MDN: how browsers work", u: "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work" },
     w_methods: { t: "MDN: HTTP methods", u: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods" },
     w_idem: { t: "MDN: idempotent", u: "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent" },

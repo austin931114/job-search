@@ -133,7 +133,7 @@
         ["Switch to another network", "DNS, VPN, firewall or allow list"],
         ["Call the API Gateway URL, skipping CloudFront", "CloudFront's settings"],
         [
-          "Use the API Gateway console's test button",
+          "Use the API Gateway console's test button (REST APIs only)",
           "Whether the change was deployed. Then the caller's sign-in, CORS or throttling [[a_test a_deploy]]"
         ],
         ["Invoke the function directly with the same event", "API Gateway or its permission to call the function"],
