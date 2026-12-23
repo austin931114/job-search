@@ -84,9 +84,9 @@ Stories to have ready: Trust, the approval step you kept on an AI action before 
 ## Five questions to ask (More important)
 
 1. "How are pods staffed on this team now, and how many accounts does a mid-level FDE carry at one time?" ([7] [1])
-2. "For someone in Northern Virginia, how is the 25% travel spread: on-site weeks at one customer, or a few days a month? And what does Office - Flexible mean for Virginia - Remote?" ([1] [34])
+2. "For someone in Northern Virginia, is the 25% travel on-site weeks at one customer, or a few days a month? What does Office - Flexible mean for Virginia - Remote?" ([1] [34])
 3. "How much of a typical build is in Agentforce Builder and Agent Script, and how much is Apex, Flow or outside code?" ([24])
-4. "How do you judge an engagement a success: the customer's own KPI, Agentic Work Units, or agents in production? Who owns the agent performance dashboards?" ([11] [1])
+4. "How do you judge an engagement a success: the customer's own KPI, Agentic Work Units, or agents in production?" ([11] [1])
 5. "What does onboarding look like now, Ready in Six or something newer, and what separates a mid-level FDE from a senior one at review time?" ([7] [8] [1])
 
 ## Site topics to study for this job (More important)
@@ -94,25 +94,25 @@ Stories to have ready: Trust, the approval step you kept on an AI action before 
 Study sheet for the job family: [Forward deployed engineer](../../site/prepare.html?job=fde)
 
 - More important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: the loop shape.
-- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents` and [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: the core of the technical rounds; the posting asks you to "evaluate AI outputs with engineering rigor".
+- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents` and [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: the core of the technical rounds; the posting asks for rigorous checks of AI output.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the hiring manager round.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery` and [Break down a vague problem](../../site/subject.html?id=vague) `vague`: the final round on requirements.
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`, [Online tests](../../site/subject.html?id=tests) `tests` and [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the HackerRank step; confirm the test with the recruiter first.
 - More important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the 2026 test had an AI-assisted coding part, and a 2025 candidate got written AI rules ([13]); ask for them in writing.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integration code; the design topic holds the site's notes on Salesforce API limits.
-- More important: [Salesforce platform basics for consultants and forward deployed engineers](../../site/interview.html?guide=se#t-sfdc), a topic in the solutions interview guide: Apex, governor limits, the sharing model, Platform Events, MuleSoft and Agentforce's parts (on the site as of 2026-12-23). Two 2026 reports say the final interviewer wanted Salesforce experience ([13]).
+- More important: [Salesforce platform basics for consultants and forward deployed engineers](../../site/interview.html?guide=se#t-sfdc), a topic in the solutions interview guide (Apex, governor limits, sharing, Platform Events, MuleSoft, Agentforce's parts): two 2026 reports say the final interviewer wanted Salesforce experience ([13]).
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a reported prep tip, and the STAR rounds.
-- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Salesforce's prices beside its seats (10 cents per agent action, $2 per conversation), its latest quarter and the Braze deal, for "What do you know about our industry?".
+- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Salesforce's agent prices, its latest quarter and the Braze deal, for "What do you know about our industry?".
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend` (the model-choice scenario), [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`.
 - Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Snowflake, Databricks), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`, [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`, [Negotiating and comparing offers](../../site/subject.html?id=hire-offer) `hire-offer` (a 2025 report of a first offer one level down).
-- Can skip: none. No source shows a round that leaves out a listed topic. Networking, Linux and data center topics are left off because the posting does not ask for them; there are no reports either way.
+- Can skip: none. Networking, Linux and data center topics are left off because the posting does not ask for them; no reports either way.
 
 Missing from the site:
-- Agentforce in depth (the reasoning engine, Agentforce Builder and Agent Script, testing, Observability), Flow (Salesforce's no-code automation) and Data 360 with zero-copy access to Snowflake and Databricks: the site's Salesforce topic gives Agentforce one row and names a flow only as one kind of action.
-- Informatica and Agentic Work Units, one paragraph each: the data product in the same family, and the agent metric Salesforce now reports.
+- Agentforce in depth (the reasoning engine, Agentforce Builder and Agent Script, testing, Observability), Flow (Salesforce's no-code automation) and Data 360 with zero-copy access to Snowflake and Databricks: the site's Salesforce topic gives Agentforce one row.
+- Informatica and Agentic Work Units, one paragraph each.
 
-Where the site differs: `rounds-fde` lists Salesforce's timed coding test on one report; the 2026 engineering roadmap and four FDE reports from 2025 and 2026 now support it ([3] [13] [15]). The site does not say that an on-site is required before any offer ([2]).
+Where the site differs: `rounds-fde` cites one report for Salesforce's timed coding test; the 2026 engineering roadmap and four FDE reports now support it ([3] [13] [15]). The site does not say that an on-site is required before any offer ([2]).
 
 ## Gaps and how to answer them (Less important)
 

@@ -634,7 +634,7 @@
             "        url = body.get('next')",
             "    return rows"
           ].join("\n"),
-          note: "A fake server sent 3 pages, one 429 with `Retry-After: 2` and one timeout. `fetch_all` returned all 5 items in 5 calls, waiting 2.0 seconds and then a random 0.07 (tested). A server that pointed back to an earlier page raised \"page loop\", and a 404 raised at once. `send` and `sleep` are passed in, so the test never waited." },
+          note: "A fake server sent 3 pages, one 429 with `Retry-After: 2` and one timeout. `fetch_all` returned all 5 items in 5 calls, waiting 2.0 seconds and then a random 0.07 (tested). A `Retry-After` date 30 seconds ahead gave a wait of about 30, and a date in the past gave 0 (tested). A server that pointed back to an earlier page raised \"page loop\", and a 404 raised at once. `send` and `sleep` are passed in, so the test never waited." },
         [
           "**The status codes.** 429 means too many requests, and the server may send `Retry-After`. [[rfc6585]] `Retry-After` is either a number of seconds or a date. [[mdn-retry]]",
           "**Backoff and jitter.** Wait longer after each failure, add randomness so clients do not retry in step, cap the wait, and limit the tries, because retries can make an overload worse. [[aws-backoff]]",
