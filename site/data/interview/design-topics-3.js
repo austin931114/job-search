@@ -596,6 +596,8 @@
       next: [
         { q: "You have no data yet.", a: "Then I ask the team for 30 cases from last week, by hand. That takes them an hour, and it is the best hour of the project." },
         { q: "How do you know that it still works in month three?", a: "The same set runs every night. Each week we read 20 real cases and watch the hand-overs. A jump means that something changed." },
+        { q: "The provider releases a new version of the model. Do you switch?", a: "Not on the day. Our code names a fixed version, so nothing changes by itself. I run the test set on the new one and compare quality, cost and speed. Then a small share of traffic goes to it behind a setting, with the old version as the fallback." },
+        { q: "And when the old version is retired?", a: "Then calls to it fail, so the switch has a deadline. Anthropic, for example, gives at least 60 days' notice for public models. I put the date in the plan on the day it is announced, and run the tests well before it [[qb3_deprec]]." },
         { q: "Who decides what is right?", a: "The customer's expert, before we build. If two experts disagree, we have found a rule that nobody wrote down." }
       ],
       q: "How will you know that the AI is good enough to launch?",
@@ -607,7 +609,8 @@
         "**Three in a row.** If one try works 75% of the time, three tries in a row all work only 42% of the time [[anth_evals]]. Ask which of the two your customer needs.",
         "**Two kinds of tests.** Hard cases show where to improve. Old cases protect what works and should pass nearly always [[anth_evals]].",
         "**A named mistake.** OpenAI lists \"vibe-based evals\" as an anti-pattern, and tells you to check automatic scores against people [[openai_evals]].",
-        "**For search and answers.** Score the two steps on their own: was the right page found, and is the answer supported and correct [[az_rageval]]."
+        "**For search and answers.** Score the two steps on their own: was the right page found, and is the answer supported and correct [[az_rageval]].",
+        "**Model updates.** A GTM engineer interview at guidde asked for a strategy for changes in AI models, in one report seen only in a search summary [[qb3_guidde]]. Claude models move from active to legacy, deprecated and retired, and a retired model returns an error. The provider lets you export which models you still call, so you can find every place to change [[qb3_deprec]]."
       ],
       s: "anth_evals openai_evals openaifde",
       own: "how you tested an AI feature, and one failure the test found.",

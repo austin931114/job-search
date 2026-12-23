@@ -100,20 +100,18 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic design reported; a manager round screened on agent tooling.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: resume grilling in every detailed report.
 - More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: probability, bias and variance, LoRA and QLoRA reported; the AI engineer sheet already marks it "More important for Optum".
-- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and pandas coding, and the clean-then-serve task.
-- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: easy array and stack problems; a timed quiz is possible.
-- More important: [Online tests](../../site/subject.html?id=tests) `tests`: UHG prints an assessment for some positions.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: Python and pandas coding, the clean-then-serve task, and easy array and stack problems under time.
+- More important: [Online tests](../../site/subject.html?id=tests) `tests`, [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: UHG prints an assessment for some positions and recorded interviews; the HireVue topic already cites UHG's 3-minute answers and review by a person.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: the honest answer to "do you know Java?" and Java's core ideas.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`, [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: SQL coding reported; PHI rules at a health company; six values and preset video questions.
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Docker](../../site/subject.html?id=docker) `docker`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`, [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: the API, Dockerfile, GitHub Actions and Kubernetes steps of a December 2025 data engineering loop.
-- Less important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter` (its topic on AI interviewers covers recorded screens), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (a timed round with an AI assistant, close to the 2026 feature round), [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving` (the March 2026 question).
+- Less important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code` (HackerRank in older UHG reports), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (a timed round with an AI assistant, close to the 2026 feature round), [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving` (the March 2026 question).
 - Less important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`, [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`, [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`, [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Azure operations](../../site/subject.html?id=azure) `azure`, [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: named in the posting; no reports either way.
 - Can skip: none. No evidence shows a round leaves out a topic the posting names.
 
 Missing from the site:
 - Spring Boot basics (dependency injection, REST controllers, exception handlers) and Java collections and streams: required, and a 2025 Optum loop asked each, then asked for code. `langs` covers Java's core ideas but not Spring.
 - Angular basics: named in the posting; the site has no text on it.
-- HireVue's format (3 minutes, re-records, a practice question): the recruiter subject covers AI interviewers, not this.
 - Healthcare payments and health savings accounts (Optum Financial): no site text.
 
 ## Gaps and how to answer them (Less important)

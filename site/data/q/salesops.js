@@ -353,7 +353,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst"
     ],
     "imp": {
-      "analyst": "skip"
+      "analyst": "less"
     },
     "q": "How many records can one Salesforce merge operation combine?",
     "o": [
