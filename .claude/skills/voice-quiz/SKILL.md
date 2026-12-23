@@ -24,11 +24,11 @@ need to open the data files during a quiz, and nothing is recorded unless the sc
    - two interviews at once: give both choices, such as `--card <id> --card-round case --job aws-support --round
      deploy`. The count is shared out between them and the subjects are mixed, so one quiz serves both.
    - `--missed`, `--due` or `--new` for only those; with none of them, missed and due come first, then new ones
-   - `--imp more` for the More important questions only, `--count 10` (the default) or `--count all`. The count is of
-     new questions: a miss or a guess comes back once at the end, so a quiz of 2 can ask 4. If they asked for "just
+   - `--imp more` for the More important questions only, `--count 10` (the default) or `--count all`. The count leaves
+     out repeats: a miss or a guess comes back once at the end, so a quiz of 2 can ask 4. If they asked for "just
      2" and want to stop after those, run `end`; the missed ones stay on the redo list.
-   - `--role support` (or another role) for that role's importance tags. A `--job` brings its own role. With no
-     role, a tag is shown only where every role agrees.
+   - `--role support` (or another role) for that role's importance tags. A `--job` or `--card` brings its own
+     role; two interviews of different roles use all roles. With all roles, a tag is shown only where they agree.
    - `--interview 2026-12-25T14:00` when they say when the interview is. Within 48 hours this turns on the short
      schedule: missed questions come back after minutes and hours, not days.
    - `--no-exhibits` when they are listening without a screen and want no tables or code read out
@@ -67,7 +67,7 @@ Every five questions, or when asked, run `quiz.mjs status` and give the score in
 
 Interviews are spoken, so practice saying whole answers, not only picking options. When they ask to practice
 answers out loud, follow-ups or "what an interviewer would ask", run
-`quiz.mjs talk --subjects dns`, `--job aws-support --round deploy` or `--guide network` (with `--imp more` and
+`quiz.mjs talk --subjects dns`, `--job aws-support --round deploy`, `--card <id>` or `--guide network` (with `--imp more` and
 `--count 5`, the default, as above). It takes a topic's main question from the interview guides, then up to two of
 the follow-ups an interviewer asks next.
 
