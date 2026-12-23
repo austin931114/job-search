@@ -1,0 +1,102 @@
+# Card template: employer interview cards, ElevenLabs to Oddball (2026-12-23)
+
+Every card uses this layout, in this order, with these tags. One card should take about 15 minutes to study: about 10 minutes for the parts tagged More important, the rest skimmed. Aim for 120 to 220 lines per card.
+
+## Rules for every card
+
+- Plain, literal English. No em dashes and no en dashes. Write ranges with "to" ("3 to 5 weeks", "$80,000 to $100,000"). In the title, separate company and role with a comma.
+- Tag every section, and any item inside that differs from its section, with exactly one of: More important, Less important, Can skip. No day-by-day plans.
+- Every fact gets an "as of" date and a source number, like "(as of 2026-11; [4])". Use the date the source gives; for a fact about the present state, use the date you read it ("as of 2026-12-23").
+- A claim that rests only on candidate reports (Glassdoor, Blind, Reddit, LeetCode Discuss, Indeed, YouTube, personal blogs) ends with "[candidate reports only]", with the count when you have it: "[candidate reports only, 3 of 5]".
+- A point you infer from the job posting, with no source, ends with "[inferred from JD]". Never present an inferred question as a reported one.
+- Prefer 2025 and 2026 sources. Use an older source only for a fact that has not changed, and say so: "[2023 source, fact unchanged]".
+- Never include leaked or confidential test questions. Describe an online test by platform, length, number and kind of tasks, and topic, never by the wording of a question. Never link to a repo or post that holds another candidate's take-home submission.
+- Keep out recruiter names, recruiter emails, scheduling links and the owner's personal details. Do not repeat the salary the owner gave on a form: write "give the same number you gave on the form (see the tracker note)".
+- Never invent a rating, a count or a statistic. If Glassdoor or another site blocks reading, count only the reports you actually read, and say how you read them ("read as search summaries").
+- Quote at most one short phrase (under 15 words) from any one source; summarize the rest in your own words.
+- The repository is public. Write nothing that is not the owner's to publish.
+
+## Layout
+
+```markdown
+# Interview Intel: {Company}, {Role}
+
+**URL:** {job posting URL, from the tracker row}
+**Legitimacy:** {tier from the evaluation report's Block G, or "unknown"}
+**Report:** [{NNN}](../reports/{report file name})
+**Tracker:** #{N}, score {X.X}/5, status {Applied} (as of 2026-12-23)
+**Researched:** 2026-12-23
+**Sources:** {N} Glassdoor reviews, {N} Blind posts, {N} Reddit threads, {N} LeetCode Discuss posts, {N} other candidate reports, {N} employer pages, {N} news and other ({N} candidate reports in all, {N} of them from 2025 or 2026)
+**Audiences covered:** {recruiter-screen, hiring-manager, peer-tech, panel-mixed}
+**Evidence strength:** {Strong, Medium or Weak}: {one sentence, for example "the employer publishes its steps; 6 candidate reports from 2025 and 2026, none for this exact title"}
+
+## The 15-minute version (More important)
+
+4 to 6 bullets: what decides this loop, the one test or case to practice, the biggest gap and an honest answer to it, and the one company fact to use in "why us".
+
+## Interview steps, in order (More important)
+
+Typical: {N} rounds after the application; about {X to Y} weeks from application to offer (as of ...; [n]). Flag it if this rests on candidate reports only.
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Recruiter screen | ... | ... | ... | [2] employer page; [5] [6] candidate reports |
+| 2 | Online test | ... | ... | ... | ... |
+| 3 | Technical round(s) | ... | ... | ... | ... |
+| 4 | Take-home | ... | ... | ... | ... |
+| 5 | Panel or final round | ... | ... | ... | ... |
+
+Write "not reported" for a step that no source mentions, and leave out a step the employer does not use. Do not invent steps. If no report covers this exact title, say which nearby roles at the same employer the steps come from.
+
+County governments only: give the public hiring steps in order: the application and its supplemental questions, the minimum qualifications screen, how the eligibility (referral) list is made and how long it lasts, any exam or skills test, the structured panel interview (panel size, the same questions for every candidate, benchmark answers), how answers are scored and ranked, veterans' preference if any, the reference, background and other checks, the conditional offer, and the rule for starting pay.
+
+## What each round tests, and how to prepare (More important)
+
+One sub-heading per round in the table, each with its own tag:
+
+### {Round name} ({tag})
+- What they probe (cited).
+- Questions reported, paraphrased, cited and flagged; or likely questions marked [inferred from JD].
+- What a strong answer shows, in 1 to 3 bullets, tied to the owner's background where it fits (Python, SQL, data pipelines, ML and LLM applications) and to the gaps in the evaluation report.
+
+## Values and the behavioral round ({tag})
+
+- The employer's stated values, by name (as of ...; [n]).
+- What the behavioral round looks for, and its style (STAR, values-based, structured panel) (cited).
+- 2 to 4 stories to have ready. Name a story by its heading in career-data/interview-prep/story-bank.md when one fits, for example "[Data Accuracy] Lost rows in the Proptimal extraction pipeline"; otherwise describe the kind of story needed. Add no new personal details.
+
+## Company facts ({tag}; tag the first three bullets More important)
+
+- What it sells, and to whom: customers, size, ownership (as of ...; [n]).
+- The team this role sits in, and whom it serves (as of ...; [n]).
+- Recent news from 2025 and 2026: funding, layoffs, launches, acquisitions, leadership changes, each with its month and source. Say "none found" if a search found none.
+- Competitors or market context, only if it helps a "why us" answer (Less important).
+
+## Five questions to ask (More important)
+
+1. ... Each question shows that the owner read something specific; say in brackets which source or fact it builds on.
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [{family name}](../../site/prepare.html?job={job family id})
+
+In order of importance:
+- More important: [{subject name}](../../site/subject.html?id={id}) `{id}`: why this job needs it, in a few words.
+- Less important: ...
+- Can skip: ...
+
+Missing from the site: each topic this job needs that no subject covers, with a one-line reason; or "none".
+
+## Gaps and how to answer them (Less important)
+
+- Each gap from the evaluation report, with a one- or two-sentence honest answer.
+
+## Sources (Can skip)
+
+1. {Publisher or site}, "{page or article title}", {URL}, {published or updated date if known}, read 2026-12-23. {employer page | news | candidate report}
+```
+
+## Reference lists
+
+- Subject ids: `_site-subject-ids.txt` in this folder (id | name | can). Use only ids listed there. Group headings are not valid ids. Read a subject's `can:` line before you choose it.
+- Job family sheets for `prepare.html?job=`: aws-support, it-gov, support, devops, dc-tech, solutions, fde, implementation, gtm, analytics-eng, data-analyst, data-eng, data-sci, ai-eng, swe, bizops, controls, pm, procure, logistics, ie, dc-capacity (from site/data/paths.js).
