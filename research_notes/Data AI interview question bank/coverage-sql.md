@@ -26,7 +26,7 @@ This note scores the practice site against the SQL question bank in `sql.md` (87
 | SQL-007 | sql-joins; sql-nulls; sql-fanout | term:inner-join, db#joins, ae-sql-07, term:sql-null, sql-02, sql-08 | Shallow | No exercise asks for the row counts of INNER, LEFT, RIGHT and FULL joins on keys that repeat and hold NULLs. COUNT(*) against COUNT(1) is not on the site, and RIGHT JOIN appears only in a term card. | bi-ae (the row-count rule is in db#joins, a support guide) |
 | SQL-008 | sql-aggregation-having; sql-dates-rolling | dai-rk-s01, dai-sql-s02, ana-q01, ae-sql-06, ae-cal-03 | Covered | Nothing. | none |
 | SQL-009 | sql-dedup-latest | db#grouping, sup-db-s2, dai-sql-s04, guide:dai-sql (Aggregation patterns) | Covered | Minor: the DELETE examples keep the newest row. Keeping the smallest id is the same pattern with ORDER BY id. | bi-ae (db#grouping and sup-db-s2 are support only) |
-| SQL-010 | sql-window-rank | db#p27, dai-sql-01, sql-05, ana-q05 | Shallow | No Nth-highest exercise covering DENSE_RANK = N, the answer when fewer than N distinct values exist (NULL), or a method with no window function. | bi-ae (db#p27 is support) |
+| SQL-010 | sql-window-rank | db#p28, dai-sql-01, sql-05, ana-q05 | Shallow | No Nth-highest exercise covering DENSE_RANK = N, the answer when fewer than N distinct values exist (NULL), or a method with no window function. | bi-ae (db#p28 is support) |
 | SQL-011 | sql-window-lag; sql-dates-rolling | ana-q04, dai-sql-s03, sql-10 | Covered | Nothing. | none |
 | SQL-012 | sql-self-join; sql-nulls | guide:ana-sql (Joins and grain), ana-q06, term:sql-null | Shallow | No employee-and-manager self join: e.manager_id joined to m.id, with a LEFT join so the person at the top (no manager) stays in the result. | bi-ae (only analyst items show a self join) |
 | SQL-013 | sql-window-lag; sql-nulls | dai-sql-11, dai-sql-s05, term:sql-rows-frame, bi#dashboard, ae-des-03 | Shallow | No frame that leaves out the current row (ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING). No rule to skip products with fewer than three earlier sales. No answer to the reported follow-up on showing flagged sales in a dashboard. | none |
@@ -49,7 +49,7 @@ This note scores the practice site against the SQL question bank in `sql.md` (87
 | SQL-030 | sql-nulls; sql-joins | sql-15, guide:dai-sql (NULL semantics), dai-sql-s04 | Covered | Nothing. | none |
 | SQL-031 | sql-pivot; sql-nulls | dai-sql-14, ae-sql-s03, term:conditional-aggregation, sql-09 | Covered | Nothing. | none |
 | SQL-032 | sql-aggregation-having | guide:dai-mod (How measures aggregate), term:non-additive-fact, ae-sql-s06, bi#sql | Covered | Nothing. | none |
-| SQL-033 | sql-retention-cohort; sql-dates-rolling | dai-sql-s07, ae-rec-07, bi#p6 | Shallow | Cohort retention is worked. Active-user counts are not: COUNT(DISTINCT user) per day, week and month, and a rolling 7-day count of distinct users, which PostgreSQL cannot do with a window aggregate. | none |
+| SQL-033 | sql-retention-cohort; sql-dates-rolling | dai-sql-s07, ae-rec-07, bi#p7 | Shallow | Cohort retention is worked. Active-user counts are not: COUNT(DISTINCT user) per day, week and month, and a rolling 7-day count of distinct users, which PostgreSQL cannot do with a window aggregate. | none |
 | SQL-034 | sql-running-total | sql-07, ae-sql-03, guide:dai-sql (frames), term:sql-rows-frame | Covered | Nothing. | none |
 | SQL-035 | sql-optimization; sql-cte-subquery | ae-sql-04, term:cte, term:conditional-aggregation, bi#speed | Shallow | No rewrite exercise that turns several CTEs, each scanning the same big table, into one pass with conditional aggregation. Whether a CTE runs once or once per use is given only for PostgreSQL (term:cte). | data-ai (ae-sql-04 and term:cte are not tagged data-ai) |
 | SQL-036 | sql-gaps-islands | sql-16, ae-sql-s04 | Shallow | Islands are worked on days only. Not on weeks: bucket to the week start, decide what a full week is, number the weeks, then total the rentals per run and rank. | none |
@@ -67,7 +67,7 @@ This note scores the practice site against the SQL question bank in `sql.md` (87
 | SQL-048 | sql-gaps-islands | sql-16, ae-sql-s04 | Shallow | The reported follow-ups are not answered: several impressions on one day (one row per day first), and runs longer than 7 days (keep runs of at least 7, list each user once). | none |
 | SQL-049 | sql-optimization | guide:dai-cloud, cloud-04, guide:dai-mod (Slowly changing dimensions), bi#scd | Shallow | No cumulative table design (one row per user with first and last booking, updated from each day's rows). No answer on how to partition or cluster it, or how to defend the SCD choice when the interviewer pushes back. | none |
 | SQL-050 | sql-joins | dai-sql-08, dai-sql-09, ae-sql-07 | Covered | Nothing. | none |
-| SQL-051 | new:sql-debug; sql-dates-rolling | ae-des-05, ae-cal-03, bi#p47, cloud-04, cloud-13 | Shallow | No "find every problem" exercise on a daily-active-users query over a partitioned table: a plain filter on the partition column, COUNT(DISTINCT user), NULL user ids, the day boundary. | data-ai (the debug-a-query items are bi-ae) |
+| SQL-051 | new:sql-debug; sql-dates-rolling | ae-des-05, ae-cal-03, bi#p48, cloud-04, cloud-13 | Shallow | No "find every problem" exercise on a daily-active-users query over a partitioned table: a plain filter on the partition column, COUNT(DISTINCT user), NULL user ids, the day boundary. | data-ai (the debug-a-query items are bi-ae) |
 | SQL-052 | sql-explain-order; sql-joins | sql-06, dai-sql-08, dai-sql-09, sql-12, sql-16, sql-18 | Covered | Nothing. | none |
 | SQL-053 | new:sql-debug | guide:dai-cloud (Delta Lake on Databricks), guide:dai-pipe | Shallow | Only Delta's rules for a failing write are given. Missing: why an INSERT ... SELECT fails (columns matched by position, count, types, partition columns last in Hive, NOT NULL), and how to find it step by step. | none |
 | SQL-054 | new:sql-strings | guide:sol-sql (regex in Python only) | Missing | No SQL string function anywhere on the site (split_part, a regex substring, Snowflake PARSE_URL) to take the host, path or query out of a URL. | n/a |
@@ -79,23 +79,23 @@ This note scores the practice site against the SQL question bank in `sql.md` (87
 | SQL-060 | new:sql-reconcile | ae-rec-01 to ae-rec-10, guide:dai-sql (Reconcile two numbers), bi#reconcile, ae-q02 | Covered | Nothing. | none |
 | SQL-061 | sql-dates-rolling | dai-sql-11, dai-sql-s05 | Covered | Nothing. | none |
 | SQL-062 | new:sql-reconcile; sql-dedup-latest; sql-joins | ae-q02, ae-rec-04, ae-rec-05, dai-sql-s04, guide:dai-sql | Shallow | Every reconcile item sums the repeated rows on one side. None has copied rows on both sides that must be deduplicated (keep one with ROW_NUMBER), not summed, before the FULL OUTER JOIN. The money edge cases are not listed: refunds, cents and rounding, currency, posting date. | none |
-| SQL-063 | sql-dedup-latest | ae-sql-02, db#p26, db#grouping | Covered | Minor: returning the whole duplicate rows (COUNT(*) OVER (PARTITION BY key) > 1), not just the keys, is not shown. | data-ai (ae-sql-02 is bi-ae, the db items are support) |
+| SQL-063 | sql-dedup-latest | ae-sql-02, db#p27, db#grouping | Covered | Minor: returning the whole duplicate rows (COUNT(*) OVER (PARTITION BY key) > 1), not just the keys, is not shown. | data-ai (ae-sql-02 is bi-ae, the db items are support) |
 | SQL-064 | sql-aggregation-having; sql-optimization | bi#speed, db#indexes, db#plans | Covered | Nothing in content. | data-ai (bi-ae and support guides) |
 | SQL-065 | sql-merge-upsert; sql-optimization | ae-sql-s02, snow-01, cloud-09, dai-des-s01, guide:dai-pipe | Shallow | Upserts with MERGE are worked. Updating a history table is not written out (close the current row, insert the new one), and nothing says how to make that MERGE cheap on a big table. | none |
-| SQL-066 | sql-window-rank | db#p27, dai-sql-01 | Shallow | Same gap as SQL-010: no second-highest exercise with ties, an empty result, and a method with no window function. | data-ai (db#p27 is support) |
+| SQL-066 | sql-window-rank | db#p28, dai-sql-01 | Shallow | Same gap as SQL-010: no second-highest exercise with ties, an empty result, and a method with no window function. | data-ai (db#p28 is support) |
 | SQL-067 | sql-self-join | ana-q06, guide:ana-sql | Shallow | Same gap as SQL-012. | data-ai (analyst items only) |
 | SQL-068 | sql-cte-subquery; new:sql-semi-join | term:sql-semi-join, sql-18, sql-12 | Covered | Nothing. | none |
 | SQL-069 | new:sql-anti-join; sql-nulls | sql-18, sql-06, dai-sql-s01 | Covered | Nothing. | none |
 | SQL-070 | sql-pivot | term:conditional-aggregation, dai-sql-14 | Covered | Minor: no modulo example (MOD or %), which is trivial. | none |
-| SQL-071 | sql-cte-subquery; sql-optimization | sql-14, term:cte, db#indexes, db#p0, db-59 | Shallow | A correlated subquery (one that refers to the outer row) is named in one note but never set against a CTE and a plain subquery. Indexes, and DELETE against TRUNCATE against DROP (db-59), are only in support items. | data-ai (the db guide and db-59 are support) |
+| SQL-071 | sql-cte-subquery; sql-optimization | sql-14, term:cte, db#indexes, db#p1, db-59 | Shallow | A correlated subquery (one that refers to the outer row) is named in one note but never set against a CTE and a plain subquery. Indexes, and DELETE against TRUNCATE against DROP (db-59), are only in support items. | data-ai (the db guide and db-59 are support) |
 | SQL-072 | sql-cte-subquery | ana-q01, ana-q03, ae-sql-04 | Covered | Nothing. | none |
 | SQL-073 | new:sql-procedural | none | Missing | Nothing teaches processing rows in order while carrying a state forward (accept a request only if enough remains), whether with a recursive CTE, a loop in a procedure, or the test's own format. | n/a |
 | SQL-074 | sql-window-rank; sql-dates-rolling | ana-q05, dai-sql-s02, dai-rk-s01 | Covered | Nothing. | none |
 | SQL-075 | sql-aggregation-having | ana-q01, ana-q03, dai-sql-07 | Covered | Nothing. | none |
 | SQL-076 | new:sql-anti-join | ana-q02, sql-06 | Covered | Nothing. | none |
 | SQL-077 | new:sql-date-spine; sql-running-total | ae-sql-s05, sql-07, ae-sql-03 | Covered | Minor: if "running counts" means a running count of distinct customers, that is not shown (count each customer in their first month, then take a running SUM). | none |
-| SQL-078 | sql-dedup-latest; sql-aggregation-having | ana-q03, ana-q01, bi#p47 | Covered | Minor: the form `WHERE month = (SELECT MAX(month) ...)` appears only in bi#p47. | analyst (bi#p47 is bi-ae) |
-| SQL-079 | sql-joins; sql-explain-order; sql-dates-rolling; sql-funnel | guide:ana-sql, guide:dai-sql (Logical order), ae-sql-s03, sol-sql-07, bi#p46, ae-sql-06 | Covered | Nothing in content. | analyst (the time zone items sol-sql-07 and bi#p46 are not analyst) |
+| SQL-078 | sql-dedup-latest; sql-aggregation-having | ana-q03, ana-q01, bi#p48 | Covered | Minor: the form `WHERE month = (SELECT MAX(month) ...)` appears only in bi#p48. | analyst (bi#p48 is bi-ae) |
+| SQL-079 | sql-joins; sql-explain-order; sql-dates-rolling; sql-funnel | guide:ana-sql, guide:dai-sql (Logical order), ae-sql-s03, sol-sql-07, bi#p47, ae-sql-06 | Covered | Nothing in content. | analyst (the time zone items sol-sql-07 and bi#p47 are not analyst) |
 | SQL-080 | new:sql-debug; sql-joins; sql-dates-rolling | ae-sql-07, dai-sql-08, ae-sql-06, ae-des-05, guide:ana-sql (How to work a live SQL question) | Shallow | Finding row loss from joins and dates, and explaining it, are covered. The reported rewrite for store and national promotions is not: a promotion with no store applies to every store, and a sale must not match twice. | none |
 | SQL-081 | sql-retention-cohort; sql-dedup-latest | dai-sql-s07, ana-q03, ana-q02 | Covered | Nothing in content. | analyst (dai-sql-s07 is data-ai and bi-ae) |
 | SQL-082 | sql-aggregation-having | ae-sql-s03, guide:dai-sql, guide:ana-sql | Covered | Nothing. | none |
@@ -254,7 +254,7 @@ When any of these items is added, give it a subject, then run `node tools/subjec
   Answer: Return NULL, not an empty result: `SELECT MAX(salary) FROM (...) t WHERE dr = 3` gives NULL when no row matches.
 - **Follow-up 3 (SQL-010, SQL-005 "any other solution"):** Without a window function.
   Answer: `SELECT DISTINCT salary FROM emp ORDER BY salary DESC LIMIT 1 OFFSET 2`, or the salary that has exactly two distinct salaries above it (a correlated COUNT).
-- **Where:** Turn db#p27 into a quiz in `site/data/q/sql.js` with roles analyst, bi-ae and data-ai, with the NULL case and the method without a window function. Subject `sql`.
+- **Where:** Turn db#p28 into a quiz in `site/data/q/sql.js` with roles analyst, bi-ae and data-ai, with the NULL case and the method without a window function. Subject `sql`.
 
 ### 8. new:sql-debug (SQL-051, SQL-053, SQL-080)
 

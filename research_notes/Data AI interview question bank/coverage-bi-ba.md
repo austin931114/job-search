@@ -47,12 +47,12 @@ Checked 2026-12-23 against the site data as it stood that day. Nothing in `site/
 | BI-073 | bi-rls-governance | IT bi#semantic, IT bi#service (endorsement), T metric-definition | Covered | Nothing at this depth. | analyst |
 | BI-074 | new:powerbi-perf | Q ae-bi-05, IS bi#s-slow, IT bi#powerbi (variables, size) | Covered | Nothing at this depth. | analyst |
 | BI-075 | bi-powerbi-dax | T filter-context, T row-context, Q ae-bi-02, Q bi-04, IT bi#powerbi | Shallow | No worked case showing a calculated column returning the grand total on every row, and how context transition changes a percent of total. | analyst |
-| BI-076 | bi-powerbi-dax | Q bi-03, Q ae-bi-01, IP bi#p10 | Covered | Nothing at this depth. | none |
+| BI-076 | bi-powerbi-dax | Q bi-03, Q ae-bi-01, IP bi#p11 | Covered | Nothing at this depth. | none |
 | BI-077 | new:powerbi-service | IT bi#service (standard and personal), T pbi-gateway | Shallow | No setup steps: install, register, recovery key, connections and credentials, mapping a model to the connection, clusters. | analyst |
 | BI-078 | bi-powerbi-model | Q ae-bi-08, T query-folding, IT bi#service (View Native Query) | Covered | Nothing at this depth. | analyst |
 | BI-079 | bi-powerbi-model | T bridge-table, Q mod-13, IT bi#powerbi (both-way filter trap) | Shallow | No Power BI many-to-many relationship: limited relationship, no blank row, ambiguous paths, two-way filters, when a bridge is better. | analyst |
 | BI-080 | bi-powerbi-model | Q bi-02, IT bi#powerbi (one-to-many) | Shallow | The four cardinality types with examples are missing, and so is the SQL equivalent (a left join from the many side). | none |
-| BI-081 | bi-powerbi-dax | Q bi-04, IP bi#p28, S ae-dbg-04, S ae-cal-04 | Covered | Nothing at this depth. | analyst |
+| BI-081 | bi-powerbi-dax | Q bi-04, IP bi#p29, S ae-dbg-04, S ae-cal-04 | Covered | Nothing at this depth. | analyst |
 | BI-082 | bi-powerbi-dax | none found | Missing | Calculation groups are not taught, although PL-300 lists "Create calculation groups". | n/a |
 | BI-083 | bi-powerbi-dax | Q bi-03 (measure), Q ana-ex-04 (PivotTable) | Missing | No item compares a DAX measure in the Data Model with a PivotTable calculated field. | n/a |
 | BI-084 | bi-powerbi-dax | IT bi#powerbi (YoY with SAMEPERIODLASTYEAR) | Shallow | YoY is there. Month to date (TOTALMTD or DATESMTD) and comparing a partial month are not. | analyst |
@@ -64,12 +64,12 @@ Checked 2026-12-23 against the site data as it stood that day. Nothing in `site/
 | BI-090 | stakeholder-explain | S ana-w01, B ana-b05, IT bi#walkthrough | Shallow | No item on presenting a dashboard to senior leaders: lead with the decision, keep to a few minutes, handle a challenged number in the room. | none |
 | BI-091 | stakeholder-pushback | B ana-b04, Q ae-ex-02, IT bi#service | Shallow | No case for moving from Excel to Power BI (one refreshed source, RLS, no emailed copies) weighed against its costs, with a pilot. | none |
 | BI-092 | bi-numbers-disagree | S ae-rec-01 to 10, IT bi#reconcile, IS bi#s-late, T variance-bridge, IT bi#quality | Covered | Nothing at this depth. | analyst |
-| BI-093 | bi-numbers-disagree | IS bi#s-36, Q ae-sql-07, Q dai-sql-09, IP bi#p37 | Covered | Nothing at this depth. | none |
+| BI-093 | bi-numbers-disagree | IS bi#s-36, Q ae-sql-07, Q dai-sql-09, IP bi#p38 | Covered | Nothing at this depth. | none |
 | BI-094 | bi-numbers-disagree | IS bi#s-three, S ana-j01, S ae-rec-01 to 10 | Covered | Nothing at this depth. | none |
 | BI-095 | bi-numbers-disagree | IS bi#s-gap, S ana-j01, S ae-rec-01 to 10 | Covered | Nothing at this depth. | none |
 | BI-096 | bi-rls-governance | Q ae-bi-04, IS bi#s-sees, IT bi#powerbi (RLS only for Viewers) | Covered | Nothing at this depth. | analyst |
 | BI-097 | bi-rls-governance | IT bi#powerbi (rule on a dimension is faster) | Shallow | Thousands of users are not addressed: one dynamic role with a mapping table, security groups, the cost of two-way filters and heavy rules, testing at scale. | analyst |
-| BI-098 | bi-powerbi-dax | Q ae-bi-02, S ae-dbg-04, IP bi#p26, Q ae-bi-06 | Covered | Nothing at this depth. | analyst |
+| BI-098 | bi-powerbi-dax | Q ae-bi-02, S ae-dbg-04, IP bi#p27, Q ae-bi-06 | Covered | Nothing at this depth. | analyst |
 | BI-099 | new:powerbi-perf | Q ae-bi-07, Q ae-bi-11, IQ bi#q-powerbi-4, IT bi#powerbi (storage table) | Shallow | Direct Lake and DirectQuery are there. Composite models are only "a mix is possible", and Direct Lake falling back to DirectQuery is not explained. | analyst |
 | BI-100 | new:powerbi-perf | IT bi#powerbi (one line on RangeStart and RangeEnd) | Shallow | Missing: the policy settings, the need for folding, and refreshing one partition (XMLA endpoint or enhanced refresh, on capacity only). | analyst |
 | BI-101 | bi-powerbi-model | IT bi#semantic, IT bi#powerbi (clean up upstream), G dbt | Covered | Nothing at this depth. | analyst |
@@ -106,22 +106,22 @@ Checked 2026-12-23 against the site data as it stood that day. Nothing in `site/
 | BI-132 | ba-requirements | Q ana-ba-05, Q ana-ba-06, T user-acceptance-test, S ana-j03 | Shallow | Who tests and sign-off are there. Running UAT is not: entry and exit criteria, scripts from the acceptance criteria, defect triage. | none |
 | BI-133 | analysis-framing | Q ana-cs-02, Q ae-case-04, Q ae-case-01, IS bi#s-fell | Covered | Nothing at this depth. | none |
 | BI-134 | analysis-framing | G ana-case (profit tree), T mix-shift, G pm-stakeholders | Shallow | No plan that grows revenue while protecting margin (price, mix, discounts, cost to serve), and no short summary for a chief revenue officer. | analyst |
-| BI-135 | new:data-quality | S ana-j01, Q ae-sql-07, Q dai-sql-09, IS bi#s-36, IP bi#p39 | Covered | Nothing at this depth. | none |
+| BI-135 | new:data-quality | S ana-j01, Q ae-sql-07, Q dai-sql-09, IS bi#s-36, IP bi#p40 | Covered | Nothing at this depth. | none |
 | BI-136 | new:data-quality | IT bi#quality, data/quality subject, Q ana-ex-05 | Covered | Nothing at this depth. | analyst |
-| BI-137 | new:data-quality | IP bi#p39, IS bi#s-green, B ana-b02 | Shallow | No prompt asks for a story where business knowledge (a contract or accounting rule) caught an error the checks passed. | analyst |
+| BI-137 | new:data-quality | IP bi#p40, IS bi#s-green, B ana-b02 | Shallow | No prompt asks for a story where business knowledge (a contract or accounting rule) caught an error the checks passed. | analyst |
 | BI-138 | bi-dashboard-design | S ana-j02, G ana-bi, IT bi#dashboard, T dashboard-context | Covered | Nothing at this depth. | none |
 | BI-139 | project-deep-dive | IT bi#walkthrough, B ae-p03, S ana-j02, talk/project | Covered | Nothing at this depth. | analyst |
 | BI-140 | bi-dashboard-design | IT bi#dashboard, T drill-down, T pivot | Shallow | No Excel build: PivotCharts on one model, slicers and a timeline, conditional formatting for anomalies, drill by double-click, raw data kept apart. | analyst |
 | BI-141 | bi-tableau | IT bi#tableau, Q bi-07, Q ae-bi-10 | Shallow | No YoY formula in Tableau (LOOKUP or Percent Difference), and no warning that a year filter blanks it. | analyst |
 | BI-142 | bi-numbers-disagree | S ana-j01, IT bi#reconcile, S ae-rec-01 to 10 | Covered | Nothing at this depth. | none |
-| BI-143 | stakeholder-pushback | IS bi#s-gap, IP bi#p38, IQ bi#q-walkthrough-3, B ana-b13 | Covered | Nothing at this depth. | analyst |
+| BI-143 | stakeholder-pushback | IS bi#s-gap, IP bi#p39, IQ bi#q-walkthrough-3, B ana-b13 | Covered | Nothing at this depth. | analyst |
 | BI-144 | stakeholder-pushback | S ae-des-07, IS bi#s-best, G pm-stakeholders | Shallow | No item on two stakeholders who want conflicting things from one dashboard: find each decision, keep one definition, take the conflict to the owner. | analyst |
 | BI-145 | analysis-framing | S ana-r01, S ae-des-07, IS bi#s-best, IT bi#quality | Covered | Nothing at this depth. | analyst |
 | BI-146 | analysis-framing | Q ae-case-01, T mix-shift, G ana-case (segments, weighted rates) | Covered | Nothing at this depth. | none |
 | BI-147 | bi-numbers-disagree | S ae-rec-01 to 10, IT bi#reconcile, T variance-bridge, Q so-10 | Covered | Nothing at this depth. | analyst |
-| BI-148 | bi-dashboard-design | Q ae-bi-02, IP bi#p26, Q ae-bi-06, IP bi#p28 | Shallow | Totals that mislead are there. Filters that disagree (synced slicers, edited interactions, hidden visual filters) are not. | analyst |
+| BI-148 | bi-dashboard-design | Q ae-bi-02, IP bi#p27, Q ae-bi-06, IP bi#p29 | Shallow | Totals that mislead are there. Filters that disagree (synced slicers, edited interactions, hidden visual filters) are not. | analyst |
 | BI-149 | stakeholder-explain | S ana-w01, B ana-b05, IT bi#walkthrough | Shallow | No storyline for leaders: one message per slide as a sentence, situation, finding, so what, ask, and the data's limit said once. | none |
-| BI-150 | new:metrics | G ana-bi (headline number with target), T metric-definition, T kpi, IP bi#p12 | Covered | Nothing at this depth. | none |
+| BI-150 | new:metrics | G ana-bi (headline number with target), T metric-definition, T kpi, IP bi#p13 | Covered | Nothing at this depth. | none |
 | BI-151 | agile-jira | G pm-delivery (predictive, adaptive, hybrid), Q deliv-01 | Covered | Nothing at this depth. | analyst |
 | BI-152 | agile-jira | Q ana-ba-07, G ana-ba (MoSCoW), Q deliv-02 | Covered | Nothing at this depth. | none |
 | BI-153 | ba-user-stories | T user-story, Q ana-ba-01, Q ana-ba-02, G ana-ba | Covered | Nothing at this depth. | none |

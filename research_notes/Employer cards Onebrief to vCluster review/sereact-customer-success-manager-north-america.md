@@ -2,8 +2,8 @@
 
 Card: `career-data/interview-prep/sereact-customer-success-manager-north-america.md`. Notes: `research_notes/Employer cards Onebrief to vCluster/sereact.md`.
 Tracker match: title (Ashby writes "Customer Success Manager - North America"), location (United States, remote or hybrid, Boston address), pay ($85,000 to $110,000 plus a KPI bonus) and travel (share not stated) match; the job is still listed on Sereact's Ashby board (47 postings), read 2026-12-23 through the public posting API; published 2026-12-22. No tracker mistakes found.
-Counts: 39 facts checked, 4 wrong, 4 fixed, 2 could not be re-read.
-Evidence strength: Medium to Medium: Sereact's own interview plans are still the main evidence; five newer engineering reviews add a 2026 Boston call and an HR screen, none customer-facing.
+Counts: 39 facts checked, 3 wrong, 3 fixed, 6 could not be re-read.
+Evidence strength: Medium to Medium: Sereact's own interview plans are still the main evidence; five newer engineering reviews, seen by script before the coordinator's fetch rule and so not re-read: blocked, add a 2026 Boston call and an HR screen, none customer-facing.
 
 | # | Claim (short) | Source | Verdict | Fix |
 |---|---|---|---|---|
@@ -19,10 +19,10 @@ Evidence strength: Medium to Medium: Sereact's own interview plans are still the
 | 10 | Order varies; Strategy and Execution Manager adds a 30 minute founder interview | [5] | right | none |
 | 11 | December 2026 North America postings print no plan | [5] | right | none |
 | 12 | Director Solutions working session on a real site (2026-11-04) | [5] | right | none |
-| 13 | Glassdoor: 30.4% positive, 39 days, 23 interviews, updated 2026-12-01, stage shares | [8] page data, read 2026-12-23 | right | none |
-| 14 | Control Engineer, 2026-05-26: two design tasks, then silence | [9], read 2026-12-23 | right | none |
-| 15 | Imitation Learning Researcher interviewed February 2025, search summary only | [10] | partly wrong | Glassdoor shows January 2025, review dated 2025-05-06; now read in full (take-home, two interviews, a final CTO interview, 3 months); source line fixed |
-| 16 | No reported questions for any business role | [8] | right | added two engineering screens: an HR screen that asked about work travel (Stuttgart, November 2026) and a Boston call that asked about working 10 AM to 8 PM (August 2026) |
+| 13 | Glassdoor: 30.4% positive, 39 days, 23 interviews, updated 2026-12-01, stage shares | [8], as the first research round read it | not re-read: blocked | none |
+| 14 | Control Engineer, 2026-05-26: two design tasks, then silence | [9], first research round | not re-read: blocked | none |
+| 15 | Imitation Learning Researcher interviewed February 2025, search summary only | [10]; first-round search summary | not re-read: blocked | none: the card keeps the search summary's wording; the review's script read, withdrawn under the fetch rule, showed another month, so treat the month as approximate |
+| 16 | No reported questions for any business role | [8]; first-round notes | not re-read: blocked | added two engineering screens, seen by script before the fetch rule and labeled not re-read: blocked: an HR screen that asked about work travel (Stuttgart, November 2026) and a Boston call that asked about working 10 AM to 8 PM (August 2026); the 10 AM to 8 PM line was taken out of the 15-minute version, where it leaned on one blocked report |
 | 17 | Duties: handover, go-live, ramp-up, KPIs against service levels, QBRs and EBRs, renewals, expansion | [1] | right | none |
 | 18 | Ownership and execution: working alone, ambiguity, coordinating teams | [1] | right | none |
 | 19 | Department G2M, team Sales; works with Sales, Deployment, Solutions, Product, Engineering | [1], [5] | right | none |
@@ -44,10 +44,10 @@ Evidence strength: Medium to Medium: Sereact's own interview plans are still the
 | 35 | Marc Tuscher, co-founder and CTO (2026-11-16) | [5] | right | none |
 | 36 | North America BDR names HubSpot; Senior Support Engineer on call, evenings and weekends | [5] | right | none |
 | 37 | Product development in Germany, 6 hours ahead of US Eastern | [12] | right | removed one repeat of it from company facts |
-| 38 | A candidate from April 2026 waited about two months | [8] | not re-read: blocked | none (later list pages sit behind the sign-in wall) |
-| 39 | A German-language engineering review: less structured, friendly interviewers | [8] | not re-read: blocked | none |
+| 38 | A candidate from April 2026 waited about two months | [8]; first-round search summary | not re-read: blocked | none (no tool may read Glassdoor) |
+| 39 | A German-language engineering review: less structured, friendly interviewers | [8]; first-round search summary | not re-read: blocked | none |
 
 Public repository fixes: in the notes, removed the travel share and the salary given on the form (line 3) and the travel share given (line 183); kept the form's question and pointed to the tracker note. The card had no owner answers or status; the form's travel options are described without the answer.
 Study list fixes: added [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth` (Less important): the form asks for work authorization status. All subject links match the site's names; the sheets `implementation` and `ie` are valid.
-Length: 2,994 words before Sources (was 2,787); 15-minute version 460 words (was 374).
-Left open: the real travel share for this job is unknown until the first call; two review summaries on [8] could not be re-read.
+Length: 2,984 words before Sources (was 2,787); 15-minute version 435 words (was 374).
+Left open: the real travel share for this job is unknown until the first call. No tool may read Glassdoor, so [8], [9] and [10] could not be re-read; [10] and two reviews on [8] rest on first-round search summaries.

@@ -196,14 +196,16 @@ The full list is in [site-changes][changes]. Four new interview guides:
 | Guide | Page | Topics | Drills | Sources | Roles | Topic groups |
 |---|---|---|---|---|---|---|
 | analytics, "Statistics, tests and cases" | [guide=analytics](../site/interview.html?guide=analytics) | 41 | 64 | 89 | analyst, data-ai, bi-ae | cases, ab, stats, product, ba, rounds |
-| coding, "SQL and Python rounds" | [guide=coding](../site/interview.html?guide=coding) | 38 | 87 | 157 | analyst, bi-ae, data-ai | sql, pydata, patterns, practical |
+| coding, "SQL and Python rounds" | [guide=coding](../site/interview.html?guide=coding) | 38 | 88 | 172 | analyst, bi-ae, data-ai | sql, pydata, patterns, practical |
 | dataeng, "Data engineering" | [guide=dataeng](../site/interview.html?guide=dataeng) | 34 | 56 | 145 | data-ai, bi-ae | model, pipes, tools, design, takehome |
-| aieng, "Applied AI engineering" | [guide=aieng](../site/interview.html?guide=aieng) | 39 | 52 | 138 | data-ai, analyst | agents, rag, evals, design, basics, product |
-| **Total** | | **152** | **259** | **529** | | |
+| aieng, "Applied AI engineering" | [guide=aieng](../site/interview.html?guide=aieng) | 39 | 52 | 146 | data-ai, analyst | agents, rag, evals, design, basics, product |
+| **Total** | | **152** | **260** | **552** | | |
+
+The table gives the guides as they stand after the review of 2026-12-23, which added 4 drills (`analytics#p64`, `coding#p88`, `dataeng#p55` and `dataeng#p56`) and 37 sources (analytics 2, coding 15, dataeng 12, aieng 8). As first built, the four guides had 256 drills and 515 sources.
 
 - **Every topic** has an opening question, a spoken model answer of 75 to 225 words, and a chain of 2 to 5 follow-ups with short answers (most have 3 or 4).
 - **What was run.**
-  - Every SQL answer was run in SQLite or PostgreSQL 16.
+  - Every SQL answer was run in SQLite or PostgreSQL 16. The review of 2026-12-23 ran each one again in PostgreSQL 16.14, SQLite 3.54 and DuckDB 2.0.1.
   - Every Python answer was run in Python 3.14.2. The review of 2026-12-23 also ran the pytest, pydantic, FastAPI and SQLModel code there (pytest 9.2.0, pydantic 2.14.4, FastAPI 0.168.4 under uvicorn 0.58.0, SQLModel 0.0.51).
   - pandas, NumPy and pyarrow answers were run in pandas 3.1.2, NumPy 2.5.5 and pyarrow 27.0.0, and again in pandas 2.2.2, NumPy 1.26.4 and pyarrow 14.0.2 (review of 2026-12-23). The results matched; only the text dtype differs, `str` in pandas 3 and `object` in 2.2.2.
 - **What was not run.** PySpark code (no working Java here), and Snowflake task graphs and REVOKE statements. The guides label these "checked against the docs, not run".
@@ -222,10 +224,10 @@ Items added to shared files:
 | `site/data/q/bi.js` | `dai-bi-01` to `dai-bi-16` | analyst, bi-ae | Power BI models, DAX, the Power BI service, Tableau and migration |
 | `site/data/q/python.js` | `ana-py-01` to `ana-py-03` | analyst | pandas tasks of the kind analyst online tests use |
 | `site/data/scen/mc.js` | `ana-m07`, `ana-m08` | analyst | Bayes read off a bar chart; a weighted average and a mix shift read off a chart and a table |
-| [the BI guide](../site/interview.html?guide=bi) (`bi-topics-3.js`, `bi-sources.js`) | 14 follow-ups: `powerbi` 4, `service` 4, `tableau` 4, `dashboard` 2; 16 sources | bi-ae | The follow-ups the BI bank reports |
+| [the BI guide](../site/interview.html?guide=bi) (`bi-topics-3.js`, `bi-sources.js`) | 14 follow-ups: `powerbi` 4, `service` 4, `tableau` 4, `dashboard` 2 (the review of 2026-12-23 added a fifth on `tableau`); 16 sources | bi-ae | The follow-ups the BI bank reports |
 
 The study map ([research/34][r34] explains it):
-- **`subjects.js`:** a new subject, [AI at work: use cases, value and rules](../site/subject.html?id=ai-biz). About 25 subjects gained links to the new guide topics. [Algorithm puzzles and small functions](../site/subject.html?id=code-puzzle) now lists 8 exercises.
+- **`subjects.js`:** a new subject, [AI at work: use cases, value and rules](../site/subject.html?id=ai-biz). On 2026-12-23, 31 subjects link to the new guide topics: 28 that were there before this work, the new `ai-biz`, and `oa-gov` and `program-sense`, which other sessions added the same day. (The review of 2026-12-23 counted them; this line read "about 25" before.) [Algorithm puzzles and small functions](../site/subject.html?id=code-puzzle) now lists 8 exercises.
 - **`paths.js`:** new review lists link the guides from the rounds of 6 job families: analytics-eng, data-analyst, data-eng, data-sci, ai-eng and swe. New evidence lines were added for data-eng, data-sci and ai-eng.
 - **`roles/analyst.js`:** a new tier, "Python and pandas for analysts". It is Less important and takes about 20 minutes, because Python is required in only 3 of 13 analyst postings.
 
@@ -253,9 +255,11 @@ The study map ([research/34][r34] explains it):
 
 **Checked in the review of 2026-12-23 (dataeng guide).** No dataeng tag changed. `spark` and `kafka` stay More important for data engineer interviews: Spark is named in 5 of the 8 saved data engineer postings and required in 3, Kafka, Kinesis or Flink in 4 and required in 2, and screens asked Spark basics directly (DE-027, DE-028, DE-048). Their `why` lines now add that neither is named in the 5 saved analytics engineer and BI postings, so both are Less important for those interviews. The new drills `p55` (More) and `p56` (Less) make the dataeng drills 42 and 14.
 
+**Changed in the review of 2026-12-23 (coding guide).** `debug` moved from Less to More important: 6 bank rows ask you to read or fix a query (SQL-004, SQL-051 to SQL-053, SQL-079 and SQL-080), from analyst, BI engineer and data engineer interviews, and the SQL bank calls it a task type of its own for analysts as well as data engineers. The coding guide now has 25 More and 13 Less important topics, and its new drill `p88` (Less) makes the drills 37 and 51.
+
 Where the Less important topics sit:
 - **analytics:** `ab-defend`, `ab-did`, `ab-network`, `ab-strat`, every `ba` topic except `ba-story`, `ba-push` and `ba-leaders`, `c-capacity`, `c-churn`, `c-income`, `pr-north`, `pr-notest`, `rd-gov`, `rd-takehome`, `st-causal`, `st-errors`, `st-tests`.
-- **coding:** `backtrack`, `greedy`, `intervals`, `ratelimit`, `tree`, `twoptr`, `window`, `review`, `bigfile`, `debug`, `islands`, `reconcile`, `state`, `strings`. The puzzle patterns are Less important here because they matter only for software engineer II jobs. The software engineer family's own sheets carry them as More important (see [research/37][r37]).
+- **coding:** `backtrack`, `greedy`, `intervals`, `ratelimit`, `tree`, `twoptr`, `window`, `review`, `bigfile`, `islands`, `reconcile`, `state`, `strings` (`debug` was here until the review above). The puzzle patterns are Less important here because they matter only for software engineer II jobs. The software engineer family's own sheets carry them as More important (see [research/37][r37]).
 - **dataeng:** `active`, `docs`, `platform`, `retention`, `bridge`, `cumulative`, `fitness`, `contracts`, `flaky`, `temporal`.
 - **aieng:** `b-kv`, `b-lab`, `d-docs`, `d-lb`, `d-recsys`, `r-fresh`. Five more were Less important until the review below.
 
@@ -376,15 +380,17 @@ Two items have changed since the coverage files were written. The `ana-sql` part
 | Group | Rows | What is asked | Why it is still open | What would close it |
 |---|---|---|---|---|
 | Model internals, lab only | AI-051, AI-052, AI-053, AI-056, AI-085, AI-088, AI-089, AI-090 | LoRA from first principles; quantization; speculative decoding; RoPE; a custom attention variant with its cost; debug a transformer and add a KV cache; batching on one GPU; an API for batched sampling | Asked only by model labs and an LLM core team; Less important for the target titles. `aieng#b-lab`, `b-kv` and `d-cost` give the outline, not the math or the code | Worked math and short code in `aieng#b-lab` and `b-kv`, only if the owner applies to such a team |
+
 **Left for other sessions** ([site-changes][changes]):
-- **The data verification session's facts and tags:** "WHERE cannot use an alias" in `ana-sql`; the evidence lines of `dai-sql` and `ana-stats`; `ana-pay` at Can skip; the wording on temperature and top-p; Snowflake Gen2 warehouses as the default. The tag proposals in [Tag changes](#6-tag-changes) belong to the same session.
+- **The data verification session's facts and tags:** "WHERE cannot use an alias" in `ana-sql`; the evidence lines of `dai-sql` and `ana-stats`; `ana-pay` at Can skip; the wording on temperature and top-p; Snowflake Gen2 warehouses as the default. The tag proposals in [Tag changes](#6-tag-changes) belong to the same session. (Review 2026-12-23: that session reports the facts done. `ana-pay`'s card purchase part is now Less important, and the Gen2 wording stays, because Gen2 is the default in every region that offers it. See [research/37][r37].)
 - **Role tags on other sessions' items:**
   - SQL-071: its best items are tagged support only.
   - SQL-079 and SQL-081: their best items are not tagged analyst.
   - BI-090 and BI-091: they lack bi-ae.
   - DE-043 and DE-067: they are complete only in bi-ae items.
   - 15 Python rows: their best items still lack the role tag. The subject pages link them all the same.
-- **The glossary auto-linker** links some words to the wrong term cards: "static", "region", "recovery", "endpoint" and "500". The new Excel and BI items were reworded around this; for example, they say "fixed rules" instead of "static RLS".
+  - (Review 2026-12-23: all but the 15 Python rows are done. `db-59` and the term `db-index` now also carry data-ai, `sol-sql-07` and `dai-sql-s07` carry analyst, and `ae-des-02` and `ae-des-03` carry data-ai, all Less important for the added role. For BI-090 and BI-091, the analytics guide now lists bi-ae, and the analytics engineer final round lists `leader` and `pm-people` with those rows as the reason.)
+- **The glossary auto-linker** links some words to the wrong term cards: "static", "region", "recovery", "endpoint" and "500". The new Excel and BI items were reworded around this; for example, they say "fixed rules" instead of "static RLS". (Review 2026-12-23: the industry review has since fixed 44 term cards. On these five guides none of those five words opens a wrong card now, and the BI items say "static RLS" again. The words that still open the wrong card are listed at the end of the [review's findings][review].)
 - **The design guide (solutions session):** done on 2026-12-23. `design#t-mlsystem` and `aieng#t-d-recsys` now link to each other, and `design#t-modelcost` gives both of Claude Haiku 5.5's price levels, below and above 100,000 input tokens. The other current Claude models have one price across the whole context window.
 - **The study map:** check-data notes that the subject `db-server` is on no study sheet.
 
