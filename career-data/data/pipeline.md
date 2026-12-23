@@ -38,7 +38,6 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [ ] https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Richmond-VA/Integration-Engineer-3_R1006057-1 | Capital One | Integration Engineer 3 - (DevOps, CI/CD, Kubernetes, Terraform) | Richmond, VA · McLean, VA · New York, NY · Plano, TX | posted: 2026-12-16 | yrs: 1/3+ | note: triage MARGINAL 3.3 (2026-12-18 broad rules)
 - [ ] https://careers.leidos.com/job/reston/buyer/46819/104349241024 | Leidos | Buyer | Reston, VA | yrs: 2+ procurement with a master's | note: R-00198648; $53,550 - $96,350; on site; must meet U.S. Person rules; no procurement history in cv.md; not evaluated yet
 
-- [ ] https://job-boards.greenhouse.io/appian/jobs/8473884 | Appian | Software Engineer II - Customer Networking | McLean, Virginia | posted: 2026-12-10 | yrs: none stated | note: triage PASS 3.5 (2026-12-21): Infra SWE on Kubernetes/Terraform VPN platform; likely coding interview; midpoint $150K; pay $100,000-$200,000; McLean, office; clearance/citizenship: none found
 - [ ] https://careers.penfed.org/jobs/forward-deployed-engineer-ai-agentforce-mc-lean---virginia---2026-11698-jobs | PenFed Credit Union | Forward Deployed Engineer, AI & Agentforce | McLean, Virginia, US | posted: 2026-12-17 | yrs: 3+ | note: triage PASS 4.8 (2026-12-21): FDE direct hit: LLM agents, data pipelines; applicant system says it is down, retry; pay $69,000-$146,491 + bonus; Tysons/McLean hybrid; clearance/citizenship: none found
 - [ ] https://careers.teksystems.com/us/en/job/JP-006466278/Network-Deployment-Planner-Project | TEKsystems (Virginia) | Network Deployment Planner Project | Herndon, Virginia, USA | posted: 2026-12-07 | yrs: unread | note: triage PASS 3.5 (2026-12-21): Data center deployment planning; networking gap; client may be AWS (check before applying); pay $36-$50/hr contract; Herndon, on-site; travel to Sterling, Manassas, Chantilly sites; clearance/citizenship: none found
 - [ ] https://careers.teksystems.com/us/en/job/JP-006469369/Network-Deploy-Planner-II | TEKsystems (Virginia) | Network Deploy Planner II | Herndon, Virginia, USA | posted: 2026-12-08 | yrs: unread | note: triage MARGINAL 3.3 (2026-12-21): Data center network capacity planner; network deployment gap; closes 2026-12-22; pay $36-$50/hr; Herndon, on-site contract; clearance/citizenship: none found
@@ -182,6 +181,7 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 
 ## Processed
 
+- [x] #154 | https://job-boards.greenhouse.io/appian/jobs/8473884 | Appian | Software Engineer II - Customer Networking | 3.7/5 | PDF ✅
 - [x] #128 | https://job-boards.greenhouse.io/machinifyinc/jobs/4559279009 | Machinify | Migration Discovery Analyst | 3.8/5 | PDF ✅
 - [x] #130 | https://job-boards.greenhouse.io/oddball/jobs/8213812003 | Oddball | Integration Engineer | 3.7/5 | PDF ✅
 - [x] #118 | https://www.amazon.jobs/en/jobs/10495910 | Amazon Web Services | Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery (10495910) | 4.2/5 | PDF ✅
