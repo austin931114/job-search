@@ -481,7 +481,7 @@
       ],
       next: [
         { q: "Count the islands of 1s in a grid.",
-          a: "Loop over the cells; each unseen land cell starts a BFS that marks its whole island, and adds one to the count. 2 for the 3 by 3 example (tested)." },
+          a: "Loop over the cells; each unseen land cell starts a BFS that marks its whole island, and adds one to the count. The 3 by 3 grid with rows 1 1 0, 1 0 0 and 0 0 1 has 2 (tested)." },
         { q: "Count the connected components from a list of edges.",
           a: "A BFS from each unseen node, or union-find, which joins sets as you read the edges. 2 components for 5 nodes with edges 0 to 1, 1 to 2 and 3 to 4 (tested)." },
         { q: "Add keys and doors.",
@@ -594,7 +594,7 @@
             "    r = lowest_common_ancestor(node.right, a, b)",
             "    return node if l and r else l or r"
           ].join("\n"),
-          note: "On a 7-node made-up tree, depth gave 4 and the levels were 1; 2, 3; 4, 5, 6; 7. A chain of 5,000 nodes made the recursive `depth` raise `RecursionError`, and the queue version handled it (tested). Cost: O(n), each node once." }
+          note: "On a 7-node made-up tree (1 has children 2 and 3, 2 has 4 and 5, 3 has 6, and 5 has 7), depth gave 4 and the levels were 1; 2, 3; 4, 5, 6; 7. A chain of 5,000 nodes made the recursive `depth` raise `RecursionError`, and the queue version handled it (tested). Cost: O(n), each node once." }
       ],
       breaks: [
         "**Checking a search tree against the children only.** A 6 placed under the 3 in the left half of a 5 passes that check but breaks the tree; passing the low and high bounds catches it (tested).",

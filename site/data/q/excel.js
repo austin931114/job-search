@@ -1188,5 +1188,79 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst": "less",
       "bi-ae": "less"
     }
+  },
+  {
+    "id": "dai-ex-13",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "Column A holds customer IDs, and two rows are blank. Column B should flag only the extra copies of an ID and stay empty on the blank rows. Which formula, filled down from B2 to B7, does that?",
+    "x": "Row | A (Customer ID)\n  2 | 101\n  3 | (blank)\n  4 | 101\n  5 | 102\n  6 | (blank)\n  7 | 102",
+    "o": [
+      "`=IF(A2=\"\", \"\", COUNTIF($A$2:A2, A2)>1)`",
+      "`=COUNTIF($A$2:A2, A2)>1`",
+      "`=IF(A2=\"\", \"\", COUNTIF($A$2:$A$7, A2)>1)`",
+      "`=IF(A2=\"\", \"\", COUNTIF($A$2:A2, A2)>0)`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The IF checks for a blank first and returns \"\", which is empty text, so rows 3 and 6 stay empty. For the other rows, the growing range `$A$2:A2` counts the ID in the rows above and in the row itself, so only the second 101 (row 4) and the second 102 (row 7) show TRUE. Count the extra copies with `=COUNTIF(B2:B7, TRUE)`, which gives 2, and the blank IDs with `=COUNTBLANK(A2:A7)`, also 2. Report the blanks as missing IDs to fix at the source, not as customers (our advice). The formulas were tested in LibreOffice Calc.",
+    "w": [
+      "",
+      "The blank rows show FALSE, the same as a first copy, so they pass as real IDs. Microsoft's COUNTIFS page says an empty criteria cell counts as 0, and no ID is 0, so the count is 0.",
+      "The fixed range counts the whole column, so the first copies are flagged too: rows 2, 4, 5 and 7.",
+      "Each row's range includes the row itself, so every count is at least 1, and every ID shows TRUE."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-107"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-ex-14",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "An executive dashboard in Excel compares each month's actual (column B) with its target (column C). Leaders want a month to stand out when it misses or beats its target by more than 10%. What do you add?",
+    "x": "Month | B (Actual) | C (Target)\nJan   |        105 |        100\nFeb   |         86 |        100\nMar   |        118 |        100\nApr   |         92 |        100",
+    "o": [
+      "A variance column, `=(B2-C2)/C2` in D2, and a conditional formatting rule on A2:D5 that uses the formula `=ABS($D2)>10%`",
+      "A Highlight Cells rule on column D: Greater Than 10%",
+      "A color scale on column B",
+      "A Top 10% rule on column D"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Agree on the limit first, here 10% either way, so a colored month means the same thing every time (our advice). The variance column shows the size and the sign of each gap: Jan 5%, Feb -14%, Mar 18%, Apr -8%. A formula rule must start with = and return TRUE or FALSE. ABS drops the sign, so a miss and a beat both pass, and the $ before D keeps every cell in the row looking at column D. So Feb and Mar are colored, and Jan and Apr are not. Say on the sheet what the color means. The formulas were tested in LibreOffice Calc.",
+    "w": [
+      "",
+      "That colors Mar only. Feb missed by 14%, but -14% is not greater than 10%.",
+      "A color scale shades every month, with no limit, so readers can't tell which months are off target. It also shades the actual, not the gap to the target.",
+      "A Top rule colors the highest-ranked values whether or not they pass the limit. A large miss is a low value, so it is never picked."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/use-formulas-to-apply-conditional-formatting-fed60dfa-1d3f-4e13-9ecb-f1951ff89d7f",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-140"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
   }
 ]);

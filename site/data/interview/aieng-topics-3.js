@@ -45,7 +45,7 @@
         { q: "Why switch only before the first token?", a: "Once text is on screen, a second model would continue another model's sentence, in another style and maybe with other facts. Before the first token, the user cannot tell." },
         { q: "How do you count tokens before the call?", a: "Estimate from the text, or use the provider's token counting endpoint, then correct your count from the usage numbers that come back with the reply [[c_ctx]]." },
         { q: "Do OpenAI and Claude limit you the same way?", a: "Mostly. Both limit requests and tokens per minute and return 429. OpenAI also has daily limits, and may send retry-after on both 429 and 503 [[o_rl]]. Read each provider's page, because the details differ." },
-        { q: "How would you design a model playground, where people try prompts on different models?", a: "Use the same streaming path, plus a settings panel built from what each model accepts, since some current models reject temperature outright [[c_sampling]]. Add saved prompts with versions and share links, side-by-side runs on two models, and the tokens and cost of each run. Keep API keys on the server, scoped to a project, with rate limits per user, and offer a button that shows the API call for the current settings." }
+        { q: "How would you design a model playground, where people try prompts on different models?", a: "Use the same streaming path, plus a settings panel built from what each model accepts, since current Claude models take no temperature on the newest API version and only the default on the older one [[c_sampling]]. Add saved prompts with versions and share links, side-by-side runs on two models, and the tokens and cost of each run. Keep API keys on the server, scoped to a project, with rate limits per user, and offer a button that shows the API call for the current settings." }
       ],
       s: "c_rl c_errors c_fallback c_stream o_rl c_sampling distyl_sr aced_ai"
     },
@@ -344,7 +344,7 @@
       ] },
       more: [
         "Bigger is not free. Claude's docs say accuracy and recall fall as the token count grows, which they call context rot [[c_ctx]], and a 2023 study found that models use the middle of a long input worst [[lost]].",
-        "Count before you send: the provider's token counting endpoint gives the exact number for a request [[c_ctx]].",
+        "Count before you send: the provider's token counting endpoint gives a close estimate for a request, and the usage numbers in the reply give the real count [[c_ctx]].",
         "Models use different tokenizers, so the same text can be a different number of tokens on another model, as the change at Claude Opus 4.7 shows [[c_models]]."
       ],
       breaks: [

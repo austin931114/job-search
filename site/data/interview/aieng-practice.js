@@ -27,7 +27,7 @@
     { level: "easy", imp: "more", q: "A provider returns 429 with a retry-after header of 20 seconds. What does your app do?",
       a: "Wait 20 seconds before retrying that model, or send the request to a fallback model now if a user is waiting. Never retry at once in a loop [[c_rl]]." },
     { level: "easy", imp: "more", q: "Does temperature 0 make answers correct?",
-      a: "No. It makes the most likely token win, so answers repeat more, but the most likely answer can still be wrong. Some current models no longer accept the setting at all [[c_sampling]]." },
+      a: "No. It makes the most likely token win, so answers repeat more, but the most likely answer can still be wrong. Current Claude models no longer let you set it: the newest API version takes no temperature at all, and the older one takes only 1 [[c_sampling]]." },
     { level: "easy", imp: "more", q: "What does cosine similarity compare?",
       a: "The direction of two vectors, ignoring their length. 1 means the same direction, and 0 means at right angles, which for embeddings means unrelated." },
     { level: "easy", imp: "more", q: "The model has a 1-million-token context window. Why still use retrieval?",

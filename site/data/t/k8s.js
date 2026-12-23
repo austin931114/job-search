@@ -608,7 +608,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "daemonset"
     ],
     "topics": [
-      "k8s"
+      "k8s",
+      "containers",
+      "deploy",
+      "deploytrouble"
     ],
     "roles": [
       "support",

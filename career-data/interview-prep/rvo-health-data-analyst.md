@@ -20,6 +20,7 @@
 - Biggest gap and answer: experiments and unit economics (as of 2026-12-18; [2]). Say: "I have not run product experiments. I have built and checked the data that decisions rest on. To read a test, I fix one main metric in advance, size the sample from the smallest change worth acting on, watch guardrail metrics, and do not stop early because the result looks good."
 - How Optum Perks earns money: the card is free to users, and each time a discount card is used, the pharmacy pays the company that arranged the discount (as of 2026-12-23; [16]); the card draws on the price negotiations of Optum Rx, a pharmacy benefit manager (as of 2026-12-23; [17]). So LTV here rests on repeat fills, not subscriptions [inferred].
 - Values: use the exact names: "Ask why first.", "Pave new roads.", "No one's an island.", "Act with conviction." and "Tend the soil." (as of 2026-12-23; [3]). Have one story for each.
+- Pay, place and timing: $70,000 to $95,000 by location, so the low end is under your $80,000 floor and the top under your usual target; the posting is tagged both "Remote- US" and "#LI-Hybrid"; RVO plans to fill the job by 2027-02-18 (as of 2026-12-23; [1]). Ask for the Northern Virginia band and whether the job is fully remote at the first call.
 - Why RVO Health: consumer health at scale (Healthline Media, Healthgrades, Optum Perks; nearly 63 million people a month) and a push into AI, such as the Healthline AI agent launched on 2026-06-04 (as of 2026-06-04; [12]).
 
 ## Interview steps, in order (More important)

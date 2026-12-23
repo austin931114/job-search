@@ -16,14 +16,14 @@
 
 - Do the Vervoe assessment now. Lumen says some roles use a Vervoe skills assessment, to be finished as soon as possible and "at latest within 3 days of your application date" (as of 2026-12-23; [2]). You applied on 2026-12-22 (tracker), so the window ends about 2026-12-25. If an assessment is required, Lumen sends "additional communication after applying" with the instructions ([2]), so check your email, spam folder included. If a Vervoe is assigned, only candidates who complete it stay in consideration ([2]).
 - Vervoe format: tasks that copy the job, mixing video answers, written answers, multiple choice and code; Vervoe's standard technical test takes about 40 minutes, and a longer version with a bigger code challenge about 1.5 hours (vendor; [6]). Lumen scores answers against what its leaders and experts set as a great answer, never on looks, accent or time used ([2]).
-- After Vervoe: a recruiter asks basic pre-screening questions, then the hiring manager asks skill and behavior questions, by video (as of 2026-12-23; [3]). Software engineer reports add one to three technical rounds and a panel ([13]) [candidate reports only].
+- After Vervoe: a recruiter asks basic pre-screening questions, then the hiring manager asks skill and behavior questions, by video (as of 2026-12-23; [3]). Software engineer reports add one to three technical rounds and a panel (2024 to 2026; [13] [15] [16]) [candidate reports only].
 - The one thing to practice: a 3-minute demo story of a prototype you built fast with Claude Code or Copilot, and exactly how you checked the AI's code (report 096). Also review data structures and algorithms in Python: the posting asks for strong computer science fundamentals (as of 2026-12-21; [1]).
 - For "why Lumen": the chief technology and product officer wants new product development to take half the time, and engineers already use GitHub Copilot with OpenAI and Anthropic models (as of 2026-03-18; [8]).
 - If pay comes up: give the same number you gave on the form (see the tracker note). Lumen's posted base range for Virginia is $73,013 to $97,350 (as of 2026-12-23; [1]).
 
 ## Interview steps, in order (More important)
 
-Typical: a Vervoe assessment for some roles, a recruiter pre-screen, then hiring manager interviews; the FAQ says the process takes several weeks (as of 2026-12-23; [2] [3]). Glassdoor's software engineer average is 11 days across 52 interviews ([13]) and Interview Query describes two rounds over about a month ([12]) [candidate reports only].
+Typical: a Vervoe assessment for some roles, a recruiter pre-screen, then hiring manager interviews; the FAQ says the process takes several weeks (as of 2026-12-23; [2] [3]). Glassdoor's software engineer average is 11 days across 52 interviews, against 24 days for all Lumen roles (date not shown; [13]), and Interview Query describes two rounds over about a month (date not shown; [12]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -138,7 +138,7 @@ Missing from the site:
 3. Lumen, "Interviewing at Lumen", https://jobs.lumen.com/global/en/interviewing-at-lumen, read 2026-12-23. employer page
 4. Lumen, "Life at Lumen", https://jobs.lumen.com/global/en/life-at-lumen, read 2026-12-23. employer page
 5. Lumen, "Lumen Completes Sale of Consumer Fiber-to-the-Home Business to AT&T", https://www.businesswire.com/news/home/20260201658367/en/Lumen-Completes-Sale-of-Consumer-Fiber-to-the-Home-Business-to-ATT/, 2026-02-02, read 2026-12-23 as a search summary. employer page
-6. Vervoe, "Technical hiring FAQs", https://vervoe.com/technical-hiring-faqs, date not shown, read 2026-12-23 as a search summary. news and other (vendor)
+6. Vervoe, "Technical hiring FAQs", https://vervoe.com/technical-hiring-faqs, date not shown, read 2026-12-23 as a search summary (a direct read returned "page not found" on 2026-12-23, so the page may have moved). news and other (vendor)
 7. Vervoe, candidate help center article, https://help.vervoe.com/hc/en-us/articles/360057411132, date not shown, read 2026-12-23 as a search summary. news and other (vendor)
 8. Fortune, "How Lumen Technologies is using AI to help cut $1 billion in network costs", https://www.fortune.com/2026/03/18/how-lumen-technologies-is-using-ai-to-help-cut-1-billion-in-network-costs, 2026-03-18, read 2026-12-23. news
 9. Fortune, Lumen's focus on KPIs and measurable AI impact, https://www.fortune.com/2026/06/09/lumens-maniacal-focus-kpis-measurable-ai-impact-across-use-cases-and-company/, 2026-06-09, read 2026-12-23. news

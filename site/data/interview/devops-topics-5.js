@@ -206,7 +206,7 @@
       ],
       cmds: [
         { c: "printf 'SET a 1\\nGET a\\nDEL a\\nGET a\\nPING\\n' | nc -w 1 127.0.0.1 7000", m: "Four commands and a bad one in one go. Expect OK, 1, 1, (nil) and an error line." },
-        { c: "ss -ltn 'sport = :7000'", m: "Is anything listening on the port? `listen()` makes a socket accept connections, and its backlog is the queue of finished connections that wait to be accepted. When that queue is full, a new client may be refused. [[man-listen]]" }
+        { c: "ss -ltn 'sport = :7000'", m: "Is anything listening on the port? `listen()` makes a socket accept connections, and its backlog is the queue of finished connections that wait to be accepted. When that queue is full, Linux by default ignores a new client, which then waits and tries again. [[man-listen]]" }
       ],
       q: "Build a small key-value server over TCP: SET, GET and DEL, one command per line. Then tell me how you'd put three of them behind a load balancer.",
       a: "I'd start with Python's socketserver module, so I don't write the accept loop by hand. A handler reads one line at a time, splits it into words, and checks the command and the number of words. SET stores the value and answers OK. GET answers the value or nil. DEL answers whether something was deleted. Anything else gets an error line, so a client never waits for nothing. I'd use the threading server, so one slow client doesn't block the others, with a lock around the dictionary. Then I'd test it with netcat, including a bad command. For three servers, the balancer can't just take them in turn, because a GET must reach the server that holds the key. So it hashes the key to pick one. Plain hash mod three moves most keys when a fourth server joins, so I'd use consistent hashing, which moves only a share. I'd add health checks, and I'd say what happens to a dead server's keys: without copies, they're gone.",
@@ -214,7 +214,7 @@
       next: [
         { q: "What happens to the data when a server dies?", a: "In this design, it's lost. To keep it, write each key to two or three servers. Then you must decide what a read returns while the copies disagree, and that is where CAP comes in. [[cap-12]]" },
         { q: "Round robin or least connections?", a: "Round robin is fine when requests cost about the same. Least connections helps when some are slow, because a busy server gets fewer new ones. nginx uses weighted round robin unless you tell it otherwise. [[nginx-up]]" },
-        { q: "What does `listen()` do, and what is the backlog?", a: "It marks the socket as one that accepts connections. The backlog is how many finished connections may wait to be accepted. When that queue is full, a client may get a refusal or have to try again. [[man-listen]]" }
+        { q: "What does `listen()` do, and what is the backlog?", a: "It marks the socket as one that accepts connections. The backlog is how many finished connections may wait to be accepted. When that queue is full, Linux by default ignores the client, which then has to try again. [[man-listen]]" }
       ],
       deep: [
         "**Consistent hashing as a picture.** Put the servers at points on a circle of hash values. A key goes to the next server clockwise from its own point. When a server joins or leaves, only the keys next to it move. Placing each server at several points (virtual nodes) spreads the load more evenly. [[wiki-ch]] In nginx it is `hash $key consistent`. [[nginx-up]]"

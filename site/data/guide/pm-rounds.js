@@ -1486,7 +1486,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Master data** is the core data many systems share: customers, products, suppliers, locations, employees.",
           "**The problem**: each system keeps its own copy, so one customer appears five times with different spellings and addresses.",
           "**MDM** matches the duplicates, merges them into one trusted record, the golden record, with rules for which source wins each field, gives it one id, and sends it back to the systems that use it.",
-          "**Tools**: CluedIn, Profisee, Reltio and Semarchy are among the MDM products that Microsoft's data catalog connects to.",
+          "**Tools**: CluedIn, Profisee, Reltio and Semarchy are among the MDM products that Microsoft's Purview catalog connects to. Microsoft is retiring Purview's data governance part: no new accounts, maintenance only until 12 November 2027, and data governance moves to Microsoft Fabric.",
           "**A TPM answer** covers who owns each data domain, the matching rules and how unsure matches are reviewed, which system is the source for each field, and how you measure it: the duplicate rate and the share of matches that are right."
         ]
       },
@@ -1570,7 +1570,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Follow-up chain: impedance, power, a circuit board",
-        "tier": "more",
+        "tier": "less",
         "ol": [
           "**They ask:** Do you know the impedance formula? **You say:** Impedance is the AC version of resistance: Z is the square root of R squared plus X squared, where X is the reactance from inductors and capacitors, and V = I x Z.",
           "**Then:** And the basic power relationships? **You say:** P = V x I, so P = I squared x R. In AC, volts times amps gives VA, and the real watts are VA times the power factor.",
@@ -1637,8 +1637,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "title": "Microsoft Learn: master data management in Microsoft Purview",
-        "url": "https://learn.microsoft.com/en-us/purview/master-data-management",
-        "why": "MDM as a deduplicated source of truth, golden records, and the partner MDM products."
+        "url": "https://learn.microsoft.com/en-us/purview/data-governance-master-data-management",
+        "why": "MDM as a deduplicated source of truth, golden records, the partner MDM products, and the notice (page updated 8 December 2026) that Purview data governance is being retired, with maintenance until 12 November 2027."
       }
     ]
   },
@@ -1665,7 +1665,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "What the round tests",
         "tier": "more",
-        "p": "Three dated reports and one older one. A Google list asks how you would plan a program to repair a city's roads. A Google senior TPM loop asked how you take a product from concept to production and make the rollout succeed, then how you work with suppliers. A Meta onsite program sense round asked how you build roadmaps, manage budgets and resources, and handle shifting goals. An older Meta round asked about phases, workstreams, stakeholders and maturity. They test structure and judgment; there is no single right plan."
+        "p": "Five dated reports and one older one. A Google list asks how you would plan a program to repair a city's roads. A Google senior TPM loop on the device side asked how you take a product from concept to production and make the rollout succeed, then how you work with suppliers. A Meta onsite program sense round asked how you build roadmaps, manage budgets and resources, and handle shifting goals. A Microsoft list asks how you keep velocity and morale up when core deliverables change sharply after launch. A Capital One prep guide says its program case asks for the break-even in a business case, changes one input for you to redo aloud, then asks for a rough timeline with metrics. An older Meta round asked about phases, workstreams, stakeholders and maturity. They test structure and judgment; there is no single right plan."
       },
       {
         "h": "Plan a program from a vague brief",

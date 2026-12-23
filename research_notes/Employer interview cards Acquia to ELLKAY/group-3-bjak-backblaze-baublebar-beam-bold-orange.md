@@ -263,6 +263,13 @@ No candidate report exists online for an analytics or data role at BaubleBar. Co
 - Size of the Data Analytics team and who leads it: not public.
 - Retail trade press for 2025 and 2026 (Modern Retail, Retail Dive): nothing on BaubleBar found before the search budget ran out.
 
+### Review 2026-12-23
+- Posting [S42, S43]: confirmed through the Greenhouse board API (https://boards-api.greenhouse.io/v1/boards/baublebar/jobs?content=true, read 2026-12-23): first published 2026-10-20, still listed, remote US, $105,000 to $115,000, the stack as above. The card matches tracker row 61.
+- Open roles [S43]: wrong. Of 14 roles on 2026-12-23, three are remote, not two: this one, the Assistant Controller and a Senior Merchandising Planner (first published 2026-09-25). The other 11 are in New York City, and only 5 of them are labeled hybrid; 6 are labeled only NYC.
+- Glossy [S45], read again 2026-12-23: the even split between BaubleBar's own channels and wholesale, and the 300+ wholesale doors, describe the collegiate business, not all of BaubleBar's sales. Question 2 above already says so; the Glossy bullet's "sales split about evenly" should be read that way.
+- SUGARFIX [S44]: the About page says it is made to fit every style and every budget and is sold at all Target stores; it does not call it the lower-priced line.
+- Statistics [S46 to S49]: Glassdoor, Indeed and Comparably refused direct reads on 2026-12-23 (HTTP 403), so the 54-interview, 25-day, 12-interview and one-week figures stay unverified [candidate reports only].
+
 ---
 
 ## 4. Beam: Customer Success Manager (US) (row 139, score 3.5)
@@ -331,6 +338,15 @@ Beam's careers page publishes a four-stage process (a talent partner call, an in
 - The CSM exercise itself: not described anywhere public.
 - Number of US customers, and whether Crawford County uses this Beam: unconfirmed.
 - UK and US public sector press for 2025 and 2026 was not searched in depth before the search budget ran out.
+
+### Review 2026-12-23
+- Finals: the individual final interviews with the CEO and the CCO appear only in the four US Founding and Senior Founding Account Manager postings (2026-11-13 and 2026-11-20). The three US Account Executive postings (2026-07-13, 2026-10-23, 2026-12-11) list one final round with both, and the careers page (https://beam.org/careers and https://beam.org/en-us/careers, read 2026-12-23) says the last stage is a conversation with one of Beam's leaders. So "finals with the CEO and the CCO, as in the other US customer-facing roles" is a best guess for the CSM, not a printed step (Ashby API, https://api.ashbyhq.com/posting-api/job-board/beam-up?includeCompensation=true, read 2026-12-23). The three London account manager postings print no steps.
+- The older US CSM posting [S60] writes only "CCO" and "COO"; it does not spell out Chief Customer Officer, so "(spelled out there as Chief Customer Officer)" above is wrong (Sequel copy, read again 2026-12-23).
+- The older UK CSM posting [S61], read in full 2026-12-23 (marked expired; London, hybrid): a 30-minute video call with a member of the team (not the talent team), a timed practical remote test, a presentation with the Customer Success team, and three final culture and values meetings.
+- Candidate reports: the Glassdoor "Beam (UK)" page [S66] is this Beam. Two search summaries of its reviews page (https://www.glassdoor.com.au/Reviews/Beam-UK-Reviews-E3699324.htm, read as search summaries 2026-12-23) list Beam's founder as CEO. It carries the London Customer Success Manager report described in the second-pass note [candidate reports only], so "No candidate reports exist for this Beam" is out of date.
+- Fairfax [S58], read again 2026-12-23: the 38 practitioners were 24 in Child Protective Services, 12 in Foster Care and Adoption, and 2 supervisors.
+- New: Beam launched Notes, Interpret and Talk in Australia, with Melbourne as its Asia-Pacific office; the article gives 75,000 support workers in more than 350 organizations in five countries (IT Brief Australia, https://itbrief.com.au/story/beam-launches-ai-social-services-tools-in-australia, 2026-04-30, read 2026-12-23).
+- Names: no Beam executive below the CEO and founder is named in this section or in the card.
 
 ---
 

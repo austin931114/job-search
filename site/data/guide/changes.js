@@ -433,7 +433,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Why would a team pick a regional NAT gateway?",
-        "a": "It needs no public subnet and covers all zones with one gateway, so there is one ID to route to and no gateway per zone to forget. The older kind lives in one zone, in a public subnet. AWS bills it by the hour for each zone it runs in, and it can't do private NAT. When work starts in a new zone, it can take up to 60 minutes to expand there, and until then that traffic crosses zones."
+        "a": "It needs no public subnet and covers all zones with one gateway, so there is one ID to route to and no gateway per zone to forget. The older kind lives in one zone, in a public subnet. The regional one is billed by the hour for each zone it runs in, and it can't do private NAT. When work starts in a new zone, it can take up to 60 minutes to expand there, and until then that traffic crosses zones."
       }
     ],
     "sources": [
@@ -778,7 +778,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Since June 2025 ECS uses the non-blocking log driver mode by default. A slow log destination no longer stalls the app, but log lines can be dropped when the buffer fills, so missing lines are a known cause, not proof of a crash. The buffer is set by `max-buffer-size` (10m by default); a task that must keep every line can set `mode` to `blocking` in its log settings, or the account can set `defaultLogDriverMode`.",
+          "Since June 2025 ECS uses the non-blocking log driver mode by default. A slow log destination no longer stalls the app, but log lines can be dropped when the buffer fills, so missing lines are a known cause, not proof of a crash. The buffer is set by `max-buffer-size` (10m, about 10 MB, by default); a task that must keep every line can set `mode` to `blocking` in its log settings, or the account can set `defaultLogDriverMode`.",
           "ECS runs blue/green (July 2025) and linear and canary deployments (October 2025) by itself, as \"ECS and ECR: tasks, services and image pulls\" explains.",
           "EKS can roll a cluster back one minor version within 7 days of an in-place upgrade (as of December 2026). Managed node groups that are on the new version go back first, add-ons are not rolled back, Fargate pods are not rolled back (delete the ones on the new version first), and the automatic upgrade at the end of extended support can't be undone."
         ],
@@ -799,7 +799,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "A team wants canary deployments for an ECS service. Do they need CodeDeploy?",
-        "a": "No. Since October 2025 ECS does linear and canary deployments itself, and blue/green since July 2025, when the service's deployment controller is ECS. Traffic moves through an Application or Network Load Balancer, Service Connect or VPC Lattice. A bake time and CloudWatch alarms decide whether it rolls back. CodeDeploy still works for services that use it."
+        "a": "No. Since October 2025 ECS does linear and canary deployments itself, and blue/green since July 2025, when the service's deployment controller is ECS. Traffic moves through an Application or Network Load Balancer, Service Connect or VPC Lattice. During each bake time, a wait after traffic moves, a CloudWatch alarm can roll it back. CodeDeploy still works for services that use it."
       }
     ],
     "sources": [
@@ -933,15 +933,15 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "OpenTelemetry, the open standard for traces, metrics and logs, has all three signals stable, and profiles have been in public alpha since 2026. Name it as the default for new instrumentation.",
-          "Promtail, the old log shipper for Loki, reached end of life in March 2026, and Grafana Alloy replaces it."
+          "OpenTelemetry, the open standard for traces, metrics and logs, is stable for all three signals (a few parts of the metrics SDK are still in development), and profiles have been in public alpha since 2026. Name it as the default for new instrumentation.",
+          "Promtail, the old log shipper for Loki, reached end of life on March 2, 2026, and Grafana Alloy replaces it."
         ],
         "tier": "more"
       },
       {
         "h": "Good to know",
         "ul": [
-          "The OpenTelemetry Collector's batch processor is deprecated, and batching moves into the exporters.",
+          "The OpenTelemetry Collector's batch processor is deprecated, and batching moves into the exporters. As of December 2026, exporter batching is planned to become the default in most exporters in v0.171.0 (February 2027), and the batch processor is planned to be removed in v0.177.0 (May 2027).",
           "OBI 1.0 (OpenTelemetry eBPF Instrumentation) gives traces and metrics without code changes; eBPF runs small programs inside the Linux kernel.",
           "Prometheus 3.17 is the newest release (as of December 2026), and Prometheus 3 accepts OTLP metrics and UTF-8 names.",
           "Grafana 13 made dynamic dashboards and Git Sync generally available."
@@ -961,7 +961,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "OpenTelemetry Collector batching migration", "url": "https://opentelemetry.io/blog/2026/collector-batching-migration/", "why": "The batch processor deprecation." },
       { "title": "OBI 1.0 release", "url": "https://opentelemetry.io/blog/2026/obi-v1-release/", "why": "eBPF instrumentation." },
       { "title": "Promtail", "url": "https://grafana.com/docs/loki/latest/send-data/promtail/", "why": "End of life and the move to Alloy." },
-      { "title": "Prometheus releases", "url": "https://github.com/prometheus/prometheus/releases", "why": "The newest version." }
+      { "title": "Prometheus releases", "url": "https://github.com/prometheus/prometheus/releases", "why": "The newest version." },
+      { "title": "Prometheus 3.0", "url": "https://prometheus.io/blog/2024/11/14/prometheus-3-0/", "why": "OTLP metrics and UTF-8 names." },
+      { "title": "What's new in Grafana 13", "url": "https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v13-0/", "why": "Dynamic dashboards and Git Sync generally available." }
     ]
   },
   {
@@ -1489,9 +1491,9 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "sources": [
       { "title": "Google Cloud: Looker Studio is Data Studio", "url": "https://cloud.google.com/blog/products/data-analytics/looker-studio-is-data-studio", "why": "The rename on April 10, 2026." },
-      { "title": "Google Cloud: Looker Conversational Analytics is GA", "url": "https://cloud.google.com/blog/products/business-intelligence/looker-conversational-analytics-now-ga", "why": "General availability." },
+      { "title": "Google Cloud: Looker Conversational Analytics is GA", "url": "https://cloud.google.com/blog/products/business-intelligence/looker-conversational-analytics-now-ga", "why": "General availability, announced November 13, 2025." },
       { "title": "Looker release notes", "url": "https://docs.cloud.google.com/looker/docs/release-notes", "why": "Data agents, the MCP server, `see_sql` and Gemini billing." },
-      { "title": "Salesforce: Tableau Next", "url": "https://www.salesforce.com/news/press-releases/2025/04/15/tableau-next-announcement/", "why": "Tableau Next and Tableau Semantics." },
+      { "title": "Salesforce: Tableau Next", "url": "https://www.salesforce.com/news/press-releases/2025/04/15/tableau-next-announcement/", "why": "Tableau Next generally available with Tableau+ on April 15, 2025, and Tableau Semantics." },
       { "title": "Tableau Studio", "url": "https://help.tableau.com/current/pro/desktop/en-us/tableau-studio.htm", "why": "What Tableau Studio is and who gets it." }
     ]
   },
@@ -1515,7 +1517,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "The COPILOT() worksheet function was only a preview and was removed on September 14, 2026; Copilot now works from its pane, so don't say you use the function.",
           "XLOOKUP is in Microsoft 365, Excel 2021 and Excel 2024, not in Excel 2016 or 2019. GROUPBY, PIVOTBY, the REGEX functions and TRIMRANGE are Microsoft 365 only, so say which version you used.",
-          "Python in Excel is generally available for business and enterprise users on Windows, the web (March 2025) and Mac (May 2025); Family, Personal and Education users have it only in preview, and there is none on iPad or phones."
+          "Python in Excel is generally available for business and enterprise users on Windows, the web and Mac (as of December 2026); Family, Personal and Education users have it only in preview, and there is none on iPad or phones."
         ],
         "tier": "more"
       },
@@ -1523,7 +1525,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "PivotTable Auto Refresh is still for Insiders only, as \"Excel\" notes, so most PivotTables still need Refresh.",
-          "VBScript is deprecated in Windows, so check old macros that call it; VBA itself still works."
+          "VBScript is deprecated in Windows. Windows 11 24H2 still turns it on by default, but Microsoft's timeline says it will be off by default around 2027 and removed later. VBA macros that run a .vbs file or use VBScript's regular expressions will then fail; VBA itself is not being removed."
         ],
         "tier": "less"
       }
@@ -1538,9 +1540,11 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Excel: COPILOT function", "url": "https://support.microsoft.com/en-us/excel/copilot-function", "why": "The removal on September 14, 2026." },
       { "title": "Python in Excel availability", "url": "https://support.microsoft.com/en-us/excel/python/python-in-excel-availability", "why": "Who has it, and on which devices." },
       { "title": "Excel: XLOOKUP function", "url": "https://support.microsoft.com/en-us/excel/functions/xlookup-function", "why": "Versions that have XLOOKUP." },
-      { "title": "What's new in Excel 2024", "url": "https://support.microsoft.com/en-us/excel/what-s-new-in-excel-2024-for-windows-and-mac", "why": "What Excel 2024 has, and what stays in Microsoft 365." },
+      { "title": "What's new in Excel 2024", "url": "https://support.microsoft.com/en-us/excel/what-s-new-in-excel-2024-for-windows-and-mac", "why": "What Excel 2024 added, such as IMAGE and the newer text and array functions." },
+      { "title": "Excel functions (alphabetical)", "url": "https://support.microsoft.com/en-us/office/excel-functions-alphabetical-b3944572-255d-4efb-bb96-c6d90033e188", "why": "Version markers: GROUPBY, PIVOTBY, the REGEX functions and TRIMRANGE are marked Microsoft 365, XLOOKUP 2021." },
       { "title": "Excel: TRIMRANGE function", "url": "https://support.microsoft.com/en-us/excel/functions/trimrange-function", "why": "Microsoft 365 only." },
-      { "title": "Windows: deprecated features", "url": "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features", "why": "VBScript." }
+      { "title": "Windows: deprecated features", "url": "https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features", "why": "VBScript." },
+      { "title": "Windows IT Pro blog: VBScript deprecation timelines", "url": "https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-timelines-and-next-steps/4148301", "why": "The three phases, and which VBA macros they affect." }
     ]
   },
   {

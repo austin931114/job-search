@@ -286,7 +286,7 @@ The eight are ts-method, networking (the net- tags taken together, since each si
 
 1. **ts-method (troubleshooting method).**
    - Google TSE, 2020 (TSEC-O01, O02): "slow internet on our app" first asks what you would ask the customer (region, speed test, traceroute). Then the region-only follow-up. The candidate walked the layers: application (compression, caching), load balancer or CDN logs, database (replication, cache), server, network from several regions. Depth: architecture-wide, not one tool.
-   - Google, 2021 (TSEC-O10): "server unreachable". The interviewer kept asking "what else" on each cause until the candidate ran out of ideas, a deliberate test of how deep the candidate's knowledge goes.
+   - Google, 2021 (TSEC-O10): "server unreachable". A reply in the thread says that the interviewers ask about each answer "until you run out of answers", to check how well you know the topic. (Checked 2026-12-23: the words "what else" are not in the thread.)
    - Google Cloud, 2026-03 (TSEC-37): latency for users in one city is the same pattern, scoped by place. Expect follow-ups on DNS resolution, routing, CDN or load balancer, and how to prove where the time goes. The chain itself is not in the snippet.
    - Microsoft (TSEC-21, 24, 28, 30): the follow-ups are about what to do with little information: an unknown product, an intermittent fault, no logs (TSEC-O19).
 

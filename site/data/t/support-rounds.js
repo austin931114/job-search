@@ -436,7 +436,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topic": "customers",
     "match": [
       "STAR method",
-      "STAR format"
+      "STAR format",
+      "STAR"
     ],
     "short": "The order of a story in a behavioral interview: the situation, your task, what you did, and the result, with a number.",
     "more": "Amazon calls it the cornerstone of its behavioral interviews, and says an answer typically lasts 2 to 3 minutes. Spend most of the time on what you did, say \"I\" for your own part, and end with the result and what you learned.",

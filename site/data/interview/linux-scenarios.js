@@ -299,10 +299,10 @@
       fix: "Explain to the customer that this lock is on purpose: all servers get the same, tested versions. [[al-determ]]" },
 
     { id: "sc-gitlab", group: "service", imp: "less", title: "A self-managed GitLab shows 502",
-      says: "Our own GitLab server shows a 502 page since this morning. Git over SSH still works.",
+      says: "Our own GitLab server shows a 502 page since this morning. Pushing over SSH fails too.",
       steps: [
         { do: "Which parts run?", cmd: "sudo gitlab-ctl status", tells: "Each part shows `run:`, its PID and how long it has run. A part with a very short time keeps restarting. [[gl-maint]]" },
-        { do: "Read the web server's error log.", cmd: "sudo gitlab-ctl tail nginx/gitlab_error.log", tells: "A 502 means that nginx got no good answer from Puma, the server of the Rails app behind it. [[gl-logs gl-puma]]" },
+        { do: "Read the web server's error log.", cmd: "sudo gitlab-ctl tail nginx/gitlab_error.log", tells: "A 502 means that nginx got no good answer from Puma, the server of the Rails app behind it. Git over SSH needs the same app: GitLab Shell asks the GitLab API whether each user may push or pull, so it fails too. [[gl-logs gl-puma gl-arch]]" },
         { do: "Read Puma's logs.", cmd: "sudo gitlab-ctl tail puma", tells: "Errors at start, or workers that restart again and again. GitLab restarts a Puma worker whose memory passes its limit, 1500 MB by default. Errors go to `/var/log/gitlab/puma/puma_stderr.log`. [[gl-puma gl-adminlogs]]" },
         { do: "Check the server itself.", cmd: "df -h; free -h; sudo journalctl -k | grep -i 'killed process'", tells: "A full disk or a lack of memory breaks GitLab in many ways. GitLab asks for 8 vCPU and 16 GB of memory for one server. [[gl-req m-free y-oomkill]]" },
         { do: "Was a setting changed?", cmd: "sudo gitlab-ctl reconfigure", tells: "Settings live in `/etc/gitlab/gitlab.rb` and take effect only after `reconfigure`. Ask what changed before you run it. [[gl-config]]" },

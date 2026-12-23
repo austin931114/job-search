@@ -170,7 +170,7 @@ Missing from the site (checked 2026-12-23 with greps of site/data/subjects.js, t
 - Rivery and the Boomi platform are missing ([16]). "I haven't used them. I've written loads from APIs into warehouses in code, which is the job these tools do without code."
 - Level: an entry title, and you are above the experience asked ([16]). Present it as wanting hands-on data platform work ([16]); see `hire-fit`.
 - A coding test is likely ([16]): practice timed SQL and easy Python before the recruiter call.
-- AI use: the form asked, and you answered Yes ([16]). Say how you used it, in the same words each time; your CV names Claude Code ([16]).
+- AI use: the form asked whether you used AI on your resume or application. Give the same answer you gave on the form (see the application draft; [24]); if you used it, say how in the same words each time. Your CV names Claude Code ([16]).
 - Pay: not posted, and a Data Engineer I title may pay low ([16]). Ask for the range in the first call. If asked for a number, give the one in report 159, section D, and keep it the same in every round.
 
 ## Sources (Can skip)
@@ -180,7 +180,7 @@ Missing from the site (checked 2026-12-23 with greps of site/data/subjects.js, t
 3. Boomi, "Careers", https://boomi.com/company/careers/, read in full 2026-12-23 (no steps, tips or FAQ). employer page
 4. Boomi, market momentum release, https://boomi.com/resources/resources-library/boomi-market-momentum-enterprises-standardize-ai-activation-platform/, published 2026-02-04, read in full 2026-12-23. employer page (release)
 5. Boomi, intent to acquire Lunar.dev, https://boomi.com/resources/resources-library/lunar-dev-boomi/, published 2026-05-13, read in full 2026-12-23. employer page (release)
-6. Boomi, CFO Mike Hickman, https://boomi.com/resources/resources-library/boomi-cfo-mike-hickman/, published 2026-09-24, read in full 2026-12-23. employer page (release)
+6. Boomi, release naming its new CFO, published 2026-09-24, read in full 2026-12-23 on boomi.com's resources library; its address names the executive, so it is not copied here. employer page (release)
 7. Business Wire, Boomi's Rivery acquisition release, https://www.businesswire.com/news/home/20241212909154/en/Boomi-Boosts-Data-Management-Capabilities-With-Acquisition-of-Modern-Data-Integration-Provider-Rivery (URL dated 2024-12-12), and MergerLinks, https://app.mergerlinks.com/transactions/2024-12-17-rivery, read as search summaries 2026-12-23. employer page (release) and deal record [2024 source, fact unchanged]
 8. Francisco Partners job board, Boomi "Sr. Data Engineer" (closed; shown as "6+ months ago"), https://careers.franciscopartners.com/companies/boomi/jobs/66477935-sr-data-engineer, read in full 2026-12-23. employer page (old posting copy)
 9. Glassdoor, Boomi data and BI interview reviews (3 reports: Sr Data Engineer, June 2023 and May 2024; Senior Advisor, Business Intelligence, 2024), https://www.glassdoor.co.uk/Interview/Boomi-Interview-E2977934-RVW77791881.htm and https://www.glassdoor.ca/Interview/Boomi-Interview-E2977934-RVW85258258.htm (the May 2024 report's URL was not shown), read as search summaries 2026-12-23. candidate report
@@ -195,5 +195,9 @@ Missing from the site (checked 2026-12-23 with greps of site/data/subjects.js, t
 18. Online assessment notes, ../../research_notes/Online assessments and screening tests/employers-a-to-e.md (the Boomi row), 2026-12-23. local file
 19. Research notes, ../../research_notes/Employer interview cards Acquia to ELLKAY/group-7-deepgram-boomi-databento-cordance-appfire.md, section 2, the search log and the method notes, 2026-12-23. local file
 20. Glassdoor, one Boomi interview review (2025, role not shown; one of the reviews counted in [10]), https://www.glassdoor.ie/Interview/Boomi-Interview-E2977934-RVW99802544.htm, read as a search summary by the site's solutions engineer research (site/data/interview/se-sources.js, entry qb2_boomi), 2026-12-23. candidate report
+21. Boomi blog, "What to Expect During the Interview Process at Boomi", https://boomi.com/blog/boomi-interview-what-to-expect/, published 2023-03-16, read in full 2026-12-23 (the steps, HackerRank for technical roles, a possible presentation on an assignment, and tips; no timeline). employer page [2023 source; no newer employer page found]
+22. Boomi, "Boomi Data Hub" product page, https://boomi.com/platform/data-hub/, no date shown (copyright 2026), read in full 2026-12-23. employer page
+23. Boomi, Elementary Data product page, https://boomi.com/platform/elementary-data/, no date shown, read in full 2026-12-23 (it links Boomi's release on the purchase and a page saying Elementary is joining Boomi). employer page
+24. Application draft 159, ../application-drafts/159-boomi-2026-12-23.md (the form's questions and the answers given), read 2026-12-23. local file
 
 Mandarin sources: one search on 2026-12-23 (search 15, Boomi data engineer with Chinese terms for interview write-ups and 1point3acres) found 0 interview posts; Zhihu and Xiaohongshu were not searched by name for Boomi ([19]). None found is a fact about this search, not proof that no post exists.

@@ -172,6 +172,12 @@ Questions Backblaze prints for the nearest roles (employer postings, read 2026-1
 - The older software engineer interview post could not be read, so its date is unknown.
 - Reddit, Blind, LeetCode Discuss, Jointaro and PracHub were not searched.
 
+### Review 2026-12-23
+- AI Specialist and Executive Program Lead: wrong as written. The posting asks for "your own 90-day plan for this role" but does not call it a presentation (Greenhouse board API, https://boards-api.greenhouse.io/v1/boards/backblaze/jobs?content=true, read 2026-12-23).
+- Sr. Technical Account Manager: its posting has no interview section on 2026-12-23 either, which settles the point left open above in favor of this note; first-pass S23 was wrong to list it.
+- Both SE reqs: confirmed again, listed on 2026-12-23 with the same text; req 342 at $99,000 to $108,000 base and req 370 at $128,000 to $144,000, both first published 2026-11-18 (same API).
+- Timing: the Glassdoor 25-day average was not found again in searches on 2026-12-23, and Glassdoor refused direct reads, so it stays unverified [candidate reports only]. The 2 weeks to 2 months range [P17] and the Comparably figures [P18] are also search summaries only.
+
 ---
 
 ## 3. BaubleBar: Analytics Engineer - Remote (row 61)

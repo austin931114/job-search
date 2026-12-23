@@ -129,6 +129,13 @@ All items are [candidate reports only] and were read as search summaries. None i
 - Mandarin: nickname searches and separate Zhihu and Xiaohongshu searches were not run.
 - Glassdoor stayed unreadable (HTTP 403), so I could not confirm which review said what.
 
+### Review 2026-12-23
+- The "May 2024 phone screen with two coding questions" was misread. Review searches on 2026-12-23 (search summaries only; Glassdoor still refused direct reads) showed review RVW87109821's own text dated March 2024 and describing an interview with two interviewers: how the internet works, embedded systems, a resume review, and one coding problem from each interviewer, the first in C++. Another summary called it a 45-minute back-to-back technical interview for a device engineer intern. So it is a technical round, probably in an intern loop, not a recruiter or phone screen (https://www.glassdoor.ca/Interview/Alarm-com-Interview-E268820-RVW87109821.htm). The "Code asked early" depth item and the DevOps recruiter screen contradiction above rest on that misreading. The DevOps card still rates its first call More important, because the office rule and pay are settled there, and another report had a 30-minute phone screen with a software engineering team lead (date not shown).
+- The final-round item "a final behavioral interview led by a company director" is a Software Engineer II review whose last round was behavioral questions from "some of the company's directors" on culture fit and leadership potential, dated March 2024 in one place and May 2025 in another. Two more reports, dates not shown, had a director in the last round: a video interview with a director on the resume and behavioral questions, and a 3-hour virtual panel with the team and a director (https://www.glassdoor.ca/Interview/Alarm-com-Interview-E268820-RVW99488203.htm was among the result pages). The verdict that the final round matters more stands, on three reports instead of one. The "May 2024" final round with one coding problem was not tied to one review or date by the summary.
+- Indeed's counts did not move: they are three measures. Difficulty medium comes from 36 interviews, about two weeks from 29, and a favorable experience, 7 of 10, from 26 (search summaries, 2026-12-23).
+- Program and project roles: the 7 postings cited above returned HTTP 404 from Greenhouse's job API on 2026-12-23 (closed). The 2025-07-15 Product Manager II report does show steps: a phone screen, a call with the hiring manager, a call with a team member, then an onsite of 5 interviews back to back (https://www.glassdoor.com/Interview/Alarm-com-Interview-E268820-RVW98698434.htm, search summary).
+- The web search budget ran out during this review, before a search for program or project manager reports was run again.
+
 ## 2. Appian: Software Engineer II, Customer Networking (row 154)
 
 ### Takeaway
@@ -350,6 +357,11 @@ There is still no report for the FDE role or any solutions or customer-facing te
 - No FDE, solutions architect, customer success engineer or sales engineer interview report.
 - AmbitionBox could not be opened, so roles and dates come only from the summary.
 - Blind was not searched by name.
+
+### Review 2026-12-23
+- Confirmed: an engineering loop in India started with a coding test. A review search on 2026-12-23 (AmbitionBox, search summary only; the site still refused direct reads) showed easy to medium LeetCode problems first, then a system design round, then a CTO round around databases; another report coded a low-level design question in about 30 minutes (https://ambitionbox.com/interviews/armorcode-interview-questions). The deadlock and microservices items could not be checked again.
+- Wrong: "a Customer Success Engineer posting asks for 6+ years". The current posting, Customer Success Engineer - CSE / Sr. CSE (US), remote, first published 2026-11-19 and updated 2026-12-14, asks 7+ years in a technical customer-facing role with a cybersecurity background, the same bar as the FDE (https://boards-api.greenhouse.io/v1/boards/armorcode/jobs/5302528007, read 2026-12-23). The 6+ figure came from older postings: Built In 2552437 and Greenhouse 4979653007, 4952258007 and 4704814007 returned HTTP 404 that day. The inference that the years question is likely in any customer-facing loop here still holds, more strongly.
+- The Team Lead process: the October 2024 Gurgaon report came through a recruiter, took about 3 months, had a project discussion with an engineering manager and a final onsite with a director and a senior QA manager, and ended with no offer, so it is probably the Team Lead report (https://www.glassdoor.co.nz/Interview/ArmorCode-Interview-E6836558-RVW103824282.htm, search summary, 2026-12-23).
 
 ## Sources
 

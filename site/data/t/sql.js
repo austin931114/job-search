@@ -1007,7 +1007,6 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "LEAD(",
       "LAG function",
       "LEAD function",
-      "LAG",
       "LEAD"
     ],
     "short": "Return a value from a row before (LAG) or after (LEAD) the current row in the partition.",

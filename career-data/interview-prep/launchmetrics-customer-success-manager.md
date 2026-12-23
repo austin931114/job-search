@@ -8,27 +8,30 @@
 **Sources:** 1 Glassdoor review, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 10 employer pages, 6 news and other (1 candidate report in all, 0 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: the employer prints its five steps, but only one thin, undated candidate report exists (Madrid, role not shown), and no source describes the customer success skills assessment.
+**Process in one line:** five printed steps: an intro call with People Ops, a meet and greet with the hiring manager, a skills assessment project, a culture fit interview with possible teammates, then a leadership interview (as of 2026-12-23; [1], [2]); for a talent pool they start only when an opening arises.
+**Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics)
+**Biggest risk:** this is a talent pool, not an opening, so nothing may happen; the one open CSM job, in London, is for applicants based in the UK (as of 2026-11-20; [3]); and you have no customer success or media data background (report 187).
 
 ## The 15-minute version (More important)
 
-- This is a talent pool: Launchmetrics says it will reach out as Customer Success openings arise (as of 2026-12-22; [1]). No source says how many pool applicants hear back, or how fast. A real CSM opening in London was posted 2026-11-20 ([3]), so in any first call ask whether a US opening exists now and what it pays.
+- This is a talent pool: Launchmetrics says it will reach out as Customer Success openings arise; the pool is fully remote, open to applicants based in the US, UK, Italy, Spain and France, and posts no pay (as of 2026-12-22; [1]). No source says how many pool applicants hear back, or how fast. A real CSM opening in London was posted 2026-11-20, but it takes only applicants based in the UK with a work permit there ([3]), so in any first call ask whether a US opening exists now and what it pays.
 - The steps are printed: an intro call with People Ops, a meet and greet with the hiring manager, a skills assessment project, a culture fit meeting with possible teammates, and a leadership interview (as of 2026-12-23; [1] [2]). The skills assessment is the round to prepare for.
 - The one thing to practice [inferred from JD]: a 10-minute account review for a beauty brand. Its goal (for example, a launch during a fashion week), its MIV by voice against two competitors, what moved and why, two recommendations, and where the client's own team is not yet using the data, with a training step for that.
 - Biggest gap: no customer success, media monitoring or brand data work (report 187). Honest answer: say so, then show the parts you have done: KPI dashboards built on your own pipelines, a 90% cut in support processing time, and numbers checked against their source.
 - Learn the words: MIV (Media Impact Value) is Launchmetrics' trademarked money value for each post, interaction or article, scored by its own AI models across five voices: celebrities, traditional media, influencers, partners and owned media (as of 2026-06-03; [8]). Share of voice is a brand's share of all the coverage in its group; earned media is coverage the brand did not pay for; a QBR is a quarterly business review; NRR is net revenue retention.
-- If pay comes up: give the same number you gave on the form (see the tracker note).
+- If pay comes up: no pay is posted for the pool or the London opening (as of 2026-12-22; [1], [3]); give the same number you gave on the form (see the tracker note).
 
 ## Interview steps, in order (More important)
 
-Typical: five steps, printed by the employer; the London opening prints four, without the leadership interview (as of 2026-12-23; [1] [2] [3]). Time to offer: Glassdoor shows about 7 days, from one user (as of 2026-12-23; [18]) [candidate reports only, 1 of 1]. For a talent pool, the steps start only when an opening arises ([1]). Teamtailor's Connect, an optional profile for joining a company's talent community by department, is a separate list (as of 2026-12-23; [11]); it was left alone on the form (report 187).
+Typical: five steps, printed by the employer; the London opening prints four, without the leadership interview (as of 2026-12-23; [1] [2] [3]). Time to offer: Glassdoor shows about 7 days, from one user (as of 2026-12-23; [18]) [candidate reports only, 1 of 1]. For a talent pool, the steps start only when an opening arises ([1]). The London page says Launchmetrics usually responds within a week (as of 2026-12-23; [3]); the pool page gives no time. Teamtailor's Connect, an optional profile for joining a company's talent community by department, is a separate list (as of 2026-12-23; [11]); it was left alone on the form (report 187).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Intro call | Phone or video; length not reported | People Ops | Work experience and the CV; location and pay | [1] [2] employer pages; [18] candidate report |
-| 2 | Meet and greet | Length not reported | Hiring manager | Fit with the accounts and the team | [1] [2] employer pages |
+| 1 | Intro call | A quick call; phone or video, length not reported | People Ops | Work experience and the CV; location and pay | [1] [2] employer pages; [18] candidate report (date not shown) [candidate reports only] |
+| 2 | Meet and greet | Length not reported | Hiring manager | Your career path, and what the daily work would be | [1] [2] employer pages |
 | 3 | Skills assessment | A "project"; format and length not published for this team. Product management candidates get a business case as homework, with about a week | Not reported | Likely a client report or account review built from data [inferred from JD] | [2] employer page; [7] employer blog, another role |
 | 4 | Culture fit interview | Length not reported | Possible teammates | The four values | [2] employer page |
-| 5 | Leadership interview | Length not reported | A company leader | Not reported | [1] employer page; not in the London opening [3] |
+| 5 | Leadership interview | Length not reported | Company leadership | The company's vision, strategy and future, per the careers page | [1] [2] employer pages; not in the London opening [3] |
 
 ## What each round tests, and how to prepare (More important)
 
@@ -40,6 +43,7 @@ Typical: five steps, printed by the employer; the London opening prints four, wi
 - A strong answer: one minute on data work that other people used (dashboards, pipelines, the support classifier), then ask whether there is a US opening now, which product it covers (the London opening is for Metrics, [3]), and what the skills assessment involves.
 
 ### Meet and greet with the hiring manager (More important)
+- The careers page says you share your career path and learn what your day-to-day work might be (as of 2026-12-23; [2]).
 - What they probe [inferred from JD]: the posting's duties: adoption, account reviews, training, risks, product feedback, upsell and cross-sell including Insights and Advisory services, implementations, and records in Gainsight (as of 2026-12-22; [1]). The London opening adds brand performance reports, coverage monitoring analysis, value and ROI in account reviews, Salesforce or Gainsight, and implementation plans with the pre-sales team (as of 2026-11-20; [3]).
 - Likely questions [inferred from JD]:
   - A client's use of the platform fell by half three months before renewal. What do you do first?
@@ -69,8 +73,8 @@ Typical: five steps, printed by the employer; the London opening prints four, wi
 - A strong answer: short STAR stories, each with your own part and a result.
 
 ### Leadership interview (Less important)
-- No source describes it, and the London opening leaves it out ([3]); no reports either way.
-- Likely topics [inferred from JD]: growth and retention across a client portfolio, and why Launchmetrics.
+- The careers page describes it as a meeting with leadership to learn about the company's vision, strategy and future (as of 2026-12-23; [2]); the London opening leaves it out ([3]); no candidate reports either way.
+- Likely topics [inferred from JD]: growth and retention across a client portfolio, and why Launchmetrics. Bring a question on where the company is going, such as the AI measures ([12]) or the move to full Lectra ownership ([9], [10]).
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
@@ -155,7 +159,7 @@ Missing from the site:
 9. Launchmetrics newsroom, Lectra partnership, https://launchmetrics.com/newsroom/launchmetrics-partnership-lectra, 2024-01-09, read 2026-12-23. employer page
 10. Lectra, fourth quarter and full year 2025 results (PDF), https://www.lectra.com/sites/default/files/investors_files/Lectra_Press%20release%20Q4_FY2025_EN_0.pdf, 2026-02-11, read 2026-12-23. employer page (parent company)
 11. Teamtailor, help article on Connect, https://support.teamtailor.com/en/articles/1228328-this-is-connect, read 2026-12-23 as a search summary. news and other
-12. FashionUnited, Launchmetrics adds AI measures (Analyze Coverage, Advanced AI Enrichments, AI Visibility Score), https://fashionunited.com/news/business/launchmetrics-adds-ai-layer-to-measure-whether-brand-messages-land-not-just-reach/2026101275071, 2026-10, read 2026-12-23. news
+12. FashionUnited, Launchmetrics adds AI measures (Analyze Coverage, Advanced AI Enrichments, AI Visibility Score), https://fashionunited.com/news/business/launchmetrics-adds-ai-layer-to-measure-whether-brand-messages-land-not-just-reach/2026101275071, 2026-10 (the page prints no date; the month comes from its address), read 2026-12-23. news
 13. Fashionista, NYFW Fall 2026 top designers by MIV (Launchmetrics data), https://fashionista.com/2026/03/nyfw-fall-2026-top-designers-celebrities-influencers-miv-launchmetrics-data, 2026-03, read 2026-12-23. news
 14. Lefty, men's fashion week AW26 report, https://lefty.io/blog/mens-fashion-week-aw26, 2026, read 2026-12-23 as a search summary. news and other
 15. French Tech Journal, Launchmetrics' decade of data and AI, https://www.frenchtechjournal.com/we-will-invest-past-how-launchmetrics-decade-data-ai-moat/, 2026-06-05, read 2026-12-23 as a search summary. news

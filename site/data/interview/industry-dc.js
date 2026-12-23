@@ -97,8 +97,8 @@
           ["Vacancy", "Empty MW / all MW in a market (1 MW = 1,000 kW)", "Northern Virginia 0.2%, first half of 2026 (CBRE) [[dc_cbre]]; North America 1%, midyear 2026 (JLL) [[dc_jll]]"],
           ["Colocation revenue", "Monthly fees for reserved power and space, plus cross connects", "American Tower's data centers (CoreSite): $313 million in the third quarter of 2026, up 17.4%, at a 53% operating margin [[dc_amt]]"],
           ["GPU allocation", "GPU hours rented / GPU hours available", "Nebius on-demand list price per GPU hour, December 23, 2026: H100 $4.50, B200 $8.50 [[dc_nbprice]]"],
-          ["Backlog (remaining performance obligations)", "Signed revenue not yet earned", "CoreWeave about $132.5 billion, September 30, 2026 [[dc_crwv]]; Micron about $172 billion, with 29 take-or-pay agreements, December 2026 [[dc_murem]]"],
-          ["Capital spending (capex)", "Money spent on buildings and equipment", "2026: Amazon about $220 billion in cash, Microsoft about $170 billion, Meta $135 billion to $145 billion [[dc_amzn dc_msft dc_meta]]"]
+          ["Backlog (remaining performance obligations)", "Signed revenue not yet earned", "Amazon about $578 billion, mostly AWS, September 30, 2026 [[dc_amzn10q]]; CoreWeave about $132.5 billion, same date [[dc_crwv]]; Micron about $172 billion, with 29 take-or-pay agreements, December 2026 [[dc_murem]]"],
+          ["Capital spending (capex)", "Money spent on buildings and equipment", "Plans for 2026: Amazon about $220 billion in cash, not counting finance leases (long equipment and building leases) [[dc_amzn]]; Microsoft about $170 billion for the calendar year, finance leases included [[dc_msft]]; Meta $135 billion to $145 billion, finance lease payments included [[dc_meta]]"]
         ]
       },
       more: [
@@ -113,13 +113,13 @@
             ["Vultr (2 applications)", "Cloud servers and GPUs, 33 locations", "\"At Vultr, strategic customers run thousands of GPUs, so catching a failing GPU node within minutes is what keeps them.\" [[dc_jobvultr]]"],
             ["Nebius", "GPU hours and dedicated clusters [[dc_nbprice]]", "\"At Nebius, a deal like the 17.4 billion dollar Microsoft contract depends on getting hardware from Taiwan to the right site in the right week.\" [[dc_nbms dc_jobnebius]]"],
             ["OVHcloud US", "Private cloud, public cloud, web hosting", "\"At OVHcloud, public cloud grew 18.9% in fiscal 2026 with solid traction in the US, and prices were adjusted for rising memory and storage costs.\" [[dc_ovh]]"],
-            ["Lumen", "Fiber networks for business customers [[dc_lumen]]", "\"At Lumen, since it sold its consumer fiber business to AT&T, growth comes from fiber routes for cloud and AI companies, with over 13.5 billion dollars of deals signed.\" [[dc_lumensale]]"],
+            ["Lumen", "Fiber networks for business customers [[dc_lumen]]", "\"At Lumen, since it sold its consumer fiber business to AT&T, growth comes from fiber routes for cloud and AI companies, with over 13.5 billion dollars of deals signed.\" [[dc_lumensale dc_lumen]]"],
             ["Backblaze", "B2 cloud storage, Computer Backup", "\"At Backblaze, storage costs 6.95 dollars per terabyte per month with free downloads up to three times the data stored, and B2 revenue grew 47% in the third quarter.\" [[dc_b2price dc_blze]]"],
             ["Micron, industrial engineer (Manassas)", "Memory chips; Manassas makes DDR4 and LPDDR4 [[dc_mumanassas]]", "\"At Micron, Manassas serves car, defense and industrial customers and has started 1-alpha DRAM production, so throughput and cycle time there matter.\""],
             ["Micron, AI product engineer", "DRAM, HBM and NAND memory chips [[dc_mu]]", "\"At Micron, record demand makes every engineering and planning decision worth more, so AI tools that teams actually adopt pay off quickly.\""],
             ["Legrand", "Electrical and digital building infrastructure", "\"At Legrand, data center sales grew close to 40% in the first nine months of 2026, so getting orders to data center customers on time is the job.\" [[dc_legrand9m]]"],
             ["Microsoft (site procurement)", "Azure; builds and runs its data centers [[dc_jobmsft]]", "\"At Microsoft, about 170 billion dollars of capital spending in 2026 means every campus, including Dulles and Manassas, needs materials bought and delivered on the construction schedule.\" [[dc_msft]]"],
-            ["AWS (Support Engineer II)", "Cloud services that customers rent [[dc_amzn]]", "\"At AWS, sales grew 39% in the third quarter of 2026 to 46 billion dollars, so I expect support and delivery teams to keep growing with customers' AI workloads.\""]
+            ["AWS (Support Engineer II)", "Cloud services that customers rent [[dc_amzn]]", "\"At AWS, sales grew 39% in the third quarter of 2026 to 46 billion dollars, so I expect support and delivery teams to keep growing with customers' AI workloads.\" [[dc_amzn]]"]
           ]
         }
       ],
@@ -134,7 +134,7 @@
         "Go deeper where the job needs it: \"Data center and colocation basics\", \"Capacity planning\", \"Lead times, stock and freight\", \"Data center construction and commissioning\" or \"Semiconductor fab basics\"."
       ],
       next: [
-        { q: "\"How does a cloud like AWS earn its money?\"", a: "It rents cloud services from data centers it builds or leases. In the third quarter of 2026, AWS had $46.0 billion of sales, up 39%, and $17.8 billion of operating income [[dc_amzn]]." },
+        { q: "\"How does a cloud like AWS earn its money?\"", a: "It rents computing, storage and other services from data centers it builds or leases. Most services are pay-as-you-go, billed for what a customer uses, and customers who commit to a set amount of use pay less (Savings Plans) [[dc_awsprice]]. In the third quarter of 2026, AWS had $46.0 billion of sales, up 39% from a year earlier, and $17.8 billion of operating income, up from $11.4 billion [[dc_amzn]]. On September 30, 2026, Amazon had about $578 billion of signed contract revenue still to earn, mostly AWS, over about 6 years on average [[dc_amzn10q]], and it expects about $220 billion of cash capital spending in 2026 [[dc_amzn]]." },
         { q: "\"Why does interconnection matter to us?\"", a: "Cross connects and cloud on-ramps make a building hard to leave, because a customer that moves loses its direct links. Most of CoreSite's 2026 news is new links, such as AWS 400G Direct Connect in Chicago [[dc_coresite]]." }
       ],
       q: "\"What do you know about our industry?\"",
@@ -154,7 +154,7 @@
       table: {
         head: ["Rule", "What it is, as of December 2026", "What it means for you"],
         rows: [
-          ["Dominion's GS-5 rate class (More important)", "From January 1, 2027, Dominion customers of 25 MW or more with a load factor (average use / peak use) of 75% or more pay for the higher of actual demand or a share of contracted demand: 60% for generation, 80 to 85 percent for transmission and distribution (the court opinion gives both). New customers sign 14-year contracts. Upheld December 23, 2026 [[dc_gs5]].", "Reserved but unused power costs money, so power forecasts matter more."],
+          ["Dominion's GS-5 rate class (More important)", "From January 1, 2027, Dominion customers of 25 MW or more with a load factor (average use / peak use) of 75% or more pay for the higher of actual demand or a share of contracted demand: 85% for transmission and distribution and 60% for generation, under the State Corporation Commission's (SCC) order of November 25, 2025 [[dc_sccgs5]]. The minimum covers existing customers too, except those served since before 2016; new customers sign 14-year contracts [[dc_sccfacts]]. The Supreme Court of Virginia upheld the order on December 23, 2026 (the court's own opinion; no news report found yet) [[dc_gs5]].", "Reserved but unused power costs money, so power forecasts matter more."],
           ["PJM capacity auctions (More important)", "PJM, which runs the grid for 13 states including Virginia, buys power plant capacity for future years, priced per MW-day. Four auctions in a row cleared at the price cap; the latest, posted December 22, 2026, was 16,313 MW short [[dc_pjm2627 dc_pjm2728 dc_pjm2829 dc_pjm2930]].", "Power costs rise, and new sites may wait for power."],
           ["Loudoun County zoning (More important)", "Since March 18, 2025, a new data center needs a special exception, a Board of Supervisors vote, instead of being allowed by right [[dc_lcstd]]. On November 17, 2026 the Board paused votes on data center and substation applications for up to 12 months, until new standards pass, expected in summer 2027 [[dc_lcpause]].", "Each new site needs a public vote, which adds time."]
         ]
@@ -165,19 +165,19 @@
       ],
       breaks: [
         "Reciting standards when the question is about power or approvals; no saved posting names one [[count]].",
-        "Giving one exact GS-5 share for transmission and distribution: the court opinion gives both 80% and 85% [[dc_gs5]].",
+        "Quoting 80% for GS-5 transmission and distribution. One witness in the court opinion used 80%, but the SCC's order set 85% [[dc_gs5 dc_sccgs5]].",
         "Calling the Loudoun pause a moratorium. The county says state law allows none; the pause delays votes within the 12 months that the law allows [[dc_lcland dc_lcpause]]."
       ],
       checks: [
         "Read PJM's newest auction post and Loudoun's newest data center news, and note one date from each [[dc_pjm2930 dc_lcpause]].",
-        "For a billing or capacity job, work the GS-5 example aloud: 100 MW contracted and 50 MW drawn is billed on 60 MW for generation and 80 to 85 MW for transmission and distribution."
+        "For a billing or capacity job, work the GS-5 example aloud: 100 MW contracted and 50 MW drawn is billed on 60 MW for generation and 85 MW for transmission and distribution [[dc_sccgs5]]."
       ],
       next: [
-        { q: "\"What does GS-5 change for a colocation provider like us?\"", a: "From 2027 the utility bills a large site for most of the power it reserves [[dc_gs5]]: the same contracted-versus-drawn gap the provider already manages with its customers." },
+        { q: "\"What does GS-5 change for a colocation provider like us?\"", a: "From 2027 the utility bills a large site for most of the power it reserves [[dc_sccgs5]]: the same contracted-versus-drawn gap the provider already manages with its customers." },
         { q: "\"Why doesn't PJM just buy more power?\"", a: "It is trying: a one-time backstop purchase of about 6,800 MW of new supply, on contracts of up to 15 years, has results due May 10, 2027 [[dc_pjmamend]]." }
       ],
       q: "\"What does Dominion's new GS-5 rate mean for this role?\"",
-      a: "GS-5 is Dominion's new rate class for customers of 25 megawatts or more that run at a load factor of 75% or more. Load factor is average use divided by peak use, and data centers run nearly flat, so most of them qualify. It starts on January 1, 2027, and the Supreme Court of Virginia upheld it on December 23, 2026. Each month, a customer pays for the higher of its actual demand or a set share of the demand it contracted: 60% for generation, and 80 to 85 percent for transmission and distribution, because the court opinion gives both numbers. New customers also sign 14-year contracts. So power that is reserved but not used now costs money. For this role, that makes the forecast behind every power contract worth more. In billing, I would check that each minimum charge matches the contract. In capacity planning, I would track contracted against drawn power for each site, and flag any site whose draw stays far below what it reserved.",
+      a: "GS-5 is Dominion's new rate class for customers of 25 megawatts or more that run at a load factor of 75% or more. Load factor is average use divided by peak use, and data centers run nearly flat, so most of them qualify. It starts on January 1, 2027, and in an opinion dated December 23, 2026 the Supreme Court of Virginia upheld the order that created it. Each month, a customer pays for the higher of its actual demand or a set share of the demand it contracted: 85% for transmission and distribution, and 60% for generation. New customers also sign 14-year contracts. So power that is reserved but not used now costs money. For this role, that makes the forecast behind every power contract worth more. In billing, I would check that each minimum charge matches the contract. In capacity planning, I would track contracted against drawn power for each site, and flag any site whose draw stays far below what it reserved.",
       basis: "know",
       s: "dc_gs5",
       deep: [

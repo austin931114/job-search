@@ -43,7 +43,7 @@ Live coding or a hands-on lab: no reports either way at Navy Federal. Take-home:
 
 ### Recruiter screen (More important)
 - Prepare the elevator pitch the guide asks for: who you are, your goals, what you add (as of 2026-12-23; [1]).
-- Expect your Kubernetes years, AKS or not, Azure or another cloud, the hybrid schedule in Vienna or Pensacola, Monday to Friday 8:00 to 4:30 (as of 2026-12; [4]). If asked about pay, give the same number you gave on the form (see the tracker note).
+- Expect your Kubernetes years, AKS or not, Azure or another cloud, the hybrid schedule in Vienna or Pensacola, Monday to Friday 8:00 to 4:30 (as of 2026-12; [4]). The posting gives no number of office days. If asked about pay, give the same number you gave on the form (see the tracker note).
 - Follow-up depth: not reported.
 
 ### Technical interview: Kubernetes and AKS operations (More important)
@@ -57,6 +57,7 @@ Live coding or a hands-on lab: no reports either way at Navy Federal. Take-home:
   - The pod autoscaler against the cluster autoscaler; requests and limits.
   - Give one team access to one namespace only (RBAC, Entra ID groups).
   - Terraform against Bicep; a bad Helm release and its rollback; what GitOps changes.
+- Know the news, because the posting names ingress controllers: the community Ingress NGINX project planned to end its maintenance in March 2026, and Microsoft said the NGINX in the AKS application routing add-on gets only critical security patches through November 2026, pointing users to the Gateway API (as of 2025-11; [13]). Expect "what would you move to, and how?"
 - Follow-up depth: not reported at Navy Federal. In DevOps rounds elsewhere you say your next check and the interviewer tells you what it shows [12]. Expect two or three "and then?" steps per problem [inferred from JD].
 - What a strong answer shows:
   - A calm order of checks with the signal each one gives (events, describe, logs, metrics).
@@ -70,7 +71,7 @@ Live coding or a hands-on lab: no reports either way at Navy Federal. Take-home:
 - Follow-up depth: not reported.
 
 ### Offer and background check (Less important)
-- Verbal offer from the recruiter, then a letter; the start waits on a background check of employment, education, criminal and credit history (as of 2026-12-23; [2]).
+- Verbal offer from the recruiter, then a letter; the start waits on a background check of employment, education, criminal and credit history (as of 2026-12-23; [2]). The FAQ says most checks finish within several business days (as of 2026-12-23; [2]).
 
 ## Values and the behavioral round (More important)
 
@@ -86,9 +87,9 @@ Live coding or a hands-on lab: no reports either way at Navy Federal. Take-home:
 
 - (More important) Navy Federal is a not-for-profit credit union for the military community, founded in 1933, with more than 15 million members, a workforce of over 25,000 and 383 locations (as of 2026-05; [3] [5]).
 - (More important) The team: platform engineering for Kubernetes, preferably AKS, working with application development, infrastructure and operations teams, in Vienna or Pensacola; 2 to 5 years asked; pay range $79,200 to $124,500 (as of 2026-12; [4]).
-- (More important) Technology workplace: No. 4 among large employers on Computerworld's 2026 Best Places to Work in IT; EVP and CIO Tony Gallardy was quoted (as of 2026-01; [6]).
+- (More important) Technology workplace: No. 4 among large employers on Computerworld's 2026 Best Places to Work in IT; Navy Federal's EVP and CIO was quoted (as of 2026-01; [6]).
 - Leadership: CEO Dietrich Kuhlmann, a retired Navy rear admiral, since 2024; assets $203.58 billion on March 31 (as of 2026-08; [8]).
-- Regulators: the CFPB's November 2024 overdraft order was terminated in mid-2025 (as of 2025-07; [9]).
+- Regulators: the CFPB's November 2024 overdraft order (more than $95 million) was terminated on 2025-07-01 (as of 2026-12-23; [9]).
 - Other 2026 news: Fortune's 100 Best Companies to Work For for the 15th year in a row (April) and support for members during federal shutdowns (as of 2026-12-23; [5] [7]). No layoffs found.
 
 ## Five questions to ask (More important)
@@ -117,15 +118,21 @@ In order of importance:
 - More important: [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: RBAC and identity are named.
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: scripting is named.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [DevOps and platform interviews, round by round](../../site/subject.html?id=rounds-devops) `rounds-devops`.
+- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
+- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the guide's top tip is to know what sets Navy Federal apart from other financial firms.
+- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Navy Federal asks you to avoid AI tools in interviews.
 - Less important: [Git](../../site/subject.html?id=git) `git`: GitOps is named; know branches and pull requests.
 - Less important: [CPU, memory and load](../../site/subject.html?id=load) `load`, [A web app that stays up](../../site/subject.html?id=design-cloud) `design-cloud`, [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive`, [ECS, ECR and EKS](../../site/subject.html?id=ecs-eks) `ecs-eks`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way at Navy Federal.
 - Less important: [Infrastructure design for SRE rounds](../../site/subject.html?id=design-infra) `design-infra`: rolling a change across a fleet in waves, as for an AKS upgrade across many clusters.
-- Less important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: how a member-owned credit union earns money, with a sentence for Navy Federal; for "why us".
+- Less important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: how a member-owned credit union earns money, with a sentence for Navy Federal; the facts for "why us" and for `ind-how`.
+- Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: only if a test link came after you applied; the FAQ says it must be done before the application counts.
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the posting gives the range; give the same number as on the form.
+- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the guide asks for a thank-you email to the recruiter the next day.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the start waits on a check of employment, education, criminal and credit history.
 - Can skip: none.
 
-Missing from the site: Azure DevOps pipelines and Bicep (two passing mentions each), because the posting names both; Dynatrace (no mention); AKS node pool upgrades in depth (three mentions).
+Missing from the site: Dynatrace (no mention), because the posting names it; AKS node image upgrades and node surge settings, because the posting names upgrades, patching and node pools. Now on the site: Azure Pipelines (stages, jobs, agents, service connections), Bicep (no state file, what-if), AKS system and user node pools, AKS version support and its automatic upgrades from June 1, 2027, Azure Monitor with Log Analytics and managed Prometheus and Grafana, and the end of Ingress NGINX patches on AKS, in the topic "Azure for a DevOps or platform job: AKS, Pipelines and Bicep" in [Azure operations](../../site/subject.html?id=azure); drains, version skew and PodDisruptionBudgets in the topic "Drains, upgrades and disruption budgets" in [Kubernetes: how it works](../../site/subject.html?id=k8s).
 
 ## Gaps and how to answer them (Less important)
 
@@ -140,12 +147,13 @@ Missing from the site: Azure DevOps pipelines and Bicep (two passing mentions ea
 1. Navy Federal Careers, "Your Guide to Interview Success", https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/interview-guidance, no date shown, read in a browser 2026-12-23. employer page
 2. Navy Federal Careers, "FAQs", https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs, no date shown, read in a browser 2026-12-23. employer page
 3. Navy Federal, "About Us", https://www.navyfederal.org/about.html, no date shown, read 2026-12-23. employer page
-4. Navy Federal, "Platform Engineer" (job 33977), https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/33977, posted 2026-12-09, ended 2026-12-23 05:00 UTC; saved copy from the public job feed in career-data/jds/040 read 2026-12-23. employer page
+4. Navy Federal, "Platform Engineer" (job 33977), https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/33977, posted 2026-12-09, ended 2026-12-23 05:00 UTC (the end of 2026-12-22 Eastern); saved copy from the public job feed in career-data/jds/040 read 2026-12-23; on 2026-12-23 the feed returned no record and the job page said the job is no longer available. employer page
 5. Navy Federal, "Annual Report 2026" (press release on the 2025 annual report), https://www.navyfederal.org/about/press-releases/2026-press-releases/Annual-Report-2026.html, 2026-05-12, read 2026-12-23. employer page
 6. Navy Federal, "Navy Federal Named #4 on Computerworld's 2026 Best Places to Work in IT List", https://www.navyfederal.org/about/press-releases/2026-press-releases/best-place-to-work-in-it-2026.html, 2026-01-12, read 2026-12-23. employer page
 7. Navy Federal, "2026 Press Releases", https://www.navyfederal.org/about/press-releases/2026-press-releases/, read 2026-12-23. employer page
-8. Virginia Business, "Banking and finance 2026: Dietrich Kuhlmann" (title taken from the page address), https://virginiabusiness.com/banking-finance-2026-dietrich-kuhlmann/, 2026-08-30, read 2026-12-23. news
-9. CFPB, "Navy Federal Credit Union" (enforcement action, overdraft, 2024), https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union-overdraft-2024/, order terminated 2025-07-01, read as a search summary 2026-12-23. news
+8. Virginia Business, "Banking | Finance 2026: Dietrich Kuhlmann", https://virginiabusiness.com/banking-finance-2026-dietrich-kuhlmann/, 2026-08-30, read 2026-12-23. news
+9. CFPB, "Navy Federal Credit Union" (enforcement action, overdraft, 2024), https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union-overdraft-2024/, order of 2024-11-07, terminated 2025-07-01, read 2026-12-23. news
 10. This repository, evaluation report 040, ../reports/040-navy-federal-platform-2026-12-18.md, 2026-12-18, read 2026-12-23. other
 11. Glassdoor, "Navy Federal Credit Union Interview Questions", https://www.glassdoor.com/Interview/Navy-Federal-Credit-Union-Interview-Questions-E7281.htm, 5 reports used, read as search summaries 2026-12-23 (the page itself could not be opened). candidate report
 12. This repository, study sheet "DevOps, SRE or platform engineer", ../../site/prepare.html?job=devops (12 reports at other employers, research notes 23 and 30), read 2026-12-23. other
+13. AKS Engineering Blog (Microsoft), "Update on the Azure Kubernetes Service (AKS) Application Routing add-on, the Ingress API, and Ingress-NGINX", https://blog.aks.azure.com/2025/11/13/ingress-nginx-update, 2025-11-13, read 2026-12-23. other

@@ -3533,7 +3533,7 @@ window.BEHAVIORAL = {
    "theme": "Your strengths",
    "emp": [],
    "values": [],
-   "tip": "**Less important.** Asked at Capital One, Intel, Apple and Netflix, and it pairs with the weakness question (see the prompt on a weakness you are working on). Answer in about a minute. Name two strengths that the posting asks for, each with one real result as proof, then one sentence on why that makes you a fit for this job. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**More important.** Asked at Capital One, Intel, Apple and Netflix, and it pairs with the weakness question (see the prompt on a weakness you are working on). Answer in about a minute. Name two strengths that the posting asks for, each with one real result as proof, then one sentence on why that makes you a fit for this job. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
    "look": [
     "Two strengths that the posting asks for.",
     "One real result as proof for each.",
@@ -3548,7 +3548,7 @@ window.BEHAVIORAL = {
     "Strength two: 'I am also good at [strength]: [one result].'",
     "The fit: 'This job needs [what the posting says], and that is what I have done.'"
    ],
-   "why": "**Less important.** Two strengths the posting asks for, each with one real result, and why that makes you a fit.",
+   "why": "**More important.** Two strengths the posting asks for, each with one real result, and why that makes you a fit.",
    "follow": [
     {
      "q": "How would your supervisor rate you?",
@@ -3581,7 +3581,7 @@ window.BEHAVIORAL = {
    "theme": "Ethics: what would you do?",
    "emp": [],
    "values": [],
-   "tip": "**Less important.** A hypothetical, asked at Capital One, Google, Nvidia and Snowflake. Practice on the four cases that were reported: a plan to use AI to profile people coming into a bank branch; a customer who offers you free concert tickets as thanks; a customer auditing your site who might see a process problem; a salesperson who says something untrue on a customer call. Buyers report three more: a manager who asks you to skip the quotes for a favored supplier, a supplier who offers a gift or a dinner, and a vendor who suggests meeting off site. Most purchasing policies require competitive quotes above a set amount and a written reason for using a single source, and limit gifts from suppliers, so read the employer's own policy. For each, ask one clarifying question, give your decision, and name the rule behind it: the employer's code of conduct, the law, or honesty with the customer. Then say whether you have been in a situation like it. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**More important.** A hypothetical, asked at Capital One, Google, Nvidia and Snowflake. Practice on the four cases that were reported: a plan to use AI to profile people coming into a bank branch; a customer who offers you free concert tickets as thanks; a customer auditing your site who might see a process problem; a salesperson who says something untrue on a customer call. Buyers report three more: a manager who asks you to skip the quotes for a favored supplier, a supplier who offers a gift or a dinner, and a vendor who suggests meeting off site. Many purchasing policies require competitive quotes above a set amount and a written reason for using a single source, and limit gifts from suppliers, so read the employer's own policy. For each, ask one clarifying question, give your decision, and name the rule behind it: the employer's code of conduct, the law, or honesty with the customer. Then say whether you have been in a situation like it. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
    "look": [
     "One clarifying question before the answer.",
     "A clear decision, said plainly.",
@@ -3601,7 +3601,7 @@ window.BEHAVIORAL = {
     "Tell: 'I would tell [my manager, the compliance team] [before or right after].'",
     "Past case: 'I have [or have not] been in a similar spot: [one sentence, if it is real].'"
    ],
-   "why": "**Less important.** One clarifying question, a clear decision, the rule behind it, who you tell, and whether you have been in a situation like it.",
+   "why": "**More important.** One clarifying question, a clear decision, the rule behind it, who you tell, and whether you have been in a situation like it.",
    "follow": [
     {
      "q": "What if the risk is inferred from looks or clothing, rather than from known facts?",
@@ -3638,13 +3638,14 @@ window.BEHAVIORAL = {
    "theme": "AI in your own work",
    "emp": [],
    "values": [],
-   "tip": "**Less important.** Asked at Google and Nvidia; Google also asked how you use AI in your personal life, and Nvidia which measures showed that AI helped. Name one real task, the tool, and how you checked the output. Then give a measure that shows it helped, set before you started, with the values before and after and the period. For the rules on AI during an interview, see the subject AI tools, in the interview and at work. Use only real events.",
+   "tip": "**More important.** Asked at Google, Nvidia and Salesforce; Google also asked how you use AI in your personal life, Nvidia which measures showed that AI helped, and Salesforce, in the same question, how you manage a team (see the prompt on leading people). Name one real task, the tool, and how you checked the output. Then give a measure that shows it helped, set before you started, with the values before and after and the period. For the rules on AI during an interview, see the subject AI tools, in the interview and at work. Use only real events.",
    "look": [
     "One real task, the tool, and what it did.",
     "How you checked the output before anyone relied on it.",
     "A measure set before the start, such as time per task, error rate or cost per run.",
     "The values before and after, and over what period.",
-    "What a person still approves."
+    "What a person still approves.",
+    "One time the output was wrong, how you caught it, and what you changed since."
    ],
    "avoid": [
     "Saying you use AI for everything, with no example.",
@@ -3655,9 +3656,10 @@ window.BEHAVIORAL = {
     "The task: 'I use [tool] to [task].'",
     "The check: 'Before I use the output I [how you check it].'",
     "The measure: 'I tracked [measure]. It went from [before] to [after] over [period].'",
-    "The limit: 'A person still [approves what], because [reason].'"
+    "The limit: 'A person still [approves what], because [reason].'",
+    "The lesson: 'Once it [what it got wrong]. I caught it by [check], and since then I [what you changed].'"
    ],
-   "why": "**Less important.** One real task, the tool, how you checked the output, and a measure with before and after values.",
+   "why": "**More important.** One real task, the tool, how you checked the output, a measure with before and after values, and one time it was wrong.",
    "follow": [
     {
      "q": "Have you worked on AI agents?",
@@ -7921,7 +7923,7 @@ window.BEHAVIORAL = {
     "amzn-right",
     "amzn-trust"
    ],
-   "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). End with the Reflection: one habit you use since, and a later time it helped.",
+   "tip": "**More important.** A Meta reliability loop asked this in 2025 (research/44). End with the Reflection: one habit you use since, and a later time it helped.",
    "look": [
     "You said so quickly and plainly.",
     "You fixed what it had cost.",
@@ -7949,7 +7951,7 @@ window.BEHAVIORAL = {
     "amzn-backbone",
     "amzn-trust"
    ],
-   "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). End with the Reflection: what you would do the same way next time, and what you would change.",
+   "tip": "**More important.** Google, Meta and Bloomberg reliability loops and a desktop support interview asked this in 2024 to 2026 (research/44). End with the Reflection: what you would do the same way next time, and what you would change.",
    "look": [
     "You described their view fairly.",
     "Data, a test or the person who decides settled it.",
@@ -7977,7 +7979,7 @@ window.BEHAVIORAL = {
     "amzn-results",
     "amzn-ownership"
    ],
-   "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). End with the Reflection: how you set targets since.",
+   "tip": "**More important.** Candidates for Microsoft's customer success account manager role report this question (research/44). End with the Reflection: how you set targets since.",
    "look": [
     "You told people early, with a new date or plan.",
     "You cut or changed something on purpose.",
@@ -8005,7 +8007,7 @@ window.BEHAVIORAL = {
     "amzn-trust",
     "amzn-learn"
    ],
-   "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). Microsoft's careers page asks for this kind of growth mindset story.",
+   "tip": "**More important.** An IT analyst interview asked this in 2024 (research/44), and Microsoft's careers page asks for this kind of growth mindset story.",
    "look": [
     "You checked whether it was right before you reacted.",
     "You changed something specific.",
@@ -8033,7 +8035,7 @@ window.BEHAVIORAL = {
     "amzn-ownership",
     "amzn-bias"
    ],
-   "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). Say what you had ruled out before you asked.",
+   "tip": "**More important.** Datadog support asked this in 2024, and an Apple reliability hiring manager and a county analyst interview in 2025 (research/44). Say what you had ruled out before you asked.",
    "look": [
     "You tried, read and tested first.",
     "You asked at the right moment, with what you had ruled out.",

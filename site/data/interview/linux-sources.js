@@ -174,7 +174,7 @@ window.INTERVIEW.linux = {
     "u-last": { t: "Ubuntu 26.04: util-linux without the program last", u: "https://changelogs.ubuntu.com/changelogs/pool/main/u/util-linux/util-linux_2.41.3-3ubuntu2/changelog" },
     "u-wtmpdb": { t: "Ubuntu 26.04: the files of the package wtmpdb, with /usr/bin/last", u: "https://packages.ubuntu.com/resolute/amd64/wtmpdb/filelist" },
     "sd-259": { t: "systemd: release notes of version 259", u: "https://github.com/systemd/systemd/releases/tag/v259" },
-    "m-last": { t: "man page: last(1)", u: "https://man7.org/linux/man-pages/man1/last.1.html" },
+    "m-last": { t: "man page: last(1), util-linux", u: "https://man7.org/linux/man-pages/man1/last.1@@util-linux.html" },
     "m-limits": { t: "man page: limits.conf(5)", u: "https://man7.org/linux/man-pages/man5/limits.conf.5.html" },
     "m-logrotate": { t: "man page: logrotate(8)", u: "https://man7.org/linux/man-pages/man8/logrotate.8.html" },
     "m-lsblk": { t: "man page: lsblk(8)", u: "https://man7.org/linux/man-pages/man8/lsblk.8.html" },
@@ -457,6 +457,10 @@ window.INTERVIEW.linux = {
     "mdb-prod": { t: "MongoDB docs: Production notes for self-managed deployments", u: "https://www.mongodb.com/docs/manual/administration/production-notes/" },
     "mdb-tcmalloc": { t: "MongoDB docs: TCMalloc performance optimization", u: "https://www.mongodb.com/docs/manual/administration/tcmalloc-performance/" },
     "oci-rules": { t: "Oracle Cloud docs: Security rules", u: "https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/securityrules.htm" },
-    "oci-console": { t: "Oracle Cloud docs: Instance console connections", u: "https://docs.oracle.com/en-us/iaas/Content/Compute/References/serialconsole.htm" }
+    "oci-console": { t: "Oracle Cloud docs: Instance console connections", u: "https://docs.oracle.com/en-us/iaas/Content/Compute/References/serialconsole.htm" },
+    // Added by the review of 2026-12-23. Each page was opened and checked that day.
+    "m-sigaction": { t: "man page: sigaction(2) (SEGV_MAPERR and SEGV_ACCERR)", u: "https://man7.org/linux/man-pages/man2/sigaction.2.html" },
+    "u-aptfile": { t: "Ubuntu man page: apt-file(1)", u: "https://manpages.ubuntu.com/manpages/noble/en/man1/apt-file.1.html" },
+    "gl-arch": { t: "GitLab docs: GitLab architecture overview (GitLab Shell asks the GitLab API)", u: "https://docs.gitlab.com/development/architecture/" }
   }
 };

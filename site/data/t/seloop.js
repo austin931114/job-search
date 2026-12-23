@@ -396,7 +396,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "account-executive"
     ],
     "topics": [
-      "seloop"
+      "seloop",
+      "salesops"
     ],
     "roles": [
       "solutions"
