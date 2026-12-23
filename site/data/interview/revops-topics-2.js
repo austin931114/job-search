@@ -237,7 +237,8 @@
       ],
       next: [
         { q: "\"How do you know your matching found the real duplicates?\"", a: "Test it on pairs whose answer I know, including look-alikes that must not merge, and count both kinds of mistake." },
-        { q: "\"Two records have different phone numbers. Which do you keep?\"", a: "The one from the more trusted source, or the newer one with evidence. Keep the other in a note or a second field, don't throw it away." }
+        { q: "\"Two records have different phone numbers. Which do you keep?\"", a: "The one from the more trusted source, or the newer one with evidence. Keep the other in a note or a second field, don't throw it away." },
+        { q: "\"What would you watch after the new duplicate rule goes live?\"", a: "Blocked saves by user and by integration, new duplicates per week, and complaints. A rule that blocks a nightly load can fail without anyone noticing, so start with alerts and a report, then block." }
       ],
       q: "\"We think 10% of our accounts are duplicates. How would you clean them up?\"",
       a: "I'd go in four steps, and I'd change nothing until the last one. First, measure: normalize names, addresses, phones and websites, then group records that match on strong keys, such as the same address and phone, and on weaker ones, such as a similar name in the same city. Second, sort the groups. Clear duplicates go in one list. Close calls, like the same website but different addresses, go to a review list, because they're often separate locations of one company. Those need a parent account, not a merge. Third, choose a survivor for each group: the record with won deals and billing history first, then the oldest. I'd copy any values the survivor lacks before merging. Fourth, merge in small batches, starting with the clearest groups, keep a map of every merged ID to its survivor, and recount afterwards to check the result. I'd also add a rule to stop new duplicates.",
@@ -277,7 +278,9 @@
         "Prepare a story about data that you made easier to keep clean."
       ],
       next: [
-        { q: "\"Sellers say the CRM is a waste of time.\"", a: "Ask which fields they fill in that nobody uses, remove those, and give them something back: a list of their accounts with new signals, for example." }
+        { q: "\"Sellers say the CRM is a waste of time.\"", a: "Ask which fields they fill in that nobody uses, remove those, and give them something back: a list of their accounts with new signals, for example." },
+        { q: "\"Which fields would you remove?\"", a: "The ones nobody uses: fields that appear in no report, rule or integration, and are rarely filled. Ask the owner of each report first, and hide a field before you delete it." },
+        { q: "\"How would you know the sellers use it more?\"", a: "A few numbers before and after: the share of open deals updated in the last 14 days, the share with a close date in the future, and how many managers run their deal reviews from the CRM." }
       ],
       q: "\"Our pipeline report has deals with close dates in the past. How do you fix it for good?\"",
       a: "First the ones there now. I'd pull every open deal with a close date in the past, group them by owner, and send each owner their list with a deadline: update the date and stage, or close the deal as lost. Deals whose owner has left go to their manager. Then I'd make it hard to happen again. A weekly report of open deals with past close dates goes to each manager, so they can follow up in their deal reviews. In the forecast, those deals shouldn't count until they're updated. I'd be careful with a validation rule that blocks saves on these deals, because it can also block other updates and integrations. So I'd test it in a sandbox first. After a month I'd measure the number of stale deals each week, and report whether it's going down.",
@@ -308,7 +311,8 @@
         "**Duplicate rules can block a script.** Through the API, a rule set to alert blocks the save, unless the call says to allow it. [[sf_duprules sf_dupheader]]",
         "**Moving owners by API moves only the record.** A script that changes 5,000 account owners leaves their contacts and open deals with the old owner unless it moves them too. [[sf_owner]]",
         "**Keep IDs as text.** Codes such as 015009 lose their leading zero when a tool reads them as numbers.",
-        "**Large loads.** Salesforce suggests Bulk API 2.0 above 2,000 records, and sending only the fields that change. [[sf_ldv]]"
+        "**Large loads.** Salesforce suggests Bulk API 2.0 above 2,000 records, and sending only the fields that change. [[sf_ldv]]",
+        "**Limits per transaction.** Salesforce caps what one transaction can do, and calls the caps governor limits. A trigger, code that runs when records are saved, gets the records in batches of 200, and synchronous Apex, Salesforce's own code, may run 100 SOQL queries and 150 DML calls (inserts, updates and deletes) per transaction. [[qb4_th_bulk]] So an automation that works on one record can fail on a load. A prep site's list for solutions architects asks how you work within these limits. [[qb4_prepfully]]"
       ],
       breaks: [
         "A job that creates new records on every run, so a rerun doubles them.",
@@ -321,6 +325,7 @@
         "Practice: \"Move 5,000 accounts to new owners by Friday.\" What do you ask before you start?"
       ],
       next: [
+        { q: "\"Your automation works on one record and fails when 5,000 are loaded. Why?\"", a: "Triggers get the records in batches of 200, and each transaction has caps, such as 100 SOQL queries, so code that queries or saves once per record runs out. Query once for the whole batch, and save in one call. [[qb4_th_bulk]]" },
         { q: "\"The job failed halfway. What now?\"", a: "Check which records changed from the log, fix the cause, and rerun. If it is safe to run twice, the rerun only does the rest." },
         { q: "\"How do you undo it?\"", a: "Load the backup of the changed fields for the records in the log, then check a sample by hand." }
       ],
@@ -449,7 +454,7 @@
       group: "case",
       imp: "more",
       title: "Find the bottleneck, and recommend one thing",
-      terms: ["stage-conversion", "customer-cohort", "trade-off"],
+      terms: ["stage-conversion", "customer-cohort", "trade-off", "operating-model", "gross-margin"],
       see: "bi#t-case",
       what: "Most cases end the same way: a business number moved or a team wants to grow, and you must find where the problem is and recommend one thing. Clipboard says there is rarely one right answer, and asks you to show your work, explain trade-offs, state your assumptions and note the questions you would ask. [[clip_hire]]",
       table: {
@@ -465,7 +470,10 @@
       why: "A case of some kind is in 16 of 21 descriptions, and 5 of 21 ask you to analyze go-to-market data and recommend. [[count]] A candidate's report, which we read only as a Glassdoor search summary, says Rippling's case asked for bottlenecks in go-to-market data. [[count g_rippling]] A reply on Blind about preparing for LinkedIn's sales strategy and operations case advises structure, thought process and data mindset. [[b_linkedin]]",
       more: [
         "**Start with the answer.** Open the presentation with your recommendation and the one number behind it. Then show how you got there.",
-        "**Data traps are part of the test.** Duplicates that inflate counts, deals with close dates in the past, renamed stages, and a period that is not complete yet. Name the ones you found and what you did."
+        "**Data traps are part of the test.** Duplicates that inflate counts, deals with close dates in the past, renamed stages, and a period that is not complete yet. Name the ones you found and what you did.",
+        "**Weighing points of view.** One final-round case at Okta looked at how the candidate weighed different points of view (one report, December 2024, for a senior title). [[qb4_g_okta]] When a case gives you views that disagree, write down each side's goal, its evidence and what it gives up. Then recommend one, say what result would change your mind, and say how you would tell the side that loses.",
+        "**A case on an operating model.** One Rippling implementation case asked for an operating model (one report, about 2024). [[qb4_g_rippling_ops]] An **operating model** says how a team is set up to do its work: the customer segments, who owns each step and each handoff from first contact to a live, renewing customer, how many accounts one person can carry, the weekly and monthly meetings, and the three numbers that show it works.",
+        "**Margin on a deal.** One Salesforce sales operations report (Tokyo, March 2024) asked metric questions, such as the margin on a deal. [[qb4_g_sftokyo]] **Margin** is profit divided by price, and **markup** is profit divided by cost. [[qb4_psu_markup]] A $100 deal that costs $60 has a 40% margin and a 66.7% markup. At 10% off, the profit per deal falls from $40 to $30, so it takes 40 / 30 = 1.33 times the deals to earn the same (worked out)."
       ],
       breaks: [
         "Describing the data without a recommendation.",
@@ -479,7 +487,8 @@
       ],
       next: [
         { q: "\"What if you're wrong?\"", a: "Say what would show it early, and make the first step small enough to undo." },
-        { q: "\"What would you need to be more sure?\"", a: "Name one piece of data you didn't have, and what it would change." }
+        { q: "\"What would you need to be more sure?\"", a: "Name one piece of data you didn't have, and what it would change." },
+        { q: "\"The sales leader disagrees and wants the focus on large hospitals. What do you do?\"", a: "Put both options side by side: each one's goal, evidence and cost. Keep my recommendation if the numbers support it, say what result would change it, and agree on a date to look again." }
       ],
       q: "\"Here is a year of deals. Where should sales focus next quarter?\"",
       a: "I'd begin by checking the data, because it decides whether the answer is right. How many deals, how many duplicates, which fields are empty, and whether the last quarter is complete. Then I'd split the results to find where we win. By segment: which customer sizes and industries have the highest win rate and the largest deals. By source: which channels bring deals that close. And by stage: where deals from each segment get lost. Say mid-size clinics win 35% of the time with a short sales cycle, while large hospitals win 10% and take nine months. Then my recommendation would be to put more of next quarter's effort on mid-size clinics, with the expected effect in pipeline and bookings. I'd state the risks, such as a small sample in one segment, and the assumptions I made. And I'd end with two questions I'd ask the sales leaders, because they know things the data doesn't.",

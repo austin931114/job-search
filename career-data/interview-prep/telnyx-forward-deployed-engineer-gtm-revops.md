@@ -38,7 +38,7 @@ For this seat the manager is likely from RevOps or GTM engineering, and the tech
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter call (More important)
-- What they probe: background and logistics ([11]) [candidate reports only]; for this job also your work location, pay in USD and authorization. Your green card answers the authorization and sponsorship questions, and the OFAC question does not affect you (as of 2026-12-23; [1] [2]).
+- What they probe: background and logistics ([11]) [candidate reports only]; for this job also your work location, pay in USD and work authorization; the form also asks about sponsorship and sanctioned countries (as of 2026-12-23; [1] [2]). Have one plain sentence ready on your status.
 - Reported questions: none for this role; follow-up depth not reported. Likely [inferred from JD]: why a GTM role after data and AI engineering; which agent you shipped that acts on its own; your pay range.
 - Your angle: confirm US remote and any travel; ask the steps, whether the technical step is a take-home or live, and whether AI tools are allowed. Pay is not posted, so ask for the band before you name a number (see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay)).
 

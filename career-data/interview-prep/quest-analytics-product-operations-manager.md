@@ -14,7 +14,7 @@
 
 ## The 15-minute version (More important)
 
-- Travel first: the posting calls the role remote, with Virginia among its preferred states, but the form says it "requires in-person attendance in Overland Park, KS for interviews, orientation, and quarterly meetings" (as of 2026-12-23; [1] [2]). That is more than your Northern Virginia or fully remote rule allows. Ask the recruiter which steps are in person, who pays for travel, and how long the quarterly visits are, and decide before the later rounds.
+- Travel first: the posting calls the role remote, with Virginia among its preferred states, but the form says it "requires in-person attendance in Overland Park, KS for interviews, orientation, and quarterly meetings" (as of 2026-12-23; [1] [2]). That goes beyond fully remote, so decide whether trips to Kansas fit your Northern Virginia or fully remote rule. Ask the recruiter which steps are in person, who pays for travel, and how long the quarterly visits are, and decide before the later rounds.
 - Cameras and AI: cameras must be on in all virtual interviews, and candidates who cannot or will not "may not be considered"; Quest may use resume matching and "AI-generated interview summaries", with people making the decisions (as of 2026-12-11; [1]). Answer in short, complete sentences that survive a summary.
 - What decides it: whether you can run the product team's operating system for the Chief Product Officer: "operational excellence and continuous improvement across the Product Development Life Cycle (PDLC)", planning, portfolio reviews, prioritization, operating metrics, and AI automation of the team's own work, "without introducing unnecessary processes or bureaucracy" (as of 2026-12-11; [1]).
 - How Quest tests: six printed steps that "may vary by role" ([1]). For other Quest roles, one 2025 candidate had at least 6 remote group rounds with much the same questions, and a 2026 candidate had many rounds and found them easy (as of 2026-12-23; [16]) [candidate reports only].
@@ -33,7 +33,7 @@ Typical: six printed steps; reports for other Quest roles run from about 3 weeks
 | 3 | Hiring manager video interview | Video, cameras on | Probably the Chief Product Officer, whom the role reports to | Fit with the CPO's plans | [1]; [inferred from JD] |
 | 4 | Team and/or panel interviews | Possibly in Overland Park | Product managers, perhaps Engineering, Commercial and Client Services | Collaboration, influence | [1] [2]; [inferred from JD] |
 | 5 | Assessment, presentation or case study, "if applicable" | Not stated | Not stated | Structure, business sense | [1] |
-| 6 | Reference checks via SkillSurvey | An online survey your references fill in | Your references | Track record | [1] |
+| 6 | Reference checks via SkillSurvey | Through SkillSurvey; format not stated | Your references | Track record | [1] |
 | 7 | Final interview with executive leadership | Not stated | Executives | Judgment, fit | [1] |
 
 ## What each round tests, and how to prepare (More important)

@@ -567,12 +567,12 @@ By topic tag, ordered by the Shallow and Missing rows left after:
    - Answers: part 3.13. Subject: `ai-tools`, where `aieng#ps-prompt` sits. *More important (a small fix).*
 4. **AI-032, a recommendation system that uses AI (Missing).**
    - Neither new guide has it.
-   - Answers: part 3.2, "Also missing in this tag". The design has candidates from a nearest-neighbor index, then a ranking model, recall at k and NDCG offline, an A/B test online, and a plan for cold start.
+   - Answers: part 3.2, "Also missing in this tag". The design has candidates from a nearest-neighbor index, then a ranking model, recall at k and NDCG (a score that rewards putting the best items first) offline, an A/B test online, and a plan for cold start.
    - Where: a new topic in the design group of `site/data/interview/aieng-topics-3.js`. Subject: `ml`. *Less important (one report).*
 5. **AI-015, a speech-to-text take-home that must handle audio as it arrives (Missing).** Nothing on the site covers this. A short answer:
    - Read the audio in small chunks, a second or two each. Transcribe a sliding window with a little overlap.
    - Show partial text at once, and fix it as final when a pause ends the segment. A voice activity detector finds the pauses.
-   - Several speakers at once: give each stream its own buffer and state, and process the streams concurrently. If the speakers share one channel, label who spoke with diarization.
+   - Several speakers at once: give each stream its own buffer and state, and process the streams concurrently. If the speakers share one channel, a second model labels who spoke when (speaker diarization).
    - To make it faster: stop transcribing the whole buffer again, use a smaller model, and batch the chunks of many streams on one GPU.
    - Where: a follow-up in `aieng#a-loop` or a drill. Subject: `takehome`. *Can skip (one report).*
 6. **AI-069, an ML model's output against the retrieved documents (Shallow).**

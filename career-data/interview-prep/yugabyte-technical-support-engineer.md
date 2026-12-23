@@ -39,7 +39,7 @@ Typical: about 4 to 8 weeks from application, by arithmetic on Yugabyte's own nu
 ### Recruiter screen (More important)
 - Reported (2021, older source): motivation for joining Yugabyte, "tell me about yourself", and a project you are proud of; the reviewer advised reading the job description closely ([25]) [candidate reports only]. Follow-up depth: not reported.
 - What they probe [inferred from JD]: why support after engineering; Central Time preference and the Monday to Friday shift; pay of USD 90,000 to 120,000, which includes variable pay for some roles (as of 2026-12-23; [1]). The sponsorship paragraph covers only new H-1B visas, so a green card raises no issue ([1]).
-- What a strong answer shows: a proud project told in the posting's note shape: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read to all 301).
+- A strong answer: a proud project in the posting's note shape: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read to all 301).
 
 ### Behavioral or hiring manager (More important)
 - What they probe [inferred from JD]: jumping in on unclaimed work; being comfortable not knowing the answer yet; asking for help when stuck and helping others; writing notes every time (as of 2026-12-23; [1]).
@@ -156,4 +156,4 @@ All read 2026-12-23 unless stated; Glassdoor and LeetCode pages were read as sea
 31. Repository file: career-data/interview-prep/story-bank.md. other
 32. Repository file: site/data/t/incident.js (the incident lead term). other
 
-Searches with no result (2026-12-23): 1point3acres "Yugabyte 面经"; Glassdoor support reports after 2021, India included; Cockroach Labs support reports from 2025 or 2026.
+Searches with no result (2026-12-23): 1point3acres "Yugabyte 面经"; Glassdoor support reports after 2021; Cockroach Labs support reports from 2025 or 2026.

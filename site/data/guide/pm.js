@@ -3661,7 +3661,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**S-curve**: cost or progress added up over time. It is flat at the start and the end and steep in the middle. Spread the remaining cost and billing over the schedule to get the cash flow.",
           "**Schedule of values**: the contract price split into billable lines, approved before the first payment. Each monthly pay application bills progress against it. On AIA contracts the forms are G702, the cover sheet, and G703, the continuation sheet with the lines.",
           "**Retainage**: part of each payment held back until the work is finished, usually per line.",
-          "**Overbilling** means billing ahead of the work done; **underbilling** is the reverse. Correct overbilling in the next pay application, and tell the client if a report overstated progress."
+          "**Overbilling** means billing ahead of the work done; **underbilling** is the reverse. When a pay application billed more than the work in place, correct it in the next one, and tell the client if a report overstated progress. On a contractor's monthly WIP schedule some overbilling is normal; see Worked example: over and under billing in Cost forecasting, billing and month-end."
         ]
       },
       {

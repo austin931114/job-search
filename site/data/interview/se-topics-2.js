@@ -371,12 +371,12 @@
     {
       id: "assessment",
       group: "tech",
-      imp: "less",
+      imp: "more",
       title: "Online tests",
       terms: ["edge-case", "big-o"],
       see: "web#t-code-cs",
       what: "This is a test that you take alone, before or after the first call. It can be a personality test, work situations, multiple choice about the cloud, or timed code. Most of the ones we found are at a few employers.",
-      why: "19 of the 76 reports have one, and 8 of those are at Amazon or AWS. [[tally]] For forward deployed jobs, 3 of 10 named employers use a timed coding test: ElevenLabs, Palantir and Salesforce. [[tally_fde]] None of the 20 solutions engineer loops that print their steps has one. But Veeva requires a personality test in every one of its presales consultant postings that print their steps, 19 of its 32 on 2026-12-23. [[tally_se veeva]] So it stays Less important in general. If you apply to one of these employers, treat it as More important.",
+      why: "19 of the 76 reports have one, and 8 of those are at Amazon or AWS. [[tally]] For forward deployed jobs, 3 of 10 named employers use a timed coding test: ElevenLabs, Palantir and Salesforce. [[tally_fde]] None of the 20 solutions engineer loops that print their steps has one. But Veeva requires a personality test in every one of its presales consultant postings that print their steps, 19 of its 32 on 2026-12-23. [[tally_se veeva]] The question bank of 2026-12-23 (research note 45) has 12 of 417 rows on these tests, at AWS, Shopify, ElevenLabs, Palantir, Scale AI, Epic, Ramp and Govini. [[qb2_bank]] Where one is required, it comes before every interview and can end the process. So it is More important: ask the recruiter early whether your job has one, and which kind.",
       table: {
         head: ["Kind", "What it checks", "Where we saw it"],
         rows: [
@@ -385,7 +385,10 @@
           ["Work situations", "Decisions with a chart, a customer or a queue of tasks. 20 to 60 minutes", "AWS [[aws_hire]]"],
           ["Cloud knowledge", "Short cases on computing, networks, storage and security. Harder than the Associate exam, easier than the Professional one", "AWS [[raj ac_aws]]"],
           ["Timed code", "Algorithm tasks, sometimes with SQL or an API call", "Scale AI, Palantir [[c_scale ac_pal]]. ElevenLabs, 60 minutes on CodeSignal [[ac_eleven]]. Salesforce, on HackerRank in one report [[sc_sf]]"],
-          ["An online assessment, then a craft assessment", "Not described in the posting", "Shopify, for partner solutions architects [[shopify_psa]]"]
+          ["An online assessment, then a craft assessment", "The posting does not describe the online test. The craft assessment looks at your path toward mastery of your craft, and how you could grow broader and deeper", "Shopify, for partner solutions architects [[shopify_psa]]"],
+          ["Timed code with hidden tests", "Three problems in about 105 minutes: SQL, an API task and a coding problem, decided by tests that you cannot see. An intern test had one problem in three growing parts", "Palantir, two reports [[qb2_pal_hr qb2_pal_hr3]]"],
+          ["Aptitude", "Quick math, logic and coding. The candidate says that it carried about 95% of the decision", "Epic, for integration engineers, one report [[qb2_epic]]"],
+          ["A take-home exam", "Two coding questions, one question to answer in writing, and theory questions with choices", "Salesforce, for AI engineers, one report [[qb2_sf_exam]]"]
         ]
       },
       breaks: [
@@ -396,10 +399,17 @@
       checks: [
         "Read the invitation for the length, the kind and the deadline. Then choose a quiet hour.",
         "For Amazon, read the Leadership Principles first, and practice with the work situations on this site.",
-        "For timed code, do two practice tests with a clock in the same week, not a month of puzzles."
+        "For timed code, do two practice tests with a clock in the same week, not a month of puzzles.",
+        "Before you submit code, run your own edge cases: an empty input, one item, two equal items, the largest size in the task. Hidden tests decide many of these tests. [[qb2_pal_hr]]",
+        "Split the time before you start. With three problems in 105 minutes, give each about 30 minutes and keep 15 to check. Move on when one is stuck.",
+        "For an aptitude test, do one free practice set of number and logic questions with a timer, to learn the pace. Do not try to learn the questions.",
+        "Do not assume that a test comes. Two 2026 Amazon architect candidates were not given one. [[qb2_amz_cloud]]"
       ],
       next: [
-        { q: "\"May I use notes or AI?\"", a: "Read the rules of that test. If they say nothing, ask the recruiter in writing." }
+        { q: "\"May I use notes or AI?\"", a: "Read the rules of that test. If they say nothing, ask the recruiter in writing." },
+        { q: "\"How did you check your code before you sent it?\"", a: "I wrote my own small cases first: an empty input, one item, two equal items, the largest size in the task. I worked out each answer by hand and compared. Passing the visible examples proves little when hidden tests decide. [[qb2_pal_hr]]" },
+        { q: "\"You ran out of time on the last problem. What did you hand in?\"", a: "The simple version that passes the small cases, with a comment on the faster idea and its cost. A slow answer that passes some hidden cases scores points. A fast one that is half written scores nothing." },
+        { q: "\"Part two: the same task, with more rules.\"", a: "Keep the code and the tests of part one. Add the new rule in one place, and run the old cases before the new ones. One Palantir intern test had a single problem in three growing parts, the last one about speed under limits. [[qb2_pal_hr3]]" }
       ],
       q: "In a work situation, two of the answers look good. How do you choose?",
       a: "I ask who is hurt if I choose wrong. If a customer is affected right now, the answer that helps them first usually wins, even if it isn't perfect. Then I look for the answer where I do something myself. \"Tell my manager\" is rarely the best one, unless there is a danger, or a rule that says so. Then I check what each answer leaves out. One often fixes the problem but tells nobody. The other tells people but fixes nothing. The better one does both, even in a small way. I also watch for answers that wait for more data when a decision is easy to undo. In that case I act, and I look again later. If it's hard to undo, I take the slower one. And I try to stay the same person through the whole test. The questions come back in other words, and I can only be consistent if I answer honestly.",
