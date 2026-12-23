@@ -666,7 +666,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Ubuntu 26.04 LTS release notes for LTS users", "url": "https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/", "why": "The changed defaults." },
       { "title": "systemd 259 release", "url": "https://github.com/systemd/systemd/releases/tag/v259", "why": "The journal on disk by default." },
       { "title": "systemd NEWS", "url": "https://raw.githubusercontent.com/systemd/systemd/main/NEWS", "why": "cgroup v1 and SysV script removals." },
-      { "title": "Debian 13 release notes: issues", "url": "https://www.debian.org/releases/trixie/release-notes/issues.en.html", "why": "/tmp in RAM and the cleanup of old files." }
+      { "title": "Debian 13 release notes: issues", "url": "https://www.debian.org/releases/trixie/release-notes/issues.en.html", "why": "/tmp in RAM and the cleanup of old files." },
+      { "title": "OpenSSH release notes", "url": "https://www.openssh.org/releasenotes.html", "why": "10.0 (April 9, 2025): post-quantum default, DSA removed; 10.1 (October 6, 2025): the warning." }
     ]
   },
   {
