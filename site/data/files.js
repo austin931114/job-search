@@ -19,6 +19,10 @@ window.DATA_FILES = {
     "data/paths.js",
     "data/picks.js"
   ],
+  "plan": [
+    "data/plans.js",
+    "data/cards.js"
+  ],
   "interview": [
     "data/interview/linux-sources.js",
     "data/interview/linux-review.js",

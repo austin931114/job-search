@@ -246,7 +246,7 @@
         { q: "What is time to first token, and why does it matter more than total time?", a: "The time until the first piece of the answer appears. With streaming, users judge speed by it, so a 1-second first token and a 6-second answer feel faster than a 4-second wait for all of it [[o_latency]]." },
         { q: "Why is p95 better than the average?", a: "The average hides the slow requests. p95 is the time that 95 of 100 requests beat, so it shows what the unlucky users get." },
         { q: "How would you batch requests for one GPU that you run yourself?", a: "Collect requests for a few milliseconds or until the batch is full, run them together, and return each result to its waiting caller. Tune the wait against latency. This is a model-team question more than a product one." },
-        { q: "How do you measure efficiency on GPUs you run yourself?", a: "For speed, time to first token and the time between tokens. For throughput, output tokens per second for the whole system. Put both next to the cost per successful task [[nv_bench]]. Raise the number of requests in flight until total tokens per second stops growing: past that point requests only wait in a queue, and each user's speed falls [[nv_bench]]." }
+        { q: "How do you measure efficiency on GPUs you run yourself?", a: "For speed, time to first token and the time between tokens; for throughput, output tokens per second for the whole system [[nv_bench]]. Compare both with the cost per successful task. Raise the number of requests in flight until total tokens per second stops growing: past that point, extra requests mostly wait in a queue and each one takes longer [[nv_bench]]." }
       ],
       s: "c_pricing c_models o_latency c_latency c_rl infosys_rag nv_bench"
     },

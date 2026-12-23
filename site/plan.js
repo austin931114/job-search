@@ -24,7 +24,9 @@
   function sheets(fam, k) { return split((PL().rounds[fam] || {})[k]).map(function (r) { return SM().sheet(fam, r); }).filter(Boolean); }
   // The subjects of a kind with their tags. Round by round in turn, the first round giving two for each one of the others.
   // A family without an online test round uses the general online test subjects (anyTest).
-  function pool(fam, k) {
+  var POOL = {};
+  function pool(fam, k) { return POOL[fam + ' ' + k] || (POOL[fam + ' ' + k] = makePool(fam, k)); }
+  function makePool(fam, k) {
     var shs = sheets(fam, k), out = [], seen = {};
     if (!shs.length && k === 'test') return split(PL().anyTest).filter(function (id) { return SM().subject(id); }).map(function (id) { return { id: id, tier: 'more' }; });
     ['more', 'less'].forEach(function (t) {
@@ -129,14 +131,15 @@
     function blockFits(room) { return next < learn.length && learn[next].minutes <= room; }
     function takeBlock(list) { var b = learn[next++]; b.pieces.forEach(function (p) { taken[pieceKey(p)] = true; }); list.push(b); return b; }
     // A day of blocks: breaks between them (a long one after every third), until study minutes (breaks not counted) reach day.
-    function day(list, first, endKey) {
+    // No break comes before the first block, so the first hour is the same as in the shorter plans.
+    function day(list, endKey) {
       var study = list.reduce(function (a, b) { return a + b.minutes; }, 0), n = 0, room = S.day - S.review;
       while (blockFits(room - study)) {
-        if (n || first) list.push(n && n % 3 === 0 ? { type: 'break', key: '', minutes: S.breakLong, long: true } : { type: 'break', key: '', minutes: S.breakShort });
+        if (n) list.push(n % 3 === 0 ? { type: 'break', key: '', minutes: S.breakLong, long: true } : { type: 'break', key: '', minutes: S.breakShort });
         study += takeBlock(list).minutes; n++;
       }
-      // Time left over and nothing more to learn: test yourself again on all of it.
-      if (next >= learn.length && room - study >= S.second) { list.push({ type: 'break', key: '', minutes: S.breakShort }); list.push({ type: 'again', key: 'again:' + endKey, minutes: S.second }); }
+      // Time left over and nothing more to learn: test yourself again on all of it (not on a day that has only tested so far).
+      if (n && next >= learn.length && room - study >= S.second) { list.push({ type: 'break', key: '', minutes: S.breakShort }); list.push({ type: 'again', key: 'again:' + endKey, minutes: S.second }); }
       list.push({ type: 'break', key: '', minutes: S.breakShort });
       list.push({ type: 'review', key: 'review:' + endKey, minutes: S.review });
       return list;
@@ -151,8 +154,8 @@
       if (T.id === '1h' && !n && learn.length) takeBlock(list); // never a plan without one block, even if it runs over
       days.push({ n: 1, blocks: list.concat(end) });
     } else {
-      days.push({ n: 1, blocks: day([head], true, '1') });
-      if (T.days > 1) days.push({ n: 2, blocks: day([{ type: 'second', key: 'second', minutes: S.second }], true, '2') });
+      days.push({ n: 1, blocks: day([head], '1') });
+      if (T.days > 1) days.push({ n: 2, blocks: day([{ type: 'second', key: 'second', minutes: S.second }], '2') });
       days.push({ n: 0, morning: true, blocks: [{ type: 'morning', key: 'morning', minutes: S.morning }] });
     }
     // Number the blocks, and give every review the subjects learned before it.

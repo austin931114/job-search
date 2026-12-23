@@ -53,7 +53,8 @@ window.PLANS = {
   otherKinds: 'tech final',
   // Talk and hire subjects are said out loud as a story or a short answer about you.
   storyGroups: 'talk hire',
-  anyTest: 'oa-start tests oa-code oa-code-other oa-speed oa-self oa-video oa-ai',
+  // The families without one are not coding jobs, so the coding test platforms are left out here; a card that names them still adds them.
+  anyTest: 'oa-start tests oa-speed oa-self oa-video oa-ai',
   rounds: {
     'aws-support': { recruiter: 'recruiter', test: 'test', tech: 'tech linux deploy webmobile customer', final: 'values tech linux deploy webmobile customer' },
     'it-gov': { recruiter: 'apply', test: 'test', tech: 'panel', final: 'panel' },
@@ -101,7 +102,7 @@ window.PLANS = {
     'procure': { test: 'excel reconcile tests sql', tech: 'vendors negotiate bids sc-case dc-supply mrp freight excel reconcile demand qmsr', final: 'stories why vendors negotiate project pm-people sc-case questions' },
     'logistics': { test: 'excel sql reconcile tests', tech: 'sc-case freight dc-supply demand mrp dc-forecast excel reconcile sql vendors', final: 'stories why sc-case freight project dc-supply demand questions' },
     'ie': { test: 'tests ie excel sql', tech: 'ie fab sql excel dc-supply sc-case mrp demand pm-budget', final: 'stories why ie project hire-manager fab questions' },
-    'dc-capacity': { tech: 'dc-power dc-capacity dc-basics dc-build pm-commissioning dc-supply dc-forecast excel sc-case vendors ind-dc', final: 'stories why dc-power dc-capacity project dc-build pm-commissioning questions' },
+    'dc-capacity': { test: 'excel dash', tech: 'dc-power dc-capacity dc-basics dc-build pm-commissioning dc-supply dc-forecast excel sc-case vendors ind-dc', final: 'stories why dc-power dc-capacity project dc-build pm-commissioning questions' },
     'calls': { recruiter: 'recruiter hire-intro hire-leaving hire-pay hire-auth hire-fit why hire-agency hire-rtr questions', tech: 'hire-manager project why hire-fit stories questions', final: 'hire-offer hire-checks hire-manager hire-pay hire-follow stories project why questions' },
     '_any': { recruiter: 'recruiter hire-intro hire-leaving hire-pay hire-auth hire-fit why questions hire-manager hire-agency', final: 'stories why project pm-people hire-leaving questions ai-tools hire-offer hire-checks hire-follow' }
   }

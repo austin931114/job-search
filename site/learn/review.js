@@ -151,8 +151,7 @@
     opt = opt || {};
     var L = lists(st, ids), seen = {}, out = [];
     function add(list) { list.forEach(function (id) { if (!seen[id]) { seen[id] = true; out.push(id); } }); }
-    var shortOn = opt.interviewAt && L.short.length >= 0 && isShortNotice(opt.interviewAt, opt.now);
-    if (shortOn) {
+    if (isShortNotice(opt.interviewAt, opt.now)) {
       add(L.short.filter(function (id) { return st[id] && st[id].sureWrong; }));
       add(L.short.filter(function (id) { return st[id] && st[id].status === 'missed'; }));
       add(L.short);
