@@ -1339,7 +1339,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Comparing dbt and dbt OSS", "url": "https://docs.getdbt.com/blog/comparing-dbt-and-dbt-oss", "why": "The new names, and 1.13 as the last v1 minor with new features." },
       { "title": "dbt-core on PyPI", "url": "https://pypi.org/project/dbt-core/#history", "why": "What `pip install dbt-core` installs." },
       { "title": "dbt on PyPI", "url": "https://pypi.org/project/dbt/#history", "why": "What `pip install dbt` installs." },
-      { "title": "dbt Core versions", "url": "https://docs.getdbt.com/docs/dbt-versions/core", "why": "Support dates of 1.11 and 1.12." },
+      { "title": "dbt Core versions", "url": "https://docs.getdbt.com/docs/dbt-versions/core", "why": "1.12 has active support until July 15, 2027." },
       { "title": "Fivetran and dbt Labs complete merger", "url": "https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents", "why": "June 1, 2026." },
       { "title": "Fivetran acquires Tobiko Data", "url": "https://www.fivetran.com/press/fivetran-acquires-tobiko-data-to-power-the-next-generation-of-advanced-ai-ready-data-transformation", "why": "SQLMesh and SQLGlot, September 2025." }
     ]

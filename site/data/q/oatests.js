@@ -690,7 +690,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "HackerRank scores SQL as full marks or zero by default, and the output must match exactly: the same values, the same columns in the same order, and the same row order. So 9 does not match 9.00, and West before East fails a sorted answer. Write the columns in the asked order, use ROUND or CAST so numbers print the expected way, and add ORDER BY whenever an order is implied. Before you submit, compare your first rows with the expected output one character at a time.",
+  "e": "HackerRank scores SQL as full marks or zero by default, though an employer can award partial credit by hand. The output must match exactly: the same values, printed the same way, in the same columns in the same order, so 9 does not match 9.00. Row order counts when the task asks for one, as this one does, so West before East fails. Write the columns in the asked order, use ROUND or CAST so numbers print the expected way, and add ORDER BY whenever the task names an order. Before you submit, compare your first rows with the expected output one character at a time.",
   "w": [
    "SQL is full marks or zero by default. Close is not enough.",
    "",
@@ -735,7 +735,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "o": [
    "Make it faster with a better data structure before you submit",
    "Stop here, since passing both sample cases means full marks",
-   "Add prints of each total, so the hidden inputs show in the output",
+   "Add prints, so the expected output of each hidden case shows up",
    "Submit it now, then handle no orders and ties, and submit again"
   ],
   "a": [
@@ -745,7 +745,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "w": [
    "Speed is not what fails here: the code breaks on no orders and on ties. Each passed case counts on its own, so submit the working version first.",
    "The score comes from the hidden cases, which test empty input and ties. This code fails both.",
-   "Hidden cases stay hidden, and a debug print left in printed output is a common way to fail cases.",
+   "Run Code shows your own output and debug prints on hidden cases, unless the question setter turned that off, but never the expected output. And you already know the two failing inputs: no orders and ties.",
    ""
   ],
   "s": "https://candidatesupport.hackerrank.com/articles/6052652546-hidden-test-cases",
@@ -791,7 +791,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "HackerRank scores code that was never run or submitted at time-out as nothing. Run or submit as soon as you have a plain version that works, then improve it, since each passed hidden case counts on its own. CoderPad works the other way: there, a timed-out question is submitted automatically and keeps its points. Learn the rule of the platform in front of you.",
+  "e": "HackerRank scores code that was never run or submitted at time-out as nothing, while code you ran but did not submit is graded on its last run. Run or submit as soon as you have a plain version that works, then improve it, since each passed hidden case counts on its own. CoderPad works the other way: there, a timed-out question is submitted automatically and keeps its points. Learn the rule of the platform in front of you.",
   "w": [
    "",
    "That is CoderPad's rule. On HackerRank, code never run or submitted scores nothing.",
@@ -881,7 +881,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "devops": "less",
    "bi-ae": "less"
   },
-  "q": "A TestGorilla multiple-choice test gives you about 30 seconds a question. One question stumps you. What is the best move?",
+  "q": "A TestGorilla multiple-choice test has 20 questions in 10 minutes, so about 30 seconds each. One question stumps you. What is the best move?",
   "o": [
    "Skip it and come back to it at the end of the test",
    "Pick your best guess now, and move to the next one",
@@ -891,7 +891,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "TestGorilla takes no points for a wrong answer, but it scores a skip as wrong, and you cannot go back. So a guess can only help. Budget about 30 seconds a question, and use the unscored practice questions before each test, because the real tests can't be previewed.",
+  "e": "TestGorilla takes no points for a wrong answer, but it scores a skip as wrong, and you cannot go back. So a guess can only help. Its multiple-choice tests usually run about 10 minutes with 12, 15 or 20 questions, so budget 30 to 50 seconds a question, and use the unscored practice questions that start many tests.",
   "w": [
    "You cannot go back on TestGorilla, and a skip is scored as wrong.",
    "",
@@ -991,7 +991,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "Codility runs its full tests only after you finish, checks correctness and scalability separately, and needs code that compiles; code that does not compile is one of the mistakes that end a Codility test early. The time you use does not affect the score. So restore a version that compiles, then spend the rest of the time on speed, since scalability is tested on its own.",
+  "e": "Codility runs its full tests only after you finish, checks correctness and scalability separately, and needs code that compiles: code that does not compile can't be evaluated, so it scores nothing. The time you use does not affect the score, and only running out of time or finishing ends the test. So restore a version that compiles, then spend the rest of the time on speed, since scalability is tested on its own.",
   "w": [
    "The time you use does not affect the score, so use all of it.",
    "Scalability is tested separately from correctness, so slow code loses points.",
@@ -1042,7 +1042,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    2
   ],
-  "e": "Rank by impact and urgency, not by arrival time: every user of this customer's checkout is failing right now. Tell the customer you are on it and when they will hear from you next, and bring in the people who can fix it. The summary is due at 17:00 and the disk is at 70%, so both can wait. AWS says its work sample simulation runs 20 to 60 minutes and is built around its Leadership Principles, so read every message before you act.",
+  "e": "Rank by impact and urgency, not by arrival time: every user of this customer's checkout is failing right now. Tell the customer you are on it and when they will hear from you next, and bring in the people who can fix it. The summary is due at 17:00 and the disk is at 70%, so both can wait. AWS says its work sample simulation runs 20 to 60 minutes and may include decisions based on its Leadership Principles, so read every message before you act.",
   "w": [
    "Arrival order is not priority. The summary is due at 17:00, and a customer is down now.",
    "At 70% the disk is worth watching, not urgent. The customer's outage is happening now.",

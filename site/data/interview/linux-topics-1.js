@@ -165,7 +165,7 @@
         "A user was added to a group, but the new group counts only after a new login. [[d-postinstall]]",
         "`usermod -G` without `-a` replaces the whole list, and the user loses the other groups. Use `sudo usermod -aG GROUP USER`. [[x-usermod]]",
         "With `sudo`, a command is not found or a variable is empty. sudo can use its own PATH (`secure_path`) and starts with a small, clean environment. [[s-sudoers]]",
-        "A mistake in `/etc/sudoers` can stop `sudo` for everybody. Edit it only with `visudo`, which checks the file first. [[x-visudo]]"
+        "A mistake in `/etc/sudoers` can take away sudo rights: since sudo 1.9.3 it skips the rest of the broken line, and before that one mistake stopped `sudo` for everybody. Edit it only with `visudo`, which checks the file first. [[x-visudo s-sudoers]]"
       ],
       cmds: [
         { c: "id USER", m: "All groups of this user in the system. [[m-id]]" },

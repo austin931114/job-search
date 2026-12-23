@@ -88,7 +88,7 @@
             "print(run((L1, L2), (L2, L1)))                   # opposite orders",
             "print(run((L1, L2), (L1, L2)))                   # one fixed order"
           ].join("\n"),
-          note: "With keys 900, 1030, 1100 and 1200, the floor of 1050 was 1030, the floor of 800 was None, and the range 1000 to 1200 gave 1030 and 1100. `bisect` finds the place in O(log n), but the docs warn that inserting into the list is O(n). [[py-bisect]] `SortedDict` from the sortedcontainers package gave the same answers (tested with sortedcontainers 2.4.0 on Python 3.12.4). [[sc-docs]] With the locks taken in opposite orders, the deadlock was broken only by the timeout: A gave up after half a second and released its lock, and B then got it. Taken in one fixed order, both threads finished. Each result was the same on 5 runs (tested). [[py-threading]]" }
+          note: "With keys 900, 1030, 1100 and 1200, the floor of 1050 was 1030, the floor of 800 was None, and the range 1000 to 1200 gave 1030 and 1100. `bisect` finds the place in O(log n), but the docs warn that inserting into the list is O(n). [[py-bisect]] `SortedDict` from the sortedcontainers package gave the same answers (tested with sortedcontainers 2.4.0 on Python 3.14.2). [[sc-docs]] With the locks taken in opposite orders, the deadlock was broken only by the timeout: A gave up after half a second and released its lock, and B then got it. Taken in one fixed order, both threads finished. Each result was the same on 5 runs (tested). [[py-threading]]" }
       ],
       breaks: [
         "**Storing before checking.** With target 6 and a single 3, the 3 pairs with itself.",

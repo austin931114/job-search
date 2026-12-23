@@ -315,7 +315,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `dc_awsprice` | [AWS: Pricing (undated page, read December 23, 2026)](https://aws.amazon.com/pricing/) (added in review, 2026-12-23) | December 23, 2026 |
 | `dc_mu10q` | [Micron: Form 10-Q for the quarter ended December 3, 2026 (product descriptions), signed December 17, 2026](https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/2027-Q1-10-Q.pdf) (added in review, 2026-12-23) | December 17, 2026 |
 
-### Healthcare (98 sources)
+### Healthcare (99 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/healthcare.md` gives what each source supports.
 
@@ -415,6 +415,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `hc_quest` | [Quest Analytics: About us page, updated November 23, 2026](https://questanalytics.com/about-us/) (added in review, 2026-12-23) | November 23, 2026 |
 | `hc_kffwork` | [KFF: 31 states have elected to delay enforcing Medicaid work requirements until June 30, 2027, December 11, 2026](https://www.kff.org/quick-insights/31-states-have-elected-to-delay-enforcing-medicaid-work-requirements-until-june-30-2027/) (added in review, 2026-12-23) | December 11, 2026 |
 | `hc_kffai` | [KFF: About six in ten surveyed hospitals used AI for billing or claims purposes in 2025, December 11, 2026](https://www.kff.org/health-costs/about-six-in-ten-surveyed-hospitals-used-ai-for-billing-or-claims-purposes-in-2025/) (added in review, 2026-12-23) | December 11, 2026 |
+| `hc_kffehbs` | [KFF: 2026 Employer Health Benefits Survey, October 22, 2026](https://www.kff.org/health-costs/2026-employer-health-benefits-survey/) (added in review, 2026-12-23) | October 22, 2026 |
 | `hc_extenders2` | [AJMC: Year-end health care package clears Congress, awaits Trump signature, December 21, 2026](https://www.ajmc.com/view/year-end-health-care-package-clears-congress-awaits-trump-signature) (added in review, 2026-12-23) | December 21, 2026 |
 | `hc_dismiss2` | [STAT: report on the dismissal of the Justice Department's Medicare Advantage case against UnitedHealth, December 15, 2026](https://www.statnews.com/2026/12/15/medicare-advantage-lawsuit-dismissal-unitedhealth-justice-department/) (added in review, 2026-12-23) | December 15, 2026 |
 | `hc_hfmawork` | [HFMA: Medicaid work requirements, state decisions for 2027, December 15, 2026, updated December 22, 2026](https://www.hfma.org/payment-reimbursement-and-managed-care/medicaid-work-requirements-state-decisions-2027/) (added in review, 2026-12-23) | December 22, 2026 |

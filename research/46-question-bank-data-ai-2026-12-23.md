@@ -248,6 +248,8 @@ The study map ([research/34][r34] explains it):
 | Subject `ai-biz` in `paths.js` | none | the bizops and ai-eng technical rounds | 0 |
 | Topic tier "Python and pandas for analysts" | none | analyst | 0 |
 
+**Changed in the review of 2026-12-23 (analytics guide).** `ba-push` and `ba-leaders` moved from Less to More important, because the postings name them: 3 of the 13 analyst postings ask to manage multiple priorities (Affirm's among them, with row BI-033), and 8 of the 13 ask for presenting or explaining findings to leaders, stakeholders or partners; Navy Federal's business analyst posting names both. Rows: BI-120, BI-144, BI-091, BI-124, BI-125, BI-090 and BI-149. The analytics guide now has 21 More and 20 Less important topics, and its new drill `p63` (More) makes the drills 25 and 39. The table above keeps the tags as first set.
+
 Where the Less important topics sit:
 - **analytics:** `ab-defend`, `ab-did`, `ab-network`, `ab-strat`, every `ba` topic except `ba-story`, `ba-push` and `ba-leaders`, `c-capacity`, `c-churn`, `c-income`, `pr-north`, `pr-notest`, `rd-gov`, `rd-takehome`, `st-causal`, `st-errors`, `st-tests`.
 - **coding:** `backtrack`, `greedy`, `intervals`, `ratelimit`, `tree`, `twoptr`, `window`, `review`, `bigfile`, `debug`, `islands`, `reconcile`, `state`, `strings`. The puzzle patterns are Less important here because they matter only for software engineer II jobs. The software engineer family's own sheets carry them as More important (see [research/37][r37]).
@@ -436,7 +438,7 @@ Source sites ([counts][counts]):
 - Navy Federal: [interview guidance][nfcu]
 - Fairfax County: [hiring process overview][ffx]
 - OPM: [structured interviews][opm]
-- Freddie Mac: [understanding the recruitment process][fmac]
+- Freddie Mac: [values and competencies][fmac] (the competencies named here; its recruitment process article showed no text when checked on 2026-12-23)
 
 **Official documentation the four new guides cite.** The guides hold 515 sources. The main families:
 - **coding:** the Python docs (26 links), PostgreSQL (17), pandas (7), Spark, Snowflake, Apache Hive, MDN, NumPy, FastAPI, pytest, Oracle, SQLite, the RFC editor, Pydantic, Stripe's docs, dbt, Apache Arrow, Starlette, Google's API design guide and NIST.
@@ -479,4 +481,4 @@ Candidate reports and prep pages are linked row by row in the banks, not here. R
 [nfcu]: https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/interview-guidance
 [ffx]: https://www.fairfaxcounty.gov/hr/hiring-process-overview
 [opm]: https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/
-[fmac]: https://careers.freddiemac.com/us/en/blogarticle/understanding-freddie-macs-recruitment-process
+[fmac]: https://careers.freddiemac.com/us/en/values-and-competencies

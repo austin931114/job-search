@@ -243,7 +243,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       vervoe_ai: { g: VEND, t: "Vervoe help: is AI grading me? (2025-05-06)", u: "https://help.vervoe.com/hc/en-us/articles/36643610251412-Is-AI-Grading-Me" },
       vervoe_aiexp: { g: VEND, t: "Vervoe help: how employers state their AI rule to candidates (2026-09-29)", u: "https://help.vervoe.com/hc/en-us/articles/39391539186580-Communicating-AI-Expectations-to-Candidates" },
       vervoe_access: { g: VEND, t: "Vervoe help: accessible assessments, with its tips (2025-04-24)", u: "https://help.vervoe.com/hc/en-us/articles/36643730530836-Accessible-Assessments-That-Focus-on-What-You-Can-Do" },
-      vervoe_tech: { g: VEND, t: "Vervoe: technical hiring FAQs", u: "https://vervoe.com/technical-hiring-faqs" },
       pi_may26: { g: VEND, t: "Predictive Index: release of 10-point fit ratings (2026-05-05)", u: "https://docs.predictiveindex.com/en/articles/14626811-5-5-2026-long-form-job-assessment-numerical-filterable-fit-ratings-enable-cog-admin-for-tpus-hire" },
       shl_gplus: { g: VEND, t: "SHL: Verify G+ fact sheet (PDF)", u: SHLF + "product-factsheet-verify-g-plus.pdf" },
       shl_vig: { g: VEND, t: "SHL: Verify Interactive G+ fact sheet (PDF)", u: "https://service.shl.com/docs/Verify%20Interactive%20G%20plus%20Factsheet.pdf" },

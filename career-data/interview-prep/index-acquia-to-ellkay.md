@@ -21,7 +21,7 @@ The cards are sorted by the tracker's score, highest first. Read a card's "The 1
 | 4.0 | Comcast | Data Engineer 2 - Reston, VA - Freewheel | [comcast-freewheel-data-engineer-2.md](comcast-freewheel-data-engineer-2.md) | Weak | [data-eng](../../site/prepare.html?job=data-eng) | 5 |
 | 4.0 | Databento | Technical Support Engineer (L1/Frontline Support) | [databento-technical-support-engineer-l1.md](databento-technical-support-engineer-l1.md) | Weak | [support](../../site/prepare.html?job=support) | 161 |
 | 3.9 | Alarm.com | Program Manager, Corporate IT | [alarmcom-program-manager-corporate-it.md](alarmcom-program-manager-corporate-it.md) | Weak | [pm](../../site/prepare.html?job=pm) | 69 |
-| 3.9 | Boomi | Data Engineer I | [boomi-data-engineer-i.md](boomi-data-engineer-i.md) | Weak | [data-eng](../../site/prepare.html?job=data-eng) | 159 |
+| 3.9 | Boomi | Data Engineer I | [boomi-data-engineer-i.md](boomi-data-engineer-i.md) | Medium to Weak | [data-eng](../../site/prepare.html?job=data-eng) | 159 |
 | 3.9 | Chainguard | Technical Support Engineer, AMER - East | [chainguard-technical-support-engineer.md](chainguard-technical-support-engineer.md) | Weak | [support](../../site/prepare.html?job=support) | 36 |
 | 3.8 | Alarm.com | DevOps Engineer (JR106244) | [alarmcom-devops-engineer.md](alarmcom-devops-engineer.md) | Weak | [devops](../../site/prepare.html?job=devops) | 110 |
 | 3.8 | American Forests | Data Systems Administrator (1199) | [american-forests-data-systems-administrator.md](american-forests-data-systems-administrator.md) | Weak | [data-eng](../../site/prepare.html?job=data-eng) | 88 |
@@ -29,7 +29,7 @@ The cards are sorted by the tracker's score, highest first. Read a card's "The 1
 | 3.7 | Appian | Software Engineer II - Customer Networking | [appian-software-engineer-ii-customer-networking.md](appian-software-engineer-ii-customer-networking.md) | Medium | [swe](../../site/prepare.html?job=swe) | 154 |
 | 3.7 | Appspace | Junior Sales Engineer | [appspace-junior-sales-engineer.md](appspace-junior-sales-engineer.md) | Weak | [solutions](../../site/prepare.html?job=solutions) | 38 |
 | 3.7 | BJAK | Applied AI Engineer - AI Finance Agent | [bjak-applied-ai-engineer-ai-finance-agent.md](bjak-applied-ai-engineer-ai-finance-agent.md) | Medium | [ai-eng](../../site/prepare.html?job=ai-eng) | 76 |
-| 3.7 | Capital One | Associate, Data Scientist - US Card | [capital-one-associate-data-scientist-us-card.md](capital-one-associate-data-scientist-us-card.md) | Strong | [data-sci](../../site/prepare.html?job=data-sci) | 42 |
+| 3.7 | Capital One | Associate, Data Scientist - US Card | [capital-one-associate-data-scientist-us-card.md](capital-one-associate-data-scientist-us-card.md) | Medium | [data-sci](../../site/prepare.html?job=data-sci) | 42 |
 | 3.7 | Confiant | Support Engineer | [confiant-support-engineer.md](confiant-support-engineer.md) | Weak | [support](../../site/prepare.html?job=support) | 73 |
 | 3.7 | ELLKAY | ePMO - AI Business Analyst | [ellkay-epmo-ai-business-analyst.md](ellkay-epmo-ai-business-analyst.md) | Weak | [bizops](../../site/prepare.html?job=bizops) | 63 |
 | 3.6 | Affirm | Analyst (Risk & Analytics) | [affirm-analyst-risk-analytics.md](affirm-analyst-risk-analytics.md) | Medium | [data-analyst](../../site/prepare.html?job=data-analyst) | 87 |
@@ -46,7 +46,7 @@ The cards are sorted by the tracker's score, highest first. Read a card's "The 1
 | 3.3 | Appfire | Customer Success Manager | [appfire-customer-success-manager.md](appfire-customer-success-manager.md) | Medium | [implementation](../../site/prepare.html?job=implementation) | 202 |
 | 3.1 | Cordance | Customer Support Specialist | [cordance-customer-support-specialist.md](cordance-customer-support-specialist.md) | Weak | [support](../../site/prepare.html?job=support) | 174 |
 
-Evidence is the card's own rating of how much it rests on: 1 Strong, 11 Medium and 25 Weak. Each card's header gives the reason in one sentence. On a Weak card the steps come mostly from the employer's pages, the posting and reports for nearby roles, so ask the recruiter which rounds come next.
+Evidence is the card's own rating of how much it rests on: 12 Medium, 1 Medium to Weak and 24 Weak, and none Strong. The review of 2026-12-23 moved Capital One from Strong to Medium, because none of the reports read in full is for US Card or the associate level, and Boomi from Weak to Medium to Weak, because Boomi publishes its steps in a 2023 blog post. Each card's header gives the reason in one sentence. On a Weak card the steps come mostly from the employer's pages, the posting and reports for nearby roles, so ask the recruiter which rounds come next.
 
 ## For every recruiter screen (More important)
 
@@ -64,7 +64,7 @@ These subjects apply to every card, so most cards don't repeat them:
 
 ## How sure these cards are (More important)
 
-- Glassdoor refused most direct reads, so nearly every Glassdoor report in this set was read as a search summary. A summary shows only part of the review. The exceptions are CoreSite, where 3 Glassdoor reports were read in full, Capital One, where 6 data scientist reports on other sites were read in full, and Coinbase, where 2 data scientist reports on PracHub were read in full.
+- Glassdoor refused most direct reads, so nearly every Glassdoor report in this set was read as a search summary. A summary shows only part of the review. The exceptions are CoreSite, where 3 Glassdoor reports were read in full in the first pass; Capital One, where 10 reports on aced.io, PracHub and Blind were read in full, 8 of them PracHub retellings and none for US Card or the associate level; and Coinbase, where 3 reports on PracHub and 4 posts on Blind were read in full. In the review of 2026-12-23, Glassdoor still refused reads, the in-app browser met a sign-in wall, and search summaries found only 2 of CoreSite's 3 reports again (the November 2026 Business Development Representative report was not found), so those claims stay dated search summaries.
 - A claim that rests only on candidate reports is flagged [candidate reports only]. A guess from the posting is flagged [inferred from JD]. Facts carry an "as of" date and a numbered source.
 - Mandarin sources were searched for every employer on 2026-12-23: 1point3acres (一亩三分地), Zhihu and Xiaohongshu, plus V2EX and Nowcoder for a few. Posts turned up only for Affirm, Capital One, Coinbase, CircleCI and FreeWheel, and most were for nearby roles. 1point3acres keeps each post's questions behind sign-in, so the cards use only titles, dates and short summaries. Each card's Sources line gives its count. A count of 0 means none was found, not that none exists, because these sites refuse direct reads and search engines index few of their pages.
 - Each round lists the questions candidates reported, paraphrased, dated and flagged, then a "Follow-up depth" line that says how far the follow-ups went. "Not reported" there means no report gives the depth, not that the round is easy. Where an employer publishes how it hires, the card uses that first and says so.
@@ -74,6 +74,7 @@ These subjects apply to every card, so most cards don't repeat them:
 ## Jobs in this range without a card (Less important)
 
 - Prepared by other sessions, as the brief for this set says: Amazon Web Services (rows 117 and 118; row 117 is at the interview stage in the tracker) and Clipboard (row 58, at the assessment stage).
+  - Corrected on 2026-12-23 (review): only row 117 (Support Engineer II) has that preparation, in the site's support role and in `private/`. Row 118, Amazon Web Services' Associate Delivery Consultant, AI/ML, ProServe (job 10495910, Arlington, applied 2026-12-22), has no card in this set or any other, so it still needs one.
 - Not applied, so no card: every other row in this range is Evaluated or SKIP in the tracker. That includes Capital One (rows 15 and 194) and Coinbase Software Engineer (VM Platform) (row 43).
 
 ## Site topics missing for more than one employer (Less important)
