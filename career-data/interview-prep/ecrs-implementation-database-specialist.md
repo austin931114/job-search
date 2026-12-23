@@ -124,7 +124,7 @@ In order of importance:
 
 Missing from the site:
 - Retail point-of-sale item and price data: UPC and PLU codes, SKU and vendor item codes, case pack and unit of measure, and price batches. The only UPC on the site is a fiber connector, and PLU and case pack appear nowhere. Checked on 2026-12-23: none of the new industry subjects covers retail; `ind-saas` names ECRS in one line only.
-- Supplier EDI for item data: how suppliers send item, cost and price updates to a retailer by EDI instead of spreadsheets, as with ECRS's Gateway EDI and EDI Fast Track. The site mentions EDI only in passing in the text behind Connect two systems, and as healthcare X12 files (claims and coverage checks) in `ind-health`; nothing covers retail supplier item EDI.
+- Supplier EDI for item data: how suppliers send item, cost and price updates to a retailer by EDI instead of spreadsheets, as with ECRS's Gateway EDI and EDI Fast Track. The site mentions EDI only in passing in the text behind Connect two systems, and as healthcare X12 files (claims and coverage checks) in Healthcare: who pays whom, health data and the 2027 deadlines (`ind-health`); nothing covers retail supplier item EDI.
 
 ## Gaps and how to answer them (Less important)
 
