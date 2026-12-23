@@ -494,8 +494,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "full": "SQL",
     "topic": "analytics",
     "match": [
-      "CROSS JOIN",
-      "join condition"
+      "CROSS JOIN"
     ],
     "short": "A join that pairs every row of one table with every row of the other, often by mistake when the join condition is missing.",
     "more": "Two tables of a million rows each produce a trillion rows. The result is huge and slow, and in Redshift it can fill the disk.",
@@ -711,6 +710,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "DuckDB engine",
     "full": "Amazon Athena, preview",
     "topic": "analytics",
+    "local": true,
     "match": [
       "DuckDB"
     ],
