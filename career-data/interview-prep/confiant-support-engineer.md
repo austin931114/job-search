@@ -98,6 +98,7 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 
 In order of importance:
 - More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: ad tech is required and your biggest gap; it covers the auction, header bidding, VAST and impression counts that differ.
+- More important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: the posting requires ad tech experience and staying current with malvertising and industry trends; this subject gives Confiant's malvertising rate for 2025, a practice answer on a forced redirect, who keeps which fee, and the privacy strings each ad request carries.
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: DevTools and HAR analysis are required, and both are gaps.
 - More important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: redirects are status codes and headers.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: reproducing a report step by step.
@@ -115,10 +116,11 @@ In order of importance:
 - More important: [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`: security concepts are a nice to have; this covers web app attacks such as XSS, not ad attacks.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a gap is that you have never held a support desk title.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a likely way to test the escalation work; no reports either way.
+- Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: Confiant sells security, and this subject explains how security vendors keep customers (trust, fast fixes and proof); the posting's security items (malware, phishing, cloaking, redirects) are attacks it does not teach, and the posting names none of its audits or flaw lists; no reports either way.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: how support loops usually run, since Confiant publishes none.
 
-Missing from the site (`adtech` covers the auction, header bidding with Prebid.js, Google Ad Manager line items, VAST, ads.txt, sellers.json and impression counts; checked again on 2026-12-23 against site/data, including the 22 subjects and the industry guide added that day):
-- Malvertising and ad security: forced redirects, scareware, scam and prohibited creatives, cloaking, and reproducing a report across device, browser, location and network: no subject teaches it; no match for cloaking or scareware (`websec` covers attacks on web apps). Narrowed on 2026-12-23: the industry guide added that day (site/data/interview/industry-ad.js) gives Confiant's malvertising rate for 2025 and one practice answer on handling a forced redirect.
+Missing from the site (`adtech` covers the auction, header bidding with Prebid.js, Google Ad Manager line items, VAST, ads.txt, sellers.json and impression counts, and `ind-ad` the industry; checked again on 2026-12-23 against site/data, including the 22 subjects and the 9 industry subjects added that day):
+- Malvertising and ad security, narrowed on 2026-12-23: `ind-ad` now gives Confiant's malvertising rate for 2025, the sessions that forced redirects hijacked that year, and one practice answer on handling a forced redirect. Still missing: how forced redirects, scareware, scam and prohibited creatives and cloaking work, and reproducing a report across device, browser, location and network: no subject teaches it; no match for cloaking or scareware (`websec` covers attacks on web apps).
 - Reading ad markup: ad tags, iframes and creative JavaScript, and tracing a redirect chain through them: no match for iframe or ad markup (`browser` covers developer tools in general).
 - In-app ad SDK debugging, named as a nice to have: no match for in-app SDK.
 - Creative review as trust and safety work: blocking rules, false-positive and false-negative disputes with platforms, consistent decisions: no match (`ml` covers precision and recall only as model metrics).
