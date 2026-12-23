@@ -87,7 +87,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       aced_pm: { g: CAND, t: "aced.io guide to AI product manager interview questions, with the employer named per question (about December 2026)", u: "https://www.aced.io/blog/ai-product-manager-interview-questions" },
       // ---------------------------------------------------------------- employers on their own interviews
       elicit: { g: EMP, t: "Elicit: how we hire AI engineers (2024)", u: "https://elicit.com/blog/how-to-hire-ai-engineers" },
-      promptlayer: { g: EMP, t: "PromptLayer: the agentic system design interview (July 2025)", u: "https://blog.promptlayer.com/the-agentic-system-design-interview-how-to-evaluate-ai-engineers/" },
+      promptlayer: { g: EMP, t: "PromptLayer: the agentic system design interview, advice for interviewers (July 2025)", u: "https://blog.promptlayer.com/the-agentic-system-design-interview-how-to-evaluate-ai-engineers/" },
       canva: { g: EMP, t: "Canva: yes, you can use AI in our interviews (June 2025)", u: "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews" },
       angellist: { g: EMP, t: "AngelList: the interview that ships to production (May 2026)", u: "https://blog.angellist.com/the-interview-that-ships-to-production" },
       // ---------------------------------------------------------------- provider and framework documentation

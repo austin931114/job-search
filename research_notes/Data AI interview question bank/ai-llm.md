@@ -252,7 +252,7 @@ Agents are the most reported subject. The questions run from "define agentic" to
 - Failures: loops (Handshake, AI-006), tool call fails or times out (Infosys, AI-071), multi-agent system with no human review (Charles Schwab, AI-028), controls before an agent acts (Handshake online test, AI-001) ([Schwab report](https://prachub.com/interview-experiences/charles-schwab-ai-engineer-interview-with-an-onsite-multi-agent-debugging-question-30186)).
 - Human in the loop: flag low-confidence cases for a person when the model and the documents disagree (candidate's answer at Infosys, AI-069).
 - When not to use an agent or LLM: a principal engineer pushed on why text-to-SQL needed an LLM rather than if-else intent mapping (Autodesk, AI-047) ([Autodesk report](https://prachub.com/interview-experiences/autodesk-ai-engineer-interview-with-a-text-to-sql-design-discussion-30152)).
-- Employer rubric: PromptLayer grades an agent whiteboard on problem breakdown, flow between steps, error handling and edge cases, and the prompt for each step ([PromptLayer, 2025-07-11](https://blog.promptlayer.com/the-agentic-system-design-interview-how-to-evaluate-ai-engineers/), AI-117).
+- Rubric from a vendor's guide for interviewers (not a report of its own loop): PromptLayer says to watch an agent whiteboard for problem breakdown, flow between steps, error handling and edge cases, and the prompt for each step ([PromptLayer, 2025-07-11](https://blog.promptlayer.com/the-agentic-system-design-interview-how-to-evaluate-ai-engineers/), AI-117).
 
 ### Inferences
 - Prepare one agent design end to end (tools, state, limits, timeouts, escalation to a person, PII) and one honest "a rule would do here" example; both come up across different employer types.

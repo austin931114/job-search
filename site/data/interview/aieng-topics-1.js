@@ -55,7 +55,7 @@
     {
       id: "a-design", group: "agents", imp: "more",
       title: "Design an agent for a claims, support or finance task",
-      why: "The most common agent question in our count: a design round or a case sent ahead at Chubb (insurance claims), Microsoft, Datadog, American Express and Hippocratic AI, and agent designs for support and for claims at a token budget credited to Sierra and Scale AI (AI-036, AI-038, AI-044, AI-022, AI-049, AI-098, AI-091, AI-013) [[chubb]] [[msft]] [[datadog]] [[amex]] [[hippo]] [[aced_ai]] [[bank]]. PromptLayer says its agent design round grades how you break down the problem, the flow between steps, and error handling [[promptlayer]].",
+      why: "The most common agent question in our count: a design round or a case sent ahead at Chubb (insurance claims), Microsoft, Datadog, American Express and Hippocratic AI, and agent designs for support and for claims at a token budget credited to Sierra and Scale AI (AI-036, AI-038, AI-044, AI-022, AI-049, AI-098, AI-091, AI-013) [[chubb]] [[msft]] [[datadog]] [[amex]] [[hippo]] [[aced_ai]] [[bank]]. PromptLayer's guide for interviewers says to watch, in an agent design round, how you break down the problem, the flow between steps, and error handling [[promptlayer]].",
       what: "A design answer names the tools, the state the agent keeps, the routing between steps, and the prompt and output format for each step. It also says which steps a person checks, and how you would test it.",
       terms: ["tool-allowlist", "human-approval", "structured-outputs", "model-routing", "audit-log"],
       see: "design#t-agents design#t-guardrails",
@@ -107,7 +107,7 @@
         ["MCP", "One standard protocol between your app and tool servers [[mcp_arch]].", "You want many tools from many teams or vendors without glue code for each."]
       ] },
       more: [
-        "Anthropic's guide warns that frameworks can hide the prompts and responses, which makes bugs harder to find, and suggests starting with direct API calls [[a_agents]].",
+        "Anthropic's guide warns that frameworks can hide the prompts and responses, which makes bugs harder to find, and suggests starting with direct API calls [[a_agents]]. It dates from December 2024, and a note on it now says much of the tooling it describes has changed since.",
         "MCP in plain words: the host (your AI app) runs one client for each server. A server offers tools, resources (data to read) and prompts. A local server talks over standard input and output, a remote one over HTTP, and the messages are JSON-RPC 2.0 [[mcp_arch]].",
         "MCP changes fast. Its 2026-07-28 version (the current one as of December 2026) is stateless: there is no `initialize` handshake and no session, every request carries its own protocol version and the client's capabilities, and a client asks a server what it offers with `server/discover`. So a remote server can sit behind an ordinary load balancer with no sticky sessions [[mcp_arch mcp_2026]].",
         "The same version marks roots, sampling and logging as deprecated. Under MCP's new policy of at least 12 months' notice, they can be removed in the first version released on or after July 28, 2027 [[mcp_deprec]]. Check the current version before you claim a detail."
@@ -206,7 +206,7 @@
     {
       id: "a-fail", group: "agents", imp: "more",
       title: "When agents fail: loops, timeouts, wrong tools, and nobody checking",
-      why: "Asked at Handshake (stop an agent from looping, retry safely), Infosys (a tool call fails or times out), Charles Schwab (debug a multi-agent system with no person in the loop) and in a Sierra coding task on retries with backoff and timeouts (AI-006, AI-002, AI-071, AI-028, AI-102, AI-001) [[handshake]] [[infosys_agent]] [[schwab]] [[aced_ai]]. PromptLayer's agent design round grades error handling and edge cases [[promptlayer]]. BJAK's finance agent posting asks for monitoring and fallback flows [[depth]].",
+      why: "Asked at Handshake (stop an agent from looping, retry safely), Infosys (a tool call fails or times out), Charles Schwab (debug a multi-agent system with no person in the loop) and in a Sierra coding task on retries with backoff and timeouts (AI-006, AI-002, AI-071, AI-028, AI-102, AI-001) [[handshake]] [[infosys_agent]] [[schwab]] [[aced_ai]]. PromptLayer's guide for interviewers lists error handling and edge cases among what to watch in an agent design round [[promptlayer]]. BJAK's finance agent posting asks for monitoring and fallback flows [[depth]].",
       what: "Agents fail in a few repeatable ways: they loop, a tool times out or errors, they pick the wrong tool or the wrong input, or several agents pass errors to each other with no check between them. Each one needs a limit or a check in code.",
       terms: ["step-limit", "exponential-backoff", "idempotency-key", "human-approval", "agent-tracing"],
       see: "design#t-retries design#t-idempotency",
@@ -283,12 +283,12 @@
         { q: "The provider says it does not train on API data. Is that enough?", a: "No. You still need to know the retention period, where data is processed, who in your own company can read the logs, and what your contracts say. Legal and security decide, and the engineer gives them the facts." },
         { q: "How is safety different in a consumer product?", a: "The users are anonymous, some are minors, and some will try to break it on purpose, so the defaults are stricter: careful answers on topics such as self-harm, sign-in, limits per account, and a way to report problems that someone reviews. Red-team it before launch, with inputs from people trying to misuse it [[o_safety]]. Measure wrong refusals as well as harmful answers, because an assistant that refuses too much fails its users too." }
       ],
-      s: "c_inject owasp01 owasp06 presidio c_retention o_data mcp_sec o_safety handshake"
+      s: "c_inject c_leak owasp01 owasp06 presidio c_retention o_data mcp_sec o_safety handshake"
     },
     {
       id: "a-loop", group: "agents", imp: "more",
       title: "Writing the tool loop yourself",
-      why: "Take-homes and onsite builds at Sierra, Hippocratic AI and PromptLayer ask you to build a working agent, and PromptLayer grades whether it works and whether its eval metrics mean something (AI-009, AI-012, AI-048, AI-049, AI-116) [[sierra_ml]] [[sierra_ai]] [[hippo]] [[promptlayer]]. 8 rows in our count are take-homes or builds [[bank]], and our coverage check found that no exercise on this site built the tool loop itself [[cov]]. A loop you wrote yourself also shows that you know what a framework hides.",
+      why: "Take-homes and onsite builds at Sierra and Hippocratic AI ask you to build a working agent, and PromptLayer's guide for interviewers grades such a take-home on whether it works and whether its eval metrics mean something (AI-009, AI-012, AI-048, AI-049, AI-116) [[sierra_ml]] [[sierra_ai]] [[hippo]] [[promptlayer]]. 8 rows in our count are take-homes or builds [[bank]], and our coverage check found that no exercise on this site built the tool loop itself [[cov]]. A loop you wrote yourself also shows that you know what a framework hides.",
       what: "The loop sends the messages and the tool definitions to the model, runs any tool the model asks for, sends back one result per call, and repeats until the model answers in text or a limit stops it.",
       terms: ["agentic-loop", "tool-use", "step-limit", "parallel-tool-calls"],
       see: "se#t-takehome",
@@ -318,10 +318,10 @@
       basis: "know",
       next: [
         { q: "Why fake the model in tests?", a: "Tests become fast, free and repeatable, and you can script the hard paths, such as a bad tool call, that a real model gives only now and then." },
-        { q: "What if the model asks for two tools at once?", a: "Run both, at the same time if they do not depend on each other, and send both results in the next message, each with its call id [[c_tools]]." },
-        { q: "How would you add evals to this take-home?", a: "Ten to twenty test tasks with expected outcomes, a script that runs them and prints a pass rate, and a short note on what failed and why. PromptLayer says this is what it grades [[promptlayer]]." }
+        { q: "What if the model asks for two tools at once?", a: "Run both, at the same time if they do not depend on each other, and send both results in one user message, each with its call id, before any text [[c_parallel]]." },
+        { q: "How would you add evals to this take-home?", a: "Ten to twenty test tasks with expected outcomes, a script that runs them and prints a pass rate, and a short note on what failed and why. PromptLayer's advice to interviewers grades a take-home on whether it works, its eval metrics and the reasons for each choice [[promptlayer]]." }
       ],
-      s: "c_tools promptlayer angellist bank"
+      s: "c_tools c_parallel promptlayer angellist bank"
     }
   ]);
 })();

@@ -69,7 +69,7 @@
     hc_ellkay: { g: OWN, t: "ELLKAY: About page, undated", u: "https://www.ellkay.com/about/" },
     hc_canvas: { g: OWN, t: "Canvas Medical: Pricing page, undated", u: "https://www.canvasmedical.com/pricing" },
     hc_carrot: { g: OWN, t: "Carrot: Home page, undated", u: "https://www.get-carrot.com/" },
-    hc_rvo: { g: OWN, t: "RVO Health: Home page, undated", u: "https://rvohealth.com/" },
+    hc_rvo: { g: OWN, t: "RVO Health: Home page, undated, read December 23, 2026", u: "https://rvohealth.com/" },
     hc_evcm: { g: OWN, t: "EverCommerce: Fourth quarter and full year 2025 results, SEC, March 12, 2026", u: "https://www.sec.gov/Archives/edgar/data/1853145/000185314526000008/evcm4q25earningsrelease.htm" },
     hc_machinify: { g: OWN, t: "Machinify: Home page, undated", u: "https://www.machinify.com/" },
     hc_performant: { g: OWN, t: "Machinify: Machinify completes acquisition of Performant Healthcare, October 21, 2025", u: "https://www.machinify.com/resources/machinify-completes-acquisition-of-performant-healthcare/" },
@@ -308,7 +308,7 @@
         { title: "Coming in 2027", items: [
           "**January 1:** the four CMS FHIR APIs are due [[hc_cms57]], and the 12 states that did not choose the delay enforce Medicaid work requirements [[hc_kffwork hc_hfmawork]].",
           "**January 19:** the HIPAA Privacy Rule changes take effect, with compliance due July 19 [[hc_privacy26]].",
-          "**Telehealth** (TherapyNotes and Canvas): Medicare's telehealth flexibilities run through December 31, 2027. After that, a new patient's mental health care by telehealth needs an in-person visit within 6 months before the first one, and existing patients need one every 12 months [[hc_telehealth]]. The special registrations of the DEA (Drug Enforcement Administration) for prescribing controlled drugs by telemedicine start January 1, 2027, and the temporary rules stay until August 15, 2027 [[hc_dea hc_dea2]].",
+          "**Telehealth** (TherapyNotes and Canvas): Medicare's telehealth flexibilities run through December 31, 2027. After that, mental health care by telehealth needs an in-person visit every 12 months, and new patients also need one within 6 months before their first telehealth visit [[hc_telehealth]]. The special registrations of the DEA (Drug Enforcement Administration) for prescribing controlled drugs by telemedicine start January 1, 2027, and the temporary rules stay until August 15, 2027 [[hc_dea hc_dea2]].",
           "**Waiting for a signature:** Congress passed the Health Care Extenders and Improvement Act on December 20, 2026. It sets rules for electronic prior authorization in Medicare Advantage, and Healthcare Dive reports it also makes plans share more on denial rates and approval times. Its signing was not reported as of December 23, so check its status [[hc_extenders hc_extenders2]]."
         ] }
       ],
@@ -335,6 +335,8 @@
   G.practice.push(
     { level: "easy", imp: "more", q: "Healthcare: A plan took in $600 million of premiums and spent $516 million on care and $12 million on quality improvement. What is its medical loss ratio, and does it meet an 85% floor?",
       a: "($516 million + $12 million) / $600 million = 88%. It meets the 85% floor of large group plans and Medicare Advantage, so it owes no rebate or payback. The legal formula adds some adjustments [[hc_mlr hc_mamlr]]." },
+    { level: "easy", imp: "more", q: "Healthcare: An employer with 2,000 workers is self-funded, and an insurer runs its plan. Who pays a worker's $3,000 hospital claim, and does the 85% medical loss ratio floor apply?",
+      a: "The employer pays the claim from its own money; the insurer only processes it, for a monthly fee per employee, so the employer carries the risk. The medical loss ratio floor applies to insurers' premiums, so it does not apply to a self-funded plan [[hc_unh10k hc_mlr]]." },
     { level: "easy", imp: "more", q: "Healthcare: A clinic sent 2,000 claims last month, and 180 were denied. What is the denial rate, and what do you read first?",
       a: "180 / 2,000 = 9%. Read the 835 for the denied claims first: its reason codes say why. Then check coverage on the date of service with the 270 and 271, and look for missing prior authorizations [[hc_835 hc_270]]." },
     { level: "medium", imp: "more", q: "Healthcare: A plan had 10,000 members in January and February and 12,000 in March. It paid $15.6 million in claims and saw 640 emergency room visits in the quarter. Work out the member months, the PMPM, and the visits per 1,000 members per year.",
@@ -342,7 +344,7 @@
     { level: "medium", imp: "more", q: "Healthcare: A health plan's data team asks what is due on January 1, 2027 under CMS-0057-F. What do you tell them?",
       a: "Four FHIR APIs: Patient Access (now with prior authorization data), Provider Access, Payer-to-Payer and Prior Authorization, for Medicare Advantage, Medicaid, CHIP and federal marketplace plans. The faster prior authorization answers, 72 hours for urgent requests and 7 days for standard ones, have applied since January 1, 2026, but not to marketplace plans [[hc_cms57]]." },
     { level: "medium", imp: "more", q: "Healthcare: A clinic that uses your EHR asks how fast it must answer a patient's request for records under the new Privacy Rule. What do you say?",
-      a: "15 calendar days instead of 30, with one extension allowed, from the compliance date of July 19, 2027; the rule takes effect January 19, 2027. The duty is the clinic's, as the covered entity, and your part is an export that is fast and complete [[hc_privacy26]]." },
+      a: "15 calendar days instead of 30, with one extension of up to 30 more days, from the compliance date of July 19, 2027; the rule takes effect January 19, 2027. The duty is the clinic's, as the covered entity, and your part is an export that is fast and complete [[hc_privacy26]]." },
     { level: "hard", imp: "less", q: "Healthcare: For 2027, CMS stopped counting diagnoses found only in chart reviews not linked to a visit. Why does a data team at a plan or a vendor care?",
       a: "Risk scores, and so payments, come from diagnosis codes. Codes found only in those chart reviews no longer count for 2027, worth minus 1.53 points of the average payment change, so the team must track where each diagnosis came from and expect lower scores for members coded that way [[hc_ma27]]." },
     { level: "hard", imp: "less", q: "Healthcare: Machinify checks claims before and after payment. Use CMS's improper payment rates to explain why that is a business.",

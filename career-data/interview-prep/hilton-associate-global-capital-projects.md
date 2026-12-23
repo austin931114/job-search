@@ -108,6 +108,7 @@ In order of importance:
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: behavioral answers with numbers.
 - More important: [The owner's side of capital projects](../../site/subject.html?id=pm-capital) `pm-capital`: closeout is named in the posting; who signs what, and work in an occupied building.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: why Hilton and a question about hospitality are reported at the recruiter prescreen.
+- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the hiring manager interview is where the missing facilities background will be tested [inferred from JD and report 092].
 - Less important: [Change orders and cost reports](../../site/subject.html?id=changes) `changes`: contractor change orders on renovations; the posting does not name them.
 - Less important: [Construction bids and subcontracts](../../site/subject.html?id=bids) `bids`: comparing contractor bids fairly.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: invoices against purchase orders.
@@ -116,6 +117,7 @@ In order of importance:
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the headquarters plan and the workplace ranking.
 - Less important: [Construction and engineering](../../site/subject.html?id=ind-build) `ind-build`: it has a sentence for this team's office projects; contract types and lead times.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no facilities, real estate, construction or procurement work yet.
+- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: Hilton's own tips ask for a thank-you note after the interview ([2]).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way: no report describes a technical round for this team or any Hilton real estate job, and the posting asks for no coding, so a puzzle is unlikely but not ruled out.
 - Can skip: none.
 

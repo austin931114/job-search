@@ -5,10 +5,10 @@
 **Report:** [100](../reports/100-vultr-2026-12-22.md)
 **Tracker:** #100, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-22
 **Researched:** 2026-12-23
-**Sources:** 3 Glassdoor reviews (January 2026, March 2026 and 2023, roles not named, read as search summaries because Glassdoor pages are blocked), 0 Blind posts (searched: one post names Vultr among failed final rounds, with no detail), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched, none), 0 1point3acres or other Mandarin posts (searched, none), 0 other candidate reports, 5 employer pages, 5 news and other (3 candidate reports in all, 2 of them from 2025 or 2026; none for this title or any support role). Not searched: Reddit and Indeed (both blocked).
+**Sources:** 18 Glassdoor interview reports (all read in full on 2026-12-23, posted 2017 to 2026, none for this title or for the Technical Program Manager title), 0 Blind posts (searched: one post names Vultr among failed final rounds, with no detail), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched, none), 0 1point3acres or other Mandarin posts (searched, none), 0 other candidate reports, 5 employer pages, 5 news and other (18 candidate reports in all, 7 of them posted in 2025 or 2026; none for this title). Not searched: Reddit and Indeed (both blocked).
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
-**Evidence strength:** Weak: three short Glassdoor reports that do not name their roles; everything else comes from the posting and the nearby Production Fleet postings.
-**Process in one line:** no published process; the January 2026 Vultr report had four video interviews (recruiter, a peer, the hiring manager, a director) on Zoom or Google Meet, no puzzles, one listed question on a conflict with another engineer, about 2 weeks.
+**Evidence strength:** Weak: 18 short Glassdoor reports from other roles; the nearest are a 2026 Data Center Technician loop and 2021 and 2022 Linux administrator loops; everything else comes from the posting and the nearby Production Fleet postings.
+**Process in one line:** no published process; 2025 and 2026 Vultr reports from other roles describe a recruiter or HR video screen, then the hiring manager, peers and a director or several managers, in 2 to 3 weeks; a 2026 Data Center Technician met three managers and was asked about GPUs, CPUs and cabling; 2021 Linux loops added a Linux skills test [candidate reports only].
 **Study first:** [Support interviews, round by round](../../site/subject.html?id=rounds-support), [Find a hardware fault](../../site/subject.html?id=hw-diag), [Server hardware, drives and RAID](../../site/subject.html?id=hw)
 **Biggest risk:** the job needs hands-on GPU server, BMC/IPMI and InfiniBand or RoCE skills you do not have yet, on fixed 24/7 shifts that include weekends and may include nights.
 
@@ -16,27 +16,27 @@
 
 - What the job is: despite the title, a 24/7 infrastructure shift job, not a software forward deployed job. A shift group gives Vultr's largest GPU customers an engineer "within 5 minutes, at any hour", watches GPU health, XID and ECC errors (GPU driver error codes and memory errors) and link flaps, and owns each issue to the end; the team's manager posting describes "three shift groups, each led by two Senior FDEs" (as of 2026-12-22 and 2026-12-23; [1] [2]). Prepare with the support round guide, not the forward deployed one.
 - What decides it: the fault walks a peer round is likely to use: a GPU throws XID errors, a node's fabric link keeps dropping, one node in a training job is slow. Say what you check, in what order, what you may do alone (drain or cordon a node, reboot a single node, open an RMA, run an approved runbook) and what needs the account's reliability engineer (CRE) to agree (as of 2026-12-23; [2]) [inferred from JD].
-- The only reported content: in January 2026, four video interviews, no puzzles, and one listed question about a conflict you had with another engineer [candidate reports only] (search summary, read 2026-12-23; [11]). Your story bank still lists a coworker conflict story as needed (item 1), so write it now.
+- The reported content, all from other roles [candidate reports only]: a Data Center Technician (August 2026) had three interviews with different managers on GPU and CPU knowledge, cabling and many behavioral questions; a Software Engineer (January 2026) called the technical part "not leetcode" and listed one question, a conflict you had with another engineer; 2021 Linux administrator loops added a skills test on Linux commands (older) (read in full 2026-12-23; [11]). Your story bank still lists a coworker conflict story as needed (item 1), so write it now.
 - The one exercise to practice: out loud, the first five minutes of "one node in my training job is slow", then the customer update you would post in their channel and the handoff note for the next shift [inferred from JD].
 - Biggest gap and the answer: no hands-on GPU fleet, BMC/IPMI or InfiniBand work (report 100, section B; [12]). Say so, name what you are learning first (nvidia-smi and rocm-smi, DCGM health checks, XID codes), and lean on what the posting also asks for: Linux, Kubernetes node handling, Python or Bash, and "Clear written communication in real-time channels" (as of 2026-12-23; [2]).
-- Pay and shifts: Vultr's Ashby feed showed $135,000 to $150,000 on 2026-12-23, while the tracker and report 100 say $135,000 to $160,000 (as of 2026-12-23 and 2026-12-22; [2] [12] [13]). Ask for the range at the recruiter screen and give a narrow range inside the current one (site topic `hire-pay`). Shifts are five 8-hour days a week with weekends on a rotating pattern, as a day, evening or night shift, and this posting does not say which (as of 2026-12-23; [2]).
+- Pay and shifts: Vultr's Ashby feed showed $135,000 to $150,000 on 2026-12-23, while the tracker and report 100 say $135,000 to $160,000 (as of 2026-12-23 and 2026-12-22; [2] [12] [13]). Ask for the range at the recruiter screen and give a narrow range inside the current one ("The pay question, Virginia's pay law and market pay"). Shifts are five 8-hour days a week with weekends on a rotating pattern, as a day, evening or night shift, and this posting does not say which (as of 2026-12-23; [2]).
 - Best "why us" fact: on 2026-09-30 HPE announced a $1.2 billion order from Vultr for AMD Helios racks, HPE's first Helios order, with CEO J.J. Kardwell quoted (as of 2026-09-30; [7]). The 50 MW Ohio cluster of AMD MI355X GPUs was announced on 2025-12-02 for early 2026 (as of 2025-12-02; [5] [6]); no 2026 source found says it is live, so ask rather than assume.
 - Your other Vultr applications: the Technical Program Manager role (row 26, card [vultr-technical-program-manager-dc-architecture.md](vultr-technical-program-manager-dc-architecture.md)) is Applied; the Customer Reliability Engineer role (row 190) is held, because Vultr's form allows at most 2 applications in any 30 days (as of 2026-12-23; [13]). Have an answer ready if asked which role comes first.
 
 ## Interview steps, in order (More important)
 
-Vultr prints no interview steps on its careers page or in the posting (read 2026-12-23; [3] [2]). The rows below come from one January 2026 report whose role is not named.
+Vultr prints no interview steps on its careers page or in the posting (read 2026-12-23; [3] [2]). The rows below combine reports from other Vultr roles; none is for this title [inferred].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter | Video, Zoom or Google Meet; length not reported | Company recruiter | Shift fit, pay, location | [11] [candidate reports only] |
-| 2 | Peer interview | Video; "no puzzles" | A peer engineer | Technical depth | [11] [candidate reports only] |
-| 3 | Hiring manager | Video | Hiring manager | Not reported; one listed question on a conflict with another engineer | [11] [candidate reports only] |
-| 4 | Director | Video | A director | Not reported | [11] [candidate reports only] |
-| - | Online test, lab or take-home | No reports either way | None | None | none |
+| 1 | Recruiter or HR screen | Phone or video; 30 minutes in a 2025 report | Company recruiter | Background; for this job, shift fit and pay [inferred from JD] | [11] [candidate reports only] |
+| 2 | Managers and peers | Video; three interviews with different managers (Data Center Technician, 2026) | Managers, peer engineers | GPU and CPU knowledge, cabling, behavioral questions | [11] [candidate reports only] |
+| 3 | Hiring manager | Video | Hiring manager | Fit; a 2026 question on a conflict with another engineer | [11] [candidate reports only] |
+| 4 | Director | Zoom or Google Meet (Trust and Safety, 2025) | A director | Not reported | [11] [candidate reports only] |
+| - | Online test | Linux skills tests in two 2021 loops (older); none reported since | None | Linux commands | [11] [candidate reports only] |
 | 5 | Background check | Only after an accepted offer | None | Not a test | [1] [2] employer pages |
 
-Typical: 4 interviews in about 2 weeks (January 2026); about 3 weeks in a 2023 report, whose candidate felt a simple phone screen wasted their time (older source, 2023, used only for length); a March 2026 candidate was disappointed with the professionalism of the process [candidate reports only] (search summaries, read 2026-12-23; [11]). The team is new: the manager posting says "You will hire most of this team" (as of 2026-12-22; [2]), so the loop may move fast.
+Typical: 14 to 21 days in 2026 reports, and Glassdoor's average is 15 days; in 2023 recruiters missed scheduled screens, which two candidates called unprofessional (older) [candidate reports only] (read in full 2026-12-23; [11]). The team is new: the manager posting says "You will hire most of this team" (as of 2026-12-22; [2]), so the loop may move fast.
 
 ## What each round tests, and how to prepare (More important)
 
@@ -46,22 +46,22 @@ Typical: 4 interviews in about 2 weeks (January 2026); about 3 weeks in a 2023 r
 - Your angle: decide before the call which shifts you can work and say it plainly; ask which shift group the opening is in and for the pay range, then give a narrow range inside it (site topic `hire-pay`).
 
 ### Peer technical interview (More important)
-- What they probe: "no puzzles" in the January 2026 report [candidate reports only] ([11]); no question-level report exists for any Vultr engineering role. The posting asks for 3+ years in infrastructure, support, SRE or systems administration in a cloud, HPC or data center setting; strong Linux troubleshooting; servers, BMC/IPMI (the out-of-band management chip and its protocol) and bare metal provisioning; NVIDIA HGX/DGX or AMD Instinct GPU servers, nvidia-smi or rocm-smi, and DCGM (NVIDIA's GPU health and diagnostics tool); TCP/IP, VLANs and BGP; InfiniBand/RDMA or RoCE (the fast networks between GPU servers); Python or Bash; Grafana or Prometheus; Slurm or Kubernetes is a plus (as of 2026-12-23; [2]).
+- What they probe: GPU and CPU knowledge and cabling (Data Center Technician, 2026); a technical part that was not LeetCode-style (Software Engineer, 2026); command line basics and difficult customer situations (Systems Administrator, 2021, older) [candidate reports only] ([11]). The posting asks for 3+ years in infrastructure, support, SRE or systems administration in a cloud, HPC or data center setting; strong Linux troubleshooting; servers, BMC/IPMI (the out-of-band management chip and its protocol) and bare metal provisioning; NVIDIA HGX/DGX or AMD Instinct GPU servers, nvidia-smi or rocm-smi, and DCGM (NVIDIA's GPU health and diagnostics tool); TCP/IP, VLANs and BGP; InfiniBand/RDMA or RoCE (the fast networks between GPU servers); Python or Bash; Grafana or Prometheus; Slurm or Kubernetes is a plus (as of 2026-12-23; [2]).
 - Likely: a customer says one node in their training job is slow, so walk through your first five minutes; nvidia-smi shows XID errors or DCGM flags ECC errors, so what do you check, and when do you drain the node and open an RMA; a node keeps dropping from the InfiniBand or RoCE fabric, so how do you tell a cable or port problem from a driver or firmware problem; the BMC shows a power or thermal fault, so what can you do from IPMI and what needs on-site staff; what can you do alone at 3 a.m. [inferred from JD].
 - A likely follow-up chain for the XID question, not reported: which codes point to hardware and which to the application or driver; what you capture before a reboot; how you prove the fix held; what goes in the RMA ticket [inferred from JD].
 - Your angle: work out loud with one change at a time, and write down what you saw before you touched anything. Bring Kubernetes node handling (cordon and drain) and your platform capacity work at Volvo Cars ([Capacity] in the story bank) as the base you build on.
 
 ### Hiring manager and director (More important)
-- Reported (1 report, January 2026, role not named): a question about a conflict you had with another engineer. Follow-ups: not reported [candidate reports only] ([11]).
+- Reported: a conflict you had with another engineer (Software Engineer, January 2026); processes, experiences and metrics (Senior Talent Acquisition Specialist, May 2026, who met people leaders and the C-suite). Follow-ups: not reported [candidate reports only] ([11]).
 - Likely: an issue you owned end to end, "rather than handing them to a queue"; a time you escalated "with clear, complete evidence"; writing the customer update for an outage you are still working on; handing an open issue to the next shift so nothing is lost [inferred from JD] (as of 2026-12-22; [1]).
 - What the manager will be measured on: "response time, MTTR, proactive detection, and coverage metrics" (as of 2026-12-22; [2]). Use those words when you describe your own results.
 - Your angle: the Volvo Cars support story ([Efficiency]: processing time cut 90%) for ownership, and a conflict story with a peer engineer: what you disagreed on, how you settled it with evidence, and what changed after [inferred from JD].
 
 ## Values and the behavioral round (More important)
 
-- Vultr's careers page names three values: passion, collaboration and education, and calls Vultr remote-first; the repo note that read it rates its confidence medium (read 2026-12-23; [3]).
+- Vultr's careers page names three values: passion, collaboration and education, and calls Vultr remote-first (archived copy of 2026-11-19, read 2026-12-23; [3]).
 - The posting wants "strong technical fundamentals, clear communication" and people who own issues "rather than handing them to a queue" (as of 2026-12-22; [1]).
-- No behavioral rubric is published, and the only reported behavioral question is the conflict question above ([11]).
+- No behavioral rubric is published; reported behavioral questions are the conflict question above, tell me about yourself, and why you left your last job ([11]).
 
 Stories to have ready:
 - Passion, a problem chased to the root: the lost rows in the Proptimal extraction pipeline ([Data Accuracy]: 40 rows to all 301).

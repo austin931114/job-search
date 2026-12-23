@@ -10,11 +10,11 @@ Researched 2026-12-23 for the card `career-data/interview-prep/therapynotes-clou
 ## 1. Interview steps in order, number of rounds, time to offer
 
 ### Takeaway
-TherapyNotes publishes no hiring steps. The only known step is automated: the application required consent to "automated screening and fraud checks" by Tofu Technologies, plus knock-out questions on years of experience, hands-on cloud work and Kubernetes with Infrastructure as Code. After that, expect the usual platform engineering pattern (a recruiter or HR call, the hiring manager, one or two technical interviews, maybe a team panel), but no source confirms it for TherapyNotes.
+TherapyNotes publishes no hiring steps. The only known step is automated: the application required consent to verification and automated screening by Tofu Technologies, used to verify qualifications and detect fraud, plus knock-out questions on years of experience, hands-on cloud work and Kubernetes with Infrastructure as Code. After that, expect the usual platform engineering pattern (a recruiter or HR call, the hiring manager, one or two technical interviews, maybe a team panel), but no source confirms it for TherapyNotes.
 
 ### Cited Findings
 - The form's required questions included: 3+ years in cloud, systems, platform, SRE, DevOps, build and release, or software engineering; hands-on experience with Azure, AWS or Google Cloud; a short text (at most 127 characters) on hands-on experience deploying and supporting Kubernetes with IaC tools; work authorization without sponsorship; living in the US; working outside the excluded states (as of 2026-12-22; `career-data/application-drafts/091-therapynotes-2026-12-22.md`, read from Workable's public form data).
-- The form required acknowledging "automated screening and fraud checks by Tofu Technologies" as a "mandatory condition of consideration" (as of 2026-12-22; same draft; report 091 risk summary).
+- The form required acknowledging Tofu Technologies' verification and automated screening, which it calls "a mandatory condition of consideration for employment" (form text read 2026-12-23 from the [Workable form API](https://apply.workable.com/api/v1/jobs/E280D07E6D/form); earlier written here as a quote of "automated screening and fraud checks", which is a paraphrase, not the form's words).
 - No test or AI rule was found on the posting or the careers page (as of 2026-12-23; `research_notes/Online assessments and screening tests/employers-p-to-z.md`, which opened [the posting](https://apply.workable.com/j/E280D07E6D) and [the careers page](https://www.therapynotes.com/careers/) on 2026-12-23).
 - After hire: an "Extensive 2-week onboarding plan" and a "Comprehensive mentorship program" (as of 2026-12-18; JD file).
 - The pattern at other employers for DevOps and platform jobs (not TherapyNotes): in 12 accounts from experienced candidates, all had coding of some kind, 7 an algorithm puzzle, 4 a practical script described in detail (3 more only say "scripting"), 11 a round about behavior or with the manager, 8 Linux or operating systems, 7 system design, 7 a troubleshooting problem, 5 monitoring or incidents, 4 networking, 4 containers or Kubernetes. 9 of the 12 are about Apple, Meta, Google or Bloomberg, so puzzles may be less common at a mid-size SaaS company (as of 2026-12-22; `research/30-devops-interview-experiences-2026-12-22.md`, repo research note from 19 candidate accounts).
@@ -46,7 +46,7 @@ No TherapyNotes reports. The JD's "What You Will Own" and "How We Work" lists, a
 ## 3. Reported questions and follow-up depth
 
 ### Takeaway
-None reported for TherapyNotes. The run's shared web search budget ran out before TherapyNotes could be searched, and before the Mandarin-source rule arrived (1point3acres not searched). Everything below is [inferred from JD] and must not be presented as reported.
+(Out of date: the follow-up note and a review on 2026-12-23 found about 31 Glassdoor reports; see [therapynotes-followup.md](therapynotes-followup.md).) None reported for TherapyNotes. The run's shared web search budget ran out before TherapyNotes could be searched, and before the Mandarin-source rule arrived (1point3acres not searched). Everything below is [inferred from JD] and must not be presented as reported.
 
 ### Cited Findings
 - None.

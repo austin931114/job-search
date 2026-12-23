@@ -640,7 +640,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt compile"
     ],
     "short": "The command that runs models, tests, snapshots, and seeds together in DAG order.",
-    "more": "A failed upstream test makes downstream nodes skip. `dbt run` only builds models, `dbt test` only tests, and `dbt compile` writes SQL to `target/` without materializing. In dbt v2, `dbt build` runs all unit tests first (as of December 2026).",
+    "more": "A failed upstream test makes downstream nodes skip. `dbt run` only builds models, `dbt test` only tests, and `dbt compile` writes SQL to `target/` without materializing. For each model, `dbt build` runs its unit tests, then builds the model, then runs its data tests, so a model whose unit test fails is not built. In dbt v2, `dbt build` also runs checks before any model, SQL rules about the project itself, such as every model having a description (as of December 2026).",
     "ex": "`dbt build --select stg_orders+`",
     "vs": "`dbt run` then `dbt test` does not stop bad data from flowing to children.",
     "test": "Explain SKIP in the output after a test error.",

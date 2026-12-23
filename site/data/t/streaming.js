@@ -743,9 +743,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "rebalancing"
     ],
     "short": "A set of consumers that share a topic's partitions; each partition goes to exactly one consumer in the group.",
-    "more": "When a consumer joins, leaves, or misses `max.poll.interval.ms` (5 minutes), the group rebalances and moves partitions. Consumers beyond the partition count get no partitions. Different groups read the same topic independently.",
+    "more": "When a consumer joins, leaves, or misses `max.poll.interval.ms` (5 minutes), the group rebalances and moves partitions. Consumers beyond the partition count get no partitions. Different groups read the same topic independently. Since Kafka 4.0 a consumer can opt in to the new rebalance protocol, run by the brokers, with `group.protocol=consumer`; the default is still `classic` (as of Kafka 4.4, December 2026).",
     "ex": "8 partitions and 12 consumers: 4 consumers sit idle.",
-    "vs": "Kafka share groups can have more consumers than partitions (as of Kafka 4.4, December 2026); classic consumer groups cannot use them.",
+    "vs": "A share group, production ready since Kafka 4.2, lets several consumers take records from the same partition, so unlike a consumer group it can have more consumers than partitions (as of Kafka 4.4, December 2026).",
     "test": "Know that partition count caps a group's parallelism.",
     "see": [
       "kafka-partition",

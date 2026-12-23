@@ -118,6 +118,7 @@ In order of importance:
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: preferred; no reports either way.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: concrete examples, which Legrand asks for.
 - More important: [Supply chain cases out loud](../../site/subject.html?id=sc-case) `sc-case`: a case prepared and presented on site appears in 2 of 10 reports.
+- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: Legrand's own second step is a manager interview meant to confirm technical skills ([2]).
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: why freight cost moved.
 - Less important: [Construction bids and subcontracts](../../site/subject.html?id=bids) `bids`: leveling bids before comparing, the same idea as carrier bid analysis.
 - Less important: [Delivery and capacity forecasts](../../site/subject.html?id=dc-forecast) `dc-forecast`: monthly forecasting and checking a forecast.

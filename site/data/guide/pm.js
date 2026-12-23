@@ -1636,7 +1636,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**They ask:** What is earned value, and what do CPI and SPI tell you? **You say:** Earned value is the budget of the work actually done. CPI = EV / AC and SPI = EV / PV, and below 1.0 means over budget or behind plan. In the worked example, a CPI of 0.80 means each dollar spent bought 80 cents of planned work.",
           "**Then:** Which estimate at completion would you report? **You say:** BAC / CPI, $625,000 here, if the cause of the overrun will continue. AC + (BAC - EV) / (CPI x SPI), about $669,444, if being late also costs money. A bottom-up estimate if the plan for the rest has changed. I give the range and say which assumption each one makes.",
           "**Then:** What does TCPI tell you? **You say:** The cost efficiency the remaining work must reach. Here (500,000 - 180,000) / (500,000 - 225,000) is about 1.16, against a CPI of 0.80 so far. That gap says the budget will not hold, so I report a new estimate at completion instead of promising the budget.",
-          "**Then:** What exactly did you do with earned value? **You say:** Name your own part: for example, I set the earned value method for each work package, collected progress from the control account managers each month, and took every control account below a CPI of 0.90 to the project manager with its cause and a fix."
+          "**Then:** What exactly did you do with earned value? **You say:** Only your own part, such as setting the earned value method for each work package, collecting progress from the control account managers each month, or taking each control account below a CPI of 0.90 to the project manager with its cause and a fix."
         ]
       },
       {
@@ -3169,7 +3169,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Follow-up chain: logic revision and negative float",
         "tier": "more",
         "ol": [
-          "**They ask:** Tell me about a logic revision you made. **You say:** The change, the reason and the effect. For example: cable pulling in every hall waited for all the cable trays, but the field could start each hall when its own trays were done. I changed it to hall-by-hall links, logged the old and new logic and who agreed, and the finish moved 6 days earlier.",
+          "**They ask:** Tell me about a logic revision you made. **You say:** One from your own work: the change, the reason and the effect. A typical case: cable pulling in every hall waits for all the cable trays, though each hall could start when its own trays are done, so the links become hall by hall. Say what you logged, who agreed and how far the finish moved.",
           "**Then:** After an update the critical path shows -8 days of float. What does that mean? **You say:** The forecast misses the required date by 8 working days. First I check that it is real, not a wrong constraint or a missing link; then I find the activities that drive it.",
           "**Then:** What goes into your recovery plan? **You say:** Options on the driving path, each with the days gained, the cost and the risk: resequence, add crews or shifts, overlap work, or remove lags and constraints that are not real. I model them in a copy and recommend one."
         ]
@@ -3309,7 +3309,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
-        "code": "Baseline: finish day 15. Critical: A, B, E, G.\nTotal float: C 2, D 1, F 1.\n\nUpdate at the end of day 8, retained logic\nAct  Start  Finish  Total float\nB      3      9        0   (2 days later than planned)\nC      3     10        2\nD      7     10        2   (last day waits for B)\nE      9     15        0\nF     10     13        2\nG     15     17        0\nFinish: day 17, 2 days behind the baseline. Critical: B, E, G.\n\nProgress override: D finishes on day 9 (float 3).\nThe project finish stays at day 17.\n\nRecovery copy, E = 4 days: finish day 15 again, but C, D\nand F now have zero float: every remaining path is critical."
+        "code": "Baseline: finish day 15. Critical: A, B, E, G.\nTotal float: C 2, D 1, F 1.\n\nUpdate at the end of day 8, retained logic\nAct  Start  Finish  Total float\nB      3      9        0   (2 days later than planned)\nC      3     10        2\nD      7     10        2   (last day waits for B)\nE      9     15        0\nF     10     13        2\nG     15     17        0\nFinish: day 17, 2 days behind the baseline. Critical: B, E, G.\n\nProgress override: D finishes on day 9 (float 3).\nThe project finish stays at day 17.\n\nRecovery copy, E = 4 days, retained logic: finish day 15\nagain, but C, D and F now have zero float: every remaining\npath is critical."
       },
       {
         "p": "A narrative for this update: the forecast finish moved from day 15 to day 17 because B, on the critical path, needs 2 more days than planned. D started before B finished; we used retained logic, so D's last day waits for B, and D still has 2 days of float. A second crew on E would recover the 2 days, but every remaining path would then be critical, so any further slip moves the finish."
@@ -3455,6 +3455,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Microsoft Support: Show the critical path of your project in Project",
         "url": "https://support.microsoft.com/en-us/project/show-the-critical-path-of-your-project-in-project",
         "why": "Critical Tasks, multiple critical paths, the slack threshold"
+      },
+      {
+        "title": "Microsoft Support: Critical fields",
+        "url": "https://support.microsoft.com/en-us/project/critical-fields",
+        "why": "A task is critical when its total slack is at or below the threshold, 0 days by default"
       },
       {
         "title": "Microsoft Support: Total Slack (task field)",
@@ -3649,7 +3654,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Worked example: one cost code",
         "tier": "more",
-        "code": "Cost code: electrical rough-in\nRevised budget          $500,000\nActual cost to date     $340,000\nBudget left over        500,000 - 340,000 = $160,000\nCost to complete        $260,000  (the crew's estimate of the work left)\nEAC                     340,000 + 260,000 = $600,000\nVariance                500,000 - 600,000 = -$100,000  (overrun)\n\nEarned value check: the work is 60% done\nEV  = 0.60 x 500,000   = $300,000\nCPI = 300,000 / 340,000 = about 0.882\nBAC / CPI = 500,000 / 0.882 = about $566,700"
+        "code": "Cost code: electrical rough-in\nRevised budget          $500,000\nActual cost to date     $340,000\nBudget left over        500,000 - 340,000 = $160,000\nCost to complete        $260,000  (the crew's estimate of the work left)\nEAC                     340,000 + 260,000 = $600,000\nVariance                500,000 - 600,000 = -$100,000  (overrun)\n\nEarned value check: the work is 60% done\nEV  = 0.60 x 500,000   = $300,000\nCPI = 300,000 / 340,000 = about 0.882\nBAC / CPI = 500,000 / (300,000 / 340,000) = about $566,700"
       },
       {
         "p": "The two forecasts differ. `BAC / CPI` assumes the rest of the work goes at today's cost efficiency. The crew's estimate says the remaining work will cost more than that. This is the bottom-up EAC in Budget, earned value and KPIs. Report the bottom-up EAC, and explain why it is higher than the trend."

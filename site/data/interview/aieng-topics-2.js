@@ -238,7 +238,7 @@
     {
       id: "e-offline", group: "evals", imp: "more",
       title: "An offline test set from real cases, and a golden set",
-      why: "Asked as \"design an evaluation pipeline\" (Microsoft), how to evaluate the system when it fails (Distyl), how to evaluate retrieval and answers (Infosys), which models you have seen work and how you evaluated them (Morgan Stanley), which benchmarks you used (Amazon), and inside a take-home graded on meaningful eval metrics (PromptLayer) (AI-039, AI-014, AI-068, AI-029, AI-055, AI-116) [[msft]] [[distyl]] [[infosys_agent]] [[morgan]] [[amazon]] [[promptlayer]]. 14 rows in our count, and 6 of the 7 AI engineer postings ask for evaluating AI output. Lendistry names golden sets [[bank]] [[depth]].",
+      why: "Asked as \"design an evaluation pipeline\" (Microsoft), how to evaluate the system when it fails (Distyl), how to evaluate retrieval and answers (Infosys), which models you have seen work and how you evaluated them (Morgan Stanley), which benchmarks you used (Amazon), and inside a take-home graded on meaningful eval metrics (PromptLayer's guide for interviewers) (AI-039, AI-014, AI-068, AI-029, AI-055, AI-116) [[msft]] [[distyl]] [[infosys_agent]] [[morgan]] [[amazon]] [[promptlayer]]. 14 rows in our count, and 6 of the 7 AI engineer postings ask for evaluating AI output. Lendistry names golden sets [[bank]] [[depth]].",
       what: "An offline test set is a fixed list of real inputs, each with what a good output must contain or do. You run it on every change and compare the scores. A golden set is its small, carefully checked core that must always pass.",
       terms: ["eval-set", "eval-harness", "grader", "outcome-check", "pass-at-k", "error-analysis"],
       see: "design#t-aieval se#t-evals",
@@ -251,7 +251,7 @@
       ] },
       more: [
         "Anthropic: a good task is one where two domain experts would reach the same pass or fail verdict. Test both the cases where a behavior should happen and the cases where it should not [[a_evals]].",
-        "Claude's docs rank graders: code-based grading is the fastest and most reliable, human grading the slowest, and a model grader needs its reliability tested before you scale it [[c_tests]].",
+        "Claude's docs compare graders: code-based grading is the fastest and most reliable, human grading the most flexible but slow and expensive, and a model grader needs its reliability tested before you scale it [[c_tests]].",
         "For agents, grade the outcome, not only the words. A flight agent that says \"booked\" passes only if the booking exists in the database [[a_evals]].",
         "pass@k is the chance that at least one of k tries succeeds. pass^k is the chance that all k succeed. At 75% per try, all three of three tries succeed about 42% of the time [[a_evals]]."
       ],

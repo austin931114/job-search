@@ -2422,7 +2422,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "FAR 52.232-5, payments under fixed-price construction contracts",
         "url": "https://www.acquisition.gov/far/52.232-5",
-        "why": "Retainage, its release after substantial completion, and final payment after completion, acceptance and a release of claims."
+        "why": "Retainage, its release after substantial completion, and final payment after completion, acceptance, a voucher and a release of claims. As of December 2026 the FAR overhaul's Part 52 text keeps this clause (May 2014) unchanged."
       },
       {
         "title": "ASHE quick guide: infection control risk assessments",

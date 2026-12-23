@@ -13,8 +13,8 @@
       a: "The margin falls from $15 to $5, so 3 times the volume." },
     { level: "easy", imp: "more", q: "A chance of 20% is what odds? Odds of 3 are what chance?",
       a: "Odds = p / (1 - p): 0.2 / 0.8 = 0.25. A chance = odds / (1 + odds): 3 / 4 = 75%. [[psu-logit]]" },
-    { level: "easy", imp: "less", q: "You compare 5 pairs of versions and want a 5% chance of any false win overall. What level do you use for each comparison?",
-      a: "Bonferroni: 0.05 / 5 = 0.01 for each. [[psu-bonf]]" },
+    { level: "easy", imp: "less", q: "You compare 5 pairs of versions and want at most a 5% chance of any false win overall. What level do you use for each comparison?",
+      a: "Bonferroni: 0.05 / 5 = 0.01 for each. That keeps the overall chance at or below 5%. [[psu-bonf]]" },
     { level: "easy", imp: "more", q: "Spend per user has a standard deviation of $60. What is the standard error of the average for 900 users?",
       a: "60 / square root of 900 = 60 / 30 = $2. [[psu-se]]" },
     { level: "easy", imp: "less", q: "Delivery times are bell-shaped with an average of 30 minutes and a standard deviation of 5. About what share of deliveries take 20 to 40 minutes?",
@@ -46,7 +46,7 @@
     { level: "medium", imp: "less", q: "You roll a four-sided die (1 to 4) and may re-roll once, keeping the second roll. When do you re-roll, and what is the expected value?",
       a: "A re-roll is worth 2.5, so keep 3 or 4 and re-roll 1 or 2. The expected value is (3 + 4) / 4 + (2 / 4) x 2.5 = 3.0." },
     { level: "medium", imp: "more", q: "A gym has 2,000 members at $40 a month, with $10 a month of cost each. It offers 25% off to everyone to attract new members. How many new members does it need to keep the same profit?",
-      a: "Margin falls from $30 to $20. Profit now is 2,000 x 30 = $60,000 a month, so it needs 60,000 / 20 = 3,000 members, 1,000 new ones. Offering it only to new members would need far fewer." },
+      a: "Margin falls from $30 to $20. Profit now is 2,000 x 30 = $60,000 a month, so it needs 60,000 / 20 = 3,000 members, 1,000 new ones. Offered only to new members, it needs none: current members keep paying $40, and each new member adds $20 a month." },
     { level: "medium", imp: "more", q: "Conversion is 5%, and you want to detect a rise of 1 point. Using the rule of 16 x variance / effect squared, how many users per group?",
       a: "16 x 0.05 x 0.95 / 0.01^2 = 7,600 per group. [[miller]]" },
     { level: "medium", imp: "more", q: "In a default model, the coefficient on \"has autopay\" is -0.4. A customer without autopay has a 10% chance of default. What about a similar customer with autopay?",
@@ -72,7 +72,7 @@
     { level: "medium", imp: "more", q: "400 of 2,000 users clicked. Give a 95% interval for the click rate.",
       a: "20% plus or minus 1.96 x square root of (0.2 x 0.8 / 2,000) = 20% plus or minus 1.75 points, so 18.25% to 21.75%. [[psu-twoprop]]" },
     { level: "medium", imp: "more", q: "A test report shows 10 metrics, each at the 5% level, and nothing really changed. What is the chance at least one looks significant?",
-      a: "1 - 0.95^10, about 40%." },
+      a: "1 - 0.95^10, about 40%, if the 10 metrics are independent. Metrics that move together give less." },
     { level: "medium", imp: "more", q: "Users who turned on a feature retain 20 points better. Can you say the feature causes it?",
       a: "No. Users chose to turn it on, and engaged users try more features. Test it, or compare similar users before and after it launched. [[psu-corr]]" },
     { level: "medium", imp: "less", q: "Nine people earn $50,000 and one earns $1 million. What are the mean and the median, and which do you report?",
@@ -82,7 +82,7 @@
     { level: "medium", imp: "less", q: "One input has an R-squared of 0.8 when regressed on the other inputs. What is its VIF, and is it a problem?",
       a: "1 / (1 - 0.8) = 5. Above 4, so look at it; above 10 would be serious. [[psu-vif]]" },
     { level: "medium", imp: "less", q: "On a 2 x 2 table, a two-proportion z-test gives z = 2.1. What chi-square statistic will the chi-square test give?",
-      a: "z squared, 4.41. The two tests agree on a 2 x 2 table. [[psu-chisq]]" },
+      a: "z squared, 4.41, if the chi-square test has no continuity correction. The two tests then agree on a 2 x 2 table. [[psu-chisq]]" },
     { level: "medium", imp: "less", q: "A deals site keeps 40% of a $25 voucher for a $50 meal, and food costs $17.50. What does a guest who spends exactly $50 make the restaurant?",
       a: "It gets $15, so 15 - 17.50 = -$2.50." },
     { level: "medium", imp: "less", q: "A partnership costs $100,000. Each sign-up gets a $35 bonus and earns $25 a year for 3 years. How many sign-ups to break even?",
@@ -98,7 +98,7 @@
 
     // Hard
     { level: "hard", imp: "more", q: "The flagged applications from the loan question (14% fraud) go to a second check that catches 90% of fraud and flags 20% of good ones. What share of those flagged twice is fraud?",
-      a: "0.9 x 14% against 0.2 x 86%: 0.126 / (0.126 + 0.172), about 42%." },
+      a: "0.9 x 14% against 0.2 x 86%: 0.126 / (0.126 + 0.172), about 42%. That assumes the second check's mistakes do not depend on the first's." },
     { level: "hard", imp: "more", q: "A $5 coupon goes to 1,000 riders, each using it with a 30% chance. What is the chance the cost goes over $1,650?",
       a: "Cost has mean $1,500 and a standard deviation of 5 x square root of 210, about $72. $1,650 is 2.07 standard deviations up, so about 2%. [[psu-binom psu-clt]]" },
     { level: "hard", imp: "more", q: "Base conversion is 10% and you want to detect 1 point, with an 80/20 split. About how many users in total?",
@@ -138,6 +138,8 @@
     { level: "medium", imp: "less", q: "Request A loses $3,000 a week while it waits and takes 3 weeks. Request B loses $2,000 a week and takes 1 week. Which goes first by cost of delay divided by duration, and what does each order cost?",
       a: "A scores 3,000 / 3 = 1,000 and B scores 2,000 / 1 = 2,000, so B first. B then A costs 2,000 x 1 + 3,000 x 4 = $14,000; A then B costs 3,000 x 3 + 2,000 x 4 = $17,000 (checked in python3). [[wiki-cod]]" },
     { level: "easy", imp: "less", q: "A permit request needs 2 hours of work, but takes 15 working days of 8 hours from start to end. What share of the time is work, and where do you look first?",
-      a: "2 / 120 is about 1.7%. Look at the waits between steps, starting with the longest one (checked in python3)." }
+      a: "2 / 120 is about 1.7%. Look at the waits between steps, starting with the longest one (checked in python3)." },
+    { level: "medium", imp: "more", q: "A database bug skips a $2 admin fee on 3% of 400,000 transactions a month. Fixing it costs $60,000. Is it worth it?",
+      a: "The bug loses 0.03 x 400,000 x $2 = $24,000 a month, so the fix pays for itself in 2.5 months (checked in python3). Then name what the numbers leave out: whether the bug also overcharged anyone, which means refunds and a compliance risk, and whether it miscounts commissions owed to partners. Recommend the fix, with the payback and those two risks. [[pc-cap-ba]]" }
   ];
 })();

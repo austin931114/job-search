@@ -773,7 +773,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Mail deleted from Deleted Items moves to the Recoverable Items folder, and Exchange Online keeps it there for 14 days by default (an admin can raise it to 30). The user can restore it with Recover Deleted Items. If the user purged it from there too, an admin may still find it with an eDiscovery search, if single item recovery or a hold is on.",
+    "e": "Mail deleted from Deleted Items moves to the Recoverable Items folder, and Exchange Online keeps it there for 14 days by default (an admin can raise it to 30). The user can restore it with Recover Deleted Items. If the user purged it from there too, an admin may still find it with an eDiscovery search, if single item recovery or a hold is on. Exchange Online turns single item recovery on for each new mailbox.",
     "w": [
       "",
       "Exchange Online is a cloud service; the help desk does not restore its servers.",
@@ -841,7 +841,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Autodiscover lets Outlook set itself up with minimal input. Domain-joined computers find it through a service connection point in Active Directory; others use DNS, usually a CNAME record for autodiscover. Without the DNS record, free/busy, the offline address book and Out of Office fail. The Microsoft Remote Connectivity Analyzer tests it.",
+    "e": "Autodiscover lets Outlook set itself up with minimal input. With Exchange Server, domain-joined computers find it through a service connection point in Active Directory; others use DNS, usually a CNAME record for autodiscover, which for Exchange Online points to autodiscover.outlook.com. Without the DNS record, free/busy, the offline address book and Out of Office fail. The Microsoft Remote Connectivity Analyzer tests it.",
     "w": [
       "",
       "Spam filtering is a separate service.",

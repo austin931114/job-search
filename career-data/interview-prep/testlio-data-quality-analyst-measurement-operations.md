@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: "our interview process typically takes 3-4 weeks to complete" ([1]); reports for other roles run from 1 week (developer, 2025) to 2+ months (testing manager, May 2024) (as of 2026-12-23; [14]) [candidate reports only]. Because this is a pool, the first reply may come weeks later [inferred from JD].
+Typical: "our interview process typically takes 3-4 weeks to complete" ([1]); reports for other roles run from 1 week (developer, 2025) to 2+ months (testing manager, May 2024) (as of 2026-12-23; [14]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -40,7 +40,7 @@ Typical: "our interview process typically takes 3-4 weeks to complete" ([1]); re
 ### Recruiter interview (More important)
 - Reported for a Software Test Engineer: past experience, a self-introduction, why you fit, and time management; depth not described (as of 2025-10-09; [13]) [candidate reports only].
 - Likely questions [inferred from JD]: your hourly rate, your MacBook and test device, US business hours, and the contractor terms.
-- Your angle: ask questions 1 and 2 here. Ask for the hourly band first; any rate you name should cover your floor after self-employment tax, insurance and unpaid time off (`hire-agency`, `hire-pay`).
+- Your angle: ask questions 1 and 2 here, and get their hourly band before you name a rate (`hire-agency`, `hire-pay`).
 
 ### Hiring manager interview (More important)
 - Reported for other roles: testing assignments that need manual testing and bug-reporting knowledge (software tester, date not shown); a take-home, then a second technical interview "based on the take home assignment and task feedback" (software engineer, dated 2023-03-21) ([14]) [candidate reports only].

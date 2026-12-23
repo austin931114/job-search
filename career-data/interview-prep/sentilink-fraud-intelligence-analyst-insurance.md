@@ -14,7 +14,7 @@
 
 ## The 15-minute version (More important)
 
-- Evidence is thin. The only Fraud Intelligence Team (FIT) Analyst report describes long behavioral rounds and a take-home that took about 3 days; the candidate was turned down after 3 of about 5 steps (as of 2026-06-01; [7]) [candidate reports only]. Other SentiLink loops ran 7 to 10 conversations, and a 2026 analyst loop ended with the CEO (as of 2026-12-23; [7] [9] [10]) [candidate reports only].
+- Evidence is thin. The only Fraud Intelligence Team (FIT) Analyst report describes long behavioral rounds and a take-home that took the candidate 3 days; they were turned down after 3 of about 5 steps (as of 2026-06-01; [7]) [candidate reports only]. Other SentiLink loops ran 7 to 10 conversations, and a 2026 analyst loop ended with the CEO (as of 2026-12-23; [7] [9] [10]) [candidate reports only].
 - What decides it: judgment on ambiguous fraud cases, explained clearly, plus the four values (Follow through, Deep understanding, Whatever it takes, Do something smart). FIT analysts label cases at scale, size new fraud patterns and write narratives for partners (as of 2026-12-12; [1]).
 - The one exercise: the only follow-up chain on record, from a data science interview, went from reading a model result, to what you would do next, to how you would advise the client (as of 2026-05-14; [9]) [candidate reports only]. Practice it on an insurance case: a new policy application scores high for synthetic identity; what do you check first, what would change your mind, which label do you give and how sure are you, what do you tell the carrier [inferred from JD]. Add a SQL query for applications that share a phone, email or address within days [inferred from JD].
 - The take-home: it took the FIT candidate 3 days, and no report gives its content, time limit or AI rule; a July 2026 engineer's timed take-home required AI tools, which that candidate says SentiLink allowed (as of 2026-12-23; [7]) [candidate reports only]. When it comes, ask the recruiter for all three, and the expected output.
@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: about 5 steps in the FIT report, 7 to 10 in other roles' loops, 3 to 4 weeks. Glassdoor counts 62 SentiLink interviews: 58.1 percent positive, difficulty 3.11 of 5, 27 days on average; named stages are phone 22 percent, one-on-one 21, skills test 16, panel 12, background check 11, presentation 7 (as of 2026-12-17; [6]) [candidate reports only]. Reported rounds were all virtual. SentiLink's careers page calls interviews a two-way conversation, with a high bar for preparation and clear thinking (as of 2026-12-23; [3]).
+Typical: about 5 steps in the FIT report, 7 to 10 in other roles' loops, 3 to 4 weeks. Glassdoor counts 62 SentiLink interviews: 58.1 percent positive, difficulty 3.11 of 5, 27 days on average; named stages are phone 22 percent, one-on-one 21, skills test 16, panel 12, background check 11, presentation 7 (as of 2026-12-17; [6]) [candidate reports only]. SentiLink's careers page calls interviews a two-way conversation, with a high bar for preparation and clear thinking (as of 2026-12-23; [3]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -39,7 +39,7 @@ Typical: about 5 steps in the FIT report, 7 to 10 in other roles' loops, 3 to 4 
 
 ### Recruiter screen (Less important)
 - Reported: a Partner Success Manager was asked what they knew about integrations (December 2026); an analyst of an unnamed team got some technical and behavioral questions in the recruiter call (October 2026); follow-ups not reported (as of 2026-12-23; [6] [7]) [candidate reports only]. The first call may check your grasp of the role.
-- Likely [inferred from JD]: why fraud; remote work with SentiWeeks twice a year and team offsites (as of 2026-12-23; [3]), which one 2026 engineer called mandatory yearly offsites (as of 2026-06; [6]) [candidate reports only]; pay of $110,000 to $120,000 plus equity ([1]).
+- Likely [inferred from JD]: why fraud; the in-person weeks, which one 2026 engineer called mandatory yearly offsites (as of 2026-06; [6]) [candidate reports only]; pay ([1]).
 - Ask whether the insurance seat is fixed before the loop, since five FIT postings with the same text opened from 2026-12-03 to 2026-12-12 ([2]).
 
 ### Hiring manager (More important)
@@ -49,7 +49,6 @@ Typical: about 5 steps in the FIT report, 7 to 10 in other roles' loops, 3 to 4 
 
 ### Take-home (More important)
 - Reported: the FIT take-home took one candidate 3 days (as of 2026-06-01; [7]) [candidate reports only]. Other roles: a Senior Solutions Engineer read API documentation and answered a mock customer email within 24 hours (February 2024, older), and a July 2026 engineer said the timed take-home required AI tools, which the candidate says SentiLink allowed (as of 2026-07-20; [7]) [candidate reports only].
-- Unknown: content, time limit, tool (SQL, spreadsheet or Python) and AI rule. Ask all four.
 - Likely [inferred from JD]: a small set of applications to label one by one with a reason, a pattern to find and size, and a short write-up for a partner.
 - How SentiLink states results, worth copying: precision and recall in the riskiest top 10, 25 and 50 basis points of applications, each scored only with data available when it was submitted, labels agreed with the partner, accounts aged 6 months or more (as of 2026-05-05; [4]).
 - Your angle: finish small; one-line reason per label, one table that sizes the pattern, and what you would check with more data.
@@ -72,7 +71,7 @@ SentiLink's four values, from its careers page and this posting, with each meani
 - Whatever it takes: bring urgency and push through setbacks.
 - Do something smart: take ownership, see the big picture, act well under ambiguity.
 
-The rounds: one 2026 candidate had to tie a value to past work (as of 2026-06; [6]) [candidate reports only]; no report says who runs them. Staff from across the company join a weekly group review of fraud cases (as of 2026-12-23; [3]).
+No report says who runs the values rounds. Staff from across the company join a weekly group review of fraud cases (as of 2026-12-23; [3]).
 
 Stories from your story bank ([22]):
 - Follow through: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 of 301 rows read, then all 301).
@@ -83,8 +82,8 @@ Stories from your story bank ([22]):
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: identity fraud scores and tools used at account opening: Synthetic Fraud Score, ID Theft Score, First-Party Fraud, ID Complete, eCBSV, CIP Match and Watchlists, Repute, Facets and Intercept (as of 2026-12-23; [11]). Customers: 14 of the top 15 U.S. banks (as of 2026-12-12; [1]); more than 500 institutions, including 8 of the top 10 U.S. credit unions and 3 of the 5 major wireless carriers (as of 2026-12-16; [14]). The home page's only insurance item is a testimonial from a head of fraud and claims ([11]).
-- (More important) The team: FIT sits where fraud investigation, product and revenue meet; analysts label cases at scale, turn casework into feedback for Product and Data Science (feature gaps, model behavior, new data checks), size patterns and write narratives for partners (as of 2026-12-12; [1]). A new Head of Fraud Intelligence (posted 2026-11-10) and Director of Fraud Product Strategy (2026-11-17) are to transform FIT, measured on labeling volume, quality, turnaround time, cost efficiency, SLA adherence and business impact, with sampling-based quality checks and an entry-level talent program (as of 2026-12-23; [2]).
+- (More important) What it sells: identity fraud scores and tools used at account opening: Synthetic Fraud Score, ID Theft Score, First-Party Fraud, ID Complete, eCBSV, CIP Match and Watchlists, Repute, Facets and Intercept (as of 2026-12-23; [11]). Customers: 14 of the top 15 U.S. banks (as of 2026-12-12; [1]); more than 500 institutions, including 8 of the top 10 U.S. credit unions and 3 of the 5 major wireless carriers (as of 2026-12-16; [14]). The home page's only insurance item is a testimonial ([11]).
+- (More important) The team: FIT sits where fraud investigation, product and revenue meet, and turns casework into feedback for Product and Data Science (feature gaps, model behavior, new data checks) (as of 2026-12-12; [1]). A new Head of Fraud Intelligence (posted 2026-11-10) and Director of Fraud Product Strategy (2026-11-17) are to transform FIT, measured on labeling volume, quality, turnaround time, cost efficiency, SLA adherence and business impact, with sampling-based quality checks and an entry-level talent program (as of 2026-12-23; [2]).
 - (More important) Money: in December 2026 existing holders sold $70 million of shares in a deal that valued SentiLink at $1 billion, led by Fifth Down Capital with FTV Capital; no new money went to the company, whose last primary round was a $70 million Series B in August 2021; the company says it is profitable (as of 2026-12-17; [13]). Forbes Australia's "$1.6 billion" headline appears to be the same value in Australian dollars; it reports SentiLink as not profitable under GAAP but slightly profitable before stock pay (as of 2026-12-15; [15] [20]).
 - Forbes Australia also reports about 200 staff, a business mix of identity theft 32 percent, synthetic fraud 31 percent and first-party fraud 18 percent, Repute (a consumer reporting agency) launching in March 2027, and a tool in development to tell people from AI agents at login (as of 2026-12-15; [15]).
 - 2026 news: a FICO Industry Vanguard Decision Award (2026-03-30; [16]); chosen by Florida's Medicaid agency to screen providers (June); Intercept, a case investigation tool for fraud analysts (August); FedRAMP Class C (November) (as of 2026-12-16; [14]).
@@ -93,17 +92,17 @@ Stories from your story bank ([22]):
 
 ## Five questions to ask (More important)
 
-1. What does an insurance case look like here: policy applications, quotes, claims, or all three, and which fraud types do carriers bring most? [the insurance account executive posting; [2]]
-2. How are FIT labels checked and fed back into the models, and how would my label quality be measured in my first 90 days? [the Head of Fraud Intelligence posting; [2]]
+1. What does an insurance case look like here: policy applications, quotes, claims, or all three, and which fraud types do carriers bring most? [[2]]
+2. How are FIT labels checked and fed back into the models, and how would my label quality be measured in my first 90 days? [[2]]
 3. The new FIT leaders are meant to transform the team. What changes for analysts in 2027? [[2]]
-4. Do analysts work in Intercept, in SQL and notebooks, or both, and how much of the week is case review against pattern analysis? [Intercept, August 2026; [14]]
+4. Do analysts work in Intercept, in SQL and notebooks, or both, and how much of the week is case review against pattern analysis? [[14]]
 5. How do analysts support retrostudies for insurance prospects, and what does a move from FIT into Data Science or Solutions look like? [[1] [4]]
 
 ## Site topics to study for this job (More important)
 
 Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-analyst)
 
-- More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: cutoffs, a review band, precision and recall; the site tags it More important for fraud teams ([21]).
+- More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: cutoffs, a review band, precision and recall ([21]).
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: strongly preferred in the posting ([1]); live coding in a Model Risk Analyst loop ([10]).
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: it took one FIT candidate 3 days ([7]).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: long behavioral rounds and a values question ([6] [7]).
@@ -112,23 +111,21 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: narratives for partners, and advice to the client ([1] [9]).
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: fraud is new, and the values reward saying where your knowledge ends ([3]).
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why fraud, and why an early-career role.
-- More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: SentiLink's line for "What do you know about our industry?", synthetic identity fraud (its term card says what eCBSV confirms), KYC and CIP (in "Fintech rules: what each one changes in your work"), and a retro study answer (added to the site 2026-12-23).
-- Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` (Python is preferred too); [Statistics and experiments](../../site/subject.html?id=stats) `stats` (rates and confidence when sizing); [Data quality](../../site/subject.html?id=quality) `quality` (sampling checks on labels, [2]); [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise` (casework turned into product feedback); [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` (a 24-hour written task, Senior Solutions Engineer, 2024, [7]); [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (ask the take-home's AI rule); [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst` (no SentiLink notes yet, [21]); [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (the pay question; the range is posted, [1]).
+- More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: "What do you know about our industry?", synthetic identity fraud and what eCBSV confirms, KYC and CIP, and a retro study answer (added 2026-12-23).
+- Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` (Python is preferred); [Statistics and experiments](../../site/subject.html?id=stats) `stats` (sizing a pattern); [Data quality](../../site/subject.html?id=quality) `quality` (sampling checks on labels, [2]); [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise` (feedback to Product); [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` (a 24-hour written task, Senior Solutions Engineer, 2024, [7]); [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (ask the take-home's AI rule); [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst` (no SentiLink notes yet, [21]); [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (the range is posted, [1]).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for FIT; a Data Scientist loop had an easy LeetCode-style question (April 2026; [9]), so treat it as a risk check only.
 - Can skip: none. No source shows a round that leaves a topic out.
 
-Missing from the site:
-- Identity fraud types: `ind-fin` now defines synthetic identity fraud and sets it against identity theft (a term card), and names account takeover as the fastest-growing type in FinCEN's December 2026 study; first-party fraud is only named, and how each type looks in an application is still missing ([21]).
+Missing from the site (beyond what `ind-fin` covers; [21]):
+- Identity fraud types as they look in an application; first-party fraud is only named.
 - Insurance fraud types: application and quote fraud, claims fraud, and where an identity check sits in a carrier's process.
 - Fraud case review and labeling: linked identities, velocity on shared phones and addresses, public records, label quality by sampling.
-- Retrostudy metrics: `ind-fin` now has as-of scoring, and capture (the same idea as recall) and false positives at review rates of 1, 3 and 5 percent (a follow-up in "Lending, identity and insurance: how they make money"); precision at a cut, cuts as fine as a few basis points, outcome labels and account seasoning are still missing ([4]).
+- Retrostudy metrics: precision at a cut, cuts as fine as a few basis points, outcome labels and account seasoning ([4]).
 
 ## Gaps and how to answer them (Less important)
 
 - 2 to 3 years in fraud, risk or a related field (required; partial; [18]): "My 4 years are in data and AI work; the risk-adjacent part is CrowdStrike threat data."
 - Identity, fraud or insurance domain (missing; [18]): "This is new to me. Here is what I learned for this interview," once it is true.
-- Early-career level: you want to learn fraud from the casework up; the paths into Product and Data Science fit your background ([1]).
-- In-person time: ask how often SentiWeeks and offsites happen, and where ([3]).
 - No clearance or citizenship line; the form asked only about work authorization and sponsorship (as of 2026-12-22; [18]).
 
 ## Sources (Can skip)

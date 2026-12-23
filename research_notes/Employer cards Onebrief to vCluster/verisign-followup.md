@@ -27,7 +27,7 @@ Still no SRE, DevOps, platform or operations interview report anywhere that coul
 ## 2. New reports counted, by site and year
 
 ### Takeaway
-4 to 5 new reports, all software or intern roles, none from 2025 or 2026, none for SRE. Round one's total of 20 becomes about 24 or 25.
+4 to 5 new reports, all software or intern roles, none for SRE. Round one's total of 20 becomes about 24 or 25. (Corrected by the card review, 2026-12-23: two of them are 2025 and 2026 intern reports, and the full Glassdoor list holds 93 reports; see the card's Sources line below.)
 
 ### Cited Findings
 All five come from Glassdoor search summaries (2026-12-23). Their result sets listed Verisign review pages such as [RVW12785632](https://www.glassdoor.co.in/Interview/Verisign-Interview-E7492-RVW12785632.htm), [RVW16301531](https://www.glassdoor.co.in/Interview/Verisign-Interview-E7492-RVW16301531.htm), [RVW7618115](https://www.glassdoor.co.uk/Interview/Verisign-Interview-E7492-RVW7618115.htm) and [RVW23606117](https://www.glassdoor.ie/Interview/Verisign-Interview-E7492-RVW23606117.htm); which page holds which report is not confirmed.
@@ -87,7 +87,7 @@ No change to the steps or questions. Add the Switzerland SRE Kubernetes posting,
 - Round one cited only the Reston SRE Kubernetes and network management postings for on-call (2026-12-23). [verisign.md](verisign.md)
 
 ### Inferences
-- Card Sources line: Glassdoor 21 to 22 (search summaries, 2012 to 2026; 4 from 2025 or 2026, none SRE), Blind 2 (2021), Taro 1 (2015), 1point3acres 0 (two searches, none found), LeetCode Discuss 0, Indeed 0, Reddit 0 (not reachable).
+- Card Sources line (corrected by the card review, 2026-12-23): Glassdoor 93 (all read in full from the list pages, posted 2010 to 2026; 10 posted in 2025 or 2026, none SRE), Blind 2 (2021), Taro 0 (its page copies Glassdoor review RVW8038610), 1point3acres 0 (two searches, none found), LeetCode Discuss 0, Indeed 0, Reddit 0 (not reachable). The "undated" software report with a coding interview, then technical and attitude rounds, is the 2015 Switzerland report; the React hooks and linked list items are 2025 and 2026 intern reports (RVW99154655, RVW102074744).
 - The on-call question for the recruiter can now cite both Kubernetes postings: "Both SRE Kubernetes postings, in Reston and Switzerland, name a 24x7 tier 2/3 rotation. Will this role join it?"
 
 ### Gaps

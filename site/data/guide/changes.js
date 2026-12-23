@@ -525,7 +525,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "In April 2025 Google decided to keep Chrome's current third-party cookie choice, and on October 17, 2025 it decided to retire most Privacy Sandbox APIs, which Chrome has since removed. So Chrome still allows third-party cookies in a normal window and blocks them in Incognito (as of December 2026). CHIPS (partitioned cookies), FedCM (signing in with another site through the browser) and Private State Tokens stay.",
+          "Where Chrome and Safari stand on third-party cookies (as of December 2026) is explained in \"Cookies and sessions\". On October 17, 2025, Google also decided to retire most Privacy Sandbox APIs, the tools meant to replace those cookies, and Chrome has since removed them. CHIPS (partitioned cookies), FedCM (signing in with another site through the browser) and Private State Tokens stay.",
           "Safari 26.2 (December 2025) accepts Partitioned cookies again, as \"The browser: headers, cookies, caching and CORS\" explains; other cross-site cookies still need the Storage Access API.",
           "Since Chrome 154 (September 22, 2026), Chrome asks the user before it opens a page over plain HTTP when it can't reach the site over HTTPS, and an HTTP step in a redirect chain counts too. `localhost` and local IP addresses are exempt. So a site that only speaks HTTP, such as an S3 website endpoint, now shows a warning first: serve it through CloudFront or Amplify Hosting with a certificate."
         ],

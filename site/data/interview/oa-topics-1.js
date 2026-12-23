@@ -37,7 +37,7 @@
       more: [
         "**Just outside the five:** Amazon's work style survey and work simulation, if the delivery consultant application moves on [[aws_hire]]; the exercise that a county panel may add, at Fairfax, Loudoun and Prince William [[ffx_board]]; and Karat, which Exiger names [[exiger_job]].",
         "**One skill runs through most of them: SQL with exact output, under time.** Capital One's analyst test, Affirm's SQL round, Recidiviz's live SQL [[recid_post]], a Snowflake support test and Coinbase's analytics screen all use it, and HackerRank scores a SQL answer all or nothing by default. [[hr_db]]",
-        "**Your weak spot costs less than you think.** Puzzle-style algorithms decide results mainly in the second half of CodeSignal's general test and in HackerRank tests for engineering titles. The data versions of the same platforms test pandas, SQL and models, which you know. [[cs_ds cs_sql]]"
+        "**Your weak spot costs less than you think.** Puzzle-style algorithms decide results mainly in CodeSignal's general test and in HackerRank tests for engineering titles, such as Twilio's. The data versions of the same platforms test pandas, SQL and models, which you know. [[cs_ds cs_sql]]"
       ],
       breaks: [
         "Spending a week on algorithm puzzles when the next screen is a take-home or a SQL test.",
@@ -56,7 +56,7 @@
         { q: "An employer is not in the table?", a: "Ask the recruiter which platform and which test it is. Then open that topic." }
       ],
       q: "In one minute, say which test you expect from Capital One, Twilio, Hilton and Fairfax County, and what you would practice for each.",
-      a: "Capital One: a CodeSignal test, because its own careers page names CodeSignal. For a data scientist, one report describes four tasks in 90 minutes on pandas, feature engineering and a model judged by precision and recall, so I would practice those in a notebook with a timer. Twilio: HackerRank, which its candidate page names. I would practice SQL with exact output and medium Python with edge cases, and I would work alone, because Twilio says assessments must be done independently. Hilton: a HireVue recorded interview first, in about six reports, so I would prepare eight true stories of under two minutes each. Fairfax County: no posting names a test vendor. The screen is the application form, where the supplemental answers are checked against my work history, and then a panel that may add a practical exercise. So I would write full duties for every job, and practice a short SQL and Excel exercise that I explain out loud.",
+      a: "Capital One: a CodeSignal test, because its own careers page names CodeSignal. For a data scientist, one report describes four tasks in 90 minutes on pandas, feature engineering and a model judged by precision and recall, so I would practice those in a notebook with a timer. Twilio: HackerRank, which its candidate page names. Candidate reports describe one to three medium algorithm problems in about 90 minutes, so I would practice two in 90 minutes in Python with edge cases, and I would work alone, because Twilio says an assigned assessment should be done independently. Hilton: a HireVue recorded interview first, in about six reports, so I would prepare eight true stories of under two minutes each. Fairfax County: no posting names a test vendor. The screen is the application form, where the supplemental answers are checked against my work history, and then a panel that may add a practical exercise. So I would write full duties for every job, and practice a short SQL and Excel exercise that I explain out loud.",
       basis: "know",
       s: "c1_aiml c1_ds_report twilio_res twilio_ai hilton_gd ffx_board"
     },
@@ -79,8 +79,8 @@
       },
       why: "Every rule that costs points by surprise (a paste that raises a flag, an attempt used up, an AI tool that is banned in this round) is printed somewhere before the test. One email finds it.",
       more: [
-        "**Ask for an accommodation before you start, not after.** Virginia law gives a right to a reasonable accommodation through a timely, good faith interactive process [[va_accom]], and the Justice Department's guidance names online tests and games [[ada_ai]]. In HireVue's sample notice, sent before the interview, a button relaxes the time limits for a disability, and other requests go to the employer, which decides. [[hv_explain]]",
-        "**Ask whether a recent score can be shared instead.** CodeSignal's Assessment Hub can send your best verified score to a new employer. Its Decline button cannot be undone. [[cs_hub]]",
+        "**Ask for an accommodation before you start, not after.** For a test while you apply, the federal disability law, the ADA, is the clearer right: the Justice Department's guidance names online interactive games and personality tests among the tests that may need one [[ada_ai]]. Virginia's law requires reasonable accommodation, with an interactive process for employees who ask [[va_accom]]. In HireVue's sample notice, sent before the interview, a button relaxes the time limits for a disability, and other requests go to the employer, which decides. [[hv_explain]]",
+        "**Ask whether a recent score can be shared instead.** CodeSignal's Assessment Hub can send your best verified score to a new employer. You can't undo its Decline button, though the employer can reactivate the invitation. [[cs_hub cs_invites]]",
         "**Read the rules screen at the start.** HackerRank's onboarding screen says whether its AI assistant is on for that test. [[hr_oct25]]"
       ],
       breaks: [
@@ -109,12 +109,12 @@
       imp: "more",
       title: "One test station for every platform",
       terms: ["proctoring"],
-      what: "Use the Mac, not the iPad. Karat and Codility rule out tablets, HackerRank's desktop app needs a computer, and a keyboard and a large screen help even where a tablet is allowed. One setup passes every platform's checks.",
+      what: "Use the Mac, not the iPad. Karat and Codility rule out tablets, every HackerRank test needs a computer [[hr_before]], and a keyboard and a large screen help even where a tablet is allowed. One setup passes every platform's checks.",
       table: {
         head: ["Platform", "Browser", "Connection", "Watch for"],
         rows: [
           ["CodeSignal", "Latest Chrome or Firefox", "500 Kb/s [[cs_tech]]", "A government photo ID for proctored tests. The clock never stops"],
-          ["HackerRank", "Latest Chrome or Firefox", "Uninterrupted", "One monitor in Proctor Mode. The desktop app needs macOS 12 or later and refuses virtual machines [[hr_desktop]]"],
+          ["HackerRank", "Latest Chrome or Firefox", "Uninterrupted", "One monitor in Proctor Mode. The desktop app needs macOS 12 or later and refuses virtual machines [[hr_app hr_desktop]]"],
           ["CoderPad", "Chrome, Firefox or Edge 132 and later, Safari 18 and later [[cp_browsers]]", "Not stated", "Full screen, if the employer turns it on. No phones"],
           ["Karat", "Chrome or Firefox", "15 Mbps recommended, though slower can work [[karat_faq]]", "A recorded video call. No tablets"],
           ["Codility", "Chrome, Firefox, Safari 17 and later, Edge [[cod_devices]]. With video proctoring, Chrome, Edge 137 or Opera 118 and later, not Safari or Firefox [[cod_setup]]", "Run its setup check. The clock starts after it", "A second display stops a proctored test from starting [[cod_setup]]"],
@@ -141,9 +141,9 @@
         { q: "Which rooms work?", a: "A closed door and a plain wall behind you. Tell the people at home the time of the test." }
       ],
       q: "Your Wi-Fi drops 25 minutes into a timed test. What do you do, in order?",
-      a: "First I reconnect and reopen the same link, not a new one. HireVue and Alex let you resume from the same link and Criteria from your Event ID, while on CodeSignal and Codility the clock keeps running, so every minute counts. I don't start a fresh attempt on a platform that limits attempts, because CodeSignal allows only 1 to 3 tries in 180 days. Once I'm back in, I submit what I have before I go on, so that nothing is lost if it happens again. If I can't get back in, I take screenshots of the error and the time, and I email the recruiter at once: what happened, when, and that I'd like to finish or retake it. Retakes are the employer's decision, so I ask politely and I don't argue. Next time I'd use a wired connection.",
+      a: "First I reconnect and go back in the way the platform says, not through a new attempt. On CodeSignal I refresh the page, on HireVue I reopen the same link, and on a Criteria test I open ondemandassessment.com and enter my Event ID. Alex lets you restart a paused interview. On CodeSignal and Codility the clock keeps running, so every minute counts. I don't start a fresh attempt on a platform that limits attempts, because CodeSignal allows only 1 to 3 tries in 180 days. Once I'm back in, I submit what I have before I go on, so that nothing is lost if it happens again. If I can't get back in, I take screenshots of the error and the time, and I email the recruiter at once, and on CodeSignal its support team too, since an attempt that it rules a technical problem doesn't count. Otherwise retakes are the employer's decision, so I ask politely. Next time I'd use a wired connection.",
       basis: "know",
-      s: "cs_cooldown hv_faq alex_faq ccat_guide cs_faq"
+      s: "cs_interrupt cs_cooldown hv_faq alex_faq ccat_faq cs_faq"
     },
     {
       id: "pace",
@@ -181,7 +181,7 @@
         "Practice with a real timer at the real pace, so that the pace feels normal on the day."
       ],
       q: "A CCAT has 50 items in 15 minutes. After 5 minutes you are on item 12. What do you change?",
-      a: "The pace is 18 seconds an item, so after 5 minutes, which is 300 seconds, I should be near item 17. I'm about five items behind. I don't panic and I don't skip ahead at random, because the items are mixed and an easy one may come next. I set a hard cap: if I can't see the way in about 15 seconds, I pick the most likely answer and move on, since the CCAT gives no penalty for a wrong answer. I do arithmetic in my head or with a quick sketch, because no calculator is allowed. I also keep in mind that almost nobody finishes: the average is 24 right, and fewer than 1% answer all 50. So I aim for a steady pace, and in the last minute I make sure that every item I've reached has an answer.",
+      a: "The pace is 18 seconds an item, so after 5 minutes, which is 300 seconds, I should be near item 17. I'm about five items behind. I don't panic and I don't skip ahead at random, because the items are mixed and an easy one may come next. I set a hard cap: if I can't see the way in about 15 seconds, I pick the most likely answer and move on, since the CCAT gives no penalty for a wrong answer. I do arithmetic in my head or with a quick sketch, because no calculator is allowed. I also keep in mind that almost nobody finishes: the median is 24 right, and fewer than 1% answer all 50. So I aim for a steady pace, and in the last minute I make sure that every item I've reached has an answer.",
       basis: "know",
       s: "ccat_prep ccat_brief"
     },
@@ -332,25 +332,28 @@
       imp: "more",
       title: "HackerRank: credit per hidden test case",
       terms: ["hidden-test-case", "partial-credit", "similarity-check", "proctoring"],
-      what: "Each employer builds its own HackerRank test from the library: coding, SQL, multiple choice, and since October 2025 project tasks in a VS Code editor. Coding earns credit for each hidden test case that passes. Code that you never ran or submitted scores nothing at time-out.",
+      what: "Each employer builds its own HackerRank test from the library: coding, SQL, multiple choice and project tasks, whose editor moved to VS Code in October 2025, when code repository tasks also came to tests [[hr_oct25]]. Coding earns credit for each hidden test case that passes. Code that you never ran or submitted scores nothing at time-out.",
       table: {
         head: ["Part", "What to know"],
         rows: [
           ["Scoring", "Coding: credit for each hidden test case passed, with 8 to 15 cases recommended to employers [[hr_hidden hr_cases]]. SQL: full marks or zero by default, as in the topic \"SQL in a timed test: exact output\""],
           ["Limits", "Python 3.14.2 gets 10 seconds and 512 MB per case, 1,024 MB with pandas, numpy and pyspark. MySQL 8.0.33 and PostgreSQL 14.3 get 60 seconds [[hr_env]]. Switching language resets the editor [[hr_coding]]"],
-          ["Time-out", "Code that was never run or submitted is not scored [[hr_timeout]]"],
-          ["Proctoring", "Paste and tab tracking on by default, and a code similarity check. Employers can add Secure Mode, Proctor Mode (a screenshot every 15 seconds, a webcam image every 5, copy and paste off, one monitor) or the desktop app, which closes overlay tools [[hr_proctor hr_desktop]]. 2026 added phone and gaze detection [[hr_jan26 hr_jul26]]"]
+          ["Hidden cases", "Run Code runs them and shows your own output and debug prints, though not the expected output, unless the question's author turned that off [[hr_hidden]]"],
+          ["Time-out", "Code that was never run or submitted is not scored, and code that was run but not submitted is graded on its last run [[hr_timeout]]"],
+          ["Proctoring", "Paste and tab tracking on by default, and a code similarity check [[hr_oct25]]. Employers can add Secure Mode, Proctor Mode, part of the AI add-on (a screenshot every 15 seconds, a webcam image every 5 where the test collects your details, copy and paste off, one monitor) [[hr_proctor]], or the desktop app, which closes overlay tools [[hr_desktop]]. 2026 added phone and tablet detection in January and gaze detection in July, in limited release [[hr_jan26 hr_jul26n]]. Since April 2026 a replay records the whole screen, and a webcam check of face and lighting runs before the start [[hr_apr26]]"]
         ]
       },
       why: "Twilio says its tests and live interviews may use HackerRank [[twilio_res]], and Exiger's own recruiter posting names it [[exiger_job]]. Reports add Comcast FreeWheel, Affirm (engineering), Salesforce and a Snowflake support test [[sf_scaler affirm_gd snow_gd]]. Amazon lists it among its formats and ties it to software development engineer roles, so it is unlikely in a support or consultant test [[amazon_faq]].",
       more: [
         "**Study from HackerRank's own lists for the role.** Its Data Engineer role lists Problem Solving (Basic), SQL (Intermediate), system design, Spark, Hadoop and Kafka. Its Data Analyst role lists SQL (Advanced), Python (Basic), statistics, Excel, Power BI and Tableau. SQL (Advanced) covers window functions, recursive CTEs, execution plans, stored procedures and prepared statements. [[hr_de_role hr_da_role hr_sqladv]]",
-        "**AI now runs through it too.** Employers can turn on an AI assistant, guarded or not [[hr_ai]]. An AI fluency grade has appeared since January 2026, and the July 2026 redesign added plan, build and review tasks written like support tickets. Candidates who barely use the assistant get no fluency grade rather than a low one [[hr_jul26]].",
-        "**Fast coders can be flagged.** HackerRank warns that its detector may flag a legitimate fast coder [[hr_detect]], so work in a way that looks normal: type, run, fix, run again."
+        "**AI now runs through it too.** Employers can turn on an AI assistant, guarded or not, and the onboarding screen says whether it is on [[hr_ai]]. Since October 2026 they also choose which AI models are allowed. AI Fluency grades began in January 2026, but since October 2026 single-file coding questions get none; project and code repository questions keep them [[hr_jan26 hr_oct26]]. The plan, build and review tasks of July 2026, written like support tickets, are for live interviews [[hr_jul26 hr_jul26n]].",
+        "**Fast coders can be flagged.** An unsigned HackerRank marketing article warns that its detector may flag a legitimate fast coder [[hr_detect]], so work in a way that looks normal: type, run, fix, run again.",
+        "**Twilio.** Candidate reports from 2021 to 2024 describe 90 to 120 minutes, most often 90, with one to three problems, mostly at LeetCode medium level. A Toronto software engineer II had 100 minutes for one medium in autumn 2024, and one October 2026 report had a live Karat round instead [[twilio_gd twilio_lc twilio_gd26]]. Practice two medium problems in 90 minutes in HackerRank's editor, and see the topic \"Your tests coming up: Lumen, Twilio, Sovos and Keeper\".",
+        "**Other changes in 2026.** Tests in your own offline editor ended in April, and the desktop app now blocks screen mirroring [[hr_apr26]]. HackerRank doesn't reschedule tests, so ask the employer, and every test needs a computer: iPads are not supported [[hr_before]]."
       ],
       breaks: [
         "Switching language in the middle of a question, which resets the editor.",
-        "Debug prints left in the output, which break an exact match.",
+        "Debug prints left in code that is graded on what it prints, which break an exact match.",
         "MySQL-only syntax in a test that runs another database.",
         "Pasting code in, leaving the tab, a second monitor, or a virtual machine.",
         "Assuming that an AI assistant is allowed because the platform has one."
@@ -363,7 +366,7 @@
         "Take the sample test on the same Mac and browser. If the invitation names the desktop app, install it and grant its macOS permissions the day before. [[hr_before hr_app]]"
       ],
       next: [
-        { q: "Can you see the hidden cases?", a: "No. You see a few samples. The rest are hidden, so test the edges yourself." }
+        { q: "Can you see the hidden cases?", a: "Not their expected output. Run Code shows what your own code printed on them, unless the author turned that off, and print statements help you debug. Still write and test the edge cases yourself." }
       ],
       q: "A Python question has 12 hidden test cases. Your first version passes the 3 sample cases. What do you do next, and why?",
       a: "I submit it right away, because each hidden case that passes earns credit on its own, and a submitted version is safe if time runs out. Then I test the edges that hidden cases usually target: an empty input, a single item, ties, duplicates, negative numbers or nulls if they're allowed, and the largest size in the constraints. I write each one as a small custom input and run it. If the largest input is slow, I look for a loop inside a loop, because Python gets about 10 seconds per case. After each fix I run the samples again, so that I don't break what worked, and I submit again. I don't paste code from anywhere, and I stay in the tab, because pastes and tab switches are tracked by default.",
@@ -377,25 +380,25 @@
       title: "SQL in a timed test: exact output",
       terms: ["hidden-test-case"],
       see: "coding#t-nth coding#t-latest",
-      what: "HackerRank compares your SQL output with the expected output exactly: the values, the columns and the row order. By default a SQL question earns full marks or zero, and 9.0 does not match 9. Most lost points are formatting, not logic.",
+      what: "HackerRank compares your SQL output with the expected output exactly: the values and the columns, and the row order when the task asks for one. By default a SQL question earns full marks or zero, though the employer can give partial credit by hand, and 9.0 does not match 9. Most lost points are formatting, not logic. [[hr_db hr_sqltime]]",
       table: {
         head: ["Habit", "Why it keeps points"],
         rows: [
           ["Return exactly the columns asked for, in the order asked", "An extra or a missing column fails the match [[hr_db]]"],
-          ["Add ORDER BY whenever an order is implied, with a tie-breaker", "Row order is part of the match [[hr_db]]"],
+          ["Add ORDER BY whenever an order is implied, with a tie-breaker", "Row order counts when the task asks for one, and the question's author decides whether it counts [[hr_db]]"],
           ["Use ROUND or CAST so that numbers print as expected", "9.0 does not match 9 [[hr_db]]"],
-          ["Write the dialect of the test's engine", "HackerRank runs MySQL 8.0.33 or PostgreSQL 14.3 [[hr_env]]. TestGorilla's SQLite tests reject MySQL-only commands [[tg_coding]]"],
+          ["Write the dialect of the test's engine", "HackerRank runs MySQL 8.0.33, PostgreSQL 14.3, SQL Server 2022, Oracle 11g or DB2 10.5 [[hr_env]]. TestGorilla's SQLite tests reject MySQL-only commands [[tg_coding]]"],
           ["Check the sample output by eye before you submit", "One stray character scores zero"]
         ]
       },
       why: "SQL runs through more of your screens than any other skill, and an exact-match grader turns a right idea into zero points. [[hr_db]]",
       more: [
         { title: "An example of the habits", code: "SELECT region,\n       ROUND(AVG(amount), 2) AS avg_amount\nFROM orders\nGROUP BY region\nORDER BY avg_amount DESC, region;", note: "Only the two columns asked for, rounded to 2 places, sorted as asked, with region as the tie-breaker. The table and the task are made up for practice." },
-        "**Time per question.** HackerRank suggests 15 minutes for an easy SQL question, 30 for a medium one and 45 to 60 for a hard one. [[hr_sqltime]]"
+        "**Time per question.** HackerRank's advice to employers is 15 minutes for an easy SQL question, 30 for a medium one and 45 to 60 for a hard one. [[hr_sqltime]]"
       ],
       breaks: [
         "SELECT * or an extra helper column left in the final query.",
-        "No ORDER BY, so the rows come back in a different order.",
+        "No ORDER BY when the task asks for an order.",
         "An average printed with 6 decimals when 2 were asked.",
         "A function that the engine doesn't have, such as MySQL's IFNULL in PostgreSQL."
       ],

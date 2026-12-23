@@ -184,7 +184,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "Whether the scheduler creates runs for missed schedule times between `start_date` and now.",
     "more": "In Airflow 3, `catchup_by_default` is False (as of December 2026), so missed runs are not created unless the DAG sets `catchup=True`. With catchup off, the scheduler creates only the latest run.",
-    "ex": "A new DAG with `start_date` 2026-01-01 deployed on 2026-12-16 gets one run, not about 350.",
+    "ex": "A new daily DAG with `start_date` 2026-01-01, deployed on 2026-12-16, gets one run, for the latest date, not about 350.",
     "vs": "A backfill creates past runs on demand for a range you choose, with its own concurrency limit.",
     "test": "Name the version: the default changed to False in Airflow 3.",
     "see": [

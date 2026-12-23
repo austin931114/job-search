@@ -103,7 +103,7 @@
         note: "The summarizer is faked so the logic can be tested without a model. In real use it is a model call told to keep ids, amounts and decisions. The summary goes into the system prompt, labeled, so the model does not think the user wrote it."
       },
       more: [
-        "Claude's compaction feature replaces older turns with a summary written on the server, at a token threshold or on demand. You can also write your own summarizer, and the docs advise keeping the recent turns word for word [[c_compact]].",
+        "Claude's compaction feature (in beta) replaces older turns with a summary written on the server, at a token threshold or on demand. You can also write your own summarizer, which lets you keep the most recent turns word for word [[c_compact]].",
         "Anthropic's context guide: the art is choosing what to keep, because a detail that looked unimportant can matter later. Clearing old tool results is the lightest kind of compaction [[a_ctx]].",
         "Everything counts against the context window: the system prompt, the messages, the tool definitions and results, and the output [[c_ctx]]."
       ],
@@ -213,7 +213,7 @@
     {
       id: "d-cost", group: "design", imp: "more",
       title: "Cost and latency: time to first token, caching, batching, a smaller model, and checks under load",
-      why: "Asked at Infosys (cut token latency and keep hallucination checks working under high concurrency) and Handshake (explain a latency against accuracy model choice), in a claims agent at a token budget credited to Scale AI, and in batching tasks at PromptLayer and credited to Anthropic (AI-065, AI-008, AI-091, AI-115, AI-089, AI-090) [[infosys_rag]] [[handshake]] [[aced_ai]] [[promptlayer]]. 14 rows in our count, and Lendistry's posting names model-tier routing, caching and token budgeting [[bank]] [[depth]].",
+      why: "Asked at Infosys (cut token latency and keep hallucination checks working under high concurrency) and Handshake (explain a latency against accuracy model choice), in a claims agent at a token budget credited to Scale AI, and in batching tasks in PromptLayer's guide for interviewers and credited to Anthropic (AI-065, AI-008, AI-091, AI-115, AI-089, AI-090) [[infosys_rag]] [[handshake]] [[aced_ai]] [[promptlayer]]. 14 rows in our count, and Lendistry's posting names model-tier routing, caching and token budgeting [[bank]] [[depth]].",
       what: "Cost is tokens times price. Latency is mostly the time to the first token plus the time to write the rest. Measure both for every request, at p50 and p95, then pull the levers that help most.",
       terms: ["prompt-caching", "model-routing", "message-batches", "latency-and-throughput", "tpm-quota"],
       see: "design#t-modelcost design#t-cache",

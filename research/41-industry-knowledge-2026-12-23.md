@@ -315,7 +315,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `dc_awsprice` | [AWS: Pricing (undated page, read December 23, 2026)](https://aws.amazon.com/pricing/) (added in review, 2026-12-23) | December 23, 2026 |
 | `dc_mu10q` | [Micron: Form 10-Q for the quarter ended December 3, 2026 (product descriptions), signed December 17, 2026](https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/2027-Q1-10-Q.pdf) (added in review, 2026-12-23) | December 17, 2026 |
 
-### Healthcare (78 sources)
+### Healthcare (98 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/healthcare.md` gives what each source supports.
 
@@ -374,7 +374,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `hc_ellkay` | [ELLKAY: About page, undated](https://www.ellkay.com/about/) | undated |
 | `hc_canvas` | [Canvas Medical: Pricing page, undated](https://www.canvasmedical.com/pricing) | undated |
 | `hc_carrot` | [Carrot: Home page, undated](https://www.get-carrot.com/) | undated |
-| `hc_rvo` | [RVO Health: Home page, undated](https://rvohealth.com/) | undated |
+| `hc_rvo` | [RVO Health: Home page, undated, read December 23, 2026](https://rvohealth.com/) | undated |
 | `hc_evcm` | [EverCommerce: Fourth quarter and full year 2025 results, SEC, March 12, 2026](https://www.sec.gov/Archives/edgar/data/1853145/000185314526000008/evcm4q25earningsrelease.htm) | March 12, 2026 |
 | `hc_machinify` | [Machinify: Home page, undated](https://www.machinify.com/) | undated |
 | `hc_performant` | [Machinify: Machinify completes acquisition of Performant Healthcare, October 21, 2025](https://www.machinify.com/resources/machinify-completes-acquisition-of-performant-healthcare/) | October 21, 2025 |
@@ -399,6 +399,26 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `hc_workreq` | [Healthcare Dive: 31 states opt to push back Medicaid work requirements (KFF), December 15, 2026](https://www.healthcaredive.com/news/31-states-opt-to-push-back-medicaid-work-requirements-kff/877363/) | December 15, 2026 |
 | `hc_aihosp` | [Healthcare Dive: Most hospitals use AI for billing, sparking questions about healthcare costs (KFF), December 15, 2026](https://www.healthcaredive.com/news/most-hospitals-use-ai-for-billing-sparking-questions-about-healthcare-cost/877371/) | December 15, 2026 |
 | `hc_extenders` | [Healthcare Dive: Senate passes healthcare package in Congress' final hours, December 21, 2026](https://www.healthcaredive.com/news/senate-passes-healthcare-package-congress-final-hours/886393/) | December 21, 2026 |
+| `hc_hti2` | [Federal Register (GovInfo): HTI-2 final rule, issued by ASTP/ONC, December 16, 2024](https://www.govinfo.gov/content/pkg/FR-2024-12-16/pdf/2024-29163.pdf) (added in review, 2026-12-23) | December 16, 2024 |
+| `hc_part2` | [Federal Register (GovInfo): Part 2 final rule on substance use disorder records, 89 FR 12472, February 16, 2024](https://www.govinfo.gov/content/pkg/FR-2024-02-16/pdf/2024-02544.pdf) (added in review, 2026-12-23) | February 16, 2024 |
+| `hc_834def` | [GovInfo: 45 CFR 162.1501, the enrollment and disenrollment transaction, 2024 edition](https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec162-1501.xml) (added in review, 2026-12-23) | 2024 |
+| `hc_834` | [GovInfo: 45 CFR 162.1502, the enrollment standard (X12 834), 2024 edition](https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec162-1502.xml) (added in review, 2026-12-23) | 2024 |
+| `hc_netadq` | [GovInfo: 42 CFR 422.116, Medicare Advantage network adequacy, 2024 edition](https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol3/xml/CFR-2024-title42-vol3-sec422-116.xml) (added in review, 2026-12-23) | 2024 |
+| `hc_pdpm` | [CMS: Patient Driven Payment Model (PDPM) page, updated October 6, 2026](https://www.cms.gov/medicare/payment/prospective-payment-systems/skilled-nursing-facility-snf/patient-driven-model) (added in review, 2026-12-23) | October 6, 2026 |
+| `hc_pdpmmds` | [CMS: SNF PPS Patient Driven Payment Model presentation, February 2019 (older source, linked from the PDPM page)](https://www.cms.gov/medicare/medicare-fee-for-service-payment/snfpps/downloads/mln_call_pdpm_presentation_508.pdf) (added in review, 2026-12-23) | February 2019 |
+| `hc_cmp` | [CMS: Civil money penalty letter to UnitedHealthcare, December 17, 2026](https://www.cms.gov/files/document/unitedhealthcmp12172026.pdf) (added in review, 2026-12-23) | December 17, 2026 |
+| `hc_rvo_job` | [RVO Health: Data Analyst posting (Greenhouse), read December 18, 2026](https://job-boards.greenhouse.io/rvohealth/jobs/4765429005) (added in review, 2026-12-23) | December 18, 2026 |
+| `hc_unhsummit` | [UnitedHealth Group: Enterprise Summit book, December 16, 2026](https://www.unitedhealthgroup.com/content/dam/UHG/PDF/investors/2026/unh-enterprise-summit-book-2026.pdf) (added in review, 2026-12-23) | December 16, 2026 |
+| `hc_pcc` | [PointClickCare: About page, undated, read December 23, 2026](https://pointclickcare.com/about/) (added in review, 2026-12-23) | undated |
+| `hc_solera` | [Solera Health: Home page, undated, read December 23, 2026](https://www.soleranetwork.com/) (added in review, 2026-12-23) | undated |
+| `hc_maven` | [Maven Clinic: Home page, undated, read December 23, 2026](https://www.mavenclinic.com/) (added in review, 2026-12-23) | undated |
+| `hc_quest` | [Quest Analytics: About us page, updated November 23, 2026](https://questanalytics.com/about-us/) (added in review, 2026-12-23) | November 23, 2026 |
+| `hc_kffwork` | [KFF: 31 states have elected to delay enforcing Medicaid work requirements until June 30, 2027, December 11, 2026](https://www.kff.org/quick-insights/31-states-have-elected-to-delay-enforcing-medicaid-work-requirements-until-june-30-2027/) (added in review, 2026-12-23) | December 11, 2026 |
+| `hc_kffai` | [KFF: About six in ten surveyed hospitals used AI for billing or claims purposes in 2025, December 11, 2026](https://www.kff.org/health-costs/about-six-in-ten-surveyed-hospitals-used-ai-for-billing-or-claims-purposes-in-2025/) (added in review, 2026-12-23) | December 11, 2026 |
+| `hc_extenders2` | [AJMC: Year-end health care package clears Congress, awaits Trump signature, December 21, 2026](https://www.ajmc.com/view/year-end-health-care-package-clears-congress-awaits-trump-signature) (added in review, 2026-12-23) | December 21, 2026 |
+| `hc_dismiss2` | [STAT: report on the dismissal of the Justice Department's Medicare Advantage case against UnitedHealth, December 15, 2026](https://www.statnews.com/2026/12/15/medicare-advantage-lawsuit-dismissal-unitedhealth-justice-department/) (added in review, 2026-12-23) | December 15, 2026 |
+| `hc_hfmawork` | [HFMA: Medicaid work requirements, state decisions for 2027, December 15, 2026, updated December 22, 2026](https://www.hfma.org/payment-reimbursement-and-managed-care/medicaid-work-requirements-state-decisions-2027/) (added in review, 2026-12-23) | December 22, 2026 |
+| `hc_dea2` | [HFMA: DEA telemedicine prescribing rule, December 2, 2026](https://www.hfma.org/legal-and-regulatory-compliance/dea-telemedicine-prescribing-rule/) (added in review, 2026-12-23) | December 2, 2026 |
 
 ### B2B SaaS (71 sources)
 

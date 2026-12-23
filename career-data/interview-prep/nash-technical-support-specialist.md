@@ -111,7 +111,7 @@ In order of importance:
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Datadog is named, and Datadog and ticketing tools are not in your record; it covers how to answer, and Zendesk-style ticketing tools.
 - Less important: [After the incident](../../site/subject.html?id=postmortem) `postmortem` (nice to have), [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`, [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`; no reports either way.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Nash is in its vertical software row; for "why Nash".
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Nash is in its row for sales, commerce and workplace software, as delivery logistics (the vertical software row until the 2026-12-23 review); for "why Nash".
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no job titled technical support; say why support, and why now.
 - Can skip: none. No source shows a round that leaves a topic out.
 

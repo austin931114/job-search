@@ -3,7 +3,7 @@
 Researched 2026-12-23 for the card `career-data/interview-prep/roo-revenue-operations-analyst.md`. Inputs read: evaluation report `career-data/reports/201-roo-2026-12-23.md`, JD file `career-data/jds/201-2026-12-23_roo_revenue-operations-analyst.md`, the shared brief, `site/data/subjects.js`, `site/data/paths.js` (study sheet `bizops`), `site/data/interview/revops-topics-1.js` and `-2.js`, the site terms in `site/data/t/salesops.js`, `t/metrics.js` and `t/saas.js`, and a grep of `site/data/` (the site says nothing about Roo or veterinary staffing). Repo notes that mention Roo: `research_notes/Solutions GTM question bank/jd_depth.md` (group (d), GTM and revenue operations; no years stated).
 
 - Posting: Greenhouse job 5519107008, requisition 429, Revenue Operations department; Remote US ("if you are based in San Francisco this will be a hybrid role"); pay by area tier, with Tier 2 (examples include DC) at $100,000 to $140,000 and all tiers from $85,000 to $155,000; posted 2026-12-22 and still open 2026-12-23; the form asks right to work, sponsorship, HubSpot and Salesforce skill ratings, whether you have worked at a high-growth startup, and an optional desired salary (as of 2026-12-23; [posting](https://job-boards.greenhouse.io/roo/jobs/5519107008), report 201).
-- Scam warning in the posting: "any communication from @lifeatroo.com is not legitimate. All official Roo communication will always come from @roo.vet" (as of 2026-12-22; [posting](https://job-boards.greenhouse.io/roo/jobs/5519107008)). The careers page carries a banner about job scams too ([Roo careers](https://roo.vet/careers/)).
+- Scam warning in the posting: scammers have run fake text-message interviews; anything from the lifeatroo.com domain is not legitimate, and official Roo messages come only from the roo.vet domain (as of 2026-12-22; [posting](https://job-boards.greenhouse.io/roo/jobs/5519107008)). The careers page carries a banner about job scams too ([Roo careers](https://roo.vet/careers/)).
 - Legitimacy: High Confidence (report 201).
 
 ## 1. Interview steps in order, number of rounds, time to offer
@@ -22,7 +22,7 @@ Roo publishes no interview process. Glassdoor has 20 Roo interview reports (publ
 - Event Coordinator (San Francisco, posted 2026-01-23): the interviewer was late and the meeting link changed close to the time [candidate reports only] (Glassdoor list pages).
 
 ### Inferences
-- Likely loop for this seat: recruiter, then the hiring manager (probably the Relief-to-Hire or revenue operations lead), then a case or take-home on a placement funnel, then a review call on it, then a final panel or "super day" with Career Pathways managers, Finance or Platform people. Four to five steps.
+- Likely loop for this seat: recruiter, then the hiring manager (probably the Relief-to-Hire or revenue operations lead), then a case or take-home on a placement funnel, then a review call on it, then a final panel or "super day" with Career Pathways managers, Finance or Platform people, and possibly an HR resume deep dive. Four to eight steps.
 - The JD asks for clear, concise writing and requirements writing, and a 2024 Client Support loop had a written exercise, so a written part in the case is likely.
 
 ### Gaps

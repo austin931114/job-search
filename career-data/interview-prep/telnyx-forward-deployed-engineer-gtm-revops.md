@@ -24,45 +24,45 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 4 steps over about 4 weeks (Dublin, 2024) to more than a month (Chicago, undated), from reports on other Telnyx roles; Telnyx publishes no steps (as of 2026-12-23; [5] [11] [15]) [candidate reports only].
+Typical: 3 to 4 steps over 2 to 4 weeks in 2025 and 2026 reports on other Telnyx roles; Glassdoor averages 21 days across 78 Telnyx interviews; Telnyx publishes no steps (read 2026-12-23; [5] [11]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application | Greenhouse form: salary expectations with currency, primary work location, work authorization, sponsorship, an OFAC sanctioned-country question | Nobody | Fit on paper | [1] [2] |
-| 2 | Recruiter call | Not reported for this role; one 2024 candidate went straight to a technical interview | A recruiter | Background, logistics | [11] [candidate reports only] |
-| 3 | Technical step | A take-home of about a week on a real Telnyx problem, or live coding with API design and monitoring | Engineers | Practical code, APIs, operations | [13] [14] [candidate reports only] |
+| 2 | Recruiter or HR call | First in most 2025 and 2026 reports; a 2024 engineer went straight to a technical interview | A recruiter | Background, target pay | [11] [candidate reports only] |
+| 3 | Technical step | A take-home (2024, November 2026), a short assessment (support, 2025 and 2026), or a one-hour test with AI tools allowed (June 2026) | Engineers | Practical code, APIs, operations | [11] [12] [15] [candidate reports only] |
 | 4 | System design | The longest round of a May 2026 software engineer loop | Engineers | Design | [11] [candidate reports only] |
-| 5 | Team and manager talk | A team interview, then a brief talk with the team's manager (2025) | Team, manager | Past work, plans, work ethic | [11] [12] [candidate reports only] |
+| 5 | Team and manager talk | A team interview and a brief manager talk (2025); a second manager in the organization (November 2026) | Team, managers | Past work, plans, work ethic | [11] [candidate reports only] |
 
-For this seat the manager is likely from RevOps or GTM engineering, and the technical step is more likely a build than a slide case, because the posting promises prototypes "in days" [inferred from JD]. Several reviews mention slow or missing feedback ([11]) [candidate reports only].
+For this seat the manager is likely from RevOps or GTM engineering, and the technical step is more likely a build than a slide case, because the posting says "prototype in days" [inferred from JD]. Several 2024 to 2026 reviews mention slow or missing feedback ([11]) [candidate reports only].
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter call (More important)
-- What they probe: background and logistics ([11]) [candidate reports only]; for this job also your work location, pay in USD and work authorization; the form also asks about sponsorship and sanctioned countries (as of 2026-12-23; [1] [2]). Have one plain sentence ready on your status.
-- Reported questions: none for this role; follow-up depth not reported. Likely [inferred from JD]: why a GTM role after data and AI engineering; which agent you shipped that acts on its own; your pay range.
-- Your angle: confirm US remote and any travel; ask the steps, whether the technical step is a take-home or live, and whether AI tools are allowed. Pay is not posted, so ask for the band before you name a number (see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay)).
+- What they probe: background and target pay; the Forward Deployed Engineer report (2026-10-14) covered past experience against the job's requirements ([11]) [candidate reports only]. The form asks about work location, pay with currency, work authorization, sponsorship and sanctioned countries (as of 2026-12-23; [1]); if the recruiter raises any of them, settle it on this call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`).
+- Likely [inferred from JD]: why a GTM role after data and AI engineering; which agent you shipped that acts on its own; your pay range.
+- Your angle: confirm US remote and any travel; ask the steps, whether the technical step is a take-home or live, and whether AI tools are allowed. Ask for the band before you name a number, and get it in writing (see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay)).
 
 ### Hiring manager (More important)
-- What they probe: one report describes a manager "digging into my past experiences, future plans" (undated; [11]) [candidate reports only]. Follow-up depth: not reported.
+- What they probe: a manager "digging into my past experiences, future plans" (as of 2021-10-24, older source; [14]); in 2026, your technical background and the most technical topic you learned recently (vendor associate, 2026-05-04; [11]) [candidate reports only]. Follow-up depth: not reported.
 - Likely question [inferred from JD]: "Walk me through an agent you shipped that acts, not just suggests." Likely follow-ups: what state it keeps and where; what happens on a tool error halfway; how a person approves risky actions; what you log for an audit. Also: "Which GTM workflow would you automate first, and how would you prove it moved pipeline?"
 - Your angle: the Proptimal tool-calling agent (SSE streaming, human-in-the-loop approval, a deterministic engine that computes every number) and the multi-agent LangGraph chatbot at Volvo Cars. Proptimal is pre-launch, so "production" rests mostly on the Volvo work (as of 2026-12-23; [2]).
 
 ### Technical: practical build or live coding (More important)
-- Reported (Python developer, undated): a coding challenge built on a real problem Telnyx had faced, with about a week to submit ([13]) [candidate reports only].
-- Reported (Python engineer, US, older): a coding challenge graded with test input and output files (as of 2018-06-23; [16]) [candidate reports only].
-- Reported (Backend API Engineer, undated): live coding of a simple GenServer (a server process in the Elixir language), then API design, then monitoring; another candidate used their own open-source code and got design questions mostly about APIs. The chain ran from code to design to operations; depth inside each step was not reported ([14]) [candidate reports only].
-- Reported (Technical Product Support Engineer, 2025-03): find the fault in a call from a packet capture, then write the customer email with the fix ([12]) [candidate reports only]. Telnyx tasks tend to end in a written explanation.
+- Reported (junior software engineer, São Paulo, June 2026): a one-hour interview, questions about you, then a small web system to review for bugs, fixes and changes, with AI tools allowed, to show how you work day to day (as of 2026-07-16; [11]) [candidate reports only].
+- Reported (software engineer, Dublin, 2024-01-25): a full coding project to fix a bug Telnyx had, set before any salary range was shared ([15]); a 2018 Python developer had about a week for a challenge on a real Telnyx problem (older source; [13]) [candidate reports only].
+- Reported (older sources): live coding of a simple GenServer (a server process in the Elixir language), then API design, then monitoring (Backend API Engineer, 2021-10-24; [14]); a 2019 Python developer used their own open-source code and got design questions mostly about APIs ([13]) [candidate reports only].
+- Reported (Technical Product Support Engineer, 2025-03-26): find the fault in a call from a packet capture, then write the customer email with the fix ([11]) [candidate reports only]. Telnyx tasks tend to end in a written explanation.
 - Likely question [inferred from JD]: "A CRM or enrichment API returns 429 errors during a bulk run. What do you do?" Likely chain: backoff with jitter that honors Retry-After; then "how do you stop a retry from sending the same email twice?" (an idempotency key, an outbox table, dedupe on a message key); then "how do you alert on it?"
 - Your angle: build the agent exercise and explain every line, including any an AI tool wrote.
 
 ### Technical: system design (More important)
-- Reported (Software Engineer, Dublin, 2026-05): three rounds, "first is recruiter, then technical, then team fit"; system design was the longest; follow-up depth not described ([11]) [candidate reports only].
+- Reported (Software Engineer, Dublin, 2026-05-14): three rounds, recruiter, technical, then team fit; the loop focused on system design and data structures and algorithms, and system design was the longest; follow-up depth not described ([11]) [candidate reports only].
 - Likely prompt [inferred from JD]: design the internal signal engine that agents query for developer buying signals. Likely chain: sources (sign-ups, API usage spikes, docs visits, third-party platforms); scoring and routing; proof that a signal predicts pipeline; then evaluating a non-deterministic agent before and after launch (a labeled test set, graders, A/B tests, cost and latency per model).
 - Your angle: mark where a person approves outreach or spend, and give cost per turn: prompt caching cut uncached prompt tokens 69% ([2]). The sister posting names "model-agnostic abstraction layers" across Claude, GPT and open models, and token budgets (as of 2026-09-10; [9]).
 
 ### Team and manager fit (Less important)
-- Reported: "Describe in detail a production environment [problem] you have solved" (support or ops role, undated); one reviewer said the interview "focused a lot about work ethic and problem solving" (undated); follow-ups not reported ([11]) [candidate reports only].
+- Reported: "Describe a production issue you have handled and fixed" (support, 2025-03-26; [11]); questions on "work ethic and problem solving" (software engineer, 2024-01-25; [15]); follow-ups not reported [candidate reports only].
 - Your angle: one incident you owned: how you found it, the fix, and what you changed so it cannot recur [inferred from JD].
 
 ## Values and the behavioral round (Less important)
@@ -73,12 +73,12 @@ For this seat the manager is likely from RevOps or GTM engineering, and the tech
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: "voice, messaging, numbers, and AI infrastructure to developers" ([1]): AI and compute (inference, GPUs, speech-to-text, text-to-speech, Edge Compute), voice and messaging (Voice API, SIP trunking, Voice AI agents, numbers) and wireless IoT. Telnyx calls itself a licensed carrier that owns its network, edge compute and GPUs, licensed in 39 countries; named customers include Cisco, OpenAI, Microsoft, IBM, ServiceNow and Zillow (as of 2026-12-23; [7]). The posting calls it "financially stable and profitable" ([1]).
-- (More important) The team: RevOps, filed under Business Operations, embeds with Sales, Marketing and Customer Success and builds on existing agents that qualify leads, detect developer buying signals, enrich contacts, route meetings and run outbound (as of 2026-12-21; [1]). A closed sister posting says "The RevOps team runs the systems behind Telnyx's sales and growth work": Salesforce, marketing automation, enrichment vendors, routing and reporting, now serving both people and bots, on Python with FastAPI or Flask, Kubernetes, Docker and ArgoCD (as of 2026-09-10; [9]).
-- (More important) Leaders: founded in 2009 by David Casem, co-founder and CEO, and Ian Reither; headquarters listed in Chicago (third-party profiles, as of 2026-12-23; [17] [18] [19]).
+- (More important) What it sells: "voice, messaging, numbers, and AI infrastructure to developers" ([1]): AI and compute (inference, GPUs, speech-to-text, text-to-speech, Edge Compute), voice and messaging (Voice API, SIP trunking, Voice AI agents, numbers) and wireless IoT. Telnyx calls itself a carrier that owns and operates its network, edge compute and GPUs, with carrier licenses in 30+ countries; named customers include Cisco, OpenAI, Microsoft, IBM, ServiceNow and Zillow (as of 2026-12-23; [7]). The posting says it is profitable ([1]).
+- (More important) The team: RevOps, filed under Business Operations, embeds with Sales, Marketing and Customer Success and builds on existing agents that qualify leads, detect developer buying signals, enrich contacts, route meetings and run outbound (as of 2026-12-21; [1]). A closed sister posting says the RevOps team "owns the systems layer, operations & automation" behind Telnyx's growth: historically Salesforce, marketing automation, enrichment vendors, routing and reporting for people, now agents that work in that stack directly, on FastAPI or Flask, Kubernetes and ArgoCD (as of 2026-09-10; [9]).
+- (More important) Leaders: founded in 2009 by David Casem, co-founder and CEO, and Ian Reither, co-founder and COO; Wellfound lists Chicago and Built In lists Austin as headquarters (third-party profiles, as of 2026-12-23; [17] [18] [19]). Two 2025 and 2026 reports on business roles mention the COO in an interview or in setting an offer [candidate reports only] ([11]).
 - 2026 news: a Telarus deal to distribute Voice AI Agents and SIP trunking across North America (2026-02-10; [20]); "LiveKit on Telnyx" for hosting voice AI agents (2026-04-06; [21]); WhatsApp Business Calling (2026-04-30; [22]); Edge Compute, so a whole real-time voice agent runs on Telnyx hardware (2026-08-03; [23]); in December, speaker diarization, the Agent CLI and Agent Skills on the MCP server ([8]).
 - Hiring: 14 Forward Deployed Engineer postings worldwide, and a Technical Product Manager for Developer Experience and Product-Led Growth (as of 2026-12-23; [4]). Telnyx sells the same pattern in Voice AI templates such as a "High-Intent Lead Screener" ([10]).
-- Not found: a 2025 or 2026 funding round, acquisition or layoff (searched 2026-12-23). Size estimates conflict; Built In Chicago lists 304 employees ([18]).
+- Not found: a 2025 or 2026 funding round, acquisition or layoff (searched 2026-12-23). Size estimates conflict; Built In lists 280 employees (as of 2026-12-23; [18]).
 
 ## Five questions to ask (More important)
 

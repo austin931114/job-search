@@ -1101,7 +1101,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support"
     ],
     "imp": {
-      "support": "less"
+      "support": "more"
     },
     "q": "A job moves from Glue 5.0 (Spark 3.5) to Glue 6.0 (Spark 4.1). A cast of the text `n/a` to an integer used to give null. Now it stops the job with an error. What changed?",
     "o": [
