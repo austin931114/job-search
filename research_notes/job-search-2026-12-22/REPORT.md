@@ -306,17 +306,19 @@ The owner said "i can also apply to other amazon job now". The rule against Amaz
 
 A pull of amazon.jobs found 2,410 Virginia postings, 2,212 of them with a Northern Virginia location. After removing Senior, Lead and Principal titles, clearance or citizenship requirements, more than 5 required years, and pay mostly above $150,000, 156 were left in the owner's target families. Ten are added to `pipeline.md` as a shortlist:
 
-| Job ID | Role | Why |
-|---|---|---|
-| 10634707 | System Development Engineer I, Central Infrastructure Analytics | 1+ year; Redshift data lake, Python, CI/CD; best level fit |
-| 10610625 | Data Engineer, Central InfraOps Analytics | 3+ years data engineering, ETL, SQL |
-| 10603466 | Forward Deployed Engineer | AI agents, RAG, evals; likely coding test |
-| 10495910 | Associate Delivery Consultant, AI/ML (ProServe) | entry level, Python and cloud |
-| 10579918 | Delivery Consultant, Data (ProServe) | 3+ years cloud architecture; ETL |
-| 10434525 | Delivery Consultant, AI/ML (ProServe) | needs 3+ years customer-facing work (gap) |
-| 10610055 | Data Scientist II, Ads Technology | 2+ years data scientist |
-| 10631566 | Data Scientist II, Talent Acquisition science | 2+ years data scientist; evaluating AI systems |
-| 10610540 | Systems Automation Engineer, Data Center Operations | Linux admin, 24/7 (gap) |
-| 10630493 | Technical Program Manager, Availability Product | program management |
+Ranked by recommendation (owner asked for that order). The scores are quick fit estimates from each posting against `cv.md`, not full evaluations.
+
+| Rank | Job ID | Role | Quick fit | Why |
+|---|---|---|---|---|
+| 1 | 10603466 | Forward Deployed Engineer (Herndon or Arlington) | 4.3 | Closest to the CV: LLM agents, RAG, evals, prompt-cost work, client delivery. Flags: likely coding test, works inside a customer |
+| 2 | 10610625 | Data Engineer, Central InfraOps Analytics (Herndon) | 4.1 | Core data engineering: ETL, SQL, Redshift and Glue. Gaps: Oracle and OLAP |
+| 3 | 10495910 | Associate Delivery Consultant, AI/ML, ProServe (Arlington) | 4.0 | Entry level, so the bar is low; GenAI and Python. May pay less |
+| 4 | 10434525 | Delivery Consultant, AI/ML, ProServe (Arlington or Herndon) | 3.9 | GenAI and fine-tuning match; client work from freelancing covers part of the 3+ years customer-facing |
+| 5 | 10634707 | System Development Engineer I, Infrastructure Analytics (Herndon) | 3.8 | Python, CI/CD, Redshift data lake; level I may be below the CV |
+| 6 | 10579918 | Delivery Consultant, Data, ProServe (Arlington or Herndon) | 3.7 | ETL and data modeling; asks for 3+ years of cloud architecture |
+| 7 | 10631566 | Data Scientist II, Talent Acquisition science (Arlington) | 3.6 | Master STEM and evaluating AI systems match; "data scientist" years are thin |
+| 8 | 10610055 | Data Scientist II, Ads Technology (Arlington) | 3.5 | ML and SQL match; ads analytics is new ground |
+| 9 | 10630493 | Technical Program Manager, Availability Product (Herndon) | 3.2 | Program management with engineers; data center domain is new |
+| 10 | 10610540 | Systems Automation Engineer, Data Center Operations (Herndon) | 3.0 | Asks for 2+ years of Linux administration and 24/7 work, which the CV lacks |
 
 Not shortlisted: Support Engineer II and III (the same pipeline as the application already in progress), the "AMZ" numbered postings (Business Intel Engineer II, Business Analyst III, Sales Operations II; these read as labor-certification ads for a named worker), and the Jr. Software Development Engineer program (students only). Amazon does not post pay for Virginia.
