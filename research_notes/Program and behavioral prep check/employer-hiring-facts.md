@@ -24,9 +24,9 @@ The 34 by kind: 13 wrong as written, 9 outdated (true on 2026-12-16, or a gap th
 
 The five patterns behind most fixes:
 
-1. Amazon's writing assessment, its loop of five 55-minute interviews and its outcome within 5 business days are listed for program managers as well as TPMs. Five places on the site and in the notes say TPM only.
-2. No Amazon page says every candidate gets the same questions, or a rubric written in advance. Google says it. Four places say both do (counting the dc-capacity callout, which says it of Microsoft).
-3. Eaton publishes a five-step hiring process, and a US page with its six traits. Five places say it does not.
+1. Amazon's writing assessment, its loop of five 55-minute interviews and its outcome within 5 business days are listed for program managers as well as TPMs. Six places in the listed files say or imply TPM only (P5, P11, P27, T6, R2, R6 in section 7), and so do four stage cards in `site/roles/pm.js`.
+2. No Amazon page says every candidate gets the same questions, or a rubric written in advance. Google says it. Four places say both do (P2, T3, R1, and D2, which says it of Microsoft).
+3. Eaton publishes a five-step hiring process, and a US page with its six traits. Six places say it does not (P8, P23, R3, R16, R17, B10).
 4. Navy Federal's interview details are now confirmed by a direct read. `behavioral.js` still calls them unconfirmed search snippets.
 5. Microsoft's Site Procurement Manager posting (200066498) is live again. Research note 14 says it was removed.
 
@@ -375,6 +375,10 @@ Every source URL cited by the listed files still works on 2026-12-23. Three move
 | www.aligneddc.com/about/ | Redirects to aligneddc.com/about-aligned/ | Update |
 
 Dead or offline pages met while checking the other employers (none is cited by the site): Bechtel's old hiring process page (redirects to careers, no stages), agilent.com/about/careers/ (404), ttm.com/en/careers (404), mcdean.com/careers/ (404), M.C. Dean's iCIMS board (offline), Hilton's military career guide (404), Vultr's Greenhouse board (inactive).
+
+### Inferences
+
+- The 403 answers from Verizon's careers site and Eaton come from bot protection, not from removed pages. An automated link check will flag them even though they work for a reader.
 
 ### Gaps
 

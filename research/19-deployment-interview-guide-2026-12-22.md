@@ -239,7 +239,7 @@ After the second pass, the Deployment guide has 23 sections, 46 customer scenari
 
 ## 10. Third pass: facts and study aids (2026-12-23)
 
-A fact check of the first half of the guide (quick review, interview map, three core questions, Leadership Principles, the incident section, basics, Git and Docker, comparisons, Terraform, CloudFormation and CDK, pipelines, CodeDeploy, Elastic Beanstalk) and of the quiz and term files `deploy`, `iac`, `iac-plan` and `cicd`. About 180 claims were checked against AWS, HashiCorp, Docker and Git pages. None was wrong. One was out of date: Amazon Chime, covered in section 3. The rest of the changes add what the pages say and the guide left out. The notes, with every source, are in `research_notes/Support infra prep verification/deployment-iac-cicd.md`.
+A fact check of the first half of the guide (quick review, interview map, three core questions, Leadership Principles, the incident section, basics, Git and Docker, comparisons, Terraform, CloudFormation and CDK, pipelines, CodeDeploy, Elastic Beanstalk) and of the quiz and term files `deploy`, `iac`, `iac-plan` and `cicd`. About 180 claims were checked against AWS, HashiCorp, Docker and Git pages. None was wrong outright. One was out of date: Amazon Chime, covered in section 3. One list was incomplete and misspelled: Beanstalk's enhanced health statuses ("Ok" for OK, and four statuses missing), fixed in the guide and its term card. The rest of the changes add what the pages say and the guide left out. The notes, with every source, are in `research_notes/Support infra prep verification/deployment-iac-cicd.md`.
 
 | Topic | Added to the guide | Source |
 |---|---|---|
