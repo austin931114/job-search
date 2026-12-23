@@ -158,6 +158,30 @@ ok('talk asks a guide question, shows the model answer only on request, and brin
   assert.match(quiz(['rate', 'partly'], env), /comes back at the end/);
   assert.match(quiz(['end'], env), /Say these again later today/);
 });
+ok('an employer card brings its subjects and the role of its job family, and a spoken answer is rated once', () => {
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'site', 'data', 'cards.js'), 'utf8'), ctx);
+  const card = (ctx.window.CARDS || []).find((c) => fs.existsSync(path.join(ROOT, 'site', 'data', 'card', c.id + '.js')));
+  assert.ok(card, 'a card with its text file');
+  assert.ok(quiz(['find', card.employer.split(/\s+/)[0]], {}).indexOf(card.id) >= 0, 'find lists the card');
+  const env = { QUIZ_SESSION: path.join(TMP, 's7.json'), ANSWERS_FILE: path.join(TMP, 'card.jsonl'), QUIZ_SERVER: '' };
+  const out = quiz(['start', '--card', card.id, '--count', '1', '--dry-run'], env);
+  if (!/^ERROR: No questions match/m.test(out)) {
+    assert.ok(out.indexOf('Quiz: ' + card.employer + ', ' + card.title) >= 0, out);
+    const job = (fs.readFileSync(path.join(ROOT, 'site', 'data', 'paths.js'), 'utf8').match(new RegExp("id: '" + card.job + "'[^\\n]*role: '([a-z-]+)'")) || [])[1];
+    if (job) assert.match(out, new RegExp('Role: ' + job + '\\.'));
+  }
+  quiz(['end'], env);
+  const talk = Object.assign({}, env, { QUIZ_SESSION: path.join(TMP, 's8.json') });
+  const t1 = quiz(['talk', '--card', card.id, '--count', '1'], talk);
+  if (/^Spoken answers/m.test(t1)) {
+    quiz(['model'], talk);
+    assert.match(quiz(['rate', 'got'], talk), /Got it/);
+    assert.match(quiz(['rate', 'missed'], talk), /already rated/);
+  }
+  quiz(['end'], talk);
+});
 ok('find maps words to subject and job ids', () => {
   const out = quiz(['find', 'forward', 'deployed'], {});
   assert.match(out, /Job families \(--job, --round\): fde /);

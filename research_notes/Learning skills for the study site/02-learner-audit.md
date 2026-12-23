@@ -381,11 +381,13 @@ duplicate ids.
   plus all 18 interview guides and the new plan pages (picker, the 1-hour, 1-day and 2-day plans, three ElevenLabs
   plans, plan-mode subject pages, a plan quiz), on desktop and at iPad size. **No console errors, no page errors and
   no failed loads of site files.**
-- The one recurring item: `net::ERR_ABORTED` for `POST /api/answers` on `quiz.html`, when the learner leaves the
-  page soon after answering (15 times in the plan run of 15 answers). No data was lost: the server had received every
-  answer, and the unsent queue was empty afterwards. Source: `flush()` in `site/common.js` (line 426) sends with a
-  plain `fetch`, and the browser cancels it when the page unloads. The entries stay queued until the next page
-  re-sends them, and `serve.js` stores each id once. Change: add `keepalive: true` to that `fetch`, or send with
-  `navigator.sendBeacon` on `pagehide`. Size S.
+- The one recurring item: `net::ERR_ABORTED` for `POST /api/answers`, reported for `quiz.html` when the learner
+  leaves the quiz page, once for each answer given on it (15 in the plan run, which had 15 answers). No data was
+  lost: the server had stored every answer, and the unsent queue was empty afterwards. Source: `flush()` in
+  `site/common.js` (line 426) checks the response status but never reads the response body, so each request stays
+  open until the page unloads, and the browser then reports it as aborted. If a send really is cut off, the answer
+  stays queued for the next page, and `serve.js` stores each id once, so nothing is counted twice. Change: read or
+  cancel the body in `flush()` (`r.text()` or `r.body.cancel()`), and add `keepalive: true` for a page closed right
+  after an answer. Size S.
 - Before 17:17 the ElevenLabs card, linked from the job's prep file, returned 404 through `serve.js`, because it
   lived in `career-data/`. It is now in `site/data/card/`.
