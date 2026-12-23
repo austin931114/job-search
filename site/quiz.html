@@ -104,6 +104,7 @@
 <script src="data/files.js"></script>
 <script src="common.js"></script>
 <script src="map.js"></script>
+<script src="plan.js"></script>
 <script>
 // The quiz. Ported from aws-support-prep/technical.html (the fullest of the 7 quiz pages): four modes, recall first,
 // an "I'm guessing" box, a reason for every wrong answer, term cards that hold back the term a question asks
@@ -674,6 +675,14 @@ Prep.ready(function (R) {
     if (b.href) { b.classList.remove('hidden'); $('again').classList.remove('primary'); }
     if (next) { g.href = M.subjectHref(next.id, at); g.textContent = 'Next: ' + M.subject(next.id).name; g.classList.remove('hidden'); }
   }
+  // A quiz that is a step of a short plan (plan.js) leads back to the plan, and on to the block's last step: saying it out loud.
+  function fromPlan(pl) {
+    var plan = SP.build(pl), blk = plan && SP.block(plan, pl.b), b = $('backTo'), g = $('goOn');
+    if (!blk) return;
+    b.href = SP.href(pl, '#b-' + pl.b); b.textContent = 'Back to my plan'; b.classList.remove('hidden'); $('again').classList.remove('primary');
+    var say = (blk.pieces || []).filter(function (p) { return p.say; })[0];
+    if (say) { g.href = SP.stepHref(pl, blk, say, say.follow || say.story ? '#say' : '#drill'); g.textContent = 'Next: say it out loud'; g.classList.remove('hidden'); }
+  }
   $('moreOnly').onchange = poolInfo;
   $('moreWrap').classList.toggle('hidden', !ALL.some(function (q) { return P.impOf(q); }));
 
@@ -712,7 +721,9 @@ Prep.ready(function (R) {
   var ids = (params.get('ids') || '').split(',').filter(function (id) { return byId[id]; });
   var M = window.StudyMap, subj = (params.get('subjects') || '').split(',').filter(function (id) { return M.subject(id); }), at = M.here();
   if (subj.length) ids = M.quizIds(subj, c || 10);
-  if (subj.length || at) from(subj, at);
+  var SP = window.StudyPlan, pl = window.PLANS && SP ? SP.here() : null;
+  if (pl) P.fetchFiles(pl.card ? [SP.cardFile(pl.card)] : [], function () { fromPlan(pl); });
+  else if (subj.length || at) from(subj, at);
   var list = want && want !== 'all' ? want.split(',').filter(Boolean) : null;
   if (list && R && P.scope() !== 'all') {
     // Is a requested topic missing from the topics this scope offers?
@@ -741,13 +752,13 @@ Prep.ready(function (R) {
     poolInfo();
   }
   // Clean the address but keep the role and the scope, so a reload shows the same setup.
-  ['topics', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round'].forEach(function (k) { params.delete(k); });
+  ['topics', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round', 'card', 'kind', 'time', 'b'].forEach(function (k) { params.delete(k); });
   if (sc === 'role') params.delete('scope');
   params.set('role', P.role);
   history.replaceState(null, '', location.pathname + '?' + params.toString().replace(/%2C/g, ',') + location.hash);
   if (go && ids.length) start(ids, 'list');
   else if (go) start();
-}, { need: ['map', 'questions', 'diagrams', 'media'], gloss: true });
+}, { need: ['map', 'questions', 'diagrams', 'media'].concat(Prep.params.get('kind') ? ['plan'] : []), gloss: true });
 </script>
 </body>
 </html>

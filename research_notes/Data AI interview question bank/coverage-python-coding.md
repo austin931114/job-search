@@ -644,7 +644,7 @@ Every other tag is fully Covered.
 Notes on rows scored Covered with a small piece missing:
 - **PY-028:** the FastAPI and ORM code in coding#apibuild was checked against the docs but not run at first. The review on 2026-12-23 ran it with FastAPI 0.168.4 and SQLModel 0.0.51 (see section 7).
 - **PY-065:** the naming layer for users is not shown as such. The storage interface and the LRU are taught separately, and joining them is a direct step.
-- **PY-075:** the report gives only the topic. The ring distance (p56) and BFS are taught, but the hard parts of the real task are unknown.
+- **PY-075:** the report gives only the topic. The ring distance (p57) and BFS are taught, but the hard parts of the real task are unknown.
 - **PY-076:** reading the changed files from git (`subprocess.run` with `git diff --name-only`) is not shown. The ownership logic is.
 - **PY-089:** command-line subcommands (`argparse`) are not shown. The provider interface and the fakes are.
 - **PY-039:** the chunking and BM25 code are in the AI engineer guide (aieng#r-defend, roles data-ai and analyst); the coding guide's block links to it.
@@ -654,7 +654,7 @@ Notes on rows scored Covered with a small piece missing:
 ### Rows not Covered before the review (2), both closed in section 7
 
 - **PY-002:** reading unfamiliar docs and calling the API are taught (coding#apibuild, coding#api), but not drawing the result (plotting the route), which the candidate said took the most time.
-- **PY-079:** the maze with keys and doors is covered (coding#bfs, coding#p40), but not the suffix problem in the same round; the site has no suffix or trie item. The title is senior or above, which the owner skips.
+- **PY-079:** the maze with keys and doors is covered (coding#bfs, coding#p41), but not the suffix problem in the same round; the site has no suffix or trie item. The title is senior or above, which the owner skips.
 
 ### Third pass (9 rows, Shallow to Covered)
 
@@ -666,11 +666,11 @@ Notes on rows scored Covered with a small piece missing:
 - **PY-063:** coding#pandas has the same groupby in PySpark (`groupBy`, `agg`, `count`, `avg`), checked against the docs.
 - **PY-074:** coding#debugrepo now traces a full-stack bug from the page, through the network response and the API, to the store.
 - **PY-081:** coding#aitasks now has a configurable logger class with levels, handlers and a format, next to the card ranking.
-- **PY-083:** coding#plain now judges a rollout from its rows with a two-proportion z test and an error guardrail; coding#p55 has the checksum.
+- **PY-083:** coding#plain now judges a rollout from its rows with a two-proportion z test and an error guardrail; coding#p56 has the checksum.
 
 **Reach.** ana-py-01 to ana-py-03 have the topic python and the role analyst. The analyst role now lists python as a Less important topic (`site/roles/analyst.js`), so the quiz offers them in the default scope. They are also on the code-data subject page (`site/data/picks.js`). The point in section 4 that the analyst role has no Python topic no longer holds.
 
-**Wrong or outdated:** nothing found in the second pass. Spot checks matched the source: the ring distance (2 hops from hub 1 to hub 9 of 10), the courier costs ($25 and $165), the poker drill (4 of 43 cards), the reviewer drill (cy, dee and lead) and the task order (fetch, build, docs, test, lint), all worked by hand. The pyarrow batch sizes in p71 were not checked here; the review in section 7 ran them (3, 3 and 2 in pyarrow 27.0.0 and 14.0.2).
+**Wrong or outdated:** nothing found in the second pass. Spot checks matched the source: the ring distance (2 hops from hub 1 to hub 9 of 10), the courier costs ($25 and $165), the poker drill (4 of 43 cards), the reviewer drill (cy, dee and lead) and the task order (fetch, build, docs, test, lint), all worked by hand. The pyarrow batch sizes in p72 were not checked here; the review in section 7 ran them (3, 3 and 2 in pyarrow 27.0.0 and 14.0.2).
 
 ## 7. Review, 2026-12-23: the Python code run again
 
@@ -678,6 +678,6 @@ Notes on rows scored Covered with a small piece missing:
 
 **Rows closed (Shallow to Covered).**
 - **PY-002:** coding#apibuild's follow-up on unfamiliar docs now ends with the output step: draw what the API returns with matplotlib (`subplots`, `plot`, `savefig`), check the point count and bounds, or print a text map. Run with matplotlib 3.11.2.
-- **PY-079:** drill coding#p87 answers a longest shared ending query with a backward trie that keeps the best name at each node, with the tie rules, checked against a full scan on 1,000 random cases. It is Less important: the only evidence is this one prep-site listing from a senior-level round.
+- **PY-079:** drill coding#p88 answers a longest shared ending query with a backward trie that keeps the best name at each node, with the tie rules, checked against a full scan on 1,000 random cases. It is Less important: the only evidence is this one prep-site listing from a senior-level round.
 
 **Corrections to the guide.** Among them: the intervals `free_slots` block let a meeting after hours stretch the day; the job service swallowed its own stop when a job was cancelled at the same moment; the retry block failed on a `Retry-After` given as a date; `tail` returned every line when asked for 0; `load_day` crashed on a line of valid JSON that is not an object; the top 2 per region block could list one product twice; and the parametrized tests block could not run (a missing import). Each was fixed and run again. Version labels now name what was run.
