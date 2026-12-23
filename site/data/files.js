@@ -326,6 +326,7 @@ window.DATA_FILES = {
   "guide": [
     "data/guide/support.js",
     "data/guide/pm.js",
+    "data/guide/pm-rounds.js",
     "data/guide/analyst.js",
     "data/guide/solutions.js",
     "data/guide/data-ai.js",

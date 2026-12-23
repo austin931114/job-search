@@ -55,7 +55,7 @@ Each cell is Covered / Shallow / Missing.
 
 ## What was added
 
-29 study guide sections with 103 follow-up chains and 261 follow-ups, and 67 quiz questions. Each chain is one opening question, a spoken answer of about 60 seconds, then 2 or 3 follow-ups that go one level deeper each time, with the setting, command or metric by name where there is one. Each follow-up names a source. Where the site already explained a point, the chain links to that text by its title instead of repeating it.
+29 study guide sections with 103 follow-up chains and 261 follow-ups, and 67 quiz questions. Each chain is one opening question, a spoken answer of about 60 seconds, then 2 or 3 follow-ups that go one level deeper each time, with the setting, command or metric by name where there is one. Each chain ends with its sources. Where the site already explained a point, the chain links to that text by its title instead of repeating it.
 
 | File | Sections | Chains | Follow-ups | Quiz questions | Area |
 |---|---|---|---|---|---|
@@ -69,8 +69,8 @@ Where they show:
 
 - **On the subject pages.** Each section is in the `deeper` list of its subject in `site/data/subjects.js`, for example `terraform`, `cfn`, `pipeline`, `lambda`, `api-fault`, `vpc` and `boot`. The quiz questions are picked by each subject's patterns, or by its `q` list.
 - **In the study guide for the support role.** Each section is placed under its topic in `site/roles/support.js`, so it follows the main section of that topic.
-- **Tags.** Every chain and quiz question has an importance tag. The Deployment and Web and Mobile chains are mostly More important, because the next round is in one of those two areas. The data chains are mostly Less important, because those profiles were already tested in the assessment.
-- **Recent facts.** The chains use facts checked against AWS and HashiCorp in December 2026, among them the 30 minute Lambda timeout, `use_lockfile` in place of DynamoDB locking for the Terraform S3 backend, EKS access entries in place of the `aws-auth` ConfigMap, and the Developer Associate guide DVA-C03.
+- **Tags.** Every chain and quiz question has an importance tag. Of the 103 chains, 73 are More important, 29 Less important and 1 Can skip. Deployment has 35 of 38 More important and Web and Mobile 25 of 33, because the next round is in one of those two areas. The data chains are mostly Less important (12 of 15), because those profiles were already tested in the assessment.
+- **Recent facts.** The chains use facts checked against AWS and HashiCorp in December 2026. Among them: `use_lockfile` replaces DynamoDB locking for the Terraform S3 backend. EKS access entries now sit next to the older `aws-auth` ConfigMap. Regional and private REST APIs can ask for an integration timeout above 29 seconds.
 
 How each chain was checked, and which bank rows it answers, is in the four writer notes: [writer_deploy.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_deploy.md), [writer_web.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_web.md), [writer_base.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_base.md) and [writer_data.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_data.md).
 
