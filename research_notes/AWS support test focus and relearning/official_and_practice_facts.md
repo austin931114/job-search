@@ -242,7 +242,7 @@ Tier 2: needed within specific case families.
   2. Port 443, then 80. These are the most cited port numbers, usually as "allow outbound 443 to the AWS endpoint".
   3. Access denied and HTTP 403: explicit versus implicit deny, and the policy types that can deny (identity, bucket or resource policy, SCP or RCP, permissions boundary, VPC endpoint policy, Block Public Access, KMS).
   4. "Connection timed out" (the path is blocked: security group, ACL, route or firewall) versus "Connection refused" (nothing is listening) versus "Permission denied (publickey)" (an authentication failure).
-  5. Ephemeral ports 1024-65535 as the safe network ACL range. Knowing that Linux clients use 32768-61000 and Windows 49152-65535 is a bonus.
+  5. Ephemeral ports 1024-65535 as the safe network ACL range. Knowing that Linux clients use 32768-60999 by default (the kernel's ip-sysctl page; AWS rounds it to 61000) and Windows 49152-65535 is a bonus.
   6. ELB 502 (the target reset, refused or sent a bad response), 503 (no registered or healthy targets) and 504 (the target timed out: connect timeout 10 s, or the idle timeout), plus health checks.
   7. SSH on 22 with the key file at chmod 400 (0400), and RDP on 3389. Narrow, but tied to the single most common EC2 case.
   8. Tool choice: curl, ping, telnet or nc for port tests, nslookup or dig, traceroute or mtr, tcpdump. Then the AWS-native tools: VPC Flow Logs, Reachability Analyzer, AWSSupport runbooks, EC2 Serial Console, status checks.

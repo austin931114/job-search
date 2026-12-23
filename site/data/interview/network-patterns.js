@@ -186,7 +186,7 @@
           q: "After a network ACL change, some connections work and some time out, with no clear pattern. Why?",
           a: "My first idea is ephemeral ports. When a client connects, it picks a temporary port for itself, and the reply goes to that port. A network ACL does not remember connections, so the reply needs its own rule. If that rule opens only a part of the range, some clients are lucky and some are not. Different systems use different ranges. Linux uses 32768 to 60999 by default. Load balancers, NAT gateways and Lambda use 1024 to 65535. So a rule can pass my test from Linux and still fail for the load balancer. I look for REJECT lines in the flow logs and note the ports. If they lie outside the open range, that is the proof. The fix is to allow 1024 to 65535 for replies, and to leave the fine control to the security groups. At Volvo Cars I worked with Azure Kubernetes. The check is the same: think about the reply, not only about the request.",
           basis: "work",
-          s: "vpc-custom-network-acl lam-troubleshooting-networking vpc-flow-logs-records-examples"
+          s: "vpc-custom-network-acl lam-troubleshooting-networking vpc-flow-logs-records-examples man-ipsysctl"
         },
         {
           id: "nq-n6",

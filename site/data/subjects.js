@@ -447,13 +447,17 @@ window.SUBJECTS = [
     { id: 'qmsr', name: 'Supplier controls in regulated buying', can: 'Say why a change of supplier is a quality decision in a regulated company, and what FDA can now inspect.',
       read: 'dcc-qmsr', q: 'pr-18 pr-19' },
     { id: 'mrp', name: 'MRP, shortages and expediting', can: 'Work out a net requirement and an order date, and say what you do when a part runs short.',
-      read: 'dcc-mrp', q: 'su-14 su-15' },
+      read: 'dcc-mrp', q: 'su-14 su-15 su-31 su-32' },
     { id: 'freight', name: 'Freight cost analysis', can: 'Find savings in a year of freight bills, and say what each saving costs in service.',
       read: 'dcc-freight', q: 'su-16 su-17 su-09 su-10' },
     { id: 'dc-forecast', name: 'Delivery and capacity forecasts', can: 'Keep a rolling delivery forecast, sort its gaps, and learn from each miss.',
       read: 'dcc-forecast', q: 'su-18 su-19' },
     { id: 'ie', name: 'Industrial engineering: bottlenecks, dispatching, lean and SPC', can: 'Work out how many tools a step needs, pick the next lot by critical ratio, and read a control chart.',
-      read: 'dcc-ie', q: 'fab-09 fab-10 fab-11 fab-03 fab-04 fab-05 fab-06' }
+      read: 'dcc-ie', q: 'fab-09 fab-10 fab-11 fab-03 fab-04 fab-05 fab-06 fab-12 fab-13 fab-14 fab-15 fab-16 fab-17 fab-18 fab-19', ex: 'dcc-c10' },
+    { id: 'sc-case', name: 'Supply chain cases out loud', can: 'Work a spoken supply chain case in a set order, ask for the data that is not there, and end on one recommendation with its trigger.',
+      read: 'dcc-case', q: 'su-29 su-30 su-34' },
+    { id: 'demand', name: 'Demand forecasting and S&OP', can: 'Make a moving average and a smoothed forecast, score it with bias, MAD and the tracking signal, and walk through the S&OP cycle.',
+      read: 'dcc-demand', q: 'su-24 su-25 su-26 su-27 su-28', ex: 'dcc-c11' }
   ] },
 
   { id: 'biz', name: 'Business knowledge', list: [

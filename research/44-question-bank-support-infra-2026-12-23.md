@@ -64,7 +64,7 @@ By role group:
 | TAM | 48 | 20/18/10 | 45/2/1 |
 | IT | 47 | 19/22/6 | 44/2/1 |
 
-**SRE was the thinnest group before the fill**, with only 36 of 116 rows Covered. Its questions go down to system calls, signals and file descriptors, and to practical coding with follow-ups, and the site had the ideas but not that depth. TSE kept the most open rows (15), because product questions sit there.
+**SRE was the thinnest group before the fill**, with only 36 of 116 rows Covered. Its questions go down to system calls, signals and file descriptors, and to practical coding with follow-ups, and the site had the ideas but not that depth. TSE still has 7 Shallow and 8 Missing rows, because the product questions sit there.
 
 By area, the family each row was mapped in. The LINUX family holds the Linux rows (46, in [map-LINUX][m-linux]) and the coding and design rows (69, in [map-CODE][m-code]). DB and IT were mapped together in [map-ITDB][m-itdb].
 
@@ -91,7 +91,7 @@ By source type:
 | Blind | 12 | 4/8/0 | 12/0/0 |
 | Employer page | 4 | 2/1/1 | 3/1/0 |
 
-**LeetCode Discuss rows had the lowest score before: 3 of 36 Covered.** They are first-hand SRE and production engineer reports with full follow-up chains, the exact depth the site lacked. The "Other" group keeps the most open rows after the fill (7), because it holds the one-off product and theory questions from AmbitionBox and similar sites.
+**LeetCode Discuss rows had the lowest score before: 3 of 36 Covered.** They are first-hand SRE and production engineer reports with full follow-up chains, the exact depth the site lacked. In the "Other" group, 7 of 54 rows are still open: one-off theory and product questions (backup types, "What is Java?", Oracle CX sales), the Redis lab, and the Meta and Verizon coding tests.
 
 ## 4. The 15 most asked topics
 
@@ -119,7 +119,7 @@ A row can count under more than one topic, so the row counts below add up to mor
 
 **1. Troubleshooting out loud.** Covered: 64 of 65. The 1 Missing row is TSEC-17, the common causes of a slow Mac, which no guide explains.
 - **Where:** `support#r-method` ("How do you troubleshoot?" Your method, out loud, new) and `support#r-broken`. Then the Linux guide's scenarios (`linux#sc-cpu`, `linux#sc-full`). For IT, add `network#usernet` and the tables in `it-pc`.
-- **Follow-ups:** 2 to 4 steps, and in at least 2 Meta reports the interviewer changed the facts midway ([q-sre][q-sre] 5.5). An older Google report kept asking "what else" until the candidate ran out ([q-tsec][q-tsec]). GitLab and Datadog run it live, on a real server or a broken Agent integration, and score the questions you ask ([q-tsea][q-tsea], [q-tsed][q-tsed]).
+- **Follow-ups:** 2 to 4 steps, and in at least 2 reports the interviewer changed the facts midway ([q-sre][q-sre] 5.5). An older Google report kept asking "what else" until the candidate ran out ([q-tsec][q-tsec]). GitLab and Datadog run it live, on a real server or a broken Agent integration, and score the questions you ask ([q-tsea][q-tsea], [q-tsed][q-tsed]).
 
 **2. Kubernetes.** Covered: 37 of 38. DEV-67 is Shallow: design a platform where users upload their runtime and it scales to load by itself (CoreWeave).
 - **Where:** `devops#crash`, `devops#pods`, `devops#svc`, `devops#probes`, `devops#oomk`, `devops#scale`; quiz items k8s-19 and k8s-20.
@@ -131,7 +131,7 @@ A row can count under more than one topic, so the row counts below add up to mor
 
 **4. Your resume, yourself, a project.** Covered: all 37.
 - **Where:** `support#y-resume`, `support#p-why`, `design#ownproject`.
-- **Follow-ups:** the resume question opens a technical chain, and anything on the resume can become a technical probe ([q-tsec][q-tsec], [q-tsed][q-tsed]). DevOps senior rounds ask about your own part, your design decisions and the business impact (DEV-38, DEV-75).
+- **Follow-ups:** the resume question opens a technical chain, and anything on the resume can become a technical probe ([q-tsec][q-tsec], [q-tsed][q-tsed]). DevOps director and client rounds ask about your own part, your design decisions and the business impact (DEV-38, DEV-75).
 
 **5. The employer's own product.** Not Covered: 25 Covered, 5 Shallow, 6 Missing. Each of the 11 open rows asks about a single employer's product:
 - Salesforce Apex and Lightning Web Components (TSEA-27, TSEA-28, TSEA-29).
@@ -168,7 +168,9 @@ A row can count under more than one topic, so the row counts below add up to mor
 - **Where:** `devops#sre-code` (Puzzle or script: what the SRE coding round asks), `devops#sre-patterns` (Ten puzzles for SRE screens), `devops#sre-wildcard`, tasks 8 to 15 in `labs/support/coding_tasks.py`, and quiz items lc-infra-01 to lc-infra-09.
 - **Follow-ups:** brute force, then optimize, then the complexity. A Google chain went from a wildcard match to generating every match, to 50 or more wildcards, then to running it in parallel at scale ([LeetCode][lc-gdub]). Bloomberg moved on to Python internals ([Bloomberg report][rw-bbg]).
 
-**10. Monitoring, SLOs and incidents.** Not Covered: 27 Covered, 2 Shallow. SRE-94 (design metrics ingestion and alerting at scale, Datadog, vendor) has a worked design but not the reported depth. TSEA-38 (first steps on a suspected account breach) has only general security text.
+**10. Monitoring, SLOs and incidents.** Not Covered: 27 Covered, 2 Shallow.
+- SRE-94 asks you to design metrics ingestion and alerting at scale (Datadog, vendor). It was scored against `devops#design` and `devops#mlt` only. The new topic `devops#sre-metricsys` (Design metrics and alerting) was written for this kind of question, so scoring the row again may close it.
+- TSEA-38 asks for the first steps on a suspected account breach. The guide section `sup-websec` covers stolen sign-ins only at a general level.
 - **Where:** `incident#inc-lead`, `incident#inc-sev`, `incident#inc-escalate`, `incident#inc-review`, `devops#slo`, `devops#alert`, `devops#signals`, `devops#mlt`, `devops#sre-metricsys`.
 - **Follow-ups:** a Bloomberg chain asked whether the site is down for everyone or only you, how you tell stakeholders, what alerting exists and who you bring in (SRE-72). Datadog's on-call round walks through a real past incident decision by decision (SRE-96). Datadog also asked how to tell a missing metric from a late one (SRE-95). **No 2024 to 2026 report named error budgets** ([q-sre][q-sre] 5.7).
 
@@ -188,9 +190,9 @@ A row can count under more than one topic, so the row counts below add up to mor
 - **Follow-ups:** the deepest DevOps chain in the bank is 5 levels of AWS networking (DEV-13 to DEV-16). The follow-ups go into VPC networking, meaning subnets, routes and gateways, rather than into service trivia ([q-dev][q-dev], an inference there). Terraform follow-ups aim at state: how it works and how a team shares it (DEV-35).
 
 **14. Infrastructure design and scale.** Not Covered: 24 Covered, 3 Shallow:
-- DEV-67: a self-scaling Kubernetes platform, CoreWeave.
-- SRE-93: low-level design patterns such as Factory, Media.net.
-- SRE-94: metrics ingestion at scale, Datadog.
+- DEV-67: a self-scaling Kubernetes platform, CoreWeave. `devops#scale` gives the building blocks, but no worked design for this prompt.
+- SRE-93: low-level design patterns such as Factory, Media.net. Not written, because no primary source was checked for it.
+- SRE-94: metrics ingestion at scale, Datadog (see topic 10).
 
 - **Where:** the subject `design-infra`; `devops#sre-nalsd` (Design with numbers), `devops#sre-metricsys`, `devops#sre-logpipe`, `devops#sre-fleet` (Roll a change across a fleet: the kernel upgrade), `devops#sre-kv`, `devops#design`, `devops#scale`, `design#numbers`.
 - **Follow-ups:** most reports give the prompt and 1 to 2 follow-ups at most ([q-sre][q-sre] 5.4). Google's published method asks in turn whether the design is possible, can be better, is feasible at scale and is resilient, and it expects real machine counts ([SRE Workbook][nalsd]).
@@ -310,7 +312,7 @@ Some tags were left alone on purpose. `network#switch` and `network#arp` stay Le
 
 ## 8. Study these first
 
-**For the whole family**, ranked by how many rows ask the topic. Topics that span all 5 role groups come first. Kubernetes is mostly DevOps (33 of 38 rows), so it leads the DevOps list below instead of this one.
+**For the whole family**, ranked by how many rows ask the topic and how many role groups ask it. A topic asked mostly in 1 group ranks lower here and leads that group's list instead. Kubernetes (33 of its 38 rows are DevOps) is first on the DevOps list. Algorithm puzzles (22 of 32 are SRE) are first on the SRE list.
 
 | Rank | Topic | Rows | Where on the site |
 |---|---|---|---|
@@ -364,14 +366,14 @@ Some tags were left alone on purpose. `network#switch` and `network#arp` stay Le
 
 | Group | Rows (status) | What is asked | Why it is still open | What would close it |
 |---|---|---|---|---|
-| Salesforce platform code | TSEA-27 (M), TSEA-28 (M), TSEA-29 (M) | An HTTP callout from Apex; Lightning Web Components lifecycle hooks; Apex triggers | 1 employer's own developer platform | Salesforce's own docs, only if a Salesforce support loop comes up |
-| Object-oriented basics | TSEA-23 (M), TSEA-24 (M) | Inheritance and polymorphism; overloading against overriding | Programming theory, asked by 1 employer | A short topic or term cards, if a developer support role comes up |
-| Other single-employer products and systems | IT-14 (S), IT-16 (M), TAM-25 (M), TAM-32 (S), TAM-44 (S), TSEC-60 (M), TSED-48 (S), SRE-97 (M) | Epic configuration; Workday security roles; Microsoft IoT, SaaS and on-premises products; Power Platform; Elastic partners; Oracle CX sales; a Redis lab; a low-latency network card brand | Each is 1 employer or 1 product | Read the employer's product docs once an interview is booked |
-| Harder and live coding | DEV-68 (S), DEV-70 (S), SRE-34 (S), SRE-89 (M), SRE-90 (M), TSEA-34 (S) | LeetCode medium to hard; 3 timed simulation tasks; a Robot Room Cleaner variant; write a transparent proxy, then a load balancer; the GitLab live bug-fix | The site has easy to medium tasks with tests and a tested key-value server, not hard puzzles or proxy code; GitLab's tasks are not public | Extend the key-value server in `devops#sre-kv` into a proxy and a balancer with tests; practice medium puzzle sets elsewhere |
-| Design depth | DEV-67 (S), SRE-93 (S), SRE-94 (S) | A self-scaling multi-tenant Kubernetes platform; low-level design patterns such as Factory; metrics ingestion at scale | Reports give the prompt with few follow-ups, and the site has the method and 1 worked example each | A worked multi-tenant platform example; a short card on common design patterns |
+| Salesforce platform code | TSEA-27 (M), TSEA-28 (M), TSEA-29 (M) | An HTTP callout from Apex; Lightning Web Components lifecycle hooks; Apex triggers | 1 employer's own developer platform, left out on purpose | Salesforce's own docs, only if a Salesforce support loop comes up |
+| Programming basics | TSEA-23 (M), TSEA-24 (M), TSEC-44 (M) | Inheritance and polymorphism; overloading against overriding; "What is Java?" | Programming theory, asked by 2 employers; it belongs with the coding material | A short topic or term cards, if a developer support role comes up |
+| Other single-employer products and systems | IT-14 (S), IT-16 (M), TAM-25 (M), TAM-32 (S), TAM-44 (S), TSEC-60 (M), TSED-48 (S), SRE-97 (M) | Epic configuration; Workday security roles; Microsoft IoT, SaaS and on-premises products; Power Platform; Elastic partners; Oracle CX sales; a Redis lab; a low-latency network card brand | Each is 1 employer or 1 product. The Power Platform text covers environments and data policies, not licensing or customer use cases. For Redis the site gives a lab plan, not a written lab | Read the employer's product docs once an interview is booked. A Redis lab in `labs/support/` (1 primary, 1 replica, 3 Sentinels, a forced failover) would close TSED-48. TAM-44 belongs with `se#partner` in the solutions guide |
+| Harder and live coding | DEV-68 (S), DEV-70 (S), SRE-34 (S), SRE-89 (M), SRE-90 (M), TSEA-34 (S) | LeetCode medium to hard; 3 timed simulation tasks; a Robot Room Cleaner variant; write a transparent proxy, then a load balancer; the GitLab live bug-fix | The brief rules out a coding course, so the site stops at easy to medium tasks with tests and a tested key-value server. GitLab's bug-fix tasks are not public; `linux#sc-gitlab` covers the server side only | 3 simulation tasks with tests (a queue at a counter, an elevator, a rate limiter over time); a grid exploration task (depth-first search with backtracking); a proxy and balancer exercise built on `devops#sre-kv`, if live socket coding comes up |
+| Design depth | DEV-67 (S), SRE-93 (S), SRE-94 (S) | A self-scaling multi-tenant Kubernetes platform; low-level design patterns such as Factory; metrics ingestion at scale | DEV-67 and SRE-94 were scored against the older design topics; no primary source was checked for design patterns | Score SRE-94 again against `devops#sre-metricsys`; a worked platform design in the design guide; a checked card on common design patterns |
 | AWS networking chain | DEV-13 (S), DEV-15 (S), DEV-16 (S) | A static and a dynamic site and the Route 53 record; 2 VPCs talking; is an instance public by default | The AWS-only network topics belong to another session, and 19 of them still lack a follow-up chain | Add `next` rows to `network#peer`, `network#subnet`, `network#eip` and the internet gateway topic |
-| Single-report networking and security | SRE-49 (S), TSED-52 (S), TSEA-38 (S) | How a switch deals with poor packet quality (a named protocol); WebNFS exposed on a public site; first steps on a suspected account breach | 1 report each; for SRE-49 the expected protocol is not given | Add a breach chain to the security guide section `sup-websec`; leave the other 2 unless they come up again |
-| Other one-off questions | TSEC-17 (M), TSEC-14 (S), TSEC-15 (S), TSEC-44 (M), TSEC-56 (S), IT-12 (S), SRE-09 (M) | Slow macOS; backup strategy types (incremental, differential, synthetic full, active full); "What is Java?"; AI and ML theory with an NLP question; the VMware market after the Broadcom purchase; which Google SRE track to choose | Each is a single row | The Google SRE track answer is in section 7 of this note. Backup types are worth term cards, because 1 saved TAM posting is about backup and recovery ([depth][depth]) |
+| Single-report networking and security | SRE-49 (S), TSED-52 (S), TSEA-38 (S) | How a switch deals with poor packet quality (a named protocol); WebNFS exposed on a public site; first steps on a suspected account breach | 1 report each. The site now explains CRC errors on a link, but the protocol the report names is unknown. No primary source was read for WebNFS. `sup-websec` covers stolen sign-ins only at a general level | Add a breach chain to `sup-websec`; leave the other 2 unless they come up again |
+| Other one-off questions | TSEC-17 (M), TSEC-14 (S), TSEC-15 (S), TSEC-56 (S), IT-12 (S), SRE-09 (M) | Slow macOS; backup strategy types (incremental, differential, synthetic full, active full); AI and ML theory with an NLP question; the VMware market after the Broadcom purchase; which Google SRE track to choose | Each is a single row. The site has no macOS material, no NLP in `sup-ml`, and only a frame in `support#g-how` for "what do you think of a recent change" | The Google SRE track answer is in section 7 of this note. Backup types are worth term cards, because 1 saved TAM posting is about backup and recovery ([depth][depth]) |
 
 **Evidence gaps:**
 - **No 2024 to 2026 report named error budgets** or gave an SLO calculation or alert design with follow-ups ([q-sre][q-sre] 5.7).

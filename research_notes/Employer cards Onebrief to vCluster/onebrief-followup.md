@@ -46,7 +46,7 @@ No Mandarin, Reddit, Blind or LeetCode Discuss posts exist for Onebrief in what 
 - Glassdoor, 2025 to 2026 reviews in the summary: friendly conversations that turned negative at a coding challenge; rejections with little explanation; a first interview that checked personality fit; a question about testing experience [candidate reports only] (as of 2026-12-23; [Glassdoor Onebrief interviews](https://www.glassdoor.ca/Interview/Onebrief-Interview-Questions-E4302037.htm), results included [RVW102973850](https://www.glassdoor.co.nz/Interview/Onebrief-Interview-E4302037-RVW102973850.htm) and [RVW97625325](https://www.glassdoor.ca/Interview/Onebrief-Interview-E4302037-RVW97625325.htm), search summary). The personality-fit item is already in round 1.
 - A prep site lists four rounds starting with a 60 to 90 minute online test of 2 or 3 coding problems; it cites no candidate and is not counted (as of 2026-12-23; [MyInternships, Onebrief](https://myinternships.in/interview-prep/onebrief), search summary).
 
-New candidate reports counted in this round: 3 (Jointaro 1, from 2025; Glassdoor 2 not clearly in round 1, from 2025 or 2026). From 2025 or 2026: 3.
+New candidate reports counted in this round: 3 (Jointaro 1, from 2025, probably the same candidate as a round 1 Glassdoor report; Glassdoor 2 items that round 1 did not cite, the coding challenge that turned negative and the testing question, from 2025 or 2026). Round 1 counted about 6 Glassdoor reports without listing them all, so the two Glassdoor items may overlap with it. From 2025 or 2026: 3.
 
 ### Inferences
 - The Jointaro report is probably the same candidate as round 1's Glassdoor report of a task to turn numbers into their written string form; it now has a date, May 2025.

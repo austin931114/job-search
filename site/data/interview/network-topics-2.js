@@ -365,6 +365,9 @@
         "The office cannot use it over a VPN without an inbound Resolver endpoint."
       ],
       checks: ["`aws route53 list-hosted-zones-by-vpc --vpc-id vpc-0abc --vpc-region us-east-1`", "`dig db.internal.example.com` on an instance in the VPC."],
+      deep: [
+        "**Public DNS fallback, and where it does not help.** With it on, a name missing from the private zone gets the public answer instead of NXDOMAIN. It is off by default and only for zones on the ADVANCED tier. It never applies to the zone apex (example.com itself) or to names that match a wildcard record, and a Resolver forwarding rule for the same name still wins. With the default SOA record, an NXDOMAIN that a resolver saved just before you turned it on can stay for up to 15 minutes. [[r53-hosted-zone-private-public-dns-fallback]]"
+      ],
       q: "A private zone and a public zone have the same name. What happens inside the VPC?",
       a: "Inside the VPC the private zone wins. Route 53 looks there first. If the name is in it, the VPC gets the private answer. If the name is not in it, the VPC gets NXDOMAIN, \"no such name\", even if the public zone has the record. By default there is no second try with public DNS. So the typical complaint is: \"www works everywhere, only not from our servers.\" The fix is to copy the missing record into the private zone. There is a newer setting that asks public DNS next. It is off by default, and it needs an advanced hosted zone, which costs extra. To avoid this, I would use a separate name for internal things, such as internal.example.com. I have not run private zones on AWS. The DNS for the Proptimal site is at Cloudflare. If two answers differed there, I would ask the same question: who answered?",
       basis: "bridge",
@@ -450,7 +453,7 @@
       what: "These three codes usually mean that the load balancer itself wrote the error page, because something behind it went wrong. The app can send them too, so first check who wrote it, and then read the number.",
       breaks: [
         "**502**: the target refused the connection, closed it too early, sent a broken answer, or the TLS handshake failed.",
-        "**503**: the target group has no registered targets, or none in use.",
+        "**503**: the target group has no registered targets, or none in use. Targets that are registered but all unhealthy do not give a 503: the ALB fails open and sends requests to all of them anyway, so you see slow pages, 502 or 504 instead. [[alb-target-group-health-checks]]",
         "**504**: no connection within 10 seconds, or no answer within the idle timeout (60 seconds by default). Or a network ACL blocks the replies."
       ],
       checks: [

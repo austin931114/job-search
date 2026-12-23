@@ -325,7 +325,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "ephemeral port"
     ],
     "short": "The temporary high port a client's operating system picks for its side of a connection; the server's replies go back to it.",
-    "more": "AWS lists many Linux kernels at 32768-61000, Windows Server 2008 and later at 49152-65535, and Elastic Load Balancing, NAT gateways, and Lambda at 1024-65535.",
+    "more": "The Linux kernel's default is 32768-60999 (AWS rounds it to 32768-61000). AWS lists Windows Server 2008 and later at 49152-65535, and Elastic Load Balancing, NAT gateways, and Lambda at 1024-65535.",
     "ex": "A Windows client connects from port 50712 to port 443. The reply returns to 50712, so the server subnet's network ACL must allow outbound 49152-65535 or wider.",
     "vs": "A listening port such as 443 is fixed and known. An ephemeral port changes with every connection, so return rules must allow a range.",
     "test": "Network ACLs are stateless, so return traffic needs a rule for the ephemeral range, usually 1024-65535. Security groups are stateful and need none. Requests arrive but replies never do: check this.",
