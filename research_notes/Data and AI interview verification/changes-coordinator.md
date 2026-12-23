@@ -69,3 +69,17 @@ Format: file | job family / round | subject | old | new | evidence (note)
 - design | what text adds 11 of 30
 - web | tcp, net-tools | none | less (More for Appian Customer Networking, packet capture)
 - takehome | what text "Rare at this level: 1 of 30 reports"
+
+## subjects.js and topics.js
+- subjects.js | new subject rounds-ai "AI and software engineer interviews, and the rules on AI tools" | reads the new section ai-rnd (site/data/guide/ai-rounds.js) | coverage-ai-eng
+- paths.js | ai-eng and swe recruiter rounds | more adds rounds-ai | coverage-ai-eng
+- subjects.js and topics.js | credit | "Mortgage credit risk" | "Credit and fraud risk"; can adds "say what a score cutoff trades away" | the analyst worker added fintech risk items (Affirm Risk and Analytics posting: fraud cutoffs)
+
+## Fixes made by the coordinator in files whose worker had finished
+- t/analysis.js | pivot-table (more) and the analyst-prep PivotTable card (vs) | "does not update until you refresh it" | "In most Excel versions ... Newer Microsoft 365 builds add Auto Refresh for PivotTables built on data in the same workbook (Insider program only, checked 2026-12-23)" | https://support.microsoft.com/en-us/excel/refresh-pivottable-data
+- guide/bi-ae.js (2 places) and interview/bi-topics-3.js | "About 1 in 12 men has a color vision deficiency" | "About 1 in 12 men of Northern European ancestry has red-green color vision deficiency ... never let color alone carry the meaning" | MedlinePlus color vision deficiency page (facts-analyst.md); NEI color blindness page
+- q/payments.js | pay item on Regulation II (from analyst-prep:pay-08) | explanation cited a law firm summary for the mandate point | the court's opinion says the vacatur takes effect when its mandate issues; "checked 2026-12-23: no report of the mandate found"; source replaced by https://ecf.ca8.uscourts.gov/opndir/26/10/253000P.pdf
+- t/payments.js | two Regulation II lines | "pending its mandate" | "effective when its mandate issues (checked 2026-12-23)"
+- roles/analyst.js | background | "Navy Federal's interview format comes from search snippets" | read on its FAQ and interview guidance pages on 2026-12-23; dates added to the loan limit and Regulation II lines; cites research note 37 | coverage-analyst section 1
+- roles/analyst.js | tierNotes more | "About 2 hours 10 minutes" | "About 3 hours 10 minutes" (the More important topics now add up to 190 minutes)
+- t/saas.js customer-cohort, t/cs.js churn and star, t/design.js user-acceptance-test | add role analyst (imp less, more, none, less) so that the analyst guide's terms resolve for analysts

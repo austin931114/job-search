@@ -18,7 +18,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "support": "more",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     },
     "q": "You need regions whose total sales exceed 1,000,000. Where does the condition `SUM(amount) > 1000000` go?",
     "o": [
@@ -58,7 +59,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "support": "more",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     },
     "q": "This query lists each customer and a number of orders. What does it show for Cara, who has no orders?\n\n`SELECT c.name, COUNT(*) AS n_orders FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.name;`",
     "x": "customers\nid | name\n1 | Ana\n2 | Ben\n3 | Cara\n\norders\nid | customer_id | status | amount\n10 | 1 | shipped | 40\n11 | 1 | returned | 25\n12 | 2 | pending | 60",
@@ -97,7 +99,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "support": "less",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     },
     "q": "Four reps have scores 90, 90, 80, and 70. What does `RANK() OVER (ORDER BY score DESC)` give the rep with 80?",
     "o": [
@@ -157,7 +160,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "bi-ae": "less",
-      "data-ai": "less"
+      "data-ai": "less",
+      "analyst": "less"
     }
   },
   {
@@ -174,7 +178,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "support": "less",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     },
     "q": "A column holds 10, NULL, and 20. What do `AVG(v)`, `COUNT(v)`, and `COUNT(*)` return?",
     "o": [
@@ -230,7 +235,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:sql-09"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     }
   },
   {
@@ -265,7 +271,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:sql-10"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     }
   },
   {
@@ -303,7 +310,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "datacenter-ops-prep:an-09"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     }
   },
   {
@@ -338,7 +346,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:sql-13"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "analyst": "less"
     }
   },
   {
@@ -373,7 +382,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:sql-14"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "analyst": "less"
     }
   },
   {
@@ -390,7 +400,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "support": "less",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     },
     "q": "You want loans with no closing date. `WHERE close_date = NULL` returns no rows. Which condition works?",
     "o": [
@@ -764,7 +775,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "bi-ae": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "analyst": "more"
     }
   },
   {
@@ -821,7 +833,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "more",
       "bi-ae": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "analyst": "more"
     },
     "q": "A report lists customers who never ordered. One order has no customer. What does the query return?",
     "x": "customers          orders\nid | name          order_id | customer_id\n1  | ana           10       | 1\n2  | ben           11       | 1\n3  | cy            12       | NULL\n\nSELECT name FROM customers\nWHERE id NOT IN (SELECT customer_id FROM orders);",
@@ -906,7 +919,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "more",
       "bi-ae": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "analyst": "more"
     },
     "q": "The goal is every user with their paid amount, or NULL if they have none. The query returns only ana. What fixes it?",
     "x": "users        pays\nid | name    user_id | status   | amt\n1  | ana     1       | paid     | 50\n2  | ben     1       | refunded | 20\n3  | cy      2       | refunded | 30\n\nSELECT u.name, p.amt\nFROM users u\nLEFT JOIN pays p ON p.user_id = u.id\nWHERE p.status = 'paid';",
@@ -951,7 +965,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions": "more",
       "support": "more",
       "bi-ae": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "analyst": "more"
     },
     "q": "Revenue per customer should be ana 140 and ben 70. The query shows ana 340. What is wrong?",
     "x": "ord                            items\norder_id | customer | total     order_id | sku\n1        | ana      | 100       1        | x\n2        | ana      | 40        1        | y\n3        | ben      | 70        1        | z\n                                2        | x\n                                3        | y\n\nSELECT o.customer, SUM(o.total) AS revenue,\n       COUNT(i.sku) AS n_items\nFROM ord o JOIN items i ON i.order_id = o.order_id\nGROUP BY o.customer;",

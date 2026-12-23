@@ -87,7 +87,7 @@ window.ROLES.push({
       "name": "Excel and SQL analysis",
       "tier": "more",
       "minutes": 50,
-      "why": "An Excel test or hands-on Excel task is the most reported technical item for these roles, in about 11 candidate reports at other employers.",
+      "why": "An Excel test or hands-on Excel task is the most reported technical item for these roles, in about 11 candidate reports, most of them at other employers.",
       "guide": "dcc-analysis"
     },
     {
@@ -212,7 +212,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 50,
       "name": "Excel, and a timed Excel test",
-      "why": "About 11 candidate reports at other employers describe an Excel test or a hands-on Excel task, the most reported technical item for these roles. Do the timed drill once. SQL matters most for industrial engineers.",
+      "why": "About 11 candidate reports, most of them at other employers, describe an Excel test or a hands-on Excel task, the most reported technical item for these roles. Do the timed drill once. SQL matters most for industrial engineers.",
       "links": [
         [
           "Terms",

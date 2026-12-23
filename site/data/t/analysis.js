@@ -102,7 +102,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "PivotTables"
     ],
     "short": "An Excel tool that groups and summarizes large data and lets you drill into the rows behind any total.",
-    "more": "Refresh it after the source data changes.",
+    "more": "Refresh it after the source data changes. In most Excel versions it does not change until you do. Newer Microsoft 365 builds add Auto Refresh for PivotTables built on data in the same workbook (only in the Insider program, checked 2026-12-23).",
     "ex": "Freight cost by carrier and month from 10,000 invoice rows.",
     "vs": "A chart shows; a PivotTable summarizes.",
     "test": "Most Excel screens for analysts include one.",
@@ -129,7 +129,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "term": "PivotTable",
         "short": "Summarizes rows into totals, counts, or averages by the fields you drag into rows and columns.",
         "ex": "Rows: region. Values: Sum of amount, shown as % of Grand Total.",
-        "vs": "A PivotTable does not update until you refresh it.",
+        "vs": "In most Excel versions a PivotTable does not update until you refresh it. Newer Microsoft 365 builds add Auto Refresh for data in the same workbook (Insider program only, checked 2026-12-23).",
         "test": "Use Show Values As for shares and running totals instead of hand formulas."
       }
     ],

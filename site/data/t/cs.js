@@ -512,7 +512,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cs"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "analyst"
     ],
     "from": [
       "solutions-prep:star"
@@ -670,13 +671,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "solutions",
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "from": [
       "solutions-prep:churn"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     }
   },
   {

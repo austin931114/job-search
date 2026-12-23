@@ -213,7 +213,8 @@ window.DATA_FILES = {
     "data/scen/solution-rounds.js",
     "data/scen/devops.js",
     "data/scen/bi-ae.js",
-    "data/scen/solution-design.js"
+    "data/scen/solution-design.js",
+    "data/scen/code.js"
   ],
   "terms": [
     "data/t/networking.js",
@@ -318,7 +319,8 @@ window.DATA_FILES = {
     "data/guide/support-interviews.js",
     "data/guide/solutions-rounds.js",
     "data/guide/devops.js",
-    "data/guide/bi-ae.js"
+    "data/guide/bi-ae.js",
+    "data/guide/ai-rounds.js"
   ],
   "diagrams": [
     "data/diagrams.js"

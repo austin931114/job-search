@@ -1006,7 +1006,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Symbols of different size for totals on a map, colored areas for rates.",
           "No 3D charts. Fewer than 8 slices in a pie, if you use one at all.",
           "Two or three views on a Tableau dashboard. One screen without scrolling in Power BI, if you can.",
-          "Text contrast of at least 4.5 to 1. About 1 in 12 men has a color vision deficiency."
+          "Text contrast of at least 4.5 to 1. About 1 in 12 men of Northern European ancestry has red-green color vision deficiency, so never let color alone carry the meaning."
         ]
       },
       {
@@ -1083,7 +1083,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness",
         "title": "Color blindness",
-        "why": "1 in 12 men"
+        "why": "Red-green color vision deficiency is the most common kind, and far more common in men"
       }
     ]
   },

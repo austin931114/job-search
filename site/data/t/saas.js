@@ -213,13 +213,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "case"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "from": [
       "bi-ae:t-customer-cohort"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "analyst": "less"
     }
   },
   {

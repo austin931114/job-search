@@ -1179,7 +1179,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "design"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "analyst"
     ],
     "match": [
       "user acceptance test",
@@ -1200,7 +1201,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions-design:term-user-acceptance-test"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "analyst": "less"
     }
   },
   {

@@ -344,7 +344,7 @@
         "**Pie charts:** fewer than 8 categories. [[pbi-tips]]",
         "**Digits shown:** no more than 3 or 4, such as 3.4 million. [[pbi-tips]]",
         "**Text contrast:** at least 4.5 to 1, or 3 to 1 for large text. [[wcag-text]] Parts of a chart need at least 3 to 1. [[wcag-graph]]",
-        "**Color vision:** about 1 in 12 men have a color vision deficiency. [[nei]]",
+        "**Color vision:** about 1 in 12 men of Northern European ancestry have red-green color vision deficiency, the most common kind. Never let color alone carry the meaning. [[nei]]",
         "**Chart choice:** a line for change over time, a bar for comparing categories, a bullet chart for progress against a goal. A symbol map shows totals and a filled map shows rates. [[tab-visual]] Avoid 3D charts. [[pbi-tips]]",
         "**Small numbers:** \"up 100%\" can mean 1 became 2. Show the count next to the rate (our advice).",
         "**Cut-off axes:** a bar chart that does not start at zero makes small gaps look big.",

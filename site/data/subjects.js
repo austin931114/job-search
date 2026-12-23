@@ -59,6 +59,8 @@ window.SUBJECTS = [
       read: 'pm-hiring' },
     { id: 'rounds-analyst', name: 'Analyst interviews, employer by employer', can: 'Know who gives a case, who gives a test, and who asks about values.',
       read: 'ana-hiring' },
+    { id: 'rounds-ai', name: 'AI and software engineer interviews, and the rules on AI tools', can: 'Know which rounds come, how often each one does, and which employers allow AI tools in which round.',
+      read: 'ai-rnd' },
     { id: 'rounds-revops', name: 'Sales, revenue and growth operations interviews, round by round', can: 'Know the rounds, the two kinds of take-home, and how to make a small live change in the walkthrough.',
       read: 'revops#loop revops#kinds revops#walkthrough revops#ownership', deeper: 'revops#leaveout', term: 'live-change' },
     { id: 'rounds-dc', name: 'Data center interviews', can: 'Know what planners and technicians are asked, and in which order.',
@@ -418,7 +420,7 @@ window.SUBJECTS = [
       term: 'pwin idiq capture-plan gate-review color-team sam-gov fpds usaspending' },
     { id: 'payments', name: 'Payment networks', can: 'Follow the money of one card payment, and say who earns what.',
       read: 'ana-pay', all: 'payments' },
-    { id: 'credit', name: 'Mortgage credit risk', can: 'Explain delinquency, default and loss, and read a table by year of origin.',
+    { id: 'credit', name: 'Credit and fraud risk', can: 'Explain delinquency, default and loss, read a table by year of origin, and say what a score cutoff trades away.',
       read: 'ana-credit', all: 'credit' },
     { id: 'gov', name: 'Public sector data', can: 'Say which rules apply to personal data, and where a denominator comes from.',
       read: 'ana-gov', all: 'govdata' }

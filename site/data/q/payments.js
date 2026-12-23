@@ -238,14 +238,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "On October 26, 2026 the US Court of Appeals for the Eighth Circuit affirmed a district court judgment vacating the 21-cent cap. A law firm summary notes this does not immediately change the fees charged today. Say \"the rule text sets\" rather than \"the current cap is\", and check the status before an interview. The cap applies to issuers with $10 billion or more in assets.",
+    "e": "On October 26, 2026 the US Court of Appeals for the Eighth Circuit affirmed a district court judgment vacating the 21-cent cap. The court's opinion says the vacatur takes effect when its mandate issues, so it did not change the fees charged that day. Say \"the rule text sets\" rather than \"the current cap is\", and check the status before an interview (checked 2026-12-23: no report of the mandate found). The cap applies to issuers with $10 billion or more in assets.",
     "w": [
       "No raise was announced. The cap was challenged in court.",
       "",
       "Regulation II covers debit only.",
       "The cap was vacated by the courts, pending the mandate."
     ],
-    "s": "https://www.venable.com/insights/publications/2026/11/eighth-circuit-vacates-federal-reserves-debit-card",
+    "s": "https://ecf.ca8.uscourts.gov/opndir/26/10/253000P.pdf",
     "from": [
       "analyst-prep:pay-08"
     ]

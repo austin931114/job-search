@@ -288,7 +288,7 @@ window.PATHS = {
       about: 'You build products on top of AI models: assistants, agents and the tests that show that they work.',
       sure: 'From 30 AI engineer reports from 2025 and 2026 (most are rewritten reposts, read through summaries), the postings and process pages of 11 target employers, and employers\' rules on AI tools, plus the design counts of research note 33. There is no interview guide of its own, so this sheet takes its parts from the design and solutions guides and the study guide for data and AI. (Research notes 13, 33 and 37)',
       rounds: [
-        { id: 'recruiter', kind: 'recruiter' },
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-ai'] },
         { id: 'test', name: 'Online test or practical task', short: 'Online test', what: '6 of 30 reports start with an online test. BJAK prints "online assessment or practical task", Navy Federal sends a test link after you apply, and Lumen uses a Vervoe test. Ask what kind it is, and whether AI tools are allowed.',
           more: ['tests', 'code-data'], less: [['code-puzzle', 'More important if the test is timed puzzles, as Lumen\'s posting with data structures and algorithms suggests.'], 'sql'] },
         { id: 'project', name: 'Deep dive into your own project', short: 'Project deep dive', time: '45 to 60 minutes', what: 'The most common round: 17 of 30 reports. Expect "why this design", "how did you know it worked" and "what broke". vCluster prints a 45 minute deep dive with the hiring manager.',
@@ -308,7 +308,7 @@ window.PATHS = {
       about: 'You write and run the software itself.',
       sure: 'From 30 mid-level software engineer reports, most from late 2026 and read through summaries. Only 3 are for Twilio, 1 for Lumen and none for Appian. The sheet puts together the parts that fit. If the job matters to you, plan extra practice on puzzles. (Research note 37)',
       rounds: [
-        { id: 'recruiter', kind: 'recruiter' },
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-ai'] },
         { id: 'test', name: 'Online test', what: '13 of 30 reports start with one: HackerRank in 4 and CodeSignal in 2. Twilio may use HackerRank and says that a test must be done on your own. Lumen asks for a Vervoe test within about 3 days of applying.', more: ['tests', 'code-puzzle'], less: ['code-data', 'sql'] },
         { id: 'code', name: 'Coding', what: 'Practical coding came up in 17 of 30 reports and a puzzle in 14, at medium level where a level is given. Say your plan before you type, test with a small example, and name the cost of your solution.', more: [['code-puzzle', '14 of 30 reports, medium level. Hard alone in none.'], 'code-data', 'code-read'], less: ['git', ['ai-tools', 'Allowed in 12 of 30 reports, all from May 2026 on. Twilio bans AI in live interviews.'], ['api', 'API work in 3 of 30 reports. Twilio\'s messaging L2 asks for production REST APIs.'], 'sql', 'scripts'] },
         { id: 'existing', name: 'Debug or review code that exists', short: 'Existing code', what: '9 of 30 reports had you debug code that somebody else wrote, and 3 a code review. Read the error from the right end, find the smallest failing case, and say what you would test.', more: ['code-read'], less: ['git', 'ai-tools', 'api-fault'] },

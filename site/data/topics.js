@@ -86,7 +86,7 @@ window.TOPIC_LIST = [
   },
   {
     "id": "credit",
-    "name": "Mortgage credit risk"
+    "name": "Credit and fraud risk"
   },
   {
     "id": "salesops",

@@ -413,7 +413,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "buying signals"
     ],
     "short": "An event that suggests an account may be ready to buy now, such as a visit to the pricing page, a funding round or a job posting.",
-    "vs": "Fit says whether an account looks like your customers. Intent says whether it is showing interest now.",
+    "vs": "Fit says whether an account looks like your customers. An intent signal says whether it may be ready to buy now.",
     "local": true,
     "topics": [
       "salesops"
@@ -437,7 +437,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "account score"
     ],
     "short": "Ranking leads or accounts with points for fit (who they are) and intent (what they do), so sellers call the best ones first.",
-    "test": "Score last year's accounts with the model, and check that the deals you won rank near the top.",
+    "test": "Score accounts from a past period that the model was not built on, and check that the deals you won rank near the top.",
     "topics": [
       "salesops"
     ],
@@ -457,8 +457,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "spam rate",
       "spam complaint rate"
     ],
-    "short": "Spam complaints divided by delivered email. Google asks senders to stay below 0.3%.",
-    "test": "Count on delivered email, not sent, and watch it after any new campaign or sending domain.",
+    "short": "Spam reports divided by email delivered to the inbox. Google asks senders to stay below 0.3%, and advises below 0.1%.",
+    "test": "Google's Postmaster Tools counts it on email delivered to the inbox, not on all email sent. Watch it after any new campaign or sending domain.",
     "see": [
       "ab-test"
     ],
@@ -583,8 +583,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "color team review",
       "color team reviews"
     ],
-    "short": "A set review of a proposal or its plan in which each color has a job, such as Pink for the early draft and Red for how it will likely be scored.",
-    "test": "The names and their meanings vary between companies, so ask which colors they use.",
+    "short": "A set review of a proposal or its plan in which each color has a job, such as Pink for compliance and the win strategy, and Red for how the proposal will likely be scored.",
+    "test": "Companies may use other colors, or give a color a different job, so ask which colors they use.",
     "see": [
       "gate-review"
     ],
@@ -629,9 +629,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "FPDS",
       "Federal Procurement Data System"
     ],
-    "short": "The federal record of contract awards and the changes to them.",
+    "short": "The federal record of contract awards and the changes to them. Its public site, FPDS.gov, now sends you to SAM.gov, where the award data lives.",
     "full": "Federal Procurement Data System",
     "see": [
+      "sam-gov",
       "usaspending"
     ],
     "topics": [
@@ -726,7 +727,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "Each open deal's amount times its chance of closing, added up.",
     "ex": "$100K at 75%, $50K at 90% and $200K at 10% weigh $140K, against $350K unweighted.",
-    "test": "Weights from your own past close rates beat the stage's default probability.",
+    "test": "Set the weights from your own past close rates, not only from the stage's default probability.",
     "see": [
       "forecast-category"
     ],
@@ -942,7 +943,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "speed-to-lead",
       "lead response time"
     ],
-    "short": "The time from a new lead's arrival to the first contact by a seller. Leads go cold fast, so teams set a target, often minutes.",
+    "short": "The time from a new lead's arrival to the first contact by a seller. Leads go cold fast, so set a target in minutes for working hours.",
     "see": [
       "round-robin"
     ],
