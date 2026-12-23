@@ -514,8 +514,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "analyst"
     ],
+    "imp": {
+      "analyst": "less"
+    },
     "from": [
       "aws-support-prep:ml-precision"
     ]
@@ -544,8 +548,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "analyst"
     ],
+    "imp": {
+      "analyst": "less"
+    },
     "from": [
       "aws-support-prep:ml-recall"
     ]

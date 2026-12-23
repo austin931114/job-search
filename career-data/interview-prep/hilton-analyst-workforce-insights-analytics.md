@@ -13,7 +13,7 @@
 
 - What decides it: whether you can turn data from several HR systems into a correct, explained recurring report. The core duties are recurring workforce and recruiting reports, dashboards, data audits and automation (as of 2026-12-23; [1]).
 - The one thing to practice: a timed Excel task on HR data. Build headcount by month with a pivot table, join exits to employees with an exact-match lookup, compute a turnover rate with a named denominator, and present three findings. Excel with pivot tables and VLOOKUP is the only required tool (as of 2026-12-23; [1]); Hilton analyst cases used a small data set presented with follow-up questions [candidate reports only, 4 of 9] ([4] [5] [6] [7]).
-- The first gate may be a recorded video: some Hilton analyst and intern processes open with HireVue, 3 to 6 questions, about 1 minute to prepare and 2 to 3 minutes per answer [candidate reports only, 3 of 9] ([4] [7]).
+- The first gate may be a recorded video: some Hilton analyst and intern processes open with a one-way video (HireVue in three reports), 3 to 6 questions, about 1 minute to prepare and 1 to 3 minutes per answer [candidate reports only, 4 of 9] ([4] [7]).
 - Biggest gap, with an honest answer: Oracle HCM, Oracle Recruiting Cloud, OTBI and Power BI are preferred and new to you. Say: "I have not used Oracle HCM. I pull from source systems with SQL and tie totals back to the source, and I would learn the OTBI workforce subject areas first. I build dashboards in Tableau, which the posting accepts" (as of 2026-12-23; [1]).
 - Level: the evaluation may see you as over-qualified (report 068). Present yourself as an analyst who automates recurring reports and checks the numbers; keep the LLM work short.
 - Why Hilton: it expects about 130,000 hires in 2026 and filled 61% of its 2025 hotel and corporate leadership roles from inside, so workforce and recruiting data drive real decisions (as of 2026-11-12; [12]).
@@ -24,7 +24,7 @@ Typical: 3 to 4 steps after the application (sometimes a recorded video, a recru
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recorded video screen (some jobs) | HireVue one-way video; 3 to 6 questions; 30 seconds to 1 minute to prepare, 1 to 3 minutes per answer; due within 7 days of the link | No live person | Motivation, behavioral basics, how you speak | [4] [6] [7] candidate reports (3 of 9); Hilton's tips do not mention it [2] |
+| 1 | Recorded video screen (some jobs) | One-way video (HireVue in three reports); 3 to 6 questions; about 1 minute to prepare, 1 to 3 minutes per answer; due within 7 days of the link in one report | No live person | Motivation, behavioral basics, how you speak | [4] [7] candidate reports (4 of 9; a fifth describes a video screen that may have been live [6]); Hilton's tips do not mention it [2] |
 | 2 | Recruiter screen | Phone or video, 20 to 30 minutes | Recruiter | Resume, why Hilton, why hospitality, salary expectations | [2] employer page; [6] [7] candidate reports |
 | 3 | Hiring manager interview | Video or in person; 30 minutes in one report | Hiring manager; the role reports to the Director, HR Analytics & Forecasting [1] | Past data work, tools, behavioral examples | [2] employer page; [6] [7] candidate reports |
 | 4 | Case or exercise with the team | A small data set analyzed and presented (PowerPoint; Power BI in one HR report), then follow-up questions | The wider team, or the group's leaders | Analysis, data checks, a clear story | [4] [5] [6] [7] candidate reports (4 of 9) |
@@ -34,8 +34,8 @@ Typical: 3 to 4 steps after the application (sometimes a recorded video, a recru
 ## What each round tests, and how to prepare (More important)
 
 ### Recorded video screen (More important)
-- What they probe: motivation and basic behavioral examples [candidate reports only, 3 of 9] ([4] [6] [7]).
-- Questions reported: general personality questions in a 2025 or 2026 analyst video screen ([6]); five recorded questions in the 2023 LAUNCH analytics screen, wording not given ([4]) [candidate reports only].
+- What they probe: motivation and basic behavioral examples [candidate reports only, 4 of 9] ([4] [7]).
+- Questions reported: five recorded questions in the 2023 LAUNCH analytics screen, wording not given ([4]); three questions in a McLean intern screen ([7]); general personality questions in a 2025 or 2026 analyst video screen that may have been live ([6]) [candidate reports only].
 - Follow-up depth: none; the video is one-way.
 - What a strong answer shows:
   - 60 to 90 seconds per answer: the situation in one sentence, what you did, one number, the result.
@@ -85,7 +85,7 @@ Typical: 3 to 4 steps after the application (sometimes a recorded video, a recru
 
 ## Company facts (Less important; first three bullets More important)
 
-- More important: Hilton runs hotels under management and franchise agreements: more than 9,600 properties, about 1.4 million rooms and 28 brands in 144 countries and territories; comparable RevPAR rose 5.8% and net unit growth was 6.0% in Q3 2026 (as of 2026-09-30; [11]).
+- More important: Hilton is a hotel company with 28 brands, more than 9,600 properties and about 1.4 million rooms in 144 countries and territories; comparable RevPAR rose 5.8% and net unit growth was 6.0% in Q3 2026 (as of 2026-09-30; [11]). Its team members work in managed and franchised hotels and in corporate offices (as of 2026-11-12; [12]).
 - More important: The team is Corporate HR's Insights & Analytics team, under the Director, HR Analytics & Forecasting. It serves HR teams, the HR Analytics team and HR Technology, from Oracle HCM, Oracle Recruiting Cloud and OTBI (as of 2026-12-23; [1]). Hilton has about 500,000 team members and expects about 130,000 hires in 2026 across managed, franchised and corporate (as of 2026-11-12; [12]).
 - More important: Recent news: No. 1 on the World's Best Workplaces list for the second year in a row (Nov 2026; [12]); Jeff Moore named EVP and CTO, with AI agents in Hilton's tech plans (Oct 2026; [11] [14]); the stock listing moved to Nasdaq, ticker HLT, from 2026-11-05 ([13]); Apartment Collection by Hilton launched (Jan 2026; [17]). Layoffs: none found for Hilton in 2026 (as of 2026-12-23; [15]).
 - Less important: Marriott confirmed corporate job cuts in October 2026 ([15]) while Hilton keeps hiring; use it only as background for "why Hilton".

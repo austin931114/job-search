@@ -30,7 +30,7 @@ Hilton publishes interview tips, not a list of steps: a recruiter prescreen, the
 
 ### Inferences
 - Both Hilton roles are in Corporate HR (Oracle category Human Resources, requisition type AMER Corporate), so the same recruiting team probably runs both: a recruiter screen, a hiring manager round, and for the analyst role probably a case with HR-style data.
-- The recorded video is used in some Hilton processes (3 of 9 reports name it), but no source ties it to these two teams. Prepare for it anyway: it is cheap to practice and cannot be redone many times.
+- A recorded video opens some Hilton processes (4 of 9 reports describe one, three of them naming HireVue), but no source ties it to these two teams. Prepare for it anyway: it is cheap to practice and cannot be redone many times.
 
 ### Gaps
 - No report for either exact title or team; no official step list; no report says how many rounds the HR analytics team runs, or whether it gives an Excel or SQL test.
