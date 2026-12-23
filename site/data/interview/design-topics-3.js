@@ -662,7 +662,8 @@
         "**Why the cache exists.** Without it, each new token would compute the keys and values of the whole text again. With it, each step adds one token's keys and values and reads the rest. The work moves from computing to memory, and the memory grows with the length of the text [[qb3_hfcache]]. The applied AI engineer guide explains the mechanism in The KV cache, and why generation is slow.",
         "**Why memory caps the batch.** The vLLM paper found that each request's cache is large, grows and shrinks as text is written, and that wasted memory limited how many requests fit in a batch. Storing the cache in small blocks raised throughput 2 to 4 times at the same latency [[qb3_paged]].",
         "**What to measure.** NVIDIA's serving metrics: the time to the first token, the time between tokens, the total time, tokens per second and requests per second. As more requests run at once, the total tokens per second rise until the server is full, while each user's tokens per second fall [[qb3_nim]].",
-        "**What it costs.** On a hosted API you pay per token. On your own GPUs you pay per hour, so the cost of a token is the price of the hour divided by the tokens you get through in it. A fuller batch makes each token cheaper and each user slower. Prices, caching and the choice of model are in Which model, how fast, how much."
+        "**What it costs.** On a hosted API you pay per token. On your own GPUs you pay per hour, so the cost of a token is the price of the hour divided by the tokens you get through in it. A fuller batch makes each token cheaper and each user slower. Prices, caching and the choice of model are in Which model, how fast, how much.",
+        "**Where it sits.** A language model is deep learning, which is machine learning with large neural networks. It is generative: it writes new text, one token at a time, where a classic model gives back a label or a number, such as spam or not spam. The plain answers to \"AI or machine learning?\" and \"what is generative AI?\" are in Teach me something in three minutes, in the solutions engineer guide."
       ],
       ex: {
         label: "Worked scenario: how much memory the cache takes (tested with python3 -I)",
@@ -695,7 +696,7 @@
       ],
       s: "qb3_attn qb3_hfcache qb3_paged qb3_vllm_tune qb3_nim qb3_bank",
       own: "one time you measured how fast an AI feature was, and what you changed after.",
-      see: "aieng#t-b-transformer aieng#t-b-kv aieng#t-d-cost design#t-modelcost"
+      see: "aieng#t-b-transformer aieng#t-b-kv aieng#t-d-cost design#t-modelcost se#t-teach"
     },
     {
       id: "modelcost",

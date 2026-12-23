@@ -36,40 +36,47 @@ No report covers a US Applied AI Engineer. The test and interview details come f
 ## What each round tests, and how to prepare (More important)
 
 ### Online assessment or practical task (More important)
-- What they probe: build a heap from scratch and solve a shortest-path problem on a graph (AI Engineer); hard LeetCode-style problems, system design and AI and ML multiple choice in 3 hours (computer vision); two LeetCode-style problems plus two tests on ML and PyTorch (AI and ML); generic question banks not tied to the job (AI Engineer Intern); one hard problem in 45 minutes with no hints (fullstack) [candidate reports only, 5 of about 9] (as of 2025 to 2026; [10] to [14]).
+- What they probe (topics only): write a min-heap from scratch and solve a shortest-path problem on a graph, in a set that also covered PyTorch and machine learning (AI Engineer, November 2025; called difficult, no offer); hard LeetCode-style problems, system design and AI and ML multiple choice in about 3 hours, with only about 10 questions on computer vision (computer vision engineer, Jakarta; June 2026 in one summary); two LeetCode-style problems plus two tests on ML and PyTorch (AI and ML); generic question banks not tied to the job (AI Engineer Intern); one hard problem in 45 minutes with no hints (fullstack) [candidate reports only, 5 reports] (as of 2025 to 2026; [10] to [14] [19] [20]).
+- Timing: one candidate was asked to take the test right after being shortlisted, before any conversation. HR told one AI Engineer the home assessment was very easy and about 30 minutes; the candidate found the questions random and difficult (possibly the same person as the November 2025 report) [candidate reports only] ([21]). Block a long, quiet slot, and check the platform and the rules when the link arrives [inferred from [21]].
 - After the test, one AI Engineer candidate heard nothing on the result, and a booked HR interview did not happen [candidate reports only] ([10] [11]).
 - Which kind this role gets (a test or a practical build), how long it is, and whether AI tools are allowed: not reported. Ask the recruiter.
-- Follow-up depth: not reported. One fullstack candidate got a single hard problem in 45 minutes with no hints [candidate reports only] ([14]).
+- Follow-up depth: the test asked for code written from scratch (the min-heap) ([20]), and one fullstack candidate got a single hard problem in 45 minutes with no hints ([14]) [candidate reports only]. Chains of why or what-if questions, and requests for numbers: none found.
 - What a strong answer shows:
   - Python solutions explained as you go: the plan, the code, then the time and space cost. Know how a heap works inside (push, pop, heapify) and when to reach for `heapq`; breadth-first search for unweighted paths, Dijkstra with a heap for weighted ones [inferred from candidate reports].
   - ML in plain words (overfitting, precision and recall, train and test splits). PyTorch is in your CV skills list, so refresh tensors, a training loop, the loss and the optimizer (cv.md).
   - If it is a practical task: something small that works, with a few test cases and a note on what it does not do, since the posting rejects AI treated as demos (as of 2026-12-21; [1]).
 
 ### Technical interview (More important)
-- What they probe: live coding and a system design discussion [candidate reports only] ([13]).
-- Language: the posting asks for strong coding in Python, TypeScript, JavaScript or a similar stack (as of 2026-12-21; [1]), and the application form asked whether you used Node.js at work ([18]). One AI and ML candidate asked why the interview turned to Node.js rather than Python [candidate reports only] ([11]).
+- What they probe: live coding and a system design discussion [candidate reports only] ([13]). A second search (2026-12-23) found no other question.
+- Language: the posting asks for strong coding in Python, TypeScript, JavaScript or a similar stack (as of 2026-12-21; [1]), and the application form asked whether you used Node.js at work ([18]). One AI and ML candidate, who came through a recruiter (about 2 weeks, no offer), was asked about Node.js although the role was AI and ML [candidate reports only] ([11] [20]). BJAK's China backend posting asks for Node.js, NestJS, Express and GraphQL, which may explain both questions (the researcher's inference, not a reported fact; [23]).
 - Likely questions [inferred from JD]:
   - Design an onboarding or KYC review agent: retrieval over policy documents, tool calls, an evaluation set, guardrails and a hand-off to a person.
   - How do you keep a wrong number or an invented fact away from a user, and what are your latency and cost budgets per call?
   - Which step of a workflow should stay a rule or a human review? The posting asks for good judgement on what should not be automated (as of 2026-12-21; [1]).
-- Follow-up depth: not reported, except one candidate who was asked to open their own project code and show they understood its async functions [candidate reports only] ([13]).
+- Follow-up depth: requests for code: one candidate was asked to open their own project code and show they understood its async functions [candidate reports only] ([13]). Whether the design talk used a drawing tool: not reported. Chains of why or what-if questions, and requests for numbers: none found.
 - What a strong answer shows:
   - Evidence instead of claims: the posting rules out people who "overclaim AI impact without evidence" ([1]). Give the number and how you measured it.
   - Your own code, ready on screen: the Proptimal agent's streaming (SSE), tool calls and approval step, and why a deterministic engine computes every number (cv.md; [18]).
   - Support automation as a second example: the GPT classifier at Volvo Cars cut support processing time 90% ([18]).
 
 ### CEO or final round (More important)
-- What it asks: not reported. One summary says only that the last round was with the CEO [candidate reports only] ([13]).
+- What it asks: none found in two searches. One summary says only that the last round was with the CEO [candidate reports only] ([13]).
 - Which CEO: BJAK's founder is Wei Low (Bloomberg calls him founder; another outlet calls him founder and chief executive) (as of 2025-12; [6] [9]); BJAK Malaysia has its own CEO, Ronald Lim, per a November 2025 press release ([8]); and the US board lists open CEO seats for AI Finance, AI Investing, AI Neobank and AI Stockbroking (as of 2026-12-23; [3]). It may be the founder or a business-line CEO not yet hired [inferred from [3]]. Ask the recruiter.
 - Likely focus [inferred from JD and [4]]: the posting's section called The Bar, a career highlight where you personally helped build, ship or scale a serious system (as of 2026-12-21; [1]); speed; directness; honesty about what AI cannot do.
-- Follow-up depth: not reported.
+- Follow-up depth: none found.
 - What a strong answer shows: one highlight in two minutes (the problem, your own part, the number, what you would change), and short, direct answers on results, cost and risk.
 
-## Values and the behavioral round (Less important)
+### HR or recruiter call, if there is one (More important)
+- What they probe: behavioral questions and questions about past experience (computer vision engineer, Jakarta; June 2026 in one summary). The HR interviewer joined 15 minutes late, the next steps were unclear, and there was no offer [candidate reports only] ([19]). A copywriter reported fairly standard questions in 30 minutes (May 2026) [candidate reports only] ([10] [21]).
+- When: before the test, after it, or not at all (see the note under the table). Tagged More important because a report shows what it asks.
+- Follow-up depth: not described [candidate reports only] ([19]).
+- What a strong answer shows: a one-minute background and a "why BJAK" answer [inferred from [19] [21]]; two or three short stories with a number (below); and a question on the next step and its date, since reports describe unclear next steps. For pay, see Gaps.
+
+## Values and the behavioral round (More important)
 
 - Stated values: the culture page "How BJAK is built" uses the headings Results first; Think fast, move fast; Be direct; Hustle & Habits; Humility & Heart; Hunger. It measures performance by impact, judgment, ownership under pressure and consistency, not tenure or titles, and says rewards are uneven and follow contribution (as of 2026-12-23; [4]). Its short line: "outcomes over effort, impact over activity, and delivery over explanation" ([4]).
 - The posting wants builders driven by passion rather than counted hours, who can work with product, ops and business teams (as of 2026-12-21; [1]).
-- Style of the behavioral round: not reported. No source describes a STAR or values round; prepare short stories with a number anyway.
+- Style of the behavioral round: one 2026 report describes behavioral and past-experience questions in the HR call, with follow-ups not described [candidate reports only] ([19]); no source describes a STAR or values round. Tagged More important for that report; prepare short stories with a number.
 - Employee reviews, not interview reports, are mixed: praise for flexibility, a lean management team that moves fast, and training; complaints about unclear instructions, last-minute changes and HR (as of 2021 to 2026; [15]).
 - Stories to have ready:
   - [Agentic] Human-in-the-loop LLM agent at Proptimal: the career highlight, and what you chose not to let the model do.
@@ -100,19 +107,25 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 
 In order of importance:
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: the first step is a timed test, and fast finishers go first.
-- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: heaps and graphs came up in AI test reports; it covers heaps and breadth-first search.
+- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the link can come right after shortlisting, and HR once quoted far too short a length; it covers what to ask, the setup the day before, and the time per item.
+- More important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: candidate reports name TestGorilla; its topic "TestGorilla: short tests where a skip counts as wrong" covers no going back, webcam snapshots and one display.
+- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: heaps and graphs came up in AI test reports; it covers heaps and breadth-first search, and its topic "When the coding round is a puzzle" walks through Dijkstra's method with a heap.
+- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML questions came up in three AI test reports and PyTorch in two, one dated November 2025 [candidate reports only]. Its longer text "PyTorch basics for an LLM application engineer" covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23).
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the posting asks for strong practical coding in Python, and the first step may be a practical task.
+- More important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: candidates describe a proctored test (screen share, a phone camera, in one report AI proctoring), and the AI rule for this test is not reported; ask for it in writing.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents with tool calls and guardrails for KYC and support are the job.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: evaluations are named in the posting and are your main gap.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: retrieval is named in the posting.
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: the posting asks you to design around accuracy, latency, cost and trust, and candidates describe a system design talk.
+- More important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`: the posting rules out candidates who treat AI as demos instead of working systems.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the technical call may open your own code.
 - More important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: the posting names latency and cost; the study sheet marks it More important for BJAK.
-- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the last round is with a CEO.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: TypeScript and JavaScript are named in the posting, and cv.md lists Next.js and React but not the languages; answer at your true level.
+- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the last round is with a CEO.
+- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: one 2026 report describes an HR call with behavioral and past-experience questions, before or after the test [candidate reports only].
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the behavioral questions in that HR call; give each story your own part and a number.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the first step may be a practical task instead of a test.
 - More important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: it has a row on BJAK's printed steps.
-- Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML and PyTorch questions in one AI test report. Its longer text "PyTorch basics for an LLM application engineer" covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23).
 - Less important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: defend the design of your own agent.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: for KYC and banking questions beyond your experience.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: ask the rules before the test.
@@ -120,8 +133,7 @@ In order of importance:
 
 Missing from the site:
 - KYC and AML basics for an agent (identity and document checks, sanctions screening, an audit trail, and which steps need a person): the posting names KYC and risk review, and no subject mentions KYC.
-- Shortest path on a weighted graph (Dijkstra with a heap): one AI Engineer test report had a shortest-path problem, and `code-puzzle` covers heaps and breadth-first search but not weighted paths.
-- Proctored online tests (screen sharing, a phone camera on keyboard and monitor, what to close before you start): candidates describe this setup, and `tests` does not cover proctoring.
+- A test that uses your phone as a second camera on your keyboard and monitor while you share your screen (how to set it up, since the site's test station advice keeps the phone off the desk): candidates describe this setup for BJAK, and `oa-ai` and `oa-start` cover webcams, one monitor and closed apps but not a phone camera. (Narrowed on 2026-12-23; the weighted shortest path item was removed, since `code-puzzle` now covers it.)
 
 ## Gaps and how to answer them (Less important)
 
