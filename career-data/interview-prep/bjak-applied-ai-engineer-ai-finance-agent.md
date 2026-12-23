@@ -106,30 +106,35 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 
 In order of importance:
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: the first step is a timed test, and fast finishers go first.
+- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the link can come right after shortlisting, and HR once quoted far too short a length; it covers what to ask, the setup the day before, and the time per item.
+- More important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: candidate reports name TestGorilla; its topic "TestGorilla: short tests where a skip counts as wrong" covers no going back, webcam snapshots and one display.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the first step may be a practical task instead of a test.
-- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: heaps and graphs came up in AI test reports; it covers heaps and breadth-first search.
+- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: heaps and graphs came up in AI test reports; it covers heaps and breadth-first search, and its topic "When the coding round is a puzzle" walks through Dijkstra's method with a heap.
+- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML questions came up in three AI test reports and PyTorch in two, one dated November 2025 [candidate reports only]. Its longer text "PyTorch basics for an LLM application engineer" covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23).
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the posting asks for Python and backend work, and comfort with messy real-world data.
-- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents for claims, renewals and payments, with dangerous steps behind code and a person.
+- More important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: candidates describe a proctored test (screen share, a phone camera, in one report AI proctoring), and the AI rule for this test is not reported; ask for it in writing.
+- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents for claims, renewals and payments, with dangerous steps behind code and a person; its topic "Design an agent for a claims, support or finance task" walks through a claims agent.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: evaluation and monitoring are named, and they are your main gap.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: documents and knowledge bases are named in the posting.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the agent connects to internal APIs and business systems.
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: the posting asks you to design evaluation, monitoring and fallback flows, and candidates describe a system design talk.
+- More important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`: the posting asks you to prototype, test with users or operators, then productionize what works, and rules out treating AI as demos.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the technical call may open your own code.
 - More important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: the posting names latency and cost; the study sheet marks it More important for BJAK.
+- More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: this posting prefers Python, but the shared form asked about Node.js and one AI and ML candidate's technical interview turned to it [candidate reports only]; answer at your true level.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the last round is with a CEO.
 - More important: [Payment networks](../../site/subject.html?id=payments) `payments`: payments are one of the named workflows.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting names building with AI tools; ask the rules before the test.
+- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: one 2026 report describes an HR call with behavioral and past-experience questions, before or after the test [candidate reports only].
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the behavioral questions in that HR call; give each story your own part and a number.
 - More important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: it has a row on BJAK's printed steps.
-- Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML and PyTorch questions in one AI test report. Its longer text "PyTorch basics for an LLM application engineer" covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23).
 - Less important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: defend the design of your own agent.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: for insurance and US finance questions beyond your experience.
-- Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: this posting prefers Python, but the shared form asked about Node.js and one candidate's interview turned to it; answer at your true level.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: no US posting shows pay, and the report says it may be below US norms; ask for the range first.
 
 Missing from the site:
-- Insurance basics an agent touches (policy, premium, renewal and claim steps, and where a rule or a person must decide): the posting names claims and renewals, and no subject covers insurance workflows.
-- Shortest path on a weighted graph (Dijkstra with a heap): one AI Engineer test report had a shortest-path problem, and `code-puzzle` covers heaps and breadth-first search but not weighted paths.
-- Proctored online tests (screen sharing, a phone camera on keyboard and monitor, what to close before you start): candidates describe this setup, and `tests` does not cover proctoring.
+- Insurance renewals and premiums an agent touches (how a renewal works, what moves a premium, and what an agent may tell a customer about either): the posting names renewals; `agents` (its topic "Design an agent for a claims, support or finance task") covers a claims agent with policy checks and a person approving every payment, but no subject covers renewals or premiums. (Narrowed on 2026-12-23.)
+- A test that uses your phone as a second camera on your keyboard and monitor while you share your screen (how to set it up, since the site's test station advice keeps the phone off the desk): candidates describe this setup for BJAK, and `oa-ai` and `oa-start` cover webcams, one monitor and closed apps but not a phone camera. (Narrowed on 2026-12-23; the weighted shortest path item was removed, since `code-puzzle` now covers it.)
 
 ## Gaps and how to answer them (Less important)
 

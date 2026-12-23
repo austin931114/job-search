@@ -479,5 +479,126 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "se-fde:dec-14"
     ]
+  },
+  {
+    "id": "dec-15",
+    "t": "decomp",
+    "topics": ["decomp"],
+    "roles": ["solutions"],
+    "imp": {"solutions": "more"},
+    "q": "A delivery firm says that too many orders arrive late, and gives you three tables. Which first cut can you make from orders alone, before any join?",
+    "x": "orders   (id, store_id, placed_at, delivered_at)\ndrivers  (id, name, zone)\nshifts   (driver_id, day, start, end)",
+    "o": [
+      "Which drivers are the slowest",
+      "How the share of late orders changes by store and by hour of the day",
+      "Whether late orders come from short shifts",
+      "Which zones have too few drivers"
+    ],
+    "a": [1],
+    "e": "Start with the table that holds the problem itself. Late is delivered_at minus placed_at, above the time that was promised, and the store and the hour are already in orders. Every other question needs a link from an order to a driver, and orders has none here. So your first question to the customer is where that link is kept.",
+    "w": [
+      "orders has no driver_id, so nothing links an order to a driver yet.",
+      "",
+      "Shifts belong to drivers, and no column links an order to a driver.",
+      "That needs drivers and shifts, and a link from orders to zones."
+    ],
+    "s": "https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/",
+    "from": ["se-fde:dec-15"]
+  },
+  {
+    "id": "dec-16",
+    "t": "decomp",
+    "topics": ["decomp"],
+    "roles": ["solutions"],
+    "imp": {"solutions": "more"},
+    "q": "A customer's sign-ups fell by 30% this week. You see three possible causes: the sign-up page broke in one browser, a marketing campaign ended, or the tracking stopped counting some sign-ups. Which first check rules out the most, the fastest?",
+    "o": [
+      "Ask the marketing team for the full results of the campaign",
+      "Count the new accounts in the database for the week, and split them by browser and by where the visitors came from",
+      "Rebuild the sign-up page, because a broken page is the most common cause",
+      "Wait one more week, to see whether the number comes back"
+    ],
+    "a": [1],
+    "e": "One query on the accounts themselves tests all three causes. If the accounts did not fall, the tracking broke, not the sign-ups. If one browser fell to almost nothing, it is the page. If only one source of visitors fell, it is the campaign. Name the causes first, then pick the check that tells them apart.",
+    "w": [
+      "It tests one cause, slowly, and says nothing about the page or the tracking.",
+      "",
+      "That is a fix before a diagnosis, and it may be the wrong one.",
+      "A week of lost sign-ups, and you still don't know why."
+    ],
+    "s": "https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/",
+    "from": ["se-fde:dec-16"]
+  },
+  {
+    "id": "dec-17",
+    "t": "decomp",
+    "topics": ["decomp"],
+    "roles": ["solutions"],
+    "imp": {"solutions": "more"},
+    "q": "A shop turned on a new box of recommendations for everyone last month, and sales rose by 8%. The manager says that the box did it. What is the best way to know?",
+    "o": [
+      "Compare the people who clicked the box with those who didn't",
+      "Turn the box off for a random 5% of visitors for a few weeks, and compare sales for each visitor in the two groups, while watching returns",
+      "Compare this month with the same month last year",
+      "Ask customers in a survey whether the box helped them"
+    ],
+    "a": [1],
+    "e": "Only a random group without the box separates the box from the season, prices and campaigns, because users are assigned to the two groups at random and everything else is the same for both. People who click were keen buyers already. Watch returns too: a box that sells things that people send back is not a win.",
+    "w": [
+      "People who click were keen buyers already, so the box gets credit for them.",
+      "",
+      "A year apart, prices, campaigns and customers all changed too.",
+      "People can't tell what they would have bought without it."
+    ],
+    "s": "https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf",
+    "from": ["se-fde:dec-17"]
+  },
+  {
+    "id": "dec-18",
+    "t": "decomp",
+    "topics": ["decomp"],
+    "roles": ["solutions"],
+    "imp": {"solutions": "more"},
+    "q": "A city hands you a year of data and says: \"Find something useful, and show us something in a week.\" What do you do first?",
+    "o": [
+      "Build a dashboard with every column, so that they can explore it themselves",
+      "Train a model that predicts next year's numbers",
+      "Ask who would act on a result and for which decision, then check the data for gaps before looking for patterns",
+      "Find the strongest correlation in the data and present it"
+    ],
+    "a": [2],
+    "e": "A result in a week has to be one that somebody can act on, so the person and the decision come first. Then the check of the data: missing days and broken sources make the most striking patterns, and they are false ones. A dashboard of everything, or the strongest correlation, answers nobody's question.",
+    "w": [
+      "It moves the question back to them, and a week goes by.",
+      "A week is short for that, and nobody has said what they would do with it.",
+      "",
+      "A strong pattern is often a gap or a broken source, and it may answer no one's question."
+    ],
+    "s": "https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/",
+    "from": ["se-fde:dec-18"]
+  },
+  {
+    "id": "dec-19",
+    "t": "decomp",
+    "topics": ["decomp"],
+    "roles": ["solutions"],
+    "imp": {"solutions": "more"},
+    "q": "An online shop gets 9,000 returns a day, and its team can check 300 by hand. A new fraud score ranks the returns, and the team checks the top 300 each day. After a month, the score looks better every week. What is the risk?",
+    "o": [
+      "None: a score that gets better every week is working",
+      "It learns only from the returns that it chose to check, so it keeps finding the kinds of cases that it already knows",
+      "300 checks a day are too few, so the shop must hire more checkers first",
+      "The score should block refunds on its own, to save the team's time"
+    ],
+    "a": [1],
+    "e": "The labels come only from what the score chose, so its picture of fraud gets narrower, and its own numbers can't show that. Send a few checks each day to returns chosen at random. They show what it misses, and give a fair measure of how good it is. Google's rules for machine learning name this kind of feedback loop as a cause of trouble.",
+    "w": [
+      "It is graded only on the returns that it picked, so it can look better while it misses more.",
+      "",
+      "More checkers would help, but the same loop would remain.",
+      "A refund refused without a person hurts honest customers."
+    ],
+    "s": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+    "from": ["se-fde:dec-19"]
   }
 ]);

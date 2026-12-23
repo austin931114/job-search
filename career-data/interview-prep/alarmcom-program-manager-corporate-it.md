@@ -37,15 +37,17 @@ Company-wide stage mix, from Glassdoor's summary of 65 Software Engineer intervi
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- What they probe: in the nearest family (Product Manager), why product management, why Alarm.com and your experience (2023; [11]) [candidate reports only]. Expect the office rule and pay [inferred from JD].
+- What they probe: in the nearest family (Product Manager), why product management, why Alarm.com and your experience; one summary phrased a question as whether you are a great product manager (2023; [11]) [candidate reports only]. Expect the office rule and pay [inferred from JD].
+- Reported for another role: a recent phone screen (role and date not shown, probably 2025 by its review number) asked basic questions and how you use AI ([18]) [candidate reports only].
 - Likely questions [inferred from JD]: why move from engineering into program management; why Corporate IT; are you fine with the office 4 days a week.
-- Follow-up depth: not reported.
+- Follow-up depth: not reported for program roles. Company-wide, reports call the questions "pretty standard" or basic and simple, and none describes a chain of why or what if follow-ups ([20], [13]) [candidate reports only].
 - A strong answer shows:
   - A one-minute story: an engineer who built an Azure platform with Terraform, led a 4-engineer team as technical lead and product owner, built KPI dashboards, and cut support processing time 90% with a GPT-based classifier ([17]); now you want to run the programs, not only build the parts.
-  - Pay: give the same number you gave on the form (see the tracker note).
+  - How you use AI, in two sentences: the tools you use each week for documents and reports, and one result with a number, such as the classifier, with how you checked its output ([17]).
+  - Pay: give the same number you gave on the form (see the tracker note). One engineering report warned that some offers came in well below the posted range ([21]) [candidate reports only].
 
 ### Online test (Less important)
-- Not reported for any program, project or IT role. HackerRank tests appear only in Alarm.com engineering loops ([10]) [candidate reports only], and the posting names no test ([1]). No reports either way: ask the recruiter.
+- Not reported for any program, project or IT role. Online tests (HackerRank, or online coding at LeetCode easy to medium level) appear only in Alarm.com engineering loops ([10], [21]) [candidate reports only], and the posting names no test ([1]). No reports either way: ask the recruiter.
 - Follow-up depth: not reported; no test is reported for this kind of role.
 
 ### Hiring manager interview (More important)
@@ -56,7 +58,7 @@ Company-wide stage mix, from Glassdoor's summary of 65 Software Engineer intervi
   - How you would set up executive and operational reporting for several Corporate IT projects at once, and which KPIs you would pick for a service desk or a SaaS rollout.
   - Priorities shift mid-quarter: how you decide, and how you tell stakeholders.
   - Agile, Scrum, Kanban and OKRs: when you would use each, and how you run a program review.
-- Follow-up depth: not reported.
+- Follow-up depth: not reported; no report exists for this kind of role.
 - A strong answer shows:
   - A plan with owners, dates and a critical path, and a status report a director reads in one minute, told through your technical lead and product owner work ([17]).
   - That you build the numbers yourself: KPI dashboards, and your work as a BI engineer ([17]).
@@ -68,22 +70,23 @@ Company-wide stage mix, from Glassdoor's summary of 65 Software Engineer intervi
 
 ### Panel or final round (More important)
 - What they probe: the posting asks for risk assessments and business impact analyses on all medium and large infrastructure initiatives, change control, and process improvement with AI and automation ([1]). A short presentation is possible, since a presentation step is in 11% of company-wide reports ([10]) [candidate reports only].
-- Reported: a Technical Account Manager candidate was asked about regulations in the security industry (date not shown; [11]) [candidate reports only].
+- Reported for other roles [candidate reports only]: a March 2024 loop (role not shown) ended with a behavioral interview led by a company director, on culture fit and leadership potential ([19]); a web development loop also ended with a behavioral interview ([21]); a Technical Account Manager candidate was asked about regulations in the security industry (date not shown; [11]).
 - Likely questions [inferred from JD]:
   - Walk through a risk assessment and business impact analysis for an infrastructure change, such as an Azure migration or a corporate network cutover.
   - Change control in an audited company (SOX, SOC 2): what changes in a project plan?
   - An example of AI or automation that removed manual work, and what you would automate first here (UiPath bots, AI tools for status reports).
-- Follow-up depth: not reported.
+- Follow-up depth: not reported, for the director's round or for program roles.
 - A strong answer shows:
   - A risk list with likelihood, impact, owner and a way back for each cutover, and the business impact in hours of downtime and who is affected.
   - A measured AI result: the classifier that cut support processing time 90% ([17]), told with how you checked its answers.
+  - For a director's behavioral round: one story about leading people who did not report to you, and one about a hard call made without the full picture [inferred from one 2024 report and the posting].
 
 ## Values and the behavioral round (More important)
 
 - Alarm.com's postings name "Keep It Fun" as a core value, described as a strong sense of community, and say employees work in the office 4 days a week (as of 2026-12-22; [1]).
 - The careers page uses three themes (solve problems that matter, make your mark, grow with the best) and describes a people-first culture and the Alarm.com Impactful Manager Program (AIM) for leaders. It lists no formal values and no hiring steps (as of 2026-12-23; [2]).
 - The posting says the company hires only the best, expects new hires to have impact quickly, and offers direct work with executives (as of 2026-12-22; [1]). The FY2025 10-K grounds conduct in integrity and ethical decision-making (filed February 2026; [3]).
-- Style: reports across roles describe mostly resume and behavioral questions plus a project discussion, and none names a fixed framework such as STAR ([13]) [candidate reports only]. Use short STAR answers anyway.
+- Style: reports across roles describe mostly resume and behavioral questions plus a project discussion, and none names a fixed framework such as STAR ([13]); one 2024 loop's last round was a director's behavioral interview on culture fit and leadership potential ([19]) [candidate reports only]. Use short STAR answers anyway.
 - Stories to have ready (headings from story-bank.md):
   - [Leadership] Technical lead and product owner at Proptimal: cross-functional delivery from requirements to release.
   - [Reporting] KPI dashboards for Aden: building the reports and metrics yourself.
