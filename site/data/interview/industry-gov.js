@@ -160,7 +160,7 @@
           title: "Clearance and citizenship, as the postings state them",
           items: [
             "**Read the clearance and citizenship lines first.** A job that needs a clearance is open only to people who can get one, so those lines settle fit before any industry answer does. As far as the postings show, none here requires US citizenship or a clearance.",
-            "**Leidos:** \"Clearance: None\". **Onebrief:** not required, eligibility preferred; if asked, answer plainly and briefly, and ask whether the work will need it later. [[gov_leidos_job gov_onebrief_job]]",
+            "**Leidos:** \"Clearance: None\". **Onebrief:** not required, eligibility preferred. If asked, answer plainly and briefly, then ask about the work, for example: \"[One sentence: whether you hold a clearance, could get one, or cannot.] Will this role need one later on?\" [[gov_leidos_job gov_onebrief_job]]",
             "**Oddball:** \"certain roles may\" need citizenship and a federal background investigation; ask whether its CMS contract does. [[gov_oddball_job]]",
             "**Recidiviz:** no visa sponsorship. **Ethicrithm:** Canada travel \"without the need for Visas\"; check the entry rules for Canada that apply to you, which these notes did not check. [[gov_rcdz_job gov_ethic_job]]",
             "The counties' background checks are in the subject \"County IT interviews: the application, the panel and the checks\"."
