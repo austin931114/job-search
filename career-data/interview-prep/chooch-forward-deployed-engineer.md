@@ -1,0 +1,168 @@
+# Interview Intel: Chooch, Forward Deployed Engineer - Inventory Control Tower
+
+**URL:** https://apply.workable.com/chooch/j/9EB8AE3D06
+**Legitimacy:** High Confidence
+**Report:** [146](../reports/146-chooch-2026-12-22.md)
+**Tracker:** #146, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-23 with a cover note ([3], [4])
+**Researched:** 2026-12-23
+**Sources:** 1 Glassdoor review (read as a search summary; 2022, a different job), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 6 employer pages, 4 news and other (1 candidate report in all, 0 of them from 2025 or 2026); plus 3 source entries that are files in this repository
+**Audiences covered:** recruiter-screen, hiring-manager, peer-tech
+**Evidence strength:** Weak: the posting lists no process, and the only candidate report is a 2022 Glassdoor review for an ML Ops job in Istanbul, read as a search summary.
+
+## The 15-minute version (More important)
+
+- Evidence is thin. No candidate report exists for this job or for Chooch's current engineering team, and the posting lists no process (as of 2026-12-23; [1], [12]). Every step on this card is [inferred from JD].
+- The job has two halves: take over an existing Django, React, Celery and PostgreSQL platform and ship on it with Helm releases on Kubernetes; and work directly with hospital supply-chain and IT staff on requirements, PAR and ERP integrations, and incidents (as of 2026-12-20; [1]).
+- Practice, from the evaluation report: reading a PostgreSQL query plan and adding an index; rolling out a change to one hospital tenant behind a feature flag; Django models, DRF serializers and migrations; a Celery scheduled job; and one production incident you wrote up ([3]).
+- Biggest gap: Django, DRF, Celery and TypeScript are not in your CV ([3]). Honest answer: "Django is new to me. I have used SQLAlchemy and Alembic for the ORM and migrations, which carry over, and my strength is the delivery half: Kubernetes, Helm, CI/CD and Azure."
+- Ask about travel on the first call: the posting leaves its frequency to the hiring process ([1]), and the tracker note says to withdraw if it is over about 30% ([4]).
+- For "why us": Chooch now sells one product, camera-based inventory tracking for hospital supply rooms, and Henry Schein began offering it to health systems in October 2026 ([6]).
+
+## Interview steps, in order (More important)
+
+Typical: not published. The steps below are inferred, three to five rounds; time to offer not reported (as of 2026-12-23; [1]). The one candidate report, for a 2022 ML Ops job in Istanbul, describes a friendly process that felt like a conversation, about two weeks long, ending in an offer the candidate declined ([12]) [candidate reports only, 1; 2022 source, a different job, may not apply].
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Intro call | Not reported | A recruiter or the hiring manager [inferred from JD] | Background, travel, why this job | [inferred from JD]; [1] employer page (travel) |
+| 2 | Technical deep dive | Not reported | Engineers or the hiring manager [inferred from JD] | Django and DRF, PostgreSQL plans and indexes, React and TypeScript, CI/CD, Helm | [inferred from JD] |
+| 3 | Practical exercise | Not reported; live or take-home unknown | Not reported | Fixing or extending an existing codebase safely, or reviewing a pull request | [inferred from JD] |
+| 4 | Customer scenario | Not reported | Not reported | Requirements from a hospital supply-chain lead, or an incident | [inferred from JD] |
+| 5 | Leadership talk | Not reported | The CEO or another leader [inferred from JD] | Judgment and fit with a small company | [inferred from JD] |
+
+- Whether there is a live coding test, a take-home or a paid trial is not reported. The evaluation report notes that the posting mentions no coding test ([3]).
+- Chooch had 11 open jobs on Workable on 2026-12-23 ([5]):
+  - this job; a Backend Software Engineer (Integrations), a DevOps / Cloud Engineer and a Frontend Engineer (Product UI), all remote US and posted 2026-12-17;
+  - three on-site Field Deployment Technicians (San Francisco, Los Angeles, and Cary, NC) and a Healthcare Field Implementation Specialist (San Francisco);
+  - a Healthcare Implementation Project Coordinator (remote, 2026-11-25), a Machine Learning Engineer (Pleasanton, hybrid, 2026-10-20) and a Technical Operations Engineer (San Mateo, hybrid).
+
+## What each round tests, and how to prepare (More important)
+
+### Intro call (More important)
+- Travel first: the posting says travel frequency "will be confirmed during the hiring process" (as of 2026-12-20; [1]). Ask how often, and to which sites. The tracker note says to withdraw if it is over about 30% ([4]).
+- Pay: if asked, give the same number you gave on the form, if the form asked (see the tracker note); the posted base is $120,000 to $150,000 ([1]).
+- Likely questions [inferred from JD]: why a forward deployed job; your Kubernetes and Helm work; a customer you worked with directly.
+
+### Technical deep dive (More important)
+- What the job owns (as of 2026-12-20; [1]):
+  - backend: Python, Django, Django REST Framework, Celery, PostgreSQL and uv;
+  - an OpenAPI contract made with drf-spectacular, with generated TypeScript types;
+  - frontend: React, Vite, TypeScript, Ant Design and ECharts;
+  - tenant configuration and feature flags;
+  - GitHub Actions, Docker, Kubernetes, Helm, Azure Container Registry and preview environments;
+  - daily rollups, Celery schedules, indexes and query tuning.
+- Must-haves: 4+ years building and running production web apps; strong Python and Django (DRF, ORM, migrations) and PostgreSQL (query plans, indexing, data migrations); strong React and JavaScript or TypeScript; CI/CD and Docker with at least basic Kubernetes ([1]).
+- Likely questions [inferred from JD]: a slow report page (read EXPLAIN ANALYZE and add the right index); change a Django model and migrate the data safely; a nightly Celery rollup failed; how a typed API contract catches a breaking change.
+- A strong answer starts from the symptom, shows the plan or the log, changes one thing, and says how to roll back. Stories: [Performance] Warehouse performance at Yatta Ops for query tuning, and [Capacity] Platform capacity at Volvo Cars for Kubernetes and Helm.
+
+### Practical exercise (More important)
+- Not reported. The posting's plan: by day 30, run the full stack locally and ship a first fix through CI and preview; the platform is being moved into one repository (a monorepo) with a typed API contract ([1]). An exercise in an existing codebase, or a pull request review, fits that [inferred from JD].
+- Daily upkeep in the posting: update dependencies, fix security alerts, refactor large components, and keep tests and lint passing ([1]).
+- A strong answer reads before it changes, adds a failing test first, and keeps the change small. Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (from 40 rows to all 301), and [Community] Guiding the Aden/Hive open-source project (reviewing other people's pull requests).
+
+### Customer scenario (More important)
+- Not reported. The posting makes customer work a must-have: gather requirements from hospital supply-chain and IT teams, configure tenant and PAR and ERP integrations, and turn feedback into shipped changes ([1]).
+- Product facts to use (as of 2026-12-23; [7]):
+  - fixed cameras watch shelves and bins in supply rooms, closets and PAR locations;
+  - the system shows stock against PAR or min/max levels and raises an alert when stock falls below PAR;
+  - the data feeds the hospital's ERP and MMIS, which stay the system of record;
+  - it runs in a dedicated Microsoft cloud; no patient data is processed, and people in images are blurred.
+- It drafts replenishment orders into the ERP ([11]), and runs large vision models and ensemble models on images taken on a schedule ([10]).
+- Likely scenarios [inferred from JD]: a change for one hospital behind a feature flag, with a staged rollout and customer sign-off; one hospital's camera feed went dark; counts in the ERP do not match Chooch's counts; the incident note you would write.
+- A strong answer asks what the customer sees first, then walks the data path: camera, image schedule, model, daily rollup, ERP. Story: [Leadership] Technical lead and product owner at Proptimal (requirements turned into specs).
+
+### Leadership talk (Less important)
+- Not reported. The CEO is Anubhav Saxena (as of 2026-10-06; [6]). Speak in results, cost and risk, not detail [inferred from JD].
+
+## Values and the behavioral round (Less important)
+
+- Stated values: none found on Workable or on the Chooch pages read; chooch.com/about-us returned 404 (as of 2026-12-23; [5], [7]).
+- The posting's own signals (as of 2026-12-20; [1]): good production judgment; clear written communication; taking over an existing codebase and improving it safely; AI coding tools backed by careful tests and code review; security awareness under HIPAA and SOC 2.
+- Round style: not reported.
+- Stories to have ready:
+  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: a production problem found, fixed and explained.
+  - [Leadership] Technical lead and product owner at Proptimal: customer feedback turned into shipped changes.
+  - [Capacity] Platform capacity at Volvo Cars: careful changes to a running platform.
+  - [Deployment] Cancer-detection model on AWS: your computer vision exposure.
+
+## Company facts (Less important; the first three bullets More important)
+
+- (More important) What it sells, and to whom: Inventory Control Tower, camera-based inventory tracking for hospital supply rooms, sold to the supply chain, IT and clinical operations staff of hospitals and health systems ([7]). It runs in production for several large healthcare customers, each with its own setup and integrations (as of 2026-12-20; [1]). No customer is named: the page shows "Innovation Partners" logos (Kaiser Permanente, NVIDIA, EY, Intel, Cisco) and a webinar with Duke Health in its title, and Chooch says it shares its client list in a walkthrough (as of 2026-12-23; [7]). Security claims: ISO 27001, SOC 2 Type II, HIPAA aligned, NIST 800-171 and ISO 9001:2015 ([7]).
+- (More important) The team: the FDE owns the product end to end and works with hospital supply-chain and IT teams, on site and remotely ([1]). Chooch is also hiring for integrations, DevOps, frontend, field deployment and implementation ([5]). Headcount: not reported.
+- (More important) News from 2025 and 2026:
+  - 2026-10-06: a Henry Schein agreement. Chooch's inventory technology became part of Henry Schein's fully managed Supply Chain Services for health systems, medical offices and labs, and the two companies manage onboarding together ([6]).
+  - 2026-06-25: an AI Breakthrough Decision Intelligence Innovation Award, with Saxena quoted as CEO ([8]).
+  - Leadership: a July 2025 press release also calls Saxena CEO ([13]). CB Insights still lists a co-founder, Emrah Gultekin, as CEO, which looks out of date ([14]).
+  - Funding: no 2025 or 2026 round found. The last one found is a $20M Series A on 2020-11-16, when TechCrunch called Chooch a computer vision startup ([9]) [2020 source, fact unchanged].
+  - Layoffs and acquisitions: not reported.
+- Results Chooch claims, checked by no one else, and they differ: up to 95% fewer stockouts and up to 40% inventory optimization in the first six months ([7]); a 98% cut in stockouts and over 25% less waste ([8]). Do not repeat either as fact.
+- Founded in 2015 by the brothers Emrah and Hakan Gultekin (aggregator text; [14]). The Henry Schein deal and the field and implementation hiring suggest more hospitals going live, more tenants to set up, and maybe more travel (an inference, not reported; [5], [6]).
+- Competitors and market context: not reported.
+
+## Five questions to ask (More important)
+
+1. For the first call: "How often is site travel, and to which customers or regions?" [travel is settled during hiring; [1]]
+2. "With the Henry Schein agreement from October, who leads onboarding for those customers, and how does it change the FDE's work?" [the 2026-10-06 agreement; [6]]
+3. "You are hiring field deployment technicians in three cities. Where does their work end and the FDE's begin?" [the open jobs; [5]]
+4. "Which ERP and MMIS systems do current customers use, and how are PAR levels kept in sync?" [the ERP and MMIS stay the system of record; [7]]
+5. "What does on-call look like from day 60: how many alerts, and what usually breaks: camera feeds, Celery jobs or integrations?" [the 30/60/90 plan; [1]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Forward deployed engineer](../../site/prepare.html?job=fde)
+
+In order of importance:
+- More important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`: query plans and indexing are must-haves.
+- More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: data migrations on a live database.
+- More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: taking over an existing codebase safely.
+- More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: staged rollouts with customer sign-off.
+- More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Helm-based Kubernetes releases.
+- More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: production incidents, and on-call from day 60.
+- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: PAR and ERP integrations that must agree.
+- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: requirements from hospital supply-chain and IT teams.
+- Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how FDE loops run elsewhere, since Chooch publishes none.
+- Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: ERP counts against Chooch's counts.
+- Less important: [After the incident](../../site/subject.html?id=postmortem) `postmortem`: the incident notes the posting asks for.
+- Less important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: GitHub Actions and preview builds.
+- Less important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: tenants, HIPAA and SOC 2.
+- Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: daily rollups that can run twice without harm.
+- Less important: [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`: reorder points, the nearest idea to PAR levels.
+- Less important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure Container Registry and a dedicated Microsoft cloud.
+- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a talk with the CEO of a small company.
+
+Missing from the site:
+- Django and Django REST Framework: models, serializers, views, the ORM and migration files. The backend is Django ([1]); no subject covers it, and `db-change` covers changing a big table, not Django's migrations.
+- Celery: workers, a message broker, beat schedules, retries and tasks that are safe to run twice. Daily rollups run on Celery schedules ([1]); `pipes` covers a daily load, not Celery itself.
+- React and TypeScript with an OpenAPI contract and generated client types (drf-spectacular). The frontend and the typed API contract are in the posting ([1]); no subject covers frontend code or OpenAPI.
+- Hospital supply chain basics: PAR and min/max levels, the ERP and MMIS as the system of record, and how a replenishment order flows. The customer round will use these ([7], [11]); `dc-supply` covers reorder points and freight, not hospital supply rooms.
+- Computer vision in production: camera feeds, images taken on a schedule, model confidence, and why a camera count can disagree with a manual or ERP count. The product runs on this ([10]); no subject covers it.
+
+## Gaps and how to answer them (Less important)
+
+- Django, DRF, Celery and TypeScript (not in your CV; [3]): "These are new to me. SQLAlchemy and Alembic gave me the ORM and migration habits, and I would learn Django on your codebase." Before the technical round, build a small Django and DRF app with one model, one serializer, one migration and one Celery scheduled task, and call it practice.
+- 4+ years of production web apps (partial; [3]): backend APIs, a FastAPI agent with SSE streaming, and data pipelines; web apps are not your main line of work. Say so, then lead with release and platform work.
+- PostgreSQL query plans (partial; [3]): PostgreSQL and SQL Server, with warehouse performance up 20% at Yatta Ops; query plan work is not stated. Practice EXPLAIN ANALYZE on a slow query first.
+- React and TypeScript (partial; [3]): React and Next.js are in your skills, but there is no TypeScript project.
+- Travel (unknown; [3], [4]): ask on the first call; the limit is about 30%.
+- On-call from about day 60 ([3]): a willingness question, not a skill gap.
+- Hospital supply chain, PAR and ERP (nice to have, missing; [3]): your IEOR degree is related background only. Learn the basics before the customer round.
+- Computer vision (nice to have, partial; [3]): a semantic segmentation model for cancer detection, at 91% accuracy.
+
+## Sources (Can skip)
+
+Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md (researched 2026-12-23). Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so the Glassdoor claim rests on search-result text.
+
+1. Chooch, "Forward Deployed Engineer - Inventory Control Tower" (Workable posting), https://apply.workable.com/chooch/j/9EB8AE3D06, published 2026-12-20, read 2026-12-23 through the saved copy in [2]. employer page
+2. Repository file: career-data/jds/146-2026-12-22_chooch_forward-deployed-engineer.md (saved copy of [1], fetched 2026-12-22 from Workable), read 2026-12-23.
+3. Repository file: career-data/reports/146-chooch-2026-12-22.md (evaluation report, 2026-12-22; status line 2026-12-23), read 2026-12-23.
+4. Repository file: career-data/data/applications.md, row 146 (tracker), read 2026-12-23.
+5. Workable, job data for Chooch (all open jobs), https://apply.workable.com/api/v1/widget/accounts/chooch?details=true, read 2026-12-23. employer page
+6. Henry Schein, "Henry Schein and Chooch AI Bring Full-Service AI Inventory Management to Health Systems" (press release PDF), https://s21.q4cdn.com/686911487/files/doc_news/2026/Oct/06/Henry_Schein_Press-Release_Chooch_10-6-26.pdf, 2026-10-06, read 2026-12-23. news and other (partner press release)
+7. Chooch, hospital inventory management page, https://chooch.com/solutions/hospital-inventory-management, read 2026-12-23. employer page
+8. AI Magazine (GlobeNewswire), "Chooch AI wins Decision Intelligence Innovation Award in 2026 AI Breakthrough Awards Program", https://aimagazine.com/globenewswire/3317689, 2026-06-25, search-result text only, seen 2026-12-23. employer page (press release)
+9. TechCrunch, "Computer vision startup Chooch.ai scores $20M Series A", https://techcrunch.com/2020/11/16/computer-vision-startup-chooch-ai-scores-20m-series-a/, 2020-11-16, search-result text only, seen 2026-12-23 (older source, fact unchanged). news
+10. Chooch, healthcare inventory management PDF, https://www.chooch.com/wp-content/uploads/2026/06/healthcare-inventory-management-v2.pdf, uploaded June 2026, search-result text only, seen 2026-12-23. employer page
+11. Chooch, product tour, https://www.chooch.com/product-tour/, search-result text only, seen 2026-12-23. employer page
+12. Glassdoor, Chooch interview review (ML Ops Engineer, Istanbul, 2022), https://www.glassdoor.com/Interview/Chooch-Interview-E4423806-RVW85596663.htm, search-result text only, seen 2026-12-23. candidate report
+13. Marquis Who's Who press release on Chooch's CEO, https://markets.financialcontent.com/fourptsmedia.kutv/article/accwirecq-2025-7-29-marquis-whos-who-honors-anubhav-saxena-for-creating-a-global-impact-through-technology-and-purpose, 2025-07-29, search-result text only, seen 2026-12-23. news and other (press release)
+14. CB Insights, Chooch people page, https://www.cbinsights.com/company/chooch-intelligence-technologies/people, search-result text only, seen 2026-12-23 (lists a co-founder as CEO; likely out of date). news and other (aggregator)

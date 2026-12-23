@@ -103,6 +103,11 @@
         "Console: EC2, Instances, Networking tab.",
         "`aws ec2 describe-instances --instance-ids i-0abc --query \"Reservations[].Instances[].[PrivateIpAddress,PublicIpAddress]\"`"
       ],
+      next: [
+        { q: "A server has a public IP. Is that insecure by itself?", a: "Not by itself. The risk is what answers on that address. A firewall, such as a security group, should open only the ports the service needs, to the addresses that need them. Keep management doors, such as SSH, remote desktop or a file share, closed to the whole internet, and reach them over a VPN or a private path. An open port with old software behind it is the real danger, so patching matters as much as the rule. [[vpc-security-group-rules ec2-security-group-rules-reference]]" },
+        { q: "How do you know if an address is private?", a: "Three ranges are private: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. Routers on the internet do not carry them, so the same address can exist in many companies. An address that starts with 169.254 is link-local: a device gives it to itself when no DHCP server answers. [[rfc-1918 rfc-3927]]" },
+        { q: "What is the difference between a static and a dynamic address?", a: "A dynamic address is lent by DHCP for a time and can change. A static one is set by hand, or the DHCP server is told to give the same device the same address every time. Servers and printers get fixed addresses, so that others can find them. In AWS, an Elastic IP is the fixed public address. [[rfc-2131 ec2-using-instance-addressing]]" }
+      ],
       q: "An instance has a public IP. But on the machine itself you see only a private one. Is something wrong?",
       a: "No, this is normal. The instance only knows its private address. The public one lives at the internet gateway. When a packet leaves, the gateway puts the public address on it. When a packet comes in, it does the reverse. This matters in practice. An app cannot listen on the public address, because the machine does not have it. It should listen on all its own addresses, or on the private one. And inside the VPC, machines should talk to each other by private address or private name. Then the traffic stays inside, and security group rules that name another group work. I ran a web service in containers on an EC2 instance. There, too, the machine itself knows only its private address.",
       basis: "work",
@@ -143,6 +148,11 @@
       checks: [
         "`aws ec2 describe-subnets --filters Name=vpc-id,Values=vpc-0abc --query \"Subnets[].[SubnetId,CidrBlock,AvailableIpAddressCount]\" --output table`"
       ],
+      next: [
+        { q: "What is the mask of a /26, written the old way?", a: "255.255.255.192. A /26 fixes 26 bits, so 6 bits are left, and 2 to the power of 6 is 64 addresses. 256 minus 64 is 192. Windows still shows the mask in this form, for example in `ipconfig`. [[rfc-4632 man-ipconfig]]" },
+        { q: "Outside AWS, how many addresses can you use in a /24?", a: "254. The first address names the network and the last one is the broadcast for it, so an ordinary network loses two. AWS keeps three more in each subnet, for its router, its DNS and later use, so there you lose five. [[rfc-1122 vpc-subnet-sizing]]" },
+        { q: "Why split a network into subnets at all?", a: "To give each group its own rules. In AWS, each subnet has its own route table and network ACL, so the load balancer can sit in a public subnet and the database in a private one. In an office, the router between subnets also stops broadcasts, so a noisy floor stays on its own floor. [[vpc-configure-subnets rfc-1812]]" }
+      ],
       q: "You need a subnet for 100 instances. Which size do you choose, and why?",
       a: "I count in powers of two. A /26 has 64 addresses, so it is too small. A /25 has 128. AWS keeps 5 of them in every subnet, so 123 are left. That fits 100 instances. But I would ask about growth. Load balancers, endpoints and Lambda also take addresses from the subnet. So I would rather take a /24, with 251 usable addresses, if the VPC has room. I would also check that the range does not overlap with another VPC or the office. Two VPCs with the same range cannot be peered. And with a VPN to the office, the VPC's own range always wins, so some traffic would never leave.",
       basis: "know",
@@ -161,6 +171,11 @@
         "HTTP/3, the newest web protocol, runs over UDP. If a firewall blocks it, browsers go back to TCP."
       ],
       checks: ["TCP: `nc -vz host 443`. UDP: test with the real app, such as `dig example.com @10.0.0.2`."],
+      next: [
+        { q: "Does video streaming use TCP or UDP?", a: "It depends on the kind. A film or a recorded video is usually sent over HTTP, as a list of short pieces that the player fetches one after another, so it rides on TCP, or on QUIC with HTTP/3. A video call or a phone call uses UDP, often with RTP, because a late packet is useless and waiting for a resend would freeze the picture. [[rfc-8216 rfc-9114 rfc-3550]]" },
+        { q: "Why does DNS use UDP, and when does it switch to TCP?", a: "A question and its answer are small, so one packet each way is enough, with no handshake. If the answer does not fit, the server sends a shortened one with a flag that says so, and the client asks again over TCP. AWS notes that answers over 512 bytes make many resolvers retry over TCP. Copies of whole zones between servers always use TCP. [[rfc-1035 rfc-1034 r53-best-practices-dns]]" },
+        { q: "UDP has no handshake. How does an app on UDP know that data arrived?", a: "UDP itself does not tell it. The app adds its own checks: a DNS client asks again after a timeout, and a video call simply skips a lost packet. QUIC builds its own repairs on top of UDP, which is why HTTP/3 is reliable although it runs over UDP. [[rfc-768 rfc-1035 rfc-9114]]" }
+      ],
       q: "What is the difference between TCP and UDP, and why does it matter when you troubleshoot?",
       a: "TCP is like a phone call. Both sides say hello first, and lost words are repeated. UDP is like a postcard. You send it and hope. For troubleshooting this means: with TCP, I can test the port and get a clear result. Connected, refused or timeout. With UDP there is no hello, so an open port and a blocked port can look the same. Then I test with the real program. DNS is the best example. Most questions go over UDP. Long answers move to TCP. If a firewall allows UDP but blocks TCP, short answers work and long ones do not. That looks like a strange, random error, but it is a rule. At Volvo Cars I supported users with VPN problems. I keep in mind that a VPN needs its own ports and protocols open, before anything inside it can work.",
       basis: "work",

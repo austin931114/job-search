@@ -50,3 +50,29 @@ If another program uses port 8700 or 8701, change the two numbers at the top of 
 1. Run `curl -sS https://expired.badssl.com/`, then the same for `wrong.host.badssl.com` and `untrusted-root.badssl.com`. Which words tell you what is wrong?
 2. Show the end date of the first one: `openssl s_client -connect expired.badssl.com:443 -servername expired.badssl.com </dev/null 2>/dev/null | openssl x509 -noout -subject -enddate`
 3. Try `incomplete-chain.badssl.com` with a browser, with curl and with Python. Do they agree? Why not?
+
+## 4. Coding round: `coding_tasks.py`
+
+```bash
+python3 coding_tasks.py             # tests your answers
+python3 coding_tasks.py 2 10        # only tasks 2 and 10
+python3 coding_tasks.py --answers   # tests the model answers in coding_answers.py
+```
+
+Write each answer in `coding_tasks.py`, in place of `raise NotImplementedError`, then run the tests. Open `coding_answers.py` only after you tried. Each task should take 10 to 25 minutes. Say the plan and its cost (time and memory) out loud before you write, as in the interview.
+
+Scripts (asked most often in SRE, DevOps and support screens):
+
+1. Sessions per user from an activity log, with lines out of order and broken lines.
+2. The N most common words, then the same as a command line tool that handles a missing file and a wrong N.
+3. The words that are in two or more files (an inverted index).
+4. A small grep: ignore case, invert, count, and grep's exit codes.
+5. Join two CSV files and compute a formula per key, skipping bad rows.
+6. Call something again after a failure, with exponential backoff and jitter, and only for errors that may go away.
+7. The k best stories after removing repeats.
+
+Puzzles (asked most often at large tech companies):
+
+8. Palindrome with two pointers. 9. Merge two sorted lists. 10. Count ships on a grid (breadth-first search), 1,000 by 1,000. 11. Compress runs of letters. 12. Wildcards: match, list every word, count them. 13. An LRU cache. 14. Find the owner of an IP address among sorted ranges (binary search). 15. Product of all numbers except this one.
+
+The study site explains the follow-up questions in the DevOps guide topics "File tasks that grow", "Too big for one machine" and "Ten puzzles for SRE screens" (`interview.html?guide=devops`).

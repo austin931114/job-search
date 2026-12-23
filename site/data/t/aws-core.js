@@ -1920,7 +1920,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "CloudTrail trail"
     ],
     "short": "The AWS service that records API calls in an account: who made each call, from which IP address, when, and with what result.",
-    "more": "Event history is on by default, free, and shows the last 90 days of management events, such as creating or deleting resources, in each Region. Data events, such as S3 object reads, and longer retention need a trail or an event data store.",
+    "more": "Event history is on by default, free, and shows the last 90 days of management events, such as creating or deleting resources, in each Region. Data events, such as S3 object reads, and longer retention need a trail. An event data store in CloudTrail Lake, CloudTrail's own searchable store, also works for existing users, but Lake takes no new customers since May 31, 2026, and AWS points new users to CloudWatch.",
     "ex": "A security group rule vanished overnight. In CloudTrail event history, filter on the event name `RevokeSecurityGroupIngress` to see which user or role removed it, and from which IP address.",
     "vs": "CloudWatch shows how resources behave: metrics, logs and alarms. CloudTrail shows who changed or accessed them.",
     "test": "Who deleted, changed or called something: CloudTrail. Event history covers 90 days of management events; S3 object-level reads appear only if a trail logs data events.",

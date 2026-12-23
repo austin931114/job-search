@@ -19,7 +19,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 4 rounds after the application; about 1 to 4 weeks from application to a decision (reports dated about 2018 to 2025; [13]). Comparably's undated figures: an average of 4 rounds, an answer within a week, an overall interview grade of B (76 out of 100), Finance respondents at 80 out of 100, and referrals as the most common way to a first interview ([12]). All of this rests on candidate reports only, for other Acquia roles [candidate reports only].
+Typical: 3 to 4 rounds after the application; about 1 to 4 weeks from application to a decision (reports dated about 2018 to 2025; [13]). Comparably's undated figures: an average of 4 rounds, an answer within a week, an overall interview grade of B (76 out of 100), Finance respondents at 80 out of 100, and referrals as the most common way to a first interview ([12]). All of this rests on candidate reports only, and none describes a finance interview; the Finance score is a rating, not a description of the steps [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
