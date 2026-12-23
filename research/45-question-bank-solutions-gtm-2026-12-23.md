@@ -423,7 +423,7 @@ A review on the same day tried to prove this note's site changes wrong. Its [fin
 - **Counts.** 549 claims checked: 471 correct, 53 partly right, 11 wrong, 6 outdated, 2 that could not be checked (source lists that only Glassdoor holds), 1 not applicable, and 5 gaps. All 70 that were wrong, outdated or partly right are fixed, and the 5 gaps are filled.
 - **Code ran.** The scikit-learn, pandas and FastAPI code of "Train and check a model" ran with Python 3.14, scikit-learn 1.10.0, pandas 3.1.2 and FastAPI 0.168.4. Every Python, SQL and spreadsheet answer in the new exercises ran too (sqlite3, PostgreSQL 16.14, LibreOffice 25.8).
 - **Main corrections.**
-  - Amazon architect candidates: both 2026 reports had an online test, so the advice is now to ask the recruiter (the line under "Shapes in recent reports" above is withdrawn).
+  - Amazon architect candidates: both 2026 reports had an online test, so the site now says to ask the recruiter. The point under "What sources say outright about one employer" above was withdrawn the same way.
   - Directory sign-in in "APIs and integrations": a search with too few rights returns no error and leaves out what the account may not read. New Windows Server 2025 domains require LDAP signing by default.
   - "A machine learning system": a split by time for a 30-day cancel label needs a gap as long as the label, or late training labels reach into the test months.
   - Salesforce duplicate rules: through the API an alert blocks the save too, so a nightly load needs a rule that allows the save and only reports.
@@ -487,3 +487,4 @@ Records: [the question bank folder][bank], with the six question files, [jd_dept
 [v-tags]: ../research_notes/Solutions%20and%20GTM%20prep%20verification/se_guide_tags_and_topics.md
 [v-cov-se]: ../research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_se_presales.md
 [v-cov-fde]: ../research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_fde_implementation.md
+[rev45]: ../research_notes/Solutions%20and%20GTM%20question%20bank%20review/findings.md
