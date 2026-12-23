@@ -21,7 +21,7 @@
         ]
       },
       more: [
-        "The words are from AWS. The next topic has the names at Azure and Google Cloud. Say the part first and the product second."
+        "The words are from AWS. The topic One picture, three clouds has the names at Azure and Google Cloud. Say the part first and the product second."
       ],
       ex: {
         label: "Worked scenario: the city marathon opens at noon",

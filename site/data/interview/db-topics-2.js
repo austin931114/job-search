@@ -84,7 +84,7 @@
           ["`Connection refused`", "It reached a machine, but nothing listens there", "Is the database running, on this port, and listening on this address? [[pg_start]]"],
           ["`no pg_hba.conf entry`", "The database answered", "Its access rules: address, user, database, encrypted or not [[pg_hba]]"],
           ["`password authentication failed`", "The database answered", "User, password, old secret [[pg_auth]]"],
-          ["`remaining connection slots are reserved`", "The database answered", "It's full. See the next topics [[pg_conn]]"]
+          ["`remaining connection slots are reserved`", "The database answered", "It's full. See the topic Too many connections [[pg_conn]]"]
         ] },
       checks: [
         "Test from the machine that has the problem. `nc -zv HOST 5432` for the port, then `psql` for the login.",

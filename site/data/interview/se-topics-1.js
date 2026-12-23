@@ -379,7 +379,7 @@
         "Practice the follow-up. After each answer, ask \"How often?\", \"How much?\" or \"Who?\"",
         "Ask your first question within a minute. [[kore1]]",
         "End with a summary: \"So it costs you this, it has to be solved by then, and these two people decide. What did I get wrong?\"",
-        "Then do the role-plays under Customer situations on this page."
+        "Then do the role-plays under Customer situations in the guide for solutions engineers."
       ],
       next: [
         { q: "The buyer answers with one word.", a: "Go smaller. \"Tell me about yesterday morning\" works better than \"Tell me about your process\"." },

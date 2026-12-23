@@ -82,16 +82,16 @@
     ],
     table: { title: "What candidates report", note: "The base: 16 reports of interviews for AWS support jobs, 2017 to 2026. Most are from junior jobs. Only one is from the area Web and Mobile, and none is from Deployment. So use the numbers for the order of your study, not as a forecast. Reports from similar jobs (Red Hat, GitLab, MongoDB, Google, Meta and others) name processes, memory, a service that is down and a slow server most often.", head: ["Theme", "Reports that name it, of 16", "Practice it here"], rows: [
       ["Boot: the steps, and a server that does not start", "10", "Topic Boot, simulation 5"],
-      ["Everyday commands, and what their output means", "8", "The fast round in part 4"],
+      ["Everyday commands, and what their output means", "8", "The fast round, under Commands by question"],
       ["Memory: virtual memory, swap, the OOM killer", "7", "Topics Memory and The OOM killer"],
-      ["SSH that does not answer", "5", "The first cases in part 6, topic Four ways into an instance"],
+      ["SSH that does not answer", "5", "The first cases under Troubleshooting scenarios, topic Four ways into an instance"],
       ["A slow server", "5", "Topic Load average, simulation 2"],
       ["A full disk, or a file that can't be created", "5", "Topic Disk full, simulation 1"],
       ["Processes: states, fork, threads", "4", "Topics Processes, and What happens when you type a command"],
       ["Users and file permissions", "4", "Topic File permissions, simulation 3"],
       ["A new disk, file systems, RAID", "4", "Topic A new disk"],
       ["University theory: scheduling, deadlocks", "4, all for graduates", "Can skip. The study guide has a short part on it: Operating system basics"],
-      ["Ports, cron, logs, a service that is down", "2 or 3 each", "The cases in part 6"],
+      ["Ports, cron, logs, a service that is down", "2 or 3 each", "The cases under Troubleshooting scenarios"],
       ["Repair tasks on a real server", "2, and 5 of 17 in similar jobs", "All five simulations, with a terminal"],
       ["A small script that reads a log", "1, for an experienced support engineer", "Topics Find the pattern in a big log, and A small shell script"]
     ] },
@@ -104,7 +104,7 @@
       "Please run this command and send me the output. It only reads, it changes nothing. I expect to see ...",
       "Shall I go deeper into one of these steps?"
     ],
-    tip: "Speak for 30 to 90 seconds, then stop and ask if they want more detail. Some interviewers ask many short questions instead: candidates report up to 40 in 45 minutes. Then one or two sentences are enough. Train this with the fast round in part 4. If you do not know something, say so and say how you would find out. An honest \"I have not done this yet\" is better than a story that breaks at the first follow-up question."
+    tip: "Speak for 30 to 90 seconds, then stop and ask if they want more detail. Some interviewers ask many short questions instead: candidates report up to 40 in 45 minutes. Then one or two sentences are enough. Train this with the fast round, under Commands by question. If you do not know something, say so and say how you would find out. An honest \"I have not done this yet\" is better than a story that breaks at the first follow-up question."
   };
 
   // ---------------------------------------------------------------- commands by question

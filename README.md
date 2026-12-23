@@ -46,7 +46,9 @@ The hooks run only when Claude Code is opened in the `job-search` folder itself.
 
 ## The practice site
 
-Open `site/index.html` in a browser (or `index.html` at the top, which opens it). Pick a role. Every page then shows that role's items first, from one shared knowledge base: a question, term, scenario or guide section is stored once and tagged with every role it serves.
+Open `site/index.html` in a browser (or `index.html` at the top, which opens it). It asks which interview is coming up. Type the title of the job or choose one of 16 job families, then the round. You get a study sheet: the subjects for that round in order of importance, with times. Each subject, such as DNS or window functions, has one page with the best text, the cases, the quiz, the exercises and the terms.
+
+Behind it is one shared knowledge base: a question, term, scenario or guide section is stored once and tagged with every role it serves. The full study plan of a role is one tap further down on the start page.
 
 The 9 roles:
 
@@ -66,15 +68,18 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 
 | Page | Content |
 |---|---|
-| `site/index.html` | Without a role: the role picker. With `?role=`: that role's study plan in order of importance with times, ticks and live progress, the practice pages, related items from other roles, hiring stages, the checklist and the background |
+| `site/index.html` | The start page: which interview is coming up, a search by job title or word, the last sheet you used, and all subjects by group. With `?role=`: that role's full study plan in order of importance with times, ticks and live progress, the practice pages, related items from other roles, hiring stages, the checklist and the background |
+| `site/prepare.html` | `?job=fde` shows the rounds of a job family, and `&round=...` the study sheet of one round: what to expect, how sure the order is, the subjects by importance with ticks, one quiz for the whole sheet, and what to ask the recruiter |
+| `site/subjects.html` | All 153 subjects in 16 groups with times and ticks, and a search over names, guides, cases, terms and quiz questions |
+| `site/subject.html` | `?id=dns`: one subject on one page. The goal, what to read, cases, more if there is time, terms and sources. Opened from a sheet, it leads on to the next subject |
 | `site/guide.html` | Study guide sections, the role's own first in its study order, each with a "same topic in other roles" list, diagrams, videos and reading |
 | `site/interview.html` | Interview guides: one area in depth on one page, `?guide=linux`, `?guide=web` (web and mobile apps on AWS), `?guide=network` (networks in general and on AWS), `?guide=db` (databases and SQL), `?guide=incident` (incidents, reviews and customer advice, for every support area), `?guide=support` (the rounds, questions about you, and the customer on the line, for every support area), `?guide=se` (solutions and forward deployed engineer: each round, stories, vague problems, objections and role-plays), `?guide=devops` (Docker, Kubernetes, pipelines, Terraform and monitoring, with live rounds, files and small scripts to write, and files to review), `?guide=bi` (analytics engineer and BI roles: SQL, data models, dbt, BI tools, two numbers that disagree, business cases, take-homes and the rounds) or `?guide=design` (the light system design round of customer-facing engineers: integrations, access, AI systems, cloud apps and finding a fault, with 23 prompts), with a row of links to switch. A quick review that prints on one sheet, how to answer, topics with model answers, commands by question, the three question patterns, troubleshooting scenarios, Leadership Principles (Linux and networking), practice questions with a separate answer section, and numbered sources. A button shows only the More important items |
 | `site/terms.html` | Term cards: definition, example, what it is confused with, what to remember. Merged cards keep the other roles' wording. Mandarin for the technician terms |
-| `site/quiz.html` | Multiple-choice questions with a reason for every option, practice, test, missed and second-pass modes, an importance filter, exhibits, diagrams, videos and sources |
+| `site/quiz.html` | Multiple-choice questions, by role and topic or by subject (`?subjects=dns,tls`), with a reason for every option, practice, test, missed and second-pass modes, an importance filter, exhibits, diagrams, videos and sources |
 | `site/scenarios.html` | Judgment, read-and-decide, ordering, written replies with checks, SQL exercises, commands and small scripts with checks, capacity calculations, business cases, design and debugging prompts |
 | `site/behavioral.html` | Employer values, prompts, a STAR builder with each role's checks and timers, and choice drills |
 | `site/workstyles.html` | The Amazon work styles drill with a consistency report (support role) |
-| `site/study.html` | Study next: one next step from your recorded answers, with missed, due and mastered questions by topic, percent right per topic, a trend by day, and the rules and their settings |
+| `site/study.html` | Study next: how far the sheet of the coming interview is, then one next step from your recorded answers, with missed, due and mastered questions by topic, percent right per topic, a trend by day, and the rules and their settings |
 
 The pages are plain HTML, CSS and JavaScript and need no server and no build step. Progress is saved in this browser (localStorage key `prepSite.v1`), with a log of every answer. Opened through `serve.js`, the pages also send each answer to that computer's answer log (see below). The first time a page opens, progress saved by the old one-role pages (keys such as `awsSupportPrep.v1`) is copied in and the old keys are left as they were. The only other network requests are video thumbnails from YouTube's image server, when a video card scrolls into view.
 
@@ -87,6 +92,10 @@ The old folders now hold only small pages with the old file names, which open th
 | Path | Content |
 |---|---|
 | `site/data/files.js` | The data files of each kind, in load order. A new data file must be listed here |
+| `site/data/subjects.js` | The subject map: 153 subjects in 16 groups. For each one, what to be able to do, what to read (the best place first), what stays closed until there is time, the same subject in other guides, and which cases, questions, exercises and terms belong to it. The comment at the top explains the fields |
+| `site/data/paths.js` | The study sheets: 16 job families with the titles that belong to them, their rounds, and the subjects of each round in order of importance |
+| `site/data/picks.js` | Written by `tools/subject-picks.js` from the map and the data: which items each subject shows and which files its page has to load. Don't edit it by hand |
+| `site/map.js` | Reads the map and the sheets for all pages: links, ticks, times and the search |
 | `site/data/topics.js` | Every topic id with its name |
 | `site/roles/<role>.js` | One profile per role: topics in study order with tier, minutes and the guide sections each one places (`guide`, then the `guides` list) or the interview guide it links to (`interview`), the study plan, page text, scenario types and rules, checklist and background |
 | `site/data/q/<topic>.js` | Quiz questions, by primary topic |
@@ -100,17 +109,21 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/data/sites.js` | Labels for source links, such as "AWS documentation" for `docs.aws.amazon.com` |
 | `site/chart.js` | The small bar and line charts in the data interpretation scenarios |
 | `labs/support/` | Practice files for the support role: `make_log.py` writes log files with faults to find, and `web_lab.py` is a small web server that misbehaves on purpose. The tasks and answers are in `site/guide.html#sup-labs`. They need only Python, and they aren't served to other devices |
-| `site/interview.js`, `interview.css` | Draws an interview guide from its data. `check-data.js` uses the same drawing code to check the finished page |
+| `site/interview.js`, `interview.css` | Draws an interview guide from its data, and single topics, patterns and cases for the subject pages. `check-data.js` uses the same drawing code to check the finished page |
+| `site/sections.js` | Draws a study guide section, for `guide.html` and the subject pages |
 
 Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `from` (the old `track:id` of every source item; items added on 2026-12-21, the web and mobile term cards and the networking items added on 2026-12-22 use `support-interview:id`, the general sales operations items added on 2026-12-22 use `sales-ops-takehome:id`, the support role's Deployment items added on 2026-12-22 use `support-deploy:id`, its database items added on 2026-12-22 use `support-db:id`, and its web, API, log, operating system, customer, AI and security items added on 2026-12-22 use `support-reports:id`, the term cards about support teams and interview rounds added on 2026-12-22 use `support-rounds:id`, the solutions role's interview items added on 2026-12-22 use `se-fde:id`, the DevOps role's items added on 2026-12-22 use `devops:id`, the BI and analytics engineer role's items added on 2026-12-22 use `bi-ae:id`, and the solutions role's design items added on 2026-12-22 use `solutions-design:id`). A question, term or scenario can also have `imp`, how important it is for a role, such as `{ "support": "more" }` (`more`, `less` or `skip`). The pages show it as a tag, the quiz puts unseen More important questions first, and `quiz.html?topics=spark&imp=more&count=all&start=1` leaves out the rest. To add a role: add `site/roles/<id>.js`, list it in `site/data/files.js`, and tag new or existing items with the id. `research/16-one-site-design.md` explains the design and lists every merge.
 
 ### Check the data
 
 ```sh
+node tools/subject-picks.js
 node check-data.js
 ```
 
-It loads the data the way a page does and checks duplicate ids, missing fields, answer keys, a reason for every wrong option, a source on every item (scenarios written without one carry `basis: 'original'`), links between items, role, topic and importance tags, unlisted data files, that every item of the 7 old tracks is in the shared base, the interview guides (importance tags, https sources, the spoken length of the model answers, tables of at most 4 columns, and that every link in the finished page has a target), and the writing rules (no em dash, en dash or emoji). It exits with an error on any problem.
+The first command updates `site/data/picks.js` and is needed after any change to questions, exercises, terms, guides or the subject map. The second one checks everything.
+
+It loads the data the way a page does and checks duplicate ids, missing fields, answer keys, a reason for every wrong option, a source on every item (scenarios written without one carry `basis: 'original'`), links between items, role, topic and importance tags, unlisted data files, that every item of the 7 old tracks is in the shared base, the interview guides (importance tags, https sources, the spoken length of the model answers, tables of at most 4 columns, and that every link in the finished page has a target), that every topic, case, section, question, exercise and term belongs to a subject and no text is shown by two, that every study sheet leads somewhere, and the writing rules (no em dash, en dash or emoji). It exits with an error on any problem.
 
 ### Study on an iPad or phone
 
@@ -139,7 +152,7 @@ Test the server and both endpoints with:
 node tests/serve-test.js
 ```
 
-It starts `serve.js` on a free port with a temporary log file, so `private/` is not touched, and runs 41 checks.
+It starts `serve.js` on a free port with a temporary log file, so `private/` is not touched, and runs 42 checks.
 
 ### Study next
 
@@ -188,9 +201,11 @@ Every number is a labelled setting at the top of `site/study.html`. They are des
 | `research/31-solutions-and-forward-deployed-interviews-2026-12-22.md` | Interviews for solutions engineers, forward deployed engineers and the jobs next to them: the printed steps of 54 jobs, the rounds counted in 76 candidate reports, the topics counted in 826 postings, what employers and hiring managers say they look for, why people were turned down, how others prepared, the rules on AI tools, and what stays unknown. The three tables and the counting script are in `research_notes/se-fde-interviews-2026-12-22/` |
 | `research/32-bi-analytics-engineer-interviews-2026-12-22.md` | Interviews for analytics engineers and BI roles: what 46 postings name, the rounds as employers and candidates describe them, how published take-homes are graded, what hiring managers look for, how six people prepared, what was missing on the practice site and where it is now, and what stays unknown. One row per posting and per account, the counting script, the research run and the fact-check record are in `research_notes/bi-ae-interviews-2026-12-22/` |
 | `research/33-design-rounds-second-pass-2026-12-22.md` | Design rounds for solutions, forward deployed and implementation engineers, second pass: 99 candidate reports, 16 employers' exercises, 8 interviewers and 269 postings counted by topic, which round each role gets, why people were turned down, what they used to prepare, the updated 20 things to learn first, and what stays unknown. One row per report is in `research_notes/light-system-design-2026-12-22/accounts.csv`, and the posting counts are in `posting-topic-counts.csv` next to it. They replace the percentages in guide 20 |
+| `research/34-study-map-and-knowledge-check-2026-12-22.md` | How all study material is organized since 2026-12-22 (job family, round, subject), how the best text for each subject was chosen, the second fact check of all interview guides with the corrections worth knowing, what nobody could check, what is still missing, and how to add something. Every checked claim, the findings and the corrections are in `research_notes/knowledge-check-2026-12-22/` |
 
 ## How reliable the content is
 
+- **Checked again on 2026-12-22:** all 10 interview guides, the Deployment sections, and the whole site for contradictions. Seven AI checkers, each with one part, compared 2,542 claims with the documentation, standards, man pages or source code that own them. 70 texts needed a change, none of them serious, and all are corrected. 16 claims stay open, mostly because a site refuses automated readers. Details: `research/34-study-map-and-knowledge-check-2026-12-22.md`.
 - **Checked against sources on 2026-12-16:** every quiz question (732), scenario (156), guide section (63), term card (1,246) and employer entry (30). An agent opened each cited source, recomputed every number with a script and ran every SQL exercise in SQLite; a second agent tried to refute each proposed fix before it was applied. 2,129 items were correct as written, 84 were fixed (51 facts, 33 sources only), 4 are flagged and 10 cite a page that blocks automated readers. No answer key was wrong. Details, every change and the flagged items: `research/17-knowledge-verification-2026-12-16.md`.
 - **Checked twice:** the support role's questions, scenarios and guide sections. On 2026-12-15 review agents checked each question then in the quiz; on 2026-12-16 a full pass and a second, adversarial pass checked all of them again.
 - **Added and checked on 2026-12-21:** 105 questions, 45 term cards and 3 guide sections of the support role on Spark, Hadoop, AWS analytics, networking and Linux. They are original and written from official documentation. A separate agent opened each cited source and tried to refute each answer. No answer key was wrong; about 50 explanations, options and sources were corrected.

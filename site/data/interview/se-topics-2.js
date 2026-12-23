@@ -60,7 +60,7 @@
         note: "The space after the second 7 is the trap. A row without an id or a date goes into a list of its own, so it does not vanish without a word. `get` and `str` are there for the rows that an interviewer tries next: no id at all, or an id that is a number. Dates written like this sort correctly as text."
       },
       more: [
-        "**Why this tag.** At least 14 of 45 forward deployed reports have live or timed coding. None of the 24 for solutions architects does, but do not count on that: Databricks prints live coding for solutions engineers and architects. [[tally dbx_post dbx_arch]] One person with a forward deployed offer there called the coding round practical, and not an absurd puzzle. [[c_dbx]] Other loops do use puzzles. The next topic is about those.",
+        "**Why this tag.** At least 14 of 45 forward deployed reports have live or timed coding. None of the 24 for solutions architects does, but do not count on that: Databricks prints live coding for solutions engineers and architects. [[tally dbx_post dbx_arch]] One person with a forward deployed offer there called the coding round practical, and not an absurd puzzle. [[c_dbx]] Other loops do use puzzles. The topic When the coding round is a puzzle is about those.",
         "**Tasks that grow.** At Anthropic and OpenAI, prep guides describe one task in several steps, and each step adds something new. [[ac_anth ac_openai]] So write small functions with clear names, and keep the old tests running.",
         "**Which language.** Python is in 79% of forward deployed postings. TypeScript, JavaScript or React is in 51%, so be able to read and fix a small web page as well. [[tally]] For Stripe, a prep guide tells you to review how these behave in the browser. [[ac_stripe]] At ClickHouse it is SQL, live and without AI tools. [[clickhouse]]"
       ],
@@ -302,7 +302,7 @@
           ["38 to 45", "Say what you left out, the risk that worries you, and the first two weeks"]
         ]
       },
-      more: ["**This plan is ours, for 45 minutes.**", "**Why this tag.** 10 of the 76 reports have a design round, half of them for solutions architects. 10 of the 54 jobs that print their steps name one. [[tally]] Databricks prints a design and architecture interview for solutions engineers. [[dbx_post]]", "**There is a guide of its own.** It is called Solution design, and the links at the end of this topic lead to it. It counts wider than this page. With broad problems, AI cases, role-plays and small builds that you defend, it finds a design round in 42 of 99 reports."],
+      more: ["**This plan is ours, for 45 minutes.**", "**Why this tag.** 10 of the 76 reports have a design round, half of them for solutions architects. 10 of the 54 jobs that print their steps name one. [[tally]] Databricks prints a design and architecture interview for solutions engineers. [[dbx_post]]", "**There is a guide of its own.** It is called Solution design, and the links at the end of this topic lead to it. It counts wider than this topic. With broad problems, AI cases, role-plays and small builds that you defend, it finds a design round in 42 of 99 reports."],
       breaks: [
         "A list of services. A former AWS hiring manager turned such answers down even when they were correct, because they showed no decision. [[exaws]]",
         "No numbers at all: users, records per day, seconds, dollars.",
@@ -440,7 +440,7 @@
         "Treating the interviewer as an examiner. They are the customer, and they know things that you need."
       ],
       checks: [
-        "Do one a day for a week, out loud, with a timer. There are ten in the patterns part of this page.",
+        "Do one a day for a week, out loud, with a timer. There are ten in the guide for solutions engineers, under Three kinds of question.",
         "Ask the same five things each time: who, which number, what happens today, which data, which limits.",
         "Practice making it smaller: \"I'll start with one shelter and one kind of animal, because...\""
       ],
@@ -678,7 +678,7 @@
           ["ClickHouse, technical account manager", "Work at home, four to five hours. Then you write and tune SQL live, without AI tools [[tally]]"]
         ]
       },
-      more: ["**Why this tag.** Only 7 of the 76 reports are for customer success jobs. [[tally]] But the questions overlap with the rest of this page, and a career in support or data work fits well here. One title can mean two jobs: a customer success manager at Amazon works with the companies whose products Amazon.com sells, not with AWS customers. [[amz_csm]]"],
+      more: ["**Why this tag.** Only 7 of the 76 reports are for customer success jobs. [[tally]] But the questions overlap with those for solutions engineers, and a career in support or data work fits well here. One title can mean two jobs: a customer success manager at Amazon works with the companies whose products Amazon.com sells, not with AWS customers. [[amz_csm]]"],
       breaks: [
         "Talking only about friendly calls. PostHog says that the question is whether the customer set it up and uses it. [[posthog_csm]]",
         "Saying \"I'll raise a ticket\" when something breaks. PostHog wants you to look into it yourself first. [[posthog_csm]]",
@@ -759,7 +759,7 @@
           ["Mistral, printed", "45 minutes on business sense, AI in depth, then a customer meeting to play and a use case to scope [[mistral]]"]
         ]
       },
-      more: ["**Why this tag.** The job is newer and rarer, and what we know rests on candidate reports and prep sites. The rounds are the ones you already know from this page: a vague problem, a talk and a customer."],
+      more: ["**Why this tag.** The job is newer and rarer, and what we know rests on candidate reports and prep sites. The rounds are the same as for forward deployed engineers: a vague problem, a talk and a customer."],
       breaks: [
         "Talking about the technology to people who asked about money.",
         "A result with no \"before\". Nobody can tell what changed.",
@@ -897,7 +897,7 @@
       imp: "skip",
       title: "What you can leave out",
       terms: ["bant", "meddpicc"],
-      what: "These things appear in many guides, but we found little sign of them in postings, employers' pages or reports. Leave them until everything else on this page is easy.",
+      what: "These things appear in many guides, but we found little sign of them in postings, employers' pages or reports. Leave them until everything else is easy.",
       table: {
         head: ["Leave out", "Because"],
         rows: [

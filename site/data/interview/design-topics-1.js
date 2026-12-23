@@ -31,7 +31,7 @@
         ]
       },
       more: [
-        "The minutes for each step are in part 2, How to answer. Do not announce the names of the steps in the interview. Just follow them."
+        "The minutes for each step are in the solution design guide, under How to answer. Do not announce the names of the steps in the interview. Just follow them."
       ],
       ex: {
         label: "Worked scenario: the first minutes",

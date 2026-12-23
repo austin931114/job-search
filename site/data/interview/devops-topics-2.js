@@ -176,7 +176,7 @@
         ["Exit 1, an error in the log", "The app: often a missing setting or a database it can't reach", "Fix the setting or the code"],
         ["Exit 128, `StartError`", "The container couldn't be started. Often the program in `command` doesn't exist or may not be run [[ctrd-start]]", "The message under Last State, then `command` or the image"],
         ["Exit 0, again and again", "The process finishes, and a Deployment starts it again [[k-life]]", "Keep it in the foreground, or use a Job"],
-        ["Exit 137, `OOMKilled`", "Too much memory [[k-mem]]", "See the next topic"],
+        ["Exit 137, `OOMKilled`", "Too much memory [[k-mem]]", "See the topic OOMKilled"],
         ["`Liveness probe failed` in the events", "Kubernetes restarts it [[k-probes]]", "Fix the probe, or add a startup probe"]
       ] },
       breaks: [

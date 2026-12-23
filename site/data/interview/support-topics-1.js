@@ -108,7 +108,7 @@
       next: [
         { q: "What do you expect to see?", a: "Say it before you press Enter. A wrong guess is fine. No guess isn't." },
         { q: "You've gone quiet. What are you thinking?", a: "Read out what's on the screen, and what it rules out." },
-        { q: "That check isn't possible here. What else could show you the same thing?", a: "\"What I wanted to know is whether the app is busy or waiting, and for what. `ps` and `ss -tnp` show both. After that, I look at the other side: the database, or the service it calls.\" First say what you wanted to learn, then find another way to it. The fourth simulation on this page trains that." },
+        { q: "That check isn't possible here. What else could show you the same thing?", a: "\"What I wanted to know is whether the app is busy or waiting, and for what. `ps` and `ss -tnp` show both. After that, I look at the other side: the database, or the service it calls.\" First say what you wanted to learn, then find another way to it. The case One page never loads, and the log stays silent trains that." },
         { q: "It works now. Are we done?", a: "\"Not yet. I want to know why it broke, and that it survives a restart.\"" },
         { q: "Would you do that on a customer's server?", a: "\"Not without asking. I'd copy the file first, and tell them what I'm about to change.\"" }
       ],
