@@ -1,10 +1,10 @@
 # Fixes applied to research note 36, and the count note corrections (2026-12-23)
 
-This log records how the second review's fixes were applied to `research/36-solutions-gtm-verification-2026-12-23.md` (note 36), and what was written to [count_note_corrections.md](count_note_corrections.md) in this folder. A node script made each edit to note 36. Right before each edit it read the note again, and it wrote only if the Current text occurred exactly once and the Replacement was not there yet; it kept the cell count of any table row, checked that the file had not changed since the read, and checked the file after the write. Only note 36 and the two new files in this folder were changed. No git command that writes was run.
+This log records how the second review's fixes were applied to `research/36-solutions-gtm-verification-2026-12-23.md` (note 36), and what was written to [count_note_corrections.md](count_note_corrections.md) in this folder. A node script made each edit to note 36. Right before each edit it read the note again, and it wrote only if the Current text occurred exactly once and the Replacement was not there yet; it kept the cell count of any table row, checked that the file had not changed since the read, and checked the file after the write. Only note 36 and three new files in this folder were changed: count_note_corrections.md, [fixes_applied_summary.md](fixes_applied_summary.md) and this log. No git command that writes was run.
 
-Steps 1 to 6 are those of the task: the sheets review (RG-23 to RG-46), the growth review (RX-2 to RX-6), the review of earlier fixes (RF-11 to RF-13), the Gmail link (RA-22), Kin (RC-23), and copies of corrected facts. "Later request" is the coordinator's message about the GTM engineer postings recount (RX1-5 and RX1-6). Line numbers are those of note 36 after all edits; no edit added or removed a line.
+Steps 1 to 6 are those of the task: the sheets review (RG-23 to RG-46), the growth review (RX-2 to RX-6), the review of earlier fixes (RF-11 to RF-13), the Gmail link (RA-22), Kin (RC-23), and copies of corrected facts. "Later request" is the coordinator's message about the GTM engineer postings recount (RX1-5 and RX1-6). "Notes" is the coordinator's second message: a short note at the end of each line that keeps the first pass's record of a fact that the second review changed (section 3). Line numbers are those of note 36 after all edits. No fix and no note added or removed a line, and the section added at the end of the note (section 7) comes after every line named here.
 
-## 1. Fixes to note 36
+## 1. Fixes and notes in note 36
 
 | Fix ID | Line or place | Result | Note |
 |---|---|---|---|
@@ -54,6 +54,19 @@ Steps 1 to 6 are those of the task: the sheets review (RG-23 to RG-46), the grow
 | RB-1, RB-7, RB-8 (copies) | Step 6: line 174; Topic table and top 10 (lines 174, 177, 178, 181, 321) | already done | RG-26, RG-30, RG-31, RG-32 and RG-41 already set pipeline at 7 of 8, market research at 4 of 8 and executive reporting at 3 of 8. RG-27 set PWin at 3 of 8 on line 175; the copy of the PWin count on line 139 is the RB-3 row. |
 | RX1-5 | Later request: line 172, table row for topic enrich | applied | From gtm_postings_recount.md, added at the coordinator's later request. The new text names the recount file as a plain path, not as a link. |
 | RX1-6 | Later request: line 322, item 10, SQL on business data | applied | From gtm_postings_recount.md, added at the coordinator's later request. RG-42 had changed the end of the same sentence; the Current text still occurred exactly once. |
+| RE-41 (note) | Notes: line 66, B-85 row (Mistral), cell What changed | applied | Appended: Second review: of 24 postings, the 22 that print steps all start with a recruiter screening call and a 30-minute hiring manager interview (RE-41). |
+| RC-8 to RC-10, RD-3 (note) | Notes: line 113, bullet "7 smaller improvements", G-22 and G-34 | applied | Appended: Second review: G-22 is true for Apex merges, but on the merge screen you choose the values to keep (RC-8 to RC-10); for G-34, follow MasterRecordId again when a survivor was itself merged away later, and read merged-away records while they are in the Recycle Bin, which keeps them for up to 15 days (RD-3). |
+| RA-14 (note) | Notes: line 127, spam rate row, cell What was wrong | applied | Appended: Second review: Postmaster Tools defines the spam rate as the share of mail delivered to engaged recipients' inboxes that they mark as spam, and shows it only for DKIM-authenticated mail to Gmail (RA-14). |
+| RC-14 (note) | Notes: line 131, sandboxes row, cell What was wrong | applied | Appended: Second review: a Full sandbox copies all the data, and a Partial Copy sandbox only a sample of it (RC-14). |
+| RB-4 (note) | Notes: line 139, capture words row, cell What it says now | applied | Appended: Second review: no source shows that this naming of the stages is common, so "one common way" is now "one simple way" (RB-4). |
+| RC-20, RC-21 (note) | Notes: line 191, bottleneck row, cell Why this tag | applied | Appended: Second review: the Rippling case comes from a candidate's report read only as a Glassdoor search summary, and the advice is a reply on Blind about preparing for LinkedIn's sales strategy and operations case (RC-20, RC-21). |
+| V-80 (note, line 209) | Notes: line 209, enablement row, cell Evidence | applied | Appended: Second review: the 12 sources are Glassdoor and Reddit excerpts that could not be checked again; 0 of 11 enablement postings open on 2026-12-23 print a teaching session, a teach-back or a presentation, and 8 of the 11 include training other people (enablement_roles_check.md, V-80). |
+| V-80 (note, line 233) | Notes: line 233, bullet "Forward deployed" | applied | Appended: Second review: the 12 sources are Glassdoor and Reddit excerpts that could not be checked again; 0 of 11 enablement postings open on 2026-12-23 print a teaching session, a teach-back or a presentation, and 8 of the 11 include training other people (enablement_roles_check.md, V-80). |
+| RE-26, RE-27 (note) | Notes: line 244, pilot row, cell Evidence | applied | Appended: Second review: Deepgram asks about a past technical win, with its success criteria and trade-offs, not about a proof of concept as such (RE-26), and the job that asks you to defend a pilot's result is Cursor's AI deployment manager, not a deployment strategist (RE-27). |
+| RE-28 to RE-30 (note) | Notes: line 249, unfamiliar row, cell Evidence | applied | Appended: Second review: debugging is in 5 of the 10 loops, but only Palantir, Scale AI and, in old pages that are no longer online, Honeycomb use code that somebody else wrote; Ramp and Anthropic check debugging in general (RE-28 to RE-30). |
+| RE-33, RE-39, RE-42 (note) | Notes: line 256, bullet "Deployment strategist and deployment manager" | applied | Appended: Second review: Palantir's printed steps are its engineering interview process for students and new graduates (RE-33, RE-39), and the count note shows one partner firm with that title, so it is a title that at least one partner firm uses (RE-42). |
+| V-80 (note, line 258) | Notes: line 258, bullet "Teach me something in three minutes" | applied | Appended: Second review: the 12 sources are Glassdoor and Reddit excerpts that could not be checked again; 0 of 11 enablement postings open on 2026-12-23 print a teaching session, a teach-back or a presentation, and 8 of the 11 include training other people (enablement_roles_check.md, V-80). |
+| RE-26 (note, line 266) | Notes: line 266, demo round, pilot row, cell Evidence | applied | Appended: Second review: Deepgram asks about a past technical win, with its success criteria and trade-offs, not about a proof of concept as such (RE-26). |
 
 ## 2. Exact texts of the adapted fixes
 
@@ -113,30 +126,29 @@ New text:
 "PWin or competitive intelligence in 3 of 8"
 ```
 
-## 3. Same wording in note 36 that was left as it is
+## 3. Lines that keep the first pass's record
 
-Step 6 names the copies to fix, and step 7 says to fix only statements that were wrong. These places repeat wording that a second review fix changed on the site, but they are not in the step 6 list, so note 36 keeps them:
+Step 7 of the task keeps the lines that record what the first pass found or did, and fixes only statements that are wrong. The coordinator's second message asked for a short note, `Second review: <the corrected fact> (<fix ID>).`, at the end of each such line whose fact the second review changed, not just its wording. In a table row the note is inside the cell that holds the claim, so the row keeps its cell count. Each fact in a note was read in the review row or the fix that the note names. Section 1 lists the 13 notes (step Notes), on lines 66, 113, 127, 131, 139, 191, 209, 233, 244, 249, 256, 258, 266.
 
-- Line 66 (row B-85, Mistral): RE-41 adds a recruiter call and 30 minutes with the hiring manager to the site's Mistral row.
-- Line 113 (G-22, "in a merge the main record's values win, even blank ones"): RC-8 says this holds in Apex, and that on the merge screen you choose the values to keep.
-- Line 127 (spam reports "against email delivered to the inbox"): RA-14 says the base is mail delivered to engaged recipients' inboxes, as Postmaster Tools counts it for DKIM-authenticated mail.
-- Line 131 ("only Partial Copy and Full sandboxes hold a copy of the data"): RC-14 says a Full sandbox copies all the data and a Partial Copy sandbox a sample of it.
-- Line 139 ("one common way to name the stages"): RB-4 changes the site's wording to "one simple way".
-- Line 191 (Rippling's case, and "Advice from a sales strategy case"): RC-20 and RC-21 say where these come from (a Glassdoor search summary, and a reply on Blind).
-- Lines 208 and 232 ("a phone screen on cloud basics in 6 of 9"): RE-18 says 4 of the 6 mixed technical questions with the principles. Row N-23 of the sheets review marks note 36's wording Correct.
-- Lines 209, 233 and 258 (enablement, 4 of 12 sources): the counts rest on excerpts that cannot be reopened (rows V-80 and P-1 of the enablement review), which propose no change to them. The corrections file records this for the count note.
-- Lines 244 and 266 ("(Backblaze, Deepgram)", a proof of concept that you ran): RE-26 says Deepgram asks about a technical win.
-- Line 249 (5 of 10 forward deployed employers, code you did not write): RE-28 says debugging is in 5 of the 10 loops, and code by somebody else at 3 of them.
-- Line 256 ("a title some partner firms use", and Palantir's steps for students): RE-42 says at least one partner firm; RE-33 and RE-39 say the timeline is for engineering students.
-- Line 211 ("31 sources in `se-sources.js`"): this count was right at the end of the first pass and changes only because the second review adds sources (RX2-5 to RX2-7), so it stays, as step 7 says.
+Lines where the choice needs a word:
+
+- Line 113 records two first pass rows, G-22 and G-34, so its note covers both: RC-8 to RC-10 for the merge screen, and RD-3 for chained merges and the Recycle Bin.
+- Line 249: the coordinator asked for a note only if RE-28 to RE-30 changed the fact. They did. The line counts 5 of 10 employers for working in code you did not write, and the second review finds debugging in 5 of the 10 loops but code that somebody else wrote at 3 of them (rows V-95 to V-97).
+- Line 256: notes for RE-33, RE-39 and RE-42 only. RE-40 and RE-43 change how the Foundry demo is shown (built over about a week, then a short video or a live demo), and RE-41 changes Mistral's steps, which the note on line 66 carries. Line 256 states none of these facts.
+- Lines 209, 233 and 258 carry the same note, from row V-80 (again) of enablement_roles_check.md, which has no fix ID of its own.
+
+Left without a note:
+
+- Lines 208 and 232 ("a phone screen on cloud basics in 6 of 9" on line 208, and "cloud basics in 6 of 9" on line 232). Row N-23 of the sheets review checks these words on line 208 and marks them Correct ("7, 6 and 2 of 9 match"). Row V-72 of the solutions guide review, behind RE-18, says that the phone screens mix technical questions with the principles in R1 to R4, that R6 does not say what was asked and that R8 calls it technical fundamentals; RE-18 changed the site's wording to match. The two reviews differ on whether these words are still right, so no note was added, and the choice is left to the coordinator. The coding count on line 208 was fixed by RG-34 (row N-22).
+- Line 211 ("31 sources in `se-sources.js`"): a count of the sources that the first pass added. No review row marks it wrong. The second review added sources of its own (RX2-5 to RX2-7), which do not change what the first pass added.
 
 ## 4. Checks
 
-- `mdcheck.js` (a scratch script) on note 36 after all edits: 352 lines, 12 tables, 166 table rows after the headers, 13 relative links, 0 problems. Every table row has its header's cell count, every relative link points to a file that exists, and there is no em or en dash.
-- A line by line comparison with a copy made before the first edit: 29 lines changed (63, 100, 109, 114, 127, 139, 160, 171, 172, 174, 175, 176, 177, 178, 181, 192, 208, 231, 250, 255, 270, 281, 316, 317, 321, 322, 329, 331, 332), all by the fixes in section 1.
-- At the end, every replacement and every new text in sections 1 and 2 was still in note 36, with no Current text left outside it. RC-23's Replacement is the site's text, with its source keys, so it is not in note 36; RG-33 put the same words on line 192.
-- Links that a fix adds, opened on 2026-12-23: the HubSpot page that RF-13 names (HTTP 200) and the Gmail Help page that RA-22 names (HTTP 200). In the corrections file, the two links in the corrected texts of RE-49 and RE-51 also open: the Amazon posting (HTTP 200, after a redirect) and the archived Honeycomb blog (HTTP 200).
-- `mdcheck.js` on [count_note_corrections.md](count_note_corrections.md) and on this log: no problems, no em or en dash.
+- `mdcheck.js` (a scratch script) on note 36 after all edits: "36-solutions-gtm-verification-2026-12-23.md: 352 lines, 12 tables, 166 table rows after headers, 0 code blocks, 13 relative links checked, 0 problems." Every table row has its header's cell count, every relative link points to a file that exists, the link reference definitions at the end are unchanged and still used, and there is no em or en dash. As asked, the link to the report that is still being written, `../reports/Solutions%20and%20GTM%20prep%20second%20review.md`, was not checked.
+- A line by line comparison with the copies made before the first edit and before the notes: 29 lines changed by steps 1 to 6 and the later request (63, 100, 109, 114, 127, 139, 160, 171, 172, 174, 175, 176, 177, 178, 181, 192, 208, 231, 250, 255, 270, 281, 316, 317, 321, 322, 329, 331, 332), 13 lines by the notes (66, 113, 127, 131, 139, 191, 209, 233, 244, 249, 256, 258, 266). No other line changed.
+- At the end, every replacement and every new text in sections 1 and 2 was still in note 36, with no Current text left outside it (51 rows have a text; the other 8 are checks of copies, whose note says what was found). RC-23's Replacement is the site's text, with its source keys, so it is not in note 36; RG-33 put the same words on line 192.
+- Links that a fix adds, opened on 2026-12-23: the HubSpot page that RF-13 names (HTTP 200) and the Gmail Help page that RA-22 names (HTTP 200). In the corrections file, the two links in the corrected texts of RE-49 and RE-51 also open: the Amazon posting (HTTP 200, after a redirect) and the archived Honeycomb blog (HTTP 200). The notes add no link.
+- `mdcheck.js` on [count_note_corrections.md](count_note_corrections.md): "count_note_corrections.md: 795 lines, 1 tables, 8 table rows after headers, 77 code blocks, 55 relative links checked, 0 problems." On this log: "fixes_applied_note36.md: 175 lines, 3 tables, 70 table rows after headers, 8 code blocks, 3 relative links checked, 1 problems."
 - The corrections file says that the site already uses the corrected counts. A script searched the site files for the old wording (for example "4 of 4" Leidos panels, "usually first", Veeva's 22, ProServe coding in 4 of 9, "required at Kin", tests for commission analysts, the old growth operations counts, "partner manager on sell-to", the dead Honeycomb, LeadDev and Amazon links, "50% to 71%" and the old GTM counts of 20 employers) and found none of it. It found the new counts: Veeva's 19, ProServe's 3 of 9, Kin's list, 7 of 8, 30 GTM engineer postings, 8 of 11 enablement postings with training, the archived Honeycomb link, and three of the four Leidos reports with panels.
 - The "about 30%" figure for Python or SQL: no site text uses it. The site cites GTME Pulse once, in topic `gtmmeasure` of `site/data/interview/revops-topics-1.js`, for the point that not tying the work to revenue is a common reason for a no.
 - Items held: none.
@@ -154,10 +166,9 @@ The closing placeholder line that the task first asked for was replaced, at the 
 
 ## 6. Counts per result
 
-| Result | Rows |
-|---|---|
-| applied | 28 |
-| adapted | 4 |
-| already done | 14 |
-| held | 0 |
-| All | 46 |
+| Kind | applied | adapted | already done | held | All |
+|---|---|---|---|---|---|
+| Fix entries that change note 36 | 28 | 1 | 5 | 0 | 34 |
+| Copies of facts corrected elsewhere | 0 | 3 | 9 | 0 | 12 |
+| Notes on lines that keep the first pass's record | 13 | 0 | 0 | 0 | 13 |
+| All rows of section 1 | 41 | 4 | 14 | 0 | 59 |

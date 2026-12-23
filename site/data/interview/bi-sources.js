@@ -349,7 +349,23 @@ window.INTERVIEW = window.INTERVIEW || {};
       "saas-board": { g: METH, t: "SaaS Metrics Standards Board: List of standard metric definitions", u: "https://www.saasmetricsboard.com/" },
       "nist-outlier": { g: METH, t: "NIST, outliers: What are outliers in the data?", u: "https://www.itl.nist.gov/div898/handbook/prc/section1/prc16.htm" },
       "nist-reg": { g: METH, t: "NIST, regression: Linear least squares regression", u: "https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm" },
-      "kb-107": { g: METH, t: "Kimball, design tip 107: Using the SQL MERGE statement for slowly changing dimensions", u: "https://www.kimballgroup.com/2008/11/design-tip-107-using-the-sql-merge-statement-for-slowly-changing-dimension-processing/" }
+      "kb-107": { g: METH, t: "Kimball, design tip 107: Using the SQL MERGE statement for slowly changing dimensions", u: "https://www.kimballgroup.com/2008/11/design-tip-107-using-the-sql-merge-statement-for-slowly-changing-dimension-processing/" },
+      "dax-mtd": { g: DOC, t: "Microsoft, TOTALMTD: TOTALMTD function", u: "https://learn.microsoft.com/en-us/dax/totalmtd-function-dax" },
+      "dax-datesmtd": { g: DOC, t: "Microsoft, DATESMTD: DATESMTD function", u: "https://learn.microsoft.com/en-us/dax/datesmtd-function-dax" },
+      "xl-calcfield": { g: DOC, t: "Excel, calculated fields: Calculate values in a PivotTable", u: "https://support.microsoft.com/en-us/office/calculate-values-in-a-pivottable-11f41417-da80-435c-a5c6-b0185e59da77" },
+      "xl-measure": { g: DOC, t: "Excel, Power Pivot: Measures in Power Pivot", u: "https://support.microsoft.com/en-us/office/measures-in-power-pivot-86484821-a324-4da3-803b-82fd2e5033f4" },
+      "pbi-gw-install": { g: DOC, t: "Microsoft, gateway install: Install an on-premises data gateway", u: "https://learn.microsoft.com/en-us/data-integration/gateway/service-gateway-install" },
+      "pbi-gw-source": { g: DOC, t: "Power BI, gateway connections: Add or remove a gateway data source", u: "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-data-sources" },
+      "pbi-incr-xmla": { g: DOC, t: "Power BI, partitions: Advanced incremental refresh with the XMLA endpoint", u: "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-xmla" },
+      "pbi-storage": { g: DOC, t: "Power BI, storage mode: Manage storage mode in Power BI Desktop", u: "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode" },
+      "pbi-composite": { g: DOC, t: "Power BI, composite models: Use composite models in Power BI Desktop", u: "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models" },
+      "tab-pct": { g: DOC, t: "Tableau, VizQL Data Service: Custom table calculations (percent change from the previous value)", u: "https://help.tableau.com/current/api/vizql-data-service/en-us/docs/vds_table_calcs_custom.html" },
+      "tab-quick": { g: DOC, t: "Tableau, quick table calculations: Quick table calculations", u: "https://help.tableau.com/current/pro/desktop/en-us/calculations_tablecalculations_quick.htm" },
+      "tab-calctypes": { g: DOC, t: "Tableau, table calculation types: Table calculation types", u: "https://help.tableau.com/current/pro/desktop/en-us/calculations_tablecalculations_definebasic_runningtotal.htm" },
+      "pbi-interact": { g: DOC, t: "Power BI, visual interactions: Change how visuals interact in a report", u: "https://learn.microsoft.com/en-us/power-bi/create-reports/service-reports-visual-interactions" },
+      "pbi-slicers": { g: DOC, t: "Power BI, slicers: Overview of slicers in Power BI", u: "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers" },
+      "xl-slicers": { g: DOC, t: "Excel, slicers: Use slicers to filter data", u: "https://support.microsoft.com/en-us/office/use-slicers-to-filter-data-249f966b-a9d5-4b0f-b31a-12651785d29d" },
+      "xl-details": { g: DOC, t: "Excel, PivotTable details: Expand, collapse, or show details in a PivotTable or PivotChart", u: "https://support.microsoft.com/en-us/office/expand-collapse-or-show-details-in-a-pivottable-or-pivotchart-d70d7e70-d230-4d45-81db-1f5e39bcb394" }
     }
   };
 })();

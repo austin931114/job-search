@@ -666,5 +666,585 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "bi-ae": "less"
     }
+  },
+  {
+    "id": "dai-bi-01",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "In the Customer table, the calculated column `Total = SUM(Sales[Amount])` shows 180 on every row. Which calculated column gives each customer's own total?",
+    "x": "Customer          Sales\nKey | Name        CustomerKey | Amount\n1   | Ana         1           |    100\n2   | Ben         1           |     50\n                  2           |     30\n(Sales is related to Customer on CustomerKey.)",
+    "o": [
+      "`Total = CALCULATE(SUM(Sales[Amount]))`",
+      "`Total = SUM(Sales[Amount]) / COUNTROWS(Customer)`",
+      "`Total = SUMX(Sales, Sales[Amount])`",
+      "Keep the formula and make the relationship filter in both directions"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A calculated column has a row context: the current row. A row context does not filter other tables, so `SUM(Sales[Amount])` adds the whole Sales column on every row, as Microsoft's DAX overview describes. CALCULATE with no filter arguments turns the current row into a filter, which Microsoft calls context transition. That filter flows through the relationship to Sales, so Ana gets 150 and Ben 30. A measure used in a row context does this on its own, so a column `= [Total Sales]` would also work. Filter context is the other kind: the filters that visuals, slicers and CALCULATE put on the model.",
+    "w": [
+      "",
+      "That splits 180 evenly, 90 each. Ana's real total is 150 and Ben's is 30.",
+      "SUMX here walks every row of Sales, because the Customer row does not filter Sales. It still gives 180.",
+      "The direction is not the problem. A row context filters nothing until CALCULATE turns it into a filter."
+    ],
+    "s": "https://learn.microsoft.com/en-us/dax/calculate-function-dax",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-075"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "dai-bi-02",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "A Power BI model has 12 base measures, and the business wants each one as month to date, quarter to date, year to date and prior year. That is 48 more measures. What does Power BI offer so you do not write them all?",
+    "o": [
+      "A calculation group, with one calculation item per time view, each built around SELECTEDMEASURE()",
+      "A field parameter that lists the 48 measures",
+      "Implicit measures, made by dragging each column into a visual",
+      "One calculated column for each time view"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A calculation group holds calculation items. Each item is a formula with SELECTEDMEASURE() standing in for whatever measure is on the visual, such as `CALCULATE(SELECTEDMEASURE(), DATESMTD('Date'[Date]))` for month to date. Four items then work with all 12 measures. You create one in Model view with the Calculation group button. The model's Discourage implicit measures property must be on, and when there are several groups, the precedence property sets the order in which they apply.",
+    "w": [
+      "",
+      "A field parameter lets readers switch between fields that already exist. Someone would still write the 48 measures.",
+      "Calculation items do not apply to implicit measures, which is why the model must discourage them.",
+      "A calculated column stores one value per row at refresh. It does not react to the dates picked in a report."
+    ],
+    "s": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-082"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-bi-03",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "Sales data runs through 9 March 2026. A matrix by month shows `Sales LY = CALCULATE([Sales], SAMEPERIODLASTYEAR('Date'[Date]))`. For March 2026 it shows Sales of 9,900 against Sales LY of 31,000, a 68% drop. Daily sales are really up 10%. What is wrong?",
+    "o": [
+      "The March 2026 row covers all 31 days of March in the Date table, so Sales LY is all of March 2025, while this year has only 9 days of sales",
+      "SAMEPERIODLASTYEAR shifts the dates back one month, not one year",
+      "The measure needs ALL('Date') to reach last year",
+      "Nothing: March 2026 really is down 68%"
+    ],
+    "a": [
+      0
+    ],
+    "e": "SAMEPERIODLASTYEAR returns the dates in the current context shifted back one year. In the March 2026 row, the current context is every date in March, including the 22 days with no sales yet. So Sales LY is all of March 2025, 31 days at 1,000 a day. Compare the same days instead: 9 days at 1,000 is 9,000, and 9,900 against 9,000 is a 10% rise. One fix (our advice): add a true or false column to the Date table, `HasSales = 'Date'[Date] <= MAX(Sales[OrderDate])`, and keep only those dates before shifting: `CALCULATE([Sales], CALCULATETABLE(SAMEPERIODLASTYEAR('Date'[Date]), 'Date'[HasSales] = TRUE))`. Growth is then `DIVIDE([Sales] - [Sales LY], [Sales LY])`.",
+    "w": [
+      "",
+      "It shifts the dates back one year. Microsoft notes it equals DATEADD(dates, -1, year).",
+      "ALL('Date') removes the date filter, so the measure would return the sales of every year.",
+      "That compares 9 days with 31. At 1,100 a day against 1,000 a day last March, sales are up 10%."
+    ],
+    "s": "https://learn.microsoft.com/en-us/dax/sameperiodlastyear-function-dax",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-084"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "dai-bi-04",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "A matrix shows Region, then Customer Name, with a Profit measure. Region and Name are both columns of the Customer table. Which measure ranks each customer by profit within their own region?",
+    "o": [
+      "`RANKX(ALL(Customer[Name]), [Profit])`",
+      "`RANKX(ALL(Customer), [Profit])`",
+      "`RANKX(Customer, [Profit])`",
+      "`RANKX(ALL(Customer[Name]), [Profit], , ASC)`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "RANKX works out the measure for each row of the table you give it, then finds where the current value falls; by default the highest value is 1. ALL(Customer[Name]) clears only the filter on Name, so the region filter from the matrix still applies. Customers from other regions get a blank profit, which RANKX treats as 0, so they fall below everyone with a profit, and the rank works within the region. Ties: by default (Skip), two customers tied for 5th are both 5 and the next is 7, so a filter of rank 5 or less shows six customers. Use Dense if the next rank should be 6. If some profits are negative, the blanks, counted as 0, rank above them, so check a region with losses.",
+    "w": [
+      "",
+      "ALL(Customer) clears every filter on the Customer table, Region included, so each customer is ranked against all regions.",
+      "Without ALL, the table holds only the customer in the current row, so every customer is ranked 1.",
+      "ASC ranks the lowest profit as 1. The default order ranks the highest as 1."
+    ],
+    "s": "https://learn.microsoft.com/en-us/dax/rankx-function-dax",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-085"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-bi-05",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "A CSV file loads into Power Query with the headers Column1, Column2 and Column3. The first two rows hold a report title and a blank line, and the third row holds the real names: Date, Region, Sales. What do you do?",
+    "o": [
+      "Remove the top two rows, then promote the first row to headers",
+      "Promote headers right away",
+      "Rename the three columns by hand and keep every row",
+      "Set every column's data type to Text"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Power Query tries to promote headers by itself for text files, but Microsoft says it does not find the pattern every time. Remove top rows takes out the rows above the real header. Promote headers, on the Home tab in the Transform group, then turns the new first row into column names. In Microsoft's example the columns are Text before this, and get date and number types after it, so check each column's type. If two header cells hold the same text, Power Query adds a dot and a number to make the names unique.",
+    "w": [
+      "",
+      "The first row is the report title, so the title would become the header. Remove the rows above the real header first.",
+      "The title row, the blank row and the old header row would stay in the data, as text inside your date and number columns.",
+      "That keeps the wrong headers and the extra rows, and makes Date and Sales text."
+    ],
+    "s": "https://learn.microsoft.com/en-us/power-query/table-promote-demote-headers",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-066"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-bi-06",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "Targets are set per product category in a Target table, one row per category. Target relates to Product on Category as many-to-many, with Product filtering Target. A matrix by Color shows a Blue target of 500, and the Blue and Red rows add up to 800 against a total of 500. What is going on?",
+    "x": "Target              Product\nCategory | Target   Product | Category | Color\nBikes    |    300   Road-1  | Bikes    | Blue\nHelmets  |    200   Helm-2  | Helmets  | Blue\n                    Road-3  | Bikes    | Red",
+    "o": [
+      "Targets exist only by category. Blue products sit in two categories, so Blue shows both whole targets, 300 plus 200",
+      "Many-to-many relationships are not allowed in Power BI, so the numbers are random",
+      "The relationship must filter in both directions",
+      "The total is wrong; it should be 800"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Microsoft's guidance relates a fact stored at a higher grain, such as Target by Category, with a many-to-many relationship that filters one way, from the dimension to the fact. Grouping by a column the targets do not have, such as Color, then misleads: each color picks up the whole target of every category it touches. Microsoft's fix is a measure that returns BLANK unless the visual is at category level, for example `IF(NOT ISFILTERED('Product'[Color]) && NOT ISFILTERED('Product'[Product]), SUM(Target[Target]))`, and hiding Target's own columns. A many-to-many relationship is a limited relationship: it adds no blank row for unmatched values, and RELATED does not work across it.",
+    "w": [
+      "",
+      "They are allowed. Microsoft suggests one for facts stored at a higher grain, such as targets by category.",
+      "Direction is not the cause. Microsoft's guidance uses one direction, from Product to Target, for this case.",
+      "The total, 500, is right: it is the sum of the two category targets. The Color rows are what mislead."
+    ],
+    "s": "https://learn.microsoft.com/en-us/power-bi/guidance/relationships-many-to-many",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-079"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-bi-07",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "Sales relates to Product on ProductID, many-to-one, with both tables in Import mode. 40 sales rows have a ProductID that is not in Product. What does a table visual of Sales by Product[Category] show for those rows?",
+    "o": [
+      "A row with a blank category holds their sales, so the grand total still includes them",
+      "They are dropped, as in an inner join",
+      "The refresh fails until they are fixed",
+      "They are put under the first category"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Cardinality says how many rows on each side can match: one-to-many (or many-to-one, the same thing seen from the other table), one-to-one, or many-to-many. With both tables in one source group (tables from the same storage source, such as all Import tables), a one-to-many relationship is a regular relationship. Power BI treats it like a LEFT OUTER JOIN from the many side, Sales, to the one side, Product, and adds a blank row to Product for values that match nothing. So the total stays right, and the blank category tells you which products to fix. Microsoft notes that a one-to-one relationship is likely a sign of a weak design.",
+    "w": [
+      "",
+      "That is what a limited relationship does, such as a many-to-many one or one across source groups. A regular one-to-many relationship keeps them.",
+      "A refresh fails when the one side, Product, has duplicate keys. Keys missing from Product do not stop it.",
+      "Power BI never guesses a match. Unmatched rows go to the blank row."
+    ],
+    "s": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-080"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "dai-bi-08",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "Dynamic row-level security (RLS) uses one role, Managers, whose rule compares the mapping table's Email with USERPRINCIPALNAME(). A new manager, cara@example.com, takes over the South region. What must change so Cara sees only South?",
+    "x": "UserRegion (mapping table)\nEmail           | Region\nana@example.com | East\nben@example.com | West",
+    "o": [
+      "Add the row cara@example.com, South to the mapping table, refresh, and make sure Cara is in the security group assigned to the role",
+      "Add a new role with the rule [Region] = \"South\"",
+      "Make Cara a Member of the workspace",
+      "Nothing: USERPRINCIPALNAME() finds Cara's region by itself"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Row-level security limits which rows each person sees. Dynamic RLS uses one role whose rule compares a column with the signed-in user, such as `[Email] = USERPRINCIPALNAME()`. Microsoft calls it the most common approach, because one role filters each user differently through a mapping table. People are added to roles in the service, and Microsoft recommends security groups, so a new manager joins through the group. Test it with Test as role, and remember that RLS limits only Viewers; Admins, Members and Contributors see all rows.",
+    "w": [
+      "",
+      "That is static RLS, one role per region. It works, but every change needs a model edit, and the dynamic role already covers Cara once the row exists.",
+      "A workspace Member is not limited by RLS, so Cara would see every region.",
+      "USERPRINCIPALNAME() returns only the sign-in name. The mapping table is what ties that name to a region."
+    ],
+    "s": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-072"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "dai-bi-09",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "4,000 store managers must each see only their own store's data. Which row-level security design does Microsoft's guidance favor?",
+    "o": [
+      "One dynamic role, a mapping table of email to store, the filter on the Store dimension table, and a security group as the role's member",
+      "4,000 static roles, one per store",
+      "One role with a LOOKUPVALUE rule on the Sales fact table",
+      "Give each manager the Contributor role on the workspace"
+    ],
+    "a": [
+      0
+    ],
+    "e": "RLS adds its filters to every DAX query, so the rule's cost is paid by every visual. Microsoft's guidance: filter dimension tables, not fact tables; let active relationships carry the filter; prefer one role per user, because roles add up; and map security groups to roles. Measure the cost with Performance Analyzer, with and without View as. Test expected and unexpected cases, such as a manager with no row in the mapping table, who should see nothing.",
+    "w": [
+      "",
+      "Every new store or manager would need a model change, and roles add up: a person in two roles sees both stores.",
+      "Microsoft says filters on dimension tables are more efficient than on fact tables, and to avoid LOOKUPVALUE when a relationship can do the job.",
+      "RLS limits only Viewers. A Contributor sees every store."
+    ],
+    "s": "https://learn.microsoft.com/en-us/power-bi/guidance/rls-guidance",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-097"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-bi-10",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "A Direct Lake on SQL semantic model reads a Fabric lakehouse. Most visuals are fast, but visuals on one table are slow, and that table is a SQL view. Why?",
+    "o": [
+      "Direct Lake on SQL falls back to DirectQuery for a SQL view, so those visuals send queries to the SQL endpoint each time",
+      "Direct Lake copies the view's data in full at every refresh",
+      "Direct Lake always runs as DirectQuery",
+      "The model needs an on-premises data gateway"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Direct Lake loads Delta tables from OneLake into memory and answers with the same engine as Import (VertiPaq), so it is usually as fast as Import without a full copy. DirectQuery sends each query to the source. Direct Lake on SQL falls back to DirectQuery for a SQL view, for tables with SQL-level security, or when a size limit (a guardrail) is passed, if fallback is allowed; the Direct Lake behavior property controls this. Direct Lake on OneLake never falls back. A common fix (our advice) is to write the view's result to a Delta table. As of December 2026, Direct Lake needs a Fabric capacity (an F SKU).",
+    "w": [
+      "",
+      "A Direct Lake refresh copies only metadata, which Microsoft calls framing. The data is read from the Delta tables when a query needs it.",
+      "Direct Lake runs in memory, like Import. It turns to DirectQuery only in certain cases, such as a view.",
+      "Direct Lake can't use a gateway at all. It reads OneLake directly."
+    ],
+    "s": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-099"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-bi-11",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "A sales model uses incremental refresh: keep 5 years, refresh the last 10 days. A correction arrives for a month 8 months ago. The nightly refresh runs, but that month still shows the old numbers. What do you do?",
+    "o": [
+      "Refresh only that month's partition, over the XMLA endpoint in SSMS or Tabular Editor, or with the enhanced refresh REST API",
+      "Republish the .pbix file from Power BI Desktop",
+      "Wait for the next nightly refresh",
+      "Change the policy to refresh all 5 years every night"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Incremental refresh splits a table into partitions by date. The first refresh in the service creates them, and each scheduled refresh reloads only the recent ones. On Premium, Premium Per User or Embedded, you can refresh one older partition: in SSMS or Tabular Editor over the XMLA endpoint, or with the enhanced refresh REST API, naming the table and the partition. The policy filters on two date/time parameters, RangeStart and RangeEnd. That filter should fold, meaning Power Query turns it into a query the source runs; if it does not, the refresh may read every row.",
+    "w": [
+      "",
+      "After the first refresh in the service, republishing from Desktop removes the partitions and the data in them.",
+      "The nightly refresh touches only the last 10 days. An 8-month-old partition is never refreshed by the policy.",
+      "That reloads all history each night, which defeats the point, and a long refresh can pass the time limit: 2 hours on Pro, 5 on Premium."
+    ],
+    "s": "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-xmla",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-100"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-bi-12",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "A semantic model built in Power BI Desktop connects to SQL Server as `sql01`. In the service, you added an on-premises gateway connection to the same machine, but typed its address, `10.0.4.17`, as the server. Scheduled refresh says no gateway is available. Why?",
+    "o": [
+      "The service links the model to a gateway connection by server and database name, and the names must match exactly: use `sql01` in both",
+      "The gateway must be installed on the SQL Server machine itself",
+      "Scheduled refresh needs a personal mode gateway",
+      "Gateways work only with DirectQuery"
+    ],
+    "a": [
+      0
+    ],
+    "e": "An on-premises data gateway is Windows software that lets the Power BI service reach data inside your network. The service matches a semantic model to a gateway connection by the server and database names, so an IP address in one place and a name in the other do not match. Fix the connection in Manage connections and gateways, then check Gateway connections in the model's settings. Every source in the model needs its own connection on the gateway, or the gateway is not offered. Your account must also be on the connection's user list.",
+    "w": [
+      "",
+      "Microsoft does not require that. It asks for a Windows computer that stays on and connected, and not a domain controller.",
+      "Standard mode does scheduled refresh too, and it is the mode Microsoft recommends for shared sources.",
+      "A gateway serves both scheduled refresh of Import models and DirectQuery."
+    ],
+    "s": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-data-sources",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-077"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "dai-bi-13",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "A Power BI page has a Region slicer, a card with total revenue and a bar chart by product. Leaders want the card to always show all regions while the chart follows the slicer. How do you set that up?",
+    "o": [
+      "Select the slicer, choose Format > Edit interactions, and set the card to None",
+      "Sync the slicer across pages",
+      "Move Region to the report-level filters",
+      "Turn on Select all in the slicer"
+    ],
+    "a": [
+      0
+    ],
+    "e": "By default a slicer filters every visual on its page, other slicers included. Edit interactions sets, for the selected visual, whether it filters, highlights or has no effect on each other visual. The setting is saved with the report, so every reader gets it. Put \"all regions\" in the card's title so readers know it ignores the slicer (our advice); totals that silently disagree are what make a dashboard mislead.",
+    "w": [
+      "",
+      "Sync slicers shares one slicer's choice across pages. It does not stop the slicer filtering a visual on this page.",
+      "A report-level filter applies to every visual on every page, the card included.",
+      "Select all is the same as no selection, so the chart would stop following the region too."
+    ],
+    "s": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-reports-visual-interactions",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-148"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-bi-14",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "In Tableau, YEAR(Order Date) is on Columns and SUM(Sales) is on Text. Which calculated field gives year-over-year growth, and what does it show for 2026?",
+    "x": "Year | SUM(Sales)\n2024 |        400\n2025 |        500\n2026 |        450",
+    "o": [
+      "`(SUM([Sales]) - LOOKUP(SUM([Sales]), -1)) / LOOKUP(SUM([Sales]), -1)`, computed across the years: -10%",
+      "The same formula, which shows -11.1%",
+      "`(SUM([Sales]) - LOOKUP(SUM([Sales]), 1)) / LOOKUP(SUM([Sales]), 1)`",
+      "`SUM([Sales]) / SUM([Sales]) - 1`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "LOOKUP(expression, offset) returns the value of the expression in another row, counted from the current row, and -1 is the previous row. So 2026 is (450 - 500) / 500, which is -10%, and 2025 is (500 - 400) / 400, which is 25%. 2024 has no earlier row, so LOOKUP returns null and its growth is blank. Tableau's own example wraps each SUM in ZN(), which turns a null into zero. The quick table calculation Year over Year Growth builds the same idea for you.",
+    "w": [
+      "",
+      "That divides by 2026's sales, 450. Growth divides by the earlier year, 500.",
+      "An offset of 1 looks one row ahead, to the next year. -1 looks back.",
+      "Both parts are this year's sales, so it is always 0. A table calculation such as LOOKUP is what reaches the previous year."
+    ],
+    "s": "https://help.tableau.com/current/pro/desktop/en-us/functions_functions_tablecalculation.htm",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-141"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-bi-15",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "You are moving a Tableau workbook to Power BI. One Tableau parameter lets readers switch a chart between Sales, Profit and Quantity. What is the closest Power BI feature?",
+    "o": [
+      "A field parameter that lists the three measures, shown in a slicer",
+      "Edit interactions",
+      "Sync slicers",
+      "A calculated column that holds the chosen measure's name"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A field parameter lets readers change the measures or dimensions a visual shows, by picking from a slicer. Create it with Modeling > New parameter > Fields. It can't use implicit measures, so write explicit measures for Sales, Profit and Quantity first. For the rest of the migration (our advice): rebuild the Tableau data sources as one semantic model with a star schema, turn calculated fields into DAX measures, and check each rebuilt visual's totals against the Tableau original.",
+    "w": [
+      "",
+      "Edit interactions decides how visuals on a page filter each other. It does not change which measure a chart shows.",
+      "Sync slicers keeps one slicer's choice the same across pages. It does not switch measures.",
+      "A calculated column is worked out at refresh, row by row. It can't change which measure a visual shows."
+    ],
+    "s": "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-102"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-bi-16",
+    "t": "bi",
+    "topics": [
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "In Tableau, Orders (one row per order line) is joined on Region to Targets (one row per region per quarter). Total sales now show four times the real figure. What happened, and what is the better way to combine the tables?",
+    "o": [
+      "The join repeats each order line once for each of its region's four quarter rows. Relate the tables instead, so each keeps its own level of detail",
+      "Use a left join instead",
+      "Switch from a live connection to an extract",
+      "Divide Sales by 4 in a calculated field"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Tableau's help says a join merges tables into one, so it can drop unmatched values and duplicate totals when the tables are at different levels of detail. A relationship keeps the tables separate and picks the join for each view from the fields in use, so you don't need FIXED expressions to remove the duplicates. Since version 2024.2, relationships can also link several fact tables. Power BI builds the same model as a star schema: Orders and Targets stay separate fact tables, linked through shared dimension tables such as Region and Date, never directly to each other.",
+    "w": [
+      "",
+      "A left join still repeats each order line once per matching target row.",
+      "An extract stores the same joined rows, so the totals stay four times too high.",
+      "That hides the problem in this view only, and breaks for any region with a different number of target rows."
+    ],
+    "s": "https://help.tableau.com/current/pro/desktop/en-us/datasource_relationships_learnmorepage.htm",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-071"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "more"
+    }
   }
 ]);

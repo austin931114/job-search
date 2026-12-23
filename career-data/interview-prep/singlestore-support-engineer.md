@@ -98,6 +98,7 @@ In order of importance:
 - More important: [CPU, memory and load](../../site/subject.html?id=load) `load`, [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`, [Disks, mounts and full disks](../../site/subject.html?id=disk) `disk` and [Network commands](../../site/subject.html?id=net-tools) `net-tools`: memory pressure, large logs, system I/O, throughput (iperf3), all hands-on.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`.
 - More important: [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`: the base for row and column storage.
+- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names SingleStore among software for developers and data, where pricing follows use and the job is value without surprise charges, with NRR and GRR medians to set beside SingleStore's 114% and 95% (added to the site 2026-12-23).
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`, [Replicas, failover and backups](../../site/subject.html?id=db-copies) `db-copies` (aggregator failover), [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change` (9.0 to 9.1 to 10), [Database products: Redis and MongoDB](../../site/subject.html?id=db-products) `db-products` (the site's only shard key material is MongoDB's), `db-locks`, `db-connect`.
 - Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s` and [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: the posting's solid Kubernetes ask.
 - Less important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts` (the 2017 log script), [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream` (Kafka pipelines), `process`, `linux-net`, `linux-inside`.
@@ -106,12 +107,12 @@ In order of importance:
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
 Missing from the site:
-- Distributed SQL internals: a cluster has one master aggregator, child aggregators that take client queries, and leaves that hold partitions; each distributed table has one shard key, and a key with skew slows queries; small reference tables are copied to every node so joins stay local (as of 2026-12-23; [19], [20]).
+- Distributed SQL internals: a cluster has one master aggregator, child aggregators that take client queries, and leaves that hold partitions; each distributed table has one shard key, and a key with skew slows queries; small reference tables are copied to every node so joins stay local (as of 2026-12-23; [19], [20]). The site's only shard key text is for MongoDB ("MongoDB: replica sets, indexes and Atlas", `db-products`).
 - Rowstore versus columnstore: columnstore (Universal Storage) on disk is the default since 7.3; rowstore lives in memory ([21]).
-- Reading a distributed plan (EXPLAIN and PROFILE) and data movement between leaves: the site teaches single-node plans only.
+- Reading a distributed plan (EXPLAIN and PROFILE) and data movement between leaves: the site's database plans are single-node; only Spark's plans, in "Spark: how a job runs and why it fails" (`stream`), show rows moving between machines.
 - Database memory and allocators: in-memory tables, memory limits, a leaf out of memory.
 - Native ingest pipelines: CREATE PIPELINE from Kafka or S3, then START PIPELINE ([22]); a stalled pipeline.
-- A database on Kubernetes through an operator: custom resources, volumes, upgrades ([23]).
+- A database on Kubernetes through an operator: custom resources, volumes, upgrades ([23]). The site has only a term in `k8s`: an operator manages an app through a custom resource, doing steps such as backups and upgrades.
 
 ## Gaps and how to answer them (Less important)
 

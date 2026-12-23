@@ -113,7 +113,7 @@ Study sheet for the job family: [Program or project manager](../../site/prepare.
 - Not on the list: support troubleshooting, Linux, networking, AI and SQL topics. They are outside the posting; there are no reports either way.
 
 Missing from the site:
-- The data center design process: schematic design, design development, construction documents, and RFIs from the design side. The site now defines the basis of design ("Commissioning: test scripts, failed tests and turnover"), design reviews ("Design reviews and the quality plan") and the construction RFI (an `ind-build` term), but not the design phases. This is the work you would schedule.
+- The data center design process: schematic design, design development and construction documents, and answering RFIs as the designer. The site now defines the basis of design ("Commissioning: test scripts, failed tests and turnover"), design reviews ("Design reviews and the quality plan") and what a construction RFI is (an `ind-build` term). This is the work you would schedule.
 - GPU cluster design inputs, as Vultr's AI Cluster Architect posting frames them: a fixed power envelope, GPU, storage and network choices, and cooling.
 - Hardware BOMs for a GPU cluster build: what is in one and which parts have the longest lead times.
 - Smartsheet and Jira Plans: the tools Vultr's delivery TPMs name.

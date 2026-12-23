@@ -4,7 +4,7 @@ Researched 2026-12-23. Inputs read: `career-data/reports/168-sardine-2026-12-23.
 
 Method: Sardine's 36 open postings were downloaded on 2026-12-23 from Ashby's public posting API (`https://api.ashbyhq.com/posting-api/job-board/sardine?includeCompensation=true`) and parsed locally. Glassdoor returned HTTP 403 to every fetch, so Glassdoor facts below come from search result summaries only. 1point3acres (Cloudflare) and Reddit were not fetched; only search summaries were used. The Blind post was read in full. Web searches used for Sardine and the role archetype: 25.
 
-Observed content note: when the Sardine careers page was fetched, the fetch tool reported that the page text ended with instructions addressed to an AI (response length limits and quoting rules). They were not followed. Nothing else on the page asked for any action.
+Observed content note: when the Sardine careers page was fetched, the fetch tool reported that the page text contained instructions addressed to an AI (response length limits and quoting rules). They were not followed. Nothing else on the page asked for any action.
 
 Card facts: tracker #168, score 3.0/5, status Applied (2026-12-23, batch 5), legitimacy High Confidence. Card file: `career-data/interview-prep/sardine-it-helpdesk-technician.md`. Suggested study sheets: `site/prepare.html?job=it-gov` (IT technician), then `support`.
 
