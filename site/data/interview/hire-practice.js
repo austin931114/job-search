@@ -36,7 +36,7 @@
       a: "A waiting period, usually one year, before any of your stock options vest. Leave before it and you get none. After it, a block vests at once, and the rest monthly or quarterly." },
     { level: "easy", imp: "less", q: "A posting says Mandarin is \"a plus\". Is it a requirement?",
       a: "No. It helps, but the job is judged on its main skills. Mention it in one line, and be ready to switch to Mandarin for a few minutes if they check it." },
-    { level: "easy", imp: "skip", q: "On the ILR scale, what does level 3 mean?",
+    { level: "easy", imp: "less", q: "On the ILR scale, what does level 3 mean?",
       a: "Professional working proficiency. The US government scale runs from 0 to 5: 2 is limited working, 4 is full professional, and 5 is native or bilingual." },
     // ------------------------------------------------------------ medium
     { level: "medium", imp: "more", q: "\"Why did you leave your last job?\" Your role ended in a restructuring, and you have done contract work since. Give the short version.",

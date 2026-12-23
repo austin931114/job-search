@@ -389,3 +389,5 @@ Main corrections:
 7. **Privacy.** Lines that tied tests to the owner's own work eligibility were removed from the guide, this note, the report and the raw notes. The longest one was moved to a git-ignored file under `private/`. Older commits still hold them; rewriting history is the owner's decision.
 
 Still open: CodeSignal's monthly update pages refused automated reading, so its rows for January, July, October, November and December 2026 rest on search summaries. OPM's USA Hire help pages refused too. The Town of Vienna row, a June 2026 Connecticut AI hiring law and the docket of the Colorado suit were not checked, and Glassdoor pages were read only through search summaries.
+
+Added after the review, the same day: the section "A phone as a second camera" in this note and a topic of that name in the guide, because both BJAK cards listed it as missing. Its facts come from the setup pages of Talview, Mercer Mettl and Testlify and from TestGorilla's guide for candidates, all opened directly. The guide's line that a December 2026 Sovos report mentions "a webcam and a phone" was removed, because the Sovos card dropped that report at 17:02.

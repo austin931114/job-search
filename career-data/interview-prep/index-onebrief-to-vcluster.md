@@ -148,7 +148,7 @@ A second check of all 43 cards, their research notes and this index, done the sa
 - Facts: 1,271 checked, 136 wrong or partly wrong, 137 fixed. 270 rest on pages that could not be re-read, mostly Glassdoor and Blind, which may not be read by script; the cards label them. No card's evidence rating changed: 12 Medium, 31 Weak.
 - Main corrections:
   - The owner's own citizenship, residency or clearance status was removed or made neutral in 7 cards, 20 notes, `_brief.md` and `export-rules.md`; the owner's form answers were removed from 14 notes and one card; and the names of staff below the CEO from the notes for 12 employers.
-  - Sereact: "up to 50% travel" is not stated for this job. Only Sereact's Europe-based customer jobs say about 50%.
+  - Sereact: no travel share is stated for this job. The figures of about 50% come from Sereact's Europe-based customer jobs.
   - PointClickCare: the form has two required screening questions, not one: your years of SQL Server, and whether you have changed live production data with SQL scripts.
   - Twilio: the 100-minute test comes from one Toronto report (October 2024); other L2 reports give 90 to 120 minutes.
   - Woolpert: the CLEAR identity check comes only if you are selected, before an offer.
@@ -157,5 +157,5 @@ A second check of all 43 cards, their research notes and this index, done the sa
   - Optum: the posting has closed, and the card now leads with that.
   - Salesforce: travel of about 25% is inside the 30% limit.
 - Reports: 011 (SingleStore: ARR up 23%, not 34%; the Vector Capital purchase closed on 2025-10-16) and 056 (Spreedly: High Confidence, since the posting was live) were corrected.
-- This index: 23 table rows and the Verisign study line match their cards again, and 18 lines of the list of missing topics were updated.
+- This index: 28 of its 43 table rows and the Verisign study line were changed to match their cards' headers again, and 18 lines of the list of missing topics were updated.
 - Tracker: 43 Applied rows in this range, each with a card. Six tracker notes differ from the live postings (listed in the findings file); no tracker field was changed.

@@ -17,7 +17,8 @@
 //   node quiz.mjs model                        the model answer and its key points, after the learner has spoken
 //   node quiz.mjs rate got|partly|missed       how the spoken answer compared; then next, skip or end as above
 //
-// Choice: --subjects dns,tls  --topics networking  --job aws-support [--round deploy]  --ids a,b  (talk: --guide network)
+// Choice: --subjects dns,tls  --topics networking  --job aws-support [--round deploy]  --card <employer card id> [--round]
+//         --ids a,b  (talk: --guide network)
 //         --missed  --due  --new  --imp more  --count 10 (or all)  --no-exhibits
 // Options: --role support  --interview 2026-12-25T14:00 (short schedule)  --server http://localhost:8080
 //          --log FILE  --dry-run (record nothing)  --session FILE
@@ -58,7 +59,7 @@ function loadData() {
   const files = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(SITE, 'data', 'files.js'), 'utf8'), files);
   const F = files.window.DATA_FILES, problems = [];
-  for (const f of [].concat(F.base, F.map, F.questions)) {
+  for (const f of [].concat(F.base, F.map, F.plan || [], F.questions)) {
     try { vm.runInContext(fs.readFileSync(path.join(SITE, f), 'utf8'), ctx, { filename: f }); }
     catch (e) { problems.push(f + ': ' + e.message); }
   }
@@ -68,7 +69,31 @@ function loadData() {
   (W.SUBJECTS || []).forEach((g) => (g.list || []).forEach((s) => { subjects[s.id] = Object.assign({ group: g.name }, s); }));
   const topics = {};
   (W.TOPIC_LIST || []).forEach((t) => { topics[t.id] = t.name; });
-  return { Q, byId, subjects, topics, paths: W.PATHS || { jobs: [] }, picks: W.PICKS || {}, problems };
+  return { Q, byId, subjects, topics, paths: W.PATHS || { jobs: [] }, picks: W.PICKS || {}, cards: W.CARDS || [], ctx, problems };
+}
+// An employer card (data/cards.js) and its text (data/card/<id>.js): its job family and the subjects it says to study,
+// "study first" first, then the More important ones and the rest, in the card's order. With a round of its job family,
+// only the card's subjects in that round (or the round's own, when the card names none of them).
+function cardSubjects(D, id, round) {
+  const c = D.cards.find((x) => x.id === id);
+  if (!c) fail('No employer card "' + id + '". Run: find <employer>');
+  try { vm.runInContext(fs.readFileSync(path.join(SITE, 'data', 'card', c.id + '.js'), 'utf8'), D.ctx); } catch (e) { /* no text: the job family alone */ }
+  const text = (D.ctx.window.CARD || {})[c.id] || {}, job = D.paths.jobs.find((j) => j.id === c.job) || null;
+  let ids = [].concat(text.first || []);
+  (text.study || []).filter((e) => e.tier === 'more').forEach((e) => { ids = ids.concat(e.ids || []); });
+  (text.study || []).filter((e) => e.tier !== 'more').forEach((e) => { ids = ids.concat(e.ids || []); });
+  let roundName = '';
+  if (round) {
+    if (!job) fail('The card "' + id + '" has no job family, so it has no rounds.');
+    const r = roundsOf(D, job).find((x) => x.id === round);
+    if (!r) fail('No round "' + round + '" in ' + job.id + '. Rounds: ' + roundsOf(D, job).map((x) => x.id).join(', '));
+    const inRound = (r.more || []).concat(r.less || []).map(itemId), both = ids.filter((x) => inRound.indexOf(x) >= 0);
+    ids = both.length ? both : inRound;
+    roundName = r.name;
+  }
+  if (!ids.length && job) roundsOf(D, job).forEach((r) => { ids = ids.concat((r.more || []).map(itemId)); });
+  ids = ids.filter((x, i, a) => D.picks[x] && a.indexOf(x) === i);
+  return { card: c, job, ids, label: c.employer + ', ' + c.title + (roundName ? ': ' + roundName : '') };
 }
 function subjectQuestions(D, sid) { return ((D.picks[sid] || {}).q || '').split(/\s+/).filter((id) => D.byId[id]); }
 function itemId(x) { return Array.isArray(x) ? x[0] : x; }
@@ -223,10 +248,16 @@ async function start() {
     rounds.forEach((r) => (r.less || []).forEach((x) => subjectQuestions(D, itemId(x)).forEach((id) => add(id, itemId(x)))));
     label.push(job.name + (opt.round ? ': ' + rounds[0].name : ''));
   }
+  if (opt.card && opt.card !== true) {
+    const C = cardSubjects(D, String(opt.card), opt.round && opt.round !== true ? String(opt.round) : '');
+    role = role || (C.job && C.job.role) || 'all';
+    C.ids.forEach((sid) => subjectQuestions(D, sid).forEach((id) => add(id, sid)));
+    label.push(C.label);
+  }
   sids.forEach((sid) => { if (!D.picks[sid]) fail('No subject "' + sid + '". Run: find ' + sid); subjectQuestions(D, sid).forEach((id) => add(id, sid)); label.push(D.subjects[sid] ? D.subjects[sid].name : sid); });
   if (tids.length) { D.Q.forEach((q) => { if ((q.topics || [q.t]).some((t) => tids.indexOf(t) >= 0)) add(q.id); }); label.push('topics ' + tids.join(', ')); }
   ids.forEach((id) => add(id));
-  if (!pool.length && !ids.length && !sids.length && !tids.length && !opt.job) {
+  if (!pool.length && !ids.length && !sids.length && !tids.length && !opt.job && !opt.card) {
     D.Q.forEach((q) => { if (!role || role === 'all' || (q.roles || []).indexOf(role) >= 0) add(q.id); });
     label.push(role && role !== 'all' ? 'every question of the role ' + role : 'every question');
   }
@@ -433,6 +464,12 @@ async function talk() {
     String(sub.read || '').concat(' ', sub.also || '').split(/\s+/).filter((r) => r.indexOf('#') > 0).forEach((r) => { const [g, tid] = r.split('#'); addTopic(g, tid); });
   }
   list(opt.subjects).forEach(addSubject);
+  if (opt.card && opt.card !== true) {
+    const C = cardSubjects(D, String(opt.card), opt.round && opt.round !== true ? String(opt.round) : '');
+    C.ids.forEach(addSubject);
+    // A card whose subjects have no interview guide topics: the guides its job family reviews.
+    if (!Object.keys(want).length && C.job) roundsOf(D, C.job).forEach((r) => (r.review || []).forEach((g) => { if (I[g]) guides.push(g); }));
+  }
   if (opt.job) {
     const job = D.paths.jobs.find((j) => j.id === opt.job);
     if (!job) fail('No job family "' + opt.job + '". Run: find ' + opt.job);
@@ -488,6 +525,7 @@ function rate() {
   const it = s.queue[s.idx]; if (!it) fail('No question is waiting. Run: end');
   const r = String(opt._[0] || '').toLowerCase();
   if (['got', 'partly', 'missed'].indexOf(r) < 0) fail('Rate it: got, partly or missed.');
+  if (it.rated) fail('This answer is already rated (' + it.rated + '). Run: next');
   it.rated = r;
   if (r !== 'got' && !it.again) s.queue.push(Object.assign({}, it, { again: true, rated: undefined }));
   s.results.push({ id: it.g + '#' + it.id, title: it.title, q: it.q, rated: r, again: !!it.again });
@@ -514,6 +552,8 @@ function find() {
   console.log('Subjects (--subjects): ' + (subs.length ? subs.map((s) => s.id + ' (' + s.name + ', ' + subjectQuestions(D, s.id).length + ' questions)').join('; ') : 'none'));
   const jobs = D.paths.jobs.filter((j) => hit(j.id + ' ' + j.name + ' ' + (j.short || '') + ' ' + (j.also || []).join(' ')) || (j.match && new RegExp(j.match, 'i').test(words.join(' '))));
   console.log('Job families (--job, --round): ' + (jobs.length ? jobs.map((j) => j.id + ' (' + j.name + '; rounds: ' + roundsOf(D, j).map((r) => r.id).join(', ') + ')').join('; ') : 'none'));
+  const cards = D.cards.filter((c) => hit(c.id + ' ' + c.employer + ' ' + c.title)).slice(0, 10);
+  console.log('Employer cards (--card, with --round of its job family): ' + (cards.length ? cards.map((c) => c.id + ' (' + c.employer + ', ' + c.title + '; job family ' + c.job + ')').join('; ') : 'none'));
   const tops = Object.keys(D.topics).filter((t) => hit(t + ' ' + D.topics[t]));
   console.log('Topics (--topics): ' + (tops.length ? tops.map((t) => t + ' (' + D.topics[t] + ')').join('; ') : 'none'));
 }

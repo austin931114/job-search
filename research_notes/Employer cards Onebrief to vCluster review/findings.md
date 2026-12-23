@@ -77,7 +77,7 @@ What this is: a second check of the 43 interview cards (42 employers; Vultr has 
 
 ## Shared files and the two reports
 
-- Index (`career-data/interview-prep/index-onebrief-to-vcluster.md`): 23 table rows and 1 study line were changed so that they match their cards' headers word for word again; the RVO Health and Tevora rows were fixed earlier the same way. Of the 31 site topics the index lists as missing, 18 lines were updated after a search of the site at about 17:15. Some topics are now partly covered, such as identity fraud types, PCI DSS v4.0.1 payment-page rules, VAST 4.4 and Power BI deployment pipelines; the rest are still missing. A "Review 2026-12-23" section at the end of the index gives the counts.
+- Index (`career-data/interview-prep/index-onebrief-to-vcluster.md`): 28 of the 43 table rows and 1 study line were changed so that they match their cards' headers word for word again. Of the 31 site topics the index lists as missing, 18 lines were updated after a search of the site at about 17:15. Some topics are now partly covered, such as identity fraud types, PCI DSS v4.0.1 payment-page rules, VAST 4.4 and Power BI deployment pipelines; the rest are still missing. A "Review 2026-12-23" section at the end of the index gives the counts.
 - `_brief.md`: line 10 stated the owner's own status in a public file. It now gives a neutral rule instead. The original line is kept in `private/employer-cards-onebrief-to-vcluster/`, which git ignores.
 - `export-rules.md`: rewritten to cover only the general law (who counts as a US person, and what an export-control line in a posting means), with nothing about the owner. The original is in the same private folder.
 - Report 011 (SingleStore): the ARR growth was wrong. SingleStore reported ARR of more than $123 million, up 23%; 34% was the growth in total net new ARR. The Vector Capital purchase closed on 2025-10-16, as the CEO's blog says, so it is no longer pending. Fixed in three places.
@@ -108,7 +108,7 @@ What this is: a second check of the 43 interview cards (42 employers; Vultr has 
 - Every subject id in the 43 cards and in the index exists in `site/data/subjects.js` (225 subjects and 46 sheet ids): no problems.
 - More important comes before Less important in every card, and every Can skip gives a reason.
 - A sample of subject pages, including subjects added on 2026-12-23 (industry primers, online tests and hiring), opened on the study site with a scratch answers file, with no console errors.
-- `site/data/` was not changed, as the task said. The site's copy of the Shopify card (`site/data/card/shopify-partner-solutions-architect.js`) is now out of date: `node tools/card-digest.js --check` says so, and `node tools/card-digest.js` writes it again.
+- `site/data/` was not changed, as the task said. The site's copies of 6 of these cards (iManage, Penn Foster Group, Salesforce, Sereact, Shopify, Solera Health) in `site/data/card/`, and `site/data/cards.js`, are now out of date: `node tools/card-digest.js --check` says so, and `node tools/card-digest.js` writes them again.
 
 ## Owner flags, soonest first
 
@@ -148,7 +148,7 @@ Outside this review's files (not changed here):
 - Files that hold the owner's form answers, own status or town: reports 023 (section B, gap 3), 050, 056 (lines 9 and 16), 167, 168 (line 61), 169, 170, 175, 200 and 201, tracker rows 23 and 24, and application drafts 023 and 024.
 - Report errors seen in passing: report 024 credits BetaKit with The Logic's 53 job cuts (BetaKit gives no number); report 156 lists Telnyx's US offices as Chicago and Denver, and the careers page adds San Francisco.
 - `research_notes/Solutions and GTM prep verification/coverage_fde_implementation.md` line 333 gives the wrong role for one Torc review.
-- The site's copy of the Shopify card is out of date; `node tools/card-digest.js` writes it again.
+- The site's copies of 6 cards (iManage, Penn Foster Group, Salesforce, Sereact, Shopify, Solera Health) are out of date; `node tools/card-digest.js` writes them again.
 
 Not settled:
 - Candidate reports that could not be confirmed and are left out of the cards: a Twilio round with Karat and an AI assistant (2026-10-20), a proctored Optum CodeSignal test (2026-11-02), Sovos webcam and phone tests (2026-12-11), a possible 2026 vCluster report, and a Telnyx offer said to be 30% below the range discussed. A 2025 FCC robocall matter at Telnyx was not checked.
