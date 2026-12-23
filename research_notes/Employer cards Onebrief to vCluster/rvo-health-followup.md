@@ -67,7 +67,7 @@ Thin. A marketing candidate was asked how they multitask and prioritize. Other c
 ## 4. What changes the first-round notes
 
 ### Takeaway
-Add the CEO (with the directory caveat), the June 2026 Healthline AI launch by RVO's B2B arm Fullspan Health, and a third audience figure (nearly 63 million a month), which is the newest one.
+Add the CEO (with the directory caveat), the June 2026 Healthline AI launch by RVO's B2B arm Fullspan Health, and a third audience figure (nearly 63 million a month), which is the newest one. (Review 2026-12-23: not the newest. RVO's home and company pages, read 2026-12-23, and the Data Analyst posting, read 2026-12-18, say over 40 million people a month; https://rvohealth.com/ and https://www.rvohealth.com/company.)
 
 ### Cited Findings
 - Round 1: "No source names RVO Health's current CEO" (`rvo-health.md` section 5). Now: Jeff Hallock per directories (section 1).

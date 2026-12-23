@@ -40,7 +40,7 @@ For this seat the manager is likely from RevOps or GTM engineering, and the tech
 
 ### Recruiter call (More important)
 - What they probe: background and logistics; sales-side calls of about 30 minutes cover background, interest in Telnyx and its APIs ([11]) [candidate reports only]. The form asks about work location, pay with currency, work authorization, sponsorship and sanctioned countries (as of 2026-12-23; [1]); if the recruiter raises any of them, settle it on this call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`).
-- Likely [inferred from JD]: why a GTM role after data and AI engineering; which agent you shipped that acts on its own; your pay range.
+- Likely [inferred from JD]: why a GTM role after data and AI engineering; an agent you shipped that acts on its own.
 - Your angle: confirm US remote and any travel; ask the steps, whether the technical step is a take-home or live, and whether AI tools are allowed. Ask for the band before you name a number, and get it in writing.
 
 ### Hiring manager (More important)

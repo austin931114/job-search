@@ -289,7 +289,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "norm groups"
   ],
   "short": "The large group of earlier test takers that your score is compared with.",
-  "more": "Criteria's CCAT norm group is 106,740 adults, with a median of 24 right and a standard deviation of 7. A percentile means something only next to its norm group. Employers then set target ranges by job family; the one range Criteria publishes, for management jobs, starts at 20.",
+  "more": "Criteria's CCAT norm group is 106,740 adults, with a median of 24 right and a standard deviation (the typical spread around the middle) of 7. A percentile means something only next to its norm group. Criteria's public sample report suggests score ranges for 42 job families, such as 20 to 50 for IT Support and 24 to 50 for Data Analytics and Statistics, and employers can set their own.",
   "ex": "On the CCAT, 24 of 50 right is the median of Criteria's norm group, so finishing far short of 50 is normal.",
   "vs": "A target range is what one employer wants for one job. The norm group is who you are compared with.",
   "test": "What is the median CCAT score in Criteria's norm group?",
@@ -336,7 +336,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "adaptive testing"
   ],
   "short": "A test that picks each next item from your answers so far, so different people can get different items.",
-  "more": "Criteria's CTRS Express gives 12 adaptive items in about 5 minutes on average, SHL's Verify tests are adaptive, and IKM adapts too. Because the next item depends on your last answer, treat every answer as final. HireVue's games are adaptive as well, at under 20 minutes each.",
+  "more": "Criteria's CTRS Express gives 12 adaptive items in about 5 minutes on average, SHL's Verify tests are adaptive, and IKM adapts too. Because the next item depends on your last answer, plan to answer each item once and move on: prep sites say Verify doesn't let you go back, but no SHL page says so. HireVue's games are adaptive as well, at under 20 minutes each.",
   "ex": "On CTRS Express, the difficulty adapts to your answers, with up to 60 seconds for an item.",
   "vs": "Wonderlic's cognitive items get harder as the test goes on, but that alone does not make a test adaptive. In an adaptive test, the next item depends on your answers.",
   "test": "On an adaptive test, should you plan to go back and change answers?",
@@ -385,8 +385,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "CCAT"
   ],
   "short": "A short timed test of reasoning, with verbal, math, logic and spatial items, such as the CCAT, the Wonderlic or PI's cognitive test.",
-  "more": "The CCAT gives 50 items in 15 minutes, and Wonderlic and PI give 50 in 12, so 14 to 18 seconds an item. Almost nobody finishes: fewer than 1% answer all 50 CCAT items, and the average is 24 right. The CCAT takes no points for wrong answers and PI counts only correct ones, so a guess beats a blank.",
-  "ex": "Coinbase candidates describe 50 questions in 15 minutes, which matches the CCAT, though no source names the vendor.",
+  "more": "The CCAT gives 50 items in 15 minutes, and Wonderlic and PI give 50 in 12, so 14 to 18 seconds an item. Almost nobody finishes: fewer than 1% answer all 50 CCAT items, and the median is 24 right. The CCAT takes no points for wrong answers and PI counts only correct ones, so a guess beats a blank.",
+  "ex": "Coinbase's 2024 hiring blog describes a test of about 30 minutes on cognitive ability and culture fit, for applicants who pass the screens, from a vendor it doesn't name.",
   "vs": "A personality questionnaire has no right answers and usually no clock. A cognitive aptitude test has right answers and a tight clock.",
   "test": "How many seconds an item does the CCAT allow, and does a wrong answer cost points?",
   "see": [
@@ -528,7 +528,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "recorded video interview"
   ],
   "short": "An interview where you record answers to set questions on your own, with nobody on the call, for the employer or its software to review later.",
-  "more": "HireVue is the common one: 5 to 8 questions in 20 to 30 minutes, with preparation time, answer time and retakes set by the employer. Its AI scores the transcript of what you say, not your face, and you can opt out of AI scoring. UnitedHealth Group says a person, not AI, reviews its recorded answers.",
+  "more": "HireVue is the common one: 5 to 8 questions in 20 to 30 minutes, with preparation time and retakes set by the employer. Its AI scores the transcript of what you say, not your face, and you can opt out of AI scoring. UnitedHealth Group says a person, not AI, reviews its recorded answers.",
   "ex": "One Hilton report: 1 minute to prepare, 2 minutes to answer, and 3 takes.",
   "vs": "An AI interviewer reacts to your answers with follow-up questions. A one-way video only records answers to fixed questions.",
   "test": "When 3 minutes are allowed, about how long should an answer run?",
@@ -575,8 +575,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "AI interviewers"
   ],
   "short": "Software that runs an interview by voice, video or chat, asks follow-up questions, and scores your answers on a rubric for people to review.",
-  "more": "HackerRank's Chakra, CodeSignal's AI Interviewer and HireVue's AI Interviewer are examples. Chakra's rules say that specific examples count for more, longer answers do not score higher, and a follow-up does not mean an answer was wrong. In Greenhouse's 2026 survey, 63% of US job seekers had faced an AI interview, and 70% said it was not clearly disclosed.",
-  "ex": "CodeSignal's AI Interviewer runs about 15 minutes by phone or browser, one question at a time, scored 1 to 5.",
+  "more": "HackerRank's Chakra, CodeSignal's AI Interviewer and HireVue's voice AI Interviewer, which asks follow-ups and offers an opt-out, are examples. Chakra's rules say that specific examples count for more, longer answers do not score higher, and a follow-up does not mean an answer was wrong. In Greenhouse's 2026 survey, 63% of US job seekers had faced an AI interview, and 70% of those who had one said it wasn't clearly disclosed beforehand.",
+  "ex": "CodeSignal's AI Interviewer typically runs 15 minutes by phone or browser, a length the employer can change, and scores every candidate 1 to 5 on the same rubric.",
   "vs": "A one-way video records answers to fixed questions with no reply. An AI interviewer reacts to what you say.",
   "test": "Does a follow-up question from an AI interviewer mean your last answer was wrong?",
   "see": [
@@ -721,7 +721,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "minimum qualifications"
   ],
   "short": "The education and experience a posting says you must have to be considered at all.",
-  "more": "HR checks them from the application form: Loudoun usually within 3 days of closing, and Fairfax in about 10 business days, together with special and preferred qualifications. Fairfax keeps applicants who meet all minimums and as many preferred qualifications as possible, then refers the top 10 to 15 to panels.",
+  "more": "HR checks them from the application form: Loudoun usually within 3 days of closing, and Fairfax in about 10 business days, together with special and preferred qualifications. Fairfax keeps applicants who meet all minimums and as many preferred qualifications as possible, then usually refers 10 to 15 to the hiring manager, who interviews at least half plus one, usually with a panel of three or more.",
   "ex": "A posting asks for 2 years of data analysis. Two years at 20 hours a week count as 1 year at Fairfax, which counts 2,080 hours as a year.",
   "vs": "Preferred qualifications rank the applicants who meet the minimums. Missing a minimum screens you out.",
   "test": "Do the dates and hours a week on your form add up to the years the posting asks for?",

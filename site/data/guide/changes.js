@@ -1229,7 +1229,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Airflow DAG runs: catchup", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html", "why": "Catchup is off by default." },
       { "title": "Airflow backfill", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html", "why": "The backfill command and its options." },
       { "title": "Airflow 3.2.0", "url": "https://airflow.apache.org/blog/airflow-3.2.0/", "why": "Asset partitions." },
-      { "title": "Airflow release notes", "url": "https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html", "why": "3.4.0 needs Python 3.11 or later." }
+      { "title": "Airflow release notes", "url": "https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html", "why": "3.0.0 removed schedule_interval, and 3.4.0 needs Python 3.11 or later." }
     ]
   },
   {

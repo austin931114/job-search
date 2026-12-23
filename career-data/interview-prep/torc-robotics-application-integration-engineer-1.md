@@ -30,25 +30,25 @@ Typical: about 3 to 4 rounds; most reports took 3 to 5 weeks (2 days to 3 months
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application review | Greenhouse; AI-assisted talent matching ranks resumes against requirements the team sets; people decide; opt-out gives a manual review | Recruiters, hiring manager | Fit to the posting | [5] |
-| 2 | Recruiter screen | Phone, background and an elevator pitch (2019 page); a brief video call about skills (IT Specialist, 2025) | Talent acquisition | Background, interest in self-driving trucks | [4] (older source); [10] [candidate reports only] |
-| 3 | Technical stage | Depends on role: a coding assessment, a live CodePair interview on HackerRank, a case presentation, or none (2019); multiple choice plus 4 LeetCode-style problems (Software Engineer 1, 2025); none reported for the IT Specialist (2025) | Not reported for IT | APIs, integrations, scripting [inferred from JD] | [4]; [10] [candidate reports only] |
-| 4 | Hiring manager interview | One hour, conversational (IT Specialist, 2025) | Hiring manager | Situational and behavioral questions; integration design, data integrity, GitHub and Ansible [inferred from JD] | [10] [candidate reports only] |
-| 5 | Team interviews and culture round | Two back-to-back one-hour interviews with IT team members, most questions repeated (IT Specialist, 2025); culture interviews and a project presentation in some engineering loops (2022 to 2023); team leads review technical scores first (2019) | IT team members; team leads | Fit, working style, willingness to learn, interest in self-driving | [4]; [10] [candidate reports only] |
+| 2 | Recruiter screen | Phone, background and an elevator pitch (2019 page); a brief video call about skills (IT Specialist, 2025, not re-read) | Talent acquisition | Background, interest in self-driving trucks | [4] (older source); [10] [candidate reports only] |
+| 3 | Technical stage | Depends on role: a coding assessment, a live CodePair interview on HackerRank, a case presentation, or none (2019); multiple choice plus 4 LeetCode-style problems (Software Engineer 1, 2025); none named in the IT Specialist report (2025, not re-read) | Not reported for IT | APIs, integrations, scripting [inferred from JD] | [4]; [10] [candidate reports only] |
+| 4 | Hiring manager interview | One hour, conversational (IT Specialist, 2025, not re-read); behavioral and technical questions in a senior software loop (2025) | Hiring manager | Situational and behavioral questions; integration design, data integrity, GitHub and Ansible [inferred from JD] | [10] [candidate reports only] |
+| 5 | Team interviews and culture round | Two back-to-back one-hour interviews with IT team members, most questions repeated (IT Specialist, 2025, not re-read); culture interviews and a project presentation in some engineering loops (2021 to 2024); team leads review technical scores first (2019) | IT team members; team leads | Fit, working style, willingness to learn, interest in self-driving | [4]; [10] [candidate reports only] |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (Less important)
-- Reported: a brief video call about your skills (IT Specialist; as of 2025-03-28; [10]) [candidate reports only]; Torc's page describes background and an elevator pitch (as of 2019-06-21; [4]).
+- Reported: a brief video call about your skills (IT Specialist; as of 2025-03-28; [10]; not re-read: blocked) [candidate reports only]; Torc's page describes background and an elevator pitch (as of 2019-06-21; [4]).
 - Likely [inferred from JD]: why Torc and trucks; your HCM, ERP, CRM and IAM work; remote work; pay, with a posted range of $89,600 to $107,500 ([1]); give a number inside it ([The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay)).
 - Ask: the rounds, whether there is a coding assessment and in which language, whether AI tools may be used, and which systems come first.
 
 ### Technical assessment (More important until the recruiter rules it out)
-- Reported (engineering roles only; [10]) [candidate reports only]: online multiple choice plus 4 LeetCode-style problems (Software Engineer 1, as of 2025-02-25); a coding round with the team (Systems Engineer I, as of 2026-12-04); a Python exercise on an interviewer's laptop (as of 2025-08-11); a 4-hour loop of behavioral, system design, managerial and coding rounds (as of 2025-09-21). The IT Specialist reported no test (as of 2025-03-28). Follow-ups: not recorded.
+- Reported (engineering roles only; [10]) [candidate reports only]: online multiple choice plus 4 LeetCode-style problems (Software Engineer 1, as of 2025-02); Python technical and whiteboard rounds (as of 2025-09); a 4-hour loop of behavioral, system design, managerial and coding rounds (2025); live coding on HackerRank for a simulation engineer (undated). The IT Specialist report names no test (as of 2025-03-28; not re-read: blocked). Follow-ups: not recorded.
 - For this role: no reports either way; Python and SQL data tasks seem likelier than C++ puzzles [inferred].
 - Prepare: a Python script that reads a paged REST API with retries and writes to a table; SQL joins and duplicate removal; one medium algorithm problem as a risk check.
 
 ### Hiring manager and technical interview (More important)
-- Reported: a one-hour conversational talk for the IT Specialist (as of 2025-03-28); software loops covered design patterns and in-depth C++ (as of 2025-09-21) ([10]) [candidate reports only].
+- Reported: a one-hour conversational talk for the IT Specialist (as of 2025-03-28; not re-read: blocked); a first technical interview with the hiring manager, with behavioral and technical questions, for a senior software engineer (as of 2025-07); design patterns and in-depth C++ in software loops (2025) ([10]) [candidate reports only].
 - Likely [inferred from JD], each with the follow-up chain to prepare:
   - Walk through an integration you built. Then: how it authenticates, how it retries, how you would notice it silently dropping records, how you prove both systems agree.
   - Write API security standards for Torc. Then: token types and scopes, where secrets live, rotation, logging, and how you audit the integrations that already exist.
@@ -58,11 +58,11 @@ Typical: about 3 to 4 rounds; most reports took 3 to 5 weeks (2 days to 3 months
 - Your angle: [Data Accuracy] Lost rows (40 of 301 rows read, then all 301), told as "how I found a pipeline silently losing data" ([28]).
 
 ### Project presentation (Less important)
-- Reported: a project presentation then a medium to hard coding question (software, Blacksburg, interviewed November 2023; as of 2024-02-05); a product manager's case presentation to a panel on prioritization, stakeholders and execution (as of 2026-05-29) ([10]) [candidate reports only].
+- Reported: a project presentation then a medium to hard coding question (software, Blacksburg, interviewed November 2023; as of 2024-02-05); a product manager's case presentation to a panel on prioritization, stakeholders and execution (undated) ([10]) [candidate reports only].
 - Prepare 10 minutes on one integration: a diagram, what failed and how you found it, the numbers.
 
 ### Culture and behavioral round (More important)
-- Reported ([10]) [candidate reports only]: culture interviews in engineering loops (as of 2022-09-09); mostly situational and behavioral questions for the IT Specialist (as of 2025-03-28); difficulties with colleagues, for a senior software engineer (as of 2025-07-17); turning a business request into a user story, for a product manager (as of 2022-06-15). Follow-ups: not recorded.
+- Reported ([10]) [candidate reports only]: culture or fit interviews in Blacksburg engineering loops (2021 to 2023); mostly situational and behavioral questions for the IT Specialist (as of 2025-03-28; not re-read: blocked); how you handled a disagreement with a colleague (undated); turning a business request into a user story, for a Technical Product Manager (undated). Follow-ups: not recorded.
 
 ## Values and the behavioral round (Less important)
 
@@ -132,7 +132,7 @@ Missing from the site (as of 2026-12-23; [27]):
 7. Torc, Torc Life, https://torc.ai/careers/torc-life/, accessed 2026-12-23. employer page
 8. Torc blog, "Becoming an autonomous vehicle engineer, part 3: beyond coding", https://torc.ai/becoming-an-autonomous-vehicle-engineer-part-3-beyond-coding, 2023-01-18 (older). employer page
 9. Torc newsroom, https://torc.ai/news/, accessed 2026-12-23 (newest item 2026-08-05). employer page
-10. Glassdoor, TORC Robotics interview reviews, https://www.glassdoor.com/Interview/TORC-Robotics-Interview-Questions-E1027022.htm and its pages `_P2` to `_P26` (pages 15 and 17 blocked), read directly 2026-12-23 (updated 2026-12-04; 128 interviews; 26 days on average). The IT Specialist report (2025-03-28) is on `_P3`. Single reviews read: https://www.glassdoor.com/Interview/TORC-Robotics-Interview-E1027022-RVW95314561.htm (Software Engineer 1, 2025-02-25), https://www.glassdoor.co.uk/Interview/TORC-Robotics-Interview-E1027022-RVW99296333.htm (Software Engineer, 2025-08-11), https://www.glassdoor.co.nz/Interview/TORC-Robotics-Interview-E1027022-RVW102276886.htm (Staff Engineer, 2026-01-15), https://www.glassdoor.com.au/Interview/TORC-Robotics-Interview-E1027022-RVW98758013.htm (Senior Software Engineer, 2025-07-17) and https://www.glassdoor.com/Interview/TORC-Robotics-Interview-E1027022-RVW65588132.htm (Technical Product Manager, 2022-06-15). candidate reports
+10. Glassdoor, TORC Robotics interview reviews, https://www.glassdoor.com/Interview/TORC-Robotics-Interview-Questions-E1027022.htm, search summaries 2026-12-23; result pages included https://www.glassdoor.com/Interview/TORC-Robotics-Interview-E1027022-RVW95314561.htm, https://www.glassdoor.co.uk/Interview/TORC-Robotics-Interview-E1027022-RVW99296333.htm, https://www.glassdoor.co.nz/Interview/TORC-Robotics-Interview-E1027022-RVW102276886.htm, https://www.glassdoor.com.au/Interview/TORC-Robotics-Interview-E1027022-RVW98758013.htm and https://www.glassdoor.com/Interview/TORC-Robotics-Interview-E1027022-RVW65588132.htm; which page holds which report is not confirmed. The IT Specialist report (2025-03-28) is on page 3 of the list, https://www.glassdoor.com/Interview/TORC-Robotics-Interview-Questions-E1027022_P3.htm; Glassdoor blocks automated reading, so it is marked not re-read. candidate reports
 11. Blind, Torc interview page, https://www.teamblind.com/company/Torc-Robotics/posts/torc-robotics-interview, and an employee review, https://www.teamblind.com/company/Torc-Robotics/review/fQXT_Qu1VqK, accessed 2026-12-23. other
 12. Built In, Torc Robotics profile, https://builtin.com/company/torc-robotics/teams/welcome-torc-robotics, search summary 2026-12-23. other
 13. FreightWaves, Daimler Truck and Torc's autonomous system plans, https://www.freightwaves.com/news/daimler-truck-torc-autonomous-system, 2026-09-30. news
