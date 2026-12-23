@@ -4,6 +4,8 @@ This pass checked the interview prep for the customer-facing engineering and go-
 
 **To study,** open the start page and type the job title. The guides are `site/interview.html` with `?guide=se` (solutions and forward deployed), `?guide=design` (the light design round) and, new in this pass, `?guide=revops` (sales, revenue and GTM operations).
 
+> **Some tags in this note changed later the same day.** [Note 45](45-question-bank-solutions-gtm-2026-12-23.md) scored 417 questions reported from 2024 to 2026 against the site. Because a lack of reports is not evidence that a topic is untested, it moved `rfp`, `upset`, `fit` and `change`, most rows of the revops `leaveout` list, so-11, and `code-puzzle` and `code-read` on the solutions code round from Can skip to Less important. It moved `teach`, `assessment`, `learning` and `aicoding` from Less to More important. Where the two notes differ, use note 45 and the site.
+
 ## The short version
 
 - **Facts checked:** 709 claims in the material that was already on the site (the solutions and design guides, the study guides, and the sales operations questions and terms), and 166 more in the new sales and revenue operations guide (101 rows) and its new questions and terms (65 rows). A row is one claim or a group of related claims. Each was checked against a primary source where one exists.

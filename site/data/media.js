@@ -1584,6 +1584,11 @@ window.MEDIA = {
         "why": "Direct and indirect prompt injection and layered defenses for agents."
       },
       {
+        "title": "Thinking configuration: sampling parameters (Claude API)",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#sampling-parameters",
+        "why": "Which temperature, top_p and top_k values each Claude model and API version accepts, and the 400 error for temperature and top_p together."
+      },
+      {
         "title": "Built-in evaluators reference (Microsoft Foundry)",
         "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/built-in-evaluators",
         "why": "Current list of quality, RAG, safety, and agent evaluators."

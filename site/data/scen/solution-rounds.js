@@ -1949,5 +1949,147 @@ window.SCEN = (window.SCEN || []).concat([
     "model": "SAY IT BACK\n\"Some refunds go to people who sent back nothing of value, and the team can look at only one return in 30. How much is it a month?\" (I assume: about 150,000 dollars.)\n\nMY SIX QUESTIONS\n1. How are cases found today? (A checker notices, or a warehouse worker opens a strange box.)\n2. How many confirmed cases are recorded? (About 600 in the last year, with their order numbers.)\n3. When is the refund paid? (When the parcel is scanned in, before anyone opens it.)\n4. What do the confirmed cases have in common? (Expensive items, new accounts, and many returns from one address.)\n5. What may a checker do? (Hold a refund and ask the customer.)\n6. What must not happen? (An honest regular customer treated as a cheat.)\n\nONE PERSON\nA checker on the returns team.\n\nONE NUMBER\nMoney recovered for each day of checks. Next to it, the share of checked returns that turn out honest, which must stay low.\n\nFIRST VERSION, TWO WEEKS\nA score for each return, from simple signals: how often this customer returns, the value of the item, the age of the account, and how many accounts share the address. Each morning the 9,000 returns are ranked, and the team checks the top 300. Each check ends with a label: honest or not.\n\nPROTECT HONEST CUSTOMERS\nNo refund is refused without a person. Customers with years of normal orders get their refund at once.\n\nBIGGEST RISK\nWe learn only from the returns that we check, and the score decides which ones we check. So it would keep finding the kinds of cases that it already knows. 20 of the 300 checks each day go to returns chosen at random, to find new kinds.\n\nCLOSE\n\"For the returns team: the 300 most likely returns each morning, ranked by a simple score, plus 20 at random. We judge it on money recovered and on honest customers stopped. Next step: the 600 confirmed cases, to test the score on last year.\"",
     "src": "https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/",
     "from": ["se-fde:sef-d12"]
+  },
+  {
+    "id": "sef-d13",
+    "type": "design",
+    "roles": ["solutions"],
+    "topics": ["decomp"],
+    "imp": {"solutions": "less"},
+    "title": "When AI tools do what your product did",
+    "area": "Vague problem",
+    "scenario": "A company sells a library of 8,000 contract templates for small businesses, at 30 dollars a month. Its customers now ask a free AI chatbot to write a contract instead, and cancellations have doubled in a year. The founder says: \"AI tools now do what our product did. What do we do?\"\n\nTake 45 minutes. Talk out loud, and write down a problem sentence, one person, one number, what customers would still pay for, a test for the next few weeks, the biggest risk, and how you close.\n\nYou can't ask a real customer here. Write down your first six questions. Then choose an answer yourself for each one, and go on with it.",
+    "minutes": 45,
+    "checks": [
+      "Says the problem back, and asks how many customers leave each month, and what the ones who stay have in common.",
+      "Chooses one person, such as the owner of a small business who signs contracts every week, rather than \"the market\".",
+      "Chooses a number that can move in weeks, such as the share of customers who cancel each month, and asks for its value today.",
+      "Asks what customers do with the product, step by step, and finds what the customers who stay use besides the templates, such as a lawyer's check for their state, signing, or a reminder before a contract renews.",
+      "Uses data that exists: the reasons people give when they cancel, and what the customers who stay use.",
+      "Does not stop at \"add AI to the product\", and says what the company has that a chatbot lacks.",
+      "The first step is a test with a few hundred customers chosen at random, not a new product.",
+      "Names the risk of a wrong contract, and who would be blamed for it.",
+      "Closes with person, test, biggest risk and next step."
+    ],
+    "model": "SAY IT BACK\n\"People paid you for a ready template. A chatbot now writes a draft for free, so they leave. You want to know what is still worth paying for. How many leave each month?\" (I assume: 5,000 customers, and 6% cancel each month, up from 3% a year ago.)\n\nMY SIX QUESTIONS\n1. Who stays? (Firms with staff, which sign a contract almost every week.)\n2. What do the customers who stay use besides the templates? (Electronic signing, and a list of their signed contracts.)\n3. What reason do people give when they cancel? (Mostly \"I use a free AI tool now\".)\n4. Who checks the templates? (A lawyer, for each state, once a year.)\n5. Has a customer's contract ever gone wrong? (A few complaints, none in court.)\n6. What can we change in two weeks? (A page, an email, and one feature behind a switch.)\n\nONE PERSON\nThe owner of a small business with staff, who signs contracts every week and has no lawyer.\n\nONE NUMBER\nThe share of customers who cancel each month. Today 6%.\n\nWHAT THEY STILL PAY FOR\nA chatbot gives them a draft for free. The customers who stay use three things around the draft: templates that a lawyer checks for each state, signing, and a reminder 60 days before a contract renews. So the product is no longer the template. It is the check and the work around it.\n\nTEST, FOUR WEEKS\n200 customers whose plan renews next month, chosen at random, get an offer: bring any draft, even one from a chatbot. We compare it with our checked template for their state, mark the clauses that differ, and send it out for signing. 200 others, also chosen at random, don't get the offer. After four weeks we compare how many in each group cancel.\n\nBIGGEST RISK\nA check that misses a bad clause. Then the company is blamed for a contract that it didn't write. So the first version marks clauses to look at and doesn't promise that a contract is safe, and a lawyer reviews a sample every week.\n\nCLOSE\n\"For owners who sign contracts every week: we stop selling templates and sell the check, the signing and the reminders, starting with a test on 200 customers. The biggest risk is a missed clause, so a lawyer checks a sample. Next step: the cancellation reasons of the last six months.\"",
+    "src": "https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/",
+    "from": ["se-fde:sef-d13"]
+  },
+  {
+    "id": "sef-d14",
+    "type": "design",
+    "roles": ["solutions"],
+    "topics": ["decomp"],
+    "imp": {"solutions": "less"},
+    "title": "A subway line too full to board",
+    "area": "Vague problem",
+    "scenario": "A city's subway says: \"On the Red Line, trains are so full between 7:30 and 9:00 that people at the busiest stations can't get on. Complaints have tripled in two years. Help us.\"\n\nTake 45 minutes. Talk out loud, and write down a problem sentence, one person, one number, what the data can and can't show, a first version for two weeks, the biggest risk, and how you close.\n\nYou can't ask a real customer here. Write down your first six questions. Then choose an answer yourself for each one, and go on with it.",
+    "minutes": 45,
+    "checks": [
+      "Says the problem back, and asks at which stations and in which minutes people are left on the platform.",
+      "Chooses one person, such as the planner who sets the timetable, or a rider at the worst station.",
+      "Chooses a number, such as the riders left on the platform each morning, or the minutes from the gate to a place on a train.",
+      "Asks which data exists, such as gate entries, how full each train is, and the timetable, and says that gate data shows where people get on, not where they get off.",
+      "Finds where the crowding starts: a few stations and a short window, not the whole line.",
+      "Weighs options of different cost: more trains if there are drivers, short trips on the busy part, or moving some riders to other times.",
+      "The first version is small: a view of how full each train is at each station, and one change tested on part of the line.",
+      "Says what else moves the numbers, such as weather, school holidays or events, and how the test allows for it.",
+      "Closes with person, first version, biggest risk and next step."
+    ],
+    "model": "SAY IT BACK\n\"Trains reach some stations already full, so people wait for the next one, or the one after. Where does that happen, and for how long?\" (I assume: at 3 stations in the center, from 8:00 to 8:45.)\n\nMY SIX QUESTIONS\n1. What data do we have? (Gate entries for every minute, and the weight of each car, which gives an estimate of the riders on board.)\n2. Do we know where people get off? (No. Riders tap in, but not out.)\n3. How many trains run, and are there spares? (One every 4 minutes. Two spare trains, and a driver for one of them on most days.)\n4. Where can a train turn back? (At the fourth station, before the busy part.)\n5. What did the city try before? (More trains on the whole line. They ran late, because trains could not turn fast enough at the far end.)\n6. Who decides on the timetable? (The planning team, every three months.)\n\nONE PERSON\nThe planner who sets the timetable for the Red Line.\n\nONE NUMBER\nRiders left on the platform at the 3 central stations between 8:00 and 8:45. Staff counted about 900 on a normal day last month.\n\nWHAT THE DATA CAN AND CAN'T SHOW\nThe car weights show how full each train is when it leaves each station. The gates show when and where people enter. Together they show where trains fill up: here, between the fourth and the eighth station, before the center. Where people get off is only an estimate, so I'd check it against a staff count on two mornings.\n\nOPTIONS\nMore trains, if there are drivers. Short trips that start at the fourth station and serve only the busy part. Or moving some riders: a lower fare before 7:45 at the stations where trains fill up.\n\nFIRST VERSION, TWO WEEKS\nA view for the planner: how full each train is at each station, in 15-minute steps, for the last three months. It shows where to act before anyone spends money.\n\nTEST, FOUR WEEKS\nOn alternate weekdays, the spare train makes two short trips from the fourth station, at 8:05 and at 8:20. The days without them are the comparison. Staff count the riders left behind every day.\n\nBIGGEST RISK\nDays are not alike: rain, a school holiday or a game moves riders too. Alternate days give both groups the same mix of weather and weeks.\n\nCLOSE\n\"For the Red Line planner: a view of where trains fill up, and a test of two short trips on alternate days. The biggest risk is days that are not alike, so we alternate them and count by hand. Next step: three months of car weights and gate entries.\"",
+    "src": "https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/",
+    "from": ["se-fde:sef-d14"]
+  },
+  {
+    "id": "sef-s21",
+    "type": "script",
+    "roles": ["solutions"],
+    "imp": {"solutions": "less"},
+    "topics": ["livecoding"],
+    "area": "Python",
+    "level": "Hard",
+    "title": "Rainwater in the dips of a field",
+    "scenario": "An engineer measures the ground across a field along a straight line: one height for every meter, as a list of whole numbers. After heavy rain, water fills each dip up to the lower of the highest points on its two sides, and runs off at both ends of the line. Write `trapped(heights)`, which returns the total water: the depth of water over each meter, added up.\n\nSay a simple, slower way out loud first. Then write one in O(n) time and O(1) extra memory, in big O terms: it reads the list once and keeps only a few numbers, not a second list.",
+    "exhibit": "trapped([3, 0, 2, 0, 4])     ->  7\ntrapped([4, 1, 1, 0, 2, 3])  ->  8\ntrapped([2, 1, 2])           ->  1\ntrapped([1, 2, 3])           ->  0\ntrapped([])                  ->  0",
+    "hint": "The water over one meter is the lower of two heights, the highest point on its left and the highest on its right, minus its own height. The slow way looks up both for every meter. The fast way walks in from both ends, and always moves the lower end.",
+    "checks": [
+      {"label": "Moves in from both ends", "re": "left|right|\\blo\\b|\\bhi\\b"},
+      {"label": "Keeps the highest point seen on each side", "re": "max\\("},
+      {"label": "Moves the lower end", "re": "if [^\\n]*[<>]"},
+      {"label": "Stops when the two ends meet", "re": "while [^\\n]*[<>]"},
+      {"label": "Adds the water at each step", "re": "\\+="}
+    ],
+    "model": "# The slow way, to say first: for each meter, look up the highest point on each side.\ndef trapped_slow(heights):\n    water = 0\n    for i, h in enumerate(heights):\n        water += min(max(heights[:i + 1]), max(heights[i:])) - h\n    return water\n\ndef trapped(heights):\n    left, right = 0, len(heights) - 1\n    left_max = right_max = 0\n    water = 0\n    while left < right:\n        if heights[left] < heights[right]:\n            left_max = max(left_max, heights[left])\n            water += left_max - heights[left]\n            left += 1\n        else:\n            right_max = max(right_max, heights[right])\n            water += right_max - heights[right]\n            right -= 1\n    return water",
+    "result": "trapped([3, 0, 2, 0, 4])     ->  7\ntrapped([4, 1, 1, 0, 2, 3])  ->  8\ntrapped([2, 1, 2])           ->  1\ntrapped([1, 2, 3])           ->  0\ntrapped([])                  ->  0\ntrapped_slow gives the same five answers.",
+    "e": "The pattern is two pointers that walk in from both ends. The slow way looks up both highest points for every meter, which costs n times n steps for n meters. The fast way needs one pass and a few numbers. When the left end is the lower one, some point on the right is higher than everything seen on the left, so the highest point on the left sets the water level there. The same holds the other way round. Another way that is easy to defend: find the highest point, then walk toward it from each end, keeping the highest point so far. Expect \"Now the heights are a grid\": put all the border squares in a heap, always take the lowest wall next, and fill each new neighbor up to it. The heap works as in \"A robot on the warehouse floor\". **Why Less important.** It matters at employers that ask classic problems: Palantir, Scale AI and Decagon in the question bank of 2026-12-23, where a Palantir report asked for the water on a grid of heights.",
+    "rubric": [
+      "Did you say the slow way and its cost before you wrote the fast one?",
+      "Can you say in one sentence why it is safe to move the lower end?",
+      "Did you test a list that only rises, and an empty list?"
+    ],
+    "basis": "original",
+    "from": ["se-fde:sef-s21"]
+  },
+  {
+    "id": "sef-s22",
+    "type": "script",
+    "roles": ["solutions"],
+    "imp": {"solutions": "less"},
+    "topics": ["livecoding"],
+    "area": "JavaScript",
+    "level": "Medium",
+    "title": "Orders on a page: loading, error, empty, then a filter",
+    "scenario": "A shop's API returns its orders at `/api/orders`. Build a small page that shows them, in plain JavaScript with no framework.\n\nPart 1: while the call runs, the page says \"Loading orders...\". If the call fails, the page says so and shows a Try again button. If the list is empty, it says \"No orders yet.\" Otherwise it shows one row for each order. Keep the logic in two pure functions, which compute a result from their inputs only and touch neither the network nor the page: `next(state, event)`, which returns the new state, and `view(state)`, which returns what to show. Test both with node and its own `assert` module, without installing anything.\n\nPart 2: the shop asks for a box that filters the orders by customer name, whatever the upper and lower case. When nothing matches, the page says so.",
+    "exhibit": "GET /api/orders  ->  200\n[{\"id\": \"A-1\", \"customer\": \"Reston Bakery\", \"total\": 42.5},\n {\"id\": \"A-2\", \"customer\": \"Vienna Cafe\", \"total\": 18}]\n\nThe page:\n<p id=\"message\"></p>\n<button id=\"retry\" hidden>Try again</button>\n<input id=\"filter\" placeholder=\"Customer\">\n<ul id=\"orders\"></ul>\n\nWhat view(state) gives:\nwhile loading            ->  Loading orders...\nafter a 500              ->  Could not load the orders (HTTP 500).  and Try again\nafter an empty list      ->  No orders yet.\nafter the two orders     ->  A-1  Reston Bakery  $42.50\n                             A-2  Vienna Cafe  $18.00\nPart 2, filter \" cafe \"  ->  A-2  Vienna Cafe  $18.00\nPart 2, filter \"zoo\"     ->  No orders match \"zoo\".",
+    "hint": "Keep the state in one object, such as { status, orders, error, filter }, and make every change an event, such as { type: \"loaded\", orders }. `fetch` fails only when no answer arrives, so check `res.ok` yourself: a 500 is an answer.",
+    "checks": [
+      {"label": "Shows a loading state", "re": "loading"},
+      {"label": "Shows an error with a way to try again", "re": "try again|retry"},
+      {"label": "Shows an empty state", "re": "no orders"},
+      {"label": "Checks res.ok, because fetch does not fail on a 404 or a 500", "re": "\\.ok\\b|\\.status\\b"},
+      {"label": "Changes the state in one function of state and event", "re": "\\(\\s*state\\s*,\\s*\\w+\\s*\\)"},
+      {"label": "Filters the rows by the text typed", "re": "\\.filter\\("},
+      {"label": "Ignores upper and lower case", "re": "toLowerCase|toUpperCase|localeCompare"},
+      {"label": "Tests with node's own assert", "re": "assert"},
+      {"label": "Does not put data into the page as HTML", "not": "innerHTML|insertAdjacentHTML|document\\.write"}
+    ],
+    "model": "// The state of the page, and the one function that changes it. It uses no network and no page, so node can test it.\nconst start = { status: \"loading\", orders: [], error: \"\", filter: \"\" };\n\nfunction next(state, event) {\n  switch (event.type) {\n    case \"load\":   return { ...state, status: \"loading\", error: \"\" };\n    case \"loaded\": return { ...state, status: \"ready\", orders: event.orders };\n    case \"failed\": return { ...state, status: \"error\", error: event.message };\n    case \"filter\": return { ...state, filter: event.text };\n    default:       return state;\n  }\n}\n\n// What the page shows for a state: one message, the rows, and whether \"Try again\" is shown.\nfunction view(state) {\n  if (state.status === \"loading\") return { message: \"Loading orders...\", rows: [], retry: false };\n  if (state.status === \"error\") return { message: \"Could not load the orders (\" + state.error + \").\", rows: [], retry: true };\n  if (state.orders.length === 0) return { message: \"No orders yet.\", rows: [], retry: false };\n  const text = state.filter.trim().toLowerCase();\n  const rows = state.orders\n    .filter((o) => o.customer.toLowerCase().includes(text))\n    .map((o) => o.id + \"  \" + o.customer + \"  $\" + o.total.toFixed(2));\n  if (rows.length === 0) return { message: 'No orders match \"' + state.filter.trim() + '\".', rows: [], retry: false };\n  return { message: \"\", rows, retry: false };\n}\n\n// The browser part: the only code that touches the network or the page.\nasync function load(dispatch) {\n  dispatch({ type: \"load\" });\n  try {\n    const res = await fetch(\"/api/orders\");\n    if (!res.ok) throw new Error(\"HTTP \" + res.status);\n    dispatch({ type: \"loaded\", orders: await res.json() });\n  } catch (err) {\n    dispatch({ type: \"failed\", message: err.message });\n  }\n}\n\nfunction draw(v) {\n  document.querySelector(\"#message\").textContent = v.message;\n  document.querySelector(\"#retry\").hidden = !v.retry;\n  document.querySelector(\"#orders\").replaceChildren(...v.rows.map((row) => {\n    const li = document.createElement(\"li\");\n    li.textContent = row;\n    return li;\n  }));\n}\n\nif (typeof document !== \"undefined\") {\n  let state = start;\n  const dispatch = (event) => { state = next(state, event); draw(view(state)); };\n  document.querySelector(\"#retry\").addEventListener(\"click\", () => load(dispatch));\n  document.querySelector(\"#filter\").addEventListener(\"input\", (e) => dispatch({ type: \"filter\", text: e.target.value }));\n  load(dispatch);\n} else {\n  // The tests, with node's own assert module: node orders.js\n  const assert = require(\"node:assert\");\n  const orders = [{ id: \"A-1\", customer: \"Reston Bakery\", total: 42.5 }, { id: \"A-2\", customer: \"Vienna Cafe\", total: 18 }];\n  const after = (...events) => view(events.reduce(next, start));\n  assert.strictEqual(after().message, \"Loading orders...\");\n  assert.deepStrictEqual(after({ type: \"failed\", message: \"HTTP 500\" }), { message: \"Could not load the orders (HTTP 500).\", rows: [], retry: true });\n  assert.strictEqual(after({ type: \"loaded\", orders: [] }).message, \"No orders yet.\");\n  assert.deepStrictEqual(after({ type: \"loaded\", orders }).rows, [\"A-1  Reston Bakery  $42.50\", \"A-2  Vienna Cafe  $18.00\"]);\n  assert.deepStrictEqual(after({ type: \"loaded\", orders }, { type: \"filter\", text: \" cafe \" }).rows, [\"A-2  Vienna Cafe  $18.00\"]);\n  assert.strictEqual(after({ type: \"loaded\", orders }, { type: \"filter\", text: \"zoo\" }).message, 'No orders match \"zoo\".');\n  console.log(\"All 6 tests passed.\");\n}",
+    "result": "$ node orders.js\nAll 6 tests passed.",
+    "e": "The pattern is to keep every state in data. Loading, error and ready are values of one field, so the page never shows \"Loading\" and an error at once, and `view` is a plain function that node can test without a browser. `fetch` rejects on a network error, but a 404 or a 500 still arrives as a response, so check `res.ok`. Rows go in with `textContent`, so a customer's name always shows as text and can never run as code in the page. Part 2 adds one event and one filter step, and the Part 1 tests still pass. In React, `next` is the kind of function that `useReducer` takes. Expect \"What if an older answer arrives after a newer one?\": number each request, and ignore any answer that is not the latest. **Why Less important.** It is Less important in general, and More important when the posting names React or front-end work, as at Mistral, where applied AI engineers built a chat website in React, and at Stripe, where a forward deployed task showed data from an API in a page and grew in the onsite.",
+    "rubric": [
+      "Does the page show something different for loading, an error and an empty list, and never two of them at once?",
+      "Do your tests run with plain node, with nothing installed?",
+      "After Part 2, do the Part 1 tests still pass?"
+    ],
+    "src": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+    "from": ["se-fde:sef-s22"]
+  },
+  {
+    "id": "sef-l02",
+    "type": "write",
+    "roles": ["solutions"],
+    "imp": {"solutions": "less"},
+    "topics": ["seloop"],
+    "title": "A research paper in fifteen minutes",
+    "scenario": "In a paper round, you read a research paper and then answer questions about it. Here the paper is short, and made up for this exercise. Give yourself 15 minutes to read it. Then answer in writing, in 120 to 320 words:\n\n1. What does the paper claim? One sentence, with a number.\n2. Is the baseline fair? What would you ask about it?\n3. What does the ablation show, and which ablation is missing?\n4. Name two weak spots, and how each could change the result.\n5. A customer wants this method for their own support tickets. How would you check that it works on their data?\n\nA baseline is the simpler method that the new one is compared with. An ablation takes out one part of the method and measures again.",
+    "exhibit": "TICKET ROUTING WITHOUT TRAINING (made up for this exercise)\n\nAbstract. We send each customer support ticket to one of 40 teams. Our method, NP-20, finds the 20 past tickets most similar to the new one, and asks a language model to choose the team, with those 20 tickets and their teams as examples. On SupportSet, a public set of 12,000 tickets from one software company, NP-20 reaches 91.2% accuracy, against 84.0% for a fine-tuned classifier. NP-20 needs no training, and it learns a new team as soon as a few of its tickets are added.\n\nResults: accuracy on the SupportSet test split, one run each\n  Keyword rules                            71.5%\n  Fine-tuned classifier (a 2021 model)     84.0%\n  NP-20                                    91.2%\n\nAblation\n  NP-20 without the 20 past tickets        79.8%\n  NP-20 with 5 past tickets instead of 20  90.7%\n\nSetup. The search index holds all 12,000 SupportSet tickets. The language model was released in 2025.",
+    "checks": [
+      {"label": "States the claim with its number", "re": "91\\.2|7\\.2"},
+      {"label": "Asks about the baseline: an old or less tuned classifier", "re": "2021|\\bold\\b|outdated|tun(ed|ing)|same care|same data"},
+      {"label": "Reads the ablation: the past tickets carry the gain", "re": "79\\.8|without (the )?(20 )?past tickets|without retrieval"},
+      {"label": "Names the missing ablation: the past tickets without the language model", "re": "without the (language )?model|vote|nearest|retrieval alone|only the (past )?tickets"},
+      {"label": "Spots that test tickets sit in the search index", "re": "leak|finds? itself|index[^.\\n]{0,80}(test|12,000)|(test|same) tickets?[^.\\n]{0,60}index"},
+      {"label": "Names the single run, or the public set that the model may have seen", "re": "one run|single run|error bars?|noise|seen it|contaminat|public"},
+      {"label": "Tests on the customer's own tickets, with an index built from older ones", "re": "(their|customer's|own) (\\w+ )?tickets|older tickets|recent tickets"},
+      {"label": "Length between 120 and 320 words", "len": [120, 320]}
+    ],
+    "rubric": [
+      "Did your claim sentence name the data, the number and what it was compared with?",
+      "For each weak spot, did you say how it could change the result, and in which direction?",
+      "Would your test on the customer's data catch the same leak?"
+    ],
+    "model": "1. Claim: on SupportSet, finding 20 similar past tickets and letting a language model pick the team reaches 91.2% accuracy, 7.2 points above a fine-tuned classifier, with no training.\n\n2. Baseline: the classifier is a 2021 model. I'd ask whether a current model was tuned with the same care, on the same data, and what each method costs per ticket. An old baseline makes any gap look bigger.\n\n3. Ablation: without the past tickets, accuracy falls to 79.8%, below the classifier, so the past tickets carry the gain. With 5 instead of 20, it loses 0.5 points, which may be noise in a single run, so 5 could be enough and cheaper. Missing: the past tickets without the language model, such as a vote of the 20 nearest tickets. If that scores near 91%, the language model adds little.\n\n4. Weak spots: the index holds all 12,000 tickets, so a test ticket can find itself, with its own team, among the 20. That leaks the answer and makes the score too high. And the set is public, so a model from 2025 may have seen it in training. Smaller ones: one run, no error bars, and one company's tickets.\n\n5. On the customer's data: take 300 of their recent tickets with known teams, build the index only from older tickets, and compare NP-20 with their current routing on accuracy for each team, cost and speed. Then two weeks in which a person checks each routing before it goes out.",
+    "src": "https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf",
+    "from": ["se-fde:sef-l02"]
   }
 ]);

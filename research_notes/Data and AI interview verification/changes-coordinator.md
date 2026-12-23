@@ -158,3 +158,19 @@ Format: file | role | new tag | ids. Every one had no tag for that role before. 
 - scen/write.js | analyst | more | ana-w02
 - scen/write.js | analyst | less | ana-w01
 - In all: 156 tags (data-ai 114, analyst 42). Left untagged on purpose: t/salesops.js (40 analyst cards, the solutions session's file) and t/hiring.js (20 cards for analyst and bi-ae, 17 for data-ai, a shared file).
+
+## Fourth round (late afternoon): the analyst study plan, from the note 37 writer's findings
+- roles/analyst.js | plan step stats | 35 minutes | 45 minutes, as its topic; why adds A/B tests in the RVO Health, Affirm and Recidiviz postings | coverage-analyst.md
+- roles/analyst.js | plan step excel | 20 minutes | 30 minutes, as its topic; why adds the Hilton posting (pivot tables and VLOOKUP) | coverage-analyst.md
+- roles/analyst.js | plan step co | Less important, 85 minutes, "Capital One: cases and payment networks", quiz on case and payments | More important, 60 minutes, "Business cases: Capital One and Affirm", quiz on case only; payments stays Can skip in the text | the case topic was already More important; Capital One Power Day cases and Affirm cases in 4 of 9 accounts (coverage-analyst.md)
+- roles/analyst.js | plan step fm | "Freddie Mac: mortgage credit risk", 50 minutes | "Credit and fraud risk: Freddie Mac, Affirm", 60 minutes, CRT Can skip | the topic's name, time and tags
+- roles/analyst.js | plan step nf | "Navy Federal: requirements and ALM", 25 minutes | "Requirements and delivery: Navy Federal and business analyst jobs", 35 minutes | the topic's time; NCUA interest rate risk is Can skip
+- roles/analyst.js | plan step ff | 20 minutes | 30 minutes; why names the panel of three or more and the written exercise | Fairfax hiring process overview
+- roles/analyst.js | tierNotes more | "About 3 hours 10 minutes" (the topic times, not the plan) | "About 3 hours 30 minutes", the sum of the More important plan steps (45 + 45 + 30 + 30 + 60 = 210) | the start page adds up the plan steps
+- roles/analyst.js | blurb and lead | named Cisco (posting closed) | name Capital One, Affirm, Freddie Mac, Navy Federal, Fairfax County and Hilton | coverage-analyst.md; background says why business cases come fifth
+
+## Fifth round: points from the question bank session's hand-over (data-ai-qbank-to-verify-2026-12-23.md in the shared notes folder)
+- guide/data-ai.js | dai-llm (temperature) | said what Claude 4.7 and later models and API version 2026-10-21 accept, but not that the two settings cannot be sent together | adds: on API version 2023-06-01 a request that sets both temperature and top_p returns a 400 error on every current Claude model, even at the defaults, so set one or the other | https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#sampling-parameters (read 2026-12-23 in the Claude docs; added to the dai-llm list in media.js)
+- t/aiml.js | temperature (vs) and top-p (test) | "Some newer models accept only the default value of both" | Claude 4.7 and later models take only a temperature of 1 and a top_p of 0.99 on version 2023-06-01, version 2026-10-21 takes neither, and a request with both returns a 400 error on every current Claude model | same page
+- q/aiml.js | ml-24 (support's Bedrock item) | left as is: its answer (lower the temperature) and its check note stand
+- interview/bi-topics-1.js | bi#speed | "In most regions a new standard warehouse is now Gen2 by default." | checked, no change: the page says a standard warehouse created without GENERATION defaults to Gen2 "unless Gen2 isn't available in your region", and lists 5 regions without it | https://docs.snowflake.com/en/user-guide/warehouses-gen2 (read 2026-12-23)

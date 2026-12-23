@@ -128,7 +128,7 @@ window.SUBJECTS = [
     { id: 'advise', name: 'Consulting, scope, and feedback to the product team', can: 'Handle a request beyond the contract, turn down a bad idea with options, and bring a customer need to the product team with evidence.',
       read: 'psk-advise' },
     { id: 'explain', name: 'Explain it in plain words', can: 'Explain a technical fault to somebody without a technical job, in under a minute.',
-      read: 'network#explain support#r-learn se#teach se#learning support#p-plain', q: 'sp-04 supq-10 sel-16', ex: 'sup-w06 sup-w02 pm-w04 sef-l01' },
+      read: 'network#explain support#r-learn se#teach se#learning support#p-plain', q: 'sp-04 supq-10 sel-16', ex: 'sup-w06 sup-w02 pm-w04 sef-l01 sef-l02' },
     { id: 'discovery', name: 'Discovery: what does the customer need?', can: 'Run a first talk that ends with the problem, its cost, the people who decide, and a next step.',
       read: 'se#discovery', deeper: 'sol-disc', cases: 'se#ss-1 se#ss-2 se#ss-3 se#ss-4 se#ss-5 se#ss-6', rest: 'discovery', ex: 'sol-j01 sol-j10 sol-m01 sol-r01 sol-w01' },
     { id: 'demo', name: 'The mock demo', can: 'Show one thing that solves their problem in the time you have, and recover when it breaks.',

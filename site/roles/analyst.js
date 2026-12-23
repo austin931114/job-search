@@ -4,19 +4,19 @@ window.ROLES = window.ROLES || [];
 window.ROLES.push({
   "id": "analyst",
   "order": 3,
-  "blurb": "Data, business and operations analyst roles: Capital One, Freddie Mac, Cisco, Navy Federal, Fairfax County.",
+  "blurb": "Data, business and operations analyst roles: Capital One, Affirm, Freddie Mac, Navy Federal, Fairfax County, Hilton.",
   "name": "Data and business analyst",
   "short": "Analyst",
   "testWord": "interview",
   "title": "Analyst interview practice",
-  "lead": "Practice for data, business, and operations analyst interviews at Capital One, Freddie Mac, Cisco, Navy Federal Credit Union, and Fairfax County. All questions and scenarios here are original, written from official documentation and the employers' own pages. None is an employer's real question.",
+  "lead": "Practice for data, business, and operations analyst interviews at Capital One, Affirm, Freddie Mac, Navy Federal Credit Union, Fairfax County and Hilton. All questions and scenarios here are original, written from official documentation and the employers' own pages. None is an employer's real question.",
   "tiers": {
     "more": "More important",
     "less": "Less important",
     "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "About 3 hours 10 minutes, for every role",
+    "more": "About 3 hours 30 minutes, for every role",
     "less": "Before each interview"
   },
   "quizTitle": "Quiz",
@@ -163,9 +163,9 @@ window.ROLES.push({
     {
       "key": "stats",
       "tier": "more",
-      "minutes": 35,
+      "minutes": 45,
       "name": "Statistics and experiments",
-      "why": "p-values, intervals, test design, and reading a result. Named in the Freddie Mac quantitative and Fairfax postings.",
+      "why": "p-values, intervals, designing a test, and reading a result. Named in the Freddie Mac quantitative and Fairfax postings; A/B tests are in the RVO Health, Affirm and Recidiviz postings.",
       "links": [
         [
           "Terms",
@@ -187,9 +187,9 @@ window.ROLES.push({
     {
       "key": "excel",
       "tier": "more",
-      "minutes": 20,
+      "minutes": 30,
       "name": "Excel",
-      "why": "Lookups, SUMIFS, references, PivotTables. Named in the Freddie Mac credit risk and Fairfax postings.",
+      "why": "Lookups, SUMIFS, references, PivotTables. Named in the Freddie Mac credit risk and Fairfax postings, and the Hilton workforce analytics posting requires pivot tables and VLOOKUP.",
       "links": [
         [
           "Terms",
@@ -234,10 +234,10 @@ window.ROLES.push({
     },
     {
       "key": "co",
-      "tier": "less",
-      "minutes": 85,
-      "name": "Capital One: cases and payment networks",
-      "why": "Capital One says business analyst candidates face a mini case and then 2 to 3 more cases on Power Day, with \"a good deal of math\". Do the case scenarios out loud. Payment networks: Can skip unless the job is at a card network.",
+      "tier": "more",
+      "minutes": 60,
+      "name": "Business cases: Capital One and Affirm",
+      "why": "Capital One says business analyst candidates face a mini case and then 2 to 3 more cases on Power Day, with \"a good deal of math\", and Affirm gave a case in 4 of 9 candidate accounts. Do the case scenarios out loud. Payment networks: Can skip unless the job is at a card network.",
       "links": [
         [
           "Guide",
@@ -245,7 +245,7 @@ window.ROLES.push({
         ],
         [
           "Quiz",
-          "quiz.html?topics=case,payments&count=all&start=1"
+          "quiz.html?topics=case&count=all&start=1"
         ],
         [
           "Cases",
@@ -253,8 +253,7 @@ window.ROLES.push({
         ]
       ],
       "topics": [
-        "case",
-        "payments"
+        "case"
       ],
       "types": [
         "case",
@@ -264,9 +263,9 @@ window.ROLES.push({
     {
       "key": "fm",
       "tier": "less",
-      "minutes": 50,
-      "name": "Freddie Mac: mortgage credit risk",
-      "why": "LTV, DTI, delinquency, vintages, expected loss, CECL, credit risk transfer. Then the two credit SQL exercises.",
+      "minutes": 60,
+      "name": "Credit and fraud risk: Freddie Mac, Affirm",
+      "why": "LTV, DTI, delinquency, vintages, expected loss and CECL for Freddie Mac; fraud and credit score cutoffs for Affirm's risk team. Credit risk transfer: Can skip. Then the two credit SQL exercises.",
       "links": [
         [
           "Terms",
@@ -326,8 +325,8 @@ window.ROLES.push({
     {
       "key": "nf",
       "tier": "less",
-      "minutes": 25,
-      "name": "Navy Federal: requirements and ALM",
+      "minutes": 35,
+      "name": "Requirements and delivery: Navy Federal and business analyst jobs",
       "why": "User stories, acceptance criteria, process maps, Scrum roles and UAT. NCUA interest rate risk: Can skip unless the job is in asset liability management. Navy Federal names any assessment in the posting.",
       "links": [
         [
@@ -355,9 +354,9 @@ window.ROLES.push({
     {
       "key": "ff",
       "tier": "less",
-      "minutes": 20,
+      "minutes": 30,
       "name": "Fairfax County: public sector data",
-      "why": "Panel interview that may include an exercise. Privacy, small counts, survey margins, and dashboards for program managers.",
+      "why": "A panel of three or more, and some hiring processes add a written exercise. Privacy, small counts, survey margins, and dashboards for program managers.",
       "links": [
         [
           "Terms",
@@ -416,7 +415,7 @@ window.ROLES.push({
   ],
   "checklistTitle": "Interview-day checklist",
   "checklist": "<ul>\n      <li>Reread the posting. Pick two duties and have one story for each.</li>\n      <li>For a case: paper and pen, a calculator if allowed, and the structure profit = revenue - cost ready.</li>\n      <li>For a live SQL or Excel exercise: restate the output, ask about edge cases, build in steps, and check row counts.</li>\n      <li>For video interviews (Capital One requires video; Cisco uses Webex; Navy Federal may use Teams): test the camera and link 15 minutes early.</li>\n      <li>Fairfax County: your application is what was scored, so reread your own supplemental answers.</li>\n      <li>Have two questions for them about how the team measures success.</li>\n    </ul>",
-  "background": "<p><b>Why this order.</b> Every posting in this track asks for at least one of SQL, Excel, or a BI tool, and the quantitative roles ask for statistics. Those four come first because they pay off in every interview. Each employer's own topic comes next, in the order its interviews are likely to come.</p>\n    <p><b>Where the facts come from.</b> Hiring stages and values come from the employers' careers pages and postings, read on 2026-12-16 and rechecked on 2026-12-23. Technical facts come from official documentation, linked on every quiz question. A research run checked 17 claims about Capital One, Freddie Mac, and Cisco with three independent reads each; the rest were read once. The full notes are <code>research/11-analyst-hiring.md</code> and <code>research/37-data-ai-verification-2026-12-23.md</code> in this repository.</p>\n    <p><b>What could not be confirmed.</b> No employer here publishes a scoring rubric or pass mark. Navy Federal's interview format was read on its own FAQ and interview guidance pages on 2026-12-23; its job 34692 could not be found. Fairfax County's class specification for Statistical and Data Specialist II could not be found. Capital One's interview articles are written mainly for students and early-career candidates; a senior role may differ. Two facts changed recently: the 2027 conforming loan limit is $855,400, and a court vacated the Regulation II 21-cent debit cap in October 2026, effective when its mandate issues (both checked 2026-12-23).</p>",
+  "background": "<p><b>Why this order.</b> Every posting in this track asks for at least one of SQL, Excel, or a BI tool, and the quantitative roles ask for statistics. Those four come first because they pay off in every interview. Business cases come fifth: Capital One and Affirm weigh them most, and a question on why a number moved can come up in any analyst interview. Each employer's own topic comes next, in the order its interviews are likely to come.</p>\n    <p><b>Where the facts come from.</b> Hiring stages and values come from the employers' careers pages and postings, read on 2026-12-16 and rechecked on 2026-12-23. Technical facts come from official documentation, linked on every quiz question. A research run checked 17 claims about Capital One, Freddie Mac, and Cisco with three independent reads each; the rest were read once. The full notes are <code>research/11-analyst-hiring.md</code> and <code>research/37-data-ai-verification-2026-12-23.md</code> in this repository.</p>\n    <p><b>What could not be confirmed.</b> No employer here publishes a scoring rubric or pass mark. Navy Federal's interview format was read on its own FAQ and interview guidance pages on 2026-12-23; its job 34692 could not be found. Fairfax County's class specification for Statistical and Data Specialist II could not be found. Capital One's interview articles are written mainly for students and early-career candidates; a senior role may differ. Two facts changed recently: the 2027 conforming loan limit is $855,400, and a court vacated the Regulation II 21-cent debit cap in October 2026, effective when its mandate issues (both checked 2026-12-23).</p>",
   "footer": "Unofficial study notes. Not affiliated with any employer named here. Nothing on this page leaves your computer.",
   "scenarioTitle": "Scenarios",
   "scenarioLead": "Work samples in the forms analyst hiring uses: read a table or chart, write a SQL query against sample tables, work a business case to a number and a recommendation, and write a short summary. Every item is original. None is an employer's question.",

@@ -1241,7 +1241,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A setting that controls how random a model's word choices are: low gives focused, repeatable answers; high gives more varied, creative ones.",
     "more": "The model scores every possible next token. A low temperature sharpens the odds toward the most likely token; a high one flattens them, so less likely tokens get picked more often.",
     "ex": "A support bot that must quote policy exactly runs at a low temperature, such as 0 to 0.2. A slogan generator runs higher for variety.",
-    "vs": "Top-p cuts the candidate list to the most likely tokens whose probabilities add up to p. Temperature reshapes the odds; top-p limits the choices.",
+    "vs": "Top-p cuts the candidate list to the most likely tokens whose probabilities add up to p. Temperature reshapes the odds; top-p limits the choices. On Claude models, set one or the other: a request with both returns a 400 error, even at the defaults (checked 2026-12-23).",
     "test": "Temperature controls randomness, not output length, cost, retrieval or throttling. Lowering it makes output more consistent but does not fix hallucinations caused by missing facts. Some newer models accept only the default temperature and return a 400 error for other values. Checked 2026-12-23: Claude models from Opus 4.7 on take only the default, and Claude API version 2026-10-21 returns a 400 error if temperature is sent at all. Check the model's docs before you rely on it.",
     "see": [
       "top-p",
@@ -1289,7 +1289,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "With top-p 0.9, the model ignores the unlikely tail that makes up the last 10% of probability. Lower values give safer, more predictable text.",
     "ex": "Next-word odds: horses 70%, zebras 20%, unicorns 10%. With top-p 0.7 only horses can be picked; with 0.9, horses or zebras.",
     "vs": "Top-k keeps a fixed number of candidates, such as the 50 most likely. Temperature changes the odds themselves instead of cutting the list.",
-    "test": "Temperature and top-p both control randomness, not length, cost or factual accuracy. Lower values give more predictable output. Some newer models accept only the default value of both (checked 2026-12-23: Claude models from Opus 4.7 on), so check the model's docs first.",
+    "test": "Temperature and top-p both control randomness, not length, cost or factual accuracy. Lower values give more predictable output. Some newer models restrict both (checked 2026-12-23): on Claude 4.7 and later models, API version 2023-06-01 takes only a temperature of 1 and a top_p of 0.99, version 2026-10-21 takes neither, and on every current Claude model a request with both temperature and top_p returns a 400 error. Check the model's docs first.",
     "see": [
       "temperature",
       "llm-token"

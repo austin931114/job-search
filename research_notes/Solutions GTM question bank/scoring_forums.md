@@ -240,3 +240,19 @@ Judgment calls in this pass:
 - PX-9 is still scored as a format row. se#t-algo and sef-s15 are tagged Less important, and the why of se#t-algo raises it for timed online tests.
 - PX-38 now meets an industry guide (industry#t-answer and the fintech topics) that was not in the earlier inventory.
 - PX-75 counts sef-d10 (a launch in a new country) and sef-d11 (a city's parking meters) as near shapes, not as the strategy and transit cases on the list.
+
+## After the second fixes (2026-12-23)
+
+The two rows still Shallow after the first fixes, scored again with the same rules against the site as it is now. Each item was opened in site/data. The logs fixes_round2_design.md and fixes_round2_se.md were used only to find the items.
+
+| ID | Score | Site items now | Note |
+|---|---|---|---|
+| PX-58 | Covered | design#t-network (why: the question for AWS solutions architects; next: production, staging and development, how to lay out the networks; the shared tools without a path between them; deep: why accounts and not only VPCs, planning the ranges with IPAM, one template for three environments), network#t-vpc, network#t-tgw | Now answered: an account or at least a VPC each, ranges planned so they never overlap, no route into production, one template with the range as a parameter, and a Transit Gateway with two route tables for shared services. |
+| PX-75 | Covered | se#t-decomp (more: shapes in recent reports, now with city problems and a business whose main product AI replaced; practice each shape), sef-d13, sef-d14, sef-d07 to sef-d12, dec-15 to dec-19 | Every shape on the list now has practice: detection (sef-d12, dec-19), a product that AI replaced (sef-d13), a city transit problem (sef-d14) and matching (sef-d07). |
+
+Counts for the 28 rows scored again. After the first fixes: Covered 26 (weighted 20.5), Shallow 2 (weighted 1), Missing 0. After the second fixes: Covered 28 (weighted 21.5), Shallow 0, Missing 0. With the 49 rows that were Covered from the start, which were not scored again, all 77 rows stand at Covered 77 (weighted 57.5).
+
+Judgment calls in this pass:
+
+- PX-58 is answered in the design guide, where design#t-network is tagged Less important. The networking guide's own VPC topics were not changed, and they now sit under see.
+- PX-75 has no exercise of its own for highway traffic, music discovery or weapons sent by mail. The subway, fraud and matching exercises practice the same shapes, so the row is Covered. sef-d13 and sef-d14 are tagged Less important.

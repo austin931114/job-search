@@ -8683,6 +8683,43 @@ window.BEHAVIORAL = {
      "a": "One thing, with proof that you spend time on it, and why it fits this job."
     }
    ]
+  },
+  {
+   "id": "sef-p15",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "question-bank-2026-12-23:FD-13"
+   ],
+   "cluster": "diff-style",
+   "q": "Which habit in a coworker makes work hardest for you, and how do you work with someone who has it?",
+   "theme": "A habit in others that you find hard",
+   "emp": [],
+   "values": [],
+   "tip": "Pick a habit at work, such as dates that slip without warning or a plan changed without a word, not a personality. Then tell one real time when you worked with it.",
+   "look": [
+    "A habit named in fair words, as something people do, not who they are",
+    "Why it is hard for you, and what it costs the team or the customer",
+    "One real time, without names: what you did, and what helped",
+    "What you learned about your own part in it"
+   ],
+   "avoid": [
+    "A trait that points at a group of people, such as age, accent or background.",
+    "Running the person down, or a story in which you simply avoided them."
+   ],
+   "why": "**Less important.** One report in our question bank of 2026-12-23 (research note 45): a Palantir forward deployed interview in February 2025 asked which trait in others the candidate disliked most, and how they work with people who show it. A story about a coworker with a different style can answer it too.",
+   "src": "https://www.jointaro.com/interviews/companies/palantir/experiences/forward-deployed-software-engineer-united-kingdom-february-18-2025-no-offer-neutral-d77b7bc9/",
+   "follow": [
+    {
+     "q": "Do you ever have that habit yourself?",
+     "a": "Say yes, with one honest example, and what you do now to catch it early."
+    },
+    {
+     "q": "And if that person were your manager, or the customer?",
+     "a": "Say what changes: you adapt more, you agree on the next step in writing, and you raise the cost in fair words instead of working around them."
+    }
+   ]
   }
  ],
  "choices": [

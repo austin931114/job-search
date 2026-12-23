@@ -184,7 +184,7 @@ Four more facts that the data and AI worker fixed in guide/data-ai.js and resear
 |---|---|---|---|
 | roles/analyst.js tierNotes (more) | "About 2 hours 10 minutes" | "About 3 hours 10 minutes": the More important topics now add up to 190 minutes (see [Still open](#still-open) on the plan steps) | the site's own count |
 | roles/bi-ae.js scenarioHow; subjects.js code-data link | The model answers "were run in SQLite or Python on the rows shown"; "Scripts to write, with tested answers" | SQL was run in SQLite and plain Python was run, while most pandas answers were checked against the pandas docs, and each explanation says which; "with checked answers" | [changes-data-ai.md](../research_notes/Data%20and%20AI%20interview%20verification/changes-data-ai.md) (pandas is not installed on the computer that wrote them) |
-| roles/analyst.js salesops topic (who) and plan step cs | "Cisco, sales operations"; "Cisco: sales operations" | "Clipboard, Kin, Leidos"; "Sales and revenue operations: Clipboard, Kin, Leidos", with a link to the revenue operations guide (interview.html?guide=revops), because the Cisco posting is closed | the tracker |
+| roles/analyst.js salesops topic (who) and plan step cs | "Cisco, sales operations"; "Cisco: sales operations" | "Clipboard, Kin, Leidos"; "Sales and revenue operations: Clipboard, Kin, Leidos", with a link to the revenue operations guide (interview.html?guide=revops), because the Cisco posting is closed | the target postings: Clipboard Sales Operations Analyst, Kin Insurance Revenue Operations Analyst, Leidos Growth Operations Analyst ([changes-coordinator.md](../research_notes/Data%20and%20AI%20interview%20verification/changes-coordinator.md)) |
 
 ### Sources replaced
 
