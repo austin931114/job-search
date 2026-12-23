@@ -1,9 +1,9 @@
 # Vultr, Forward Deployed Engineer: research notes for the interview card
 
-- **Tracker:** #100, score 3.5/5, status Applied (applied 2026-12-22, per `career-data/data/applications.md` row 100; the application answered $135,000 for pay).
+- **Tracker:** #100, score 3.5/5, status Applied (applied 2026-12-22, per `career-data/data/applications.md` row 100; for the pay answer on the form, check the tracker note).
 - **Report:** `career-data/reports/100-vultr-2026-12-22.md`. **Legitimacy:** High Confidence (report 100, section G: Vultr's own Ashby board, posted pay).
 - **Posting:** https://jobs.ashbyhq.com/Vultr/69e91180-0af9-42ad-91a1-cbb401a30180 (Engineering department, Production Fleet team, "Remote - United States", published 2026-12-22). JD file: `career-data/jds/100-2026-12-22_vultr_forward-deployed-engineer.md`.
-- **Pay changed:** the posting read "$135,000 - $160,000" on 2026-12-22 (JD file, report 100, tracker). Vultr's public Ashby feed downloaded on 2026-12-23 shows $135,000 to $150,000 for the same job ID ([Vultr Ashby feed](https://api.ashbyhq.com/posting-api/job-board/Vultr?includeCompensation=true)). The $135,000 answer is inside both.
+- **Pay changed:** the posting read "$135,000 - $160,000" on 2026-12-22 (JD file, report 100, tracker). Vultr's public Ashby feed downloaded on 2026-12-23 shows $135,000 to $150,000 for the same job ID ([Vultr Ashby feed](https://api.ashbyhq.com/posting-api/job-board/Vultr?includeCompensation=true)); re-read 2026-12-23 by the card review, still $135,000 to $150,000. The tracker row still shows the old top of $160,000.
 - **Other Vultr applications:** #26 (Technical Program Manager, Data Center Architecture) is Applied; #190 (Customer Reliability Engineer, same Production Fleet team) is Evaluated with the tracker note "3rd Vultr app (owner OK over cap)". The same recruiters may see all of them.
 - **Card file:** `career-data/interview-prep/vultr-forward-deployed-engineer.md`. Shares company facts with `vultr-tpm.md` in this folder. **Researched:** 2026-12-23.
 - **Research limits:** the session's shared web search budget ran out before any Vultr search, so there is no new candidate report here; the one Vultr report comes from an earlier repo note. vultr.com/news, Data Center Dynamics and Business Wire all returned HTTP 403. 1point3acres was not searched. See Coverage.

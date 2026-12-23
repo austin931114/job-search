@@ -147,9 +147,11 @@
         rows: [
           ["ADA Title II web rule (More important for the counties)", "County web pages, apps, dashboards and PDFs must meet WCAG 2.1 AA, an accessibility standard, by April 26, 2027 [[gov_ada]]", "Alt text, contrast, keyboard use, a table behind each chart"],
           ["Virginia Freedom of Information Act (More important for the counties)", "Records requests: an answer in 5 working days, or 7 more with a reason, at actual cost [[gov_foia]]", "You may pull the data, on that clock"],
-          ["FedRAMP", "The federal security check of a cloud service, now called a certification. Its new rules become mandatory January 1, 2027 [[gov_cr26]]", "Cloud sellers such as Onebrief"],
-          ["CMMC 2.0", "The Pentagon's check on how contractors protect sensitive unclassified data. Phase 2, with third-party assessments, suspended July 13, 2026 [[gov_hunton]]", "Leidos and Onebrief bids; self-assessments still apply"],
-          ["OMB memo M-25-21", "Federal agencies must apply minimum safeguards to high-impact AI: AI whose output is a principal basis for decisions about rights or safety [[gov_m2521]]", "Drafting with a person checking is the easy case"]
+          ["VAWA confidentiality (More important for Fairfax)", "Programs paid by Violence Against Women Act grants may not release a victim's personally identifying information, even encrypted or hashed, without informed, written, time-limited consent. Data in the aggregate, with nothing that identifies anyone, may be shared for reports [[gov_vawa]]", "In a domestic violence division, ask which grants pay for it, report in counts, and check before any record leaves it"],
+          ["FedRAMP", "The federal security check of a cloud service, now called a certification; each agency still grants its own authority to operate. Its new rules become mandatory January 1, 2027 [[gov_cr26 gov_fdrclass]]", "Cloud sellers such as Onebrief"],
+          ["CMMC 2.0", "The Pentagon's check on how contractors protect sensitive unclassified data. Phase 2, which would have required third-party assessments in new contracts, was suspended July 13, 2026; the review of the program was still unpublished on December 18, 2026 [[gov_hunton gov_crs_cmmc]]", "Leidos and Onebrief bids; self-assessments still apply"],
+          ["OMB memo M-25-21", "Federal agencies must apply minimum safeguards to high-impact AI: AI whose output is a principal basis for decisions about rights or safety [[gov_m2521]]", "Drafting with a person checking is the easy case"],
+          ["First Step Act (More important for Recidiviz)", "A 2018 federal law that had the Bureau of Prisons build a risk and needs tool, PATTERN, and lets people in federal prison earn time credits toward release [[gov_bop gov_rcdz26]]", "Recidiviz will support the Bureau's time credit calculations; the Bureau, its first federal partner, holds more than 150,000 people [[gov_rcdz26]]"]
         ]
       },
       more: [
@@ -167,7 +169,7 @@
       breaks: [
         "Leading with FedRAMP or CMMC at a county, where accessibility, records and privacy touch the work.",
         "Saying that Virginia's consumer privacy law covers the county. It exempts counties, state agencies and nonprofits. [[gov_vcdpa]]",
-        "Assuming that HIPAA covers every county data set; a domestic violence program may follow other confidentiality rules."
+        "Assuming that HIPAA covers every county data set; a domestic violence program may follow other confidentiality rules, such as VAWA's. [[gov_vawa]]"
       ],
       checks: [
         "Open one of the team's public dashboards and check alt text, contrast, keyboard use and the tables.",
@@ -183,10 +185,10 @@
       s: "gov_ada",
       deep: [
         "The ADA deadline moved on April 20, 2026: from April 24, 2026 to April 26, 2027 for governments of 50,000 people or more, and to April 26, 2028 for smaller ones. The standard did not change. [[gov_ada]]",
-        "**FBI CJIS Security Policy (Can skip).** The rules for criminal justice information, such as criminal histories and fingerprints, for anyone who handles it. Version 6.1 took effect June 26, 2026: multi-factor sign-in, fingerprint checks, and no such data in unapproved tools, AI tools included. [[gov_cjis]]",
+        "**FBI CJIS Security Policy (Less important).** The security rules for criminal justice information, such as criminal histories, for anyone who handles it. Version 6.1 took effect June 26, 2026, with corrections to the rewritten policy, such as encryption of that data at alternate work sites. Keep such data only in systems the agency has approved. [[gov_cjis]]",
         "FedRAMP's 20x path collects security evidence automatically, like a data pipeline, which is a bridge from data engineering. [[gov_cr26]]",
         "M-25-21 set April 3, 2026 as the date for those AI safeguards, a year after the memo, and agencies must keep a yearly inventory of their AI use cases. [[gov_m2521]]",
-        "**First Step Act (More important for Recidiviz).** A 2018 federal law under which people in federal prison can earn time credits. Recidiviz will support its time credit calculations for more than 150,000 people in Bureau of Prisons custody. [[gov_bop gov_rcdz26]]"
+        "**Probation and parole (Less important).** Probation is supervision in the community that a court orders, usually instead of prison; parole is supervised release from prison for the rest of a sentence. [[gov_bjs_cc]] At the end of 2024, about 3.68 million adults were on probation or parole in the US, 3.03 million of them on probation. [[gov_bjs_pp]]"
       ]
     },
     {

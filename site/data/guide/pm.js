@@ -1502,7 +1502,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "PMI Lexicon of Project Management Terms",
         "url": "https://www.pmi.org/pmbok-guide-standards/lexicon",
-        "why": "PMI definitions, Version 4.0 (2024). A public copy: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
+        "why": "PMI definitions, Version 4.0 (2024); PMI has since published Version 5.0, which needs a sign-in and was not read. A public copy of 4.0: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
       },
       {
         "title": "Oracle Primavera P6 help: Maintain Baselines dialog box",
@@ -1851,7 +1851,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "PMI Lexicon of Project Management Terms",
         "url": "https://www.pmi.org/pmbok-guide-standards/lexicon",
-        "why": "PMI definitions, Version 4.0 (2024). A public copy: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
+        "why": "PMI definitions, Version 4.0 (2024); PMI has since published Version 5.0, which needs a sign-in and was not read. A public copy of 4.0: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
       }
     ]
   },
@@ -2784,7 +2784,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Design reviews and the quality plan",
-        "tier": "less",
+        "tier": "more",
         "ul": [
           "**Before a design review**, set its purpose and its entry and success criteria, as NASA does for each review: which documents must be ready, such as requirements, drawings, calculations and the list of open issues.",
           "**Who attends**: the designers, the people who will build, test and run the system, a reviewer from outside the team, and the one person who decides.",
@@ -2797,7 +2797,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Closing a project or phase",
-        "tier": "less",
+        "tier": "more",
         "ol": [
           "**Acceptance**: the sponsor or the customer confirms in writing that the deliverables meet the acceptance criteria.",
           "**Handover**: to operations or to the next phase, with documents, training and support contacts. Check that the receiving team is ready before you leave.",
@@ -2891,7 +2891,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "PMI Lexicon of Project Management Terms",
         "url": "https://www.pmi.org/pmbok-guide-standards/lexicon",
-        "why": "PMI definitions, Version 4.0 (2024). A public copy: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
+        "why": "PMI definitions, Version 4.0 (2024); PMI has since published Version 5.0, which needs a sign-in and was not read. A public copy of 4.0: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
       },
       {
         "title": "J. D. C. Little, A proof for the queuing formula L = lambda W, Operations Research 9(3), 1961",
@@ -3389,7 +3389,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "PMI Lexicon of Project Management Terms",
         "url": "https://www.pmi.org/pmbok-guide-standards/lexicon",
-        "why": "PMI definitions, Version 4.0 (2024). A public copy: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
+        "why": "PMI definitions, Version 4.0 (2024); PMI has since published Version 5.0, which needs a sign-in and was not read. A public copy of 4.0: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
       },
       {
         "title": "Oracle Primavera P6 help: View menu",
@@ -3751,7 +3751,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "PMI Lexicon of Project Management Terms",
         "url": "https://www.pmi.org/pmbok-guide-standards/lexicon",
-        "why": "PMI definitions, Version 4.0 (2024). A public copy: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
+        "why": "PMI definitions, Version 4.0 (2024); PMI has since published Version 5.0, which needs a sign-in and was not read. A public copy of 4.0: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
       },
       {
         "title": "FAR 52.236-2, Differing Site Conditions",

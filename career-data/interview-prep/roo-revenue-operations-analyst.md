@@ -24,18 +24,19 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 4 to 6 steps; no time to offer is reported. A January 2026 candidate was kept informed about their status; a San Francisco candidate had an interviewer arrive late (as of 2026-12-23; [13]) [candidate reports only].
+Typical: 4 to 8 steps. A Technician Coordinator's process took about a week and kept them informed (2026-01-17); a Senior Product Manager's took 14 days (2025-08-22); a Client Support candidate met seven people over two months (2024-06-17) (as of 2026-12-23; [13]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Application | Greenhouse form: right to work, sponsorship, HubSpot and Salesforce skill ratings | Nobody | Fit on paper, CRM depth | [1] [2] |
-| 2 | HR or recruiter screen | Length not reported; described as thorough | A recruiter | Preparation, background | [13] [candidate reports only] |
-| 3 | Hiring manager | Mixed technical and behavioral questions | The hiring manager | Depth, fit; one manager was direct about the role's pros and cons | [13] [candidate reports only] |
-| 4 | Case study | Take-home or live not reported | Not reported | Analysis and one recommendation | [13] [candidate reports only] |
-| 5 | Case review call | A call to review the case | The hiring manager | Defending the case | [13] [candidate reports only] |
-| 6 | "Super day" | Several people across the company | A cross-functional panel | Collaboration, culture fit | [13] [candidate reports only] |
+| 1 | Application | Greenhouse form: right to work, sponsorship, HubSpot and Salesforce skill ratings, a high-growth startup question, an optional desired salary | Nobody | Fit on paper, CRM depth | [1] [2] |
+| 2 | HR or recruiter screen | Phone; length not reported; described as thorough (2026) | A recruiter | Preparation, background | [13] [candidate reports only] |
+| 3 | Hiring manager | Technical questions (Senior Manager, 2026); scenario questions (coordinator, 2026) | The hiring manager | Depth, fit; one manager was direct about the role's pros and cons | [13] [candidate reports only] |
+| 4 | Case study | A take-home in a 2025 product loop; long in 2025; a 2026 analyst case on vet technician supply and demand by city | Product and hiring managers (2026) | Analysis and one recommendation | [13] [candidate reports only] |
+| 5 | Case review | A call with the hiring manager (2026) or a presentation (2025) | The hiring manager | Defending the case | [13] [candidate reports only] |
+| 6 | "Super day" or cross-functional interviews | Several people across the company (2026); three separate interviews (2025) | A cross-functional panel | Collaboration, culture fit | [13] [candidate reports only] |
+| 7 | HR resume deep dive | One hour on every role on the resume (Business Operations, 2025) | Someone from HR | Your history and results | [13] [candidate reports only] |
 
-The posting asks for "Clear, concise writing" and requirements for automations, so a written part in the case is likely [inferred from JD]; no reports either way.
+A Client Support candidate (2024-06-17) had a written exercise about a vet who cancels a confirmed shift ([13]) [candidate reports only]. For this role a written part is likely, because the posting asks for clear, concise writing and for requirements for automations [inferred from JD].
 
 ## What each round tests, and how to prepare (More important)
 

@@ -389,18 +389,18 @@
       imp: "less",
       title: "Spark Hire, Willo and other recorded interviews",
       terms: ["one-way-video-interview"],
-      what: "Spark Hire and Willo are one-way video tools too. The employer sets the number of questions, the thinking time, the answer time and the retakes, and both vendors say a person makes the decision. Both now add AI scoring of the transcript.",
+      what: "Spark Hire and Willo are one-way video tools too. The employer sets the number of questions, the thinking time, the answer time and the retakes, and both vendors say a person makes the decision. Both now add AI scoring, and Willo says it scores the transcript [[willo_faq]].",
       table: {
         head: ["Tool", "What is new", "What to know"],
         rows: [
-          ["Spark Hire", "AI Video Review, since about August 2025, scores six factors from 1 to 5 [[sparkhire_ai]]", "Up to 10 questions [[sparkhire_ow]]"],
-          ["Willo", "Scores answers against the employer's Blueprint, and Real Talk flags answers that sound scripted or AI-written [[willo_int]]", "Runs in a browser on a phone, tablet or computer, with unlimited practice [[willo_faq]]"],
+          ["Spark Hire", "AI Video Review, since August 2025 [[sparkhire_ai]]. Its help center, read only as a search summary, describes six factors rated Strong, Neutral or Weak and an overall score from 1 to 5. Since March 2026 an English factor rewards clarity and job words over small grammar slips, and since April 2026 employers mark each factor required or not [[sparkhire_eng sparkhire_req]]", "Up to 10 questions [[sparkhire_ow]]"],
+          ["Willo", "Scores answers against the employer's Blueprint [[willo_int]]. Real Talk flags answers that sound scripted or AI-written, and Willo says it can miss cases [[willo_faq]]", "Runs in a browser on a phone, tablet or computer, and lets you practice before recording [[willo_faq]]"],
           ["A video you record yourself", "Nash's customer success posting asks for a Loom video of 2 to 3 minutes, though its support posting doesn't [[nash_job]]", "You record it and send a link"]
         ]
       },
       why: "Neither vendor is known at an employer in your tracker. The habits in the topic \"HireVue: recorded answers scored from the transcript\" carry over unchanged.",
       more: [
-        "**Two additions to the HireVue habits:** use the unlimited practice, and speak from an outline, not a script, since Willo flags answers that sound read aloud. [[willo_int]]"
+        "**Two additions to the HireVue habits:** use the practice before recording, and speak from an outline, not a script, since Willo flags answers that sound read aloud. [[willo_faq]]"
       ],
       breaks: [
         "Reading a script on a tool that flags scripted answers.",

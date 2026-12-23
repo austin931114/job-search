@@ -498,7 +498,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Let's Encrypt: 6-day and IP address certificates are generally available", "url": "https://letsencrypt.org/2026/01/15/6day-and-ip-general-availability", "why": "Short-lived and IP address certificates, January 2026." },
       { "title": "Cloudflare Radar 2026 year in review", "url": "https://blog.cloudflare.com/radar-2026-year-in-review/", "why": "The share of post-quantum connections." },
       { "title": "Apple: post-quantum TLS and legacy servers", "url": "https://support.apple.com/en-us/122756", "why": "Why some old servers fail on the larger first message." },
-      { "title": "Chrome Root Program policy", "url": "https://googlechrome.github.io/chromerootprogram/crp/policy", "why": "Server-only certificates from March 15, 2027." }
+      { "title": "Chrome Root Program policy", "url": "https://googlechrome.github.io/chromerootprogram/crp/policy", "why": "Server-only certificates from March 15, 2027." },
+      { "title": "Application Load Balancer: security policies", "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html", "why": "PQ policies, and the default policy in the console and in the CLI, CloudFormation and the CDK." }
     ]
   },
   {
@@ -1161,6 +1162,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sources": [
       { "title": "PostgreSQL versioning policy", "url": "https://www.postgresql.org/support/versioning/", "why": "End of life dates of 13, 14 and 15." },
       { "title": "PostgreSQL 18 release notes", "url": "https://www.postgresql.org/docs/18/release-18.html", "why": "pg_upgrade statistics, checksums and MD5." },
+      { "title": "RDS for PostgreSQL: the major upgrade process", "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.PostgreSQL.MajorVersion.Process.html", "why": "Run ANALYZE after the upgrade, even on 18 and later." },
       { "title": "PostgreSQL 19 release notes", "url": "https://www.postgresql.org/docs/19/release-19.html", "why": "REPACK and the wraparound warning." },
       { "title": "MySQL 9.5.0 release notes", "url": "https://docs.oracle.com/cd/E17952_01/mysql-9.7-relnotes-en/news-9-5-0.html", "why": "The EXPLAIN and GTID defaults." },
       { "title": "MySQL releases: the release model", "url": "https://dev.mysql.com/doc/refman/26.10/en/mysql-releases.html", "why": "LTS lines and calendar version numbers." },

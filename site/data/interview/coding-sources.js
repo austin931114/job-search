@@ -139,6 +139,9 @@ window.INTERVIEW = window.INTERVIEW || {};
       "ms-over": { g: DOC, t: "Microsoft Learn: The OVER clause in SQL Server (no DISTINCT aggregates)", u: "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql" },
       "mysql-alias": { g: DOC, t: "MySQL 8.4 manual: Problems with column aliases (not in WHERE)", u: "https://dev.mysql.com/doc/refman/8.4/en/problems-with-alias.html" },
       "mysql-window": { g: DOC, t: "MySQL 8.4 manual: Window function restrictions (no DISTINCT)", u: "https://dev.mysql.com/doc/refman/8.4/en/window-function-restrictions.html" },
+      "mysql-div": { g: DOC, t: "MySQL 8.4 manual: Arithmetic operators (3/5 is 0.60)", u: "https://dev.mysql.com/doc/refman/8.4/en/arithmetic-functions.html" },
+      "sf-arith": { g: DOC, t: "Snowflake documentation: Arithmetic operators (the scale of a division)", u: "https://docs.snowflake.com/en/sql-reference/operators-arithmetic" },
+      "bq-ops": { g: DOC, t: "BigQuery documentation: Operators (INT64 divided by INT64 is FLOAT64)", u: "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators" },
       "duck-merge": { g: DOC, t: "DuckDB documentation: MERGE INTO (a target row matched twice)", u: "https://duckdb.org/docs/stable/sql/statements/merge_into" },
       // Official documentation: Python and its libraries
       "py-coll": { g: DOC, t: "Python documentation: collections (Counter, deque, defaultdict, OrderedDict)", u: "https://docs.python.org/3/library/collections.html" },

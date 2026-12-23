@@ -55,9 +55,11 @@ When a posting says "AWS, Azure or GCP", interviewers mostly test cloud concepts
 
 More important. "Have you used Google Cloud?"
 > "My production work is on AWS: data pipelines, Lambda and container services, IAM, S3, and logging and alerts in CloudWatch. I have not run production on Google Cloud, but the concepts map closely and I have studied where they differ. The four I watch for are: projects and folders take the place of AWS accounts and OUs, and IAM is inherited down that tree; workloads run as service accounts attached to the resource, and I would avoid key files the way I avoid long-lived access keys on AWS; the VPC is global with regional subnets; and BigQuery is serverless, so the work is in table design and query cost, not cluster sizing. If the team runs on GCP, I would expect to be productive on the basics in a few weeks, and I would start by reading your IAM layout and project structure."
+(Fact check 2026-12-23: this draft claims work that is not on the CV. The CV lists Azure and AWS (S3, EC2, Lambda, SageMaker), and BigQuery at CrowdStrike, so "I have not run production on Google Cloud" may also be wrong. The site's version uses fill-in slots; use that one.)
 
 More important. "A service on GCP needs to read files from a Cloud Storage bucket. How do you set that up?"
 > "I would create a dedicated service account for that service, grant it a predefined role that only allows reading objects, and grant it on that bucket, not on the whole project, so it gets least privilege. Then I attach the service account to the workload: on Cloud Run or Compute Engine you set it as the service's identity, and on GKE you use Workload Identity Federation for GKE so the pod gets it without a key. I would not download a service account key, because a key is a long-lived secret that can leak, and new organizations block key creation by default. On AWS this is the same idea as an IAM role on the Lambda or the ECS task with a bucket policy. To check it, I would look at the request in Cloud Audit Logs if access is denied."
+(Fact check 2026-12-23: Data Access audit logs are off by default for every service except BigQuery, so a denied Cloud Storage read may not be in the logs ([Cloud Audit Logs](https://docs.cloud.google.com/logging/docs/audit)). Policy Troubleshooter, which checks the allow, deny and principal access boundary policies for one account, permission and resource, is the better first check ([Policy Troubleshooter](https://docs.cloud.google.com/policy-intelligence/docs/troubleshoot-access)).)
 
 Less important. "Why does it matter that the VPC is global?"
 > "On AWS a VPC sits in one region, so two regions need peering or Transit Gateway. On GCP one VPC spans regions and only the subnets are regional, so VMs in us-east and europe-west can reach each other on private IPs in the same network. Firewall rules and routes belong to the VPC. The catch is that a mistake in one firewall rule can reach every region, so for production I would use a custom mode network with planned IP ranges, not the auto mode default network."
@@ -72,8 +74,9 @@ Less important. "Why does it matter that the VPC is global?"
 
 ### Gaps
 - No employer-published list of GCP questions for multi-cloud postings was found. Question frequency here rests on 2 to 3 prep guides and 2 forum threads; the prep guide that named the most topics (cloudwebschool.com) could not be opened, so its claims come through a search summary.
-- BigQuery pricing (on-demand per data scanned vs capacity slots) and partitioning or clustering were not checked on the docs in this pass.
-- The date of the Cloud Functions rename was not shown in the results (from memory it was 2024; not verified here).
+- BigQuery pricing: closed in the 2026-12-23 fact check (see the BigQuery inference above).
+- The Cloud Functions rename: closed in the 2026-12-23 fact check. The release notes for August 21, 2024 say "Cloud Functions has been renamed to Cloud Run functions" ([release notes](https://docs.cloud.google.com/functions/docs/release-notes)).
+- Shared VPC against VPC peering was not checked on the docs.
 - No 2025 or 2026 count of how often support or DevOps interviews ask GCP specifically vs generic cloud questions.
 
 ## (B) Programming languages other than Python (Java, Go, TypeScript or JavaScript, C#, Ruby)

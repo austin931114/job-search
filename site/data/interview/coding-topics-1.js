@@ -39,7 +39,7 @@
           "**Sum the sales to one row per employee first.** Employee 1 has two sales rows in 2026. Join targets to raw sales, and that employee's target row is counted twice in the share.",
           "**A share is the average of a 1 or 0 flag.** `AVG(CASE WHEN met THEN 1.0 ELSE 0.0 END)`. PostgreSQL, SQLite and DuckDB also have `COUNT(*) FILTER (WHERE ...)` (tested). [[pg-expr]] `CASE` works everywhere.",
           "**Company growth is a ratio of totals.** Total this year over total last year. The average of the three department growth rates is 8.60%, not 8.78% (tested), because a small department counts as much as a big one.",
-          "**Divide with a decimal.** `1/2` is 0 in SQLite and PostgreSQL, and `1.0 * 1 / 2` is 0.5 (tested). SQL Server also gives 0. [[ms-divide]] DuckDB gives 0.5 (tested), and so do MySQL, Snowflake and BigQuery, so say which engine you assume.",
+          "**Divide with a decimal.** `1/2` is 0 in SQLite and PostgreSQL, and `1.0 * 1 / 2` is 0.5 (tested). SQL Server also gives 0. [[ms-divide]] DuckDB gives 0.5 (tested), and so do MySQL [[mysql-div]], Snowflake [[sf-arith]] and BigQuery [[bq-ops]], so say which engine you assume.",
           "**`HAVING` can hold a scalar subquery,** a subquery that returns one value, such as the company growth."
         ]
       ],
