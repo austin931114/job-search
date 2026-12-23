@@ -1,0 +1,49 @@
+topic,postings_of_269,percent,percent_architect_customer_applied_ai_67,percent_forward_deployed_54,percent_implementation_post_sale_28,percent_solutions_sales_engineer_120,employers_of_86,search_words_regex
+APIs or integrations,167,62,63,67,71,58,64,\bapis?\b|\bintegrat(e|es|ing|ion|ions)\b
+Architecture or solution design,165,61,82,61,54,52,60,architect(ure|ures|ural|ing)\b|systems? design|technical design|solution design|design(ing)? (technical )?solutions
+Coding or scripting,164,61,75,72,50,51,57,"\bpython\b|javascript|typescript|\bjava\b|\bgo(?:lang)?\b(?=[ ,/)])|scripting|write code|coding|production code"
+Demos or presentations,146,54,39,17,14,89,61,\bdemos?\b|demonstrat(?:e|ion|ions|ing) (?:of |the |our |product|solution|technical|how)|present(?:ation|ations|ing) |whiteboard
+"Proof of concept, prototype or pilot",142,53,49,48,4,68,58,proofs?.of.(?:concept|value)|\bPO[CV]s?\b|\bpilots?\b|prototyp
+Discovery with the customer,132,49,58,37,36,52,47,\bdiscovery\b
+AI models or agents,115,43,49,72,29,29,47,\bagentic\b|\bAI agents?\b|\bagents\b|multi.agent|\bMCP\b|model context protocol|\bllms?\b|generative ai|gen ?ai\b|ai agents?|agentic|large language model
+Python,112,42,64,54,14,30,41,\bpython\b
+"Value, return or cost",105,39,48,26,25,43,36,\bROI\b|\bTCO\b|total cost|business (?:case|value|impact|outcome)|cost.(?:benefit|effective|optimi)|unit economics
+"LLMs, generative AI or agents",97,36,45,61,29,22,42,\bllms?\b|generative ai|gen ?ai\b|ai agents?|agentic|large language model
+AI agents,86,32,34,50,21,25,43,\bagentic\b|\bAI agents?\b|\bagents\b|multi.agent|\bMCP\b|model context protocol
+"Scalable, in any sense",75,28,36,37,50,14,34,scalab
+Troubleshooting or debugging,72,27,37,17,57,18,35,troubleshoot|debug
+Security or compliance,67,25,40,17,11,23,28,"security (?:review|questionnaire|requirement|architecture|posture|best practice|standard|control|concern|stakeholder|team|polic|question|assessment|need|and (?:compliance|privacy|governance))|SOC ?2|HIPAA|GDPR|FedRAMP|ISO ?27001|\bPCI\b|data (?:privacy|residency|governance|protection)|(?:security|privacy|governance|risk|legal)(?:,| and| &|/) ?(?:and )?compliance|compliance (?:requirement|review|need|framework|standard|team|constraint|concern)|regulated (?:industr|environment|financ|sector|market|customer|enterpris|setting|workload)"
+"AWS, Azure or Google Cloud",61,23,28,6,14,29,29,\bAWS\b|Amazon Web Services | \bAzure\b | \bGCP\b|Google Cloud
+"Two or more of AWS, Azure and Google Cloud",57,21,27,4,14,28,26,at least two of: \bAWS\b|Amazon Web Services  ;  \bAzure\b  ;  \bGCP\b|Google Cloud
+SQL or data modeling,54,20,27,17,39,13,27,\bSQL\b|data model|schema design
+Onboarding or going live,52,19,15,35,50,8,26,onboard(?:ing)? (?:new |our |enterprise |strategic )?(?:customer|client)|(?:customer|client) onboarding|go.live|implementation plan|roll.?out
+"Monitoring, observability or incidents",49,18,15,26,14,18,28,observab|(?<!equipment )monitoring|alerting|runbook|\bon.call\b|incident
+Reliability or failure modes,46,17,27,31,7,8,28,failure mode|reliab|resilien|fault[- ]toleran
+Trade-offs,44,16,36,22,21,2,13,trade[- ]?offs?
+"REST, GraphQL or SDKs",43,16,19,11,21,15,20,\bREST(?:ful)?\b|graphql|\bgRPC\b|\bSDKs?\b
+"CRM, ERP, HR or ticketing system",41,15,10,11,32,16,23,\bcrms?\b|salesforce|hubspot|\berp\b|\bhris\b|netsuite|servicenow|zendesk
+"Evaluation of AI, or guardrails",40,15,24,33,7,3,17,\bevals?\b|evaluation (?:framework|pipeline|harness|suite|method|metric|dataset)|(?:model|LLM|agent|AI|quality) evaluation|evaluat\w+ (?:model|LLM|agent|prompt|AI)|guardrail|hallucinat
+Containers or Kubernetes,36,13,12,11,11,16,22,kubernetes|\bk8s\b|docker|container(?:s|ized|ization)\b|\bhelm\b
+Retrieval or vector search,35,13,27,19,4,5,19,\brag\b|retrieval[- ]augmented|\bretrieval\b|vector (search|database|db|store)|embeddings?
+"Cost alone (cost, price of running it, total cost)",32,12,25,6,4,9,19,"\bcosts?\b(?!.{0,12}of living)|\bTCO\b|unit economics"
+"Private network, on-premises or the customer's own cloud",25,9,15,9,21,3,18,\bVPC\b|on.prem|private (?:cloud|network|link)|PrivateLink|hybrid (?:cloud|deploy|environment)|air.?gap|self.host|customer(?:'|’)?s?(?:'|’)? (?:own )?(?:cloud|environment|infrastructure)|\bBYOC\b
+"Sign-in, single sign-on or access control",24,9,10,7,14,8,16,\bSSO\b|single sign.on|\bSAML\b|\bOAuth|\bOIDC\b|\bSCIM\b|\bRBAC\b|access control|identity (?:provider|management|and access)|authentication|authorization\b
+Migration or cutover,23,9,16,7,18,2,13,\bmigrat|cut.?over
+Terraform or CI/CD,19,7,12,7,4,5,14,terraform|infrastructure.as.code|\bIaC\b|CI/?CD
+ETL or data pipelines,16,6,4,7,7,6,14,\betl\b|\belt\b|data pipelines?
+Legacy systems or modernizing,16,6,1,4,11,8,9,legacy (?:system|platform|environment|application|infra|tool|process)|moderni[sz]
+"Webhooks, message queues, Kafka or event-driven",15,6,7,4,11,4,13,webhook|event[- ]driven|message queue|kafka|pub/?sub|\bsqs\b|kinesis|rabbitmq
+Whiteboard,14,5,16,0,0,2,5,white.?board
+Streaming,12,4,15,2,4,0,4,\bstreaming\b
+"""Real time"" about data",12,4,13,4,4,0,4,"real[- ]time (?:data|stream|event|sync|process|analytic|pipeline|ingest|integration|system|infer|voice|api)|(?:batch|streaming)(?: and|/|,| or) real[- ]time|real[- ]time/streaming"
+"Single sign-on, OAuth, SAML or SCIM",9,3,3,0,7,4,8,\bsso\b|single sign[- ]on|oauth|\bsaml\b|\bscim\b
+"SFTP, EDI or CSV files",9,3,1,0,0,7,3,\bSFTP\b|\bEDI\b|flat.?files?|\bCSV\b|\bFTP\b
+"High availability, resilience or disaster recovery",7,3,4,4,0,2,6,high.availability|disaster recovery|fault.toleran|resilien(?!t through)|\bRTO\b|\bRPO\b|failover
+Sync,6,2,3,0,11,1,4,\bsync(s|ed|ing|hroni[sz]\w*)?\b
+Multi-tenant,3,1,3,0,0,1,3,multi.?tenan|tenant isolation
+Retries or rate limits,2,1,3,0,0,0,2,rate[- ]limit\w*|\bretr(y|ies)\b
+Batch,2,1,1,0,4,0,2,\bbatch\b
+Disaster recovery,2,1,3,0,0,0,1,disaster recovery|\bRTO\b|\bRPO\b|business continuity
+Caching,1,0,0,2,0,0,1,\bcach(e|es|ing)\b
+Idempotency,1,0,1,0,0,0,1,idempoten\w*
+Change data capture or dead letter,0,0,0,0,0,0,0,change data capture|\bcdc\b|dead[- ]letter

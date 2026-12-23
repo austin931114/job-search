@@ -559,6 +559,10 @@ window.ROLES.push({
           "interview.html?guide=devops#t-design"
         ],
         [
+          "A web app that stays up",
+          "interview.html?guide=design#t-app"
+        ],
+        [
           "Design tasks",
           "scenarios.html?types=design"
         ],

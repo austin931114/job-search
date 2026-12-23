@@ -355,5 +355,9 @@ window.TOPIC_LIST = [
   {
     "id": "aidata",
     "name": "Data for AI tools, and checking AI-written SQL"
+  },
+  {
+    "id": "design",
+    "name": "Solution design"
   }
 ];

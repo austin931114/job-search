@@ -19,15 +19,18 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "monitor"
     ],
     "topics": [
-      "sre"
+      "sre",
+      "design"
     ],
     "roles": [
       "support",
-      "devops"
+      "devops",
+      "solutions"
     ],
     "imp": {
       "support": "less",
-      "devops": "more"
+      "devops": "more",
+      "solutions": "more"
     },
     "from": [
       "devops:golden-signals"
@@ -118,15 +121,18 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "burn-rate"
     ],
     "topics": [
-      "sre"
+      "sre",
+      "design"
     ],
     "roles": [
       "support",
-      "devops"
+      "devops",
+      "solutions"
     ],
     "imp": {
       "support": "less",
-      "devops": "more"
+      "devops": "more",
+      "solutions": "less"
     },
     "from": [
       "devops:slo"

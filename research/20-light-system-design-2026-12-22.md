@@ -2,6 +2,8 @@
 
 Checked on 2026-12-22, for entry and mid level roles in Northern Virginia and remote US.
 
+> **There is a newer and wider version.** To study, open the [interview guide](../site/interview.html) with `?guide=design`. It has 41 topics, among them AI agents, a broad problem with no system in it, cloud apps and finding a fault, with 23 prompts, a quiz and timed practice. [Note 33](33-design-rounds-second-pass-2026-12-22.md) has the evidence: 99 candidate reports and 16 employers' exercises. The posting percentages below are from a first, looser count, and note 33 has the corrected ones. For example, 36% of the postings name large language models, and not 52%. A second check on the same day also corrected about 45 sentences and sums below, such as the rule for the status 403 and the token count in prompt 4. This guide stays as the longer text on its 12 topics. Where the tags or numbers differ, use the site and the note.
+
 ## The short version
 
 - **The round is a customer conversation with a diagram.** You get a vague need, ask questions, draw five to seven boxes, say what breaks, and pick one option.
@@ -71,7 +73,7 @@ Few employers publish this. In my sample, I found interview steps in postings fr
 
 | Employer and role | The round closest to this one | Coding step listed |
 |---|---|---|
-| Databricks, senior solutions engineer (US, 4+ years) | The process may include a "design and architecture interview", third of six steps, before a build, demo and pitch presentation ([posting][dbx-sse]). Its 2025 prep guide says you act as the architect, "asking questions to understand customer needs" before you pitch ([guide][dbx-prep]). | Yes, live coding |
+| Databricks, senior solutions engineer (US, 4+ years) | The process may include a "design and architecture interview", third of six steps, before a build, demo and pitch presentation ([posting][dbx-sse]). An older prep guide, from April 2025, says you act as the architect, "asking questions to understand customer needs" before you pitch ([guide][dbx-prep]). | Yes, live coding |
 | Databricks, solutions architect for federal healthcare (Maryland, Virginia and DC, 6+ years) | The same six steps ([posting][dbx-job]). It asks for US citizenship. | Yes, live coding |
 | DataDome, forward deployed solution engineer (remote US, 5+ years, 3+ considered) | A practical case built around an integration, plus a customer-facing presentation. The posting says what it grades ([posting][ddome-job]). | No |
 | Firecrawl, forward deployed engineer (San Francisco, 3+ years) | A 55-minute "Technical & Customer Scenario Interview". Then a paid trial of about 40 hours: "Build a POC, scope an integration, or run a technical discovery" ([posting][firecrawl-job]). | No |
@@ -101,7 +103,7 @@ These are few and self-reported. The first four sit on sites that sell or promot
 
 ## 1. The answer structure
 
-**More important.** Rests on employer guides ([Qualtrics][qualtrics], [Palantir][palantir], [Databricks][dbx-prep]) and two candidate reports ([OpenAI][cand-openai], [Databricks][cand-dbx]). Turing describes the same task: "work through an ambiguous customer problem and communicate your approach" ([posting][turing-job]).
+**More important.** Rests on employer guides ([Qualtrics][qualtrics], [Palantir][palantir], and an older [Databricks guide][dbx-prep]) and two candidate reports ([OpenAI][cand-openai], [Databricks][cand-dbx]). Turing describes the same task: "work through an ambiguous customer problem and communicate your approach" ([posting][turing-job]).
 
 ### Level 1: the core idea
 
@@ -249,7 +251,7 @@ Common follow-ups are really tests of these lines: "why not something simpler?",
 - **Level matters.** Qualtrics says junior candidates "may receive direction from the interviewers", while senior candidates are expected to lead the deep dives ([Qualtrics][qualtrics]). So a hint is not a failure. Take it out loud: "Good point, that changes this box."
 - **How a scorecard works.** GitLab interviewers must write pros and cons within 24 hours, cannot see each other's scorecards, and vote on a scale from Strong Yes to Strong No. A Strong No should almost always end the process ([GitLab handbook][gitlab-score]). Give each interviewer one sentence worth writing down.
 - **GitLab's seven criteria:** preparation, discovery skills, value articulation, customer engagement, industry application, demo effectiveness and remote presence. The hour splits into 10 to 15 minutes of discovery, 20 to 30 of demo and 15 to 20 of questions ([GitLab][gitlab-panel]).
-- **AI tools.** Anthropic allows no AI help in live interviews unless it says so ([Anthropic][anthropic-ai]). OpenAI says it varies by interview and to ask the recruiter ([OpenAI][openai-guide]).
+- **AI tools.** Anthropic allows no AI help in live interviews or in take-homes unless it says so ([Anthropic][anthropic-ai]). OpenAI says it varies by interview and to ask the recruiter ([OpenAI][openai-guide]).
 
 How this differs from a senior software round (my reading of the sources above):
 
@@ -304,7 +306,7 @@ The prompt: "A furniture maker wants its dealers to see delivery dates."
 
 **Weak:** "I would put the dates in Postgres, add Redis for speed, use Kafka for updates and Kubernetes so it scales." Four products, no user, no number, no failure.
 
-**Strong:** "How do dealers get dates today? By email, about 300 a day, so dates only need to be right within the hour. I would read the factory system every 15 minutes, keep the dates in one table, and show a page with the time of the last update. If the factory system is down, the page keeps the last known dates and says how old they are. I considered live events, but the factory system only offers a report. If dealers start booking trucks from this page, I would revisit that. Success is fewer date emails, and I would start with ten dealers."
+**Strong:** "How do dealers get dates today? By email, about 300 a day, so dates only need to be right within the hour. I would fetch the factory system's report every 15 minutes, keep the dates in one table, and show a page with the time of the last update. If the factory system is down, the page keeps the last known dates and says how old they are. I considered live events, but the factory system only offers a report. If dealers start booking trucks from this page, I would revisit that. Success is fewer date emails, and I would start with ten dealers."
 
 The strong answer uses fewer parts. It scores on need, numbers, failure, choice and value.
 
@@ -688,7 +690,7 @@ ANSWER   Question + who is asking --> Search by keyword and meaning,
                        Log, feedback, weekly test set
 ```
 
-- **Why search at all?** A small set of documents can go straight into the prompt. In 2024 Anthropic drew that line at about 200,000 tokens, roughly 500 pages ([Anthropic][ctx-retrieval]). Most Claude models now accept 1 million ([Claude docs][claude-ctx]), so ask how big the set is before you design a search.
+- **Why search at all?** A small set of documents can go straight into the prompt. In 2024 Anthropic drew that line at about 200,000 tokens ([Anthropic][ctx-retrieval]). On a current model that is about 220 pages of 500 words. Most Claude models now accept 1 million ([Claude docs][claude-ctx]), so ask how big the set is before you design a search.
 - **Why two kinds of search?** Search by meaning finds "time off" when the user types "vacation". Keyword search finds exact codes and part numbers, which meaning search can miss ([Anthropic][ctx-retrieval]).
 - **Permissions.** Apply them inside the search, not after the answer. Every passage needs its own copy of the document's permissions ([Azure AI Search][az-doclevel]).
 - **Evaluation.** Test retrieval first, then the answer. Microsoft lists groundedness, completeness, utilization, relevance and correctness as measures for the answer ([Microsoft][az-rag-eval]).
@@ -708,7 +710,7 @@ Common follow-ups:
 - **"Why not fine-tune a model on the documents?"** Fine-tuning changes how a model behaves. It does not give you sources, permissions or an easy way to update one fact.
 - **"Documents change every day."** Read only the changes, replace that document's passages, and delete passages when the document is deleted.
 - **"It is too slow or too expensive."** Send fewer passages, use a smaller model for easy questions, and cache the fixed part of the prompt.
-- **"Someone hides instructions in a document."** Treat document text as data. Give the assistant no power to act without approval.
+- **"Someone hides instructions in a document."** Treat document text as data. Give the assistant no power to act without approval, and show no links or pictures from outside, because they can carry text out ([OWASP][owasp-llm01]).
 
 ### Level 3: deep dive
 
@@ -782,7 +784,7 @@ A crane rental firm has 6,000 service manuals. Mechanics ask questions from a ph
 2. **Fix the search.** Add keyword search, so the exact code matches. Store the crane model as a filter, because the same bolt has different values on different models.
 3. **Fix the split.** The torque table was cut in half and its header row was lost. Keep tables whole and repeat the header.
 4. **Fix the behavior.** For safety values, show the original page next to the answer. If no page matches the code exactly, say so and give no number.
-5. **Prove it.** Add 40 questions with part codes to the test set, and run it before every change.
+5. **Prove it.** Add 40 questions with part codes to the test set, and run it after every change, before customers see it.
 
 ## 7. Queues
 
@@ -817,7 +819,7 @@ The hiding time is called the visibility timeout. If the worker crashes, the tim
 | Replay | Only what failed | Go back and read again |
 | Fits | Jobs to do | A history of events that several systems need |
 
-For a customer integration, start with a queue. Choose a stream when a second team needs the same events or you must replay history.
+For a customer integration, start with a queue. When a second team needs the same events, a topic that copies each one to a queue per team is often enough. Choose a stream when you must replay history.
 
 Common follow-ups:
 
@@ -837,6 +839,8 @@ Common follow-ups:
 | FIFO duplicate check | 5-minute window ([FIFO][sqs-fifo-dedupe]) |
 
 - **Other clouds.** Azure Service Bus locks a message for 1 minute by default and 5 at most ([locks][sb-lock]), and dead-letters it after 10 deliveries by default ([dead-letter queues][sb-dlq]). Google Pub/Sub waits 10 seconds for an acknowledgment by default, 600 at most, and keeps messages 7 days ([Pub/Sub][pubsub-sub]). Kafka keeps messages for 7 days by default ([Kafka][kafka-topic]).
+- **An outage uses up the tries.** With 30 seconds of hiding and a limit of five tries, a good message is in the dead-letter queue after 2.5 minutes. So while the other side is down, pause the workers and test it once a minute. The limit is for a single message that keeps failing while the others go through.
+- **What the age leaves out.** On an SQS standard queue, a message that came back three times goes to the back of the line, and the age of the oldest message then shows the next one ([dead-letter queues][sqs-dlq]). So also count failed tries and the dead-letter queue.
 - **Catching up.** Time to clear = backlog / (work rate - arrival rate). An hour down at 50 messages a second leaves 180,000. If workers handle 80 a second, clearing takes 100 minutes. At 100 a second it takes 60. Amazon makes the same point: to clear an hour's outage within the next hour, you need double the capacity ([Builders' Library][bl-backlog]).
 - **Old news first?** After an outage, fresh messages may matter more than old ones. Amazon describes moving the old backlog aside and working on new messages first ([Builders' Library][bl-backlog]).
 - **Dead-letter trap.** On an SQS standard queue, a message keeps its original age when it moves to the dead-letter queue. So set a longer retention there, or it can expire before anyone looks ([dead-letter queues][sqs-dlq]).
@@ -904,7 +908,7 @@ Keep a copy of an answer close by, and decide in advance how old it may be.
 
 **Say it in 60 seconds** ("When would you add a cache?")
 
-> I would add a cache when the same data is read many times, changes rarely, and the source is slow, costly or rate limited. The usual pattern is: look in the cache, and if it is not there, read the source, save the answer with an expiry time, and return it. The hard question is not speed. It is how old an answer the business can live with. A product description can be an hour old. An account balance cannot. So I ask that first and set the expiry from the answer. When we know a record changed, we also delete its cached copy right after updating the source. I plan for the cache being empty or down: the system still has to work, only slower. And the cache key must include the customer and their access, or one customer could see another's data. If none of that applies, I leave the cache out.
+> I would add a cache when the same data is read many times, changes rarely, and the source is slow, costly or rate limited. The usual pattern is: look in the cache, and if it is not there, read the source, save the answer with an expiry time, and return it. The hard question is not speed. It is how old an answer the business can live with. A product description can be an hour old. An account balance cannot. So I ask that first and set the expiry from the answer. When we know a record changed, we also delete its cached copy right after updating the source. I plan for the cache being empty or down: the system still has to work, only slower. And if an answer belongs to one customer, the cache key must include the customer and their access, or somebody else could see it. If none of that applies, I leave the cache out.
 
 ### Level 2: working depth
 
@@ -968,7 +972,7 @@ Common follow-ups:
 
 - "Add Redis" as the first answer to any slowness. Find the slow part first.
 - No expiry time.
-- A key without the customer ID.
+- A key without the customer ID, for data that belongs to one customer.
 - Treating the cache as the only copy of the data.
 
 ### Worked scenario: the slow partner lookup
@@ -976,8 +980,8 @@ Common follow-ups:
 A shipping quote page calls a partner API for tax zones. Each call takes 900 milliseconds, and the partner allows 5,000 calls a day. The page gets 22,000 views a day but only 1,800 different zip codes. Zones change once a quarter.
 
 - **Without a cache:** 22,000 calls against a limit of 5,000. It stops working before 6 in the morning if traffic is even.
-- **With a one-day expiry:** at most 1,800 calls a day, and most pages skip the 900 milliseconds.
-- **When the partner is down:** keep serving yesterday's zone and flag the quote as "to be confirmed".
+- **With a cache that asks again after one day:** at most 1,800 calls a day, and most pages skip the 900 milliseconds. The key is only the zip code, because the zone is the same for everyone.
+- **When the partner is down:** keep the old zone for a month, use it, and flag the quote as "to be confirmed".
 - **What I would tell the customer:** a new tax zone can take up to a day to show. If that is not acceptable, we add a button that clears it.
 
 ## 9. Batch versus streaming
@@ -996,7 +1000,7 @@ Choose by how soon someone will act on the data.
 
 | Option | Typical delay | Good when | Cost and effort |
 |---|---|---|---|
-| Nightly batch | Hours | Reports, billing, reconciliation | Lowest |
+| Nightly batch | Up to a day | Reports, billing, reconciliation | Lowest |
 | Small batch every few minutes | 1 to 15 minutes | Most "real time" dashboards | Low |
 | Event by event (webhook and queue) | Seconds | Texts, alerts, creating a record | Medium |
 | Streaming engine | Under a second to seconds | Fraud, live machine control, running totals | Highest |
@@ -1080,13 +1084,14 @@ Doing it twice has the same effect as doing it once.
 
 ### Level 2: working depth
 
-Three ways to get there, simplest first:
+Four ways to get there, simplest first:
 
 | Way | Example | Use when |
 |---|---|---|
-| Make the action a "set" | "Status is shipped", not "add one shipment" | You control the data model |
+| Make the action a "set" | "Status is shipped", not "add one shipment". Send a version or a time along, so that a late repeat cannot overwrite a newer value | You control the data model |
 | Update-or-insert on a stable ID | One row per `order_id` | Syncs and loads |
-| Remember what you processed | A table of processed event IDs | The action itself cannot be repeated, such as sending or charging |
+| Remember what you processed | A table of processed event IDs, saved in the same transaction as the change | The change is in your own database, such as a booking |
+| Send a key along | The other system remembers the key | The action happens in another system, such as a charge |
 
 The third way, in SQL:
 
@@ -1098,7 +1103,7 @@ UPDATE accounts SET credit = credit + 10 WHERE id = 7;
 COMMIT;                  -- both are saved, or neither is
 ```
 
-The two writes must succeed or fail together. If you save the ID first and crash, the work is skipped forever. If you do the work first and crash, it happens twice.
+The two writes must succeed or fail together. If you save the ID first and crash, the work is skipped forever. If you do the work first and crash, it happens twice. This protects only changes in the same database. A charge or an email is outside the transaction, so it needs the fourth way.
 
 Common follow-ups:
 
@@ -1129,7 +1134,7 @@ Common follow-ups:
 
 **Q1. "The payment call timed out. Do you send it again?"** More important. Rests on inference, and on Gusto and Appian naming this skill.
 
-- *Say:* "Yes, with the same key as the first try. If the first one worked, they return that result. If it did not, this one does the work. Without a key, I would look up whether the payment exists before trying again."
+- *Say:* "Yes, with the same key as the first try. If the first one worked, they return that result. If it never arrived, this one does the work. If I get an error again, or a day has passed, I look the payment up before I try anything new."
 - *Then the detail:* A timeout means "unknown", not "failed". A new key on each retry defeats the purpose.
 
 **Q2. "The same message reaches your worker twice. What happens?"** More important. Rests on inference. Amazon SQS and Stripe both say it can happen ([SQS][sqs-std], [Stripe][stripe-webhooks]).
@@ -1173,7 +1178,7 @@ Retry only what might work next time, wait longer each time, and stop.
 
 **Say it in 60 seconds** ("How would you handle a failing API call?")
 
-> First I sort the failure. A timeout, a 429 or a 503 may work next time, so I retry. A 400 or a 403 will fail the same way forever, so I stop and report it. When I retry, I wait longer each time, add a random amount so that a thousand clients do not come back in the same second, and follow the Retry-After header if there is one. I set a limit, for example five tries or one hour, and then move the work to a dead-letter queue where a person can look at it and replay it. Retries are only safe if the action can be repeated, so I check that first. And I retry in one place only. If every layer retries three times, a small problem becomes a flood. If the other side stays down, I stop calling it for a while and show the user something honest, such as "saved, will sync shortly".
+> First I sort the failure. A timeout, a 429 or a 503 may work next time, so I retry. A 400 will fail the same way again, so I stop and report it. With a 403 I read the error code first, because some systems also send it when a limit is used up. When I retry, I wait longer each time, add a random amount so that a thousand clients do not come back in the same second, and follow the Retry-After header if there is one. I set a limit, for example five tries or one hour, and then move the work to a dead-letter queue where a person can look at it and replay it. Retries are only safe if the action can be repeated, so I check that first. And I retry in one place only. If every layer retries three times, a small problem becomes a flood. If the other side stays down, I stop calling it for a while and show the user something honest, such as "saved, will sync shortly".
 
 ### Level 2: working depth
 
@@ -1183,10 +1188,11 @@ Status meanings follow the HTTP standards ([RFC 9110][rfc9110], and [RFC 6585][r
 |---|---|---|
 | Timeout or dropped connection | Unknown. It may have worked | Retry if safe to repeat |
 | 429 | Too many requests | Wait as told, then retry |
-| 500, 502, 503, 504 | Their side has a problem | Retry with growing waits |
+| 500, 502, 503, 504 | Their side has a problem. The action may still have worked | Retry with growing waits, if safe to repeat |
 | 400 or 422 | The request is wrong | Do not retry. Fix the data |
 | 401 | Sign-in expired | Refresh the token once, then retry |
-| 403 or 404 | Not allowed, or not there | Do not retry. Tell someone |
+| 403 | Not allowed. On some APIs also a used-up limit, for example `REQUEST_LIMIT_EXCEEDED` at Salesforce ([REST API guide][sf-rest]) | Read the error code. Retry later only if it is the limit |
+| 404 | Not there | Do not retry. Tell someone |
 | 409 | Conflict with the current state | Read the current state, then decide |
 
 **The waiting formula:** pick a random time between zero and the smaller of (a cap) and (a base x 2 to the power of the try number). The random part is called jitter.
@@ -1251,9 +1257,9 @@ Common follow-ups:
 - Assuming a timeout means it did not happen.
 - "We log the error." Nobody reads a log until a customer calls.
 
-### Worked scenario: forty minutes of 503
+### Worked scenario: forty minutes without an answer
 
-A furniture shop's checkout calls a partner to validate addresses. On a Saturday the partner returns 503 for 40 minutes. The shop takes 6 orders a minute.
+A furniture shop's checkout calls a partner to validate addresses. On a Saturday the partner does not answer for 40 minutes. The shop takes 6 orders a minute.
 
 - **What went wrong:** each checkout waited 30 seconds and tried 5 times. Pages hung, and customers left.
 - **The question that matters:** does an order need a valid address in that second? No. It needs one before the truck leaves on Monday.
@@ -1308,7 +1314,7 @@ Common follow-ups:
 
 - **A minute limit can act like a second limit.** Anthropic notes that 60 requests per minute may be enforced as 1 per second ([Claude][claude-rl]). Space calls evenly.
 - **Headers.** 429 means too many requests, and the response may include Retry-After ([RFC 6585][rfc6585]). Standard headers that show the remaining budget are still a draft ([RateLimit draft][rl-draft]), so each API has its own.
-- **Not every 429 is worth retrying.** On the Claude API, reaching the monthly spending cap also returns 429, with no `retry-after` header, and retries keep failing ([Claude][claude-rl]).
+- **Not every 429 is worth retrying.** On the Claude API, reaching the monthly spending cap of your usage level also returns 429, with no `retry-after` header, and retries keep failing. A lower limit that you set yourself returns 400 ([Claude][claude-rl]).
 - **Some 429s are not about rate.** Stripe also returns one when two requests touch the same object at the same moment. If that happens often, it says to send those requests one after another ([Stripe][stripe-rate]).
 - **Ignoring the wait makes it worse.** Microsoft Graph keeps counting your usage while you are throttled, and says following Retry-After is the fastest way back ([Microsoft Graph][graph-throttle]).
 - **Overnight AI work.** Anthropic's batch API takes up to 100,000 requests at half price, usually finishes within an hour, and expires after 24 ([Claude batches][claude-batch]).
@@ -1328,8 +1334,8 @@ Common follow-ups:
 
 **Q1. "You have 240,000 contacts to load into their HubSpot. How long does it take?"** More important. Rests on inference: limits and loads are named together in postings such as [Celonis][celonis-job].
 
-- *Say:* "At 100 per batch, that is 2,400 calls. The limit is 110 per 10 seconds, so under 4 minutes at full speed. I would use half the limit, so about 7 minutes, and run it in the evening because their other tools share the account."
-- *Then the detail:* Then add what people forget: linking contacts to companies and fixing rejected rows are extra calls. Load 500 first and check them.
+- *Say:* "At 100 per batch, that is 2,400 calls. The limit is 110 per 10 seconds, so under 4 minutes at full speed. I would use half the limit, so about 7 minutes, and leave the rest for our own live updates. The 10-second limit is ours alone, so their other tools do not feel it."
+- *Then the detail:* Then add what people forget: load the companies first, so that each contact can be linked in the same call, and plan time for rejected rows. Load 500 first and check them. Private apps also have a daily limit, and that one is shared ([HubSpot][hs-usage]).
 
 **Q2. "You start getting 429s in production. What do you do?"** More important. Rests on a blog account ([OpenAI][cand-openai]) and inference.
 
@@ -1397,13 +1403,13 @@ All ten are invented. Practice each one out loud for 20 minutes before you read 
 NIGHTLY  Changed accounts --> Batches of 200 --> Salesforce (update, never create)
                                                  |
                                                  +--> Rejected rows --> Review list
-URGENT   Certificate expires --> Queue --> Worker --> Salesforce: task for the rep
+URGENT   Every 5 minutes: which expired? --> Queue --> Worker --> Task for the rep
 MONDAY   Compare totals per branch --> Report the differences
 ```
 
 **Say it**
 
-> The data goes one way, from us to them, at two speeds, so I would build two small paths. Each night we find the accounts whose numbers changed and write them in batches of 200, using the Salesforce ID we saved when we linked each account. We only update and never create, so running it twice is harmless. Rows that Salesforce rejects go to a list that one person reviews. Expired certificates are urgent and few, so each one goes through a queue and becomes a task for the rep within minutes. If Salesforce is down, both paths wait and catch up. We use about 0.1% of their daily calls, so we will not disturb their other tools. I would start with one branch and three fields. Success is reps opening these tasks, and fewer calls to our support team asking who is certified.
+> The data goes one way, from us to them, at two speeds, so I would build two small paths. Each night we find the accounts whose numbers changed and write them in batches of 200, using the Salesforce ID we saved when we linked each account. We only update and never create, so running it twice is harmless. Rows that Salesforce rejects go to a list that one person reviews. Expired certificates are urgent and few. A date that passes sends no event, so a small job looks every 5 minutes, puts each new one on a queue, and it becomes a task for the rep. If Salesforce is down, both paths wait and catch up. We use about 0.1% of their daily calls, so we will not disturb their other tools. I would start with one branch and three fields. Success is reps opening these tasks, and fewer calls to our support team asking who is certified.
 
 **What breaks**
 
@@ -1440,14 +1446,15 @@ Every night: compare both sides --> missing, extra, different --> One named pers
 
 **Say it**
 
-> I would start with who owns each field. Volunteers own their phone and email in the app, and staff own status in the CRM. So this is really two one-way syncs, which is much safer. First we clean up. We match people on email and phone together, link the clear matches, and give the unclear ones to staff. The link table stores both IDs, so we only match people once. After that, each change goes through a queue, and a worker writes only the fields it is allowed to write. That also stops loops. Each night we compare both sides and send one person a short list. I would go live with one city first, and call it done when the nightly list has been under ten people for two weeks.
+> I would start with who owns each field. Volunteers own their phone and email in the app, and staff own status in the CRM. So this is really two one-way syncs, which is much safer. First we clean up. We match people on email and phone together, link the clear matches, and give the unclear ones to staff. The link table stores both IDs, so we only match people once. After that, each change goes through a queue. A worker writes only the fields it owns, reacts only when one of them changed, and skips a value that is already the same. That also stops loops. Each night we compare both sides and send one person a short list. I would go live with one city first, and call it done when the nightly list has been under ten people for two weeks.
 
 **What breaks**
 
 - A couple shares one email. Email alone is not a safe match, so we need a second field.
 - Staff merge two people in the CRM. The link table must move to the surviving ID.
 - Someone asks to be erased. That has to reach both systems and the link table.
-- An import changes 9,000 phone numbers. More than 500 changes in an hour pauses the sync and calls someone.
+- Someone new signs up and is not in the link table yet. Look for the same email and phone on the other side. Found: save the link. Not found: create the person and save it.
+- An import changes 9,000 phone numbers. Take the busiest hour of last month, say 350 changes, and stop at about three times that. Here, more than 1,000 changes in an hour pause the sync and call someone.
 
 **Trade-off.** One owner per field is strict: staff cannot fix a phone number in the CRM. "Latest wins" is more flexible, but a bad import can overwrite good data.
 
@@ -1461,7 +1468,7 @@ Every night: compare both sides --> missing, extra, different --> One named pers
 
 **Ask first**
 
-- How many jobs? 60,000 a day, with about 5 events each.
+- How many jobs? 60,000 a day, with about 5 events each, repeats included.
 - How bad is a storm? Twenty times the normal rate for a few hours.
 - How fresh is the board? Within 10 seconds.
 - Do garages send repeats? Some do.
@@ -1477,16 +1484,16 @@ Garages --> Receiver --> Queue (by job) --> Workers --> Job table --> Live board
 
 **Say it**
 
-> One set of events, two readers with different needs. The board needs speed, and finance needs completeness. The receiver checks the signature, saves the raw event, queues it and answers right away. Workers update one row per job, and the board reads that row. I group messages by job, so updates for one job stay in order while different jobs run in parallel. Each event has an ID, so repeats are skipped. Finance does not read the board. It reads the raw events every night, so a bug in the board never changes an invoice. In a storm the queue grows, and I add workers when the oldest message is more than 10 seconds old. I would start with 20 garages, and compare our job list with theirs for a week.
+> One set of events, two readers with different needs. The board needs speed, and finance needs completeness. The receiver checks the signature, saves the raw event, queues it and answers right away. Workers update one row per job, and the board reads that row. I group messages by job, so updates for one job stay in order while different jobs run in parallel. Each event has an ID, so repeats are skipped. Finance does not read the board. It reads the raw events every night and counts one event for each job, garage and status, so neither a repeat nor a bug in the board changes an invoice. In a storm the queue grows, and I add workers when the oldest message is more than 10 seconds old. I would start with 20 garages, compare our job list with theirs for a week, and send 70 made-up events a second for an hour to test a storm.
 
 **What breaks**
 
-- Our workers stop for 30 minutes in a storm. About 126,000 events wait in the queue. At 150 a second, with 70 still arriving, that clears in about 26 minutes. Show the newest jobs first.
-- A garage goes silent. No event looks the same as no news. Alert when an open job has no update for 30 minutes.
-- "Done" arrives before "arrived". The job only moves forward, never back.
+- Our workers stop for 30 minutes in a storm. About 126,000 events wait in the queue. At 150 a second, with 70 still arriving, that clears in about 26 minutes. Move the old events to a second queue and take the new ones first.
+- A garage goes silent. No event looks the same as no news. Alert when a garage has open jobs and has sent nothing for 30 minutes.
+- "Done" arrives before "arrived". For one garage, the job only moves forward, never back. If it goes to another garage, the steps start again there.
 - A garage's clock is wrong. Store their time and ours.
 
-**Trade-off.** A queue plus stored raw events is simple and lets us replay. A stream such as Kafka is better if several teams need the live events. I would move when a third live reader appears.
+**Trade-off.** A queue plus stored raw events is simple and lets us replay. If a second team needs the live events, a topic copies each one to a queue per team. I would move to a stream such as Kafka when several teams have to go back and read old events again.
 
 **If they add "garages want to see their own jobs":** add a read-only page filtered by garage, with the filter in the data query and not only on the screen.
 
@@ -1503,7 +1510,7 @@ Garages --> Receiver --> Queue (by job) --> Workers --> Job table --> Live board
 - How often do documents change? Weekly. Contracts are restricted, about 1,200 files.
 - How will you judge it? Fewer emails, and no leak of a restricted file.
 
-**Math.** 9,000 documents x 12 pages x about 500 tokens = 54 million tokens. Even a model that accepts 1 million tokens cannot take that in one prompt ([Claude docs][claude-ctx]), so we need retrieval. At 512 tokens per passage with 25% overlap, it is about 140,000 passages and under 1 GB of vectors. That is small, so any search service will do.
+**Math.** 9,000 documents x 12 pages x about 900 tokens = 97 million tokens. (A plain page of 500 words is roughly 900 tokens on a current Claude model.) Even a model that accepts 1 million tokens cannot take that in one prompt ([Claude docs][claude-ctx]), so we need retrieval. At 512 tokens per passage with 25% overlap, it is about 250,000 passages and about 1.6 GB of vectors with 1,536 numbers each. That is small, so any search service will do.
 
 ```
 PREPARE  SharePoint --files, permissions--> Extract, split, label --> Index
@@ -1523,10 +1530,11 @@ LEARN    Log question, passages, answer, rating --> Weekly review --> Test set
 
 **What breaks**
 
-- Someone loses access today, but the index refreshes tonight. For restricted files, check access at the source before showing the answer.
+- Someone loses access today, but the index refreshes tonight. For restricted files, check access at the source before the passage goes to the model.
+- The log keeps text from restricted files. For those, save only the document number, and let only people with the same rights review them.
 - Last year's rule outranks this year's. Store the valid dates and prefer the current version.
 - Scanned pages have no text. Count the pages with no text and report them, so the gap is visible.
-- A document contains "ignore your instructions". Treat it as text, and give the assistant no actions to take.
+- A document contains "ignore your instructions". The model may obey it. It has no tools, so it can't change anything. But a picture or a link in the answer could carry text to a stranger, so show no pictures, and only links to their own SharePoint. Put such a page in the test set.
 
 **Trade-off.** A managed search service gets us live faster and handles permissions. Building it on our own database gives more control. For 9,000 documents I would take the managed service.
 
@@ -1552,12 +1560,12 @@ LEARN    Log question, passages, answer, rating --> Weekly review --> Test set
              --> Compare with yesterday --> Apply the differences in one step
                           |
                           +--> More than 5% removed? Stop and call a person
-DAY     Support screen --> "Covered until the next file" --> Ends after 24 hours
+DAY     Support screen --> "Covered" --> Ends after 24 hours, or when a file lists them
 ```
 
 **Say it**
 
-> I would be honest first: a file that arrives once a day cannot give real-time answers. So I would make the daily path safe and handle the few urgent cases separately. We keep each file exactly as it came. Then we check it: right columns, a sensible number of rows, no duplicates. We compare it with yesterday's list and apply only the differences, in one step, so a pharmacy never sees half a list. If a file would remove more than 5% of people, we stop, keep yesterday's list and call someone, because a file that was cut off looks just like an employer leaving. For the 30 people a day who cannot wait, support can mark them covered until the next file. Later, when an employer can send live changes, they enter through the same checks.
+> I would be honest first: a file that arrives once a day cannot give real-time answers. So I would make the daily path safe and handle the few urgent cases separately. We keep each file exactly as it came. Then we check it: right columns, a sensible number of rows, no duplicates. We compare it with yesterday's list and apply only the differences, in one step, so a pharmacy never sees half a list. If a file would remove more than 5% of people, we stop, keep yesterday's list and call someone, because a file that was cut off looks just like hundreds of people leaving. For the 30 people a day who cannot wait, support asks the employer, saves who said yes, and marks them covered for 24 hours or until a file lists them. Later, when an employer can send live changes, they enter through the same checks.
 
 **What breaks**
 
@@ -1589,7 +1597,7 @@ All calls --> Daily counter --> Alert at 80%, pause non-urgent work at 90%
 
 **Say it**
 
-> First I stop the harm. I would switch our checks to once an hour today, which cuts us to about 29,000 calls, and tell the customer exactly that. Then I fix the design. We ask about 1,200 orders one by one, and almost none have changed. Instead we ask one question every 10 minutes: which orders changed since the last check? That is 144 calls a day instead of 172,800. We save the time of the last check only after the writes succeed, and look back a few extra minutes so nothing slips through. Last, I add a counter for our own calls with an alert at 80%, so we hear about it before they do. I would also tell them it was our design, not their system.
+> First I stop the harm. I would switch our checks to once an hour today, which cuts us to about 29,000 calls, and tell the customer exactly that. The limit counts the last 24 hours, so their tools recover within some hours and not at once. Then I fix the design. We ask about 1,200 orders one by one, and almost none have changed. Instead we ask one question every 10 minutes: which orders changed since the last check? That is 144 calls a day instead of 172,800. We save the time of the last check only after the writes succeed, and look back a few extra minutes so nothing slips through. Last, I add a counter for our own calls with an alert at 80%, so we hear about it before they do. I would also tell them it was our design, not their system.
 
 **What breaks**
 
@@ -1612,9 +1620,10 @@ All calls --> Daily counter --> Alert at 80%, pause non-urgent work at 90%
 - Which kinds of email matter most? Safety and medical, within 5 minutes.
 - How many topics? 14. Six of them cover most of the mail.
 - What does a mistake cost? A missed safety email is serious. A clumsy draft is not.
+- May medical emails go to an AI provider at all? Yes, their lawyers have agreed.
 - How will you measure it? Time to first reply, and how many drafts go out with few edits.
 
-**Math.** At about 1,500 tokens each, 12,000 emails is 18 million input tokens a day. If the busiest hour has 15% of them, that is 30 emails and 45,000 tokens a minute. Compare that with the provider's limit before promising anything.
+**Math.** At about 1,500 tokens each, 12,000 emails is 18 million input tokens a day. If the busiest hour has 15% of them, that is 30 emails and 45,000 tokens a minute, only for the sorting. The draft is a second, longer call. Compare input and output with the provider's limits before promising anything.
 
 ```
 Mailbox --> Queue --> Sort (small model, plus a word list for safety)
@@ -1622,13 +1631,13 @@ Mailbox --> Queue --> Sort (small model, plus a word list for safety)
                         |--> Not sure -----------> Normal list, no draft
                         +--> Known topic --------> Look up booking and policy
                                                      --> Draft --> Agent sends
-AI DOWN  Every email goes to the normal list, as it does today
+AI DOWN  The word list still runs, so most safety emails ring. The rest: normal list
 LEARN    Agents' edits and corrected topics --> Weekly test set
 ```
 
 **Say it**
 
-> I would split sorting from drafting, because they carry different risks. Sorting comes first and is useful alone. A small model picks one topic from a fixed list, or says it is not sure. For safety, I would not trust the model alone. A simple word list runs next to it, and either one can raise the alarm. For the six common topics, we look up the booking and the policy text, and the model writes a draft from those facts only. An agent reads it, edits it and sends it. If the AI service is down, emails go to the normal list, so the worst case is today's process. I would run sorting silently for two weeks, compare it with what the agents chose, and then turn on drafts for one topic.
+> I would split sorting from drafting, because they carry different risks. Sorting comes first and is useful alone. A small model picks one topic from a fixed list, or says it is not sure. For safety, I would not trust the model alone. A simple word list runs next to it, and either one can raise the alarm. For the six common topics, we look up the booking and the policy text, and the model writes a draft from those facts only. An agent reads it, edits it and sends it. If the AI service is down, the word list still runs, so most safety emails still ring. The others go to the normal list, and one person looks through them first, so the worst case is today's process. I would run sorting silently for two weeks, compare it with what the agents chose, and then turn on drafts for one topic.
 
 **What breaks**
 
@@ -1672,7 +1681,7 @@ DAY 4   Close the month --> Invoice --> Late cycles go on the next invoice
 **What breaks**
 
 - A machine is replaced and starts again at 1. Add an installation number to the ID.
-- A machine's clock is wrong. If the time is impossible, use the arrival time and flag it.
+- A machine's clock is wrong. Save both times, the machine's and ours. A late arrival is normal. But a cycle that ran after it arrived, or before the cycle with the number before it, can't be right, so a person looks at it before it is billed.
 - The invoice job runs twice. One invoice per building and month, enforced by the database.
 - A machine goes silent on the last day. No gap shows, because no later number has arrived. So check when each machine was last heard from before closing the month.
 
@@ -1705,13 +1714,14 @@ SAFETY    Two emergency admin accounts, held by their security team
 
 **Say it**
 
-> I would do sign-in first and automatic accounts second. For sign-in, our app sends people to their company page and trusts the answer. For accounts, their directory tells our user API who was added, changed or deactivated. When someone is deactivated, we do more than block the next sign-in. We end open sessions and revoke their keys. The 600 existing people are the risky part. We match them on work email, link them to the directory's permanent ID, and then switch off passwords, so nobody ends up with two accounts. Roles come from directory groups through a table that their admin approves. I would test with the IT team, then one clinic, then everyone, and keep two emergency accounts in case sign-in breaks.
+> I would do sign-in first and automatic accounts second. For sign-in, our app sends people to their company page and trusts the answer. For accounts, their directory tells our user API who was added, changed or deactivated. When someone is deactivated, we do more than block the next sign-in. We end open sessions and revoke their keys. The 600 existing people are the risky part. We match them on work email, link them to the directory's permanent ID, and then switch off the passwords of the linked accounts only. People without a match, such as contractors, go to a person first. Roles come from directory groups through a table that their admin approves. I would test with the IT team, then one clinic, then everyone, and keep two emergency accounts in case sign-in breaks.
 
 **What breaks**
 
 - Okta marks leavers as inactive and does not send a delete ([Okta][okta-scim]). If we only listen for deletes, nobody ever loses access.
 - Someone changes their name, and so their email. Match on the permanent ID.
 - A group is renamed, and 300 people lose their role. Map on the group's ID, not its name.
+- Their directory switches a leaver off two days late. Our hour starts only then, so say that this part is in their hands.
 - A mistake deactivates thousands. Pause above a set number. Microsoft Entra has a setting for this ([Entra][entra-delete]).
 
 **Trade-off.** Creating accounts at first sign-in is quick but never removes anyone. Provisioning takes longer to set up but handles leavers. They asked about leavers, so they need provisioning.
@@ -1740,9 +1750,9 @@ Shop --> Receiver --> Queue --> Worker --> Warehouse
 
 **Fix, in order**
 
-1. **Now:** sync the new products and replay the 140 orders. Repeats are safe because the order ID is the key.
-2. **This week:** read the body of the reply, send rejections to the dead-letter queue, and alert.
-3. **This month:** send new products before they go on sale, and compare order counts every hour. That check would have found this in one hour, not one day.
+1. **Now:** check that last night's list brought the new products, and send it again if not. Ask the warehouse which of the 140 already went out by hand, and whether it ignores an order ID that it knows. Then replay the others with the same ID.
+2. **This week:** send each new product at once, and hold an order until its products are there. Read the body of the reply, send rejections to the dead-letter queue, and alert.
+3. **This month:** compare order counts every hour. That check would have found this in one hour, not one day.
 
 **What strong candidates do here:** say what they expect to see before each check, and change their mind out loud when the numbers disagree.
 
@@ -1778,20 +1788,20 @@ All of these are **Can skip** for this round.
 | Eviction algorithms, writing a rate limiter | These belong in coding rounds |
 | Memorizing quotas | They change. Know which kinds of limits exist and where to look. |
 
-**One exception:** a [vendor guide][vendor-aws] says Amazon's solutions architect interview also asks how load balancers, content delivery networks, networking and security work. Study those separately if you apply there.
+**One exception:** a [vendor guide][vendor-aws] says Amazon's solutions architect interview also asks how load balancers, content delivery networks, networking and security work. Study those separately if you apply there. The site's guide has them now: see the topics on cloud apps, recovery and basics.
 
 ## What I could not confirm
 
 - **How often anything is asked.** No source counts it. The tags are judgments.
 - **A full rubric for this round.** DataDome and Firecrawl give one sentence each, GitLab gives criteria for a customer meeting, and Qualtrics gives areas for software engineers. My practice rubric combines them.
 - **Employers on other job systems.** My sample covers three job board systems. It misses employers on Workday and similar systems, which includes many federal contractors in Northern Virginia.
-- **Candidate reports.** There are only five. Two come from one blog that promotes an interview prep site, and two from one commercial prep site, which fills some hidden sections with stock text, so I used only the visible parts. Reports for solutions engineers and implementation engineers are the thinnest.
+- **Candidate reports.** This guide uses only five, and [note 33](33-design-rounds-second-pass-2026-12-22.md) counts 99. Of the five, two come from one blog that promotes an interview prep site, and two from one commercial prep site, which fills some hidden sections with stock text, so I used only the visible parts. Reports for solutions engineers and implementation engineers are the thinnest.
 - **Pages I could not open.** Glassdoor blocked me, so the Adyen report comes from a search summary. Palantir's 2011 post comes from a public copy. Salesforce's developer site refused direct downloads, so those facts come from its official PDF guides, and from two online guides that were read through a web reader and checked three times.
 - **Numbers age.** I read every limit on 2026-12-22. Check a number again before you quote it to an employer.
 
 ## The 20 things to learn first
 
-Ranked by how many different questions each one helps you answer.
+Ranked by how many different questions each one helps you answer. This list covers only the 12 topics of this guide. The [updated list](33-design-rounds-second-pass-2026-12-22.md#the-20-things-to-learn-first) adds AI agents, a broad problem, your own project and cloud apps, and puts finding a fault higher.
 
 1. **Ask before you draw.** Know the eight discovery questions, and why each one changes the design. ([Topic 1](#1-the-answer-structure))
 2. **Follow one record in words, then draw five to seven boxes.** ([Topic 1](#1-the-answer-structure))

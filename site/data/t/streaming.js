@@ -24,11 +24,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "flink-window"
     ],
     "topics": [
-      "streaming"
+      "streaming",
+      "design"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "from": [
       "data-ai-prep:batch-vs-streaming"
     ]
@@ -536,17 +541,20 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "streaming",
-      "spark"
+      "spark",
+      "design"
     ],
     "roles": [
       "data-ai",
-      "support"
+      "support",
+      "solutions"
     ],
     "from": [
       "data-ai-prep:stream-watermark"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "solutions": "less"
     }
   },
   {
@@ -609,11 +617,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "streaming-checkpoint"
     ],
     "topics": [
-      "streaming"
+      "streaming",
+      "design"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "from": [
       "data-ai-prep:exactly-once-semantics"
     ]

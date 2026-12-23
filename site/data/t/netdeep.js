@@ -566,13 +566,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "vpc-peering"
     ],
     "topics": [
-      "netdeep"
+      "netdeep",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "solutions": "less"
     },
     "from": [
       "support-interview:privatelink"

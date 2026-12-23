@@ -156,10 +156,15 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "dai-dbg-s05",
     "type": "debug",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "topics": [
-      "llm"
+      "llm",
+      "design"
     ],
     "title": "RAG bot quotes an old wire fee with confidence",
     "area": "LLM / RAG",

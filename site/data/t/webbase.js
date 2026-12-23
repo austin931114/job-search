@@ -170,13 +170,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "symmetric-encryption"
   ],
   "topics": [
-   "webbase"
+   "webbase",
+   "design"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "solutions": "less"
   },
   "from": [
    "support-reports:password-hash"

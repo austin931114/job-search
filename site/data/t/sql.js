@@ -1225,16 +1225,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "sql",
-      "databases"
+      "databases",
+      "design"
     ],
     "roles": [
       "data-ai",
       "support",
-      "bi-ae"
+      "bi-ae",
+      "solutions"
     ],
     "imp": {
       "support": "more",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "solutions": "less"
     },
     "from": [
       "data-ai-prep:join-fan-out"

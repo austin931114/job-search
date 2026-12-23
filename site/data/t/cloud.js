@@ -553,17 +553,20 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "lakeflow-pipelines"
     ],
     "topics": [
-      "cloud"
+      "cloud",
+      "design"
     ],
     "roles": [
       "data-ai",
-      "bi-ae"
+      "bi-ae",
+      "solutions"
     ],
     "from": [
       "data-ai-prep:medallion-architecture"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "solutions": "less"
     }
   },
   {

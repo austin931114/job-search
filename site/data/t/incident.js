@@ -58,15 +58,18 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "short": "Code that stops calling a broken service for a while, so that the service can recover and nobody waits for nothing.",
   "vs": "A retry tries again. A circuit breaker stops trying.",
   "topics": [
-   "support"
+   "support",
+   "design"
   ],
   "roles": [
    "support",
-   "devops"
+   "devops",
+   "solutions"
   ],
   "imp": {
    "support": "more",
-   "devops": "more"
+   "devops": "more",
+   "solutions": "less"
   },
   "from": [
    "support-interview:circuit-breaker"

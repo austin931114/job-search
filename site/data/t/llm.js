@@ -26,12 +26,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "llm",
-      "aiml"
+      "aiml",
+      "design"
     ],
     "roles": [
       "data-ai",
-      "support"
+      "support",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "from": [
       "data-ai-prep:llm-token",
       "aws-support-prep:model-token"
@@ -172,11 +177,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "tool-use"
     ],
     "topics": [
-      "llm"
+      "llm",
+      "design"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "from": [
       "data-ai-prep:prompt-caching"
     ]
@@ -207,12 +217,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "llm",
-      "aiml"
+      "aiml",
+      "design"
     ],
     "roles": [
       "data-ai",
-      "support"
+      "support",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "from": [
       "data-ai-prep:rag-chunking",
       "aws-support-prep:chunking"
@@ -281,11 +296,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "embedding"
     ],
     "topics": [
-      "llm"
+      "llm",
+      "design"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "from": [
       "data-ai-prep:hybrid-search"
     ]
@@ -439,17 +459,20 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "llm",
-      "aitools"
+      "aitools",
+      "design"
     ],
     "roles": [
       "data-ai",
-      "support"
+      "support",
+      "solutions"
     ],
     "from": [
       "data-ai-prep:agentic-loop"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "solutions": "more"
     }
   },
   {
@@ -641,17 +664,20 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "llm",
-      "aitools"
+      "aitools",
+      "design"
     ],
     "roles": [
       "data-ai",
-      "support"
+      "support",
+      "solutions"
     ],
     "from": [
       "data-ai-prep:least-privilege-agent"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "solutions": "more"
     }
   },
   {
@@ -678,17 +704,20 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "llm",
-      "aitools"
+      "aitools",
+      "design"
     ],
     "roles": [
       "data-ai",
-      "support"
+      "support",
+      "solutions"
     ],
     "from": [
       "data-ai-prep:mcp"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "solutions": "less"
     }
   },
   {

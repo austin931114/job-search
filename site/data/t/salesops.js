@@ -215,11 +215,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "vs": "Insert always creates; update needs the Salesforce id.",
     "test": "Upsert makes a load safe to rerun.",
     "topics": [
-      "salesops"
+      "salesops",
+      "design"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "from": [
       "sales-ops-takehome:upsert"
     ]

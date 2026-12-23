@@ -1282,11 +1282,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "vpc"
     ],
     "topics": [
-      "aws-core"
+      "aws-core",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "from": [
       "aws-support-prep:availability-zone"
     ]
@@ -2133,11 +2138,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "backup-and-restore"
     ],
     "topics": [
-      "aws-core"
+      "aws-core",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "from": [
       "aws-support-prep:rto"
     ]
@@ -2163,11 +2173,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "replication"
     ],
     "topics": [
-      "aws-core"
+      "aws-core",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "from": [
       "aws-support-prep:rpo"
     ]
@@ -2249,11 +2264,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "backup-and-restore"
     ],
     "topics": [
-      "aws-core"
+      "aws-core",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "from": [
       "aws-support-prep:pilot-light"
     ]
@@ -2277,11 +2297,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "multi-site-active-active"
     ],
     "topics": [
-      "aws-core"
+      "aws-core",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "from": [
       "aws-support-prep:warm-standby"
     ]
@@ -2367,11 +2392,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "service-quota"
     ],
     "topics": [
-      "aws-core"
+      "aws-core",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "from": [
       "aws-support-prep:exponential-backoff"
     ]

@@ -124,15 +124,18 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cloudwatch"
     ],
     "topics": [
-      "deploy"
+      "deploy",
+      "design"
     ],
     "roles": [
       "support",
-      "devops"
+      "devops",
+      "solutions"
     ],
     "imp": {
       "support": "more",
-      "devops": "more"
+      "devops": "more",
+      "solutions": "more"
     },
     "from": [
       "support-deploy:canary-deployment"
@@ -230,15 +233,18 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "lambda-alias"
     ],
     "topics": [
-      "deploy"
+      "deploy",
+      "design"
     ],
     "roles": [
       "support",
-      "devops"
+      "devops",
+      "solutions"
     ],
     "imp": {
       "support": "more",
-      "devops": "more"
+      "devops": "more",
+      "solutions": "more"
     },
     "from": [
       "support-deploy:rollback"
@@ -392,15 +398,18 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "canary-deployment"
     ],
     "topics": [
-      "deploy"
+      "deploy",
+      "design"
     ],
     "roles": [
       "support",
-      "devops"
+      "devops",
+      "solutions"
     ],
     "imp": {
       "support": "less",
-      "devops": "less"
+      "devops": "less",
+      "solutions": "less"
     },
     "from": [
       "support-deploy:feature-flag"

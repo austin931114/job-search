@@ -1,0 +1,128 @@
+// Solution design interview guide, part 2: the 20 things to learn first, the four kinds of follow-up, what a sentence from the
+// customer asks of your design, and the five steps of an answer.
+(function () {
+  var G = window.INTERVIEW.design;
+  G.ideas = [
+    { imp: "more", t: "The five steps, out loud.",
+      d: "Repeat the need, follow one record, draw three to five boxes, break it, choose. It works for every prompt. Practice it with three different prompts, until you no longer think about the order. [[palantir qualtrics]]" },
+    { imp: "more", t: "Good questions, then stop.",
+      d: "Who, how often, how much, which systems, what does a mistake cost, by when. Stop after 5 to 8 minutes. Say your assumptions, follow one record, then draw. [[workos accounts]]" },
+    { imp: "more", t: "A choice in four parts.",
+      d: "What I take, what I do not take, why, and what would change my mind. Trade-offs or pushback are in 14 of our 56 reports and exercises. [[accounts]]" },
+    { imp: "more", t: "An AI agent with limits.",
+      d: "Start with fixed steps. Use an agent only if the way differs from case to case. Few tools, a step limit, a time limit, a cost limit, and a person for the rest. An AI system is the most common subject: 18 of 56. [[accounts anth_agents az_agents]]" },
+    { imp: "more", t: "An assistant over documents.",
+      d: "Collect, split, search, rank, answer with a source. The rights of the person belong inside the search, not after the answer. [[ctx_retrieval az_doclevel]]" },
+    { imp: "more", t: "Present it and defend it.",
+      d: "Recommendation first, one real case from start to end, two options you rejected, one weak point you name yourself. A presentation or a defense is in 12 of our 56. [[accounts algolianext]]" },
+    { imp: "more", t: "Connect a CRM, one owner for each field.",
+      d: "A stable ID on both sides, a list of fields with one owner each, only changes, and a report of what did not match. APIs or integrations are in 62% of the 269 postings. [[postings hs_map]]" },
+    { imp: "more", t: "A broad problem with no system in it.",
+      d: "\"Our pools are full on some days and empty on others.\" Choose one person and one number. Say which data you need and how the lists join. Then the smallest test, for two weeks. A broad problem is in 7 of our 56, most often at Palantir. [[accounts palantir]]" },
+    { imp: "more", t: "Your own project, told like a design.",
+      d: "The need, one record from start to end, your part, one choice, what broke, one number. 18 of the 69 reports that we read on aced.io mention it, and it is the one round you can write in advance. [[accounts]]" },
+    { imp: "more", t: "Find the fault.",
+      d: "Who, since when, what changed, one record. In 8 of our 56 you get a system that somebody else built, and all 8 are for forward deployed roles, one of them shared with solutions engineers. [[accounts sre_trouble]]" },
+    { imp: "more", t: "From a demo to real use.",
+      d: "Rights, keys, repeats, tests, an alarm, limits, a way back, the next customer. Name the two that matter most here. Four of our 16 employer exercises ask for it or for what you would improve, and four more candidates wrote about it on their own. [[accounts diagrid]]" },
+    { imp: "more", t: "The event chain.",
+      d: "Webhook, quick \"received\", queue, worker, database, and a nightly check that finds what got lost. Draw it from memory. [[stripe_webhooks sqs_std]]" },
+    { imp: "more", t: "Safe to try again.",
+      d: "A key that belongs to the business action, saved together with the result. Then try again for timeouts, 429 and 503, if the call is safe to repeat. Not for 400. Read the reason of a 403 first, because it can mean a used-up limit. Longer waits, an end, then a dead-letter queue and an alert. [[bl_idem bl_retries rfc6585 sqs_dlq]]" },
+    { imp: "more", t: "A test set before the launch.",
+      d: "20 to 50 real cases with the right result. Check the result in the system, not only what the AI wrote. Run it again after every change, before customers see it. [[anth_evals]]" },
+    { imp: "more", t: "Who may see what.",
+      d: "Sign-in says who you are. Rights say what you may do. The check happens on the server, and the customer's ID comes from the session. WorkOS and Cassi both name this among the things they judge. [[workos cassi]]" },
+    { imp: "more", t: "Prove that both sides match.",
+      d: "Counts and sums for each day, then the list of differences. Show a gap, never hide it. [[cassi]]" },
+    { imp: "more", t: "The web app that stays up.",
+      d: "Two zones, a load balancer, servers that remember nothing, a standby database, files in storage, slow work on a queue. For an architect role, learn this third: one prep site lists 17 design questions for architects, and about nine are about a web or cloud app. [[qlist_sa]]" },
+    { imp: "more", t: "The security review.",
+      d: "Which data, where, who sees it, how long, who else gets it. Security or compliance is in a quarter of the 269 postings, and in 40% of the 67 for architects, customer engineers and applied AI roles. [[postings]]" },
+    { imp: "more", t: "Launch in steps, with a way back.",
+      d: "One team, a number that says \"go on\", a number that says \"stop\", a switch you have tried, and a handover. A proof of concept or a pilot is in 53% of the 269 postings. [[postings sre_canary]]" },
+    { imp: "more", t: "What it is worth.",
+      d: "Hours x price x how often, compared with the cost. End every design with one number that should move. Value, return or cost is in 39% of the 269 postings. [[postings a_amzfde]]" }
+  ];
+
+  G.patternLines = [
+    { t: "1. A vague customer problem", d: "\"Let me say it back.\" Then: who has it, how often, what does it cost, and one real case from last week." },
+    { t: "2. What happens when it breaks?", d: "Three parts: what the user sees, where the work waits, who notices and how it heals." },
+    { t: "3. Why this and not that?", d: "What I took, what I did not take, the reason from your numbers, and what would change my mind." },
+    { t: "4. Now we change one thing", d: "What stays, what breaks first, and the smallest change that repairs it." }
+  ];
+
+  G.symptoms = [
+    { imp: "more", see: "Everyone may see everything", check: "\"Salaries and contracts too? And other customers' data?\"",
+      do: "A rule for each role, checked on the server, and inside the search", s: "owasp_authz az_doclevel" },
+    { imp: "more", see: "Their system is slow, and sometimes down", check: "\"Does a person wait for this answer?\"",
+      do: "Nobody waits: a queue. Someone waits: a copy that may be a little old, and a short timeout" },
+    { imp: "more", see: "We must never lose an order", check: "\"How do you find a lost one today?\"",
+      do: "Save first, then answer. Failed messages in one place with an alert, and a nightly comparison", s: "sqs_dlq" },
+    { imp: "more", see: "Sometimes it comes twice", check: "\"What does the second one do today?\"",
+      do: "A stable ID with a unique key, so that the second one does nothing", s: "bl_idem" },
+    { imp: "more", see: "The totals do not match", check: "\"May I see one record that differs?\"",
+      do: "A comparison for each day, and a list of the differences that a person reads", s: "cassi" },
+    { imp: "more", see: "We have 200 customers on it", check: "\"What would happen if one saw another's data?\"",
+      do: "The customer's ID from the sign-in in every query, a fair share for each, settings and not copies", s: "owasp_tenant" },
+    { imp: "more", see: "The AI must not make mistakes", check: "\"What does one mistake cost? How often do people make it today?\"",
+      do: "A source for each answer, \"I don't know\", a person for the expensive cases, and a test set", s: "anth_evals" },
+    { imp: "more", see: "Let the agent do all of it", check: "\"Which of these steps can't be undone?\"",
+      do: "A short list of tools, limits in code, approval above an amount", s: "llm06" },
+    { imp: "more", see: "How do we know that it works?", check: "\"What would you count by hand to believe it?\"",
+      do: "One number before and after, a test set, a pilot with one team" },
+    { imp: "more", see: "It worked yesterday", check: "\"Who is affected, since when, and what changed?\"",
+      do: "No new design. Follow one record, find the step that lost it", s: "sre_monitor" },
+    { imp: "more", see: "Legal has to approve this", check: "\"Who exactly? What did they turn down last time?\"",
+      do: "One page: which data, where it goes, who sees it, how long it stays" },
+    { imp: "more", see: "The launch will be on TV", check: "\"How many people in the first ten minutes?\"",
+      do: "More copies before it starts, pages near the users, and one rule that must hold, for example never sell more than you have", s: "cloudfront" },
+    { imp: "more", see: "Our numbers are bad. What would you build?", check: "\"For whom, and which number should move first?\"",
+      do: "One person, one number, the data you already have, and a test of two weeks. No system yet", s: "palantir" },
+    { imp: "more", see: "Nice demo. Can we use it on Monday?", check: "\"What is the worst thing it could do on Monday?\"",
+      do: "That thing gets a rule in code and a person first. Then rights, keys, tests and an alert", s: "diagrid" },
+    { imp: "more", see: "We need it by Friday", check: "\"What happens on Friday?\"",
+      do: "One small part that works on Friday, and a date for the rest" },
+    { imp: "less", see: "It has to be real time", check: "\"What do you do in the minute after the number changes?\"",
+      do: "Often a small job every few minutes. Events only if someone acts within seconds" },
+    { imp: "less", see: "Our users sign in with an email", check: "\"Do you want to run that yourself, or rent it?\"",
+      do: "A rented sign-in service, or: a slow hash, a protected cookie, a link that works once, a second factor, a limit on tries", s: "owasp_pass" },
+    { imp: "less", see: "There is no API", check: "\"What can it export, how often, and who starts it?\"",
+      do: "A file with a date, a count and a sum, checked before it is loaded" },
+    { imp: "less", see: "Our data can't leave our network", check: "\"All of it, or some? Who made that rule?\"",
+      do: "The part that touches the data runs in their cloud. A private connection for the rest", s: "privatelink" },
+    { imp: "less", see: "One hour down costs us $50,000", check: "\"Which part? And how much data may be lost?\"",
+      do: "A standby in a second zone, and a restore you have tried with a clock", s: "aws_dr" },
+    { imp: "less", see: "We are replacing the old system", check: "\"Until when can we go back, and what do we lose then?\"",
+      do: "A rehearsal, both side by side, one person who decides go or no-go" }
+  ];
+
+  G.method = { intro: "They can only judge what you say. These five steps work for every prompt in this guide, with a pen or without.",
+    steps: [
+      { imp: "more", t: "Repeat the need.", d: "One sentence with a person, a problem and a number. Then six to eight questions. Then say what you assume." },
+      { imp: "more", t: "Follow one record.", d: "Take one order, one call or one question. Tell what happens to it from start to end, before you draw a box." },
+      { imp: "more", t: "Draw three to five boxes.", d: "Name each box after its job. Write on each arrow what moves, and how often." },
+      { imp: "more", t: "Break it.", d: "The other side is down. It comes twice. Someone may not see it. Say what the user sees and who notices." },
+      { imp: "more", t: "Choose, and give something up.", d: "One choice, the option you did not take, the reason, and what would change your mind. End with the number that should move." }
+    ],
+    table: { title: "Forty-five minutes, planned", head: ["Minutes", "What you do", "You are done when"],
+      rows: [
+        ["0 to 8", "Questions and assumptions", "You can say the goal in one sentence, and they nod"],
+        ["8 to 13", "Follow one record", "Every system has been named once"],
+        ["13 to 25", "Draw and explain", "Someone new could tell the story from the drawing"],
+        ["25 to 35", "Break it: down, twice, wrong rights, too much", "Each failure has a place where the work waits"],
+        ["35 to 40", "One or two choices", "You named what you gave up"],
+        ["40 to 45", "First version, the number, their questions", "You asked: \"What worries you most?\""]
+      ] },
+    phrases: [
+      "\"Let me repeat the goal, so that we design the right thing.\"",
+      "\"I will assume 500 orders a day. Stop me if that is far off.\"",
+      "\"Before I draw, let me follow one order from start to end.\"",
+      "\"The simplest thing that could work is this. Now let me try to break it.\"",
+      "\"I have not used that product. I know what the box has to do, and I would check these two limits first.\"",
+      "\"That is a fair point. I would change this box, and keep the rest.\"",
+      "\"There are two ways. I would take the first one, because your team is three people.\"",
+      "\"What did I leave out that matters to you?\""
+    ],
+    tip: "The minutes are our own split, not an employer's. For a 30-minute round, cut the questions to five minutes and make one choice. If they ask for no drawing, say the boxes in order: \"First, then, at the end.\"" };
+})();

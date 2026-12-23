@@ -566,11 +566,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "game-day"
     ],
     "topics": [
-      "support"
+      "support",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "from": [
       "aws-support-prep:runbook"
     ]
@@ -771,11 +776,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "post-incident-analysis"
     ],
     "topics": [
-      "support"
+      "support",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "from": [
       "aws-support-prep:root-cause"
     ]

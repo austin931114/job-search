@@ -334,14 +334,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "ddb-secondary-index"
     ],
     "topics": [
-      "databases"
+      "databases",
+      "design"
     ],
     "roles": [
       "support",
-      "devops"
+      "devops",
+      "solutions"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "solutions": "less"
     },
     "from": [
       "aws-support-prep:db-index"
@@ -699,14 +702,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "rds-proxy"
     ],
     "topics": [
-      "databases"
+      "databases",
+      "design"
     ],
     "roles": [
       "support",
-      "devops"
+      "devops",
+      "solutions"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "solutions": "more"
     },
     "from": [
       "aws-support-prep:failover"
@@ -732,14 +738,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "availability-zone"
     ],
     "topics": [
-      "databases"
+      "databases",
+      "design"
     ],
     "roles": [
       "support",
-      "devops"
+      "devops",
+      "solutions"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "solutions": "more"
     },
     "from": [
       "aws-support-prep:multi-az"
@@ -791,14 +800,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "aurora-replica"
     ],
     "topics": [
-      "databases"
+      "databases",
+      "design"
     ],
     "roles": [
       "support",
-      "devops"
+      "devops",
+      "solutions"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "solutions": "less"
     },
     "from": [
       "aws-support-prep:read-replica"
@@ -2659,13 +2671,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "db-index"
     ],
     "topics": [
-      "databases"
+      "databases",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "solutions": "less"
     },
     "from": [
       "support-db:primary-key"
@@ -2687,13 +2702,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "db-index"
     ],
     "topics": [
-      "databases"
+      "databases",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "solutions": "less"
     },
     "from": [
       "support-db:foreign-key"
@@ -2718,13 +2736,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-warehouse"
     ],
     "topics": [
-      "databases"
+      "databases",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "solutions": "less"
     },
     "from": [
       "support-db:normalization"
@@ -3135,15 +3156,18 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipe-cdc"
     ],
     "topics": [
-      "databases"
+      "databases",
+      "design"
     ],
     "roles": [
       "support",
-      "devops"
+      "devops",
+      "solutions"
     ],
     "imp": {
       "support": "more",
-      "devops": "less"
+      "devops": "less",
+      "solutions": "less"
     },
     "from": [
       "support-db:cutover"

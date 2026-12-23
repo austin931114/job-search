@@ -98,10 +98,12 @@ window.SCEN = (window.SCEN || []).concat([
     "type": "design",
     "roles": [
       "data-ai",
-      "bi-ae"
+      "bi-ae",
+      "solutions"
     ],
     "topics": [
-      "pipelines"
+      "pipelines",
+      "design"
     ],
     "title": "Nightly batch load that is idempotent and backfillable",
     "area": "Pipeline design",
@@ -122,17 +124,23 @@ window.SCEN = (window.SCEN || []).concat([
       "data-ai-prep:des-s04"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "solutions": "less"
     }
   },
   {
     "id": "dai-des-s05",
     "type": "design",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "topics": [
-      "llm"
+      "llm",
+      "design"
     ],
     "title": "Member-help RAG chatbot for a credit union on Azure",
     "area": "LLM design",

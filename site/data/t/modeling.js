@@ -109,12 +109,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "modeling",
-      "sql"
+      "sql",
+      "design"
     ],
     "roles": [
       "data-ai",
       "analyst",
-      "bi-ae"
+      "bi-ae",
+      "solutions"
     ],
     "from": [
       "data-ai-prep:fact-grain",
@@ -132,7 +134,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       }
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "solutions": "more"
     }
   },
   {

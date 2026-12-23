@@ -132,13 +132,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "short": "The server's memory of a signed-in user. The browser usually holds only the session's ID, in a cookie.",
   "local": true,
   "topics": [
-   "web"
+   "web",
+   "design"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "solutions": "less"
   },
   "from": [
    "support-interview:session-web"
@@ -292,13 +295,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "Content delivery network: servers in many places that keep copies of your files near users. CloudFront is AWS's CDN.",
   "topics": [
-   "web"
+   "web",
+   "design"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "solutions": "less"
   },
   "from": [
    "support-interview:cdn"
@@ -313,13 +319,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "A way to ask an API for exactly the fields you need, with one address for everything. Errors come back inside the body.",
   "topics": [
-   "web"
+   "web",
+   "design"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "solutions": "less"
   },
   "from": [
    "support-interview:graphql"
@@ -654,13 +663,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "A queue that keeps events which failed too many times, so you can study them and send them again.",
   "topics": [
-   "web"
+   "web",
+   "design"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "solutions": "more"
   },
   "from": [
    "support-interview:dlq"
@@ -678,13 +690,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "In Cognito, a user pool signs people in and gives tokens. An identity pool swaps a token for temporary AWS credentials.",
   "topics": [
-   "web"
+   "web",
+   "design"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "solutions": "less"
   },
   "from": [
    "support-interview:cognito-pools"
@@ -769,13 +784,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "short": "The parts of a request that CloudFront uses to decide if two requests are \"the same\". If something isn't in the key, everyone gets the same copy.",
   "local": true,
   "topics": [
-   "web"
+   "web",
+   "design"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "solutions": "less"
   },
   "from": [
    "support-interview:cache-key"
@@ -921,13 +939,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "short": "How long a queue message stays hidden after a worker takes it. If it isn't deleted in time, it comes back.",
   "local": true,
   "topics": [
-   "web"
+   "web",
+   "design"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "solutions": "less"
   },
   "from": [
    "support-interview:visibility-timeout"
@@ -1053,13 +1074,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "short": "The ID a service gives to one request. API Gateway and Lambda each make their own, so have the API's access log record both.",
   "local": true,
   "topics": [
-   "web"
+   "web",
+   "design"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "solutions": "more"
   },
   "from": [
    "support-interview:request-id"
@@ -1418,13 +1442,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "short": "The app looks in the cache first. If the value isn't there, it reads the database and puts a copy into the cache.",
   "local": true,
   "topics": [
-   "web"
+   "web",
+   "design"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "solutions": "less"
   },
   "from": [
    "support-interview:cache-aside"

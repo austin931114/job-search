@@ -87,7 +87,16 @@ window.DATA_FILES = {
     "data/interview/bi-topics-4.js",
     "data/interview/bi-patterns.js",
     "data/interview/bi-scenarios.js",
-    "data/interview/bi-practice.js"
+    "data/interview/bi-practice.js",
+    "data/interview/design-sources.js",
+    "data/interview/design-review.js",
+    "data/interview/design-topics-1.js",
+    "data/interview/design-topics-2.js",
+    "data/interview/design-topics-3.js",
+    "data/interview/design-topics-4.js",
+    "data/interview/design-patterns.js",
+    "data/interview/design-scenarios.js",
+    "data/interview/design-practice.js"
   ],
   "questions": [
     "data/q/networking.js",
@@ -176,7 +185,8 @@ window.DATA_FILES = {
     "data/q/birounds.js",
     "data/q/saas.js",
     "data/q/looker.js",
-    "data/q/aidata.js"
+    "data/q/aidata.js",
+    "data/q/design.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
@@ -191,7 +201,8 @@ window.DATA_FILES = {
     "data/scen/write.js",
     "data/scen/solution-rounds.js",
     "data/scen/devops.js",
-    "data/scen/bi-ae.js"
+    "data/scen/bi-ae.js",
+    "data/scen/solution-design.js"
   ],
   "terms": [
     "data/t/networking.js",
@@ -280,7 +291,8 @@ window.DATA_FILES = {
     "data/t/birounds.js",
     "data/t/saas.js",
     "data/t/looker.js",
-    "data/t/aidata.js"
+    "data/t/aidata.js",
+    "data/t/design.js"
   ],
   "guide": [
     "data/guide/support.js",

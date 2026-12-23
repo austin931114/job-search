@@ -1321,12 +1321,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "aiml",
-      "llm"
+      "llm",
+      "design"
     ],
     "roles": [
       "support",
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "from": [
       "aws-support-prep:embedding",
       "data-ai-prep:embedding"
@@ -1427,12 +1432,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "aiml",
-      "llm"
+      "llm",
+      "design"
     ],
     "roles": [
       "support",
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "from": [
       "aws-support-prep:rag",
       "data-ai-prep:rag"

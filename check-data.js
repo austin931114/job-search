@@ -242,6 +242,11 @@ Object.keys(IV).forEach((k) => {
     if (!isStr(t.what) || !((t.breaks || []).length || (t.checks && t.table)) || !(t.cmds || t.checks || []).length) bad(w + ' ' + t.id, 'needs what, breaks (or a table, with checks), and cmds or checks');
     if (!(g.topicGroups || []).some((x) => x.id === t.group)) bad(w + ' ' + t.id, 'unknown group ' + t.group);
     if (t.diagram && !DIAG[t.diagram]) bad(w + ' ' + t.id, 'missing diagram ' + t.diagram);
+    (t.terms || []).forEach((id) => { if (!gIds.has(id)) bad(w + ' ' + t.id, 'missing term card ' + id); });
+    (t.see || '').split(/\s+/).filter(Boolean).forEach((x) => {
+      const [k2, at] = x.split('#'), o = IV[k2] || {};
+      if (!(o.topics || []).some((y) => 't-' + y.id === at) && !(o.patterns || []).some((y) => 'p-' + y.id === at)) bad(w + ' ' + t.id, 'see points to a missing topic: ' + x);
+    });
     if (!(t.next || []).every((x) => isStr(x.q) && isStr(x.a)) || !(t.deep || []).every(isStr)) bad(w + ' ' + t.id, 'next needs q and a in every row, and deep needs text');
   });
   (g.scenarios || []).forEach((s) => {

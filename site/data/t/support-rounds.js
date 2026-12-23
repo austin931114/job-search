@@ -129,11 +129,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "case-severity"
     ],
     "topics": [
-      "customers"
+      "customers",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "from": [
       "support-rounds:blast-radius"
     ]
@@ -291,11 +296,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "runbook"
     ],
     "topics": [
-      "customers"
+      "customers",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "from": [
       "support-rounds:on-call"
     ]

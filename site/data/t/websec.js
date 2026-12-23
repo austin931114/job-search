@@ -17,13 +17,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "password-hash"
   ],
   "topics": [
-   "websec"
+   "websec",
+   "design"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "solutions": "less"
   },
   "from": [
    "support-reports:credential-stuffing"

@@ -224,6 +224,18 @@ window.ROLES.push({
         [
           "Debugging",
           "scenarios.html?types=debug,rank"
+        ],
+        [
+          "How to answer, step by step",
+          "interview.html?guide=design#answer"
+        ],
+        [
+          "AI systems",
+          "interview.html?guide=design#t-rag"
+        ],
+        [
+          "Data pipeline",
+          "interview.html?guide=design#t-pipeline"
         ]
       ],
       "types": [

@@ -214,17 +214,20 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipe-idempotency"
     ],
     "topics": [
-      "pipelines"
+      "pipelines",
+      "design"
     ],
     "roles": [
       "data-ai",
-      "bi-ae"
+      "bi-ae",
+      "solutions"
     ],
     "from": [
       "data-ai-prep:airflow-backfill"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "solutions": "less"
     }
   },
   {
@@ -459,17 +462,20 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "airflow-backfill"
     ],
     "topics": [
-      "pipelines"
+      "pipelines",
+      "design"
     ],
     "roles": [
       "data-ai",
-      "bi-ae"
+      "bi-ae",
+      "solutions"
     ],
     "from": [
       "data-ai-prep:pipe-idempotency"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "solutions": "more"
     }
   },
   {
@@ -495,17 +501,20 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipe-cdc"
     ],
     "topics": [
-      "pipelines"
+      "pipelines",
+      "design"
     ],
     "roles": [
       "data-ai",
-      "bi-ae"
+      "bi-ae",
+      "solutions"
     ],
     "from": [
       "data-ai-prep:pipe-high-watermark"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "solutions": "less"
     }
   },
   {
@@ -567,12 +576,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "pipelines",
-      "databases"
+      "databases",
+      "design"
     ],
     "roles": [
       "data-ai",
-      "support"
+      "support",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "from": [
       "data-ai-prep:pipe-cdc",
       "aws-support-prep:cdc"

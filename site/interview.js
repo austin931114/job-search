@@ -5,6 +5,7 @@
 // A guide may leave out symptoms, commands, patterns, scenarios and leadership: the part is not drawn. It may also put
 // its own words in G.labels (the keys are in say() calls below; {n} becomes the number of items) and group its sources
 // with G.sourceGroups (names in order) and g on a source.
+// A topic may name the term cards to know (terms: card ids) and matching topics in other guides (see: "web#t-sqs db#t-pool").
 // A topic may hold lists, tables and code in more, and why it has its tag (why). A question may hold a longer part after its
 // short answer (detail) and its own why. With G.answerFirst, a topic starts with its spoken answer.
 (function () {
@@ -41,7 +42,8 @@
 
   // ------------------------------------------------------------ the whole guide as HTML text
   function build(G) {
-    var S = G.sources, order = [], number = {}, body = '', nav = [], own = G.labels || {};
+    var S = G.sources, order = [], number = {}, body = '', nav = [], own = G.labels || {}, cards = {};
+    ((typeof window !== 'undefined' && window.GLOSSARY_ALL) || []).forEach(function (c) { cards[c.id] = cards[c.id] || c; });
     function has(list) { return !!(list && list.length); }
     // The guide's own words for this place, or the usual ones. {n} is the number of items there.
     function say(key, usual, n) { return own[key] == null ? usual : typeof own[key] === 'string' ? own[key].replace('{n}', n) : own[key]; }
@@ -105,10 +107,24 @@
       }).join('') + '</ol>' + (G.method.table ? '<h3>' + fmt(G.method.table.title) + '</h3>' + table(G.method.table.head, G.method.table.rows.map(function (r) { return r.map(txt); })) + (G.method.table.note ? '<p class="muted small">' + txt(G.method.table.note) + '</p>' : '') : '') + '<h3>Sentences you can use</h3>' + list(G.method.phrases) + '<div class="callout tip"><span class="label">Tip</span><p>' + txt(G.method.tip) + '</p></div></div>');
 
     // 3. Topics
+    // The key terms of a topic with their one-line meaning from the term cards, closed until tapped. Without the cards (in Node) it is not drawn.
+    function keyTerms(ids) {
+      var mine = (ids || []).map(function (id) { return cards[id]; }).filter(Boolean);
+      return mine.length ? '<details class="model terms"><summary>' + fmt(say('terms', 'Key terms')) + ' <span class="how">' + mine.map(function (c) { return esc(c.term); }).join(', ') + '</span></summary>' +
+        table(['Term', 'In one line'], mine.map(function (c) { return ['<b>' + fmt(c.term) + '</b>', fmt(c.short)]; }), null, 'next') + '</details>' : '';
+    }
+    // Where other guides on this site go deeper: "guide#t-topic" or "guide#p-pattern". Without the other guides (in Node) it is not drawn.
+    function alsoSee(keys) {
+      var all = (typeof window !== 'undefined' && window.INTERVIEW) || {}, links = (keys || '').split(/\s+/).map(function (k) {
+        var at = k.split('#'), g = all[at[0]], t = g && (g.topics || []).filter(function (x) { return 't-' + x.id === at[1]; })[0], p = g && (g.patterns || []).filter(function (x) { return 'p-' + x.id === at[1]; })[0];
+        return t || p ? '<a href="interview.html?guide=' + esc(at[0]) + '#' + esc(at[1]) + '">' + fmt(t ? t.title : p.name.replace(/^\d+\. /, '')) + '</a> (' + esc(g.name) + ')' : '';
+      }).filter(Boolean);
+      return links.length ? '<p class="srcs also"><b>More on this site:</b> ' + links.join(', ') + '</p>' : '';
+    }
     function topic(t) {
       // The likely question with its answer. It comes last, or right after the first line in a guide with levels (G.answerFirst).
       var qa = '<h4>' + fmt(say('ask', 'Likely question')) + '</h4><p class="ask">' + fmt(t.q) + '</p>' + answer(t);
-      return '<article class="card item" id="t-' + t.id + '" data-imp="' + t.imp + '"><div class="ih"><h3>' + fmt(t.title) + '</h3>' + tag(t.imp) + '</div><p class="what">' + txt(t.what) + '</p>' + (t.why ? '<details class="why"><summary>Why this tag</summary><p>' + txt(t.why) + '</p></details>' : '') + (G.answerFirst ? qa : '') + (own.more ? '<h4>' + fmt(own.more) + '</h4>' : '') +
+      return '<article class="card item" id="t-' + t.id + '" data-imp="' + t.imp + '"><div class="ih"><h3>' + fmt(t.title) + '</h3>' + tag(t.imp) + '</div><p class="what">' + txt(t.what) + '</p>' + (t.why ? '<details class="why"><summary>Why this tag</summary><p>' + txt(t.why) + '</p></details>' : '') + keyTerms(t.terms) + (G.answerFirst ? qa : '') + (own.more ? '<h4>' + fmt(own.more) + '</h4>' : '') +
         (t.diagram ? '<div data-diagram="' + esc(t.diagram) + '"></div>' : '') +
         (t.table ? table(t.table.head, t.table.rows.map(function (r) { return r.map(txt); })) : '') +
         (t.more || []).map(block).join('') +
@@ -118,7 +134,7 @@
         // Two more parts a topic may have: what they ask next, with short answers, and a deeper level that stays closed until tapped.
         (has(t.next) ? '<h4>' + fmt(say('next', 'What they ask next')) + '</h4>' + table(say('nextHead', ['If they ask', 'Say']), t.next.map(function (x) { return ['<span class="see">' + fmt(x.q) + '</span>', txt(x.a)]; }), null, 'next') : '') +
         (G.answerFirst ? '' : qa) +
-        (has(t.deep) ? '<details class="model deep"><summary>' + fmt(say('deep', 'Go deeper')) + ' <span class="how">' + t.deep.length + (t.deep.length === 1 ? ' point' : ' points') + '</span></summary>' + list(t.deep) + '</details>' : '') + '</article>';
+        (has(t.deep) ? '<details class="model deep"><summary>' + fmt(say('deep', 'Go deeper')) + ' <span class="how">' + t.deep.length + (t.deep.length === 1 ? ' point' : ' points') + '</span></summary>' + list(t.deep) + '</details>' : '') + alsoSee(t.see) + '</article>';
     }
     function inGroup(items, id) { return items.filter(function (x) { return x.group === id; }); }
     section('topics', 'Topics', say('topicsSub', 'What it is, how it breaks, how to check it, and one likely question.'),

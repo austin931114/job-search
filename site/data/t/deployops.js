@@ -294,13 +294,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "kms"
     ],
     "topics": [
-      "deployops"
+      "deployops",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "solutions": "less"
     },
     "from": [
       "support-deploy:secrets-manager"
@@ -326,13 +329,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "instance-refresh"
     ],
     "topics": [
-      "deployops"
+      "deployops",
+      "design"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "solutions": "less"
     },
     "from": [
       "support-deploy:asg"

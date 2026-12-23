@@ -273,12 +273,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "soa-record"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "design"
     ],
     "roles": [
       "support",
-      "devops"
+      "devops",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "from": [
       "aws-support-prep:ttl"
     ]
@@ -1731,12 +1736,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "health-check"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "design"
     ],
     "roles": [
       "support",
-      "devops"
+      "devops",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "from": [
       "aws-support-prep:load-balancer"
     ]
