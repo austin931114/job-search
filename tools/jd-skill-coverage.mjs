@@ -101,7 +101,7 @@ const SKILLS = [
   ['Load balancers and proxies', /load balanc|reverse prox|\bproxy\b|\bproxies\b|\bnginx\b|HAProxy/i, 'lb'],
   ['Firewalls and VPN', /firewall|\bVPNs?\b|WireGuard|zero trust/i, 'firewalls hybrid'],
   ['BGP and routing', /\bBGP\b|\bOSPF\b|routing protocols?/, 'hybrid'],
-  ['Security and vulnerability management', /vulnerabilit|\bCVEs?\b|patch(ing|es)\b|security (best practices|controls|posture|operations|tools)|cybersecurity|hardening|data (security|protection)|information security|application security|cloud security|encryption/i, 'websec'],
+  ['Security and vulnerability management', /vulnerabilit|\bCVEs?\b|patch(ing|es)\b|security (best practices|controls|posture|operations|tools)|cybersecurity (best practices|controls|principles|fundamentals)|hardening|data (security|protection)|information security|application security|cloud security|encryption/i, 'websec'],
   ['Compliance and regulated work (SOC 2, FedRAMP, NIST)', /SOC ?2|ISO ?27001|FedRAMP|\bNIST\b|\bCMMC\b|\bPCI\b|compliance\b|regulat(ory|ed|ions)/i, 'design-access qmsr'],
   ['SSO, OAuth and SAML', /\bSSO\b|single sign-on|OAuth|\bSAML\b|OpenID|\bOIDC\b|Okta/i, 'signin'],
   ['Data privacy (HIPAA, GDPR)', /HIPAA|GDPR|CCPA|\bPII\b|\bPHI\b|data privacy|privacy (laws|regulations)/i, ''],
@@ -256,7 +256,7 @@ const SKILLS = [
   ['Construction and data center builds', /construction|commissioning|general contractor|subcontract|change orders?/i, 'dc-build bids changes'],
   ['Manufacturing and semiconductors', /manufactur|semiconductor|\bfab\b|wafer|yield/i, 'fab ie'],
   ['Ecommerce and retail', /e-?commerce|retail|Shopify|merchant/i, ''],
-  ['Cybersecurity products', /cybersecurity|security (products|vendor|company)|threat|SIEM|EDR|identity (security|management)/i, 'websec']
+  ['Security products and threat tools', /cybersecurity (products|tools|platforms|space|workflows|frameworks|operations)|security (products|vendors?|tools|platforms)|threat (detection|intelligence|hunting|models?|actors)|\bSIEM\b|\bEDR\b|\bSOAR\b|identity security/, 'websec']
 ];
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
