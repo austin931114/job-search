@@ -66,7 +66,7 @@ Typical: 4 or 5 steps over a few weeks; summaries range from about one day to fi
 - Follow-up depth: not reported.
 
 ### Online test (Less important)
-- No reports either way: none is reported, and no report for these customer-facing roles mentions a SQL, API or scripting screen (as of 2026-12-16; [12]). The posting names no test, but it does name Python ML frameworks (as of 2026-12-15; [1]), so ask the recruiter.
+- No reports either way: none is reported, and no report for these customer-facing roles mentions a SQL, API or scripting screen (as of 2026-12-16; [12]). The posting names no test, but it does ask for knowledge of ML and agent frameworks such as PyTorch and Scikit-learn (as of 2026-12-15; [1]), so ask the recruiter.
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (Less important)
@@ -121,7 +121,7 @@ In order of importance:
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the director final.
 - Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: for the business personas in the role-play.
 - Less important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: material for a Financial Services demo story.
-- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; the posting names Python ML frameworks but no coding round.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; the posting names ML and agent frameworks but no coding round.
 
 Missing from the site:
 - Feature engineering, the first step of the classic ML lifecycle the posting names: encoding categories, scaling, and building features from dates and history. No subject or site file mentions it; the `ml` subject covers splits, overfitting, and precision and recall.

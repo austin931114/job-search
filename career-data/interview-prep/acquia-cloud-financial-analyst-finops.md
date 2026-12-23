@@ -5,7 +5,7 @@
 **Report:** [148](../reports/148-acquia-2026-12-22.md)
 **Tracker:** #148, score 3.5/5, status Applied, applied 2026-12-23 (as of 2026-12-23; [2] [16])
 **Researched:** 2026-12-23
-**Sources:** about 9 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 1 other candidate report (a Comparably summary page), 8 employer pages, 4 news and other (about 10 candidate reports in all, 1 of them from 2025 or 2026). Every candidate report was read as search summaries, because Glassdoor and Comparably refused automated reads; Blind, Reddit and LeetCode Discuss were not searched; none covers a finance role. Also 2 local files: the evaluation report and the tracker.
+**Sources:** about 9 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 1 other candidate report (a Comparably summary page), 8 employer pages, 4 news and other (about 10 candidate reports in all, 1 of them from 2025 or 2026). Every candidate report was read as search summaries, because Glassdoor and Comparably refused automated reads; Blind, Reddit and LeetCode Discuss were not searched; none covers a finance role. Also 2 local files: the evaluation report and the tracker.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Acquia publishes no interview steps, and the candidate reports are search summaries for customer-facing and engineering roles, none for FP&A, finance or FinOps.
 
@@ -24,7 +24,7 @@ Typical: 3 to 4 rounds after the application; about 1 to 4 weeks from applicatio
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter or HR screen | About 30 minutes; platform not reported | Recruiter or HR | Past experience; likely also why FinOps, the pay band and timing [inferred from JD] | [13] other roles [candidate reports only] |
-| 2 | Online test | Not reported for any non-engineering role; engineering reports mention one (one said 50 questions in 15 minutes, platform not named) | not reported | Unlikely for this finance role [inferred from JD] | [13] engineering reports [candidate reports only] |
+| 2 | Online test | Not reported for any non-engineering role; engineering reports mention one (one said 50 questions in 15 minutes, platform not named) | not reported | not reported for finance; no reports either way | [13] engineering reports [candidate reports only] |
 | 3 | Hiring manager | About 30 minutes; platform not reported | The Senior Director, FP&A, the manager named in the posting | Accruals, allocation, forecast, variance, one source of truth [inferred from JD] | [1] for the manager; [13] for the step [candidate reports only] |
 | 4 | VP, scenario or peer round | About 30 minutes; reports differ: a VP (2025), a scenario interview, or peer interviews; one candidate met a panel with a role play | A VP, peers, or partners such as the Financial Strategy Product Manager, Accounting or Engineering | Scenarios; likely a bill movement, shared costs and commitments [inferred from JD] | [13] [candidate reports only]; partners [inferred from JD] |
 | 5 | Presentation or modeling exercise | Not reported for finance; a customer success candidate gave a final presentation to a group | not reported | A short recommendation from a cost table | [13] [candidate reports only]; content [inferred from JD] |
@@ -37,14 +37,17 @@ The application form also says Acquia may use AI to help screen candidates (seen
 ### Recruiter or HR screen (More important)
 - What they probe: past experience. Candidates in non-engineering roles describe questions about their experience that were not tricky (search summaries; [13]) [candidate reports only].
 - Likely questions [inferred from JD]: why move from data and AI engineering toward FinOps (managing and explaining cloud spend) and FP&A (financial planning and analysis); comfort with the posted $90,000 to $100,000 band; working to month-end deadlines, since usage costs are allocated to divisions on the first business day of the month (as of 2026-12-21; [1]).
+- Follow-up depth: not reported. The summaries say only that the experience questions were not tricky ([13]) [candidate reports only].
 - A strong answer: you already follow cost through cloud architecture, you have cut a real cost (69 percent fewer uncached LLM prompt tokens through prompt caching), and now you want to own the financial story of the spend ([2]). On pay: if the form asked for a number, give the same one (see the tracker note).
 
-### Online test (Can skip)
-- Only Acquia engineering reports mention one (one said 50 questions in 15 minutes; platform not named) ([13]) [candidate reports only]. For this finance role it is unlikely [inferred from JD].
+### Online test (Less important)
+- Only Acquia engineering reports mention one (one said 50 questions in 15 minutes; platform not named) ([13]) [candidate reports only]. No report covers a finance round, so there are no reports either way, and the posting names no test (as of 2026-12-21; [1]).
+- Follow-up depth: not reported.
 
 ### Hiring manager: the Senior Director, FP&A (More important)
 - Likely questions [inferred from JD]: what an accrual is, and how to accrue AWS, GCP and Snowflake usage before the invoice arrives; how to allocate usage-based costs to divisions; a variance against plan and forecast; a driver-based cloud forecast (usage, customer growth, roadmap); how to keep numbers traceable to one source of truth ([1]).
 - The gaps in the evaluation report (GAAP accruals, CloudZero, Domo, Cost Explorer) are the most likely probing points (as of 2026-12-22; [2]).
+- Follow-up depth: not reported; no report covers a finance interview at Acquia.
 - A strong answer defines each term in plain words before using it: accrual; showback (show each team its cost) and chargeback (bill the cost to the team); unit economics; Reserved Instances and Savings Plans (discounts for committing to a level of use); amortization of commitments; tagging coverage (term list from [2]). Then walk one month end to end: usage data, estimate, accrual, invoice, and the fix for any difference.
 - For the forecast: cost per unit of usage times expected usage, with customer growth and roadmap items as the drivers, compared with plan each month [inferred from JD] ([1] [2]).
 
@@ -52,15 +55,18 @@ The application form also says Acquia may use AI to help screen candidates (seen
 - Reported style: very behavioral and scenario based (2025); one candidate met a panel with a role play and called it the weirdest interview they had had (date and role not shown) (search summaries; [13]) [candidate reports only].
 - Likely questions [inferred from JD]: the AWS bill rose 20 percent this month, so how do you find out why; how to split a shared Kubernetes cluster's cost across customers and products; how to judge Reserved Instance and Savings Plan coverage and utilization; what tagging coverage to aim for; how to catch third-party tool overages early ([1]).
 - Know the platform: Acquia Cloud Next, its Kubernetes-based Drupal hosting, runs on Amazon EKS with Amazon EFS for files and Aurora for databases, and uses the Kubernetes Cluster Autoscaler (blog dated 2024-07-30 and an AWS blog, search summaries; [9] [10]). Enterprise, Cloud Next and Site Factory subscriptions split high-availability infrastructure across two availability zones (docs, date not shown; [11]).
+- Follow-up depth: not reported.
 - A strong answer names likely causes before asking for data: cross-zone data transfer and autoscaling spikes are plausible, because Cloud Next spans two zones and autoscales [inferred from source 11 and JD]. Then say which cuts of the bill you would pull and what you would ask the engineer.
 
 ### Presentation or modeling exercise (Less important)
 - Not reported for finance, and no published Acquia FP&A case or exercise was found (as of 2026-12-23). A customer success candidate gave a final presentation to a group ([13]) [candidate reports only].
 - Possible case [inferred from JD]: turn a raw cost table into a short recommendation; cost to serve and margin by customer; unit economics such as cost per customer, site or environment ([1]).
+- Follow-up depth: not reported.
 - A strong answer fits on one page: the number, what drove it, the action and what it saves. Check that the parts add up to the total before you present.
 
 ### Identity check (Can skip)
 - The application form asked for consent to CLEAR ID identity verification (seen 2026-12-23; [2]), so expect an identity step at some point [inferred from the form]. There is nothing to study for it.
+- Follow-up depth: not applicable; no interviewer takes part in this step.
 
 ## Values and the behavioral round (Less important)
 
@@ -101,11 +107,13 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 In order of importance:
 - More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the case of the bill that rose 20 percent is exactly this skill.
 - More important: [Capex, opex and budget tracking](../../site/subject.html?id=capex) `capex`: the only subject that explains an accrual and a budget variance, your biggest gap.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: CloudZero, AWS Cost Explorer, Domo, Adaptive Insights and Salesforce are named, and none is on your CV; it shows how to answer for a tool you have not used, and has a Google Sheets section.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: the accrual against the invoice, and one dashboard against another.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: unit economics and one source of truth need one definition per number.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: strong Excel and Google Sheets are required.
 - More important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: the monthly cost review and the commitment recommendations.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the move from data engineering to FinOps will come up first.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the move from data and AI engineering into FinOps and FP&A will come up first; give the pull toward finance, the cost work you have done (prompt caching), and a reason to stay.
+- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: one thing about Acquia you looked up, such as Acquia AI or Cloud Next on Amazon EKS.
 - Less important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: say what each line on the bill is for.
 - Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake spend is in scope.
 - Less important: [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive`: what running across two availability zones costs.
@@ -113,16 +121,16 @@ In order of importance:
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: Domo and CloudZero dashboards for leaders.
 - Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: explain a bill to an engineer, an accountant and an executive.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: the posting calls SQL a plus with Domo.
-- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: coding rounds and online tests appear only in Acquia engineering reports.
-- Can skip: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: you need what drives EKS cost, not how to repair a Pod.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; coding rounds and online tests appear only in Acquia engineering reports, and the posting names no coding test.
+- Less important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: no reports either way; the posting does not name Kubernetes, though Cloud Next runs on Amazon EKS ([9]).
 
 Missing from the site:
-- FinOps cost allocation, showback and chargeback, including how to split a shared Amazon EKS cluster's cost across customers and products: no subject; the subject list has no match for FinOps, showback, chargeback or allocation.
-- AWS commitments: Reserved Instances and Savings Plans, their coverage, utilization and amortization: no match for Savings Plan, Reserved Instance or commitment.
-- Cloud cost tools: AWS Cost Explorer, the AWS Cost and Usage Report, CloudZero and Domo: no match for any of them.
-- Unit economics: cost to serve and gross margin by customer and by subscription: no match for unit economics, cost to serve or margin.
-- Finding the cause of a cloud spend jump, and measuring tagging coverage: no match for anomaly or tagging (the only tag in capex is capital against operating).
-- Month-end cloud accruals: estimating AWS, GCP and Snowflake usage before the invoice and fixing the difference later: capex explains an accrual only for project costs, and there is no match for month-end or GAAP.
+- FinOps cost allocation, showback and chargeback, including how to split a shared Amazon EKS cluster's cost across customers and products: no subject; the site's subjects and texts have no match for showback, cost allocation or shared cluster cost (its chargebacks are card chargebacks).
+- AWS commitments: Reserved Instances and Savings Plans, their coverage, utilization and amortization: no match for either; the site mentions Spot Instances only for EMR clusters.
+- Cloud cost tools: AWS Cost Explorer, the AWS Cost and Usage Report and CloudZero, and Domo's own features: worktools shows how to answer for any tool you have not used and the three layers every BI tool shares, and it names Domo, but it checked no Domo product facts, and nothing covers the other three.
+- Cost to serve and gross margin by customer and by subscription: bizcase has a term card for unit economics (revenue and cost for one unit), but nothing covers cost to serve or margin by customer.
+- Cloud cost anomalies and tagging coverage: bizcase teaches how to split a number that moved, but nothing covers cost anomaly alerts or how complete the cost tags are.
+- Month-end cloud accruals: estimating AWS, GCP and Snowflake usage before the invoice and fixing the difference later: capex explains accruing work done but not yet invoiced, and metrics and reconcile have a term card for the period close, but nothing covers usage-based cloud bills, and there is no match for GAAP.
 - A driver-based cloud cost forecast and a 3-year plan: the forecast subjects cover deliveries and sales pipelines only.
 
 ## Gaps and how to answer them (Less important)

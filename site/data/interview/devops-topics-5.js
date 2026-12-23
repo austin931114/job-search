@@ -3,7 +3,10 @@
 // says which reported questions each topic answers). The practice file labs/support/coding_tasks.py has tests for the tasks.
 (function () {
   var G = window.INTERVIEW.devops;
+  // A subject page may load this file without devops-review.js, which sets the groups, so make sure both lists exist.
+  G.topicGroups = G.topicGroups || [];
   G.topicGroups.push({ id: "rounds-sre", title: "SRE coding and design rounds" });
+  G.sources = G.sources || {};
   Object.assign(G.sources, {
     "r-goog-dub": { t: "LeetCode Discuss: Google site reliability engineer, Dublin, May 2026", g: "Reports from candidates and interviewers", u: "https://leetcode.com/discuss/post/8301757/" },
     "r-meta-int": { t: "LeetCode Discuss: Meta production engineer intern, December 2024", g: "Reports from candidates and interviewers", u: "https://leetcode.com/discuss/post/6380204/meta-production-engineer-intern-london-d-irhs/" },

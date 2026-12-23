@@ -5,7 +5,7 @@
 **Report:** [163](../reports/163-hologram-2026-12-23.md)
 **Tracker:** #163, score 3.8/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 2 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 15 employer pages, 4 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
+**Sources:** 2 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 15 employer pages, 5 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
 **Audiences covered:** hiring-manager, take-home, peer-tech, cross-team, leadership, executive
 **Evidence strength:** Medium: Hologram prints all six steps and their lengths for this posting, but no candidate has reported a solutions engineer loop; the 2 Glassdoor reports found are for data engineering (2022 and 2023).
 
@@ -13,8 +13,8 @@
 
 - What decides this loop: whether you can get a customer's devices online and keep them there: SIM provisioning, device configuration, connectivity troubleshooting from logs, API responses and device configs, Level 2 escalations, runbooks and Help Center articles, and AI-driven support tooling (as of 2026-12-11; [1]).
 - The take-home comes second, right after a 15-minute intro with the hiring manager, and takes 45 to 60 minutes ([1]). Its content is not public; no reports either way. Expect it to look like the job [inferred from JD].
-- The one case to practice: "A customer's tracker shows as connected but sends no data." Follow Hologram's own order: SIM state in the dashboard, coverage and radio technology, roaming, the APN, an SMS test (SMS does not use the APN, so it proves the device is registered), a data test, the SIM in an unlocked phone, the status page, then modem diagnostics with AT commands ([8]). Zero-byte sessions mean the device attached but passed no data, often because of a wrong APN ([9]).
-- Biggest gap: hands-on cellular networks, IoT devices, radio access technologies (RATs), eUICC, TCP/IP, UDP and MQTT (report 163). Honest answer: "I have not deployed cellular devices. I debug systems from logs and API responses every day, and I have learned how a Hologram SIM connects: profile, APN, registration, data session."
+- The one case to practice: "A customer's tracker shows as connected but sends no data." Follow Hologram's own order: SIM state in the dashboard, coverage and radio technology, roaming, the APN, an SMS test (SMS does not use the APN, so it proves the device is registered), a data test, the SIM in an unlocked phone, the status page, then modem diagnostics with AT commands ([8]). A zero-byte session means the device attached but passed no data; a wrong APN is one cause, and many of them in a row can mean a device stuck reconnecting ([9]).
+- Biggest gap: hands-on cellular networks, IoT devices, radio access technologies (RATs), eUICC, TCP/IP, UDP and MQTT (report 163). Honest answer: "I have not deployed cellular devices. I have debugged data systems from logs and API responses, and I have learned how a Hologram SIM connects: profile, APN, registration, data session."
 - Your strongest card: AI tooling in real support work, which the posting requires ([1]): [Efficiency] Support processing time at Volvo Cars (GPT classifier, 90%).
 - Why Hologram: Conductor (April 2026) switches eUICC profiles over the air with rules-based failover ([16]), and 2G and 3G networks are shutting down across 2025 and 2026, so many fleets must move ([14]).
 
@@ -104,7 +104,7 @@ Typical: the six steps printed on the posting, with no recruiter screen printed 
 
 - (More important) What it sells: cellular IoT connectivity: SIMs (Hyper eUICC SIMs), a dashboard and an API, for more than 6,000 businesses in 190 countries over 550 carrier networks; more than 3 TB of data a day; a contractual 99.95% uptime SLA (as of 2026-04-29; [16]). The posting cites more than 5 billion transactions a month (as of 2026-12-11; [1]).
 - (More important) The team: Customer Solutions Engineering, under Revenue ([2]); post-sales; remote-first, with a $1,000 hiring bonus and a $250 monthly home-office stipend ([1]). A staff solutions engineer described customers whose devices have no Wi-Fi or Ethernet (e-scooters, remote patient monitors, container trackers), each different by country, carrier and modem ([17]) [2022 source, fact unchanged].
-- (More important) Conductor (April 2026): policy-based SIM orchestration that provisions, switches and audits eUICC profiles over the air, with rules-based failover and profile switches triggered by API; in alpha on current Hyper SIMs; new SGP.32 Hyper SIMs (SGP.32 is the GSMA standard for remote SIM provisioning in IoT) in limited supply, with full Conductor API support expected in summer 2026 ([16]).
+- (More important) Conductor (April 2026): policy-based SIM orchestration that provisions, switches and audits eUICC profiles over the air, with rules-based failover and profile switches triggered by API; in alpha on current Hyper SIMs; new SGP.32 Hyper SIMs in limited supply, with full Conductor API support expected in summer 2026 ([16]). SGP.32 is the GSMA's eSIM standard, first published in July 2023, for loading SIM profiles over the air onto IoT devices with limited networks or screens ([22]).
 - News: a May 2026 product update (proactive alerts, cleaner billing, coverage visibility, faster device setup) ([13]); Hologram's 2026 trends post counts 37 operators phasing out 2G and 39 retiring 3G during 2025 and 2026 ([14]); customers quoted include Verkada and Farmer's Fridge, which cut connectivity cost 50% across 2,000 smart fridges ([16]).
 - Funding and size: a $65 million Series B in 2021 ([18]); headquarters Chicago, founded 2013 ([19]). No 2025 or 2026 funding, layoff, acquisition or leadership change found (search 2026-12-23).
 
@@ -143,8 +143,8 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- Cellular networks, IoT devices, RATs and eUICC (missing): "This is new to me. I have learned Hologram's own troubleshooting order and how profiles and failover work, and I learn new stacks fast: at each client I picked up their platform in weeks."
-- TCP/IP, UDP and MQTT (partial): "I work with TCP and HTTP every day through APIs and services; I know why IoT devices pick UDP or MQTT to save power and data."
+- Cellular networks, IoT devices, RATs and eUICC (missing): "This is new to me. I have learned Hologram's own troubleshooting order and how profiles and failover work, and I have picked up a new stack at each freelance client."
+- TCP/IP, UDP and MQTT (partial): "I have built and debugged REST APIs and services over HTTP and TCP; I know why IoT devices often pick UDP or MQTT to save power and data."
 - A deployment, rollout or onboarding beyond tickets (partial): "I have deployed services and models to production; I have not run a customer onboarding program, and I would follow your onboarding playbook from day one."
 - Ruby (not needed): the posting accepts Python or Ruby ([1]).
 
@@ -171,5 +171,7 @@ Missing from the site:
 19. CB Insights, "Hologram", https://www.cbinsights.com/company/hologram, read as a search summary 2026-12-23. news and other
 20. Glassdoor, Hologram interview review (Senior Data Engineer, Chicago, April 2022, take-home), https://www.glassdoor.com.au/Interview/Hologram-Interview-E2083338-RVW80630125.htm, read as a search summary 2026-12-23. candidate report
 21. Glassdoor, Hologram interview questions page (Senior Data Engineer, 2023-10-03, no detail), https://www.glassdoor.com/Interview/Hologram-Interview-Questions-E2083338.htm, read as a search summary 2026-12-23. candidate report
+
+22. GSMA, "SGP.32 v1.0.1, eSIM IoT technical specification", https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-32-v1-0/, July 2023 (later versions to v1.3, 2026-05-22), read as a search summary 2026-12-23. news and other
 
 Notes: neither candidate report is from 2025 or 2026 or for a solutions engineer. Searches for Reddit, Blind, LeetCode Discuss and Mandarin posts (面经, 面试) on Hologram interviews found none (2026-12-23). The take-home's content was not sought from leaked sources.

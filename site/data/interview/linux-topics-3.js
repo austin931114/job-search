@@ -4,6 +4,10 @@
 // Each page was opened and checked on 2026-12-23.
 (function () {
   var G = window.INTERVIEW.linux;
+  // A subject page may load this file without the files that set the groups and topics, so make sure the lists exist.
+  G.sources = G.sources || {};
+  G.topicGroups = G.topicGroups || [];
+  G.topics = G.topics || [];
   Object.assign(G.sources, {
     "m-dup": { t: "man page: dup(2)", u: "https://man7.org/linux/man-pages/man2/dup.2.html" },
     "k-vfs": { t: "Linux kernel docs: Overview of the Linux Virtual File System", u: "https://docs.kernel.org/filesystems/vfs.html" },

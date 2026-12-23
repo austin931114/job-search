@@ -24,7 +24,7 @@ Pages that refused or are gone were not worked around: The Muse (HTTP 403), GovC
 
 ### Takeaway
 
-Almost all are right. Three claims go past their source: the Pink row adds "with the request for proposal", which Shipley's page does not say; the capture plan list leaves out the solution, which Shipley's description of the plan names; and "Companies may use other colors, or give a color a different job" is not said by any source I opened. The list of pursuit stages has no source. The SAM.gov card leaves out that award data now lives there.
+Almost all are right. Two claims go past their source: the Pink row adds "with the request for proposal", which Shipley's page does not say, and the capture plan list leaves out the solution, which Shipley's description of the plan names. The list of pursuit stages has no source. The SAM.gov card leaves out that award data now lives there. The warning that companies may use other colors, or give a color a different job, holds: Shipley and Loopio give Pink and White different jobs.
 
 ### Cited Findings
 
@@ -35,13 +35,14 @@ Almost all are right. Three claims go past their source: the Pink row adds "with
 - Deltek calls GovWin IQ an "expert-backed opportunity intelligence application", sold by subscription, with "small business solutions starting at less than $400 per month" ([Deltek GovWin IQ](https://www.deltek.com/en/government-contracting/govwin)).
 - Shipley's capture page: a capture manager "leads the strategy and activities that position an organization to win a specific business opportunity"; "Much of the most valuable capture work happens before the final solicitation is released"; "The capture plan brings together what the team knows about the customer, opportunity, competition, solution, and positioning." and "It sets out the win strategy: how the organization intends to win and what it needs to do to get there." Capture managers then turn the plan into actions "covering customer engagement, competitive intelligence, solution gaps, teaming, staffing, pricing, and risk." "Pwin, or probability of win, is an estimate of how likely an organization is to win a specific opportunity." ([Shipley capture](https://www.shipleywins.com/blogs/cap-mgmt)).
 - Shipley's color team page: "While decision gates determine whether to advance an opportunity to the next phase or end pursuit, color teams strengthen capture planning and proposal development efforts between gates."; Pink is held "to verify compliance and execution of your win strategy"; the page tells readers to "Define your organization's color team review points" and speaks of "adapting the review to the size and complexity of the pursuit" ([Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews)).
+- Loopio, a seller of proposal software, lists Blue, Pink, Red, Green, Gold and White reviews: Pink "Creates a compelling narrative by completing a first draft", and White "Serves as the final quality check before submission" ([Loopio](https://loopio.com/blog/proposal-color-team-reviews/)).
 - A government contracting training vendor defines weighted pipeline value as "Pipeline value adjusted for win probability", the sum of each opportunity's value times its Pwin ([GovCon Giants](https://govcongiants.com/guides/pipeline-management)).
 - GAO defines procurement administrative lead time as "The length of time between when an agency solicits offers from potential contractors" "and the date it awards a contract" ([GAO-24-106528](https://www.gao.gov/products/GAO-24-106528)). The Interior Business Center sets goals of 60 to 180 days for orders for services and up to 365 days for competitive contracts over $50M ([IBC PALT goals](https://ibc.doi.gov/node/53)).
 
 ### Inferences
 
 - Proposals are due between the solicitation and the award, so lead times of this size mean awards often come months after submissions, as the guide says.
-- "Companies may use other colors" is plausible, but the only primary source I found says something narrower: each company sets its own review points. The fix uses Shipley's words.
+- No page I opened says in so many words that companies use the colors differently, but two published sets of definitions differ, and Shipley tells each company to set its own review points. That is enough to support the guide's warning.
 
 ### Gaps
 
@@ -93,7 +94,7 @@ The guide's counts match the count note exactly, and every tag follows from its 
 
 ### Takeaway
 
-34 of the 40 cards are right as written. Six need a fix: pipeline-coverage (one of two definitions in use, stated as the only one), matching-rule (duplicate rules also act when a user views a record that has duplicates), fill-rate (the churn claim has no source), capture-plan (same list problem as the guide), color-team (same color claim as the guide) and sam-gov (leaves out the award data). Every card number recomputes.
+35 of the 40 cards are right as written. Five need a fix: pipeline-coverage (one of two definitions in use, stated as the only one), matching-rule (duplicate rules also act when a user views a record that has duplicates), fill-rate (the churn claim has no source), capture-plan (same list problem as the guide) and sam-gov (leaves out the award data). Every card number recomputes.
 
 ### Cited Findings
 
@@ -142,7 +143,7 @@ The guide's counts match the count note exactly, and every tag follows from its 
 | T-26 | GUIDE, capture, terms, see, s | terms capture-plan, gate-review, pwin, color-team; see se#t-rfp; s "shipley leidos_job" | Correct | All exist; se#t-rfp resolves to "Security questionnaires and requests for proposal". | (script) | 2026-12-23 |
 | T-27 | GUIDE, colors, imp | Tag "less" | Correct | Note: Less important, 2 of 8, "Analysts coordinate them; they do not run them"; not in the Leidos posting. | [Count note](https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md) | 2026-12-23 |
 | T-28 | GUIDE, colors, what (sentences 1 and 2) | "set points where a team reads a proposal or its plan and improves it. Each color has a job." | Correct | Shipley calls color team reviews business development milestones, and gives each color its own step. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
-| T-29 | GUIDE, colors, what (sentence 3) | "Companies may use other colors, or give a color a different job, so ask which ones this company uses." | Partly right | No source I opened says this, and the count note marks the same claim "not confirmed". Shipley says "Define your organization's color team review points" and speaks of "adapting the review to the size and complexity of the pursuit". A vendor glossary (getvera.ai, May 1, 2025) does not say colors vary. The advice to ask is right. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews); [getvera.ai](https://www.getvera.ai/post/what-are-proposal-color-reviews) | 2026-12-23 |
+| T-29 | GUIDE, colors, what (sentence 3) | "Companies may use other colors, or give a color a different job, so ask which ones this company uses." | Correct | No page I opened says it in these words (the count note marks it "not confirmed"), but comparing published definitions shows it. Shipley holds a Pink Team "to verify compliance and execution of your win strategy"; Loopio (updated July 7, 2026) says a Pink review "Creates a compelling narrative by completing a first draft". Loopio has a White review that "Serves as the final quality check before submission", where Shipley has a White Hat review to "record lessons learned and make process improvements", and Loopio has no Black Hat. Shipley also tells each company to "Define your organization's color team review points". | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews); [Loopio](https://loopio.com/blog/proposal-color-team-reviews/) | 2026-12-23 |
 | T-30 | GUIDE, colors, table rows Blue, Black Hat, Red, Green, Gold, White Hat | Blue: the capture plan and the strategy; Black Hat: competitors' likely offer; Red: likely score and improvements; Green: price review and approval; Gold: Red and Green changes in, before the decision to submit; White Hat: lessons learned and process changes | Correct | Shipley: Blue "assess the capture plan and strategy"; Black Hat "predict competitors' likely solutions and strategies"; Red "predict how your proposal will be scored and make improvements to it"; Green "review and approve pricing"; Gold "confirm your proposal incorporates necessary changes from Red and Green Teams" and is ready "for the Proposal Submittal Decision"; White Hat "record lessons learned and make process improvements". | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
 | T-31 | GUIDE, colors, table row Pink | "Whether the proposal complies with the request for proposal and carries out the win strategy" | Partly right | Shipley: "Conduct a Pink Team to verify compliance and execution of your win strategy". It does not say "with the request for proposal", and the column heading promises Shipley's words, simplified. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
 | T-32 | GUIDE, colors, table head | 2 columns; [[shipley]] sits in a cell, not the heading | Correct | Checked with node: 7 rows of 2 cells. | (script) | 2026-12-23 |
@@ -150,7 +151,7 @@ The guide's counts match the count note exactly, and every tag follows from its 
 | T-34 | GUIDE, colors, why | "Who leads them differs by company. Know the words, but don't spend long on them." | Correct | In both postings the analyst supports reviews that others lead; G7's analyst works with "Capture Managers and Proposal Managers". The tag reason matches the note. | [G7 posting](https://freehire.me/jobs/sales-operations-analyst-federal-practice-management-science-innovation-25rz3qmz) | 2026-12-23 |
 | T-35 | GUIDE, colors, breaks and checks | Reviews scheduled too late; Red findings not checked at Gold; say what Pink, Red and Gold check; what the analyst does | Correct | Method advice, consistent with Shipley's Gold step. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
 | T-36 | GUIDE, colors, a (all but the last sentence) | A gate is a decision; a Red team reviews the draft as the evaluators will; "In Shipley's method the color teams sit between the gates"; 128 words | Correct | Matches Shipley's gate and Red definitions. 128 words. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
-| T-37 | GUIDE, colors, a (last sentence) | "because companies may use the names differently" | Partly right | Same issue as T-29: Shipley tells each company to define its own review points; it does not say that companies use the names differently. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
+| T-37 | GUIDE, colors, a (last sentence) | "because companies may use the names differently" | Correct | Same evidence as T-29: Shipley and Loopio give Pink and White different jobs. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews); [Loopio](https://loopio.com/blog/proposal-color-team-reviews/) | 2026-12-23 |
 | T-38 | GUIDE, colors, terms and s | terms color-team; s "shipley" | Correct | The card and the key exist. | (script) | 2026-12-23 |
 | T-39 | GUIDE, feddata, imp | Tag "less" | Correct | Note: Less important. Even at 4 of 8 (T-44) it stays Less important under the note's rule, because the duties in the Leidos growth operations posting name no market research. | [Count note](https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md) | 2026-12-23 |
 | T-40 | GUIDE, feddata, table row SAM.gov | Opportunities that agencies post [[sam_opps]]; the registration of companies that want to do business with the government [[sam_reg]]; now also the award data that used to be in FPDS [[fpds]] | Correct | Contract Opportunities are "procurement notices from federal contracting offices". "A registration allows you to bid on government contracts and apply for federal assistance." "All contract award data that was previously available in FPDS.gov is now available in SAM.gov." | [SAM.gov opportunities](https://sam.gov/content/opportunities); [SAM.gov registration](https://sam.gov/entity-registration); [SAM.gov award data](https://sam.gov/fpds) | 2026-12-23 |
@@ -183,7 +184,7 @@ The guide's counts match the count note exactly, and every tag follows from its 
 | S-01 | SRC, leidos_job | "Leidos: Growth Operations Analyst posting" | Correct | Opens; title right; live (posted December 16, 2026, R-00199234); backs every Leidos claim above. | [Leidos posting](https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824) | 2026-12-23 |
 | S-02 | SRC, count | "Our count: 21 sales and revenue operations process descriptions, 3 of them postings, and 8 growth operations postings (research note, 2026-12-23)" | Correct | Opens on GitHub (HTTP 200); the note has S1 to S21, with S1 to S3 as postings, and G1 to G8. Its content issues are rows N-01 to N-11. | [Count note](https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md) | 2026-12-23 |
 | S-03 | SRC, far_idiq | "FAR 16.504: indefinite-quantity contracts" | Correct | Opens; page title "16.504 Indefinite-quantity contracts." | [FAR 16.504](https://www.acquisition.gov/far/16.504) | 2026-12-23 |
-| S-04 | SRC, shipley | "Shipley: color team reviews" | Correct | Opens; page title "Color Team Reviews"; no author or date shown. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
+| S-04 | SRC, shipley | "Shipley: color team reviews" | Correct | Opens; the heading is "Color Team Reviews" (the browser tab says "Effective Color Team Reviews for Proposal Success"); no author or date shown. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
 | S-05 | SRC, capture_job | "Capture Analyst posting, Leesburg, Virginia (ClearanceJobs)" | Correct | Opens; live ("Posted 3 weeks ago"); employer The Building People; on site in Leesburg; Public Trust. | [Capture analyst posting](https://www.clearancejobs.com/jobs/9348109/capture-analyst) | 2026-12-23 |
 | S-06 | SRC, sam_opps | "SAM.gov: contract opportunities" | Correct | Opens; title "Contract Opportunities". | [SAM.gov opportunities](https://sam.gov/content/opportunities) | 2026-12-23 |
 | S-07 | SRC, sam_reg | "SAM.gov: entity registration" | Correct | Opens; title "Entity Registration". | [SAM.gov registration](https://sam.gov/entity-registration) | 2026-12-23 |
@@ -228,7 +229,7 @@ The guide's counts match the count note exactly, and every tag follows from its 
 | C-23 | CARDS, capture-plan | "The capture plan says how: the customer, the competitors, the team and the price strategy." | Partly right | Same as T-17: the card leaves out the solution, which Shipley's description of the plan names. | [Shipley capture](https://www.shipleywins.com/blogs/cap-mgmt) | 2026-12-23 |
 | C-24 | CARDS, gate-review | Go on or stop spending; a color team improves the bid, a gate decides | Correct | Shipley: gates "determine whether to advance an opportunity to the next phase or end pursuit"; color teams strengthen the capture plan and the proposal between gates. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
 | C-25 | CARDS, color-team, short | "Pink for compliance and the win strategy, and Red for how the proposal will likely be scored" | Correct | Shipley: Pink "verify compliance and execution of your win strategy"; Red "predict how your proposal will be scored". | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
-| C-26 | CARDS, color-team, test | "Companies may use other colors, or give a color a different job, so ask which colors they use." | Partly right | Same as T-29. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
+| C-26 | CARDS, color-team, test | "Companies may use other colors, or give a color a different job, so ask which colors they use." | Correct | Same as T-29. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews); [Loopio](https://loopio.com/blog/proposal-color-team-reviews/) | 2026-12-23 |
 | C-27 | CARDS, sam-gov | "The federal website where agencies post contract opportunities and where companies register to do business with the government." | Partly right | Both parts are right, but since FPDS moved into SAM.gov, "All contract award data that was previously available in FPDS.gov is now available in SAM.gov". The card leaves that out, while the fpds card and the feddata topic say it. | [SAM.gov award data](https://sam.gov/fpds); [SAM.gov opportunities](https://sam.gov/content/opportunities); [SAM.gov registration](https://sam.gov/entity-registration) | 2026-12-23 |
 | C-28 | CARDS, fpds | The record of awards and changes; FPDS.gov now sends you to SAM.gov, where the award data lives | Correct | FAR 4.606 (changes are reported); SAM.gov: FPDS.gov users "will be redirected to SAM.gov". | [SAM.gov award data](https://sam.gov/fpds); [FAR 4.606](https://www.acquisition.gov/far/4.606) | 2026-12-23 |
 | C-29 | CARDS, usaspending | Public spending data including contracts and grants, searchable by agency and company; say ceiling or obligated, and the date pulled | Correct | Same as T-42 and T-46. | [USAspending Data Sources](https://www.usaspending.gov/data/data-sources-download.pdf); [USAspending Advanced Search](https://www.usaspending.gov/search) | 2026-12-23 |
@@ -249,7 +250,7 @@ The guide's counts match the count note exactly, and every tag follows from its 
 
 ## Fixes needed
 
-Apply RB-1, RB-3, RB-7, RB-9 and RB-10 together with the count note fixes RB-19 to RB-29, so that the guide and the note keep the same counts. RB-2 needs the new source line given in it. Every Current block below was checked with a script to occur exactly once in its file, and the guide and card fixes were applied to copies of the files to check that they still load, that every [[key]] exists, that tables keep their cell counts and that the colors answer stays between 75 and 225 words.
+Apply RB-1, RB-3, RB-6, RB-7 and RB-8 together with the count note fixes RB-16 to RB-26, so that the guide and the note keep the same counts. RB-2 needs the new source line given in it. Every Current block below was checked with a script to occur exactly once in its file, and the guide and card fixes were applied to copies of the files to check that they still load, that every [[key]] exists, and that tables keep their cell counts. No fix changes a model answer.
 
 ### RB-1 (T-06, Partly right): site/data/interview/revops-topics-1.js, topic govpipe, field why
 
@@ -305,19 +306,7 @@ Replacement:
 Learn the rough order of a federal pursuit: find the opportunity, decide whether to pursue it, position to win it (capture), write and submit the proposal, then wait for the award. Companies name and split the stages differently, so ask how this one does.
 ```
 
-### RB-5 (T-29, Partly right): site/data/interview/revops-topics-1.js, topic colors, field what
-
-Current:
-```text
-Companies may use other colors, or give a color a different job, so ask which ones this company uses.
-```
-
-Replacement:
-```text
-Shipley tells each company to define its own review points and to fit each review to the size and complexity of the bid, so ask which ones this company uses. [[shipley]]
-```
-
-### RB-6 (T-31, Partly right): site/data/interview/revops-topics-1.js, topic colors, table row Pink
+### RB-5 (T-31, Partly right): site/data/interview/revops-topics-1.js, topic colors, table row Pink
 
 Current:
 ```text
@@ -329,7 +318,7 @@ Replacement:
 ["Pink", "Compliance, and whether the proposal carries out the win strategy"]
 ```
 
-### RB-7 (T-33, Partly right): site/data/interview/revops-topics-1.js, topic colors, field why
+### RB-6 (T-33, Partly right): site/data/interview/revops-topics-1.js, topic colors, field why
 
 Current:
 ```text
@@ -341,19 +330,7 @@ Replacement:
 Color teams are named in 2 of 8 growth operations postings. In one, the analyst schedules the reviews and tracks the action items; in the other, the analyst supports them with content reviews and input coordination. [[count capture_job]]
 ```
 
-### RB-8 (T-37, Partly right): site/data/interview/revops-topics-1.js, topic colors, field a
-
-Current:
-```text
-I'd also ask early which colors this company uses, because companies may use the names differently.
-```
-
-Replacement:
-```text
-I'd also ask early which colors this company uses, because Shipley tells each company to set its own review points.
-```
-
-### RB-9 (T-44, Partly right): site/data/interview/revops-topics-1.js, topic feddata, field why
+### RB-7 (T-44, Partly right): site/data/interview/revops-topics-1.js, topic feddata, field why
 
 Current:
 ```text
@@ -365,7 +342,7 @@ Replacement:
 Federal market research is named in 4 of 8 growth operations postings, two of them for capture roles, but not among the duties in the Leidos growth operations posting. [[count leidos_job]]
 ```
 
-### RB-10 (T-51, Partly right): site/data/interview/revops-topics-1.js, topic update, field why
+### RB-8 (T-51, Partly right): site/data/interview/revops-topics-1.js, topic update, field why
 
 Current:
 ```text
@@ -377,7 +354,7 @@ Replacement:
 Executive reporting is named in 3 of 8 growth operations postings
 ```
 
-### RB-11 (T-57, Partly right): site/data/interview/revops-topics-1.js, topic leaveout, table row Commission math
+### RB-9 (T-57, Partly right): site/data/interview/revops-topics-1.js, topic leaveout, table row Commission math
 
 Current:
 ```text
@@ -389,7 +366,7 @@ Replacement:
 0 of 21 descriptions. It shows up only in Excel practice questions and exercises [[count]]
 ```
 
-### RB-12 (T-65, Partly right): site/data/interview/revops-topics-1.js, topic leaveout, field s
+### RB-10 (T-65, Partly right): site/data/interview/revops-topics-1.js, topic leaveout, field s
 
 Current:
 ```text
@@ -401,7 +378,7 @@ Replacement:
 s: "varicent count"
 ```
 
-### RB-13 (C-02, Partly right): site/data/t/salesops.js, card pipeline-coverage, field short
+### RB-11 (C-02, Partly right): site/data/t/salesops.js, card pipeline-coverage, field short
 
 Current:
 ```text
@@ -413,7 +390,7 @@ Replacement:
 "short": "Open pipeline divided by the revenue target for the period. Partway through a period, some teams divide by the part of the quota still left to close, so say which one you use.",
 ```
 
-### RB-14 (C-07, Partly right): site/data/t/salesops.js, card matching-rule, field test
+### RB-12 (C-07, Partly right): site/data/t/salesops.js, card matching-rule, field test
 
 Current:
 ```text
@@ -425,7 +402,7 @@ Replacement:
 "test": "They act when a user creates or edits a record, or views one that has duplicates. They don't scan all existing records: duplicate jobs (Performance and Unlimited Editions) do that.",
 ```
 
-### RB-15 (C-11, Cannot verify): site/data/t/salesops.js, card fill-rate, field test
+### RB-13 (C-11, Cannot verify): site/data/t/salesops.js, card fill-rate, field test
 
 Current:
 ```text
@@ -437,7 +414,7 @@ Replacement:
 "test": "Ask what counts as filled (booked or worked) and what the base is (shifts posted or requested). Each choice changes the rate.",
 ```
 
-### RB-16 (C-23, Partly right): site/data/t/salesops.js, card capture-plan, field short
+### RB-14 (C-23, Partly right): site/data/t/salesops.js, card capture-plan, field short
 
 Current:
 ```text
@@ -449,19 +426,7 @@ Replacement:
 The capture plan says how: the customer, the competitors, the solution, the team and the price strategy.
 ```
 
-### RB-17 (C-26, Partly right): site/data/t/salesops.js, card color-team, field test
-
-Current:
-```text
-"test": "Companies may use other colors, or give a color a different job, so ask which colors they use.",
-```
-
-Replacement:
-```text
-"test": "Shipley tells each company to define its own review points, so ask which colors this company uses and what each one checks.",
-```
-
-### RB-18 (C-27, Partly right): site/data/t/salesops.js, card sam-gov, field short
+### RB-15 (C-27, Partly right): site/data/t/salesops.js, card sam-gov, field short
 
 Current:
 ```text
@@ -473,7 +438,7 @@ Replacement:
 "short": "The federal website where agencies post contract opportunities, where companies register to do business with the government, and, since FPDS moved into it, where contract award data is searched.",
 ```
 
-### RB-19 (N-01, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2, G7 entry
+### RB-16 (N-01, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2, G7 entry
 
 Current:
 ```text
@@ -485,7 +450,7 @@ Replacement:
 - G7. A federal consulting firm, Sales Operations Analyst, federal practice (read in full on 2026-12-23; the posting closed on 2026-12-15): monitor federal procurement portals for RFIs, RFPs, Sources Sought notices and recompetes; analyze agency budgets, strategic plans and spending trends; keep pipeline tracking with lead data, agency org charts, incumbent contract details and competitor intelligence; help draft non-technical proposal sections and keep the proposal content library; coordinate data calls, schedule color team reviews (Pink, Red, Gold) and track action items for on-time submission; build pipeline dashboards, win/loss analyses and quarterly business review (QBR) presentations; tools named: GovWin IQ, SAM.gov, Excel and PowerPoint; no CRM, gate review, PWin or AI duty ([freehire listing](https://freehire.me/jobs/sales-operations-analyst-federal-practice-management-science-innovation-25rz3qmz)).
 ```
 
-### RB-20 (N-02, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2 table, pipeline row
+### RB-17 (N-02, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2 table, pipeline row
 
 Current:
 ```text
@@ -497,7 +462,7 @@ Replacement:
 | 7 of 8 postings | Monthly Sector and annual CGO pipeline reviews at Leidos | "actionable insights to leadership" | G1, G2, G3, G4, G6, G7, G8 |
 ```
 
-### RB-21 (N-03, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2 table, federal market research row
+### RB-18 (N-03, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2 table, federal market research row
 
 Current:
 ```text
@@ -509,7 +474,7 @@ Replacement:
 | Federal market research (GovWin IQ, SAM.gov, FPDS, USAspending) | 4 of 8 | Research, opportunity briefs, agency budgets and spending trends | Briefs backed by sources | G5, G6, G7, G8 |
 ```
 
-### RB-22 (N-04, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2 table, PWin row
+### RB-19 (N-04, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2 table, PWin row
 
 Current:
 ```text
@@ -521,7 +486,7 @@ Replacement:
 | PWin and competitive assessment | 3 of 8 | PWin assessments; competitive or competitor intelligence | | G6, G7, G8 |
 ```
 
-### RB-23 (N-05, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2 table, executive reporting row
+### RB-20 (N-05, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2 table, executive reporting row
 
 Current:
 ```text
@@ -533,7 +498,7 @@ Replacement:
 | Executive reporting: weekly updates, briefings, dashboards, PowerPoint | 3 of 8 | Weekly "5-15" leadership updates at Leidos; pipeline dashboards and QBR presentations (G7) | Short and actionable | G1, G4, G7 |
 ```
 
-### RB-24 (N-06, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 1 table, commission row
+### RB-21 (N-06, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 1 table, commission row
 
 Current:
 ```text
@@ -545,7 +510,7 @@ Replacement:
 Found only in Excel practice material, not in any hiring process for these roles: a tiered commission question framed as an analyst's task, with one answer choice whose formula has a logical error (JobTestPrep), and a self-study challenge that uses Goal Seek to fit a commission budget (GoSkills)
 ```
 
-### RB-25 (N-02, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 4 table, pipeline row
+### RB-22 (N-02, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 4 table, pipeline row
 
 Current:
 ```text
@@ -557,7 +522,7 @@ Replacement:
 | More important | 7 of 8 postings | First duty in the Leidos posting |
 ```
 
-### RB-26 (N-04, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 4 table, capture words row
+### RB-23 (N-04, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 4 table, capture words row
 
 Current:
 ```text
@@ -569,7 +534,7 @@ Replacement:
 4 of 8 (gates and Win Plan); 3 of 8 (PWin or competitive intelligence)
 ```
 
-### RB-27 (N-05, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 4 table, weekly updates row
+### RB-24 (N-05, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 4 table, weekly updates row
 
 Current:
 ```text
@@ -581,7 +546,7 @@ Replacement:
 | Weekly leadership updates, briefings, dashboards, PowerPoint | More important | 3 of 8 | In the Leidos posting |
 ```
 
-### RB-28 (N-03, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 4 table, federal market data row
+### RB-25 (N-03, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 4 table, federal market data row
 
 Current:
 ```text
@@ -593,7 +558,7 @@ Replacement:
 | Federal market data: GovWin IQ, SAM.gov, FPDS, USAspending | Less important | 4 of 8 | Not among the duties in the Leidos growth operations posting |
 ```
 
-### RB-29 (N-08, Wrong): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 4 table, proposals row
+### RB-26 (N-08, Wrong): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 4 table, proposals row
 
 Current:
 ```text
@@ -605,7 +570,7 @@ Replacement:
 | Writing proposals or pricing them | Can skip | 1 of 8 growth operations postings (G7: help draft non-technical sections); not in the Leidos posting | Capture managers and proposal teams do this |
 ```
 
-### RB-30 (N-10, Cannot verify): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2, G4 entry
+### RB-27 (N-10, Cannot verify): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2, G4 entry
 
 Current:
 ```text
@@ -617,7 +582,7 @@ Replacement:
 ([The Muse listing](https://themuse.com/jobs/leidos/business-development-operations-analyst-83dc21), search summary; on 2026-12-23 the page refused the fetch tool with HTTP 403, so it was not reopened).
 ```
 
-### RB-31 (N-10, Cannot verify): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2, G8 entry
+### RB-28 (N-10, Cannot verify): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2, G8 entry
 
 Current:
 ```text
@@ -631,7 +596,7 @@ Replacement:
 
 G2 and G3 already carry their page status in the note, and line 8 of the note already says the Glassdoor reports are search summaries, so the rest of N-10 needs no text change.
 
-### RB-32 (N-11, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2, G6 entry
+### RB-29 (N-11, Partly right): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 2, G6 entry
 
 Current:
 ```text
@@ -647,7 +612,7 @@ Replacement:
 
 AGENTS.md says a corrected fact can stand in several places. A search of `site`, `research`, `research_notes`, `reports` and `private` for the old words found these copies outside the files above. The earlier verdict files also quote the old words, but they are records and need no change. Each Current block occurs exactly once in its file.
 
-### RX-1 (same as RB-11): site/data/interview/revops-review.js, review item "Leave commission math out"
+### RX-1 (same as RB-9): site/data/interview/revops-review.js, review item "Leave commission math out"
 
 Current:
 ```text
@@ -683,7 +648,7 @@ Replacement:
 and PWin or competitive intelligence in 3 of 8. Leidos asks
 ```
 
-### RX-4 (same as RB-7): research/36-solutions-gtm-verification-2026-12-23.md, topic table, colors row
+### RX-4 (same as RB-6): research/36-solutions-gtm-verification-2026-12-23.md, topic table, colors row
 
 Current:
 ```text
@@ -695,7 +660,7 @@ Replacement:
 Color teams are named in 2 of 8 growth operations postings. In one, the analyst schedules the reviews and tracks the action items; in the other, the analyst supports them with content reviews and input coordination.
 ```
 
-### RX-5 (same as RB-9): research/36-solutions-gtm-verification-2026-12-23.md, topic table, feddata row
+### RX-5 (same as RB-7): research/36-solutions-gtm-verification-2026-12-23.md, topic table, feddata row
 
 Current:
 ```text
@@ -707,7 +672,7 @@ Replacement:
 Federal market research is named in 4 of 8 growth operations postings, two of them for capture roles, but not among the duties in the Leidos growth operations posting.
 ```
 
-### RX-6 (same as RB-10): research/36-solutions-gtm-verification-2026-12-23.md, topic table, update row
+### RX-6 (same as RB-8): research/36-solutions-gtm-verification-2026-12-23.md, topic table, update row
 
 Current:
 ```text
@@ -723,7 +688,7 @@ Executive reporting is named in 3 of 8 growth operations postings
 
 Opened only after the verdicts above were written: `revops_guide_verification.md` (rows R-40 to R-61), `fixes_applied_revops_guide.md` (F-31 to F-45 and O-1), and Part 2 of `revops_facts_and_salesops_check.md` (rows G-51 to G-70). No tags_and_topics file exists for the revops guide.
 
-Where I agree: the CGO hedge, the recompete definition, IDIQ, the SAM.gov, FPDS, USAspending and GovWin rows, the Shipley gate and color definitions apart from Pink, OTE, accelerators and the clawback wording, the tags, the RPO card and the Cisco figure, and the arithmetic.
+Where I agree: the CGO hedge, the recompete definition, IDIQ, the SAM.gov, FPDS, USAspending and GovWin rows, the Shipley gate and color definitions apart from Pink, the warning that companies may use other colors or give a color a different job (F-37, F-40 and P2-23; I first had it as Partly right, until Loopio's definitions showed it), OTE, accelerators and the clawback wording, the tags, the RPO card and the Cisco figure, and the arithmetic.
 
 Where I disagree:
 
@@ -731,18 +696,17 @@ Where I disagree:
 2. R-56 and R-57 mark the feddata and update counts Correct, and R-44 and F-34 settle on "PWin or a competitive assessment in 2 of 8". All three rest on G7's search summary. Read in full, G7 adds one to each count, and to the pipeline count (T-06, T-20, T-44, T-51).
 3. R-58 marks "only in tests for commission analysts" Correct. The two sources are Excel practice material, not tests for commission analysts (T-57).
 4. F-38 replaced "early draft" in the Pink row with "complies with the request for proposal", which Shipley's page does not say either (T-31).
-5. F-37, F-40 and P2-23 replaced "vary between companies" with "Companies may use other colors, or give a color a different job". That is still not in any source; Shipley's "Define your organization's color team review points" is (T-29, T-37, C-26).
-6. F-36 kept the six stage names as "one common way to name the stages". No source names them, so the claim is still Cannot verify (T-24).
-7. G-53 marks the pipeline-coverage card Correct. HubSpot and Salesloft divide by the target for the period, so the card's single definition is one of two (C-02).
-8. G-60 led to the current matching-rule test, which says rules do not act on old duplicates. Salesforce says a duplicate rule also defines what happens when a user views a record with duplicates (C-07).
-9. The earlier files do not flag the capture plan list (T-17, C-23), the SAM.gov card (C-27), the G6 misquote in the count note (N-11) or the missing Varicent key under the leaveout answer (T-65).
+5. F-36 kept the six stage names as "one common way to name the stages". No source names them, so the claim is still Cannot verify (T-24).
+6. G-53 marks the pipeline-coverage card Correct. HubSpot and Salesloft divide by the target for the period, so the card's single definition is one of two (C-02).
+7. G-60 led to the current matching-rule test, which says rules do not act on old duplicates. Salesforce says a duplicate rule also defines what happens when a user views a record with duplicates (C-07).
+8. The earlier files do not flag the capture plan list (T-17, C-23), the SAM.gov card (C-27), the G6 misquote in the count note (N-11) or the missing Varicent key under the leaveout answer (T-65).
 
 ## Counts
 
 - Rows checked: 132 (66 topic rows T-01 to T-66, 12 source rows S-01 to S-12, 11 count note rows N-01 to N-11, and 43 card rows C-01 to C-43). Some rows group claims that share one source.
-- Rows per verdict: Correct 105; Partly right 23; Wrong 1; Outdated 0; Cannot verify 3. Four of the Correct rows (C-08, C-09, C-37, C-42) were read in the built-in browser after developer.salesforce.com refused the fetch tool; see the top of this file.
-- Fixes needed: 32 (RB-1 to RB-32): 12 in the guide (one of them, RB-2, adds a source line to the sources file), 6 in the term cards and 14 in the count note. Six more copies of the same wording outside the scope are listed as RX-1 to RX-6.
+- Rows per verdict: Correct 108; Partly right 20; Wrong 1; Outdated 0; Cannot verify 3. Four of the Correct rows (C-08, C-09, C-37, C-42) were read in the built-in browser after developer.salesforce.com refused the fetch tool; see the top of this file.
+- Fixes needed: 29 (RB-1 to RB-29): 10 in the guide (one of them, RB-2, adds a source line to the sources file), 5 in the term cards and 14 in the count note. Six more copies of the same wording outside the scope are listed as RX-1 to RX-6.
 - Tags: all six topic tags follow from the counts and the note's rule; none changes after the recount.
-- Answers: all six model answers are between 128 and 148 words. After RB-8 the colors answer has 132 words. All tables have at most 3 columns, the same number of cells in every row, and no [[key]] in a heading.
+- Answers: all six model answers are between 128 and 148 words, and no fix changes one. All tables have at most 3 columns, the same number of cells in every row, and no [[key]] in a heading.
 - Links checked: 73 distinct pages are cited in this file, and all were opened or tried on 2026-12-23: 69 opened and read (with the fetch tool, the built-in browser, or curl for the two GitHub notes), and the 4 count note links G2, G3, G4 and G8 failed. All 12 sources the six topics cite open, with correct titles, and back their claims.
 - Links that failed: 7. Four are count note links: G2 jobg8 (HTTP 410), G3 Leidos listing (opens the careers home page), G4 The Muse (HTTP 403) and G8 Himalayas (HTTP 404). Three are pages I tried that are not cited here: a GovConWire article for the CGO (HTTP 403), a Federal News Network article on award lead times (HTTP 403) and a GitLab handbook page on coverage (HTTP 404). In addition, developer.salesforce.com refused the fetch tool (HTTP 403) for the 4 pages read in the built-in browser, and the fetch tool would not return the full text of the Cisco 10-K and FAR 16.504, which were also read in the browser.

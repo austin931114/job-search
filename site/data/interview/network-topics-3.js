@@ -290,7 +290,7 @@
         "Users reach single machines by IP address. Then a machine is hard to replace, and a broken one does not drop out by itself."
       ],
       checks: [
-        "**Trusted Advisor**, the AWS tool that looks for risks, has checks for this: NAT gateways, VPN tunnels and load balancers in one zone only. The customer needs Business Support+ or a higher plan to see them all.",
+        "**Trusted Advisor**, the AWS tool that looks for risks, has checks for this: NAT gateways, VPN tunnels and load balancers in one zone only. As of December 2026, the customer needs Business Support+ or a higher plan to see them all.",
         "Free addresses: `aws ec2 describe-subnets --query \"Subnets[].[SubnetId,AvailabilityZone,AvailableIpAddressCount]\"`"
       ],
       q: "A customer expects ten times more visitors next week. They ask you to check their network. What do you look at?",

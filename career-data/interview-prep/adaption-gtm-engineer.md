@@ -5,7 +5,7 @@
 **Report:** [093](../reports/093-adaption-2026-12-22.md)
 **Tracker:** #93, score 3.5/5, status Applied, applied 2026-12-22 (as of 2026-12-23; [2] [15])
 **Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 3 employer pages, 10 news and other (0 candidate reports in all, 0 of them from 2025 or 2026). A search of Glassdoor, Blind and Reddit on 2026-12-23 found only other companies with similar names. Of the news and other items, 7 were read as search summaries and 3 in full. Also 2 local files: the evaluation report and the tracker.
+**Sources:** 0 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 3 employer pages, 10 news and other (0 candidate reports in all, 0 of them from 2025 or 2026). A search of Glassdoor, Blind and Reddit on 2026-12-23 found only other companies with similar names. Of the news and other items, 7 were read as search summaries and 3 in full. Also 2 local files: the evaluation report and the tracker.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: there are no candidate reports at all and the postings list no interview steps, so every step and question below is inferred from the posting.
 
@@ -36,32 +36,39 @@ A model from another company, not Adaption: a GTM engineering posting at Ashby, 
 
 ### Application review (Can skip)
 - Already done: the Ashby form had six basic fields and no essays (applied 2026-12-22; [2]). The postings say Adaption weighs what you have built most ([3]).
+- Follow-up depth: not applicable; no interviewer takes part in this step.
 
 ### Intro call (More important)
 - No reported questions exist for this employer (as of 2026-12-23).
 - Likely questions [inferred from JD]: why a founding GTM role after data and AI engineering; who buys Adaptive Data and AutoScientist, and how you would find them; how the hybrid setup with SF HQ visits and offsites works for you ([1]).
+- Follow-up depth: not reported; no candidate report exists for Adaption.
 - A strong answer ties your pipelines and agents to the posting's scorecard (meetings booked, pipeline created, hours saved) and says plainly that sales tooling is new. Pay is not posted (as of 2026-12-21; [1]); if the form asked for a number, give the same one (see the tracker note).
 
 ### Deep dive on what you built (More important)
 - Likely questions [inferred from JD]: walk me through a pipeline you built end to end; how would you join CRM, product usage and enrichment data in Postgres and keep one source of truth?
+- Follow-up depth: not reported.
 - A strong answer: one real build with its data model, its checks and its result, such as Spark ETL from OAuth REST APIs and the Great Expectations checks that cut validation time 50 percent ([2]). Show the moment a number looked wrong and how you caught it; the posting asks for exactly that instinct ([1]).
 
 ### Practical: the GTM data stack (More important)
 - What the posting asks: own the GTM data layer (enrichment, signals, CRM and product data in one clean source of truth); scoring and routing; warm, event and signal-based plays from targeting to booked meetings; Clay or a similar tool, including waterfall enrichment (asking several data providers in turn until one has the fact); SQL plus Python or TypeScript, APIs, webhooks, and Supabase or Postgres (as of 2026-12-21; [1]).
 - Likely questions [inferred from JD]: explain waterfall enrichment, and how you control cost and data quality across providers; design an account score from first-party and third-party signals, and test that it works; instrument a play so you know within a week whether it works.
+- Follow-up depth: not reported.
 - A strong answer draws the flow (sources, enrich, score, route, send, measure), names the one table that is the source of truth, keeps a holdout group for each play, and reports meetings booked, pipeline created and hours saved.
 
 ### Practical: agents for sellers (More important)
 - What the posting asks: skills and agents that give sellers account research, call prep and follow-ups in minutes; building with Claude Code, agents and MCP servers every day; knowing when automation should step aside for a human (as of 2026-12-21; [1]).
 - Likely question [inferred from JD]: build or describe an agent that writes account research and call prep; how do you check that it is right, and when should a person take over?
+- Follow-up depth: not reported.
 - A strong answer uses your tool-calling agent with human-in-the-loop approval and your MCP server and RAG work ([2]): a small test set of real accounts, checked by a person, before sellers rely on it.
 
 ### Team and values talks (Less important)
 - Likely questions [inferred from JD]: a fast experiment that failed and what changed after it; a time you gave direct feedback; something you shipped yourself without being asked.
+- Follow-up depth: not reported.
 - A strong answer is short, has a number, and ends with what you do differently now.
 
-### References (Can skip)
-- Not reported. If asked, name people who saw you ship pipelines or agents [inferred from JD].
+### References (Less important)
+- Not reported, so there are no reports either way. If asked, name people who saw you ship pipelines or agents [inferred from JD].
+- Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
 
@@ -103,14 +110,16 @@ Study sheet for the job family: [GTM engineer](../../site/prepare.html?job=gtm)
 
 In order of importance:
 - More important: [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build) `gtm-build`: the core of the job: enrich, score, route and measure.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting asks for deep Clay fluency, and Clay is not on your CV; it shows how to answer for a tool you have not used.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: Adaption cares most about what you built and its impact.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: one clean source of truth for every account.
 - More important: [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing`: route the right people to the right next step.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents for sellers, and when a person must take over.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: APIs and webhooks are named in the posting.
 - More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: meetings booked and pipeline created are the scorecard.
-- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Claude Code, agents and MCP every day; the term MCP is explained here.
-- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why GTM after data and AI engineering.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Claude Code, agents and MCP every day; it explains how MCP works and how to work with a coding agent such as Claude Code.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why a GTM role after data and AI engineering; give the pull toward GTM, the parts you have built, and a reason to stay.
+- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: one thing about Adaption you looked up, such as the AutoScientist launch.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a founding hire often meets the CEO [inferred from JD].
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a practical exercise is likely [inferred from JD].
 - Less important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: test each play against a holdout group.
@@ -119,13 +128,13 @@ In order of importance:
 - Less important: [Data quality](../../site/subject.html?id=quality) `quality`: notice when a number looks wrong.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: SQL is required.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python or TypeScript on real account data.
-- Can skip: [The mock demo](../../site/subject.html?id=demo) `demo`: no source mentions a demo, and the job builds the tools rather than selling them.
-- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no source mentions a puzzle round.
+- Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: no reports either way; the posting names no demo, and the job builds tools for sellers rather than selling.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; the posting asks for SQL plus Python or TypeScript but names no puzzle round.
 
 Missing from the site:
-- Clay itself: building a table, adding enrichment columns, running a waterfall across providers and keeping the credit cost down: gtm-build teaches the waterfall idea, but no subject teaches the tool, and the subject list has no match for Clay.
-- Building an MCP server or a Claude Code skill that gives sellers account research: ai-tools defines the term MCP and agents covers when to use an agent, but no subject shows how to build one; no match for MCP or Claude Code in the subject list.
-- Scoring accounts on first-party product use from a self-serve trial (dataset uploads, runs, sign-ups): gtm-build covers intent signals and lead scoring, but nothing covers product signals; no match for product-led, trial signal or product usage.
+- Clay itself: building a table, adding enrichment columns, running a waterfall across providers and keeping the credit cost down: gtm-build teaches the waterfall idea and names Clay, and worktools shows how to answer for a tool you have not used, but no subject teaches Clay's tables, columns or credits.
+- A Claude Code skill, and an MCP server built to give sellers account research: ai-tools now explains how MCP works (servers that offer tools, resources and prompts), how a server should answer a bad tool call, and how to work with Claude Code, but no text shows how to write a skill or walks through building a server; the site has no match for Claude Code skills.
+- Scoring accounts on product use in a self-serve trial (dataset uploads, runs, sign-ups): gtm-build covers intent signals and lead scoring, and onboarding uses product use in a health score, but nothing scores trial accounts on product use; no match for product-led or product-qualified.
 
 ## Gaps and how to answer them (Less important)
 
