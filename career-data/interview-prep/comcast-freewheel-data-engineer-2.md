@@ -114,6 +114,7 @@ In order of importance:
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a project walkthrough, end to end, is reported in the technical and hiring manager rounds ([15] [19]).
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the hiring manager round is reported, with one project in depth ([15] [19]).
 - More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: the platform's data is ad events from a demand-side platform, and ad tech is new to you.
+- More important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: the posting names the programmatic ecosystem and compliance with industry regulations; this subject covers who keeps which fee, the privacy strings each ad request carries, and the 2026 Google remedy, with a one-sentence answer for FreeWheel.
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: monitoring and troubleshooting pipelines is a duty.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Databricks, Teradata, Redshift and minIO are named and not on your CV.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: Java and Scala are named, and "Java or Scala?" is a likely question; Python is accepted.
@@ -123,7 +124,7 @@ In order of importance:
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: only an unread 2025 prep guide describes a take-home ([16]); no reports either way.
 - Less important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: third-party guides say Comcast's first interview is often a HireVue video (all Comcast roles; [23]); no FreeWheel report has one.
 
-Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the industry guide added that day; ad tech basics are covered by `adtech`):
+Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the 9 industry subjects added that day; ad tech basics are covered by `adtech` and `ind-ad`):
 - Reading a Spark job in Scala, the language of the team's log application: no match for Scala beyond a few lines on Datasets (`langs` covers Java, JavaScript and Go, not Scala). Low priority, since the posting accepts Python.
 - Teradata and minIO, the on-premises warehouse and object store in the posting's second duty list: no match for either as a tool (Teradata appears only as an employer in the AI engineer guide; an earlier check counted a data center page, but that match was inside the word "Dominion"). `worktools` gives the general way to talk about an unused tool. Low priority.
 
