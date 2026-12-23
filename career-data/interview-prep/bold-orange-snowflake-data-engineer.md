@@ -35,8 +35,8 @@ Typical: not reported. A Glassdoor overview described as dated shows about 42% o
 
 ### Recruiter screen (Less important)
 - What they probe: not reported. Likely why Bold Orange, travel and pay [inferred from JD]. Twin Cities hires work in the office 1 to 2 days a week, and remote hires travel to the Minneapolis office as requested; the posting says some travel is expected ([1]). How much: not public.
-- What a strong answer shows: the form did not ask for pay; if the recruiter asks, use your standing answer, and know that the posted range is $95,000 to $130,000 ([1] [10]). For travel, answer with your own limit (see the evaluation report) and ask how often remote staff are asked to come to the office. Ask for the steps.
 - Follow-up depth: not reported.
+- What a strong answer shows: the form did not ask for pay; if the recruiter asks, use your standing answer, and know that the posted range is $95,000 to $130,000 ([1] [10]). For travel, answer with your own limit (see the evaluation report) and ask how often remote staff are asked to come to the office. Ask for the steps.
 
 ### Snowflake, dbt and SQL (More important)
 - What they probe [inferred from JD]: data modeling; ELT pipelines with dbt, Snowpipe, and Streams and Tasks; RBAC and security; performance and cost tuning; integrating Snowflake with Salesforce, Adobe and HubSpot as well as APIs, files and streams; SQL you can write, debug and optimize; strong Python; Kimball or Data Vault; data quality and CI/CD (as of 2026-12-22; [1]).
@@ -126,7 +126,7 @@ In order of importance:
 - Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: named in the posting: consulting, agency or project-based delivery is required, with estimates and recommendations to clients.
 
 Missing from the site:
-- Cortex Search and Cortex AI functions (search service setup, calling AI functions from SQL, checking retrieval quality): both are named in the posting's GenAI duties, and no subject mentions them.
+- Cortex Search and Cortex AI functions (search service setup, calling AI functions from SQL, checking retrieval quality): both are named in the posting's GenAI duties, and the site mentions Cortex only where its agents read a semantic view (`metrics` and `aidata`).
 - Streamlit in Snowflake (a small data app inside Snowflake, and how it reads tables and secrets): the posting asks you to build and deploy these apps, and no subject mentions Streamlit; `worktools` covers only how to answer about a tool you have not used.
 - Identity resolution and Customer 360 across MarTech sources (matching one customer across Salesforce, Adobe, HubSpot and Braze): the practice sells both, and `crm-data` covers duplicates inside one CRM only.
 - Data Vault basics (hubs, links, satellites, and when to use them instead of Kimball): the posting asks for Kimball or Data Vault, and the site covers only Kimball.

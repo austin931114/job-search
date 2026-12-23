@@ -36,8 +36,8 @@ Typical: 4 stages, per the careers page (as of 2026-12-23; [3]). Time from appli
 
 ### Talent partner call (Less important)
 - What they probe [inferred from JD]: motivation and mission; travel, since the posting expects you on site with customers across the US a couple of times a month, more around launches and sometimes at short notice, ideally with a driving licence ([1]); location, since the form asked whether you are based in California, New York or Pennsylvania ([14]); pay.
-- What a strong answer shows: the 90-second mission answer; for pay, give the same number you gave on the form (see the tracker note); the posted pay is $90,000 to $120,000 base, $18,000 to $24,000 bonus, plus equity ([1]). For travel, answer with your own limit (see the evaluation report), and answer the licence and location questions as you did on the form.
 - Follow-up depth: not reported.
+- What a strong answer shows: the 90-second mission answer; for pay, give the same number you gave on the form (see the tracker note); the posted pay is $90,000 to $120,000 base, $18,000 to $24,000 bonus, plus equity ([1]). For travel, answer with your own limit (see the evaluation report), and answer the licence and location questions as you did on the form.
 
 ### Interview about your past work (More important)
 - What they probe [inferred from JD]: customer-facing work, ideally in SaaS, customer success, account management or implementation; owning a plan to hit KPIs agreed with the customer, from activation to sustained adoption; running steering calls; spotting disengagement early and leading the recovery; working with Forward Deployed Engineers, Product, Engineering and Support (as of 2026-12-22; [1]).

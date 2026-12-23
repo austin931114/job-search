@@ -48,7 +48,7 @@ window.SUBJECTS = [
     { id: 'rounds-support', name: 'Support interviews, round by round', can: 'Know what each round is for, and how the questions get harder until you stop.',
       read: 'support#r-path support#r-ladder support#r-broken support#r-code', deeper: 'sup-dep-map', term: 'interview-loop' },
     { id: 'rounds-devops', name: 'DevOps and platform interviews, round by round', can: 'Know which rounds people met, and ask the recruiter about the coding round.',
-      read: 'devops#rounds' },
+      read: 'devops#rounds devops#sre-code' },
     { id: 'rounds-solutions', name: 'Solutions engineer interviews, round by round', can: 'Know the usual order, and what each round is judged on.',
       read: 'se#loopse se#junior', deeper: 'sol-loop se#leaveout', all: 'seloop' },
     { id: 'rounds-fde', name: 'Forward deployed interviews, round by round', can: 'Know how the job differs from a solutions engineer, and prepare the case and the code.',
@@ -186,13 +186,15 @@ window.SUBJECTS = [
     { id: 'linux-short', name: 'Linux in short', can: 'Say the ideas and the first checks of the Linux guide out loud, without notes.',
       read: 'sup-linux', links: [['Quick review of the Linux guide, one page', 'interview.html?guide=linux#quick'], ['All commands by question', 'interview.html?guide=linux#commands']], all: 'linux' },
     { id: 'boot', name: 'Boot, services and user data', can: 'Find out where a boot stopped, and why a service does not start.',
-      read: 'linux#boot linux#systemd linux#checks linux#userdata', cases: 'linux#sc-check linux#sc-restarted linux#sc-service linux#sc-nochange linux#sc-userdata linux#sc-nitro linux#sc-dnf', topics: 'linux osbasics', find: '\\bboot|systemctl|systemd|cloud-init|user data|status check|GRUB|kernel|\\bservice\\b|restart' },
+      read: 'linux#boot linux#systemd linux#checks linux#userdata', cases: 'linux#sc-check linux#sc-restarted linux#sc-service linux#sc-nochange linux#sc-oldver linux#sc-gitlab linux#sc-userdata linux#sc-nitro linux#sc-dnf', topics: 'linux osbasics', find: '\\bboot|systemctl|systemd|cloud-init|user data|status check|GRUB|kernel|\\bservice\\b|restart' },
     { id: 'process', name: 'Processes, users and permissions', can: 'Read ps and ls -l, stop a process the right way, and explain "Permission denied".',
       read: 'linux#process linux#perms linux#users linux#typels linux#zombie linux#selinux', cases: 'linux#sc-denied linux#sc-nocreate linux#sc-port linux#sc-hang', topics: 'linux osbasics linuxnet', find: 'process|\\bPID\\b|signal|SIGTERM|SIGKILL|\\bkill\\b|chmod|chown|permission|\\bsudo\\b|umask|SELinux|thread|\\bowner\\b' },
     { id: 'disk', name: 'Disks, mounts and full disks', can: 'Free a full disk safely, and add or grow a volume that is still there after a reboot.',
       read: 'linux#full linux#fstab linux#newdisk linux#ebs linux#links linux#layout linux#lvm', also: 'db#disk', cases: 'linux#sc-full linux#sc-inodes linux#sc-volume linux#sc-readonly linux#sc-unknown', topics: 'linux osbasics aws-core', find: '\\bdisk|inode|\\bmount|fstab|\\bEBS\\b|file ?system|\\bdf\\b|\\bdu\\b|lsblk|\\bLVM\\b|symlink|symbolic|volume' },
     { id: 'load', name: 'CPU, memory and load', can: 'Say what a load of 8 means, and how you find out that the kernel killed a program.',
       read: 'linux#load linux#memory linux#oom linux#limits linux#history', also: 'db#memory db#iostat devops#oomk', cases: 'linux#sc-cpu linux#sc-slow linux#sc-vanish', topics: 'linux osbasics', find: 'load average|\\bCPU\\b|memory|\\bswap|\\bOOM\\b|iostat|vmstat|\\btop\\b|steal|ulimit|open files|\\bRAM\\b' },
+    { id: 'linux-inside', name: 'Inside Linux: signals, open files and tracing', can: 'Explain signals and file descriptors, read vmstat and iostat line by line, and use strace and /proc to see what a process does.',
+      read: 'linux#signals linux#fds linux#vmstat linux#strace', topics: 'linux osbasics', find: 'signal mask|SIGCHLD|SIGHUP|file descriptor|\\bvmstat\\b|\\biostat\\b|\\bstrace\\b|/proc/' },
     { id: 'linux-net', name: 'Networking on a Linux server', can: 'Check on the server itself if a service listens, and on which address.',
       read: 'linux#ip linux#ports linux#dns linux#firewall linux#tcpdump', cases: 'linux#sc-db linux#sc-netslow', topics: 'linux linuxnet', find: 'listen|0\\.0\\.0\\.0|127\\.0\\.0\\.1|\\bss\\b|ip route|resolv|iptables|firewalld|nftables|interface|\\bport' },
     { id: 'linux-logs', name: 'Logs and scheduled jobs', can: 'Find the right log for the right time, and say why a job runs by hand but not from cron.',
@@ -349,13 +351,13 @@ window.SUBJECTS = [
     { id: 'code-data', name: 'Practical code on messy data', can: 'Read a messy file, join and count it, and talk while you work.',
       read: 'se#coding web#code-python bi#code', deeper: 'sol-code dai-py', links: [['Scripts to write, with tested answers', 'scenarios.html?types=script&scope=all']], rest: 'livecoding python' },
     { id: 'code-puzzle', name: 'Algorithm puzzles and small functions', can: 'Get from a slow idea to a better one out loud, with a few patterns.',
-      read: 'devops#coding se#algo web#code-write web#code-cs', topics: 'livecoding python', find: 'algorithm|two pointers|sliding window|hash (map|table)|\\bgraph\\b|breadth|binary search|O\\(|big[- ]O|puzzle|recurs|\\bheaps?\\b|heapq|top k\\b' },
+      read: 'devops#coding se#algo web#code-write web#code-cs devops#sre-patterns devops#sre-wildcard', term: 'lru-cache', topics: 'livecoding python', find: 'algorithm|two pointers|sliding window|hash (map|table)|\\bgraph\\b|breadth|binary search|O\\(|big[- ]O|puzzle|recurs|\\bheaps?\\b|heapq|top k\\b' },
     { id: 'code-read', name: 'Read and repair code you did not write', can: 'Read an error from the right end, and find the bug in twenty lines.',
       read: 'web#code-read se#unfamiliar psk-review', topics: 'livecoding python web scripts', find: 'traceback|stack trace|exception|\\bbug\\b|KeyError|TypeError|ValueError|did not write|unfamiliar|what does this (code|function)|breakpoint|debug' },
     { id: 'langs', name: 'Languages in the posting that you do not use yet', can: 'Answer "do you know Java?" honestly, and explain the main ideas of Java, JavaScript and Go in plain words.',
       read: 'psk-langs', term: 'goroutine' },
     { id: 'scripts', name: 'Log files and small scripts', can: 'Count errors in a log with one line of shell, and write a script that fails safely.',
-      read: 'web#code-logs linux#textlogs devops#script linux#script support#t-count', deeper: 'sup-scripts', cases: 'devops#sc-gap devops#sc-diff devops#sc-merge devops#sc-order', rest: 'scripts' }
+      read: 'web#code-logs linux#textlogs devops#script linux#script support#t-count devops#sre-files devops#sre-bigdata', deeper: 'sup-scripts', cases: 'devops#sc-gap devops#sc-diff devops#sc-merge devops#sc-order', rest: 'scripts' }
   ] },
 
   { id: 'design', name: 'System and solution design', list: [
@@ -372,7 +374,9 @@ window.SUBJECTS = [
     { id: 'design-cloud', name: 'A web app that stays up', can: 'Draw a web app in one cloud, name its parts in the other two, and plan for the loss of a zone.',
       read: 'design#app design#clouds design#migrate design#recovery', cases: 'design#s-grocery design#s-towing design#s-uploads design#s-permits', topics: 'design', find: 'availability zone|scale|load balancer|stateless|Region|migrat|legacy|cloud', q: 'design-35 design-36 design-37 design-38 design-52' },
     { id: 'design-live', name: 'From a demo to real use', can: 'Say what a demo still needs before customers may use it, and find a fault in a design.',
-      read: 'design#production design#golive design#debug design#productize', cases: 'design#s-demo design#s-solar', topics: 'design', find: 'production|go(ing|es)? live|launch|monitor|demo|roll ?out', q: 'design-40 design-41 design-42 design-43 design-45 design-46 design-48' }
+      read: 'design#production design#golive design#debug design#productize', cases: 'design#s-demo design#s-solar', topics: 'design', find: 'production|go(ing|es)? live|launch|monitor|demo|roll ?out', q: 'design-40 design-41 design-42 design-43 design-45 design-46 design-48' },
+    { id: 'design-infra', name: 'Infrastructure design for SRE rounds', can: 'Size a system out loud, design a log or metrics pipeline, and roll a change across a fleet.',
+      read: 'devops#sre-nalsd devops#sre-logpipe devops#sre-metricsys devops#sre-fleet devops#sre-kv devops#sre-shortener', term: 'nalsd' }
   ] },
 
   { id: 'pm', name: 'Projects and programs', list: [

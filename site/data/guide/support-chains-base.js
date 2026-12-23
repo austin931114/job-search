@@ -12,7 +12,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "Five AWS chains: an opening question, a 60-second answer, and the follow-ups an interviewer asks next, each one deeper.",
     "when": "40 minutes, out loud",
     "tag": "<span class=\"tag src-amazon\">Verified</span>",
-    "sources": 24,
+    "sources": 25,
     "html": `
       <div class="card">
         <div class="callout">
@@ -190,7 +190,7 @@ pl-0abc1234   vpce-0abc123</pre>
           <p>false is the cause here. After you turn it on, <code>dig +short sqs.us-east-1.amazonaws.com</code> from an instance in the VPC returns private addresses.</p>
         </details>
         <p class="small"><b>Key terms:</b> <b>VPC endpoint</b> (a private way from a VPC to an AWS service), <b>prefix list</b> (a named list of address ranges, here those of S3), <b>aws:SourceVpce</b> (the policy condition that names the endpoint a request came through), <b>explicit deny</b> (a Deny statement, which wins over any Allow), <b>private DNS</b> (DNS names that resolve to the endpoint's private addresses inside the VPC).</p>
-        <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html" target="_blank" rel="noopener">AWS, bucket policies for VPC endpoints</a>, <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html" target="_blank" rel="noopener">AWS, DeleteBucketPolicy and the root user</a>, <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html" target="_blank" rel="noopener">AWS, gateway endpoints for S3</a>, <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html" target="_blank" rel="noopener">AWS, gateway endpoint routing</a>, <a href="https://docs.aws.amazon.com/vpc/latest/userguide/AmazonDNS-concepts.html" target="_blank" rel="noopener">AWS, the Amazon DNS server</a>, <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" target="_blank" rel="noopener">AWS, custom DNS servers and private zones</a>.</p>
+        <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies-vpc-endpoint.html" target="_blank" rel="noopener">AWS, bucket policies for VPC endpoints</a>, <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketPolicy.html" target="_blank" rel="noopener">AWS, DeleteBucketPolicy and the root user</a>, <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html" target="_blank" rel="noopener">AWS, gateway endpoints for S3</a>, <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html" target="_blank" rel="noopener">AWS, gateway endpoint routing</a>, <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html" target="_blank" rel="noopener">AWS, private DNS for interface endpoints</a>, <a href="https://docs.aws.amazon.com/vpc/latest/userguide/AmazonDNS-concepts.html" target="_blank" rel="noopener">AWS, the Amazon DNS server</a>, <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" target="_blank" rel="noopener">AWS, custom DNS servers and private zones</a>.</p>
       </div>
     `
   },

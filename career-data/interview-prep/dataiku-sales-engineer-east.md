@@ -125,7 +125,7 @@ In order of importance:
 
 Missing from the site:
 - Feature engineering, the first step of the classic ML lifecycle the posting names: encoding categories, scaling, and building features from dates and history. No subject or site file mentions it; the `ml` subject covers splits, overfitting, and precision and recall.
-- TensorFlow and Hugging Face by name: what each is for, in a sentence or two. LangChain, LangGraph and LlamaIndex are now in the longer text of Agents that act, and PyTorch in Machine learning basics, but that PyTorch section says TensorFlow was not researched, and Hugging Face appears only as one term and as a source.
+- TensorFlow and Hugging Face by name: what each is for, in a sentence or two. LangChain, LangGraph and LlamaIndex are now in the longer text of Agents that act, and their limits, and PyTorch in Machine learning basics, but that PyTorch section says TensorFlow was not researched, and Hugging Face appears only as one term and as a source.
 - AI use cases for Life Sciences and Manufacturing (for example equipment and quality data in a plant, or lab data), to pick a demo story for those two verticals. The `credit` subject gives Financial Services material; nothing covers the other two.
 
 ## Gaps and how to answer them (Less important)
@@ -134,7 +134,7 @@ From the evaluation report (as of 2026-12-15; [2]):
 - Sales-cycle partnership with the AE and BDR, and winning against competitors (high, missing; the largest gap): "I have not carried a quota. I scoped and delivered client work, and I can show how each step maps to a sales cycle." Learn MEDDICC or BANT, and see A new kind of job, less pay, or "overqualified" for the pull toward pre-sales. If a freelance engagement began with a pitch, proposal or proof of concept that won the work, add it to cv.md first, and only then use it.
 - Discovery, demos, POCs and evaluations (critical, partial): no sales demos or competitive evaluations in your CV; the solution engineer work for Aden and the technical lead and product owner role at Proptimal are the nearest proof. Build one practice demo before the loop.
 - Industry selling in Financial Services, Life Sciences or Manufacturing (high, partial): delivery only, no selling. Lead with Manufacturing (Volvo Cars) and keep one story per vertical.
-- Named cloud AI services and frameworks (AWS Bedrock, Azure Foundry, GCP Vertex AI, LangChain, LlamaIndex, Hugging Face, TensorFlow): not in your CV. Say what you have used instead: AWS SageMaker, Azure, GCP, PyTorch, Scikit-learn and LangGraph. Google Cloud for an AWS person maps SageMaker and Bedrock's pieces to Vertex AI, and Agents that act covers LangChain and LlamaIndex.
+- Named cloud AI services and frameworks (AWS Bedrock, Azure Foundry, GCP Vertex AI, LangChain, LlamaIndex, Hugging Face, TensorFlow): not in your CV. Say what you have used instead: AWS SageMaker, Azure, GCP, PyTorch, Scikit-learn and LangGraph. Google Cloud for an AWS person maps SageMaker and Bedrock's pieces to Vertex AI, and Agents that act, and their limits covers LangChain and LlamaIndex.
 - Prior pre-sales, trade shows and campaigns, hands-on Dataiku: learnable on the job; ask how new sales engineers ramp (shadowing, training, demo environments).
 - Travel for the East territory is not stated: ask for the percentage.
 

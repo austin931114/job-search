@@ -200,6 +200,7 @@ window.INTERVIEW.devops = {
     "g-prtblog": { t: "GitHub changelog: pull_request_target blocked by default", g: "GitHub and Git", u: "https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/" },
     "g-cochange": { t: "GitHub changelog: safer pull_request_target for checkout", g: "GitHub and Git", u: "https://blog.github.com/changelog/2026-06-18-safer-pull_request_target-defaults-for-github-actions-checkout/" },
     "g-runref": { t: "GitHub-hosted runners reference", g: "GitHub and Git", u: "https://docs.github.com/en/actions/reference/runners/github-hosted-runners" },
+    "g-ubu26": { t: "GitHub changelog: Ubuntu 26.04 runners generally available, and the ubuntu-latest move (September 17, 2026)", g: "GitHub and Git", u: "https://blog.github.com/changelog/2026-09-17-ubuntu-26-generally-available-and-latest-migration/" },
     "g-token": { t: "GITHUB_TOKEN", g: "GitHub and Git", u: "https://docs.github.com/en/actions/concepts/security/github_token" },
     "git-conflict": { t: "gitmergeconflicts", g: "GitHub and Git", u: "https://git-scm.com/docs/gitmergeconflicts" },
     "g-oidc": { t: "OpenID Connect reference", g: "GitHub and Git", u: "https://docs.github.com/en/actions/reference/security/oidc" },

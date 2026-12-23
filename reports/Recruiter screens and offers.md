@@ -364,3 +364,76 @@ Two patterns stand out. Ranges for the same title can span $60,000 or more (AWS 
 | DC, Maryland and remote-state rules | Less important | Remote and DC or Maryland jobs |
 | BLS medians and posted ranges for your target families | More important | Before every pay conversation |
 | Penalty amounts and cure periods | Can skip | Only if filing a complaint |
+
+## Nine in ten negotiators gain something, but only three in ten try
+
+The best data on negotiation come from a quarterly survey of new hires. In the fourth quarter of 2025, **30.4% of new hires negotiated (down from 36.3% the quarter before), and 90.2% of those gained something**; 69% got a higher base, 15.4% got a sign-on bonus (21.7% the quarter before), and 27.3% of all new hires took a pay cut to take the job ([ZipRecruiter, Q4 2025 survey](https://www.ziprecruiter-research.org/new-hires-survey-2025-q4)). Employers expect a counter: **42% of hiring managers said they are comfortable with a counter 10% to 25% above the offer**, with a median near 22%, and only 10% would accept one of 40% or more; the report's own summary box says 15% to 20%, which does not match its body, so the safer reading is that a counter near 10% is normal and one far above 20% is risky ([Resume Genius, 2026-01-29, vendor survey](https://resumegenius.com/blog/job-hunting/hiring-insights-report)). Leverage at mid-level is modest. US job openings stood at 7.7 million with a quits rate of 2.1% ([BLS JOLTS, 2026-12-01](https://www.bls.gov/news.release/jolts.nr0.htm)); tech unemployment was 2.9% and postings asking for AI skills were up 87% ([CompTIA, December 2026](https://www.comptia.org/en/about-us/news/press-releases/Technology-workforce-grows-outside-the-tech-sector-as-hiring-activity-runs-well-ahead-of-last-year-CompTIA-analysis-finds/)); but mid-level postings were down 6.7% against January 2025 while senior postings were up 14.7% ([Indeed Hiring Lab, 2026-07-23](https://hiringlab.indeed.com/?p=20778)). Gartner reported that only 48% of candidates accepted offers in late 2025 ([Gartner, 2026-06-18, not opened](https://www.gartner.com/en/newsroom/press-releases/2026-06-18-gartner-hr-research-finds-48-percent-of-candidates-accepted-job-offers)), which is why employers would rather adjust an offer than restart a search.
+
+### Compare offers on first-year and second-year cash
+
+Base salary hides most of the difference between offers. The example below uses two made-up offers to show the method: Offer A is a large employer in Reston, on site three days a week, and Offer B is a fully remote startup. Health costs are the employee premium plus the deductible, minus any employer HSA deposit; the commute is 138 days of 50 miles at an assumed $0.30 a mile.
+
+| Line (made-up numbers) | Offer A | Offer B |
+|---|---|---|
+| Base | $118,000 | $128,000 |
+| Bonus (target 10%, assumed paid in full) | $11,800 | none |
+| Sign-on (year 1 only, repaid pro rata if leaving within 12 months) | $10,000 | none |
+| 401(k) match (100% of the first 4%) | $4,720 | none |
+| Health cost to the employee | minus $2,800 | minus $3,600 |
+| Commute cost | minus $2,070 (and 207 hours) | none |
+| **Year 1 cash** | **$139,650** | **$124,400** |
+| **Year 2 cash (no sign-on)** | **$129,650** | **$124,400** |
+| Equity | none | 12,000 ISOs at a $1.50 strike (0.10% of 12,000,000 shares) |
+
+A leads by **$15,250 in year 1 and $5,250 in year 2**, and if A's bonus pays only half, B leads in year 2 by about $650. A also gives about 5 more vacation days (about $2,460 at B's daily rate), while B saves 207 commute hours a year. B's options have a paper spread of $54,000 over four years at the last preferred price of $6.00, but exercising them all would cost $18,000, and common stock is usually worth less than preferred, so the spread is an upper marker, not a value. The method does not pick the winner; it shows that B wins only if the equity and the remote time are worth more than about $15,000 in year 1 and $5,000 a year after. The benefit lines move with real numbers: the 401(k) limit is $24,500 in 2026 and $25,500 in 2027 ([IRS IR-2026-136, 2026-11-12](https://irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500)), the average employer contribution to 401(k) plans is about 4.7% ([Vanguard, 2026, not opened](https://workplace.vanguard.com/content/dam/inst/iig-transformation/has/2026/pdf/HowAmericaSaves2026.pdf)), and the average worker pays $7,471 a year toward family coverage, with an average single deductible of $1,955 ([KFF, 2026-10-22](https://www.kff.org/private-insurance/workers-now-pay-7471-on-average-annually-for-family-health-coverage-up-9-or-621-from-2025-benchmark-employer-health-benefits-survey-finds/)).
+
+### One counter on base, then the rest of the package
+
+Since 90% of negotiators got something but only 69% got more base, items other than base are often the easier yes: a sign-on bonus, the start date, the title or level, remote days, an early raise review, extra paid time off, a training budget, and for startups more options or a longer exercise window. One counter, made once and backed by the posted range or a competing offer, is the pattern the evidence supports. Every line below is a researcher's draft.
+
+**Opening the counter (More important).**
+
+> **Draft:** "Thank you. I am excited about this role and the team. Before I accept, I would like to talk about the base. Based on the posted range of $A to $B and the scope we discussed, I was hoping for $X. Is there room to get there?"
+
+**With a competing offer (Less important).**
+
+> **Draft:** "I have another offer at about $Y in first-year cash. I would rather join you. If you can bring the base to $X, I am ready to sign this week."
+
+**Asked for current pay at the offer stage (More important).**
+
+> **Draft:** "I would rather focus on this role. The posting lists $A to $B, and based on my experience I am looking for $X."
+
+**Told the base is final (More important).**
+
+> **Draft:** "I understand the base is fixed. Could we look at other parts of the offer: a sign-on bonus of $Z, a written review at six months with a set raise if I meet agreed goals, one more remote day a week, an extra week of paid time off, or a later start date?"
+
+**Asking for time (More important).**
+
+> **Draft:** "Could I have until [day] to decide? I am finishing one other process and want to give you a firm answer."
+
+**Closing (More important).**
+
+> **Draft:** "Thank you for working on this. Could you send the updated offer in writing, including the sign-on repayment terms, the start date and the level?"
+
+### Sign-on bonuses are first-year money with repayment terms
+
+Sign-on bonuses are rare in postings, about **3% of US job postings** in early 2026 and kept alive mostly by healthcare ([Indeed Hiring Lab, 2026-02-26](https://hiringlab.indeed.com/2026/02/26/healthcare-hiring-keeps-signing-bonuses-alive-in-a-cooling-labor-market/)), but they are a common answer when the base band is full; one compensation firm puts the median for machine learning and AI roles at 15% of base ([Pave, no date, not opened](https://pave.com/blog-posts/what-is-a-sign-on-bonus-benchmarks)). They are taxed as supplemental wages, with 22% federal withholding below $1 million ([IRS Publication 15, 2027](https://www.irs.gov/publications/p15)), so a $10,000 bonus lands well below $10,000. Most carry a repayment clause, often 12 months with monthly proration, as in one public offer letter ([Sonos offer letter, SEC exhibit, 2026, not opened](https://www.sec.gov/Archives/edgar/data/0001314727/000131472726000113/exhibit1016-offerletterfb.htm)). California and New York have begun limiting these "stay or pay" terms ([Proskauer, 2026-01-12](https://www.proskauer.com/blog/new-ca-and-ny-laws-target-stay-or-pay-arrangements)); Virginia's employee protection chapter has no rule on sign-on repayment ([Code of Virginia, Title 40.1, Chapter 3](https://law.lis.virginia.gov/vacode/title40.1/chapter3/)), so the contract terms decide. Before signing, read when it is paid, what triggers repayment, whether repayment is prorated by month and whether it is the gross or net amount, and ask for no repayment after a layoff or a dismissal without cause.
+
+### Value private options at zero, then ask for five numbers
+
+A startup stock option is the right to buy common shares at a fixed **strike price**, which must be at least the fair market value on the grant date, normally set by an independent **409A valuation** ([26 CFR 1.409A-1](https://www.law.cornell.edu/cfr/text/26/1.409A-1)). Incentive stock options (ISOs) get better tax treatment than non-qualified options (NSOs) only if exercised within three months of leaving and held long enough, and only the first $100,000 of grant-value that becomes exercisable in a year can be ISOs ([26 U.S.C. 422](https://www.law.cornell.edu/uscode/text/26/422); [IRS Topic 427, 2026-09-24](https://www.irs.gov/taxtopics/tc427)). Exercising ISOs can trigger the alternative minimum tax (AMT), whose 2026 exemption is $90,100 for a single filer ([IRS, 2025-10-09, not opened](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill)). Most grants vest over four years with a one-year cliff ([Carta, no date, not opened](https://carta.com/learn/equity/stock-options/vesting/)), and most must be exercised within about 90 days of leaving: only **20% of grants terminated in early 2024 had a longer window** ([Carta, no date, not opened](https://carta.com/learn/equity/leaving-company/post-termination-exercise-period/)). Each funding round dilutes holders, with median dilution falling from 19.5% at seed to 7.5% at Series D ([Carta, 2025-12, not opened](https://carta.com/data/linkedin-dilution-by-venture-round-medians/)), and investors' liquidation preferences are paid before common stock, though only about 3% of seed rounds had preferences above 1x ([Carta, 2026-03, not opened](https://carta.com/data/linkedin-seed-liquidation-preference-over-1x-rare/)).
+
+Because the shares cannot be sold and sit behind preferences, the sound way to compare a startup offer is to value the options at zero and treat any payout as upside. To judge the upside, ask for five numbers: **total fully diluted shares; the strike price and the date of the latest 409A; the latest preferred price and round; the liquidation preference terms; and the exercise window after leaving**, along with whether the grant is ISO or NSO.
+
+**Asking for the equity facts (Less important).**
+
+> **Draft:** "To compare this fairly, could you share the total fully diluted share count, the strike price and the date of the latest 409A, the latest preferred price, the liquidation preferences, and the exercise window if I leave?"
+
+| Item | Tag | How often it comes up |
+|---|---|---|
+| One counter on base, with a reason | More important | Every offer |
+| Non-base asks when base is fixed | More important | Most offers |
+| Year 1 and year 2 cash comparison | More important | Any two offers, or offer versus contract |
+| Sign-on bonus repayment terms | Less important | Some offers, often when base is capped |
+| Startup equity facts and the five numbers | Less important | Startup offers only |
+| ISO limits and AMT | Can skip | Only when exercising options |

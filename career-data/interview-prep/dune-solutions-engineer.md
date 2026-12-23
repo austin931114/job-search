@@ -123,7 +123,7 @@ In order of importance:
 Missing from the site:
 - Onchain data basics: how a blockchain transaction, its event logs and traces, token transfers, DEX trades and stablecoin transfers appear as table rows. No site file mentions blockchain, onchain data, Ethereum or stablecoins.
 - DuneSQL as a dialect: Trino SQL with addresses and hashes as varbinary, UINT256 and INT256 types, and block_time or block_date filters on curated tables such as dex.trades. Trino appears on the site only as an engine name in two term entries, and varbinary nowhere.
-- Data delivery by warehouse share: how a customer receives data as a Snowflake, BigQuery or Databricks share (Delta Sharing) or in S3, and what to check when a share is stale or missing rows. Google Cloud for an AWS person now covers BigQuery and Google Cloud access, and Warehouses covers query speed and cost, but no subject covers data shares.
+- Data delivery by warehouse share: how a customer receives data as a Snowflake, BigQuery or Databricks share (Delta Sharing) or in S3, and what to check when a share is stale or missing rows. Google Cloud for an AWS person now covers BigQuery and Google Cloud access, and Warehouses: speed and cost covers query speed and cost, but no subject covers data shares.
 
 ## Gaps and how to answer them (Less important)
 

@@ -118,7 +118,7 @@ In order of importance:
 - More important: [The technical talk without code](../../site/subject.html?id=tech-talk) `tech-talk`: the principal solutions architect will ask how compute, storage and networking fit together.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a technical problem you dug into yourself.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a technical result for an engineer or an executive.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the report's red-flag question is "You have not been a Solutions Engineer. Why you?"
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the report's red-flag questions include why you, when you have not held a Solutions Engineer title.
 - More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: it names Backblaze's four conversations and the missing demo round.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: for the recruiter and the hiring manager.
 - Less important: [S3, Amplify and email from an app](../../site/subject.html?id=hosting) `hosting`: presigned URLs and multipart uploads, for the S3 API questions.

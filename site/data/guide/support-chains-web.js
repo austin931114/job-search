@@ -13,7 +13,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     sub: "Six opening questions on Lambda, each followed by the deeper questions an interviewer asks next: exact setting names, log lines and metrics.",
     when: "About 30 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
-    sources: 0,
+    sources: 22,
     html: `
       <div class="card">
         <div class="callout">
@@ -174,7 +174,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     sub: "Four opening questions on API Gateway errors (502, 504, 500, 403, 429 and CORS), each with the deeper questions that follow.",
     when: "About 20 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
-    sources: 0,
+    sources: 15,
     html: `
       <div class="card">
         <div class="callout">
@@ -276,7 +276,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     sub: "Five opening questions: one call works and another fails, 200 with nothing done, a slow API, random 502s behind a load balancer, and S3 503 Slow Down.",
     when: "About 25 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
-    sources: 0,
+    sources: 15,
     html: `
       <div class="card">
         <div class="callout">
@@ -403,7 +403,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     sub: "Four opening questions on SQS, SNS, EventBridge and Step Functions: a message handled twice, a full dead-letter queue, a message that never arrives, and a failed workflow.",
     when: "About 20 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
-    sources: 0,
+    sources: 21,
     html: `
       <div class="card">
         <div class="callout">
@@ -501,7 +501,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     sub: "Two opening questions: throttling while the table has capacity left, and conditional writes and transactions that fail on purpose.",
     when: "About 10 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
-    sources: 0,
+    sources: 11,
     html: `
       <div class="card">
         <div class="callout">
@@ -563,7 +563,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
     sub: "Three opening questions: AccessDenied from the SDK, credentials that come from the wrong place, and access across accounts.",
     when: "About 15 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
-    sources: 0,
+    sources: 8,
     html: `
       <div class="card">
         <div class="callout">
@@ -586,7 +586,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
           <p>"I read the whole error message before anything else. It usually names the caller's ARN, the action such as s3:PutObject, the resource, and the kind of policy that blocked it. 'Because no identity-based policy allows the action' means the role simply lacks the permission. 'With an explicit deny in a service control policy' means a rule of the organization said no, and adding a permission to the role won't help. Next I confirm the caller, with aws sts get-caller-identity or the role name in the message, because many cases turn out to be a different role than the customer thinks. Then I check every layer that can say no: the role's own policies, the bucket policy, a permissions boundary, a service control policy, and for an encrypted bucket the KMS key policy. An explicit deny in any of them wins over every allow."</p>
         </div>
         <details class="model"><summary>Follow-up 1: "Some errors come with a long encoded message instead. How do you read it?"</summary>
-          <p>Decode it with STS. The caller needs the permission sts:DecodeAuthorizationMessage. The result is the details of the denial in readable JSON, including the request that was checked.</p>
+          <p>Decode it with STS. The caller needs the permission sts:DecodeAuthorizationMessage. The result explains the denial in readable JSON, so you can see why the request was refused.</p>
           <pre class="exhibit">aws sts decode-authorization-message --encoded-message &lt;encoded text&gt;</pre>
         </details>
         <details class="model"><summary>Follow-up 2: "The role clearly allows s3:PutObject, and it still fails. What else?"</summary>
@@ -641,7 +641,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
     sub: "Two opening questions: 401 against 403 when a token expires, and Cognito user pools against identity pools.",
     when: "About 10 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
-    sources: 0,
+    sources: 7,
     html: `
       <div class="card">
         <div class="callout">
@@ -700,7 +700,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
     sub: "Three opening questions that are reported often: typing a URL and HTTPS, what makes an API RESTful, and cookies and sessions.",
     when: "About 15 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
-    sources: 0,
+    sources: 8,
     html: `
       <div class="card">
         <div class="callout">
@@ -782,7 +782,7 @@ curl -v https://www.example.com/</pre>
     sub: "Four opening questions on programming basics without an editor: processes and threads in Python, a memory leak, undoing a Git commit, and chmod 777.",
     when: "About 15 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
-    sources: 0,
+    sources: 19,
     html: `
       <div class="card">
         <div class="callout">

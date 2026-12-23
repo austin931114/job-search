@@ -128,11 +128,11 @@
     { q: "Why do new Pods take so long to start at the peak?", a: "Add up the steps. The HPA notices only after the metric has risen, a new node may have to be created first, the image has to be pulled onto that node, and the app has to start and pass its readiness probe before it gets traffic. Each step has a fix: scale on an earlier signal, keep a little room free, make the image smaller, and make the start faster. [[k-hpa k-nodeauto k-images k-probes]]" }
   ]);
   add('drain', [
-    { q: "How often does a cluster need an upgrade?", a: "At least once a year. A minor version gets patches for about a year, then two more months of only critical fixes, and a new one comes out about every four months. 1.38 came out on December 16, 2026. [[k-releases k-patchrel k-v138 az-aksver]]" },
+    { q: "How often does a cluster need an upgrade?", a: "At least once a year. A minor version gets patches for about a year, then two more months of only critical fixes, and a new one comes out about every four months. 1.38 came out on December 16, 2026, and is the newest as of December 2026. [[k-releases k-patchrel k-v138 az-aksver]]" },
     { q: "Can you go from 1.35 straight to 1.37?", a: "Not for the control plane. You go one minor version at a time, the control plane first and then the nodes. A kubelet may be up to three minor versions older than the API server, never newer. [[k-kubeadmup k-version a-eksupdate]]" }
   ], [
     "**EKS** can roll a control plane back to the previous minor version within 7 days. Plan as if you can't, and test on another cluster first. [[a-eksupdate]]",
-    "**AKS** supports three minor versions at a time and about 12 months for each. From June 1, 2027, it upgrades a cluster by itself once it has stayed on an unsupported version past a 60-day grace period. That upgrade doesn't follow your maintenance window and can override a disruption budget. [[az-aksver]]"
+    "**AKS** supports three minor versions at a time and about 12 months for each. From June 1, 2027 (planned as of December 2026), it upgrades a cluster by itself once it has stayed on an unsupported version past a 60-day grace period. That upgrade doesn't follow your maintenance window and can override a disruption budget. [[az-aksver]]"
   ]);
 
   // ---------------------------------------------------------------- Helm and pipelines
@@ -142,7 +142,7 @@
     { q: "Terraform or Helm?", a: "Both, for different layers. Terraform makes the cloud parts, such as the network, the cluster and the database, and keeps state about them. Helm packages what runs inside the cluster, and keeps a history of each release so you can roll one back. Many teams build the cluster with Terraform and deploy the apps with Helm or a GitOps tool. [[t-purpose h-using]]" }
   ], [
     "Every revision is stored as a Secret in the release's namespace. [[h-adv]]",
-    "Helm 3 gets security fixes only until February 10, 2027, so ask which version a team uses. [[h-eol]]"
+    "Helm 3 gets security fixes only until February 10, 2027 (as of December 2026; the date has moved once already), so ask which version a team uses. [[h-eol]]"
   ]);
   add('pipe', [
     { q: "Roll back or fix forward?", a: "Roll back first, if the old version works with today's data. Fix forward when going back would do more harm, for example after a database change that can't be undone." },
