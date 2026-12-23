@@ -65,7 +65,7 @@ Also corrected in the new material during this pass: the first draft of the coun
 
 ### Takeaway
 
-Data center technician interviews center on a troubleshooting scenario (8 to 10 sources) and behavioral stories (8 or more), then Linux (5 to 8) and server parts (4 to 5). Safety is in the postings but asked in 1 source. County IT interviews are panels with the same prepared questions for every candidate (7 sources), after an application that is scored on its supplemental answers (6). Their technical topics are Active Directory (8), user and group management (6) and PC troubleshooting (5). The Prince William IT Analyst job is a different job: it runs Oracle HCM, so SQL reports, account audits, testing and records requests matter there. Before this pass the site had no county IT material at all, and nothing on Active Directory beyond one part of Operating system basics.
+Data center technician interviews center on a troubleshooting scenario (8 to 10 sources) and behavioral stories (8 or more), then Linux (5 to 8) and server parts (4 to 5). Safety is in the postings but asked in 1 source. County IT interviews are panels (7 sources), after an application that is scored on its supplemental answers (6); no county page says that every candidate gets the same prepared questions or how answers are scored, which is how OPM defines a structured interview (corrected 2026-12-23). Their technical topics are Active Directory (8), user and group management (6) and PC troubleshooting (5). The Prince William IT Analyst job is a different job: it runs Oracle HCM, so SQL reports, account audits, testing and records requests matter there. Before this pass the site had no county IT material at all, and nothing on Active Directory beyond one part of Operating system basics.
 
 ### Cited Findings
 
@@ -226,7 +226,7 @@ Every part and question tag in these files is new: none had a tag before this pa
 
 ## Top 5 topics to study first
 
-1. County IT jobs, "The panel interview": the same scored questions for every candidate is the best-supported fact about county interviews (7 sources), so four true STAR stories carry the most points.
+1. County IT jobs, "The panel interview": the panel is the best-supported fact about county interviews (7 sources), so four true STAR stories carry the most points. (Corrected 2026-12-23: no county page says every candidate gets the same scored questions.)
 2. User accounts, "Someone cannot sign in": Active Directory is the most named technical topic for county IT (8 sources), and the four account states with their fixes are a likely panel question.
 3. Desktops, laptops, printers and devices, "A computer will not start, or is slow": PC troubleshooting (5 sources) and printers (3) are on the Loudoun duty list. For a data center interview, the same skill is Fault diagnosis, the most reported topic there (8 to 10).
 4. Application analyst jobs, "What the posting asks for", with SQL: the Prince William IT Analyst posting scores years of SQL reports and asks for SQL, testing and user guides.
@@ -281,6 +281,8 @@ All of these were tested together in a scratch copy of the site on 2026-12-23: w
          { id: 'test', name: 'Exercise, typing or skills test', short: 'Test', what: 'Possible, not certain. Fairfax may add an exercise, a written test or a performance test. Prince William gives a typing test only to people invited to interview.', more: ['it-desk'], less: ['tests'] }
        ] },
      ```
+
+     Corrected on the site on 2026-12-23: the panel round's `what` no longer says that every candidate gets the same prepared questions, scored against set answers; no county page says so.
 
      The `support` entry's match then no longer catches help desk and IT titles, which is the point: its rounds are those of software support.
    - In the `dc-tech` entry: in the round `tech`, move `'linux-short'` from `less` to `more` (Linux in 5 to 8 sources), and replace its `what` with: `'Candidate reports describe a troubleshooting scenario most often (8 to 10 of them), then behavioral questions, Linux and server parts. Amazon runs a first round of about an hour and then 3 or 4 interviews of 45 to 60 minutes, each on one area.'` Replace its `sure` with: `'Counted in candidate reports read as search summaries (Amazon, Microsoft, Google, Equinix) and in Amazon postings in Virginia. No employer publishes its questions. (Research note 15)'`

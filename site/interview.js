@@ -41,6 +41,20 @@
     return out;
   }
 
+  // A question to answer out loud first (askHtml), with a timer, the answer on a tap (inside), the points to tick (HTML
+  // strings, may be empty) and a rating. wire() runs it. sections.js draws the same box for a study guide section.
+  function recallHtml(key, askHtml, inside, points) {
+    return '<div class="recall" data-say="' + esc(key) + '"><p class="ask"><span class="lbl">They ask</span> ' + askHtml + '</p>' +
+      '<div class="say-row"><button type="button" class="btn small" data-timer>Start the timer</button><span class="small muted">Say your answer out loud, then open it.</span></div>' +
+      '<details class="model reveal"><summary>Show the answer</summary>' + inside +
+      (points && points.length ? '<p class="small"><b>Tick what you said:</b></p><ul class="points">' + points.map(function (p, i) {
+        return '<li><label class="check"><input type="checkbox" data-pt="' + i + '"><span>' + p + '</span></label></li>';
+      }).join('') + '</ul>' : '') +
+      '<div class="rate" role="group" aria-label="How did you do?"><span class="small">How did you do?</span>' +
+      '<button type="button" class="btn small" data-r="got" aria-pressed="false">Got it</button><button type="button" class="btn small" data-r="partly" aria-pressed="false">Partly</button>' +
+      '<button type="button" class="btn small" data-r="missed" aria-pressed="false">Missed</button><span class="small muted" data-rated></span></div></details></div>';
+  }
+
   // ------------------------------------------------------------ the pieces of a guide
   // pen(G, page) returns the functions that draw one topic, pattern or case of the guide G. page collects the sources:
   // order (the sources in the order of their first use) and number (the number of each one). A page with pieces of several
@@ -105,17 +119,7 @@
     // ---------------- the two study modes (page.mode, set by subject.html): quick review and deep dive
     // A question to answer out loud first: a timer, then the answer on a tap, then the points to tick (when there are any)
     // and a rating. wire() runs the timer and keeps the rating in this browser (s.said[key]).
-    function recall(key, q, inside, points) {
-      return '<div class="recall" data-say="' + esc(key) + '"><p class="ask"><span class="lbl">They ask</span> ' + fmt(q) + '</p>' +
-        '<div class="say-row"><button type="button" class="btn small" data-timer>Start the timer</button><span class="small muted">Say your answer out loud, then open it.</span></div>' +
-        '<details class="model reveal"><summary>Show the answer</summary>' + inside +
-        (has(points) ? '<p class="small"><b>Tick what you said:</b></p><ul class="points">' + points.map(function (p, i) {
-          return '<li><label class="check"><input type="checkbox" data-pt="' + i + '"><span>' + txt(p) + '</span></label></li>';
-        }).join('') + '</ul>' : '') +
-        '<div class="rate" role="group" aria-label="How did you do?"><span class="small">How did you do?</span>' +
-        '<button type="button" class="btn small" data-r="got" aria-pressed="false">Got it</button><button type="button" class="btn small" data-r="partly" aria-pressed="false">Partly</button>' +
-        '<button type="button" class="btn small" data-r="missed" aria-pressed="false">Missed</button><span class="small muted" data-rated></span></div></details></div>';
-    }
+    function recall(key, q, inside, points) { return recallHtml(key, fmt(q), inside, (points || []).map(txt)); }
     // The first sentence of an answer, the one line to say; the rest stays closed.
     function oneLine(a) {
       var m = String(a).match(/^.+?[.!?]["\])]*(?=\s+["\[A-Z`]|$)/);
@@ -439,7 +443,7 @@
     show();
   }
 
-  var api = { build: build, layout: layout, wire: wire, pen: pen };
+  var api = { build: build, layout: layout, wire: wire, pen: pen, recallHtml: recallHtml };
   if (typeof window !== 'undefined') window.InterviewGuide = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();
