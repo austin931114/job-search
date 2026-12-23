@@ -116,9 +116,13 @@ In order of importance:
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: staff training on department apps.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: tip sheets and FAQs are a duty.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: a data background will raise this question.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: RecTrac is a named duty and ServiceNow is preferred; SharePoint, also preferred, is in its SharePoint and Power Platform part.
 - Less important: [Networking in short](../../site/subject.html?id=net-short) `net-short`, [Layers, IP addresses and subnet math](../../site/subject.html?id=ip) `ip` and [DNS](../../site/subject.html?id=dns) `dns`: for a device that cannot reach the network; not named in the posting.
 - Less important: [Application analyst work: reports, audits, testing and records requests](../../site/subject.html?id=it-analyst) `it-analyst`: closer to RecTrac administration than this role.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a data background in an hourly technician job can bring "why this job" and "overqualified".
+- Less important: [County and state applications and tests](../../site/subject.html?id=oa-gov) `oa-gov`: the panel may add an exercise; its row for Loudoun's IT Technician II class gives a likely one.
+- Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: where county money comes from, for "why the county".
 - Can skip: none.
 
 Missing from the site: point-of-sale devices (card readers, cash drawers, barcode readers, receipt printers), with only one practice question on the site; RecTrac accounts and modules, because the posting names RecTrac; ServiceNow basics, which appear only in passing.
