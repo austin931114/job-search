@@ -363,6 +363,11 @@
         "See where the time goes: `curl -o /dev/null -s -w \"dns %{time_namelookup} connect %{time_connect} tls %{time_appconnect} first byte %{time_starttransfer} total %{time_total}\\n\" https://www.example.com`",
         "The option `-k` skips the certificate check. Use it only to test, never as a fix."
       ],
+      next: [
+        { q: "The site is slow only for users in one city. How do you narrow it down?", a: "Test from there, or from a machine near there. Run the same curl timing and compare it with a fast place. Ask `dig` there which address the name gives, because a CDN may send that city to another server. Then run `mtr` from there to the site, and look for the line where the delay starts and stays until the end. [[man-curl man-dig man-mtr]]" },
+        { q: "How do you send a token or JSON with curl?", a: "`-H` adds a header, such as `-H \"Authorization: Bearer TOKEN\"`. `-X POST` sets the method, and `-d` sends a body. `-i` prints the answer's headers with the body, and `-v` shows everything, including what curl sent. Never paste a real token into a ticket or a chat. [[man-curl]]" },
+        { q: "curl works on the server, but the app's own call fails. Why?", a: "They do not take the same way. The app may read other proxy settings, trust another list of authorities, or keep an old address in its own cache. Run curl with the app's exact name, port and headers, from the place where the app runs, for example inside its container. [[man-curl sdk-for-java-developer-guide-jvm-ttl-dns]]" }
+      ],
       q: "A site is slow. How do you use curl to find out where the time goes?",
       a: "curl can print a time for each step: name lookup, connection, certificate, first byte and total. I run it a few times, because one test says little. Then I look for the big jump. If the name lookup is slow, I look at DNS. If the connection is slow, the distance or the network is the reason. If the first byte takes long after that, the app or the database is slow, because the network is already done. If the first byte is fast and the total is slow, the page is big or the line is thin. I run the same command from a second place, for example from an instance near the server. If it is fast there and slow for the user, the way between them matters. At Proptimal, Cloudflare's CDN is in front of the site I work on. So I would run it once through the CDN and once against the app itself, and compare the first byte.",
       basis: "work",
@@ -390,6 +395,11 @@
         "`dig www.example.com @169.254.169.253` asks the VPC's own server.",
         "`dig +trace www.example.com` starts at the root servers. `dig +short` shows only the answer."
       ],
+      next: [
+        { q: "What does `dig +trace` show that a normal dig does not?", a: "It does the resolver's work itself. It asks a root server, then follows each answer to the next set of name servers: those for .com, then those for the domain. So you see each step, and a broken step, such as name servers at the registrar that do not match the zone, shows up where it happens. [[man-dig rfc-1034]]" },
+        { q: "How do you find the name that belongs to an IP address?", a: "`dig -x 203.0.113.10` asks for the PTR record, the record that maps an address back to a name. Mail servers often check it. Many addresses have none, so an empty answer is not an error by itself. [[man-dig rfc-1035]]" },
+        { q: "dig shows the new address, but the app still goes to the old one. Why?", a: "dig asks a DNS server directly. The app asks the system, and the system may read the hosts file first or answer from a saved copy. `getent hosts NAME` shows what the system itself answers, so compare it with dig. [[man-getent man-hosts man-dig]]" }
+      ],
       q: "dig gives you NXDOMAIN for one name and SERVFAIL for another. What does each one tell you?",
       a: "NXDOMAIN is a clear answer: this name does not exist in the zone that was asked. So I check the spelling, and whether the record is there. In a VPC I also check for a private zone with the same name, because it can hide the public record. And if the record is brand new, somebody may still have the old \"no such name\" in memory. SERVFAIL is no real answer. It says: I tried, and something went wrong. The resolver could not get a good answer from the domain's name servers. So I look at those. Are they the right ones at the registrar? Do they answer when I ask them directly? Is DNSSEC, the signature on DNS records, set up wrongly? In short: NXDOMAIN is about the record. SERVFAIL is about the servers. The site I work on at Proptimal uses Cloudflare for DNS, so there I would ask Cloudflare's name servers directly.",
       basis: "work",
@@ -413,6 +423,10 @@
         "\"refused\": the machine answers, but nothing listens on that port.",
         "Nothing until it times out: a route or a firewall. Add `-w 5` to wait only 5 seconds.",
         "Without nc: `telnet 10.0.2.15 5432`. \"Connected\" means open."
+      ],
+      next: [
+        { q: "The app is not installed yet. How do you test that the path to its port is open?", a: "Start a stand-in. On the server, `nc -l 8080` waits for a connection on that port. From the client, `nc -vz server 8080`. If it connects, the routes and firewalls are fine, and any later problem is in the real app. Stop the stand-in when you are done. [[man-nc]]" },
+        { q: "How do you test a UDP port, for example DNS?", a: "nc with `-u` sends a packet, but UDP has no handshake, so \"succeeded\" proves almost nothing. Test with the real protocol instead: for DNS, `dig NAME @SERVER`. An answer proves that the port and the service work. [[man-nc rfc-768 man-dig]]" }
       ],
       q: "An app says \"cannot connect to the database\". How does nc help you?",
       a: "I run nc from the same place where the app runs, to the database's name and port. The place matters. A test from my laptop proves nothing about the app. If it connects, the network is fine. Then I look at the user name, the password, the encryption setting and the database's own limits. If it times out, I check the route and the security group of the database. It must allow the port from the app's security group. If it is refused, the database is not running, or it listens on another port. If the name does not resolve, it is DNS. So one command splits the problem into four different cases, and each has another next step. I would do this for my container service on EC2 as well. I would run the test inside the container, not only on the machine around it.",
@@ -442,6 +456,10 @@
         "`ss -ltnp`: who listens. `ss -tan`: all connections with their state.",
         "Many CLOSE-WAIT: the app does not close its connections. Many SYN-SENT: it is calling somebody who does not answer. Many TIME-WAIT: normal after many short connections."
       ],
+      next: [
+        { q: "How do you see only the connections to one port, for example the database?", a: "ss takes a filter: `ss -tn state established '( dport = :5432 )'` lists the open connections to port 5432. Count them, and compare with the pool size in the app and the limit of the database. [[man-ss]]" },
+        { q: "One connection is slow. Can ss tell you why?", a: "`ss -ti` prints TCP details for each connection: the round-trip time, the congestion window and more. `ss -to` adds the timers, with a count of retransmissions. A long round trip points to distance, and many retransmissions point to loss on the way. [[man-ss]]" }
+      ],
       q: "The app runs, but the load balancer says that the target is unhealthy. What do you check on the machine?",
       a: "First I check that the app listens where I think it does. ss shows me the port and the address. A very common mistake is an app that listens only on 127.0.0.1. Then my test on the machine itself works, and every test from outside fails. If it listens on all addresses, I compare the port with the target group. Then I call the health path on the machine's private address, not on localhost. If that works, I do the same from another machine in the VPC. If it fails there, I look at the security group. It must allow the health check port from the load balancer. If it allows only the load balancer, my own test fails although all is well. I have run a web service in containers on EC2. With containers there is one more step: the port inside the container must be passed on to the machine. So I check both sides.",
       basis: "work",
@@ -459,6 +477,10 @@
         "NAT gateways, interface endpoints and RDS databases never answer."
       ],
       checks: ["Look at the time (delay) and at the packet loss.", "Packet size test on Linux: `ping -M do -s 1472 host`."],
+      next: [
+        { q: "What does ping really send?", a: "An ICMP echo request, type 8. The target answers with an echo reply, type 0. There is no port and no handshake, so a reply proves that the address is reachable, nothing more. [[rfc-792 man-ping]]" },
+        { q: "A user's ping to the gateway works, but a ping to the internet fails. What does that tell you?", a: "The device, its address and the local network are fine, and the break is at the router or beyond it: the router's own line, the provider, or a firewall that blocks ping. Try a name and a web page next, because ping alone may be blocked. [[man-ping man-wifiwin]]" }
+      ],
       q: "Ping fails, but the website opens. Is something broken?",
       a: "Probably not. Ping uses ICMP, and the website uses TCP on port 443. A firewall can allow one and block the other. In AWS this is normal, because a security group allows only what I write into it, and most people never add ping. So I do not use ping to decide if a service is up. I use it for two other things. It shows the delay between two places. And with a fixed packet size, it helps me to find an MTU problem. If a customer worries about it, I explain it in one sentence: the door for visitors is open, and the doorbell is switched off. At Volvo Cars I supported platform users with VPN and network problems. For them I would test the thing that they need, not the ping.",
       basis: "work",
@@ -483,6 +505,11 @@
         "Read the **last** line first. Does it reach the target?",
         "Then look for the line where the loss or the delay starts and stays until the end.",
         "If the firewall blocks the normal test, use TCP: `traceroute -T -p 443 host`."
+      ],
+      next: [
+        { q: "What does traceroute send, and what comes back?", a: "On Linux it sends UDP packets to high, unlikely ports, starting at 33434, with a TTL of 1, then 2, and so on. Each router that drops a packet because its TTL reached zero sends back ICMP Time Exceeded, and that is one line. The target itself answers Port Unreachable, which ends the trace. `-I` uses ICMP echo instead, and `-T` a TCP SYN. [[man-traceroute rfc-792]]" },
+        { q: "And on Windows?", a: "`tracert` sends ICMP echo requests with a growing TTL, up to 30 steps by default. The target answers with an echo reply. A star means that a router sent no Time Exceeded in time. `pathping` sends many probes and shows the loss at each router. [[man-tracert]]" },
+        { q: "What is ICMP for, and why should you not block all of it?", a: "ICMP carries messages about delivery: echo for ping, Time Exceeded for traceroute, and Destination Unreachable when a packet cannot be delivered. It reports problems; it does not make IP reliable. One kind of Destination Unreachable tells a sender that its packets are too big for the path. Block it, and large packets vanish while small ones work. [[rfc-792 rfc-1191]]" }
       ],
       q: "A customer sends you an mtr report with 60 percent loss at line 4 and no loss at the last line. What do you say?",
       a: "I say that the path is fine. If line 4 really lost 60 percent of the packets, every line after it would show loss as well. The last line shows none, so the packets get through. The router at line 4 answers only some of these test messages, because it has more important work. This is called rate limiting. I would explain it kindly, because the report looks alarming. Then I go back to what the customer sees: which app, which time, which users. If the loss started at one line and stayed until the end, it would be different. Then I would ask who owns that line, the customer's provider or AWS, and I would ask for the same test in the other direction. The way back can be different. I have not read such reports at work yet. The rule that I keep is: the last line decides.",

@@ -520,5 +520,97 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "support-rounds:work-sample-simulation"
     ]
+  },
+  {
+    "id": "star-r",
+    "term": "STAR(R)",
+    "topic": "customers",
+    "match": [
+      "STAR(R)",
+      "STARR"
+    ],
+    "short": "STAR with one more step at the end: Reflection, meaning what you learned and what you've done differently since.",
+    "more": "Microsoft's careers page asks candidates to answer in STAR(R) order: Situation, Task, Action, Result and Reflection. The extra step is short, one or two sentences, but it's what many follow-up questions ask for.",
+    "ex": "\"...and the release went out a day late. Since then I test the rollback on a copy before every change. Last month that caught a broken script before anyone saw it.\"",
+    "vs": "STAR ends at the result. STAR(R) ends at the lesson, with proof that you use it.",
+    "test": "Say one habit and one later time you used it. \"I learned a lot\" isn't a reflection.",
+    "s": "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips.html",
+    "see": [
+      "star-method",
+      "growth-mindset"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "sup-bank-2026-12-23:star-r"
+    ]
+  },
+  {
+    "id": "growth-mindset",
+    "term": "Growth mindset",
+    "topic": "customers",
+    "match": [
+      "growth mindset"
+    ],
+    "short": "The belief that skills grow with effort and feedback. Microsoft names it among the traits it looks for in candidates.",
+    "more": "Microsoft's careers page describes people with a growth mindset as true learners who pick up new skills fast. In an interview it shows in stories about mistakes, feedback and learning something new, told with what you changed afterwards.",
+    "ex": "\"I didn't know Kubernetes when the job started. I rebuilt our test setup in a small cluster at home over two weekends, and asked a colleague to review it.\"",
+    "vs": "Saying that you love learning is a claim. A growth mindset story names what you learned, how, and what it let you do.",
+    "test": "Have one story where you were wrong or weak at something, and what you did about it.",
+    "s": "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips.html",
+    "see": [
+      "star-r"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "sup-bank-2026-12-23:growth-mindset"
+    ]
+  },
+  {
+    "id": "presentation-round",
+    "term": "Presentation round",
+    "topic": "customers",
+    "match": [
+      "presentation round",
+      "mock QBR",
+      "mock onboarding"
+    ],
+    "short": "A round where you present to a panel, often playing a customer: a mock business review, an onboarding meeting, a success plan or a demo.",
+    "more": "Common in technical account manager and customer success loops. Elastic lists a panel presentation of 45 to 90 minutes with role plays and demos. MongoDB has used a mock onboarding meeting with slides supplied and a prep call. The questions afterwards often count as much as the talk.",
+    "ex": "You get a short brief about a made-up customer, prepare 20 minutes of slides, and the panel interrupts as their leadership team would.",
+    "vs": "A role play is a live conversation with no slides. A presentation round has slides and a fixed time, then questions.",
+    "test": "Ask the recruiter who the audience is, how long it runs, and whether there's a prep call.",
+    "s": "https://www.elastic.co/careers/how-we-hire",
+    "see": [
+      "role-play",
+      "ebr"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "sup-bank-2026-12-23:presentation-round"
+    ]
   }
 ]);
