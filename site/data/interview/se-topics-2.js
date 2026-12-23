@@ -1039,7 +1039,7 @@
       imp: "more",
       title: "Delivery consultant",
       terms: ["professional-services", "statement-of-work", "star-method", "bar-raiser", "interview-loop", "work-style-assessment"],
-      see: "support#t-y-stories design#t-clouds design#t-basics",
+      see: "support#t-y-stories design#t-clouds design#t-basics design#t-mlsystem",
       what: "You deliver paid projects for customers, such as migrations, builds and training, under a statement of work. At AWS the team is called Professional Services, or ProServe, and its interviews follow Amazon's steps. At software companies the job is close to implementation.",
       why: "Of 9 ProServe reports with a link, 7 had Leadership Principle questions, and 6 a phone screen, which in 4 of them mixed technical questions with the principles. 4 describe the loop, and 3 had some coding. Only 2 of the 9 are from 2024 to 2026. [[tally_fde]] AWS itself prints the assessments, the phone interview and the loop, and tells every candidate to prepare stories for the principles. [[aws_hire]] At software companies, 3 of 4 similar delivery jobs have a case study that you present. [[tally_fde]]",
       table: {
