@@ -101,6 +101,7 @@ In order of importance:
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`, [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: reproducing issues, response codes, timeouts.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [First reply, updates and handover](../../site/subject.html?id=reply) `reply`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`.
+- More important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: the guide's OpenX line, the 2026 Google remedies, the CEO change and OpenX's lawsuit (stay neutral), plus fee, ad quality and CTV numbers, for "What do you know about our industry?" (added to the site 2026-12-23).
 - Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (JavaScript's event loop and promises).
 - Less important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`, [Linux in short](../../site/subject.html?id=linux-short) `linux-short`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (BigQuery), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Salesforce, Jira, Charles).
 - Less important: [Networking in short](../../site/subject.html?id=net-short) `net-short`: TCP/IP is a nice-to-have, and networking came up in 11 of 15 support accounts elsewhere ([26]). Also `incident`, `angry`, `dash`, `recruiter`, `why`, `stories`, `questions`, `offer` and `hire-pay` (the pay question).
@@ -109,11 +110,11 @@ In order of importance:
 
 Missing from the site:
 - Why a deal does not deliver: `adtech` names `pmp.deals` and floors only. A deal has an ID, a floor in CPM and a list of allowed buyer seats; `bcat` and `badv` block categories and advertiser domains (as of 2026-12-23; [17]).
-- Ad quality and invalid traffic controls: required ([1]); the site treats invalid traffic only as a cause of discrepancies.
-- Video and CTV: VAST is the XML that tells a video player which ad to play; VAST 4 added a file for server-side ad insertion, and SIMID replaces the deprecated VPAID (as of 2026-12-17; [19]); OpenRTB 2.6 added ad pods ([17]).
+- Ad quality and invalid traffic controls: required ([1]). The `ind-ad` guide now defines viewability and the quality share ("How adtech makes money: fees, quality and CTV"), names TAG's fraud certification ("Adtech rules: consent, state privacy laws and audits") and has a practice question on an ad that sends phones to a fake virus warning; how an exchange filters invalid traffic and screens creatives is still missing.
+- Video and CTV: VAST is the XML that tells a video player which ad to play; VAST 4 added a file for server-side ad insertion, and SIMID replaces the deprecated VPAID (as of 2026-12-17; [19]); OpenRTB 2.6 added ad pods ([17]). "How adtech makes money: fees, quality and CTV" now gives CTV prices and the share of CTV spend that could not be measured, not these formats.
 - ads.txt, app-ads.txt and `schain` in depth: who may sell a publisher's inventory, and every seller on the path (as of 2026-09-14; [18]).
-- JavaScript and DOM debugging (console errors, breakpoints, editing the DOM): the site's "DOM" pages mean optical monitoring.
-- Charles (only a key term on the site), Looker Studio (one line) and GCP Logs Explorer (none).
+- JavaScript and DOM debugging: console errors are in "Browser developer tools" and "JavaScript basics: one thread, promises and fetch" (`browser`); breakpoints and editing the DOM are missing, and the site's "DOM" pages mean optical monitoring.
+- Charles (only a key term on the site), Looker Studio (two lines) and GCP Logs Explorer (named once, in the `ind-ad` guide).
 
 ## Gaps and how to answer them (Less important)
 

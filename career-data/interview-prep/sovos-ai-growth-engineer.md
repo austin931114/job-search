@@ -85,7 +85,7 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 - More important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: the personality part; its topic notes that Criteria sells a personality test.
 - More important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`, [Online tests](../../site/subject.html?id=tests) `tests`: the one-way video and the rules of a test taken alone.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: diagnostic and internal agents with human review are the job.
-- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`, [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: evaluation and guardrails, measured rollouts and the reviews a risky use needs.
+- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`, [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: evaluation and guardrails, measured rollouts and the reviews a risky use needs; its "Governance and data risk: who may use what, and what must be reviewed" maps data classes to approved tools and gives each launch named owners.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: daily Claude Code with tests and human review.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: REST, webhooks, files and error handling; code that reads logs and payload files; its small bank class is the OOP refresher.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`, [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [SQL](../../site/subject.html?id=sql) `sql`: shipped LLM apps; retrieval and RFP drafts "from approved sources"; "a working command of SQL".
@@ -99,7 +99,6 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 Missing from the site:
 - E-invoicing and tax compliance basics: UBL, CII, Factur-X and Peppol, clearance and e-reporting, France 2026 and ViDA dates. The site has no text on e-invoicing. This research did not verify definitions of the formats, so read the official pages before the live rounds.
 - Building an MCP server: the site explains connecting to and vetting MCP servers, and `ind-saas` notes the July 2026 MCP version, with no build drill.
-- AI governance for internal tools (approved-model lists, data classification, a named owner per tool): partly in `ai-biz`; `ind-saas` adds the outside AI laws, but neither covers the internal specifics.
 - Site disagreement that changes what you study: the AI rounds guide's "Probably an aptitude test, not code" guess for Sovos is likely right for step 1, but older loops had a coding test, so keep `code-puzzle` on the list.
 
 ## Gaps and how to answer them (Less important)

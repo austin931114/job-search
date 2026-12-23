@@ -329,3 +329,59 @@ The owner's rule applies throughout: a lack of reports is not evidence that a to
 - Scores rest on the site's text, wherever it is. Reach is flagged with "(off sheet)" but does not change a score. The new `psk-` sections and the hire guide may not yet be linked from the subjects on the fde sheet; check the subject pages before counting on them.
 - Strict calls worth knowing: FD-92 is Shallow only because of its Gov follow-up, and FD-10 only because of its chain of follow-ups. FD-15 is Covered through one sample sentence in a Less important topic. FD-50 is Covered only through support, data-ai and bi-ae items.
 - The facts in the suggested answers (React state updates, the KV cache, serving trade-offs) are short summaries for planning. Check each against a primary source before it goes on the site.
+
+## After the fixes (2026-12-23)
+
+This pass scored again the 44 rows that the tables above score Shallow or Missing: 40 counted rows, and the format rows FD-35, FD-51, FD-70 and FD-87. It used the same rules (`scoring_method.md`) and the site as it was on the afternoon of 2026-12-23, up to about 15:05 EST. Every item named below was opened in `site/data` and read. The editors' logs (`fixes_se1.md`, `fixes_se2.md`, `fixes_design.md` and `fixes_solguide.md`; `fixes_revops.md` names no FD row) served only as pointers. Rows that were Covered before were not checked again.
+
+- Counts for these 44 rows. Before: Covered 0, Shallow 38, Missing 6. After: Covered 37, Shallow 7, Missing 0. The 40 counted rows went from 34 Shallow and 6 Missing to 33 Covered and 7 Shallow. All 4 format rows are now Covered.
+- The whole file, 94 rows of weight 1: Covered 87, Shallow 7, Missing 0, against 50, 38 and 6 before.
+- Two guides that the first pass did not have carry several of the new scores. Both belong to other roles, and the forward deployed sheet reaches them through its subjects: the applied AI engineer guide (`aieng#t-...`) through `ml` and `aicost` in the design round, and the SQL and Python rounds guide (`coding#t-...`) through `code-data`, `code-puzzle`, `code-read` and `ai-tools` in the coding round.
+- The site changed during the pass: the coding guide's files were saved again at 14:59. The scratch loader's fingerprint of the 391 data files was 8fe7f6b42cdecc5c at the start and 179e5bbf75b64968 at the end. At the end, every item named below still existed and still held the passage that its score relies on.
+
+| ID | Score | Site items now | Note |
+|---|---|---|---|
+| FD-1 | Covered | se#t-why next (what you care about, and why not a normal software company; what you know about us; how we started) and checks (the mission page, contested customers, one critic) | |
+| FD-2 | Covered | se#t-loopfde more ("The question that comes back most") and next (the contrast with a product engineer, what you will miss, which skills); sel-15 | |
+| FD-3 | Covered | se#t-why next ("This team works for government agencies"); hire#t-citizen for eligibility | One short frame, but it answers both why and fit, through any work with public bodies. |
+| FD-4 | Covered | se#t-why next (customers that people argue about) and checks (their own statement and one critic) | |
+| FD-8 | Covered | se#t-leader next (any problem you would pick; what you would like to build one day) | |
+| FD-9 | Covered | se#t-leader next (when work counts as impact) | |
+| FD-10 | Covered | se#t-manager next (were you ever really stuck); se#t-leader next (three years; what you would build one day); se#t-why next (three years) | |
+| FD-13 | Shallow | se#t-recruiter next (the big choices in your career); all-b07; cc-03 (data-ai role only) | The decisions half is answered. Still no prompt for solutions on a trait you dislike in others, and how you work with people who show it. |
+| FD-17 | Covered | se#t-decomp more (shapes), next (the matching function) and deep (a worked case with tables, a query and the matching key); sef-d07 | |
+| FD-20 | Covered | se#t-decomp more (a problem with no customer, such as a base on Mars); sef-d09 | |
+| FD-21 | Covered | se#t-decomp next (three causes, the tables, the query, a holdout with a guardrail); sef-d08; dec-15 to dec-19 | |
+| FD-26 | Covered | se#t-learning checks (queries on paper) and next; sef-l01 | |
+| FD-27 | Covered | se#t-learning next ("Now a new rule applies"); se#t-change next (one more rule, then another); sef-l01 question 4 | |
+| FD-28 | Covered | se#t-learning checks (a new library each week) and next (cost, an improvement, functional style) | Functional style gets one sentence and no practice. |
+| FD-30 | Covered | se#t-unfamiliar more and next (300 files in 40 minutes; add a feature and show the output); sef-s20; coding#t-debugrepo | |
+| FD-31 | Covered | sef-s12; se#t-coding more (shapes that come back) | |
+| FD-33 | Shallow | sef-s15 (Hard); coding#t-bfs; se#t-algo deep (a grid searched with a heap) | The 0/1 grid path is covered. Still no practice for rainwater trapped on a height map. |
+| FD-34 | Shallow | se#t-coding next (which classes, and why); coding#t-classes; sef-s14 | "Code this object" is covered. Still nothing on drawing a class diagram: the classes, their fields and methods, and is-a or has-a links. |
+| FD-35 | Covered | se#t-assessment table (timed code with hidden tests), checks (your own edge cases, a time split) and next (part two); oa#t-hackerrank | Format row. |
+| FD-44 | Covered | se#t-leader next (senior executives) | Near scope. |
+| FD-45 | Covered | se#t-why next (how we started); se#t-recruiter next (do you still code, how you keep up); se#t-integration next (how familiar are you with APIs) | Near scope. |
+| FD-48 | Covered | aieng#t-b-transformer; design#t-llmwork; aieng#t-b-choose; design#t-agents | |
+| FD-51 | Covered | se#t-algo why and next (a hard problem in 70 minutes); sef-s15; se#t-loopfde next (Scale AI); se#t-unfamiliar next (300 files) | Format row. |
+| FD-52 | Covered | sef-s13; coding#t-aitasks (poker hands ranked by a key); se#t-coding next (classes; the joker) | |
+| FD-53 | Shallow | se#t-learning next (a research paper) | One reading method in about 60 words. No practice paper with questions, and nothing on what such rounds ask, such as baselines and ablations. |
+| FD-56 | Covered | sef-b06; se#t-unfamiliar why, more (async faults) and next (a review on a timer, without AI) | |
+| FD-57 | Covered | se#t-unfamiliar next (what async is, and when to stay sync); coding#t-review (refactoring with tests first); sef-b06 | |
+| FD-59 | Covered | aieng#t-b-transformer; design#t-llmwork; aieng#t-b-choose and design#t-rag for the fine-tuning and RAG questions | |
+| FD-60 | Covered | design#t-llmwork table and next (the KV cache); aieng#t-b-kv; design-55; design#t-mlsystem for deploying ML systems | |
+| FD-61 | Covered | design#t-llmwork more (what to measure) and next (latency against requests per second); design-54; aieng#t-d-cost | |
+| FD-63 | Covered | design#t-kinds next (a live deploy with Docker and Helm) and deep; devops#t-helm; subjects docker and k8s, now on the forward deployed sheet's coding round | |
+| FD-65 | Shallow | se#t-coding more (which language) and next (a small page); web#t-code-js; psk-langs | Still no React build, such as a chat page, and no answer on whether setState is synchronous. |
+| FD-70 | Covered | se#t-takehome more (a take-home exam); se#t-assessment table (a take-home exam) | Format row. |
+| FD-77 | Covered | sef-d10; se#t-decomp more (a launch in a new country) | The practice case is meal kits, without the two sides of a ride market. |
+| FD-79 | Covered | se#t-stories next (deciding for a client who is away); sel-17; p05; se#t-upset | |
+| FD-81 | Shallow | se#t-aicoding; se#t-coding next (a small page with loading, error and empty states); coding#t-airound; web#t-code-js | The AI side is covered. Still no front-end exercise: fetch from an API, show the data with loading, error and empty states, then extend it. |
+| FD-84 | Covered | sef-s14; se#t-coding more (three APIs, then an extra part); coding#t-stages | |
+| FD-86 | Covered | sef-p10; se#t-stories table (a strong reason not to go ahead); se#t-objections next | Near scope. |
+| FD-87 | Covered | se#t-takehome more (optional parts and a running copy) and next (the bonus part; try it now); se#q-30 | Format row, near scope. |
+| FD-88 | Shallow | se#t-why more (the Anthropic screen) and next (AI safety); all-b12 | Near scope. One short frame on safety. Nothing on ethics, such as bias, privacy and misuse, and no chain of questions for a screen that is mostly this. |
+| FD-91 | Covered | se#t-algo checks and deep; sef-s17 (Medium); sef-s15 to sef-s19; coding#t-heap; coding#t-tree | |
+| FD-92 | Covered | se#t-recruiter; hire#t-intro; se#t-why next (government agencies) | |
+| FD-93 | Covered | se#t-why next (what you look for in your next role, then "Why that?" two or three times) | Work setup shows only through the must-haves. |
+| FD-94 | Covered | sef-p14; se#sq-s10; se#sq-s11; se#t-leader next (your own time); sef-p05; sef-p06 | |

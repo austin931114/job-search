@@ -749,5 +749,444 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst": "less",
       "solutions": "less"
     }
+  },
+  {
+    "id": "dai-ex-01",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "On the Orders sheet, A2 holds a product ID. Which formula returns that product's price from the Products sheet?",
+    "x": "Products sheet\nB (ID) | C (Name) | D (Price) | E (Stock)\nP-10   | Lamp     |        24 |       130\nP-11   | Desk     |       180 |        12",
+    "o": [
+      "`=VLOOKUP(A2, Products!B:E, 3, FALSE)`",
+      "`=VLOOKUP(A2, Products!B:E, 4, FALSE)`",
+      "`=VLOOKUP(A2, Products!B:E, 3)`",
+      "`=VLOOKUP(A2, Products!D:E, 1, FALSE)`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "VLOOKUP looks for A2 in the first column of the range, B, and counts the column number from there: B is 1, C is 2 and D, the price, is 3. FALSE asks for an exact match, which is what an ID needs. The 3 is a fixed number, so if someone inserts a column inside B:E, the formula quietly returns a different column. XLOOKUP, or INDEX with MATCH, names the return column itself, so an inserted column does not move it.",
+    "w": [
+      "",
+      "That counts from column A. Column 4 of B:E is E, so this returns the stock, 130 for P-10.",
+      "Leaving out the last argument means TRUE, an approximate match. An ID needs an exact match, so pass FALSE.",
+      "VLOOKUP looks for A2 in the first column of the range. Here that is the price column, D, so the ID is never found."
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/functions/vlookup-function",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-103"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-ex-02",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "You want a PivotTable with one row per region, one column per month, total sales in the cells, and a drop-down above the table to pick one product line. Where does each field go in the PivotTable Fields list?",
+    "o": [
+      "Region in Rows, Month in Columns, Sales in Values, Product line in Filters",
+      "Region in Columns, Month in Rows, Sales in Values, Product line in Filters",
+      "Region in Rows, Month in Columns, Product line in Values, Sales in Filters",
+      "Region in Filters, Month in Columns, Sales in Values, Product line in Rows"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The field list has four areas. Rows puts labels down the left side, and Columns puts labels across the top. Values holds the numbers that are summarized, as a sum by default. Filters adds a report filter above the table, so readers pick one product line at a time. When you tick a field instead of dragging it, Excel puts a text field in Rows and a number field in Values.",
+    "w": [
+      "",
+      "That gives one row per month and one column per region: the same table turned on its side.",
+      "Values is for the numbers to summarize. Product line in Values would only be counted, and Sales in Filters would list every amount.",
+      "Filters makes a drop-down above the table, so you would see one region at a time, with one row per product line."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/use-the-field-list-to-arrange-fields-in-a-pivottable-43980e05-a585-4fcd-bd91-80160adfebec",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-104"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-ex-03",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "You drag Amount into Values, and the PivotTable shows \"Count of Amount\" instead of \"Sum of Amount\". What is the most likely cause, and what do you do?",
+    "x": "Region | Amount\nEast   |    250\nWest   |    120   (stored as text)\nEast   |     80",
+    "o": [
+      "Excel reads some Amount cells as text. Convert them to numbers, refresh the PivotTable, then set Summarize Values By to Sum.",
+      "A PivotTable always counts first. Totals appear after you sort the table.",
+      "Amount has to be in Rows before it can be summed.",
+      "Sum works only on whole numbers, and some amounts have cents."
+    ],
+    "a": [
+      0
+    ],
+    "e": "Microsoft's page says a field in Values shows as a SUM by default, and as a COUNT if Excel interprets the data as text. One amount stored as text is enough. Fix the source column so every value is a number, refresh, and check Summarize Values By. The same page asks for source data with one header row, no blank rows or columns, and one type of data in each column.",
+    "w": [
+      "",
+      "By default, Values shows a sum. Sorting changes the order, not the calculation.",
+      "Rows makes labels. Amount in Rows would list each amount as a label, not add them.",
+      "Sum adds any numbers, cents included. The count appears because some cells are not numbers to Excel."
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-104"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-ex-04",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "What does the last argument, 2, do in `=XLOOKUP(G2, Cust[ID], Cust[Name], \"Not found\", 0, 2)`?",
+    "o": [
+      "It runs a binary search, which needs Cust[ID] sorted in ascending order. On unsorted IDs, the results are invalid.",
+      "It returns the second match when an ID appears twice.",
+      "It searches from the last row up to the first.",
+      "It allows wildcards such as * and ?."
+    ],
+    "a": [
+      0
+    ],
+    "e": "The sixth argument of XLOOKUP is search_mode. 1, the default, searches from the first item to the last, and -1 from the last to the first. 2 is a binary search, which halves a sorted list at each step and so is fast on long lists; -2 does the same on a list sorted in descending order. Microsoft warns that a binary search on unsorted data returns invalid results. The fourth argument, \"Not found\", is shown when nothing matches, in place of #N/A. XLOOKUP is not in Excel 2016 or Excel 2019, so a file for those versions needs INDEX with MATCH.",
+    "w": [
+      "",
+      "XLOOKUP returns the first match it finds. No argument picks the second one.",
+      "That is search_mode -1.",
+      "Wildcards are match_mode 2, the fifth argument. Here the fifth argument is 0, an exact match."
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/functions/xlookup-function",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-106"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-ex-05",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "B2 holds `=COUNTIF($A$2:A2, A2)>1`, filled down to B6. Which rows show TRUE?",
+    "x": "Row | A (Order ID)\n  2 | 101\n  3 | 102\n  4 | 101\n  5 | 103\n  6 | 101",
+    "o": [
+      "Rows 4 and 6",
+      "Rows 2, 4 and 6",
+      "Row 6 only",
+      "No rows, because COUNTIF needs a fixed range"
+    ],
+    "a": [
+      0
+    ],
+    "e": "COUNTIF(range, criteria) counts the cells in a range that meet one condition. In `$A$2:A2` the start is locked and the end moves down as you fill, so each row counts its ID in the rows above it and itself. The first 101 gives 1 (FALSE), and each later copy gives 2 or more (TRUE). So TRUE marks only the extra copies: filter on TRUE to remove them and keep the first. To mark every copy, the first one included, lock both ends: `$A$2:$A$6`.",
+    "w": [
+      "",
+      "That is what `=COUNTIF($A$2:$A$6, A2)>1` gives. It counts the whole list, so the first 101 is marked too.",
+      "Row 4 is the second 101. Its range, A2:A4, already holds two 101s, so the count is 2.",
+      "The range can grow. $A$2 stays fixed while A2 moves down, so each row counts the rows above it and itself."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-107"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-ex-06",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "Before you send a workbook, a reviewer asks how you checked the formula behind the grand total in D40. Which Excel tool draws arrows from the cells that feed D40?",
+    "o": [
+      "Trace Precedents, on the Formulas tab in the Formula Auditing group",
+      "Trace Dependents",
+      "Show Formulas (Ctrl and the grave accent key)",
+      "Workbook Links"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Trace Precedents draws arrows from the cells that feed the active cell, and Trace Dependents draws arrows to the cells that use it. A black arrow to a small sheet icon means the formula uses another sheet or workbook, and Excel can trace into another workbook only while it is open. Remove Arrows clears them. A full check before sharing (our advice): look for hidden rows, make sure each SUM range reaches the last row of data, and compare the total with the source system. Data > Queries and Connections > Workbook Links lists the files the workbook links to.",
+    "w": [
+      "",
+      "Trace Dependents goes the other way. It shows the cells that use D40.",
+      "Show Formulas shows the formula text in every cell instead of the results. It draws no arrows.",
+      "Workbook Links lists links to other workbooks. It does not show which cells feed a formula."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/display-the-relationships-between-formulas-and-cells-a59bef2b-3701-46bf-8ff1-d3518771d507",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-108"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-ex-07",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "Find the price for the product in F2 (P-10) and the region in G2 (West), with no helper column. Which formula works in Excel for Microsoft 365?",
+    "x": "Row | A (Product) | B (Region) | C (Price)\n  2 | P-10        | East       | 24\n  3 | P-10        | West       | 26\n  4 | P-11        | East       | 31",
+    "o": [
+      "`=FILTER(C2:C4, (A2:A4=F2)*(B2:B4=G2), \"Not found\")`",
+      "`=FILTER(C2:C4, (A2:A4=F2)+(B2:B4=G2), \"Not found\")`",
+      "`=VLOOKUP(F2&G2, A2:C4, 3, FALSE)`",
+      "`=XLOOKUP(F2, A2:A4, C2:C4)`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Each test, such as `(A2:A4=F2)`, gives TRUE or FALSE for every row. Multiplying two tests gives 1 only where both are TRUE, so * works as AND, and + works as OR; Microsoft's FILTER page shows both. Here only row 3 passes, so the result is 26. If two rows matched, FILTER would return both, which shows you a duplicate instead of hiding it, and \"Not found\" covers a missing match. FILTER is in Excel 2021, Excel 2024 and Microsoft 365. In older versions, add a helper column that joins the two keys and look that up.",
+    "w": [
+      "",
+      "+ means OR. It returns every row with P-10 or West: 24 and 26.",
+      "No cell in column A holds \"P-10West\". This works only with a helper column that joins the two keys.",
+      "That ignores the region. XLOOKUP returns the first P-10 it finds, 24."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/filter-function-f4f7cb66-82eb-4767-8f7c-4877ad80c759",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-109"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-ex-08",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "What do `=COUNT(B2:B7)`, `=COUNTIF(C2:C7, \"East\")` and `=COUNTIFS(C2:C7, \"East\", B2:B7, \">100\")` return?",
+    "x": "Row | B (Amount)    | C (Region)\n  2 | 250           | East\n  3 | 120 (as text) | West\n  4 | 80            | East\n  5 | 300           | East\n  6 | (blank)       | West\n  7 | 90            | West",
+    "o": [
+      "4, 3, 2",
+      "5, 3, 2",
+      "6, 3, 2",
+      "4, 3, 3"
+    ],
+    "a": [
+      0
+    ],
+    "e": "COUNT counts cells that hold numbers or dates. It skips blank cells, text and errors, so the 120 stored as text and the blank are left out: 250, 80, 300 and 90 make 4. COUNTIF counts the cells that meet one condition: three East rows. COUNTIFS counts the rows where all its conditions are met, East and over 100: 250 and 300. Each extra range in COUNTIFS must be the same size as the first. A COUNT lower than the number of filled rows is a quick sign that some numbers are stored as text.",
+    "w": [
+      "",
+      "5 counts the 120 stored as text. COUNT skips text; COUNTA, which counts every cell that is not empty, gives 5.",
+      "6 counts every cell in B2:B7. COUNT skips the blank and the text.",
+      "3 is the number of East rows. COUNTIFS also needs the amount over 100, which only 250 and 300 meet."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/count-function-a59cd7fc-b623-4d93-87a4-d23bf411294c",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-110"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-ex-09",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "Some dates in A2:A500 sit at the left edge of their cells, and a few show a small green triangle. Before you trust a PivotTable built on them, which check finds the dates stored as text?",
+    "o": [
+      "Fill `=ISNUMBER(A2)` down a helper column: FALSE marks a text date",
+      "Format the column as Short Date and look again",
+      "`=COUNTA(A2:A500)`",
+      "Read down the column: a text date looks different on screen"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Excel stores a real date as a serial number, where 1 January 1900 is 1. ISNUMBER returns TRUE only for a number, and it does not convert text first, so it is FALSE for a date stored as text. For a quick total, compare `=COUNT(A2:A500)` with `=COUNTA(A2:A500)`: the gap is the number of text cells. To fix them, use the Error Checking button's convert option, or DATEVALUE in a helper column, then paste the values back and apply a date format. Refresh the PivotTable and check the counts again.",
+    "w": [
+      "",
+      "A format changes how a number is shown. Text stays text, so the problem cells don't change.",
+      "COUNTA counts every cell that is not empty, dates and text alike. Compare it with COUNT to find the gap.",
+      "A text date can look just like a real one. Alignment is only a hint; a formula is a sure test."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/convert-dates-stored-as-text-to-dates-8df7663e-98e6-4295-96e4-32a67ec0a680",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-112"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-ex-10",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "A monthly report has a Power Query query that cleans the raw export, and a PivotTable built on the query's output table. The new month's export is in place. How do you update the report?",
+    "o": [
+      "Refresh the query and let it finish, then refresh the PivotTable, then check one total against the export",
+      "Repeat the cleaning steps by hand on the new export",
+      "Refresh only the PivotTable",
+      "Build a new PivotTable each month"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Power Query is for preparing data, and a PivotTable is for summarizing it. Power Query records each change as an Applied Step and runs every step again when you refresh the query. The PivotTable reads the query's output table, so the query has to finish first. A query can refresh in the background, which hands Excel back to you before it is done; in the connection's properties, clear Enable background refresh to make it finish while you wait. Data > Refresh All (Ctrl+Alt+F5) refreshes everything in the workbook.",
+    "w": [
+      "",
+      "Power Query already recorded those steps. Refreshing the query runs them again on the new file.",
+      "The PivotTable reads the query's output table. Until the query is refreshed, that table still holds last month.",
+      "Not needed. Refresh updates the PivotTable you already have with the new data."
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/about-power-query-in-excel",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-113"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-ex-11",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "An executive dashboard sheet has three PivotTables built from the same source table, and one Region slicer. Picking a region changes only one of them. What fixes it?",
+    "o": [
+      "Select the slicer, open Report Connections (PivotTable Connections in newer versions), and tick all three PivotTables",
+      "Add Region to the Filters area of each PivotTable",
+      "Insert a timeline for Region",
+      "Move the three PivotTables to one sheet each"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A slicer filters only the PivotTables connected to it. Report Connections lists the PivotTables it can join, and Microsoft notes that a slicer can connect only to PivotTables that share the same data source. A timeline does the same job for dates, by year, quarter, month or day. For drill-down, readers can double-click a value to see the rows behind it on a new sheet. Keep the source table on its own sheet and change only the PivotTables on the dashboard (our advice).",
+    "w": [
+      "",
+      "That works, but readers must change three drop-downs, which can fall out of step.",
+      "A timeline filters by dates only, not by region.",
+      "Moving them changes nothing. The slicer still filters only the PivotTables connected to it."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/use-slicers-to-filter-data-249f966b-a9d5-4b0f-b31a-12651785d29d",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-140"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dai-ex-12",
+    "t": "excel",
+    "topics": [
+      "excel",
+      "bi"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "q": "A PivotTable has Region in Rows. You add a calculated field, Revenue, with the formula `=Units*Price`. What does it show for East, and why?",
+    "x": "Region | Units | Price\nEast   |    10 |     5\nEast   |     2 |    20",
+    "o": [
+      "300, because a calculated field multiplies the sum of Units (12) by the sum of Price (25)",
+      "90, because it multiplies each row and then adds the results",
+      "150, because it multiplies Units by the average Price",
+      "#VALUE!, because a calculated field cannot multiply two fields"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Microsoft's page says a calculated field works on the sum of the data for each field in its formula. Its own example: `=Sales * 1.2` multiplies the sum of sales by 1.2, not each sale. So East shows 12 times 25, which is 300, while the real revenue is 10 times 5 plus 2 times 20, which is 90. Fix it by adding a Revenue column to the source data and summing it, or with a DAX measure in Power Pivot, such as `=SUMX(Sales, Sales[Units] * Sales[Price])`, which works row by row. Any PivotTable in the workbook can then use that measure, so finance KPIs belong in measures.",
+    "w": [
+      "",
+      "90 is the right revenue, but a calculated field does not work row by row. It multiplies the sums.",
+      "A calculated field uses the sum of each field, not the average.",
+      "A calculated field can multiply, as Microsoft's own `=Sales * 1.2` example does. The trouble is what it multiplies."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/calculate-values-in-a-pivottable-11f41417-da80-435c-a5c6-b0185e59da77",
+    "from": [
+      "data-ai-qbank-2026-12-23:BI-083"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less"
+    }
   }
 ]);

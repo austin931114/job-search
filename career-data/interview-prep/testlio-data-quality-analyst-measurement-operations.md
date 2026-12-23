@@ -102,12 +102,13 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: an hourly rate is asked.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`, [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed` and [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: no reports either way for this role; logic, reading and personality tests were reported for another Testlio role in 2025.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`.
+- Less important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: CTV ad prices, the 24% of CTV spend that could not be measured in Q3 2026, video viewability and the Media Rating Council, for "What do you know about our industry?" at a media client (added to the site 2026-12-23).
 - Can skip: none. No report shows that a Testlio round leaves any of these out.
 
 Missing from the site (site search, 2026-12-23; [16]):
-- Analytics tagging and event validation: tracking specifications, event names and parameters, case and spelling errors, duplicate or missing calls, the expected order of video events.
+- Analytics tagging and event validation: tracking specifications, event names and parameters, case and spelling errors, missing calls, the expected order of video events. "Raw clickstream to dashboards" (`pipes`) now covers duplicate events (dedupe by event id) and a schema check, from the pipeline side.
 - Charles Proxy setup: SSL proxying, installing and trusting the root certificate on iOS and Android, throttling. Only the "Certificate pinning" term touches it.
-- Connected TV testing: Roku, Apple TV, Chromecast and Fire TV, and how to proxy them. "Connected TV" appears once, in the ad tech text.
+- Connected TV testing: Roku, Apple TV, Chromecast and Fire TV, and how to proxy them. "Connected TV" appears only in ad tech text (`adtech`, and `ind-ad` for CTV prices, unmeasured spend and consent dates), not in anything on testing.
 - Media analytics platforms: Adobe Analytics and its media analytics, Google Analytics 4, Segment, Amplitude, Nielsen. An outside reference: Adobe's "Test 1: standard playback" validation page ([12]).
 - Contractor pay through payment platforms such as PayPal and Payoneer: `hire-agency` covers W2, 1099 and self-employment tax, but not payment platforms.
 
