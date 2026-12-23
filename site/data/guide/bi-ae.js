@@ -767,7 +767,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "Metrics inside the database"
       },
       {
-        "url": "https://docs.databricks.com/aws/en/metric-views/",
+        "url": "https://docs.databricks.com/aws/en/uc-semantics/metric-views",
         "title": "Unity Catalog metric views",
         "why": "The same idea in Databricks"
       },
@@ -1296,7 +1296,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "A total that was exactly double",
-        "p": "In Snowflake's own example, one table held daily and monthly rows for the same sales. The assistant's totals came out exactly 2.00 times too high, and \"nothing in the answers signals a problem\". It answered 1 of 4 test questions right, and then 0 of 4. With a column that names the level, written rules and approved queries, it got 4 of 4 twice."
+        "p": "In Snowflake's own example, one table held daily and monthly rows for the same sales. Two of the assistant's totals came out exactly 2.00 times too high, and \"nothing in the answers signals a problem\". It answered 1 of 4 test questions right, and then 0 of 4. With a column that names the level, written rules and approved queries, it got 4 of 4 twice."
       },
       {
         "h": "One published test",

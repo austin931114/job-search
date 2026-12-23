@@ -30,7 +30,7 @@ Not changed after checking: `site/data/q/deploy.js`, `site/data/q/iac-plan.js`, 
 
 Tag totals in the 13 sections after the change: 62 More important, 20 Less important, 0 Can skip. Two headings have no tag on purpose: "Check yourself: Terraform" and "Check yourself: CloudFormation and CDK" are recall-card headings, their cards carry their own tags, and no "Check yourself" heading anywhere on the site is tagged.
 
-`node check-data.js` after the edits: 2 problems, both from another session's DevOps interview topics (`devops#azure` and `devops#windows` belong to no subject). None is in a file of this slice. Before the edits it reported 1 problem (`data/picks.js` out of date). The picks check runs only when nothing else fails, so it is hidden now; `node tools/subject-picks.js --check` says picks.js is out of date, as expected after new questions and terms.
+`node check-data.js`: before the edits it reported 1 problem (`data/picks.js` out of date). Midway it reported 2 problems from another session's DevOps interview topics (`devops#azure` and `devops#windows` belonged to no subject). After the last edit it reports "No problems found" (exit 0): someone regenerated `picks.js` in the meantime, and `node tools/subject-picks.js --check` says it is up to date and lists all 4 new questions and both new terms.
 
 ## Fact fixes
 
@@ -255,9 +255,9 @@ None. The words of the two fixes appear only in this slice's files and research 
 
 ## Shared file changes for the coordinator
 
-1. Run `node tools/subject-picks.js` once every session is done. The 4 new questions and 2 new terms, and the CDK tag change, change `site/data/picks.js`. No subject change is needed: a read-only `node tools/subject-picks.js compute pipeline cfn terraform` shows cicd-10, cicd-11 and the term pipeline-type under `pipeline` (rest: cicd), cicd-12 and the term platform-branch under `compute` (its find pattern matches "Beanstalk"), and iac-14 under `cfn` (its find pattern matches "stack").
+1. `site/data/picks.js` was already regenerated after these edits and is up to date (checked with `--check`). If any session edits after that, run `node tools/subject-picks.js` once more at the end. No subject change is needed for this slice: a read-only `node tools/subject-picks.js compute pipeline cfn terraform` shows cicd-10, cicd-11 and the term pipeline-type under `pipeline` (rest: cicd), cicd-12 and the term platform-branch under `compute` (its find pattern matches "Beanstalk"), and iac-14 under `cfn` (its find pattern matches "stack").
 2. The new guide topic "Platform branches and retirement" is a heading inside section sup-dep-beanstalk, which subject `compute` already lists (`deeper: 'sup-dep-beanstalk'`), so it needs no subject of its own.
 3. No change to `subjects.js`, `paths.js`, `topics.js`, `files.js` or `site/roles/*.js`.
-4. `check-data.js` now reports `devops#azure` and `devops#windows` as belonging to no subject. They come from another session's DevOps interview topics, not from this slice.
+4. `check-data.js` reported `devops#azure` and `devops#windows` as belonging to no subject for a while. They came from another session's DevOps interview topics, not from this slice, and the last run shows them fixed.
 
 No private findings came up, so no file was written to `reports/`.

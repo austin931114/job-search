@@ -665,7 +665,7 @@
 
   D['cooling-pue'] = {
     title: 'PUE: total facility energy divided by IT energy',
-    caption: 'Power usage effectiveness compares everything the site draws with what reaches the IT equipment. A PUE of 1.0 would mean no overhead at all. The Green Grid defined it and ISO/IEC 30134-2 standardizes it as an annual energy ratio, so one reading on a cold day is not a PUE.',
+    caption: 'Power usage effectiveness compares everything the site draws with what reaches the IT equipment. A PUE of 1.0 would mean no overhead at all. The Green Grid defined it and ISO/IEC 30134-2 (revised 2026) standardizes it as an annual energy ratio, so one reading on a cold day is not a PUE.',
     w: 760, h: 210,
     qs: ['dc-09', 'cl-08'],
     body: function () {
@@ -732,7 +732,7 @@
     qs: ['pr-01', 'pr-02', 'pr-03', 'pr-06', 'pr-10'],
     body: function () {
       var s = '', a = ['Define the need', 'Research market', 'RFI, RFQ, RFP', 'Evaluate bids', 'Negotiate', 'Contract'], a2 = ['spend analysis', 'supplier list', 'ask in writing', 'score and TCO', 'price and terms', 'MSA and SOW'];
-      var b = ['Requisition', 'Purchase order', 'Receipt', 'Invoice', 'Three-way match', 'Payment'], b2 = ['internal request', 'binding order', 'goods or service', 'supplier bills', 'PO, receipt, invoice', 'on the agreed terms'];
+      var b = ['Requisition', 'Purchase order', 'Receipt', 'Invoice', 'Three-way match', 'Payment'], b2 = ['internal request', 'order to supplier', 'goods or service', 'supplier bills', 'PO, receipt, invoice', 'on the agreed terms'];
       s += txt(10, 18, '*Source to contract: choose the supplier and the terms');
       a.forEach(function (t, i) {
         var x = 10 + i * 126;

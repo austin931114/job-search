@@ -96,7 +96,7 @@ The site's support material had no outright false process facts. The main proble
 | same | An instance check fails for "a full disk" | AWS's list: network or startup setting, memory, file system, kernel | same |
 | same | When SSH fails, "Use EC2 Instance Connect or Session Manager" | Instance Connect still needs port 22 from its prefix list. Session Manager needs no inbound port | [Instance Connect](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-prerequisites.html) |
 | same | 504: "The server was too slow" | No connection within 10 seconds, or no answer within the idle timeout. Check the firewall rules first | [ALB troubleshooting](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html) |
-| same | CloudWatch shows "CPU, but not memory or disk" | It shows disk reads and writes, but not memory or how full the disk is | [EC2 status checks](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html) page set, EC2 metrics |
+| same | CloudWatch shows "CPU, but not memory or disk" | It shows disk reads and writes, but not memory or how full the disk is | [EC2 CloudWatch metrics](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html) |
 | Private: `Amazon next step strategy.md` | Whole process "3 to 6 weeks", source "Amazon page" | Amazon publishes no length. The figure comes from coaching sites | [Amazon guide](https://www.aboutamazon.com/news/workplace/amazon-interview-guide) |
 | same | Technical phone interview about 60 minutes, from "Amazon's page" | About 60 minutes in reports. Amazon's guide gives 30 to 45 for a phone screen | same |
 | same | Loop "by video" | By video or in person, with a Bar Raiser | same |
@@ -158,7 +158,7 @@ The site covers TAM only in part. The rounds are in `?guide=se#t-tam`, for the r
 - **A TAM posting** asks for Python, SQL, data pipelines, APIs and reading logs, and names "technical health updates" for business reviews and escalations within SLAs ([posting copy, undated](https://standout.work/jobs/technical-account-manager-at-exiger)).
 - **GitLab's executive business review** is "not a renewal conversation". It is typically 90 minutes, prepared months ahead, and followed up within one business day ([GitLab](https://handbook.gitlab.com/handbook/customer-experience/csm/ebr/)). No employer page read here defines a QBR.
 - **TSE at smaller software companies:** the vendors checked, for example [Yugabyte](https://job-boards.greenhouse.io/yugabyte/jobs/4595330006) and [Chainguard](https://job-boards.greenhouse.io/chainguard/jobs/4595075006), publish postings, not processes. CircleCI writes only about engineer hiring in general ([CircleCI](https://circleci.com/blog/how-we-interview-engineers-at-circleci)). Candidate texts mention a coding test on HackerRank, for example [Twilio on Blind](https://www.teamblind.com/post/Twilio-HackerRank-test---Technical-Support-Engineer-a5kq5m07).
-- The support posting the owner targets lists leading critical incidents, Well-Architected health reviews, game days and disaster recovery exercises among its duties ([note 19](../../research/19-deployment-interview-guide-2026-12-22.md)). That is why "Review a design in ten minutes" and "Game days and fault tests" keep their More important tags.
+- The Support Engineer II posting (job 10624392) lists leading critical incidents, Well-Architected health reviews, game days and disaster recovery exercises among its duties ([note 19](../../research/19-deployment-interview-guide-2026-12-22.md)). That is why "Review a design in ten minutes" and "Game days and fault tests" keep their More important tags.
 
 ### Inferences
 
@@ -183,7 +183,7 @@ Site coverage: **yes** (already on the site), **added** (added today), **partial
 | Loop of 4 to 6 interviews, Bar Raiser | Amazon guide, 6 of 9 AWS rows | yes, made precise | `sup-lp`, term card `interview-loop` |
 | Leadership Principle stories in STAR order | Amazon guide, 14 of 15 accounts in note 29 | yes | `sup-lp`, `support#t-y-stories`, behavioral.html |
 | Troubleshooting, networking, Linux, own areas | 20 accounts and 13 postings (note 28) | yes | network, linux, db, web and devops guides |
-| A customer case, spoken or written | 2 AWS rows | yes | `support#t-r-role`, `support#t-u-first`, `incident#t-adv-write` |
+| A customer case, spoken or written | 1 AWS row (written cases, 2022) | yes | `support#t-r-role`, `support#t-u-first`, `incident#t-adv-write` |
 | Incidents, severity, reviews | the posting's duties | yes | `?guide=incident`, `sup-sup` |
 | A prepared design | 1 account (Japan) | partial | `incident#t-adv-review`, `?guide=design` (role `solutions`) |
 | Coding | 1 account (India, 2020) | partial | Linux scripts |
