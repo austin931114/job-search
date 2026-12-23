@@ -12,7 +12,7 @@
 ## The 15-minute version (More important)
 
 - What decides this loop: a few conversations, not a coding test. Reports for other CoreSite roles in 2025 and 2026 describe 2 to 4 conversational rounds (a recruiter, the hiring manager, then a team interview, a panel or an on-site day) and no algorithm round (as of 2026-12-23; [1] [2] [candidate reports only]). The evidence for this job is thin: no report exists for a capacity, inventory or analyst role, so every step below is borrowed from other roles.
-- The one test to practice: an Excel or dashboard task on space and power data. Glassdoor shows a skills test in 10% of stage mentions across all CoreSite roles, but no report says what it holds (as of 2026-12-23; [1]). The Excel or dashboard guess comes from the tools the posting names [3] [inferred from JD].
+- The one test to practice: a dashboard or table task on space and power data. Glassdoor shows a skills test in 10% of stage mentions across all CoreSite roles, but no report says what it holds (as of 2026-12-23; [1]). The guess comes from what the posting names: capacity and inventory dashboards, Tableau or Power BI, and inventory software. Excel is not named, but a quick table task may use it [3] [inferred from JD].
 - Biggest gap: AutoCAD and Revit, the first skill the posting lists, and no inventory tool by name (DCIM, data center infrastructure management software) (as of 2026-12-15; [3] [4]). Honest answer: you have not used them; you keep records accurate with SQL Server and PostgreSQL data models, Great Expectations checks and automated ETL; then ask whether the drawing work means updating existing drawings or drafting new ones [4].
 - Say the basics out loud: CoreSite prices colocation on space, power, connectivity and services, sells capacity in kW and bills energy in kWh [12]; redundancy comes as N+1, 2N and 2N+1 [13] [20].
 - "Why us" fact: CoreSite's segment revenue rose 17.4% to $313 million in Q3 2026, and American Tower's 2026 plan includes about $695 million of data center development (as of 2026-10-27; [5]). Use it: accurate space and power records are what let new capacity be sold [inferred from JD].
@@ -26,7 +26,7 @@ Typical: 2 to 4 rounds after the application; about 17 days on average across 34
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter screen | Phone; length not reported | A recruiter | Your resume, and what you know about CoreSite | [1] [2] candidate reports |
 | 2 | Hiring manager | Often a video call; length not reported | The hiring manager (after a team member, in one 2026 report) | Past projects; stakeholders with competing priorities | [1] [2] [4] candidate reports |
-| 3 | Skills or online test | Not reported for an analyst. Across all roles: skills test 10%, IQ test 2%, personality test 1% of stage mentions | Not reported | Likely an Excel, dashboard or data task [inferred from JD] | [1]; [3] |
+| 3 | Skills or online test | Not reported for an analyst. Across all roles: skills test 10%, IQ test 2%, personality test 1% of stage mentions | Not reported | Likely a dashboard or data task, in Tableau, Power BI or Excel [inferred from JD] | [1]; [3] |
 | 4 | Take-home | Not reported | Not reported | Not reported | none found |
 | 5 | Team interview, panel or on-site day | One panel with the whole team (Salesforce Developer, Apr 2026), or a day on campus meeting several departments (Program Manager, Nov 2025) | Team members and other departments | Broad questions; in one 2026 panel the candidate felt expected to steer | [1] [2] candidate reports |
 | 6 | Offer checks | A background check and, where the law allows, a 5-panel drug test after the offer letter is signed | HR | Offer conditions | [3] employer page |
@@ -52,7 +52,7 @@ Typical: 2 to 4 rounds after the application; about 17 days on average across 34
 - A strong answer: for the floor plan, say plainly that you have no CAD experience, then explain how you would keep the inventory record and the drawing in step and check one against the other [inferred from JD]. For utilization, bridge from the Volvo Cars platform work (autoscaling, logging and metrics on Kubernetes) as the compute-side version, and say that facility power is new to you [4].
 
 ### Skills or online test (More important)
-- No reports either way on its content: no report says what CoreSite's skills test holds for an analyst (as of 2026-12-23; [1]), and earlier research found no published Excel test, case or written exercise at any data center employer it checked (as of 2026-12-23; [18]). The posting names Excel, Tableau or Power BI, inventory software and capacity dashboards, so prepare for those [3].
+- No reports either way on its content: no report says what CoreSite's skills test holds for an analyst (as of 2026-12-23; [1]), and earlier research found no published Excel test, case or written exercise at any data center employer it checked (as of 2026-12-23; [18]). The posting names inventory management software, data visualization tools (Tableau, Power BI) and capacity and inventory dashboards, so prepare for those; it does not name Excel (as of 2026-12-15; [3]).
 - Follow-up depth: not reported.
 - Prepare [inferred from JD]: a table of halls with contracted and measured power; a utilization trend; a run-out estimate; one clear chart. State your assumptions and check the totals before you present.
 
@@ -64,7 +64,7 @@ Typical: 2 to 4 rounds after the application; about 17 days on average across 34
 - If automation comes up: an April 2026 candidate said CoreSite developers did not use AI tools, citing security ([1] [candidate reports only]); CoreSite replied that it reviews AI carefully and uses it where the benefit outweighs the risk for each department (as of 2026-12-23; [1]). Pitch automation with controls and approvals built in.
 
 ### Take-home (Less important)
-- No reports either way: no CoreSite report mentions a take-home, and the posting names none (as of 2026-12-23; [1] [3]). If one comes, expect the same Excel or dashboard work as the skills test [inferred from JD].
+- No reports either way: no CoreSite report mentions a take-home, and the posting names none (as of 2026-12-23; [1] [3]). If one comes, expect the same dashboard or data work as the skills test [inferred from JD].
 - Follow-up depth: not reported.
 
 ### Offer checks (Can skip)
@@ -110,17 +110,17 @@ In order of importance:
 - More important: [Capacity planning](../../site/subject.html?id=dc-capacity) `dc-capacity`: when a hall runs out and whether space or power ends first, the core of the inventory and dashboard work; its longer text now covers DCIM tools (space, power and cooling records, stranded capacity).
 - More important: [Power and cooling](../../site/subject.html?id=dc-power) `dc-power`: the power path from the utility to the rack, for the schematics and for the highly utilized equipment duty.
 - More important: [Data center and colocation basics](../../site/subject.html?id=dc-basics) `dc-basics`: racks, power, cooling and cross-connects in plain words, for the recruiter and the panel.
-- More important: [Excel](../../site/subject.html?id=excel) `excel`: the most likely skills task.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the capacity and inventory dashboards for three teams.
+- More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau is named in the posting and is in your CV; the dashboards may be built in it or in Power BI.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer about AutoCAD, Revit, an inventory (DCIM) tool and Power BI, the posting's tools that are not in your CV.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: inventory records, drawings and readings that do not match.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: candidates report being asked what they know about CoreSite.
+- Less important: [Excel](../../site/subject.html?id=excel) `excel`: not named in the posting, but a quick table task in a skills test may use it [inferred from JD].
+- Less important: [Data quality](../../site/subject.html?id=quality) `quality`: the checks that keep reports accurate.
+- Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: named in the posting, not in your CV.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the evaluation's red-flag question on moving from AI engineering to an analyst seat.
 - Less important: [Data center interviews](../../site/subject.html?id=rounds-dc) `rounds-dc`: what planners are asked, and in which order.
-- Less important: [Data quality](../../site/subject.html?id=quality) `quality`: the checks that keep reports accurate.
 - Less important: [Delivery and capacity forecasts](../../site/subject.html?id=dc-forecast) `dc-forecast`: trends in capacity use.
-- Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau is named in the posting.
-- Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: named in the posting, not in your CV.
 - Less important: [Data center construction and commissioning](../../site/subject.html?id=dc-build) `dc-build`: how new halls such as DE3 come online.
 - Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: presenting to General Management.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: CoreSite is cautious about AI tools.

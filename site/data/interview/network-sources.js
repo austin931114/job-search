@@ -441,6 +441,10 @@ window.INTERVIEW.network = {
       t: "AWS Security Blog: ACM ends email validation in 2027",
       u: "https://aws.amazon.com/blogs/security/aws-certificate-manager-will-discontinue-email-validation-to-prove-domain-validation-for-certificates/"
     },
+    "man-acmhistory": { t: "ACM: document history", u: "https://docs.aws.amazon.com/acm/latest/userguide/dochistory.html" },
+    "man-cabsc081": { t: "CA/Browser Forum ballot SC-081v3: shorter certificate lifetimes (April 11, 2025)", u: "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/" },
+    "man-opensslnews": { t: "OpenSSL NEWS: OpenSSL 3.5 offers X25519MLKEM768 as a default key share", u: "https://raw.githubusercontent.com/openssl/openssl/master/NEWS.md" },
+    "man-applepq": { t: "Apple Support: X25519MLKEM768 in TLS 1.3 on iOS 26 and macOS Tahoe 26", u: "https://support.apple.com/en-us/122756" },
     "man-applecell": { t: "Apple: mobile data for each app", u: "https://support.apple.com/en-us/109323" },
     "man-appleipv6": { t: "Apple: IPv6-only networks", u: "https://developer.apple.com/support/ipv6/" },
     "man-awsinterviewer": {
