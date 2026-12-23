@@ -201,7 +201,7 @@ The full list is in [site-changes][changes]. Four new interview guides:
 | aieng, "Applied AI engineering" | [guide=aieng](../site/interview.html?guide=aieng) | 39 | 52 | 138 | data-ai, analyst | agents, rag, evals, design, basics, product |
 | **Total** | | **152** | **256** | **518** | | |
 
-- **Every topic** has an opening question, a spoken model answer of 75 to 225 words, and a chain of 2 to 5 follow-ups with short answers (2 to 4 as first built; the reviews of 2026-12-23 took two topics to 5).
+- **Every topic** has an opening question, a spoken model answer of 75 to 225 words, and a chain of 2 to 5 follow-ups with short answers (most have 3 or 4).
 - **What was run.**
   - Every SQL answer was run in SQLite or PostgreSQL 16.
   - Every Python answer was run in Python 3.14.2.

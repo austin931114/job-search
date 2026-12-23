@@ -49,19 +49,18 @@ For this seat the manager is likely from RevOps or GTM engineering, and the tech
 - Your angle: the Proptimal tool-calling agent (SSE streaming, human-in-the-loop approval, a deterministic engine that computes every number) and the multi-agent LangGraph chatbot at Volvo Cars. Proptimal is pre-launch, so "production" rests mostly on the Volvo work (as of 2026-12-23; [2]).
 
 ### Technical: practical build or live coding (More important)
-- Reported (junior software engineer, São Paulo, June 2026): a one-hour interview, questions about you, then a small web system to review for bugs, fixes and changes, with AI tools allowed, to show how you work day to day (as of 2026-07-16; [11]) [candidate reports only].
-- Reported (Technical Product Support Engineer, 2025-03-26): find the fault in a call from a packet capture, then write the customer email with the fix ([11]) [candidate reports only].
-- Reported (older): a full coding project to fix a bug Telnyx had, before any salary range (software engineer, 2024-01-25; [15]); a week for a challenge on a real Telnyx problem (2018) and API design questions on the candidate's own open-source code (2019) ([13]); live coding of a simple GenServer (a server process in the Elixir language), then API design and monitoring (2021-10-24; [14]) [candidate reports only].
+- Reported (Technical Product Support Engineer, 2025-03): find the fault in a call from a packet capture, then write the customer email with the fix ([11] [12]) [candidate reports only].
+- Reported (other roles): a full coding project to fix a bug Telnyx had, before any salary range (software engineer, Dublin, 2024; [15]); a coding challenge on a real Telnyx problem with about a week to submit, and design questions mostly about APIs (Python developer, undated; [13]); live coding of a simple GenServer (a server process in the Elixir language), then API design and monitoring (Backend API Engineer, undated; [14]); a challenge graded with test input and output files (Python engineer, 2018, older source; [16]) [candidate reports only].
 - Likely question [inferred from JD]: "A CRM or enrichment API returns 429 errors during a bulk run. What do you do?" Likely chain: backoff with jitter that honors Retry-After; then "how do you stop a retry from sending the same email twice?" (an idempotency key, an outbox table, dedupe on a message key); then "how do you alert on it?"
 - Your angle: build the agent exercise and explain every line, including any an AI tool wrote.
 
 ### Technical: system design (More important)
-- Reported (Software Engineer, Dublin, 2026-05-14): three rounds, recruiter, technical, then team fit; the loop focused on system design and data structures and algorithms, and system design was the longest; follow-up depth not described ([11]) [candidate reports only].
+- Reported (Software Engineer, Dublin, 2026-05): three rounds, recruiter, technical, then team fit; system design was the longest; follow-up depth not described ([11]) [candidate reports only].
 - Likely prompt [inferred from JD]: design the internal signal engine that agents query for developer buying signals. Likely chain: sources (sign-ups, API usage spikes, docs visits, third-party platforms); scoring and routing; proof that a signal predicts pipeline; then evaluating a non-deterministic agent before and after launch (a labeled test set, graders, A/B tests, cost and latency per model).
 - Your angle: mark where a person approves outreach or spend, and give cost per turn: prompt caching cut uncached prompt tokens 69% ([2]). The sister posting names "model-agnostic abstraction layers" across Claude, GPT and open models, and token budgets (as of 2026-09-10; [9]).
 
 ### Team and manager fit (Less important)
-- Reported: "Describe a production issue you have handled and fixed" (support, 2025-03-26; [11]); questions on "work ethic and problem solving" (software engineer, 2024-01-25; [15]); follow-ups not reported [candidate reports only].
+- Reported: past production incidents you handled (support roles; [11] [12]); questions on work ethic and problem solving (software engineer, 2024; [15]); follow-ups not reported [candidate reports only].
 - Your angle: one incident you owned: how you found it, the fix, and what you changed so it cannot recur [inferred from JD].
 
 ## Values and the behavioral round (Less important)

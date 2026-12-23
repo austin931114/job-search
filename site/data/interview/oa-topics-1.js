@@ -16,6 +16,48 @@
   G.topics = [
     // ------------------------------------------------------------ start here
     {
+      id: "upcoming",
+      group: "start",
+      imp: "more",
+      title: "Your tests coming up: Lumen, Twilio, Sovos and Keeper",
+      terms: ["online-assessment", "hidden-test-case", "cognitive-aptitude-test", "one-way-video-interview"],
+      what: "Four of your applications have a test step that you can prepare for now. Lumen's comes first: for some roles a Vervoe skills assessment, which Lumen asks you to finish as soon as possible and at the latest within 3 days of applying, so about 2026-12-25 for an application of 2026-12-22. The instructions come by email after you apply, so check the spam folder too [[lumen_faq]].",
+      table: {
+        head: ["Employer and test", "What it is", "How it is scored", "Practice first"],
+        rows: [
+          ["Lumen: Vervoe, due about 2026-12-25", "Job tasks that the employer mixes: video and written answers, multiple choice, spreadsheet tasks and code [[vervoe_types]]", "Against answers that Lumen's leaders and experts define, never on looks, accent or time used. Only those who finish are considered, and a score is reused for 6 months [[lumen_faq]]", "Two or three video answers of 60 to 90 seconds with one real example each, and short Python on messy data"],
+          ["Twilio: HackerRank", "One to three algorithm problems, mostly at LeetCode medium level, in 90 to 120 minutes, in reports from 2021 to 2024. One October 2026 report had a live Karat round instead (candidate reports) [[twilio_res twilio_gd twilio_gd26]]", "Credit for each hidden test case passed [[hr_hidden]]. An assigned assessment should be done on your own, and help that isn't allowed may lead to disqualification [[twilio_ai]]", "Two medium problems in 90 minutes, edge cases first, in Python"],
+          ["Sovos: Criteria, then a recorded video", "Its application names Criteria [[sovos_privacy]]. An April 2026 applicant describes about 30 minutes of aptitude and personality questions that could not be paused, then a self-paced video interview (a candidate report) [[sovos_gd]]", "On the CCAT, Criteria's best-known test, a wrong answer costs nothing [[ccat_prep]]. The personality part has no right answers, and the video's scoring isn't described", "Timed sets of 50 mixed items in 15 minutes, verbal first, and video answers of 90 seconds"],
+          ["Keeper: possibly a PI-style test", "One March 2025 report of 6 describes an adjective list, then a timed test of about 50 questions, right after the HR screen [[keeper_gd]]. A prep site names PI [[keeper_dataford]]", "If it is PI: only right answers count, and you get one attempt unless the employer sends another [[pi_score pi_attempts]]", "PI's free 20-item sample, then sets of 50 items in 12 minutes"]
+        ]
+      },
+      why: "These are the tests on your calendar or likely soon, so they come before every other topic. Lumen's has a deadline, Twilio's takes the longest to prepare, and Sovos's and Keeper's are speed tests, where practice at the real pace pays most.",
+      more: [
+        "**Lumen.** After the assessment, Lumen describes a recruiter pre-screen and then hiring manager interviews by video [[lumen_int]]. The topic \"Vervoe: a skills test that mixes video, writing and code\" has Vervoe's rules on timers, pausing and AI tools.",
+        "**Twilio.** Its policy bans AI that writes or feeds you answers in live interviews, and asks you to disclose AI that significantly shaped work you hand in, such as code; a short note is enough [[twilio_ai]]. The topic \"HackerRank: credit per hidden test case\" covers the platform, and the subject Algorithm puzzles and small functions covers the problems.",
+        "**Sovos.** A December 2026 report mentions setting up a webcam and a phone for the test, one candidate was asked to retake the logic test on a video call while sharing the screen, and older engineering loops added a coding test (candidate reports) [[sovos_card]]. So take it alone in a quiet room, and keep a coding warm-up going.",
+        "**Keeper.** The vendor is not confirmed, and one report is thin evidence. Ask the recruiter which test follows the HR screen and how long it is. The topic \"PI Cognitive Assessment: 50 items in 12 minutes\" covers PI."
+      ],
+      breaks: [
+        "Missing Lumen's 3-day window, or the email with its link, which may land in spam.",
+        "Practicing only SQL for Twilio's test, which candidates describe as algorithm problems.",
+        "Starting Sovos's test without 30 quiet minutes, since it can't be paused.",
+        "Leaving items blank on a timed test where only right answers count.",
+        "Using AI where the test's own screen doesn't allow it. Lumen, Sovos and Keeper publish no rule for their tests."
+      ],
+      checks: [
+        "Today: look for Lumen's Vervoe email, spam folder included, and finish the assessment within the window.",
+        "Twilio: two timed sets of two medium problems in 90 minutes, in HackerRank's editor or one like it.",
+        "Sovos: two timed sets of 50 mixed items in 15 minutes, then a recorded 90-second answer on why Sovos.",
+        "Keeper: PI's 20-item sample, then a set of 50 items in 12 minutes. [[pi_sample]]",
+        "For each, ask the recruiter in writing about the length, pausing and the AI rule, as in the topic \"When the invitation arrives: what to ask\"."
+      ],
+      q: "You have one evening and two invitations: Lumen's Vervoe assessment, due in two days, and Sovos's Criteria test, due in a week. How do you split the evening?",
+      a: "Lumen comes first, because its window closes first and only candidates who finish are considered. I'd spend the first half of the evening taking it, not practicing for it: Vervoe's tasks copy the job, and Vervoe says no special practice is needed. Before I start, I use Chrome on the Mac, check the camera and the microphone, and read whether a Complete Later button shows, because the timers keep running if I pause. In the video answers I give one real example and one number in 60 to 90 seconds, and in the code tasks I keep the code simple and tested. Then I spend the second half on Sovos: one timed set of 50 mixed items in 15 minutes, verbal items first, with a guess on every blank, since on the CCAT a wrong answer costs nothing. Sovos's test reportedly can't be paused, so I book 30 quiet minutes for it later in the week, and I ask the recruiter which Criteria test it is.",
+      basis: "know",
+      s: "lumen_faq vervoe_expect vervoe_access sovos_gd ccat_prep"
+    },
+    {
       id: "likely",
       group: "start",
       imp: "more",
