@@ -71,6 +71,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       "c-netflix": { g: CAND, t: "Blind: Netflix analytics engineer", u: "https://www.teamblind.com/post/netflix-analytics-engineer-8ph2tron" },
       "c-meta-grocery": { g: CAND, t: "PracHub: Meta senior data engineer (IC6), a grocery app screen (Dec 2026)", u: "https://prachub.com/interview-experiences/meta-senior-data-engineer-interview-experience-all-new-questions-again-this-time-on-a-grocery-app-at-ic6" },
       "c-klaviyo": { g: CAND, t: "PracHub: Klaviyo AI engineer, FastAPI and a payment API exercise", u: "https://prachub.com/interview-experiences/klaviyo-ai-engineer-interview-with-fastapi-and-a-stripe-integration-exercise-36336" },
+      "c-intuit": { g: CAND, t: "PracHub: Intuit software engineer, build challenge with coding assistants allowed", u: "https://prachub.com/interview-experiences/intuit-software-engineer-build-challenge-with-coding-assistants-allowed-7338" },
       // Prep sites that say a question was asked
       "p-aced-meta": { g: PREP, t: "Aced: Meta data engineer interview guide, reported questions", u: "https://www.aced.io/guides/meta-data-engineer-interview" },
       "p-prepfully-meta": { g: PREP, t: "Prepfully: Meta data engineer interview guide", u: "https://prepfully.com/interview-guides/meta-data-engineer" },
@@ -105,6 +106,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       "p-amzn-drone": { g: PREP, t: "PracHub: delivery routes around a ring of drone hubs (Amazon)", u: "https://prachub.com/coding-questions/circular-drone-hub-delivery-route" },
       "p-stripe-reviewers": { g: PREP, t: "PracHub: assign reviewers from changed files (Stripe)", u: "https://prachub.com/coding-questions/assign-reviewers-from-changed-files" },
       "p-heygen": { g: PREP, t: "PracHub: a command-line tool for a GPU machine fleet (HeyGen)", u: "https://prachub.com/interview-questions/build-a-gpu-vm-fleet-cli" },
+      "p-amzn-watch": { g: PREP, t: "PracHub: debug a movie watch list app (Amazon)", u: "https://prachub.com/interview-questions/debug-watch-list-movie-operations" },
       // Official documentation: SQL
       "pg-join": { g: DOC, t: "PostgreSQL documentation: Table expressions (joins, ON and WHERE)", u: "https://www.postgresql.org/docs/current/queries-table-expressions.html" },
       "pg-expr": { g: DOC, t: "PostgreSQL documentation: Value expressions (aggregates, FILTER, window frames)", u: "https://www.postgresql.org/docs/current/sql-expressions.html" },
@@ -175,6 +177,23 @@ window.INTERVIEW = window.INTERVIEW || {};
       "fa-sql": { g: DOC, t: "FastAPI documentation: SQL (relational) databases, with SQLModel", u: "https://fastapi.tiangolo.com/tutorial/sql-databases/" },
       "st-requests": { g: DOC, t: "Starlette documentation: Requests (is_disconnected)", u: "https://www.starlette.dev/requests/" },
       "pyd-models": { g: DOC, t: "Pydantic documentation: Models (defaults, extra data, ValidationError)", u: "https://pydantic.dev/docs/validation/latest/concepts/models/" },
+      "py-difflib": { g: DOC, t: "Python documentation: difflib (SequenceMatcher.ratio)", u: "https://docs.python.org/3/library/difflib.html" },
+      "py-logging": { g: DOC, t: "Python documentation: logging (loggers, handlers, formatters, levels)", u: "https://docs.python.org/3/library/logging.html" },
+      "py-statistics": { g: DOC, t: "Python documentation: statistics (NormalDist)", u: "https://docs.python.org/3/library/statistics.html" },
+      "py-threading": { g: DOC, t: "Python documentation: threading (Lock.acquire with a timeout)", u: "https://docs.python.org/3/library/threading.html" },
+      "py-memory": { g: DOC, t: "Python documentation: Memory management (the private heap)", u: "https://docs.python.org/3/c-api/memory.html" },
+      "spark-agg": { g: DOC, t: "PySpark documentation: GroupedData.agg", u: "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.GroupedData.agg.html" },
+      "spark-count": { g: DOC, t: "PySpark documentation: functions.count", u: "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.count.html" },
+      "spark-avg": { g: DOC, t: "PySpark documentation: functions.avg", u: "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/api/pyspark.sql.functions.avg.html" },
+      "ostep-deadlock": { g: DOC, t: "Operating Systems: Three Easy Pieces, chapter 32: Common Concurrency Problems (deadlock)", u: "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf" },
+      "ostep-sched": { g: DOC, t: "Operating Systems: Three Easy Pieces, chapter 7: Scheduling: Introduction (round robin)", u: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf" },
+      "ostep-mem": { g: DOC, t: "Operating Systems: Three Easy Pieces, chapter 14: Interlude: Memory API (stack and heap)", u: "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-api.pdf" },
+      "java-hashmap": { g: DOC, t: "Java 21 API documentation: HashMap", u: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html" },
+      "java-treemap": { g: DOC, t: "Java 21 API documentation: TreeMap", u: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html" },
+      "sc-docs": { g: DOC, t: "Sorted Containers documentation (SortedList, SortedDict)", u: "https://grantjenks.com/docs/sortedcontainers/" },
+      "cdt-network": { g: DOC, t: "Chrome DevTools: Inspect network activity", u: "https://developer.chrome.com/docs/devtools/network" },
+      "mdn-truthy": { g: DOC, t: "MDN: Truthy", u: "https://developer.mozilla.org/en-US/docs/Glossary/Truthy" },
+      "nist-2prop": { g: DOC, t: "NIST/SEMATECH e-Handbook of Statistical Methods: comparing two proportions", u: "https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm" },
       "aws-backoff": { g: DOC, t: "Amazon Builders' Library: Timeouts, retries and backoff with jitter (Marc Brooker, 2019)", u: "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter" }
     }
   };
