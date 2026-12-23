@@ -8,10 +8,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     },
     "q": "A team wants to test its new support assistant. It plans to write 500 test cases first, and that will take two months. What do you suggest?",
     "o": [
@@ -42,10 +44,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     },
     "q": "An agent does its task right in 75% of its runs. A customer runs it three times a day. On how many days does everything go right?",
     "o": [
@@ -76,10 +80,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     },
     "q": "A phone assistant should pass difficult calls on to a person. The team tests it with 60 calls that must be passed on, and it gets 58 right. In real use, it passes on nearly every call. What was wrong with the test?",
     "o": [
@@ -110,10 +116,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     },
     "q": "The assistant of a gym writes: \"I've paused your membership until March.\" What do you check to decide if this test case passed?",
     "o": [
@@ -144,10 +152,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     },
     "q": "A second model grades the answers of your assistant, and says that 95% are good. Customers complain every day. What do you do first?",
     "o": [
@@ -178,10 +188,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     },
     "q": "On a test with 60 questions, the old version gets 50 right and the new one gets 52. The team wants to announce the improvement. What do you say?",
     "o": [
@@ -212,10 +224,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     },
     "q": "You keep 80 cases that have always worked. After a change, 77 of them pass. New questions get better answers than before. What do you do now?",
     "o": [
@@ -246,10 +260,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     },
     "q": "An assistant passes a question on to a person when it is not sure enough. The customer says: \"At most 2% of the answers that it gives alone may be wrong. Within that, it should answer as many as possible.\" Which setting do you suggest?",
     "x": "Passes on     Answers alone     Wrong\nif below      (of 1,000)        among those\n\n0.5           800               40\n0.7           600                5\n0.9           300                1",
@@ -281,10 +297,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     },
     "q": "One of your 40 test cases fails with every version, whatever you change. What do you check first?",
     "o": [
@@ -315,10 +333,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     },
     "q": "A customer asks: \"How do you know that your assistant is good enough for us?\" Which answer is strongest?",
     "o": [
@@ -349,10 +369,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     },
     "q": "The new version gets 2 more of 100 questions right. Each answer costs three times as much, and takes 9 seconds and not 3. What do you do?",
     "o": [

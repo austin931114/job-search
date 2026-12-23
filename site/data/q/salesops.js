@@ -832,5 +832,585 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "sales-ops-takehome:so-25"
     ]
+  },
+  {
+    "id": "so-26",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Follow one group of deals through the funnel. What share of the deals that entered Discovery were won?",
+    "x": "Step | Deals\nEntered Discovery | 200\nReached Proposal | 80\nWon | 30",
+    "o": [
+      "15%",
+      "37.5%",
+      "40%",
+      "77.5%"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Count on the same group of deals: 30 of the 200 that entered Discovery were won, so 15%. It also equals the two step rates multiplied: 40% x 37.5%.",
+    "w": [
+      "",
+      "37.5% is only the last step, from Proposal to won.",
+      "40% is only the first step, from Discovery to Proposal.",
+      "Adding two step rates gives no rate at all."
+    ],
+    "s": "https://www.hubspot.com/startups/resources/know-your-numbers/what-is-pipeline-coverage",
+    "from": [
+      "revops-2026-12-23:so-26"
+    ]
+  },
+  {
+    "id": "so-27",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A team won 4 deals of $50,000 each and lost 1 deal of $1,000,000. What is the win rate by value?",
+    "o": [
+      "80%",
+      "20%",
+      "16.7%",
+      "4%"
+    ],
+    "a": [
+      2
+    ],
+    "e": "By value: won dollars divided by won plus lost dollars, $200,000 / $1,200,000 = 16.7%. By count it is 4 / 5 = 80%. Show both, because they tell different stories.",
+    "w": [
+      "80% is the win rate by count, not by value.",
+      "20% divides the 1 loss by the 5 deals, which is the loss rate by count.",
+      "",
+      "4% divides one small win by the lost deal."
+    ],
+    "s": "https://www.salesforce.com/sales/win-rate/",
+    "from": [
+      "revops-2026-12-23:so-27"
+    ]
+  },
+  {
+    "id": "so-28",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "There are 150 qualified deals, the average deal is $1,000, the win rate is 25% and the sales cycle is 30 days. What is the sales velocity?",
+    "o": [
+      "$1,250 a day",
+      "$5,000 a day",
+      "$37,500 a day",
+      "$312 a day"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Sales velocity = deals x average deal x win rate / cycle days = 150 x $1,000 x 0.25 / 30 = $1,250 a day.",
+    "w": [
+      "",
+      "$5,000 leaves out the win rate.",
+      "$37,500 is the expected won value, before dividing by the 30 days.",
+      "$312 divides by the cycle twice."
+    ],
+    "s": "https://www.salesforce.com/blog/sales/sales-velocity/",
+    "from": [
+      "revops-2026-12-23:so-28"
+    ]
+  },
+  {
+    "id": "so-29",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "What is the weighted pipeline of these three open deals?",
+    "x": "Deal | Amount | Probability\nA | $100,000 | 75%\nB | $50,000 | 90%\nC | $200,000 | 10%",
+    "o": [
+      "$350,000",
+      "$140,000",
+      "$175,000",
+      "$58,333"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Multiply each amount by its probability and add: $75,000 + $45,000 + $20,000 = $140,000. The unweighted total is $350,000.",
+    "w": [
+      "$350,000 is the unweighted total.",
+      "",
+      "$175,000 applies one average probability of 50% to everything.",
+      "$58,333 averages the three weighted amounts instead of adding them."
+    ],
+    "s": "https://knowledge.hubspot.com/forecast/set-up-the-forecast-tool",
+    "from": [
+      "revops-2026-12-23:so-29"
+    ]
+  },
+  {
+    "id": "so-30",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Next year's target is $9.6 million. The quota is $960,000, and sellers reach 80% of quota on average. How many fully ramped sellers does the plan need?",
+    "o": [
+      "10",
+      "12.5, so about 13",
+      "8",
+      "7.7"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Sellers needed = target / (quota x attainment) = 9.6M / (960K x 0.8) = 12.5. Add more for people who leave and for new hires who are still ramping.",
+    "w": [
+      "10 assumes every seller reaches 100% of quota.",
+      "",
+      "8 multiplies by the attainment instead of dividing by it.",
+      "7.7 divides the attainment the wrong way round."
+    ],
+    "s": "https://www.bridgegroupinc.com/research/2026-ae-models-motions-metrics",
+    "from": [
+      "revops-2026-12-23:so-30"
+    ]
+  },
+  {
+    "id": "so-31",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "In past quarters, 85% of Commit and 40% of Best Case closed. What forecast do those rates give?",
+    "x": "Forecast category | Amount\nClosed | $400,000\nCommit | $300,000\nBest Case | $200,000",
+    "o": [
+      "$900,000",
+      "$735,000",
+      "$635,000",
+      "$1,400,000"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Closed counts in full, and each open category is weighted by its own past close rate: $400,000 + $300,000 x 0.85 + $200,000 x 0.40 = $735,000.",
+    "w": [
+      "$900,000 counts Commit and Best Case in full.",
+      "",
+      "$635,000 leaves out the Best Case deals.",
+      "$1,400,000 adds every category, including Pipeline, in full."
+    ],
+    "s": "https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce",
+    "from": [
+      "revops-2026-12-23:so-31"
+    ]
+  },
+  {
+    "id": "so-32",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A load file has the same new facility on two rows. An active Salesforce duplicate rule blocks duplicates. What happens when you load it?",
+    "o": [
+      "Both rows are created",
+      "The second row is blocked",
+      "Both rows are blocked",
+      "Salesforce merges the two rows"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Records saved at the same time are compared only with records already in Salesforce, not with each other, so both are created. Dedupe the file before you load it.",
+    "w": [
+      "",
+      "The rule would block the second row only if the first were already saved before it.",
+      "Neither row matches a record that is already saved.",
+      "Duplicate rules never merge. They block, alert or report."
+    ],
+    "s": "https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_overview.htm&type=5",
+    "from": [
+      "revops-2026-12-23:so-32"
+    ]
+  },
+  {
+    "id": "so-33",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "You merge two Salesforce accounts. The main record has an empty phone field, and the other record has the right phone. What does the merged account show?",
+    "o": [
+      "The phone from the other record",
+      "An empty phone, unless you copy it to the main record first",
+      "Both phone numbers",
+      "Salesforce asks each owner"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Field values on the main record win, even blank ones. Copy the value onto the main record before you merge.",
+    "w": [
+      "Blank values on the main record are not filled in from the others.",
+      "",
+      "A field holds one value. The merge does not keep both.",
+      "No owner is asked. Whoever runs the merge picks the main record."
+    ],
+    "s": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/langcon-apex-dml-examples-merge.html",
+    "from": [
+      "revops-2026-12-23:so-33"
+    ]
+  },
+  {
+    "id": "so-34",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A field is marked required on the page layout only. A nightly integration inserts records without it. What happens?",
+    "o": [
+      "The inserts fail",
+      "The records are saved with the field empty",
+      "Salesforce fills in a default value",
+      "The records go to a queue"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Required on the page layout works only on the screen. To require a value on every save, including the API and imports, make the field universally required.",
+    "w": [
+      "Only a universally required field would make them fail.",
+      "",
+      "No default is filled in unless the field has one set.",
+      "Queues hold records for owners. They have nothing to do with required fields."
+    ],
+    "s": "https://help.salesforce.com/s/articleView?id=platform.fields_about_universally_required_fields.htm&type=5",
+    "from": [
+      "revops-2026-12-23:so-34"
+    ]
+  },
+  {
+    "id": "so-35",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A script changes OwnerId on 5,000 accounts through the API. What happens to the accounts' contacts and open opportunities?",
+    "o": [
+      "They move to the new owners",
+      "They stay with the old owners",
+      "They are deleted",
+      "They go to a queue"
+    ],
+    "a": [
+      1
+    ],
+    "e": "An OwnerId change through the API changes only that record. The script must also change the related records, if the plan says they should move.",
+    "w": [
+      "Related records move only when the change is made in the Salesforce screen, or when the script moves them.",
+      "",
+      "Changing an owner never deletes records.",
+      "Nothing goes to a queue unless a rule or the script sends it there."
+    ],
+    "s": "https://developer.salesforce.com/docs/platform/object-reference/guide/sforce-api-objects-fequently-occurring-fields.html",
+    "from": [
+      "revops-2026-12-23:so-35"
+    ]
+  },
+  {
+    "id": "so-36",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "q": "A campaign sent 1,000 emails. 200 bounced and 40 people replied. What is the reply rate on delivered email?",
+    "o": [
+      "4%",
+      "5%",
+      "20%",
+      "25%"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Delivered = 1,000 - 200 = 800, so 40 / 800 = 5%. Counted on emails sent it would be 4%, so say which base you use.",
+    "w": [
+      "4% divides by emails sent, not delivered.",
+      "",
+      "20% is the bounce rate.",
+      "25% divides the replies by the bounces."
+    ],
+    "s": "https://support.google.com/a/answer/81126",
+    "from": [
+      "revops-2026-12-23:so-36"
+    ]
+  },
+  {
+    "id": "so-37",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "q": "You want to know whether a new prompt sorts sales notes better than the old one. Which test is fair?",
+    "o": [
+      "Run the new prompt on the notes you used to write it",
+      "Split new notes at random between the two prompts and compare one measure chosen in advance",
+      "Run the new prompt this month and compare with last month's results",
+      "Ask the sellers which prompt they like"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A fair A/B test splits cases at random, keeps the old version as the control, decides the measure before looking, and uses cases the prompt was not written on.",
+    "w": [
+      "Notes used to write the prompt make it look better than it is.",
+      "",
+      "Months differ in many ways, so a change could be the season, not the prompt.",
+      "A preference is not a measure of correct sorting."
+    ],
+    "s": "https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc",
+    "from": [
+      "revops-2026-12-23:so-37"
+    ]
+  },
+  {
+    "id": "so-38",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "10 government bids were decided. 4 were won, worth $20M, $5M, $5M and $2M. The 6 losses were worth $40M in total. What are the win rates by count and by value?",
+    "o": [
+      "40% by count, 44.4% by value",
+      "40% by count, 80% by value",
+      "44.4% by count, 40% by value",
+      "67% by count, 44.4% by value"
+    ],
+    "a": [
+      0
+    ],
+    "e": "By count: 4 / 10 = 40%. By value: $32M / ($32M + $40M) = 44.4%. Here the value rate is higher, because one win is large.",
+    "w": [
+      "",
+      "80% divides the won value by the lost value.",
+      "The two rates are swapped.",
+      "67% divides the wins by the losses."
+    ],
+    "s": "https://www.salesforce.com/sales/win-rate/",
+    "from": [
+      "revops-2026-12-23:so-38"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "so-39",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "The company won an IDIQ contract with a $500 million ceiling. Why might it bring little money this year?",
+    "o": [
+      "The ceiling is a limit. The money comes only as the government places orders under it",
+      "The government pays IDIQ contracts only at the end",
+      "The ceiling is split evenly over 20 years",
+      "IDIQ awards are not real awards until a protest ends"
+    ],
+    "a": [
+      0
+    ],
+    "e": "An indefinite-delivery, indefinite-quantity contract sets limits, and the government then places task or delivery orders under it. Ask whether the company counts the ceiling or the expected orders.",
+    "w": [
+      "",
+      "Payment follows the orders, not the end of the contract.",
+      "Nothing splits the ceiling evenly. Orders come when the government needs them.",
+      "A protest can delay an award, but that is not why the money is small."
+    ],
+    "s": "https://www.acquisition.gov/far/16.504",
+    "from": [
+      "revops-2026-12-23:so-39"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "so-40",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "What is the difference between a Red team and a gate review?",
+    "o": [
+      "A Red team improves the proposal by reading it like an evaluator. A gate review decides whether to keep pursuing the contract",
+      "They are two names for the same meeting",
+      "A Red team decides the price. A gate review checks the writing",
+      "A gate review comes after the award"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In Shipley's method, decision gates decide whether a pursuit goes on, and color team reviews such as Red are more tactical: they improve the bid.",
+    "w": [
+      "",
+      "They have different jobs: one improves the bid, the other decides whether to go on.",
+      "Green reviews the price. A gate makes a decision and does not check the writing.",
+      "Gates sit before the bid, between the stages of a pursuit."
+    ],
+    "s": "https://www.shipleywins.com/blogs/color-team-reviews",
+    "from": [
+      "revops-2026-12-23:so-40"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "so-41",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Where do you find contract opportunities that federal agencies have posted?",
+    "o": [
+      "SAM.gov",
+      "FPDS",
+      "The company's CRM",
+      "USAspending.gov"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Agencies post contract opportunities on SAM.gov. FPDS records awards and changes to them, and USAspending.gov shows spending, including contracts and grants.",
+    "w": [
+      "",
+      "FPDS holds the record of awards that were made, not the open opportunities.",
+      "The CRM holds the company's own pursuits, which often start from SAM.gov.",
+      "USAspending.gov shows money already awarded and spent."
+    ],
+    "s": "https://sam.gov/content/opportunities",
+    "from": [
+      "revops-2026-12-23:so-41"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "so-42",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "q": "Google's sender guidelines for Gmail ask senders to keep the spam rate below what?",
+    "o": [
+      "0.3%",
+      "3%",
+      "10%",
+      "There is no limit"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Google asks senders to stay below 0.3%, and advises below 0.1%. Bulk senders also need SPF, DKIM and DMARC, and one-click unsubscribe.",
+    "w": [
+      "",
+      "3% is ten times the limit.",
+      "10% would send almost every message to spam.",
+      "Google publishes a limit for every sender."
+    ],
+    "s": "https://support.google.com/a/answer/81126",
+    "from": [
+      "revops-2026-12-23:so-42"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "so-43",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "q": "Which round is least likely in a GTM engineer interview, going by loops that startups print?",
+    "o": [
+      "A take-home or timed build",
+      "A talk with a founder",
+      "A mock discovery call with a pretend buyer",
+      "A multi-day work trial"
+    ],
+    "a": [
+      2
+    ],
+    "e": "In 8 printed GTM engineer loops, 7 have a take-home, a timed task or a work trial, 6 include a founder, and none has a mock discovery call or a product demo.",
+    "w": [
+      "7 of 8 printed loops have a take-home, a timed task or a trial.",
+      "6 of 8 include a founder or a senior leader.",
+      "",
+      "3 of 8 have a work trial of one to five days."
+    ],
+    "s": "https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_se_presales.md",
+    "from": [
+      "revops-2026-12-23:so-43"
+    ]
   }
 ]);

@@ -1,0 +1,525 @@
+// Sales, revenue and GTM operations interview guide, part 3b: pipeline and forecast numbers, CRM data, territories and
+// routing, and the analysis case. Every company, number and story in an answer is made up for practice.
+(function () {
+  var G = window.INTERVIEW.revops;
+  G.topics = G.topics.concat([
+    // ------------------------------------------------------------ pipeline and forecast numbers
+    {
+      id: "funnel",
+      group: "pipeline",
+      imp: "more",
+      title: "The funnel and stage conversion",
+      terms: ["stage-conversion", "sales-pipeline", "customer-cohort"],
+      see: "bi#t-case",
+      what: "A sales **funnel** follows possible customers from the first contact to a signed deal, stage by stage. The **conversion rate** of a stage is the share of deals that enter it and later reach the next one. When a result drops, the funnel tells you at which step the deals got lost.",
+      table: {
+        head: ["Step", "Count", "Conversion to the next step"],
+        rows: [
+          ["Entered Discovery", "200", "80 of 200 reached Proposal: 40%"],
+          ["Reached Proposal", "80", "30 of 80 were won: 37.5%"],
+          ["Won", "30", "From Discovery to won: 30 of 200 = 15%, which is 40% times 37.5%"]
+        ]
+      },
+      why: "A case on go-to-market data is the most common kind of case content: 5 of 21 descriptions ask you to find a bottleneck or say where sales should focus. [[count]] The funnel is the usual first cut.",
+      more: [
+        "**Count by cohort.** Take the deals that entered a stage in one period, and follow those same deals. Dividing this month's wins by this month's new deals mixes deals from different months.",
+        "**The win rate you plan with depends on where you start counting.** A win rate from Discovery is lower than one from Proposal, so pair each rate with pipeline counted from the same stage. [[hs_coverage]]"
+      ],
+      breaks: [
+        "Dividing this month's wins by this month's new leads, so a slow sales cycle looks like a bad month.",
+        "Comparing stages that were renamed or merged halfway through the year.",
+        "Counting duplicate leads, so the top of the funnel looks bigger than it is."
+      ],
+      checks: [
+        "Work the table above from memory: each rate, and the rate from first step to won.",
+        "Practice the first cut out loud: by stage, then by segment, then by month of entry.",
+        "Ask in the case: \"When does a deal enter each stage, and can it skip one?\""
+      ],
+      next: [
+        { q: "\"Conversion from Proposal to won fell. What next?\"", a: "Split it by segment, seller, deal size and competitor, and check whether the stage's meaning changed." },
+        { q: "\"Can a deal skip a stage?\"", a: "Often yes. Then count it as having passed the skipped stage, or the rate of that stage looks too low." }
+      ],
+      q: "\"Meetings booked are flat, but new revenue fell 20% this quarter. Where do you look?\"",
+      a: "If meetings are flat, the loss is later in the funnel, so I'd follow the deals step by step. First I'd take the meetings from the last few quarters and check what share became opportunities, what share of those reached a proposal, and what share were won, each counted on the same group of deals. That shows which step changed. Then I'd check the other two parts of revenue: the number of wins and the average deal size. Revenue can fall with the same win rate if deals got smaller, for example because of more discounts or a shift to smaller customers. I'd also check timing: a longer sales cycle pushes wins into next quarter, which looks like a loss now. And I'd make sure the data didn't change, such as renamed stages or deals closed as lost in a cleanup. Then I'd split the step that changed by segment and seller, and recommend one fix for that step.",
+      basis: "sample",
+      s: "hs_coverage"
+    },
+    {
+      id: "winrate",
+      group: "pipeline",
+      imp: "more",
+      title: "Win rate, by count and by value",
+      terms: ["win-rate", "sales-pipeline"],
+      what: "**Win rate** is the share of decided deals that were won: won divided by won plus lost. Leave open deals out, and say whether you count deals or dollars. The two can tell very different stories. [[sf_winrate]]",
+      table: {
+        head: ["Example", "By count", "By value"],
+        rows: [
+          ["12 won, 11 lost, 6 still open", "12 / 23 = 52.2% (the open 6 are left out)", "Needs the amounts"],
+          ["4 small wins of $50K, 1 large loss of $1M", "4 / 5 = 80%", "$200K / $1.2M = 16.7%"]
+        ]
+      },
+      why: "Win rate sits inside most cases, and it is the number behind pipeline coverage and capacity plans. Pipeline reviews, with numbers such as bookings, awards and win rate, are named in 6 of 8 growth operations postings. [[count]] Salesforce calls 20% to 30% a good baseline for qualified opportunities, but gives no source, so use it as a rule of thumb only. [[sf_winrate]]",
+      more: [
+        "**Decide what counts as a loss.** A deal closed as \"no decision\" or dropped by our side is a loss in some companies and left out in others. Write down the rule.",
+        "**Measure it on deals that reached the same stage.** A win rate from first meeting and one from proposal are both right, but they answer different questions."
+      ],
+      breaks: [
+        "Dividing won by all deals, including the ones still open.",
+        "Reporting a rising win rate after sellers stopped entering early deals in the CRM.",
+        "One number for all segments, when small and large deals behave differently."
+      ],
+      checks: [
+        "Work both examples in the table without looking.",
+        "Say the formula and the two choices you must state: count or value, and from which stage.",
+        "Prepare one sentence on why a higher win rate can be bad news."
+      ],
+      next: [
+        { q: "\"Our win rate is 50%. Is that good?\"", a: "Compared with what? Last year, the same segment, the same starting stage. And check that the pipeline didn't shrink to only the easy deals." }
+      ],
+      q: "\"Your win rate went from 20% to 30%. Is that good news?\"",
+      a: "Maybe, but I'd check three things before celebrating. First, did the definition change? If sellers now create opportunities later, only after a deal looks likely, the win rate goes up while nothing real improved. I'd check the number of new opportunities and the stage at which they enter. Second, did the mix change? If we stopped chasing large, hard deals, we win more often but earn less. So I'd look at the win rate by value next to the win rate by count, and at revenue. Third, how many deals is it based on? Thirty percent of 20 decided deals could easily be luck. If the definition and the mix are the same, the base is large enough, and revenue went up too, then yes, it's good news. And then I'd want to know what caused it, so we can do more of it.",
+      basis: "sample",
+      s: "sf_winrate"
+    },
+    {
+      id: "coverage",
+      group: "pipeline",
+      imp: "less",
+      title: "Pipeline coverage and sales velocity",
+      terms: ["pipeline-coverage", "sales-velocity", "win-rate"],
+      what: "**Pipeline coverage** is open pipeline divided by the part of the target that is still open. The coverage you need is about one divided by the win rate. **Sales velocity** says how much revenue the pipeline produces per day. [[hs_coverage sf_velocity]]",
+      table: {
+        head: ["Measure", "Formula", "Example"],
+        rows: [
+          ["Coverage", "Open pipeline / (target minus closed so far)", "$1,050,000 open, $300,000 left to close: 3.5x"],
+          ["Coverage needed", "About 1 / win rate", "Win rate 25%: about 4x"],
+          ["Sales velocity", "(Qualified deals x average deal x win rate) / cycle length in days", "150 x $1,000 x 25% / 30 days = $1,250 a day [[sf_velocity]]"]
+        ]
+      },
+      why: "A forecast is the main task in only 1 of 21 descriptions, [[count]] but coverage comes up inside cases and with leaders, so know the formula and its limits.",
+      more: [
+        "**Coverage is a floor, not a forecast.** It can't tell you whether deals close on time. Deals created too late in the quarter can't close in it, so count only pipeline that can close in time. [[hs_coverage]]",
+        "**\"3x\" is a rule of thumb** that fits a win rate of about 33%. HubSpot's page gives no fixed rule. [[hs_coverage]]",
+        "**Velocity has four levers:** more qualified deals, larger deals, a higher win rate, or a shorter cycle. A case can ask which lever is easiest to move."
+      ],
+      breaks: [
+        "Using a win rate counted from first meeting with pipeline counted from proposal.",
+        "Counting deals whose close date is next quarter as coverage for this one.",
+        "Treating 3x as a law."
+      ],
+      checks: [
+        "Work all three examples in the table from memory.",
+        "Explain in one sentence why coverage needs the win rate measured from the same stage."
+      ],
+      q: "\"We need $2 million more this quarter, and our win rate is 25%. Do we have enough pipeline?\"",
+      a: "At a 25% win rate, we need about four times the gap, so roughly $8 million of open pipeline that can still close this quarter. I'd check three things before giving a yes or no. First, the win rate: is that 25% measured by value, and from the same stage where we start counting this pipeline? If it's measured from proposal but our pipeline includes early deals, we need more than 4x. Second, timing: only deals with a realistic close date in this quarter count. A deal created last week with a 90-day sales cycle won't close in time. Third, quality: I'd remove deals with close dates in the past or no activity in a month. If what's left is below $8 million, I'd say how big the gap is, and which segment or seller is short, so leaders know where to push.",
+      basis: "sample",
+      s: "hs_coverage sf_velocity"
+    },
+    {
+      id: "forecast",
+      group: "pipeline",
+      imp: "less",
+      title: "Forecast categories, rollups and forecast error",
+      terms: ["forecast-category", "weighted-pipeline", "forecast-error"],
+      see: "bi#t-reconcile",
+      what: "In Salesforce each sales stage maps to a **forecast category**: Pipeline, Best Case, Commit, Closed, or Omitted for lost deals. Totals can count each category alone, or **cumulatively**, adding every category closer to closing. **Forecast error** is the actual minus the forecast. [[sf_map th_forecast fpp]]",
+      table: {
+        head: ["Category", "Amount", "Cumulative total"],
+        rows: [
+          ["Closed", "$400K", "$400K"],
+          ["Commit", "$300K", "Commit = $300K + $400K = $700K"],
+          ["Best Case", "$200K", "Best Case = $900K"],
+          ["Pipeline", "$500K", "Open pipeline = $1.0M, without Closed [[th_forecast]]"]
+        ]
+      },
+      why: "Only 1 of 21 descriptions has a forecast as the case, [[count]] so this is Less important. Growth operations at Leidos includes forecasts in its pipeline reviews. [[leidos_job]]",
+      more: [
+        "**Weighted pipeline** multiplies each deal by its stage probability. HubSpot shows it as amount times deal probability. Example: $100K at 75%, $50K at 90% and $200K at 10% weigh $140K, against $350K unweighted. [[hs_forecast]]",
+        "**Weight by your own history.** Closed plus each category times its past close rate: $400K + $300K x 85% + $200K x 40% = $735K. The rates must come from your own data.",
+        "**A manager's adjustment** changes the forecast only, never the deals. So a report on the deals and the forecast page can differ by the amount of the adjustment. [[th_forecast]]",
+        "**Error.** Forecast $2.0M, actual $1.7M: the error is minus $300K, or minus 17.6% of the actual. With the forecast as the base it would be 15.0%, so say which base you use. If a team reports \"forecast accuracy\", ask how they compute it. [[fpp]]",
+        "**Names changed.** Salesforce now calls the feature Salesforce Forecasting. Older material says Collaborative Forecasts, so know both names. [[sf_map]]"
+      ],
+      breaks: [
+        "Adding Commit and Best Case as if both will close.",
+        "Comparing a cumulative total with a single-category one.",
+        "Using the forecast as the base of the error in one report and the actual in another."
+      ],
+      checks: [
+        "Do the table's rollups from memory.",
+        "Work the error example both ways, and say which base you'd use and why."
+      ],
+      next: [
+        { q: "\"The forecast was off by 15% two quarters in a row. What do you do?\"", a: "Check if it was too high both times, find which category missed most, and weight that category by its real past close rate." }
+      ],
+      q: "\"How would you build next quarter's forecast?\"",
+      a: "I'd build it from two sides and compare them. From the deals: take what's already closed, then add the open deals by category, each weighted by how often deals in that category actually closed in past quarters, not by the stage's default probability. From history: look at what we closed in the same quarter in the last few years, adjusted for the trend and for changes in the team. If the two numbers are far apart, that's a finding in itself, and I'd look at which deals explain the gap. I'd also take out deals with close dates in the past or no activity for a month, because they inflate every method. Then I'd show leaders one number with a range, and the three largest deals that decide where in that range we end up. After the quarter I'd measure the error and adjust the weights.",
+      basis: "sample",
+      s: "th_forecast fpp"
+    },
+
+    // ------------------------------------------------------------ CRM data
+    {
+      id: "objects",
+      group: "crm",
+      imp: "less",
+      title: "Leads, contacts, accounts and opportunities",
+      terms: ["lead-conversion", "account-hierarchy", "external-id"],
+      see: "design#t-crm",
+      what: "A **lead** is a person who may become a customer but hasn't been qualified yet. An **account** is a company, a **contact** is a person at it, and an **opportunity** is a possible deal with an amount, a stage and a close date. Converting a qualified lead creates or matches an account and a contact, and also an opportunity unless the seller says not to. [[sf_convert sf_leadconvert]]",
+      table: {
+        head: ["Record", "What one row means", "Watch out for"],
+        rows: [
+          ["Lead", "One person, not yet qualified", "The same person entered twice from two forms"],
+          ["Account", "One company, or one location of it", "A chain whose locations are separate accounts, with no parent"],
+          ["Contact", "One person at an account", "A person who changed jobs and still sits at the old company"],
+          ["Opportunity", "One possible deal", "Several open deals for the same purchase"]
+        ]
+      },
+      why: "Salesforce is named in 2 of 3 postings we read, and Clipboard lists its data model as a nice-to-have, but only 1 of 21 candidate reports describes an interview built around a CRM. [[count clip_job]] Know the words well enough to read the data in a case.",
+      more: [
+        "**Say what one row means** before you count anything. \"One row per facility\" and \"one row per company\" give different totals.",
+        "**Convert into what already exists.** A lead from a company that's already in the CRM should be converted into that account, not into a new one. The seller can also skip creating an opportunity when there is no deal yet. [[sf_leadconvert]]",
+        "**People change jobs.** Median time with the current employer was 4.1 years in January 2026, so contact data goes out of date every year. [[bls_tenure]]"
+      ],
+      breaks: [
+        "Counting leads and contacts together, so one person is counted twice.",
+        "Treating each location of a chain as a separate customer in a report about customers.",
+        "Joining opportunities to contacts and summing the amount, so a deal is counted once per contact."
+      ],
+      checks: [
+        "Draw the four records and how they connect, from memory.",
+        "Say what happens when a lead is converted, in one sentence.",
+        "Practice: \"How many customers do we have?\" Say which object and which rule you'd count with."
+      ],
+      q: "\"How many customers do we have? Write me the logic.\"",
+      a: "First I'd ask what a customer means here. Is it a company that has ever signed, or one with an active contract today? And is a chain with ten locations one customer or ten? Once that's agreed, I'd count accounts, not contacts or leads, because one company can have many people. I'd take accounts with at least one won opportunity whose contract is still active, or an active subscription if we track those on the account. If locations are separate accounts under a parent, I'd count distinct parents for \"how many companies\" and distinct locations for \"how many sites\", and show both. Before giving the number, I'd check for the same company entered twice, because duplicates would inflate the count. And I'd write the definition down next to the number, so the next person who asks gets the same answer.",
+      basis: "sample",
+      s: "sf_convert"
+    },
+    {
+      id: "dupes",
+      group: "crm",
+      imp: "more",
+      title: "Duplicates: match, choose a survivor, merge",
+      terms: ["matching-rule", "survivorship-rule", "account-hierarchy"],
+      what: "Duplicates are the same company or person entered more than once. Cleaning them has three steps: **match** the records that may be the same, decide which record **survives** and which values it keeps, and **merge**. A wrong merge is worse than a missed one, because it mixes two real customers and is hard to undo.",
+      table: {
+        head: ["Tool", "What it does", "Limit to know"],
+        rows: [
+          ["Salesforce matching rule", "Finds possible duplicates, by exact or fuzzy comparison of fields", "Does nothing until a duplicate rule uses it [[th_dupes]]"],
+          ["Salesforce duplicate rule", "Blocks the save, or allows it with an alert, and can report it", "Through the API, an alert rule blocks the save [[sf_duprules]]"],
+          ["Salesforce merge", "A main record plus up to two others", "The main record's values win, even blank ones [[sf_merge]]"],
+          ["HubSpot", "Matches contacts by email and companies by domain; merges two at a time", "Merges can't be undone [[hs_dedupe hs_merge]]"]
+        ]
+      },
+      why: "Clipboard's posting names merges, deduplication, account mapping and enrichment as duties. [[clip_job]] No candidate report names cleanup as the task (0 of 21), but duplicates break the counts in an analysis case, and one hiring vendor's practice task plants a possible duplicate among its problems. [[count opus_ws]]",
+      more: [
+        "**Same website is not the same account.** Twelve locations of one operator can share a website. They are a family of accounts under a parent, not twelve duplicates. Salesforce's standard rule never matches on the website alone. [[sf_stdmatch]]",
+        "**Rules miss records saved together.** A duplicate rule compares new records only with records already saved, not with each other. So dedupe a load file before you load it. [[sf_duprules]]",
+        "**Keep a map of what was merged into what.** In Salesforce, a merged-away record keeps the ID of the survivor in MasterRecordId. Use it to repoint counts and other systems. [[sf_account]]",
+        "**Merge math.** One Salesforce merge handles three records, so seven copies of one company take three merges. [[sf_merge]]"
+      ],
+      breaks: [
+        "Merging on the name alone, so two different clinics called \"Main Street Clinic\" become one.",
+        "Choosing the newer record as the survivor, when the older one has the contracts and the history.",
+        "Copying a value to the wrong record before a merge, because the main record's blanks win."
+      ],
+      checks: [
+        "Write your matching rule in plain words: which fields, exact or fuzzy, and what counts as a match.",
+        "Decide your survivor rule: for example, the record with won deals and billing history, then the oldest.",
+        "Plan a review list for close calls instead of merging them.",
+        "Practice explaining why two records that look alike are not duplicates."
+      ],
+      next: [
+        { q: "\"How do you know your matching found the real duplicates?\"", a: "Test it on pairs whose answer I know, including look-alikes that must not merge, and count both kinds of mistake." },
+        { q: "\"Two records have different phone numbers. Which do you keep?\"", a: "The one from the more trusted source, or the newer one with evidence. Keep the other in a note or a second field, don't throw it away." }
+      ],
+      q: "\"We think 10% of our accounts are duplicates. How would you clean them up?\"",
+      a: "I'd go in four steps, and I'd change nothing until the last one. First, measure: normalize names, addresses, phones and websites, then group records that match on strong keys, such as the same address and phone, and on weaker ones, such as a similar name in the same city. Second, sort the groups. Clear duplicates go in one list. Close calls, like the same website but different addresses, go to a review list, because they're often separate locations of one company. Those need a parent account, not a merge. Third, choose a survivor for each group: the record with won deals and billing history first, then the oldest. I'd copy any values the survivor lacks before merging. Fourth, merge in small batches, starting with the clearest groups, keep a map of every merged ID to its survivor, and recount afterwards to check the result. I'd also add a rule to stop new duplicates.",
+      basis: "sample",
+      s: "sf_stdmatch sf_merge sf_duprules"
+    },
+    {
+      id: "hygiene",
+      group: "crm",
+      imp: "more",
+      title: "Keeping data clean: required fields, validation rules and owners",
+      terms: ["validation-rule", "required-field", "record-owner"],
+      what: "Clean data is cheaper to keep than to fix. Stop bad data at entry with **required fields** and **validation rules**, find what slips through with regular reports, and give every record an **owner** who is responsible for it.",
+      table: {
+        head: ["Problem", "Stop it at entry", "Find it later"],
+        rows: [
+          ["Empty important field", "A field required on every save, not only on the screen [[sf_required]]", "A report of records where it is empty"],
+          ["Impossible value", "A validation rule, such as a close date before the created date [[th_validation]]", "A weekly check of the same condition"],
+          ["Deal left open for months", "Make sellers update stage and close date", "Open deals with a close date in the past"],
+          ["No owner, or an owner who left", "An assignment rule or a queue", "Accounts whose owner is inactive or missing"]
+        ]
+      },
+      why: "Clipboard wants someone who guards data quality before changes reach production. [[clip_job]] Leidos asks its analyst to improve CRM data quality and user adoption. [[leidos_job]] CRM data quality is named in 5 of 8 growth operations postings. [[count]]",
+      more: [
+        "**Required on the screen is not required.** A field made required only on the page layout still lets imports and integrations save without it. A field required on every save applies to the API too. [[sf_required]]",
+        "**A validation rule describes the bad data.** When its formula is true, the save stops with your message. Example: a close date before the created date. [[th_validation]]",
+        "**Getting sellers to use the CRM.** Ask for fewer fields, fill in what can be filled automatically, and show sellers a report that helps them, such as their own pipeline. Ask managers to review deals from the CRM in their meetings, so sellers see that the data gets used."
+      ],
+      breaks: [
+        "Making twenty fields required, so sellers type anything to get past them.",
+        "A validation rule that blocks a nightly integration, so the load fails silently.",
+        "Cleaning data once, with no check that keeps it clean."
+      ],
+      checks: [
+        "Write one validation rule in plain words, and the message the user sees.",
+        "List five checks you'd run every week on a CRM, and who gets each list.",
+        "Prepare a story about data that you made easier to keep clean."
+      ],
+      next: [
+        { q: "\"Sellers say the CRM is a waste of time.\"", a: "Ask which fields they fill in that nobody uses, remove those, and give them something back: a list of their accounts with new signals, for example." }
+      ],
+      q: "\"Our pipeline report has deals with close dates in the past. How do you fix it for good?\"",
+      a: "First the ones there now. I'd pull every open deal with a close date in the past, group them by owner, and send each owner their list with a deadline: update the date and stage, or close the deal as lost. Deals whose owner has left go to their manager. Then I'd make it hard to happen again. A weekly report of open deals with past close dates goes to each manager, so they can follow up in their deal reviews. In the forecast, those deals shouldn't count until they're updated. I'd be careful with a validation rule that blocks saves on these deals, because it can also block other updates and integrations. So I'd test it in a sandbox first. After a month I'd measure the number of stale deals each week, and report whether it's going down.",
+      basis: "sample",
+      s: "sf_required th_validation"
+    },
+    {
+      id: "bulk",
+      group: "crm",
+      imp: "more",
+      title: "Bulk changes without breaking production",
+      terms: ["upsert", "external-id", "dry-run", "idempotent", "sandbox"],
+      see: "design#t-idempotency design#t-sync",
+      what: "Changing thousands of records at once is where operations does the most damage. A safe bulk change has a **backup**, a **dry run** that shows what would change, a small first batch, and a way to **undo**. A job that runs every night must give the same result when it runs twice.",
+      table: {
+        head: ["Step", "What you do", "Why"],
+        rows: [
+          ["Rehearse", "Run it in a Partial Copy or Full sandbox, which hold data. A Developer sandbox has none [[sf_sandbox]]", "Find the rules and triggers that fire"],
+          ["Back up", "Export the records and the fields you will change", "So you can put them back"],
+          ["Dry run", "Print what would change, and count it", "A count far from what you expected stops the job"],
+          ["Small batch", "Change 50 records, then check them", "Mistakes stay small"],
+          ["Check", "Recount, and compare with the dry run", "Proves it did what you said"]
+        ]
+      },
+      why: "Clipboard's posting asks for someone \"comfortable being the last line of defense before changes affect production systems and large datasets\", and names data sync pipelines among the systems the analyst owns. [[clip_job]] One hiring vendor's published practice task asks for a dry-run change list, a test plan, a staged rollout and recovery limits. [[opus_ws]]",
+      more: [
+        "**Upsert on an External ID** creates a record when none matches, updates it when exactly one matches, and returns status 300 and writes nothing when several match. So a rerun updates instead of creating copies, and a 300 tells you there are duplicates to fix. [[sf_upsert]]",
+        "**Duplicate rules can block a script.** Through the API, a rule set to alert blocks the save, unless the call says to allow it. [[sf_duprules sf_dupheader]]",
+        "**Moving owners by API moves only the record.** A script that changes 5,000 account owners leaves their contacts and open deals with the old owner unless it moves them too. [[sf_owner]]",
+        "**Keep IDs as text.** Codes such as 015009 lose their leading zero when a tool reads them as numbers.",
+        "**Large loads.** Salesforce suggests Bulk API 2.0 above 2,000 records, and sending only the fields that change. [[sf_ldv]]"
+      ],
+      breaks: [
+        "A job that creates new records on every run, so a rerun doubles them.",
+        "No backup, so a wrong owner change can't be undone.",
+        "Changing accounts and forgetting the deals and contacts under them."
+      ],
+      checks: [
+        "Say the five steps of the table in order, without looking.",
+        "Explain why upsert on an External ID makes a nightly job safe to rerun.",
+        "Practice: \"Move 5,000 accounts to new owners by Friday.\" What do you ask before you start?"
+      ],
+      next: [
+        { q: "\"The job failed halfway. What now?\"", a: "Check which records changed from the log, fix the cause, and rerun. If it is safe to run twice, the rerun only does the rest." },
+        { q: "\"How do you undo it?\"", a: "Load the backup of the changed fields for the records in the log, then check a sample by hand." }
+      ],
+      q: "\"A sales leader wants 5,000 accounts moved to new owners by Friday. What do you do?\"",
+      a: "I'd say yes to the goal and ask three questions first. What's the rule for who gets what? Should open deals and contacts move with the accounts? And are there accounts that must not move, such as ones with a renewal this month? Then I'd prepare it safely. I'd write the new owner for each account in a file, and run a dry run that lists every change with a count by new owner, so the leader can check it looks fair. I'd export the current owners as a backup. I'd rehearse in a sandbox that holds a copy of the data, to see which rules and automations fire on an owner change. On the day, I'd move a small batch first, check it, then the rest, and move the deals and contacts with them if that's what we agreed, because changing the account alone doesn't. Afterwards I'd recount by owner, compare with the dry run, and send the leader the summary.",
+      basis: "sample",
+      s: "sf_owner sf_upsert sf_sandbox"
+    },
+
+    // ------------------------------------------------------------ territories, routing and quota
+    {
+      id: "capacity",
+      group: "territory",
+      imp: "less",
+      title: "Quota and capacity: how many sellers do we need?",
+      terms: ["sales-quota", "ramp-time", "quota-attainment"],
+      what: "A **capacity plan** asks how many sellers it takes to reach a target, given what one seller can sell. New sellers need months to reach full speed, which is their **ramp**, and not everyone reaches quota, so the plan counts both. [[bridge]]",
+      table: {
+        head: ["Input", "Example", "Where it comes from"],
+        rows: [
+          ["Bookings target", "$9.6M for the year", "The company plan"],
+          ["Quota per seller", "$960K", "The median in a 2026 survey [[bridge]]"],
+          ["Expected attainment", "80%", "Your own history"],
+          ["Sellers needed", "$9.6M / ($960K x 80%) = 12.5 fully ramped sellers", "A seller hired on January 1 who sells little for 6 months counts as about 0.5 for the year"]
+        ]
+      },
+      why: "Capacity, headcount or resource allocation is the case in 2 of 21 descriptions. [[count]] Know the arithmetic and its inputs.",
+      more: [
+        "**Benchmarks from the Bridge Group's 2026 survey** of 158 companies: 48% of account executives reached quota, ramp took 6.2 months on average, and the median quota was $960K. It is a survey, so use it as a reference, not a rule. [[bridge]]",
+        "**Top-down and bottom-up.** Top-down starts from the company's financial goal and divides it. Bottom-up starts from what each territory can produce. Most companies mix the two. Salesforce's rule of thumb is a quota that at least half the team can reach. [[sf_quota]]",
+        "**Over-assignment** means the sellers' quotas add up to more than the team's target, as a cushion. Example: quotas of $11M under a $10M target is 10% over-assigned."
+      ],
+      breaks: [
+        "Counting a new hire as a full seller from day one.",
+        "Assuming everyone reaches 100% of quota.",
+        "Hiring to the plan in the last quarter, when the new sellers can't ramp in time."
+      ],
+      checks: [
+        "Work the table's example, then change attainment to 60% and say what happens.",
+        "Explain ramp and attainment in one sentence each."
+      ],
+      q: "\"Next year's target is $12 million. How many sellers do we need?\"",
+      a: "I'd start with what one seller really brings in. Say the quota is $1 million, and last year sellers reached about 80% of it on average. Then one fully ramped seller is worth about $800,000, so $12 million needs 15 fully ramped sellers. Next, ramp: a seller hired this year sells little for the first months. If ramp takes about six months and new sellers sell little until then, someone hired in January counts as about half a seller for the year, and someone hired in July counts for almost nothing. So with 10 sellers today, five new hires are not enough: hired in January, they add only about two and a half. We'd need about ten, early in the year, or a lower target. I'd also allow for people leaving, using last year's rate. Then I'd show leaders the answer as a range, with the two inputs that move it most, attainment and ramp, because small changes there change the hiring plan a lot.",
+      basis: "sample",
+      s: "bridge sf_quota"
+    },
+    {
+      id: "territory",
+      group: "territory",
+      imp: "less",
+      title: "Territories and fair account distribution",
+      terms: ["territory", "account-hierarchy"],
+      what: "A **territory** is a set of accounts, defined by rules such as region, industry or company size, plus the sellers who work them. Good territories are balanced: each has about the same chance of reaching its quota. In Salesforce the feature is now called Sales Territories, formerly Enterprise Territory Management. [[sf_terr]]",
+      table: {
+        head: ["Split by", "Example rule", "Risk"],
+        rows: [
+          ["Region", "Billing state in CA, OR or WA goes to West [[th_terr]]", "One big state outweighs three small ones"],
+          ["Size", "Revenue under $50M is small business, above is enterprise", "Sizes in the data are wrong or missing"],
+          ["Industry", "Hospitals to one team, clinics to another", "An account fits two industries"],
+          ["Named accounts", "A list of large accounts per seller", "The list goes stale"]
+        ]
+      },
+      why: "Territory design is the case in none of the 21 descriptions, [[count]] but Clipboard's analysts own an account distribution system, [[clip_job]] so know how fairness is judged.",
+      more: [
+        "**Plan the new model next to the old one.** In Salesforce a territory model can be planned while the current one stays active, and only one model is active at a time. [[sf_terr]]",
+        "**Judge balance with numbers:** accounts per seller, total potential per seller, and last year's bookings per territory. If only 3 of 20 sellers reach quota, suspect the quotas or territories before the sellers. [[bridge]]",
+        "**Rules of engagement** say who owns an account when two rules disagree, such as a new location of a company whose other locations already have an owner."
+      ],
+      breaks: [
+        "Moving accounts in the middle of a deal, so the seller who did the work loses it.",
+        "Rules that leave some accounts in no territory.",
+        "Balancing by account count when the accounts differ hugely in size."
+      ],
+      checks: [
+        "Describe how you'd check that territories are fair, with three numbers.",
+        "Say what happens to open deals when an account moves."
+      ],
+      q: "\"Two sellers say their territories aren't fair. How would you check?\"",
+      a: "I'd compare the territories on numbers, not opinions. First, potential: how many accounts each has, and how much they could buy, using company size or past spending. Second, results: last year's pipeline created, win rate and bookings in each territory, because a territory can look big and still produce little. Third, workload: how many active deals and open accounts each seller handles. I'd look at all sellers, not only the two who complained, so the answer is fair to everyone. If one territory has much more potential, I'd propose moving a few accounts that have no open deals, so nobody loses work in progress, and adjusting the quota to match. Then I'd show both sellers the same table, explain the rule, and agree on a date to check again. If the numbers are balanced, I'd show them that too, and look at what the more successful seller does differently.",
+      basis: "sample",
+      s: "th_terr sf_terr"
+    },
+    {
+      id: "routing",
+      group: "territory",
+      imp: "less",
+      title: "Lead routing: match first, then rotate",
+      terms: ["round-robin", "speed-to-lead", "account-hierarchy"],
+      what: "**Routing** decides which seller gets a new lead or account. The usual order: first match it to an existing account and its owner, then apply territory rules, and only then rotate among the sellers who are free. Speed matters, because leads go cold fast. [[leandata hbr_leads]]",
+      table: {
+        head: ["Method", "How it works", "Good for"],
+        rows: [
+          ["Match to the account", "The owner of the company or its parent gets it [[leandata]]", "Keeps one seller per customer"],
+          ["Rules", "By region, size or industry, in a numbered list [[sf_assign]]", "Clear territories"],
+          ["Round robin", "The next seller in turn [[hs_rotate]]", "Even spread among equals"],
+          ["Weighted", "A ramping seller gets a smaller share, such as half [[revhero]]", "Mixed experience"]
+        ]
+      },
+      why: "Routing is the case in none of the 21 descriptions, [[count]] but Clipboard names account distribution among the systems its analysts own. [[clip_job]] If you apply there, give it more time.",
+      more: [
+        "**HubSpot** can rotate records to owners in a workflow, with load balanced, round robin or random spreading, and can skip sellers who are set to away. [[hs_rotate]]",
+        "**Weighted shares** are weight divided by the sum of weights: weights 1, 1 and 0.5 give 40%, 40% and 20%. [[revhero]]",
+        "**Speed to lead.** Research in Harvard Business Review found that most companies answer online leads too slowly. [[hbr_leads]] Many teams set a rule such as a first reply within minutes in working hours."
+      ],
+      breaks: [
+        "Round robin before matching, so a known customer gets a new seller.",
+        "A seller on vacation who keeps getting leads.",
+        "A rule nobody can explain when a seller asks why a lead went elsewhere."
+      ],
+      checks: [
+        "Write a routing order in four steps for a new lead.",
+        "Work out the weighted shares for three sellers with weights 1, 1 and 0.5."
+      ],
+      next: [
+        { q: "\"A new location of a chain comes in. Rotation says Rep B, but Rep A owns the chain's other five locations.\"", a: "Rep A, because matching to the account comes before rotation. Then check that the parent account is set, so it routes right next time." }
+      ],
+      q: "\"Design our lead routing so it's fast and fair.\"",
+      a: "I'd route in a fixed order. First, match: is this person or company already in the CRM, or part of a company we know, such as a new location of an existing customer? If yes, it goes to that account's owner. Second, territory: if there's no owner, the rules for region, size or industry pick the team. Third, rotate within that team, but only among sellers who are working today, and with a smaller share for sellers who are still ramping. Fourth, anything that matches no rule goes to a queue that a manager checks every hour, so nothing is lost. For speed, I'd measure the time from the lead's arrival to the first contact, and alert the manager when it passes our target. For fairness, I'd report every month how many leads each seller got, and their quality. And I'd write the rules down in plain words, so any seller can see why a lead went where it went.",
+      basis: "sample",
+      s: "leandata hs_rotate"
+    },
+
+    // ------------------------------------------------------------ the analysis case
+    {
+      id: "bottleneck",
+      group: "case",
+      imp: "more",
+      title: "Find the bottleneck, and recommend one thing",
+      terms: ["stage-conversion", "customer-cohort", "trade-off"],
+      see: "bi#t-case",
+      what: "Most cases end the same way: a business number moved or a team wants to grow, and you must find where the problem is and recommend one thing. Clipboard says there is rarely one right answer, and asks you to show your work, explain trade-offs, state your assumptions and note the questions you would ask. [[clip_hire]]",
+      table: {
+        head: ["Step", "What you do"],
+        rows: [
+          ["1. The question", "Say what decision the answer is for, and agree on the metric"],
+          ["2. The data", "Check rows, duplicates, empty fields and date ranges before you trust a total"],
+          ["3. Split", "By stage, then by segment, seller and time, until one part explains most of the change"],
+          ["4. Size it", "Put a number on the cause: how much of the drop it explains"],
+          ["5. Recommend", "One action, its expected effect, its risk, and how you'd measure it"]
+        ]
+      },
+      why: "A case of some kind is in 16 of 21 descriptions, and 5 of 21 ask you to analyze go-to-market data and recommend. [[count]] Rippling's case asked for bottlenecks in go-to-market data. [[g_rippling]] Advice from a sales strategy case: focus on structure, thought process and data mindset. [[b_linkedin]]",
+      more: [
+        "**Start with the answer.** Open the presentation with your recommendation and the one number behind it. Then show how you got there.",
+        "**Data traps are part of the test.** Duplicates that inflate counts, deals with close dates in the past, renamed stages, and a period that is not complete yet. Name the ones you found and what you did."
+      ],
+      breaks: [
+        "Describing the data without a recommendation.",
+        "Ten findings of equal weight, so nobody knows what to do.",
+        "A recommendation that the data doesn't support, or no number for its effect."
+      ],
+      checks: [
+        "Practice a 10-minute presentation: answer first, three slides, then the risks.",
+        "For each recommendation you make, say how you'd know in a month whether it worked.",
+        "Do one practice case with a messy file, and list every data problem you find before you analyze."
+      ],
+      next: [
+        { q: "\"What if you're wrong?\"", a: "Say what would show it early, and make the first step small enough to undo." },
+        { q: "\"What would you need to be more sure?\"", a: "Name one piece of data you didn't have, and what it would change." }
+      ],
+      q: "\"Here is a year of deals. Where should sales focus next quarter?\"",
+      a: "I'd begin by checking the data, because it decides whether the answer is right. How many deals, how many duplicates, which fields are empty, and whether the last quarter is complete. Then I'd split the results to find where we win. By segment: which customer sizes and industries have the highest win rate and the largest deals. By source: which channels bring deals that close. And by stage: where deals from each segment get lost. Say mid-size clinics win 35% of the time with a short sales cycle, while large hospitals win 10% and take nine months. Then my recommendation would be to put more of next quarter's effort on mid-size clinics, with the expected effect in pipeline and bookings. I'd state the risks, such as a small sample in one segment, and the assumptions I made. And I'd end with two questions I'd ask the sales leaders, because they know things the data doesn't.",
+      basis: "sample",
+      s: "b_linkedin clip_hire"
+    },
+    {
+      id: "sqlops",
+      group: "case",
+      imp: "more",
+      title: "SQL on CRM data",
+      terms: ["soql", "customer-cohort", "survivorship-rule"],
+      see: "db#t-window bi#t-sql",
+      what: "Sales operations SQL is mostly counting things correctly: deals by stage and month, win rates by segment, accounts that look alike, and the latest stage of each deal. The hard part is not the syntax. It is deciding what one row means, and not counting a deal twice.",
+      table: {
+        head: ["Question", "The idea in SQL"],
+        rows: [
+          ["Win rate by segment", "Count won and lost per segment with conditional sums; leave open deals out"],
+          ["Possible duplicate accounts", "Group by a cleaned-up key, such as lower-case name plus ZIP, and keep groups with more than one row"],
+          ["Latest stage of each deal", "Number the history rows per deal, newest first, and keep row 1"],
+          ["Accounts with no owner", "Left join accounts to active users and keep the ones with no match"]
+        ]
+      },
+      ex: { label: "Win rate by segment", code: "SELECT segment,\n       SUM(CASE WHEN stage = 'Closed Won' THEN 1 ELSE 0 END) AS won,\n       SUM(CASE WHEN stage = 'Closed Lost' THEN 1 ELSE 0 END) AS lost,\n       1.0 * SUM(CASE WHEN stage = 'Closed Won' THEN 1 ELSE 0 END)\n         / NULLIF(SUM(CASE WHEN stage IN ('Closed Won', 'Closed Lost') THEN 1 ELSE 0 END), 0) AS win_rate\nFROM opportunities\nGROUP BY segment;", note: "NULLIF stops a division by zero in a segment with no decided deals. 1.0 makes the division a decimal." },
+      why: "SQL is named in 2 of 3 postings: a strong plus at Clipboard and required at Kin. [[clip_job kin_job]] An older Clipboard posting asked for joins, CTEs and window functions. [[count]] Only 1 of 21 descriptions has a timed SQL or Excel test, so expect SQL inside a case more than as a test.",
+      more: [
+        "**SOQL** is Salesforce's own query language. It has no JOIN: a query starts from one object and reaches related records through their relationships. [[sf_soql]] Clipboard names it as a nice-to-have. [[clip_job]]",
+        "**Count after merges with the survivor map.** If activity rows still point to merged-away accounts, map each to its survivor first, then count distinct survivors."
+      ],
+      breaks: [
+        "Joining deals to contacts and summing amounts, so each deal counts once per contact.",
+        "Dividing by all deals, including the open ones.",
+        "Grouping by the raw name, so \"ACME Inc.\" and \"Acme\" stay separate."
+      ],
+      checks: [
+        "Write the four queries in the table on a small made-up table, and check each total by hand.",
+        "Say what one row means before every query.",
+        "Practice the window function for the latest row per group until you can write it without looking."
+      ],
+      q: "\"Find accounts that might be duplicates, using SQL.\"",
+      a: "I'd start by making a key that ignores the differences that don't matter. Lower-case the name, remove punctuation and words like \"Inc\" or \"LLC\", and trim the spaces. Then I'd group by that key plus something that should match for the same place, such as the ZIP code or the phone with only its digits, and keep the groups with more than one account. That gives a list of possible duplicates, not a list to merge. Next I'd join each group back to its accounts to show the details side by side: address, owner, won deals, created date. That's what a person needs to decide. I'd also run a looser version, for example the same phone with different names, as a separate list of weaker matches. And I'd report the counts: how many groups, how many accounts, and how many of those have open deals, because those need the most care.",
+      basis: "sample",
+      s: "clip_job"
+    }
+  ]);
+})();

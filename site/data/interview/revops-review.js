@@ -1,0 +1,57 @@
+// Sales, revenue and GTM operations interview guide, part 2: the quick review (one sheet) and how to answer.
+(function () {
+  var G = window.INTERVIEW.revops;
+
+  G.ideas = [
+    { imp: "more", t: "The case is the interview", d: "16 of 21 process descriptions include a case, 9 of them as a take-home. A timed SQL or Excel test shows up in only 1 of 21. Practice defending a case out loud before you drill syntax. [[count]]" },
+    { imp: "more", t: "Find out which take-home you have", d: "An analysis is a file and a question. A build is a small working system on a fictional company, often with AI tools, as at Clipboard. Ask the recruiter which one, how long, and the rule on AI. [[clip_job]]" },
+    { imp: "more", t: "Prepare the live change", d: "Clipboard's walkthrough is 30 minutes: demo what you built, explain your decisions, and make a small live change. Keep rules in one place, and run a dry run before you change anything. [[clip_job]]" },
+    { imp: "more", t: "Show your work, not one right answer", d: "Clipboard says there is rarely one right answer. It asks you to show your work, explain trade-offs, state assumptions and note the questions you would ask, and people, not AI, read every case. [[clip_hire]]" },
+    { imp: "more", t: "Say what one row means", d: "Before you count, say whether a row is a company, a location, a person or a deal. One customer entered three times gets three calls and triples a count." },
+    { imp: "more", t: "Win rate leaves open deals out", d: "Won divided by won plus lost. Say whether you count deals or dollars, and from which stage. 12 won, 11 lost and 6 open is 12 / 23 = 52.2%. [[sf_winrate]]" },
+    { imp: "less", t: "Coverage needs about one over the win rate", d: "Open pipeline divided by what is left of the target. At a 25% win rate you need about 4x. The famous 3x fits a win rate of about 33%. [[hs_coverage]]" },
+    { imp: "more", t: "A wrong merge is worse than a missed one", d: "Locations of one operator can share a website, and Salesforce's standard rule never matches on the website alone. Send close calls to a review list, and give locations a parent account. [[sf_stdmatch]]" },
+    { imp: "more", t: "Every bulk change has a backup, a dry run and a small first batch", d: "And an upsert on an External ID makes a rerun safe: it updates instead of creating copies, and returns 300 and writes nothing when several records match. [[sf_upsert]]" },
+    { imp: "more", t: "An owner change by API moves only that record", d: "Contacts and open deals stay with the old owner unless your script moves them too. [[sf_owner]]" },
+    { imp: "more", t: "Check AI output before it touches the CRM", d: "All 3 postings in our sample make AI part of the job. Write a spec, keep test cases with known answers, send unsure cases to a person, and report accuracy with the number of cases behind it. [[count clip_job]]" },
+    { imp: "more", t: "Start the presentation with the answer", d: "The recommendation and the one number behind it, then how you got there, then the risks and what you would ask the sales team." },
+    { imp: "less", t: "Forecast error uses the actual as its base", d: "Forecast $2.0M, actual $1.7M: the error is minus $300K, or minus 17.6% of the actual. Say which base you use. [[fpp]]" },
+    { imp: "less", t: "Count ramping sellers as fractions", d: "Sellers needed = target / (quota x attainment). In a 2026 survey of 158 companies, 48% of account executives reached quota and ramp took 6.2 months. [[bridge]]" },
+    { imp: "less", t: "Match to the account before you rotate", d: "Route a new lead in a fixed order: the owner of the account it belongs to, then territory rules, then a rotation among available sellers, then a queue someone watches. [[leandata]]" },
+    { imp: "more", t: "GTM engineer loops are built around a build", d: "7 of 8 printed loops have a take-home, a timed task or a multi-day trial, and 6 of 8 include a founder. None has a mock discovery call. [[gtmcount]]" },
+    { imp: "less", t: "Protect the sending domain", d: "Google asks bulk senders for SPF, DKIM and DMARC, one-click unsubscribe, and a low spam rate. One careless campaign can send all of a company's email to spam. [[gmail_rules]]" },
+    { imp: "less", t: "At a government contractor, know the capture words", d: "Gate review, PWin, bid or no bid, the Win Plan and color teams. The Leidos reports we found, all for other jobs, describe behavioral panels and no take-home. [[leidos_job count]]" },
+    { imp: "skip", t: "Leave commission math out", d: "It shows up in 0 of 21 descriptions, only in tests for commission analysts. Know what OTE, accelerators and clawbacks mean, and stop there. [[count]]" }
+  ];
+
+  G.method = {
+    intro: "In a case, a walkthrough or a \"how would you\" question, people listen for order and care with data. These steps keep you easy to follow. Say them out loud.",
+    steps: [
+      { imp: "more", t: "Say the question back", d: "One sentence, in your own words, with the decision it is for: \"So the goal is to decide which accounts the team calls first.\"" },
+      { imp: "more", t: "Pin down the definitions", d: "What is one row? What counts as a customer, a win or a booking? Ask only what would change the answer." },
+      { imp: "more", t: "Check the data before the totals", d: "Rows, duplicates, empty fields and the date range. Say what you found and what you did about it." },
+      { imp: "more", t: "Answer first, with one number", d: "The recommendation, then the number behind it, then how you got there." },
+      { imp: "more", t: "Say what you assumed and what you would ask", d: "The assumptions you made, and two questions for the sales team, who know things the data doesn't." },
+      { imp: "less", t: "Say how you'd know it worked", d: "The measure you would check in a month, and the small first step that is easy to undo." }
+    ],
+    table: { title: "Fit the answer to the round", head: ["Round", "How long to talk", "What to say first"], rows: [
+      ["Recruiter call", "1 to 2 minutes", "Why this job, and one result with a number"],
+      ["Case presentation", "10 to 15 minutes, then questions", "The recommendation and the number behind it"],
+      ["Walkthrough with a live change", "30 minutes at Clipboard [[clip_job]]", "What it does, then the two or three decisions that mattered"],
+      ["Manager", "2 to 3 minutes per story", "Your own part, then the result"],
+      ["Panel at a government contractor", "Short stories, for two to four people [[count]]", "A specific example from your past work"],
+      ["GTM founder call", "15 to 60 minutes [[gtmcount]]", "Something you built, and what it changed"]
+    ] },
+    phrases: [
+      "\"Let me say that back, to check I have it right.\"",
+      "\"Before I count, what does one row mean here?\"",
+      "\"I found 40 accounts that look like the same company twice, so I counted them once.\"",
+      "\"My recommendation is one thing: ... The number behind it is ...\"",
+      "\"I assumed ... If that's wrong, the answer changes like this.\"",
+      "\"Before I run it, here's what I expect to change.\"",
+      "\"I'd test it on a small batch first, with a backup.\"",
+      "\"Two questions I'd ask the sales team: ...\""
+    ],
+    tip: "Record one practice case presentation. Check two things: did your first sentence give the recommendation, and did you name at least one problem you found in the data?"
+  };
+})();

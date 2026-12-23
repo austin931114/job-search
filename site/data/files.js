@@ -101,7 +101,12 @@ window.DATA_FILES = {
     "data/interview/design-topics-4.js",
     "data/interview/design-patterns.js",
     "data/interview/design-scenarios.js",
-    "data/interview/design-practice.js"
+    "data/interview/design-practice.js",
+    "data/interview/revops-sources.js",
+    "data/interview/revops-review.js",
+    "data/interview/revops-topics-1.js",
+    "data/interview/revops-topics-2.js",
+    "data/interview/revops-practice.js"
   ],
   "questions": [
     "data/q/networking.js",

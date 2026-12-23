@@ -247,11 +247,12 @@
     {
       id: "unfamiliar",
       group: "tech",
-      imp: "less",
+      imp: "more",
       title: "Working in code you did not write",
       terms: ["reproduce-a-bug", "stack-trace", "trace-by-hand", "off-by-one"],
       see: "design#t-debug web#t-code-read",
       what: "You get someone else's code with something wrong in it, and about an hour. They watch your method: how you read, how you guess, and how you prove that the fix is right.",
+      why: "Debugging code that somebody else wrote is in the loops of 5 of 10 named forward deployed employers. [[tally_fde]] Palantir gives several hundred lines with faults in them, says a prep guide. [[ac_pal]] A Scale AI candidate debugged a very large code base. [[c_scale]] Honeycomb's work sample asks for small fixes in older code, then a talk about your change. [[honeycomb]] Ramp checks debugging as a bar to pass. [[ramp]] Anthropic has it inside its coding rounds, says a prep guide. [[ac_anth]] It is also in at least 6 of 45 forward deployed reports. [[tally]] For solutions engineers it can wait: none of the 20 loops that print their steps has it, and none of the 24 solutions architect reports. [[tally_se]]",
       table: {
         head: ["Step", "Say it like this"],
         rows: [
@@ -262,7 +263,7 @@
           ["5. Check the rest", "\"The case works now. Do the old ones still work?\""]
         ]
       },
-      more: ["**Why this tag.** It is in at least 6 of 45 forward deployed reports, and in none of the 24 for solutions architects. [[tally]] Palantir is the best known example. It says that its people spend far more time on existing code than on new code. [[pal_exist]] The five steps follow an open guide. [[dg_fde]]"],
+      more: ["**Why it matters in the job.** Palantir says that its people spend far more time on existing code than on new code. [[pal_exist]] The five steps follow an open guide. [[dg_fde]]"],
       breaks: [
         "Reading everything from the first line to the last.",
         "Changing three things at once.",
@@ -338,17 +339,19 @@
       title: "Online tests",
       terms: ["edge-case", "big-o"],
       see: "web#t-code-cs",
-      what: "This is a test that you take alone, before or after the first call. It can be work situations, multiple choice about the cloud, or timed code. Most of the ones we found are at a few employers.",
+      what: "This is a test that you take alone, before or after the first call. It can be a personality test, work situations, multiple choice about the cloud, or timed code. Most of the ones we found are at a few employers.",
+      why: "19 of the 76 reports have one, and 8 of those are at Amazon or AWS. [[tally]] For forward deployed jobs, 3 of 10 named employers use a timed coding test: ElevenLabs, Palantir and Salesforce. [[tally_fde]] None of the 20 solutions engineer loops that print their steps has one, but Veeva requires a personality test in all 22 of its presales postings that print their steps. [[tally_se veeva]] So it stays Less important in general. If you apply to one of these employers, treat it as More important.",
       table: {
         head: ["Kind", "What it checks", "Where we saw it"],
         rows: [
+          ["Personality", "How you like to work. About 30 minutes, done within 3 days of getting the link, before any interview", "Veeva, required [[veeva]]"],
           ["Work style", "Which of two statements fits you. 10 to 20 minutes", "AWS [[aws_hire]]"],
           ["Work situations", "Decisions with a chart, a customer or a queue of tasks. 20 to 60 minutes", "AWS [[aws_hire]]"],
           ["Cloud knowledge", "Short cases on computing, networks, storage and security. Harder than the Associate exam, easier than the Professional one", "AWS [[raj ac_aws]]"],
-          ["Timed code", "Algorithm tasks, sometimes with SQL or an API call", "Scale AI, Palantir [[c_scale ac_pal]]"]
+          ["Timed code", "Algorithm tasks, sometimes with SQL or an API call", "Scale AI, Palantir [[c_scale ac_pal]]. ElevenLabs, 60 minutes on CodeSignal [[ac_eleven]]. Salesforce, on HackerRank in one report [[sc_sf]]"],
+          ["An online assessment, then a craft assessment", "Not described in the posting", "Shopify, for partner solutions architects [[shopify_psa]]"]
         ]
       },
-      more: ["**Why this tag.** 19 of the 76 reports have one. Eight of those are at Amazon or AWS. [[tally]] If you apply there, treat it as More important."],
       breaks: [
         "Starting it in the evening, tired, because it looked short.",
         "Answering as you think they want. The questions repeat in other words, and the answers then do not fit together.",
@@ -375,6 +378,7 @@
       terms: ["eval-set", "grader", "rubric", "outcome-check", "pass-at-k", "regression-set"],
       see: "design#t-aieval design#t-guardrails bi#t-ai",
       what: "This is how you know that an AI feature works before a customer relies on it. You need real cases, a way to score the answers, and a number that must not fall. People call these tests **evals**. At AI companies, treat this topic as More important.",
+      why: "Evals are named in 23% of forward deployed postings, by 12 employers. In solutions engineer postings it is 11%, and most of those are at Anthropic and OpenAI. [[tally]] Nine of the 76 reports have questions on running AI for real, such as agents, evals or the choice of a model. [[tally]] None of the 20 solutions engineer loops that print their steps tests it. [[tally_se]] So for a solutions engineer job you can skip it, unless the employer sells AI.",
       table: {
         head: ["Step", "Example: an assistant for refund questions"],
         rows: [
@@ -386,8 +390,7 @@
         ]
       },
       more: [
-        "**How far 30 cases carry you.** They give a first, rough number. If you need to know whether one answer in twenty is wrong, use a few hundred.",
-        "**Why this tag.** Evals are named in 23% of forward deployed postings, by 12 employers. In solutions engineer postings it is 11%, and most of those are at Anthropic and OpenAI. [[tally]] Nine of the 76 reports have questions on running AI for real, such as agents, evals or the choice of a model. [[tally]]"],
+        "**How far 30 cases carry you.** They give a first, rough number. If you need to know whether one answer in twenty is wrong, use a few hundred."],
       breaks: [
         "\"We tried it, and it looked good.\"",
         "Only easy cases, and none where the right answer is \"I don't know\".",
@@ -466,11 +469,12 @@
     {
       id: "fit",
       group: "fde",
-      imp: "less",
+      imp: "skip",
       title: "What fits into two weeks",
       terms: ["scope-creep", "first-version"],
       see: "design#t-productize design#t-golive",
       what: "You get a list of wishes that is too long, and a short, fixed time. They watch what you cut, how you explain it, and how you say it to the customer.",
+      why: "Its only source is one forward deployed round. A prep guide describes it at Stripe: you get a list of requests and choose what a team can deliver in two weeks. [[ac_stripe]] That is 1 of 10 named forward deployed employers. [[tally_fde]] Nothing in the solutions engineer, partner, presales or GTM sources has it. [[tally_se]] The skill still matters. Scoping the work, or breaking a problem down, is named in 48% of forward deployed postings and 18% of solutions engineer ones. [[tally]] Breaking down a vague problem covers it, so practice it there.",
       table: {
         head: ["Ask about each wish", "Then"],
         rows: [
@@ -480,7 +484,6 @@
           ["Do we know how it works?", "No: try it for one day first, before promising it"]
         ]
       },
-      more: ["**Why this tag.** A prep guide describes a round at Stripe for forward deployed engineers, where you get a list of requests and choose what a team can deliver in two weeks. [[ac_stripe]] Scoping the work, or breaking a problem down, is named in 48% of forward deployed postings and 18% of solutions engineer ones. [[tally]] As its own round it is rare. As a question it is common."],
       breaks: [
         "Saying yes to everything, a bit of each.",
         "Cutting the tests and the access rules first.",
@@ -504,11 +507,12 @@
     {
       id: "change",
       group: "fde",
-      imp: "less",
+      imp: "skip",
       title: "When they change the problem halfway",
       terms: ["riskiest-assumption", "trade-off"],
       see: "design#t-pushback",
       what: "In the middle of your answer, the interviewer adds a fact. The data is wrong, the budget is half, or the user is somebody else. This is planned. They want to see you change the plan without starting again.",
+      why: "It is rare. 3 of the 76 reports show a change in the middle: 2 for solutions architects and 1 of the 45 forward deployed ones. Others mention follow-up questions. [[tally]] None of the 20 solutions engineer loops and none of the 8 GTM engineer loops that print their steps has it. [[tally_se]] A former hiring manager at AWS changed the problem on purpose. Good candidates adapted their design, and did not start again with another one. [[exaws]] So treat it as one more question inside The design round, not as a round of its own.",
       table: {
         head: ["Say these four things", "Example"],
         rows: [
@@ -518,7 +522,6 @@
           ["What I check next", "\"Is there any other sign during the week?\""]
         ]
       },
-      more: ["**Why this tag.** Three of the 76 reports show a change in the middle, and others mention follow-up questions. [[tally]] A former hiring manager at AWS changed the problem on purpose. Good candidates adapted their design, and did not start again with another one. [[exaws]]"],
       breaks: [
         "Defending the old plan.",
         "Starting again from zero.",
@@ -544,6 +547,7 @@
       terms: ["first-version"],
       see: "support#t-r-learn support#t-g-labs",
       what: "You get a tool, a document or a small language that you have never seen, and then tasks that use it. The point is how fast and how carefully you learn. It may be a real library, one of the company's own products, or an invented language that works like SQL. Then you change or extend something with it, step by step.",
+      why: "As a round it is known mostly from Palantir, 1 of 10 named forward deployed employers. [[tally_fde]] Palantir's timeline for students names it next to decomposition. [[pal_students]] One infrastructure candidate had it next to a vague problem and a debugging round. [[c_palinf]] For its strategists, a prep site describes an invented query language, and says that you should be quick in normal SQL first. [[pf_pal]] No solutions engineer source names it, but GTM engineer hiring measures it. Clay's guide for hiring GTM engineers looks for people who learn by tinkering, and a Clay posting expects your skill with Clay to grow during the interviews. [[clay_hire clay_job]] So it stays Less important. For Palantir, treat it as More important.",
       table: {
         head: ["Minutes", "What you do"],
         rows: [
@@ -553,7 +557,7 @@
           ["8 to 10", "Say your plan, and ask one precise question"]
         ]
       },
-      more: ["**Why this tag.** It is known mostly from Palantir. Palantir's timeline for students names it next to decomposition. [[pal_students]] One infrastructure candidate had it next to a vague problem and a debugging round. [[c_palinf]] For its strategists, a prep site describes an invented query language, and says that you should be quick in normal SQL first. [[pf_pal]] The first ten minutes above follow an open guide. [[dg_fde]]"],
+      more: ["**Where the plan comes from.** The first ten minutes above follow an open guide. [[dg_fde]]"],
       breaks: [
         "Typing after one minute of reading.",
         "Pretending to know it.",
@@ -580,6 +584,7 @@
       terms: ["clarifying-question", "first-version"],
       see: "support#t-r-trial",
       what: "Some startups want to work with you before they decide. It can be half a day, a full day or two days, in their office or at a customer. You get a real task, or one that is close to it. 4 of the 10 postings with a trial say that it is paid. If yours does not say, ask.",
+      why: "8 of the 25 forward deployed jobs that print their steps have a trial, and 1 of 22 solutions jobs. All of them are small companies. [[tally]] None of the 10 named forward deployed employers, which are larger, has one. [[tally_fde]] GTM engineer loops use it more: 3 of the 8 that print their steps have a work trial. HUD's lasts 5 days, Weave's 3 to 5 paid days, and Folsom AI's 1 to 3 paid days in person. [[tally_se hud weave folsom]] Among 24 implementation employers, 2 have a paid day or a day of shadowing the team. [[tally_fde]] So it stays Less important. If the posting prints a trial, treat it as More important.",
       table: {
         head: ["When", "What you do", "What you say"],
         rows: [
@@ -591,7 +596,7 @@
       },
       more: [
         "**This plan is ours, for one day.**",
-        "**Why this tag.** 8 of the 25 forward deployed jobs that print their steps have a trial, and 1 of 22 solutions jobs. All of them are small companies. [[tally]] Zymbly's is paid and takes place at a customer, where you speak to the users. [[zymbly]] Arini's is two days on one project. [[arini]] The Prompting Company pays for a short real task. [[prompting]] PostHog has a paid day for its sales and customer success jobs. In customer success you do not work with real customers that day, because it calls that risky. [[posthog]]"
+        "**What small companies print.** Zymbly's is paid and takes place at a customer, where you speak to the users. [[zymbly]] Arini's is two days on one project. [[arini]] The Prompting Company pays for a short real task. [[prompting]] PostHog has a paid day for its sales and customer success jobs. In customer success you do not work with real customers that day, because it calls that risky. [[posthog]]"
       ],
       breaks: [
         "Working in silence all day, and showing everything at five o'clock.",
