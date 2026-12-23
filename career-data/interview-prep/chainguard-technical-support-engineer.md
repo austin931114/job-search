@@ -123,6 +123,7 @@ In order of importance:
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: the after-hours, weekend and holiday on-call rotation.
 - More important: [ECS, ECR and EKS](../../site/subject.html?id=ecs-eks) `ecs-eks`: EKS is a plus, and premium images are now in ECR Public.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD and GitHub, and scanner terms such as SBOM.
+- More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: supply chain security and vulnerability scanning are the posting's bonus points: fix flaws in CISA's KEV list first rather than by CVSS score alone, what an SBOM answers, what SOC 2 proves, and how security vendors earn renewals.
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: named in the requirements.
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: bugs and feature requests passed on to Engineering with evidence.
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`: Linux is a requirement; read its logs when a container will not start.
@@ -132,10 +133,11 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: frontier models are among the tools the posting names.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual rounds, since Chainguard publishes none.
 - Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: an image that runs on a laptop but not in the customer's cluster is the works-only-here shape; no reports either way, and the posting does not name it.
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Chainguard sells subscriptions, and an active subscription is checked on every pull of premium images ([9]); how subscription software earns renewals and expansion; no reports either way, and the posting does not name it.
 
 Missing from the site:
 - Package management and dynamic linking in minimal images: glibc versus musl, a binary that will not start because a shared library is missing, and the -dev variants that add a shell and a package manager. The Senior TSE posting names package management and dynamic linking ([10]); `linux-inside` shows strace finding a file that a program cannot open, but no subject covers shared libraries, glibc versus musl, or the -dev variants.
-- Why two vulnerability scanners report different CVE counts for one image, and how to explain the difference to a customer: a likely ticket [inferred from JD]; `docker` covers what a scan finds and what a clean scan does not prove, not why two scanners disagree.
+- Why two vulnerability scanners report different CVE counts for one image, and how to explain the difference to a customer: a likely ticket [inferred from JD]; `docker` covers what a scan finds and what a clean scan does not prove, and `ind-sec` now covers which flaws to fix first (KEV before a CVSS score) and what an SBOM answers, but no subject explains why two scanners disagree.
 
 ## Gaps and how to answer them (Less important)
 
@@ -143,7 +145,7 @@ Missing from the site:
 - 3+ years supporting enterprise customers (high, partial; [3]): no support title; client-facing work since August 2023; at Volvo Cars you built the classifier that cut support processing time 90% and a chatbot that answers support requests. Give the honest count; `hire-fit` shows how to frame a move into a new kind of job.
 - 3+ years with Linux, Docker and Kubernetes (high, partial; [3]): about 1 year 7 months of Kubernetes and Helm at Volvo Cars, plus Docker and Linux across roles. Review image pull and signature failures, `imagePullSecrets`, debugging images without a shell, and Helm value overrides.
 - On-call (missing; [3]): a willingness question, not a skill gap. You decide; ask how often it comes around and whether it is paid.
-- Knowledge base writing, EKS, a vulnerability scanner, CKA (not in your CV; [3]): say so plainly, then describe only practice you have done (`worktools`). Your normalized CVE database at CrowdStrike is the nearest experience.
+- Knowledge base writing, EKS, a vulnerability scanner, CKA (not in your CV; [3]): say so plainly, then describe only practice you have done (`worktools`). Your normalized CVE database at CrowdStrike is the nearest experience; `ind-sec` covers why a KEV flaw comes before a high CVSS score.
 
 ## Sources (Can skip)
 

@@ -141,6 +141,7 @@ In order of importance:
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: ERP counts against Chooch's counts.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a talk with the CEO of a small company.
 - Less important: [Demand forecasting and S&OP](../../site/subject.html?id=demand) `demand`: the product flags replenishment needs, and this subject covers forecasts by item and location, the kind that replenishment and safety stock rest on; the posting names replenishment only as a nice-to-have, and forecasting not at all.
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: the site files Chooch under vertical software, where the edge is deep knowledge of one industry's rules and AI features must be accurate and easy to audit; no reports either way, and the posting names no SaaS measures.
 
 Missing from the site:
 - Django and Django REST Framework: models, serializers, views, the ORM and migration files. The backend is Django ([1]); `worktools` covers only how to answer about a tool you have not used, and `db-change` covers changing a big table, not Django's migrations.

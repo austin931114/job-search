@@ -139,6 +139,7 @@ In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: live SQL with window functions and joins in a March 2026 round, and SQL items in the 2026 question bank.
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: the reported test is CodeSignal, and the site's CodeSignal section covers Capital One's data science test.
 - More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: the credit case: profit as revenue minus losses minus operating cost, and what a score cutoff trades away.
+- More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the posting's card lifecycle of acquisitions, underwriting and fraud: how a card bank earns interest, fees and network revenue and loses on charge-offs, with Capital One's own numbers; decline reasons under Regulation B; and SR 26-2, the model risk guidance that replaced SR 11-7 in April 2026.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the code review: a Python class, a transformer and its tests.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a model's flaw, or a drop after launch, explained to a business partner.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the Data Science Challenge, which Capital One still puts before Power Day.
@@ -163,7 +164,7 @@ Missing from the site:
 
 - Databricks and PySpark (high, partial; [3]): "I have built Spark ETL pipelines and used SparkSQL; I have not used Databricks." Say PySpark only if your Stampin' Up! pipelines were written in it; your CV does not say. An hour in a Databricks community notebook lets you describe it honestly; `worktools` shows how to frame the answer.
 - Clustering and sentiment analysis (high, partial; [3]): classification is the center of your model work, and NLP text classification is close to sentiment. Say plainly that you have not shipped a clustering model.
-- Credit card domain (meaningful, missing; [3]): learn card revenue (interest, interchange, fees), losses (charge-offs), response rate in marketing, approval rate in acquisitions, and fraud precision against customer friction.
+- Credit card domain (meaningful, missing; [3]): learn card revenue (interest, interchange, fees), losses (charge-offs), response rate in marketing, approval rate in acquisitions, and fraud precision against customer friction. `ind-fin` covers card revenue and charge-offs, and the rules on decline reasons and model validation.
 - Engineering titles, not data science (likely question; [3]): "My model work is data science work: three classifiers and a segmentation model deployed on AWS. I want more of my time on modeling and its business use."
 - Why Associate (likely question; [3]): "It matches the work in the posting and my goal of modeling full time, and the pay range fits." `hire-fit` covers this question and the one above.
 - A coding round (flag; [3]), now reported: live SQL and Python in a March 2026 Power Day ([37]). Practice 10 to 15 easy and medium Python and SQL problems under a timer, with window functions and joins, plus the pandas drills above.

@@ -112,6 +112,7 @@ In order of importance:
 - More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: two of the four BI tools the posting lists; Tableau is in your CV.
 - More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the posting's ad hoc analyses of business questions, such as why a number moved.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: claims data, claims that arrive late, HIPAA and Safe Harbor de-identification; healthcare data is a nice-to-have in the posting.
+- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: Carrot sells its benefit to employers, health plans and unions; member months and PMPM worked by hand, the medical loss ratio, and reports that show buyers better outcomes and lower claims spend; healthcare data is a nice-to-have in the posting.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Looker, DOMO or Power BI, which you have not used, with a short part on DOMO.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: another tool the posting lists; which BI tool Carrot uses is not stated.
 - More important: [Git](../../site/subject.html?id=git) `git`: the posting names Git as its preferred version control.
@@ -123,12 +124,12 @@ In order of importance:
 - Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is in Carrot's data engineering postings.
 
 Missing from the site:
-- Benefits data for employer reports: members and their eligibility periods, employer customers, and per-member metrics. Carrot sells to employers and health plans ([1]); `health` now covers claims, claims that arrive late and de-identification, but no subject covers member or eligibility data.
+- Benefits data for employer reports: members and their eligibility periods, employer customers, and per-member metrics. Carrot sells to employers and health plans ([1]); `health` covers claims, claims that arrive late and de-identification, and `ind-health` now covers member months and PMPM with a worked example, but no subject covers eligibility files (each member's coverage dates under each employer) or one report per employer customer.
 
 ## Gaps and how to answer them (Less important)
 
 - dbt (nice to have, missing; [3]): "I have not used dbt. My SQL work already comes with tests: at Stampin' Up! I cut validation time 50% with automation scripts and Great Expectations data quality checks. dbt is SQL plus tests and docs, so I would learn it fast." Read up on dbt models, tests, sources and docs before the panel.
-- Healthcare or regulated data (nice to have, missing; [3]): the closest is cybersecurity vulnerability (CVE) data at CrowdStrike. "I have not worked with health data. I would follow your rules on grouped, de-identified reporting from day one." `health` covers HIPAA, claims basics and de-identification.
+- Healthcare or regulated data (nice to have, missing; [3]): the closest is cybersecurity vulnerability (CVE) data at CrowdStrike. "I have not worked with health data. I would follow your rules on grouped, de-identified reporting from day one." `health` covers HIPAA, claims basics and de-identification, and `ind-health` covers PMPM and who pays whom.
 - BI tools (partial; [3]): Tableau is in your skills, and you built KPI dashboards for Aden; no Looker, DOMO or Power BI. The posting never names Carrot's tool, so ask; `worktools` shows how to answer about a tool you have not used.
 - The 60-minute performance task (flag; [3]): practice a timed SQL and short write-up exercise.
 - High-growth experience (partial; [3]): a pre-launch startup (Proptimal) and an open-source AI company (Aden).
