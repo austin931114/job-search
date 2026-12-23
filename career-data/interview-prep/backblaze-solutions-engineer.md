@@ -1,17 +1,17 @@
 # Interview Intel: Backblaze, Solutions Engineer
 
 **URL:** https://job-boards.greenhouse.io/backblaze/jobs/5456407008
-**Legitimacy:** High Confidence (evaluation report, Block G): the employer's own Greenhouse board, posted pay, and a printed interview loop; a second req (370) with the same text is explained in the report ([23]).
+**Legitimacy:** High Confidence (evaluation report, Block G): a fresh posting on the employer's own Greenhouse board, with posted pay and a printed interview loop; the twin req 370 reads as a second seat or level, not a concern ([23]).
 **Report:** [008](../reports/008-backblaze-2026-12-16.md)
 **Tracker:** #8, score 4.3/5, status Applied (applied 2026-12-16 to req 342; as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 1 Glassdoor review (read as search summaries, none read in full; role and date not shown), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 7 employer pages, 14 news and other (3 investor relations releases, 10 news, filings and legal pages, 1 employee review), plus the local evaluation report and research note (1 candidate report in all; its date is not shown)
+**Sources:** 1 Glassdoor review (read as search summaries, none read in full; role and date not shown), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 7 employer pages, 14 news and other (4 investor relations releases, 9 news, research and legal pages, 1 employee review), plus the local evaluation report and research note (1 candidate report in all; its date is not shown)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Medium: the employer prints the four conversations and what they ask, but no candidate report exists for any Backblaze solutions engineer role.
 
 ## The 15-minute version (More important)
 
-- What decides this loop: one proof of concept you ran, told well. The posting says all four conversations will ask you to walk through a PoC, including a result the customer did not hope for and how you reported it, plus a technical problem you dug into yourself and how you work with customers and Account Executives (as of 2026-11-18; [1]).
+- What decides this loop: one proof of concept you ran, told well. The posting names four conversations and says they will ask you to walk through a PoC, including a result the customer did not hope for and how you reported it, plus a technical problem you dug into yourself and how you work with customers and Account Executives (as of 2026-11-18; [1]).
 - The one thing to practice: the Proptimal extraction fix told as a PoC. Success criterion: every row read. Test: a 300-unit rent roll and a 22-page file. Result, reported plainly: 40 of 301 rows at first, then all 301, and 87 seconds down to 29 ([23]). For the result the customer did not hope for, use only a case you really remember; never invent one ([23]).
 - Biggest gap: cv.md has no vendor PoC and no pre-sales title ([23]). Honest answer: "I have not run a vendor PoC. I have run tests for clients that proved or disproved a fix, and I reported the numbers plainly, including the bad ones." Then tell the story.
 - Why Backblaze: B2 revenue grew 47% in Q3 2026 and B2 ARR 53%; three of four large deals were for AI workloads; the CEO calls B2 the "capacity tier for AI infrastructure companies and AI builders" (as of 2026-11-02; [8]). This seat focuses on AI and application storage customers ([1]).
@@ -106,7 +106,7 @@ Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average acros
 Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job=solutions)
 
 In order of importance:
-- More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the PoC walkthrough runs through every conversation.
+- More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the posting's interview section is built around a PoC you ran.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the result the customer did not hope for, and how you reported it.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: you join discovery with the AE from the first call; its page also explains MEDDPICC.
 - More important: [The technical talk without code](../../site/subject.html?id=tech-talk) `tech-talk`: the principal solutions architect will ask how compute, storage and networking fit together.
@@ -117,7 +117,7 @@ In order of importance:
 - Less important: [S3, Amplify and email from an app](../../site/subject.html?id=hosting) `hosting`: presigned URLs and multipart uploads, for the S3 API questions.
 - Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: where a storage layer sits in a pipeline.
 - Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: your Spark platform is the pipeline you can draw.
-- Less important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: customers are replacing AWS S3 and similar stores.
+- Less important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: the posting compares Backblaze's cost with AWS and Google, so know the AWS side.
 - Less important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: adoption and expansion after the sale.
 - Less important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: working with AEs, and the comparison with AWS and Google.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: a test script you can describe out loud.

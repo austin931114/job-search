@@ -114,7 +114,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "canary"
     ],
     "short": "Send a small share of real traffic to the new version first, and move the rest only if alarms stay quiet.",
-    "more": "CodeDeploy offers canary settings for Lambda and ECS, such as 10 percent for 5 minutes, then the rest.",
+    "more": "CodeDeploy offers canary settings for Lambda and ECS, such as 10 percent for 5 minutes, then the rest. Since October 2025, ECS also has canary and linear deployments built in, with no CodeDeploy needed.",
     "ex": "Canary10Percent5Minutes on a Lambda alias.",
     "vs": "Linear moves traffic in equal steps. All at once moves it in one step.",
     "test": "A canary that rolls back by itself is the safety net working, not a broken process.",

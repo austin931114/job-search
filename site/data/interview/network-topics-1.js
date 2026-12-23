@@ -459,6 +459,10 @@
         "You recite all seven layers. They want to see how you use them."
       ],
       checks: ["Say the whole path out loud in 90 seconds. Then let somebody stop you at any step."],
+      next: [
+        { q: "HTTP forgets everything between requests. So how does the site know that you are signed in?", a: "With a cookie. The server sends a `Set-Cookie` header in its answer, the browser keeps the value, and it sends it back in a `Cookie` header with later requests to that site. A cookie marked `Secure` goes only over https, and one marked `HttpOnly` is hidden from the page's scripts. [[rfc-6265 rfc-9110]]" },
+        { q: "The first byte has arrived. What does the browser do with the page?", a: "It reads the HTML and finds the other files it names: styles, scripts and pictures. It asks for each one, and with HTTP/2 these requests share one connection side by side, so they do not wait for each other. Files it saved on the last visit may need no request at all. [[rfc-9113 rfc-9110]]" }
+      ],
       q: "You said that the browser opens a connection to port 443. Go deeper: what happens between the first packet and the first byte of the page?",
       a: "First the TCP handshake. My side sends a SYN from a temporary port to port 443. The server answers with SYN-ACK, and my side confirms with an ACK. That costs one round trip, so a far server is slower here. Then TLS. My browser sends the name of the site and the encryption methods that it knows. The server chooses one and sends its certificate. My browser checks the name, the dates and who signed it. Both sides now have the same keys. With TLS 1.3 this costs one more round trip. After that, the browser sends the HTTP request. From here the time belongs to the server: a load balancer, the app and perhaps a database. When their answer starts to arrive, that is the first byte. curl can print the time of each step. So if somebody says that a site is slow, I do not guess. I look at which step takes the time: the name, the connection, the certificate or the app.",
       basis: "know",

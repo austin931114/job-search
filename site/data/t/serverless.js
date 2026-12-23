@@ -173,7 +173,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Canary10Percent5Minutes",
       "Linear10PercentEvery1Minute"
     ],
-    "short": "Moving traffic to a new Lambda or ECS version in steps under CodeDeploy, with automatic rollback on alarms.",
+    "short": "Moving traffic to a new Lambda or ECS version in steps, with automatic rollback on alarms. Lambda does this through CodeDeploy. Since October 2025, ECS can also do it by itself, without CodeDeploy.",
     "more": "AWS SAM sets it up with a deployment preference, plus optional hooks that run tests before and after the shift.",
     "ex": "Canary10Percent5Minutes: 10 percent for 5 minutes, then the rest.",
     "vs": "A weighted alias set by hand does the same, without CodeDeploy's checks.",
