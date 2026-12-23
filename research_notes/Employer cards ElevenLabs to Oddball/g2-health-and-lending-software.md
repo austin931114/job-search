@@ -52,7 +52,7 @@ None of the five employers publishes its interview steps for these roles. Meridi
 - A recruiting coordinator posting lists the interview types the company schedules: hiring manager screens, panel interviews, case study sessions and executive conversations ([Ashby, Technical Recruiting Coordinator and Sourcer](https://jobs.ashbyhq.com/meridianlink/92e70fd2-a2ad-4120-8eaf-fdc92d37eea2)).
 - Glassdoor, in a search summary: a recruiter screen, one or two interviews, and sometimes a final round; about 2 weeks in reports from an Implementation Analyst (late 2021), a Software Support Analyst (October 2021) and a Project Manager (undated) ([Glassdoor MeridianLink, search summary](https://www.glassdoor.ca/Interview/MeridianLink-Interview-Questions-E374501.htm); [Project Manager page](https://www.glassdoor.ie/Interview/MeridianLink-Project-Manager-Interview-Questions-EI_IE374501.0,12_KO13,28.htm)).
 - One report (support or data role, undated) describes a final round with three interviewers over 1.5 hours ([Glassdoor MeridianLink, search summary](https://www.glassdoor.ca/Interview/MeridianLink-Interview-Questions-E374501.htm)).
-- The offer depends on a background, credit and drug screen ([posting](https://jobs.ashbyhq.com/meridianlink/dc3d547f-dfb9-4822-ac48-1c90dfafca73)).
+- The offer depends on a background, credit and drug screen; the statement is in the application form, not the job description ([application form](https://jobs.ashbyhq.com/meridianlink/dc3d547f-dfb9-4822-ac48-1c90dfafca73/application)).
 
 ### Inferences
 - At all five, expect a recruiter call, one or two talks with the hiring manager or engineers, and possibly a panel or a senior leader, all by video.

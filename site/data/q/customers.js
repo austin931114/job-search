@@ -866,7 +866,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "You've led an incident for two hours and hand it to a colleague. What makes the handoff clean?",
   "o": [
-   "Say in so many words that they're now in charge, and wait until they agree",
+   "Tell them plainly that they're now in charge, and wait until they agree",
    "Post in the chat that you're leaving, and let them pick it up",
    "Stay on the call too, so that both of you lead",
    "Send them the whole chat log and log off"

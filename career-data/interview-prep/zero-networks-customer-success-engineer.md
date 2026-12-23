@@ -24,18 +24,17 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 interviews, 37.5% positive; stages: skills test 30%, phone 28%, one on one 28%, personality test 8% (as of 2026-09-28; [18]); the 2 Customer Engineer interviews average 16 days, split evenly between phone, skills test and one on one (as of 2026-12-23; [19]) [candidate reports only].
+Typical: 4 to 5 conversations; a current CSE counted five in 2026 (as of 2026-09-02; [29]) [candidate reports only]. Glassdoor's company average is 13 days from 24 interviews, 37.5% positive; stages: skills test 30%, phone 28%, one on one 28%, personality test 8% (as of 2026-09-28; [18]); the 2 Customer Engineer interviews average 16 days, split evenly between phone, skills test and one on one (as of 2026-12-23; [19]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | HR or recruiter screen (likely) | Phone or video | HR | Background, level, location, pay | [inferred from JD]; [18] |
-| 2 | Hiring manager | Call | A technical lead or manager in Customer Engineering | Firewall and OSI basics; the job's scope | [19] (2 reports, 2024) [candidate reports only] |
-| 3 | Technical or scenario round (possible) | Not reported | Not reported | Troubleshooting after enforcement, scripting | [inferred from JD]; [18] |
-| 4 | Senior director | Not reported | A senior director | Not reported | [19] (June 2024) [candidate reports only] |
-| 5 | CEO | Not reported | Co-Founder and CEO Benny Lakunishok | Fit, pressure, motivation [inferred] | [19], [20] [candidate reports only]; [8] |
-| 6 | HR | Not reported | HR | Offer details | [19] (June 2024) [candidate reports only] |
+| 1 | Recruiter screen | Phone or video | A recruiter | Background, level, location, pay [inferred from JD] | [29] (2026) [candidate reports only]; [18] |
+| 2 | Hiring manager | Call | A technical lead or manager in Customer Engineering | Firewall and OSI basics; the job's scope | [19] (2 reports, 2024), [29] (2026) [candidate reports only] |
+| 3 | Customer Engineering presales lead | Not reported | The Customer Engineering or presales lead (2026); a senior director in this slot (June 2024), probably the same step [inference] | Not reported; troubleshooting after enforcement and scripting are likely [inferred from JD] | [29], [19] [candidate reports only] |
+| 4 | CEO | Not reported | Co-Founder and CEO Benny Lakunishok | Fit, pressure, motivation [inferred] | [19], [20], [29] [candidate reports only]; [8] |
+| 5 | HR | Not reported | HR | Offer details | [19] (June 2024), [29] (2026) [candidate reports only] |
 
-- Reported loops [candidate reports only]: the June 2024 Customer Engineer loop took 4 weeks with good communication, and the candidate declined the offer (as of 2024-06-26; [19]); a 2026 sales loop went up to the founder and CEO and ended with a pitch to a panel that tested pressure and objections (as of 2026-08-18; [20]).
+- Reported loops [candidate reports only]: a current CSE in Austin, TX, reviewing in September 2026, had five conversations with steady communication and was hired; the same review says CSE processes and tooling are still being written by the team (as of 2026-09-02; [29]). The June 2024 Customer Engineer loop took 4 weeks with good communication, and the candidate declined the offer (as of 2024-06-26; [19]); a 2026 sales loop went up to the founder and CEO and ended with a pitch to a panel that tested pressure and objections (as of 2026-08-18; [20]).
 - A training or presentation exercise: no reports either way; training is a core duty ([1]).
 - Zero Networks prints no hiring process (as of 2026-12-23; [5], [6]). R&D candidates in 2025 and 2026 report no answer after final rounds ([21], [22]) [candidate reports only].
 

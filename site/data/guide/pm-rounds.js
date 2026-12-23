@@ -1780,7 +1780,7 @@ window.GUIDE = (window.GUIDE || []).concat([
               "EVT (engineering validation test)",
               "The design works: power, heat, electrical interference",
               "About 20 to 50 units",
-              "Confidence that the design will function"
+              "A few production-worthy prototypes"
             ],
             [
               "DVT (design validation test)",
@@ -1808,7 +1808,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Work with suppliers through it",
-        "tier": "more",
+        "tier": "less",
         "ul": [
           "**Before EVT**: choose suppliers for long-lead and single-source parts early, and qualify a second source where you can.",
           "**At DVT**: confirm the supplier's capacity for the ramp, the tooling lead times, and the quality agreement: what is inspected, by whom, and what happens to a bad lot.",
@@ -1830,7 +1830,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Follow-up chain: concept to production",
-        "tier": "more",
+        "tier": "less",
         "ol": [
           "**They ask:** How would you take a product from concept to production and make sure the rollout succeeds? **You say:** In stages, each with exit criteria: prototype, EVT, DVT, PVT, then the ramp. I'd keep one schedule across hardware, firmware and software, and launch in stages while watching field failure rates.",
           "**Then:** How would you work with suppliers through that process? **You say:** Choose and qualify long-lead and single-source parts early, agree capacity and quality terms at DVT, inspect first articles at PVT, and hold a weekly supply and yield review during the ramp."
@@ -1843,6 +1843,16 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**They ask:** How do you build a roadmap? **You say:** From the goals: each item tied to one goal, sized, and ordered by value against effort and risk, in now, next and later, with dates only on now.",
           "**Then:** How do you manage the budget and the people across it? **You say:** Capacity by team, a buffer, and a monthly check of spend and staffing against the plan.",
           "**Then:** Leadership changes a goal halfway through. What do you do? **You say:** Score the roadmap again against the new goal, show what drops and what stopping costs, protect the dates already promised, and get the sponsor's decision in writing."
+        ]
+      },
+      {
+        "h": "Follow-up chain: break-even, a changed input, then a timeline",
+        "tier": "less",
+        "ol": [
+          "**They ask:** What is the break-even in this business case? **You say:** I write the inputs down as I hear them and say my plan. Each call moved saves $8, so 2,500 calls a month pay the $20,000 running cost. At 10,000 calls the form nets $60,000 a month and pays back the $600,000 build 10 months after launch.",
+          "**Then:** Say only 6,000 calls move. **You say:** I read the changed line back and redo what depends on it: 48,000 minus 20,000 is $28,000 a month, so payback is about 21 months. It still pays, but I'd check the volume estimate before committing.",
+          "**Then:** Rank it against a cheaper option. **You say:** Over the same two years, the simpler form nets $498,000 against $72,000, so I'd start with it, and build the full form only if volume passes about 8,200 calls a month.",
+          "**Then:** Draft a rough timeline with metrics. **You say:** Design, build, a pilot with 10 percent of callers, then everyone, with a number at each step: calls moved, the share of forms finished, cost per case, and complaints as the guardrail."
         ]
       },
       {
@@ -1861,11 +1871,17 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**EVT, DVT, PVT**: the engineering, design and production validation builds of a hardware product.",
           "**Ramp**: raising production volume after PVT.",
           "**First article inspection**: a full check of the first parts made on the production tools.",
-          "**Single source**: a part that only one supplier makes."
+          "**Single source**: a part that only one supplier makes.",
+          "**Break-even volume**: the volume at which the margin or the saving just covers the fixed cost.",
+          "**Payback period**: the time until the savings repay what was spent to build."
         ]
       }
     ],
     "check": [
+      {
+        "q": "A form costs $600,000 to build and $20,000 a month to run, and saves $8 for each call moved. What is the payback at 10,000 calls a month, and at 6,000?",
+        "a": "At 10,000: 10,000 x 8 - 20,000 = $60,000 a month, so 10 months. At 6,000: 48,000 - 20,000 = $28,000 a month, so about 21 months, because the running cost does not shrink."
+      },
       {
         "q": "Which phases would you use for a vague program brief?",
         "a": "Assess, pilot, scale, sustain, with a decision at the end of each phase."

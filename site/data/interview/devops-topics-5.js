@@ -39,19 +39,19 @@
   G.topics = (G.topics || []).concat([
     // ---------------------------------------------------------------- the coding round
     { id: "sre-code", group: "rounds-sre", imp: "more", title: "Puzzle or script: what the SRE coding round asks",
-      why: "57 reported coding tasks from SRE, production engineer, DevOps and support interviews, from more than 15 employers.",
+      why: "57 reported coding tasks from SRE, production engineer, DevOps and support interviews, from 15 named employers and some that the reports don't name.",
       terms: ["live-coding", "big-o", "edge-case", "clarifying-question"],
       what: "The question bank behind this site (December 2026) holds 57 coding tasks from SRE, DevOps and support interviews. 29 are algorithm puzzles and 28 are practical scripts. 25 of the 29 puzzles come from Google, Meta, Apple and Bloomberg. [[r-goog-dub r-meta-int e-apple1 e-bb]] Outside those four, most tasks are scripts: read a log, restart a service, automate a cloud task, build a small tool. [[e-etsy e-te r-medianet]] Meta's production engineer screens are mostly files and text. Google's SRE screens mix both, and the follow-ups turn a small task into a question about size. [[r-meta-int r-pf-meta r-goog-dub r-pf-goog]]",
       table: { head: ["Where", "What came up", "Get ready with"], rows: [
-        ["Google, SRE and technical support: 11 puzzles, 5 scripts","Merge sorted lists, a wildcard pattern with four follow-ups, a graph, an LRU cache. A file to parse, then an empty file, a huge file and broken lines [[r-goog-dub r-pf-goog r-aced-gq]]", "Ten puzzles for SRE screens, and Too big for one machine"],
-        ["Meta, mostly production engineer: 8 puzzles, 9 scripts","Top N words with arguments and errors, words shared by several files, two CSV files joined, top stories above a cutoff. A grid, a palindrome, a sentence rewritten by rules [[r-meta-int r-meta-pe r-pf-meta]]", "File tasks that grow"],
+        ["Google, SRE and technical support: 11 puzzles, 5 scripts","Merge sorted lists, a wildcard pattern with follow-ups that end on many machines, a graph, an LRU cache. A file to parse, then an empty file, a huge file and broken lines [[r-goog-dub r-pf-goog r-aced-gq]]", "Ten puzzles for SRE screens, and Too big for one machine"],
+        ["Meta, mostly production engineer: 8 puzzles, 9 scripts","Top N words with arguments and errors, words shared by several files, two CSV files joined, top stories above a cutoff. A grid, a palindrome, a sentence rewritten by rules [[r-meta-int r-meta-pe r-meta-e5 r-pf-meta]]", "File tasks that grow"],
         ["Apple and Bloomberg SRE", "Easy and medium puzzles: two pointers, breadth-first or depth-first search, compression, a store for IP addresses. Then how Python works inside [[e-apple1 e-blind e-bb]]", "Ten puzzles for SRE screens"],
-        ["Smaller companies, DevOps and support", "A log parser in shell and then Python, a restart script and how to schedule it, AWS tasks in Python, a grep of your own, a small TCP server [[e-etsy e-te r-medianet]]", "File tasks that grow, and From a key-value server to a load balancer"]
+        ["Other employers, DevOps and support", "A log parser in shell and then Python, a restart script and how to schedule it, AWS tasks in Python, a grep of your own, a small TCP server [[e-etsy e-te r-medianet]]", "File tasks that grow, and From a key-value server to a load balancer"]
       ] },
       breaks: [
         "**You treat it as a LeetCode exam.** The puzzles in these reports are mostly easy or medium, and the follow-ups ask about files, memory and machines. A simple answer that you can extend beats a clever one that you can't explain.",
         "**You skip the cost.** Interviewers want time and memory even when they move on. One Meta intern had to ask for a moment to give it. [[r-meta-int]]",
-        "**You practice only puzzles.** About half of the tasks are scripts, and outside the four largest employers most of them are."
+        "**You practice only puzzles.** About half of the tasks are scripts, and outside Google, Meta, Apple and Bloomberg most of them are."
       ],
       checks: ["Is it a puzzle, a script or a small tool? Ask the recruiter.", "Which language, and only the standard library?", "Will tests run my code, or will the interviewer read it?", "Is there a follow-up about size?"],
       q: "Do you prefer a coding puzzle or a practical task? How do you get ready for each?",

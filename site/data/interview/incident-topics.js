@@ -50,7 +50,7 @@
         { q: "Should our alerts have caught this before a user did?",
           a: "Say what alert would have, in one sentence: the error rate on checkout above a limit for five minutes, for example. Add it to the review as an action with an owner. Don't argue about it during the outage." },
         { q: "Two critical incidents at once. You can't be on both calls.",
-          a: "Each one gets its own lead. Hand one over in so many words, so that nobody wonders who's in charge. Google's SRE book gives the example of saying that the other person is now the incident commander, and waiting for them to agree. [[sre_mi]] Then keep both customers on the same update times. A ServiceNow account role asked this in 2025. [[r_qtam]]" }
+          a: "Each one gets its own lead. Hand one over out loud, so that nobody wonders who's in charge. Google's SRE book gives the example of saying that the other person is now the incident commander, and waiting for them to agree. [[sre_mi]] Then keep both customers on the same update times. A ServiceNow account role asked this in 2025. [[r_qtam]]" }
       ] },
     { id: "inc-sev", group: "lead", imp: "more", title: "How bad is it? Set the severity", terms: ["case-severity", "sev-business-critical-down", "sev-production-down", "first-response-target"],
       what: "Severity says how much the customer's business is hurt, not how hard the problem is. It decides how fast people respond, so get it right in the first minutes. The table shows AWS's times for a first answer as of December 2026, not times for a fix. [[sup_case]]",

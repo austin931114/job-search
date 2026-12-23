@@ -1856,15 +1856,15 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Agentforce 360 (October 2025) added a builder where you describe the agent you want, and its data layer is Data 360, the new name of Data Cloud. Clean, de-duplicated records matter more once an agent reads them.",
-          "Agents are paid per conversation ($2), per action with Flex Credits ($500 for 100,000 credits, about $0.10 per standard action) or per user, and since September 3, 2026 the Core, Advanced and Max editions ($195, $395 and $550 per user per month) bundle Agentforce, Slack and Flex Credits (as of December 2026).",
-          "Since September 2025 users can't use a connected app that the org has not installed, unless they hold special permissions. An integration that stops working for new users may need an admin to install the app and set its policies."
+          "Agentforce 360 (October 2025) added a builder where you describe the agent you want, and its data layer is Data 360, called Data Cloud until October 14, 2025. Clean, de-duplicated records matter more once an agent reads them.",
+          "Since early September 2025, users can't use a connected app that the org has not installed. Users who had already authorized the app keep it, unless it uses the OAuth device flow, and so do users with the Approve Uninstalled Connected Apps or Use Any API Client permission. An integration that stops working for new users may need an admin to install the app and set who may use it."
         ],
         "tier": "more"
       },
       {
         "h": "Good to know",
         "ul": [
+          "Agents are paid per conversation ($2), per action with Flex Credits ($500 for 100,000 credits, about $0.10 per standard action) or per user, and since September 3, 2026 the Core, Advanced and Max editions ($195, $395 and $550 per user per month) bundle Agentforce, Slack and Flex Credits (as of December 2026).",
           "HubSpot Credits (June 2025) pay for usage-based AI such as Customer Agent and Data Agent, and unused included credits expire each month; Operations Hub is now Data Hub (September 2025).",
           "Salesforce completed its purchase of Informatica, for data integration and data quality, in November 2025."
         ],

@@ -103,6 +103,7 @@
       },
       more: [
         "**How data, AI and support work here.** Data jobs make records agree: Vantage turns meter readings stored in PostgreSQL and SQL Server into monthly power bills [[dc_jobvantage]], and CoreSite keeps its space and power inventory with Tableau or Power BI reports [[dc_jobcoresite]]. Vultr's forward deployed engineers answer strategic customers within 5 minutes, around the clock [[dc_jobvultr]].",
+        "**DRAM, HBM and NAND (More important at Micron).** DRAM is fast working memory that loses its data when the power goes off; HBM (high-bandwidth memory) is DRAM stacked in layers for AI chips. NAND is flash storage that keeps data without power, used in SSDs (solid-state drives) [[dc_mu10q]]. In the quarter that ended December 3, 2026, DRAM was 73% of Micron's revenue, $46.5 billion, and NAND 26%, $16.6 billion [[dc_murem]].",
         "To fit the spoken answer to one employer, put its sentence from \"One sentence for each employer\" in place of the sentence that starts \"That money flows\".",
         {
           title: "One sentence for each employer",
@@ -191,7 +192,7 @@
         "**Generator Tiers are not Uptime tiers (Less important):** since July 1, 2026, new or changed generators at Virginia data centers must meet Tier 4 emission levels, an engine standard, per Loudoun's summary of state guidance [[dc_lcair]].",
         "**What the Loudoun pause covers:** it is retroactive to September 15, 2026 and could affect 33 active applications. It does not cover the Route 28 Tax District or applications that county staff decide, and developers can still apply while staff keep reviewing [[dc_lcpause]].",
         "**Why Loudoun moves carefully:** data centers paid $1.2 billion of property tax in fiscal 2026, 39% of the county budget [[dc_lcdash]].",
-        "**An approval can be undone:** on March 31, 2026 the Court of Appeals of Virginia agreed that three Prince William County rezonings for up to 37 data centers, the Digital Gateway, were void from the start, because the county's notice for the public hearing broke state law [[dc_pwc]].",
+        "**An approval can be undone:** on March 31, 2026 the Court of Appeals of Virginia agreed that three Prince William County rezonings for up to 37 data centers, the Digital Gateway, were void from the start, because the county's notice for the public hearing broke state law [[dc_pwc]]. The county says that after a further Court of Appeals order of July 29, 2026, the land went back to the zoning it had before the vote [[dc_pwcpage]].",
         "**Code editions (Less important):** Virginia still enforces the 2020 National Electrical Code through its 2021 building code, in effect since January 18, 2024 [[dc_dhcd]]."
       ]
     },
@@ -237,7 +238,7 @@
       q: "\"What changed in our industry this year?\"",
       a: "Three things stand out to me. First, AI spending kept climbing. Amazon expects about 220 billion dollars of capital spending in 2026 and Microsoft about 170 billion, and Microsoft said its estimate came in lower because capacity leased from others was delayed. Second, memory became a bottleneck. Micron's revenue for the quarter that ended in early December was 63.6 billion dollars, more than four times a year earlier, and its HBM is sold out for 2027. Third, power became the hard limit in Northern Virginia. PJM's latest capacity auction, posted on December 22, 2026, came up about 16 gigawatts short, Loudoun paused its votes on new data centers in November, and in an opinion dated December 23, 2026 the Supreme Court of Virginia upheld Dominion's GS-5 rate, so from January 2027 large customers pay for most of the power they reserve. So I'd like to ask: how have those limits changed the way your team plans capacity?",
       basis: "sample",
-      s: "dc_amzn dc_msft dc_mu dc_murem dc_pjm2930 dc_lcpause dc_gs5",
+      s: "dc_amzn dc_msft dc_mu dc_murem dc_pjm2930 dc_lcpause dc_gs5 dc_sccgs5",
       deep: [
         "**Nebius and Microsoft (September 8, 2025):** a five-year contract worth about $17.4 billion through 2031, up to about $19.4 billion with more services, from Nebius's Vineland, New Jersey site [[dc_nbms]].",
         "**A support story from PJM:** on July 22 (the post gives no year; the context points to 2026), nearly 3.9 GW of data centers unexpectedly switched from the grid to their backup generators during a routine transmission disturbance, the largest such transfer in PJM's history, and it caused voltage swings. PJM serves about 10 GW of large computational load today and forecasts up to 30 GW more by 2030 [[dc_pjmload]].",

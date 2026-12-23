@@ -3884,7 +3884,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": ["listen backlog", "backlog", "accept queue", "somaxconn"],
     "short": "The queue of new TCP connections that finished the handshake and wait for the program to accept them.",
     "more": "The program asks for a length when it calls `listen`, and the kernel caps it at `net.core.somaxconn`, 4096 on kernels since 5.4 and 128 before. When the queue is full, Linux by default ignores new connections instead of refusing them, and clients retry.",
-    "ex": "During a traffic spike, new connections take an extra 1 to 3 seconds while CPU is low: the app accepts too slowly, the queue overflows, and the clients send their SYN again.",
+    "ex": "During a traffic spike, new connections take an extra 1 to 3 seconds while CPU is low: the app accepts too slowly, the queue overflows, and the handshakes are retried.",
     "test": "`sysctl net.core.somaxconn` shows the cap. The app's own backlog setting must be raised too.",
     "see": ["socket", "ss", "sysctl"],
     "topics": ["linux", "netdeep", "k8s"],

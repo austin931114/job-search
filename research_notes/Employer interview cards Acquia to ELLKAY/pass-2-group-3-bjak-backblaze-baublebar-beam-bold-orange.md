@@ -212,6 +212,10 @@ Nothing new on the analytics loop. No candidate report for any analytics or data
 ### Gaps
 - No analytics or data report in any source searched, and Dataford's page could not be read.
 
+### Review 2026-12-23
+- Nothing in this section was found wrong. The Assistant Designer and Dataford items could not be checked again: Glassdoor refused direct reads on 2026-12-23, and the search budget ran out before another search.
+- Two card errors that this pass did not catch, now fixed in the card: BaubleBar had three remote roles on 2026-12-23, not two (a Senior Merchandising Planner too; Greenhouse board API, https://boards-api.greenhouse.io/v1/boards/baublebar/jobs?content=true, read 2026-12-23), and Glossy's even split between own channels and wholesale describes the collegiate business only (https://www.glossy.co/fashion/fashion-brands-college-fandom-baublebar-collegiate/, 2026-08-20, read 2026-12-23).
+
 ---
 
 ## 4. Beam: Customer Success Manager (US) (row 139)
@@ -279,6 +283,14 @@ Steps Beam prints for the nearest roles (Ashby board, read in full 2026-12-23) [
 - The take-home for any Beam customer success role is not described anywhere public.
 - The two dates for the London CSM review (April or June 2026) could not be checked.
 - No candidate report from a US Beam role.
+
+### Review 2026-12-23
+- Two finals, the claim this pass added: partly confirmed. The London CSM report (search summaries only; Glassdoor refused direct reads and the review page showed a sign-in prompt on 2026-12-23) does describe two final-round interviews after a take-home [candidate reports only]. But the individual finals with the CEO and the CCO are printed only in the four US Founding and Senior Founding Account Manager postings; the three US Account Executive postings list one final round with both; the careers page says the last stage is a conversation with one of Beam's leaders; the older US CSM posting [first pass S60] ended with one final with the COO; and the older UK CSM posting [first pass S61], read in full 2026-12-23, ended with three final culture and values meetings. So two finals is the best guess for the CSM, and who sits in them is not known (Ashby API, https://api.ashbyhq.com/posting-api/job-board/beam-up?includeCompensation=true, and https://beam.org/careers, both read 2026-12-23).
+- The commercial story: confirmed as advice. The posting asks the CSM to build evidence with the Account Manager ahead of conversions, expansions and renewals, and the London report names commercial thinking.
+- "Another Account Manager posting for the Mountain or Pacific time zones": there are exactly four US Account Manager postings, and both West Coast ones (Founding and Senior Founding, 2026-11-13 and 2026-11-20) name the Mountain or Pacific time zones, so that posting is one of them, not a fifth. The three London account manager postings (Account Manager, Senior Account Manager, Strategic Account Manager) print no steps.
+- Is "Beam (UK)" this Beam: yes. Two search summaries of the reviews page (https://www.glassdoor.com.au/Reviews/Beam-UK-Reviews-E3699324.htm, read as search summaries 2026-12-23) list Beam's founder as its CEO.
+- The London CSM rating: one search summary on 2026-12-23 gave it as neutral, which fits "average" above.
+- Names: no Beam executive below the CEO and founders is named in this section or in the card. The postings give the CCO's first name; it is left out.
 
 ---
 
