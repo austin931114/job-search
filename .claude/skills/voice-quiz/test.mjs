@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import net from 'node:net';
+import vm from 'node:vm';
 import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -107,6 +108,35 @@ ok('with no server it writes to ANSWERS_FILE, and a dry run writes nothing', () 
   assert.match(quiz(['start', '--subjects', 'dns', '--count', '1', '--dry-run'], dry), /not recorded \(dry run\)/);
   quiz(['answer', 'C'], dry); quiz(['end'], dry);
   assert.strictEqual(lines(file).length, 1, 'the dry run added nothing');
+});
+ok('a log file named in ANSWERS_FILE wins over the default server', () => {
+  // Only start and end, with nothing answered: even if this rule broke, no test answer could reach a running site.
+  const file = path.join(TMP, 'named.jsonl'), env = { QUIZ_SERVER: '', ANSWERS_FILE: file, QUIZ_SESSION: path.join(TMP, 's5.json') };
+  const out = quiz(['start', '--subjects', 'dns', '--count', '1'], env);
+  assert.ok(out.indexOf('written to ' + file) >= 0, out);
+  quiz(['end'], env);
+  assert.strictEqual(lines(file).length, 0);
+});
+ok('a sure wrong answer is named at the end with the right option, and the links are full addresses', () => {
+  const ctx = { window: {} }, files = { window: {} };
+  vm.createContext(ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'site', 'data', 'files.js'), 'utf8'), files);
+  const F = files.window.DATA_FILES;
+  [].concat(F.base, F.map, F.questions).forEach((f) => { try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'site', f), 'utf8'), ctx); } catch (err) { /* a file in the middle of an edit */ } });
+  const byId = {}; (ctx.window.QUESTIONS || []).forEach((q) => { byId[q.id] = q; });
+  const file = path.join(TMP, 'sure.jsonl'), sess = path.join(TMP, 's6.json');
+  const env = { QUIZ_SERVER: 'http://localhost:9', ANSWERS_FILE: file, QUIZ_SESSION: sess };
+  quiz(['start', '--subjects', 'dns', '--count', '1', '--new'], env);
+  const s = JSON.parse(fs.readFileSync(sess, 'utf8')), item = s.queue[0], q = byId[item.id];
+  const wrong = 'ABCDEFGHIJ'[item.order.findIndex((i) => q.a.indexOf(i) < 0)];
+  const fb = quiz(['answer', wrong, '--sure'], env);
+  assert.match(fb, /^WRONG, although you were sure/m);
+  assert.match(fb, /Progress: 1 of 1 questions, then 1 missed to ask again\./);
+  const out = quiz(['end'], env);
+  assert.match(out, /Wrong although sure/);
+  assert.ok(out.indexOf('- ' + q.id + ': the answer is "') >= 0, out);
+  assert.ok(out.indexOf('On this computer: http://localhost:9/site/quiz.html?ids=' + q.id + '&start=1') >= 0, out);
+  assert.strictEqual(lines(file).length, 1);
 });
 ok('talk asks a guide question, shows the model answer only on request, and brings back a partly', () => {
   const env = { QUIZ_SESSION: path.join(TMP, 's4.json') };

@@ -14,13 +14,14 @@ Verdict words: **Correct**; **Wrong**; **Outdated** (true once, changed in 2025 
 | Tags (lead, T rows) | 12 | 11 | 11 | 0 |
 | Sample answers, links and privacy (lead, S, L and P rows) | 4 | 4 | 4 | 0 |
 | The checkers' main corrections, opened again (lead, V rows) | 19 | 0 | 0 | 0 |
+| Site checks (lead, X rows) | 9 | 1 (the filter, X4) | 1 | 0 |
 | Google Cloud and languages | 110 | 28, plus 12 incomplete | 28, and the 12 filled | 0 (3 unverified, left as cited) |
 | Healthcare data and privacy rules | 129 | 52 | 52 (3 of them by the lead, in files outside the checker's area) | 0 |
 | Ad tech, ecommerce, virtualization, CMMS | 107 | 23 | 17 | 6 |
 | AI coding tools, code review, agent frameworks, PyTorch | 86 | 30 | 29 | 1 |
 | Documentation, consulting and product feedback | 113 | 35 | 29 | 6 |
 | Workplace tools, Power Platform, no-code | 78 | 46 | 46 | 0 |
-| **All** | **698** | **259** | **246** | **13** |
+| **All** | **707** | **260** | **247** | **13** |
 
 Each "Left" item has its reason in its area's table. The main corrections:
 

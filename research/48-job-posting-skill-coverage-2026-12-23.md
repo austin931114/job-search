@@ -311,7 +311,7 @@ To add a skill, add one line to `SKILLS` in the tool: its name, a pattern for th
 
 ## Review 2026-12-23
 
-A second review the same day tried to prove each count, fact and tag wrong. It read every line that the patterns matched for 12 skills (`--show NAME`), and six checkers read the sources behind the 16 sections. Every claim checked is a row in `research_notes/Posting skills second review/findings.md`: 698 in all, of which 259 were wrong, outdated, partly wrong or unsupported; 246 are fixed and 13 are left, each with its reason.
+A second review the same day tried to prove each count, fact and tag wrong. It read every line that the patterns matched for 12 skills (`--show NAME`), and six checkers read the sources behind the 16 sections. Every claim checked is a row in `research_notes/Posting skills second review/findings.md`: 707 in all, of which 260 were wrong, outdated, partly wrong or unsupported; 247 are fixed and 13 are left, each with its reason.
 
 **Counts.** The second check above had fixed patterns that counted the wrong words. Some of the fixed patterns also missed real lines, and the benefits filter dropped every line with the word "insurance", including industry lines such as "healthcare, insurance, or other regulated industries". The tool now keeps those lines and skips only benefit phrases. The counts that changed:
 
