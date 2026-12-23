@@ -1,6 +1,6 @@
 # Group 4: large technology employers (Micron x2, Microsoft, Lumen, NICE), research notes, 2026-12-23
 
-Status of this file: Micron and Microsoft done; Lumen and NICE in progress (see Gaps under each question). Everything was read on 2026-12-23 unless a date says otherwise. Glassdoor refused direct reads (HTTP 403) and Taro showed a bot check, so every Glassdoor and Taro report below was read as a search-result summary and is counted that way. No test question is copied here. Labels: [employer] the employer's own page or posting; [news]; [candidate] candidate report; [third-party] prep site or vendor; [Mandarin] Chinese-language post.
+Status of this file: complete for all five roles (2026-12-23). The five cards built from it are in career-data/interview-prep/: micron-ai-product-engineer.md, micron-industrial-engineer-new-college-grad.md, microsoft-site-procurement-manager.md, lumen-software-engineer-ii-ai-native.md and nice-ai-interactions-engineer-cx.md. Everything was read on 2026-12-23 unless a date says otherwise. Glassdoor refused direct reads (HTTP 403) and Taro showed a bot check, so every Glassdoor and Taro report below was read as a search-result summary and is counted that way. No test question is copied here. Labels: [employer] the employer's own page or posting; [news]; [candidate] candidate report; [third-party] prep site or vendor; [Mandarin] Chinese-language post.
 
 ## 1. Interview steps in order, number of rounds, time to offer
 
@@ -27,7 +27,7 @@ Micron publishes interview advice only for students and new graduates (behaviora
 ### Gaps
 - No report for the exact titles AI Product Engineer, New College Grad Industrial Engineer at Manassas, or Site Procurement Manager.
 - Micron's new college grad flyer and candidate guides are PDFs on assets.micron.com that refused automated reads; they were not read.
-- Lumen and NICE: in progress.
+- Lumen and NICE steps: see sections 5 and 6.
 
 ## 2. What each round tests, and how many reports were used
 
@@ -52,7 +52,12 @@ Micron reports for IE and planning roles ask about projects, lean versus theory 
 - Follow-up depth at Microsoft: the employer says interviewers ask how you would approach a task and want assumptions stated, so expect "what would you do next" follow-ups after each story.
 
 ### Gaps
-- Report counts per role are small: Micron AI Product Engineer 0 exact-title reports (about 6 adjacent data and AI reports); Micron IE about 7 adjacent reports; Microsoft site procurement 0 exact-title reports (about 5 adjacent supply chain and sourcing reports).
+- Final report counts per card (all read as search summaries or visible snippets; none for an exact title):
+  - Micron AI Product Engineer: 13 (9 Glassdoor, 1 Taro, 3 Mandarin), 6 from 2025 or 2026.
+  - Micron New College Grad IE: 14 (10 Glassdoor, of them 1 from another fab; 2 other, Taro and a TSMC question page; 2 Mandarin), 6 from 2025 or 2026.
+  - Microsoft Site Procurement Manager: 6 Glassdoor, 2 from 2026. The 2 Mandarin Microsoft posts found are for PM roles from 2019 to 2021 and were not used.
+  - Lumen Software Engineer II: 13 (9 Glassdoor, 2 PracHub, 2 1point3acres snippets), 4 from 2025 or 2026. The March 2025 Glassdoor and PracHub reports may be the same interview.
+  - NiCE AI Interactions Engineer: 12 Glassdoor (8 NiCE, 4 Cognigy), 5 from 2025 or 2026; no Mandarin post found.
 
 ## 3. Micron specifics: recorded interview, online test, panel; the AI product engineer and the fab IE
 

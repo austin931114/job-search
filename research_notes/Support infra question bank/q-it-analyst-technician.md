@@ -165,33 +165,33 @@ By topic tag (a row can carry several tags):
 
 | Tag | Count | Tag | Count |
 |---|---|---|---|
-| ts-method | 13 | net-dhcp | 2 |
+| ts-method | 12 | net-dhcp | 2 |
 | beh-story | 8 | net-ip-subnet | 2 |
-| cust-angry | 7 | net-vpn-firewall | 2 |
+| cust-angry | 6 | net-vpn-firewall | 2 |
 | beh-resume | 6 | itil-ticket | 2 |
 | net-tools | 5 | it-security | 2 |
-| cust-priority | 5 | auth | 2 |
+| cust-priority | 4 | auth | 2 |
 | cust-explain | 4 | product | 2 |
 | it-remote | 4 | beh-learn | 2 |
 | hw-pc | 3 | net-dns | 2 |
 | win-ad | 3 | net-wifi | 1 |
 | m365 | 3 | security | 1 |
 | beh-why | 3 | cust-roleplay | 1 |
-| incident | 4 | beh-onboard | 1 |
+| incident | 3 | beh-onboard | 1 |
 | win-os | 2 | other (vip-support, virtualization, change-mgmt, hris) | 1 each |
 
 Not seen at all in 2024 to 2026 rows: db-sql (only older IT-O6), cust-unknown (only older rows), linux topics, cloud topics.
 
 ## 5. Depth notes (the 8 most frequent tags)
 
-The 8 most frequent tags are ts-method, beh-story, cust-angry, beh-resume, net-tools, cust-priority, cust-explain and it-remote (incident ties it-remote at 4 and is folded into ts-method and cust-priority below). Short notes on win-ad and m365 follow because the brief names them.
+The 8 most frequent tags are ts-method, beh-story, cust-angry, beh-resume, net-tools, cust-priority, cust-explain and it-remote. Incident (3) is folded into ts-method and cust-priority below. Short notes on win-ad and m365 follow because the brief names them.
 
-1. ts-method (13). The opening is a plain symptom: no power (IT-02), black screen with power (IT-21), no internet (IT-08, IT-42), office outage (IT-01, IT-18), blue screen (IT-32), slow PC (IT-47), one user without Wi-Fi (IT-41). Reported follow-ups: no internet, then "which command shows the full IP configuration, mask included" (IT-42, 3 of 134 vendor interviews); VPN with no internal subnets, then separating routing from DNS from split tunnel, then the VPN client settings, then explaining it to a non-technical user (IT-40). In a school district panel each supervisor asked one technical question about common school problems, to see how the candidate thinks (Dallas ISD, IT-21). The older Orange County elections office report (IT-O18, 2022) shows a full chain in one panel: define AD, then a command-prompt task, then a slow computer, then a wired PC with no internet. Depth: one or two steps past the symptom. Interviewers grade the order of checks (physical, then local settings, then network, then escalate) more than internals. One MSP replaced talk with practice: a remote session working tickets on a real PC (IT-27).
+1. ts-method (12). The opening is a plain symptom: no power (IT-02), black screen with power (IT-21), no internet (IT-08, IT-42), office outage (IT-01, IT-18), blue screen (IT-32), slow PC (IT-47), one user without Wi-Fi (IT-41). Reported follow-ups: no internet, then "which command shows the full IP configuration, mask included" (IT-42, 3 of 134 vendor interviews); VPN with no internal subnets, then separating routing from DNS from split tunnel, then the VPN client settings, then explaining it to a non-technical user (IT-40). In a school district panel each supervisor asked one technical question about common school problems, to see how the candidate thinks (Dallas ISD, IT-21). The older Orange County elections office report (IT-O18, 2022) shows a full chain in one panel: define AD, then a command-prompt task, then a slow computer, then a wired PC with no internet. Depth: one or two steps past the symptom. Interviewers grade the order of checks (physical, then local settings, then network, then escalate) more than internals. One MSP replaced talk with practice: a remote session working tickets on a real PC (IT-27).
 2. beh-story (8). Tell me about a time: a difficult customer (IT-04, IT-05), a difficult colleague (IT-07), working alone (IT-13), teamwork (IT-24), feedback (IT-25), a phone walk-through (IT-17). Fort Zumwalt reported STAR questions by name (IT-22). No follow-up chains were reported. Government panels ask set questions in a fixed order (Fairfax hands out the list 15 minutes before; Virginia state policy requires the same questions for every applicant, section 6), so expect little probing and prepare complete STAR answers that stand alone.
-3. cust-angry (7). Asked as a one-line prompt: "a client is upset" (IT-29), "a difficult customer situation" (IT-04), "a troubled customer" (IT-05), a VIP in a panic who says everything is down (IT-46). No follow-ups reported. The VIP prompt adds a second layer: calm the person while still moving the fix forward.
+3. cust-angry (6). Asked as a one-line prompt: "a client is upset" (IT-29), "a difficult customer situation" (IT-04), "a troubled customer" (IT-05), a VIP in a panic who says everything is down (IT-46). No follow-ups reported. The VIP prompt adds a second layer: calm the person while still moving the fix forward.
 4. beh-resume (6). "Your customer service experience" (IT-10, IT-28), "your help desk work" (IT-19), "experience that fits this position" (IT-20), "your current role" (IT-30). For a career changer from AI and data engineering, this is where the panel decides whether the background counts; Fairfax's supplemental questions also count years of help desk, device and ITSM experience separately (section 6).
 5. net-tools (5). What ipconfig is (IT-22), what to do first in an outage (IT-01), no internet (IT-08, IT-42), office network down (IT-18). The deepest reported step is naming ipconfig /all for the full configuration including the subnet mask (IT-42). No ping, tracert or nslookup chain was reported in a 2024 to 2026 snippet.
-6. cust-priority (5). The single most repeated vendor item: rank competing tickets by urgency, impact and SLA (IT-33, 7 of 134 interviews), with follow-ups on many requests at once and on breaking ties. The clinician lockout versus possible data loss case (IT-34, 5 of 134) adds "what do you tell each user." A school district asked plainly how you manage your time (IT-23). Depth: name the criteria (impact, urgency, SLA, safety), then say how you communicate with the user who waits.
+6. cust-priority (4). The single most repeated vendor item: rank competing tickets by urgency, impact and SLA (IT-33, 7 of 134 interviews), with follow-ups on many requests at once and on breaking ties. The clinician lockout versus possible data loss case (IT-34, 5 of 134) adds "what do you tell each user." A school district asked plainly how you manage your time (IT-23). Depth: name the criteria (impact, urgency, SLA, safety), then say how you communicate with the user who waits.
 7. cust-explain (4). Walk someone through a fix by phone (IT-17); reach executives (IT-06, the reported answer was booking time through the executive's assistant); explain a DNS-over-VPN failure in plain words (IT-40 follow-up); tell two users different news (IT-34). Older Fairfax County Public Schools asked how to make technical processes clear to people who are not tech savvy (IT-O3).
 8. it-remote (4). Phone walk-through (IT-17), hands-on remote ticket work (IT-27), VPN (IT-40), guiding a user with no internet (IT-42). Depth is practical, not theoretical: can you lead a user through steps they can follow.
 
