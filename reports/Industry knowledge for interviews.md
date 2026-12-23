@@ -12,7 +12,7 @@ Facts are labeled the same way in every section. A fact seen only in a search en
 
 | Industry | Employers and applications | Industry tag | Why this tag |
 |---|---|---|---|
-| Fintech, payments, lending, crypto, identity fraud and insurance | 11 employers, 17 applications, plus Lendistry approved | More important | Many applications, and two local employers (Capital One and Navy Federal) |
+| Fintech, payments, lending, crypto, identity fraud and insurance | 11 employers, 17 applications, plus Lendistry approved | More important | 17 applications across payments, lending, identity and insurance, and two local employers (Capital One and Navy Federal) |
 | Cloud, data centers and chips | 11 employers, 14 applications, including the AWS Support Engineer II process | More important | The AWS technical interviews are the nearest; power limits tie this group to Loudoun County |
 | B2B SaaS and developer tools | About 26 employers with saved postings (29 in the notes) | More important | The most employers; Clipboard's take-home uses its marketplace numbers |
 | Healthcare and health data | 10 employers, including Clipboard at the take-home stage | More important | HIPAA applies to almost every interview, and the big data rules start in 2027 |
@@ -23,7 +23,7 @@ Facts are labeled the same way in every section. A fact seen only in a search en
 
 The tags work at two levels. The industry tag says whether to study the industry before an interview is booked. Inside each section, every item has its own tag: **More important** means named in the postings or shared by several employers, so know it without notes; **Less important** means know it in one or two sentences; **Can skip** means background that would rarely change an answer. Item tags rank items within their industry, so a More important item in adtech still waits until an adtech interview is booked.
 
-The two live processes set the starting point. The AWS Support Engineer II technical interviews make the cloud section the first to study, above all its money, its power limits and its 60-second answer. Clipboard's take-home makes the marketplace numbers in the SaaS section (fill rate and take rate) and the healthcare staffing context the next.
+The two live processes set the starting point. The AWS Support Engineer II technical interviews make the cloud section the first to study, above all its money, its power limits and its 60-second answer. Clipboard's take-home puts the marketplace numbers in the SaaS section (fill rate and take rate) and the staffing context in the healthcare section next.
 
 ## Fintech, payments, lending, crypto, identity fraud and insurance: approve good customers, stop fraud, explain every decision
 

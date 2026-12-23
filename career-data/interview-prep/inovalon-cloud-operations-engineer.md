@@ -5,11 +5,11 @@
 **Report:** [075](../reports/075-inovalon-2026-12-22.md)
 **Tracker:** #75, score 3.5/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 5 Glassdoor reviews (read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 2 other candidate reports (2024 reports summarized on PracHub), 2 employer pages, 7 news and other (7 candidate reports in all, 1 of them from 2025 or 2026)
+**Sources:** 6 Glassdoor reviews (read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (2 searches on 2026-12-23, none found), 2 other candidate reports (2024 reports summarized on PracHub), 2 employer pages, 8 news and other (8 candidate reports in all, 1 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: Inovalon publishes no interview steps; 7 candidate reports, all for software, internship or non-engineering roles, none for cloud, SRE or DevOps work, and only 1 from 2025.
+**Evidence strength:** Weak: Inovalon publishes no interview steps; 8 candidate reports, all for software, engineering management, internship or non-engineering roles, none for cloud, SRE or DevOps work, and only 1 from 2025. Mandarin sources searched 2026-12-23, none found.
 
-**Level and location (read first):** the title and pay read mid-level, but the body is written for a senior engineer. The posting asks for a minimum of 3 years, carries no level tag, and pays $94,000 to $131,000 with no bonus shown, while Inovalon's tagged Senior (L4) developer postings ask for 5+ years and Staff (L5) postings for 8+ (as of 2026-12-23; [2]). The body still calls the person "a Senior Software Reliability Engineer" ([1]). Ask the recruiter which level the loop is for. The job is remote, but people within 40 miles of an office in Tampa FL, Canonsburg PA or Bowie MD (the form also names Minneapolis MN) work in that office on Tuesdays and Wednesdays (as of 2026-12-18; [1]). The evaluation report found you live outside that radius; confirm how Inovalon measures it, since a hybrid office job would fail your location rule (see report 075).
+**Level and location (read first):** the title and pay read mid-level, but the body is written for a senior engineer. The posting asks for a minimum of 3 years, carries no level tag, and pays $94,000 to $131,000 with no bonus shown, while Inovalon's tagged Senior (L4) developer postings ask for 5+ years and Staff (L5) postings for 8+ (as of 2026-12-23; [2]). The body still calls the person "a Senior Software Reliability Engineer" (as of 2026-12-18; [1]). Ask the recruiter which level the loop is for. The job is remote, but people within 40 miles of an office in Tampa FL, Canonsburg PA or Bowie MD (the form also names Minneapolis MN) work in that office on Tuesdays and Wednesdays (as of 2026-12-18; [1]). The evaluation report found you live outside that radius; confirm how Inovalon measures it, since a hybrid office job would fail your location rule (see report 075).
 
 ## The 15-minute version (More important)
 
@@ -21,30 +21,30 @@
 
 ## Interview steps, in order (More important)
 
-Typical: not published. Glassdoor's average for all Inovalon interviews is 21 days, read as a search summary ([7]) [candidate reports only]; PracHub's guide says three to four weeks from recruiter screen to final panel, without a source ([8]). The February 2025 report had 2 rounds ([7]) [candidate reports only, 1 of 7]. No report covers cloud, SRE or DevOps; the rows come from software, internship and non-engineering reports.
+Typical: not published. Glassdoor's average for all Inovalon interviews is 21 days, read as a search summary (as of 2026-12-23, date read; [7]) [candidate reports only]; PracHub's guide says three to four weeks from recruiter screen to final panel, without a source (as of 2026-10-02; [8]). The February 2025 report had 2 rounds (as of 2025-02; [7]) [candidate reports only, 1 of 8]. A July 2022 engineering manager loop in New York had three rounds: an internal recruiter, the hiring manager, then three interviews with three different team members, and ended in an offer (as of 2022-07; [12]) [candidate reports only, 1 of 8]. Comparably's summary gives an average of 3 rounds, with most candidates hearing back within a week (as of 2026-12-23, date read; [13]). No report covers cloud, SRE or DevOps; the rows come from software, engineering management, internship and non-engineering reports.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | HR or recruiter screen | One-on-one; length not reported | HR | Fit | [7] candidate report (non-engineering role) |
-| 2 | Hiring manager talk | Not reported; one 2024 candidate expected 30 minutes with the manager and got a technical interview with a contract engineer instead, camera off | Hiring manager, or an engineer | Experience and technical depth | [7] [8] candidate reports |
-| 3 | Online test | Codility, for an internship only; data structures, algorithms and APIs (topics only) | None | Coding | [7] candidate report (internship, undated) |
-| 4 | Technical round | A 45-minute technical quiz with a principal engineer, camera off (Staff Software Engineer, 2024); a backend API task in JavaScript plus a debugging exercise (2025) | Principal or senior engineer | Technical depth and debugging | [8] [7] candidate reports (software roles) |
-| 5 | Panel | Behavioral and resume-based technical questions (Bowie, undated); "group panel interview" is listed as a stage for software engineers | Several interviewers | Behavior and depth on your CV | [7] candidate reports |
+| 1 | HR or recruiter screen | One-on-one; length not reported | HR | Fit | candidate report, non-engineering role, undated (as of 2026-12-23, date read; [7]); an internal recruiter first in an engineering manager loop (as of 2022-07; [12]) |
+| 2 | Hiring manager talk | Not reported; one 2024 candidate expected 30 minutes with the manager and got a technical interview with a contract engineer instead, camera off | Hiring manager, or an engineer | Experience and technical depth | candidate reports (as of 2024; [8]) (as of 2026-12-23, date read; [7]); the hiring manager second in an engineering manager loop (as of 2022-07; [12]) |
+| 3 | Online test | Codility, for an internship only; data structures, algorithms and APIs (topics only) | None | Coding | candidate report, internship, undated (as of 2026-12-23, date read; [7]) |
+| 4 | Technical round | A 45-minute technical quiz with a principal engineer, camera off (Staff Software Engineer, 2024); a backend API task in JavaScript plus a debugging exercise (2025) | Principal or senior engineer | Technical depth and debugging | candidate reports, software roles (as of 2024; [8]) (as of 2025-02; [7]) |
+| 5 | Panel | Behavioral and resume-based technical questions (Bowie, undated); "group panel interview" is listed as a stage for software engineers; three interviews with three different team members (engineering manager, 2022-07) | Several interviewers | Behavior and depth on your CV | candidate reports (as of 2026-12-23, date read; [7]) (as of 2022-07; [12]) |
 
 ## What each round tests, and how to prepare (More important)
 
 ### HR or recruiter screen (More important)
-- What they probe: not reported in detail; one non-engineering report describes an HR one-on-one, then the hiring manager ([7]) [candidate reports only, 1 of 7].
+- What they probe: not reported in detail; one non-engineering report describes an HR one-on-one, then the hiring manager (undated; as of 2026-12-23, date read; [7]) [candidate reports only, 1 of 8].
 - Likely questions [inferred from JD]: Which level are you looking for? Are you comfortable with on-call outside business hours, including weekends and holidays? How much hands-on AWS have you done? Where do you live relative to our offices?
 - Follow-up depth: not reported.
 - What a strong answer shows:
-  - You ask which level the loop is for, since the body says senior while the pay and years read mid-level ([1], [2]).
+  - You ask which level the loop is for, since the body says senior while the pay and years read mid-level (as of 2026-12-18; [1]) (as of 2026-12-23; [2]).
   - An honest yes or no on on-call, then: how often the rotation comes round, and whether there is a second person on call.
-  - Pay: posted $94,000 to $131,000 ([1]); the form had no salary question.
+  - Pay: posted $94,000 to $131,000 (as of 2026-12-18; [1]); the form had no salary question.
 
 ### Hiring manager or technical round (More important)
-- What they probe [inferred from JD]: AWS infrastructure, networking, storage and security; governance and standards; Terraform; CI/CD through Azure DevOps or Azure Pipelines; scripting; observability; Windows and Linux operations; backup and DR; cost ([1]).
-- Questions reported at Inovalon, all for software roles: which .NET version the candidate had used, in a technical interview that replaced the expected manager talk (2024; [8]) [candidate reports only, 1 of 7]; a 45-minute technical quiz with a principal engineer whose title mentions reverse system design (2024; [8]) [candidate reports only, 1 of 7]; a backend API task plus a debugging exercise (2025; [7]) [candidate reports only, 1 of 7].
+- What they probe [inferred from JD]: AWS infrastructure, networking, storage and security; governance and standards; Terraform; CI/CD through Azure DevOps or Azure Pipelines; scripting; observability; Windows and Linux operations; backup and DR; cost (as of 2026-12-18; [1]).
+- Questions reported at Inovalon, all for software roles: which .NET version the candidate had used, in a technical interview that replaced the expected manager talk (as of 2024; [8]) [candidate reports only, 1 of 8]; a 45-minute technical quiz with a principal engineer whose title mentions reverse system design (as of 2024; [8]) [candidate reports only, 1 of 8]; a backend API task plus a debugging exercise (as of 2025-02; [7]) [candidate reports only, 1 of 8].
 - Likely questions [inferred from JD and report 075]:
   - An instance in a private subnet cannot reach the internet. Walk me through why.
   - Review a Terraform plan for a VPC. What do you check before you apply? What is true after an apply that stops halfway?
@@ -61,7 +61,7 @@ Typical: not published. Glassdoor's average for all Inovalon interviews is 21 da
   - Stories: [Capacity] Platform capacity at Volvo Cars; [Performance] Warehouse performance at Yatta Ops.
 
 ### Incident and on-call round (More important)
-- What they probe [inferred from JD]: incident response with a calm, systematic approach; on-call outside business hours, with resolution in line with defined SLAs; working with application, product and security teams ([1]). No reports either way.
+- What they probe [inferred from JD]: incident response with a calm, systematic approach; on-call outside business hours, with resolution in line with defined SLAs; working with application, product and security teams (as of 2026-12-18; [1]). No reports either way.
 - Likely questions [inferred from JD]: Walk me through an incident you handled. A service is down at 2 a.m.; what do you do in the first 15 minutes? How do you write the review afterwards?
 - Follow-up depth: not reported.
 - What a strong answer shows:
@@ -70,18 +70,18 @@ Typical: not published. Glassdoor's average for all Inovalon interviews is 21 da
   - Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (systematic troubleshooting); [Capacity] Platform capacity at Volvo Cars.
 
 ### Panel (More important)
-- What they probe: a Bowie panel mixed behavioral questions with technical questions about the resume (undated; [7]) [candidate reports only, 1 of 7]. Every Inovalon posting lists the same competencies, so expect questions on them ([1], [2]) [inferred from JD].
-- Likely questions [inferred from JD]: learning agility; leading through cross-functional work; working through differing viewpoints; adapting to changing priorities; creative thinking; analysis ([1]).
+- What they probe: a Bowie panel mixed behavioral questions with technical questions about the resume (undated; as of 2026-12-23, date read; [7]) [candidate reports only, 1 of 8]. An engineering manager loop ended with three interviews, each with a different team member (as of 2022-07; [12]) [candidate reports only, 1 of 8]. Every Inovalon posting lists the same competencies, so expect questions on them (as of 2026-12-23; [1], [2]) [inferred from JD].
+- Likely questions [inferred from JD]: learning agility; leading through cross-functional work; working through differing viewpoints; adapting to changing priorities; creative thinking; analysis (as of 2026-12-18; [1]).
 - Follow-up depth: not reported.
 - What a strong answer shows: one story per competency, each with a number, and every line of your CV known well enough to go two levels deep.
 
 ### Online test (Less important)
-- Reported only for an internship: Codility, on data structures, algorithms and APIs (undated; [7]) [candidate reports only, 1 of 7]. The posting names no test; no reports either way for this role. If the recruiter names one, practice that kind (the `tests` and `scripts` subjects).
+- Reported only for an internship: Codility, on data structures, algorithms and APIs (undated; as of 2026-12-23, date read; [7]) [candidate reports only, 1 of 8]. The posting names no test; no reports either way for this role. If the recruiter names one, practice that kind (the `tests` and `scripts` subjects).
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
 
-- Stated values: Inovalon's own values page could not be read. Employee reviews, read as search summaries, name Integrity, Nimbleness, Service, Passion, Innovation, Respect and Excellence ([9]) [employee reviews only].
+- Stated values: Inovalon's own values page could not be read. Employee reviews, read as search summaries, name Integrity, Nimbleness, Service, Passion, Innovation, Respect and Excellence (as of 2026-12-23, date read; [9]) [employee reviews only].
 - What the round looks for: every posting ends with the same competency list: learning agility, leadership through cross-functional collaboration, working through differing viewpoints, adapting to changing priorities, creative thinking and analytical skills (as of 2026-12-23; [1], [2]). Style: not reported; use STAR.
 - Stories to have ready:
   - [Capacity] Platform capacity at Volvo Cars: platform operations for other teams (Service, Nimbleness).
@@ -91,10 +91,10 @@ Typical: not published. Glassdoor's average for all Inovalon interviews is 21 da
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells: health care data and software from Bowie, Maryland. The Inovalon ONE Platform serves more than 50,000 organizations across providers, payers, pharmacies and life sciences, with data on 92 billion medical events and 414 million unique lives (as of 2025-08; [3]). Private since November 2021 under a group led by Nordic Capital with Insight Partners ([4]); Nordic Capital still lists it, with 1,725 employees (as of 2026-12-23; [5]), while Wikipedia gives about 2,500 (no year; [4]).
-- (More important) The team: on a board of 53 jobs, this is the only cloud, SRE, DevOps or platform job, and the only one in Information Technology (as of 2026-12-23; [2]). It supports Inovalon's commercial cloud platforms, mainly on AWS, with application engineering, product and security ([1]). Inovalon's tagged developer postings name AWS managed services, containers, Kubernetes and Terraform ([2]), so the teams this role supports probably run containers [inferred].
-- (More important) News: Adam Kansler was appointed CEO in January 2025, succeeding founder Keith Dunleavy ([4]); agentic AI prior authorization with Google Cloud (2025-08; [3]); Great Place To Work certification for 2025 (2025-05; [11]); a data offering on Snowflake (2025-09; [10]); a definitive agreement to acquire DrFirst, backed by Nordic Capital, with no price or closing date given (2026-11; [6]). Ownership change: none found. Layoffs: the search could not run, so unknown.
-- Rules in the work: the posting requires following all confidentiality and HIPAA requirements, a clause found in nearly every posting on the board ([1], [2]).
+- (More important) What it sells: health care data and software from Bowie, Maryland. The Inovalon ONE Platform serves more than 50,000 organizations across providers, payers, pharmacies and life sciences, with data on 92 billion medical events and 414 million unique lives (as of 2025-08; [3]). Private since November 2021 under a group led by Nordic Capital with Insight Partners (as of 2026-12-23, date read; [4]); Nordic Capital still lists it, with 1,725 employees (as of 2026-12-23; [5]), while Wikipedia gives about 2,500 (no year; as of 2026-12-23, date read; [4]).
+- (More important) The team: on a board of 53 jobs, this is the only cloud, SRE, DevOps or platform job, and the only one in Information Technology (as of 2026-12-23; [2]). It supports Inovalon's commercial cloud platforms, mainly on AWS, with application engineering, product and security (as of 2026-12-18; [1]). Inovalon's tagged developer postings name AWS managed services, containers, Kubernetes and Terraform (as of 2026-12-23; [2]), so the teams this role supports probably run containers [inferred].
+- (More important) News: Adam Kansler was appointed CEO in January 2025, succeeding founder Keith Dunleavy (as of 2026-12-23, date read; [4]); agentic AI prior authorization with Google Cloud (2025-08; [3]); Great Place To Work certification for 2025 (2025-05; [11]); a data offering on Snowflake (2025-09; [10]); a definitive agreement to acquire DrFirst, backed by Nordic Capital, with no price or closing date given (2026-11; [6]). Ownership change: none found (as of 2026-12-23). Layoffs: the search could not run, so unknown.
+- Rules in the work: the posting requires following all confidentiality and HIPAA requirements, a clause found in nearly every posting on the board (as of 2026-12-23; [1], [2]).
 
 ## Five questions to ask (More important)
 
@@ -155,3 +155,5 @@ Missing from the site:
 9. Glassdoor, Inovalon employee reviews that name the values (2 reviews, read as search summaries): https://www.glassdoor.de/Bewertungen/Bewertungen-Inovalon-E159289-RVW19023830.htm, https://www.glassdoor.de/Bewertungen/Bewertungen-Inovalon-E159289-RVW5042404.htm, read 2026-12-23. news and other
 10. Business Wire (via FinancialContent), Inovalon data and analytics offering on Snowflake, https://www.financialcontent.com/article/bizwire-2025-9-30-inovalon-launches-new-data-and-analytics-offering-on-snowflake-ai-data-cloud-for-healthcare-and-life-sciences, 2025-09-30, read 2026-12-23. news
 11. Business Wire, Inovalon Great Place To Work certification for 2025, https://www.businesswire.com/news/home/20250505266592/en, 2025-05-05, read as a search summary 2026-12-23. news
+12. Glassdoor, Inovalon interview reviews found by the Mandarin searches (an engineering manager loop in New York, 2022-07; older reports for other roles), https://www.glassdoor.fr/Entretien/Inovalon-Entretien-E159289-RVW80011401.htm, https://www.glassdoor.sg/Interview/Inovalon-Interview-E159289-RVW21092890.htm, https://www.glassdoor.co.uk/Interview/Inovalon-Interview-E159289-RVW8828116.htm and https://www.glassdoor.co.nz/Interview/Inovalon-Interview-E159289-RVW67188927.htm, read as search summaries 2026-12-23 (details could not be tied to single review links). candidate report
+13. Comparably, "Inovalon Interviews" (average rounds and reply time), https://www.comparably.com/companies/inovalon/interviews, read as a search summary 2026-12-23 (a direct read returned 403). other (aggregate)
