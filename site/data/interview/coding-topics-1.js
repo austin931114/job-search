@@ -171,7 +171,7 @@
       ],
       breaks: [
         "**Adding up daily active users for a week.** A user active on three days counts three times.",
-        "**`COUNT(DISTINCT ...) OVER`.** It is an error in PostgreSQL and SQLite (tested), and SQL Server and MySQL do not allow it either. [[ms-over]] DuckDB and Snowflake do. [[sf-count]] In DuckDB, a 6-day `RANGE` frame gave the right counts, but only on days that had events (tested), so the spine is still needed.",
+        "**`COUNT(DISTINCT ...) OVER`.** It is an error in PostgreSQL and SQLite (tested), and SQL Server and MySQL do not allow it either. [[ms-over]] [[mysql-window]] DuckDB and Snowflake do. [[sf-count]] In DuckDB, a 6-day `RANGE` frame gave the right counts, but only on days that had events (tested), so the spine is still needed.",
         "**`ROWS BETWEEN 6 PRECEDING` when days are missing.** It counts the last 7 rows, not the last 7 days. Fill the days from a date spine first.",
         "**Pairing every in with the next row.** A missed punch pairs an in with the next in. Check that the next row is an out, and list the ones that are not."
       ],
@@ -323,14 +323,15 @@
       a: "I number each customer's loans with ROW_NUMBER, partitioned by customer and ordered by open date from newest to oldest, then by loan id from highest to lowest as a tie-breaker, and keep row number 1. The tie-breaker matters: without it, two loans on the same date come back in any order, and the answer can change from one run to the next. The other common answer, a join to the maximum open date per customer, returns both tied loans; on my sample, customer 8 came back twice. That might be what they want, so I ask. In PostgreSQL, DISTINCT ON with the same order is a shorter way to write it. The same pattern answers the current follows from a log of follow and unfollow events: keep each pair's latest event, then count the ones whose action is follow.",
       basis: "know",
       s: "p-remitly p-prachub-de3 p-iq-coinbase pg-merge sf-merge pg-window",
-      terms: ["upsert", "snowflake-nondeterministic-merge", "scd-type-2", "window-function"],
+      terms: ["upsert", "snowflake-nondeterministic-merge", "scd-type-2", "window-function", "sql-qualify"],
       see: "bi#t-incremental bi#t-scd",
       deep: [
+        "**`QUALIFY` in a warehouse.** Snowflake, BigQuery and DuckDB filter on a window result directly: `QUALIFY ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY opened_at DESC, loan_id DESC) = 1` returned loans 2, 4 and 5 in DuckDB 2.0.1, and PostgreSQL 16 and SQLite rejected it (tested). [[sf-qualify]] Use the subquery when you do not know the engine.",
         "**Two rows that MERGE would change.** PostgreSQL's manual says a later attempt to change a row already changed by the same MERGE causes an error, and that you should make the join give at most one candidate row per target row. [[pg-merge]]",
         "**Insert and delete in one statement.** A MERGE can also delete with `WHEN MATCHED AND ... THEN DELETE`, which is how a cumulative table can drop closed accounts in the same pass. [[pg-merge]]"
       ] },
     { id: "speed", group: "sql", imp: "more", title: "Speed follow-ups: one pass, CTEs and correlated subqueries",
-      why: "Optimization is 7 of 87 SQL questions, and CTE or subquery questions 6 (our count). A Meta data engineer prep page lists rewriting a large query to scan its tables fewer times (SQL-035) [[p-prachub-de2]]; Visa's big data round asked about subqueries, CTEs and correlated subqueries (SQL-071) [[c-visa]]; Amazon's data engineer screen asked how you optimize a query (SQL-016). [[c-amzn-de]] Reading plans and indexes is in the database guide, and warehouse cost in the BI guide.",
+      why: "Optimization is 7 of 87 SQL questions, and CTE or subquery questions 6 (our count). A Meta data engineer prep page lists rewriting a large query to scan its tables fewer times (SQL-035) [[p-prachub-de2]]; Visa's big data round asked about subqueries, CTEs and correlated subqueries (SQL-071) [[c-visa]]; Amazon's data engineer elimination round asked how you optimize a query (SQL-016). [[c-amzn-de]] Reading plans and indexes is in the database guide, and warehouse cost in the BI guide.",
       what: "When they ask whether it can be faster, look for the same table read several times, a subquery that runs once per row, and work the database cannot skip. Rewrite it to one pass, show the plan, and prove the result did not change.",
       more: [
         { title: "Three scans become one (tested)",

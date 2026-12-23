@@ -341,13 +341,13 @@
         head: ["Part", "What to know"],
         rows: [
           ["Time per answer", "Set by the employer: preparation from none to 5 minutes or unlimited, and retakes on or off [[hv_explain]]. In HireVue's own study, candidates used about 1 minute 45 seconds of a 3-minute limit [[liff]]"],
-          ["Scoring", "Rev.ai turns speech into text. A model built on RoBERTa then rates 19 competency models on 5-level scales, agreeing with expert raters at a correlation of 0.69. Short or unclear answers go to a person, and you can opt out of AI scoring [[hv_explain]]"],
-          ["Fairness", "Models are retrained yearly and must pass the four-fifths rule: no group's pass rate may fall below 80% of the highest group's [[hv_explain]]"],
-          ["Proctoring", "Since November 2026, fraud detection for browser switching, pasting from AI tools and live AI answer writing [[hv_fraud hv_cheat]]"],
-          ["Retakes", "The employer's decision. Resetting a deadline does not add attempts [[hv_retake]]"]
+          ["Scoring", "Rev.ai turns speech into text. Then one of 19 competency models, built on RoBERTa, scores each answer on a 5-level scale, with an average correlation of 0.69 with expert raters. Short or unclear answers go to a person, and you can opt out of AI scoring [[hv_explain]]"],
+          ["Fairness", "Models are retrained about yearly and must pass the four-fifths rule: no group's pass rate may fall below 80% of the highest group's [[hv_explain]]"],
+          ["Proctoring", "HireVue already flags browser switching, pasting from AI tools and live AI answer writing. In November 2026 it added ID checks with a live face check, and IP and VPN signals. A flag goes to a person [[hv_fraud hv_cheat]]"],
+          ["Retakes", "The employer's decision: retakes are a setting that it turns on or off [[hv_explain]]"]
         ]
       },
-      why: "Hilton puts HireVue first in about 6 candidate reports [[hilton_gd]]. UnitedHealth Group's own pages describe recorded questions of up to 3 minutes, up to 3 takes in most cases, and review by a person [[uhg_hire uhg_video]]. Sovos lists a video step [[sovos_job]].",
+      why: "Hilton puts HireVue first in about 6 candidate reports [[hilton_gd]]. UnitedHealth Group's own pages describe recorded answers of up to 3 minutes, which in most cases you can re-record up to 3 times, reviewed by a person [[uhg_hire uhg_video]]. Sovos lists a video step [[sovos_job]], and an April 2026 applicant describes a self-paced recorded video after its aptitude test (a candidate report) [[sovos_gd]].",
       more: [
         { title: "The shape of a 90-second answer", items: [
           "Situation, about 15 seconds: where, when, and what was at stake.",
@@ -356,21 +356,24 @@
           "Result, about 20 seconds: what changed, with a number, and what you learned."
         ] },
         "**Clean audio is part of the score.** HireVue reports a word error rate under 10% for US English, against 15 to 25% for other services it tested, and a transcription error goes straight into the score. [[hv_explain]]",
-        "**What changed in 2025 and 2026.** Interview Insights in October 2025, the purchase of Hireguide in March 2026, an AI Interviewer in June 2026 that asks follow-ups and scores on a 1 to 5 rubric, with an opt-out, and the fraud detection in November 2026. [[hv_insights hv_hireguide hv_aiint hv_fraud]]"
+        "**What changed in 2025 and 2026.** Interview Insights in October 2025, and the purchase of Hireguide in March 2026 [[hv_insights hv_hireguide]]. In June 2026 an AI Interviewer: a two-way voice conversation, not a recording, that asks follow-ups and scores on a 1 to 5 rubric, a meets-or-not check or HireVue's competencies, with an opt-out and paths without AI [[hv_aiint_pr hv_aiint]]. In November 2026 the ID checks [[hv_fraud]].",
+        "**Ask for feedback.** Employers can turn on HireVue's Candidate Feedback Report, and HireVue's sample email offers feedback on request, so ask the recruiter for it. [[hv_explain]]"
       ],
       breaks: [
         "Answers that are too short, which the AI doesn't score at all.",
         "Long silences, or reading a script.",
         "Spending retakes on small slips.",
         "Switching tabs or using AI tools.",
-        "Asking for an accommodation after starting. The request button comes before the interview."
+        "Asking for an accommodation after starting. In HireVue's sample notice the request button comes before the interview. [[hv_explain]]",
+        "An ID check failing because the ID isn't at hand or a VPN is on."
       ],
       checks: [
         "Aim for about 90 seconds to 2 minutes when 3 are allowed.",
         "Use the STAR order, with a number in the result. HireVue's training questions were built on it. [[liff]]",
-        "Name the competency and the posting's must-haves in plain words, each backed by a specific example. Stuffing keywords doesn't work, because the model reads meaning. [[liff]]",
-        "Use the practice question, and take at least a minute to outline each answer.",
-        "Get clean audio first: a headset or an external microphone, in a quiet room."
+        "Name the competency and the posting's must-haves in plain words, each backed by a specific example. HireVue says its model reads meaning, which makes keyword stuffing harder to game. [[hv_explain]]",
+        "Use the practice question, and take at least a minute to outline each answer. UnitedHealth Group says its practice question can be repeated and isn't sent to recruiters. [[uhg_video]]",
+        "Get clean audio first: a headset or an external microphone, in a quiet room.",
+        "Keep your photo ID at hand and your VPN off. [[hv_fraud]]"
       ],
       next: [
         { q: "Should you opt out of AI scoring?", a: "You may. People then rate you on the same scales. It can make sense if a transcript may mangle how you speak." }

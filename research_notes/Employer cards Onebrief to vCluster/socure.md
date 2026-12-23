@@ -11,9 +11,9 @@ Reports from 2024 to 2026 describe 4 to 6 rounds over about 2 to 5 weeks: recrui
 
 ### Cited Findings
 - The posting is live on Socure's Ashby board, published 2026-12-22 per the Ashby API (the evaluation report read 2026-12-21), department "Commercial", primary location "Hub - New York", hybrid two days a week (Tuesday and Wednesday) at a hub (as of 2026-12-23; [Ashby API](https://api.ashbyhq.com/posting-api/job-board/socure), [posting](https://jobs.ashbyhq.com/socure/095be3e2-8fbc-49c6-84cb-1d765d0a8576)).
-- A Glassdoor reviewer says Socure follows "a standard four-round interview process" starting with an HR call `[candidate reports only]`; undated snippet (search run 2026-12-23; [Glassdoor](https://www.glassdoor.com/Interview/Socure-Interview-Questions-E1627708.htm)).
+- A Glassdoor reviewer says Socure follows "a standard four-round interview process" starting with an HR call `[candidate reports only]`; review dated 2025-02-28, a referral (dated on review, 2026-12-23; search run 2026-12-23; [Glassdoor](https://www.glassdoor.com/Interview/Socure-Interview-Questions-E1627708.htm)).
 - May 2024 report: technical interview with a data scientist, behavioral with a lead, a panel of four where the candidate presented a take-home, then a final interview with a VP `[candidate reports only]` (older source; search snippet from a result set of Socure review pages such as [RVW42595760](https://www.glassdoor.com/Interview/Socure-Interview-E1627708-RVW42595760.htm) and [RVW92174355](https://www.glassdoor.com.au/Interview/Socure-Interview-E1627708-RVW92174355.htm); which page holds this review is not confirmed).
-- November 2025 report: the last round was billed as behavioral but became ML case studies; no feedback after four weeks `[candidate reports only]` ([Glassdoor](https://www.glassdoor.com/Interview/Socure-Interview-Questions-E1627708.htm), snippet).
+- June 2025 report (review dated 2025-06-13; corrected from November 2025 on review, 2026-12-23): the last round was billed as behavioral but became ML case studies; no feedback after four weeks `[candidate reports only]` ([Glassdoor](https://www.glassdoor.com/Interview/Socure-Interview-Questions-E1627708.htm), snippet).
 - Glassdoor snippets put the data scientist process at about 2 to 4 weeks; several candidates said they were ghosted after strong interviews, others praised the interviewers `[candidate reports only]` (reports dated 2022 to 2025 per the search summary; [Glassdoor](https://www.glassdoor.com/Interview/Socure-Interview-Questions-E1627708.htm)).
 - PracHub's guide lists six stages (HR screen, technical screen, hiring manager, take-home, panel presentation, leadership call), all marked unconfirmed, built from 5 candidate summaries dated 2024-07, 2024-10, 2025-01, 2025-02 and 2026-10 (updated 2026-09-24; [PracHub](https://prachub.com/interview-guide/socure-data-scientist-interview-questions-guide-2026)).
 - Nora's guide, written for the Big Data R&D team (not Client Analysis), gives recruiter screen about 30 minutes, SQL and Python screen about 60 minutes, ML and graph deep dive about 60 minutes, behavioral about 45 minutes, "4 to 5 rounds over roughly 3 to 5 weeks"; it cites no candidate reports (2026-07-25; [Nora](https://interview.norahq.com/interview-guides/socure-data-scientist-interview-guide-2026)).
@@ -32,7 +32,7 @@ SQL with window functions, a medium Python problem (sometimes PySpark), ML and s
 
 ### Cited Findings
 - Technical screen: two SQL questions using window functions (PARTITION BY, ranking) and one medium Python programming problem `[candidate reports only]` ([Glassdoor](https://www.glassdoor.com/Interview/Socure-Interview-Questions-E1627708.htm), snippets).
-- 2025 report: the first technical round was billed as Python and SQL, but PySpark was also tested without warning `[candidate reports only]` (snippet).
+- January 2025 report (Senior Data Scientist, review dated 2025-03-22): the first technical round was billed as Python and SQL, but PySpark was also tested without warning `[candidate reports only]` (read in full on review, 2026-12-23).
 - ML and statistics: AUC, p-values, linear versus logistic regression `[candidate reports only]` (snippets).
 - Take-home: compare classification models, preprocess the data, build a presentation, and write a short business case `[candidate reports only]` (snippet). A senior candidate's take-home had Python, R and shell scripting questions `[candidate reports only]` (snippet). PracHub cites a 3 to 6 hour window, marked unconfirmed ([PracHub](https://prachub.com/interview-guide/socure-data-scientist-interview-questions-guide-2026)).
 - Panel: the candidate presented the take-home and "was asked variety of questions on my approach and thought process" `[candidate reports only]` (May 2024 snippet).
@@ -53,9 +53,9 @@ The reported questions are standard (window-function SQL, a medium Python proble
 
 ### Cited Findings
 - SQL: window functions with PARTITION BY and ranking; multi-step joins `[candidate reports only]` (Glassdoor snippets).
-- Python: a medium, LeetCode-style problem; PracHub adds pandas-style tasks (deduplication, running totals, period-over-period comparison, cohort retention) `[candidate reports only]` ([PracHub](https://prachub.com/interview-guide/socure-data-scientist-interview-questions-guide-2026)).
+- Python: a medium, LeetCode-style problem `[candidate reports only]`; PracHub suggests practicing pandas-style tasks (deduplication, running totals, period-over-period comparison, cohort retention), which is the guide's own advice, not a candidate report (corrected on review, 2026-12-23; [PracHub](https://prachub.com/interview-guide/socure-data-scientist-interview-questions-guide-2026)).
 - ML and statistics: explain AUC to a person without a technical background; what a p-value means; linear versus logistic regression `[candidate reports only]` (Glassdoor snippets).
-- Final round, November 2025: ML case studies instead of behavioral questions `[candidate reports only]`.
+- Final round, June 2025: ML case studies instead of behavioral questions `[candidate reports only]`.
 - Recruiter, October 2026 (PracHub summary): asked about end-to-end projects the candidate owned, quantified impact, ambiguous problems, trade-offs, and how the candidate uses AI in daily work `[candidate reports only]`.
 - Follow-up depth: the take-home panel asked "a variety of questions" on approach and thought process (May 2024). No other source records follow-ups.
 
@@ -140,7 +140,7 @@ Machine learning basics, Credit and fraud risk, SQL and practical Python first. 
 - Grep of `site/data/` (2026-12-23): "AUC" appears 7 times and "out of time" 9 times, but there is no text on SHAP, backtesting, KYC, synthetic identity or first-party fraud.
 
 ### Inferences
-- More important: `ml` (precision, recall, overfitting, splits; AUC reported); `credit` (threshold and cutoff trade-offs; the posting's "threshold tuning"); `sql` (window functions reported); `code-data` (pandas-style tasks reported); `takehome` (take-home reported); `stats` (p-values and regression reported); `explain` (explain AUC to a non-technical person reported); `code-puzzle` (a medium LeetCode-style Python problem was reported, and algorithms are the candidate's weak spot); `stream` (PySpark tested in a 2025 report; Databricks and Spark in the posting).
+- More important: `ml` (precision, recall, overfitting, splits; AUC reported); `credit` (threshold and cutoff trade-offs; the posting's "threshold tuning"); `sql` (window functions reported); `code-data` (pandas-style tasks suggested by the PracHub guide); `takehome` (take-home reported); `stats` (p-values and regression reported); `explain` (explain AUC to a non-technical person reported); `code-puzzle` (a medium LeetCode-style Python problem was reported, and algorithms are the candidate's weak spot); `stream` (PySpark tested in a 2025 report; Databricks and Spark in the posting).
 - Less important: `pilot` (proof of concept and business case, close to a retro study), `bizcase`, `leader` (VP final), `project`, `stories`, `why`, `questions`, `dash` and `looker` (Tableau and Looker in the posting), `quality` (automated data quality tests in the posting), `pipes` (Airflow, SFTP files), `api` (webhook data), `aidata` and `agents` (LLM and agentic workflows in the posting).
 - Not on the list: networking, cloud operations and system design subjects. The posting does not ask for them; no reports either way.
 - Not on the site yet: identity verification, KYC and CIP basics; fraud types (synthetic identity, identity theft, first-party fraud); fraud score evaluation (fraud captured in the riskiest X%, false positive rate at a fixed approve rate, KS, AUC and Gini, score band tables, out-of-time backtests); retro study design (as-of scoring, labels and seasoning, rejected applications); SHAP explanations; graph analytics and entity resolution basics.
@@ -151,7 +151,7 @@ Machine learning basics, Credit and fraud risk, SQL and practical Python first. 
 ## 8. Risks for this candidate
 
 ### Takeaway
-No citizenship or clearance risk. The risks are a live SQL and Python screen that can widen to PySpark, a take-home plus panel presentation, hybrid office days and travel, and ghosting.
+The posting has no citizenship or clearance requirement. The risks are a live SQL and Python screen that can widen to PySpark, a take-home plus panel presentation, hybrid office days and travel, and ghosting.
 
 ### Cited Findings
 - No clearance or citizenship line (report, 2026-12-22).
@@ -173,6 +173,7 @@ No citizenship or clearance risk. The risks are a live SQL and Python screen tha
 
 ### Cited Findings
 - Glassdoor (search snippets only): 8 reports. 2025: 2 (November 2025 final round; 2025 PySpark screen). 2024: 1 (May 2024 panel and VP). Undated (2022 to 2025): 5 (four-round HR-first, two SQL plus Python, AUC and p-value, senior take-home, take-home comparing classification models).
+- Review, 2026-12-23: the reviews were then read in full. Dates now known: the ML-case final is June 2025; the four-round report is February 2025; the PySpark screen is January 2025 (Senior Data Scientist); AUC is October 2024; p-value and regression is February 2022; the senior take-home with Python, R and shell questions is 2020. A newer data scientist review (September 2026) has recruiter, hiring manager, then a take-home promised to those who pass. See the review file in `research_notes/Employer cards Onebrief to vCluster review/`.
 - PracHub: 1 report with content from 2026-10; 4 more outcome-only summaries (2024-07, 2024-10, 2025-01, 2025-02) not counted separately because they may repeat Glassdoor reports.
 - Third-party guides, not counted as reports: PracHub (2026-09-24), Nora (2026-07-25, Big Data R&D team).
 - Blind: 1 thread (2021 to 2022), no interview content, not counted. Reddit, LeetCode Discuss, Indeed: none found. 1point3acres: not searched (search budget exhausted).

@@ -38,7 +38,7 @@
     dc_jlarc: { g: REG, t: "JLARC (Joint Legislative Audit and Review Commission): Data Centers in Virginia, December 2024", u: "https://jlarc.virginia.gov/landing-2024-data-centers-in-virginia.asp" },
     // Employers' and other companies' own results, pages and postings
     dc_amzn: { g: OWN, t: "Amazon: Third Quarter 2026 Results, October 29, 2026", u: "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx" },
-    dc_amzn10q: { g: OWN, t: "Amazon: Form 10-Q for the quarter ended September 30, 2026 (Note 1, Unearned Revenue), filed October 30, 2026", u: "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm" },
+    dc_amzn10q: { g: OWN, t: "Amazon: Form 10-Q for the quarter ended September 30, 2026 (performance obligations), filed October 30, 2026", u: "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm" },
     dc_awsprice: { g: OWN, t: "AWS: Pricing (undated page, read December 23, 2026)", u: "https://aws.amazon.com/pricing/" },
     dc_msft: { g: OWN, t: "Microsoft Investor Relations: fiscal 2027 first quarter earnings call, October 28, 2026", u: "https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1" },
     dc_meta: { g: OWN, t: "Meta: Third Quarter 2026 Results, October 21, 2026", u: "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx" },

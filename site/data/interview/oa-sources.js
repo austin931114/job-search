@@ -272,6 +272,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       hv_insights: { g: VEND, t: "HireVue: Interview Insights (October 2025)", u: "https://www.hirevue.com/press-release/hirevue-announces-interview-insights-expanding-its-innovation-in-skill-validation" },
       hv_hireguide: { g: VEND, t: "HireVue: acquires Hireguide (March 2026)", u: "https://www.hirevue.com/press-release/hirevue-acquires-hireguide-technology-to-accelerate-agentic-ai-hiring" },
       hv_aiint: { g: VEND, t: "HireVue: AI Interviewer", u: "https://www.hirevue.com/solutions/ai-interviewer" },
+      hv_aiint_pr: { g: VEND, t: "HireVue: press release launching its AI Interviewer (2026-06-18)", u: "https://www.hirevue.com/press-release/hirevue-launches-ai-interviewer" },
       sparkhire_ow: { g: VEND, t: "Spark Hire: one-way video interviews", u: "https://www.sparkhire.com/one-way-video-interview/" },
       sparkhire_ai: { g: VEND, t: "Spark Hire: how it built AI Video Review", u: "https://www.sparkhire.com/news/ai-video-review/" },
       willo_faq: { g: VEND, t: "Willo: FAQs", u: "https://www.willo.video/faqs" },

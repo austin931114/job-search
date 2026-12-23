@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-No report exists for this job; the steps below combine the posting with reports for other Penn Foster jobs.
+No report exists for this job; the steps below combine the posting with reports for other Penn Foster jobs. Glassdoor's Penn Foster Group page: 36 interviews, 50% positive, 17 days on average; stages: one on one 30%, phone 26%, background check 11%, group panel 9%, skills test 7%, drug test 7%, presentation 4% (as of 2026-05-21; [21]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -34,7 +34,7 @@ No report exists for this job; the steps below combine the posting with reports 
 | 4 | Presentation (possible) | Mock business review or 30-60-90 plan | Panel | Preparation, outcomes, renewal plan | [23]; no reports either way at Penn Foster |
 | 5 | Offer and checks | Background check (employment, education, criminal where allowed); remote I-9 "may require an in-person identity verification step" | Recruiter, HR | Eligibility | [1] |
 
-- Reports for other jobs: product marketing, April 2026: a recruiter and a senior director, then no offer; product manager, 2025: about 6 weeks with good feedback each round, then no word after the fourth interview; an enrollment role, 2025: "very thorough" but friendly and conversational ([21], [22]) [candidate reports only]. Older reports (2010 to 2023) describe short talks about experience, motivation and salary, in processes of a few days to 2 weeks ([21]) [candidate reports only; older].
+- Reports for other jobs: product marketing, April 2026: a recruiter and a senior director, then the recruiter stopped replying, no offer (review dated 2026-05-21; [21]); product manager, February 2025: "very thorough" but friendly and conversational, one interview with several people, then no word after the fourth interview, 42 days (review dated 2025-07-16; [22]); product manager, review dated 2024-12-12: good feedback each round, then no reply ([21]); regional manager, review dated 2025-03-27: a first Zoom interview after more than 2 hours in a virtual waiting room ([21]) [candidate reports only]. Older reports (2010 to 2023) describe short talks about experience, motivation and salary, in processes of a few days to 2 weeks ([21]) [candidate reports only; older].
 
 ## What each round tests, and how to prepare (More important)
 
@@ -91,7 +91,7 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` (churn and retention); [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops` (forecast error); [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`.
 - More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`; [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`; [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`; [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`.
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`; [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`; [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`; [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`; [Why this job, and why them?](../../site/subject.html?id=why) `why`; [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`; [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`; [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`; [Improve a dashboard](../../site/subject.html?id=dash) `dash`; [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video` (on-camera habits; these interviews are live but recorded); [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how` (the one-minute industry answer); [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` (background check and Form I-9).
+- Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`; [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`; [Improve a dashboard](../../site/subject.html?id=dash) `dash`; [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video` (on-camera habits; the posting says every video interview is recorded but not whether any is one-way, so ask); [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how` (the one-minute industry answer); [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` (background check and Form I-9).
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`. Evidence: the posting names no coding ([1]), and none of the Penn Foster reports found, 2010 to 2026, mentions a coding test ([21]).
 
 Missing from the site (site searches on 2026-12-23):
@@ -110,9 +110,9 @@ Missing from the site (site searches on 2026-12-23):
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer cards Onebrief to vCluster/penn-foster-group.md (researched 2026-12-23). Pages read 2026-12-23 unless noted; Glassdoor and job-board copies come from search snippets.
+Compiled from research_notes/Employer cards Onebrief to vCluster/penn-foster-group.md (researched 2026-12-23). Pages read 2026-12-23 unless noted; job-board copies come from search snippets. Glassdoor came from snippets at first; on 2026-12-23 a review check read the reviews and statistics in the pages' own data.
 
-1. Penn Foster Group, "Client Success Manager" (veterinary vertical), Dayforce posting 4688, https://jobs.dayforcehcm.com/en-US/pennfostercarrus/PENNFOSTERGROUPCAREERSITE/jobs/4688, posted 2026-11-12. employer page
+1. Penn Foster Group, "Client Success Manager, Veterinary Vertical", Dayforce posting 4688, https://jobs.dayforcehcm.com/en-US/pennfostercarrus/PENNFOSTERGROUPCAREERSITE/jobs/4688, posted 2026-11-12, still active when re-read 2026-12-23. employer page
 2. Repository file: career-data/jds/179-2026-12-23_penn-foster_client-success-manager-veterinary-vertical.md (saved copy of [1]).
 3. Repository file: career-data/reports/179-penn-foster-2026-12-23.md (evaluation report).
 4. Repository file: career-data/data/applications.md, row 179 (tracker).
@@ -127,13 +127,13 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/penn-foster-gro
 13. Penn Foster Group news, CEO on the DisruptED podcast, 2025-08-12, https://www.pennfostergroup.com/news/penn-foster-ceo-on-disrupted-podcast. employer page
 14. Penn Foster news, SkillsWave Learning Network, 2026-01-19, https://www.pennfoster.edu/news/2026/pf-programs-join-skillswave-learning-network. employer page
 15. dvm360, vet tech research with The Harris Poll, 2026-10-22, https://www.dvm360.com/view/an-untapped-clinical-resource-may-already-be-on-staff-research-suggests. news
-16. PR Newswire, Kermit Cook named CEO, 2024 (older), https://prnewswire.com/news-releases/penn-foster-group-appoints-kermit-cook-as-new-ceo-302051025.html, search results only. news
+16. Penn Foster Group news, Kermit Cook appointed CEO, 2024-02-01 (older), https://www.pennfostergroup.com/news/penn-foster-group-appoints-kermit-cook-as-ceo (replaces a PR Newswire copy seen only in search results). employer page
 17. Kirkland & Ellis, Two Sigma Impact and BayPine acquire Penn Foster, 2021-01-22 (older; the latest ownership change found), https://www.kirkland.com/news/press-release/2021/01/kirkland-reps-two-sigma-baypine-on-penn-foster. news
 18. Jobgether copy of Penn Foster's Director, Sales posting, 2026-10-20, https://jobgether.com/offer/6ad7cfc3a8fae18ba2d454a0-director-sales. employer page
 19. Remote Rocketship copy of Penn Foster's Head of Client Success posting (closed by 2026-12-23), https://www.remoterocketship.com/company/penn-foster-edu/jobs/head-of-client-success-united-states-remote/, search results only. employer page
 20. JobLeads copy of a Penn Foster Client Success Manager posting, https://www.jobleads.com/us/job/client-success-manager--united-states--ed222c6cdf775f53baeb909ab80ff0d91, search results only. employer page
-21. Glassdoor, Penn Foster Group interviews, https://www.glassdoor.ca/Interview/Penn-Foster-Group-Interview-Questions-E154220.htm, snippets only. candidate reports
-22. Glassdoor, single Penn Foster Group review pages, for example https://www.glassdoor.co.in/Interview/Penn-Foster-Group-Interview-E154220-RVW98738785.htm (the snippets do not say which page holds which report), snippets only. candidate reports
+21. Glassdoor, Penn Foster Group interviews (36 interviews, updated 2026-05-21; page 1 reviews read in full 2026-12-23), https://www.glassdoor.ca/Interview/Penn-Foster-Group-Interview-Questions-E154220.htm. candidate reports
+22. Glassdoor, single Penn Foster Group review pages, for example the product manager review dated 2025-07-16, https://www.glassdoor.co.in/Interview/Penn-Foster-Group-Interview-E154220-RVW98738785.htm, and the older admissions and enrollment reviews (2010 to 2021), read 2026-12-23. candidate reports
 23. CS Insider, presentation-style CSM interviews (a guide), https://csinsider.gitbook.io/csm-job-hunter-survival-guide/applying-and-interviewing/mastering-presentation-style-interviews, search results only. news and other
 24. startup.jobs, client success manager interview questions (a question bank), https://startup.jobs/interview-questions/client-success-manager, search results only. news and other
 25. Glassdoor, Guild Technical Program Manager review (another employer; about 2020, older), https://www.glassdoor.com/Interview/Guild-Interview-E1315721-RVW34172095.htm, snippet only. candidate report
@@ -142,5 +142,6 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/penn-foster-gro
 28. Virginia Tech news, veterinary workforce, 2026-02, https://news.vt.edu/articles/2026/02/vetmed-vth-veterinary-workforce.html, search results only. news
 29. EdTech Jobs copy of Penn Foster's Manager, Network Development posting, https://edtechjobs.io/jobs/284074679-manager-network-development, search results only. employer page
 30. Repository file: research_notes/Employer cards Onebrief to vCluster/penn-foster-group.md (the searches run and what they did not find).
+31. Glassdoor, Penn Foster Group Client Success Manager salaries (3 salaries, last updated 2026-10-08), https://www.glassdoor.com/Salary/Penn-Foster-Group-Client-Success-Manager-Salaries-E154220_D_KO18,40.htm. news and other
 
-The 4 reports from 2025 or 2026: product marketing (April 2026), product manager (2025), an enrollment role (2025) and exam grader (July 2025), all seen on [21] and [22]. The other 6 are older.
+The 4 reports from 2025 or 2026, by review date: product marketing (interviewed April 2026), product manager (interviewed February 2025), regional manager (2025-03-27) and exam grader (2025-07-11, describing an October 2023 interview in Orlando), all on [21] and [22]. An "enrollment role, 2025" in the first version of this card was the same product manager review, and is gone. The other 7 are older: a product manager (2024-12-12), five admissions or enrollment reviews from 2010 to 2021 (one of them, from 2019, seen only as a snippet) and Guild ([25]).

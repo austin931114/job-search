@@ -330,7 +330,7 @@ Key terms
 
 #### B. Support ticketing: Zendesk, Freshdesk, Intercom, Jira Service Management
 Tags
-- **More important:** the ticket lifecycle, routing, SLAs, macros versus internal notes, and the written reply exercise. 11 postings, 5 interview sources.
+- **More important:** the ticket lifecycle, routing, SLAs, macros versus internal notes, and the written reply exercise. 12 postings (corrected count, 2026-12-23), 5 interview sources.
 - **Less important:** the differences between vendors. The Freshdesk to Zendesk table above covers them.
 - **Can skip:** admin menu paths and plan tiers.
 
@@ -362,7 +362,7 @@ Key terms
 Tags
 - **More important (RevOps, CS, solutions):** objects, properties, associations, pipelines, workflow enrollment, and imports that use a unique ID. 9 postings name HubSpot.
 - **Less important:** Salesforce details such as objects, fields, reports and validation rules, unless the title says admin. I verified no Salesforce facts.
-- **Less important (CS jobs only):** Gainsight's health scores, CTAs and Journey Orchestrator. 5 postings, and Gainsight's own postings say "preferred".
+- **Less important (CS jobs only):** Gainsight's health scores, CTAs and Journey Orchestrator. 3 postings (5 in the first count, which matched "Catalyst" in an investor list; corrected 2026-12-23), and Gainsight's own postings say "preferred".
 - **Can skip:** HubSpot marketing email design and plan tiers.
 
 Likely questions and follow-ups
@@ -390,7 +390,7 @@ Key terms
 
 #### D. Google Sheets and Google Workspace
 Tags
-- **More important:** XLOOKUP or INDEX-MATCH, SUMIFS and COUNTIFS, pivot tables, cleaning, and a clear layout. This group has the best evidence of a practical test, and 11 postings name it.
+- **More important:** XLOOKUP or INDEX-MATCH, SUMIFS and COUNTIFS, pivot tables, cleaning, and a clear layout. This group has the best evidence of a practical test, and 10 postings name Google Sheets or Google Workspace (corrected 2026-12-23: Sheets by name in 1, Apps Script in 1, Workspace in 8).
 - **Less important:** QUERY and IMPORTRANGE. They are useful and impressive, but I found no source saying they are tested.
 - **Can skip:** Apps Script, unless the posting names it. Also skip the sharing settings in Google Workspace administration.
 
@@ -419,7 +419,7 @@ Key terms
 
 #### E. BI tools other than Tableau, Power BI and Looker: Sigma, Domo, Qlik, Metabase
 Tags
-- **Less important:** 9 postings, but no interview source found. Prepare the general BI answer and one or two facts per tool.
+- **Less important:** 8 postings (9 in the first count, which matched "Two Sigma"; corrected 2026-12-23), but no interview source found. Prepare the general BI answer and one or two facts per tool.
 - **Can skip:** Qlik's load scripts and Domo's Magic ETL, unless the posting names them. Both are unverified here.
 
 Likely questions and follow-ups (my inference from what other BI rounds ask, not from a source)

@@ -577,7 +577,7 @@
       more: [
         "**Why two kinds of keys?** The certificate belongs to a key pair: one key is public, and the other one stays secret on the server. With it, the server proves who it is. This is called **asymmetric**. The data itself is encrypted with one key that both sides share. They agree on it in the handshake. This is called **symmetric**, and it is faster.",
         "**Shorter lifetimes.** Since March 15, 2026, a public certificate lasts at most 200 days. The limit falls to 100 days on March 15, 2027 and to 47 days on March 15, 2029, so renewal must be automatic. [[man-cabsc081]]",
-        "**Post-quantum key exchange.** New systems now add X25519MLKEM768 to TLS 1.3, a way to agree on the key that a future quantum computer can't break: OpenSSL since 3.5 (April 2025), and Apple's systems since iOS 26 and macOS Tahoe 26. A server that does not support it simply picks another option. Some old servers fail, because their TLS code cannot read the larger first message. [[man-opensslnews man-applepq]]"
+        "**Post-quantum key exchange.** New systems now add X25519MLKEM768 to TLS 1.3, a way to agree on the key that a future quantum computer can't break: OpenSSL since 3.5 (April 2025), and Apple's systems since iOS 26 and macOS Tahoe 26. A server that does not support it simply picks another option. Some old servers fail, because their TLS code cannot read the larger first message. So when only the newest phones or laptops fail to connect, suspect this first. [[man-opensslnews man-applepq]]"
       ],
       breaks: [
         "It has expired.",

@@ -1378,7 +1378,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Say it in 60 seconds",
         "tier": "more",
-        "tip": "**How do you run commissioning so the integrated test passes?** It starts in design: the owner's requirements say what success is, and I review the design and submittals for access and test points. I write each test from the approved sequence of operations, one step per requirement, with conditions, action, expected response and sign-off. Each system goes through startup, checklists and its own functional test before the integrated test, and the go or no-go uses written criteria and one decider. When a test fails, I make it safe, save the data, and find whether one system or a handoff failed. Every issue has an owner, and closes only after a verified retest."
+        "tip": "**How do you run commissioning so the integrated test passes?** It starts in design: the owner's requirements say what success is, and I review the design and submittals for access and test points. I write each test from the approved sequence of operations, one step per requirement, with conditions, action, expected response and sign-off. Each system goes through installation checks, startup and balancing, then its own functional test, before the integrated test, and the go or no-go uses written criteria and one decider. When a test fails, I make it safe, save the data, and find whether one system or a handoff failed. Every issue has an owner, and closes only after a verified retest."
       },
       {
         "h": "Key terms",

@@ -36,8 +36,9 @@ Rows (a) to (c) are the coordinating session's earlier edits, logged here as ask
 - The number of accounts: neither CSM posting gives one, so no card number was changed. The cse card's "a small book" is GitLab's comparison with the CSE.
 - Subject rounds-fde in `site/data/subjects.js`: not edited. A subject has no field for a note, and the fde sheet's `about` is where the build job is assumed and where a reader picks the sheet. The subject's main text, topic loopfde in `site/data/interview/se-topics-1.js`, and the term card forward-deployed-engineer in `site/data/t/seloop.js` still describe only the build job.
 - Match patterns: not changed. `findJobs` in `site/map.js` sends "Forward Deployed Engineer" only to fde. A pattern cannot tell Vultr's shift job from a software one by the title, and adding "forward deployed" to the support pattern would put the support sheet first for every forward deployed title.
+| 11 | site/data/paths.js | Job family fde, field `about` (row 6 shortened) | Some jobs with this title are support or operations jobs worked in shifts instead: Vultr's Forward Deployed Engineer posting of December 22, 2026 describes a 24/7 shift group that troubleshoots customers' GPU, bare metal and network faults. Read the posting, and where that fits, use the sheets under Support and operations. | At some employers, such as Vultr, the title is a 24/7 support shift job instead, so read the posting. | The start page card had grown to about twice the height of its neighbors (checked in the browser on port 8442). The full note stays in topic loopfde (row 8) and on the term card (row 9) |
 
-Rows 7 to 10 were added by the coordinator after this log was first written. Row 8 covers the subject rounds-fde, whose first text is topic loopfde, so the subject page now carries the note too.
+Rows 7 to 11 were added by the coordinator after this log was first written. Row 8 covers the subject rounds-fde, whose first text is topic loopfde, so the subject page now carries the note too.
 
 ## Checks
 

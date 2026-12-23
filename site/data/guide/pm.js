@@ -2244,10 +2244,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Teams in other time zones and locations",
-        "tier": "less",
+        "tier": "more",
         "ul": [
           "**Write it down in one place.** Decisions, status and owners go where everyone can read them, so nobody waits for a meeting to learn what was decided.",
-          "**Use the overlap hours for what needs talk**, and rotate the meeting time so the same team does not always meet at night. GitLab's handbook says to check every participant's time zone before scheduling, to record meetings that span time zones, and, when a meeting falls outside some people's hours, to consider leaving its decisions open for 24 to 48 hours so they can add their view.",
+          "**Use the overlap hours for what needs talk**, and rotate the meeting time so the same team does not always meet at night. GitLab's handbook says to check every participant's time zone before scheduling, to consider recording meetings that span time zones, and, when a meeting falls outside some people's hours, to consider leaving its decisions open for 24 to 48 hours so they can add their view.",
           "**End each location's day with a handoff note**: what was done, what is blocked, what the next location should pick up, and who to ask.",
           "**Onshore and offshore teams**: give each location whole pieces of work with one owner, not halves of a task; agree how fast each side answers; keep one plan and one board for both.",
           "**Spread critical news the same way every time**: a short written note first to the people it affects, then the wider list, with the decision or the ask in the first line."
@@ -2333,7 +2333,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "Someone hurts the team's morale",
               "The same private talk, about the behavior and its effect, not the person",
-              "Agree working rules with the whole team and hold everyone to them. PMI's PMP outline lists setting ground rules, and dealing with breaks of them, under managing conflict"
+              "Agree working rules with the whole team and hold everyone to them. PMI's PMP outline lists keeping to common ground rules, and dealing with breaks of them, under managing conflicts"
             ],
             [
               "People resist a change",

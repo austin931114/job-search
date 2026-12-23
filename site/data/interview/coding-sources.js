@@ -133,6 +133,13 @@ window.INTERVIEW = window.INTERVIEW || {};
       "sf-split": { g: DOC, t: "Snowflake documentation: SPLIT_TO_TABLE", u: "https://docs.snowflake.com/en/sql-reference/functions/split_to_table" },
       "sf-url": { g: DOC, t: "Snowflake documentation: PARSE_URL", u: "https://docs.snowflake.com/en/sql-reference/functions/parse_url" },
       "sf-merge": { g: DOC, t: "Snowflake documentation: MERGE (nondeterministic results)", u: "https://docs.snowflake.com/en/sql-reference/sql/merge" },
+      "sf-count": { g: DOC, t: "Snowflake documentation: COUNT (DISTINCT in a window with ORDER BY)", u: "https://docs.snowflake.com/en/sql-reference/functions/count" },
+      "sf-qualify": { g: DOC, t: "Snowflake documentation: QUALIFY", u: "https://docs.snowflake.com/en/sql-reference/constructs/qualify" },
+      "ms-divide": { g: DOC, t: "Microsoft Learn: Division in SQL Server (an integer divided by an integer is truncated)", u: "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/divide-transact-sql" },
+      "ms-over": { g: DOC, t: "Microsoft Learn: The OVER clause in SQL Server (no DISTINCT aggregates)", u: "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql" },
+      "mysql-alias": { g: DOC, t: "MySQL 8.4 manual: Problems with column aliases (not in WHERE)", u: "https://dev.mysql.com/doc/refman/8.4/en/problems-with-alias.html" },
+      "mysql-window": { g: DOC, t: "MySQL 8.4 manual: Window function restrictions (no DISTINCT)", u: "https://dev.mysql.com/doc/refman/8.4/en/window-function-restrictions.html" },
+      "duck-merge": { g: DOC, t: "DuckDB documentation: MERGE INTO (a target row matched twice)", u: "https://duckdb.org/docs/stable/sql/statements/merge_into" },
       // Official documentation: Python and its libraries
       "py-coll": { g: DOC, t: "Python documentation: collections (Counter, deque, defaultdict, OrderedDict)", u: "https://docs.python.org/3/library/collections.html" },
       "py-heapq": { g: DOC, t: "Python documentation: heapq", u: "https://docs.python.org/3/library/heapq.html" },

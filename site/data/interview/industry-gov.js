@@ -119,9 +119,9 @@
         { q: "\"What does a grant change in your data work?\"", a: "The funder sets the measures and dates. Agree on definitions first, and count the same way every quarter." }
       ],
       q: "\"What do you know about our industry?\" (a county government such as Fairfax or Loudoun)",
-      a: "Counties like yours run on a July 1 fiscal year, and most of the money is local. In Fairfax, real estate taxes are about 65 percent of General Fund revenue, so the budget follows home values, and the board adopts it each spring. In Loudoun, data centers pay a large share of the taxes, which is why the board is rewriting its data center rules. The last two years were hard on this region. The 43-day federal shutdown in 2025 and about 12,400 lost federal jobs in Northern Virginia slowed the local economy, and federal changes to SNAP and Medicaid add work for human services staff. So budgets are careful, and every program has to show results. That is where data work matters: clear performance measures, grant reports that hold up, dashboards that meet the new accessibility rule, and records requests answered on time. I want to help you show what each dollar achieves.",
+      a: "Counties like yours run on a July 1 fiscal year, and most of the money is local. In Fairfax, real estate taxes are about 65 percent of General Fund revenue, so the budget follows home values, and the board adopts it each spring. In Loudoun, data centers pay about 40 percent of General Fund revenue, and the board has paused new data center votes while it writes standards for where and how they are built. The last two years were hard on this region. The 43-day federal shutdown in 2025 and about 12,400 lost federal jobs in Northern Virginia slowed the local economy, and federal changes to SNAP and Medicaid add work for human services staff. So budgets are careful, and every program has to show results. That is where data work matters: clear performance measures, grant reports that hold up, dashboards that meet the new accessibility rule, and records requests answered on time. I want to help you show what each dollar achieves.",
       basis: "sample",
-      s: "gov_ffx gov_ldnrev gov_ldnpause gov_crfb26 gov_ada gov_foia",
+      s: "gov_ffx gov_ldn27 gov_ldnpause gov_crfb26 gov_ada gov_foia",
       deep: [
         "Virginia law requires a county board to approve its budget and set its tax rate no later than the day the fiscal year begins. [[gov_va2503]]",
         "Fairfax lowered its real estate rate from $1.1225 to $1.12 per $100 of assessed value for FY2027. One cent of the rate raises about $35.15 million. [[gov_ffx]]",
@@ -129,8 +129,8 @@
         "Loudoun's data analyst works in quality assurance for behavioral health services and should know electronic health record systems. [[gov_ldn_job]]",
         "Onebrief's posting asks for ARR, retention, unit economics and pricing analysis. Its own numbers are not public. [[gov_onebrief_job]]",
         "Leidos reports four business lines: Intelligence and Digital, Health, Homeland, and Defense. [[gov_leidos]]",
-        "Loudoun's 26.5% is the General Fund share of the computer equipment tax alone, before data center real estate taxes; a share of the total budget or of local taxes comes out different. [[gov_ldnrev]]",
-        "Revenue per employee at Leidos is about $362,000: the $18.1 billion midpoint of its 2026 revenue guidance divided by about 50,000 people. (Can skip) [[gov_leidos]]"
+        "Loudoun's 27.3% is the FY2027 General Fund share of the computer equipment tax alone. Add the $417.7 million of real property tax on data centers and it is about $1.3 billion, or 40%; a share of the total budget or of local taxes comes out different. [[gov_ldn27]]",
+        "Revenue per employee at Leidos is about $362,000: the $18.1 billion midpoint of its 2026 revenue guidance divided by about 50,000 people. (Less important) [[gov_leidos]]"
       ]
     },
     {

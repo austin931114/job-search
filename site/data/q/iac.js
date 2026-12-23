@@ -337,7 +337,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "support": "less",
-      "devops": "less"
+      "devops": "more"
     },
     "q": "In Terraform's S3 backend, what does `use_lockfile = true` do?",
     "o": [
@@ -354,7 +354,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Encryption comes from the encrypt setting and the bucket's own encryption.",
       "Bucket versioning keeps older versions. The lock file does not.",
-      "The lock protects writes. It does not block reads of the state."
+      "Terraform releases the lock by itself when the run ends. You unlock by hand only a lock that a dead run left behind."
     ],
     "s": "https://developer.hashicorp.com/terraform/language/backend/s3",
     "from": [

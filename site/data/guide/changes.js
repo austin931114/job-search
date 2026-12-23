@@ -35,7 +35,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "Since September 2026, SnapStart (new copies start from a saved snapshot, so cold starts are shorter) works for container images too; \"Lambda and API Gateway deployments\" lists its runtimes.",
-          "Unchanged (as of December 2026): 1,000 concurrent executions per Region by default."
+          "Unchanged (as of December 2026): the default of 1,000 concurrent executions per Region, explained in \"Concurrency\"."
         ],
         "tier": "less"
       }
@@ -1123,21 +1123,21 @@ window.GUIDE = (window.GUIDE || []).concat([
     "topics": ["databases"],
     "order": 90,
     "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
-    "sub": "PostgreSQL 13 and 14 reached end of life, PostgreSQL 18 and 19 changed defaults, and MySQL changed its version numbers.",
+    "sub": "PostgreSQL 13 and 14 and MySQL 8.0 reached end of life, and PostgreSQL 18 and 19 changed defaults.",
     "when": "About 3 minutes",
     "summary": [
       "Since November 2026, PostgreSQL 15 is the oldest supported version.",
       "PostgreSQL 19 (November 2026) adds REPACK, which can rebuild a table without blocking it.",
-      "MySQL's long-term lines are 8.4 and 9.7, and new versions use year.month numbers from 26.7."
+      "MySQL 8.0 reached end of life in April 2026, so the long-term lines are 8.4 and 9.7."
     ],
     "blocks": [
       {
         "h": "Most likely to come up",
         "ul": [
           "PostgreSQL 13 (November 2025) and 14 (November 2026) reached end of life, so 15 is the oldest supported version, until November 2027 (as of December 2026). A customer on 13 or 14 gets no more fixes from the community.",
-          "PostgreSQL 18 (September 2025) keeps planner statistics through pg_upgrade, as \"Upgrading the database\" says, turns on data checksums for new clusters and deprecates MD5 passwords.",
+          "PostgreSQL 18 (September 2025) keeps planner statistics through pg_upgrade, as \"Upgrading the database\" says (extended statistics are not kept, and RDS still advises running ANALYZE), turns on data checksums for new clusters and deprecates MD5 passwords.",
           "PostgreSQL 19 (November 2026) adds REPACK, which replaces VACUUM FULL and CLUSTER; REPACK (CONCURRENTLY) rebuilds a table without blocking reads and writes. It also warns about wraparound at 100 million transaction IDs left, up from 40 million.",
-          "MySQL's long-term support lines are 8.4 and 9.7 (as of December 2026), and an upgrade goes from 8.4 to 9.7 without skipping an LTS line. From July 2026 new versions use year.month numbers, starting with 26.7."
+          "MySQL 8.0 reached end of life in April 2026 with 8.0.46, so a customer on 8.0 gets no more fixes. The long-term support (LTS) lines are 8.4 and 9.7 (as of December 2026), and an upgrade goes from 8.4 to 9.7 without skipping an LTS line."
         ],
         "tier": "more"
       },
@@ -1145,6 +1145,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "Since MySQL 9.5 (October 2025), plain EXPLAIN prints a tree and GTID mode is on by default; EXPLAIN FORMAT=TRADITIONAL gives the old table.",
+          "From July 2026, new MySQL versions are numbered by year and month, starting with 26.7; 9.7 was the last line with the old numbers.",
           "SQL Server 2025 (November 2025) added a vector type, regular expressions and a native JSON type, and Redis 8 (May 2025) added AGPLv3 as a license option."
         ],
         "tier": "less"
@@ -1162,7 +1163,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "PostgreSQL 19 release notes", "url": "https://www.postgresql.org/docs/19/release-19.html", "why": "REPACK and the wraparound warning." },
       { "title": "MySQL 9.5.0 release notes", "url": "https://docs.oracle.com/cd/E17952_01/mysql-9.7-relnotes-en/news-9-5-0.html", "why": "The EXPLAIN and GTID defaults." },
       { "title": "MySQL releases: the release model", "url": "https://dev.mysql.com/doc/refman/26.10/en/mysql-releases.html", "why": "LTS lines and calendar version numbers." },
-      { "title": "What's new in SQL Server 2025", "url": "https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025", "why": "Vector, regular expressions and JSON." }
+      { "title": "MySQL 8.0 release notes", "url": "https://docs.oracle.com/cd/E17952_01/mysql-8.0-relnotes-en/index.html", "why": "8.0 reached end of life in April 2026 with 8.0.46." },
+      { "title": "What's new in SQL Server 2025", "url": "https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025", "why": "Vector, regular expressions and JSON." },
+      { "title": "Redis under AGPLv3", "url": "https://redis.io/blog/agplv3/", "why": "AGPLv3 as a license option from Redis 8, May 2025." }
     ]
   },
   {

@@ -14,7 +14,7 @@
 
   G.topics = (G.topics || []).concat([
     { id: "c-breakeven", group: "cases", imp: "more", title: "Break-even and profit, with the numbers read aloud",
-      why: "Profit cases are the biggest tag in the bank: 29 of 128 rows by our count, almost all at Capital One, in data scientist, business analyst and data analyst rounds. Capital One's own business analyst page uses break-even as its example and warns of \"a good deal of math\". Rows ST-090, ST-091, ST-100 and ST-117 ask break-even, a profit target or the best price directly. [[cap-ba pc-cap-stat aced-cap-ba]]",
+      why: "Profit cases are the biggest tag in the bank: 29 of 128 rows by our count, almost all at Capital One, in data scientist, business analyst and data analyst rounds. Capital One's own business analyst page uses break-even as its example and warns of \"a good deal of math\". Rows ST-090, ST-091 and ST-100 ask break-even, a profit target or the best price directly. [[cap-ba pc-cap-stat aced-cap-ba]]",
       what: "Break-even volume is fixed cost divided by the margin per unit, where margin is price minus variable cost. Every follow-up changes one input: a profit target, a new fixed cost, or the price.",
       more: [
         { title: "One worked example, with the follow-ups (worked out)", head: ["Question", "Math", "Answer"], rows: [
@@ -31,7 +31,7 @@
           ["$32", "10,000", "$320,000", "$50,000"]
         ] },
         "Profit is (price - $9) x lamps - $180,000. The most revenue is at $20, the most profit at $24.",
-        "**Numbers heard, not seen.** Capital One's case rounds read the numbers aloud. Its page says the interviewer looks for \"thinking out loud, asking clarifying questions and staying organized\". Write a four-line table as you listen: price, variable cost, fixed cost, volume. [[cap-ba]]"
+        "**Numbers heard, not seen.** One candidate reported a Capital One profit case read aloud, with many numbers and nothing on screen. [[aced-cap-ba]] Capital One's own page says the interviewer looks for \"thinking out loud, asking clarifying questions and staying organized\". Write a four-line table as you listen: price, variable cost, fixed cost, volume. [[cap-ba]]"
       ],
       breaks: [
         "**Dividing the fixed cost by the price.** Divide by the margin. $180,000 / $24 gives 7,500, far too few.",
@@ -83,7 +83,7 @@
       breaks: [
         "**Counting every new sale as new.** Ask how many buyers would have bought something of yours anyway.",
         "**Comparing the discount with the volume.** 30% off does not need 30% more sales. On a $40 margin it needs 300% more.",
-        "**Giving the discount to customers who would pay full price.** If only new customers get it, only they need to cover it.",
+        "**Giving the discount to customers who would pay full price.** If only new customers get it, the volume rule does not apply: each truly new sale still adds the smaller margin.",
         "**Assuming volume stays the same at a new price.** Say so whenever you hold volume fixed."
       ],
       checks: [
@@ -98,7 +98,7 @@
         { q: "How many must it sell to break even, if the same share switches?", a: "Each burger nets 5.50 - 0.375 x 6 = $3.25 after the lost beef margin. 30,000 / 3.25 is about 9,230 burgers a month (worked out)." },
         { q: "What if only 20% of buyers switch?", a: "Lost margin is 1,600 x $6 = $9,600, so profit is 44,000 - 9,600 - 30,000 = +$4,400 a month. The decision turns on the switch share, so that is what the test must measure." },
         { q: "What price breaks even at 8,000 a month?", a: "We need $48,000 of margin, $6 a burger, so a price of $11.50 if volume held. It would fall a little at a higher price, so I would say that out loud." },
-        { q: "Another team wants 30% off a $100 rental that costs $60. How many more rentals?", a: "The margin falls from $40 to $10, so it needs 4 times the rentals to earn the same. If the discount goes only to new customers, the current ones keep paying $100, and only the new rentals need to cover it." }
+        { q: "Another team wants 30% off a $100 rental that costs $60. How many more rentals?", a: "The margin falls from $40 to $10, so it needs 4 times the rentals to earn the same. If the discount goes only to new customers, the current ones keep paying $100, and each truly new rental still adds $10." }
       ],
       terms: ["unit-economics", "break-even"],
       s: "pc-cap-ab pc-cap-stat" },
@@ -311,7 +311,7 @@
       why: "Rows ST-121 to ST-124 ask the profit of a card portfolio, its break-even across two segments, a 1% rewards card, and which segment gets a cashback launch. ST-025 asks the default chance of a new segment. Our count: 5 rows, all Capital One data scientist rounds. More important for Capital One, which is in Northern Virginia. [[pc-cap-stat pc-cap-ab]]",
       what: "A card earns interest from customers who carry a balance (revolvers), interchange on every purchase, and fees. It pays rewards, charge-offs (losses), funding and running costs. Customers who pay in full by the due date (transactors) earn mostly interchange minus rewards. [[cfpb]]",
       more: [
-        "**What the CFPB found across the US market.** Interest is the main source of revenue. Interchange was about 1.8% of purchase volume, and rewards about 1.6 cents per dollar in 2021 and 2022. Revolvers pay almost all the interest and three-fourths of the fees, but earn less than 30% of the rewards. [[cfpb]]",
+        "**What the CFPB found across the US market, in its 2023 report.** Interest is the main source of revenue. Interchange was about 1.8% of purchase volume, and rewards about 1.6 cents per dollar in 2021 and 2022. Revolvers pay almost all the interest and three-fourths of the fees, but earn less than 30% of the rewards. [[cfpb]]",
         { title: "One account for a year (made-up numbers, tested)", head: ["Line", "Revolver", "Transactor"], rows: [
           ["Interest: 22% of a $2,000 balance", "+$440", "$0"],
           ["Interchange: 2% of $6,000 spend", "+$120", "+$120"],
@@ -378,7 +378,7 @@
         "Compare cohorts at the same age, such as month 3 after sign-up."
       ],
       q: "A subscription earns $10 a month in margin per customer, and 5% of customers cancel each month. Paid ads cost $120 per new customer. Is the channel worth it?",
-      a: "With 5% leaving each month, a customer stays 1 divided by 0.05, which is 20 months, on average. At $10 a month of margin, that is a lifetime value of about $200. Against $120 to acquire them, each customer returns about 1.7 times the cost, and the cost is paid back after 12 months. So it is worth it, but not by much. I would check two things before I said yes. First, whether the 5% is the churn of customers from this channel, because paid ad customers often leave faster than customers who came through a friend. If ad customers churn 7%, their value is about $143, barely above the $120. Second, whether churn is steady. Usually more people leave in the first months, so I would look at retention by sign-up month for this channel and use that curve instead of one average.",
+      a: "With 5% leaving each month, a customer stays 1 divided by 0.05, which is 20 months, on average. At $10 a month of margin, that is a lifetime value of about $200. Against $120 to acquire them, each customer returns about 1.7 times the cost. A customer who stays pays it back in 12 months, but with 5% leaving each month, a group of new customers takes about 18 months (worked out). So it is worth it, but not by much. I would check two things before I said yes. First, whether the 5% is the churn of customers from this channel, because paid ad customers often leave faster than customers who came through a friend. If ad customers churn 7%, their value is about $143, barely above the $120. Second, whether churn is steady. Usually more people leave in the first months, so I would look at retention by sign-up month for this channel and use that curve instead of one average.",
       basis: "know",
       next: [
         { q: "Referral customers churn 3% and cost $40. Paid ad customers churn 7%.", a: "Referral: $333 of value for $40, more than 8 times. Paid ads: $143 for $120, about 1.2 times. Move budget toward referrals until their cost rises." },

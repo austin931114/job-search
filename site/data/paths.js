@@ -160,7 +160,7 @@ window.PATHS = {
     { id: 'fde', name: 'Forward deployed engineer', short: 'Forward deployed', role: 'solutions',
       match: 'forward deployed|\\bfde\\b|deployment (strategist|engineer|specialist)|ai (deployment|enablement|solutions)|enablement engineer|field engineer',
       also: ['Deployment Strategist', 'Forward Deployed Software Engineer', 'AI Deployment Engineer'],
-      about: 'You sit with a customer, turn a vague problem into software, and make it work in their systems. Some jobs with this title are support or operations jobs worked in shifts instead: Vultr\'s Forward Deployed Engineer posting of December 22, 2026 describes a 24/7 shift group that troubleshoots customers\' GPU, bare metal and network faults. Read the posting, and where that fits, use the sheets under Support and operations.',
+      about: 'You sit with a customer, turn a vague problem into software, and make it work in their systems. At some employers, such as Vultr, the title is a 24/7 support shift job instead, so read the posting.',
       sure: 'Counted in 25 jobs that print their steps, 45 and 55 reports (two counts), 274 postings, and 10 named employers. In December 2026, 94 forward deployed and deployment strategist questions reported from 2024 to 2026, at 13 employers, were scored against this site. (Research notes 31, 33, 36 and 45)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-fde', ['project', 'Your own project is asked about in 18 of 417 questions in the 2026 bank, often in the first call.']], less: ['leader'] },

@@ -5,12 +5,12 @@
 **Report:** [095](../reports/095-tevora-2026-12-22.md)
 **Tracker:** #95, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([26])
 **Researched:** 2026-12-23
-**Sources:** about 11 Glassdoor reviews (9 read one by one, about 2 from search summaries), 0 Blind posts (searched: 1 company review, no interview posts; [23]), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Tevora 面经 面试"), 0 other candidate reports, 8 employer pages, 7 news and other (about 11 candidate reports in all, 1 of them from 2025 or 2026; the only Project Manager report is from 2020); plus 3 employee reviews, a Blind company page and 2 repository files. Indeed was not searched (blocked).
+**Sources:** about 15 Glassdoor reviews (14 read one by one, about 1 from search summaries), 0 Blind posts (searched: 1 company review, no interview posts; [23]), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Tevora 面经 面试"), 0 other candidate reports, 8 employer pages, 5 news and other (about 15 candidate reports in all, 3 of them from 2025 or 2026; the only Project Manager report is from 2020); plus 3 employee reviews, a Blind company page and 2 repository files. Indeed was not searched (blocked).
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
-**Evidence strength:** Weak: the only Project Manager report is from 2020, and the one report from 2025 or 2026 is for the entry consultant program.
-**Process in one line:** recruiter screen, possibly a written exercise, the hiring manager or team managers, then a director or team round, then a likely background check; about 3 to 4 rounds over 3 to 4 weeks.
+**Evidence strength:** Weak: the only Project Manager report is from 2020; the three reports from 2025 or 2026 are for the consultant program, a SOC internship and a developer job.
+**Process in one line:** recruiter screen, possibly a take-home or writing exercise (all three 2026 reports, for other jobs, had one), the hiring manager or team managers, then a director or team round, then a likely background check; about 3 to 4 rounds over 3 to 4 weeks.
 **Study first:** [Scope, schedule and critical path](../../site/subject.html?id=plan), [Stakeholders and status reports](../../site/subject.html?id=pm-people), [Risk, issues and change control](../../site/subject.html?id=pm-risk)
-**Biggest risk:** if the PM would coordinate CMMC Level 2 assessments, Tevora may count the role under the rule's Tier 3 background investigation (32 CFR 170.9), and nothing read settles how that applies to a permanent resident.
+**Biggest risk:** MS Project is a required skill and Project Coordinator years are preferred, and your CV shows neither; if the PM would coordinate CMMC Level 2 assessments, ask whether the C3PAO staff rule (a Tier 3 background investigation under 32 CFR 170.9(b)(3)) applies (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`).
 
 ## The 15-minute version (More important)
 
