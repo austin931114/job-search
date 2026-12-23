@@ -44,6 +44,8 @@
       ],
       next: [
         { q: "What do you watch?", a: "The age of the oldest message, because it says how far behind we are. On a standard queue, Amazon SQS leaves out messages that came back three times or more, so I also count failed tries and the dead-letter queue." },
+        { q: "The oldest message is two hours old. What now?", a: "I check whether the workers run, and whether they fail. If they fail, more workers only fail faster, so I fix that first. If they work but are too few, I add workers, and I check that the system they call can take the extra load." },
+        { q: "One bad message fails again and again. Now?", a: "After a few tries it should go to the dead-letter queue, so the rest can pass. I read it, fix the cause, and send it back. If the queue has no such limit yet, that is the first thing I add [[sqs_dlq]]." },
         { q: "What if the order matters?", a: "Usually it matters per customer, not for everything. I group by customer ID, so one stuck message holds up only that customer. If I move it to a dead-letter queue, the order for that customer is broken, so I decide that with the business." },
         { q: "Why not Kafka?", a: "One team reads these messages once. A simple queue is less to run. If a second team needs the same events, each team gets its own queue. I look at a stream when someone has to read old events again." }
       ],
@@ -98,6 +100,7 @@
       next: [
         { q: "The payment call timed out. Do you send it again?", a: "Yes, with the same key. If the first one worked, I get that result. If not, this one does the work. A timeout means \"unknown\", not \"failed\"." },
         { q: "How long do you keep the keys?", a: "Longer than anyone can still send the old request. If a sender can replay for 30 days, more than 30." },
+        { q: "Stripe removes a key after 24 hours, and your job retries for a week. Now?", a: "Then their key can't protect the late tries, because after that Stripe treats the request as new [[stripe_idem]]. So before a late retry I ask the provider whether a payment for our order number already exists, and I keep our own record of keys for as long as we retry." },
         { q: "Can you guarantee exactly once?", a: "Not the delivery between two systems. I can guarantee that the effect happens once: deliver at least once, and make repeats harmless." }
       ],
       q: "What does it mean that an operation is safe to repeat, and why does it matter?",
@@ -156,6 +159,8 @@
       ],
       next: [
         { q: "How long is the timeout?", a: "A little longer than the slowest normal answer. I measure first. If 99 of 100 answers come within 800 milliseconds, I start with 2 seconds." },
+        { q: "The timeout fires. Did the call fail?", a: "Not for sure. It may have worked on their side, and only the answer got lost. So I try again only calls that are safe to repeat, or that I send with an idempotency key." },
+        { q: "Then how do you space the tries?", a: "Each wait about twice the one before, with some randomness added, so a thousand clients that failed together do not all come back in the same second. And a cap on the total time, after which the work goes to a person or a later run [[bl_retries]]." },
         { q: "The user is waiting. How many tries?", a: "One more at most, and fast. Then I save the request, say \"we are on it\", and finish it in the background." },
         { q: "What is a circuit breaker?", a: "After several failures I stop calling for a while, so the other side can recover. Then a few test calls. If they work, back to normal." }
       ],

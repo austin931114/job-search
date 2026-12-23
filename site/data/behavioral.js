@@ -8500,6 +8500,153 @@ window.BEHAVIORAL = {
     "A failure that is really a success.",
     "Only other people's mistakes."
    ]
+  },
+  {
+   "id": "sef-p10",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "question-bank-2026-12-23:FD-86",
+    "question-bank-2026-12-23:PX-61"
+   ],
+   "cluster": "persuade",
+   "q": "Tell me about a time when someone gave you a strong reason not to go ahead. How did you answer it?",
+   "theme": "An objection you met",
+   "emp": [],
+   "values": [],
+   "look": [
+    "The objection in their words, and why it was fair",
+    "The question that you asked to find what was behind it",
+    "The proof that you offered: a test, a number, or a person who had the same worry",
+    "How it ended, even if the answer stayed no, and what you would do earlier next time"
+   ],
+   "avoid": [
+    "A story in which the other person was simply wrong.",
+    "Winning by pressure, or by going over their head."
+   ],
+   "why": "**More important.** Two rows in our question bank of 2026-12-23 (research note 45) ask for this story: a Glean hiring manager for a solutions architect, and a Meta question on a list that users report. Handling objections is More important in the guide for solutions engineers too.",
+   "src": "https://www.jointaro.com/interviews/companies/glean/experiences/solutions-architect-san-francisco-ca-september-1-2024-no-offer-neutral-dca30246/",
+   "follow": [
+    {
+     "q": "And if they had still said no?",
+     "a": "Say what you would have done next: accept it, write down the risk, and agree on what would make you both look at it again."
+    },
+    {
+     "q": "What did their reason teach you?",
+     "a": "One thing that you did not know before, and how it changed what you say to the next customer."
+    }
+   ]
+  },
+  {
+   "id": "sef-p11",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "question-bank-2026-12-23:IM-17"
+   ],
+   "cluster": "lead-team",
+   "q": "Tell me about a time when you handed a piece of work to someone else and let them own it.",
+   "theme": "Handing work over",
+   "emp": [],
+   "values": [],
+   "look": [
+    "What you handed over, and why that person",
+    "The result and the check-ins that you agreed on at the start",
+    "What you did when they did it differently from how you would have",
+    "The outcome, and what the other person got out of it"
+   ],
+   "avoid": [
+    "Taking the work back at the first problem.",
+    "Handing over only the dull part, and calling it trust."
+   ],
+   "why": "**Less important.** One report in our question bank of 2026-12-23 (research note 45) asks for this, from Airbnb's values round for integration engineers. A story about leading a project can answer it too, if it shows what you handed over.",
+   "src": "https://www.jointaro.com/interviews/companies/airbnb/experiences/integration-engineer-san-francisco-ca-august-26-2025-no-offer-positive-196e0ee2/",
+   "follow": [
+    {
+     "q": "How did you know that it was going well, without checking every day?",
+     "a": "Name the check-ins and the one sign that you watched, such as a short demo every Friday."
+    },
+    {
+     "q": "What would you hand over differently today?",
+     "a": "One change, such as agreeing on what done means before the start."
+    }
+   ]
+  },
+  {
+   "id": "sef-p12",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "question-bank-2026-12-23:PX-56"
+   ],
+   "cluster": "built-used",
+   "q": "Tell me about a time when something that you built or explained helped a customer or a user say yes.",
+   "theme": "Your part in a yes",
+   "emp": [],
+   "values": [],
+   "tip": "No sales history? A user inside your company counts: a team that chose to adopt your pipeline, tool or report after you showed it to them.",
+   "look": [
+    "Who had to say yes, and what stood in the way",
+    "The hard problem, and what you built, tested or explained",
+    "The moment that changed their mind, with what they said",
+    "The result in a number: the deal, the users, or the time saved"
+   ],
+   "avoid": [
+    "Taking all the credit for a yes that a team won.",
+    "A tour of features instead of the problem that you solved."
+   ],
+   "why": "**More important.** An older Databricks guide names deals that you won and lost, and a list of questions that users report has this one from PwC for a solutions engineer.",
+   "src": "https://prepfully.com/interview-questions/r/solutions-engineer?page=2",
+   "follow": [
+    {
+     "q": "What would have happened without your part?",
+     "a": "Be fair: say what the salesperson or the team did, and what was yours."
+    },
+    {
+     "q": "Did it last after the yes?",
+     "a": "Say what happened in the months after, such as how many people used it, a renewal, or a problem that came up."
+    }
+   ]
+  },
+  {
+   "id": "sef-p13",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "question-bank-2026-12-23:PX-8",
+    "question-bank-2026-12-23:PD-35"
+   ],
+   "cluster": "weakness",
+   "q": "Which part of this job will you need the most help with in your first three months, and how would it show?",
+   "theme": "Your risk in this job",
+   "emp": [],
+   "values": [],
+   "look": [
+    "One real gap tied to this job, not a strength in disguise",
+    "How it would show with a customer or a teammate, in one concrete moment",
+    "What you do in that moment now",
+    "What you are doing to close it, and how your manager could see progress"
+   ],
+   "avoid": [
+    "\"I work too hard.\"",
+    "A gap in the main skill of the job, with no plan for it."
+   ],
+   "why": "**More important.** In our question bank of 2026-12-23 (research note 45), a Palantir hiring manager asked which weakness could stop you in the job, then for more depth, and how it would show on a team or with a customer. A Pennylane partner architect was asked about their own risks six months in.",
+   "src": "https://www.aced.io/experiences/palantir-forward-deployed-engineer-interview-414e04",
+   "follow": [
+    {
+     "q": "What is behind it?",
+     "a": "Name the cause, such as wanting to please people in the moment, and the rule that you follow now because of it."
+    },
+    {
+     "q": "What would your last manager say about it?",
+     "a": "What they said, or would say, in one sentence, and what has changed since."
+    }
+   ]
   }
  ],
  "choices": [

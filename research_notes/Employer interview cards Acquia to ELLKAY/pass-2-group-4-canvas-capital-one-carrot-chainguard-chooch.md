@@ -6,7 +6,7 @@ How to read these notes:
 - `[P#]` points to the numbered Sources list at the end (P means pass 2, so the numbers do not clash with the first pass's S numbers or the cards' own numbers). `[L#]` is a file in this repository. "First-pass S41" means source S41 in [L4]; "card [24]" means source 24 in the card.
 - "read" means the page itself was fetched and read on 2026-12-23. "search summary" means only the search tool's summary of result snippets was seen. Summaries can merge or misdate posts; where that matters it is said.
 - `[candidate reports only]` marks a claim that rests only on candidate posts. `[prep-site retelling]` marks a third-party prep site's summary or question bank. `[inferred]` marks my own reading, not a reported fact.
-- "None found" is a statement about these searches. It never means a topic is untested.
+- "None found" is a statement about these searches. It is not evidence about what a round covers.
 - 1point3acres (three threads and a tag page) and Zhihu returned HTTP 403 to direct reads, dataford.io returned HTTP 429 twice, and Carrot's candidate FAQ returned HTTP 404. Glassdoor and Reddit were not opened (known refusals). Nothing was signed into, no account was created and no CAPTCHA was touched.
 - Online tests and take-homes are described by topic and format only, never by question wording. No post holding a candidate's take-home submission was found or linked. No recruiter or interviewer name, recruiter email or personal social link appears here.
 
@@ -394,7 +394,7 @@ The card already cites, as checked on 2026-12-16: the "What to expect" page (car
 
 Read dates are 2026-12-23.
 
-Capital One
+**Capital One**
 1. [P1] Capital One, "What to expect during your Capital One interview", https://www.capitalonecareers.com/what-to-expect-during-your-capital-one-interview-students-101, undated with a 2026 footer. Read. Employer page.
 2. [P2] Capital One, "Insider tips for AI & machine learning interviews", https://www.capitalonecareers.com/insider-tips-for-ai-and-machine-learning-interviews-tech-101-cdev, undated with a 2026 footer. Read. Employer page.
 3. [P3] Capital One, "7 tips to nail your virtual interview", https://www.capitalonecareers.com/7-tips-to-nail-your-virtual-interview-101-cul-cdev, undated with a 2026 footer. Read. Employer page.
@@ -413,32 +413,34 @@ Capital One
 16. [P16] Glassdoor, Capital One reviews pooled from searches 2, 5, 7 and 8, for example https://www.glassdoor.co.uk/Interview/Capital-One-Interview-E3736-RVW98877306.htm, https://www.glassdoor.co.in/Interview/Capital-One-Interview-E3736-RVW101429761.htm, https://www.glassdoor.co.uk/Interview/Capital-One-Interview-E3736-RVW99296445.htm, https://www.glassdoor.co.uk/Interview/Capital-One-Interview-E3736-RVW103336353.htm, https://www.glassdoor.com/Interview/Capital-One-Interview-E3736-RVW90937318.htm and https://www.glassdoor.co.uk/Interview/Capital-One-Interview-E3736-RVW93588794.htm (28 distinct review links in all). Search summary; claims not tied to single reviews. Candidate reports.
 17. [P17] Older prep sites: https://igotanoffer.com/en/advice/capital-one-data-scientist-interview, https://interviewquery.com/interview-guides/capital-one-data-scientist (a 2024 guide) and https://towardsdatascience.com/the-capital-one-data-science-interview-e29c0d0b52af/. Search summary. Prep-site retellings.
 18. [P18] PracHub, "Capital One Data Analyst Internship 2027: VJT, Power Day, and Why There May Be No CodeSignal", https://prachub.com/resources/capital-one-data-analyst-internship-2027-vjt-power-day-and-why-there-may-be-no-codesignal. Title only. Prep-site retelling.
-19. [P34] The search 4 result set and its Mandarin summary (1point3acres threads 1198968, 930695 and 939989, PracHub and Glassdoor pages), for example https://www.1point3acres.com/bbs/thread-930695-2-1.html. Search summary; the source post of each claim was not identified.
 
-Canvas Medical
-20. [P19] Canvas Medical job board on Ashby, public posting API, https://api.ashbyhq.com/posting-api/job-board/canvas-medical, postings published 2026-02-19 to 2026-12-22. Read in full (two parts). Employer page.
-21. [P20] Canvas Medical job board on Lever, public postings API, https://api.lever.co/v0/postings/canvasmedical?mode=json, postings created 2025-06-04 to 2025-09-09. Read (first 100,000 of 111,332 characters). Employer page.
-22. [P21] Job aggregator listings of this job: https://www.remoterocketship.com/ca/company/canvas-medical/jobs/technical-support-specialist-united-states-remote/, https://www.tealhq.com/job/technical-support-specialist_7ea1aaa8610388ef8db497aa0dd88a478cf29, https://jobs.upfront.com/companies/canvas-medical/jobs/73239155-technical-support-specialist and https://www.jobera.com/job/canvas-medical-technical-support-specialist-6a09ae99/; one dated 2026-04-03 by the summary. Search summary. Job boards.
-23. [P22] Glassdoor pages for other companies named Canvas: https://www.glassdoor.com/Interview/Canvas-Interview-E1612133-RVW76788432.htm and https://www.glassdoor.ca/Interview/CANVAS-Technology-Interview-E1608635-RVW30397860.htm. Search summary. Third party.
+**Canvas Medical**
+19. [P19] Canvas Medical job board on Ashby, public posting API, https://api.ashbyhq.com/posting-api/job-board/canvas-medical, postings published 2026-02-19 to 2026-12-22. Read in full (two parts). Employer page.
+20. [P20] Canvas Medical job board on Lever, public postings API, https://api.lever.co/v0/postings/canvasmedical?mode=json, postings created 2025-06-04 to 2025-09-09. Read (first 100,000 of 111,332 characters). Employer page.
+21. [P21] Job aggregator listings of this job: https://www.remoterocketship.com/ca/company/canvas-medical/jobs/technical-support-specialist-united-states-remote/, https://www.tealhq.com/job/technical-support-specialist_7ea1aaa8610388ef8db497aa0dd88a478cf29, https://jobs.upfront.com/companies/canvas-medical/jobs/73239155-technical-support-specialist and https://www.jobera.com/job/canvas-medical-technical-support-specialist-6a09ae99/; one dated 2026-04-03 by the summary. Search summary. Job boards.
+22. [P22] Glassdoor pages for other companies named Canvas: https://www.glassdoor.com/Interview/Canvas-Interview-E1612133-RVW76788432.htm and https://www.glassdoor.ca/Interview/CANVAS-Technology-Interview-E1608635-RVW30397860.htm. Search summary. Third party.
 
-Carrot
-24. [P23] Carrot Fertility job board on Greenhouse, public API, https://boards-api.greenhouse.io/v1/boards/carrotfertility/jobs?content=true, postings updated 2026-08-08 to 2026-12-17. Read (two parts; the Software Engineer section was cut). Employer page.
-25. [P24] Carrot candidate FAQ, https://web.get-carrot.com/carrot-careers/candidate-faq. HTTP 404 on 2026-12-23 (https://get-carrot.com/carrot-careers/candidate-faq was 404 in the first pass). Employer page.
-26. [P25] Glassdoor, Carrot Fertility review RVW102167033 (Data Engineer, June 2025), https://www.glassdoor.com/Interview/Carrot-Fertility-Interview-E2522490-RVW102167033.htm. Search summary. Candidate report.
-27. [P26] careers.carrot.com, a different company, https://careers.carrot.com/carrot-product-manager-application-test-project/. Search summary. Not Carrot Fertility.
-28. [P27] 1point3acres Instacart threads found by the 胡萝卜 nickname: https://www.1point3acres.com/bbs/thread-1124265-1-1.html and https://www.1point3acres.com/bbs/thread-721278-1-1.html. Search summary. Not Carrot Fertility.
-29. [P28] Older Carrot Business Intelligence Analyst listings, https://weworkremotely.com/remote-jobs/carrot-business-intelligence-analyst and https://builtin.com/job/data/business-intelligence-analyst/73423, dates not shown; and a prep page, https://interviewprep.org/carrot-fertility-interview-questions/ (not read). Search summary.
+**Carrot**
+23. [P23] Carrot Fertility job board on Greenhouse, public API, https://boards-api.greenhouse.io/v1/boards/carrotfertility/jobs?content=true, postings updated 2026-08-08 to 2026-12-17. Read (two parts; the Software Engineer section was cut). Employer page.
+24. [P24] Carrot candidate FAQ, https://web.get-carrot.com/carrot-careers/candidate-faq. HTTP 404 on 2026-12-23 (https://get-carrot.com/carrot-careers/candidate-faq was 404 in the first pass). Employer page.
+25. [P25] Glassdoor, Carrot Fertility review RVW102167033 (Data Engineer, June 2025), https://www.glassdoor.com/Interview/Carrot-Fertility-Interview-E2522490-RVW102167033.htm. Search summary. Candidate report.
+26. [P26] careers.carrot.com, a different company, https://careers.carrot.com/carrot-product-manager-application-test-project/. Search summary. Not Carrot Fertility.
+27. [P27] 1point3acres Instacart threads found by the 胡萝卜 nickname: https://www.1point3acres.com/bbs/thread-1124265-1-1.html and https://www.1point3acres.com/bbs/thread-721278-1-1.html. Search summary. Not Carrot Fertility.
+28. [P28] Older Carrot Business Intelligence Analyst listings, https://weworkremotely.com/remote-jobs/carrot-business-intelligence-analyst and https://builtin.com/job/data/business-intelligence-analyst/73423, dates not shown; and a prep page, https://interviewprep.org/carrot-fertility-interview-questions/ (not read). Search summary.
 
-Chainguard
-30. [P29] Glassdoor, Chainguard reviews pooled from searches 12 and 13 (15 distinct links), for example https://www.glassdoor.ca/Interview/Chainguard-Interview-E8067937-RVW101963079.htm, https://www.glassdoor.co.uk/Interview/Chainguard-Interview-E8067937-RVW95797754.htm, https://www.glassdoor.com/Interview/Chainguard-Interview-E8067937-RVW87684104.htm, https://www.glassdoor.com/Interview/Chainguard-Interview-E8067937-RVW83666030.htm, https://www.glassdoor.ie/Interview/Chainguard-Interview-E8067937-RVW103660702.htm, https://www.glassdoor.co.in/Interview/Chainguard-Interview-E8067937-RVW103640657.htm and https://www.glassdoor.com.hk/Interview/Chainguard-Interview-Questions-E8067937.htm. Search summary. Candidate reports.
-31. [P30] dataford.io, Chainguard interview guide, https://dataford.io/interview-guides/chainguard. Search summary; HTTP 429 on two reads. Prep-site retelling.
-32. [P31] Chainguard job board on Greenhouse, public API, https://boards-api.greenhouse.io/v1/boards/chainguard/jobs?content=true, first 10 postings updated 2026-10-26 to 2026-12-16. Read (first 100,000 of 1,007,808 characters). Employer page.
+**Chainguard**
+29. [P29] Glassdoor, Chainguard reviews pooled from searches 12 and 13 (15 distinct links), for example https://www.glassdoor.ca/Interview/Chainguard-Interview-E8067937-RVW101963079.htm, https://www.glassdoor.co.uk/Interview/Chainguard-Interview-E8067937-RVW95797754.htm, https://www.glassdoor.com/Interview/Chainguard-Interview-E8067937-RVW87684104.htm, https://www.glassdoor.com/Interview/Chainguard-Interview-E8067937-RVW83666030.htm, https://www.glassdoor.ie/Interview/Chainguard-Interview-E8067937-RVW103660702.htm, https://www.glassdoor.co.in/Interview/Chainguard-Interview-E8067937-RVW103640657.htm and https://www.glassdoor.com.hk/Interview/Chainguard-Interview-Questions-E8067937.htm. Search summary. Candidate reports.
+30. [P30] dataford.io, Chainguard interview guide, https://dataford.io/interview-guides/chainguard. Search summary; HTTP 429 on two reads. Prep-site retelling.
+31. [P31] Chainguard job board on Greenhouse, public API, https://boards-api.greenhouse.io/v1/boards/chainguard/jobs?content=true, first 10 postings updated 2026-10-26 to 2026-12-16. Read (first 100,000 of 1,007,808 characters). Employer page.
 
-Chooch
-33. [P32] Glassdoor, Chooch review RVW85596663 and questions page, https://www.glassdoor.com/Interview/Chooch-Interview-E4423806-RVW85596663.htm and https://www.glassdoor.ca/Interview/Chooch-Interview-Questions-E4423806.htm. Search summary. Candidate report.
-34. [P33] Chooch job data on Workable, https://apply.workable.com/api/v1/widget/accounts/chooch?details=true, 11 postings. Read. Employer page.
+**Chooch**
+32. [P32] Glassdoor, Chooch review RVW85596663 and questions page, https://www.glassdoor.com/Interview/Chooch-Interview-E4423806-RVW85596663.htm and https://www.glassdoor.ca/Interview/Chooch-Interview-Questions-E4423806.htm. Search summary. Candidate report.
+33. [P33] Chooch job data on Workable, https://apply.workable.com/api/v1/widget/accounts/chooch?details=true, 11 postings. Read. Employer page.
 
-Repository files
+**Capital One, a mixed search result set**
+34. [P34] The search 4 result set and its Mandarin summary (1point3acres threads 1198968, 930695 and 939989, PracHub and Glassdoor pages), for example https://www.1point3acres.com/bbs/thread-930695-2-1.html. Search summary; the source post of each claim was not identified. Cited once, under Capital One's follow-up depth, at low confidence.
+
+**Repository files**
 - [L1] career-data/jds/055-2026-12-21_carrot_business-intelligence-analytics-engineer.md (the posting's "Interview Process" section, lines 102 to 116).
 - [L2] career-data/jds/036-2026-12-18_chainguard_technical-support-engineer.md (no interview text).
 - [L3] career-data/jds/146-2026-12-22_chooch_forward-deployed-engineer.md (the travel line).
@@ -483,4 +485,4 @@ Repository files
 [L2]: <../../career-data/jds/036-2026-12-18_chainguard_technical-support-engineer.md>
 [L3]: <../../career-data/jds/146-2026-12-22_chooch_forward-deployed-engineer.md>
 [L4]: <group-4-canvas-capital-one-carrot-chainguard-chooch.md>
-[L5]: <../../career-data/interview-prep/capital-one-associate-data-scientist-us-card.md>
+[L5]: <../../career-data/interview-prep/>

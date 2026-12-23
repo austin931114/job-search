@@ -975,5 +975,178 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "revops-2026-12-23:soql"
     ]
+  },
+  {
+    "id": "gtm-motion",
+    "term": "GTM motion",
+    "topic": "salesops",
+    "match": [
+      "GTM motion",
+      "GTM motions",
+      "go-to-market motion",
+      "go-to-market motions"
+    ],
+    "local": true,
+    "short": "The repeatable way a company finds, reaches and wins one kind of customer: who to sell to, the buyer, the trigger, the channel and the message.",
+    "full": "go-to-market motion",
+    "test": "Design one in this order: the ideal customer profile, the buyer, the trigger or signal, the channel and message, a small test, and the number that decides whether to scale it.",
+    "see": [
+      "ideal-customer-profile",
+      "intent-signal"
+    ],
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "from": [
+      "qbank-2026-12-23:gtm-motion"
+    ]
+  },
+  {
+    "id": "ideal-customer-profile",
+    "term": "ideal customer profile",
+    "topic": "salesops",
+    "match": [
+      "ideal customer profile",
+      "ideal customer profiles",
+      "ICP"
+    ],
+    "local": true,
+    "short": "A description of the companies most likely to buy and do well with the product, drawn from your best current customers: size, industry, region, the tools they use and the problem they have.",
+    "full": "ideal customer profile (ICP)",
+    "vs": "A buyer persona describes a person inside the company. The ICP describes the company.",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "from": [
+      "qbank-2026-12-23:ideal-customer-profile"
+    ]
+  },
+  {
+    "id": "data-credits",
+    "term": "Data Credits and Actions (Clay)",
+    "topic": "salesops",
+    "match": [
+      "Data Credits",
+      "Data Credit"
+    ],
+    "local": true,
+    "short": "Clay's two counts. Actions count the work Clay runs, one for each record enriched or exported. Data Credits pay for data or AI bought from providers through Clay.",
+    "ex": "In a waterfall, you pay credits only for the provider that finds a match.",
+    "test": "With your own provider API key, the Data Credit cost goes away, but the Action is still used.",
+    "see": [
+      "enrichment-waterfall"
+    ],
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "from": [
+      "qbank-2026-12-23:data-credits"
+    ]
+  },
+  {
+    "id": "claygent",
+    "term": "Claygent",
+    "topic": "salesops",
+    "match": [
+      "Claygent",
+      "Claygents"
+    ],
+    "local": true,
+    "short": "Clay's AI agent. It takes inputs and instructions, researches public web pages, and writes a structured answer into a column, with its reasoning for each answer.",
+    "test": "Check a sample of its answers against the pages it cites before the results go to the CRM.",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "from": [
+      "qbank-2026-12-23:claygent"
+    ]
+  },
+  {
+    "id": "operating-model",
+    "term": "operating model",
+    "topic": "salesops",
+    "match": [
+      "operating model",
+      "operating models"
+    ],
+    "local": true,
+    "short": "How a team is set up to do its work: the customer segments, who owns each step and handoff, how much one person can carry, the meeting rhythm, and the numbers that show it works.",
+    "ex": "For onboarding: segments by size, a handoff from sales to onboarding at signature, 15 new customers per specialist a month, a weekly review, and time to go live.",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "from": [
+      "qbank-2026-12-23:operating-model"
+    ]
+  },
+  {
+    "id": "gross-margin",
+    "term": "margin and markup",
+    "topic": "salesops",
+    "match": [
+      "gross margin",
+      "deal margin",
+      "markup"
+    ],
+    "local": true,
+    "short": "Margin is profit divided by price. Markup is the same profit divided by cost, so it is always the larger number when there is a profit.",
+    "ex": "A $100 deal that costs $60: margin 40%, markup 66.7%.",
+    "test": "At 10% off, that deal's profit falls from $40 to $30, so it takes 40 / 30 = 1.33 times the deals to earn the same.",
+    "see": [
+      "unit-economics"
+    ],
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "from": [
+      "qbank-2026-12-23:gross-margin"
+    ]
+  },
+  {
+    "id": "dynamic-dashboard",
+    "term": "dynamic dashboard",
+    "topic": "salesops",
+    "match": [
+      "dynamic dashboard",
+      "dynamic dashboards",
+      "running user"
+    ],
+    "local": true,
+    "short": "A Salesforce dashboard whose running user is whoever is logged in, so each viewer sees the data their own access allows. A normal dashboard shows everyone what its one running user can see.",
+    "test": "Each part of a dashboard is fed by one source report, and a report's type sets the records and fields it can use.",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "from": [
+      "qbank-2026-12-23:dynamic-dashboard"
+    ]
   }
 ]);

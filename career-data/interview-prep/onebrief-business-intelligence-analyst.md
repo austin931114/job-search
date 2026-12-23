@@ -15,7 +15,7 @@
 ## The 15-minute version (More important)
 
 - What decides it: whether you can own a metrics catalog in which every number traces to its source: reviewable SQL, bad data caught early, SaaS metrics that match finance reports, and AI-written SQL checked against the data. Six-month goals: a versioned catalog, a pipeline map, no conflicting definitions, automated checks (as of 2026-12-22; [1]).
-- The process for this job is unknown. Engineering candidates had a recruiter call on role and pay, then live coding in CoderPad (as of 2026-12-23; [7]) [candidate reports only]. Ask what the technical step is and whether AI assistants are allowed in it, since the job expects them ([1]).
+- The process for this job is unknown. Engineering candidates had a recruiter call on role and pay, then live coding in CoderPad (as of 2026-12-23; [7]) [candidate reports only]. Ask what the technical step is and whether AI assistants are allowed in it, since the job expects them (as of 2026-12-22; [1]).
 - The one exercise: 45 minutes of SQL in a plain editor: monthly active users per customer organization with the change from last month (a CTE and a window function), a query whose totals are too high (a join that repeats rows), and how you would check an AI-written version [inferred from JD].
 - Biggest gap: ARR, retention and unit economics are required, and your CV shows no SaaS metrics work (as of 2026-12-22; [1] [2]). Say: "I have not owned SaaS finance metrics. I build numbers from source tables and tie them to an independent total, as with the Excel export I verified against a separate recalculation engine. For a contract business I would define ARR from contract dates first and reconcile it to what Finance books."
 - Clearance: only preferred, with no citizenship line; the form notes that not all roles need one (as of 2026-12-22; [1] [2]). Say: "I am a permanent resident, so I am a U.S. person for export control, and I cannot hold a clearance" (as of 2026-12-23; [18] [21]). Jobs that say "U.S. citizen required" or need a clearance stay closed to you.
@@ -39,13 +39,13 @@ Typical [inferred from JD]: about 4 to 5 rounds; time to offer for business role
 ### Recruiter call (More important)
 - Reported (2 engineering reports, 2025 or 2026): the role and pay expectations; your experience with testing; follow-ups: not reported (as of 2026-12-23; [7] [9]) [candidate reports only].
 - Likely [inferred from JD]: Why defense software? An active clearance? Which SQL dialects and BI tools? How do you check AI-written SQL?
-- Your angle: pay is posted ($126,000 to $154,000 plus equity) and the form asked no salary question (as of 2026-12-22; [1] [22]); stay inside the range. For "testing", talk about data tests: row counts, uniqueness, totals tied to finance. After the clearance line, ask: "Does any part of this job need classified access?"
+- Your angle: pay is posted ($126,000 to $154,000 plus equity) and the form asked no salary question (as of 2026-12-22; [1] [22]); stay inside the range. For "testing", talk about data tests: row counts, uniqueness, totals tied to finance. After you explain the clearance limit, ask: "Does any part of this job need classified access?"
 
 ### Fit or situational round (Less important)
 - Reported: a first round that mostly checked personality fit, and situational questions with no feedback; follow-ups: not reported (years not visible; [8] [9]) [candidate reports only]. Have a two-minute "why Onebrief" and two values stories ready.
 
 ### Technical step (More important)
-- Reported for engineers (live rounds): fix the bug in a short function that checks whether two words are anagrams (Full Stack Developer, CoderPad); turn numbers from an array into written form (May 2025), which the candidate called unrelated to the job; follow-ups: not reported (as of 2025-05-01; [7] [10]) [candidate reports only].
+- Reported for engineers (live rounds): fix the bug in a short function that checks whether two words are anagrams (Full Stack Developer, CoderPad; year not visible; [7]); turn numbers from an array into written form, which the candidate called unrelated to the job (as of 2025-05-01; [10]); follow-ups: not reported [candidate reports only].
 - For this job: no reports either way. The posting names joins, aggregations, window functions and CTEs, plus reading, debugging and speeding up other people's queries (as of 2026-12-22; [1]).
 - Chains to prepare [inferred from JD]:
   - "Monthly active users per customer organization, with the change from last month." Follow-ups: what counts as active; a user in two units counted twice; proving the total by row counts and one customer traced by hand.

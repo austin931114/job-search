@@ -1476,5 +1476,257 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "revops-2026-12-23:so-43"
     ]
+  },
+  {
+    "id": "so-44",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "imp": {
+      "analyst": "less",
+      "solutions": "more"
+    },
+    "q": "A Clay waterfall looks for a work email with three providers in turn. For each row, which provider do you pay credits to?",
+    "o": [
+      "All three, for every row",
+      "Only the provider that finds a match for that row",
+      "Only the first provider, for every row",
+      "None: a waterfall is free"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A waterfall asks the providers in a set order and stops at the first valid result, and you pay credits only for the provider that finds a match. A validation step costs credits too, and Clay counts Actions for its own work on top.",
+    "w": [
+      "The waterfall stops at the first valid result, so later providers are not asked for that row.",
+      "",
+      "The first provider is paid only for the rows it matches. Rows it misses go on to the next provider.",
+      "The provider that finds a match is paid, and a validation step costs credits too."
+    ],
+    "s": "https://university.clay.com/docs/work-email-waterfall",
+    "from": [
+      "qbank-2026-12-23:so-44"
+    ]
+  },
+  {
+    "id": "so-45",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "imp": {
+      "analyst": "less",
+      "solutions": "more"
+    },
+    "q": "In Clay, what changes when you connect your own API key for a data provider?",
+    "o": [
+      "The Data Credit cost for that provider goes away, but each run still uses an Action",
+      "Both Actions and Data Credits go away",
+      "Nothing: Clay charges the same as before",
+      "The rows no longer count toward the table's row limit"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Clay counts two things: Actions, for the work it runs, such as each record enriched or exported, and Data Credits, for data or AI bought from providers through Clay. With your own key you pay the provider yourself, so the Data Credit cost goes away, but the Action is still used.",
+    "w": [
+      "",
+      "The Action is Clay's own work, so it is still counted.",
+      "The Data Credit cost goes away, because you pay the provider directly.",
+      "The limit of 50,000 rows per table applies on every plan, whoever pays the provider."
+    ],
+    "s": "https://university.clay.com/docs/credits",
+    "from": [
+      "qbank-2026-12-23:so-45"
+    ]
+  },
+  {
+    "id": "so-46",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "imp": {
+      "analyst": "less",
+      "solutions": "less"
+    },
+    "q": "A deal is priced at $100 and costs $60 to deliver. What are its margin and its markup?",
+    "o": [
+      "Margin 40%, markup 66.7%",
+      "Margin 66.7%, markup 40%",
+      "Both are 40%",
+      "Margin 60%, markup 40%"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Margin is profit divided by price: 40 / 100 = 40%. Markup is profit divided by cost: 40 / 60 = 66.7%. When there is a profit, the markup is always the larger number, because the cost is smaller than the price.",
+    "w": [
+      "",
+      "These are swapped: margin divides by the price, markup by the cost.",
+      "Only the margin is 40%. The same $40 divided by the $60 cost is 66.7%.",
+      "60% is the cost as a share of the price, not the margin."
+    ],
+    "s": "https://extension.psu.edu/whats-the-difference-between-markup-and-profit",
+    "from": [
+      "qbank-2026-12-23:so-46"
+    ]
+  },
+  {
+    "id": "so-47",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "imp": {
+      "analyst": "less",
+      "solutions": "less"
+    },
+    "q": "The same $100 deal, which costs $60, gets 10% off. How many more deals does it take to earn the same total profit?",
+    "o": [
+      "10% more",
+      "25% more",
+      "33.3% more",
+      "66.7% more"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Profit per deal falls from $40 to $30. To earn the same total, the number of deals must grow by 40 / 30 = 1.333 times, which is 33.3% more. A discount of 10% of the price takes 25% of the profit per deal.",
+    "w": [
+      "The discount is 10% of the price, but it takes $10 of a $40 profit.",
+      "25% is how much the profit per deal falls. Making it up takes 40 / 30 times the deals, which is more than 25% more.",
+      "",
+      "66.7% is the markup of the original deal, not the extra deals needed."
+    ],
+    "s": "https://extension.psu.edu/whats-the-difference-between-markup-and-profit",
+    "from": [
+      "qbank-2026-12-23:so-47"
+    ]
+  },
+  {
+    "id": "so-48",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "imp": {
+      "analyst": "less",
+      "solutions": "less"
+    },
+    "q": "A Salesforce trigger runs one SOQL query for each record. It works when one record is saved, but fails on a load of 1,000. Why?",
+    "o": [
+      "Triggers get the records in batches of 200, and 200 queries pass the 100 that synchronous Apex allows in a transaction",
+      "SOQL can't read more than 1,000 rows",
+      "Triggers don't run during data loads",
+      "Loads of more than 500 records must run in a sandbox"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Salesforce runs triggers on batches of 200 records and caps each transaction, for example at 100 SOQL queries in synchronous Apex and 150 DML calls. Code that queries once per record runs out of queries. Query once for the whole batch, collect the changes in a list, and save them in one call.",
+    "w": [
+      "",
+      "The problem is the number of queries, one per record, not the rows each one returns.",
+      "Triggers do run when records are loaded, 200 records at a time.",
+      "A sandbox is a copy of the org for testing. It doesn't change the limits."
+    ],
+    "s": "https://trailhead.salesforce.com/content/learn/modules/apex_triggers/apex_triggers_bulk",
+    "from": [
+      "qbank-2026-12-23:so-48"
+    ]
+  },
+  {
+    "id": "so-49",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "imp": {
+      "analyst": "less",
+      "solutions": "less"
+    },
+    "q": "One Salesforce dashboard must show each sales manager only their own team's deals. What fits?",
+    "o": [
+      "A dynamic dashboard, whose running user is whoever is logged in",
+      "A dashboard whose running user is an admin who sees everything",
+      "A dashboard with no running user",
+      "A copy of the dashboard in a new org for each team"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Each dashboard has a running user, whose access decides what every viewer sees. A dynamic dashboard uses the logged-in user instead, so each manager sees what their own access allows. Each part of a dashboard is fed by one source report.",
+    "w": [
+      "",
+      "Then every viewer sees everything the admin can see.",
+      "Every dashboard has a running user, and it decides what the viewers see.",
+      "A new org is a separate Salesforce, far too much for one view."
+    ],
+    "s": "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_reports_dashboards/lex_implementation_reports_dashboards_overview",
+    "from": [
+      "qbank-2026-12-23:so-49"
+    ]
+  },
+  {
+    "id": "so-50",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "imp": {
+      "analyst": "less",
+      "solutions": "less"
+    },
+    "q": "An interviewer asks what you see as the company's biggest challenges. Where in a US public company's annual report, the 10-K, are its most significant risks listed?",
+    "o": [
+      "Item 1A, Risk Factors",
+      "Item 7, Management's Discussion and Analysis",
+      "The auditor's report",
+      "The cover page"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Item 1A lists the most significant risks that apply to the company or its securities, generally in order of importance. Item 7 gives management's view of the past year's results. Every 10-K is public on the SEC's EDGAR website, and most companies post theirs too.",
+    "w": [
+      "",
+      "Item 7 tells the past year's results in management's words. The risks are in Item 1A.",
+      "The auditor reports on the financial statements, not on the company's main risks.",
+      "The cover page names the company and the filing."
+    ],
+    "s": "https://www.sec.gov/answers/reada10k.htm",
+    "from": [
+      "qbank-2026-12-23:so-50"
+    ]
   }
 ]);
