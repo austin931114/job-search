@@ -21,7 +21,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "Snowflake shows this case in its documentation: one table held daily and monthly rows for the same sales, and the totals came out exactly 2.00 times too high. Nothing in the answer looked wrong. Keep one grain per table, or split it in two.",
+    "e": "Snowflake shows this case in its documentation: one table held daily and monthly rows for the same sales, and two of the totals came out exactly 2.00 times too high (a third was 1.94 times). Nothing in the answer looked wrong. Keep one grain per table, or split it in two.",
     "w": [
       "A newer model reads the same table and can make the same mistake.",
       "Rounding moves the last digit. It does not double a total.",

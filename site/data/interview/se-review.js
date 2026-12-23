@@ -14,14 +14,14 @@
     { imp: "more", t: "Show that you can take advice", d: "Take every practice run they offer. At Eightfold, saying no is a warning sign. [[pslc]] One hiring scorecard calls this the best single predictor of a good hire. [[scorecard]]" },
     { imp: "more", t: "Say \"I\" for what you did", d: "They can only credit you with what you did yourself. Before each interview, write down three decisions that were yours." },
     { imp: "more", t: "Make it smaller, out loud", d: "Palantir's advice is a working idea first, and more afterwards. [[pal_open]] Say what the first version leaves out, and why that is safe." },
-    { imp: "more", t: "The customer is several people", d: "One uses it, one pays, and one can say no. Some demo panels play these parts. [[quota]] Answer each in their own terms." },
+    { imp: "more", t: "The customer is several people", d: "One judges how it works, one pays, and one doubts. Some demo panels play these parts. [[quota]] Answer each in their own terms." },
     { imp: "more", t: "Prepare three different \"why\" answers", d: "Why this kind of job, why this company, and why customers. One answer does not cover all three. Stripe and Palantir press hard on it. [[c_stripe c_palwhy]]" },
     { imp: "more", t: "Behavioral questions are everywhere", d: "A former AWS architect counts three of five rounds as behavioral. [[raj]] At Palantir they sit inside the technical rounds. [[ac_pal]] Have six real stories ready." },
     { imp: "more", t: "A pilot needs an end", d: "Two to four weeks, three or four written tests, one named judge, and a date for the decision. [[kore1]] Without them it is a free trial that never ends." },
-    { imp: "more", t: "Rules on AI tools differ", d: "Google allows none. [[google]] Anthropic and Snowflake allow none live or at home, unless they say so. [[anth_ai snow_ai]] Sierra wants its software engineers to use them. [[sierra]] Ask every time." },
+    { imp: "more", t: "Rules on AI tools differ", d: "Google's hiring page allows none, but in May 2026 Google said it would test Gemini in one round for some software engineers. [[google google_pilot]] Anthropic allows none live or at home, unless it says so. [[anth_ai]] Snowflake allows none in coding interviews, take-homes or written answers. [[snow_ai]] Sierra wants its software engineers to use them. [[sierra]] Ask every time." },
     { imp: "more", t: "Somebody senior will want to meet you", d: "34 of 54 jobs that print their steps name a founder or a leader, sometimes for the first call. [[tally]] Bring one opinion about their product and one good question." },
     { imp: "less", t: "Working beats clever", d: "In code or a take-home, get the simplest version running first. Then improve one thing at a time." },
-    { imp: "less", t: "Ask what the pay rests on", d: "Ask for the split between base and variable pay, what the variable part is tied to, and how many people reached it last year. [[psc_pay]]" }
+    { imp: "less", t: "Ask what the pay rests on", d: "Ask for the split between base and variable pay, and how the team did against its targets this year and last. [[psc_pay]]" }
   ];
 
   G.patternLines = [

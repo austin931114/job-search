@@ -270,7 +270,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "Unit tests, available from dbt v1.8, check SQL logic against a small set of static inputs before the model is materialized. You mock each `ref` or `source` input under `given` and state the output under `expect`. dbt recommends running them only in development or CI, because static inputs give the same result in production and only cost compute there.",
+    "e": "Unit tests check SQL logic against a small set of static inputs before the model is materialized. You mock each `ref` or `source` input under `given` and state the output under `expect`. dbt recommends running them only in development or CI, because static inputs give the same result in production and only cost compute there. dbt's upgrade guide for v1.8 says that release added them.",
     "w": [
       "A data test checks whatever rows the built model holds. It cannot guarantee the 6 edge cases are present, and it runs after the build.",
       "`accepted_values` checks that values fall in a list. It does not check that each input maps to the right output.",
@@ -305,7 +305,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "An enforced contract must list every column's `name` and `data_type`. Before building, dbt runs a preflight check that the query returns columns with matching names and types, in any order. If the shape does not match, the model does not build. Contracts work on table, view, and incremental models, not on ephemeral or materialized view.",
+    "e": "An enforced contract must list every column's `name` and `data_type`. Before building, dbt runs a preflight check that the query returns columns with matching names and types, in any order. If the shape does not match, the model does not build. Contracts work on table and view models, and on incremental models with `on_schema_change` set to `append_new_columns` or `fail`. They do not work on ephemeral, materialized view or Python models.",
     "w": [
       "An enforced contract fails the build. It does not downgrade the mismatch to a warning.",
       "",

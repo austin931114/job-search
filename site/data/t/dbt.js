@@ -522,7 +522,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Set `contract: {enforced: true}` and list every column's `name` and `data_type`. A preflight check fails the build on a mismatch. Supported on table, view, and incremental (with `append_new_columns` or `fail`). Constraints are enforced or metadata-only depending on the platform.",
     "ex": "`customer_id` declared `int` but returned as a string: the model does not build.",
     "vs": "A data test checks values after the build. A contract checks shape before it.",
-    "test": "Ephemeral and materialized view models cannot have contracts.",
+    "test": "Ephemeral, materialized view and Python models cannot have contracts.",
     "see": [
       "dbt-data-test",
       "dbt-ephemeral",

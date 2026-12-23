@@ -155,7 +155,7 @@
         head: ["The rule", "Who"],
         rows: [
           ["Not in live interviews and not at home", "Anthropic, unless it says otherwise [[anth_ai]]. Snowflake, also not in the answers on its form [[snow_ai]]"],
-          ["Not in interviews", "Google [[google]]. Two prep guides say the same about Amazon and Palantir [[ac_aws ac_pal]]"],
+          ["Not in interviews", "Google [[google]]. Two prep guides say the same about Amazon and Palantir [[ac_aws ac_pal]]. Since January 2026, Amazon's online coding test for software development engineers comes with an AI assistant [[amz_ai]], so ask what your own round allows"],
           ["Not live, unless the interview is announced as AI coding", "Datadog [[dd_ai]]"],
           ["It depends on the round", "OpenAI's notes say which [[openai]]. Stripe allows them in the last coding round, says a prep guide [[ac_stripe]]"],
           ["Expected, and judged", "Provectus, when you plan a solution for 90 minutes [[provectus]]"],
@@ -429,7 +429,7 @@
         ]
       },
       more: [
-        "**The same round has other names.** Palantir calls it decomposition, in the timeline on its page for students and new graduates. [[fde_decomp]] Others say case, open-ended problem or scoping.",
+        "**The same round has other names.** Palantir calls it decomposition, in the timeline on its page for students and new graduates. [[pal_students]] Others say case, open-ended problem or scoping.",
         "**What small companies print.** Provectus: 90 minutes to look at one part of a business, say what you would build, and how you would measure it. [[provectus]] Zymbly: two hours on a real problem, while they play the users. [[zymbly]] Turing Labs: 75 minutes, half for finding the problem and half for building. [[turing]]",
         "**Why this tag.** 11 of 45 forward deployed reports have a vague problem or a case, and 14 of the 25 forward deployed jobs that print their steps have one. [[tally]] Palantir publishes a page about open-ended questions. [[pal_open]] People who had it at Databricks and Palantir call it the most important or the most distinctive round. [[c_dbx c_palds]] For a pure solutions engineer job you can leave it for later."
       ],
@@ -550,7 +550,7 @@
           ["8 to 10", "Say your plan, and ask one precise question"]
         ]
       },
-      more: ["**Why this tag.** It is known mostly from Palantir. One infrastructure candidate had it next to a vague problem and a debugging round. [[c_palinf]] For its strategists, a prep site describes an invented query language, and says that you should be quick in normal SQL first. [[pf_pal]] The first ten minutes above follow an open guide. [[dg_fde]]"],
+      more: ["**Why this tag.** It is known mostly from Palantir. Palantir's timeline for students names it next to decomposition. [[pal_students]] One infrastructure candidate had it next to a vague problem and a debugging round. [[c_palinf]] For its strategists, a prep site describes an invented query language, and says that you should be quick in normal SQL first. [[pf_pal]] The first ten minutes above follow an open guide. [[dg_fde]]"],
       breaks: [
         "Typing after one minute of reading.",
         "Pretending to know it.",
@@ -620,7 +620,7 @@
       title: "Solutions architect",
       terms: ["solutions-architect", "non-functional-requirement", "rto", "rpo"],
       see: "design#t-app design#t-clouds design#t-recovery",
-      what: "This is the closest relative. At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At AWS and Google Cloud it is a pre-sales job as well, with more design and more breadth. Microsoft's cloud solution architect works mostly after the sale. [[ms_csa]]",
+      what: "This is the closest relative. At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At AWS the account solutions architect advises the customer from the first meeting through production and after, so the job is before and after the sale, with more design and more breadth. [[aws_sa]] Microsoft's cloud solution architect sits in its customer success organization and works mostly after the sale. [[ms_csa]]",
       table: {
         head: ["In 24 reports", "At least"],
         rows: [
@@ -672,7 +672,7 @@
         rows: [
           ["AWS", "An assessment, a one-hour technical screen and four to five final interviews, without coding [[pf_aws]]"],
           ["MongoDB (2021), specialist", "A role-play with a future colleague after a preparation call, then a list of made-up accounts to put in order [[mongo_cs]]"],
-          ["MongoDB (2021), manager", "A talk of about 20 minutes on a case that they send you, then a first meeting with a made-up new customer [[mongo_cs]]"],
+          ["MongoDB (2021), manager", "A use case that they send before a peer interview, discussed there for about 20 minutes, then a mock onboarding meeting that you plan and lead, with a preparation call first [[mongo_cs]]"],
           ["PostHog, customer success", "A short pitch and scenario questions, then a paid day of tasks like those in the job, with a demo [[posthog]]"],
           ["PostHog, technical account manager", "You demo your current product for 15 to 20 minutes to somebody who plays a customer, then a paid day [[posthog]]"],
           ["ClickHouse, technical account manager", "Work at home, four to five hours. Then you write and tune SQL live, without AI tools [[tally]]"]
@@ -756,10 +756,10 @@
           ["Sierra", "Values, a take-home that you present, a talk about designing an agent, the hiring manager [[ac_sierra]]"],
           ["Cursor", "Teach a large group with a live demo, then defend the result of a pilot to executives. No coding [[ac_cursor]]"],
           ["OpenAI", "Fast questions on product and project decisions, then a presentation [[c_oaids]]"],
-          ["Mistral, printed", "45 minutes on business sense, AI in depth, then a customer meeting to play and a use case to scope [[mistral]]"]
+          ["Mistral, printed", "Most 2026 postings: 45 minutes on business sense, 60 minutes deep on LLMs, a panel on work that you prepare at home, a 30 minute value talk, then references. One Palo Alto posting for physics uses the panel for a customer meeting to play and a use case to scope [[mistral mistral_jobs]]"]
         ]
       },
-      more: ["**Why this tag.** The job is newer and rarer, and what we know rests on candidate reports and prep sites. The rounds are the same as for forward deployed engineers: a vague problem, a talk and a customer."],
+      more: ["**Why this tag.** The job is newer and rarer. Mistral prints its steps, but Palantir prints none for its deployment strategists, so most of what we know rests on candidate reports and prep sites. [[mistral_jobs]] The rounds are the same as for forward deployed engineers: a vague problem, a talk and a customer."],
       breaks: [
         "Talking about the technology to people who asked about money.",
         "A result with no \"before\". Nobody can tell what changed.",
@@ -832,7 +832,7 @@
           ["Backblaze, solutions engineer", "$99,000 to $108,000 base, plus variable pay and company stock [[backblaze]]"],
           ["Sales engineers in the US, official count, May 2025", "Half earn more and half less than $124,900 [[kore1]]"],
           ["Sales engineers in the US, a pay site, June 2026", "Half earn more and half less than $145,000 base, and $203,000 if the target is met. About 60% meet it [[quota]]"],
-          ["Cresta, forward deployed", "$185,000 to $235,000 base [[cresta]]"]
+          ["Cresta, senior forward deployed engineer (AI agent), US remote", "$185,000 to $235,000 base [[cresta_job]]"]
         ]
       },
       more: ["**Why this tag.** Pay comes up in the first call and at the end. It is rarely a test, but a number that you say too early can cost you."],

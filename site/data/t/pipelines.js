@@ -759,7 +759,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "loaded_at_field"
     ],
     "short": "A dbt check of how old the newest loaded data in a source is.",
-    "more": "dbt selects `max(loaded_at_field)` and the current time and compares the age with `warn_after` and `error_after`, each a `count` and a `period`. Without `loaded_at_field`, dbt uses warehouse metadata where the adapter supports it. The docs call `dbt source freshness` a legacy command and recommend `dbt freshness`.",
+    "more": "dbt selects `max(loaded_at_field)` and the current time and compares the age with `warn_after` and `error_after`, each a `count` and a `period`. Without `loaded_at_field`, dbt uses warehouse metadata where the adapter supports it. On dbt v1 releases, run `dbt source freshness`. In dbt v2, the docs recommend `dbt freshness`, which checks sources and models, and call `dbt source freshness` a legacy command that checks sources only.",
     "ex": "`warn_after: {count: 6, period: hour}`, `error_after: {count: 12, period: hour}`: 9 hour old data warns.",
     "vs": "A volume check asks whether enough rows arrived; freshness asks when the newest row arrived.",
     "test": "Choose `loaded_at_field` as the load timestamp, not the business event time, when late events are normal.",

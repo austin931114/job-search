@@ -12,7 +12,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-tech"
     ],
     "imp": {
-      "dc-tech": "less"
+      "dc-tech": "more"
     },
     "q": "A coworker says: \"I touched the board and felt no shock, so there was no ESD damage.\" Why is this wrong?",
     "o": [
@@ -46,7 +46,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-tech"
     ],
     "imp": {
-      "dc-tech": "less"
+      "dc-tech": "more"
     },
     "q": "What is a latent ESD defect?",
     "o": [
@@ -80,7 +80,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-tech"
     ],
     "imp": {
-      "dc-tech": "less"
+      "dc-tech": "more"
     },
     "q": "Why does a wrist strap ground cord have a resistor, most often 1 megohm, in it?",
     "o": [
@@ -148,7 +148,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-tech"
     ],
     "imp": {
-      "dc-tech": "less"
+      "dc-tech": "more"
     },
     "q": "A customer asks you to open the rack PDU and replace a breaker because the electrician is busy. You are a server technician. What do you do?",
     "o": [
@@ -182,7 +182,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-tech"
     ],
     "imp": {
-      "dc-tech": "less"
+      "dc-tech": "skip"
     },
     "q": "Before working near exposed energized parts, what does OSHA 1910.333 say about rings and watches?",
     "o": [
@@ -284,7 +284,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-tech"
     ],
     "imp": {
-      "dc-tech": "less"
+      "dc-tech": "skip"
     },
     "q": "Data halls are loud. Under OSHA 1910.95, at what 8-hour average noise level must an employer run a hearing conservation program?",
     "o": [
@@ -352,7 +352,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-tech"
     ],
     "imp": {
-      "dc-tech": "less"
+      "dc-tech": "skip"
     },
     "q": "You climb a stepladder to reach overhead cable tray. What does OSHA 1910.23 require?",
     "o": [
