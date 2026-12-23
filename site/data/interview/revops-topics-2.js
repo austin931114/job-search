@@ -50,7 +50,7 @@
       imp: "more",
       title: "Win rate, by count and by value",
       terms: ["win-rate", "sales-pipeline"],
-      what: "**Win rate** is the share of decided deals that were won: won divided by won plus lost. Leave open deals out, and say whether you count deals or dollars. The two can tell very different stories. Salesforce's own page divides won deals by all qualified opportunities in a period, so ask which way a company counts. [[sf_winrate]]",
+      what: "**Win rate** is the share of decided deals that were won: won divided by won plus lost. [[hs_coverage]] Leave open deals out, and say whether you count deals or dollars. The two can tell very different stories. Salesforce's own page divides won deals by all qualified opportunities in a period, so ask which way a company counts. [[sf_winrate]]",
       table: {
         head: ["Example", "By count", "By value"],
         rows: [
@@ -218,7 +218,7 @@
       more: [
         "**Same website is not the same account.** Twelve locations of one operator can share a website. They are a family of accounts under a parent, not twelve duplicates. Salesforce's standard rule never matches on the website alone. [[sf_stdmatch]]",
         "**Rules miss records saved together.** A rule set to block or alert compares records saved together only with records already saved, not with each other, so both copies get in. A rule set to report still lists them. So dedupe a load file before you load it. [[sf_duprules]]",
-        "**Keep a map of what was merged into what.** In Salesforce, a merged-away record keeps the ID of the survivor in MasterRecordId. Use it to repoint counts and other systems. [[sf_account]]",
+        "**Keep a map of what was merged into what.** In Salesforce, a merged-away record keeps the ID of the survivor in MasterRecordId. Use it to repoint counts and other systems. [[sf_account]] If a survivor was itself merged away later, follow its MasterRecordId too, until you reach a record that still exists. Merged-away records stay in the Recycle Bin for up to 15 days, so build the map soon after the merge, with a query that includes deleted records, such as queryAll. [[sf_merge]]",
         "**Merge math.** One Salesforce merge handles three records, so seven copies of one company take three merges. [[sf_merge]]"
       ],
       breaks: [

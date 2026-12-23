@@ -15,8 +15,8 @@
 ## The 15-minute version (More important)
 
 - What decides this job [inferred from JD]: owning complex investigations for top-tier merchants by reading source code, logs, and API and SDK behavior, reproducing the issue in a test environment before escalating, and writing an escalation engineering can act on; about 60% of the time goes to complex tickets (as of 2026-12-23; [1]).
-- No report exists for Spreedly's Support Engineer loop. Expect a work sample: Spreedly's older careers text put one right after the introductory call ([5]), and 2025 loops for other roles had a take-home or project stage ([19]) [candidate reports only]. Ask for its scope and time in writing, and budget more time: a 2025 project billed at 30 minutes took longer ([19]).
-- The one exercise to practice [inferred from JD]: "Authorizations started failing on one gateway this morning." Pull the transaction and its transcript (Spreedly's readable record of the exchange with the gateway), read the gateway response and Spreedly's mapped error code, check test versus production; then "the transcript shows a timeout, whose side is it?", then "the gateway says it never got the request", then "what do you tell the merchant now?" ([9]).
+- No report exists for this loop. Expect a work sample: Spreedly's older careers text put one right after the introductory call ([5]), and 2025 loops for other roles had a take-home or project stage ([19]) [candidate reports only]. Ask for its scope and time in writing, and budget extra time.
+- The one exercise to practice [inferred from JD]: "Authorizations started failing on one gateway this morning." Pull the transaction's transcript (Spreedly's readable record of the exchange with the gateway), read the gateway response and Spreedly's mapped error code, check test versus production; then "the transcript shows a timeout, whose side is it?", "the gateway never got the request", and "what do you tell the merchant?" ([9]).
 - Know the pitch, because "What do you know about Spreedly?" was asked in 2024 and 2025 ([19]) [candidate reports only]: an open payments platform with a vault, 140+ gateways, Composer 2.0 routing rules and Checkout SDKs; on average 7.9% of failed transactions succeed at once when retried on a second gateway (as of 2026-12-23; [1], [6]).
 - Biggest gaps: payments, Ruby on Rails and mobile SDKs. Answer: "Not in a payments job yet. I have learned the card lifecycle, tokens and 3DS, and I debug from the request, the response and the logs. I read Python stack traces daily, and a Rails trace reads the same way: find the first frame in the app's own code."
 - Location and authorization: the posting says "Remote, United States"; Spreedly does not sponsor and does not support remote staff living in New York, neither of which affects you; finalists pass a background and reference check (as of 2026-12-23; [1], [2]).
@@ -40,7 +40,7 @@ Typical: about 2 weeks (July 2025, Durham) [candidate reports only; [19]]; two 2
 ### Introductory call (More important)
 - Reported: "What do you know about Spreedly?" (Account Manager, October 2024 and July 2025); one candidate called about a dozen questions that needed in-depth product knowledge unreasonable ([19]) [candidate reports only]. Follow-up depth: not reported beyond that.
 - Likely questions [inferred from JD]: why support after engineering work; why payments; where you live (not New York); hours.
-- What a strong answer shows: the pitch in four parts (vault, connectivity, Composer 2.0, Checkout SDKs), then one investigation story with a number.
+- A strong answer: the pitch in four parts (vault, connectivity, Composer 2.0, Checkout SDKs), then one investigation story with a number.
 
 ### Work sample (More important)
 - Employer evidence: an older employer-written brief for an engineering role (last active 2022-05-20) described a multi-hour Ruby take-home that adds a small piece of payments integration code, open book, with a simulated outside contact for questions, handed in privately, graded blind against a fixed checklist, each grade confirmed by a second reviewer, roughly 4 to 8 hours ([24]). It shows how Spreedly grades; it is not the support exercise. Not linked, because it sits on a personal account.
@@ -50,12 +50,12 @@ Typical: about 2 weeks (July 2025, Durham) [candidate reports only; [19]]; two 2
 
 ### Hiring manager with an engineer (More important)
 - What they probe [inferred from JD]: source code, logs, and API and SDK behavior; reproducing in test before escalating; escalations that say what fails, where, and possible fixes, with engineering deciding; the Checkout SDK; incidents (as of 2026-12-23; [1]). The platform: Ruby, Rails, Puma, Sidekiq, CockroachDB, PostgreSQL, Redis, Kafka, GraphQL, Docker and AWS, traced with Datadog and Sentry; exposure helps but is not required ([1]).
-- Reported: no question wording; one 2025 hour with a manager and an engineer ([19]) [candidate reports only].
+- Reported: a 2025 hour with a manager and an engineer, no question wording ([19]) [candidate reports only].
 - Likely chains [inferred from JD]:
   - "The card form works in test but not in production": console, network tab, environment key; then "no console error": the page's content security policy, the iFrame origin, the SDK version.
   - "A customer was charged twice": prove it from the logs; why a retry causes it (no idempotency key); what you change so it cannot recur.
   - The gateway chain in the 15-minute version.
-- Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (reproduce, then fix: 40 rows read to all 301); [Efficiency] Support processing time at Volvo Cars (90% less time; applied AI in support); [Agentic] Human-in-the-loop LLM agent at Proptimal.
+- Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read to all 301); [Efficiency] Support processing time at Volvo Cars (applied AI in support); [Agentic] Human-in-the-loop LLM agent at Proptimal.
 
 ### Culture fit or back-to-back interviews (Less important)
 - Reported: four interviewers back to back, about 30 minutes each, mostly conversational with broad experience questions (July 2025, Durham); a separate culture-fit interview in a 2025 step list ([19]) [candidate reports only]. Follow-up depth: not reported.
@@ -69,14 +69,14 @@ Typical: about 2 weeks (July 2025, Durham) [candidate reports only; [19]]; two 2
 
 - Six values on the careers page (checked 2026-12-23; [5]): Courageous Collaboration (share knowledge, push each other's ideas); Self-driven Leadership (self-starters who question the status quo); Simplicity (simplify complexity); Empathy & Mutual Respect (listen first, patience, curiosity); Culture of Transparency (openness and accountability); Diversity and Inclusivity.
 - Scoring is not reported; one 2025 step list names a culture-fit interview ([19]) [candidate reports only]. Comparably shows a culture score of 3.2 of 5 (date not shown; [23]).
-- Story map: Courageous Collaboration, pushing back on an engineer with evidence (the story bank lists a disagreement story as still needed; [25]); Self-driven Leadership, [Leadership] Technical lead and product owner at Proptimal (4 engineers); Simplicity, [Efficiency] Support processing time at Volvo Cars; Empathy, a frustrated user during a long investigation; Transparency, a mistake of your own, told early; Diversity, [Community] Guiding the Aden/Hive open-source project, and working in English and Mandarin.
+- Story map: Courageous Collaboration, a disagreement argued with evidence (still needed in the story bank; [25]); Self-driven Leadership, [Leadership] Technical lead and product owner at Proptimal; Simplicity, [Efficiency] Support processing time at Volvo Cars; Transparency, a mistake of your own, told early; Diversity, [Community] Guiding the Aden/Hive open-source project.
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: a payment orchestration platform and a payments vault; 140+ gateway integrations, $50B+ annual transaction volume, 200+ experts, businesses in 100+ countries (as of 2026-12-23; [6], [7]); 400+ customers, among them BMW, HBO Max, Hopper and Priceline (as of 2026-02-23; [11]). Founded 2007, headquartered in Durham, NC ([1]). The posting's intro says 150+ and the docs list 163 entries, counting variants and a test gateway, so say 140+ ([1], [10]).
+- (More important) What it sells: a payment orchestration platform and a payments vault; 140+ gateway integrations, $50B+ annual transaction volume, 200+ experts, businesses in 100+ countries (as of 2026-12-23; [6], [7]); 400+ customers, among them BMW, HBO Max, Hopper and Priceline (as of 2026-02-23; [11]). Founded 2007 in Durham, NC ([1]). Say 140+: the docs' 163 entries count variants and a test gateway ([10]).
 - (More important) The team: department "COGS - Support"; Tier 1 round the clock, Tier 2 deeper investigations, and this role toward a possible Tier 3 that needs leadership approval; tools Zendesk, Intercom with the Fin AI agent, Jira, the Spreedly API and the Checkout SDK, with SDK work on React, Android and iOS (as of 2026-12-23; [1], [3]). Pay is not posted ([4]).
 - (More important) 2025 and 2026: the Dodgeball fraud orchestration deal closed in September 2025, and Spreedly began processing agentic commerce transactions in Q4 2025 (as of 2026-01-27; [12], [22]); Composer 2.0 (no-code routing on Dodgeball's logic engine), the Checkout SDKs that replace the legacy iFrame and Express, and AI Analytics (as of 2026-04-01; [13]); a standalone vault (as of 2026-07-15; [14]); a new CFO (as of 2026-10-21; [15]). CEO Justin Benson is quoted in the vault release ([14]).
-- Security: PCI Level 1; SOC 2 Type 2; EMVCo-certified 3DS2 including the iOS and Android SDKs; a network token provider certified with Visa and Mastercard; at least 99.9% uptime; TLS 1.2 for the core API; each vault record encrypted with AES-256 under its own key; incidents and post-mortems posted at status.spreedly.com (as of 2026-12-23; [8]).
+- Security: PCI Level 1; SOC 2 Type 2; EMVCo-certified 3DS2; a network token provider certified with Visa and Mastercard; at least 99.9% uptime; TLS 1.2; post-mortems at status.spreedly.com (as of 2026-12-23; [8]).
 - Product lines in the posting: Protect runs fraud checks from partners such as Forter and Kount in the same request, with built-in 3DS for strong customer authentication; agentic selling inside ChatGPT, Gemini and other agent platforms (as of 2026-12-23; [1]).
 - Stability: layoffs in 2022 and early 2024 per an aggregator; none found for 2025 or 2026 (as of 2026-12-23; [16]).
 
@@ -104,7 +104,7 @@ In order of importance:
 - Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: its deeper section covers authorization, capture, void, refund and an authorization that expires, in ecommerce terms.
 - Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns` (works in test, fails in production), [After the incident](../../site/subject.html?id=postmortem) `postmortem` (retrospectives), [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`, [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring` (Datadog).
 - Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (Ruby), [Mobile apps](../../site/subject.html?id=mobile) `mobile` (Android and iOS SDKs), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, `tls`, `signin`, `ai-tools`, `scripts`.
-- Less important: `roleplay`, `angry`, `credit` (fraud rules), `reconcile` (a charge the gateway shows and Spreedly does not), `sql`, `net-short`, `tcp`, `dns`, `pm-people`, `stories`, `why`, `recruiter`, `questions`.
+- Less important: `roleplay`, `angry`, `credit` (fraud rules), `reconcile`, `sql`, `net-short`, `tcp`, `dns`, `pm-people`, `stories`, `why`, `recruiter`, `questions`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for support; one light session.
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
@@ -122,7 +122,7 @@ Missing from the site:
 - Payments: "Not in a payments job yet. An authorization holds the amount and a capture collects it; an uncaptured authorization is canceled, not refunded ([17]); a purchase does both in one call; verify checks a card without charging it ([9])."
 - Ruby and Rails: not in your CV. "I read Python and C# daily; in a Rails trace I find the first frame in the app's code."
 - No support title and coaching: technical lead of 4 engineers at Proptimal, and pull request reviews on an 11,000+ star open-source project.
-- Mobile SDKs: not in your CV. Say so, and debug from the network calls the SDK makes.
+- Mobile SDKs: not in your CV; debug from the network calls the SDK makes.
 - Hours and on-call: not stated (as of 2026-12-23; [1]); ask.
 
 ## Sources (Can skip)
@@ -155,4 +155,4 @@ All read 2026-12-23 unless stated; Glassdoor pages were read as search summaries
 24. Spreedly, employer-written work sample brief for an engineering role, last active 2022-05-20; it sits on a personal account, so it is described in words and not linked. employer page
 25. Repository file: career-data/interview-prep/story-bank.md. other
 
-Searches with no result (2026-12-23): 1point3acres "Spreedly 面经"; one LeetCode Discuss search; Glassdoor summaries for a Spreedly support engineer report.
+Searches with no result (2026-12-23): 1point3acres "Spreedly 面经"; LeetCode Discuss; a Glassdoor support report.

@@ -379,7 +379,7 @@
           ["Pipeline value", "The value of open pursuits, often weighted by PWin", "Weighted or not? Whose value: the ceiling or the expected share?"],
           ["Submissions", "Proposals sent in the period", "Count, value, or both?"],
           ["Awards", "Contracts won", "Counted at the award notice or at signature? Protests?"],
-          ["Win rate", "Won divided by decided (won plus lost)", "By count or by value? Are cancelled pursuits left out?"],
+          ["Win rate", "Won divided by decided (won plus lost)", "Only decided bids, or pending ones too? By count or by value? Are cancelled pursuits left out?"],
           ["Bookings", "As Finance defines them", "Use Finance's definition, and say so"]
         ]
       },

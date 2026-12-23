@@ -447,3 +447,134 @@ No factual errors were found in the items read. The pandas 3 claims (Copy-on-Wri
 3. **The algorithm subject page lists no exercises.** In `site/data/picks.js`, code-puzzle has `ex: ""`. The pattern exercises sef-s01 to sef-s10 are filed under code-data, sef-s11 (topological order) under code-read, and most of sup-s10 to sup-s16 under scripts. The software engineer sheet sends the owner to code-puzzle as More important. Fix: list them in code-puzzle's `ex` field in `site/data/subjects.js` (check-data allows each item in one subject only, so they leave the other pages).
 4. **The pattern exercises and terms are not tagged for the owner's coding roles.** sef-s01 to sef-s11 are solutions and devops; sup-s10 to sup-s16 support, devops and solutions; the terms sliding-window, binary-search, breadth-first-search and stack-and-queue solutions and devops. The software engineer and AI engineer families use the role data-ai. Also, lc-20 and lc-21 are Less important for data-ai, which fits AI engineer loops (puzzles in 8 of 30) but not software engineer II loops (14 of 30, ai-rnd); one tag cannot serve both, so say so in the item or raise it.
 5. **se#algo's table has no heap row and no topological order row**, although lc-20 and sef-s11 teach both, and ai-rnd sends readers to "Algorithm puzzles and small functions" for "a heap for the k largest".
+
+## 5. After the new guides (2026-12-23)
+
+**What was checked.** The interview guide `coding` (`site/data/interview/coding-*.js`, roles analyst, bi-ae and data-ai): 33 topics in four groups (sql, pydata, patterns, practical), each with an opening question, a model answer, a tested template or worked case (`more`), the common mistakes and 3 or 4 follow-ups with answers (`next`), plus 49 drills (`coding#p0` to `coding#p48`). For every row scored Shallow or Missing above, the topics and drills that might answer it were opened in full and scored again with the same rules. The other new guides that touch code (posting-skills topics on AI coding agents, code review and languages) were checked for the remaining gaps too; they changed no score. The items behind the 19 Covered rows are all still on the site, so those rows stay Covered.
+
+Topic ids below are written `coding#topic`; drills are `coding#pN`.
+
+### Rows whose score changed (38)
+
+| Q-ID | Before | After | Items | Still missing |
+|---|---|---|---|---|
+| PY-001 | Missing | Shallow | coding#classes (rules as data, an operator table, rules checked on load, "Why not eval?"), coding#airound | Parsing a rule written as text (tokens, and or or, brackets) into that structure. Adding an operator is now taught: one entry in the table. |
+| PY-003 | Shallow | Covered | coding#debugrepo (run everything, group failures by cause, fix the shared cause first, explain each bug) | |
+| PY-004 | Shallow | Covered | coding#stages (a store built in levels: records, prefix scan, time to live, backup and restore), coding#classes ("a parking lot or a file store?") | A worked file store (largest files, space per user) is not shown, but every step it needs is. |
+| PY-005 | Shallow | Covered | coding#ratelimit (sliding log, token bucket and fixed window classes with the clock passed in; idle users; many servers), coding#p43 | |
+| PY-007 | Shallow | Covered | coding#classes (a small bank; checks before any change; history; top spenders; balance at a past time; a new rule as a new row) | |
+| PY-009 | Shallow | Covered | coding#debugrepo (a practice repo with three planted bugs, the order of work, one sentence per bug), coding#stages next2 (behind on time) | |
+| PY-010 | Shallow | Covered | coding#review (review order; pin behavior with tests before a refactor; the tennis scorer as a table plus deuce and advantage rules) | |
+| PY-011 | Missing | Shallow | coding#p34 (nearest of known points with broadcasting and `argmin`, no loop), coding#p35 | Writing the classifier as a network's forward pass (a linear layer with weights 2X and minus the squared norms as the bias, then argmax). |
+| PY-013 | Shallow | Covered | coding#debugrepo ("the security bug": a missing owner filter, fixed where the data is read, with a two-merchant test) | |
+| PY-021 | Missing | Covered | coding#p10 (Gray code as `i ^ (i >> 1)`), coding#p11, coding#p47 | Why the formula works is not explained; enough for the reported online test. |
+| PY-022 | Missing | Covered | coding#backtrack (this exact problem: choose, explore, undo; save a copy; exponential cost), coding#p44 | |
+| PY-023 | Shallow | Covered | coding#debugrepo next1 (the agent says all tests pass: read its diff, check no test was weakened, rerun), coding#airound | |
+| PY-024 | Shallow | Covered | coding#intervals (meeting rooms with a min-heap of end times; touching meetings), coding#p30 | |
+| PY-025 | Shallow | Covered | coding#p48 (one sorted list, row `p // cols`, column `p % cols`) | |
+| PY-026 | Shallow | Covered | coding#review next0 (walk through a codebase: entry point and tests, one request end to end, the main parts and how data moves), coding#review (the PR review that followed) | |
+| PY-033 | Shallow | Covered | coding#stages | |
+| PY-035 | Shallow | Covered | coding#api (a next-link loop, retries, a set of URLs already seen, an error naming the URL; a token that expires midway, kept in one place) | Headers read from one response and sent on the next are close to, but not the same as, the token refresh shown. |
+| PY-036 | Shallow | Covered | coding#debugrepo next2 (add a feature: test first), coding#classes, coding#stages | |
+| PY-037 | Missing | Covered | coding#tree (depth, levels, BST check, lowest common ancestor, in order without recursion) | |
+| PY-046 | Shallow | Covered | coding#classes (fraud-style rules over transactions as data, a priority of block, review and allow, the names of the rules that fired), coding#window next1 (requests in a time window) | |
+| PY-047 | Missing | Covered | coding#greedy next0 (every account ends with $100) | |
+| PY-049 | Shallow | Covered | coding#p33 (a stack of iterators, order kept), coding#backtrack next2 (too deep), coding#tests (empty input, bad types: say the rule and test it) | |
+| PY-051 | Shallow | Covered | coding#hashmap next1 (two hops with a Counter, skipping the user and accounts already followed, a tie rule), coding#p4 and dai-sql-s01 (the SQL anti-join) | |
+| PY-052 | Shallow | Covered | coding#heap (this exact problem: one heap per category, `(rating, -id)` for the tie, O(n log k)), coding#p17 (the SQL version) | |
+| PY-053 | Shallow | Covered | coding#etl (flatten nested fields, dedupe keeping the first ingest, replace the whole day, late events by event date, tests with `tmp_path` and two runs) | Writing Parquet with partitions (pyarrow or `to_parquet`) is not shown; the day-by-day replace is. |
+| PY-054 | Shallow | Covered | coding#etl (each line checked, bad lines kept with numbers, dedupe, event date), coding#bigfile next0, pd-11 and py-17 (NULL against zero), dai-mod (grain first, for the DDL), dai-dbg-s03 (skew) | No single worked chat-log design; every piece is taught. |
+| PY-056 | Shallow | Covered | coding#pandas (merge with `validate` and `indicator`, `fill_value` against `fillna`, missing months with `reindex` on a `period_range`), coding#p36, coding#p37 | Reading several CSV files into one frame is not shown (one `concat`). |
+| PY-062 | Shallow | Covered | coding#window (this exact problem: best starts at the first window, k checks), coding#tests (its test cases), coding#p27 | |
+| PY-066 | Shallow | Covered | coding#bigfile (a `tail` that seeks from the end in binary and reads backward in blocks, tested) | |
+| PY-067 | Shallow | Covered | coding#bfs next1 (components by BFS from each unseen node, or union-find), next0 (islands) | Union-find is named, not coded. |
+| PY-068 | Missing | Covered | coding#lru (dict plus doubly linked list with dummy ends, dry run, time to live with a clock passed in, O(1)), coding#p31, coding#p42 | |
+| PY-069 | Shallow | Covered | coding#heap next0 and `least_time` (the formula, checked against a heap simulation, the frame drawn out), coding#p39 | |
+| PY-070 | Missing | Shallow | coding#greedy (net balances, two-heap greedy settlement, why it is not always the fewest, the 4 against 3 example), coding#p41 | Code for the true fewest transfers (a search over groups that sum to zero), which is what this problem asks for. |
+| PY-071 | Missing | Covered | coding#lru | |
+| PY-073 | Missing | Covered | coding#twoptr (this exact problem, with the sentence that proves it), coding#p28 | |
+| PY-080 | Shallow | Covered | coding#bfs next2 and `steps_with_keys` (the state is the cell plus the keys as bits), coding#p40 (this corridor) | |
+| PY-065 | Missing | Shallow | coding#lru (capacity, two versions, threads, `functools.lru_cache`) | The reported follow-ups: a storage backend you can swap, a naming layer for users, absorbing a new requirement without a rewrite. |
+| PY-090 | Missing | Covered | coding#classes (an extensible rules engine: rules as rows, an operator table, rules checked on load, the names of the rules that fired) | |
+
+### Counts after
+
+**Overall (100 rows).** Covered 53, Shallow 40, Missing 0, not scored 7. Before: Covered 19, Shallow 62, Missing 12. Of the 93 scored rows, 57% are now Covered and 43% Shallow.
+
+**By topic tag**, ranked by Missing plus Shallow after (a row counts under each of its tags):
+
+| Topic tag | Scored rows | Covered before | Shallow before | Missing before | Covered after | Shallow after | Missing after | Missing plus Shallow after |
+|---|---|---|---|---|---|---|---|---|
+| ai-assisted-coding | 34 | 7 | 24 | 3 | 13 | 21 | 0 | 21 |
+| practical-build | 15 | 2 | 13 | 0 | 2 | 13 | 0 | 13 |
+| python-oop | 14 | 0 | 13 | 1 | 5 | 9 | 0 | 9 |
+| python-dicts-strings | 12 | 2 | 10 | 0 | 4 | 8 | 0 | 8 |
+| algo-graph-bfs | 8 | 1 | 7 | 0 | 4 | 4 | 0 | 4 |
+| algo-hashmap | 8 | 3 | 3 | 2 | 5 | 3 | 0 | 3 |
+| algo-heap | 7 | 1 | 5 | 1 | 4 | 3 | 0 | 3 |
+| algo-intervals | 4 | 1 | 3 | 0 | 2 | 2 | 0 | 2 |
+| new:async-jobs | 2 | 0 | 2 | 0 | 0 | 2 | 0 | 2 |
+| new:asyncio | 3 | 1 | 2 | 0 | 1 | 2 | 0 | 2 |
+| new:reconcile | 2 | 0 | 2 | 0 | 0 | 2 | 0 | 2 |
+| pandas-groupby | 3 | 0 | 3 | 0 | 1 | 2 | 0 | 2 |
+| python-api-pagination | 6 | 3 | 3 | 0 | 4 | 2 | 0 | 2 |
+| algo-design-lru-ratelimit | 4 | 0 | 1 | 3 | 3 | 1 | 0 | 1 |
+| new:algo-recursion | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 1 |
+| new:greedy | 2 | 0 | 0 | 2 | 1 | 1 | 0 | 1 |
+| new:numpy-vectorize | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 1 |
+| new:parser | 2 | 0 | 0 | 2 | 1 | 1 | 0 | 1 |
+| new:pyspark | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 1 |
+| new:rag-from-scratch | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 1 |
+| new:validation | 2 | 1 | 1 | 0 | 1 | 1 | 0 | 1 |
+| python-debug-repo | 10 | 4 | 6 | 0 | 9 | 1 | 0 | 1 |
+| python-etl-function | 4 | 1 | 3 | 0 | 3 | 1 | 0 | 1 |
+| python-files-big | 3 | 0 | 3 | 0 | 2 | 1 | 0 | 1 |
+| python-testing | 4 | 2 | 2 | 0 | 3 | 1 | 0 | 1 |
+| algo-two-pointers-window | 2 | 0 | 1 | 1 | 2 | 0 | 0 | 0 |
+| code-review | 4 | 2 | 2 | 0 | 4 | 0 | 0 | 0 |
+| new:algo-backtracking | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| new:algo-binary-search | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
+| new:algo-bits | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| new:algo-tree | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| new:http-retries | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
+| new:in-memory-store | 2 | 0 | 2 | 0 | 2 | 0 | 0 | 0 |
+| new:recursion-vs-stack | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
+| pandas-clean | 2 | 1 | 1 | 0 | 2 | 0 | 0 | 0 |
+| pandas-dates | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
+| pandas-merge | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
+| pandas-reshape | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
+
+**Patterns, after.** The coding guide's patterns group now teaches cue words and a tested template for hash maps (with running sums), two pointers from both ends, fixed and growing windows, intervals (merge, rooms, free slots), heaps (top k per group, cooldown scheduling, merging sorted lists, the running median), BFS (grids, components, keys and doors), topological order (`graphlib` and Kahn's method), backtracking, trees, greedy settlement, the LRU cache and rate limiters, all tagged for analyst, bi-ae and data-ai and shown on the code-puzzle subject page. Still not taught as a pattern: memoization (`functools.cache`), union-find in code, bits beyond three drills, and a trie or suffix problem.
+
+**Role tags, after.** Every row the coding guide now covers has an item tagged for its role. Of the 44 rows whose best item lacked the right tag, 15 still do, all Shallow or Covered by older items: PY-012, PY-028, PY-029, PY-044, PY-045, PY-063, PY-076, PY-083, PY-084, PY-087, PY-089, PY-092, PY-093, PY-095 and PY-097. Their best items sit in the solutions, support or bi-ae guides.
+
+### Gaps that remain, ranked
+
+Section 3 still holds the opening question, follow-ups and answers for each gap below; the numbers in brackets point to its entries. What the coding guide closed is left out.
+
+1. **Small services and builds (practical-build 13; also most of ai-assisted-coding 21).** Still Shallow: PY-002 (unfamiliar API docs, parts that grow, drawing the result), PY-012 and PY-095 (a job service: submit, a worker, status, and the structures for pending, active and done jobs), PY-014 (designing a refund feature), PY-028 (a small FastAPI app with an ORM), PY-029 (payment logic in an existing repo, then scaling), PY-041 (a create and execute workflow service), PY-089 (a CLI with providers behind one interface), PY-092 (adding typed fields to an endpoint without breaking clients), PY-093 and PY-094 (streaming responses, cancelling when the client leaves), PY-096 (a stateful scheduler built in steps). Nothing in the coding guide builds a service or uses asyncio beyond one sentence in coding#api next3. Add one exercise for the job service with streaming and cancellation to `site/data/scen/code.js` (subject code-data), and a topic "A small service in Python" to the coding guide's practical group. [Section 3, gaps 3, 19 and 20.]
+2. **AI-allowed software engineer tasks (ai-assisted-coding).** How to work with the tool is now covered (coding#airound). The tasks underneath stay Shallow: PY-064 (robots on a grid driven by commands), PY-075 (a ring of hubs), PY-076 (reviewers from changed files and ownership patterns), PY-077 (a task service with workers), PY-078 (an incremental dependency scheduler class with `add_task`, `next_task` and `complete`; `graphlib.TopologicalSorter` has `get_ready` and `done` for this), PY-079 (the suffix part), PY-081 (a configurable logger, card ranking), PY-083 (checksums with `hashlib`, judging a rollout), PY-084 (an inverted index for ordered search), PY-085 and PY-086 (the cost of each delivery when rates change), PY-087 (multi-key record matching with union-find), PY-088 (poker hands with unknown cards). These are one-off tasks; the best next step is one worked exercise each for PY-078 and PY-087, which reuse coding#bfs, and short drills for the rest, in `site/data/interview/coding-practice.js` (subject code-puzzle). [Section 3, gaps 2, 5 and 22.]
+3. **Classes beyond the bank (python-oop 9).** Still Shallow: PY-060 (a child class that calls `super().__init__`; the without-max part is now in coding#plain), PY-065 (a storage backend you can swap behind the LRU), plus the class parts of PY-064, PY-078, PY-081, PY-086, PY-089, PY-095 and PY-096. Add an inheritance and interface follow-up to coding#classes (a parent that counts, a child that reports; a storage interface with two implementations and a fake for tests). [Section 3, gap 2.]
+4. **Dicts and strings with rules (python-dicts-strings 8).** Still Shallow: PY-015 (prefix ranges and lengths kept as rule rows), PY-034 and PY-087 (matching records without a shared id), PY-045 (the computer science follow-ups: deadlock, scheduling, stack and heap memory, hash map against sorted map), PY-059 (a state per key: checkout and return must alternate), PY-060, PY-076, PY-084, PY-088. PY-015 and PY-059 need only a follow-up each in coding#classes and coding#hashmap. [Section 3, gaps 4, 8 and 22.]
+5. **Graph rows (algo-graph-bfs 4):** PY-064, PY-075, PY-078, PY-079. The pattern is taught; the twists are not (see item 2).
+6. **Heap and hash map rows (3 each):** PY-039 (RAG ranking written by hand), PY-070 (the fewest transfers, coded), PY-077, PY-045, PY-059. Add the subset search for the fewest transfers to coding#greedy's `deep` (it is in the answer as an idea only).
+7. **Smaller tags, one or two rows each:**
+   - pandas-groupby: PY-057 (allocating units under uncertainty, an expected value in code) and PY-063 (the PySpark version of a groupby). A PySpark drill in coding-practice.js would close PY-063.
+   - new:reconcile: PY-034, PY-087 (see item 4).
+   - python-api-pagination: PY-002, PY-029 (see item 1).
+   - algo-intervals: PY-085, PY-086 (see item 2).
+   - new:numpy-vectorize: PY-011 (the forward-pass half). One follow-up after coding#p34.
+   - new:parser: PY-001 (parsing rule text). One follow-up in coding#classes.
+   - new:algo-recursion: PY-027 (memoization with `functools.cache`). One follow-up in coding#backtrack or coding#tree.
+   - python-debug-repo: PY-074 (a bug traced through page, API and database in a full-stack app).
+   - python-etl-function and python-files-big: PY-055 (reading Parquet in batches with `iter_batches`, text cleaning rules, near duplicates). One follow-up in coding#bigfile.
+   - python-testing: PY-041 (see item 1).
+   - new:rag-from-scratch: PY-039. An exercise in `site/data/scen/code.js`, subject rag.
+   - algo-design-lru-ratelimit: PY-065 (see item 3).
+
+### Section 4, after
+
+- Items 1 and 2 still hold: the data-ai role lists no livecoding, aitools or evals topic, and the analyst role has no Python topic. Both matter less now, because the coding guide is tagged for analyst, bi-ae and data-ai and is the review for the test or coding round of the data analyst, data engineer, data scientist, AI engineer and software engineer sheets (`review: ['coding']` in `site/data/paths.js`).
+- Item 3: code-puzzle still lists no exercises (`ex: ""` in picks.js), but it now shows the 11 pattern topics of the coding guide, each with templates and follow-ups.
+- Items 4 and 5 still hold for sef-s01 to sef-s11 and se#algo; the coding guide now teaches the same patterns, and more, for the owner's roles.
+- Wrong or outdated: nothing found in the new guide. Spot checks matched: the cooldown formula (13 for the drill), greedy against fewest transfers (4 against 3), the fixed window against the sliding log (4 against 2 allowed), the corridor (8 steps), Python 3.14's public max-heap functions in `heapq`, `itertools.batched` from 3.12, and `Series.mode` returning every tie. The guide's header says its pandas answers were run in pandas 2.2; the behaviors it relies on are the same in pandas 3.

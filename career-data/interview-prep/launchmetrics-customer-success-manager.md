@@ -20,7 +20,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: five steps, printed by the employer; the London opening prints four, without the leadership interview (as of 2026-12-23; [1] [2] [3]). Time to offer: Glassdoor shows about 7 days, from one user (as of 2026-12-23; [18]) [candidate reports only, 1 of 1]. For a talent pool, the steps start only when an opening arises ([1]).
+Typical: five steps, printed by the employer; the London opening prints four, without the leadership interview (as of 2026-12-23; [1] [2] [3]). Time to offer: Glassdoor shows about 7 days, from one user (as of 2026-12-23; [18]) [candidate reports only, 1 of 1]. For a talent pool, the steps start only when an opening arises ([1]). Teamtailor's Connect, an optional profile for joining a company's talent community by department, is a separate list (as of 2026-12-23; [11]); it was left alone on the form (report 187).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -150,11 +150,11 @@ Missing from the site:
 8. Newswire, Launchmetrics release on its first ten years, https://www.newswire.com/news/launchmetrics-strategic-partner-to-the-fashion-lifestyle-and-beauty-22783620, 2026-06-03, read 2026-12-23. employer page
 9. Launchmetrics newsroom, Lectra partnership, https://launchmetrics.com/newsroom/launchmetrics-partnership-lectra, 2024-01-09, read 2026-12-23. employer page
 10. Lectra, fourth quarter and full year 2025 results (PDF), https://www.lectra.com/sites/default/files/investors_files/Lectra_Press%20release%20Q4_FY2025_EN_0.pdf, 2026-02-11, read 2026-12-23. employer page (parent company)
-11. Teamtailor, "What is Connect?", https://support.teamtailor.com/en/articles/1228328-this-is-connect, read 2026-12-23 as a search summary. news and other
-12. FashionUnited, "Launchmetrics adds AI layer to measure whether brand messages land, not just reach", https://fashionunited.com/news/business/launchmetrics-adds-ai-layer-to-measure-whether-brand-messages-land-not-just-reach/2026101275071, 2026-10, read 2026-12-23. news
+11. Teamtailor, help article on Connect, https://support.teamtailor.com/en/articles/1228328-this-is-connect, read 2026-12-23 as a search summary. news and other
+12. FashionUnited, Launchmetrics adds AI measures (Analyze Coverage, Advanced AI Enrichments, AI Visibility Score), https://fashionunited.com/news/business/launchmetrics-adds-ai-layer-to-measure-whether-brand-messages-land-not-just-reach/2026101275071, 2026-10, read 2026-12-23. news
 13. Fashionista, NYFW Fall 2026 top designers by MIV (Launchmetrics data), https://fashionista.com/2026/03/nyfw-fall-2026-top-designers-celebrities-influencers-miv-launchmetrics-data, 2026-03, read 2026-12-23. news
 14. Lefty, men's fashion week AW26 report, https://lefty.io/blog/mens-fashion-week-aw26, 2026, read 2026-12-23 as a search summary. news and other
 15. French Tech Journal, Launchmetrics' decade of data and AI, https://www.frenchtechjournal.com/we-will-invest-past-how-launchmetrics-decade-data-ai-moat/, 2026-06-05, read 2026-12-23 as a search summary. news
-16. FashionNetwork, "Lectra held steady in 2025, supported by subscriptions", https://ww.fashionnetwork.com/news/Lectra-held-steady-in-2025-supported-by-subscriptions,1807235.html, 2026-02, read 2026-12-23 as a search summary (the page returned 403). news
+16. FashionNetwork, Lectra's 2025 results, https://ww.fashionnetwork.com/news/Lectra-held-steady-in-2025-supported-by-subscriptions,1807235.html, 2026-02, read 2026-12-23 as a search summary (the page returned 403). news
 17. Glassdoor, Launchmetrics interview review (Madrid, role and date not shown), https://www.glassdoor.co.uk/Interview/Launchmetrics-Interview-E1336531-RVW101103094.htm, read 2026-12-23 as a search summary. candidate report
 18. Glassdoor, Launchmetrics interview questions (aggregate: one user, about 7 days), https://www.glassdoor.ca/Interview/Launchmetrics-Interview-Questions-E1336531.htm, read 2026-12-23 as a search summary. candidate report

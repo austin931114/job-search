@@ -38,13 +38,13 @@ Typical: 3 to 4 rounds over 3 to 4 weeks; Glassdoor averages 28 days for the PM 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- Reported (1 report, PM, 2020): why do you want to work for a management consulting firm; follow-ups: not reported (as of 2020-10-20; [16]) [candidate reports only]. Older source, the only PM report; a consultancy still asks it.
+- Reported (1 report, PM, 2020): why do you want to work for a management consulting firm; follow-ups: not reported (as of 2020-10-20; [16]) [candidate reports only]. Older source, the only PM report.
 - Reported (consultant program, 2023 and 2024): why Tevora; what values you want at work; follow-ups: not reported (as of 2024-06-23; [19], [20]) [candidate reports only]. Another screen (role and year not shown) drew on the job description and the resume ([21]).
 - Your angle: why security consulting now, the Fairfax days you can do, and pay inside the posted range, which your form agreed to (as of 2026-12-22; [25]). Ask the CMMC question here, before the panel.
 
 ### Written exercise, if given (Less important)
 - Reported (consultant program 2019 to 2026, and an analyst loop): a writing prompt or take-home; content not reported (as of 2026-12-08; [16], [20], [21]) [candidate reports only]. For a PM: no reports either way.
-- Prepare [inferred]: a one-page status email to a client executive (done, next, risks, decisions needed).
+- Prepare [inferred]: a one-page status email for a client executive.
 
 ### Hiring manager or team managers (More important)
 - Reported (1 report, Project Coordinator, 2021): tell me about your leadership style; follow-ups: not reported (as of 2021-01-08; [17]) [candidate reports only]. Older source, kept because the coordinator sits in the same PMO.
@@ -53,7 +53,7 @@ Typical: 3 to 4 rounds over 3 to 4 weeks; Glassdoor averages 28 days for the PM 
 - One level deeper: your actual weekly routine and tool; for the mistake, what slipped, what you did that week, what you changed.
 
 ### Director or team round (Less important)
-- Reported (consultant program, 2024): a final round with the director of the SOC practice, with behavioral questions and cybersecurity topics such as firewalls; in 2019, interviewers on the same track pushed on HTTPS until a bluff showed (as of 2024-05-19; [16], [19]) [candidate reports only]. An Account Manager loop met directors after the recruiter and asked about past cybersecurity experience (as of 2023-01-23; [18]); a 2021 consultant loop had a candidate read a Linux error, a depth meant for consultants, not PMs (as of 2026-12-23; [22]) [candidate reports only].
+- Reported (consultant program, 2024): a final round with the director of the SOC practice, with behavioral questions and cybersecurity topics such as firewalls; in 2019, interviewers on the same track pushed on HTTPS until a bluff showed (as of 2024-05-19; [16], [19]) [candidate reports only]. An Account Manager loop met directors after the recruiter and asked about past cybersecurity experience (as of 2023-01-23; [18]); a 2021 consultant loop had a candidate read a Linux error, consultant depth rather than PM (as of 2026-12-23; [22]) [candidate reports only].
 - Prepare: HTTPS, a firewall and the main frameworks, each in two plain sentences.
 
 ## Values and the behavioral round (Less important)
@@ -82,10 +82,10 @@ Typical: 3 to 4 rounds over 3 to 4 weeks; Glassdoor averages 28 days for the PM 
 
 Study sheet for the job family: [Program or project manager](../../site/prepare.html?job=pm)
 
-- More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: daily tracking of schedules and deliverables.
-- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: daily coordination with Sales, Consulting and clients.
+- More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: tracking schedules and deliverables.
+- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: Sales, Consulting and clients daily.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: RAID logs and scope changes.
-- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` and [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: C-level clients, and the frustrated clients a former PM described.
+- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` and [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: C-level and frustrated clients.
 - More important: [Excel](../../site/subject.html?id=excel) `excel` and [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Excel and MS Project are required.
 - More important: [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the CMMC question.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why` (why consulting, why Tevora), [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
@@ -103,8 +103,8 @@ Missing from the site:
 - Coordinator years and CAPM: lead with the Proptimal team lead work; say whether you plan to start CAPM, as the evaluation report suggests ([25]).
 - Information security: your CrowdStrike CVE database and threat classifier show interest; learn the framework names before the panel.
 - Citizenship and federal work, if asked: "I am a permanent resident, so I am a U.S. person for export control. I cannot hold a security clearance, and this posting asks for none. If the job touches CMMC assessments, how does Tevora apply the Tier 3 rule?" Behind it: 22 CFR 120.62 (the ITAR), 15 CFR 772.1 and BIS FAQ A.6 (the deemed export rule), and 32 CFR 117.10(k) (non-citizens are kept out of classified work except for rare Limited Access Authorizations) (as of 2026-12-23; [14], [15]). Still open: whether "participating" in 170.9, which the rule does not define, covers a PM; the Defense Department's FAQ answer on non-U.S. citizens (not readable); and the list of Tier 3 equivalents that the CMMC accreditation body expected in 2024, which was not found (as of 2026-12-23; [10], [11], [12], [13]).
-- Background check: the sister coordinator posting requires a valid driver's license and no bankruptcies or negative credit reports, so expect similar checks (as of 2026-12-23; [2]) [inferred].
-- Pay: the form agreed to the posted range ([25]); the tracker records your figure ([26]).
+- Background check: the sister coordinator posting requires a driver's license and no bankruptcies or negative credit reports; expect similar checks (as of 2026-12-23; [2]) [inferred].
+- Pay: your form agreed to the posted range ([25], [26]).
 
 ## Sources (Can skip)
 

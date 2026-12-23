@@ -167,11 +167,12 @@
     {
       id: "aicoding",
       group: "tech",
-      imp: "less",
+      imp: "more",
       title: "Coding with an AI assistant",
       terms: ["unit-test", "agentic-loop", "edge-case"],
       see: "design#t-verify devops#t-ai support#t-y-ai",
       what: "Some employers now let you use an AI coding tool in the interview, or even expect it. Then they watch how you split the work, check the result and explain it.",
+      why: "More important. In the question bank of 2026-12-23 (research note 45), 8 of 417 rows are rounds where AI tools were allowed, expected or asked about. [[qb2_bank]] OpenAI's screen allowed them on an easy problem, then asked for time and memory. [[c_openai]] At Mistral, four reports from August to October 2026 describe a small app built with AI tools, then questions on every choice. [[qb2_mis_vibe qb2_mis_vibe2]] At Stripe, the candidate was judged on breaking the work down, catching the model when it went wrong and reviewing its output. [[c_stripe]] Sierra's engineering loops ask how you used AI when you walk through your own work, and a prep guide for Google describes a round with a loose task that changes midway. [[sierra qb1_ac_goog]] The rules change from round to round, even at one employer: a Mistral code review round allowed no AI at all. [[qb2_mis_rev]] So ask before each round what it allows.",
       table: {
         head: ["The rule", "Who"],
         rows: [
@@ -183,7 +184,7 @@
           ["Welcome", "WorkOS [[workos]]. Sierra, for software engineers [[sierra]]. Algolia, if you understand every setting [[algolia]]. Clicks Health, if you say how you used them [[clicks]]"]
         ]
       },
-      more: ["**Why this tag.** Three of the 76 reports mention AI tools, and in one of them the use was judged. [[tally c_stripe]] Published exercises go further. Several allow AI or expect it, and some ask for a record of how you used it. [[cassi matic coframe polar]]",
+      more: ["**In our first count.** Three of the 76 reports mention AI tools, and in one of them the use was judged. [[tally c_stripe]] Published exercises go further. Several allow AI or expect it, and some ask for a record of how you used it. [[cassi matic coframe polar]]",
         "**Recorded interviews and AI notetakers: Less important.** Some employers record the interview themselves. Talkdesk's application form asks if you agree that it records and transcribes interviews with a tool called BrightHire, and says that saying no will not affect your candidacy. [[talkdesk_job]] Others forbid your own tools. Lumana asks you to answer on your own, without real-time AI help, transcription or answer prompts, unless it has allowed them first. [[lumana]] So do not run a notetaker of your own unless the employer has said yes."],
       breaks: [
         "Keeping code that you cannot explain.",
@@ -199,6 +200,9 @@
       ],
       next: [
         { q: "\"How much of this did the tool write?\"", a: "Say it honestly. Then explain any line that they point at." },
+        { q: "\"Before you run it: what do you expect it to do, and why?\"", a: "Say the input, the output that you expect, and the one case that would show the code is wrong. Mistral candidates were asked what they expected to happen, and why. [[qb2_mis_vibe]]" },
+        { q: "\"It got this part wrong. How did you notice?\"", a: "Name the check that caught it: a test case that failed, a field that the API does not have, or output that did not match my small example. Then say what I changed: the request to the tool, or the code by hand. [[c_stripe]]" },
+        { q: "\"The requirement changes now. Do you ask the tool, or write it yourself?\"", a: "A small, local change I write myself, because explaining it takes longer. For a larger one, I first say the change and the case that it must pass, then ask for that one piece. Then I run the old tests and the new case." },
         { q: "\"What would you not use it for?\"", a: "Name one thing, such as secrets, customer data without permission, or a decision that a person has to answer for." }
       ],
       q: "How do you work with AI tools when you code?",
