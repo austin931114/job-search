@@ -454,18 +454,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A head of engineering and a product manager from the same customer join one demo. What does each of them most likely need to see?",
     "o": [
-      "Both need every feature, in the same order, so that nobody misses anything.",
       "The product manager needs the user's job and the result. The head of engineering needs how it fits their systems, how it is kept secure, and the work to run it.",
+      "Both need every feature, in the same order, so that nobody misses anything.",
       "The product manager needs the price, and the head of engineering needs the roadmap.",
       "Only the head of engineering matters, because engineers choose the tools."
     ],
     "a": [
-      1
+      0
     ],
     "e": "Ask each person what they need to see, then give each their part, with one customer story running through both. A product leader judges whether users can do their job better. A technical leader judges the fit, the security and the cost of running it. ThoughtSpot has asked how you would change a demo for a CTO and for a product manager, on a list of questions that users report.",
     "w": [
-      "A tour of every feature loses both of them. Pick what matters to each.",
       "",
+      "A tour of every feature loses both of them. Pick what matters to each.",
       "Price and roadmap can come up, but neither one is what each person needs to judge the product.",
       "Product managers often shape the choice too. Losing them can lose the deal."
     ],

@@ -418,7 +418,7 @@
       more: [
         "**Back-channel references happen.** In a 2026 survey of more than 1,000 US workers, 37% said a potential employer had contacted someone they never listed. [[cpa_backdoor]] You can ask the recruiter not to contact a current employer before an offer, and offer the names you'd prefer they call.",
         "**What a former employer may say in Virginia.** An employer that answers questions about your performance, conduct or reasons for leaving is immune from civil suits unless it acted in bad faith, proven by clear and convincing evidence. [[va_ref]] Many employers give only dates and title, by their own policy.",
-        "**Virginia's Clean Slate rule.** Since July 1, 2026, employers may not require you to disclose sealed criminal records, with exceptions such as police jobs and federal national security positions. [[va_seal ml_cleanslate]]",
+        "**Virginia's Clean Slate rule.** Since July 1, 2026, public employers, and private employers that no federal law or rule governs in hiring, may not require you to disclose sealed criminal records, with exceptions such as police jobs and federal national security positions. [[va_seal ml_cleanslate]]",
         "**Above $75,000 the seven-year limit doesn't apply.** For a job paying $75,000 or more, a background check may report items older than seven years, and convictions are never time-limited. [[fcra_c]]",
         "**Who to pick as references.** A recent direct manager first, then a senior peer or partner team, then someone you supported, such as a client. For a manager abroad, say which time zone they are in."
       ],

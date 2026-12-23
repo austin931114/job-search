@@ -177,7 +177,7 @@
       group: "cloud",
       imp: "less",
       title: "Replace an old system: move, check, switch, and a way back",
-      why: "A migration or a cutover is in 9% of the 269 postings, and in 18% of those for implementation roles. One of 16 exercises starts from the files of an old banking system, and in the parts that we can read, no interview report is built around it [[postings accounts]]. For an implementation role, learn it earlier.",
+      why: "A migration or a cutover is in 9% of the 269 postings, and in 18% of those for implementation roles. One of 16 exercises starts from the files of an old banking system, and in the parts that we can read, no interview report is built around it [[postings accounts]]. For an implementation role, learn it earlier. A prep site lists a question credited to HP on which cloud services you would put first in a migration [[qb3_prep_se]].",
       what: "Do not switch and hope. Copy the data, run both side by side, compare them, switch in small steps, and keep a way back until you are sure.",
       terms: ["cutover", "parallel-run", "strangler-fig", "rollback", "user-acceptance-test"],
       table: {

@@ -79,7 +79,7 @@ window.PATHS = {
       ] },
 
     { id: 'it-gov', name: 'IT technician or IT analyst, as at a county', short: 'IT technician or analyst', role: 'support',
-      match: '\\bIT (technician|specialist|analyst)|desktop support|service desk|computer support|help ?desk|\\bIT support (technician|specialist)',
+      match: '\\bIT (technician|specialist|analyst)|desktop support|service desk|computer support|help ?desk|\\bIT support (technician|specialist)|information technology (technician|specialist|analyst)|end user support',
       also: ['IT Technician', 'IT Analyst', 'Desktop Support Technician', 'IT Specialist'],
       about: 'You support the staff of one organization: their accounts, PCs, printers and devices, or one business system such as an HR and payroll system.',
       sure: 'From the hiring pages of Fairfax and Prince William counties, four county postings, and two candidate reviews read only as search summaries. No report gives the questions of these jobs. (Research notes 15 and 35)',

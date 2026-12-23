@@ -11,7 +11,7 @@ window.INTERVIEW = window.INTERVIEW || {};
     topic: "design",
     name: "Solution design",
     title: "The light system design round",
-    lead: "For solutions, forward deployed and implementation engineers. How to answer, what they grade, 41 topics in three levels, four kinds of follow-up, 23 design prompts with model answers, and practice questions. Built from 99 candidate reports, 16 employer exercises and 269 job postings.",
+    lead: "For solutions, forward deployed and implementation engineers. How to answer, what they grade, 43 topics in three levels, four kinds of follow-up, 25 design prompts with model answers, and practice questions. Built from 99 candidate reports, 16 employer exercises and 269 job postings, and checked on 2026-12-23 against a bank of 417 interview questions.",
     checked: "2026-12-22", answerFirst: true,
     min: { scenarios: 12 },
     labels: {

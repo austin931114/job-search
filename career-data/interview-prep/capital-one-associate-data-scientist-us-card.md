@@ -5,9 +5,9 @@
 **Report:** [042](../reports/042-capital-one-ds-2026-12-18.md)
 **Tracker:** #42, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-18 ([4])
 **Researched:** 2026-12-23
-**Sources:** about 6 Glassdoor reviews (read as search summaries), 1 Blind post (read as a search summary), 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 7 other candidate reports (aced.io and PracHub: 4 read in full, 1 read in full by an earlier session, 2 read as search summaries), 12 employer pages, 7 news and other (about 14 candidate reports in all, at least 6 of them from 2025 or 2026); plus 6 source entries that are files in this repository
+**Sources:** about 6 Glassdoor reviews (read as search summaries; plus pooled search text from 28 review links that cannot be tied to single reviews), 1 Blind post (read as a search summary), 0 Reddit threads, 0 LeetCode Discuss posts, 19 1point3acres or other Mandarin posts (searched 2026-12-23; links, titles and search summaries only, the sites refused direct reads; 4 from 2025 or 2026), 9 other candidate reports (aced.io and PracHub: 6 read in full, 1 read in full by an earlier session, 2 read as search summaries) and 1 PracHub question bank (20 of its 244 questions visible), 13 employer pages, 7 news and other (about 16 English candidate reports in all, at least 8 of them from 2025 or 2026); plus 6 source entries that are files in this repository
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Strong: Capital One publishes the outline of its process, and 4 data scientist reports read in full (3 dated 2025 or 2026) describe a 90-minute notebook test and a Power Day of three or four interviews; none is for this requisition, and the Power Day mix differs between reports.
+**Evidence strength:** Strong: Capital One publishes the outline of its process, and 6 reports filed as data scientist and read in full (5 dated 2025 or 2026) describe a 90-minute notebook test and a Power Day of three or four interviews; one of them is an analyst job by its author's account and another may be, none is for this requisition, and the Power Day mix differs between reports.
 
 ## The 15-minute version (More important)
 

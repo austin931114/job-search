@@ -483,7 +483,7 @@ window.MEDIA = {
         "qs": [
           "db-24"
         ],
-        "why": "A tour of Database Insights, which replaced Performance Insights: database load, the top SQL, and operating system processes."
+        "why": "A tour of Database Insights, which replaced the Performance Insights dashboard (the Performance Insights API still works): database load, the top SQL, and operating system processes."
       },
       {
         "id": "_r_SyJaJLFo",
@@ -494,7 +494,7 @@ window.MEDIA = {
         "qs": [
           "db-20"
         ],
-        "why": "Metrics, the slow query log, the process list, and EXPLAIN to check index use. It shows Performance Insights, which Database Insights has since replaced."
+        "why": "Metrics, the slow query log, the process list, and EXPLAIN to check index use. It shows the Performance Insights dashboard, which Database Insights has since replaced. The Performance Insights API still works."
       },
       {
         "id": "OhKVFQBYnYY",
@@ -557,7 +557,7 @@ window.MEDIA = {
       {
         "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html",
         "title": "Monitoring DB load with CloudWatch Database Insights",
-        "why": "Database load filtered by waits, SQL statements, hosts, or users. This replaced Performance Insights."
+        "why": "Database load filtered by waits, SQL statements, hosts, or users. It replaced the Performance Insights dashboard. The Performance Insights API still works."
       },
       {
         "url": "https://repost.aws/knowledge-center/rds-mysql-slow-query",

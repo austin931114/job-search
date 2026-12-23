@@ -535,18 +535,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An interviewer asks you to explain to a manager how AI, machine learning and deep learning relate. Which explanation is right?",
     "o": [
       "AI and machine learning are the same thing. Deep learning is the part of it that writes text.",
-      "AI is the broad field of software that does tasks we link with thinking. Machine learning is the part of AI in which the program learns from data, instead of from rules that people write. Deep learning is the part of machine learning that uses neural networks with many layers.",
       "Machine learning is the broad field, and AI is the part of it that uses neural networks.",
+      "AI is the broad field of software that does tasks we link with thinking. Machine learning is the part of AI in which the program learns from data, instead of from rules that people write. Deep learning is the part of machine learning that uses neural networks with many layers.",
       "Deep learning is AI with rules written by experts, and machine learning is AI that learns from data."
     ],
     "a": [
-      1
+      2
     ],
     "e": "The three are nested, from the widest to the narrowest: AI, then machine learning, then deep learning, which is built on neural networks. Generative AI, which makes new text, images or code, relies on foundation models: large, general models trained on huge amounts of data. Interviews at Elastic and Snowflake asked about these terms, in search summaries of single reviews in our question bank.",
     "w": [
       "Machine learning is one part of AI, not all of it. And deep learning does far more than write text.",
-      "",
       "This turns the nesting around. Machine learning sits inside AI.",
+      "",
       "Rules written by experts are an older kind of AI, often called expert systems. Deep learning learns from data, like all machine learning."
     ],
     "s": "https://www.ibm.com/think/topics/ai-vs-machine-learning-vs-deep-learning-vs-neural-networks",
@@ -569,19 +569,19 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "You lead a project for a client who is away today. A choice has to be made before they are back, and it is inside the limits that you agreed with them. What do you do?",
     "o": [
       "Wait until they are back. A decision for a client is never yours to make.",
-      "Choose what they would most likely want, prefer an option that can be undone, tell them the same day, and write the decision down.",
       "Make the choice that is best on the merits, and mention it at the next weekly meeting.",
-      "Choose the cheapest option, because cost is what clients care about most."
+      "Choose the cheapest option, because cost is what clients care about most.",
+      "Choose what they would most likely want, prefer an option that can be undone, tell them the same day, and write the decision down."
     ],
     "a": [
-      1
+      3
     ],
     "e": "Deciding for a client is a matter of trust. Weigh what they would want, whether the choice can be undone, and the cost and the risk. Decide alone only inside limits that you agreed with them before, and tell them at once, so that they can still change it. A Stripe loop for forward deployed engineers asked how you would decide on a client's behalf, in one report. The answer is our frame, not Stripe's.",
     "w": [
       "Inside agreed limits, waiting can cost the client more than a careful choice.",
-      "",
       "A week is too late. They should hear it from you the same day, while they can still change it.",
-      "Cost is one factor. What they would want, and whether it can be undone, count as much."
+      "Cost is one factor. What they would want, and whether it can be undone, count as much.",
+      ""
     ],
     "s": "https://www.aced.io/experiences/stripe-forward-deployed-engineer-interview-6a178a",
     "from": [
