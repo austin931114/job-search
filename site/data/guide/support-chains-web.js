@@ -34,7 +34,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       <div class="card" data-imp="more">
         <h3>A function fails on some calls only <span class="tier tier-more">More important</span></h3>
         <div class="callout">
-          <span class="label">Say it in 60 seconds</span>
+          <span class="label">Say it in about 90 seconds</span>
           <p><b>"A Lambda function fails on some calls but not on others. How do you find out why?"</b></p>
           <p>"I start with the time window and the request IDs of a few failed calls. In CloudWatch Logs, each call ends with a REPORT line. It shows Duration, Billed Duration, Memory Size and Max Memory Used, and Init Duration when the call was a cold start. Then I sort the failures into groups. If the log says 'Task timed out', the call ran past its timeout, often because a downstream call was slow. If Max Memory Used equals Memory Size, or the log says the process exited, the function ran out of memory. If the failures cluster on cold starts, the init code is slow or fails. If the Throttles metric rises at the same minutes, the function ran out of concurrency. If only calls to one network address fail, I look at the VPC: subnets, security groups and the route out. I compare one failed call with one good call from the same minute, so I change one thing at a time."</p>
         </div>
@@ -101,7 +101,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       <div class="card" data-imp="more">
         <h3>One bad record blocks a stream <span class="tier tier-more">More important</span></h3>
         <div class="callout">
-          <span class="label">Say it in 60 seconds</span>
+          <span class="label">Say it in about 90 seconds</span>
           <p><b>"A Lambda function reads a Kinesis stream or a DynamoDB stream. One bad record makes it fail, and now no newer records are processed. Why, and what do you change?"</b></p>
           <p>"A stream is ordered within each shard, so Lambda can't simply skip a record. When the function fails on a batch, Lambda retries that same batch, and every record behind it in the shard waits. With the default settings it retries until the record expires from the stream, because the default retry limit and the default maximum record age are both unlimited. For a DynamoDB stream that can block the shard for up to one day; for Kinesis, up to one week. The sign is the IteratorAge metric, which keeps growing. I change four things on the event source mapping. ReportBatchItemFailures lets the function return the first failed record, so Lambda keeps the good records before it. BisectBatchOnFunctionError splits a failing batch in half to isolate the bad record. MaximumRetryAttempts and MaximumRecordAgeInSeconds limit the retries. And an on-failure destination keeps a note of what was skipped."</p>
         </div>
@@ -378,7 +378,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       <div class="card" data-imp="less">
         <h3>S3 answers 503 Slow Down <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
-          <span class="label">Say it in 60 seconds</span>
+          <span class="label">Say it in about 90 seconds</span>
           <p><b>"A batch job writes thousands of files per second to one S3 bucket, and some requests fail with 503 Slow Down. What causes it, and what do you tell the customer?"</b></p>
           <p>"Slow Down is S3 saying the request rate is too high for now. S3 limits the rate per prefix, the first part of the object key, such as logs/2026/12/23/. Each partitioned prefix supports at least 3,500 PUT, COPY, POST or DELETE requests per second, and 11,000 GET or HEAD requests per second. When traffic to a prefix rises above what it has been, S3 scales up automatically, but gradually, and it can answer 503 while it does. So the errors come in bursts, often when a big job starts. My advice has three parts. First, retry with exponential backoff; the AWS SDKs do this automatically, so check that nobody turned retries off. Second, spread the keys across more prefixes, for example with a short hash or a shard number near the start of the key, so the load splits. Third, ramp the job up instead of starting at full speed."</p>
         </div>
@@ -665,7 +665,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
       <div class="card" data-imp="more">
         <h3>401 after a while, and sometimes 403 <span class="tier tier-more">More important</span></h3>
         <div class="callout">
-          <span class="label">Say it in 60 seconds</span>
+          <span class="label">Say it in about 90 seconds</span>
           <p><b>"A user is signed in, but after a while the app gets 401, and sometimes 403. What is the difference, and what do you check?"</b></p>
           <p>"401 Unauthorized means the server didn't accept the credentials at all: none were sent, or the token is expired or not valid. The HTTP standard says a 401 must include a WWW-Authenticate header that tells the client how to authenticate. 403 Forbidden means the server accepted who you are, but you may not do this. A 401 that comes 'after a while' makes me think of expiry. In Cognito, access and ID tokens can be set to last between 5 minutes and 1 day, and the app should use the refresh token to get new ones before they expire. So I decode the token, which is a JWT, and read its exp claim, the expiry time. Then I check that the app's refresh code really runs, and that the device's clock is right. A 403, on the other hand, points to the user's groups, scopes or a policy, not to sign-in."</p>
         </div>
@@ -846,7 +846,7 @@ git restore --staged app.py  # unstage it, keep the changes</pre>
       <div class="card" data-imp="more">
         <h3>A memory leak in a long-running service <span class="tier tier-more">More important</span></h3>
         <div class="callout">
-          <span class="label">Say it in 60 seconds</span>
+          <span class="label">Say it in about 90 seconds</span>
           <p><b>"A long-running Python service uses more memory every hour. When can a memory leak happen, and how do you find it?"</b></p>
           <p>"Python frees an object when nothing refers to it any more. So a leak in Python usually means something still holds a reference. Common causes are a cache, or a global list or dictionary, that only grows; reference cycles, which only the cyclic garbage collector can free; and a mutable default argument. That last one is a classic. A default such as items=[] in a function definition is created once, when the def runs, so every call shares and grows the same list. Python's documentation suggests None as the default instead. To find a leak I measure instead of guessing. The tracemalloc module takes snapshots of memory, and compare_to shows which lines of code allocated the most new memory between two snapshots. I take one snapshot at the start and another after an hour of traffic, and read the top lines. In Lambda, the same leak shows as Max Memory Used growing in one execution environment."</p>
         </div>

@@ -34,7 +34,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <h3 style="margin-top:0">Route tables and the longest prefix <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> Routing sits under every case where something can't be reached. Only 1 of the counted Amazon support interview reports names the VPC, but the reports are short summaries, and a low count does not show that a topic is untested.</p>
         <div class="callout">
-          <span class="label">Say it in 60 seconds</span>
+          <span class="label">Say it in about 90 seconds</span>
           <p><b>One subnet sends traffic for the office the wrong way. How does a VPC decide where a packet goes?</b></p>
           <p>Every subnet uses one route table. If nobody linked a table to the subnet, it uses the VPC's main route table. For each packet, AWS looks at the destination address and takes the most specific route that matches it, the one with the longest prefix. So a route for 10.20.5.0/24 wins over a route for 10.20.0.0/16, and both win over 0.0.0.0/0, which matches every address. Addresses inside the VPC's own range follow the local route, unless a route for a whole subnet's range sends them through an inspection appliance, or the local route's target was replaced. Only when two routes have exactly the same prefix does the kind of route matter: a static route, which a person or a tool added, wins over a propagated route, which was learned from a VPN or Direct Connect. So I first find the table that this subnet really uses, and then I read it with the destination address in mind.</p>
         </div>
@@ -386,7 +386,7 @@ office-dns$ dig +tcp @10.0.1.100 db.internal.example.com</pre>
         <h3 style="margin-top:0">The URL walk-through on AWS <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> 7 counted reports ask what happens when you type a URL. On AWS, expect to name the service at each step and how its failure looks.</p>
         <div class="callout">
-          <span class="label">Say it in 60 seconds</span>
+          <span class="label">Say it in about 90 seconds</span>
           <p><b>A user opens https://www.example.com. The site runs on Route 53, CloudFront, an Application Load Balancer and EC2. Walk me through the request, and say how a failure looks at each stop.</b></p>
           <p>First DNS. The user's resolver asks Route 53, which holds the zone, and gets CloudFront's addresses, often through an alias record. A failure here is NXDOMAIN, which means no such name, or no answer at all. Then the browser opens a TCP connection to a nearby CloudFront location and does the TLS handshake with the certificate for www.example.com. A wrong or expired certificate fails here, before any HTTP. If CloudFront has a fresh copy, it answers. If not, it asks its origin, the load balancer. CloudFront returns 502 when it can't connect to the origin properly, for example when the TLS handshake with the origin fails, and 504 when the origin is blocked or too slow. The load balancer picks a healthy target from its target group and forwards the request to the instance. It writes its own 502, 503 and 504. A broken instance shows up first as unhealthy targets.</p>
         </div>
