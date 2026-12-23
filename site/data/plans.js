@@ -5,6 +5,9 @@
 //
 // kinds   the four rounds a plan can be for. Each job family maps them to its own rounds in rounds below.
 // times   the time left. Each longer plan starts with the blocks of the shorter one, so the first hour is the same in all four.
+//         all (no limit) has every More important subject, then the Less important ones, a day of study at a time, and no
+//         morning of the interview. In a plan of a day or more, or with no limit, a subject you got right is reviewed quickly
+//         and one that is new or missed gets a deep dive, which takes its full reading time (picks.js more).
 // set     the time model, in minutes. A plan assumes that you say each answer out loud first and open the details only
 //         when you missed. A block is a few subjects: learn them, take a quiz on them, then say the follow-ups out loud.
 // rounds  for each job family, the rounds of data/paths.js that each kind covers, the most weighted first. An empty test
@@ -25,7 +28,8 @@ window.PLANS = {
     { id: '1h', name: '1 hour', days: 0, study: 60 },
     { id: '4h', name: '4 hours', days: 0, study: 240 },
     { id: '1d', name: '1 day', days: 1 },
-    { id: '2d', name: '2 days', days: 2 }
+    { id: '2d', name: '2 days', days: 2 },
+    { id: 'all', name: 'No limit', days: 0, all: true }
   ],
   set: {
     block: 40,          // the most a block takes: learn, quiz and say together

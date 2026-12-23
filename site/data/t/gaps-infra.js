@@ -803,6 +803,301 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ]
   },
   {
+   "id": "rke2",
+   "term": "RKE2",
+   "full": "",
+   "topic": "k8s",
+   "match": [
+    "rke2"
+   ],
+   "local": false,
+   "short": "SUSE Rancher's Kubernetes distribution that you install and run on machines you manage.",
+   "more": "One binary runs as `rke2-server` on control plane nodes, with the control plane as static pods and an embedded etcd, or as `rke2-agent` on workers. Its container runtime is containerd. Your team owns etcd snapshots, certificates and upgrades.",
+   "ex": "Alarm.com's DevOps posting runs workloads on RKE2 and on AKS.",
+   "vs": "AKS is managed: Azure runs the control plane and etcd. RKE2 leaves all of that to you.",
+   "test": "Asked who backs up etcd on RKE2, and how you would restore it.",
+   "see": [
+    "k8s-control-plane",
+    "kubelet",
+    "rancher"
+   ],
+   "topics": [
+    "k8s"
+   ],
+   "roles": [
+    "devops",
+    "support"
+   ],
+   "imp": {
+    "devops": "more",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:rke2"
+   ]
+  },
+  {
+   "id": "rancher",
+   "term": "Rancher",
+   "full": "",
+   "topic": "k8s",
+   "match": [
+    "rancher",
+    "rancher manager"
+   ],
+   "local": true,
+   "short": "A management tool from SUSE that creates, imports and governs many Kubernetes clusters from one place.",
+   "more": "Rancher can create clusters through a hosted provider or on nodes it provisions, import existing ones, and give one place for sign-in, RBAC, monitoring, a Helm app catalog and Fleet for GitOps. It is separate from RKE2: RKE2 is a cluster, Rancher manages clusters.",
+   "ex": "A platform team creates RKE2 clusters from Rancher and imports an existing cluster, so one RBAC setup covers both.",
+   "vs": "RKE2 is the Kubernetes distribution; Rancher is the manager that can run on top of it and look after other clusters too.",
+   "test": "Asked what Rancher adds if you already run RKE2.",
+   "see": [
+    "rke2",
+    "k8s-rbac",
+    "gitops"
+   ],
+   "topics": [
+    "k8s"
+   ],
+   "roles": [
+    "devops"
+   ],
+   "imp": {
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:rancher"
+   ]
+  },
+  {
+   "id": "crossplane",
+   "term": "Crossplane",
+   "full": "",
+   "topic": "iac",
+   "match": [
+    "crossplane"
+   ],
+   "local": false,
+   "short": "A control plane framework for platform engineering: Kubernetes controllers that build cloud resources from your own APIs and keep them matching.",
+   "more": "A platform team defines an API with an XRD and maps it to managed resources with a Composition. Crossplane's controllers then reconcile the outside system to match, again and again, not only when someone runs a command.",
+   "ex": "Appian is moving its customer VPN service onto Stratus, a platform built on Crossplane and Kubernetes.",
+   "vs": "Terraform keeps a state file and changes resources when you run apply. Crossplane keeps the desired state in Kubernetes objects and reconciles all the time.",
+   "test": "Asked how a request for a bucket becomes a real bucket, and what happens if someone changes it by hand.",
+   "see": [
+    "composite-resource-definition",
+    "crossplane-composition",
+    "reconcile-loop",
+    "k8s-operator"
+   ],
+   "topics": [
+    "iac",
+    "k8s"
+   ],
+   "roles": [
+    "data-ai",
+    "devops"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:crossplane"
+   ]
+  },
+  {
+   "id": "composite-resource-definition",
+   "term": "XRD (CompositeResourceDefinition)",
+   "full": "CompositeResourceDefinition",
+   "topic": "iac",
+   "match": [
+    "xrd",
+    "xrds",
+    "compositeresourcedefinition",
+    "compositeresourcedefinitions"
+   ],
+   "local": false,
+   "short": "The Crossplane object that defines a new API, such as `AcmeBucket`, for a platform's users.",
+   "more": "An XRD names the new kind and its fields, and Crossplane creates the matching CRD so the API server accepts the new objects. In Crossplane v2 its API is `apiextensions.crossplane.io/v2`, and the composite resources it defines are namespaced by default.",
+   "ex": "An XRD named `mydatabases.example.org` lets a team ask for a database without knowing the cloud details.",
+   "vs": "A CRD is plain Kubernetes and needs your own controller. An XRD makes a CRD whose controller Crossplane provides, driven by a Composition.",
+   "test": "Asked what you wrote first when you built a self-service API on Crossplane.",
+   "see": [
+    "crossplane",
+    "crossplane-composition",
+    "custom-resource-definition"
+   ],
+   "topics": [
+    "iac",
+    "k8s"
+   ],
+   "roles": [
+    "data-ai",
+    "devops"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:composite-resource-definition"
+   ]
+  },
+  {
+   "id": "crossplane-composition",
+   "term": "Composition (Crossplane)",
+   "full": "",
+   "topic": "iac",
+   "match": [
+    "crossplane composition",
+    "crossplane compositions",
+    "composition function",
+    "composition functions"
+   ],
+   "local": false,
+   "short": "The Crossplane template that says which resources to create for each composite resource.",
+   "more": "In v2 a Composition is a pipeline (`mode: Pipeline`) of steps, each calling a function such as `function-patch-and-transform`. Each function receives the desired state, adds or changes resources and passes it on; Crossplane applies the final desired state with server-side apply.",
+   "ex": "A Composition for `AcmeBucket` creates an S3 `Bucket` managed resource in `us-east-2`.",
+   "vs": "The XRD defines what users may ask for. The Composition defines what gets built when they ask.",
+   "test": "Asked why a resource disappeared after you changed one function in a pipeline.",
+   "see": [
+    "crossplane",
+    "composite-resource-definition"
+   ],
+   "topics": [
+    "iac",
+    "k8s"
+   ],
+   "roles": [
+    "data-ai",
+    "devops"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:crossplane-composition"
+   ]
+  },
+  {
+   "id": "custom-resource-definition",
+   "term": "CRD (CustomResourceDefinition)",
+   "full": "CustomResourceDefinition",
+   "topic": "k8s",
+   "match": [
+    "crd",
+    "crds",
+    "customresourcedefinition",
+    "customresourcedefinitions",
+    "custom resource definition",
+    "custom resource definitions",
+    "custom resource",
+    "custom resources"
+   ],
+   "local": true,
+   "short": "A Kubernetes object that adds a new resource type to the API, which the API server then stores and serves like a built-in one.",
+   "more": "After you create a CRD, you can `kubectl apply` objects of the new kind, checked against its OpenAPI v3 schema. A CRD alone only stores data; a controller watching the new kind gives it behavior. The status subresource lets the user write the spec and the controller write the status.",
+   "ex": "Kubebuilder's quick start creates a `Guestbook` kind in the group `webapp`, version `v1`, and `make install` puts its CRD into the cluster.",
+   "vs": "A CRD adds the type; a controller adds the behavior. Together they make an operator.",
+   "test": "Asked what happens to your custom objects if the controller is not running.",
+   "see": [
+    "k8s-operator",
+    "reconcile-loop",
+    "k8s-control-plane"
+   ],
+   "topics": [
+    "k8s"
+   ],
+   "roles": [
+    "devops",
+    "data-ai"
+   ],
+   "imp": {
+    "devops": "less",
+    "data-ai": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:custom-resource-definition"
+   ]
+  },
+  {
+   "id": "reconcile-loop",
+   "term": "Reconcile loop",
+   "full": "",
+   "topic": "k8s",
+   "match": [
+    "reconcile loop",
+    "reconcile loops",
+    "reconciliation loop",
+    "reconciler",
+    "control loop",
+    "control loops"
+   ],
+   "local": true,
+   "short": "The function a Kubernetes controller runs again and again to move the actual state toward the desired state in an object's spec.",
+   "more": "In controller-runtime, Reconcile receives only the object's name and namespace. It reads the object and the real world, acts, and writes the status. An error makes it run again with exponential backoff, and `RequeueAfter` schedules another look. It must be idempotent, because it runs many times for one change.",
+   "ex": "A reconcile for a `Database` object checks whether the cloud database exists, creates it only if it does not, and sets a Ready condition once it answers.",
+   "vs": "An event handler reacts to one change. A reconcile loop ignores what changed and compares the whole desired state with the whole actual state.",
+   "test": "Asked what happens if your reconcile stops halfway through, and how the next run recovers.",
+   "see": [
+    "k8s-operator",
+    "custom-resource-definition",
+    "crossplane"
+   ],
+   "topics": [
+    "k8s"
+   ],
+   "roles": [
+    "data-ai",
+    "devops"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:reconcile-loop"
+   ]
+  },
+  {
+   "id": "support-bundle",
+   "term": "Support bundle",
+   "full": "",
+   "topic": "support",
+   "match": [
+    "support bundle",
+    "support bundles",
+    "kubectl support-bundle"
+   ],
+   "local": false,
+   "short": "An archive of a system's state, settings and logs that a customer collects and sends to the vendor's support team.",
+   "more": "For Kubernetes products, the Troubleshoot plugin (`kubectl support-bundle`) runs collectors from a spec the vendor publishes: cluster version, nodes, pods, events, logs and product commands. Redactors hide the secrets they recognize, but not every kind, so check before sharing.",
+   "ex": "CircleCI server's bundle adds `nomad-status`, RabbitMQ queue lists and disk use on its data volumes.",
+   "vs": "`kubectl cluster-info dump` is built into kubectl and covers less; a support bundle is shaped by the vendor for its own product.",
+   "test": "Asked what you open first in a bundle from an install whose pods keep restarting.",
+   "see": [
+    "crashloopbackoff",
+    "log-redaction",
+    "troubleshoot"
+   ],
+   "topics": [
+    "support",
+    "k8s"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:support-bundle"
+   ]
+  },
+  {
    "id": "span",
    "term": "Span",
    "full": "",

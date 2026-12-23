@@ -197,6 +197,45 @@ window.SCEN = (window.SCEN || []).concat([
    ]
   },
   {
+   "id": "ginf-k8s-self-s1",
+   "type": "debug",
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "topics": [
+    "support",
+    "k8s"
+   ],
+   "title": "The install that keeps restarting",
+   "area": "Self-hosted installs",
+   "scenario": "A customer's self-hosted install of your product on Kubernetes will not come up. They send a support bundle made with `kubectl support-bundle`. In the `acme-app` namespace, the `api` pod never becomes ready. What do you read next, and why?",
+   "exhibit": "Files in the unpacked bundle (part):\ncluster-info/cluster_version.json\ncluster-resources/nodes.json\ncluster-resources/events/acme-app.json\ncluster-resources/pods/logs/acme-app/api-6f7d9c8b5-q4tzn/api.log            0 lines\ncluster-resources/pods/logs/acme-app/api-6f7d9c8b5-q4tzn/api-previous.log   212 lines\n\nFrom the pod's entry under cluster-resources/pods/:\n\"restartCount\": 14,\n\"state\":     { \"waiting\":    { \"reason\": \"CrashLoopBackOff\" } },\n\"lastState\": { \"terminated\": { \"exitCode\": 1, \"reason\": \"Error\" } }",
+   "options": [
+    {
+     "t": "Ask for a new bundle, because an empty `api.log` means the log collector failed.",
+     "why": "Wrong. The current container has only just started after its 14th restart, so an empty log is expected. The bundle kept the previous container's log for exactly this case."
+    },
+    {
+     "t": "Open `nodes.json` first, since a crash loop means the node ran out of memory.",
+     "why": "Wrong. A container killed for memory shows the reason `OOMKilled` and exit code 137. This one exited by itself with code 1 and the reason `Error`, so the answer is in its own output."
+    },
+    {
+     "t": "Open `api-previous.log` and read its last lines, then the pod's events in `events/acme-app.json`.",
+     "why": "Right. In CrashLoopBackOff the container starts, exits with code 1, and Kubernetes waits longer before each restart. The previous container's log holds the error it exited with, such as a bad setting or a database it cannot reach, and the events show the restarts and any failed probes or mounts."
+    },
+    {
+     "t": "Tell the customer to delete the pod with `--now`, so a clean pod starts.",
+     "why": "Wrong. As a first step it loses evidence: the pod's owner, such as a Deployment, would start a new pod from the same image and settings, which will most likely crash the same way, and the old container's log goes away with the deleted pod."
+    }
+   ],
+   "a": 2,
+   "src": "https://github.com/replicatedhq/troubleshoot.sh/blob/main/docs/source/collect/cluster-resources.md",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-k8s-self-s1"
+   ]
+  },
+  {
    "id": "ginf-otel-s1",
    "type": "debug",
    "roles": [

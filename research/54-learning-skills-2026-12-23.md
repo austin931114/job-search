@@ -458,8 +458,10 @@ Run on 2026-12-23 after the last change.
   - the sure-wrong summary and the full links;
   - talk mode, employer cards, and two interviews in one quiz.
 - `node tools/subject-picks.js`, `node check-data.js` and `node tests/serve-test.js`, as `AGENTS.md` asks.
-  - `check-data.js` found no problems. An earlier run listed 122 employer card files missing from `data/files.js`;
-    another session has fixed that since.
+  - `check-data.js` reported one problem on each of the last two runs, both in other sessions' unfinished edits:
+    first in the hire guide (`site/data/interview/hire-topics-2.js`), then in the plan times of `site/data/plans.js`
+    while fast-prep adds "No limit". Neither is in a file of this work. The run before them found none, and an
+    earlier one listed 122 employer card files missing from `data/files.js`, which another session has fixed since.
   - Its one note concerns other sessions' files: 3 card files are older than their cards, and
     `node tools/card-digest.js` rebuilds them.
   - `serve-test.js`: 47 passed, 0 failed.

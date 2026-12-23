@@ -1030,6 +1030,308 @@ window.GUIDE = (window.GUIDE || []).concat([
    ]
   },
   {
+   "id": "ginf-k8s-self",
+   "title": "Running Kubernetes yourself: RKE2 and Rancher against AKS, controllers, and support bundles",
+   "roles": [
+    "devops",
+    "data-ai",
+    "support",
+    "solutions"
+   ],
+   "topics": [
+    "k8s",
+    "iac",
+    "support"
+   ],
+   "imp": {
+    "devops": "more",
+    "data-ai": "more",
+    "support": "more",
+    "solutions": "less"
+   },
+   "order": 75,
+   "from": "research/49-gaps-infra-2026-12-23.md#k8s-self",
+   "sub": "Who runs the control plane, etcd backups, certificates and upgrades when you run the cluster (RKE2) and when Azure runs it (AKS), how a controller and Crossplane reconcile, and how to read a support bundle from a failing install, for DevOps, platform, software and support interviews.",
+   "when": "About 14 minutes",
+   "blocks": [
+    {
+     "part": "short",
+     "h": "Short answer",
+     "tier": "more",
+     "p": "**We run clusters on both RKE2 and AKS. What is different for you on the RKE2 side?** On RKE2, SUSE Rancher's Kubernetes for machines you run, your team owns the control plane, etcd backups, certificates and upgrades. On AKS, Microsoft runs the control plane and backs up etcd, and you schedule upgrades and node image patches. Under both sit controllers: loops that compare the spec with what exists and close the gap, which is how Crossplane builds cloud resources. When a self-hosted install fails, a support bundle collects the cluster's state and logs to read offline."
+    },
+    {
+     "part": "points",
+     "h": "Key points",
+     "tier": "more",
+     "ul": [
+      "**Who runs what.** On RKE2 you run the server nodes, which hold the control plane and an embedded etcd, and you own snapshots, restores, certificates and upgrades. On AKS, Azure publishes upgrades and node images, and you schedule them.",
+      "**RKE2 in practice.** One binary runs as the `rke2-server` or `rke2-agent` service, configured in `/etc/rancher/rke2/config.yaml`, with logs in `journalctl -u rke2-server`. Etcd snapshots run every 12 hours by default, and 5 are kept per server.",
+      "**Controllers.** A controller compares the desired state in an object's spec with the actual state, acts, and reports in the status. It must be idempotent (safe to run twice), because it runs again after every change and every error.",
+      "**Crossplane.** A platform team defines its own API with an XRD (CompositeResourceDefinition), and a Composition turns each request into managed resources, such as an S3 bucket, through a pipeline of functions.",
+      "**Support bundles.** Collect first, then read in order: version, nodes, pods that are not Running, their events, then the previous log of a crashing container. CircleCI server collects with the `kubectl support-bundle` plugin."
+     ]
+    },
+    {
+     "part": "who",
+     "p": "Who needs this. DevOps: More important, Alarm.com DevOps Engineer: the posting says to work with Kubernetes (RKE2 and AKS) and ArgoCD, and the card expects 2 or 3 technical rounds on Kubernetes and troubleshooting (inferred from the posting). Verisign SRE operates Kubernetes on premises; its technical rounds test Kubernetes, and its card lists certificate rotation as missing. Data and AI: More important, Appian Software Engineer II: the posting says to build Crossplane compositions and lists Kubernetes controllers, operators or admission webhooks; the card expects the technical talk to touch them. Cloud support: More important, CircleCI Support Engineer: the posting asks for Helm and support bundles to find why an installation is failing, and kubectl to find why a cluster is failing; the card's practical exercise is the likely test. Yugabyte also works from support bundles. Solutions engineer: Less important, Vultr FDE names Slurm or Kubernetes for AI workloads only as a plus; no solutions posting names RKE2, Crossplane or support bundles."
+    },
+    {
+     "part": "followups",
+     "h": "Follow-up questions",
+     "tier": "more",
+     "ul": [
+      "**How do you back up and restore etcd on RKE2?** Snapshots run on a schedule, or now with `rke2 etcd-snapshot save`. To restore, stop `rke2-server` on every server, run `rke2 server --cluster-reset --cluster-reset-restore-path=` on one, start it, then clear the old `db` folder on the others and start them.",
+      "**Can you restore etcd on AKS?** No. Microsoft backs up etcd every 30 minutes, but you cannot use those backups. Keep manifests in Git and use AKS Backup for resources and disk volumes.",
+      "**What order do you upgrade RKE2 in?** Servers first, one at a time, then agents, without skipping a minor version, by hand or with the system-upgrade-controller's `Plan` objects.",
+      "**What happens when RKE2 certificates near expiry?** They last 365 days. Each time RKE2 starts, it renews any within 120 days of expiry, and it raises a `CertificateExpirationWarning` event. `rke2 certificate rotate` renews them by hand.",
+      "**Why must a reconcile function be idempotent?** It runs many times for one object and gets only its name and namespace, not what changed. So it reads the current state each time and must reach the same result however often it runs.",
+      "**A customer's CircleCI server install fails. What do you ask for first?** A support bundle from `kubectl support-bundle` and CircleCI's published spec: cluster resources, events and pod logs, including the previous log of a crashing container, with known secrets redacted."
+     ]
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Etcd backups are handled for us on both platforms.** Only on AKS, and you cannot restore from them. On RKE2 the snapshots are yours: check that they run, copy them off the node, and keep the server token, which a restore needs."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**A controller should handle create, update and delete events separately.** Reconcile is level-based: it gets only the name and namespace. Read the object and the world, then close the gap, whatever changed."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Return `Requeue: true` to try again later.** As of December 2026, controller-runtime marks `Requeue` deprecated. Return an error to retry with backoff, or set `RequeueAfter`."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**In Crossplane v2 every composite resource needs a claim.** In v2, composite resources are namespaced by default and new ones do not use claims; claims remain only for legacy ones."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**The current container log is empty, so the bundle missed the error.** The container has just restarted. Its last error is usually in the previous container's log, a file ending in `-previous.log`."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: what it is",
+     "tier": "more",
+     "p": "Running Kubernetes yourself means your team operates the control plane, not only the workloads. RKE2 is SUSE Rancher's Kubernetes distribution for this: one binary that runs the control plane as static pods (Pods the kubelet starts from files on disk), with containerd as the container runtime and an embedded etcd. Rancher is a separate management tool that creates, imports and governs many clusters. AKS is the other model, where Azure runs the control plane. Around both sit two skills these postings name: writing a controller, the loop that makes Kubernetes declarative, and reading a support bundle, the archive you ask for when a self-hosted install fails."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: why the job needs it",
+     "tier": "more",
+     "p": "Alarm.com's DevOps Engineer posting says to work with Kubernetes (RKE2 and AKS) and ArgoCD, and its card expects 2 or 3 technical rounds on Kubernetes and troubleshooting (inferred from the posting). Verisign's SRE for its AI platform operates Kubernetes on premises; its technical rounds test Kubernetes, and its card lists certificate rotation as missing. Appian's Software Engineer II builds Crossplane compositions for its Stratus platform and lists Kubernetes controllers or operators; its card expects the technical talk to touch both. CircleCI's Support Engineer asks for Helm and support bundles to find why an installation is failing, and its practical exercise is the likely test. Yugabyte also works from support bundles."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: how it works, step by step",
+     "tier": "more",
+     "ol": [
+      "Install the first server with `curl -sfL https://get.rke2.io | sh -`, then `systemctl enable rke2-server.service` and `systemctl start rke2-server.service`. Settings go in `/etc/rancher/rke2/config.yaml`, which you create yourself; its keys match the command-line flags, and a flag wins over the file.",
+      "Join more nodes with the token from `/var/lib/rancher/rke2/server/node-token`: each node's config gets `server: https://<server-address>:9345` and a `token:` line. Agents install with `INSTALL_RKE2_TYPE=\"agent\"` and run `rke2-agent`.",
+      "For high availability, run an odd number of servers, 3 in most cases, so etcd keeps a majority, behind a fixed registration address: a layer 4 load balancer, round-robin DNS or a virtual IP.",
+      "Reach the cluster with the tools in `/var/lib/rancher/rke2/bin/` and the kubeconfig `/etc/rancher/rke2/rke2.yaml`. To use it from another machine, copy it and replace `127.0.0.1` with the server's address.",
+      "Protect etcd. Snapshots run on the cron schedule `0 */12 * * *` and 5 are kept per server, under `/var/lib/rancher/rke2/server/db/snapshots/`. Send copies to S3-compatible storage with access controls and encryption, and store the server token apart from them: RKE2 warns that a snapshot plus the token exposes encrypted secrets and the cluster's CA keys.",
+      "Upgrade servers first, one at a time, then agents, one minor version at a time. Watch `journalctl -u rke2-server` and the node's kubelet log as each node comes back, and check `kubectl get nodes` before the next one.",
+      "Renew certificates before day 365: RKE2 renews them when the service starts within 120 days of expiry, or you renew them by hand with `rke2 certificate rotate`."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: a worked example, rolling a 3-server RKE2 cluster back to a snapshot",
+     "tier": "more",
+     "p": "At 09:40 a bad change breaks cluster-wide objects on a production RKE2 cluster with servers N1, N2 and N3, and the 06:00 snapshot is good. First decide whether you need a restore at all. A restore rolls the whole cluster back to 06:00, so every change since then is lost; if only one namespace were broken, re-applying it from Git would be safer. Here the damage is cluster-wide, so you restore. On N1, list the snapshots and note the path. Stop `rke2-server` on all three servers. On N1, run the reset with the snapshot path, wait for the message that membership has been reset, and start the service: N1 is now the only etcd member, with the 06:00 data. On N2 and N3, remove the old database folder and start the service, so they join N1 as new members. Then check `kubectl get nodes` and the workloads. On new machines you would also pass the backed-up token with `--token`. On AKS the same failure has no etcd path: you would re-apply from Git or restore from AKS Backup."
+    },
+    {
+     "part": "deep",
+     "code": "# On N1, while it still runs: find the snapshot\nrke2 etcd-snapshot list\n\n# On N1, N2 and N3\nsystemctl stop rke2-server\n\n# On N1 only\nrke2 server \\\n  --cluster-reset \\\n  --cluster-reset-restore-path=<PATH-TO-SNAPSHOT>\n# RKE2 prints: Managed etcd cluster membership has been reset, restart without --cluster-reset flag now.\nsystemctl start rke2-server\n\n# On N2 and N3\nrm -rf /var/lib/rancher/rke2/server/db/\nsystemctl start rke2-server"
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: common mistakes",
+     "tier": "more",
+     "ul": [
+      "Keeping etcd snapshots only on the server's own disk, where a lost node takes them with it.",
+      "Losing the server token at `/var/lib/rancher/rke2/server/token`: RKE2 says you must restore that file, or pass its value in the `token` option, when you restore from a backup.",
+      "Upgrading agents before servers, or going from 1.35 to 1.37 in one step.",
+      "Restoring the whole cluster when only one namespace is broken, which throws away every other change since the snapshot.",
+      "A reconcile loop that creates a resource each time it runs instead of checking first, so every retry makes another copy.",
+      "Reading a support bundle from the top instead of starting with the pods that are not Running and their events."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Who does what: RKE2 against AKS",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Task",
+       "RKE2: your team",
+       "AKS: Azure runs the control plane"
+      ],
+      "rows": [
+       [
+        "Control plane: API server, scheduler, controller manager",
+        "Static pods on your server nodes; you size, patch and watch them",
+        "Microsoft runs them; the Standard tier adds an uptime SLA of 99.95% with availability zones"
+       ],
+       [
+        "etcd backup and restore",
+        "Yours: scheduled snapshots, `rke2 etcd-snapshot save`, restore with `--cluster-reset`",
+        "Microsoft backs up every 30 minutes; you cannot restore from those backups"
+       ],
+       [
+        "Kubernetes upgrades",
+        "Yours: servers, then agents, by hand or with the system-upgrade-controller",
+        "Shared: you start or schedule them, or pick an auto-upgrade channel; AKS supports three GA minors (N to N-2)"
+       ],
+       [
+        "Node OS and images",
+        "Yours: patch the OS, then restart the service",
+        "Shared: Azure publishes node images weekly; apply them within 90 days, because older images are not supported"
+       ],
+       [
+        "Certificates",
+        "Renewed at start within 120 days of expiry; `rke2 certificate rotate` by hand",
+        "Cluster CA lasts 30 years for clusters made after May 2019; `az aks rotate-certs` by hand; kubelet certificates rotate on their own"
+       ],
+       [
+        "Network plugin (CNI)",
+        "Chosen at install: Canal by default, or Cilium, Calico or Flannel; it cannot change later",
+        "Azure CNI Overlay is recommended; a CNI you bring yourself is yours to support"
+       ],
+       [
+        "Cluster backup and disaster recovery",
+        "Yours",
+        "Yours; AKS Backup covers resources and disk volumes, not etcd"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Where to look on an RKE2 node",
+     "tier": "more",
+     "code": "journalctl -u rke2-server -f       # rke2-agent on a worker\n/var/lib/rancher/rke2/agent/logs/kubelet.log\n/var/lib/rancher/rke2/agent/containerd/containerd.log\n/var/log/pods/                     # container logs\n/var/lib/rancher/rke2/agent/pod-manifests/   # static pods: etcd, kube-apiserver\n\n# When kubectl fails because the API server is down, ask containerd directly\nexport CONTAINER_RUNTIME_ENDPOINT=unix:///run/k3s/containerd/containerd.sock\n/var/lib/rancher/rke2/bin/crictl ps -a\n\n# Cluster view, on a server\n/var/lib/rancher/rke2/bin/kubectl --kubeconfig /etc/rancher/rke2/rke2.yaml get nodes\nkubectl get etcdsnapshotfile       # every snapshot the cluster knows of"
+    },
+    {
+     "part": "deep",
+     "h": "How a controller works",
+     "tier": "more",
+     "p": "A controller is a control loop: it watches objects through the API server, compares the desired state in each object's spec with the actual state, and acts to close the gap. Kubernetes's own controllers, such as the one behind Deployments, run inside kube-controller-manager. You write one when you add your own resource type: a CRD (CustomResourceDefinition) adds the type to the API, and your controller gives it meaning; together they are the operator pattern that the Kubernetes subject introduces. The user writes the spec and the controller writes the status, best as conditions. In controller-runtime, the Go library under kubebuilder (v0.25 as of December 2026), Reconcile receives only a name and namespace, so it is level-based: read the object, read the world, act, write the status. Return an error to retry with exponential backoff, set `RequeueAfter` to look again later, or wrap the error with `TerminalError` when a retry cannot help. Keep one controller per kind, as the kubebuilder book advises."
+    },
+    {
+     "part": "deep",
+     "h": "Start a controller with kubebuilder",
+     "tier": "less",
+     "code": "kubebuilder init --domain my.domain --repo my.domain/guestbook\nkubebuilder create api --group webapp --version v1 --kind Guestbook\nmake manifests   # generate the CRD and RBAC files from the Go types\nmake install     # install the CRD into the cluster in your kubeconfig\nmake run         # run the controller from your machine against that cluster"
+    },
+    {
+     "part": "deep",
+     "h": "Crossplane: your own API for cloud resources",
+     "tier": "more",
+     "p": "Crossplane calls itself a control plane framework for platform engineering. A platform team writes an XRD (CompositeResourceDefinition) that defines a new API, for example `AcmeBucket`, and Crossplane creates the matching CRD. A Composition says what to build for each request: `mode: Pipeline` with a list of steps, each calling a function such as `function-patch-and-transform`. The output is managed resources: custom resources that each stand for one thing in an outside system, such as an S3 `Bucket` from the AWS provider. On each reconcile, Crossplane observes the composite resource (XR), runs the functions in order, passing the desired state from one to the next, and applies the final desired state with server-side apply. The XR is ready when every composed resource is ready. As of December 2026 the latest release is v2.5. In v2, XRs are namespaced by default, new XRs do not use claims, and native patch and transform is gone, so composition runs only through functions."
+    },
+    {
+     "part": "deep",
+     "h": "Read a support bundle in this order",
+     "tier": "more",
+     "ul": [
+      "Collect. CircleCI server: install Krew (the kubectl plugin manager), then `kubectl krew install support-bundle`, then `kubectl support-bundle https://raw.githubusercontent.com/CircleCI-Public/server-scripts/main/support/support-bundle.yaml`. Plain Kubernetes: `kubectl cluster-info dump --output-directory=DIR`; it covers only the current namespace and `kube-system` unless you add `--namespaces` or `-A`.",
+      "Version: `cluster-info/cluster_version.json`, against the versions the product supports.",
+      "Nodes: `cluster-resources/nodes.json`, for the conditions Ready, MemoryPressure, DiskPressure and PIDPressure.",
+      "Pods and events: the pods under `cluster-resources/pods/` that are not Running, then their namespace's file under `cluster-resources/events/`.",
+      "Logs: `cluster-resources/pods/logs/`, one folder per namespace and pod. For pods that crashed or keep restarting, the bundle keeps the current log and a `-previous.log` from the container before, each up to 5 MB.",
+      "The product's own collectors: CircleCI's spec adds `nomad-status`, RabbitMQ queue lists, `df -h` on the data volumes (PostgreSQL, MongoDB, Vault, Redis, RabbitMQ) and the server version.",
+      "Before you share it: redactors remove AWS keys, passwords, tokens and connection strings they recognize, and CircleCI's spec adds its own, but the Troubleshoot docs say the built-in redactors are not exhaustive. Check before a bundle leaves the customer."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Rancher in a few lines",
+     "tier": "less",
+     "p": "Rancher (docs v2.16 as of December 2026) deploys and runs clusters anywhere: it creates them through a hosted provider or on nodes it provisions, imports existing ones, centralizes authentication and RBAC, adds monitoring and alerting, connects a Helm app catalog, and includes Fleet, which deploys and upgrades workloads from Git. On RKE2 and K3s nodes, `rancher-system-agent` handles Kubernetes upgrades and etcd snapshots. Before a Kubernetes upgrade, its docs say to back up the cluster; a snapshot restore can bring back etcd alone, etcd and the Kubernetes version, or both plus the cluster configuration."
+    },
+    {
+     "part": "deep",
+     "h": "Versions, as of December 2026",
+     "tier": "less",
+     "p": "Upstream Kubernetes released 1.38.0 on December 16, 2026. RKE2's newest release is v1.37.4+rke2r1 from December 17, 2026, and SUSE ends maintenance for RKE2 1.35 on December 28, 2026. AKS supports 1.35, 1.36 and 1.37 as GA, with 1.38 in preview. From RKE2 v1.36, new clusters get Traefik as the default ingress, because Ingress NGINX reached end of life in March 2026."
+    }
+   ],
+   "sources": [
+    {
+     "title": "RKE2 Quick Start",
+     "url": "https://docs.rke2.io/install/quickstart",
+     "why": "Install commands, service names, the node token, agent config, the kubeconfig and tool paths; last updated Dec 21, 2026. Read 2026-12-23."
+    },
+    {
+     "title": "RKE2 Etcd Backup and Restore",
+     "url": "https://docs.rke2.io/datastore/backup_restore",
+     "why": "Snapshot schedule, retention and folder, `rke2 etcd-snapshot`, restore steps for one and three servers, the token warning and the snapshot security note. Read 2026-12-23."
+    },
+    {
+     "title": "RKE2 Manual Upgrades",
+     "url": "https://docs.rke2.io/upgrades/manual",
+     "why": "Servers first, one at a time, then agents; no skipped minor versions. Read 2026-12-23."
+    },
+    {
+     "title": "RKE2 Certificate Management",
+     "url": "https://docs.rke2.io/security/certificates",
+     "why": "365-day certificates, renewal at start within 120 days, the warning event, `rke2 certificate rotate`, 10-year CAs. Read 2026-12-23."
+    },
+    {
+     "title": "Support policies for Azure Kubernetes Service (AKS)",
+     "url": "https://learn.microsoft.com/en-us/azure/aks/support-policies",
+     "why": "Who runs what on AKS: etcd backups every 30 minutes that customers cannot use, node images within 90 days, customer-owned backup and recovery; updated 2026-10-20. Read 2026-12-23."
+    },
+    {
+     "title": "Supported Kubernetes versions in Azure Kubernetes Service (AKS)",
+     "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+     "why": "N to N-2 support; 1.35 to 1.37 GA and 1.38 in preview as of December 2026. Read 2026-12-23."
+    },
+    {
+     "title": "Controllers, Kubernetes documentation",
+     "url": "https://kubernetes.io/docs/concepts/architecture/controller/",
+     "why": "Controllers as control loops that move the current state toward the desired state; built-in ones run in kube-controller-manager. Read 2026-12-23."
+    },
+    {
+     "title": "controller-runtime, package reconcile",
+     "url": "https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/reconcile",
+     "why": "Requests hold name and namespace, errors requeue with exponential backoff, `Requeue` is deprecated, `TerminalError`; v0.25.3. Read 2026-12-23."
+    },
+    {
+     "title": "The Kubebuilder Book: Good Practices",
+     "url": "https://book.kubebuilder.io/reference/good-practices",
+     "why": "Idempotent reconcile loops, status conditions, one controller per kind. Read 2026-12-23."
+    },
+    {
+     "title": "Crossplane documentation: Compositions",
+     "url": "https://docs.crossplane.io/latest/composition/compositions/",
+     "why": "Function pipelines, desired state passed between functions, server-side apply, readiness; docs v2.5. Read 2026-12-23."
+    },
+    {
+     "title": "CircleCI server: Troubleshooting and support",
+     "url": "https://circleci.com/docs/server-admin/latest/operator/troubleshooting-and-support/",
+     "why": "Krew, the support-bundle plugin and CircleCI's bundle spec for server 4.10; last updated 2026-09-28. Read 2026-12-23."
+    },
+    {
+     "title": "Troubleshoot docs: Cluster Resources collector",
+     "url": "https://github.com/replicatedhq/troubleshoot.sh/blob/main/docs/source/collect/cluster-resources.md",
+     "why": "Where a bundle stores nodes, pods, events and the current and previous container logs, with the 5 MB limit. Read 2026-12-23."
+    }
+   ]
+  },
+  {
    "id": "ginf-otel",
    "title": "OpenTelemetry by hand, sampling, and observability tools by name",
    "roles": [

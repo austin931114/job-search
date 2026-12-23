@@ -641,6 +641,186 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    ]
   },
   {
+   "id": "ginf-k8s-self-01",
+   "t": "k8s",
+   "topics": [
+    "k8s"
+   ],
+   "roles": [
+    "devops",
+    "support"
+   ],
+   "imp": {
+    "devops": "more",
+    "support": "less"
+   },
+   "q": "Someone deleted a namespace by mistake an hour ago, on one RKE2 cluster and on one AKS cluster. The rest of each cluster is fine. What is the best recovery on each?",
+   "o": [
+    "Restore the last etcd snapshot on both, since every cluster keeps its state in etcd.",
+    "Re-apply the namespace from Git or a backup on both; on RKE2 a full etcd restore is possible but would undo every other change since the snapshot.",
+    "Ask Microsoft support to restore AKS's 30-minute etcd backup, and restore an RKE2 snapshot.",
+    "Run `kubectl rollout undo` in the namespace on both clusters."
+   ],
+   "a": [
+    1
+   ],
+   "e": "On RKE2, `rke2 server --cluster-reset --cluster-reset-restore-path` brings back the whole cluster as it was at the snapshot, so it is a last resort when only one namespace is broken. On AKS there is no etcd restore at all: Microsoft backs up etcd every 30 minutes, but the backups are not available to customers and on-demand restore is not a feature. Your own copies, such as manifests in Git or AKS Backup, are the way back.",
+   "w": [
+    "AKS offers no etcd restore, and on RKE2 a full restore also throws away every other change made since the snapshot.",
+    "",
+    "Microsoft's support policy says its etcd backups are not available to anyone and restore is not offered as a feature.",
+    "`kubectl rollout undo` rolls a Deployment back to an earlier revision; it cannot bring back deleted objects."
+   ],
+   "s": "https://learn.microsoft.com/en-us/azure/aks/support-policies",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-k8s-self-01"
+   ]
+  },
+  {
+   "id": "ginf-k8s-self-02",
+   "t": "k8s",
+   "topics": [
+    "k8s"
+   ],
+   "roles": [
+    "devops"
+   ],
+   "imp": {
+    "devops": "more"
+   },
+   "q": "A cluster has 3 RKE2 servers and 10 agents on v1.35. You must reach v1.37. Which plan follows RKE2's upgrade rules?",
+   "o": [
+    "Upgrade the 10 agents to v1.37 first, so the workloads see the new kubelet, then the 3 servers together.",
+    "Upgrade the 3 servers straight to v1.37, one at a time, then the agents.",
+    "Upgrade the servers to v1.36 one at a time, then the agents; then do the same again for v1.37.",
+    "Upgrade all 13 nodes to v1.37 at once in a maintenance window, so the versions never differ."
+   ],
+   "a": [
+    2
+   ],
+   "e": "RKE2's manual upgrade page says to upgrade the server nodes first, one at a time, and the agents only after all servers are done. It also says the plan must not skip intermediate minor versions, so v1.35 goes to v1.36 on every node before any node goes to v1.37.",
+   "w": [
+    "RKE2 says servers first, then agents, and one server at a time.",
+    "This skips v1.36, and RKE2 says not to skip intermediate minor versions.",
+    "",
+    "RKE2 says one server at a time; stopping all three servers at once takes the whole control plane down."
+   ],
+   "s": "https://docs.rke2.io/upgrades/manual",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-k8s-self-02"
+   ]
+  },
+  {
+   "id": "ginf-k8s-self-03",
+   "t": "k8s",
+   "topics": [
+    "k8s"
+   ],
+   "roles": [
+    "data-ai",
+    "devops"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "devops": "less"
+   },
+   "q": "Your controller creates a cloud database for each `Database` object. Once, the cloud API created the database but timed out before answering. Reconcile returned an error, and now the account has two databases for one object. What is the right fix?",
+   "o": [
+    "Return `Requeue: true` instead of the error, so controller-runtime does not retry.",
+    "Turn off retries for the controller, so each change runs Reconcile only once.",
+    "Watch only create events, so updates never call Reconcile.",
+    "Before creating, look for a database that already belongs to this object, for example by a name built from the object, and record its ID in the status."
+   ],
+   "a": [
+    3
+   ],
+   "e": "Reconcile can run many times for one object: controller-runtime requeues the request with exponential backoff after an error, and Reconcile receives only the name and namespace, not the event. The kubebuilder book says the loop must be idempotent, so it must read the actual state first and create only what is missing.",
+   "w": [
+    "`Requeue` is deprecated, and requeueing would run the same create again anyway.",
+    "Retries are how a controller recovers from errors; without them, a failed create would never be fixed.",
+    "Reconcile is level-based and is not told which event fired; any later run would create a second copy again.",
+    ""
+   ],
+   "s": "https://book.kubebuilder.io/reference/good-practices",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-k8s-self-03"
+   ]
+  },
+  {
+   "id": "ginf-k8s-self-04",
+   "t": "k8s",
+   "topics": [
+    "k8s",
+    "support"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "less"
+   },
+   "q": "A customer runs your product in the `acme-app` namespace and sends the output of `kubectl cluster-info dump --output-directory=/tmp/dump`. Nothing from `acme-app` is in it. What do you tell them?",
+   "o": [
+    "Run it again with `--namespaces acme-app,kube-system` or `-A`; by default it covers only the current namespace and `kube-system`.",
+    "Run it again without `--output-directory`, because pod logs go only to the screen.",
+    "Install the support-bundle plugin first, because `cluster-info dump` cannot read namespaces it did not create.",
+    "Nothing is wrong: the dump lists nodes only, so ask for `kubectl logs` from each pod instead."
+   ],
+   "a": [
+    0
+   ],
+   "e": "kubectl's reference says `cluster-info dump` covers only the current namespace and `kube-system` unless you pass `--namespaces` or `-A` (`--all-namespaces`). It prints to standard output unless you set `--output-directory`, and it includes the logs of the pods it dumps.",
+   "w": [
+    "",
+    "`--output-directory` only changes where the dump is written; pod logs are included either way.",
+    "`cluster-info dump` reads any namespace you name; the support-bundle plugin is a separate tool, not a requirement.",
+    "The dump includes pods and their logs for the namespaces it covers, not only nodes."
+   ],
+   "s": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_cluster-info/kubectl_cluster-info_dump/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-k8s-self-04"
+   ]
+  },
+  {
+   "id": "ginf-k8s-self-05",
+   "t": "iac",
+   "topics": [
+    "iac",
+    "k8s"
+   ],
+   "roles": [
+    "data-ai",
+    "devops"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "devops": "less"
+   },
+   "q": "A Crossplane v2 Composition has two function steps. The first composes an S3 bucket. You change the second step so that it returns only the IAM role it adds. On the next reconcile, the bucket is deleted. Why?",
+   "o": [
+    "In v2, a composed resource without a claim is garbage collected.",
+    "Functions run in parallel, and the last one to finish replaces the others' output.",
+    "Each function must pass on the desired state it received; whatever is missing from the final desired state is deleted.",
+    "The first step must be a native patch and transform block, not a function, to keep its resources."
+   ],
+   "a": [
+    2
+   ],
+   "e": "Crossplane runs the pipeline steps in order. Each function receives the desired state built by the steps before it and returns it with its changes, and Crossplane applies the final desired state with server-side apply. The docs warn that functions must pass along desired state they do not change, or Crossplane deletes it.",
+   "w": [
+    "New v2 composite resources do not use claims at all, and nothing is deleted for lacking one.",
+    "Steps run one after another, in the order listed.",
+    "",
+    "v2 removed native patch and transform; composition runs only through functions."
+   ],
+   "s": "https://docs.crossplane.io/latest/composition/compositions/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-k8s-self-05"
+   ]
+  },
+  {
    "id": "ginf-otel-01",
    "t": "obs",
    "topics": [
