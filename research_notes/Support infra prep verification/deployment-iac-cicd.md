@@ -132,7 +132,7 @@ The site was right on all three. CodeCommit is open to new customers again, Code
 
 - CodeCommit: "no longer available to new customers" on July 25, 2024, and "now available to new customers" on November 25, 2025. [CodeCommit doc history](https://docs.aws.amazon.com/codecommit/latest/userguide/history.html) Its pricing page still says "AWS CodeCommit is no longer available to new customers", which is out of date, as the site says. [CodeCommit pricing](https://aws.amazon.com/codecommit/pricing/)
 - CodeCatalyst: closed to new customers effective November 7, 2025; existing customers keep existing spaces but can't create new ones; no new features planned; AWS suggests GitLab Duo with Amazon Q. [CodeCatalyst migration](https://docs.aws.amazon.com/codecatalyst/latest/userguide/migration.html)
-- Cloud9: "no longer available to new customers"; existing customers can keep using it; AWS points to the IDE Toolkits or CloudShell. [Cloud9 user guide](https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html)
+- Cloud9: "no longer available to new customers"; existing customers can keep using it; AWS points to the IDE Toolkits or CloudShell. [Cloud9 user guide](https://docs.aws.amazon.com/cloud9/latest/user-guide/welcome.html) AWS's list of services in maintenance gives July 25, 2024 for Cloud9 and November 7, 2025 for CodeCatalyst, and says AWS "won't enhance or add functionality to them". [Services in maintenance](https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html)
 - App Runner closed to new customers on April 30, 2026, with ECS Express Mode suggested (quiz dep-11). [App Runner availability change](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html)
 
 ### Inferences
@@ -141,7 +141,7 @@ The site was right on all three. CodeCommit is open to new customers again, Code
 
 ### Gaps
 
-- The Cloud9 page gives no date; the site's date (July 25, 2024) was checked in the first part of this run against AWS's list of services in maintenance, not again today.
+- The list of services in maintenance gives App Runner's announcement date (March 31, 2026); the date it closed to new customers (April 30, 2026) is on the App Runner page, which was checked in the first part of this run, not again today.
 
 ## 3. What do AWS Support Deployment and DevOps interviews ask, and what was missing?
 
@@ -196,7 +196,7 @@ One topic was over-tagged: AWS CDK. It moved to Less important, and its term car
 
 ### Cited Findings
 
-- No posting row and no candidate account names the CDK; the postings name CloudFormation-adjacent skills only as "deployment" and CI/CD (sup-dep-map), and the IaC accounts are 3 of 16 (research note 19). The quiz item on CDK bootstrapping (iac-09) was already Less important.
+- None of the posting rows on the site (sup-dep-map) names the CDK, and research note 19's summary of the 16 candidate accounts doesn't either; the accounts that mention infrastructure as code at all are 3 of 16. The quiz item on CDK bootstrapping (iac-09) was already Less important.
 - The CDK deploys through CloudFormation, so a failed `cdk deploy` is read in the stack events. [What is the CDK](https://docs.aws.amazon.com/cdk/v2/guide/home.html), [cdk deploy](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-deploy.html)
 
 ### Inferences

@@ -1,5 +1,5 @@
 // Quiz questions, primary topic Power chain and redundancy. Original practice questions written from the source in s.
-// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// Fields: id, t (primary topic), topics, roles, imp (more, less or skip per role), q, x (exhibit), o (options), a (right option indexes), e (explanation),
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "Put the usual power path of a large data center in order, from the utility to the server.",
     "o": [
       "Utility, medium-voltage switchgear, transformer, low-voltage switchgear, UPS, room PDU, remote power panel, rack PDU",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A rack is fed by a 208 V three-phase circuit on a 30 A breaker. Under the 80% rule for continuous loads, about how much power can the rack draw all day?",
     "o": [
       "10.8 kVA",
@@ -75,6 +81,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-capacity",
       "dc-tech"
     ],
+    "imp": {
+      "dc-capacity": "more",
+      "dc-tech": "less"
+    },
     "q": "Why does a capacity plan count a 30 A rack circuit as 24 A of usable load?",
     "o": [
       "The rack PDU loses 20% of its power as heat",
@@ -107,6 +117,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A critical load of 1,500 kW is fed by four 500 kW UPS modules on one shared output bus. Which design is this?",
     "o": [
       "N",
@@ -138,6 +151,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "In a 2N design with an A side and a B side, why is each side kept at or below 50% of its capacity in normal operation?",
     "o": [
       "To extend the life of the batteries",
@@ -169,6 +185,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A 240 kW load is fed by three 120 kW UPS modules in a parallel redundant (N+1) system. How loaded is each module in normal operation?",
     "o": [
       "33%",
@@ -200,6 +219,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "What does Uptime Institute require of a Tier III data center that Tier II does not?",
     "o": [
       "A generator",
@@ -231,6 +253,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "A salesperson says a site is \"Tier IV, so it guarantees 99.995% uptime.\" What is wrong with that statement?",
     "o": [
       "Nothing. Each tier is defined by an uptime percentage",
@@ -262,6 +287,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "What does a UPS do when utility power fails?",
     "o": [
       "It starts the generator and then shuts off",
@@ -293,6 +321,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "Which equipment usually stays in service longest, so that a capacity plan must assume it outlives several generations of servers?",
     "o": [
       "Servers",
@@ -326,6 +357,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-capacity",
       "dc-tech"
     ],
+    "imp": {
+      "dc-capacity": "more",
+      "dc-tech": "more"
+    },
     "q": "A 2N site can only deliver its redundancy if what is true of the IT equipment?",
     "o": [
       "It runs at 50% CPU utilization",
@@ -358,6 +393,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "Which design uses three or more UPS modules, each with its own input and output feeders, and connects the load through several PDUs so that the load is spread across modules instead of duplicated?",
     "o": [
       "Capacity (N)",

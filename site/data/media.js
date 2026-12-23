@@ -1844,7 +1844,7 @@ window.MEDIA = {
         "why": "Trust, accountability, respect, and agility, with definitions."
       },
       {
-        "url": "https://www.aligneddc.com/about/",
+        "url": "https://aligneddc.com/about-aligned/",
         "title": "About",
         "site": "Aligned Data Centers",
         "why": "The seven values of the Aligned DNA."

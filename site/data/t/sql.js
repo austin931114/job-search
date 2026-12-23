@@ -679,7 +679,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "term": "EXPLAIN",
         "short": "The SQL command that shows the plan a database will use for a query: which tables it scans, which indexes it uses and in what order.",
         "more": "Put it in front of the query: `EXPLAIN SELECT ...`. In PostgreSQL, `EXPLAIN ANALYZE` actually runs the query and adds real row counts and times, so take care with statements that change data.",
-        "ex": "`EXPLAIN SELECT * FROM orders WHERE customer_id = 42;` on PostgreSQL shows `Seq Scan on orders`. After an index is added, the plan shows `Index Scan using` that index.",
+        "ex": "`EXPLAIN SELECT * FROM orders WHERE customer_id = 42;` on PostgreSQL shows `Seq Scan on orders` when there is no usable index. After an index on `customer_id` is added, the plan usually shows `Index Scan` or `Bitmap Index Scan` on that index if few rows match. On a tiny table, or when many rows match, PostgreSQL may still choose `Seq Scan`, because it picks the plan with the lowest estimated cost.",
         "test": "First step for one slow query: read its plan with `EXPLAIN`. A sequential scan of a large table for a filter that returns few rows points to a missing index."
       }
     ],
@@ -697,7 +697,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "validating a migration"
     ],
     "short": "Checks that prove the data in the new system matches the old system after a move.",
-    "more": "Compare row counts, then per-column null counts with `COUNT(col)`, then sums or hashes of the values. For a hash, order the rows, for example `md5(string_agg(id::text || email, ',' ORDER BY id))`, because aggregate input order is otherwise unspecified. Run the same checks on both sides and keep the results.",
+    "more": "Compare row counts, then per-column null counts with `COUNT(col)`, then sums or hashes of the values. For a hash, order the rows and keep NULLs visible, for example `md5(string_agg(concat_ws('|', id, email), ',' ORDER BY id))`. Aggregate input order is otherwise unspecified, and with `id::text || email` a row with a NULL email drops out, because `||` returns NULL and string_agg skips NULL values. Run the same checks on both sides and keep the results.",
     "ex": "Source and target both have 120000 rows, but `COUNT(email)` is 118500 against 96200, so the email column mapping failed.",
     "vs": "A row count check alone passes even when a column was mapped to NULL.",
     "test": "List the layers in order: row counts, null counts, sums of numeric columns, then hashes of ordered rows.",
@@ -1079,8 +1079,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "QUALIFY"
     ],
     "short": "A clause that filters rows on window function results, the way HAVING filters aggregates.",
-    "more": "Supported in Snowflake, Databricks SQL (Databricks Runtime 10.4 LTS and above) and BigQuery, not in PostgreSQL or SQLite. A window function must appear in the SELECT list or in the QUALIFY predicate. Snowflake evaluates it after the window step and before DISTINCT, ORDER BY and LIMIT.",
-    "ex": "`SELECT * FROM raw QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY loaded DESC) = 1`",
+    "more": "Supported in Snowflake, BigQuery, Databricks SQL (Databricks Runtime 10.4 LTS and above), Amazon Redshift and DuckDB, not in PostgreSQL (still missing in version 19) or SQLite. A window function must appear in the SELECT list or in the QUALIFY predicate. In Redshift, give the table an alias when QUALIFY comes right after FROM, as in `FROM raw r QUALIFY ...`. Snowflake evaluates it after the window step and before DISTINCT, ORDER BY and LIMIT.",
+    "ex": "`SELECT * FROM raw r QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY loaded DESC) = 1`",
     "vs": "HAVING filters groups after GROUP BY, before window functions run.",
     "test": "Without QUALIFY, compute the window value in a subquery or CTE and filter in the outer query.",
     "see": [
