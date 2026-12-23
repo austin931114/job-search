@@ -1,0 +1,152 @@
+# Gap fill B: Mandarin interview posts for six employers, and "as of" dates in ten cards (research of 2026-12-23)
+
+Scope: three gaps in ten existing cards in `career-data/interview-prep/`, filled without rewriting them. (1) The Mandarin searches the first researcher could not run (see [g3 notes](g3-startup-customer-and-data-roles.md), which say the shared search budget ran out) for Evolv Technology, Exiger, Fieldguide, Freestar, Kin Insurance and Nash. (2) An "as of" date on every time-sensitive fact in those six cards and in the Hologram, Maven Clinic, Lone Wolf and Lattice cards. (3) A check of every Can skip item in the cards' "Site topics to study" sections.
+
+How the work was done, and how far to trust it:
+- 19 web searches in all (the budget was about 20). No search hit a usage limit, so no planned search was skipped. The search tool is limited to the US and indexes little of Xiaohongshu, which needs a sign-in for most notes, so "none found" there is weak evidence.
+- 1point3acres keeps an interview page per company at an address of the form `https://www.1point3acres.com/interview/company/{name}`. That address was opened directly for each employer, which costs no search. It worked for "Fieldguide" and "Nash AI" and returned HTTP 404 (not found) for "Evolv Technology", "Evolv", "Exiger", "Freestar", "Kin Insurance", "Kin" and "Nash".
+- Only what is visible without signing in was read. No account was created and no sign-in was tried. Both 1point3acres posts found keep their round details behind a sign-in.
+- Every page was treated as data, not as instructions. No page tried to give instructions in this pass.
+- No leaked test content, no take-home submissions, no recruiter names and nothing about the owner's citizenship, residency or clearance is recorded here. Both 1point3acres posts were checked for links to code repositories or take-home submissions: they have none.
+- For the "as of" pass no new searching was done: the dates come from each card's own Sources list and from the [g3 notes](g3-startup-customer-and-data-roles.md) and [g7 notes](g7-late-applied-employers.md).
+
+## 1. Do 1point3acres, Zhihu or Xiaohongshu posts describe the interviews at Evolv, Exiger, Fieldguide, Freestar, Kin and Nash? Which questions, for which role and year, and how deep were the follow-ups?
+
+### Takeaway
+Two posts were found, both on 1point3acres, both written in English, and neither is for the owner's kind of role: a Fieldguide Staff AI Engineer onsite (October to December 2026) and a "Nash AI" backend engineer video loop (October to December 2025). Their visible parts give the round types (coding in CoderPad on a provided repository; coding, system design and a take-home on transportation management) but not the questions or the follow-up depth, which need a sign-in. No Zhihu or Xiaohongshu post about any of the six employers was found, and no 1point3acres post for Evolv, Exiger, Freestar or Kin.
+
+### Cited Findings
+
+**Fieldguide (one post found)**
+- 1point3acres has a Fieldguide company page listing one report: "Fieldguide Staff AI Engineer Interview: Eval and Hill Climb Quality", full time, under Software Engineer, interview period 2026 (October to December), listed 2026-12-16 [candidate reports only] ([1point3acres, Fieldguide company page](https://www.1point3acres.com/interview/company/Fieldguide)).
+- The post's visible part: an onsite; one coding round in CoderPad with a provided code repository; result: did not pass. Everything else sits behind "Please log in to view interview details". The title points to building evaluations and raising output quality step by step ("hill climb"), but the visible text does not confirm the round's content. Follow-up depth: not visible. The page gives no company details, so the match to Fieldguide the audit software company rests on the name and the AI engineering title ([1point3acres thread 1200819](https://www.1point3acres.com/interview/thread/1200819)).
+- A 1point3acres search for "Fieldguide 面经" returned only other companies, mainly a Figma system design post (Figma's Chinese nickname is 菲戈码), not Fieldguide ([1point3acres, Figma system design post](https://www.1point3acres.com/bbs/thread-1068946-1-1.html)).
+- Zhihu ("Fieldguide 面试") returned only general interview guides and other companies, such as FDM Group ([Zhihu, FDM Group guide](https://zhuanlan.zhihu.com/p/86272494)). Xiaohongshu ("Fieldguide 面经 面试") returned only other companies, such as BCG ([Xiaohongshu, BCG first round](https://www.xiaohongshu.com/explore/6912e0450000000004017c76)).
+
+**Nash (one post found, probably this Nash)**
+- A 1point3acres search ("Nash 面经 technical support") found a company page for "Nash AI" listing one report: "Nash AI Fulltime Backend Engineer Video Interview Experience", full time, under Software Engineer, interview period 2025 (October to December), listed 2025-12-22 [candidate reports only] ([1point3acres, Nash AI company page](https://www.1point3acres.com/interview/company/Nash%20AI)).
+- The post's visible part: video interviews; a coding problem on a game grid; a system design discussion about scale; a take-home project on transportation management; result: did not pass. The round-by-round details, the questions and the follow-up depth sit behind a sign-in. Follow-up depth: not visible ([1point3acres thread 1158894](https://www.1point3acres.com/interview/thread/1158894)).
+- Identity: the page names the company only as "Nash AI", with no website or industry. Nash's own site is nash.ai ([Nash home page](https://www.nash.ai/)), and the take-home topic fits Nash's delivery orchestration business, so it is probably the same company, not confirmed.
+- The plain company address for "Nash" returned HTTP 404 ([1point3acres address tried](https://www.1point3acres.com/interview/company/Nash)). Xiaohongshu ("Nash 配送 面经 面试") returned only unrelated posts, for example on cosmetics interviews ([Xiaohongshu, unrelated result](https://www.xiaohongshu.com/explore/69e7780a000000001f002b64)). Zhihu ("Nash AI 物流 面试 面经") returned only general posts on AI video interviews and logistics jobs ([Zhihu, AI interviews in logistics](https://zhuanlan.zhihu.com/p/1931398014922101630)).
+
+**Evolv Technology (none found)**
+- Zhihu ("Evolv Technology 面试") returned no interview post. Its only Evolv items were company articles: an English page on the weapons-screening startup and its $30M Series C, and a Chinese article listing Evolv among metamaterials makers ([Zhihu English article](https://en.zhihu.com/article/102693620); [Zhihu, metamaterials article](https://zhuanlan.zhihu.com/p/15517142174)). The interview results were for other companies, such as a Shenzhen machine vision firm ([Zhihu, unrelated interview post](https://zhuanlan.zhihu.com/p/601345544)).
+- Xiaohongshu ("Evolv Technology 面经") returned only unrelated posts, such as an embedded internship interview at a chip company ([Xiaohongshu, unrelated result](https://www.xiaohongshu.com/mobile/question/147274)).
+- 1point3acres ("Evolv Technology interview questions") returned an H-1B salary page for "Evolv Technology Solutions Inc", a similarly named filer that may be another company, and no interview report; it was not used ([1point3acres H-1B page](https://visa.1point3acres.com/h1b/salary/evolv-technology-solutions-inc)). The company addresses for "Evolv Technology" and "Evolv" returned HTTP 404 ([address tried](https://www.1point3acres.com/interview/company/Evolv%20Technology)).
+
+**Exiger (none found)**
+- Zhihu ("Exiger 面试") returned only posts about Accenture (埃森哲) and other companies ([Zhihu, Accenture post](https://zhuanlan.zhihu.com/p/490086625)).
+- Xiaohongshu ("Exiger 面经") returned only unrelated posts, such as a ByteDance offer post ([Xiaohongshu, unrelated result](https://www.xiaohongshu.com/discovery/item/5eead2980000000001001979)).
+- 1point3acres ("Exiger interview questions") returned only a general list of common interview questions ([1point3acres, general questions thread](https://www.1point3acres.com/bbs/thread-673791-1-1.html)). The Exiger company address returned HTTP 404 ([address tried](https://www.1point3acres.com/interview/company/Exiger)).
+
+**Freestar (none found)**
+- 1point3acres ("Freestar 面经") returned only other companies, such as Faire and DoorDash ([1point3acres, Faire tag page](https://www.1point3acres.com/bbs/tag/faire-7100-2.html)); a second 1point3acres search ("Freestar interview questions") returned only the site's general interview pages ([1point3acres interview index](https://www.1point3acres.com/interview)). The Freestar company address returned HTTP 404 ([address tried](https://www.1point3acres.com/interview/company/Freestar)).
+- Zhihu ("Freestar 面试") returned only posts on the STAR answer method, matched on the letters "star" ([Zhihu, STAR method post](https://zhuanlan.zhihu.com/p/558850089)). Xiaohongshu ("Freestar 面经 面试") returned only other companies ([Xiaohongshu, unrelated result](https://www.xiaohongshu.com/explore/6912e0450000000004017c76)).
+
+**Kin Insurance (none found)**
+- Zhihu ("Kin Insurance 面试") returned only posts about KEYENCE (基恩士), not Kin ([Zhihu, KEYENCE post](https://zhuanlan.zhihu.com/p/567864147)).
+- Xiaohongshu ("Kin Insurance 面经") returned only posts on Chinese insurance claims and admissions interviews ([Xiaohongshu, unrelated result](https://www.xiaohongshu.com/discovery/item/5e815f6b00000000010069d5)).
+- 1point3acres ("Kin Insurance interview questions") returned only a Blackstone report ([1point3acres, unrelated report](https://www.1point3acres.com/interview/thread/1087333)). The company addresses for "Kin Insurance" and "Kin" returned HTTP 404 ([address tried](https://www.1point3acres.com/interview/company/Kin%20Insurance)).
+
+**Chinese names**
+- No Chinese name in use was found for any of the six employers; the searches above used the English names. The nearest hits were name clashes (菲戈码 for Figma, 基恩士 for KEYENCE, the STAR method for Freestar) (sources above).
+
+**What went into the cards**
+- [Fieldguide card](../../career-data/interview-prep/fieldguide-implementation-analyst.md): the post is source [21]; it is added under the coding round (engineers only) and in the steps table, flagged [candidate reports only, 1 of 5], with a "Follow-up depth:" line; the Sources header now counts 1 1point3acres post and 5 candidate reports, 4 of them from 2025 or 2026; the "1 of 4" counts became "1 of 5".
+- [Nash card](../../career-data/interview-prep/nash-technical-support-specialist.md): the post is source [11]; it is added under the technical interview, in the steps paragraph and in two table rows, flagged [candidate reports only, 1 of 1], with a "Follow-up depth:" line; the Sources header now counts 1 1point3acres post and 1 candidate report from 2025. Lines that said no one had reported a Nash interview now say no one has reported a Nash support interview.
+- [Evolv](../../career-data/interview-prep/evolv-customer-success-manager.md), [Exiger](../../career-data/interview-prep/exiger-technical-account-manager.md), [Freestar](../../career-data/interview-prep/freestar-data-support-engineer.md) and [Kin](../../career-data/interview-prep/kin-insurance-revenue-operations-analyst-ai-agents.md) cards: the header stays at 0; the Evidence strength line now ends "Mandarin sources searched 2026-12-23, none found"; each card's search note lists the second-pass searches.
+
+### Inferences
+- Mandarin coverage of these six employers is close to nil. They are small or mid-size US firms with few openings that draw candidates who write on Chinese forums. Under the owner's rule this says nothing about what the rounds test, so no tag was changed because of it.
+- The Fieldguide post suggests that Fieldguide's AI engineering loops test evaluation work. For the implementation analyst this is context only: the posting already asks for AI coding agents whose output is checked.
+- The Nash post shows that Nash gives engineers a take-home. Whether support candidates get a ticket or troubleshooting exercise is still unreported, so the card's advice to ask the recruiter stands.
+
+### Gaps
+- The questions and follow-up depth in both 1point3acres posts sit behind a sign-in and were not read. The rules forbid signing in or creating an account, so the owner would have to read them while signed in.
+- Zhihu and Xiaohongshu were reached only through a web search tool, not through the sites' own search, which needs a sign-in on Xiaohongshu. Posts the tool does not index could exist.
+- Whether "Nash AI" on 1point3acres is this Nash, and "Fieldguide" there is the audit software Fieldguide, is not confirmed by the pages themselves.
+
+## 2. Which facts in the ten cards lacked a date, and what date does each one's source give?
+
+### Takeaway
+About 195 dates were added across the ten cards, 177 of them in the "as of" form. Most undated facts came from three places: the job posting (dated by its publish date, following each card's existing choice), employer documents with no date (marked "as of 2026-12-23, date read"), and candidate reports whose review dates were in the Sources list but not in the line. Facts that already carried a date in the text (event timelines, news bullets) were left as they were, and so were timeless technical facts. One Can skip item had no evidence behind it and is now Less important.
+
+### Cited Findings
+
+**How the dates were chosen**
+- A fact from the job posting gets the posting's own date, the one each card already used: Evolv 2026-12-18, Exiger 2026-12-23 (read; first published 2026-12-21), Fieldguide 2026-12-18 (read; the page was gone on 2026-12-23), Freestar 2026-12-16 (first published; updated 2026-12-23), Kin 2026-12-18, Nash 2026-10-20, Hologram 2026-12-11, Maven 2026-12-10, Lone Wolf 2026-11-11, Lattice 2026-12-23 (updated). Sources: each card's Sources entry 1, for example [Freestar posting](https://freestar.io/careers/?gh_jid=8989841002) and [Exiger posting](https://www.exiger.com/careers/?gh_jid=6303893004).
+- A present-state fact from a live page read that day (job lists, careers pages, home pages, company profiles) gets "(as of 2026-12-23; [n])", for example [Kin newsroom](https://www.kin.com/news/) and [Nash on Y Combinator](https://www.ycombinator.com/companies/nash).
+- A fact from a source with no date (documentation, help articles, brochures, case studies, prep sites, candidate reports whose date was not shown) gets "(as of 2026-12-23, date read; [n])", for example [Nash webhooks docs](https://docs.usenash.com/reference/webhooks.md) and [Hologram SIM connectivity overview](https://docs.hologram.io/guides/get-started/sim-connectivity-overview).
+- A fact from a dated candidate report gets the review date given in the card's Sources list, for example [Lone Wolf, Glassdoor review of 2025-06-28](https://www.glassdoor.ca/Interview/Lone-Wolf-Technologies-Interview-E420612-RVW98335110.htm).
+- Left without a date as timeless technical facts: BigQuery partition pruning and dry runs, Airflow runs and backfills, header bidding and Prebid key-values, Google's list of discrepancy causes (Freestar card), what an APN is, and the LTE-M and NB-IoT definitions (Hologram card) ([BigQuery docs](https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables); [Prebid intro](https://docs.prebid.org/overview/intro-to-header-bidding.html); [Hologram IoT glossary](https://hologram.io/iot-glossary)).
+
+**Evolv Technology** ([card](../../career-data/interview-prep/evolv-customer-success-manager.md); 11 "as of" dates added, 14 to 25)
+- Posting, 2026-12-18: the escalation path to Support, Technical Sales & Solutions and the Red Accounts team; the recruiter screen row of the steps table ([Workable posting](https://apply.workable.com/evolv-technology/j/761ECA3985)).
+- FTC order, 2024-11-26: "never promise a detection rate" ([FTC press release](https://www.ftc.gov/news-events/news/press-releases/2024/11/ftc-takes-action-against-evolv-technologies-deceiving-users-about-its-ai-powered-security-screening)).
+- Q3 2026 10-Q, November 2026: the status of the SEC settlement in principle, the class action and the derivative suit, and the summary line "still subject to SEC approval" ([Evolv 10-Q](https://www.sec.gov/Archives/edgar/data/0001805385/000180538526000058/evlv-20260930.htm)).
+- Why-us line on renewals and ARR: as of 2026-11, from the 2026-11-10 results and the March and November renewals ([Q3 2026 release](https://www.financialcontent.com/article/bizwire-2026-11-10-evolv-technology-reports-third-quarter-financial-results)).
+- Undated, so "date read": the alert rate figures in Evolv's solution brief, and the KPIs in an earlier CSM posting ([DCVC job board copy](https://jobs.dcvc.com/companies/evolv-technology/jobs/25482542-customer-success-manager)).
+- Glassdoor sales report, interview April 2023 (posted 2025-08-09): the behavioral style line and the recruiter screen row ([Glassdoor review](https://www.glassdoor.ca/Interview/Evolv-Technology-Interview-E1385505-RVW99251510.htm)).
+
+**Exiger** ([card](../../career-data/interview-prep/exiger-technical-account-manager.md); 8 added, 10 to 18)
+- Posting, 2026-12-23: the 3 to 6 years asked; the Gartner Magic Quadrant claim ([Exiger posting](https://www.exiger.com/careers/?gh_jid=6303893004)).
+- Glassdoor, April 2025 and March 2026: the phone screen row; "largely behavioral panels" (as of 2026-03) ([research associate page](https://www.glassdoor.com.au/Interview/Exiger-Research-Associate-Interview-Questions-EI_IE958023.0,6_KO7,25.htm)).
+- Glassdoor pages with no date shown, so "date read": the two lists of reported questions and the STAR-style note ([RVW81444527](https://www.glassdoor.com/Interview/Exiger-Interview-E958023-RVW81444527.htm); [RVW94506082](https://www.glassdoor.com.hk/Interview/Exiger-Interview-E958023-RVW94506082.htm)).
+- The research-role tests: a 2023 report plus an undated one ([RVW63768932](https://www.glassdoor.com.hk/Interview/Exiger-Interview-E958023-RVW63768932.htm)).
+
+**Fieldguide** ([card](../../career-data/interview-prep/fieldguide-implementation-analyst.md); 15 added, 6 to 21)
+- Posting, read 2026-12-18: what decides the loop; the hiring manager round's probes; spreadsheets named; the reporting line and the path to Implementation Consultant; client contact that grows over time; the hiring manager row of the table ([Ashby posting](https://jobs.ashbyhq.com/fieldguide/90964e57-fed2-457b-9119-dd09f4249d35)).
+- Help Center pages with no date, so "date read": the trial balance import rules ([Set up a trial balance sheet](https://help.fieldguide.io/en/articles/9648336-set-up-a-trial-balance-sheet); [Replace a trial balance](https://help.fieldguide.io/en/articles/9893814-replace-a-trial-balance)). Undated Accelerator PDF and blog: the onboarding steps and the two-week claim ([Introducing Fieldguide Accelerator](https://www.fieldguide.io/blog/introducing-fieldguide-accelerator)).
+- 2026-02-02: the client list ([SiliconANGLE](https://siliconangle.com/2026/02/02/fieldguide-raises-75m-700m-valuation-scale-agentic-ai-audit-advisory-firms/)). 2026-12-23: remote-first with 14 locations ([Fieldguide careers](https://www.fieldguide.com/careers)); the CEO's five years at EY ([Y Combinator profile](https://ycombinator.com/companies/fieldguide)); the study site's counts of SQL, Excel and founder rounds at other employers (site/data/paths.js, a local file).
+
+**Freestar** ([card](../../career-data/interview-prep/freestar-data-support-engineer.md); 12 added, 5 to 17)
+- Posting, 2026-12-16 (the card's existing choice; updated 2026-12-23): BigQuery SQL first; ad tech learnable on the job (two lines); the technical round's probes; backfills with Engineering ([Freestar posting](https://freestar.io/careers/?gh_jid=8989841002)).
+- Undated, so "date read": Google's 20% discrepancy figure ([Google Ad Manager Help](https://support.google.com/admanager/answer/6160380?hl=en)); what the Culture Index measures, two lines ([Fingerprint For Success](https://fingerprintforsuccess.com/blog/culture-index)).
+- Report 045, form read 2026-12-18: the Culture Index form question (two lines and a table row). 2026-12-23: the Glassdoor rating ([Glassdoor employee reviews](https://www.glassdoor.com/Reviews/Employee-Review-Freestar-E1918852-RVW94956616.htm)).
+
+**Kin Insurance** ([card](../../career-data/interview-prep/kin-insurance-revenue-operations-analyst-ai-agents.md); 21 added, 5 to 26)
+- Posting, 2026-12-18: tools named; the skills assessment; "the process varies by role"; pay; the hiring manager's probes; SQL as a bonus; team interviews; hiring for values; the 41 states; four table rows ([Ashby posting](https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc)).
+- Undated Regal case study, so "date read": the Regal phone agent (two lines) ([Regal case study](https://www.regal.ai/case-study/kin-insurance-ai-agent)). 2026-12-23: Regal's and Bland's product lines, Built In's headcount and stack, and the newsroom's lack of IPO, layoff or acquisition news ([Built In Chicago](https://www.builtinchicago.org/company/kin-insurance); [Kin newsroom](https://www.kin.com/news/)).
+- The Glassdoor summary spans reviews of 2019 to 2026, so six lines and three table rows now say "reviews of 2019 to 2026" ([Glassdoor summary](https://www.glassdoor.com/Interview/Kin-Insurance-Interview-E2124326-RVW85848858.htm)).
+
+**Nash** ([card](../../career-data/interview-prep/nash-technical-support-specialist.md); 20 added, 5 to 25)
+- Posting, 2026-10-20: the schedule and Eastern time zone rule; the recruiter screen's probes; pay; the technical round's probes; the escalation standard; the P1 duty; the traits the final round looks for; customers named; the team ([Ashby posting](https://jobs.ashbyhq.com/Nash/48e32fea-837b-4c7c-8246-c347543d1861)).
+- Developer docs with no date, so "date read": webhook retries, error triage, error codes and the sandbox ([webhooks](https://docs.usenash.com/reference/webhooks.md); [errors](https://docs.usenash.com/reference/errors.md); [overview](https://docs.usenash.com/)).
+- 2026-12-23: backers and city, no round after the 2022 Series A, YC's team of 40, the careers page's lack of steps ([Nash press page](https://www.nash.ai/press); [Nash careers](https://www.nash.ai/careers)).
+
+**Hologram** ([card](../../career-data/interview-prep/hologram-solutions-engineer-i.md); 27 added, 10 to 37, 6 of them in the steps table)
+- Posting, 2026-12-11: the take-home's place and length; AI tooling required; pay; "dig deeper when things break"; the hiring bonus and stipend; the cross-team round's probes; Ruby accepted; the six table rows ([Greenhouse posting](https://job-boards.greenhouse.io/hologram/jobs/8233166003)).
+- Docs with no date, so "date read": the troubleshooting order, zero-byte sessions, profiles and Outage Protection, the APN rule, the last known IMEI ([troubleshooting guide](https://docs.hologram.io/guides/troubleshooting/troubleshooting-connecting-to-the-hologram-network); [SIM connectivity overview](https://docs.hologram.io/guides/get-started/sim-connectivity-overview)).
+- Closed Solutions Engineer I postings with no date shown, so "date read": the older loops with a CEO interview and checks ([closed posting 7520417003](https://job-boards.greenhouse.io/hologram/jobs/7520417003)). Undated blog posts on older values, "date read" ([value of ownership](https://www.hologram.io/blog/holograms-value-of-ownership/)).
+- 2026-12-23: the sales postings' email Q&A with the CEO and the department ([Greenhouse feed](https://boards-api.greenhouse.io/v1/boards/hologram/jobs?content=true)); headquarters in Chicago ([CB Insights](https://www.cbinsights.com/company/hologram)). 2026-04-29: Verkada and Farmer's Fridge quoted ([IoT M2M Council](https://iotm2mcouncil.org/iot-library/news/iot-newsdesk/hologram-conductor-helps-iot-teams-manage-fleets/)).
+
+**Maven Clinic** ([card](../../career-data/interview-prep/maven-clinic-client-success-operations-manager.md); 20 added, 7 to 27)
+- Posting, 2026-12-10: invitations only from Maven's own domain; the pay range; the hiring manager's probes; the partners; the team; a table row ([Greenhouse posting](https://job-boards.greenhouse.io/mavenclinic/jobs/8981446002)).
+- Glassdoor reports with no date shown, so "date read": the likely loop, the take-home case, the recruiter screen questions, the last round and the style line ([RVW104148921](https://www.glassdoor.co.in/Interview/Maven-Clinic-Interview-E1057076-RVW104148921.htm)). October 2025: the forecast model case ([RVW97903064](https://www.glassdoor.com/Interview/Maven-Clinic-Interview-E1057076-RVW97903064.htm)). The rounds-and-timing line now says the dated reports are from 2023 to 2025.
+- 2026-04-07 and 2026-12-08: the Wellthy partnership and the Maeve tools ([Wellthy release](https://www.prnewswire.com/news-releases/maven-clinic-and-wellthy-partner-to-deliver-a-unified-family-care-platform-for-employers-302735378.html); [HIT Consultant](https://hitconsultant.net/2026/12/08/maven-clinic-raises-bar-fertility-maternity-care-ai-clinical-innovations/)). No date, so "date read": Wallet's Green and Gold tiers and the hub's file host ([Maven Wallet overview](https://support.mavenclinic.com/hc/en-us/articles/34993870860563-Maven-Wallet-Overview)). 2026-12-23: the last round on CB Insights; January 2026: Built In's layoff summary ([Built In FAQ](https://builtin.com/company/maven-clinic/faq/stability-growth)).
+
+**Lone Wolf Technologies** ([card](../../career-data/interview-prep/lone-wolf-customer-success-manager-mls-associations.md); 21 added, 4 to 25)
+- Posting, 2026-11-11: value to members; hiring messages and data rules; the screen's probes; pay; the hiring manager's probes; presenting to boards; the culture the posting asks for; a table row ([Lever posting](https://jobs.lever.co/lwolf/fea7dc03-ad94-4b84-91f7-8e2f93b50ace)).
+- Glassdoor, 2025-06-28, 2024-09-17 and 2017: the likely loop, the 3 to 4 rounds, the 4-day process, two table rows ([RVW98335110](https://www.glassdoor.ca/Interview/Lone-Wolf-Technologies-Interview-E420612-RVW98335110.htm); [RVW91090976](https://www.glassdoor.ca/Interview/Lone-Wolf-Technologies-Interview-E420612-RVW91090976.htm)).
+- 2026-05-11: the Chief Customer Officer's remit (two lines), Foundation as the newer platform, the CTO ([leadership page](https://www.lwolf.com/resources/the-team-building-lone-wolfs-next-chapter)). No date, so "date read": the Association Hub, two product pages and C.A.R.'s zipForm page ([Association Hub](https://lwolf.com/association-hub/transactions-zip); [C.A.R. zipForm](https://car.org/transactions/zipform/zf)); the HousingWire source stays at 2020-10.
+
+**Lattice** ([card](../../career-data/interview-prep/lattice-gtm-engineer-temporary.md); 22 added, 6 to 28)
+- Posting, 2026-12-23: no Clay or outbound named; pay; the hiring manager's probes; hands-on building; the panel's probes; more than 5,000 customers; where the role sits; a table row ([Lattice posting](https://lattice.com/job?gh_jid=8979936002)). Careers page, 2026-12-23: AI rules for candidates, who sends messages, offices ([Lattice careers](https://lattice.com/careers)).
+- Candidate reports: 2026-04-27 (Taro), 2025-02 and 2025-03 (Glassdoor) for the loop lengths ([Taro report](https://www.jointaro.com/interviews/companies/lattice/work-experiences/software-engineer-new-york-new-york-april-27-2026-3-42ad4d17/)); a Glassdoor report with no date shown, "date read", for the adversity question ([RVW95635052](https://www.glassdoor.com/Interview/Lattice-Interview-E1555171-RVW95635052.htm)).
+- Prep sites: one with no date ("date read") and one from 2026 ([Final Round AI](https://www.finalroundai.com/blog/lattice-interview-process); [techinterview.org](https://www.techinterview.org/companies/lattice-interview-guide/)). 2021: values on scorecards ([Lattice hiring article](https://lattice.com/articles/how-lattice-uses-company-values-to-hire-the-best-employees)). 2024-05-06: CEO since January 2024 ([Fortune](https://fortune.com/2024/05/06/sarah-franklin-lattice-salesforce-benioff-ai/)). Job copies with no dates, "date read": RevOps postings naming Salesforce and Gong ([Built In copy](https://builtin.com/job/revenue-operations-analyst/7093631)).
+
+**Can skip check (Site topics to study)**
+- Nine cards have no Can skip item in that section ("Can skip: none"), so nothing changed there.
+- Hologram had two. `demo` (The mock demo) stays Can skip: the posting prints all six steps of this loop and none is a demo, which is the employer's own evidence about the rounds (as of 2026-12-11) ([Greenhouse posting](https://job-boards.greenhouse.io/hologram/jobs/8233166003)). `objections` (Objections, competitors and salespeople) had no such evidence: the role is post-sales, but the cross-team interview's team is not named, and the subject also covers answering a hard objection, which a Level 2 escalation can bring. It is now Less important with "no reports either way". The posting does not name objection handling, so it is not More important.
+
+**Checks run**
+- `node check-cards.js` on 2026-12-23: all ten cards report "ok" (Fieldguide 21 "as of" dates, Freestar 17, Kin 26, Exiger 18, Nash 25, Evolv 25, Hologram 37, Maven 27, Lone Wolf 25, Lattice 28); no em or en dashes; subject and job ids valid. The checker's lines for other cards were not acted on ([checker output, local](../../career-data/interview-prep/)).
+
+### Inferences
+- The undated facts clustered in the same places in every card: lines citing only [1] (the posting), lines citing documentation, and lines citing candidate reports by number alone. A future card is quicker to date if each [1] citation carries the posting date from the start.
+- The "date read" marks show which facts rest on undated pages. They are worth re-checking before an interview, since documentation and help pages change without notice.
+
+### Gaps
+- Some sources give no date at all: Glassdoor pages for Exiger ([16], [17]), Maven ([20], [23]) and Lattice ([22]); closed Hologram postings ([3] to [5]); Evolv's DCVC posting copy ([24]); every documentation and help page. Those facts carry "as of 2026-12-23, date read", which says when they were seen, not when they were written.
+- Evolv's 10-Q date is known only to the month (November 2026).
+- Freestar's posting was updated on 2026-12-23; the card keeps its first-published date, 2026-12-16, for posting facts, as it did before. If the update changed a duty or a skill, that line's date is a week early.
