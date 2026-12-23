@@ -47,7 +47,7 @@ No leaked questions were looked for or used. Where a page lists real questions, 
 | Explain something in plain words | 2 |
 | They say that there was no coding | 2 |
 
-The accounts: Microsoft ([1][ms1], [2][ms2], [3][az]), Google ([1][gtse], [2][gt20], [3][git]), Nutanix ([1][nx21], [2][nx23], [3][nx24], [4][nx25]), Salesforce ([1][sfj], [2][sfi]), [Crest Data][crest], [Cisco][cisco] and [NetApp][netapp].
+The accounts: Microsoft ([1][ms1], [2][ms2], [3][az]), Google ([1][gtse], 2: a personal blog from 2020, [3][git]), Nutanix ([1][nx21], [2][nx23], [3][nx24], [4][nx25]), Salesforce ([1][sfj], [2][sfi]), [Crest Data][crest], [Cisco][cisco] and [NetApp][netapp].
 
 ## How the follow-up questions work
 
@@ -72,7 +72,7 @@ The accounts: Microsoft ([1][ms1], [2][ms2], [3][az]), Google ([1][gtse], [2][gt
 - **No harm:** commands that weren't needed, or that could do damage, cost points ([support manager, 2023][ex]).
 - **Would I work with this person again?** One team asks the engineer who ran the hands-on round only this ([2022][pair]).
 - **Honesty:** a wrong answer counts four times worse than "I don't know", and a secret search during the call eight times worse than a wrong answer ([AWS interviewer, 2020][nick]).
-- **Reasons, not tools:** why this check and not another ([AWS support engineer, 2023, in Chinese][eason]).
+- **Reasons, not tools:** why this check and not another (an AWS support engineer's personal blog, 2023, in Chinese).
 
 ## Why people weren't hired
 
@@ -98,17 +98,19 @@ These are the reasons that candidates and interviewers name themselves. Companie
 | [AWS network engineer, 2022][nde] | 26 stories, 16 used, a paid coach, interviews at other companies for practice |
 | [AWS Cloud Support Engineer, 2022][l4] | Practiced stories. The technical part went poorly, and the offer came anyway |
 | [AWS support, from college, 2021][csa] | No new topics after the online test, and the same list again and again. Tells others to read out loud and use a mirror |
-| [Google support engineering, from college, 2020][gt20] | Years of Linux as a hobby, more than 600 coding problems for all applications together |
+| Google support engineering, from college, 2020 (a personal blog) | Years of Linux as a hobby, more than 600 coding problems for all applications together |
 | [Automattic support, 2015][ais] | Read the public support forum before applying |
 
 Free places to practice, each one opened on 2026-12-22: SadServers, Command Challenge, Linux Upskill Challenge, Bandit, SQL Murder Mystery, Mess with DNS, badssl.com and httpbin.org. The guide says what each one is good for.
 
 ## What the daily work is like
 
-- **Much of it is writing and testing.** At [MongoDB][mdb] engineers take cases from a queue and rebuild the customer's problem. At [Sonar][sonar] most contact is in writing. [Redgate][redgate] counted about 25 calls and 100 emails a month for each person in 2017.
-- **Urgent cases can turn into a live call at once,** and shifts can include weekends ([AWS support in Taipei, 2024][leo]).
-- **New people get pulled onto cases that need a quick reply,** and then have too little time for any single one. Many of their customers mark a case as more urgent than it is ([one AWS support engineer, 2023, in Chinese][eason5]).
-- **Not everybody stays.** The engineer in Taipei left after about 15 months, because it felt closer to a service job than to solving interesting problems ([2024][leo]). Others moved from development to support and like it: [GitLab][gldev], [Sonar][sonar], and a CircleCI support engineer's personal blog on write.as (2023). Its address was removed on 2026-12-23, because it holds the engineer's handle and this public repository names no staff below the CEO and the founders.
+- **Much of it is writing and testing.** At [MongoDB][mdb] engineers take cases from a queue and rebuild the customer's problem. At Sonar most contact is in writing (a Sonar blog post, 2025). [Redgate][redgate] counted about 25 calls and 100 emails a month for each person in 2017.
+- **Urgent cases can turn into a live call at once,** and shifts can include weekends (an AWS support engineer in Taipei, personal blog, 2024).
+- **New people get pulled onto cases that need a quick reply,** and then have too little time for any single one. Many of their customers mark a case as more urgent than it is (one AWS support engineer's personal blog, 2023, in Chinese).
+- **Not everybody stays.** The engineer in Taipei left after about 15 months, because it felt closer to a service job than to solving interesting problems (the same blog, 2024). Others moved from development to support and like it: [GitLab][gldev], Sonar (a Sonar blog post, 2025), and a CircleCI support engineer (a personal blog on write.as, 2023).
+
+*The addresses of six sources in this note were removed on 2026-12-23: the Google account of 2020, the two posts of an AWS support engineer in Chinese, the Taipei blog, the Sonar post and the CircleCI blog. Each address holds a person's name or handle, and this public repository names no staff below the CEO and the founders.*
 
 ## What this changed on the site
 
