@@ -1,16 +1,16 @@
 # 53. Market primers for the employers (2026-12-23)
 
-The employer cards in `career-data/interview-prep/` list what each applied job needs that the study site does not explain yet. For 19 employers, and for 3 more whose cards say the same, one missing item was the employer's own market: what the company sells, to whom, how it makes money, who it competes with and what changed in 2025 and 2026. The industry guide (`site/interview.html?guide=industry`, research note 41) explains eight industries, but not these markets, such as memory chips, alternative data for funds, transit safety records or veterinary shift work. This note is the evidence behind one short primer per employer, written on 2026-12-23 by the session "gaps-markets". 14 primers were written; 8 employers are still without one (section 4).
+The employer cards in `career-data/interview-prep/` list what each applied job needs that the study site does not explain yet. For 19 employers, and for 3 more whose cards say the same, one missing item was the employer's own market: what the company sells, to whom, how it makes money, who it competes with and what changed in 2025 and 2026. The industry guide (`site/interview.html?guide=industry`, research note 41) explains eight industries, but not these markets, such as memory chips, alternative data for funds, transit safety records or veterinary shift work. This note is the evidence behind one short primer per employer, written on 2026-12-23 by the session "gaps-markets". 22 primers were written, one for every employer on the list (section 4).
 
 Where the material is:
 
 - **The primers:** `site/data/guide/gaps-markets.js`, one study guide section per employer, ids `mkt-<employer>`, ordered by tracker score, highest first.
-- **The quiz questions:** `site/data/q/gaps-markets.js`, 2 to 4 per primer, ids `mkt-<employer>-<n>`. Each primer has its own quiz topic (its section id, listed in `site/data/topics.js` as "Employer market: <employer>"), so the button "Quiz me on this" under a primer asks only about that employer. They are original practice questions written from the source named in each, not an employer's questions.
+- **The quiz questions:** `site/data/q/gaps-markets.js`, 2 to 4 per primer, ids `mkt-<employer>-<n>`. Each primer has its own quiz topic (its section id, listed in `site/data/topics.js` as "Employer market: <employer>"), so the quiz button of its subject, and "Quiz me on this" where a page shows it, asks only about that employer. They are original practice questions written from the source named in each, not an employer's questions.
 - **The term cards:** `site/data/t/gaps-markets.js`, topic of the primer, only for words that had no card on 2026-12-23 (checked against every term card on the site on that day).
 - **The working notes:** `research_notes/Employer market primers/`, one file per employer: every source with the date it was read, the facts used with their dates, what could not be confirmed, what was left out, and anything that differs from the card.
 
 - **The subjects:** the group "The employer's market" at the end of `site/data/subjects.js`, one subject per employer, ids `market-<employer>` (section 3).
-- **This note:** what was added and how it was checked (sections 1 to 3), the employers left without a primer (section 4), each card with its primer (section 5), and the sources of each primer (section 7).
+- **This note:** what was added and how it was checked (sections 1 to 3), the employers on the list (section 4), each card with its primer (section 5), the differences from the cards (section 6) and the sources of each primer (section 7).
 
 ## 1. What a primer holds
 
@@ -30,58 +30,78 @@ Then "Check yourself" (2 or 3 questions to answer out loud), the quiz button and
 - Analyst estimates (market sizes and shares from firms such as TrendForce, Neudata or Burton-Taylor) are labeled "analyst estimate", and news reports "press report", in the text and in the questions.
 - Staff below the CEO and the founders are not named, and nor are recruiters. No candidate reports, take-home links or interview questions were used: the questions are written from public facts.
 - Eight facts were checked again by a separate reader against their sources on 2026-12-23 (Micron's fiscal 2026 revenue and price rises, Stagwell's purchase of Freestar, YipitData's coverage and customers, Mediavine's revenue share, Pew's click rates, TrendForce's DRAM shares, the NRF 4-5-4 calendar and the SEC's App Annie order). All eight matched.
+- Eight facts of the second round were checked the same way: NAR's November 2026 home sales, Lectra's 76.0% of Launchmetrics, Atlassian's revenue share from 2026-10-01, the IRS limit of $5,400 for 2027 under section 127, Penn Foster's 78,000 completions in 2025, the merger of Abacus Group and Medicus IT, the five-year partnership of the California Association of REALTORS with Lone Wolf, and the closing of MeridianLink's sale on 2025-10-24 at $20.00 a share. All eight matched; the two PDFs were read from the copies the reader saved. Two wordings changed as a result: RFA's rival is now called Abacus, the name it uses, and Atlassian's rule that vendors keep their first $1 million of Forge revenue is dated 2026-01-01.
+- Corrections after a second reading of Onebrief: it no longer lists the Marine Corps and the Space Force among its users (federal records show no orders from them; U.S. Space Command bought through Air Force contracting), it dates the defense bill drafts by the press report of 2026-12-09, and it no longer says that every order names its networks.
 - Each draft was checked by a script for the site's rules (no em or en dashes, no emoji, no HTML or links in the text, plain English, the parts in order, the tags, the question and term fields) and read again for names and for words that name a place by position.
 
 ## 3. How it sits on the site
 
-- **One subject per employer.** The group "The employer's market" (id `market`) is the last group of `site/data/subjects.js`. Each employer has one subject, `market-<employer>`, named "Employer market: <employer>", in tracker score order. Its `read` and `all` hold only its own primer, so the subject page shows that primer, a quiz button with only that employer's questions, and its terms. The subject page counts 5 to 6 minutes for each.
-- **Not on the family study sheets.** A family sheet serves every employer in its family, so Torc's primer would show while the owner prepares for another employer (the starting session's decision, 2026-12-23). `check-data.js` lists the 14 subjects under "On no sheet", as expected. They are reachable from the subjects page and from a plan for one job.
+- **One subject per employer.** The group "The employer's market" (id `market`) is the last group of `site/data/subjects.js`. Each employer has one subject, `market-<employer>`, named "Employer market: <employer>", in tracker score order. Its `read` and `all` hold only its own primer, so the subject page shows that primer, a quiz button with only that employer's questions, and its terms. The subject page counts about 3 minutes for the important parts and 5 to 6 minutes in all.
+- **Not on the family study sheets.** A family sheet serves every employer in its family, so Torc's primer would show while the owner prepares for another employer (the starting session's decision, 2026-12-23). `check-data.js` lists the 22 subjects under "On no sheet", as expected. They are reachable from the subjects page and from a plan for one job.
 - **Which card a primer is for.** Each primer section has a field `cards` with its card file names in `career-data/interview-prep/` (the ids of `site/data/cards.js` plus `.md`). It is on the section and not on the subject because `check-data.js` allows only a fixed list of subject fields. The session that builds the short plans ("fast-prep") was sent the field name and the list, so a plan for one job can add only that employer's primer.
-- **Tags.** Each primer carries the roles of its employer's job (YipitData `solutions` and `analyst`; Micron `data-ai` and `dc-capacity`; Freestar `support` and `analyst`; Kin and Roo `analyst`; Databento and RainFocus `support`; Onebrief `bi-ae` and `analyst`; Woolpert `bi-ae`; Sereact `solutions` and `dc-capacity`; Torc, Solen, Evolv and iManage `solutions`). For those roles the quick parts, the questions and the terms are More important; the deep dive is Less important.
-- **No copying.** Where the site already explains something, a primer names that subject or topic by its title (for example "Ad tech: fees, privacy signals and the Google case", "When two numbers disagree", "Cloud, data centers and chips", "Semiconductor fab basics", "Public sector: budgets, contracts and deadlines", "Growth operations at a government contractor", "Construction and engineering"). The cards and the industry guides were not changed.
+- **Tags.** Each primer carries the roles of its employer's job: YipitData `solutions` and `analyst`; Micron `data-ai` and `dc-capacity`; Freestar `support` and `analyst`; Kin, Roo and Recidiviz `analyst`; Databento and RainFocus `support`; Onebrief `bi-ae` and `analyst`; Woolpert `bi-ae`; Sereact `solutions` and `dc-capacity`; RFA `devops` and `data-ai`; Torc, MeridianLink, Hologram, Solen, Evolv, Appfire, iManage, Lone Wolf, Penn Foster and Launchmetrics `solutions`. For those roles the quick parts, the questions and the terms are More important; the deep dive is Less important.
+- **Term cards kept to their own primer.** Every term's spellings were searched for in every site data file, interview guides included. Eight cards are marked `local: true`, which keeps them plain outside their own primer, because the same words mean something else elsewhere: `contract-price` (construction and SAP contract prices), `sae-level-4` ("Level 4" commissioning tests), `safety-case` (a support scenario), `other-transaction` ("OTA" can mean over the air), `commercial-solutions-opening` ("CSO Online" in the industry guide), `marketplace-liquidity` (bank liquidity risk), `forge-platform` ("forge" as a verb in the API questions) and `earned-media-value` ("EMV", expected monetary value, in the risk questions). The other cards link wherever their words mean the same thing, such as "DRAM" in the data center terms.
+- **No copying.** Where the site already explains something, a primer names that subject or topic by its title (for example "Ad tech: fees, privacy signals and the Google case", "When two numbers disagree", "Cloud, data centers and chips", "Semiconductor fab basics", "Public sector: budgets, contracts and deadlines", "Fintech rules: what each one changes in your work", "Onboarding and customer success", "Statistics and experiments"). The cards and the industry guides were not changed.
 
-## 4. Employers on the list without a primer
+## 4. Employers on the list
 
-No employer on the list was skipped for its posting: on 2026-12-23 every one of their tracker rows in `career-data/data/applications.md` had status Applied, none was SKIP, and no card said the posting had closed. Eight have no primer yet, because the account reached its weekly usage limit at about 17:55 ET on 2026-12-23 and every research agent stopped before reaching them. The limit resets on 2026-12-30 at 1 PM ET. A later session can write them in the same format; sections 1 and 2 give the rules.
+Every employer on the list has a primer: the 11 of the card index from Onebrief to vCluster, the 8 market items of the index from ElevenLabs to Oddball, and 3 more whose cards name their market among the missing items (Databento, Woolpert and Appfire). No employer was skipped for its posting: on 2026-12-23 every one of their tracker rows in `career-data/data/applications.md` had status Applied, none was SKIP, and no card or agent found the posting closed.
 
-| Employer | Tracker row | Score | Card item |
-| --- | --- | --- | --- |
-| MeridianLink | 71 | 3.8 | Lending workflow |
-| Hologram | 163 | 3.8 | Cellular IoT |
-| Recidiviz | 35 | 3.6 | A primer on the employer's own market |
-| RFA | 149 | 3.4 | A primer on the employer's own market |
-| Appfire | 202 | 3.3 | Its market (an extra: its card says the market is missing) |
-| Lone Wolf Technologies | 176 | 3.2 | MLS and REALTOR associations |
-| Penn Foster Group | 179 | 3.1 | A primer on the employer's own market |
-| Launchmetrics | 187 | 3.0 | Brand and media measurement |
+The first 14 primers were written by about 17:55 ET. The account then reached its weekly usage limit and the research stopped. It was resumed at about 18:20 ET the same day, and the other 8 (MeridianLink, Hologram, Recidiviz, RFA, Appfire, Lone Wolf, Penn Foster and Launchmetrics) were written by 18:35 ET. Web search ran out during that second round, so their facts come from pages opened directly from known addresses: company pages, filings and government records.
 
-Also left out: Coinbase, whose card names its market among the missing items. Payments and crypto exchanges are partly in "Fintech", and what remains are crypto basics rather than a market primer.
+Left out on purpose: Coinbase, whose card names its market among the missing items. Payments and crypto exchanges are partly in "Fintech", and what remains are crypto basics rather than a market primer.
 
 ## 5. Each card and its primer
 
-| Card file in `career-data/interview-prep/` | Primer (subject, then section) | Card item covered |
-| --- | --- | --- |
-| `yipitdata-solutions-engineering-analyst.md` | `market-yipitdata`, `mkt-yipitdata` | Alternative data basics (partly: the math of scaling and backtesting is only outlined) |
-| `micron-ai-product-engineer.md` | `market-micron`, `mkt-micron` | DRAM, NAND and HBM (fully) |
-| `micron-industrial-engineer-new-college-grad.md` | `market-micron`, `mkt-micron` | DRAM, NAND and HBM (fully) |
-| `freestar-data-support-engineer.md` | `market-freestar`, `mkt-freestar` | Revenue share with partners (partly: the method for a gap stays in "When two numbers disagree") |
-| `kin-insurance-revenue-operations-analyst-ai-agents.md` | `market-kin`, `mkt-kin` | Home insurance sales funnel (fully) |
-| `torc-robotics-application-integration-engineer-1.md` | `market-torc`, `mkt-torc` | The employer's own market: self-driving trucks (fully) |
-| `databento-technical-support-engineer-l1.md` | `market-databento`, `mkt-databento` | Market data basics (fully, as vocabulary, not API documentation) |
-| `onebrief-business-intelligence-analyst.md` | `market-onebrief`, `mkt-onebrief` | The employer's own market: defense planning and government contracts as revenue (fully) |
-| `woolpert-business-intelligence-developer.md` | `market-woolpert`, `mkt-woolpert` | Geospatial basics (fully); project financial reporting (partly) |
-| `solen-trackit-customer-success-representative.md` | `market-solen`, `mkt-solen` | The employer's own market: transit agencies, PTASP and drug and alcohol testing records (fully; other record types partly) |
-| `evolv-customer-success-manager.md` | `market-evolv`, `mkt-evolv` | Venue security screening (fully) |
-| `roo-revenue-operations-analyst.md` | `market-roo`, `mkt-roo` | Two-sided marketplaces and placement funnels (fully); veterinary industry basics (partly) |
-| `rainfocus-client-care-analyst.md` | `market-rainfocus`, `mkt-rainfocus` | Event technology basics (fully; meetings and hybrid streaming named only) |
-| `sereact-customer-success-manager-north-america.md` | `market-sereact`, `mkt-sereact` | Warehouse fulfillment basics (mostly), robot picking station metrics and robotics business models (fully) |
-| `imanage-customer-success-manager-closing-folders.md` | `market-imanage`, `mkt-imanage` | How a deal closes and how a law firm buys (fully); document management basics (partly) |
+| Card file in `career-data/interview-prep/` | Primer (subject, then section) | Card job family | Card item covered |
+| --- | --- | --- | --- |
+| `yipitdata-solutions-engineering-analyst.md` | `market-yipitdata`, `mkt-yipitdata` | solutions | Alternative data basics (partly: the math of scaling and backtesting is only outlined) |
+| `micron-ai-product-engineer.md` | `market-micron`, `mkt-micron` | ai-eng | DRAM, NAND and HBM (fully) |
+| `micron-industrial-engineer-new-college-grad.md` | `market-micron`, `mkt-micron` | ie | DRAM, NAND and HBM (fully) |
+| `freestar-data-support-engineer.md` | `market-freestar`, `mkt-freestar` | support | Revenue share with partners (partly: the method for a gap stays in "When two numbers disagree") |
+| `kin-insurance-revenue-operations-analyst-ai-agents.md` | `market-kin`, `mkt-kin` | bizops | Home insurance sales funnel (fully) |
+| `torc-robotics-application-integration-engineer-1.md` | `market-torc`, `mkt-torc` | implementation | The employer's own market: self-driving trucks (fully) |
+| `databento-technical-support-engineer-l1.md` | `market-databento`, `mkt-databento` | support | Market data basics (fully, as vocabulary, not API documentation) |
+| `meridianlink-implementation-analyst.md` | `market-meridianlink`, `mkt-meridianlink` | implementation | Lending workflow basics: loan origination, indirect auto loans through dealer portals, stipulations, dealer reserve and funding (fully) |
+| `hologram-solutions-engineer-i.md` | `market-hologram`, `mkt-hologram` | solutions | Cellular IoT basics (fully, as a short word list) |
+| `onebrief-business-intelligence-analyst.md` | `market-onebrief`, `mkt-onebrief` | analytics-eng | The employer's own market: defense planning and government contracts as revenue (fully) |
+| `recidiviz-impact-analytics-data-analyst.md` | `market-recidiviz`, `mkt-recidiviz` | data-analyst | Criminal justice data basics: admissions and releases, revocations, early discharge, sentence dates (fully; the definitions of probation and parole stay in the topic that has them) |
+| `woolpert-business-intelligence-developer.md` | `market-woolpert`, `mkt-woolpert` | analytics-eng | Geospatial basics (fully); project financial reporting (partly) |
+| `solen-trackit-customer-success-representative.md` | `market-solen`, `mkt-solen` | implementation | The employer's own market: transit agencies, PTASP and drug and alcohol testing records (fully; other record types partly) |
+| `evolv-customer-success-manager.md` | `market-evolv`, `mkt-evolv` | implementation | Venue security screening (fully) |
+| `roo-revenue-operations-analyst.md` | `market-roo`, `mkt-roo` | bizops | Two-sided marketplaces and placement funnels (fully); veterinary industry basics (partly) |
+| `rainfocus-client-care-analyst.md` | `market-rainfocus`, `mkt-rainfocus` | support | Event technology basics (fully; meetings and hybrid streaming named only) |
+| `rfa-automation-engineer.md` | `market-rfa`, `mkt-rfa` | devops | MSP basics: RMM and PSA tools, documentation tools and many client tenants (fully; running many tenants partly, as a market fact) |
+| `sereact-customer-success-manager-north-america.md` | `market-sereact`, `mkt-sereact` | implementation | Warehouse fulfillment basics (mostly), robot picking station metrics and robotics business models (fully) |
+| `appfire-customer-success-manager.md` | `market-appfire`, `mkt-appfire` | implementation | The Atlassian ecosystem as a market: Marketplace apps, Data Center against Cloud, the dates to 2029-03-28 and the Jira Cloud Migration Assistant (fully) |
+| `imanage-customer-success-manager-closing-folders.md` | `market-imanage`, `mkt-imanage` | implementation | How a deal closes and how a law firm buys (fully); document management basics (partly) |
+| `lone-wolf-customer-success-manager-mls-associations.md` | `market-lone-wolf`, `mkt-lone-wolf` | implementation | MLS and REALTOR association basics (fully; governance partly), renewals at governance-driven customers (partly), home sale software (fully) |
+| `penn-foster-group-client-success-manager-veterinary.md` | `market-penn-foster`, `mkt-penn-foster` | implementation | Employer-paid education (fully); veterinary workforce basics (fully for the credential path; labor numbers are in the Roo primer) |
+| `launchmetrics-customer-success-manager.md` | `market-launchmetrics`, `mkt-launchmetrics` | implementation | Brand and media measurement, and fashion industry basics (both fully) |
 
 The card items each primer leaves out (they are skills or tools, not market items) are listed under each employer in section 7.
 
-## 6. Differences from the cards, for the card reviews
+## 6. Differences from the cards, and problems in other files
 
-The working notes list, for each employer, what the research found that differs from or is newer than the card (section "Differences from the card" in each file). None found a wrong fact that changes an answer. Newer figures worth copying to the cards: Evolv's 1,350+ customers and 10,000+ systems (2026-09-30 and 2026-12-10); Sereact's 300+ live systems and 2 billion picks (read 2026-12-23); Trackit's 22 modules, not 14; iManage's own "more than 4,000 customers" (the 4,500 figure appears only in a LawSites copy); Databento's 23/5 trading start on 2026-12-06; Kin's more than 250,000 home policies in force (2026-06-03). The notes for Onebrief, Roo and Torc are short, because their agent stopped before writing them.
+The working notes list, for each employer, what the research found that differs from or is newer than the card. None found a wrong fact that changes an answer, except Launchmetrics' ownership. Worth copying to the cards:
+
+- **Launchmetrics:** Lectra held 76.0% after June 2026, with the rest still to buy (Lectra's report of 2026-10-28; the card treats full ownership as possible). AI Visibility launched 2026-09-09, not in October.
+- **Appfire:** Appfire's two newest releases (2026-10-05 and 2026-11-18) say 25,000+ companies, not 27,000+. Atlassian's new revenue share from 2026-10-01 (83% to the vendor on Forge apps, 75% on Connect and Data Center apps) is not on the card.
+- **MeridianLink:** the card's "1,800+ community institutions" (August 2026) and the 10-K's "about 2,000" (end of 2024) count different things; the 2,000 includes mortgage lenders and consumer reporting agencies.
+- **Hologram:** over 8,000 customers on its about page, not 6,000; Digi International bought Particle on 2026-01-27.
+- **Lone Wolf:** its own pages give 1 million agents (the new CEO's quote) and 1.5 million (home page). The Foundation page no longer names Relationships or Deal Tracker.
+- **Penn Foster:** the 78,000 completions come from its 2025 impact figures, and only the pay gains are self-reported. Illinois approved its technician title law on 2025-08-15 (state site), not 2025-08-18.
+- **RFA:** Abacus Group and Medicus IT merged in 2025 and use the name Abacus. General Catalyst says only that Titan's model "has the potential" for 3x net margins, so the primer leaves that figure out. RFA's pages give 700+ firms and, in January 2026, over 800.
+- **Recidiviz:** 19 states (about page and 2025 review), "over 20" (posting) and twenty (2026-07-09); the card's "about 20" holds.
+- **Roo:** 4 million hours in the mid-2026 releases and 5 million in the December posting. Its hospital page says it handles payroll taxes, while its FAQ calls relief workers independent contractors.
+- **Earlier batch:** Evolv's 1,350+ customers and 10,000+ systems (2026-09-30 and 2026-12-10); Sereact's 300+ live systems and 2 billion picks; Trackit's 22 modules, not 14; iManage's own "more than 4,000 customers" (the 4,500 figure appears only in a LawSites copy); Databento's 23/5 trading start on 2026-12-06; Kin's more than 250,000 home policies in force (2026-06-03).
+
+The notes for Onebrief, Roo and Torc are short, because their agent stopped before writing them.
+
+Problems found in files of other sessions, not changed here:
+
+- `site/data/plans.js`: commit 95948856 (18:31 ET) added a fifth plan time, `all`, but `check-data.js` still requires exactly 1h, 4h, 1d and 2d, so `check-data.js` now reports one problem.
+- `site/data/interview/industry-fin.js` calls MeridianLink software "for about 2,000 lenders". The 10-K's 2,000 customers include mortgage lenders and consumer reporting agencies, so "about 2,000 customers" is closer.
 
 ## 7. Per employer: card items and sources
 
@@ -205,6 +225,46 @@ The working notes list, for each employer, what the research found that differs 
   - [SEC: Order granting temporary exemptive relief from Rule 600(b)(69)(ii), Release 34-104612, 2026-01-15](https://sec.gov/files/rules/exorders/2026/34-104612.pdf): Odd-lot information from the 2024 amendments to the market data infrastructure rule: the best odd-lot order from May 2026, the rest delayed to May 2028
   - [Burton-Taylor (TP ICAP), republished by Mondo Visione, 2026-03-26](https://mondovisione.com/media-and-resources/news/realtime-analytics-drive-record-growth-across-the-financial-market-data-landsca-2026326): Analyst estimate: $49.2 billion spent on financial market data and analysis in 2025, up 6.5%
 
+### MeridianLink: lending and account-opening software for banks and credit unions
+
+- Subject `market-meridianlink`, section and quiz topic `mkt-meridianlink`; roles `solutions`.
+- Cards: `meridianlink-implementation-analyst` (tracker 71, score 3.8, job family `implementation`).
+- Covers: Lending workflow basics: loan origination, indirect auto lending through dealer portals, stipulations, dealer reserve and funding: covered. The primer explains the loan origination system and the core, walks an indirect auto loan from dealer portal to funding, and defines stipulations, buy rate, dealer reserve and pull-through.
+- Leaves out: Now on the site: adverse action rules for lenders (Regulation B and FCRA), in "Fintech rules: what each one changes in your work"; named, not repeated. Billable professional services, utilization and time tracking: not a market item, left out as asked; partly in "Budget and earned value".
+- Questions: `mkt-meridianlink-1`, `mkt-meridianlink-2`, `mkt-meridianlink-3`, `mkt-meridianlink-4`. Terms: `indirect-lending`, `dealer-reserve`, `stipulation`, `loan-origination-system`.
+- Working notes: `research_notes/Employer market primers/meridianlink.md`.
+- Sources:
+  - [MeridianLink, Inc., Form 10-K for 2024 (SEC), filed March 13, 2025](https://www.sec.gov/Archives/edgar/data/1834494/000183449425000018/mlnk-20241231.htm): 2024 revenue by segment and type, about 2,000 customers, pricing per application or funded loan, and the competitors it names.
+  - [MeridianLink, Inc., Form 8-K, completion of the merger, October 24, 2025 (SEC)](https://www.sec.gov/Archives/edgar/data/1834494/000114036125039178/ef20057538_8k.htm): The take-private closed on October 24, 2025 at $20.00 a share in cash.
+  - [MeridianLink to Be Acquired by Centerbridge Partners for $2.0 Billion, August 11, 2025 (exhibit 99.1, SEC)](https://www.sec.gov/Archives/edgar/data/1834494/000119312525177535/d949966dex991.htm): Buyer, an enterprise value of about $2.0 billion, and a 26% premium.
+  - [MeridianLink second quarter 2025 results, August 11, 2025 (exhibit 99.1, SEC)](https://www.sec.gov/Archives/edgar/data/1834494/000119312525177557/d450945dex991.htm): The last quarterly report: revenue $84.6 million, up 8%; lending software up 12%; guidance suspended.
+  - [MeridianLink, DecisionLender product page, read December 23, 2026](https://www.meridianlink.com/products/decisionlender/): Dealer portals (Dealertrack, RouteOne, CUDL), decision rules, stipulations, dealer reserve, e-contracts, ACH funding and pull-through reporting.
+  - [OCC, Comptroller's Handbook, Installment Lending, version 1.3, May 23, 2018](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/installment-lending/pub-ch-installment-lending.pdf): How indirect loans work: rate sheets with a buy rate and a maximum customer rate, dealer reserve accounts, and funding after document checks.
+  - [FDIC, Quarterly Banking Profile for Q3 2026, press release, November 24, 2026](https://www.fdic.gov/news/press-releases/2026/fdic-insured-institutions-reported-return-assets-128-percent-and-net): 4,205 insured commercial banks and savings institutions reporting.
+  - [NCUA, Quarterly Credit Union Data Summary, 2026 Q3](https://ncua.gov/files/publications/analysis/quarterly-data-summary-2026-Q3.pdf): 4,186 federally insured credit unions at September 30, 2026, down from 4,331; auto loans of $495.4 billion, up 2.7%.
+  - [MeridianLink, Meet Millie: MeridianLink Intelligence Agents Embed AI Within MeridianLink One Platform, May 12, 2026](https://www.meridianlink.com/press-release/meet-millie-meridianlink-intelligence-agents-embed-ai-within-meridianlink-one-platform/): The AI agents, starting with Doc Agent for mortgage and consumer lending.
+  - [MeridianLink Acquires Credit Mountain, August 3, 2026 (PDF)](https://www.meridianlink.com/wp-content/uploads/2026/08/MeridianLink-to-Acquire-Credit-Mountain-FINAL-08012026.pdf): The deal closed July 31, 2026; Pathway for declined borrowers; more than 1,800 community financial institutions served.
+
+### Hologram: cellular connectivity for IoT devices
+
+- Subject `market-hologram`, section and quiz topic `mkt-hologram`; roles `solutions`.
+- Cards: `hologram-solutions-engineer-i` (tracker 163, score 3.8, job family `solutions`).
+- Covers: Cellular IoT basics: SIM identifiers (ICCID, IMSI, IMEI), network registration and the data session, the APN, roaming and multi-carrier profiles, radio technologies (2G, 3G, LTE Cat-1, LTE-M, NB-IoT) and the network shutdowns, eUICC and SGP.32, and AT commands to query a modem: covered fully, short and plain, with the market around them.
+- Leaves out: MQTT on unreliable links: brokers, topics, QoS levels, keep-alive and reconnects: not a market item.
+- Questions: `mkt-hologram-1`, `mkt-hologram-2`, `mkt-hologram-3`, `mkt-hologram-4`. Terms: `mvno`, `euicc`, `sgp-32`, `lte-m-nb-iot`.
+- Working notes: `research_notes/Employer market primers/hologram.md`.
+- Sources:
+  - [Hologram: Pricing (read December 23, 2026)](https://www.hologram.io/pricing/): Self-service prices, custom plans with data pools, 550+ networks in 190+ countries
+  - [Hologram: About (read December 23, 2026)](https://www.hologram.io/about/): Over 8,000 customers, more than 3 TB a day, 99.95% uptime guarantee
+  - [Hologram Docs: SIM connectivity overview (undated, read December 23, 2026)](https://docs.hologram.io/guides/get-started/sim-connectivity-overview): ICCID, IMSI, IMEI and EID, the APN, profiles and Outage Protection
+  - [Hologram Docs: Conductor (undated, read December 23, 2026)](https://docs.hologram.io/guides/sims/conductor): Conductor in alpha, rule-based failover, SGP.32 SIMs in limited supply
+  - [Hologram: MNO vs MVNO vs MVNA, December 2, 2026](https://www.hologram.io/blog/mobile-network-operator/): Hologram as an IoT-focused MVNO; carrier agreements and permanent roaming
+  - [Hologram: Why SGP.32 could become the new standard for IoT deployments in 2027, December 21, 2026](https://www.hologram.io/blog/sgp-32-new-standard-iot-deployments/): SGP.32 versions to v1.3 (May 22, 2026); device certification not yet available, citing GSMA
+  - [Hologram: 3G sunset planning guide, February 24, 2022](https://www.hologram.io/blog/3g-sunset-att-rogers-telstra-vodafone-orange-iot/): US 3G closures in 2022; LTE Cat-1, LTE-M and NB-IoT as replacements
+  - [Ericsson Mobility Report: IoT connections outlook, November 2026](https://www.ericsson.com/en/reports-and-papers/mobility-report/dataforecasts/iot-connections-outlook): 5 billion cellular IoT connections in 2026, 8.4 billion by 2032; 2G and 3G shutdown counts
+  - [Digi International: press releases (Particle acquisition, January 27, 2026)](https://www.digi.com/company/press-releases): Digi bought Particle
+  - [KORE: Super SIM (twilio.com's IoT page redirects here, checked December 23, 2026)](https://www.korewireless.com/super-sim-card): Twilio's former IoT SIM is now sold by KORE
+
 ### Onebrief: planning software for military staffs
 
 - Subject `market-onebrief`, section and quiz topic `mkt-onebrief`; roles `bi-ae`, `analyst`.
@@ -224,6 +284,26 @@ The working notes list, for each employer, what the research found that differs 
   - [Defense Innovation Unit: DIU's Thunderforge project to integrate commercial AI-powered decision-making, 2025-03-05](https://www.diu.mil/latest/dius-thunderforge-project-to-integrate-commercial-ai-powered-decision-making): Scale AI's AI planning prototype for Indo-Pacific and European Commands
   - [Federal Register: Executive Order 14347, Restoring the United States Department of War, 2025-09-10 (signed 2025-09-05)](https://www.govinfo.gov/content/pkg/FR-2025-09-10/pdf/2025-17508.pdf): Department of War as a secondary title; statutory references stay controlling until the law changes
   - [ABC News: Congress rejects Trump's Department of War name change, 2026-12-09](https://abcnews.com/Politics/congress-rejects-trumps-department-war-change/story?id=138799969): Press report: neither chamber's defense bill draft includes the rename
+
+### Recidiviz: software and data for corrections agencies
+
+- Subject `market-recidiviz`, section and quiz topic `mkt-recidiviz`; roles `analyst`.
+- Cards: `recidiviz-impact-analytics-data-analyst` (tracker 35, score 3.6, job family `data-analyst`).
+- Covers: Criminal justice data basics (admissions and releases, parole and probation, revocations, early discharge eligibility, sentence time computation). Covered: admission and release types and how BJS counts them, revocations and technical violations, exits from supervision and the unknown share, early discharge eligibility as spans of time, and the main sentence dates and credits, with BJS and CSG Justice Center counts. The definitions of probation and parole and First Step Act time credits are left to the topic that already explains them.
+- Leaves out: Causal inference for staggered rollouts, counterfactual impact estimates with ranges, time-to-event analysis and bias in risk tools: methods items that another session covers. The nearest subject is "Statistics and experiments".
+- Questions: `mkt-recidiviz-1`, `mkt-recidiviz-2`, `mkt-recidiviz-3`. Terms: `technical-violation`, `early-discharge`, `new-court-commitment`, `offender-management-system`.
+- Working notes: `research_notes/Employer market primers/recidiviz.md`.
+- Sources:
+  - [Recidiviz: Impact Analytics Data Analyst posting (Greenhouse), posted 2026-10-26, read 2026-12-23](https://job-boards.greenhouse.io/recidiviz/jobs/4713473006): The team and its partners, the aggregated metrics framework and Looker; over 20 state partners that pay Recidiviz
+  - [Recidiviz: 2025 Year in Review (PDF), 2026-02](https://files.recidiviz.org/recidiviz25.pdf): 19 states, 46% coverage, 44% of costs covered by government revenue; New York, Texas and Iowa in 2025
+  - [Recidiviz: The Same Side of the Table, Why Recidiviz is a Nonprofit, 2026-07-09](https://www.recidiviz.org/updates/the-same-side-of-the-table-why-recidiviz-is-a-nonprofit): Earned revenue from agencies plus philanthropy; the case that 50 state systems fragment the market
+  - [Recidiviz: llms.txt (products and modules), read 2026-12-23](https://www.recidiviz.org/llms.txt): Corrections Platform modules that replace or supplement a legacy offender management system
+  - [Recidiviz: task eligibility criteria in the pulse-data repository (GitHub), read 2026-12-23](https://github.com/Recidiviz/pulse-data/tree/main/recidiviz/task_eligibility/criteria/general): Eligibility built as spans of time from criteria such as an early discharge date and a fines and fees balance
+  - [ProPublica Nonprofit Explorer: Recidiviz Inc (EIN 85-2039256), Form 990 data through the API, read 2026-12-23](https://projects.propublica.org/nonprofits/api/v2/organizations/852039256.json): Revenue, gifts, program service revenue and expenses for tax years 2021 to 2024; the 2025 total from the IRS master file
+  - [Bureau of Justice Statistics: Prisoners in 2023, Statistical Tables (PDF), 2025-09](https://bjs.ojp.gov/document/p23st.pdf): Prison population, admissions and releases by type, and the definition of each type
+  - [Bureau of Justice Statistics: Probation and Parole in the United States, 2024 (PDF), 2026-04-29](https://bjs.ojp.gov/document/ppus24.pdf): Parole population, entries and exits, and exit types with the unknown share
+  - [CSG Justice Center: Supervision Violations and Their Impact on Incarceration, 2023 data, read 2026-12-23](https://projects.csgjusticecenter.org/supervision-violations-impact-on-incarceration/): Nearly 200,000 violation admissions, over 110,000 of them technical, about $10 billion a year
+  - [Equivant: home page, read 2026-12-23](https://www.equivant.com/): A vendor of corrections and supervision software for classification and case plans
 
 ### Woolpert: design and mapping services sold by contract
 
@@ -325,6 +405,26 @@ The working notes list, for each employer, what the research found that differs 
   - [IAEE: The numbers are in on what's next for B2B exhibitions, May 8, 2026](https://www.iaee.com/2026/05/08/the-numbers-are-in-on-whats-next-for-b2b-exhibitions/): CEIR index 93.6 in 2025, 6.4% under 2019; attendance up 4.7%
   - [IAVM: EIC releases 2026 Global Economic Significance of Business Events executive summary, May 15, 2026](https://blog.iavm.org/eic-releases-2026-global-economic-significance-of-business-events-executive-summary/): Industry body study: $1.3 trillion direct spending and 1.65 billion participants in 2025
 
+### RFA: managed IT and security for investment firms
+
+- Subject `market-rfa`, section and quiz topic `mkt-rfa`; roles `devops`, `data-ai`.
+- Cards: `rfa-automation-engineer` (tracker 149, score 3.4, job family `devops`).
+- Covers: MSP basics: RMM and PSA tools (NinjaOne, ConnectWise Automate and PSA), documentation tools such as IT Glue, and running many client tenants. (Fully for what each tool does and how an MSP earns from them; partly for running many client tenants, explained as a market fact, not as a how-to.)
+- Leaves out: Patch management and vulnerability remediation at scale: rings, pilot groups, compliance reports and rollback on Windows fleets. A technical item, not a market item. PowerShell for Windows administration: remoting, error handling, safe reruns and logging. Technical; named once in the vocabulary only. Intune scripts and app deployment. Technical; named once in the vocabulary only. SOAR playbook design: Microsoft Sentinel playbooks, Tines and Cortex XSOAR; enrich, triage, contain, open a ticket. Technical; named once in the vocabulary only. Rewst, Azure Logic Apps and the Microsoft Graph API. Technical; named once in the vocabulary only.
+- Questions: `mkt-rfa-1`, `mkt-rfa-2`, `mkt-rfa-3`, `mkt-rfa-4`. Terms: `managed-service-provider`, `rmm`, `psa`, `regulation-s-p`.
+- Working notes: `research_notes/Employer market primers/rfa.md`.
+- Sources:
+  - [RFA: Automation Engineer posting on Lever, open December 23, 2026](https://jobs.lever.co/rfa-2/865ae573-f2bb-457f-be9c-d2a62effd498): The team, the RMM and PSA tools, the AI guardrails and the goal to reduce ticket volume
+  - [RFA: home page, read December 23, 2026](https://www.rfa.com/): Services, client types, offices, and its claims of 700+ firms and 40% fewer tickets
+  - [RFA: About, read December 23, 2026](https://www.rfa.com/about): Founded 1989; bought by Titan in 2025 after a $74 million round led by General Catalyst; 2026 relaunch
+  - [RFA: Titan platform, read December 23, 2026](https://www.rfa.com/titan): Agents draft, engineers approve, and every action is logged
+  - [RFA: Build vs. Buy vs. Outsource, January 21, 2026](https://www.rfa.com/post/build-vs-buy-vs-outsource-an-it-decision-framework-for-investment-managers): RFA describes outsourced IT as a per-user monthly fee
+  - [Federal Register: Regulation S-P amendments, June 3, 2024](https://www.govinfo.gov/content/pkg/FR-2024-06-03/html/2024-11116.htm): 30-day customer notice, 72-hour vendor reports, compliance periods and the larger-firm test
+  - [Federal Register: SEC Withdrawal of Proposed Regulatory Actions, June 17, 2025](https://www.govinfo.gov/content/pkg/FR-2025-06-17/html/2025-11110.htm): The 2022 cyber proposal for advisers and funds was withdrawn
+  - [General Catalyst: Our investment in Titan, August 12, 2025](https://www.generalcatalyst.com/stories/our-investment-in-titan): The investor's case: labor is an MSP's largest cost
+  - [Grand View Research: Managed Services Market Size and Share Report, 2026-2033, June 2026](https://www.grandviewresearch.com/industry-analysis/managed-services-market): Analyst estimate: $401.2 billion of global managed services in 2025
+  - [Abacus: About (abacustechnology.com), read December 23, 2026](https://abacustechnology.com/about/): Abacus Group and Medicus IT merged in 2025
+
 ### Sereact: AI robots that pick single items in warehouses
 
 - Subject `market-sereact`, section and quiz topic `mkt-sereact`; roles `solutions`, `dc-capacity`.
@@ -345,6 +445,26 @@ The working notes list, for each employer, what the research found that differs 
   - [SiliconANGLE: Sereact raises $110M to scale its AI robotic brain and expand into the US, April 27, 2026 (press report)](https://siliconangle.com/2026/04/27/sereact-raises-110m-scale-ai-robotic-brain-expand-us/): Series B, total raised, Cortex 2.0, systems and picks in April 2026, rivals named
   - [MassRobotics: Sereact opens Massachusetts headquarters in US expansion, June 12, 2026](https://www.massrobotics.org/sereact-opens-massachusetts-headquarters-in-u-s-expansion/): Boston office, first-grasp claim, remote help rate, customers' pilot to production time
 
+### Appfire: apps for Jira and Confluence as Atlassian moves to Cloud
+
+- Subject `market-appfire`, section and quiz topic `mkt-appfire`; roles `solutions`.
+- Cards: `appfire-customer-success-manager` (tracker 202, score 3.3, job family `implementation`).
+- Covers: The Atlassian ecosystem as a market: Marketplace apps, Data Center against Cloud, the dates up to end of life on 2029-03-28, and how app vendors move customers to Cloud (Jira Cloud Migration Assistant). Covered fully, with the revenue share, the Forge and Connect dates and the Marketplace's size.
+- Leaves out: Forecasting renewals each week: a sales method, not a market item; left out as the brief says. Customer success through channel and solution partners: a working method, not a market item; left out as the brief says, except a trap that tells the two kinds of partner apart. Appfire's flagship apps: named in one line only, as the brief allows; what each app does is product detail.
+- Questions: `mkt-appfire-1`, `mkt-appfire-2`, `mkt-appfire-3`. Terms: `atlassian-marketplace`, `forge-platform`, `jcma`, `data-center-eol`.
+- Working notes: `research_notes/Employer market primers/appfire.md`.
+- Sources:
+  - [Atlassian developer blog: From Data Center to Cloud, the next chapter for Marketplace apps (2025-09-08)](https://www.atlassian.com/blog/developer/from-data-center-to-cloud-the-next-chapter-for-marketplace-apps): Data Center dates for apps and customers, the Bitbucket exception, and 100% of the first $1 million of Forge revenue from 2026-01-01
+  - [Atlassian developer docs: Pricing, payment and billing](https://developer.atlassian.com/platform/marketplace/pricing-payment-and-billing/): Revenue share by hosting type, effective 2026-04-01 and changed on 2026-10-01, and payment models (read 2026-12-23)
+  - [Atlassian Corp: annual report on Form 10-K for the year ended 2026-06-30 (filed 2026-08-14)](https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm): Revenue by deployment, Marketplace fees booked net, 6,000+ apps, the Data Center end-of-life plan and extended maintenance
+  - [Atlassian developer blog: Connect end-of-support timeline and next steps (2025-03-17)](https://www.atlassian.com/blog/developer/announcing-connect-end-of-support-timeline-and-next-steps): Only Forge apps from 2025-09-17; Connect end of support from the fourth quarter of 2026
+  - [Atlassian Support: What gets migrated with the Jira Cloud Migration Assistant](https://support.atlassian.com/migration/docs/what-gets-migrated-with-the-jira-cloud-migration-assistant/): What the assistant moves and leaves behind; app data needs the vendor's migration path
+  - [Atlassian developer docs: Marketplace](https://developer.atlassian.com/platform/marketplace/): More than $6 billion in lifetime sales and more than 2,000 vendors (read 2026-12-23)
+  - [Appfire release: fifth Deloitte Technology Fast 500 listing (2026-11-18)](https://www.prnewswire.com/news-releases/appfires-continued-growth-earns-fifth-consecutive-deloitte-technology-fast-500-recognition-302943094.html): More than 25,000 customers; 2026 products; Atlassian, Salesforce and Microsoft as platforms
+  - [Appfire release: Cloud Advantage Alliance (2025-04-07)](https://www.prnewswire.com/news-releases/appfire-launches-cloud-advantage-alliance-to-optimize-atlassian-ecosystem-transitions-and-drive-customers-sustained-success-in-the-cloud-302421328.html): Invitation-only solution partner group for moves to Cloud, its two migration tools, and Appfire on the Marketplace since 2012
+  - [TA Associates: Appfire portfolio page](https://www.ta.com/portfolio/investments/appfire/): A current investment since 2021, with more than 200,000 active installations (read 2026-12-23)
+  - [Appfire: Customer Success Manager posting](https://job-boards.greenhouse.io/appfire/jobs/4766281005): The job: a mid-market portfolio, renewals, GRR, NRR and ARR in Salesforce and Sigma; 700+ staff in 28 countries
+
 ### iManage: document and deal closing software for law firms
 
 - Subject `market-imanage`, section and quiz topic `mkt-imanage`; roles `solutions`.
@@ -364,4 +484,62 @@ The working notes list, for each employer, what the research found that differs 
   - [iManage Work help: Containers and Documents, read 2026-12-23](https://docs.imanage.com/cloud/cc-help/en-US/Containers_and_Documents.html): Workspaces, folders, numbered versions and profiles with client and matter
   - [Thomson Reuters Institute: 2026 Report on the State of the US Legal Market (PDF), 2026-01-07](https://www.thomsonreuters.com/en-us/posts/wp-content/uploads/sites/20/2026/01/2026-State-of-the-US-Legal-Market.pdf): 2025 demand, rates up 7.3%, technology spending up 9.7%, M&A demand up 3.3%, 90% of legal dollars billed hourly
   - [Thomson Reuters Institute: Law Firm Financial Index Q3 2026, 2026-11-03](https://www.thomsonreuters.com/en/institute/reports/lffi-q3-2026-expense-pressure): Q3 2026 demand up 3.2% and direct expenses up 8.9%
+
+### Lone Wolf: home sale software bought by REALTOR associations and MLSs
+
+- Subject `market-lone-wolf`, section and quiz topic `mkt-lone-wolf`; roles `solutions`.
+- Cards: `lone-wolf-customer-success-manager-mls-associations` (tracker 176, score 3.2, job family `implementation`).
+- Covers: MLS and REALTOR association basics: what an MLS does, how associations govern it (boards, committees, member dues), and why products are bought as member benefits (fully for what each is and how the money flows; partly for governance, since bylaws differ by association) Renewals in governance-driven customers: board approval, budget cycles, formal reviews and requests for proposals (partly: who decides, when, and where an RFP fits; the general renewal method is in "Onboarding and customer success" and answering an RFP in "Proof of concept, business case and questionnaires") Residential real estate transaction software: forms, eSignature, transaction management and comparative market analyses, in plain words (fully)
+- Questions: `mkt-lone-wolf-1`, `mkt-lone-wolf-2`, `mkt-lone-wolf-3`, `mkt-lone-wolf-4`. Terms: `member-benefit`, `clear-cooperation-policy`, `comparative-market-analysis`.
+- Working notes: `research_notes/Employer market primers/lone-wolf.md`.
+- Sources:
+  - [Lone Wolf Technologies: Customer Success Manager, MLS and Associations, posting on Lever, created 2026-11-11, read 2026-12-23](https://jobs.lever.co/lwolf/fea7dc03-ad94-4b84-91f7-8e2f93b50ace): The duties, the Success team in Operations, remote US, travel up to 20%; boards, committees, budget cycles and formal review timelines; value delivered to members
+  - [Lone Wolf Technologies: home page, read 2026-12-23](https://www.lwolf.com/): Products, and the claims of over 1.5 million agents and 11 million transactions a year
+  - [Lone Wolf Technologies: Lone Wolf Technologies and California Association of REALTORS expand partnership, 2025-10-01](https://lwolf.com/press-releases/lone-wolf-technologies-and-california-association-of-realtors-r-expand-partnership-to-equip-over-190-000-california-realtors-r-with-a-simplified-tech-stack): A five-year association deal for more than 190,000 members, with the Foundation tools
+  - [Lone Wolf Technologies: Over 665,000 real estate agents in the US get Lone Wolf Transactions as a member benefit, 2022-05-02](https://lwolf.com/press-releases/over-665000-real-estate-agents-in-the-us-get-lone-wolf-transactions-as-a-member-benefit): 76 associations giving the forms product to their members, and what the benefit includes
+  - [Stone Point Capital: Lone Wolf announces strategic investment from Stone Point Capital to accelerate growth, 2020-10-23](https://www.stonepoint.com/news/lone-wolf-announces-strategic-investment-from-stone-point-capital-to-accelerate-growth/): Ownership: Stone Point funds became lead institutional investor, buying out Vista Equity Partners
+  - [National Association of REALTORS: What the NAR settlement means for home buyers and sellers, updated 2024-05-24](https://www.nar.realtor/the-facts/what-the-nar-settlement-means-for-home-buyers-and-sellers): The practice changes of 2024-08-17: no offers of pay on the MLS, written buyer agreements, pay not set by law
+  - [National Association of REALTORS: NAR introduces new MLS policy to expand choice for consumers, 2025-03-25](https://www.nar.realtor/press-releases/nar-introduces-new-mls-policy-to-expand-choice-for-consumers): Clear Cooperation kept; delayed marketing exempt listings, in place at MLSs by 2025-09-30
+  - [National Association of REALTORS: Dues information, read 2026-12-23](https://www.nar.realtor/dues-information): 2027 national dues of $156 and a $45 assessment, billed through the local association and due by January 1
+  - [National Association of REALTORS: Experienced REALTORS anchor the industry as housing affordability remains top hurdle, 2026-06-25](https://www.nar.realtor/newsroom/experienced-realtors-anchor-the-industry-as-housing-affordability-remains-top-hurdle-new-nar-report): NAR membership of 1,438,569
+  - [Compass: Compass to dismiss lawsuit following Zillow ban reversal, 2026-03-18](https://investors.compass.com/news-events/press-releases/detail/87/compass-to-dismiss-lawsuit-following-zillow-ban-reversal): Zillow's 2026-03-17 reversal of its ban on listings first marketed on Compass or Redfin sites, as Compass tells it
+
+### Penn Foster Group: online career training paid by employers
+
+- Subject `market-penn-foster`, section and quiz topic `mkt-penn-foster`; roles `solutions`.
+- Cards: `penn-foster-group-client-success-manager-veterinary` (tracker 179, score 3.1, job family `implementation`).
+- Covers: Any industry text on education or veterinary work (partly: the employer-paid career education market and the veterinary credential path; the veterinary labor market is in Roo: a marketplace for veterinary shifts and hires) Veterinary workforce basics: credentialed technicians, the VTNE, AVMA CVTEA accreditation, externships, hospital groups (fully for the credential side and hospital groups as buyers; labor numbers are in the Roo primer) Employer-paid education: tuition assistance, sponsorships, scholarships, and the learner numbers clients judge (enrollments, active learners, completions) (fully)
+- Leaves out: A 30-60-90 day plan for a book of accounts: not a market item Multi-threading (several contacts per account across business, operations, procurement and executives): not a market item; the primer names who likely signs and uses, but not how to work several contacts
+- Questions: `mkt-penn-foster-1`, `mkt-penn-foster-2`, `mkt-penn-foster-3`. Terms: `vtne`, `cvtea-accreditation`, `credentialed-vet-tech`, `section-127-plan`.
+- Working notes: `research_notes/Employer market primers/penn-foster.md`.
+- Sources:
+  - [Penn Foster Group: Client Success Manager, Veterinary Vertical, Dayforce job 4688, posted 2026-11-12](https://jobs.dayforcehcm.com/en-US/pennfostercarrus/PENNFOSTERGROUPCAREERSITE/jobs/4688): The job: a book of strategic veterinary accounts, measured on NRR, renewals, churn risk, adoption, account plans and forecasts; the group's brands (read 2026-12-23, open)
+  - [Penn Foster: Veterinary Technician Associate Degree](https://www.pennfoster.edu/programs/veterinary/veterinary-technician-associate-degree): CVTEA and DEAC accreditation; 2025 VTNE pass rate against the national rate; 1,400 first-time takers 2023 to 2025; semesters, pace and externships (read 2026-12-23)
+  - [Penn Foster: Veterinary Technician Associate Degree for organizations](https://www.pennfoster.edu/programs/veterinary/veterinary-technician-associate-degree/for-organizations): 133,000+ active students, 1,000+ partners, progress data by learner or cohort, and the veterinary partner logos (read 2026-12-23)
+  - [Penn Foster blog: 78K learners completed Penn Foster programs in 2025, 2026-11-02](https://www.pennfoster.edu/blog/78000-learners-completed-penn-foster-programs-in-2025): About 78,000 completions in 2025, up 23%; Petco enrolled 671 students 2021 to 2025; pay gains are self-reported survey results
+  - [IRS: FS-2026-10, frequently asked questions about educational assistance programs, April 2026](https://www.irs.gov/newsroom/updates-to-frequently-asked-questions-about-educational-assistance-programs): Section 127: up to $5,250 a year, what it covers, loan payments, the written plan, no carry forward, inflation indexing after 2026
+  - [IRS: Rev. Proc. 2026-35, inflation adjustments for 2027 (released 2026-11-05)](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf): The section 127 limit is $5,400 for 2027; cites P.L. 119-21 of July 4, 2025
+  - [AAVSB: VTNE overview](https://www.aavsb.org/vtne-overview/): The AAVSB owns and runs the VTNE but does not license; most states and provinces require a passing score (read 2026-12-23)
+  - [NAVTA Corner, Today's Veterinary Nurse, Spring 2026](https://todaysveterinarynurse.com/wp-content/uploads/sites/3/2026/03/TVN-2026-02_NAVTA-Corner.pdf): NAVTA's 2024 review of 53 jurisdictions: 31 reserve no task for credentialed technicians
+  - [Bright Horizons Family Solutions: Form 10-K for 2025, filed 2026-02-26](https://www.sec.gov/Archives/edgar/data/1437578/000143757826000006/bfam-20251231.htm): EdAssist and College Coach are paid by employer clients on contracts that typically run three years; rivals named: EdCor, Guild, InStride, Tuition.io; segment revenue up 9% in 2025 (its Q3 2026 10-Q shows it flat)
+  - [Illinois General Assembly: HB 3360, Public Act 104-0299](https://www.ilga.gov/legislation/BillStatus.asp?DocNum=3360&GAID=18&DocTypeID=HB&SessionID=114): Technician titles reserved for people certified by the state from 2026-01-01; approved 2025-08-15
+
+### Launchmetrics: brand performance data for fashion, luxury and beauty
+
+- Subject `market-launchmetrics`, section and quiz topic `mkt-launchmetrics`; roles `solutions`.
+- Cards: `launchmetrics-customer-success-manager` (tracker 187, score 3.0, job family `implementation`).
+- Covers: Brand and media measurement: MIV, earned media value, share of voice, media tiers and influencer measurement, and why two vendors' numbers differ (fully) Fashion industry basics: the fashion week calendar and seasons, samples and showrooms, PR agencies, and how brands buy measurement tools (fully; London's February 2027 dates were not yet posted, and buying is described without prices, which are not public)
+- Questions: `mkt-launchmetrics-1`, `mkt-launchmetrics-2`, `mkt-launchmetrics-3`. Terms: `media-impact-value`, `earned-media-value`, `share-of-voice`, `advertising-value-equivalent`.
+- Working notes: `research_notes/Employer market primers/launchmetrics.md`.
+- Sources:
+  - [Launchmetrics (Teamtailor): Customer Success Manager, talent pool, posted December 22, 2026](https://careers.launchmetrics.com/jobs/8937514-customer-success-manager): The job's duties, team, hiring steps and locations
+  - [Launchmetrics: Launchmetrics marks 10 years, June 3, 2026](https://www.launchmetrics.com/newsroom/launchmetrics-10-years): Size, voices, shows and samples tracked, MIV's five voices, history, partners
+  - [Launchmetrics: What is MIV or Media Impact Value? A Complete Guide, edited June 9, 2026](https://www.launchmetrics.com/resources/blog/what-is-miv): How MIV is built, and how it differs from AVE and EMV
+  - [Launchmetrics: Launchmetrics introduces AI Visibility (AIV), September 9, 2026](https://www.launchmetrics.com/newsroom/launchmetrics-ai-visibility): The 0 to 100 AI visibility score and the engines it tracks
+  - [Launchmetrics: US Open 2026, the brands that won $960.5M in Media Impact Value, edited November 30, 2026](https://www.launchmetrics.com/resources/blog/us-open-2026): Event total, top brand and the split by voice
+  - [Lectra: Quarterly financial report as of September 30, 2026, published October 28, 2026](https://www.lectra.com/sites/default/files/investors_files/Lectra_Q39M2026_Financial%20Report_EN.pdf): Lectra's stake in Launchmetrics (63.2% in June 2025, 76.0% in June 2026) and its SaaS ARR
+  - [AMEC: Barcelona Principles 3.0, July 2020](https://amecorg.com/barcelona-principles-3-0-translations/): Principle 5: AVEs are not the value of communication
+  - [FHCM: Paris Fashion Week next dates, read December 23, 2026](https://fhcm.paris/en/next-dates): Paris men's, women's and haute couture dates and seasons
+  - [Camera Nazionale della Moda Italiana: Milano Fashion Week calendar, read December 23, 2026](https://www.cameramoda.it/en/): Milan men's and women's dates and seasons
+  - [CFDA: Fashion Calendar, read December 23, 2026](https://fashioncalendar.com/fashion-calendar): New York Fashion Week dates; CFDA runs the official schedule
 
