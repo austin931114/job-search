@@ -28,10 +28,10 @@ How to read these notes:
 - The posting describes its process as an "inclusive, transparent, efficient, and educational interview experience" (as of 2026-12-21). [S1](https://job-boards.greenhouse.io/acquia/jobs/8488139)
 - The Greenhouse application form says Acquia may use AI to help screen candidates and may use CLEAR ID identity verification (seen when the owner applied, 2026-12-23). [S2](../../career-data/reports/148-acquia-2026-12-22.md)
 - Comparably: the average candidate went through 4 rounds and heard back within a week; overall interview grade B (76 out of 100); Finance respondents rated it 80 out of 100; referrals were the most common way to a first interview (snippet; page date not shown). [S13](https://www.comparably.com/companies/acquia/interviews) [candidate reports only]
-- Glassdoor, a 2025 report (customer-facing role): three steps, HR, the hiring manager and a VP, each about 30 minutes, very behavioral and scenario based (snippet). [S14](https://www.glassdoor.com/Interview/Acquia-Interview-E347852-RVW68242681.htm) [candidate reports only]
+- Glassdoor, a 2025 report (role not clear from the snippet, which grouped it with customer-facing roles): three steps, HR, the hiring manager and a VP, each about 30 minutes, very behavioral and scenario based (snippet). [S14](https://www.glassdoor.com/Interview/Acquia-Interview-E347852-RVW68242681.htm) [candidate reports only]
 - Glassdoor, a candidate who accepted an offer (role not shown in the snippet): recruiter, then hiring manager, then a scenario interview; a good experience overall (snippet). [S14](https://www.glassdoor.com/Interview/Acquia-Interview-E347852-RVW68242681.htm) [candidate reports only]
 - Glassdoor, a customer success candidate: several levels, including peer interviews and a final presentation to a group (snippet). [S14](https://www.glassdoor.com/Interview/Acquia-Interview-E347852-RVW68242681.htm) [candidate reports only]
-- Glassdoor, engineering roles: recruiter call, technical interview with an engineer, a "behavioral test", then an interview with a tech lead. India-based engineering reports (about 2020 to 2022) add an online test (one said 50 questions in 15 minutes; platform not named), a coding round and a SQL round on two tables (snippets). [S14](https://www.glassdoor.com/Interview/Acquia-Interview-E347852-RVW68242681.htm) [candidate reports only]
+- Glassdoor, engineering roles: recruiter call, technical interview with an engineer, a "behavioral test", then an interview with a tech lead. Other engineering reports, several from India-based roles (one dated November 2020), add an online test (one said 50 questions in 15 minutes; platform not named), a coding round and a SQL round on two tables (snippets). [S14](https://www.glassdoor.com/Interview/Acquia-Interview-E347852-RVW68242681.htm) [candidate reports only]
 - Reported process length ranged from about 1 to 4 weeks (snippets). [S14](https://www.glassdoor.com/Interview/Acquia-Interview-E347852-RVW68242681.htm) [candidate reports only]
 
 **Inferences:**
@@ -185,7 +185,7 @@ How to read these notes:
 **Takeaway:** Adaption Labs is a San Francisco AI lab, announced in October 2025 and funded with a $50 million seed in February 2026, that sells tools to improve training data and fine-tune models (Adaptive Data, AutoScientist). The GTM Engineer is the only open GTM-department posting, so this person would build the sales data stack early.
 
 **Cited findings:**
-- Founders: Sara Hooker (CEO; formerly VP of research and head of Cohere Labs at Cohere, and a research scientist at Google) and Sudip Roy (CTO; formerly senior director of inference at Cohere, and at Google). The company was announced in October 2025 (BetaKit 2025-10-09; Fortune 2026-02-04). [S24](https://betakit.com/ex-cohere-execs-sara-hooker-and-sudip-roy-unveil-new-ai-startup) [S21](https://fortune.com/2026/02/04/adaption-labs-50-million-seed-funding-emergence-captial-sara-hooker-sudip-roy-ai-models-that-learn-on-the-fly/)
+- Founders: Sara Hooker (CEO; formerly VP of research and head of Cohere Labs at Cohere, and a research scientist at Google) and Sudip Roy (CTO; formerly led inference at Cohere, where Fortune calls him director of inference computing and BetaKit senior director of inference; earlier at Google). The company was announced in October 2025 (BetaKit 2025-10-09; Fortune 2026-02-04). [S24](https://betakit.com/ex-cohere-execs-sara-hooker-and-sudip-roy-unveil-new-ai-startup) [S21](https://fortune.com/2026/02/04/adaption-labs-50-million-seed-funding-emergence-captial-sara-hooker-sudip-roy-ai-models-that-learn-on-the-fly/)
 - Funding: a $50 million seed round led by Emergence Capital Partners, with Mozilla Ventures, Fifty Years, Threshold Ventures, Alpha Intelligence Capital, E14 Fund and Neo (2026-02-04). The company did not disclose a valuation. One outlet claims $1 billion and a profile site claims an earlier late-2025 round of $20 to $40 million; neither is confirmed elsewhere (snippets). [S21](https://fortune.com/2026/02/04/adaption-labs-50-million-seed-funding-emergence-captial-sara-hooker-sudip-roy-ai-models-that-learn-on-the-fly/) [S22](https://www.wsgr.com/print/v2/content/49063812/Wilson-Sonsini-Advises-Adaption-Labs-on-%2450-Million-Seed-Funding.pdf) [S23](https://pulse2.com/adaption-labs-50-million-seed-funding/) [S30](https://dealroom.co/companies/adaption-labs/)
 - Use of the seed: hire AI researchers and engineers, and designers for interfaces beyond the chat box (2026-02-04). [S21](https://fortune.com/2026/02/04/adaption-labs-50-million-seed-funding-emergence-captial-sara-hooker-sudip-roy-ai-models-that-learn-on-the-fly/)
 - Technical approach: "gradient-free" learning that changes model behavior at inference time without touching core weights (for example, merging small adapters on the fly, dynamic decoding), organized around adaptive data, adaptive intelligence and adaptive interfaces (2026-02-04). [S21](https://fortune.com/2026/02/04/adaption-labs-50-million-seed-funding-emergence-captial-sara-hooker-sudip-roy-ai-models-that-learn-on-the-fly/)
@@ -252,7 +252,7 @@ How to read these notes:
 - The fiscal Q3 2026 call would have been in about May 2026, since that quarter ended 2026-03-31; the article date was not seen. [inferred]
 
 **Gaps:**
-- No Affirm layoffs in 2025 or 2026 were found. One search result about a 19 percent workforce cut (Digital Transactions) showed no clear date; it most likely refers to the February 2023 cut, outside this window, so it is left out. What "Affirm Edge" is was not checked.
+- No Affirm layoffs in 2025 or 2026 were found. One search result about a 19 percent workforce cut (Digital Transactions) showed no clear date; it most likely refers to Affirm's February 2023 cut (background knowledge, not checked in this pass), outside this window, so it is left out. What "Affirm Edge" is was not checked.
 
 ---
 
@@ -278,7 +278,7 @@ How to read these notes:
 
 **Inferences:**
 - Likely order for this role: recruiter screen; hiring manager (Trust and Safety analytics) with SQL and a fraud or identity scenario; a SQL or Python technical round or a take-home; a panel with partners named in the posting (ML, Product, Engineering, data engineering), possibly including a take-home presentation. [inferred from JD and S48]
-- Time from application to offer: about 2 to 5 weeks, judging by the reported waits. [inferred from S48; no report gave a total]
+- Time from application to offer: not reported for this family. One analyst report mentions long waits between steps, and the client success page averages about 21 days to hire (see 3b.3). [inferred from S48 and S49]
 
 **Gaps:**
 - No report names the SQL test platform (HackerRank, CodeSignal, Karat or other). Two 1point3acres threads on Affirm data analyst and credit risk analyst interviews appeared in search but were not read and are not linked here, because they may hold actual questions.
@@ -307,7 +307,7 @@ How to read these notes:
 ### 3a.3 Interview statistics seen (all snippets, page dates not shown)
 - Glassdoor Senior Risk Analyst page: 1 interview; stages listed as phone 50 percent and one-on-one 50 percent. [S48](https://www.glassdoor.co.uk/Interview/Affirm-Sr-Risk-Analyst-Interview-Questions-EI_IE823564.0,6_KO7,22.htm) [candidate reports only]
 - Glassdoor software engineer page (a different family, for context only): difficulty 2.5 out of 5 and 100 percent positive on a small sample; stages across 14 interviews: phone 35 percent, one-on-one 22 percent, skills test 17 percent, presentation 9 percent. [S50](https://www.glassdoor.com/Interview/Affirm-Software-Engineer-Machine-Learning-Interview-Questions-EI_IE823564.0,6_KO7,41.htm) [candidate reports only]
-- A snippet of another Glassdoor page put the company-wide share of positive experiences at 46.1 percent; the page, count and date could not be checked, so treat it as unverified. [S50](https://www.glassdoor.com/Interview/Affirm-Software-Engineer-Machine-Learning-Interview-Questions-EI_IE823564.0,6_KO7,41.htm) [candidate reports only]
+- A snippet in the same search as S50 put Affirm's company-wide share of positive interview experiences at 46.1 percent; the exact page, count and date could not be identified, so treat it as unverified. [S50](https://www.glassdoor.com/Interview/Affirm-Software-Engineer-Machine-Learning-Interview-Questions-EI_IE823564.0,6_KO7,41.htm) [candidate reports only]
 
 ### 3a.4 Questions to ask (each tied to a fact above)
 1. The posting mentions tiered cutoffs for proprietary fraud models. How are cutoffs set and reviewed today, and by which segments? [S31](https://job-boards.greenhouse.io/affirm/jobs/7808667003)
@@ -395,7 +395,7 @@ How to read these notes:
 **Cited findings (Glassdoor snippets; the pages returned 403):** [S68](https://www.glassdoor.com/Interview/American-Forests-Interview-Questions-E32757.htm)
 - The interview page (updated 2026-01-29 per the snippet) rests on 7 ratings: difficulty "Average", experience "Mostly negative", 80 percent applied online and 20 percent through a recruiter. [candidate reports only]
 - October 2025, Washington, DC, applied through a recruiter: two interviewers, the hiring manager and another staff member; the questions felt robotic at first but the talk improved once the candidate asked questions. [candidate reports only]
-- New York (date not shown): a 30-minute recruiter call on past experience with short answers on technical skills, a relaxed conversation, and a second interview the following week; rated easy. Another New York report said interview times were assigned without asking for availability. [candidate reports only]
+- New York (date not shown): a 30-minute recruiter call on past experience with short answers on technical skills, a relaxed conversation, and a second interview the following week; rated easy. A New York report (possibly the same one) said interview times were assigned without asking for availability. [candidate reports only]
 - May 2024, Washington, DC: a 30-minute screen; the candidate found HR disorganized and poor at communicating. [candidate reports only]
 - 2024, a carbon projects role: a 30-minute screening and a negative experience. [candidate reports only]
 - The application runs on ADP Workforce Now; the form included an optional AI resume review (applied 2026-12-22). [S56](../../career-data/reports/088-american-forests-2026-12-22.md)
@@ -480,9 +480,9 @@ Counts are distinct reports as best I could tell from snippets; two snippets may
 |---|---|---|---|---|---|---|---|---|
 | Acquia (no finance reports; customer-facing and engineering roles) | about 9 | 1 aggregate page | not found | not searched | not searched | not searched | 0 | snippets only |
 | Adaption | 0 | 0 | 0 | 0 | 0 | 0 | 0 | searched 2026-12-23, nothing found |
-| Affirm, analyst family (Analyst, Data Analyst, Risk, Credit Risk, Fraud) | about 7, plus 1 role page with stats | 0 | not searched | not searched | not searched | not searched | 2 1point3acres threads seen as titles, not read or linked | snippets only |
+| Affirm, analyst family (Analyst, Data Analyst, Risk, Credit Risk, Fraud) | about 8, plus 1 role page with stats | 0 | not searched | not searched | not searched | not searched | 2 1point3acres threads seen as titles, not read or linked | snippets only |
 | Affirm, client success family (Customer Success Manager, client success) | about 5, plus 1 role page with stats | 0 | not searched | not searched | not searched | not searched | 0 | snippets only |
-| American Forests (no data or tech roles) | about 5, plus the company page stats (7 ratings) | 0 | searched, none found | not searched | not searched | not searched | 0 | snippets only |
+| American Forests (no data or tech roles) | about 4 to 5, plus the company page stats (7 ratings) | 0 | searched, none found | not searched | not searched | not searched | 0 | snippets only |
 
 Employer and news pages read in full on 2026-12-23: Acquia culture page, Acquia Experience guide PDF, two Acquia press releases; Adaption's Ashby board and site, Fortune, BetaKit and TechCrunch; Affirm's careers page and the fiscal Q1 2027 8-K; American Forests' About page, the Franz release and the Planning article. Everything else was a snippet.
 

@@ -165,7 +165,7 @@ No DevOps reports exist. The nearest family is a Build and Release Engineer repo
 ## 3. Appian: Software Engineer II, Customer Networking (Greenhouse 8473884; tracker row 154, score 3.7, applied 2026-12-23)
 
 ### Takeaway
-No report exists for Customer Networking or any Appian infrastructure team since 2019. Appian software engineer reports (mostly interns and new grads, some senior) describe a recruiter screen, one or two live coding rounds at LeetCode easy-to-medium level, and a final "superday" or onsite. The final round mixes coding, STAR-style behavioral questions and a short talk with an executive. Senior candidates also report a design question and a presentation of a past project. For this role, expect at least one live coding round (Python is allowed by the posting) plus a discussion of Kubernetes, Linux and basic TCP/IP, and how you would change a live system safely. The posting says Appian will teach VPN, DNS and BGP [inferred from JD]. Appian is growing again: Q3 2026 cloud revenue was up 20%, and it was hiring heavily in 2026 after cutting about 150 jobs in 2024.
+No report exists for Customer Networking or any Appian infrastructure team since 2019. Appian software engineer reports (mostly interns and new grads, some senior) describe a recruiter screen, one or two live coding rounds at LeetCode easy-to-medium level, and a final "superday" or onsite. The final round mixes coding, STAR-style behavioral questions and a short talk with an executive. Senior candidates also report a design question and a presentation of a past project. For this role, expect at least one live coding round plus a discussion of Kubernetes, Linux and basic TCP/IP, and how you would change a live system safely. The posting says Appian will teach VPN, DNS and BGP [inferred from JD]. Appian is growing again: Q3 2026 cloud revenue was up 20%, and it was hiring heavily in 2026 after cutting about 150 jobs in 2024.
 
 ### Cited Findings
 
@@ -221,7 +221,7 @@ No report exists for Customer Networking or any Appian infrastructure team since
 - Awards listed on the careers page: Washington Post Top Workplaces (2025) and Great Place To Work Certified (2026 to 2027) ([S16](https://careers.appian.com/)).
 
 **Company facts**
-- What it sells and to whom: "AI automation for the most important business processes" at large organizations. Appian has automated processes for more than 25 years ([S15](https://job-boards.greenhouse.io/appian/jobs/8473884)). Headquarters in McLean (Tysons area), Virginia. CEO and cofounder Matt Calkins.
+- What it sells and to whom: "AI automation for the most important business processes" at large organizations. Appian has automated processes for more than 25 years ([S15](https://job-boards.greenhouse.io/appian/jobs/8473884)). Headquartered in Northern Virginia, with its main office in McLean, in the Tysons area ([S24](https://technical.ly/workforce/appian-software-hires-100-dc-workers-power-moves/), [S25](https://biztoc.com/x/cf16ac70877ba5e2)). CEO Matt Calkins ([S25](https://biztoc.com/x/cf16ac70877ba5e2), snippet only).
 - FY2025, released 2026-02-19: total revenue $726.9M (up 18%), cloud subscriptions $437.4M (up 19%), adjusted EBITDA $76.8M, cloud net ARR expansion 114% at 2025-12-31. Initial 2026 guidance was total revenue $801M to $817M ([S18](https://www.barchart.com/story/news/300945/appian-announces-fourth-quarter-and-full-year-2025-financial-results), snippet only).
 - Q3 2026, released 2026-11-05: cloud subscriptions $136.4M (up 20%), total revenue $234.6M (up 25%), cloud net ARR expansion 120%, GAAP operating income $21.3M (from $13.1M), adjusted EBITDA $43.4M. Operating cash flow was negative $15.4M for the quarter. 2026 guidance raised to total revenue $873M to $877M and cloud subscriptions $536M to $538M (23% growth). $83.0M of stock was bought back in nine months ([S17](https://www.sec.gov/Archives/edgar/data/0001441683/000144168326000056/appnex991earningsrelease-9.htm)).
 - Layoffs, then hiring:
@@ -254,6 +254,7 @@ No report exists for Customer Networking or any Appian infrastructure team since
 
 ### Gaps
 - No report for Customer Networking, Stratus or any Appian cloud team after 2019. The networking questions above are inferred.
+- No report says which languages Appian allows in coding rounds. The posting asks for comfort in Go or Python, so Python is likely accepted, but confirm with the recruiter [inferred from JD].
 - No report names Appian's coding platform. HackerRank comes only from an aggregator.
 - Team size and on-call load are unknown.
 
@@ -310,7 +311,7 @@ Appspace's own careers page describes the process. A pre-screen with a Talent Ac
 **Company facts**
 - What it sells: a workplace experience platform with four products: Intranet, Workspace (desk and room booking), Signage (video walls, kiosks, digital signs) and Visitors (visitor management and wayfinding). Shared AI assistants, analytics and integrations run across them. It started in 2002 as a digital signage company ([S36](https://www.appspace.com/about/)).
 - Customers: more than 2,700 subscription customers and about 12 million end users, including office, remote and frontline staff ([S36](https://www.appspace.com/about/), as of 2026-12-23). At its WOW26 conference, Appspace cited H-E-B, a Texas grocery chain that chose Appspace signage after reviewing more than 20 providers. It also said one global customer moved space booking and signage across 135 offices in 67 countries in six weeks ([S41](https://www.reworked.co/digital-workplace/the-experience-reset-an-analysts-field-guide-to-appspace-wow26/), published 2026-10-05; the analyst's travel was paid by Appspace).
-- Ownership: private. Accel-KKR, a private equity firm, republishes Appspace press releases on its own site ([S39](https://www.accel-kkr.com/appspace-introduces-intelligence-assistants-built-for-real-work-not-point-features/)). The evaluation report notes an Accel-KKR investment per CB Insights ([S46](https://github.com/austin931114/job-search/blob/main/career-data/reports/038-appspace-2026-12-18.md)).
+- Ownership: private, backed by private equity ([S46](https://github.com/austin931114/job-search/blob/main/career-data/reports/038-appspace-2026-12-18.md)). Accel-KKR, a private equity firm, republishes Appspace press releases on its own site ([S39](https://www.accel-kkr.com/appspace-introduces-intelligence-assistants-built-for-real-work-not-point-features/)). The evaluation report notes an Accel-KKR investment per CB Insights ([S46](https://github.com/austin931114/job-search/blob/main/career-data/reports/038-appspace-2026-12-18.md)).
 - News 2025 to 2026:
   - 2025-09-11: agreed to acquire Igloo Software, a modern intranet vendor. Igloo customers keep support and can move to Appspace ([S37](https://www.appspace.com/blog/igloo-press-release/), snippet only).
   - 2025-10-06: Pete Schmied (joined 2020 as Chief Customer Officer) named CEO, and Holly Grogan named President. Former CEO Tony DiBenedetto became Executive Chairman ([S38](https://invidis.com/sixteen-nine/2025/10/06/appspace-names-pete-schmied-ceo-holly-grogan-president-as-leadership-transition-continues/), snippet only). The About page lists Schmied as CEO ([S36](https://www.appspace.com/about/)).
@@ -319,7 +320,7 @@ Appspace's own careers page describes the process. A pre-screen with a Talent Ac
   - 2026-03-23: Custom Assistants Framework, built on MCP, launched at the Gartner Digital Workplace Summit. The claim is that an assistant can be set up in under 30 minutes ([S40](https://www.appspace.com/blog/native-workplace-intelligence), snippet only).
   - June 2026: Bring Your Own Model (Azure OpenAI, Azure AI Foundry, Google Gemini) ([S41](https://www.reworked.co/digital-workplace/the-experience-reset-an-analysts-field-guide-to-appspace-wow26/)).
   - WOW26 (2026-09-28 to 09-30, Scottsdale): "Appspace Context", with Situational Signage (screens react to occupancy and visitors) and Organic UI. MCP access for ChatGPT, Claude and Copilot. Agents act within user permissions and keep audit trails. The analyst called parts of it vision rather than mature product ([S41](https://www.reworked.co/digital-workplace/the-experience-reset-an-analysts-field-guide-to-appspace-wow26/)). A Migration Studio for moving off legacy intranets was also announced (date unclear) ([S42](https://www.reworked.co/the-wire/appspace-unveils-appspace-context-a-new-vision-for-a-more-relevant/), snippet only).
-- Layoffs: none found. Some Glassdoor employee reviews mention culture changes under new leadership (snippet only; not verified).
+- Layoffs: none found in the searches I ran (negative result, not proof).
 
 **Interview statistics (as seen)**
 - Indeed (Malaysia page): experience "unfavorable", difficulty "medium", based on fewer than 10 interviews ([S44](https://malaysia.indeed.com/cmp/Appspace-Inc./interviews), snippet only, seen 2026-12-23).
@@ -343,6 +344,7 @@ Appspace's own careers page describes the process. A pre-screen with a Talent Ac
 - No candidate report for any pre-sales role at Appspace. The Sales and Account Executive reports exist on Glassdoor, but their content was not visible.
 - What "CSE" means was not confirmed. The search budget ran out before I could check other Appspace postings.
 - The exact closing date of the Igloo deal and Appspace's headcount after it were not confirmed.
+- I did not check employee sentiment after the October 2025 leadership change beyond a few search snippets, so nothing on it is recorded here.
 
 ## 5. ArmorCode: Forward Deployed Engineer (US) (Greenhouse 5312352007; tracker row 140, score 3.4 Consider, applied 2026-12-23)
 
