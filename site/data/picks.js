@@ -37,7 +37,7 @@ window.PICKS = {
   "hire-manager": {"more":4,"less":0,"cases":0,"q":"","ex":"","term":"","files":"interview/hire-sources interview/hire-topics-1","plan":"t3"},
   "hire-leaving": {"more":8,"less":0,"cases":0,"q":"","ex":"","term":"","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-2","plan":"t3 t2"},
   "hire-fit": {"more":9,"less":0,"cases":0,"q":"","ex":"","term":"","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-2","plan":"t2 t1 t1"},
-  "hire-auth": {"more":8,"less":3,"cases":0,"q":"","ex":"","term":"knockout-question us-person","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-2","plan":"t1 t3"},
+  "hire-auth": {"more":9,"less":3,"cases":0,"q":"","ex":"","term":"knockout-question us-person","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-2","plan":"t1 t3"},
   "hire-agency": {"more":13,"less":3,"cases":0,"q":"","ex":"","term":"w2-contract contract-1099 corp-to-corp contract-to-hire vendor-management-system bill-rate","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-4","plan":"t2 t2 t2"},
   "hire-rtr": {"more":8,"less":0,"cases":0,"q":"","ex":"","term":"right-to-represent duplicate-submission","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-4","plan":"t2 t2"},
   "hire-pay": {"more":9,"less":4,"cases":0,"q":"","ex":"","term":"pay-transparency salary-history-ban","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-3","plan":"t2 t2"},

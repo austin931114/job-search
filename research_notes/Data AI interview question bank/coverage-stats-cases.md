@@ -383,10 +383,10 @@ How this pass was scored:
 | ST-024 | Shallow | Covered | analytics#st-logistic (checks on unseen data), analytics#rd-capone (what is wrong with a model) |
 | ST-025 | Shallow | Covered | analytics#st-logistic, analytics#c-card (default chance of a new segment) |
 | ST-026 | Shallow | Covered | analytics#st-regression (ranking features) |
-| ST-027 | Missing | Covered | analytics#st-regression (VIF and remedies), analytics#p35 |
+| ST-027 | Missing | Covered | analytics#st-regression (VIF and remedies), analytics#p36 |
 | ST-028 | Missing | Covered | analytics#st-causal (the SQL, tested) |
-| ST-029 | Missing | Shallow | analytics#p40 |
-| ST-032 | Missing | Shallow | analytics#p39 |
+| ST-029 | Missing | Shallow | analytics#p41 |
+| ST-032 | Missing | Shallow | analytics#p40 |
 | ST-033 | Shallow | Covered | analytics#c-ev (expected value per person, mail from the top), analytics#st-logistic |
 | ST-034 | Shallow | Covered | analytics#ab-defend |
 | ST-035 | Shallow | Covered | analytics#ab-strat, analytics#ab-design, analytics#pr-notest (methods from strongest to weakest) |
@@ -400,7 +400,7 @@ How this pass was scored:
 | ST-053 | Shallow | Covered | analytics#ab-defend, analytics#ab-pitfalls |
 | ST-054 | Shallow | Covered | analytics#ab-did (another change in the same city), analytics#pr-notest |
 | ST-055 | Shallow | Covered | analytics#ab-pitfalls, analytics#ab-network |
-| ST-056 | Shallow | Covered | analytics#ab-readout (its opening question), analytics#ab-strat, analytics#p47 |
+| ST-056 | Shallow | Covered | analytics#ab-readout (its opening question), analytics#ab-strat, analytics#p48 |
 | ST-058 | Shallow | Covered | analytics#ab-readout (all, one segment or no one), analytics#c-churn |
 | ST-059 | Missing | Shallow | analytics#pr-notest |
 | ST-060 | Shallow | Covered | analytics#ab-did (parallel trends, other changes, the computation, standard errors, the payoff) |
@@ -427,8 +427,8 @@ How this pass was scored:
 | ST-097 | Shallow | Covered | analytics#c-deals |
 | ST-098 | Shallow | Covered | analytics#c-cannibal |
 | ST-100 | Shallow | Covered | analytics#c-breakeven (Year 2 with new rent) |
-| ST-101 | Shallow | Covered | analytics#c-cannibal (30% off a rental), analytics#p18 |
-| ST-102 | Shallow | Covered | analytics#c-return, analytics#p22 |
+| ST-101 | Shallow | Covered | analytics#c-cannibal (30% off a rental), analytics#p19 |
+| ST-102 | Shallow | Covered | analytics#c-return, analytics#p23 |
 | ST-103 | Shallow | Covered | analytics#c-return (payback, price and life) |
 | ST-105 | Shallow | Covered | analytics#c-income, analytics#c-return |
 | ST-106 | Shallow | Covered | analytics#c-capacity (ride capacity, a skip pass tested by day) |
@@ -440,7 +440,7 @@ How this pass was scored:
 | ST-119 | Shallow | Covered | analytics#c-deals (the mulch promotion) |
 | ST-120 | Shallow | Covered | analytics#c-ev, analytics#c-return |
 | ST-121 | Shallow | Covered | analytics#c-card |
-| ST-122 | Shallow | Covered | analytics#c-card, analytics#p51 |
+| ST-122 | Shallow | Covered | analytics#c-card, analytics#p52 |
 | ST-124 | Shallow | Covered | analytics#c-card (which segment gets cashback) |
 | ST-125 | Shallow | Covered | analytics#pr-north (users who reached it against similar users, then a test), analytics#c-churn |
 | ST-126 | Shallow | Covered | analytics#c-churn |
@@ -507,10 +507,10 @@ Before: 31 Covered, 81 Shallow, 13 Missing. After: 108 Covered, 17 Shallow, 0 Mi
 - **stats-regression, ST-021 (deepen the categories paragraph in analytics#st-regression). Subject data/stats.** Spotting a number that should not be a straight line. Entered as 0 to 23, hour of day forces the effect to change by the same amount every hour, from midnight to 11 pm. Delays peak in the evening, so put hour in as bands (morning, midday, evening, night) or as indicator columns. Both of the other reported follow-ups, logistic regression and multicollinearity, are now Covered.
 - **ab-pitfalls, ST-052 (deepen analytics#ab-network). Subject data/stats.** The reported follow-up: how to estimate the correlation within clusters before the test. Take a past period of the metric and split its variance into the part between clusters and the part within them (a one-way ANOVA by cluster). ICC = between / (between + within). The contamination check, how many control users deal with treated ones, is also missing.
 - **ab-quasi, ST-059 (deepen analytics#pr-notest, which covers measuring a launch without a test, not building recommendations without one). Subject data/stats.** First evaluate candidate models on past data: does the model rank near the top what users later clicked? Show new users a popular list until they have history, then switch to personal lists and keep a small holdout.
-- **ml-basics-analyst, ST-032 (turn analytics#p39 into a topic, or term cards). Subject ai/ml.** Today each model gets one line. ARIMA: the AR part uses past values, I differences the series to remove the trend, and the MA part uses past forecast errors. It fits one steady series, which must be stationary after differencing. A random forest averages many trees, each built on a bootstrap sample of rows with random features at each split. It captures effects that are not a straight line and effects that combine, it needs no scaling, and it overfits less than one tree. But it is hard to explain, and it cannot predict beyond the range of the training data.
-- **new:math-calculus, ST-029 (deepen analytics#p40). Subject data/stats.** Sketching a function from its slope and curvature. Where f' > 0 the curve rises, and where f' < 0 it falls. Where f'' > 0 it bends up, and where f'' < 0 it bends down. A point with f' = 0 is a peak if f'' < 0 there and a valley if f'' > 0. Where f'' changes sign, the curve has an inflection point.
+- **ml-basics-analyst, ST-032 (turn analytics#p40 into a topic, or term cards). Subject ai/ml.** Today each model gets one line. ARIMA: the AR part uses past values, I differences the series to remove the trend, and the MA part uses past forecast errors. It fits one steady series, which must be stationary after differencing. A random forest averages many trees, each built on a bootstrap sample of rows with random features at each split. It captures effects that are not a straight line and effects that combine, it needs no scaling, and it overfits less than one tree. But it is hard to explain, and it cannot predict beyond the range of the training data.
+- **new:math-calculus, ST-029 (deepen analytics#p41). Subject data/stats.** Sketching a function from its slope and curvature. Where f' > 0 the curve rises, and where f' < 0 it falls. Where f'' > 0 it bends up, and where f'' < 0 it bends down. A point with f' = 0 is a peak if f'' < 0 there and a valley if f'' > 0. Where f'' changes sign, the curve has an inflection point.
 - **guesstimate, ST-107 (deepen analytics#c-income). Subject data/bizcase.** The reported follow-up: revenue from season pass holders against single visitors. Visit days = pass holders x their visits each + single visits. 50,000 holders who come 8 times each, plus 600,000 single visits, make 1,000,000 visit days. Tickets and passes then bring 50,000 x $150 + 600,000 x $70 = $49.5M. The walk down to net income is now Covered.
-- **new:weighted-average-mix, ST-094 (a chart, as for ST-019). Subject data/bizcase.** The weighted average and the mix shift are taught in analytics#c-ev and analytics#p52, with the analyst tag, but no item asks you to read them off a chart.
+- **new:weighted-average-mix, ST-094 (a chart, as for ST-019). Subject data/bizcase.** The weighted average and the mix shift are taught in analytics#c-ev and analytics#p53, with the analyst tag, but no item asks you to read them off a chart.
 
 ### Covered rows whose notes in section 1 are now resolved
 
@@ -538,7 +538,7 @@ Where things stand now:
 
 ### Checks on the new items
 
-- **Numbers checked and found right.** The topics: lamp break-even and the price table; the burger case and its break-even of about 9,230; the margin ratios; the capital recovery factor (0.1175 at 10% over 20 years, and 0.1061 over 30); the 172,000 and 196,000 MWh; the expected NPVs; the voucher rows, the -$5,650 and the 18% break-even share; the series tie at 5 / 17; the income statement and operating leverage; the card portfolio ($280, $50.4M, $43.2M); 78,400 per group; chi-square 14.4 (p 0.00015) and 0.9 (p 0.34); the uneven split factors 1.56 and 2.78; the design effects 1.98 and 20.95; the South interval of -3.6 to +1.6 points; the 0.0 to 2.0 point interval at p 0.049; t = 2.0 with a one-sided p of 0.023; the regression range of $0.54 to $4.26; the odds 2% to 2.55% and 20% to 24.3%; the Bayes results 15%, 48% and 62%; the die values 4.25 and 4.67; the funnel 12.6% to 10.1%. The drills: p14 (14%), p16 ($4,132), p20 (6.9%), p21 (chi-square 18), p22 (0.2505), p30, p43 (42%), p44 (about 2%), p45 (45,000), p47, p48 (0.46), p49 (0.04 to 2.96 points) and the rest. Also aieng#e-online: z = 2.31, p = 0.021.
+- **Numbers checked and found right.** The topics: lamp break-even and the price table; the burger case and its break-even of about 9,230; the margin ratios; the capital recovery factor (0.1175 at 10% over 20 years, and 0.1061 over 30); the 172,000 and 196,000 MWh; the expected NPVs; the voucher rows, the -$5,650 and the 18% break-even share; the series tie at 5 / 17; the income statement and operating leverage; the card portfolio ($280, $50.4M, $43.2M); 78,400 per group; chi-square 14.4 (p 0.00015) and 0.9 (p 0.34); the uneven split factors 1.56 and 2.78; the design effects 1.98 and 20.95; the South interval of -3.6 to +1.6 points; the 0.0 to 2.0 point interval at p 0.049; t = 2.0 with a one-sided p of 0.023; the regression range of $0.54 to $4.26; the odds 2% to 2.55% and 20% to 24.3%; the Bayes results 15%, 48% and 62%; the die values 4.25 and 4.67; the funnel 12.6% to 10.1%. The drills: p15 (14%), p17 ($4,132), p21 (6.9%), p22 (chi-square 18), p23 (0.2505), p31, p44 (42%), p45 (about 2%), p46 (45,000), p48, p49 (0.46), p50 (0.04 to 2.96 points) and the rest. Also aieng#e-online: z = 2.31, p = 0.021.
 - **Sources checked.** Microsoft Research's SRM article gives about 6% of tests and a p-value threshold of 0.0005, as ab-pitfalls says. Evan Miller's article says ten peeks turn a nominal 1% into about 5%, as the peeking row says. Not checked: Penn State's example of one point moving r from 0.73 to -0.96 (analytics#st-causal), because the page did not load (certificate error).
 - **Minor wording to tidy. None of it is wrong.**
   - The quick review says the 50,600 against 49,400 split has "a chi-square p of about 0.0001", while ab-pitfalls says 0.00015. Both round 0.000148. Using 0.00015 in both would be consistent.

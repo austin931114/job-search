@@ -24,7 +24,7 @@ Working note for `research/49-gaps-infra-2026-12-23.md`. It says how the 15 topi
 | Windows administration: PowerShell and Active Directory | 8 | 5 |
 | Proxy and SDK debugging on web and mobile | 7 | 4 (Confiant 73, OpenX 48, Spreedly 56, Testlio 166) |
 | Vulnerability management: EPSS and ASPM | 7 | 3 (ArmorCode 140, Chainguard 36, CircleCI 22) |
-| Patch management at scale | 3 | 5 open (Micron 46, Nash 85, RFA 149, TherapyNotes 91 and one more); Navy Federal 40 is closed |
+| Patch management at scale | 3 | 5 open (Micron 46, Nash 85, RFA 149, TherapyNotes 91, Verisign 39); Navy Federal 40 is closed |
 | Cloud and storage cost: allocation, showback, chargeback | 5 | 3 (Acquia 148, Backblaze 8, Inovalon 75) |
 | Object storage outside AWS | 2 | 3 (Backblaze 8, Comcast 5, Vantage 3) |
 | Distributed SQL internals | 2 | 2 (SingleStore 11, Yugabyte 7) |
@@ -53,6 +53,6 @@ Two topics were split in two sections each, because they are different skills th
 ## How the tags were set
 
 - The task brief says: More important when the rounds of open applications test it, Less important when a posting names it but no known round tests it, Can skip only with evidence.
-- The owner's own rule (2026-12-18, kept in the assistant's memory for this repository) is stricter on the low end: when the evidence is thin, tag by the posting. More important if an open posting names the topic, otherwise Less important. No cap on More important. "Nothing found" is a fact about the search, not proof that a test skips a topic.
+- The owner's own rule (given 2026-12-23) is stricter on the low end: when the evidence is thin, tag by the posting. More important if an open posting names the topic, otherwise Less important. No cap on More important. "Nothing found" is a fact about the search, not proof that a test skips a topic.
 - Where the two differ, the owner's rule was used. So a topic an open posting of that role names is More important for that role, even when no candidate report shows a round that tests it.
 - Study sheets are per job family, and one family holds many employers. A topic only a few employers in a family need is tagged Less important on the family sheet, and the employer card is the place to say More important for that employer. The final report lists those cards for the card reviews.

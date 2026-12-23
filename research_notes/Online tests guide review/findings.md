@@ -718,3 +718,25 @@ Apart from oat-15, which matched nothing, the set contains no coding task from t
 4. Optionally swap the stem word in the SCARCE item.
 
 Then correct the header claims, or keep them true once these are fixed.
+
+## 12. Research note and report
+
+A helper applied every row of reports a1 to a7 that touches research note 39, the report `reports/Online assessments and screening tests.md` or the 9 raw notes in `research_notes/Online assessments and screening tests/`. Each raw note now opens with a section "Corrections from the review of 2026-12-23". The 11 rows that only those files carried were checked in note 39 afterwards:
+
+| Row | Claim (short) | Status in note 39 |
+|---|---|---|
+| a2 row 9 | CoderPad's AI Assist is on by default in pads | Fixed: available in every live pad, starting on or off by the org setting and switched by the interviewer |
+| a2 row 19 | Karat's Redo: current use unconfirmed | Fixed: still offered where the employer enables it |
+| a3 row 40 | Wonderlic and PI Cognitive both More important | Fixed: Wonderlic Less important, PI Cognitive More important, as on the site |
+| a3 row 42 | Lumen doesn't name Vervoe | Fixed: Vervoe has its own More important section, with Lumen's FAQ |
+| a4 row 36 | Arctic Shores, Plum and Sova "sell similar games" | Fixed: only Arctic Shores sends game-like tasks |
+| a5 row 26 | Chakra runs on Claude | Fixed: its live interviewer runs on Claude, and OpenAI models write its plan and report |
+| a6 row 26 | Keeper's postings name assessment providers | Fixed: they mention providers without naming one |
+| a6 row 44 | Penn Foster has a video step | Fixed: recorded video interviews, no step listed |
+| a7 row 26 | Most 2026 Virginia AI bills tabled until 2027 | Fixed: the final count from the state's bill data |
+| a7 row 32 | California's privacy agency rules apply to hiring from 2026-01-01 | Fixed: hiring duties from 2027-01-01 |
+| a7 row 35 | USA Hire tests are timed | Fixed: "timed" dropped |
+
+The employer-card corrections of section 2 were then made in note 39 and the report as well: the top-five tables, and the employer lines for HackerRank, CoderPad, Karat, Codility, TestGorilla, work tasks, Criteria and personality tests, Keeper, Excel, recorded video, AI interviewers and AI rules. Note 39 ends with a section "Review 2026-12-23" that gives the counts and the main corrections.
+
+Left as they are, for their writers: two other study texts say county panels ask every candidate the same questions without naming Fairfax (the panel round of the it-gov family in `site/data/paths.js`, and the "In one minute" box of `site/data/guide/dc-tech.js`). The review found that rule only in Virginia's Policy 2.10, for state agencies.
