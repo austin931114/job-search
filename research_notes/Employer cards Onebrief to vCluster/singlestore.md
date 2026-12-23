@@ -33,7 +33,7 @@ Process in one line: recruiter or HR call, then a written assignment or sample t
 - Likely order for this requisition: recruiter or HR screen; a written assignment (sample tickets or a diagnostic report); one or two technical rounds with support engineers (database and Linux scenarios, possibly hands-on); a customer role play (sometimes inside a technical round); the hiring manager; possibly a vice president. The vice president step appears in the 2020 report only, so it may be gone.
 - All rounds are probably on video now: the role is "Remote-US" and the 2025 engineering report says the whole process was remote.
 - Plan for 4 to 8 weeks from application to offer. The 2023 reports give 4 weeks (referral) and about 60 days (no referral stated).
-- No online coding test platform (HackerRank, CodeSignal) is reported for support roles. The only coding-like item is a short log-scanning script (2017).
+- No online coding test platform (HackerRank, CodeSignal) is reported for support roles in the reports through 2023, and there are no reports either way since then. The only coding-like item is a short log-scanning script (2017).
 
 ### Gaps
 - No support-role report from 2024 to 2026, so the current steps, the assignment format and whether a vice president round remains are unconfirmed.
@@ -206,9 +206,14 @@ Less important:
 - `incident`, `reply`, `angry`, `explain` (critical outages and "explain technical concepts to a wide range of end-users").
 - `scripts` and `code-read` ("quick and dirty problem-solving" and "navigate through our code base"), `sql`, `stream` (Kafka sources for Pipelines).
 - `recruiter`, `why`, `stories`, `questions`, `offer`, `limit` (when the questions go deeper than you know).
+- `aws-core` and `survive` (the JD's "Familiarity with distributed systems and AWS/GCP" and "remove single points of failure"), `design-cloud` and `design-blocks` (the JD's bonus points for "performance bottlenecks" and "single points of failure"; no reports either way).
+- `code-puzzle` (Algorithm puzzles and small functions): no reports either way since 2023; the support reports through 2023 name only a small log-scanning script, and the JD asks for "quick and dirty problem-solving" in Python, Bash or Go, so one light session is enough.
 
-Can skip:
-- `code-puzzle` (no algorithm test reported for support), AWS service subjects such as `lambda`, `apigw`, `dynamo`, the `design-*` subjects, and the pm, dc, buying and biz groups.
+Can skip (basis given for each):
+- AWS service subjects such as `lambda`, `apigw`, `dynamo`: no reports either way, and the JD asks for AWS/GCP only at the level of how distributed services are deployed, which `aws-core` and `survive` cover.
+- The pm, dc, buying and biz groups: the JD does not name them, and no reports either way.
+
+Recheck under the no-evidence rule (2026-12-23): `code-puzzle`, `design-cloud` and `design-blocks` were listed as Can skip before; no report shows that the rounds leave them out, and the JD touches each, so they moved to Less important.
 
 Not on the site yet:
 - Distributed SQL internals: aggregators and leaves, partitions, shard keys and skew, reference tables, how a distributed join moves data.
@@ -224,7 +229,7 @@ Not on the site yet:
 ## 8. Risks for this candidate
 
 ### Takeaway
-No clearance, citizenship or on-site risk. The real risks are the hours (noon to 9 PM Eastern), a likely on-call rotation with weekends and holidays, the "4+ years of advanced customer-facing technical support" ask with no support title, and a technical bar on database internals (MySQL query tuning, distributed SQL, memory) that the CV only partly covers. A LeetCode-style timed test is not reported for support.
+No clearance, citizenship or on-site risk. The real risks are the hours (noon to 9 PM Eastern), a likely on-call rotation with weekends and holidays, the "4+ years of advanced customer-facing technical support" ask with no support title, and a technical bar on database internals (MySQL query tuning, distributed SQL, memory) that the CV only partly covers. A LeetCode-style timed test is not reported for support in the reports through 2023, and there are no reports either way since then.
 
 ### Cited Findings
 - No citizenship, clearance or public trust wording in the JD; the form asks only work authorization and sponsorship, plus Greenhouse's standard voluntary veteran survey (as of 2026-12-16). [Report 011](../../career-data/reports/011-singlestore-2026-12-16.md)
