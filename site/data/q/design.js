@@ -1829,5 +1829,141 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae": "more",
       "analyst": "more"
     }
+  },
+  {
+    "id": "design-54",
+    "t": "design",
+    "topics": [
+      "design"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "q": "A chat assistant runs on the customer's own GPU server. When ten times as many people use it at once, the dashboard shows more tokens per second in total, but users say the answers crawl. What is going on?",
+    "o": [
+      "The server runs more requests in each step, so the total rises while each user's answer flows more slowly",
+      "The dashboard must be wrong, because the total always falls when more users arrive",
+      "Under load the model writes longer answers, so each one takes more time",
+      "The KV cache now serves old answers to new users, which slows everything down"
+    ],
+    "a": [
+      0
+    ],
+    "e": "NVIDIA's serving metrics describe this trade-off: as more requests run at once, the total tokens per second rise until the GPUs are full, while the tokens per second for each user fall. So report the time to the first token and the speed for each user, not only the total.",
+    "w": [
+      "",
+      "The total rises with more requests at once, until the server is full. That is why servers batch requests.",
+      "Load does not change what the model writes. The length comes from the prompt and the limits you set.",
+      "The KV cache holds the keys and values of one request's own tokens. It does not hold answers for other users."
+    ],
+    "s": "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html",
+    "from": [
+      "question-bank-2026-12-23:FD-61"
+    ],
+    "imp": {
+      "solutions": "more"
+    }
+  },
+  {
+    "id": "design-55",
+    "t": "design",
+    "topics": [
+      "design"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "q": "A customer's prompts grew from 1,000 to 8,000 tokens, and the answers are as short as before. Which number gets clearly worse?",
+    "o": [
+      "Nothing changes, because only the output tokens take time",
+      "The time to the first token, because the whole prompt is processed before the first word",
+      "The length of the answers, because the model repeats the prompt",
+      "Only the accuracy, because a long prompt confuses the model"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The time to the first token includes the prefill, the step that reads the prompt, and longer prompts raise it because attention uses the whole input. The KV cache also keeps keys and values for every prompt token, so each request takes more GPU memory, and fewer fit in a batch.",
+    "w": [
+      "Reading the prompt takes time too. The first token waits for it.",
+      "",
+      "The answer length comes from the task and the limits you set, not from the length of the prompt.",
+      "A long prompt can hurt quality, but the change you can count on here is the wait for the first word."
+    ],
+    "s": "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html",
+    "from": [
+      "question-bank-2026-12-23:FD-60"
+    ],
+    "imp": {
+      "solutions": "more"
+    }
+  },
+  {
+    "id": "design-56",
+    "t": "design",
+    "topics": [
+      "design"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "q": "You build a model that predicts which customers cancel next month, from three years of monthly data. Which test gives an honest picture of how it will do live?",
+    "o": [
+      "Shuffle all the rows and use 5-fold cross-validation, because it uses all the data",
+      "Test on the same rows you trained on, to confirm that the model learned them",
+      "Pick 20% of the customers at random as the test set, with all their months",
+      "Train on the older months and test on the latest ones, with cleaning steps fitted on the training months only"
+    ],
+    "a": [
+      3
+    ],
+    "e": "Live, the model always predicts the future from the past, and a split by time copies that. scikit-learn's TimeSeriesSplit always tests on rows that come after the training rows. Fitting scaling or other cleaning on the training rows only keeps the test from seeing the future.",
+    "w": [
+      "Shuffled folds assume that rows do not depend on each other. With data over time, the test peeks at the future and looks better than real use.",
+      "That measures memory, not prediction, and it hides overfitting.",
+      "The training set still holds months that come after many test months, so trends from the future leak into training.",
+      ""
+    ],
+    "s": "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "from": [
+      "question-bank-2026-12-23:PD-9"
+    ],
+    "imp": {
+      "solutions": "more"
+    }
+  },
+  {
+    "id": "design-57",
+    "t": "design",
+    "topics": [
+      "design"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "q": "A cancel model scored well in testing and much worse live. Its training features were built in SQL in the warehouse, and the live features are computed in the app's own code. What is the most likely cause, and the fix?",
+    "o": [
+      "The model is too small, so train a bigger one on the same features",
+      "Training and serving skew, so build each feature in one code path or a feature store, and log the features that were served",
+      "Live users act at random, so lower the threshold until the numbers match",
+      "The test set was too large, so use a smaller one"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Google's Rules of Machine Learning name different code for training and serving as one cause of training and serving skew. Its advice: reuse code between the two, and save the features used at serving time so that you can train on them.",
+    "w": [
+      "A bigger model learns the training features even better. It does not fix features that differ live.",
+      "",
+      "Users do not act at random, and moving the threshold hides the gap instead of finding it.",
+      "A larger test set gives a more reliable number. It does not explain why the live data differs."
+    ],
+    "s": "https://developers.google.com/machine-learning/guides/rules-of-ml",
+    "from": [
+      "question-bank-2026-12-23:PD-29"
+    ],
+    "imp": {
+      "solutions": "more"
+    }
   }
 ]);

@@ -600,7 +600,7 @@
           ["Commission math", "Less important", "0 of 21 descriptions. It shows up only in Excel practice questions and exercises [[count]], and in 0 of 51 rows of the later question bank [[qb4_bank]]"],
           ["Clay, LeanData, Gong, Clari and Tableau, for sales operations", "Less important", "Named in none of the 3 postings and none of the 21 descriptions [[count]]. For GTM engineers, Clay is More important: see the topic Enrichment, signals, scoring and routing [[gtmcount qb4_bank]]"],
           ["Salesforce limits and product trivia", "Less important", "No sales operations report asks for them, but a prep site's list for Salesforce solutions architects asks about governor limits [[qb4_prepfully]]. Know the few in the topic Bulk changes without breaking production"],
-          ["A take-home for Leidos", "Less important", "0 of 4 reports and 0 of 8 postings mention one [[count]]. The 3 Leidos rows in the later bank ask about your past and why Leidos [[qb4_bank]]"],
+          ["A take-home for Leidos", "Less important", "0 of 4 reports and 0 of 8 postings mention one [[count]]. The 3 Leidos rows in the later bank are behavioral: a time you failed, why Leidos, and a difficult stakeholder [[qb4_bank]]"],
           ["Writing or pricing proposals", "Can skip", "Proposal and pricing teams do it. The Leidos posting doesn't list it, and a capture analyst posting names Pricing and Proposals as teams the analyst works with [[leidos_job capture_job]]"],
           ["The security clearance process", "Can skip", "The Leidos growth operations posting needs no clearance [[leidos_job]]"]
         ]
