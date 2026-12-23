@@ -78,7 +78,7 @@ Amazon has no preparation page for support engineers.
 | Attacks on web apps, REST next to SOAP, slow APIs, an API that says 200 but does nothing, sign-in with SAML, encryption, Step Functions, EventBridge, load balancer errors, IoT, email, caching in the app | Web guide, now 91 topics |
 | Reading an error, searching a log, undoing a change in Git, Python, JavaScript, SQL or NoSQL, short functions | Web guide, part "Code, logs and Git" |
 | A small broken script | 8 cases "find the bug" in the web guide |
-| An interviewer who takes a tool away, for example "there are no logs" | Topic "They take your tool away" in the web guide, with a table of what to use instead |
+| An interviewer who takes a tool away ("that check isn't possible here") | Topic "They take your tool away" in the web guide, with a table of what to use instead |
 | Old numbers: most prep material is older than the changes of 2025 and 2026, such as 30 minutes for a Lambda function | Topic "What changed lately" in the web guide, 16 rows. All 2,397 AWS announcements from March to December 2026 were compared with the guides. For networks, the networking guide has its own list |
 | A whole web app on Lambda (Web Functions, new in October 2026) | Its own topic in the web guide |
 | A partner's webhook that fails | Scenario in the web guide |

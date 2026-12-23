@@ -359,14 +359,9 @@
           a: "No answer arrived. It was blocked by the browser or an extension, or the connection broke." }
       ] },
     { id: "no-tool", group: "web", imp: "more", title: "They take your tool away: what you use instead",
-      what: "You name a check, and the interviewer says that it isn't possible, for example because there are no logs. One candidate for a support job at Microsoft describes it, and it's good practice for every case in this guide. [[h_ms22]]",
+      what: "You name a check, and the interviewer says that it isn't possible here. A candidate for a support job at another company describes this, and it's good practice for every case in this guide.",
       table: { head: ["They say", "Then use", "What it still tells you"],
         rows: [
-          [
-            "There are no logs from the function",
-            "Its metrics: Invocations, Errors, Throttles and Duration [[l_metrics]]",
-            "If it ran, failed, was refused or was slow"
-          ],
           [
             "You may not open the logs",
             "A test call with `aws lambda invoke --log-type Tail`, which sends up to 4 KB of its log back, in base64 [[l_logs]]",
@@ -376,6 +371,11 @@
             "Nobody can make it happen again",
             "The time and the request ID of one past failure, and the access log of that minute [[a_restvars]]",
             "Which layer answered, and what it said"
+          ],
+          [
+            "The function writes no logs",
+            "Its metrics: Invocations, Errors, Throttles and Duration [[l_metrics]]",
+            "If it ran, failed, was refused or was slow"
           ],
           [
             "It happens on a phone, without browser tools",
@@ -399,7 +399,7 @@
           ]
         ] },
       breaks: [
-        "**You insist.** \"But there must be logs.\" The case stops there.",
+        "**You insist** on the check that they took away. The case stops there.",
         "**You guess,** because the proof is gone.",
         "**You miss the clue.** A missing log means something by itself: the function never ran, its role can't write logs, or you're looking in the wrong Region or log group. [[l_exec]]",
         "**You don't say what you lose.** A metric shows that something failed, but not why."
@@ -409,7 +409,7 @@
         "Answer in three steps: \"Fine, then I'd use this. It tells me that. What I lose is the exact error.\"",
         "Know one way in for each layer: browser, network, API, function and database."
       ],
-      q: "One of our functions fails, and it leaves no logs at all. What now?",
+      q: "A customer's function should have run, but there's nothing in CloudWatch Logs. What now?",
       a: "I'd start with the missing logs, because they're a clue. Either the function never ran, or its role may not write logs, or I'm looking in the wrong place: another Region, another log group, or a few minutes too early. The metrics work without logs. So I'd look at invocations, errors, throttles and duration for that minute. No invocations and no throttles means that the problem sits in front of the function, for example a missing permission. Throttles mean that there was no free capacity. A duration that ends exactly at the time limit usually means that it waited for something, or had too much to do. Then I'd ask their team to send one test event, and I'd compare it with a call that works. I'd get the logging fixed on the way, so that the next failure isn't silent. In a support case you often can't see the customer's screen at all. So I'd ask for one small test at a time, and compare the answers.",
       basis: "know",
       next: [

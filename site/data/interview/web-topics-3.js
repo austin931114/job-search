@@ -509,7 +509,8 @@
       breaks: [
         "**The average hides the problem.** Use p99, the time that 99 of 100 calls beat. [[o_stats]]",
         "**An alarm on a count.** 50 errors is a lot at night and nothing at noon. Use a rate: errors divided by calls.",
-        "**No data isn't good news.** If the function is never called, there are no errors either."
+        "**No data isn't good news.** If the function is never called, there are no errors either.",
+        "**An error that the code caught.** If the function catches a problem and answers 500 itself, Lambda counts a success, and Errors stays at 0. So look at the API's 5XX metric too. [[l_apigw a_metrics]]"
       ],
       checks: ["Put metrics from different layers on one graph with the same time axis. See which one moved first."],
       q: "Which alarms would you set for a web app on API Gateway and Lambda?",

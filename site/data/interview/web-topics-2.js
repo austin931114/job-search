@@ -278,17 +278,23 @@
           ["have the same kind of input", "Bad input", "The same event fails every time"],
           ["sit in one log stream", "Leftover state", "Other streams are clean"],
           ["handle work that was done before", "Retries", "The same request ID, message ID or order number twice"],
-          ["run in one subnet, or fail on every call out to the internet", "Network", "`ETIMEDOUT` in the log"],
-          ["all show the same version number", "Two versions live", "The `START` line"]
+          ["run in one subnet, or fail on every call out to the internet", "Network", "`ETIMEDOUT` or `Read timed out` in the log"],
+          ["all show the same version number", "Two versions live", "The `START` line"],
+          [
+            "look fine to Lambda, and Errors stays at zero",
+            "The code caught its own error and answered 500, or its reply has the wrong shape",
+            "The function's log next to the API's access log [[l_apigw]]"
+          ],
+          ["hit many functions at the same moment", "Trouble on AWS's side", "The AWS Health Dashboard [[health_dash]]"]
         ] },
       breaks: [
         "**Timeout too close to the normal run time.** The function normally takes 2.5 seconds and the limit is 3 seconds, the default. Any small delay pushes a few calls over the line. [[l_timeout]]",
         "**Cold starts.** A cold start is the extra setup time when Lambda makes a new copy of your function: load the code, start the language, run the code outside the handler (the function Lambda calls). It takes from under 100 ms to over 1 second. [[l_env]]",
-        "**Memory pressure.** The default is 128 MB. A normal input fits. A large image or a long file doesn't, and the process dies. [[l_memory l_exec]]",
+        "**Memory pressure.** The default is 128 MB. A normal input fits. A large image or a long file doesn't, and the process dies. Or a little data stays behind after every call, until that copy is full. [[l_memory l_exec bl_memgrow]]",
         "**Throttling: the account limit or reserved concurrency.** By default, your account can run 1,000 calls at once in each Region, shared by all functions. A new account may start lower. Reserved concurrency gives one function its own share, and that share is also its maximum. A number that's too low blocks good calls. [[l_limits l_reserved]]",
         "**A slow or failing downstream service.** \"Downstream\" means what your function calls: a database, another AWS service, a partner's API. Two classics: the database runs out of connections, and an outside API has a rate limit (a cap on calls per second).",
-        "**Bad input that only some events have.** Most events have the field. A few have it empty, in the wrong type, much larger, or with an odd character. For example, S3 sends file names with spaces and symbols encoded, so the code looks for a file that doesn't exist. [[l_exec]]",
-        "**State left in the environment between calls.** Lambda keeps a copy alive and uses it again. Global variables, open connections, files in `/tmp` and unfinished background work are all still there on the next call. [[l_env]]",
+        "**Bad input that only some events have.** Most events have the field. A few have it empty, in the wrong type, much larger, or with an odd character. Size alone can be enough: a call that waits for its answer carries at most 6 MB in and 6 MB out. [[l_limits]] For example, S3 sends file names with spaces and symbols encoded, so the code looks for a file that doesn't exist. [[l_exec]]",
+        "**State left in the environment between calls.** Lambda keeps a copy alive and uses it again. Global variables, open connections, files in `/tmp` and unfinished background work are all still there on the next call. So is a saved password that somebody has changed since. [[l_env l_secrets2]]",
         "**Retries and duplicate events.** Something calls your function a second time with the same event. If the first try did half the work, the second try fails on \"already exists\", or does the work twice.",
         "**Async calls, dead-letter queues and destinations.** Async means the caller hands over the event and doesn't wait. S3 and SNS work this way. [[l_asyncinv]] If the code fails, Lambda tries 2 more times: after 1 minute, then after 2 more. If the function is throttled, Lambda keeps trying for up to 6 hours. [[l_async]]",
         "**One bad message fails the whole batch.** From an SQS queue, Lambda takes messages in groups called batches. If the function throws an error, the whole batch goes back on the queue, including the messages that worked. [[l_sqs]]",
@@ -296,7 +302,7 @@
         "**Two versions are live.** An alias is a name that points to a version of the function. It can split traffic, for example 90% to version 1 and 10% to version 2. If version 2 has the bug, about 10% of calls fail. [[l_alias]]"
       ],
       checks: [
-        "**Size it.** When did it start? What share of calls fail? One caller or all? Was anything released just before?",
+        "**Size it.** When did it start? What share of calls fail? One caller or all? Was anything released just before? Does the AWS Health Dashboard, AWS's public status page, show trouble in this Region? [[health_dash]]",
         "**Look at four metrics on one graph:** Errors, Throttles, Duration (choose Maximum) and ConcurrentExecutions (choose Maximum). Concurrency is the number of calls running at the same moment. [[l_metrics]]",
         "**Read the REPORT line of a failed call.** Lambda writes one at the end of every call, with the time and memory it used. [[l_logs]]",
         "**Put 5 failed calls next to 5 good ones.** Use the table above to spot what the bad ones share.",
@@ -304,7 +310,7 @@
         "**Stop the harm, fix the cause, add an alarm.** Then handle the events that were missed."
       ],
       q: "About 2 in 100 calls to a function fail. How do you find out why?",
-      a: "Something is different about the calls that fail, so my job is to find what they have in common. I'd start with the metrics. If Throttles is up, the code never ran, and I'd look at concurrency. If Errors is up, it ran and failed, so I'd open the logs. The REPORT line gives me the duration and memory for each call. If the failures all stop at the timeout, something is slow. If memory is at the limit, the input is probably bigger than usual. Then I'd put a few failed calls next to a few good ones. Same input shape? Same log stream? Same time of day? If they all wait on the database, I'd check its connection count. If one event fails every time I replay it, it's the data. Once I had the cause, I'd fix it, replay the events that failed, and add an alarm.",
+      a: "Something is different about the calls that fail, so my job is to find what they have in common. I'd start with the metrics. If Throttles is up, the code never ran, and I'd look at concurrency. If Errors is up, it ran and failed, so I'd open the logs. The REPORT line gives me the duration and memory for each call. If the failures all stop at the timeout, something is slow. If memory is at the limit, the input is too big, or something stays in memory between calls. Then I'd put a few failed calls next to a few good ones. Same input shape? Same log stream? Same time of day? If they all wait on the database, I'd check its connection count. If one event fails every time I replay it, it's the data. Once I had the cause, I'd fix it, replay the events that failed, and add an alarm.",
       basis: "know" },
     { id: "lam-causes", group: "lambda", imp: "more", title: "The 12 usual causes: proof and fix",
       what: "Each cause leaves its own trace in the metrics or the log. Match the trace first, because the fixes are very different.",
@@ -313,7 +319,7 @@
           [
             "**Timeout too close to the normal run time**",
             "Duration (Maximum) is flat, right at the timeout. The log says `Task timed out after 3.00 seconds`, or the REPORT line says `Status: timeout`. Timeouts count in Errors. [[l_env l_metrics]]",
-            "Find out what's slow first. Then set the timeout above the slowest normal run. The maximum has been 30 minutes since November 2026. Older material says 15. [[l_timeout l_30]]"
+            "Find out what's slow first. Then set the timeout above the slowest normal run. For a function that runs on demand, the maximum has been 30 minutes since November 2026. Older material says 15. [[l_timeout l_30]]"
           ],
           [
             "**Cold starts**",
@@ -322,17 +328,17 @@
           ],
           [
             "**Memory pressure**",
-            "On the REPORT line, `Max Memory Used` equals `Memory Size`. The status may read `error` with `Runtime.ExitError`. That only says the process quit, so compare the two memory numbers to be sure. [[l_logs l_env]]",
+            "On the REPORT line, `Max Memory Used` equals `Memory Size`. The status may read `error` with `Runtime.ExitError`. That only says the process quit, so compare the two memory numbers to be sure. Does `Max Memory Used` climb from call to call in one log stream? Then something stays in memory. [[l_logs l_env bl_memgrow]]",
             "Raise the memory. Read large files in parts instead of all at once. Check the size of the input before you start."
           ],
           [
             "**Throttling: the account limit or reserved concurrency**",
-            "The Throttles metric is above 0. The caller sees error 429 `TooManyRequestsException`. There's no log line, because the code never ran. Throttles aren't counted in Errors or Invocations. The error names the limit: `ConcurrentInvocationLimitExceeded` is the account's, `ReservedFunctionConcurrentInvocationLimitExceeded` is the function's own. [[l_metrics l_api]]",
+            "The Throttles metric is above 0. A program that calls Lambda directly sees error 429 `TooManyRequestsException`. Behind API Gateway, the user sees a 500. [[l_apigw]] There's no log line, because the code never ran. Throttles aren't counted in Errors or Invocations. The error names the limit: `ConcurrentInvocationLimitExceeded` is the account's, `ReservedFunctionConcurrentInvocationLimitExceeded` is the function's own. [[l_metrics l_api]]",
             "Work out the need: calls per second times seconds per call. 200 calls a second at 2 seconds each needs 400. Then raise the reserved number, ask AWS for a higher account limit, or make each call shorter. [[l_conc]]"
           ],
           [
             "**A slow or failing downstream service**",
-            "Duration climbs before errors do. The log shows `too many connections`, a 429 from the partner, or a connection timeout. If the code reports its calls to X-Ray, you see one long step. [[x_lambda]]",
+            "Duration climbs before errors do. The log shows `Too many connections` (MySQL), `too many clients already` or `remaining connection slots are reserved` (Postgres), a 429 from the partner, or a connection timeout. If the code reports its calls to X-Ray, you see one long step. [[x_lambda]]",
             "Create the database connection outside the handler, so later calls reuse it. Put RDS Proxy in front, a service that shares a small set of connections among many copies. For an API limit, retry with growing waits and cap the function's concurrency. [[l_best l_rds k_retry]]"
           ],
           [
@@ -348,7 +354,7 @@
           [
             "**Retries and duplicate events**",
             "When Lambda itself retries, the same request ID shows up again. When a client or a queue sends the work again, the request ID is new. So also look for the same message ID or order number twice. [[l_logs]]",
-            "Make the code idempotent. Look up the event's unique ID before you start. Save it in the same database transaction as the work, so that both are saved or neither is. If the ID comes in again, return the saved result. [[l_best b_idem]]"
+            "Make the code idempotent. Look up the event's unique ID before you start. Save it in the same database transaction as the work, so that both are saved or neither is. Let the table refuse the same ID twice, because two copies can arrive at the same moment. If the ID comes in again, return the saved result. [[l_best b_idem pt_idem]]"
           ],
           [
             "**Async calls, dead-letter queues and destinations**",
@@ -362,7 +368,7 @@
           ],
           [
             "**VPC networking and NAT**",
-            "`ETIMEDOUT` or `Task timed out` with no reply at all. If only some calls fail, compare the function's subnets. One may lack the route to the NAT gateway, or its network ACL (a subnet's firewall) may block the reply ports 1024 to 65535. [[l_vpc l_net]]",
+            "`ETIMEDOUT`, `Read timed out` or `Task timed out`, with no reply at all. If only some calls fail, compare the function's subnets. One may lack the route to the NAT gateway, or its network ACL (a subnet's firewall) may block the reply ports 1024 to 65535. [[l_vpc l_net]]",
             "Compare the route table and network ACL of each subnet. Then check that the function's security group, its own firewall, lets traffic out. For S3 and DynamoDB, a gateway endpoint gives a private route with no NAT. [[v_gwe]]"
           ],
           [
@@ -373,13 +379,13 @@
         ] },
       breaks: [
         "**Timeout too close to the normal run time.** If API Gateway is in front, the caller stops waiting sooner: after 29 seconds by default on a REST API, and after 30 on an HTTP API. A longer Lambda timeout won't help that caller. [[a_limits a_httpq]]",
-        "**Cold starts.** A cold start alone makes a call slow, not wrong. But setup normally has its own 10-second limit. If it takes longer, Lambda runs it again inside the first call, and then that time counts. A function with a 3-second timeout can then time out. [[l_env l_invoke]]",
+        "**Cold starts.** A cold start alone makes a call slow, not wrong. But setup normally has its own 10-second limit. If it takes longer, Lambda runs it again inside the first call, and then that time counts. A function with a 3-second timeout can then time out. The log shows it in an `INIT_REPORT` line with `Status: timeout`. [[l_env l_invoke]]",
         "**Memory pressure.** CPU grows with memory. A function that's short of memory is often slow too, so the same cause can show up as timeouts. [[l_memory]]",
         "**Throttling.** One busy function can use up the shared 1,000 and throttle a different one. A very sudden jump can throttle too, because each function can only add 1,000 copies every 10 seconds. [[l_scale]]",
         "**A slow or failing downstream service.** Set a timeout on every outgoing call, shorter than the function's own timeout. Then you get a clear error with a name instead of `Task timed out`. [[b_retry]]",
         "**Bad input that only some events have.** Log the event's ID and size, never passwords or personal data.",
         "**State left in the environment between calls.** A crash or timeout makes Lambda reset the copy, but `/tmp` isn't cleared. Also, Lambda closes connections that sit idle. Using one again gives a connection error, so let the client reconnect. [[l_env l_best]]",
-        "**Retries and duplicate events.** Who retries depends on the caller. Lambda doesn't retry a call that waits for an answer, so the client does. Lambda does retry async events and queue messages. [[l_retries]]",
+        "**Retries and duplicate events.** Who retries depends on the caller. Lambda doesn't retry a call that waits for an answer. That's up to the caller: the AWS SDKs retry some errors, and API Gateway never retries. Lambda does retry async events and queue messages. [[l_retries l_apigw]]",
         "**Async calls.** Without one of these, the event is gone after the last try. The caller got a 202 \"accepted\" and never hears about it. [[l_async l_api]]",
         "**One bad message fails the whole batch.** Add a dead-letter queue with `maxReceiveCount` of 5 or more, so one bad message doesn't go round forever. [[l_sqscfg]]",
         "**VPC networking and NAT.** A NAT gateway can run out of ports at peak time. Its ErrorPortAllocation metric goes above 0. It also drops connections that are idle for 350 seconds, so an old saved connection fails on its next use. [[v_nat v_natm]]"
@@ -396,7 +402,11 @@
       what: "Lambda reports in two places: metrics in CloudWatch, and a REPORT line at the end of each call's log. Together they tell a timeout, a crash, a refused call and a cold start apart.",
       table: { head: ["Metric", "What it counts", "What it points to"],
         rows: [
-          ["Errors", "Calls that ran and failed, timeouts included", "Code, input, timeout, downstream"],
+          [
+            "Errors",
+            "Calls that crashed, threw an error or timed out. If the code catches the error and answers 500 itself, Lambda counts a success",
+            "Code, input, timeout, downstream"
+          ],
           ["Throttles", "Calls refused before they ran", "The account limit or reserved concurrency"],
           ["Duration", "Time your code ran, without the cold start", "Timeouts, slow downstream. Use Maximum or p99 (the slowest 1 in 100)"],
           ["ConcurrentExecutions", "Calls running at the same moment", "How close you are to the limit. Use Maximum"],
