@@ -131,11 +131,11 @@ In order of importance:
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the AI-tools round is reported for engineers only ([24]); no reports either way for support, so ask for each round's AI rule in writing.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no support reports either way; the posting names no algorithms; a 2025 Senior Software Engineer screen had an easy one ([18]), and a 2026 prep site says CircleCI asks fewer of them than many companies ([24]).
 
-Missing from the site (checked again on 2026-12-23 against site/data, which gained 22 subjects that day; none covers these):
+Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the industry guide added that day):
 - Supporting a customer's self-hosted install: what a support bundle collects, and how to read it for a CircleCI server install that fails on Kubernetes: no subject; no match for support bundle or self-hosted (`k8s` covers Helm only).
 - iOS builds and code signing: certificates, provisioning profiles, keychains on a CI machine and Fastlane match: no subject; no match for code signing, provisioning profile or Fastlane (`mobile` covers push messages, not signing).
-- CircleCI's own concepts: config.yml, orbs, executors (Docker, machine, macOS, Windows, Arm), contexts, workflows, credits and self-hosted runners: no match for orb or runner; CircleCI appears only in the online test guide and a career-move topic (`pipeline` uses GitHub Actions and Jenkins).
-- CVE triage, a nice to have in the posting: read a CVE (a public vulnerability record) and decide whether a customer's build image is affected: no subject; CVE appears only in one glossary term, Amazon Inspector.
+- CircleCI's own concepts: config.yml, orbs, executors (Docker, machine, macOS, Windows, Arm), contexts, workflows and self-hosted runners: no match for orb or runner. CircleCI appears only in the online test guide, a career-move topic and the industry guide added on 2026-12-23, which gives its price in credits a minute (`pipeline` uses GitHub Actions and Jenkins).
+- CVE triage, a nice to have in the posting: read a CVE (a public vulnerability record) and decide whether a customer's build image is affected: no subject teaches it. CVE appears in one glossary term (Amazon Inspector) and in the industry guide added on 2026-12-23 (site/data/interview/industry-sec.js), which explains the CVE and KEV lists and which flaws to fix first, not how to check a build image.
 
 ## Gaps and how to answer them (Less important)
 

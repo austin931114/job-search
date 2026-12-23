@@ -38,33 +38,35 @@ Typical: 2 or 3 rounds; about 2 weeks in one 2021 report, and about 4 weeks for 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- Reported: no questions. One candidate said the process felt rushed and the recruiter stopped replying ([10] [candidate reports only, 1 of about 5]).
+- Reported: no questions for the recruiter. A 2021 Data Migration Engineer's first round covered work history and the job's basics ([16] [candidate reports only; old; different role]). One candidate said the process felt rushed and the recruiter stopped replying ([10] [candidate reports only, 1 of about 6]).
 - Likely questions [inferred from JD]: your no-code and Asana experience; PMO or healthcare background; years of experience (3 to 5 required, 5 or more preferred); pay. The posted base is $125,000 to $145,000 (as of 2026-12-17; [1]). If asked for a number, give the same number you gave on the form (see the tracker note).
 - Follow-up depth: not reported.
 - A strong answer: lead with automation that saved measured time (support processing time down 90% at Volvo Cars, validation time down 50% at Stampin' Up!), requirements turned into specs as product owner at Proptimal, and BI dashboards for KPI tracking at Aden; then say plainly that Asana AI Studio is new to you [2].
 
 ### Hiring manager, likely the Senior Director, ePMO (More important)
-- Reported for a project manager candidate: how you handled a general work situation, and which project methods you use (Sep 2024; [10] [candidate reports only, 1 of about 5]).
+- Reported for project manager candidates: how you handled a general work situation, and which project methods you use (Sep 2024); which project method you use, asked again in January 2026 ([10] [candidate reports only, 2 of about 6]).
+- Round not shown, for a data role (2021): scenario questions, and how many gigabytes or terabytes of data you have handled ([16] [candidate reports only; old; different role]).
 - What the posting asks (as of 2026-12-17; [1]): design, configure, test and deploy workflows with Asana AI Studio, AI Teammates, rules and integrations; automate project intake, risk identification, executive reporting and process compliance, with exceptions flagged for review; monitor accuracy, adoption and value; gather requirements, map workflows and find manual steps and bottlenecks; write functional requirements and acceptance criteria; keep a prioritized backlog; analyze portfolio performance, resource use, delivery metrics and risks; build dashboards and scorecards; set baselines (time saved, manual effort, throughput, costs avoided); set data quality rules and exception reports in Asana; manage access and oversight for AI workflows.
 - Likely questions [inferred from JD]: how you would automate project intake and send exceptions to a person; how you set a baseline and prove time saved; a dashboard you built and who used it; how you gather requirements when stakeholders disagree; how you control access and review for AI workflows [2] [15].
-- Follow-up depth: not reported. The Sep 2024 project manager questions were general (a work situation, project methods), and a project manager review dated 2026-01-28 called the difficulty average ([10] [candidate reports only, 2 of about 5]).
+- Follow-up depth: not reported for this role. The project manager questions were general (a work situation, project methods), a project manager review dated 2026-01-28 called the difficulty average, and the 2021 data role was asked for numbers (data volume) and scenario answers; no chains of follow-up questions were found ([10] [16] [19] [candidate reports only]).
+- On the method question: name the method your Proptimal team really used, why it fit, and when you would choose another; Agile, Scrum and requirements gives the terms.
 - A strong answer: map the process as it runs today, count the manual steps and the time they take (the baseline), design the rules and the review step, pilot with one team, and report before and after numbers. Tie it to "[Agentic] Human-in-the-loop LLM agent at Proptimal" for review steps and to "[Reporting] KPI dashboards for Aden" for dashboards.
 - More important, healthcare rules: no reports either way. The posting names healthcare technology experience as a plus, and it asks you to keep access controls and oversight on AI workflows [1]. It names no privacy rule. Know what ELLKAY sells (see Company facts) and what HIPAA means for project data, which a third-party guide flags for ELLKAY project roles ([11], an aggregator).
 
 ### Case or working session (More important)
-- No reports either way: none is reported. The posting names workflow design and testing and dashboards for leaders, so a working session or case on an Asana workflow or a dashboard is possible [1] [inferred from JD].
+- No reports either way: none is reported. The posting names workflow design and testing and dashboards for leaders, so a working session or case on an Asana workflow or a dashboard is possible [1] [inferred from JD]. Ask the recruiter whether an exercise comes before the director round [19].
 - Follow-up depth: not reported.
 - Asana facts to know: AI Studio is Asana's no-code builder for AI-powered workflows. AI Teammates are agents announced in 2025 (2025-09-25, per a search summary) that show their step-by-step plan and take feedback, with admin controls over data access, permissions and credits; Asana's release says they are in beta, with general availability expected in the first quarter of its fiscal year 2027 ([12] [13]). An Asana forum post, seen as a search summary, limited the beta to AI Studio Pro customers ([14]).
 - Prepare [inferred from JD]: the intake workflow from the 15-minute version, plus one scorecard for executives: which projects are on track, where risks are growing, and whether a process change worked [1]. The evaluation suggests trying Asana's AI Studio material before an interview [2]. Whether a free plan includes AI Studio was not checked, and any account would be one you create yourself.
 
 ### Director round (More important)
-- Reported: a director after the hiring manager, with nothing on its content ([10] [candidate reports only, 1 of about 5]). No reports either way on its content, but the posting prefers experience presenting recommendations to senior leaders, which a director round is likely to test [1] [inferred from JD].
+- Reported: a director after the hiring manager, with nothing on its content ([10] [candidate reports only, 1 of about 6]). No reports either way on its content, but the posting prefers experience presenting recommendations to senior leaders, which a director round is likely to test [1] [inferred from JD].
 - Follow-up depth: not reported.
 - Prepare [inferred from JD]: results, cost and risk in a few sentences, and one recommendation you made to senior leaders and what changed [1].
 
-### Online test (Less important)
-- No reports either way: none is reported (as of 2026-12-23; [10]), and the posting names none [1]. Ask the recruiter whether a test or exercise comes before the case.
-- Follow-up depth: not reported.
+### Written or online test (Less important)
+- Not reported for this role. A 2021 Data Migration Engineer took a technical written test after a first round on work history; its topics were not shown ([16] [candidate reports only; old; different role]). Changed on 2026-12-23: this card said no test was reported at ELLKAY, which is no longer accurate. The report is old and for an engineering role, so it does not show that the analyst loop has a test, and the posting names none [1]; that is why the tag stays Less important. Ask the recruiter whether a test or exercise comes before the case.
+- Follow-up depth: not reported; the topics of the 2021 test are unknown [16].
 
 ## Values and the behavioral round (Less important)
 

@@ -301,7 +301,7 @@ window.SUBJECTS = [
 
   { id: 'db', name: 'SQL and databases', list: [
     { id: 'sql', name: 'SQL', can: 'Write a join, a grouping and a window function that you can trust, and say how you checked the total.',
-      read: 'db#joins db#grouping db#window bi#sql coding#having coding#fanout coding#dates coding#nth coding#latest coding#speed coding#islands coding#selfjoin coding#debug coding#strings coding#state', deeper: 'dai-sql ana-sql sol-sql', cases: 'db#s-revenue db#s-credits', links: [['SQL exercises, all roles', 'scenarios.html?types=sql&scope=all']], all: 'sql', term: 'half-open-range' },
+      read: 'db#joins db#grouping db#window bi#sql coding#having coding#fanout coding#dates coding#nth coding#latest coding#speed coding#islands coding#selfjoin coding#debug coding#strings coding#state coding#history', deeper: 'dai-sql ana-sql sol-sql', cases: 'db#s-revenue db#s-credits', links: [['SQL exercises, all roles', 'scenarios.html?types=sql&scope=all']], all: 'sql', term: 'half-open-range' },
     { id: 'db-slow', name: 'Slow queries, plans and indexes', can: 'Go from "the database is slow" to one query, read its plan, and choose an index.',
       read: 'db#slowcase db#plans db#indexes db#cpu db#stats db#nplus1', cases: 'db#s-lookup db#s-onecustomer db#s-today db#s-nplus1 db#s-cpuquiet db#s-upgradeslow web#r06 support#s-index', topics: 'databases sql', find: '\\bslow|query plan|\\bindex|EXPLAIN|full (table )?scan|statistics|sequential' },
     { id: 'db-locks', name: 'Locks and transactions', can: 'Find who blocks whom, and explain a deadlock and the isolation levels.',
@@ -322,7 +322,7 @@ window.SUBJECTS = [
 
   { id: 'data', name: 'Data and analytics', list: [
     { id: 'reconcile', name: 'When two numbers disagree', can: 'Agree on the meaning first, compare row by row, and put a figure on every cause.',
-      read: 'bi#reconcile bi#p-numbers', deeper: 'ae-rec', also: 'design#reconcile', cases: 'bi#s-gap bi#s-twofees bi#s-36 bi#s-25025 bi#s-tenleft se#ss-16 support#s-daily', all: 'reconcile' },
+      read: 'bi#reconcile bi#p-numbers coding#reconcile', deeper: 'ae-rec', also: 'design#reconcile', cases: 'bi#s-gap bi#s-twofees bi#s-36 bi#s-25025 bi#s-tenleft se#ss-16 support#s-daily', all: 'reconcile' },
     { id: 'model', name: 'Data modeling', can: 'Say what one row means, build a star, and keep the history of a changed address.',
       read: 'bi#star bi#scd design#datamodel bi#p-models dataeng#method dataeng#rides dataeng#bookings dataeng#subs dataeng#fitness dataeng#supply dataeng#bridge dataeng#sqlmodel dataeng#scd2 dataeng#cumulative', deeper: 'dai-mod', cases: 'bi#s-inuse', all: 'modeling' },
     { id: 'metrics', name: 'Metric definitions and SaaS numbers', can: 'Define a metric so that two people get the same number, and explain MRR, churn and retention.',
@@ -370,9 +370,9 @@ window.SUBJECTS = [
 
   { id: 'code', name: 'Coding', list: [
     { id: 'code-data', name: 'Practical code on messy data', can: 'Read a messy file, join and count it, and talk while you work.',
-      read: 'se#coding web#code-python bi#code coding#plain coding#etl coding#bigfile coding#api coding#pandas coding#classes coding#stages', deeper: 'sol-code dai-py sup-ch-code', links: [['Scripts to write, with checked answers', 'scenarios.html?types=script&scope=all']], rest: 'livecoding python' },
+      read: 'se#coding web#code-python bi#code coding#plain coding#etl coding#bigfile coding#api coding#pandas coding#classes coding#stages coding#service coding#apibuild', deeper: 'sol-code dai-py sup-ch-code', links: [['Scripts to write, with checked answers', 'scenarios.html?types=script&scope=all']], rest: 'livecoding python' },
     { id: 'code-puzzle', name: 'Algorithm puzzles and small functions', can: 'Get from a slow idea to a better one out loud, with a few patterns.',
-      read: 'devops#coding se#algo web#code-write web#code-cs devops#sre-patterns devops#sre-wildcard coding#hashmap coding#twoptr coding#window coding#intervals coding#heap coding#bfs coding#backtrack coding#tree coding#greedy coding#lru coding#ratelimit', term: 'lru-cache', topics: 'livecoding python', find: 'algorithm|two pointers|sliding window|hash (map|table)|\\bgraph\\b|breadth|binary search|O\\(|big[- ]O|puzzle|recurs|\\bheaps?\\b|heapq|top k\\b' },
+      read: 'devops#coding se#algo web#code-write web#code-cs devops#sre-patterns devops#sre-wildcard coding#hashmap coding#twoptr coding#window coding#intervals coding#heap coding#bfs coding#backtrack coding#tree coding#greedy coding#lru coding#ratelimit coding#aitasks', term: 'lru-cache', topics: 'livecoding python', find: 'algorithm|two pointers|sliding window|hash (map|table)|\\bgraph\\b|breadth|binary search|O\\(|big[- ]O|puzzle|recurs|\\bheaps?\\b|heapq|top k\\b' },
     { id: 'code-read', name: 'Read and repair code you did not write', can: 'Read an error from the right end, and find the bug in twenty lines.',
       read: 'web#code-read se#unfamiliar psk-review coding#debugrepo coding#review', topics: 'livecoding python web scripts', find: 'traceback|stack trace|exception|\\bbug\\b|KeyError|TypeError|ValueError|did not write|unfamiliar|what does this (code|function)|breakpoint|debug' },
     { id: 'langs', name: 'Languages in the posting that you do not use yet', can: 'Answer "do you know Java?" honestly, and explain the main ideas of Java, JavaScript and Go in plain words.',

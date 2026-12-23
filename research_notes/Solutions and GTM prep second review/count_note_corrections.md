@@ -2,7 +2,7 @@
 
 This file records every correction that the second review of 2026-12-23 found in the three count notes of the first pass: `coverage_se_presales.md`, `coverage_fde_implementation.md` and `coverage_sales_revops.md`, in [Solutions and GTM prep verification](../Solutions%20and%20GTM%20prep%20verification/). Those notes belong to an earlier research request, so that folder is kept as it was written on 2026-12-23, and the notes in it are not changed. Where a count note and this file disagree, this file wins. The site already uses the corrected counts.
 
-**How the entries were made.** A script copied each text as written and each corrected text from the fix blocks of the review notes in this folder, and the reason and source from the verification row that each fix names. Where a review names a place in a count note but gives no replacement text, the entry says so, and its corrected text was written for this file from that review's facts. Line numbers are those of the count notes on 2026-12-23. "The sheets review, section 4" is the list of count note items outside its scope in section 4 of [sheets_and_note36_check.md](sheets_and_note36_check.md). Entries are in the order of their lines in each note.
+**How the entries were made.** A script copied each text as written and each corrected text from the fix blocks of the review notes in this folder, and the reason and source from the verification row that each fix names. Where a review names a place in a count note but gives no replacement text, a script copied the text as written from the count note, and the corrected text was written for this file from that review's facts; the entry says so. Line numbers are those of the count notes on 2026-12-23. "The sheets review, section 4" is the list of count note items outside its scope in section 4 of [sheets_and_note36_check.md](sheets_and_note36_check.md). Entries are in the order of their lines in each note.
 
 ## coverage_se_presales.md
 
@@ -62,7 +62,7 @@ working with an account manager on sell-to and sell-through goals
 
 ### RA-30, and the sheets review, section 4: the founder or CEO call, "usually first"
 
-- **Fix ID:** RA-30 in [revops_rounds_gtm_check.md](revops_rounds_gtm_check.md) (row N-5, Partly right). The list in section 4 of [sheets_and_note36_check.md](sheets_and_note36_check.md) names the same line (the founder call "usually first"), with its facts in row N-34
+- **Fix ID:** RA-30 in [revops_rounds_gtm_check.md](revops_rounds_gtm_check.md) (row N-5, Partly right). The list in section 4 of [sheets_and_note36_check.md](sheets_and_note36_check.md) names the same line (the founder call "usually first"), with its facts in row N-34.
 - **Place:** section 6, GTM table, row "Founder, CEO or executive call"; line 197
 
 As written:
@@ -101,7 +101,7 @@ Corrected:
 Employer: [blog, 2018, archived copy](https://web.archive.org/web/20260123113502/https://www.honeycomb.io/blog/observations-on-the-enterprise-of-hiring). The live blog page and the 2021 talk slides both returned 404 on 2026-12-23.
 ```
 
-- **Same links elsewhere:** RE-51's reason refers to the rows on debugging (line 64) and take-homes (line 69), which cite the same two links. The review gives no replacement text for them; read their Honeycomb sources as the archived copy above
+- **Same links elsewhere:** RE-51's reason refers to the rows on debugging (line 64) and take-homes (line 69), which cite the same two links. The review gives no replacement text for them; read their Honeycomb sources as the archived copy above.
 - **Reason:** The note's rows on debugging and take-homes cite the same two dead links. Row V-142 (Outdated): Both links return 404; the archived copy of the blog opens (V-06).
 - **Source:** https://web.archive.org/web/20260123113502/https://www.honeycomb.io/blog/observations-on-the-enterprise-of-hiring
 
@@ -127,7 +127,7 @@ Corrected:
 
 ### Rows V-80 and P-1 of the enablement review: the enablement counts
 
-- **Fix ID:** none. Rows V-80 (again) and P-1 in [enablement_roles_check.md](enablement_roles_check.md) (Partly right, Cannot verify) find the problem but propose no change to the count note
+- **Fix ID:** none. Rows V-80 (again) and P-1 in [enablement_roles_check.md](enablement_roles_check.md) (Partly right, Cannot verify) find the problem but propose no change to the count note.
 - **Place:** section 4, the takeaway (line 412), the first two rows of the table of similar enablement jobs (lines 432 and 433) and the recommended tags (lines 443 and 444)
 
 As written (line 412):
@@ -139,11 +139,12 @@ In 12 reports and sources for similar enablement jobs, two items lead, at 4 of 1
 Corrected (written for this file from rows V-80 and P-1):
 
 ```text
-In 12 reports and sources for similar enablement jobs, two items lead, at 4 of 12 each: a teaching session, and an AI or low-code build that you explain. These 12 sources are Glassdoor and Reddit excerpts that cannot be reopened, so the counts could not be checked again. Readable sources add no interview evidence: 0 of 11 enablement postings open on 2026-12-23 print a teaching session, a teach-back or a presentation. 8 of the 11 include training other people.
+In 12 reports and sources for similar enablement jobs, two items lead, at 4 of 12 each. The 12 sources are review excerpts on Glassdoor and Reddit, which refuse automated reads, so the counts could not be checked again on 2026-12-23. Readable sources add no interview evidence: none of 11 enablement postings open on 2026-12-23 prints a teaching session, a teach-back or a presentation, but 8 of them include training other people. The two items:
 ```
 
+- **Tags:** the More important tags on lines 443 and 444 stand: row V-80 (again) finds that they follow the guide's quarter rule on these counts. Read their counts with the caveat above.
 - **Reason:** Row V-80 (again) (Partly right): The tag follows the guide's quarter rule on the note's own counts (4 of 12, 33%), as V-80 found. But the 12 sources are review excerpts on Glassdoor and Reddit, which refuse automated reads, so the counts could not be checked again. Readable sources add no interview evidence: 0 of 11 postings and 0 of 2 employer hiring pages print a teaching session, a teach-back or a presentation; OVHcloud's FAQ prints a practical assessment if the role needs one, without saying what it is. Readable postings do show that teaching is part of the job: 8 of 11 include training other people. The fde sheet sends every enablement title to this topic first, so More stays right for those readers; the why should add what the postings show (RX2-2). Row P-1 (Cannot verify): The counts match coverage_fde section 4, as V-75 found for the topic, but rest on the same unreadable excerpts. No readable source gives a length for this round: the only length in the notes is the 15 minutes from the Reddit thread, and the notes give no basis for 30 to 60 minutes. No fix is proposed, because no source gives a better number.
-- **Source:** https://careers.ovhcloud.com/en/faq/ ; the 11 posting URLs in section 1 ; https://github.com/austin931114/job-search/blob/main/site/data/paths.js; https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_fde_implementation.md. The 11 postings are listed in section 1 of [enablement_roles_check.md](enablement_roles_check.md)
+- **Source:** https://careers.ovhcloud.com/en/faq/ ; the 11 posting URLs in section 1 ; https://github.com/austin931114/job-search/blob/main/site/data/paths.js; https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_fde_implementation.md. The 11 postings are listed in section 1 of [enablement_roles_check.md](enablement_roles_check.md).
 
 ### RE-20: ProServe phone screens, the takeaway
 
@@ -207,7 +208,7 @@ Corrected:
 
 ### RE-22, and the sheets review, section 4: ProServe coding, the table (report R8)
 
-- **Fix ID:** RE-22 in [se_guide_changes_check.md](se_guide_changes_check.md) (row V-72, Partly right). The list in section 4 of [sheets_and_note36_check.md](sheets_and_note36_check.md) names the same line (report R8 counted as coding), with its facts in row N-22
+- **Fix ID:** RE-22 in [se_guide_changes_check.md](se_guide_changes_check.md) (row V-72, Partly right). The list in section 4 of [sheets_and_note36_check.md](sheets_and_note36_check.md) names the same line (report R8 counted as coding), with its facts in row N-22.
 - **Place:** ProServe table, row Some coding, count cell; line 513
 
 As written:
@@ -286,13 +287,13 @@ Corrected:
 A recruiter's guide suggests an exercise in which the interviewer stops a prepared presentation and changes one fact, to see whether the candidate can let go of part of the plan (recruiter's guide, read 2026-12-23)
 ```
 
-- **Reason:** Row N-3 (Partly right): Those words are not on the GTM Engineer Search page today; the page has no form of the word adapt. What it says is as WT-6.
+- **Reason:** Row N-3 (Partly right): Those words are not on the GTM Engineer Search page today; the page has no form of the word adapt. What it says is as WT-6. Row WT-6: The page has one exercise in which the candidate presents an outbound plan prepared beforehand, and the interviewer stops them at some point to change one fact. What it looks for is whether they can let go of part of a rehearsed plan. It is not given as a rule for live exercises, and it does not say halfway.
 - **Source:** same as WT-5 (row WT-5: https://gtmengineersearch.com/gtm-engineer-case-study-interview/)
 
 ### RA-28 and RB-21: commission calculation, the tested items table
 
-- **Fix ID:** RA-28 in [revops_rounds_gtm_check.md](revops_rounds_gtm_check.md) (row N-4, Partly right) and RB-21 in [revops_growth_and_terms_check.md](revops_growth_and_terms_check.md) (row N-06, Partly right). Both change the same sentence: RA-28 its first words, RB-21 the whole of it
-- **Place:** table "Tested items, Sales Ops and RevOps", row "Commission calculation" (RA-28), the same row as "section 1 table, commission row" (RB-21); line 68
+- **Fix ID:** RA-28 in [revops_rounds_gtm_check.md](revops_rounds_gtm_check.md) (row N-4, Partly right) and RB-21 in [revops_growth_and_terms_check.md](revops_growth_and_terms_check.md) (row N-06, Partly right). Both change the same sentence: RA-28 its first words, RB-21 the whole of it.
+- **Place:** section 1, table "Tested items, Sales Ops and RevOps", row "Commission calculation"; line 68
 
 As written (RB-21; RA-28 quotes only its first words):
 
@@ -312,13 +313,13 @@ Corrected first words (RA-28):
 Found only as exercises in general Excel practice tests:
 ```
 
-- **Which text:** use RB-21's text. It corrects the whole sentence, and its first words make the same point as RA-28's
-- **Reason:** Row N-4 (Partly right): The note's two sources are general Excel practice pages: JobTestPrep's free Excel assessment practice (one tiered commission IF formula question) and GoSkills Excel Challenge 36 (commission lookups and a what-if analysis to fit a commission budget, January 2024). Neither is a test for commission analysts. (row I-33) Row N-06 (Partly right): JobTestPrep frames its question as an analyst's task and has one answer choice whose formula "has a logical error"; GoSkills is a self-study challenge that uses Goal Seek to fit a 700,000 commission budget. Neither is tied to commission analysts or to hiring for these roles.
+- **Which text:** both fixes say the same about the first words, and RB-21 also corrects the rest of the sentence, so RB-21's text is the one to use.
+- **Reason:** Row N-4 (Partly right), as row I-33 says: The note's two sources are general Excel practice pages: JobTestPrep's free Excel assessment practice (one tiered commission IF formula question) and GoSkills Excel Challenge 36 (commission lookups and a what-if analysis to fit a commission budget, January 2024). Neither is a test for commission analysts. Row N-06 (Partly right): JobTestPrep frames its question as an analyst's task and has one answer choice whose formula "has a logical error"; GoSkills is a self-study challenge that uses Goal Seek to fit a 700,000 commission budget. Neither is tied to commission analysts or to hiring for these roles.
 - **Source:** same as I-33 (row I-33: https://www.jobtestprep.co.uk/free-excel-test ; https://www.goskills.com/excel/resources/excel-challenge-36); [JobTestPrep](https://www.jobtestprep.co.uk/excel-assessment-test); [GoSkills](https://goskills.com/Resources/Excel-challenge-36)
 
 ### The sheets review, section 4: SQL at Kin, the postings table
 
-- **Fix ID:** none. Listed in section 4 of [sheets_and_note36_check.md](sheets_and_note36_check.md) (SQL "required" at Kin), with its facts in rows N-19 and N-36 there, and in RC-23 and row V-109 of [revops_pipeline_crm_check.md](revops_pipeline_crm_check.md)
+- **Fix ID:** none. Listed in section 4 of [sheets_and_note36_check.md](sheets_and_note36_check.md) (SQL "required" at Kin), with its facts in rows N-19 and N-36 there, and in RC-23 and row V-109 of [revops_pipeline_crm_check.md](revops_pipeline_crm_check.md).
 - **Place:** the table of what the postings ask for, row SQL, last cell; line 84
 
 As written:
@@ -330,7 +331,7 @@ Kin: basic SQL required, joins and aggregation a bonus.
 Corrected (written for this file in RC-23's words, as the site and research note 36 now use them):
 
 ```text
-Kin: basic SQL is on Kin's list of what you'll bring, joins and aggregation a bonus.
+Kin: basic SQL is on Kin's list of what you'll bring; joins and aggregation a bonus.
 ```
 
 - **Reason:** Row V-109 of the pipeline review (Partly right): Clipboard: SQL and Python experience are strong pluses. Kin's list of what you'll bring has basic SQL and familiarity with Looker or Databricks-style reporting, or the ability to pick them up quickly; SQL proficiency with joins and aggregation is a bonus. Whether the pick-up option covers SQL is unclear, so "required" claims more than the posting says. The count note (lines 84 and 312) says required too. Fix RC-23. Row N-19 of the sheets review (Partly right): Kin lists basic SQL among what you will bring, with "or the ability to pick them up quickly"; SQL with joins is a bonus. Same wording as RC-23 in revops_pipeline_crm_check.md, which fixes the site.
@@ -518,7 +519,7 @@ Corrected:
 
 ### RA-25, and the sheets review, section 4: Leidos panels, the Growth Operations table
 
-- **Fix ID:** RA-25 in [revops_rounds_gtm_check.md](revops_rounds_gtm_check.md) (row N-2, Partly right). The list in section 4 of [sheets_and_note36_check.md](sheets_and_note36_check.md) names the same line ("4 of 4" Leidos panels), with its facts in row N-33
+- **Fix ID:** RA-25 in [revops_rounds_gtm_check.md](revops_rounds_gtm_check.md) (row N-2, Partly right). The list in section 4 of [sheets_and_note36_check.md](sheets_and_note36_check.md) names the same line ("4 of 4" Leidos panels), with its facts in row N-33.
 - **Place:** table "Tested or expected items, Growth Operations", panel row; line 196
 
 As written:
@@ -538,7 +539,7 @@ Corrected:
 
 ### The sheets review, section 4: the dates of the Leidos reports
 
-- **Fix ID:** none. Listed in section 4 of [sheets_and_note36_check.md](sheets_and_note36_check.md) ("mostly from before 2024"), with its facts in row N-37 there
+- **Fix ID:** none. Listed in section 4 of [sheets_and_note36_check.md](sheets_and_note36_check.md) ("mostly from before 2024"), with its facts in row N-37 there.
 - **Place:** section 2, the gaps after the Growth Operations tables; line 207
 
 As written:
@@ -593,7 +594,7 @@ Corrected:
 | Commission calculation | Can skip | 0 of 21 | Only in general Excel practice tests |
 ```
 
-- **Reason:** Row N-4 (Partly right): The note's two sources are general Excel practice pages: JobTestPrep's free Excel assessment practice (one tiered commission IF formula question) and GoSkills Excel Challenge 36 (commission lookups and a what-if analysis to fit a commission budget, January 2024). Neither is a test for commission analysts. (row I-33)
+- **Reason:** Row N-4 (Partly right), as row I-33 says: The note's two sources are general Excel practice pages: JobTestPrep's free Excel assessment practice (one tiered commission IF formula question) and GoSkills Excel Challenge 36 (commission lookups and a what-if analysis to fit a commission budget, January 2024). Neither is a test for commission analysts.
 - **Source:** same as I-33 (row I-33: https://www.jobtestprep.co.uk/free-excel-test ; https://www.goskills.com/excel/resources/excel-challenge-36)
 
 ### RB-22: Pipeline, the section 4 table
@@ -749,7 +750,7 @@ Corrected:
 deliverability 3. AI models or agents appear in all 20 (a broad pattern). The 20 employers were not listed, so this count cannot be rerun. A recount of 30 listed postings on 2026-12-23 found enrichment 20, APIs or webhooks 22, intent or signals 22, SQL 18, lead scoring or routing 17, experiments 17, Clay 14 and deliverability 5 ([recount](../Solutions%20and%20GTM%20prep%20second%20review/gtm_postings_recount.md)).
 ```
 
-- **Reason:** The recount (section 3) found enrichment in 20 of 30 postings, APIs or webhooks in 22 of 30, intent or signals in 22 of 30, SQL in 18 of 30, lead scoring or routing in 17 of 30, experiments in 17 of 30, Clay in 14 of 30 and deliverability in 5 of 30. The 20 employers behind the old count were never listed, so it cannot be rerun. The recount read 30 open GTM engineer postings in the United States, at 26 employers, on 2026-12-23. From its limits: "The site's 20 employers are still unknown, so this compares two samples; it does not recheck the same postings. The old count was also by employer, this one by posting."
+- **Reason:** The recount (section 3) found enrichment in 20 of 30 postings, APIs or webhooks in 22 of 30, intent or signals in 22 of 30, SQL in 18 of 30, lead scoring or routing in 17 of 30, experiments in 17 of 30, Clay in 14 of 30 and deliverability in 5 of 30. The 20 employers behind the old count were never listed, so it cannot be rerun. The recount read 30 open GTM engineer postings in the United States, at 26 employers, on 2026-12-23. From its limits: "The site's 20 employers are still unknown, so this compares two samples; it does not recheck the same postings. The old count was also by employer, this one by posting.".
 - **Source:** [gtm_postings_recount.md](gtm_postings_recount.md), sections 2.2 and 3
 
 ### RX1-7: GTM build skills, the tag table
@@ -769,7 +770,7 @@ Corrected:
 | GTM build skills: enrichment, APIs, SQL, scoring and routing | More important (GTM) | 20, 22, 18 and 17 of 30 GTM engineer postings in the recount of 2026-12-23 (the 20 employers above were never listed) |
 ```
 
-- **Reason:** The recount (section 3) found enrichment in 20 of 30 postings, APIs or webhooks in 22 of 30, SQL in 18 of 30 and lead scoring or routing in 17 of 30. The 20 employers behind the old count were never listed, so it cannot be rerun. The recount read 30 open GTM engineer postings in the United States, at 26 employers, on 2026-12-23. From its limits: "The site's 20 employers are still unknown, so this compares two samples; it does not recheck the same postings. The old count was also by employer, this one by posting."
+- **Reason:** The recount (section 3) found enrichment in 20 of 30 postings, APIs or webhooks in 22 of 30, SQL in 18 of 30 and lead scoring or routing in 17 of 30. The 20 employers behind the old count were never listed, so it cannot be rerun. The recount read 30 open GTM engineer postings in the United States, at 26 employers, on 2026-12-23. From its limits: "The site's 20 employers are still unknown, so this compares two samples; it does not recheck the same postings. The old count was also by employer, this one by posting.".
 - **Source:** [gtm_postings_recount.md](gtm_postings_recount.md), sections 2.2 and 3
 
 ### RX1-8: Clay hands-on, the tag table
@@ -789,5 +790,5 @@ Corrected:
 | Clay hands-on | More important (GTM, if named) | 14 of 30 postings name Clay in the recount of 2026-12-23;
 ```
 
-- **Reason:** The recount (section 3) found Clay by name in 14 of 30 postings (46.7%). The 20 employers behind the old count were never listed, so it cannot be rerun. The recount read 30 open GTM engineer postings in the United States, at 26 employers, on 2026-12-23. From its limits: "The site's 20 employers are still unknown, so this compares two samples; it does not recheck the same postings. The old count was also by employer, this one by posting."
+- **Reason:** The recount (section 3) found Clay by name in 14 of 30 postings (46.7%). The 20 employers behind the old count were never listed, so it cannot be rerun. The recount read 30 open GTM engineer postings in the United States, at 26 employers, on 2026-12-23. From its limits: "The site's 20 employers are still unknown, so this compares two samples; it does not recheck the same postings. The old count was also by employer, this one by posting.".
 - **Source:** [gtm_postings_recount.md](gtm_postings_recount.md), sections 2.2 and 3
