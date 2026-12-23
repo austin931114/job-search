@@ -76,7 +76,9 @@ attempt('study.html and review.js agree on 4,000 made-up answers', () => {
   ids.forEach((id) => {
     const a = ctx.stateIn({ id }, quizLog), b = L[id] || { status: 'unseen', due: false, nextDue: 0 };
     count[a.status] = (count[a.status] || 0) + 1; if (a.due) count.due = (count.due || 0) + 1;
-    if (a.status !== b.status || !!a.due !== !!b.due || (a.nextDue || 0) !== (b.nextDue || 0) || !!a.old !== !!b.old) diff.push(id + ' ' + a.status + '/' + b.status);
+    const pair = { status: [a.status, b.status], due: [!!a.due, !!b.due], nextDue: [a.nextDue || 0, b.nextDue || 0], old: [!!a.old, !!b.old] };
+    const off = Object.keys(pair).filter((f) => pair[f][0] !== pair[f][1]);
+    if (off.length) diff.push(id + ' ' + off.map((f) => f + ' ' + pair[f][0] + ' in study.html, ' + pair[f][1] + ' in review.js').join(', '));
   });
   const spread = ['missed', 'learning', 'mastered', 'unseen', 'due'].every((k) => count[k] > 0);
   check(name + ' (' + Object.keys(count).map((k) => k + ' ' + count[k]).join(', ') + ')', !diff.length && spread,
