@@ -4,32 +4,34 @@
 **Legitimacy:** High Confidence
 **Report:** [088](../reports/088-american-forests-2026-12-22.md)
 **Tracker:** #88, score 3.8/5, status Applied, applied 2026-12-22 (as of 2026-12-23; [2] [16])
-**Researched:** 2026-12-23
-**Sources:** about 4 to 5 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 7 employer pages, 6 news and other (about 4 to 5 candidate reports in all, 1 of them from 2025 or 2026). Every candidate report was read as search summaries, because Glassdoor refused automated reads; the Glassdoor company page added figures from 7 ratings; Indeed was searched and had none; Blind, Reddit and LeetCode Discuss were not searched; none covers a data or technology role. Also 2 local files: the evaluation report and the tracker.
+**Researched:** 2026-12-23 (two searches the same day)
+**Sources:** about 4 to 5 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports, 8 employer pages, 6 news and other (about 4 to 5 candidate reports in all, 3 of them from 2025 or 2026). Every candidate report was read as search summaries, because Glassdoor refused automated reads; a second Glassdoor search on 2026-12-23 found the same reports with better dates; the Glassdoor company page added figures from 7 ratings; Indeed was searched in the first search and had none; Blind, Reddit and LeetCode Discuss were not searched; none covers a data or technology role. The careers page was read in full in the second search. Also 2 local files: the evaluation report and the tracker.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: Glassdoor holds only 7 interview ratings for American Forests, read as search summaries, and no report is for a data or technology role.
+**Evidence strength:** Weak: Glassdoor holds only 7 interview ratings for American Forests, read as search summaries; three reports are from 2025, but none is for a data or technology role, and the careers page lists no steps.
 
 ## The 15-minute version (More important)
 
 - The evidence is thin: Glassdoor has 7 interview ratings for American Forests (difficulty average, experience mostly negative), and the reports describe a 30-minute recruiter or HR screen, then about a week later an interview with the hiring manager and another staff member (page updated 2026-01-29; [12]) [candidate reports only]. No report covers a data role, and no test or take-home is reported.
-- What decides it: clear, practical data design in plain words, and a true reason for wanting the mission. Reported questions were about motivation and values: what excites you about working with trees (October 2025), and what DEI means to you (2024) ([12]) [candidate reports only].
+- What decides it: clear, practical data design in plain words, and a true reason for wanting the mission. Reported questions were about you, your motivation and values: your past experience, with short answers on technical skills, and why you are leaving your current job (December 2025); what excites you about working with trees (October 2025); and what DEI means to you (2024) ([12]) [candidate reports only]. Follow-ups were shallow in every report, and none mentions code, a whiteboard, numbers or a case ([12]).
 - The case to practice: design an Airtable base for agreements, funding sources, deliverables and deadlines, with tree allocations split across several agreements and planting projects (linked records, a join table, rollups, views for grant reports); then say how it stays in step with Unanet (finance) and Raiser's Edge (fundraising) [inferred from JD] ([1]).
 - The biggest gap: Airtable, the main tool, is not on your CV, and you have no nonprofit, CRM or fundraising system work (as of 2026-12-22; [2]). Honest answer: say Airtable is new, and show that you have built the same things (linked tables, views, automations) in SQL and Python; do a short Airtable tutorial before the interview ([2]).
 - For "why us": the Impact Hub, which the posting says is still being built, will show funders what their money did, and this job keeps its data accurate (as of 2026-12-21; [1]). A new CEO since September 2025 and federal budget pressure make funder-ready reporting matter more [inferred from sources 4, 5 and JD].
 
 ## Interview steps, in order (More important)
 
-Typical: about 2 to 4 rounds [inferred from JD and source 12]; the time to offer is not reported. ADP showed 191 applicants a day after posting (as of 2026-12-22; [1]), so the first screen may be brief and the scheduling slow [inferred from JD and source 12].
+Typical: about 2 to 4 rounds [inferred from JD and source 12]; the time to offer is not reported. The careers page lists no steps: American Forests says it will contact candidates when it sees a match, and you can ask for an accommodation or another way to apply; the page gives the address (read in full 2026-12-23; [10]). ADP showed 191 applicants a day after posting (as of 2026-12-22; [1]), so the first screen may be brief and the scheduling slow [inferred from JD and source 12].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application | ADP Workforce Now form, with an optional AI resume review | none | Fit on paper | [2] |
-| 2 | Recruiter or HR screen | About 30 minutes; past experience, with short answers on technical skills; one candidate's interview times were set without asking for availability | Recruiter or HR | Motivation, experience, values | [12] [candidate reports only] |
+| 2 | Recruiter or HR screen | About 30 minutes; past experience, with short answers on technical skills, and why you are leaving your current job (December 2025); one candidate's interview times were set without asking for availability | Recruiter or HR | Motivation, experience, values | [12] [candidate reports only] |
 | 3 | Hiring manager and a colleague | About a week after the screen; two interviewers; the questions felt robotic at first, and the talk improved once the candidate asked questions (October 2025) | The hiring manager and another staff member; here likely the VP of Data Science & Innovation and a DSI engineer or program lead | Experience, values, data design | [12] [candidate reports only]; who [inferred from JD] |
 | 4 | Practical exercise | not reported; possibly design an Airtable base, clean a messy table, or plan a sync | not reported | Data design | none; [inferred from JD] |
 | 5 | Final talk with leadership | not reported | not reported | not reported | none; [inferred from JD] |
 
-One candidate found HR disorganized and poor at communicating (May 2024), and a 2024 candidate for a carbon projects role reported a 30-minute screen and a negative experience; on the company page, 80 percent applied online and 20 percent through a recruiter ([12]) [candidate reports only].
+One candidate found HR disorganized and poor at communicating (May 2024), and a candidate for a carbon projects role in Washington, DC reported a 30-minute screen, average difficulty and a negative experience (July 2025); on the company page, 80 percent applied online and 20 percent through a recruiter ([12]) [candidate reports only].
+
+Changed on 2026-12-23: the second search dates the carbon projects report July 2025, where an earlier version of this card said 2024, and the relaxed screen that the first search placed in New York, with no date, is probably a December 2025 screen for a scientist role [inferred]; both are corrected here ([12]).
 
 ## What each round tests, and how to prepare (More important)
 
@@ -38,10 +40,10 @@ One candidate found HR disorganized and poor at communicating (May 2024), and a 
 - Follow-up depth: not applicable; no interviewer takes part in this step.
 
 ### Recruiter or HR screen (More important)
-- Reported: your interest in the role, your relevant experience and what DEI means to you (2024); short answers on technical skills; one New York report called it a relaxed conversation and rated it easy ([12]) [candidate reports only].
+- Reported: your interest in the role, your relevant experience and what DEI means to you (2024); in December 2025, for a scientist role, past experience, short answers on technical skills, and why you are leaving your current job; that candidate called the screen very relaxed and went on to a second interview ([12]) [candidate reports only].
 - Pay: the budget range is $85,000 to $95,000 (as of 2026-12-21; [1]); the form had no salary question ([16]), so answer from the posted range if asked.
-- Follow-up depth: shallow in the one report that says: technical skills needed only short answers ([12]) [candidate reports only].
-- A strong answer gives a mission reason that is true for you, and one line on data you kept accurate for other people.
+- Follow-up depth: shallow: technical skills needed only short answers (December 2025) ([12]) [candidate reports only].
+- A strong answer gives a mission reason that is true for you, and one line on data you kept accurate for other people. For why you are leaving, give a short, true reason that looks forward to this work, without criticizing anyone.
 
 ### Hiring manager and a colleague (More important)
 - Reported: what about working with trees excites you (October 2025) ([12]) [candidate reports only].
@@ -52,7 +54,7 @@ One candidate found HR disorganized and poor at communicating (May 2024), and a 
   - Permissions and sensitive data: who sees what, and what never goes into an AI tool.
   - How you keep human review on AI-assisted cleaning and categorization, and how you document the logic.
   - How you train non-technical staff and handle requests for new fields and views.
-- Follow-up depth: not reported. In October 2025 the questions felt robotic at first, and the talk opened up once the candidate asked questions ([12]) [candidate reports only].
+- Follow-up depth: shallow. In October 2025 the questions felt robotic at first, and the talk opened up once the candidate asked questions; no report mentions code, a whiteboard, numbers or a case ([12]) [candidate reports only].
 - A strong answer says what one row means in each table, uses a join table for allocations that span agreements and projects, keeps one shared ID across systems, and runs a scheduled comparison that sends differences to one named person. Back it with your SQL Server and PostgreSQL work and the Great Expectations checks that cut validation time 50 percent ([2]).
 
 ### Practical exercise (Less important)

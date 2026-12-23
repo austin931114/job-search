@@ -4,20 +4,20 @@
 
 **Question.** The owner's 170 saved job postings (`career-data/jds/`) name hundreds of skills. Which ones come up most, and does the study site teach each of them?
 
-**Answer.** The postings name 223 distinct skills after merging synonyms. The most named are not technical: written and verbal communication (144 of 170 postings), working across teams (128), scripting and automation (97), ownership (84), stakeholders (82) and documentation (82). Before this work, 29 skills that at least 5 postings name had thin cover (Shallow) or none (Missing) on the site. After it, 28 of those 29 are Covered. The one left is Google Sheets: it now has a topic of its own, but fewer than 5 site items name it, so the tool's rule still says Shallow. All of the 100 most named skills are now Covered; before, 94 were.
+**Answer.** The postings name 223 distinct skills after merging synonyms. The most named are not technical: written and verbal communication (144 of 170 postings), working across teams (128), scripting and automation (97), ownership (84), stakeholders (82) and documentation (82). Before this work, 24 skills that at least 5 postings name had thin cover (Shallow) or none (Missing) on the site. After it, 23 of those 24 are Covered. The one left is Google Sheets (10 postings): it now has a topic of its own, but fewer than 5 site items name it, so the tool's rule still says Shallow. All of the 100 most named skills are now Covered; before, 94 were. Over all 223 skills, the site went from 183 Covered, 34 Shallow and 6 Missing to 211 Covered, 11 Shallow and 1 Missing. A second check the same day found patterns that counted the wrong words, so several counts here are lower than in the first version of this note (see "Second check of the counts").
 
 **What was added.** 16 new study guide sections with 57 topics, in `site/data/guide/posting-skills.js`. Each topic has a 60-second answer, follow-up questions with answers, key terms, sources, and a tag. Six new subjects hold most of them: Tools in the posting that you have not used; Consulting, scope, and feedback to the product team; Google Cloud for an AWS person; Languages in the posting that you do not use yet; Healthcare data and privacy rules; and Ad tech. Nine existing subjects got a section each. Six term cards (HIPAA, PHI, FHIR, HL7 v2, EHR, goroutine) are in `site/data/t/posting-skills.js`, under a new quiz topic "Healthcare data and privacy". The new subjects are on the study sheets of the job families whose postings name them.
 
 **How to rebuild it.** `node tools/jd-skill-coverage.mjs` reads every posting, the tracker and the whole site, and prints the table in about 4 seconds. The section "How to refresh this" has the options.
 
-Tags in the new sections follow how many saved postings name the skill: 20 or more is More important, 8 to 19 Less important, fewer than 8 Can skip. Of the 57 new topics, 17 are More important, 27 Less important and 13 Can skip.
+Tags in the new sections weigh two things: how many saved postings name the skill, and what interviews were found to ask. More important means about 20 or more postings name it and interview sources ask it, or it is a behavioral question that sources list for customer success, implementation and solutions rounds. Everything else is Less important, and its evidence line says when it becomes More important, such as when the posting names the tool or the employer works in that field. No topic is Can skip: the owner keeps Can skip for topics that a source shows the round does not test, and no source showed that for any of these. Of the 57 new topics, 13 are More important and 44 Less important.
 
 ## Inputs
 
 - **Postings:** 170 files in `career-data/jds/`, 168 Markdown and 2 PDF (read with `pdftotext`).
-- **Tracker:** `career-data/data/applications.md`. Row numbers match the 3-digit prefix of the posting files. The tracker changed while this work ran: on the last run, 115 of the 170 postings were Applied, Assessment or Interview (93 on the first run). Only the weighted count depends on it.
+- **Tracker:** `career-data/data/applications.md`. Row numbers match the 3-digit prefix of the posting files. The tracker changed while this work ran: on the last run, 116 of the 170 postings were Applied, Assessment or Interview (93 on the first run). Only the weighted count depends on it.
 - **Job families:** the 22 families of `site/data/paths.js`. A posting belongs to the first family whose title pattern matches its title, or to "Other titles". Data center technician and data center capacity have no saved posting.
-- **Site:** every data file listed in `site/data/files.js`, about 6,300 items: guide sections split at each topic heading, interview guide topics, patterns and scenarios, term cards, quiz questions, exercises, subjects, and behavioral prompts.
+- **Site:** every data file listed in `site/data/files.js`, about 7,400 items on the last run: guide sections split at each topic heading, interview guide topics, patterns and scenarios, term cards, quiz questions, exercises, subjects, and behavioral prompts.
 
 ## Method
 
@@ -31,17 +31,32 @@ Tags in the new sections follow how many saved postings name the skill: 20 or mo
 
 ### Two scores the tool got wrong at first
 
-Two skills scored Shallow only because the tool looked for the wrong words. The site already covered them, so mapping fixed them, and the "before" numbers in this note are taken after these fixes:
+Some skills scored Shallow only because the tool looked for the wrong words or had no subject for them. The site already covered them, so mapping fixed them, and the "before" numbers in this note are taken after these fixes:
 
 - **Cloud platforms in general** (35 postings): postings say "cloud platforms"; the site says "cloud" in many headings.
 - **File transfer, SFTP and EDI** (8 postings): the topic "Old systems: files, SFTP and no API" already covers it.
+- **Ecommerce and retail** (8 postings) and **Virtualization** (3 postings): the first version of the tool gave them no subject. Mapped to Payment networks and to Operating system basics, they were already Covered before this work.
+
+### Second check of the counts
+
+A second review on 2026-12-23 read the lines each pattern matched and found patterns that counted the wrong words. The tool now has word boundaries and skips these cases:
+
+- "ad tech" matched "broad technical" and "Lead technical", "programmatic" matched grant and program text, and "SSP" matched "System Security Plans". Ad tech: 8 postings, now 4.
+- "hospital" matched "Hospitality", benefits lines such as "Critical Illness, Accident, and Hospital" counted, and so did "patient" as a trait and an industry list. Healthcare: 34, now 24. Two of the 24 are weak: a veterinary staffing firm and a lab supplier's buyer.
+- "data privacy" matched an employer's arbitration notice for applicants. Privacy rules: 13, now 10. HIPAA is named in 5, PII and PHI in 1 each, GDPR in none.
+- "Copilot" counted Microsoft 365 Copilot and Copilot Studio. AI coding tools: 22, now 20.
+- "feedback to" and "feedback loop" matched general feedback lines. Product feedback and voice of the customer: 26, now 18.
+- "consulting" matched "Consulting appropriate project team members" and an award from Consulting Magazine. Consulting: 28, now 25.
+- Smaller ones: "Catalyst" matched an investor (customer success tools 5, now 3); "virtualization" matched "Data Virtualization" and VMware in a customer list (5, now 3); "Intercom" matched "intercompany" (ticketing tools 11, now 10); "G Suite" matched "reporting suites" (Google Sheets 11, now 10); "Sigma" matched "Two Sigma" (other BI tools 9, now 8); Shopify and retail in customer lists (ecommerce 10, now 8); and "transformers" and Hugging Face in a customer list (deep learning frameworks 7, now 4, with PyTorch or TensorFlow by name in 2).
+
+`node tools/jd-skill-coverage.mjs --show NAME` now also lists the postings that one skill matched, with the words around the match, so any count can be checked by hand. After the fixes, four skills that got new sections are under the 5-posting line: ad tech (4), deep learning frameworks (4), customer success tools (3) and virtualization (3). Their sections stay, tagged Less important.
 
 ### Limits
 
 - The patterns run on the whole posting, so a skill named only in the "about us" text counts too. The cross-check removed the worst cases, but not all.
 - Preferred skills are found by the heading or the line they sit under. Postings that mix required and preferred in one list count as required.
 - Coverage is mechanical. Covered means the site names the skill often enough, not that the text is good. The top 20 were also checked by hand (see "The 20 most named skills").
-- The site changes every day. Four other sessions added material while this ran, so the item count grew from 6,130 to about 6,300. Some of that growth helped the after-scores.
+- The site changes every day. Other sessions added material while this ran, so the item count grew from 6,130 on the first run to about 7,400 on the last. Some of that growth helped the after-scores.
 - How often interviews ask about a skill is a different question from how often postings name it. The research report answers the first; this note answers the second. A skill that many postings name can still get only one screening question in an interview.
 
 ## The 20 most named skills
@@ -73,44 +88,49 @@ All 20 were Covered before and are Covered now. The last column is the hand chec
 
 ## The gaps, and what was added
 
-Each row is a skill that 5 or more postings name and that scored Shallow or Missing before. Section titles are the new sections in `site/data/guide/posting-skills.js`.
+Each row is a skill that 5 or more postings name and that scored Shallow or Missing before, with the counts after the second check. Section titles are the new sections in `site/data/guide/posting-skills.js`.
 
 | Skill | Postings | Before | After | What was added |
 |---|---|---|---|---|
-| Healthcare | 34 | Shallow | Covered | Healthcare data and privacy rules (5 topics), new subject of the same name, 5 term cards |
-| Consulting | 28 | Shallow | Covered | Consulting with customers, and feedback to the product team (5 topics), new subject |
-| Product feedback and voice of the customer | 26 | Shallow | Covered | The same section: topics "Feedback you brought to the product team" and "A big customer demands a feature" |
-| AI coding tools (Claude Code, Copilot, Cursor) | 22 | Shallow | Covered | AI coding agents at work (4 topics), in the subject AI tools, in the interview and at work |
+| Consulting | 25 | Shallow | Covered | Consulting with customers, and feedback to the product team (5 topics), new subject |
+| Healthcare | 24 | Shallow | Covered | Healthcare data and privacy rules (5 topics), new subject of the same name, 5 term cards |
 | Google Cloud | 20 | Shallow | Covered | Google Cloud for an AWS person (4 topics), new subject |
+| AI coding tools (Claude Code, Copilot, Cursor) | 20 | Shallow | Covered | AI coding agents at work (4 topics), in the subject AI tools, in the interview and at work |
+| Product feedback and voice of the customer | 18 | Shallow | Covered | The consulting section: topics "Feedback you brought to the product team" and "A big customer demands a feature" |
 | Java | 18 | Shallow | Covered | Languages in the posting that you do not use yet (5 topics), new subject |
 | Code review | 15 | Shallow | Covered | Code review: giving it, taking it, and AI-written code (3 topics), in Read and repair code you did not write |
-| Data privacy (HIPAA, GDPR) | 13 | Shallow | Covered | The healthcare section: PHI in a ticket or a log, and GDPR and PII |
 | Jira | 12 | Shallow | Covered | Tools in the posting that you have not used (6 topics), new subject |
-| Support ticketing tools | 11 | Shallow | Covered | The same section: Zendesk, Jira Service Management, Freshdesk |
-| Google Sheets and Workspace | 11 | Missing | Shallow | The same section: Google Sheets: QUERY, XLOOKUP and pivot tables. The Excel subjects teach the same functions. |
-| Ecommerce and retail | 10 | Shallow | Covered | Ecommerce basics: the order, the funnel and the numbers (2 topics), in Payment networks |
-| Slack and Teams | 10 | Shallow | Covered | Tools in the posting that you have not used |
+| Data privacy (HIPAA, GDPR) | 10 | Shallow | Covered | The healthcare section: PHI in a ticket or a log, and GDPR and PII |
+| Google Sheets and Workspace | 10 | Missing | Shallow | The tools section: Google Sheets: QUERY, XLOOKUP and pivot tables. The Excel subjects teach the same functions. |
+| Slack and Teams | 10 | Shallow | Covered | The tools section |
+| Support ticketing tools | 10 | Shallow | Covered | The tools section: Zendesk, Jira Service Management, Freshdesk |
 | Healthcare data standards (HL7, FHIR) | 9 | Shallow | Covered | The healthcare section: HL7 v2, FHIR, EHRs and claims data, and 3 term cards |
-| Other BI tools (Sigma, Domo, Qlik, Metabase) | 9 | Shallow | Covered | Tools in the posting that you have not used |
 | Ruby, PHP or Perl | 9 | Shallow | Covered | The languages section: C#, Ruby and the rest |
 | Go (Golang) | 9 | Shallow | Covered | The languages section: Go: goroutines, channels and errors, and a term card |
-| HubSpot | 9 | Shallow | Covered | Tools in the posting that you have not used: HubSpot and Gainsight |
-| Advertising technology | 8 | Shallow | Covered | Ad tech: the auction, the impression and two counts that disagree (5 topics), new subject |
+| HubSpot | 9 | Shallow | Covered | The tools section: HubSpot and Gainsight |
+| Other BI tools (Sigma, Domo, Qlik, Metabase) | 8 | Shallow | Covered | The tools section |
 | React | 8 | Shallow | Covered | The languages section: JavaScript, TypeScript and React |
 | No-code automation (Zapier, Make, n8n) | 8 | Shallow | Covered | No-code automation: Zapier, Make and n8n (2 topics), in Connect two systems |
 | C# or .NET | 7 | Shallow | Covered | The languages section: C#, Ruby and the rest |
-| Deep learning frameworks (PyTorch) | 7 | Shallow | Covered | PyTorch basics for an LLM application engineer (2 topics), in Machine learning basics |
-| Confluence and wikis | 6 | Shallow | Covered | Tools in the posting that you have not used: Jira and Confluence |
+| Confluence and wikis | 6 | Shallow | Covered | The tools section: Jira and Confluence |
 | SharePoint and Power Platform | 6 | Shallow | Covered | SharePoint and the Power Platform (2 topics), in Tools in the posting that you have not used |
 | AI frameworks (LangChain, LangGraph, LlamaIndex) | 6 | Missing | Covered | Agent frameworks: LangChain, LangGraph and LlamaIndex (3 topics), in Agents that act, and their limits |
-| Customer success tools (Gainsight) | 5 | Shallow | Covered | Tools in the posting that you have not used: HubSpot and Gainsight |
 | CMMS and DCIM tools | 5 | Shallow | Covered | CMMS and DCIM tools (2 topics), in Capacity planning |
-| Virtualization (VMware, hypervisors) | 5 | Shallow | Covered | Virtual machines and hypervisors (2 topics), in Operating system basics |
-| Technical writing and documentation | 82 | Covered | Covered | Documentation people use: help articles, runbooks and READMEs (5 topics), in Written answers and ticket exercises |
 
-Where the new subjects sit on the study sheets: Tools in the posting that you have not used is on every recruiter call. Consulting is on the implementation customer round and the forward deployed case. Google Cloud is on the solutions technical talk, the DevOps tools round and the data engineer tools round. Languages is on the data engineer SQL and Python round and the AI engineer coding round. Healthcare is on the implementation technical round and the data analyst business case, and ad tech on the data analyst business case. All are under Less important, with the posting count as the reason.
+These also got sections, though the corrected counts or subjects put them outside the table above:
 
-Skills that fewer than 5 postings name and that are still Shallow or Missing: Ansible (4), cloud cost and FinOps (4), Scala (4), microservices (4), object-oriented design (4, Missing), Node.js (3), ServiceNow (3), HTML and CSS (3), NLP (3, Missing), Python web frameworks (3), C or C++ (2), Oracle Cloud (2, Missing) and R (1). None was worked on.
+| Skill | Postings | Before | After | What was added |
+|---|---|---|---|---|
+| Technical writing and documentation | 82 | Covered | Covered | Documentation people use: help articles, runbooks and READMEs (5 topics), in Written answers and ticket exercises. It was thin on how to write them. |
+| Ecommerce and retail | 8 | Covered | Covered | Ecommerce basics: the order, the funnel and the numbers (2 topics), in Payment networks |
+| Advertising technology | 4 | Shallow | Covered | Ad tech: the auction, the impression and two counts that disagree (5 topics), new subject |
+| Deep learning frameworks (PyTorch) | 4 | Shallow | Covered | PyTorch basics for an LLM application engineer (2 topics), in Machine learning basics |
+| Customer success tools (Gainsight) | 3 | Shallow | Covered | The tools section: HubSpot and Gainsight |
+| Virtualization (VMware, hypervisors) | 3 | Covered | Covered | Virtual machines and hypervisors (2 topics), in Operating system basics |
+
+Where the new subjects sit on the study sheets: Tools in the posting that you have not used is on every recruiter call. Consulting is on the implementation customer round and the forward deployed case. Google Cloud is on the solutions technical talk, the DevOps tools round and the data engineer tools round. Languages is on the data engineer SQL and Python round and the AI engineer coding round. Healthcare is on the implementation technical round and the data analyst business case, and ad tech on the data analyst business case. All are under Less important, with the posting count as the reason. The notes for healthcare and ad tech say they count only when the employer works in that field.
+
+Skills that fewer than 5 postings name and that are still Shallow or Missing: Ansible (4), cloud cost and FinOps (4), Scala (4), microservices (4), object-oriented design (4), ServiceNow (3), HTML and CSS (3), NLP (3, Missing), Python web frameworks (3), C or C++ (2) and Oracle Cloud (2). None was worked on here. Node.js (3) and R (1) are now Covered by other sessions' material.
 
 ## What interviews ask about these skills
 
@@ -119,105 +139,105 @@ The full answer, with sources, is `reports/Posting skill gaps interview question
 - Interviews ask one screening question about a named tool or domain ("have you used it?", "what is it?"), then a scenario that tests the idea underneath. A tool is tested in depth only when the job runs it, the employer sells it, or the posting says "required" with years.
 - The best evidence: "How do you use AI in your work?" (4 candidate reports, and 7 employers that say they score how candidates check AI output), written exercises in support hiring (8 sources), HL7 and FHIR questions at health data companies (5 Glassdoor reports), code review disagreement stories (5 sources), and spreadsheet tasks for analyst jobs.
 - The weakest evidence: ad tech, CMMS in project controls, Sigma and Domo, Confluence and Slack, Copilot Studio, and how often Google Cloud is asked by name.
-- Most counts come from prep sites and search summaries, so they show what is written about, not measured frequency. Following the owner's rule, no topic is tagged Can skip only because no report mentions it.
+- Most counts come from prep sites and search summaries, so they show what is written about, not measured frequency. The first version of the new sections tagged 13 topics Can skip only because few postings name them, although most of their own evidence showed that interviews or prep banks ask the questions. That broke the owner's rule, which keeps Can skip for topics that a source shows the round does not test. All 13 are now Less important, and More important when the posting names the tool.
 
 ## The 100 most named skills
 
-"Main families" gives the three job families with the most postings that name the skill. "Before" is the score before the new material, after the two tool fixes above. Family ids are those of `site/data/paths.js`.
+"Main families" gives the three job families with the most postings that name the skill. "Before" is the site at commit 1a95b6a, just before the new sections went in, scored by the corrected tool. JavaScript or TypeScript counts as Covered there: its new subject did not exist yet, but the subject on how the browser works already covered it. Family ids are those of `site/data/paths.js`.
 
 | # | Skill | Postings | Required | Weighted | Main families | Subjects | Before | After |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Written and verbal communication | 144 | 140 | 240 | implementation 29, support 16, data-analyst 12 | explain writing | Covered | Covered |
-| 2 | Cross-functional collaboration | 128 | 128 | 217 | implementation 26, data-analyst 11, support 10 | pm-people stories | Covered | Covered |
-| 3 | Scripting and automation | 97 | 92 | 162 | implementation 15, support 9, data-analyst 9 | scripts gtm-build | Covered | Covered |
-| 4 | Ownership and initiative | 84 | 84 | 147 | implementation 25, support 10, ai-eng 7 | stories | Covered | Covered |
-| 5 | Stakeholder management | 82 | 80 | 136 | implementation 19, pm 9, data-analyst 7 | pm-people | Covered | Covered |
-| 6 | Technical writing and documentation | 82 | 81 | 135 | support 13, implementation 9, pm 7 | writing | Covered | Covered |
-| 7 | Prioritization and time management | 80 | 79 | 131 | implementation 18, pm 8, ai-eng 7 | stories pm-people | Covered | Covered |
-| 8 | Dashboards and reporting | 77 | 73 | 129 | implementation 13, data-analyst 10, bizops 10 | dash | Covered | Covered |
-| 9 | Product demos and presentations | 76 | 70 | 123 | implementation 16, solutions 8, ai-eng 6 | demo | Covered | Covered |
-| 10 | Working with ambiguity and fast pace | 71 | 67 | 121 | implementation 18, fde 8, support 7 | vague stories | Covered | Covered |
-| 11 | Customer empathy and relationship building | 68 | 67 | 111 | implementation 26, solutions 6, pm 6 | roleplay angry | Covered | Covered |
-| 12 | Technical support and customer issue resolution | 66 | 63 | 115 | support 16, implementation 14, data-analyst 4 | reply rounds-support | Covered | Covered |
+| 1 | Written and verbal communication | 144 | 140 | 240 | implementation 29, support 17, bizops 15 | explain writing | Covered | Covered |
+| 2 | Cross-functional collaboration | 128 | 128 | 218 | implementation 26, bizops 13, support 11 | pm-people stories | Covered | Covered |
+| 3 | Scripting and automation | 97 | 92 | 162 | implementation 15, bizops 11, support 9 | scripts gtm-build | Covered | Covered |
+| 4 | Ownership and initiative | 84 | 84 | 147 | implementation 25, support 11, bizops 9 | stories | Covered | Covered |
+| 5 | Stakeholder management | 82 | 80 | 137 | implementation 19, pm 9, support 7 | pm-people | Covered | Covered |
+| 6 | Technical writing and documentation | 82 | 81 | 135 | support 14, implementation 9, bizops 8 | writing | Covered | Covered |
+| 7 | Prioritization and time management | 80 | 79 | 132 | implementation 18, support 8, pm 8 | stories pm-people | Covered | Covered |
+| 8 | Dashboards and reporting | 77 | 73 | 129 | implementation 13, bizops 11, data-analyst 10 | dash | Covered | Covered |
+| 9 | Product demos and presentations | 76 | 70 | 124 | implementation 16, solutions 8, ai-eng 6 | demo | Covered | Covered |
+| 10 | Working with ambiguity and fast pace | 71 | 67 | 121 | implementation 18, support 8, fde 8 | vague stories | Covered | Covered |
+| 11 | Customer empathy and relationship building | 68 | 67 | 112 | implementation 26, solutions 6, pm 6 | roleplay angry | Covered | Covered |
+| 12 | Technical support and customer issue resolution | 66 | 63 | 115 | support 17, implementation 14, data-analyst 4 | reply rounds-support | Covered | Covered |
 | 13 | Python | 65 | 56 | 118 | ai-eng 10, data-eng 7, support 6 | code-data | Covered | Covered |
-| 14 | Problem solving | 62 | 60 | 104 | implementation 17, support 8, data-analyst 5 | method vague | Covered | Covered |
+| 14 | Problem solving | 62 | 60 | 104 | implementation 17, support 9, bizops 6 | method vague | Covered | Covered |
 | 15 | Integrations between systems | 61 | 60 | 106 | implementation 9, support 7, data-eng 6 | design-connect | Covered | Covered |
 | 16 | SQL | 58 | 51 | 106 | data-analyst 9, data-eng 7, support 7 | sql | Covered | Covered |
 | 17 | REST APIs | 58 | 54 | 105 | implementation 10, ai-eng 9, support 9 | api | Covered | Covered |
-| 18 | Customer success, retention and renewals | 55 | 55 | 96 | implementation 27, support 7, solutions 5 | onboarding | Covered | Covered |
-| 19 | Troubleshooting | 55 | 54 | 93 | support 12, implementation 9, devops 6 | method | Covered | Covered |
-| 20 | Process improvement, Lean and Six Sigma | 51 | 48 | 84 | implementation 12, bizops 9, data-analyst 4 | ie | Covered | Covered |
-| 21 | Compliance and regulated work (SOC 2, FedRAMP, NIST) | 50 | 47 | 82 | ai-eng 6, pm 6, bizops 6 | design-access qmsr | Covered | Covered |
-| 22 | Attention to detail | 49 | 47 | 81 | implementation 8, data-analyst 6, bizops 6 | quality stories | Covered | Covered |
-| 23 | Escalation management | 49 | 49 | 81 | implementation 16, support 11, pm 3 | reply incident | Covered | Covered |
-| 24 | Data analysis | 46 | 44 | 82 | implementation 11, data-analyst 7, bizops 6 | bizcase | Covered | Covered |
+| 18 | Customer success, retention and renewals | 55 | 55 | 97 | implementation 27, support 7, solutions 5 | onboarding | Covered | Covered |
+| 19 | Troubleshooting | 55 | 54 | 93 | support 13, implementation 9, devops 6 | method | Covered | Covered |
+| 20 | Process improvement, Lean and Six Sigma | 51 | 48 | 85 | implementation 12, bizops 11, data-analyst 4 | ie | Covered | Covered |
+| 21 | Compliance and regulated work (SOC 2, FedRAMP, NIST) | 50 | 47 | 83 | bizops 8, ai-eng 6, pm 6 | design-access qmsr | Covered | Covered |
+| 22 | Attention to detail | 49 | 47 | 82 | implementation 8, support 7, data-analyst 6 | quality stories | Covered | Covered |
+| 23 | Escalation management | 49 | 49 | 82 | implementation 16, support 12, pm 3 | reply incident | Covered | Covered |
+| 24 | Data analysis | 46 | 44 | 82 | implementation 11, data-analyst 7, bizops 7 | bizcase | Covered | Covered |
 | 25 | Monitoring and observability | 45 | 43 | 77 | support 8, ai-eng 5, implementation 5 | monitoring | Covered | Covered |
-| 26 | AI agents and agentic workflows | 44 | 38 | 79 | ai-eng 10, implementation 4, fde 4 | agents | Covered | Covered |
-| 27 | AI tools at work | 42 | 39 | 79 | ai-eng 7, support 4, data-analyst 4 | ai-tools | Covered | Covered |
+| 26 | AI agents and agentic workflows | 44 | 38 | 79 | ai-eng 10, bizops 6, implementation 4 | agents | Covered | Covered |
+| 27 | AI tools at work | 42 | 39 | 79 | ai-eng 7, bizops 6, support 4 | ai-tools | Covered | Covered |
 | 28 | Explaining technical ideas to non-technical people | 41 | 38 | 72 | implementation 10, support 6, data-eng 4 | explain | Covered | Covered |
 | 29 | Metrics and KPIs | 39 | 39 | 71 | implementation 11, data-analyst 5, analytics-eng 4 | metrics | Covered | Covered |
-| 30 | AWS | 39 | 33 | 67 | data-eng 6, implementation 5, devops 4 | aws-core | Covered | Covered |
-| 31 | Customer communication | 39 | 37 | 67 | implementation 14, support 7, solutions 6 | reply roleplay | Covered | Covered |
-| 32 | Executive communication | 39 | 38 | 67 | implementation 10, solutions 6, fde 5 | leader risk | Covered | Covered |
-| 33 | Data governance, lineage and catalogs | 39 | 37 | 66 | implementation 10, support 8, data-eng 4 | quality | Covered | Covered |
+| 30 | Customer communication | 39 | 37 | 68 | implementation 14, support 8, solutions 6 | reply roleplay | Covered | Covered |
+| 31 | Executive communication | 39 | 38 | 68 | implementation 10, solutions 6, fde 5 | leader risk | Covered | Covered |
+| 32 | AWS | 39 | 33 | 67 | data-eng 6, implementation 5, devops 4 | aws-core | Covered | Covered |
+| 33 | Data governance, lineage and catalogs | 39 | 37 | 67 | implementation 10, support 9, data-eng 4 | quality | Covered | Covered |
 | 34 | Data pipelines and ETL/ELT | 38 | 35 | 69 | data-eng 7, implementation 7, data-analyst 5 | pipes | Covered | Covered |
 | 35 | Data quality and validation | 38 | 38 | 67 | data-eng 7, data-analyst 7, implementation 5 | quality | Covered | Covered |
-| 36 | Account management, upsell and QBRs | 37 | 36 | 65 | implementation 17, fde 3, bizops 2 | onboarding | Covered | Covered |
+| 36 | Account management, upsell and QBRs | 37 | 36 | 66 | implementation 17, bizops 3, fde 3 | onboarding | Covered | Covered |
 | 37 | LLMs (large language models) | 36 | 33 | 65 | ai-eng 10, support 4, swe 4 | aicost rag | Covered | Covered |
 | 38 | Cloud platforms in general | 35 | 30 | 64 | implementation 5, fde 4, swe 4 | aws-core | Covered | Covered |
 | 39 | Git and version control | 34 | 30 | 62 | ai-eng 6, implementation 5, devops 4 | git | Covered | Covered |
-| 40 | Healthcare | 34 | 29 | 58 | implementation 7, data-analyst 4, bizops 4 | health | Shallow | Covered |
-| 41 | Project management | 34 | 32 | 51 | pm 9, implementation 7, controls 5 | plan | Covered | Covered |
-| 42 | SaaS and B2B software | 33 | 27 | 60 | implementation 14, solutions 5, support 4 | metrics | Covered | Covered |
-| 43 | Root cause analysis and postmortems | 33 | 33 | 56 | support 10, implementation 4, data-analyst 3 | postmortem | Covered | Covered |
-| 44 | Runbooks and playbooks | 32 | 31 | 51 | implementation 10, support 4, fde 4 | incident ready | Covered | Covered |
-| 45 | Server hardware and data center operations | 32 | 31 | 51 | implementation 4, fde 4, support 4 | dc-basics hw | Covered | Covered |
-| 46 | Customer onboarding and implementation | 31 | 28 | 55 | implementation 19, data-analyst 3, solutions 2 | onboarding | Covered | Covered |
-| 47 | CI/CD | 31 | 29 | 54 | data-eng 5, devops 5, swe 4 | pipeline | Covered | Covered |
-| 48 | Airflow and orchestration | 31 | 29 | 51 | implementation 5, data-eng 5, swe 3 | pipes | Covered | Covered |
-| 49 | Proofs of concept and pilots | 30 | 26 | 55 | ai-eng 8, solutions 5, fde 4 | pilot | Covered | Covered |
-| 50 | Azure | 30 | 21 | 53 | data-eng 4, devops 4, implementation 3 | azure | Covered | Covered |
-| 51 | Financial analysis and modeling | 30 | 29 | 43 | pm 5, bizops 4, controls 4 | pm-budget capex | Covered | Covered |
-| 52 | Scheduling and critical path | 30 | 28 | 42 | implementation 10, pm 7, controls 4 | plan p6 | Covered | Covered |
-| 53 | Discovery and requirements gathering | 29 | 29 | 51 | solutions 5, implementation 5, analytics-eng 3 | discovery pm-agile | Covered | Covered |
-| 54 | IAM and access control | 29 | 27 | 50 | implementation 7, devops 4, swe 4 | iam | Covered | Covered |
-| 55 | Supply chain, inventory and logistics | 29 | 26 | 49 | pm 5, implementation 5, ai-eng 3 | mrp dc-supply freight | Covered | Covered |
-| 56 | Excel | 29 | 26 | 46 | implementation 6, data-analyst 5, bizops 5 | excel | Covered | Covered |
-| 57 | Negotiation, influence and conflict | 29 | 28 | 45 | implementation 9, pm 5, procure 3 | negotiate objections stories | Covered | Covered |
-| 58 | Salesforce | 28 | 24 | 51 | implementation 8, bizops 6, support 3 | crm-data | Covered | Covered |
-| 59 | Consulting | 28 | 26 | 43 | implementation 9, solutions 6, controls 3 | advise discovery vague | Shallow | Covered |
-| 60 | Log analysis | 27 | 26 | 47 | support 9, implementation 4, data-eng 2 | linux-logs scripts | Covered | Covered |
-| 61 | Software testing | 27 | 26 | 46 | data-analyst 5, data-eng 4, bizops 4 | code-read | Covered | Covered |
-| 62 | Product feedback and voice of the customer | 26 | 26 | 49 | implementation 14, solutions 3, fde 2 | advise onboarding | Shallow | Covered |
-| 63 | Financial services and banking | 26 | 23 | 45 | implementation 8, solutions 3, ai-eng 3 | credit payments | Covered | Covered |
-| 64 | Mentoring and coaching | 26 | 25 | 43 | swe 3, ai-eng 3, data-eng 3 | stories | Covered | Covered |
-| 65 | Facilitation and running meetings | 26 | 25 | 42 | implementation 7, fde 4, solutions 3 | pm-people | Covered | Covered |
-| 66 | Customer training and enablement | 26 | 25 | 41 | implementation 11, fde 4, solutions 3 | explain onboarding | Covered | Covered |
-| 67 | Sales and revenue operations | 25 | 24 | 46 | bizops 6, solutions 5, implementation 4 | salesops routing | Covered | Covered |
-| 68 | Linux and systems administration | 25 | 22 | 40 | support 6, devops 5, implementation 4 | linux-short | Covered | Covered |
-| 69 | CRM systems in general | 24 | 22 | 42 | implementation 8, bizops 5, support 3 | crm-data | Covered | Covered |
-| 70 | Data modeling | 23 | 22 | 41 | data-eng 5, data-analyst 4, analytics-eng 4 | model | Covered | Covered |
-| 71 | Product management and roadmaps | 23 | 23 | 40 | implementation 5, solutions 3, fde 3 | pm-agile | Covered | Covered |
-| 72 | ERP systems (SAP, Oracle, NetSuite, Workday) | 23 | 22 | 32 | implementation 4, bizops 3, pm 2 | mrp products | Covered | Covered |
-| 73 | Security and vulnerability management | 22 | 19 | 38 | support 4, swe 4, pm 3 | websec | Covered | Covered |
-| 74 | AI coding tools (Claude Code, Copilot, Cursor) | 22 | 19 | 37 | ai-eng 4, fde 3, bizops 3 | ai-tools | Shallow | Covered |
-| 75 | Networking basics (TCP/IP) | 22 | 20 | 36 | devops 5, support 4, swe 3 | tcp ip | Covered | Covered |
-| 76 | Budget and cost tracking | 22 | 21 | 32 | controls 5, pm 5, devops 2 | pm-budget capex | Covered | Covered |
-| 77 | Vendor management and procurement | 22 | 21 | 32 | pm 6, procure 4, implementation 3 | vendors negotiate | Covered | Covered |
-| 78 | Incident management | 21 | 20 | 38 | support 6, devops 5, implementation 4 | incident | Covered | Covered |
-| 79 | Snowflake | 21 | 15 | 37 | data-eng 5, analytics-eng 4, data-analyst 3 | warehouse | Covered | Covered |
-| 80 | Relational databases | 21 | 17 | 36 | data-eng 5, support 3, analytics-eng 3 | db-choose | Covered | Covered |
-| 81 | Data warehouses and lakehouses | 20 | 18 | 36 | data-eng 7, analytics-eng 3, implementation 3 | warehouse | Covered | Covered |
-| 82 | Google Cloud | 20 | 12 | 36 | ai-eng 3, support 2, implementation 2 | gcp | Shallow | Covered |
-| 83 | Prompt engineering | 20 | 18 | 36 | ai-eng 6, swe 3, bizops 3 | aieval rag | Covered | Covered |
-| 84 | Kubernetes | 20 | 17 | 35 | support 4, devops 4, swe 3 | k8s | Covered | Covered |
-| 85 | Machine learning | 20 | 18 | 35 | ai-eng 6, data-sci 2, support 2 | ml | Covered | Covered |
+| 40 | Project management | 34 | 32 | 51 | pm 9, implementation 7, controls 5 | plan | Covered | Covered |
+| 41 | SaaS and B2B software | 33 | 27 | 61 | implementation 14, solutions 5, support 4 | metrics | Covered | Covered |
+| 42 | Root cause analysis and postmortems | 33 | 33 | 56 | support 10, implementation 4, bizops 3 | postmortem | Covered | Covered |
+| 43 | Runbooks and playbooks | 32 | 31 | 51 | implementation 10, support 4, fde 4 | incident ready | Covered | Covered |
+| 44 | Server hardware and data center operations | 32 | 31 | 51 | implementation 4, fde 4, support 4 | dc-basics hw | Covered | Covered |
+| 45 | Customer onboarding and implementation | 31 | 28 | 55 | implementation 19, data-analyst 3, solutions 2 | onboarding | Covered | Covered |
+| 46 | CI/CD | 31 | 29 | 54 | data-eng 5, devops 5, swe 4 | pipeline | Covered | Covered |
+| 47 | Airflow and orchestration | 31 | 29 | 51 | implementation 5, data-eng 5, swe 3 | pipes | Covered | Covered |
+| 48 | Proofs of concept and pilots | 30 | 26 | 55 | ai-eng 8, solutions 5, fde 4 | pilot | Covered | Covered |
+| 49 | Azure | 30 | 21 | 53 | data-eng 4, devops 4, implementation 3 | azure | Covered | Covered |
+| 50 | Financial analysis and modeling | 30 | 29 | 43 | bizops 5, pm 5, controls 4 | pm-budget capex | Covered | Covered |
+| 51 | Scheduling and critical path | 30 | 28 | 42 | implementation 10, pm 7, controls 4 | plan p6 | Covered | Covered |
+| 52 | Discovery and requirements gathering | 29 | 29 | 51 | solutions 5, implementation 5, bizops 4 | discovery pm-agile | Covered | Covered |
+| 53 | IAM and access control | 29 | 27 | 50 | implementation 7, devops 4, swe 4 | iam | Covered | Covered |
+| 54 | Supply chain, inventory and logistics | 29 | 26 | 49 | pm 5, implementation 5, ai-eng 3 | mrp dc-supply freight | Covered | Covered |
+| 55 | Excel | 29 | 26 | 46 | bizops 6, implementation 6, data-analyst 5 | excel | Covered | Covered |
+| 56 | Negotiation, influence and conflict | 29 | 28 | 46 | implementation 9, pm 5, procure 3 | negotiate objections stories | Covered | Covered |
+| 57 | Salesforce | 28 | 24 | 51 | implementation 8, bizops 6, support 4 | crm-data | Covered | Covered |
+| 58 | Log analysis | 27 | 26 | 47 | support 9, implementation 4, data-eng 2 | linux-logs scripts | Covered | Covered |
+| 59 | Software testing | 27 | 26 | 46 | data-analyst 5, data-eng 4, bizops 4 | code-read | Covered | Covered |
+| 60 | Financial services and banking | 26 | 23 | 45 | implementation 8, solutions 3, bizops 3 | credit payments | Covered | Covered |
+| 61 | Facilitation and running meetings | 26 | 25 | 43 | implementation 7, fde 4, solutions 3 | pm-people | Covered | Covered |
+| 62 | Mentoring and coaching | 26 | 25 | 43 | swe 3, ai-eng 3, data-eng 3 | stories | Covered | Covered |
+| 63 | Customer training and enablement | 26 | 25 | 42 | implementation 11, fde 4, solutions 3 | explain onboarding | Covered | Covered |
+| 64 | Sales and revenue operations | 25 | 24 | 46 | bizops 6, solutions 5, implementation 4 | salesops routing | Covered | Covered |
+| 65 | Consulting | 25 | 22 | 41 | implementation 9, solutions 6, fde 2 | advise discovery vague | Shallow | Covered |
+| 66 | Linux and systems administration | 25 | 22 | 40 | support 6, devops 5, implementation 4 | linux-short | Covered | Covered |
+| 67 | CRM systems in general | 24 | 22 | 43 | implementation 8, bizops 5, support 4 | crm-data | Covered | Covered |
+| 68 | Healthcare | 24 | 19 | 43 | implementation 6, bizops 4, ai-eng 2 | health | Shallow | Covered |
+| 69 | Data modeling | 23 | 22 | 41 | data-eng 5, data-analyst 4, analytics-eng 4 | model | Covered | Covered |
+| 70 | Product management and roadmaps | 23 | 23 | 40 | implementation 5, solutions 3, fde 3 | pm-agile | Covered | Covered |
+| 71 | ERP systems (SAP, Oracle, NetSuite, Workday) | 23 | 22 | 32 | implementation 4, bizops 3, pm 2 | mrp products | Covered | Covered |
+| 72 | Security and vulnerability management | 22 | 19 | 38 | support 4, swe 4, pm 3 | websec | Covered | Covered |
+| 73 | Networking basics (TCP/IP) | 22 | 20 | 36 | devops 5, support 4, swe 3 | tcp ip | Covered | Covered |
+| 74 | Vendor management and procurement | 22 | 21 | 33 | pm 6, procure 4, implementation 3 | vendors negotiate | Covered | Covered |
+| 75 | Budget and cost tracking | 22 | 21 | 32 | controls 5, pm 5, devops 2 | pm-budget capex | Covered | Covered |
+| 76 | Incident management | 21 | 20 | 38 | support 6, devops 5, implementation 4 | incident | Covered | Covered |
+| 77 | Snowflake | 21 | 15 | 37 | data-eng 5, analytics-eng 4, data-analyst 3 | warehouse | Covered | Covered |
+| 78 | Relational databases | 21 | 17 | 36 | data-eng 5, support 3, analytics-eng 3 | db-choose | Covered | Covered |
+| 79 | Data warehouses and lakehouses | 20 | 18 | 36 | data-eng 7, analytics-eng 3, implementation 3 | warehouse | Covered | Covered |
+| 80 | Google Cloud | 20 | 12 | 36 | ai-eng 3, support 2, implementation 2 | gcp | Shallow | Covered |
+| 81 | Prompt engineering | 20 | 18 | 36 | ai-eng 6, bizops 4, swe 3 | aieval rag | Covered | Covered |
+| 82 | Kubernetes | 20 | 17 | 35 | support 4, devops 4, swe 3 | k8s | Covered | Covered |
+| 83 | Machine learning | 20 | 18 | 35 | ai-eng 6, data-sci 2, support 2 | ml | Covered | Covered |
+| 84 | AI coding tools (Claude Code, Copilot, Cursor) | 20 | 18 | 34 | ai-eng 4, swe 2, data-eng 2 | ai-tools | Shallow | Covered |
+| 85 | Forecasting | 20 | 19 | 33 | data-analyst 5, implementation 4, bizops 3 | salesops dc-forecast | Covered | Covered |
 | 86 | Risk management | 20 | 18 | 33 | implementation 7, pm 3, ai-eng 2 | pm-risk | Covered | Covered |
-| 87 | Forecasting | 20 | 19 | 32 | data-analyst 5, implementation 4, bizops 3 | salesops dc-forecast | Covered | Covered |
-| 88 | Sales engineering and pre-sales | 19 | 18 | 35 | solutions 10, implementation 5, fde 2 | rounds-solutions demo | Covered | Covered |
-| 89 | Agile and Scrum | 19 | 16 | 34 | ai-eng 4, other 3, swe 2 | pm-agile | Covered | Covered |
-| 90 | Microsoft Office and 365 | 19 | 17 | 28 | implementation 6, procure 3, pm 2 | excel | Covered | Covered |
-| 91 | Debugging | 18 | 18 | 32 | support 4, analytics-eng 2, other 2 | code-read | Covered | Covered |
+| 87 | Sales engineering and pre-sales | 19 | 18 | 35 | solutions 10, implementation 5, fde 2 | rounds-solutions demo | Covered | Covered |
+| 88 | Agile and Scrum | 19 | 16 | 34 | ai-eng 4, swe 2, pm 2 | pm-agile | Covered | Covered |
+| 89 | Microsoft Office and 365 | 19 | 17 | 28 | implementation 6, procure 3, pm 2 | excel | Covered | Covered |
+| 90 | Product feedback and voice of the customer | 18 | 18 | 34 | implementation 12, solutions 3, ai-eng 1 | advise onboarding | Shallow | Covered |
+| 91 | Debugging | 18 | 18 | 32 | support 4, analytics-eng 2, bizops 2 | code-read | Covered | Covered |
 | 92 | Java | 18 | 13 | 31 | data-eng 5, ai-eng 2, data-analyst 2 | langs | Shallow | Covered |
 | 93 | Databricks | 18 | 14 | 30 | data-eng 5, analytics-eng 3, data-sci 2 | warehouse stream | Covered | Covered |
 | 94 | JavaScript or TypeScript | 17 | 15 | 33 | ai-eng 6, support 3, fde 3 | langs browser | Covered | Covered |
@@ -235,23 +255,23 @@ The postings per family, how many are Applied or later in the tracker, and the s
 | Family | Postings | Applied or later | Most named skills (postings in the family) |
 |---|---|---|---|
 | Implementation and customer success | 34 | 26 | Written and verbal communication 29; Customer success, retention and renewals 27; Cross-functional collaboration 26; Customer empathy and relationship building 26; Ownership and initiative 25; Customer onboarding and implementation 19 |
-| Software support | 17 | 12 | Technical support and customer issue resolution 16; Written and verbal communication 16; Technical writing and documentation 13; Troubleshooting 12; Escalation management 11; Cross-functional collaboration 10 |
+| Software support | 18 | 13 | Technical support and customer issue resolution 17; Written and verbal communication 17; Technical writing and documentation 14; Troubleshooting 13; Escalation management 12; Cross-functional collaboration 11 |
+| Business operations | 16 | 9 | Written and verbal communication 15; Cross-functional collaboration 13; Dashboards and reporting 11; Scripting and automation 11; Process improvement, Lean and Six Sigma 11; Ownership and initiative 9 |
 | Data analyst | 13 | 11 | Written and verbal communication 12; Cross-functional collaboration 11; Dashboards and reporting 10; SQL 9; Scripting and automation 9; Data analysis 7 |
-| Business operations | 13 | 6 | Written and verbal communication 12; Dashboards and reporting 10; Cross-functional collaboration 10; Process improvement, Lean and Six Sigma 9; Scripting and automation 8; Ownership and initiative 7 |
 | AI engineer | 11 | 9 | AI agents and agentic workflows 10; LLMs (large language models) 10; Python 10; REST APIs 9; Scripting and automation 8; Written and verbal communication 8 |
 | Solutions | 10 | 8 | Sales engineering and pre-sales 10; Cross-functional collaboration 9; Product demos and presentations 8; Written and verbal communication 7; Customer communication 6; Executive communication 6 |
 | Program manager | 10 | 4 | Written and verbal communication 10; Project management 9; Stakeholder management 9; Prioritization and time management 8; Technical writing and documentation 7; Scheduling and critical path 7 |
 | Forward deployed | 9 | 7 | Working with ambiguity and fast pace 8; Written and verbal communication 8; Python 6; Ownership and initiative 6; Integrations between systems 6; Executive communication 5 |
-| Other titles | 8 | 4 | Cross-functional collaboration 7; Written and verbal communication 7; Technical writing and documentation 6; Prioritization and time management 5; Product demos and presentations 5; Working with ambiguity and fast pace 5 |
 | Data engineer | 7 | 5 | Data pipelines and ETL/ELT 7; Data quality and validation 7; Data warehouses and lakehouses 7; Python 7; SQL 7; Written and verbal communication 6 |
 | DevOps and SRE | 6 | 5 | Scripting and automation 6; Troubleshooting 6; Cross-functional collaboration 5; Bash and shell scripting 5; CI/CD 5; DevOps and platform engineering 5 |
 | Software engineer | 6 | 4 | Python 6; Scripting and automation 6; Written and verbal communication 5; Cross-functional collaboration 5; AWS 4; CI/CD 4 |
 | Analytics and BI | 5 | 5 | Cross-functional collaboration 5; Dashboards and reporting 5; Data pipelines and ETL/ELT 5; Data quality and validation 5; SQL 5; Stakeholder management 5 |
 | Project controls | 5 | 0 | Budget and cost tracking 5; Cross-functional collaboration 5; Integrations between systems 5; Procore, P6 and construction software 5; Project management 5; Scripting and automation 5 |
+| Other titles | 4 | 0 | Cross-functional collaboration 3; Written and verbal communication 3; Agile and Scrum 2; AWS 2; CI/CD 2; Code review 2 |
 | Procurement | 4 | 1 | Compliance and regulated work (SOC 2, FedRAMP, NIST) 4; Cross-functional collaboration 4; Stakeholder management 4; Vendor management and procurement 4; Written and verbal communication 4; Escalation management 3 |
 | Cloud support | 3 | 1 | Linux and systems administration 3; Server hardware and data center operations 3; Troubleshooting 3; Written and verbal communication 3; Bash and shell scripting 2; Customer communication 2 |
 | IT technician or analyst | 3 | 2 | IT hardware and end-user support 3; Technical support and customer issue resolution 3; Technical writing and documentation 2; Troubleshooting 2; Government and public sector 2; AI tools at work 1 |
-| GTM engineer | 2 | 2 | AI agents and agentic workflows 2; Airflow and orchestration 2; Cross-functional collaboration 2; LLMs (large language models) 2; Product feedback and voice of the customer 2; Python 2 |
+| GTM engineer | 2 | 2 | AI agents and agentic workflows 2; Airflow and orchestration 2; Cross-functional collaboration 2; LLMs (large language models) 2; Python 2; REST APIs 2 |
 | Data scientist | 2 | 2 | AWS 2; Cross-functional collaboration 2; Data analysis 2; Databricks 2; Machine learning 2; Python 2 |
 | Logistics | 1 | 1 | Airflow and orchestration 1; Attention to detail 1; Cloud platforms in general 1; CMMS and DCIM tools 1; Compliance and regulated work (SOC 2, FedRAMP, NIST) 1; Cross-functional collaboration 1 |
 | Industrial engineer | 1 | 1 | AI agents and agentic workflows 1; C# or .NET 1; Capacity planning 1; Cloud platforms in general 1; Cross-functional collaboration 1; Dashboards and reporting 1 |
@@ -277,14 +297,14 @@ Run from the repository folder:
 - `node tools/jd-skill-coverage.mjs` prints the 100 most named skills with their coverage. `--top 300` prints more.
 - `--gaps` prints only the skills that are Shallow or Missing; add `--min 5` for those in 5 or more postings.
 - `--family implementation` counts only one job family.
-- `--show "Google Sheets"` lists the site headings that matched one skill, to check a score by hand.
+- `--show "Google Sheets"` lists the site headings and the postings that matched one skill, with the words around each match, to check a score or a count by hand.
 - `--json` prints the rows as JSON.
 
 To add a skill, add one line to `SKILLS` in the tool: its name, a pattern for the postings, its subjects, and if needed a pattern for the site. New postings in `career-data/jds/` are counted on the next run with no change.
 
 ## Open items
 
-- Google Sheets (11 postings) is still Shallow. The research calls the spreadsheet task the best documented practical test for analyst jobs, so it is worth practicing with the Excel material (Lookups and conditional sums, A timed Excel test) as well as the new Sheets topic.
+- Google Sheets (10 postings) is still Shallow. The research calls the spreadsheet task the best documented practical test for analyst jobs, so it is worth practicing with the Excel material (Lookups and conditional sums, A timed Excel test) as well as the new Sheets topic.
 - MCP and tool calling (12 postings, more than any agent framework) is Covered by the tool's rule, but the research found no interview evidence on MCP itself yet.
 - No interview source was found for Copilot Studio, Sigma, Domo, Confluence, or CMMS questions in project controls. Those topics rest on product documentation.
 - The 60-second answers have slots such as "[your example: ...]". The owner fills them with true stories; uncleared work stories go in `private/`, not in these tracked files.

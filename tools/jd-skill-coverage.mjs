@@ -4,7 +4,7 @@
 //   --top N      rows to print (default 100)          --min N    only skills named in at least N postings
 //   --family ID  count only postings of one job family (ids in site/data/paths.js, or "other")
 //   --gaps       only skills scored Shallow or Missing  --json     print the rows as JSON instead of a table
-//   --show NAME  list the site headings that matched one skill (part of its name is enough), to check a score by hand
+//   --show NAME  list the site headings and the postings that matched one skill (part of its name is enough), to check by hand
 // Reads career-data/jds/*.md and *.pdf (a PDF needs pdftotext), career-data/data/applications.md and every site data file.
 //   Postings   a posting counts a skill once. "Req" counts postings that name it outside a list of preferred skills.
 //              "Wt" weighs each posting 2 if the tracker says Applied, Assessment or Interview, else 1.
