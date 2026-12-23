@@ -110,7 +110,7 @@ How item ids are written: quiz questions and exercises by their id (st-05, ana-c
 | ST-091 | business-case-profit | ana-cr-01, ana-cs-04, ana-case (Mental math to practice) | Shallow | No item that finds the price or quantity with the most profit, and no drill with numbers heard rather than read. | None |
 | ST-092 | business-case-profit | ana-c01, ana-c02, cs-01 | Shallow | Content unknown. The general break-even and payback chain is taught; the usual Capital One variants (pricing, incremental profit, return on investment, capacity) are not. | None |
 | ST-093 | business-case-profit | ana-c01, ana-c02, cs-01 | Shallow | As ST-092. | None |
-| ST-094 | new:weighted-average-mix | ana-cs-06, ae-met-01, ae-case-02, ae-c01, bi#p5, term ratio-metric, term mix-shift | Shallow | Weighted averages are well taught, but no item reads them off a chart, and the multi-step case (ae-c01) is not tagged analyst. | analyst (ae-c01, ae-case-02 and ae-met-01 are bi-ae only) |
+| ST-094 | new:weighted-average-mix | ana-cs-06, ae-met-01, ae-case-02, ae-c01, bi#p6, term ratio-metric, term mix-shift | Shallow | Weighted averages are well taught, but no item reads them off a chart, and the multi-step case (ae-c01) is not tagged analyst. | analyst (ae-c01, ae-case-02 and ae-met-01 are bi-ae only) |
 | ST-095 | business-case-profit | cs-01, term unit-economics, ana-c01 | Shallow | No voucher deal economics: the restaurant's share of the voucher price, food cost, spend above the voucher, regulars who would have paid full price, repeat visits. | data-ai |
 | ST-096 | business-case-profit | cs-01, term unit-economics, term break-even | Shallow | As ST-095. | data-ai |
 | ST-097 | business-case-profit | cs-01, term unit-economics, ana-c01 | Shallow | As ST-095. | None |

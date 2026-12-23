@@ -427,7 +427,7 @@ Checked and correct (do not change them):
 This part scores the file again after two interview guides were added to the site later on 2026-12-23. It was done at about 14:10 from the inventory of 14:01. No site file was changed.
 
 - **`aieng`**, the AI engineer interview guide (`site/data/interview/aieng-*.js`), tagged `data-ai` and `analyst`. It has 37 topics in six groups: agents, RAG, evals, design, basics and product. Each topic has an opening question, a model answer, and 2 to 4 follow-ups with answers, plus notes, a table or tested code. There are also 50 drills in `aieng-practice.js` (52 after the second pass). Below, `aieng#a-loop` is a topic and `aieng` p44 is a drill, numbered as the page numbers it today (see the note in part 6).
-- **`coding`** (`site/data/interview/coding-*.js`), tagged `analyst`, `bi-ae` and `data-ai`. The parts that matter here are its practical group (`coding#stages`, `coding#debugrepo`, `coding#review`, `coding#airound`, `coding#tests`) and drill p34.
+- **`coding`** (`site/data/interview/coding-*.js`), tagged `analyst`, `bi-ae` and `data-ai`. The parts that matter here are its practical group (`coding#stages`, `coding#debugrepo`, `coding#review`, `coding#airound`, `coding#tests`) and drill p35.
 
 How it was done:
 
@@ -483,7 +483,7 @@ How it was done:
 | AI-041 | new:rlhf-alignment | Missing (lab only) | Covered (lab only) | `aieng#b-lab` (RLHF, DPO and GRPO in a table and a model answer) | PPO is not named, nor reward hacking |
 | AI-054 | llm-attention | Missing (lab only) | Covered (lab only) | `aieng#b-transformer`, `aieng` p36, p49 | Nothing named |
 | AI-057 | new:rlhf-alignment | Missing (lab only) | Covered (lab only) | `aieng#b-lab` (the question itself) | Nothing named |
-| AI-058 | ml-basics | Missing (lab only) | Covered (lab only) | `aieng#b-embed` (follow-up: one-nearest-neighbor with vectors as a linear layer), `coding` p34 (nearest point in NumPy, no loop, tested) | Nothing named |
+| AI-058 | ml-basics | Missing (lab only) | Covered (lab only) | `aieng#b-embed` (follow-up: one-nearest-neighbor with vectors as a linear layer), `coding` p35 (nearest point in NumPy, no loop, tested) | Nothing named |
 | AI-086 | llm-attention | Missing (lab only) | Covered (lab only) | `aieng#b-transformer` (code; follow-up on cheaper attention), `aieng` p49, `aieng#b-kv` | FlashAttention is not named |
 | AI-051 | llm-finetune-vs-rag | Missing (lab only) | Shallow (lab only) | `aieng#b-lab` (the formula and the count of trained numbers), `aieng#b-choose` | Why a low rank works, B starting at zero, merging B A into W, a worked count |
 | AI-052 | llm-cost-latency | Missing (lab only) | Shallow (lab only) | `aieng#b-lab`, `aieng` p50 (memory at 16 and 4 bits) | Why fewer bytes make each token faster, and how a weight maps to an integer |

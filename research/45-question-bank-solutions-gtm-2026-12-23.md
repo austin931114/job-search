@@ -416,6 +416,29 @@ From the coordinator's hand-over; not done here:
 - `private/solutions-fde-guide/`, the longer guide with the owner's own answers, is not on this computer, so its text was not updated. Search it for the old tags and facts when it is available.
 - The earlier tags still stand in the verification notes behind note 36, which record what was decided then: [se_guide_tags_and_topics.md][v-tags], [coverage_se_presales.md][v-cov-se] and [coverage_fde_implementation.md][v-cov-fde]. Each now opens with a dated line that points to this note, and so does note 36 ([fixes_se1.md][f-se1], section 5).
 
+## Review 2026-12-23
+
+A review on the same day tried to prove this note's site changes wrong. Its [findings.md][rev45] has one row per claim, with the source and the fix.
+
+- **Counts.** 549 claims checked: 471 correct, 53 partly right, 11 wrong, 6 outdated, 2 that could not be checked (source lists that only Glassdoor holds), 1 not applicable, and 5 gaps. All 70 that were wrong, outdated or partly right are fixed, and the 5 gaps are filled.
+- **Code ran.** The scikit-learn, pandas and FastAPI code of "Train and check a model" ran with Python 3.14, scikit-learn 1.10.0, pandas 3.1.2 and FastAPI 0.168.4. Every Python, SQL and spreadsheet answer in the new exercises ran too (sqlite3, PostgreSQL 16.14, LibreOffice 25.8).
+- **Main corrections.**
+  - Amazon architect candidates: both 2026 reports had an online test, so the advice is now to ask the recruiter (the line under "Shapes in recent reports" above is withdrawn).
+  - Directory sign-in in "APIs and integrations": a search with too few rights returns no error and leaves out what the account may not read. New Windows Server 2025 domains require LDAP signing by default.
+  - "A machine learning system": a split by time for a 30-day cancel label needs a gap as long as the label, or late training labels reach into the test months.
+  - Salesforce duplicate rules: through the API an alert blocks the save too, so a nightly load needs a rule that allows the save and only reports.
+  - Model answers with wrong numbers: the parking garage fee (rounding before the ceiling), the returns check (280 likely returns plus 20 at random, not 300 plus 20), and the spare train (one trip, not two).
+  - Google's Gemini interview pilot was confirmed to Business Insider by a Google spokesperson in May 2026. This reverses G73 of the Recent changes review.
+- **Tags.** The disputed tags above hold. The changes are these:
+  - `se#t-rfp` is now More important when the posting names requests for proposal or for information, as Appspace's and NICE's postings do.
+  - `revops#t-leaveout`, so-11, P13, P23 and review idea 19 stay at Less important, because their Can skip rested on absence only.
+  - `se#t-learning` stays More important for forward deployed engineers, but its evidence is Palantir's learning round only. Its owner should confirm it.
+- **Coverage.** Of 30 rows re-scored, half of them Covered from the start, 28 hold. SE-17 and FD-49 got one follow-up each.
+  - FD-65 is Covered now. The exercise "A chat page in React: send, wait, then stream the answer" is Less important, and More important when the posting names React, as Chooch's does.
+  - SE-42 (Wi-Fi 7) stays Missing.
+- **Where the follow-ups show.** 90 of the 91 topics with new follow-ups were already in a subject's Read; the design round (`se#t-design`) is now in the Read of "Solutions engineer interviews, round by round".
+  - The More important new parts of "APIs and integrations" and "SQL and scripting" sat only under "More, if there is time". Three follow-up chain sections for the solutions role now carry them, and the study sheets count them: "Follow-up chains: API keys and directory sign-in", "Follow-up chains: webhooks" and "Follow-up chains: date windows in SQL".
+
 ## Sources
 
 The six question files give one link for every row, and each lists the sites that could not be read. Representative links by source type:

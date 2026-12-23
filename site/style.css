@@ -975,7 +975,11 @@ details.longer h2.sec-title { display: none; }
 .plan-pick .chips a, .plan-pick .chips button { min-height: 2.75rem; padding: 0.3rem 1.1rem; }
 .chips button { display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid var(--hair-strong); background: var(--card); color: var(--text); font-size: 0.9375rem; font-weight: 500; line-height: 1.25; box-shadow: none; }
 .chips button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
-.plan-pick select { display: block; width: 100%; max-width: 36rem; min-height: 2.75rem; font-size: 1rem; }
+.plan-pick select { display: block; width: 100%; max-width: 36rem; min-height: 2.75rem; font-size: 1rem; padding-right: 2.4rem; -webkit-appearance: none; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 1.25rem) 55%, calc(100% - 0.9rem) 55%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; }
+/* The main buttons of a plan, a study sheet and a subject page: big enough for a finger. */
+.goal .btn, .prio .go .btn { min-height: 2.75rem; }
 .plan-pick .go { margin-top: 1.1rem; }
 .plan-pick .go .btn { min-height: 3rem; padding: 0 1.4rem; font-size: 1.0625rem; }
 .prio-steps.plan label.tickbox { grid-column: 1; grid-row: 1 / 3; display: flex; align-items: flex-start; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; margin: -0.55rem 0 0 -0.55rem; padding-top: 0.55rem; cursor: pointer; }
