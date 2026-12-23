@@ -116,6 +116,12 @@ window.DATA_FILES = {
     "data/interview/hire-topics-3.js",
     "data/interview/hire-topics-4.js",
     "data/interview/hire-practice.js",
+    "data/interview/oa-sources.js",
+    "data/interview/oa-review.js",
+    "data/interview/oa-topics-1.js",
+    "data/interview/oa-topics-2.js",
+    "data/interview/oa-topics-3.js",
+    "data/interview/oa-practice.js",
     "data/interview/analytics-sources.js",
     "data/interview/analytics-review.js",
     "data/interview/analytics-topics-1.js",
@@ -239,7 +245,8 @@ window.DATA_FILES = {
     "data/q/chains-deploy.js",
     "data/q/chains-web.js",
     "data/q/chains-base.js",
-    "data/q/chains-data.js"
+    "data/q/chains-data.js",
+    "data/q/oatests.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
@@ -350,7 +357,8 @@ window.DATA_FILES = {
     "data/t/aidata.js",
     "data/t/design.js",
     "data/t/hiring.js",
-    "data/t/posting-skills.js"
+    "data/t/posting-skills.js",
+    "data/t/oatests.js"
   ],
   "guide": [
     "data/guide/support.js",

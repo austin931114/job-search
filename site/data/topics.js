@@ -367,5 +367,9 @@ window.TOPIC_LIST = [
   {
     "id": "health",
     "name": "Healthcare data and privacy"
+  },
+  {
+    "id": "oatests",
+    "name": "Online tests and screens"
   }
 ];

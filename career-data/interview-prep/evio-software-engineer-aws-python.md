@@ -9,8 +9,6 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Evio publishes no interview steps and no candidate report exists for Evio Pharmacy Solutions (the Glassdoor page named "EVIO" belongs to another company); the round notes rest on this posting, Evio's other 2026 engineering postings and one prep-site snapshot from another health insurer.
 
-**Timing (read first):** this posting gives no deadline (as of 2026-12-23; [2]). The associate posting from the same team reviews applications in the first week of January ([4]), so a reply in January 2027 is likely [inferred from JD]. Evio never interviews by text only, and its real mail comes only from @evio.com addresses (as of 2026-12-22; [1]).
-
 ## The 15-minute version (More important)
 
 - No reports exist, so prepare from the posting. What decides it [inferred from JD]: can you design and defend AWS data workflows (Glue ETL in Python, Step Functions, Lambda, Kinesis, S3, Redshift and RDS) over health care claims under HIPAA, and write advanced SQL with views, stored procedures and triggers (as of 2026-12-22; [1]).
@@ -18,11 +16,11 @@
 - Biggest gap: the form asked for continuous, exclusive AWS use over multiple years, even across employers (as of 2026-12-23; [3]); most of your cloud work is on Azure (report 186). Honest answer: repeat what you wrote on the form, then map the pattern: Spark ETL into Synapse and Data Lake Storage is the same job as Glue into Redshift and S3, and Terraform carries over.
 - Second gap: claims data is required (as of 2026-12-22; [1]). Learn the words: medical claims travel as X12 837 (professional, institutional, dental); retail pharmacy claims as NCPDP D.0, which F6 replaces between 2027-08-14 and 2028-04-14 (as of 2026-12-23; [10]).
 - Why Evio: owned by six Blue Cross plans; Blue Cross Blue Shield of Michigan credits its biosimilar work with Evio for moving about 99% of members on Humira and Stelara to biosimilars and saving $80 million in 2025 (as of 2026-02-17; [13]).
-- If pay comes up: the form had no salary question; the posted base is $100,000 to $130,000 plus variable pay (as of 2026-12-22; [1]). Use the pay plan in report 186.
+- If pay comes up: the form asked no pay question; the posted base is $100,000 to $130,000 plus variable pay (as of 2026-12-22; [1]), so name a figure inside that range.
 
 ## Interview steps, in order (More important)
 
-Typical: not published, and no candidate report exists for Evio Pharmacy Solutions (as of 2026-12-23; [2] [17]). The Glassdoor employer page "EVIO" holds project engineer reports from India (2022 and 2023, with PLC and HMI questions), so it is another company; the one report used in the Evio associate card sits on that page too ([17]). Time to offer: not reported. The steps below come from Evio's own postings.
+Typical: not published, and no candidate report exists for Evio Pharmacy Solutions (as of 2026-12-23; [2] [17]). The Glassdoor employer page "EVIO" holds project engineer reports from India (2022 and 2023, with PLC and HMI questions), so it is another company; the one report used in the Evio associate card sits on that page too ([17]). Time to offer: not reported. This posting gives no deadline; the associate posting from the same team takes applications until January 4 and reviews them in the first week of January ([4]), so a reply in January 2027 is likely [inferred from JD]. The steps below come from Evio's own postings.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -36,12 +34,13 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
 
 ### Recruiter or HR call (More important)
 - What they probe: not reported. The form's only screening question was about AWS work with Glue, Lambda, Step Functions and MWAA (Airflow), and which service you know best (as of 2026-12-23; [3]), so expect it again.
+- Check first: Evio never interviews by text only, and its real mail comes only from @evio.com addresses (as of 2026-12-22; [1]).
 - Likely questions [inferred from JD]: Walk me through your AWS work: which services, for how long, at what scale? Have you worked with medical or pharmacy claims, or HL7? Tell me about leading other engineers. Why Evio?
 - Follow-up depth: not reported. Expect "which of those ran in production?" after any list of services [inferred from JD].
 - What a strong answer shows:
   - The same facts you gave on the form, in the same order (report 186 records them): where your cloud work was Azure, which AWS services you used, and that Glue, Step Functions and MWAA are not yet used on the job.
   - Technical leadership: you led a team of 4 engineers as technical lead and reviewed code ([Leadership] Technical lead and product owner at Proptimal).
-  - Why Evio: drug costs and biosimilars ([13]), and a small technology team whose data reaches the owner plans directly ([8] [9]).
+  - Why Evio: drug costs and biosimilars ([13]), and claims analytics that six owner plans use ([1] [9]).
 
 ### Technical round: SQL and Python (More important)
 - What they probe [inferred from JD]: advanced SQL on Redshift, Aurora or PostgreSQL, including views, stored procedures and triggers; Python for ETL (as of 2026-12-22; [1]). No reports either way on the format or platform.
@@ -52,7 +51,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
 - Follow-up depth: not reported for Evio. A prep site's AI-generated snapshot of a 2026 data engineer loop at another health insurer gave hints on an overlapping date window in SQL and asked how to scale a Python job that flattens nested claims JSON ([16]) [third-party, not checked; another employer].
 - What a strong answer shows:
   - Counts reconciled against the source before any total is trusted: [Data Accuracy] Lost rows in the Proptimal extraction pipeline.
-  - Warehouse tuning and ETL on SQL Server as your base for stored procedures: [Performance] Warehouse performance at Yatta Ops.
+  - A SQL Server warehouse made 20% faster, with automated ETL: [Performance] Warehouse performance at Yatta Ops. Stored procedures are not in your CV (report 186), so say which SQL objects you really wrote.
   - Checks that run on every load: [Automation] Validation automation at Stampin' Up! (Great Expectations).
 
 ### Technical round: AWS data design (More important)
@@ -86,7 +85,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
 - Stories to have ready:
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: evidence before conclusions (Relentless).
   - [Automation] Validation automation at Stampin' Up!: checks on every load (Excellence).
-  - [Deployment] Cancer-detection model on AWS: health data on AWS, handled with care (Empathy).
+  - [Deployment] Cancer-detection model on AWS: your AWS deployment for a health use case; have the answer on how the model was validated ready (Excellence).
   - [Leadership] Technical lead and product owner at Proptimal: written specs and code review (Transparency).
 
 ## Company facts (Less important; first three bullets More important)
@@ -94,7 +93,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
 - (More important) What it sells, and to whom: help with high-cost drugs for health plans: claims analytics (Evio Insights and Evio Compass, on the Aetion Evidence Platform), contracts with drug makers, Evio Connect advice inside the prescriber's EHR, and Evio Engage reporting (as of 2026-12-23; [9]). Owned by six Blue Cross plans; Wellmark joined in 2025 (as of 2026-12-22; [1]). A founding investor in Synergie Medication Collective, a Blue Cross drug contracting company for drugs given in a clinic (as of 2023-01-05; [15]) [2023 source, fact unchanged]; Evio's CEO sits on Synergie's board (as of 2026-12-23; [8]). LinkedIn shows the 11 to 50 size band (as of 2026-12-23; [18]).
 - (More important) The team: Technology, led by a Head of Technology; no CTO is listed (as of 2026-12-23; [8]). It is hiring three roles at once: this one, Associate AI Software Engineer and Systems Analyst (as of 2026-12-23; [2]). The 2026 postings show the stack: Python first, Lambda, Step Functions, Glue (PySpark), API Gateway, ECS and Fargate, S3, Redshift, Iceberg, Aurora, MWAA, GitHub Actions, CDK or Terraform (as of 2026-05; [6] [7]).
 - (More important) News: no 2026 press release, funding, layoff, acquisition or leadership change found (as of 2026-12-23; [11]). The latest dated items: Evio Access for drug makers (2025-02; [12]), Wellmark as sixth owner (2025-03; [14]), and Blue Cross Blue Shield of Michigan's 2025 biosimilar results (2026-02; [13]).
-- Claims standards for context: X12 837 version 5010 for medical claims, except retail pharmacy (as of 2026-03-16; [19]); NCPDP D.0 for retail pharmacy until F6, which may be used from 2027-08-14 and is the only one allowed from 2028-04-14 (as of 2026-12-23; [10]). The Systems Analyst posting names NDC and HCPCS codes, rebates and contract rules (as of 2026-10-26; [5]).
+- Claims standards for context: X12 837 version 5010 for medical claims, except retail pharmacy (as of 2026-03-16; [19]); NCPDP D.0 for retail pharmacy until F6, which may be used from 2027-08-14 and is the only one allowed from 2028-04-14 (as of 2026-12-23; [10]). The Systems Analyst posting names NDC and HCPCS drug reference codes, rebate operations and drug contracting (as of 2026-10-26; [5]).
 
 ## Five questions to ask (More important)
 

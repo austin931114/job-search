@@ -37,7 +37,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipeline coverage",
       "coverage ratio"
     ],
-    "short": "Open pipeline divided by the remaining quota.",
+    "short": "Open pipeline divided by the revenue target for the period. Partway through a period, some teams divide by the part of the quota still left to close, so say which one you use.",
     "ex": "$9.6 million of pipeline against a $2.4 million gap is 4x coverage.",
     "vs": "Coverage counts dollars; it does not weight by likelihood.",
     "test": "The coverage you need is about 1 / win rate.",
@@ -142,7 +142,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "In Salesforce, a matching rule says how two records are compared; a duplicate rule says what happens when they match: block the save, or allow it with an alert and an optional report.",
     "ex": "Match accounts on name (fuzzy) plus city, then alert the user instead of blocking the save.",
     "vs": "Matching rule = how to compare; duplicate rule = what to do.",
-    "test": "They check records as they are created or edited, not old duplicates. Duplicate jobs (Performance and Unlimited Editions) scan existing records.",
+    "test": "They act when a user creates or edits a record, or views one that has duplicates. They don't scan all existing records: duplicate jobs (Performance and Unlimited Editions) do that.",
     "topics": [
       "salesops"
     ],
@@ -240,7 +240,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "In a staffing marketplace, shifts filled divided by shifts posted.",
     "ex": "1,200 posted and 1,020 filled is an 85% fill rate.",
     "vs": "Win rate measures sales; fill rate measures whether the product delivers.",
-    "test": "Low fill after a win often leads to churn.",
+    "test": "Ask what counts as filled (booked or worked) and what the base is (shifts posted or requested). Each choice changes the rate.",
     "topics": [
       "salesops"
     ],
@@ -532,7 +532,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "capture manager",
       "capture"
     ],
-    "short": "In government contracting, capture is the work of positioning to win one contract, often before the request for proposal is out. The capture plan says how: the customer, the competitors, the team and the price strategy.",
+    "short": "In government contracting, capture is the work of positioning to win one contract, often before the request for proposal is out. The capture plan says how: the customer, the competitors, the solution, the team and the price strategy.",
     "local": true,
     "see": [
       "gate-review",
@@ -606,7 +606,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "SAM.gov",
       "System for Award Management"
     ],
-    "short": "The federal website where agencies post contract opportunities and where companies register to do business with the government.",
+    "short": "The federal website where agencies post contract opportunities, where companies register to do business with the government, and, since FPDS moved into it, where contract award data is searched.",
     "see": [
       "fpds",
       "usaspending"
@@ -797,7 +797,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "validation rules"
     ],
     "short": "A rule whose formula describes bad data. When the formula is true, the save stops and the user sees your message.",
-    "ex": "A close date before the created date stops the save.",
+    "ex": "A billing country that is not a valid two-letter code stops the save.",
     "test": "Test it in a sandbox first: a rule can also block an integration's nightly load.",
     "see": [
       "required-field"

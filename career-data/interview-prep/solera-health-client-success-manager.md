@@ -15,9 +15,9 @@
 ## The 15-minute version (More important)
 
 - Ask for the pay range first. It is not posted; you gave $100,000 to $125,000 on the form, and a 1 to 3 year job may pay less (as of 2026-12-23; [1], [3]). Glassdoor's estimate ($85,000 to $127,000 total pay) rests on one 2022 salary from someone with 10 to 14 years of experience, too thin to rely on (as of 2026-12-23; [16]).
-- What the job is: you support Client Success Directors. You run the implementation checklist for new clients across all lines of business, keep the CRM current, prepare client reports, gather data for client requests and strategy meetings, and help resolve client and member issues; you also lead several implementations from start to launch with the director (as of 2026-12-22; [1]).
-- Likely process: the one close report (Client Success Director, July 2025) had an hour with the hiring manager, an hour with that manager's boss, a recruiter call on goals and logistics, then a second hiring manager talk and an offer, in 4 weeks (as of 2025-10-23; [12]) [candidate reports only]. Solera's interviews rate 84.6% positive, with a 19-day average (as of 2026-06-07; [9]).
-- The question reported for client success: how you have overcome challenging clients and won them over (2025; [12]) [candidate reports only]. Older reports add competing priorities and why you want a change (2022; [12]). Have one true story for each.
+- What the job is: you support Client Success Directors: run the implementation checklist for new clients across all lines of business, keep the CRM current, prepare client reports and data for strategy meetings, help resolve client and member issues, and lead several implementations to launch with the director (as of 2026-12-22; [1]).
+- Likely process: the one close report (Client Success Director, July 2025) had an hour with the hiring manager, an hour with that manager's boss, a recruiter call, a second hiring manager talk and an offer, in 4 weeks (as of 2025-10-23; [12]) [candidate reports only]. Solera's interviews rate 84.6% positive, with a 19-day average (as of 2026-06-07; [9]).
+- The question reported for client success: how you have overcome challenging clients and won them over (as of 2025-10-23; [12]) [candidate reports only]. Older reports add competing priorities and why you want a change (2022, older; [12]). Have one true story for each.
 - The one exercise: "A new health plan client goes live January 1. Walk me through its implementation checklist." Name the owner and date of each item (the eligibility file of members, member communications, billing setup), the item that usually slips, how you report a risk to the director and the client, and what you do when another team misses a date [inferred from JD].
 - Biggest gap: health insurance work, CRM upkeep and PowerPoint are not in your CV (as of 2026-12-23; [3]). Answer: "My strength is client data and reporting: KPI dashboards, a formula-driven Excel export, and a cancer-detection model for a health client. Health plan operations and your CRM are new to me." Build a 5-slide sample deck before the interview.
 - Why us: Solera's network is pay-for-performance: health plans and their employer clients pay for digital health programs through claims-based billing tied to clinical results, and its HALO platform matches each member to a program (as of 2026-06-24; [6]). Your statistics background fits outcome reports that decide payment.
@@ -34,7 +34,7 @@ Typical: 3 to 4 conversations over 2 to 4 weeks. Glassdoor's Solera Health avera
 | 4 | Recruiter call on goals and logistics, then a second hiring manager talk | About two weeks after step 3 in 2025; the offer followed, in writing within two hours | Recruiter, hiring manager | Requirements, logistics, the offer | [12] [candidate reports only] |
 | 5 | Background check | After the offer | None | Checks | [9] (16% of stages) |
 
-- The 2025 candidate was offered more meetings with the team and declined them ([12]) [candidate reports only]. Ask whether you will meet peers.
+- The 2025 candidate declined offered meetings with the team ([12]) [candidate reports only]; ask whether you will meet peers.
 - A skills test or presentation: no reports either way for client success (stages 8% and 5% company-wide; [9]).
 
 ## What each round tests, and how to prepare (More important)
@@ -42,7 +42,7 @@ Typical: 3 to 4 conversations over 2 to 4 weeks. Glassdoor's Solera Health avera
 ### Recruiter screen (More important)
 - What they probe [inferred from JD]: pay, remote setup, start date, why health tech.
 - Reported: a 30-minute HR phone screen for a Senior Product Manager (date not shown; [9]); "Why was I looking to make a change?" for a Client Success Director (2022, older source; [12]) [candidate reports only]. Follow-up depth: not reported.
-- Your angle: you already gave $100,000 to $125,000 on the form ([3]), so ask for their range and, if it is lower, say what you need (`hire-pay`); then say in one sentence why client success in health tech, so they do not expect a quick exit.
+- Your angle: you gave $100,000 to $125,000 on the form ([3]), so ask their range and, if lower, say what you need (`hire-pay`); then say in one sentence why client success in health tech.
 
 ### Hiring manager (More important)
 - Reported (1 report, 2025, Client Success Director): how you have overcome challenging clients and won them over; follow-ups not reported (as of 2025-10-23; [12]) [candidate reports only]. Reported (2022, older): how you manage competing priorities ([12]) [candidate reports only].
@@ -54,7 +54,7 @@ Typical: 3 to 4 conversations over 2 to 4 weeks. Glassdoor's Solera Health avera
 - Stories: [Reporting] KPI dashboards for Aden; [Leadership] Technical lead and product owner at Proptimal.
 
 ### Second leader or panel (Less important)
-- Reported: background, skills and fit across functions with "some tough questions" (Sr. Director, 2026; [13]); behavioral and role-specific questions in two video interviews (PCC Team Lead, 2026, a review filed under Newark that may be misfiled; [14]); a conversational process on experience and personality fit (Regional Sales Director, 2025; [15]) [candidate reports only].
+- Reported: background, skills and fit across functions with "some tough questions" (Sr. Director, 2026; [13]); behavioral and role-specific questions in two video interviews (PCC Team Lead, 2026, possibly misfiled; [14]); a conversational process on experience and personality fit (Regional Sales Director, 2025; [15]) [candidate reports only].
 - Reported questions: where you see yourself in a few years (2025; [15]); your experience with revenue cycle management, the billing work from claim to payment (a senior partnerships job, 2026; [13]) [candidate reports only]. Follow-up depth: not reported.
 
 ### Possible skills test (Less important)
@@ -62,11 +62,11 @@ Typical: 3 to 4 conversations over 2 to 4 weeks. Glassdoor's Solera Health avera
 
 ## Values and the behavioral round (More important)
 
-- Stated values: no named list (as of 2026-12-23; [5]). The careers page stresses a culture of innovation and impact, "tenacity for customer focus and user delight", a "bias for action", and personal accountability with teamwork; "We work from anywhere in the US" ([5]).
+- Stated values: no named list (as of 2026-12-23; [5]). The careers page stresses innovation and impact, "tenacity for customer focus and user delight", a "bias for action", and personal accountability with teamwork; "We work from anywhere in the US" ([5]).
 - The posting's ideal: smart thinking, positive energy and a focus on solutions in client and internal meetings; a good teammate who lifts others; steady performance (as of 2026-12-22; [1]).
-- Style: friendly and conversational; a 2022 Client Success Director candidate called it well organized and to the point (older source; [12]) [candidate reports only]. Scoring: not reported.
+- Style: friendly and conversational; a 2022 candidate called it well organized (older source; [12]) [candidate reports only]. Scoring: not reported.
 - Stories to have ready:
-  - A difficult client won over: the one reported client success question. The story bank lists this as still needed; use a real event only.
+  - A difficult client won over (the reported question): still needed in the story bank; use a real event only.
   - Many deliverables at once: [Leadership] Technical lead and product owner at Proptimal.
   - A report that changed a decision: [Reporting] KPI dashboards for Aden.
   - Bias for action: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 to all 301 rows).
@@ -76,11 +76,11 @@ Typical: 3 to 4 conversations over 2 to 4 weeks. Glassdoor's Solera Health avera
 
 - (More important) What it sells: a managed, performance-based digital health network for health plans and their employer clients: more than 30 clinically validated programs, some CDC-recognized, across eight chronic condition categories including behavioral health, diabetes, musculoskeletal care and weight management; billing is claims-based and tied to clinical results; the HALO platform matches members to programs and connects to health plan operations (as of 2026-06-24; [6]).
 - (More important) The team: Client Success, led by Client Success Directors who own the client relationships; this job supports them on implementations, the CRM, reports and issue resolution, and works with the Engagement Team on marketing material (as of 2026-12-22; [1]). It is the only job on Solera's board (as of 2026-12-23; [21]). Remote first, with 5% travel ([1], [5]).
-- (More important) 2026 news: a behavioral health network with Calm Health and Lyra Health as founding members (2026-02-17); a Health Hub for a major insurer, with 20+ programs, one contract and performance insights for employers (2026-03-03; [8]); a claims study Solera says shows a curated network saves money (2026-05-04); a Personify Health partnership (2026-06-24; [6]); Noom joins the weight network (2026-09-01); a Cancer Care Network (2026-10-08) (as of 2026-12-23; [7]). January 1 is a usual go-live: a 2025-08-19 release named a Health Hub going live on 2026-01-01 ([7]).
+- (More important) 2026 news: a behavioral health network with Calm Health and Lyra Health as founding members (2026-02-17); a Health Hub for a major insurer, with 20+ programs, one contract and performance insights for employers (2026-03-03; [8]); a claims study Solera says shows a curated network saves money (2026-05-04); a Personify Health partnership (2026-06-24; [6]); Noom joins the weight network (2026-09-01); a Cancer Care Network (2026-10-08) (as of 2026-12-23; [7]). January 1 is a common go-live: a 2025-08-19 release named a Health Hub starting 2026-01-01 ([7]).
 - Leadership: CEO John Santelli, with Tempe and Phoenix, Arizona datelines (as of 2026-06-24; [6]). Brenda Schmidt was founder and CEO in the early years (older sources, history only; [17]).
 - Origin: Solera began as an integrator for the CDC's Diabetes Prevention Program, with a first round led by Blue Cross Blue Shield Venture Partners; Medicare began covering that program on 2018-04-01 (older sources, history only; [18], [19]).
-- Market: many health plans cut jobs in 2026 (general, not about Solera; [20]), so expect clients who watch cost [inference].
-- Not found: headcount, revenue, current investors, and whether Solera serves Medicare Advantage or Medicaid plans today; no Solera layoff or acquisition news (as of 2026-12-23; [21]).
+- Market: many health plans cut jobs in 2026 (not about Solera; [20]), so expect cost-conscious clients [inference].
+- Not found: headcount, revenue, current investors, whether Solera serves Medicare Advantage or Medicaid plans, and any layoff or acquisition news (as of 2026-12-23; [21]).
 
 ## Five questions to ask (More important)
 
@@ -141,10 +141,10 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/solera-health.m
 14. Glassdoor review, PCC Team Lead, dated 2026-04-03, https://www.glassdoor.com/Interview/Solera-Health-Interview-E1110548-RVW103427660.htm. candidate report
 15. Glassdoor review, Regional Sales Director, dated 2025-06-06, https://www.glassdoor.com/Interview/Solera-Health-Interview-E1110548-RVW97877429.htm. candidate report
 16. Glassdoor, Solera Health Client Success Manager salaries (1 salary, 2022), https://www.glassdoor.com/Salary/Solera-Health-Client-Success-Manager-Salaries-E1110548_D_KO14,36.htm. news and other
-17. MobiHealthNews, on Solera Health's funding and plans beyond diabetes prevention, https://www.mobihealthnews.com/news/183m-new-funding-solera-health-looks-beyond-diabetes-prevention, 2016 to 2018 (older), search results only. news
+17. MobiHealthNews, Solera Health funding and plans beyond diabetes prevention, https://www.mobihealthnews.com/news/183m-new-funding-solera-health-looks-beyond-diabetes-prevention, 2016 to 2018 (older), search results only. news
 18. MobiHealthNews, Solera Health's first round led by BCBS Venture Partners, https://www.mobihealthnews.com/news/solera-health-raises-3m-led-bcbs-venture-partners-connect-communities-diabetes-prevention, older, search results only. news
-19. AJMC, "A leader in diabetes prevention gets ready to help Medicare reach seniors everywhere", https://www.ajmc.com/view/a-leader-in-diabetes-prevention-gets-ready-to-help-medicare-reach-seniors-everywhere, 2018 (older), search results only. news
-20. Becker's Payer, "7 payers cutting jobs in 2026", https://www.beckerspayer.com/workforce/7-payers-cutting-jobs-2026/, 2026. news
+19. AJMC, on Solera and Medicare's diabetes prevention coverage, https://www.ajmc.com/view/a-leader-in-diabetes-prevention-gets-ready-to-help-medicare-reach-seniors-everywhere, 2018 (older), search results only. news
+20. Becker's Payer, payers cutting jobs in 2026, https://www.beckerspayer.com/workforce/7-payers-cutting-jobs-2026/, 2026. news
 21. Repository file: research_notes/Employer cards Onebrief to vCluster/solera-health.md (the board check through Greenhouse's public API, the searches run and what they did not find).
 
 The 4 reports from 2025 or 2026: [12] (2025), [13], [14] and [15]. The 2 snippets on [9] have no date.

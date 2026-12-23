@@ -1,0 +1,148 @@
+# Interview Intel: Roo, Revenue Operations Analyst
+
+**URL:** https://job-boards.greenhouse.io/roo/jobs/5519107008
+**Legitimacy:** High Confidence
+**Report:** [201](../reports/201-roo-2026-12-23.md)
+**Tracker:** #201, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-23 ([2] [3])
+**Researched:** 2026-12-23
+**Sources:** about 6 Glassdoor reviews of Roo (read only as search summaries; Glassdoor blocks direct reading), 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched), 0 1point3acres or other Mandarin posts ("Roo 面经" searched once; the one result was a Chinese summary of the same Glassdoor reports), 3 other candidate reports (revenue operations loops at other employers, on Glassdoor), 6 employer pages, 4 news and other (about 9 candidate reports in all, 1 or 2 of them from 2025 or 2026; none for a revenue operations or analytics role at Roo). Not searched: Blind, Reddit, LeetCode Discuss, Indeed. Comparably was searched and had nothing. Also 4 local files and checks.
+**Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
+**Evidence strength:** Weak: about 6 Roo candidate reports exist, 1 or 2 from 2026, none for revenue operations, and Roo publishes no process.
+**Process in one line:** not published; one report (role and date not shown) describes an HR screen, the hiring manager, a case study, a review call on the case, and a final "super day" with several people; a January 2026 report describes a recruiter round, then a hiring manager round [candidate reports only].
+**Study first:** [The sales operations case](../../site/subject.html?id=ops-case), [Statistics and experiments](../../site/subject.html?id=stats), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data), [Pipeline and forecast numbers](../../site/subject.html?id=salesops)
+**Biggest risk:** hands-on HubSpot or Salesforce administration, cohort analysis and holdout tests are all required, and your CV shows no CRM administration and no cohort or test work at a job, so the case and the hiring manager will probe exactly there (as of 2026-12-23; [1] [2]).
+
+## The 15-minute version (More important)
+
+- Scam warning: the posting says scammers have posed as Roo employees and run fake interviews by text message. Any message from a lifeatroo.com address is not legitimate; official Roo messages come only from roo.vet addresses. Treat a text-message "interview" or any lifeatroo.com contact as fake, and send no personal details (as of 2026-12-22; [1]). The careers page carries a scam banner too ([4]).
+- What decides it: whether you can turn a placement process that "runs through messages and spreadsheets" into a CRM pipeline with four stages (relief match; interest from one side; interest from both sides; closed placement), "one deal per hospital-provider pair", a weekly scorecard and forecast, and tests on fees "with the holdout defined before launch" (as of 2026-12-22; [1]).
+- How Roo tests: one report describes an HR screen, the hiring manager, a case study, a review call on it, and a "super day" with several people; a New York candidate warned that the recruiter round is thorough and to come prepared (as of 2026-12-23; [13]) [candidate reports only].
+- The one exercise to practice: the placement funnel case. From weekly matches, compute conversion and median days per stage; compare cohorts at the same age (last month's matches have not had time to place, so their low rate is not a decline); size what fixing the worst step is worth; then design a fee test randomized by hospital (so no hospital sees two fees), with the holdout size and length fixed before launch [inferred from JD].
+- Biggest gap: hands-on CRM administration is required and missing, and cohort and holdout work is partial (a Statistics degree, no work examples) (as of 2026-12-23; [2]). Say: "I have not administered a CRM. I have built the data rules a CRM needs: checks that cut validation time 50%, and an engine where a deterministic step computes every number. I am learning HubSpot deal pipelines and properties now." Say the last part only if it is true.
+- Pay and place: remote US (hybrid only if you live in San Francisco); pay is tiered by area, and the DC tier is $100,000 to $140,000, with every tier starting at $85,000 or more (as of 2026-12-22; [1] [2]).
+- Why Roo: over 30,000 veterinary professionals and more than 5 million hours of coverage at over 10,000 hospitals ([1]); this seat is the first systems owner for Relief-to-Hire, the business that turns relief shifts into hires, and the posting says it must extend to Canada after the Greater Toronto Area launch of 2026-09-10 (as of 2026-12-23; [1] [12]).
+
+## Interview steps, in order (More important)
+
+Typical: 4 to 6 steps; no time to offer is reported. A January 2026 candidate was kept informed about their status; a San Francisco candidate had an interviewer arrive late (as of 2026-12-23; [13]) [candidate reports only].
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Application | Greenhouse form: right to work, sponsorship, HubSpot and Salesforce skill ratings | Nobody | Fit on paper, CRM depth | [1] [2] |
+| 2 | HR or recruiter screen | Length not reported; described as thorough | A recruiter | Preparation, background | [13] [candidate reports only] |
+| 3 | Hiring manager | Mixed technical and behavioral questions | The hiring manager | Depth, fit; one manager was direct about the role's pros and cons | [13] [candidate reports only] |
+| 4 | Case study | Take-home or live not reported | Not reported | Analysis and one recommendation | [13] [candidate reports only] |
+| 5 | Case review call | A call to review the case | The hiring manager | Defending the case | [13] [candidate reports only] |
+| 6 | "Super day" | Several people across the company | A cross-functional panel | Collaboration, culture fit | [13] [candidate reports only] |
+
+The posting asks for "Clear, concise writing" and requirements for automations, so a written part in the case is likely [inferred from JD]; no reports either way.
+
+## What each round tests, and how to prepare (More important)
+
+### HR or recruiter screen (More important)
+- What they probe: preparation. A New York candidate warned the recruiter discussion is thorough; a January 2026 candidate had recruiter questions first, then a hiring manager round; depth not described (as of 2026-12-23; [13]) [candidate reports only].
+- Likely questions [inferred from JD]: why Roo and veterinary care; your CRM experience (the form asked for ratings); remote and the area pay tier.
+- Your angle: know the four stages and the five values, and give the same answers as on the form ([3]).
+
+### Hiring manager (More important)
+- Reported: a mix of technical questions with the hiring manager, with the other interviews more behavioral (San Francisco, undated); follow-ups not described ([13]) [candidate reports only].
+- Likely question [inferred from JD]: "Placements run through messages and spreadsheets. How would you move them into the CRM?" Likely chain: stage definitions and exit criteria; required fields ("every deal has an owner, a stage and a next step"); one deal per hospital-provider pair, linked to both records; how you get Career Pathways managers (the staff who close placements) to use it, "with them, not to them" ([1]).
+- Likely question [inferred from JD]: "A number in the scorecard surprises you. What do you do before you share it?" Likely chain: the second source (invoices, Finance records); double counting across the business units that share a placement; writing down the definition.
+- Your angle: [Data Accuracy] Lost rows in the Proptimal extraction pipeline is your best "surprising number" story (40 rows read where there were 301); [Finance] the Excel export verified against IronCalc shows a second-source check.
+
+### Case study and review call (More important)
+- Reported: a case study, then "another call with hiring manager to review" (role and date not shown) ([13]) [candidate reports only]. Revenue operations loops elsewhere: a take-home data analysis at Sigma Computing, a lead quality case then a presentation at Scratch Financial, a technical case then its presentation at Signifyd (dates not shown; [14]) [candidate reports only; other employers].
+- Likely prompt [inferred from JD]: "We want to test a new placement fee. Design the test." Likely chain: the unit of randomization (hospital, not provider, to avoid spillover); holdout size and length fixed before launch; the main metric (placement rate at a fixed age) and guardrails (hospital churn, provider complaints); when you can read it.
+- Likely prompt [inferred from JD]: "The newest cohorts show a lower placement rate. Is something wrong?" Likely chain: young cohorts have not had time to convert; compare at the same age; show the time-to-placement curve; decide when a cohort is old enough to call.
+- Likely prompt [inferred from JD]: "Write the requirements for automated placement invoicing." Likely chain: the trigger event; the data the CRM must hold; edge cases (cancellation, fee waiver, Canadian currency and tax); how you would know it worked.
+- Your angle: do the arithmetic out loud and end with one recommendation and the number behind it.
+
+### "Super day" panel (Less important)
+- Reported: the panel focused on "cross functional collaboration and culture fit" (San Francisco, undated); a five-star reviewer said the process checks whether your personality fits the team ([13]) [candidate reports only].
+- Reported scenario questions (New York, about January 2026, for a role drawing on a veterinary technician background): how you would handle a technician being belligerent with a hospital's practice manager, and how you would support technicians who cannot get shifts; depth not described ([13]) [candidate reports only]. Roo likes "what would you do" questions about both sides of its marketplace.
+- Your angle: one story per value (see below).
+
+## Values and the behavioral round (Less important)
+
+- Roo's five core values (careers page and posting, as of 2026-12-23; [4] [1]):
+  - Seek Understanding: "Lead with kindness, empathy, and curiosity while assuming positive intent."
+  - Solve Customer Problems: puts "the needs of veterinary caregivers front and center".
+  - Drive Measurable Impact: "Focus on outcomes over outputs."
+  - Bias to Urgency: "Think proactively and react swiftly."
+  - Have Fun: "Blend high performance with genuine enjoyment."
+- The posting adds that leadership "values first-principles thinking, ownership and continuous improvement", and asks for "A record of changing a team's workflow with them, not to them" (as of 2026-12-22; [1]). No report describes a values rubric ([13]).
+- Stories to have ready (story bank): [Efficiency] Support processing time at Volvo Cars (Drive Measurable Impact, and a workflow changed with its users); [Data Accuracy] Lost rows in the Proptimal extraction pipeline (rigor); [Leadership] Technical lead and product owner at Proptimal (Seek Understanding: requirements turned into specs); [Reporting] KPI dashboards for Aden (the scorecard); [Automation] Validation automation at Stampin' Up! (Bias to Urgency: a manual step removed).
+
+## Company facts (Less important; the first three bullets More important)
+
+- (More important) What it does: "Roo is building the modern labor marketplace and operating system for veterinary care", with over 30,000 veterinary professionals, "helping Veterinarians earn over $400 million", and more than 5 million hours of coverage at over 10,000 animal hospitals (as of 2026-12-22; [1]). Relief work means a vet or technician covers short-term shifts at a hospital; Canada calls it locum work.
+- (More important) Relief-to-Hire: providers "Test the fit during relief shifts", "Roo plays matchmaker" and confirms the hospital's interest, and the provider then negotiates the contract with the hospital; Roo says more than 500 vets and technicians found part-time or full-time roles this way (as of 2026-12-23; [5]). In this role, Platform and Finance are your partners on invoicing ([1]). A Client Services posting maintains HubSpot, so HubSpot is in use (as of 2026-12-23; [6]).
+- (More important) Leaders: co-founder Lisa Hu was CEO until June 2023 and became Strategic Advisor; Danny Leffel, founder and former CEO of Crew (a communication app for shift workers), became CEO (as of 2023-06-08; [7] [8]).
+- News: Roo Uni, an externship platform for veterinary students (2025-08-19; [10]); an Analytics Center for hospitals covering shift coverage, cancellations, utilization and fill rates (2026-07-22; [11]); a Greater Toronto Area launch with locum staffing (2026-09-10; [12]).
+- Funding: an $11M Series A in late 2022, with Jackson Square Ventures and Floodgate (older source; [9]); totals conflict across aggregators, and no 2025 or 2026 round was found (searched 2026-12-23).
+- Not found: revenue, headcount, and who this role reports to (searched 2026-12-23).
+
+## Five questions to ask (More important)
+
+1. Which CRM holds Relief-to-Hire today, HubSpot or Salesforce, and who administers it? [the form asks about both; a Client Services job maintains HubSpot; [2] [6]]
+2. How is a placement fee attributed today between the relief side and Relief-to-Hire, and who disagrees with the split? [[1]]
+3. How long does a typical match take to become a placement? That decides when a cohort is old enough to read. [[1]]
+4. Which fee or outreach tests come first, and how many hospitals are there for a holdout? [[1]]
+5. What changes for Locum-to-Hire in Canada: currency, tax, invoicing, the stages? [[1] [12]]
+- Spare: what does the weekly business review look at now, and what is missing? [[1]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Business, sales or revenue operations](../../site/prepare.html?job=bizops)
+
+- More important: [Sales, revenue and growth operations interviews, round by round](../../site/subject.html?id=rounds-revops) `rounds-revops`: the loop for this job family.
+- More important: [The sales operations case](../../site/subject.html?id=ops-case) `ops-case` and [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a case with a review call is reported at Roo.
+- More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: one deal per hospital-provider pair, data standards, retiring spreadsheets.
+- More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: stages, conversion and the forecast; its fill rate term already uses a staffing marketplace ([15]).
+- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats` and [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: fee tests, and cohorts compared at the same age.
+- More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: "check a surprising number against a second source".
+- More important: [SQL](../../site/subject.html?id=sql) `sql` and [Excel](../../site/subject.html?id=excel) `excel`: "Strong SQL and spreadsheet skills".
+- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the weekly scorecard, and what fixing each stalled step is worth.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: its HubSpot card gives the CRM words (object, property, association, pipeline and stage, workflow trigger) ([15]).
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`: a values-heavy panel.
+- Less important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile` and [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: invoicing requirements and "Clear, concise writing".
+- Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [Data quality](../../site/subject.html?id=quality) `quality`, [Data modeling](../../site/subject.html?id=model) `model` and [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing`: invoicing automation with Platform and Finance, and clean records.
+- Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker` or [Power BI](../../site/subject.html?id=powerbi) `powerbi`: "experience with a BI tool".
+- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: "Fluency with AI as a way of working", and a move from engineering into operations.
+- Can skip: none. No report shows that a Roo round leaves any of these out.
+
+Missing from the site (site search, 2026-12-23; [16]):
+- Holdout groups: the word appears nowhere. The A/B test term covers a control group and deciding the measure in advance, but not a holdout fixed before launch for a fee test, or randomizing by hospital to avoid spillover.
+- Cohorts too young to read: the "Cohort retention" term says to compare cohorts at the same age; nothing covers a funnel with a long time to convert, marking young cohorts, or a time-to-placement curve.
+- Two-sided marketplaces and placement funnels: matching, mutual interest, placement fees, and attribution across business units that share a placement. Only the fill rate term and one question mention a staffing marketplace.
+- HubSpot deal pipeline setup: required properties per stage, and one deal associated with two records. The `worktools` HubSpot card has the words, not the setup.
+- Veterinary industry basics: relief and locum work, technicians, practice managers.
+
+## Gaps and how to answer them (Less important)
+
+- Hands-on CRM administration (required; missing; [2]): say so plainly, then show you know what an administrator decides: stages and exit criteria, required properties, associations, workflows, and who may edit what.
+- Cohort analysis and tests with a holdout (required; partial; [2]): your BS in Statistics covers the method; rehearse the fee test and the young-cohort answer until they take two minutes each.
+- Revenue operations at a marketplace, staffing or SaaS company (required; partial; [2]): BI engineer at Yatta Ops (SQL Server warehouse, 20% faster) and KPI dashboards for Aden.
+- Changing a team's workflow with them (required; partial; [2]): the Volvo Cars support classifier (90% less processing time), and CI/CD practices set for an open-source project.
+- Recruiting or placement funnels (plus; missing; [2]): "I have not worked on hiring funnels. The math is the same as any staged funnel; the difference is the long time to convert, which is why I would read cohorts by age."
+
+## Sources (Can skip)
+
+1. Roo, "Revenue Operations Analyst" posting, Greenhouse job 5519107008, https://job-boards.greenhouse.io/roo/jobs/5519107008, posted 2026-12-22, read 2026-12-23; saved copy ../jds/201-2026-12-23_roo_revenue-operations-analyst.md. employer page
+2. Evaluation report 201, ../reports/201-roo-2026-12-23.md, 2026-12-23, read 2026-12-23. local file
+3. Tracker, ../data/applications.md, row 201, read 2026-12-23. local file
+4. Roo, Careers, https://roo.vet/careers/, read 2026-12-23. employer page
+5. Roo, Associate Veterinarian posting (the Relief-to-Hire steps), Greenhouse job data, https://boards-api.greenhouse.io/v1/boards/roo/jobs/5475053008, read 2026-12-23. employer page
+6. Roo Greenhouse job board data with content, https://boards-api.greenhouse.io/v1/boards/roo/jobs?content=true, read 2026-12-23. employer page
+7. Roo blog, "New milestones for Roo", https://www.roo.vet/roo4you/new-milestones-for-roo, 2023-06-08, read 2026-12-23 (older source, kept for the CEO change). employer page
+8. Roo, Danny Leffel bio, https://www.roo.vet/bio/danny-leffel, read 2026-12-23. employer page
+9. PR Newswire, "Roo closes $11M Series A to transform the future of work in the veterinary industry", https://prnewswire.com/news-releases/roo-closes-11m-series-a-to-transform-the-future-of-work-in-the-veterinary-industry-301723751.html, 2022, read 2026-12-23 (older source). news
+10. Business Wire, Roo launches Roo Uni, https://www.businesswire.com/news/home/20250819039851/en/Roo-Leading-Veterinary-Tech-Company-Launches-Roo-Uni-the-First-ever-National-Externship-Platform-for-Veterinary-Students, 2025-08-19, read 2026-12-23. news
+11. Veterinary Practice News, "New analytics platform bolsters veterinary workforce management", https://www.veterinarypracticenews.com/new-analytics-platform-bolsters-veterinary-workforce-management/, 2026-07-22, read 2026-12-23. news
+12. BNN Bloomberg copy of Roo's release on the Greater Toronto Area launch, https://www.bnnbloomberg.ca/press-releases/2026/09/10/roo-launches-in-the-greater-toronto-area-bringing-flexible-locum-staffing-support-to-canadian-veterinary-professionals-and-clinics/, 2026-09-10, read 2026-12-23. news
+13. Glassdoor, Roo interview reviews, about 6 reports (2026: 1 or 2, New York, January; undated: about 4), read only as search summaries 2026-12-23, so the review behind each summary is not confirmed; pages include https://www.glassdoor.ca/Interview/Roo-Veterinary-Interview-Questions-E5673687.htm, https://www.glassdoor.com/Interview/Roo-Veterinary-Interview-E5673687-RVW102445956.htm and https://www.glassdoor.com/Interview/Roo-Veterinary-Interview-E5673687-RVW103210041.htm. candidate reports
+14. Glassdoor, revenue operations interview reports at other employers, dates not shown: Sigma Computing (https://www.glassdoor.com/Interview/Sigma-Computing-Interview-E1887281-RVW92635732.htm), Scratch Financial (https://www.glassdoor.com/Interview/Scratch-Financial-Interview-E2121490-RVW95734301.htm), Signifyd (https://www.glassdoor.ie/Interview/Signifyd-Interview-E776012-RVW97285582.htm), read 2026-12-23. candidate reports (other employers)
+15. Study site data: `site/data/paths.js` (sheet `bizops`), the A/B test term in `site/data/t/salesops.js`, the "Cohort retention" term in `site/data/t/metrics.js`, and the HubSpot card in `site/data/guide/posting-skills.js`, read 2026-12-23. local file
+16. Search of the study site's data files (site/data/) for holdout, cohort, veterinary, marketplace and HubSpot, 2026-12-23. local check
+
+Searches with no result (2026-12-23): no candidate report for any Roo revenue operations or analytics role; no published steps or time to offer; no report on whether SQL is tested live; "Roo 面经" found no 1point3acres posts.

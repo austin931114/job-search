@@ -5,7 +5,7 @@
 **Report:** [169](../reports/169-sereact-2026-12-23.md)
 **Tracker:** #169, score 3.3/5, status Applied (as of 2026-12-23); applied 2026-12-23, batch 5 ([4])
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (1 read in full, 3 seen only as search summaries), 0 Blind posts (not searched), 0 Reddit threads (not searched), 0 LeetCode Discuss posts (not searched), 0 1point3acres or other Mandarin posts (one search for "Sereact 面经 面试", nothing), 0 other candidate reports (one kununu search, nothing), 4 employer pages (one is Sereact's whole job board, where 18 of 47 postings print an interview plan), 6 news and other (4 candidate reports in all, 3 of them from 2025 or 2026; none for a customer-facing job); plus 4 repository files. Not searched or blocked: Indeed, Comparably, RepVue and LinkedIn (not searched); The Robot Report (HTTP 403).
+**Sources:** 4 Glassdoor reviews (1 read in full, 3 seen only as search summaries), 0 Blind posts (not searched), 0 Reddit threads (not searched), 0 LeetCode Discuss posts (not searched), 0 1point3acres or other Mandarin posts (one search for "Sereact 面经 面试", nothing), 0 other candidate reports (one kununu search, nothing), 4 employer pages (one is the whole job board), 6 news and other (4 candidate reports in all, 3 of them from 2025 or 2026; none for a customer-facing job); plus 4 repository files. Not searched or blocked: Indeed, Comparably, RepVue and LinkedIn (not searched); The Robot Report (HTTP 403).
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: Sereact prints one interview plan on 18 of its 47 postings, including its two closest customer-facing jobs, but not on this one, and no customer-facing candidate has reported a question, so every question here is inferred.
 **Process in one line:** likely a 30 to 40 minute cultural fit call, a short take-home with a deadline, a 45 minute technical fit interview, then an on-site visit to work on a real problem and meet a founder; about 4 steps over 5 to 8 weeks (Glassdoor average 39 days).
@@ -14,7 +14,7 @@
 
 ## The 15-minute version (More important)
 
-- Expect Sereact's own plan. This posting prints none, but its Strategic Accounts Manager and Account Executive postings print the same steps: a 30 to 40 minute cultural fit call, a short take-home with a deadline, a 45 minute technical fit interview, and an on-site visit to work on a real problem and meet a founder (as of 2026-12-23; [5]). Ask the recruiter whether this job follows it, and where the on-site is.
+- Expect Sereact's own plan: this posting prints none, but its Strategic Accounts Manager and Account Executive postings list a 30 to 40 minute cultural fit call, a short take-home with a deadline, a 45 minute technical fit interview, and an on-site visit to work on a real problem and meet a founder (as of 2026-12-23; [5]). Ask the recruiter whether this job follows it, and where the on-site is.
 - What decides it: owning warehouse robot sites after the sale: go-live and ramp-up, each station's KPIs against service levels (with Deployment and Support), return on investment shown in quarterly and executive business reviews (QBRs and EBRs), renewals, and expansion with Sales (as of 2026-12-22; [1]).
 - The one exercise: "Three weeks after go-live, picks per hour are 20% under the contract target." Split the number into the robot's side (grasp success, interventions, uptime) and the flow around it (empty totes, slow AutoStore ports, how the warehouse system releases orders); then say who you bring in, what you tell the site leader, what you promise, and how it shows in the next QBR [inferred from JD].
 - Biggest gap: no account management, renewals, expansion, CRM or warehouse job in your CV (as of 2026-12-23; [3]). Answer: "I have not owned a renewal. I am the technical CSM who can read station data, find with Deployment why a number moved, and explain the AI to a site leader."
@@ -34,48 +34,47 @@ Typical: about 4 steps after the application; plan for 5 to 8 weeks. Glassdoor's
 | 4 | On-site visit | In the office, on a problem like the real work | The team and a founder (some postings: a founder or VP) | How you work with the team | [5] |
 
 - The order varies: the Account Executive plan starts with a 30 minute cultural fit call, the Strategic Accounts Manager plan with the take-home, and Strategy and Execution Manager adds a 30 minute founder interview (as of 2026-12-23; [5]).
-- The North America postings published in December 2026 (Account Executive, Business Development Representative and this one) print no plan ([5]).
+- The December 2026 North America postings, this one included, print no plan ([5]).
 - Senior hires get a working session on a real site instead: a layout, a range of items and a target, then what to build and what to promise (Director Solutions, as of 2026-11-04; [5]).
 
 ## What each round tests, and how to prepare (More important)
 
 ### Cultural fit interview (More important)
 - What they probe: how you work, what motivates you and what you want, with CV highlights, your "why" and time for your questions (as of 2026-12-23; [5]).
-- Reported questions: none for any Sereact business role (as of 2026-12-23; [8]).
+- Reported questions: none for any business role (as of 2026-12-23; [8]).
 - Likely [inferred from JD]: "Why customer success at a robotics scale-up?"; "Why move from engineering to a commercial seat?"; "How do you work with a headquarters in Germany?"; "How much can you travel?" Follow-up depth: not reported.
-- Your angle: the pull toward customer work, proof you have done some (client-facing solution engineering, KPI dashboards), and a reason to stay.
+- Your angle: the pull toward customer work, proof you have done some (client-facing solution engineering), and a reason to stay.
 
 ### Take-home assignment (More important)
 - What Sereact says: a short, role-relevant task with clear instructions and a deadline ([5]).
 - Reported (1 report, 2026, Control Engineer): two design tasks, on kinematics and computer vision, over a few days; after handing in on time the candidate heard nothing (as of 2026-05-26; [9]) [candidate reports only]. Content for a customer-facing job: no reports either way.
-- Likely for this job [inferred from JD]: an account plan, a go-live and first-90-days plan, or a QBR for a sample site. Prepare one page each (milestones, owners, KPI targets, risks), keep it small, and defend every choice.
+- Likely for this job [inferred from JD]: an account plan, a go-live and first-90-days plan, or a QBR for a sample site. Prepare one page each (milestones, owners, KPI targets, risks) and defend every choice.
 
 ### Technical fit interview (More important)
 - What they probe: a deeper look at your skills and problem solving for the role ([5]); here, station numbers and what you do when one drops [inferred from JD].
 - Likely questions [inferred from JD]:
-  - The KPI drop above. Likely follow-ups: how you tell a station problem from an upstream one, who you bring from Deployment and Support, what you tell the site leader, what you promise.
+  - The KPI drop above. Likely follow-ups: how you tell a station problem from an upstream one, who you bring in, what you tell the site leader, what you promise.
   - "Build a QBR for a third-party logistics (3PL) customer with 6 stations." Follow-up: how you show return on investment (labor hours saved, cost per pick) to a VP of operations.
   - "The renewal is in 90 days and the operators distrust the robots. What is your plan?"
-  - "Explain to an operator why the robot missed a pick, and why it will improve."
 - What goes wrong at real sites: at a June 2026 panel, two European customers said pilot to production took about six months; one would have spent more time on AutoStore and warehouse system integration, the other on change management (as of 2026-06-12; [12]). Use these as your risk list.
 - Follow-up depth: not reported. Prepare the exact metric, its normal range, the first data you would pull, and who decides.
 
 ### On-site visit with a founder (More important)
 - What Sereact says: meet the team in the office, work on a real problem like the job, and meet a founder ([5]).
-- Where: not stated; the posting gives a Boston address ([1]), and the US headquarters is at Hood Park in Charlestown ([12]).
+- Where: not stated; the posting gives a Boston address ([1]); the US headquarters is in Charlestown ([12]).
 - Your angle: results, cost and risk in a few sentences. The founders are Ralf Gulde and Marc Tuscher, former AI researchers at the University of Stuttgart (as of 2026-04-27; [11]); Marc Tuscher is Co-Founder and CTO (as of 2026-11-16; [5]).
 
 ## Values and the behavioral round (More important)
 
-- Stated values: no named list (as of 2026-12-23; [6]). The careers page stresses the courage to go down new paths, a team of doers and a steep learning curve ([6]). Every posting asks for "curious, bold thinkers", and others value people who work independently, take initiative and build rather than wait for a perfect setup (as of 2026-12-23; [5]).
+- Stated values: no named list (as of 2026-12-23; [6]). The careers page stresses courage to try new paths, a team of doers and a steep learning curve ([6]); every posting asks for "curious, bold thinkers" (as of 2026-12-23; [5]).
 - This posting asks for ownership and execution: working alone, handling ambiguity, and coordinating internal teams to solve customer issues at scale-up speed (as of 2026-12-22; [1]).
 - Where it is tested: the cultural fit interview ([5]). Questions and follow-ups: not reported.
 - Stories to have ready:
   - Building without a playbook: [Leadership] Technical lead and product owner at Proptimal (a pre-launch startup).
   - Fixing a customer problem fast: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 to all 301 rows).
-  - Explaining an AI system's limits: [Agentic] Human-in-the-loop LLM agent at Proptimal (the model proposes, a calculation engine computes every number).
+  - Explaining an AI system's limits: [Agentic] Human-in-the-loop LLM agent at Proptimal.
   - Measured results: [Efficiency] Support processing time at Volvo Cars (90% cut).
-- Do not tell [Performance] Warehouse performance at Yatta Ops as warehouse operations: it is about a data warehouse.
+- Do not present [Performance] Warehouse performance at Yatta Ops as warehouse work: it is a data warehouse.
 
 ## Company facts (Less important; the first three bullets More important)
 
@@ -100,18 +99,18 @@ Typical: about 4 steps after the application; plan for 5 to 8 weeks. Glassdoor's
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation); for the warehouse side, [Industrial engineering](../../site/prepare.html?job=ie)
 
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: handover, go-live, ramp-up, health scores, NRR and renewals.
-- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the likely technical fit question is a KPI that dropped.
+- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: a KPI that dropped.
 - More important: [Industrial engineering: bottlenecks, dispatching, lean and SPC](../../site/subject.html?id=ie) `ie`: station throughput and bottlenecks; your IEOR degree is your best "why me".
 - More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: a mock business review, and an account that may not renew.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: define a KPI the way the customer does.
-- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the plan has a take-home and an on-site working session.
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a take-home and an on-site working session.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: sites go from pilot to production in about six months.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a missed pick explained to an operator.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections` and [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: operators who distrust the robots; expansion with Sales.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: an engineer moving into a commercial seat is the core of the cultural fit call.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: an engineer moving into a commercial seat.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the founder at the on-site.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (HubSpot or Salesforce), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Machine learning basics](../../site/subject.html?id=ml) `ml` (Cortex in plain words), [How to search for a fault, out loud](../../site/subject.html?id=method) `method`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` (no reports either way), [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow` (silences are reported).
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (HubSpot or Salesforce), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Machine learning basics](../../site/subject.html?id=ml) `ml` (Cortex in plain words), [How to search for a fault, out loud](../../site/subject.html?id=method) `method`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` (no reports either way), [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow` (silences are reported).
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`. Evidence: Sereact's plans for its customer-facing jobs describe a role-relevant take-home and a technical fit interview about skills for the role, with no coding step ([5]); coding and design take-homes are reported only for engineering ([9]).
 
 Missing from the site:
@@ -123,11 +122,11 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - Enterprise account management (required; missing, [3]): "My accounts were consulting clients: I owned the relationship and the result, not a renewal number."
-- Retention and expansion record (required; missing): "I have not carried an expansion target. I would find expansion in the data, such as a site at capacity, and bring it to Sales with the numbers."
+- Retention and expansion record (required; missing): "I have not carried an expansion target. I would find expansion in the data, such as a site at capacity, and bring it to Sales."
 - CRM and customer reporting (partial): KPI dashboards for Aden yes, HubSpot or Salesforce no; give the plain `worktools` answer.
 - Warehouse industry (required; partial): your IEOR master's covers queues and bottlenecks; say you have not worked in a warehouse.
-- Travel (flag): get the share before the on-site.
-- Time zones (inferred): product teams sit in Germany, 6 hours ahead of US Eastern, so early meetings are likely.
+- Travel (flag): get the share early.
+- Time zones: product development is mostly in Germany, 6 hours ahead of US Eastern ([12]); expect early meetings.
 
 ## Sources (Can skip)
 
@@ -140,12 +139,12 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/sereact.md (res
 5. Sereact job board, Ashby public posting API (47 postings, 18 with an interview plan), https://api.ashbyhq.com/posting-api/job-board/sereact?includeCompensation=true. employer page
 6. Sereact, careers page, https://sereact.ai/careers. employer page
 7. Sereact, news, https://sereact.ai/news. employer page
-8. Glassdoor, Sereact interview questions (23 interviews, updated 2026-12-01; search summaries of an April 2026 report and a German-language engineering report), https://www.glassdoor.com/Interview/Sereact-GmbH-Interview-Questions-E10527786.htm. news and other
+8. Glassdoor, Sereact interview questions (23 interviews, updated 2026-12-01, with two search summaries), https://www.glassdoor.com/Interview/Sereact-GmbH-Interview-Questions-E10527786.htm. news and other
 9. Glassdoor review, Control Engineer, 2026-05-26, https://www.glassdoor.com/Interview/Sereact-GmbH-Interview-E10527786-RVW104129834.htm. candidate report
 10. Glassdoor review page, Imitation Learning Researcher (interviewed February 2025), search summary only, https://www.glassdoor.com/Interview/Sereact-GmbH-Interview-E10527786-RVW97145890.htm. candidate report
-11. SiliconANGLE, "Sereact raises $110M to scale AI robotic brain and expand in the US", https://siliconangle.com/2026/04/27/sereact-raises-110m-scale-ai-robotic-brain-expand-us/, 2026-04-27. news
-12. MassRobotics, "Sereact opens Massachusetts headquarters in U.S. expansion", https://www.massrobotics.org/sereact-opens-massachusetts-headquarters-in-u-s-expansion/, 2026-06-12. news and other
-13. Universal Robots, "Teradyne Robotics and Sereact partner to scale physical AI solutions for retail and logistics", https://universal-robots.com/news-and-media/news-center/teradyne-robotics-and-sereact-partner-to-scale-physical-ai-solutions-for-retail-and-logistics/, 2026-10-21. news and other
+11. SiliconANGLE, Sereact raises $110M Series B, https://siliconangle.com/2026/04/27/sereact-raises-110m-scale-ai-robotic-brain-expand-us/, 2026-04-27. news
+12. MassRobotics, Sereact opens its US headquarters, https://www.massrobotics.org/sereact-opens-massachusetts-headquarters-in-u-s-expansion/, 2026-06-12. news and other
+13. Universal Robots, Teradyne Robotics and Sereact partnership, https://universal-robots.com/news-and-media/news-center/teradyne-robotics-and-sereact-partner-to-scale-physical-ai-solutions-for-retail-and-logistics/, 2026-10-21. news and other
 14. tech.eu, Sereact's €25M Series A, https://tech.eu/2025/01/20/sereact-s-25m-series-a-raise-boosts-ai-robotics-zero-shot-visual-reasoning/, 2025-01-20, search-result text only. news
 15. Vestbee, "Zalando joins Sereact's $116M Series B", https://www.vestbee.com/insights/articles/zalando-joins-sereact-s-116-m-series-b, July 2026, search summary only. news
 16. Repository file: research_notes/Employer cards Onebrief to vCluster/sereact.md (the searches run and what they did not find).

@@ -1,0 +1,554 @@
+// Online tests and screens guide, part 3a: where to start, take-homes, and the coding and SQL test platforms.
+// Every practice item is original. None is an employer's test question. Facts come from research note 39.
+// basis: 'know' is plain knowledge, 'frame' has [blanks] to fill in, 'points' lists the points to make.
+(function () {
+  var G = window.INTERVIEW.oa;
+  G.topicGroups = [
+    { id: "start", title: "Start here: which test, and how to get ready" },
+    { id: "coding", title: "Coding and SQL tests" },
+    { id: "speed", title: "Speed reasoning and Excel tests" },
+    { id: "self", title: "Personality, work style and game tests" },
+    { id: "video", title: "Recorded video and AI interviewers" },
+    { id: "ai", title: "AI tools, proctoring and honest disclosure" },
+    { id: "gov", title: "County and state hiring" },
+    { id: "end", title: "What you can leave out" }
+  ];
+  G.topics = [
+    // ------------------------------------------------------------ start here
+    {
+      id: "likely",
+      group: "start",
+      imp: "more",
+      title: "The five tests most likely to reach you",
+      terms: ["online-assessment", "take-home"],
+      see: "se#t-assessment",
+      what: "Counted by employer in your tracker, five kinds of screen lead. Prepare them in this order. A test that no source names for one of your employers is still possible: \"nothing found\" describes the search, not the employer.",
+      table: {
+        head: ["Rank and test", "Employers behind it", "Practice first"],
+        rows: [
+          ["1. A take-home or work task", "Clipboard has invited you [[clip_job]]. Carrot, Hologram, BJAK, Capital One, Recidiviz, Shopify, Kin, vCluster, Talkdesk and OVHcloud print one. Honeycomb and Dataiku by report", "A task of 1 to 2 hours with a README, tests and a note on AI use, then a 30-minute walkthrough with a small live change"],
+          ["2. HackerRank coding and SQL", "Twilio and Exiger name it [[twilio_res exiger_job]]. Comcast, Affirm, Salesforce and Micron by report", "SQL with exact output (joins, window functions, CTEs) at 15 to 30 minutes a question, and easy or medium Python with edge cases"],
+          ["3. A CodeSignal test", "Capital One names it [[c1_aiml]]. Coinbase names it for engineering. ElevenLabs by one prep site", "For Capital One: pandas, feature engineering and a classifier judged by precision and recall, in 90 minutes. For others: the first two GCA tasks, done cleanly"],
+          ["4. A recorded video, mostly HireVue", "UnitedHealth Group describes it [[uhg_video]]. Hilton in about 6 reports. Sovos lists a video step", "Eight true stories of 90 seconds to 2 minutes, each tied to a must-have in the posting"],
+          ["5. A speed reasoning test of 12 to 15 minutes", "Coinbase describes one for all roles [[cb_blog]]. Sovos names Criteria [[sovos_privacy]]. Keeper by reports", "Timed mixed sets at about 18 seconds an item, verbal items first, and a guess on every blank"]
+        ]
+      },
+      why: "The order counts employers, not reports, and it leans on what employers print. About 35 employers from A to E were never searched, because the shared search allowance ran out, so any of them may still send a test.",
+      more: [
+        "**Just outside the five:** Amazon's work style survey and work simulation, if the delivery consultant application moves on [[aws_hire]]; the exercise that a county panel may add, at Fairfax, Loudoun and Prince William [[ffx_board]]; and Karat, which Exiger names [[exiger_job]].",
+        "**One skill runs through most of them: SQL with exact output, under time.** Capital One's analyst test, Affirm's SQL round, Recidiviz's live SQL, a Snowflake support test and Coinbase's analytics screen all use it, and HackerRank scores a SQL answer all or nothing by default. [[hr_db]]",
+        "**Your weak spot costs less than you think.** Puzzle-style algorithms decide results mainly in the second half of CodeSignal's general test and in HackerRank tests for engineering titles. The data versions of the same platforms test pandas, SQL and models, which you know. [[cs_ds cs_sql]]"
+      ],
+      breaks: [
+        "Spending a week on algorithm puzzles when the next screen is a take-home or a SQL test.",
+        "Reading \"nothing found\" as \"no test\". Ask the recruiter instead.",
+        "Starting a test on the day the link arrives, before you know its rules."
+      ],
+      checks: [
+        "Find the employer in the table, then open the topic for that test.",
+        "When a link arrives, ask the questions in the topic \"When the invitation arrives: what to ask\".",
+        "Do one timed set on the vendor's own practice page for the test that the invitation names.",
+        "Set up the station in the topic \"One test station for every platform\" the day before.",
+        "Afterwards, write down the platform, the length and the kinds of items, so that the next one is easier to plan."
+      ],
+      next: [
+        { q: "Only one evening before an unknown test?", a: "Practice SQL with exact output under a timer. It shows up in more of these screens than any other skill." },
+        { q: "An employer is not in the table?", a: "Ask the recruiter which platform and which test it is. Then open that topic." }
+      ],
+      q: "In one minute, say which test you expect from Capital One, Twilio, Hilton and Fairfax County, and what you would practice for each.",
+      a: "Capital One: a CodeSignal test, because its own careers page names CodeSignal. For a data scientist, one report describes four tasks in 90 minutes on pandas, feature engineering and a model judged by precision and recall, so I would practice those in a notebook with a timer. Twilio: HackerRank, which its candidate page names. I would practice SQL with exact output and medium Python with edge cases, and I would work alone, because Twilio says assessments must be done independently. Hilton: a HireVue recorded interview first, in about six reports, so I would prepare eight true stories of under two minutes each. Fairfax County: no posting names a test vendor. The screen is the application form, where the supplemental answers are checked against my work history, and then a panel that may add a practical exercise. So I would write full duties for every job, and practice a short SQL and Excel exercise that I explain out loud.",
+      basis: "know",
+      s: "c1_aiml c1_ds_report twilio_res twilio_ai hilton_gd ffx_board"
+    },
+    {
+      id: "invite",
+      group: "start",
+      imp: "more",
+      title: "When the invitation arrives: what to ask",
+      terms: ["online-assessment", "proctoring", "accommodation-request", "interview-ai-policy"],
+      what: "Most invitations name a platform, a length and a deadline, and leave out the rest. The rest decides how you prepare: whether AI tools are allowed, what is watched, and how many tries you get. Ask in writing, on the same day.",
+      table: {
+        head: ["Ask", "Why it matters"],
+        rows: [
+          ["Which platform, and which test by name?", "CodeSignal alone lists 1,837 certified tests, and a data test is not its general coding test [[cs_catalog]]"],
+          ["How long, and is it one sitting?", "The clocks of Codility and CodeSignal never pause [[cod_time cs_faq]]"],
+          ["May I use AI tools, the documentation or web search?", "The rule differs by round, even inside one employer [[snow_ai twilio_ai]]"],
+          ["Is it proctored: a webcam, screen recording, a locked browser or a desktop app?", "HackerRank's desktop app needs macOS permissions that you set up in advance [[hr_app]]"],
+          ["How many attempts, and what happens if my connection drops?", "CodeSignal allows 1 to 3 attempts in 180 days [[cs_cooldown]]. HireVue retakes are the employer's decision [[hv_retake]]"]
+        ]
+      },
+      why: "Every rule that costs points by surprise (a paste that raises a flag, an attempt used up, an AI tool that is banned in this round) is printed somewhere before the test. One email finds it.",
+      more: [
+        "**Ask for an accommodation before you start, not after.** Virginia law gives a right to a reasonable accommodation through a timely, good faith interactive process [[va_accom]], and the Justice Department's guidance names online tests and games [[ada_ai]]. HireVue shows its request button before the interview starts. [[hv_faq]]",
+        "**Ask whether a recent score can be shared instead.** CodeSignal's Assessment Hub can send your best verified score to a new employer. Its Decline button cannot be undone. [[cs_hub]]",
+        "**Read the rules screen at the start.** HackerRank's onboarding screen says whether its AI assistant is on for that test. [[hr_oct25]]"
+      ],
+      breaks: [
+        "Assuming that an AI button on the platform means AI is allowed.",
+        "Asking for extra time after the test has started.",
+        "Pressing Decline in CodeSignal's Assessment Hub to start fresh."
+      ],
+      checks: [
+        "Reply on the same day, in writing, with the questions in the table.",
+        "Put the deadline in your calendar with a reminder two days before it.",
+        "Ask for an accommodation in the same email, if you need one.",
+        "Find the vendor's practice test and take it on the same computer.",
+        "Keep the answers with the invitation, so that you can show them if a flag comes up later."
+      ],
+      next: [
+        { q: "The recruiter doesn't answer before the deadline?", a: "Ask once more and ask for a short extension. If none comes, take the test with no AI tools and no outside help." }
+      ],
+      q: "Write the short email that you send the recruiter when an assessment link arrives.",
+      a: "Thank you for the link. Before I start, I'd like to check a few things so that I follow the rules exactly. Which test is it, by name, and how long does it take? Is it one sitting? May I use AI tools, and if so only the platform's assistant or my own? Are the documentation and web search allowed? Will the platform use a webcam, screen recording or a locked browser, so that I can set up my computer the day before? How many attempts are there, and what should I do if my connection drops in the middle? I plan to take it by [date], within the deadline. If the test allows AI tools, would you like a short note on how I used them? Thank you, [name].",
+      basis: "frame",
+      s: "twilio_ai cs_cooldown hr_app"
+    },
+    {
+      id: "station",
+      group: "start",
+      imp: "more",
+      title: "One test station for every platform",
+      terms: ["proctoring"],
+      what: "Use the Mac, not the iPad. Karat and Codility rule out tablets, HackerRank's desktop app needs a computer, and a keyboard and a large screen help even where a tablet is allowed. One setup passes every platform's checks.",
+      table: {
+        head: ["Platform", "Browser", "Connection", "Watch for"],
+        rows: [
+          ["CodeSignal", "Latest Chrome or Firefox", "500 Kb/s [[cs_tech]]", "A government photo ID for proctored tests. The clock never stops"],
+          ["HackerRank", "Latest Chrome or Firefox", "Uninterrupted", "One monitor in Proctor Mode. The desktop app needs macOS 12 or later and refuses virtual machines [[hr_desktop]]"],
+          ["CoderPad", "Chrome, Firefox or Edge 132 and later, Safari 18 and later [[cp_browsers]]", "Not stated", "Stay in full screen. No phones"],
+          ["Karat", "Chrome or Firefox", "15 Mbps [[karat_faq]]", "A recorded video call. No tablets"],
+          ["Codility", "Chrome, Firefox, Safari 17 and later, Edge. Chrome for recording [[cod_devices]]", "Run its setup check", "A second monitor blocks proctored tests [[cod_integrity]]"],
+          ["TestGorilla", "Chrome, on a laptop", "1.5 Mbps down, 2 Mbps up [[tg_devices]]", "Webcam snapshots. One display"],
+          ["HireVue", "Any", "0.35 Mbps up and down [[hv_faq]]", "Camera near the top of the screen, light in front of you"],
+          ["Alex, Mercor", "Latest Chrome for Mercor, not Firefox [[mercor]]", "10 Mbps or 5G for Alex [[alex_faq]]", "Turn off VPNs and browser extensions"]
+        ]
+      },
+      why: "A setup problem costs more than a hard question: the clock runs on, a second monitor can end a proctored test, and an attempt may be gone.",
+      breaks: [
+        "A second monitor still plugged in, or a phone on the desk.",
+        "Mail, chat or an AI app open in the background, which can look like a second window.",
+        "A VPN or a browser extension that blocks the camera or the test page.",
+        "Starting a new attempt after a dropped connection, on a platform that limits attempts."
+      ],
+      checks: [
+        "Unplug the second monitor. Use wired Ethernet or strong Wi-Fi of at least 15 Mbps, which clears Karat's mark.",
+        "Keep the latest Chrome as the default and Firefox as a backup. Turn off VPNs and extensions.",
+        "Quit mail, chat and AI apps, and turn on Do Not Disturb.",
+        "Photo ID on the desk, charger plugged in, camera at eye level, light in front of you, and a headset for any video round.",
+        "A day ahead, run the vendor's sample test on this exact setup, and grant any macOS permissions that it asks for."
+      ],
+      next: [
+        { q: "Which rooms work?", a: "A closed door and a plain wall behind you. Tell the people at home the time of the test." }
+      ],
+      q: "Your Wi-Fi drops 25 minutes into a timed test. What do you do, in order?",
+      a: "First I reconnect and reopen the same link, not a new one. HireVue and Alex let you resume from the same link and Criteria from your Event ID, while on CodeSignal and Codility the clock keeps running, so every minute counts. I don't start a fresh attempt on a platform that limits attempts, because CodeSignal allows only 1 to 3 tries in 180 days. Once I'm back in, I submit what I have before I go on, so that nothing is lost if it happens again. If I can't get back in, I take screenshots of the error and the time, and I email the recruiter at once: what happened, when, and that I'd like to finish or retake it. Retakes are the employer's decision, so I ask politely and I don't argue. Next time I'd use a wired connection.",
+      basis: "know",
+      s: "cs_cooldown hv_faq alex_faq ccat_guide cs_faq"
+    },
+    {
+      id: "pace",
+      group: "start",
+      imp: "more",
+      title: "Time per question, test by test",
+      terms: ["cognitive-aptitude-test", "adaptive-test"],
+      what: "Each test pays for one pacing habit. Speed tests give you 14 to 30 seconds an item and count only right answers, coding tests give you 15 to 20 minutes a task and count only submitted work, and recorded answers do best near their typical length.",
+      table: {
+        head: ["Test", "Items and time", "Time per item", "Blanks and guesses"],
+        rows: [
+          ["Criteria CCAT", "50 in 15 minutes", "18 seconds", "No penalty for a wrong answer [[ccat_prep]]"],
+          ["Wonderlic Select, cognitive part", "50 in 12 minutes", "14 seconds", "Scoring weighs the effect of guessing [[wl_cog]]"],
+          ["PI Cognitive", "50 in 12 minutes", "14 seconds", "Only right answers count [[pi_score]]"],
+          ["Criteria UCAT", "40 in 20 minutes", "30 seconds", "No verbal part [[ucat]]"],
+          ["SHL Verify Deductive", "Up to 18 in 20 minutes", "67 seconds or more", "Adaptive, plus a verification test [[shl_ded]]"],
+          ["TestGorilla multiple choice", "About 10 minutes a test", "About 30 seconds", "A skip counts as wrong [[tg_guide]]"],
+          ["CodeSignal GCA", "4 tasks in 70 minutes", "About 17 minutes", "Only submitted code counts [[cs_gca_rules]]"],
+          ["CodeSignal SQL Assessment", "4 tasks in 60 minutes", "About 15 minutes", "Tasks get harder [[cs_sql]]"],
+          ["HackerRank SQL", "Set by the employer", "15, 30 or 45 to 60 minutes by level", "All or nothing by default [[hr_sqltime hr_db]]"],
+          ["HireVue answer", "Up to 3 minutes is common", "About 90 seconds to 2 minutes", "Too short is not AI scored [[hv_explain]]"]
+        ]
+      },
+      why: "Pacing is the cheapest point you can win. Fewer than 1% of people answer all 50 CCAT items, so the goal is a steady pace, not the end of the test. [[ccat_prep]]",
+      breaks: [
+        "Spending a minute on one speed item, then rushing the last ten.",
+        "Polishing one coding task while another is unread.",
+        "Answering a recorded question in 30 seconds."
+      ],
+      checks: [
+        "Know the time per item before you start, and check the clock every 10 items.",
+        "On speed tests, cap each item, then guess and move on. Never leave a blank where wrong answers carry no penalty.",
+        "On coding tests, read every task first, then do the ones you can finish cleanly.",
+        "Submit each coding answer as soon as it works, then improve it.",
+        "Practice with a real timer at the real pace, so that the pace feels normal on the day."
+      ],
+      q: "A CCAT has 50 items in 15 minutes. After 5 minutes you are on item 12. What do you change?",
+      a: "The pace is 18 seconds an item, so after 5 minutes, which is 300 seconds, I should be near item 17. I'm about five items behind. I don't panic and I don't skip ahead at random, because the items are mixed and an easy one may come next. I set a hard cap: if I can't see the way in about 15 seconds, I pick the most likely answer and move on, since the CCAT gives no penalty for a wrong answer. I do arithmetic in my head or with a quick sketch, because no calculator is allowed. I also keep in mind that almost nobody finishes: the average is 24 right, and fewer than 1% answer all 50. So I aim for a steady pace, and in the last minute I make sure that every item I've reached has an answer.",
+      basis: "know",
+      s: "ccat_prep ccat_brief"
+    },
+    {
+      id: "worktask",
+      group: "start",
+      imp: "more",
+      title: "Take-homes and work tasks at your employers",
+      terms: ["take-home", "interview-ai-policy"],
+      see: "se#t-takehome bi#t-takehome dataeng#t-thlayout",
+      what: "Counted by employer, a work task is the most common screen in your tracker, and one is already in hand. People score it against the role, with no timer beyond the deadline and usually no proctoring. The check comes afterwards, when you explain or change what you made.",
+      table: {
+        head: ["Employer and role", "What the employer or reports say", "Length"],
+        rows: [
+          ["Clipboard, Sales Operations Analyst (invited)", "A made-up company with a mock website and a CRM, AI tools encouraged, then a 30-minute walkthrough with a small live change, then a 30-minute manager interview [[clip_job]]", "About 2 hours, within 48 hours"],
+          ["Carrot, BI Analytics Engineer", "A performance task after the recruiter, manager and panel rounds [[carrot_job]]", "60 minutes"],
+          ["Hologram, Solutions Engineer I", "A take-home technical assessment, then a 60-minute technical interview with a peer [[hologram_job]]", "45 to 60 minutes"],
+          ["BJAK, Applied AI Engineer", "An online assessment or a practical task. Candidates who finish fast are moved up [[bjak_job]]", "Not stated"],
+          ["Capital One, Associate Data Scientist", "A take-home Data Science Challenge before the Power Day, the final round [[c1_expect]]", "Not stated"],
+          ["Recidiviz, Impact Analytics Data Analyst", "Live SQL and pandas interviews, and a 45-minute technical interview or a take-home [[recid_job]]", "45 minutes, or a take-home"],
+          ["Honeycomb, Forward Deployed Engineer", "Reports of a take-home, then a live review with two engineers [[honeycomb_tp]]", "1 to 3 hours, within 48 hours"]
+        ]
+      },
+      why: "About a dozen employers you applied to describe a work task in their own words, more than name any one test vendor.",
+      more: [
+        "**The others that print one:** Shopify starts its partner solutions architect process with an online assessment and then a craft assessment [[shopify_job]]. Kin names a skills assessment where relevant [[kin_job]], vCluster a step called The Challenge [[vcluster]], Talkdesk a challenge or a panel [[talkdesk]], and OVHcloud a practical assessment if relevant [[ovh_faq]]. Dataiku reports describe a prepared role-play demo [[dataiku_df]].",
+        "**The AI rule flips by employer.** Clipboard encourages AI tools in its take-home [[clip_job]]. Snowflake bans it in interviews, in take-homes and even in application answers [[snow_ai]]. Ask before you start.",
+        "**The follow-up is the integrity check.** Clipboard adds a live change, Honeycomb a review with two engineers, and Codility's take-homes can add three AI follow-up questions about your code, two minutes each. [[cod_followup]]"
+      ],
+      breaks: [
+        "Missing the window, or building far past the stated time.",
+        "Handing in parts that an AI tool wrote and that you can't explain.",
+        "Using AI where the employer bans it.",
+        "Code that is hard to change live: one long function and no instructions to run it."
+      ],
+      checks: [
+        "Get the rules in writing before you start: allowed tools, AI, data, and the time it should take.",
+        "Start early where speed counts, as BJAK says it does.",
+        "Build for the walkthrough: small functions, clear names, and a README that says how to run it, so that a live change takes minutes.",
+        "Show your checks: tests, row counts and one data validation step. The AI-allowed rounds that Meta and Canva describe judge how you read, test and fix output. [[canva meta_hi]]",
+        "Where AI was allowed, add a short section on how you used it, as in the topic \"How to state your AI use honestly\"."
+      ],
+      next: [
+        { q: "\"How long did it take you?\"", a: "The true number. If it took longer than asked, say so, and say what you would cut next time." }
+      ],
+      q: "The take-home allows AI tools. Write the README section on how you used them.",
+      a: "How I used AI. Tools: [the assistant and the model], in [the editor]. What it did: it drafted [the parsing function and the first version of the tests], and it suggested [one approach to the join]. What I did: I chose [the data model], wrote [the core logic and the checks], and rewrote [the part it got wrong: what was wrong, in one sentence]. How I checked it: I ran [the tests], compared [the row counts before and after], and checked [two results] by hand against the source file. What I did not use it for: [the conclusions and the recommendation], which are my own. I can walk through any line in the call and change it live.",
+      basis: "frame",
+      s: "clip_job twilio_ai gitlab"
+    },
+
+    // ------------------------------------------------------------ coding and SQL tests
+    {
+      id: "codesignal",
+      group: "coding",
+      imp: "more",
+      title: "CodeSignal: the general coding test and the data tests",
+      terms: ["suspicion-score", "retake-cooldown", "proctoring"],
+      see: "coding#t-stages",
+      what: "CodeSignal's General Coding Assessment (GCA) turns written specifications into working code: 4 tasks in 70 minutes, the later ones harder. For your roles the test is often one of its data tests instead. Every version grades only code that you submit.",
+      table: {
+        head: ["Part", "What to know"],
+        rows: [
+          ["Format", "4 tasks of varying difficulty, all open from the start, in any order, in CodeSignal's own editor [[cs_gca_structure]]"],
+          ["Time", "70 minutes in one sitting, about 17 minutes a task. The clock never pauses [[cs_faq]]"],
+          ["Scoring", "200 to 600: 500 and up is Expert, 400 to 499 Advanced, 300 to 399 Intermediate [[cs_bands]]. Base points grow with each completed task in a module, bonus points need the whole module, and your highest-scoring submission of each task counts [[cs_score]]"],
+          ["Proctoring", "A face photo and a government photo ID, then camera, microphone and screen recorded [[cs_proctor]]. A Suspicion Score built from code similarity, pastes, language switches, copying the question text and retyping [[cs_suspicion]]"],
+          ["Attempts", "1, 2 or 3 in 180 days, depending on the test, never more than 2 in 30 days [[cs_cooldown]]"]
+        ]
+      },
+      why: "Capital One names CodeSignal on its own page, and about 7 candidate reports agree. Coinbase names it for engineering, and ElevenLabs is reported by one prep site. [[c1_aiml cs_customers eleven_aced]]",
+      more: [
+        "**The data tests fit you better.** The SQL Assessment gives 4 tasks in 60 minutes, from basic SELECT to aggregations, nested queries and complex joins [[cs_sql]]. The Data Science and Data Engineering assessments give 4 tasks in 90 minutes [[cs_ds cs_de]]. The Data Analytics Assessment gives 1 coding task and 14 quiz questions in 70 minutes on downloaded files, which you may work in Excel, Sheets, R or Python [[cs_daa]].",
+        "**Capital One.** A data scientist reported four CodeSignal tasks in 90 minutes in August 2026: Python data handling, table work, feature engineering, and a classification or regression model on unbalanced data, judged by precision and recall [[c1_ds_report]]. Its page for AI and machine learning engineers describes a 70-minute test of four data structure and algorithm questions, graded pass or fail, open for 10 days but done in one sitting [[c1_aiml]].",
+        "**Coinbase.** Engineers described one problem in 4 levels, the format that CodeSignal calls the Industry Coding Assessment: 90 minutes, each level building on the last, and Level 4 forcing a refactor that keeps the earlier behavior working [[cs_ica]]. Coinbase replaced it with an AI-assisted coding test in March 2026, and a senior analytics engineer reported a screen of 4 SQL and 2 Python questions [[cb_prepfully cb_blind]]."
+      ],
+      breaks: [
+        "Leaving a task without submitting it. Unsubmitted code is lost.",
+        "Pressing Decline in the Assessment Hub, which can't be undone.",
+        "Spending one of only 1 to 3 attempts in 180 days on a test you haven't prepared for.",
+        "Switching languages halfway, which raises the Suspicion Score.",
+        "Expecting the clock to stop when the connection drops."
+      ],
+      checks: [
+        "Read all four tasks first. Finish the ones that you can solve cleanly before the rest, because base points come per completed task and the bonus needs a whole module.",
+        "Submit after every improvement and before every switch. Submissions are unlimited, and the best one is graded even if a later one breaks. [[cs_gca_rules]]",
+        "Hold to about 17 minutes a task, and move on when stuck. CodeSignal says it doesn't expect everyone to solve every task. [[cs_prep]]",
+        "Rehearse in the practice area, which employers can't see and which mirrors the real test since October 2026. [[cs_practice cs_oct26]]",
+        "Look up syntax and type it in, don't paste it. Searching how a method works is allowed, searching for the logic of a solution isn't, and the standard GCA bans AI even for syntax. [[cs_search]]"
+      ],
+      next: [
+        { q: "Which language?", a: "The one you're fastest in, for you Python 3. Stay with it for the whole test." },
+        { q: "A test case fails and you can't see why?", a: "Check the edge cases in the task text first: empty input, ties, the largest size. Then submit what passes and move on." }
+      ],
+      q: "40 minutes into the GCA, tasks 1 and 2 are solved and submitted, task 3 is half done, and task 4 is unread. How do you spend the last 30 minutes?",
+      a: "First I read task 4 for two minutes, so that I know whether it's quicker than finishing task 3. Usually task 3 is the better bet, because a completed task adds base points, while task 4 is often the hardest algorithm task. So I spend about 20 minutes finishing task 3, and I submit each time a version passes more cases, because the best submission counts even if a later one breaks. If task 3 works with 8 minutes left, I submit it and try the simplest version of task 4, even a slow one, since a partly correct submission may still earn points and an empty one earns none. I don't paste code or switch languages, which would raise the Suspicion Score. In the last minute I make sure that everything I've written is submitted, because unsubmitted code is lost.",
+      basis: "know",
+      s: "cs_gca_rules cs_score cs_suspicion"
+    },
+    {
+      id: "cschanges",
+      group: "coding",
+      imp: "less",
+      title: "What CodeSignal changed in 2025 and 2026",
+      terms: ["suspicion-score", "proctoring"],
+      what: "CodeSignal changed more in these two years than any other vendor: tests with an AI assistant, tighter proctoring, and new rules on sharing a score. If an invitation names one of these features, read this first.",
+      table: {
+        head: ["When", "What changed"],
+        rows: [
+          ["May 2025", "Tests with its AI assistant Cosmo, as a full co-pilot or as lighter guided support [[cs_ai2025]]"],
+          ["January 2026", "A rejected proctored result expires at once. New Kubernetes and AI-assisted RAG tests [[cs_jan26]]"],
+          ["April 2026", "Employers can have Cosmo build a test from a job description [[cs_apr26]]"],
+          ["July 2026", "A score can be shared again only into a test with the same AI setting [[cs_jul26]]"],
+          ["September 2026", "Its AI interviewers ask one question at a time. Python 2 starts to retire [[cs_sep26]]"],
+          ["October 2026", "Text pasted from Cosmo's chat is no longer flagged. A new test on writing prompts for language models. Practice mirrors the real test, and the highest-scoring attempt counts [[cs_oct26]]"],
+          ["November 2026", "A minimum proctoring rule, languages limited per question, and up to 10 custom practice questions [[cs_nov26]]"],
+          ["December 2026", "No change for candidates [[cs_dec26]]"]
+        ]
+      },
+      why: "Less important: these change how a test runs, not what it asks. They matter on the day if the invitation names an AI setting or proctoring.",
+      more: [
+        "**Agentic Interviewing.** Employers can also run a live session in which you work alongside Claude Code, Codex or Cursor. [[cs_agentic]]",
+        "**Why the rules got tighter.** CodeSignal says the share of proctored attempts flagged for cheating or fraud rose from 16% in 2024 to 35% in 2025. [[cs_fraud]]"
+      ],
+      breaks: [
+        "Using a 2024 guide that doesn't know about AI settings.",
+        "Trying to reshare a score into a test with a different AI setting.",
+        "Coding in Python 2 syntax."
+      ],
+      checks: [
+        "Ask which AI setting the test uses: none, guided support, or a full co-pilot.",
+        "In an AI-assisted test, use the assistant's own chat. Pasting from it is not flagged, pasting from elsewhere is.",
+        "Check whether a recent certified score with the same AI setting can be shared instead of a new attempt.",
+        "Use the practice area, which now mirrors the real test.",
+        "Write Python 3 only."
+      ],
+      q: "The invitation says that the test is AI-assisted with Cosmo. What does that change about how you work?",
+      a: "It changes the tools, not the standard. I may use Cosmo as the test allows, and since October 2026 text that I paste from Cosmo's own chat is no longer flagged, but pasting from any other tool still is, so I keep other AI apps closed. I still read the task myself first and decide the approach, because the employer sees how I worked, not only the result. I ask Cosmo for small, checkable pieces, such as a parsing step or a syntax reminder, and I test every piece before I submit it. If its code is wrong, I fix it and I know why. I also note that a score from this test can be shared later only into another test with the same AI setting, so it doesn't replace a score from a test without AI.",
+      basis: "know",
+      s: "cs_oct26 cs_jul26 cs_ai2025"
+    },
+    {
+      id: "hackerrank",
+      group: "coding",
+      imp: "more",
+      title: "HackerRank: credit per hidden test case",
+      terms: ["hidden-test-case", "partial-credit", "similarity-check", "proctoring"],
+      what: "Each employer builds its own HackerRank test from the library: coding, SQL, multiple choice, and since October 2025 project tasks in a VS Code editor. Coding earns credit for each hidden test case that passes. Code that you never ran or submitted scores nothing at time-out.",
+      table: {
+        head: ["Part", "What to know"],
+        rows: [
+          ["Scoring", "Coding: credit for each hidden test case passed, with 8 to 15 cases recommended to employers [[hr_hidden hr_cases]]. SQL: full marks or zero by default, as in the topic \"SQL in a timed test: exact output\""],
+          ["Limits", "Python 3.14.2 gets 10 seconds and 512 MB per case, 1,024 MB with pandas, numpy and pyspark. MySQL 8.0.33 and PostgreSQL 14.3 get 60 seconds [[hr_env]]. Switching language resets the editor [[hr_coding]]"],
+          ["Time-out", "Code that was never run or submitted is not scored [[hr_timeout]]"],
+          ["Proctoring", "Paste and tab tracking on by default, and a code similarity check. Employers can add Secure Mode, Proctor Mode (a screenshot every 15 seconds, a webcam image every 5, copy and paste off, one monitor) or the desktop app, which closes overlay tools [[hr_proctor hr_desktop]]. 2026 added phone and gaze detection [[hr_jan26 hr_jul26]]"]
+        ]
+      },
+      why: "Twilio says its tests and live interviews may use HackerRank [[twilio_res]], and Exiger's own recruiter posting names it [[exiger_job]]. Reports add Comcast FreeWheel, Affirm (engineering), Salesforce and a Snowflake support test [[sf_scaler affirm_gd snow_gd]]. Amazon lists it among its formats [[amazon_faq]].",
+      more: [
+        "**Study from HackerRank's own lists for the role.** Its Data Engineer role lists Problem Solving (Basic), SQL (Intermediate), system design, Spark, Hadoop and Kafka. Its Data Analyst role lists SQL (Advanced), Python (Basic), statistics, Excel, Power BI and Tableau. SQL (Advanced) covers window functions, recursive CTEs, execution plans, stored procedures and prepared statements. [[hr_de_role hr_da_role hr_sqladv]]",
+        "**AI now runs through it too.** Employers can turn on an AI assistant, guarded or not [[hr_ai]]. An AI fluency grade has appeared since January 2026, and the July 2026 redesign added plan, build and review tasks written like support tickets. Candidates who barely use the assistant get no fluency grade rather than a low one [[hr_jul26]].",
+        "**Fast coders can be flagged.** HackerRank warns that its detector may flag a legitimate fast coder [[hr_detect]], so work in a way that looks normal: type, run, fix, run again."
+      ],
+      breaks: [
+        "Switching language in the middle of a question, which resets the editor.",
+        "Debug prints left in the output, which break an exact match.",
+        "MySQL-only syntax in a test that runs another database.",
+        "Pasting code in, leaving the tab, a second monitor, or a virtual machine.",
+        "Assuming that an AI assistant is allowed because the platform has one."
+      ],
+      checks: [
+        "Submit a plain, correct version early, then improve it. Each passed case counts on its own.",
+        "Write for the hidden cases, which target boundary values and errors: empty input, ties, duplicates, nulls, and inputs large enough to hit the 10-second limit.",
+        "Run your code before time is up. Code that was never run or submitted scores nothing.",
+        "Study the skills list of the role that the job matches, at its level.",
+        "Take the sample test on the same Mac and browser. If the invitation names the desktop app, install it and grant its macOS permissions the day before. [[hr_before hr_app]]"
+      ],
+      next: [
+        { q: "Can you see the hidden cases?", a: "No. You see a few samples. The rest are hidden, so test the edges yourself." }
+      ],
+      q: "A Python question has 12 hidden test cases. Your first version passes the 3 sample cases. What do you do next, and why?",
+      a: "I submit it right away, because each hidden case that passes earns credit on its own, and a submitted version is safe if time runs out. Then I test the edges that hidden cases usually target: an empty input, a single item, ties, duplicates, negative numbers or nulls if they're allowed, and the largest size in the constraints. I write each one as a small custom input and run it. If the largest input is slow, I look for a loop inside a loop, because Python gets about 10 seconds per case. After each fix I run the samples again, so that I don't break what worked, and I submit again. I don't paste code from anywhere, and I stay in the tab, because pastes and tab switches are tracked by default.",
+      basis: "know",
+      s: "hr_hidden hr_env hr_timeout"
+    },
+    {
+      id: "exactsql",
+      group: "coding",
+      imp: "more",
+      title: "SQL in a timed test: exact output",
+      terms: ["hidden-test-case"],
+      see: "coding#t-nth coding#t-latest",
+      what: "HackerRank compares your SQL output with the expected output exactly: the values, the columns and the row order. By default a SQL question earns full marks or zero, and 9.0 does not match 9. Most lost points are formatting, not logic.",
+      table: {
+        head: ["Habit", "Why it keeps points"],
+        rows: [
+          ["Return exactly the columns asked for, in the order asked", "An extra or a missing column fails the match [[hr_db]]"],
+          ["Add ORDER BY whenever an order is implied, with a tie-breaker", "Row order is part of the match [[hr_db]]"],
+          ["Use ROUND or CAST so that numbers print as expected", "9.0 does not match 9 [[hr_db]]"],
+          ["Write the dialect of the test's engine", "HackerRank runs MySQL 8.0.33 or PostgreSQL 14.3 [[hr_env]]. TestGorilla's SQLite tests reject MySQL-only commands [[tg_coding]]"],
+          ["Check the sample output by eye before you submit", "One stray character scores zero"]
+        ]
+      },
+      why: "SQL runs through more of your screens than any other skill, and an exact-match grader turns a right idea into zero points. [[hr_db]]",
+      more: [
+        { title: "An example of the habits", code: "SELECT region,\n       ROUND(AVG(amount), 2) AS avg_amount\nFROM orders\nGROUP BY region\nORDER BY avg_amount DESC, region;", note: "Only the two columns asked for, rounded to 2 places, sorted as asked, with region as the tie-breaker. The table and the task are made up for practice." },
+        "**Time per question.** HackerRank suggests 15 minutes for an easy SQL question, 30 for a medium one and 45 to 60 for a hard one. [[hr_sqltime]]"
+      ],
+      breaks: [
+        "SELECT * or an extra helper column left in the final query.",
+        "No ORDER BY, so the rows come back in a different order.",
+        "An average printed with 6 decimals when 2 were asked.",
+        "A function that the engine doesn't have, such as MySQL's IFNULL in PostgreSQL."
+      ],
+      checks: [
+        "Before you write, copy the expected column names and their order from the task.",
+        "Always end with ORDER BY when the task says highest, lowest, first or sorted, and add a tie-breaker.",
+        "Round or cast every computed number to the format in the sample output.",
+        "Check which engine the question runs, and use its functions.",
+        "Run, compare with the sample row by row, then submit."
+      ],
+      next: [
+        { q: "The task gives no order?", a: "Sort by the key columns anyway. It costs nothing and protects against a grader that expects one." }
+      ],
+      q: "The task says \"list each region with its average order amount, rounded to 2 decimals, highest first\". Your query returns the right numbers but scores zero. Name the likely reasons.",
+      a: "Because the grader matches the output exactly, I'd check formatting before logic. First, the order: if I left out ORDER BY, or sorted by region instead of the average, the rows don't match, and with two regions on the same average I need a tie-breaker. Second, the rounding: if I printed AVG without ROUND, I get extra decimals, and 9.0 is not 9, so the format must match the sample. Third, the columns: an extra column, such as a count I used for checking, or the columns in another order, fails the match. Fourth, the engine: a function that works in MySQL may fail in PostgreSQL. So I'd compare my output with the sample row by row, fix the order, the rounding and the columns, run it once more, and submit.",
+      basis: "know",
+      s: "hr_db hr_env"
+    },
+    {
+      id: "coderpad",
+      group: "coding",
+      imp: "less",
+      title: "CoderPad: timed Screen tests and live pads",
+      terms: ["hidden-test-case"],
+      what: "CoderPad has two products. Screen is a timed test with questions set per question. Interview is a live coding pad that you share with an interviewer. A Screen question that times out is submitted automatically and keeps its points, but the graders differ from the checks that you can run.",
+      table: {
+        head: ["Part", "What to know"],
+        rows: [
+          ["Scoring", "Automatic submit at time-out. The graders are not the visible checks [[cp_screen]]"],
+          ["Proctoring", "Full screen with a 10-second grace period, question text that can't be copied, timers on multiple choice, and AI follow-up questions about your code. Webcam proctoring is in beta for Enterprise customers [[cp_cheat]]"],
+          ["Help allowed", "Stack Overflow and Google for programming help in Screen. AI Assist only where the employer turns it on [[cp_cand]]"],
+          ["Live pads", "AI Assist in Ask, Edit and Plan modes, and every prompt is saved in the playback [[cp_ai]]"]
+        ]
+      },
+      why: "No employer in your tracker is known to use it. Meta's AI-enabled coding round runs on CoderPad, but Meta is not on your list. [[meta_hi]]",
+      breaks: [
+        "Leaving full screen for more than 10 seconds.",
+        "Switching languages on a question that has a database attached.",
+        "A phone on the desk.",
+        "The Dvorak keyboard layout, which it doesn't support."
+      ],
+      checks: [
+        "Write your own edge-case tests, because the graders differ from the visible checks.",
+        "Keep the code runnable at every moment, since time-out submits what is there.",
+        "Look up syntax freely where the guide allows it.",
+        "Be ready to explain every line for the AI follow-up questions.",
+        "In a live pad with AI Assist on, say what you ask it and why you accept or reject the answer. The interviewer can replay it."
+      ],
+      q: "In a CoderPad Screen test, your function passes all the visible checks with 10 minutes left. What do you do with the time?",
+      a: "I don't stop, because the graders are not the same as the checks I can see. I write a few cases of my own: an empty input, one item, duplicates, the largest input that the task allows, and any special value it mentions, such as zero or a negative number. I run each one and compare the result with what I work out by hand. If one fails, I fix it and run all the visible checks again, so that I don't break them. I keep the code runnable at every step, because if time runs out CoderPad submits whatever is there. I stay in full screen the whole time. And I make sure that I can explain each line, since CoderPad can ask AI follow-up questions about my code after I submit.",
+      basis: "know",
+      s: "cp_screen cp_cheat"
+    },
+    {
+      id: "karat",
+      group: "coding",
+      imp: "less",
+      title: "Karat: a live interview run by an outside engineer",
+      terms: ["edge-case"],
+      what: "Some employers hand the first technical interview to Karat. A Karat engineer runs it on video: 45 to 60 minutes, with 30 to 45 of them for coding. The score is mainly how far you get through a problem in parts, and the next part opens only when the current one works.",
+      table: {
+        head: ["Part", "What to know"],
+        rows: [
+          ["Classic", "45 to 60 minutes, 10 to 20 of introduction and 30 to 45 of coding. ChatGPT only for documentation lookups, and only if you tell the interviewer [[karat_faq]]"],
+          ["NextGen", "50 minutes in a project with several files, with Karat's built-in AI assistant only, in Python, Java, JavaScript, TypeScript or Ruby. A demo editor opens 48 hours ahead [[karat_nextgen]]"],
+          ["Scoring", "Mainly progress through the parts. Optimal code comes second. A slight penalty when the interviewer has to point out an edge case [[karat_best]]"],
+          ["Integrity", "Recorded. Flags don't change the score or stop the interview [[karat_integrity]]"]
+        ]
+      },
+      why: "Exiger's own recruiter posting names Karat for technical assessments, but not for which roles. [[exiger_job]] No other employer in your tracker is known to use it.",
+      breaks: [
+        "Spending ten minutes looking for a better approach before anything works.",
+        "Saying \"done\" before checking edge cases.",
+        "A tablet, or a connection under 15 Mbps.",
+        "Using an outside AI tool in a NextGen interview."
+      ],
+      checks: [
+        "Get each part working quickly, because progress is the main score.",
+        "Spend no more than a minute or two hunting for a better approach.",
+        "Run your code as often as you like. Running is not penalized.",
+        "Take 30 to 60 seconds to check edge cases before you say that you are done.",
+        "Stick to common data structures, which is all the problems need."
+      ],
+      q: "In a Karat interview, part 1 works, and you can see a faster approach. What do you do?",
+      a: "I say it out loud in one sentence, and then I move on to part 2 with the code that works. Karat scores mainly how far I get through the parts, and part 2 opens only once part 1 works, so a faster version of part 1 earns less than reaching part 2. Before I move on, I take 30 to 60 seconds to check the edge cases, such as an empty list or a tie, because there is a slight penalty if the interviewer has to point one out. If time is left at the end, I come back and improve part 1, and I explain the trade-off: what it costs now and what it saves on large inputs. I keep to plain lists, dictionaries and sets, which is all the problems need.",
+      basis: "know",
+      s: "karat_best"
+    },
+    {
+      id: "codility",
+      group: "coding",
+      imp: "less",
+      title: "Codility: correctness and scalability, scored after you finish",
+      terms: ["similarity-check"],
+      what: "A Codility test runs 30 minutes to 2 hours under one time limit, with no pause and an automatic submit at the end. Its full tests run only after you finish: one set for correctness and one for scalability. The time you use doesn't change the score.",
+      table: {
+        head: ["Part", "What to know"],
+        rows: [
+          ["Time", "30 minutes to 2 hours, no pause [[cod_time]]"],
+          ["Scoring", "Correctness and scalability tested separately after you finish. Code must compile [[cod_score]]"],
+          ["Integrity", "A similarity check against more than 12 million assessments, not for SQL. A second monitor blocks proctored tests. AI on or off per task [[cod_integrity]]"],
+          ["Libraries", "Standard libraries only [[cod_libs]]"]
+        ]
+      },
+      why: "Six threads name Codility for Microsoft software engineers, 2 problems in 80 to 110 minutes, but none for procurement, which is your Microsoft role [[ms_blind]]. Optum has 1 report.",
+      breaks: [
+        "Code that doesn't compile when time runs out.",
+        "A second monitor during a proctored test.",
+        "A phone or a tablet.",
+        "A solution that is right on small inputs and too slow on large ones."
+      ],
+      checks: [
+        "Make sure the code compiles before time runs out.",
+        "Design for large inputs, because scalability is tested on its own.",
+        "Use the whole time. Time used doesn't count against you.",
+        "Test corner cases yourself, because the correctness tests check them.",
+        "Practice on the 30-minute demo test and its lessons. [[cod_demo cod_lessons]]"
+      ],
+      q: "Your Codility solution is correct but uses a loop inside a loop on a list that can hold 100,000 items. You have 25 minutes left. What do you do?",
+      a: "I keep the working version safe first: I copy it into a comment or note the approach, so that I can go back if the new version breaks. Then I look for a way to avoid the inner loop, because Codility tests scalability separately, and 100,000 items times 100,000 is ten billion steps, far too slow. Often a dictionary or a set makes the lookup constant time, or sorting once lets me walk the list with two pointers. I write the faster version, test it on the same small cases as before, and add one large case to see that it runs quickly. Since the time I use doesn't affect the score, I use the 25 minutes fully. Two minutes before the end I make sure that the final code compiles.",
+      basis: "know",
+      s: "cod_score cod_time"
+    },
+    {
+      id: "testgorilla",
+      group: "coding",
+      imp: "less",
+      title: "TestGorilla: short tests where a skip counts as wrong",
+      terms: ["hidden-test-case", "proctoring"],
+      what: "An employer picks up to 5 short tests from TestGorilla's library. Most multiple-choice tests take about 10 minutes, roughly 30 seconds a question, and coding tests 15 to 35 minutes. You can't go back, a wrong answer costs nothing, and a skipped one counts as wrong.",
+      table: {
+        head: ["Part", "What to know"],
+        rows: [
+          ["Scoring", "No penalty for wrong answers, but a skip counts as wrong [[tg_guide]]. Coding scores the share of hidden cases passed, and an exception, a changed function signature or a timeout gives 0% [[tg_coding]]"],
+          ["Proctoring", "An honesty agreement that bans AI, full screen, webcam snapshots every 15 seconds [[tg_snap]], one display (a second monitor is blocked by default since late 2026) [[tg_notes]], and ID checks since December 2025 [[tg_dec25]]"],
+          ["Retakes", "Only if the employer allows them [[tg_retake]]"]
+        ]
+      },
+      why: "No employer in your tracker is known to use it. Its tests are short and its rules are strict, so read this if an invitation names it. [[tg_library]]",
+      breaks: [
+        "Skipping a hard question, which scores as wrong and can't be revisited.",
+        "Changing the function signature in a coding test, which gives 0%.",
+        "Writing MySQL syntax in a SQLite test.",
+        "Moving the mouse off the page: the question hides and the timer runs on. [[tg_cheat]]"
+      ],
+      checks: [
+        "Answer every item. A skip is scored wrong and you can't go back.",
+        "Budget about 30 seconds a multiple-choice question.",
+        "Use the practice questions before each test. They don't count.",
+        "Guard coding answers against exceptions and timeouts, and never change the function signature.",
+        "Write SQLite syntax in SQLite tests."
+      ],
+      q: "A TestGorilla question stumps you after 25 seconds. Do you skip it or guess?",
+      a: "I guess. On TestGorilla a skipped question counts as wrong, a wrong answer costs nothing extra, and I can't go back to it later. So a guess can only help. I rule out the options that I know are wrong, pick the most likely of the rest, and move on, because the next question has its own 30 seconds and may be easy. I don't move the mouse off the page to think, since the question hides and the timer keeps running. If it's a coding test instead, the logic is different: I make sure that my code never throws an exception and never times out on any case, and I don't touch the function signature, because any of those gives 0% for the whole test.",
+      basis: "know",
+      s: "tg_guide tg_coding"
+    }
+  ];
+})();

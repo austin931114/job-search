@@ -113,7 +113,7 @@
       terms: ["big-o", "sliding-window", "binary-search", "breadth-first-search", "stack-and-queue", "set-lookup"],
       see: "web#t-code-cs",
       what: "Some forward deployed loops have a classic problem: a list, a text or a small network, and 30 to 45 minutes. They want to hear how you get from a slow idea to a better one. A few patterns solve many of these problems.",
-      why: "14 forward deployed reports have code, and 4 of them describe a puzzle. It was easy at OpenAI, medium at Cresta and hard at Scale AI. At Palantir it was the first technical screen. [[tally c_openai c_cresta c_scale c_palinf]] The person at Cresta did not get through, and says that more practice was needed. A page that collects reports has one person with two hard ones at Databricks. [[fastprep]] A list of sources by fdeprep has a medium one at Google in July 2026. [[fdeprep]] Outside forward deployed jobs we found almost none: 0 of the 20 solutions engineer loops that print their steps, 0 of the 24 solutions architect reports and 0 of the 8 GTM engineer loops. [[tally_se]] GrowthBook's posting promises a technical screen without algorithm puzzles. [[growthbook]] No implementation or integration report names one either. [[tally_fde]] So it stays Less important for forward deployed jobs, and you can skip it for the others.",
+      why: "Less important in general. More important for forward deployed jobs at Palantir, Scale AI and Decagon, and for timed online tests such as the one at ElevenLabs. In the question bank of 2026-12-23 (research note 45), 8 of 417 rows ask for an algorithm problem, and 4 more are online tests built from such problems. [[qb2_bank]] Palantir had a hard grid problem in a 30-minute screen, \"medium-hard\" problems in another loop, and an online test of three problems that hidden tests decided. [[qb2_pal_grid qb2_pal_mh qb2_pal_hr]] Scale AI's online test was one hard problem, at the bar for software engineers. [[c_scale]] Decagon's screen had a medium one, and ElevenLabs starts with an algorithm test online. [[qb2_decagon qb2_eleven]] Earlier counts found an easy one at OpenAI and a medium one at Cresta. [[tally c_openai c_cresta]] Other jobs have them too. A TikTok solutions engineer loop had two LeetCode interviews (one search summary). [[qb2_tiktok]] Tennr asked implementation engineers to group words that use the same letters, and for a binary search. [[qb2_tennr qb2_tennr2]] An AWS Professional Services associate had a medium problem in the phone screen. [[qb2_pro_blind]] Many loops print no puzzle, and GrowthBook promises none. [[tally_se growthbook]] That tells you nothing about your own loop, so ask the recruiter.",
       table: {
         head: ["What the task says", "What to try first", "In Python"],
         rows: [
@@ -265,7 +265,7 @@
       terms: ["reproduce-a-bug", "stack-trace", "trace-by-hand", "off-by-one"],
       see: "design#t-debug web#t-code-read",
       what: "You get someone else's code with something wrong in it, and about an hour. They watch your method: how you read, how you guess, and how you prove that the fix is right.",
-      why: "Debugging code that somebody else wrote is in the loops of 5 of 10 named forward deployed employers. [[tally_fde]] Palantir gives several hundred lines with faults in them, says a prep guide. [[ac_pal]] A Scale AI candidate debugged a very large code base. [[c_scale]] Honeycomb's work sample asks for small fixes in older code, then a talk about your change. [[honeycomb]] Ramp checks debugging as a bar to pass. [[ramp]] Anthropic has it inside its coding rounds, says a prep guide. [[ac_anth]] It is also in at least 6 of 45 forward deployed reports. [[tally]] For solutions engineers it can wait: none of the 20 loops that print their steps has it, and none of the 24 solutions architect reports. [[tally_se]]",
+      why: "Debugging is in the loops of 5 of 10 named forward deployed employers, and at 3 of them it is in code that somebody else wrote. [[tally_fde]] Palantir gives several hundred lines with faults in them, says a prep guide. [[ac_pal]] A Scale AI candidate debugged a very large code base. [[c_scale]] Honeycomb described a take-home in existing code, then a talk about your pull request, in a 2018 blog post that is no longer online. [[honeycomb]] Ramp checks debugging as a bar to pass. [[ramp]] Anthropic checks debugging inside its coding round, in code that you write as the task grows, says a prep guide. [[ac_anth]] It is also in at least 6 of 45 forward deployed reports. [[tally]] For solutions engineers it can wait: none of the 20 loops that print their steps has it, and none of the 24 solutions architect reports. [[tally_se]]",
       table: {
         head: ["Step", "Say it like this"],
         rows: [
@@ -353,7 +353,7 @@
       terms: ["edge-case", "big-o"],
       see: "web#t-code-cs",
       what: "This is a test that you take alone, before or after the first call. It can be a personality test, work situations, multiple choice about the cloud, or timed code. Most of the ones we found are at a few employers.",
-      why: "19 of the 76 reports have one, and 8 of those are at Amazon or AWS. [[tally]] For forward deployed jobs, 3 of 10 named employers use a timed coding test: ElevenLabs, Palantir and Salesforce. [[tally_fde]] None of the 20 solutions engineer loops that print their steps has one. But Veeva requires a personality test in all 22 of its presales consultant postings that print their steps. [[tally_se veeva]] So it stays Less important in general. If you apply to one of these employers, treat it as More important.",
+      why: "19 of the 76 reports have one, and 8 of those are at Amazon or AWS. [[tally]] For forward deployed jobs, 3 of 10 named employers use a timed coding test: ElevenLabs, Palantir and Salesforce. [[tally_fde]] None of the 20 solutions engineer loops that print their steps has one. But Veeva requires a personality test in every one of its presales consultant postings that print their steps, 19 of its 32 on 2026-12-23. [[tally_se veeva]] So it stays Less important in general. If you apply to one of these employers, treat it as More important.",
       table: {
         head: ["Kind", "What it checks", "Where we saw it"],
         rows: [
@@ -892,7 +892,7 @@
       more: [
         "**Our advice: two things replace the buyer demo.** One deep story about advising another company's engineers on an integration that you did not own, and one architecture that you can draw and defend. [[tally_se]]",
         "**The technical bar does not drop.** Databricks keeps design and live coding for its partner architects. [[dbx_partner]] Shopify may ask you to explore a dataset with SQL. [[shopify_psa]]",
-        "**Half of the job is selling with the partner.** A former AWS partner architect in the same thread says that success depends on explaining technical ideas, on working with a partner manager toward goals for what the partner uses and what it sells on, and on building the relationship. [[c_awspsa]]",
+        "**Selling with the partner is part of the job.** A former AWS partner architect in the same thread says that success depends on explaining technical ideas, on working with an account manager toward goals for what the partner uses and what it resells, and on building the relationship. [[c_awspsa]]",
         "**At AWS, the Leadership Principles carry most of the loop.** Delivery consultant says how they are asked, and Behavioral questions says how to build the stories."
       ],
       breaks: [
@@ -937,7 +937,7 @@
         ]
       },
       more: [
-        "**What the job adds.** Postings and prep pages name rate limits, written messages to the client and troubleshooting, but no report with an employer's name tests them yet. One take-home without a name was mostly emails to a client. [[tally_fde]] Learn them for the job, after the build.",
+        "**What the job adds.** Prep pages name rate limits, and one take-home without an employer's name was mostly emails to a client. No report with an employer's name tests rate limits, written messages or troubleshooting yet. [[tally_fde]] Learn them for the job, after the build.",
         "**Feedback is rare.** Four integration candidates got no offer and no reason. [[tally_fde]] Silence says little about your work.",
         "**Health care jobs** may use HL7, a standard for health care messages, as one take-home did. [[tally_fde]] Learn it only if the posting names it."
       ],
@@ -970,25 +970,25 @@
       terms: ["professional-services", "statement-of-work", "star-method", "bar-raiser", "interview-loop", "work-style-assessment"],
       see: "support#t-y-stories design#t-clouds design#t-basics",
       what: "You deliver paid projects for customers, such as migrations, builds and training, under a statement of work. At AWS the team is called Professional Services, or ProServe, and its interviews follow Amazon's steps. At software companies the job is close to implementation.",
-      why: "Of 9 ProServe reports with a link, 7 had Leadership Principle questions, 6 a phone screen that mixed cloud basics with the principles, 4 a loop of 4 or 5 interviews, and 4 some coding. Only 2 of the 9 are from 2024 to 2026. [[tally_fde]] AWS itself prints the assessments, the phone interview and the loop, and tells every candidate to prepare stories for the principles. [[aws_hire]] At software companies, 3 of 4 similar delivery jobs have a case study that you present. [[tally_fde]]",
+      why: "Of 9 ProServe reports with a link, 7 had Leadership Principle questions, and 6 a phone screen, which in 4 of them mixed technical questions with the principles. 4 describe the loop, and 3 had some coding. Only 2 of the 9 are from 2024 to 2026. [[tally_fde]] AWS itself prints the assessments, the phone interview and the loop, and tells every candidate to prepare stories for the principles. [[aws_hire]] At software companies, 3 of 4 similar delivery jobs have a case study that you present. [[tally_fde]]",
       table: {
         head: ["Step at AWS", "What it is", "How common"],
         rows: [
           ["Online assessments", "A work style test of 10 to 20 minutes and a work sample of 20 to 60 minutes [[aws_hire]]", "Printed by AWS, and in 2 of 9 reports"],
           ["Phone screen", "About an hour that mixes cloud basics and your own tools with the Leadership Principles", "6 of 9 reports"],
-          ["The loop", "4 or 5 interviews of about an hour, 5 to 7 hours in all, with a bar raiser from outside the team [[aws_hire]]", "4 of 9 reports"],
+          ["The loop", "4 or 5 interviews of about an hour, and one candidate was told 5 to 7 hours in all [[tally_fde]]. Loops include a bar raiser, a neutral third party [[aws_hire]]", "4 of 9 reports"],
           ["Leadership Principles", "True stories in STAR form, with follow-up questions on the details", "7 of 9 reports"],
-          ["Some coding", "One medium problem, or an online coding exam. 3 of the 9 say that there was no LeetCode", "4 of 9 reports"]
+          ["Some coding", "One medium problem, or an online coding exam. 4 of the 9 say that there was no LeetCode or no coding question", "3 of 9 reports"]
         ]
       },
       more: [
         "**The principles.** Amazon lists 16 Leadership Principles. [[amz_lp]] Its page on the loop says that each interviewer looks at different aspects of you. [[amz_loop]] AWS recruiters say that the principles are judged at every role and level. They advise one story for each principle, with data, and name rambling and reading from notes as mistakes. [[aws_rec]] Behavioral questions says how to build the stories.",
-        "**What no report has.** None of the 9 names SageMaker or Bedrock as a topic, although machine learning postings in ProServe prefer hands-on skill with them. None has the 10-minute presentation that one prep site claims. [[tally_fde aws_proml]] So learn the services for the job, and tell your own project in depth for the interview.",
-        "**Feedback is rare.** In at least 2 reports, the recruiter said that Amazon gives no feedback. The one stated reason in these reports, from 2021, was stories with too little data to decide. [[tally_fde]]",
+        "**What no report has.** None of the 9 names SageMaker or Bedrock as a topic, although some machine learning postings in ProServe prefer hands-on skill with them. None has the 10-minute presentation that one prep site claims. [[tally_fde aws_proml]] So learn the services for the job, and tell your own project in depth for the interview.",
+        "**Feedback is rare.** In 2 AWS reports for other jobs, from 2022 and 2024, the candidate got no feedback, and one was told that AWS gives none as a rule. The one stated reason in the ProServe reports, from 2021, was too little data, meaning evidence about the principles, to decide. [[tally_fde]]",
         "**At software companies.** A case study that you present is the usual round: 60 minutes at one employer, and a take-home case about a made-up client at another. [[tally_fde]] Practice it as in Implementation and onboarding."
       ],
       breaks: [
-        "Stories without numbers. The one stated reason for a no in these reports was too little data. [[tally_fde]]",
+        "Stories too thin to judge. The one stated reason for a no in these reports was too little data, meaning evidence about the principles. [[tally_fde]]",
         "Rambling, or reading from notes. AWS recruiters name both. [[aws_rec]]",
         "One thin story stretched over several principles. The follow-up questions dig into the details.",
         "Listing services that you have not used. Depth on your own tools and projects carries the phone screen."
@@ -1015,7 +1015,7 @@
       title: "Product enablement engineer",
       terms: ["workshop", "demo-environment", "workflow-or-agent", "ai-agent"],
       see: "design#t-agents support#t-r-learn devops#t-ai",
-      what: "You teach sales and support teams how the product works, and build what helps them learn it: training, demos, quizzes and small tools. One posting for this title includes building quizzes and practical exercises to check that salespeople are ready. [[ovh]] AI enablement titles add building AI or low-code flows for other teams.",
+      what: "You teach sales and support teams how the product works, and build what helps them learn it: training, demos, quizzes and small tools. One posting for this title includes building quizzes and practical exercises to check that salespeople are ready. [[ovh]] AI enablement titles add building AI or low-code flows for other teams. [[tally_fde]]",
       why: "We found no report for the two enablement postings that we looked at. In 12 reports and sources for similar enablement jobs, a teaching session is in 4, and building an AI or low-code flow and then explaining it is in 4. [[tally_fde]] Nearly all of these are short excerpts of reviews, so the counts are rough. These interviews look more like teaching and small builds than like forward deployed rounds.",
       table: {
         head: ["What they ask you to do", "Sources, of 12", "What it looks like"],
@@ -1180,7 +1180,7 @@
           ["Brain teasers", "AWS says that it avoids them [[aws_hire]]"],
           ["Learning 200 cloud services", "A former AWS hiring manager calls it wasted effort [[exaws]]"],
           ["A plan for your first 90 days", "None of the 54 jobs that print their steps asks for one, and no report that we could read names it [[tally]]"],
-          ["Studying for personality and thinking tests in general", "Each was used by just under 20% of managers [[survey]]. But when an employer requires one, it is not optional. Veeva requires a personality test [[veeva]], Shopify has an online assessment that its posting does not describe [[shopify_psa]], and AWS has a work style test [[aws_hire]]. Google's customer engineer loop has a general cognitive ability interview [[iga_gce]]. See Online tests"]
+          ["Studying for personality and thinking tests in general", "Each was used by just under 20% of managers [[survey]]. But when an employer requires one, it is not optional. Veeva requires a personality test [[veeva]], Shopify has an online assessment that its posting does not describe [[shopify_psa]], and AWS has a work style test [[aws_hire]]. Google's customer engineer loop has had a general cognitive ability interview, says a prep guide, and a 2020 candidate names one [[iga_gce c_gce20]]. See Online tests"]
         ]
       },
       breaks: ["Spending the last evening on these, because they feel like studying. Speaking out loud feels worse, and helps more."],

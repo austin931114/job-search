@@ -109,7 +109,7 @@ Six cards needed the pass (Inovalon, Machinify, MeridianLink, EverHealth, Evio, 
 
 ### Inferences
 - Posting facts were dated with the posting's own published date where the card already did so (Inovalon 2026-12-18, MeridianLink 2026-12-19, Evio 2026-12-17, EverHealth and Machinify 2026-12-18); Hilton's card already used the read date for its posting, and that was kept.
-- Facts that cite two sources with different dates carry both dates, or a range for groups of candidate reports, for example "(as of 2023-11 to 2025-11; [4] [5] [6] [7])".
+- Facts that cite a posting together with a live page carry the read date; facts that cite two sources with different dates carry both dates; groups of candidate reports carry a range, for example "(as of 2023 to 2025; [4] [5] [6] [7])" on the Hilton card, or "(as of 2020 to 2026; [6] [7])" where a Glassdoor page holds reports from several years.
 
 ### Gaps
 - Hilton's Can skip rests on reports read only as search summaries, none for this exact title; if the owner wants a stricter reading, retag `code-puzzle` Less important with "no reports either way".

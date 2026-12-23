@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "less"
+    },
     "q": "In Salesforce forecasting, what links an opportunity's stage to the forecast?",
     "o": [
       "The opportunity owner's role",
@@ -23,7 +26,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "e": "Each opportunity stage is mapped to a forecast category that signals how likely the deal is to close. The default mapping ships with the Stage field and an admin can change it. When a deal's stage changes, its forecast category changes to the one mapped to the new stage. Several stages often share one category, and an owner can override the category on a deal they own.",
     "w": [
-      "The owner decides whose forecast a deal rolls into, not its category.",
+      "The owner's role does not link a stage to a category. The stage's mapping does, though the owner can override the category on a deal they own.",
       "The close date decides the forecast period, not the category.",
       "",
       "Industry is an account attribute with no part in forecast categories."
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "less"
+    },
     "q": "A forecast uses cumulative rollups. What is the Commit forecast for the quarter?",
     "x": "Forecast category | Amount\nClosed | $400,000\nCommit | $300,000\nBest Case | $200,000\nPipeline | $500,000",
     "o": [
@@ -74,6 +80,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "less"
+    },
     "q": "A sales manager raises a rep's Commit forecast by $50,000 with a forecast adjustment. What happens to the rep's opportunity records?",
     "o": [
       "Nothing. Adjustments change only the forecast amount",
@@ -105,6 +114,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "less"
+    },
     "q": "A rep has a $1,200,000 annual quota and has closed $900,000 with one quarter left. Her open pipeline for that quarter is $1,050,000. What are her quota attainment so far and her pipeline coverage of the remaining quota?",
     "o": [
       "75% attainment, 0.9x coverage",
@@ -120,7 +132,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "This divides pipeline by the full quota, not the remaining $300,000.",
       "",
       "133% inverts the attainment ratio.",
-      "These do not follow from the numbers."
+      "87.5% is the open pipeline divided by the full quota ($1,050,000 / $1,200,000), not attainment, and 1.0x is not the pipeline divided by either quota figure."
     ],
     "s": "https://www.hubspot.com/startups/resources/know-your-numbers/what-is-pipeline-coverage",
     "from": [
@@ -136,6 +148,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "less"
+    },
     "q": "How did Cisco define Annualized Recurring Revenue (ARR) in its fiscal 2022 earnings release?",
     "o": [
       "Total bookings in the last 12 months",
@@ -167,6 +182,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "less"
+    },
     "q": "Cisco's fiscal 2022 release reported record product orders and backlog while quarterly revenue was flat year over year. How can both be true?",
     "o": [
       "Revenue includes only services",
@@ -198,6 +216,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "less"
+    },
     "q": "Last quarter a team forecast $2,000,000 and closed $1,700,000. What was the forecast error as a share of the actual result?",
     "o": [
       "17.6% below forecast, measured against actual",
@@ -434,7 +455,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst"
     ],
     "imp": {
-      "analyst": "more"
+      "analyst": "less"
     },
     "q": "A new rep is ramping and should get about half the new accounts a full rep gets. Which routing method fits?",
     "o": [
@@ -502,7 +523,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst"
     ],
     "imp": {
-      "analyst": "less"
+      "analyst": "more"
     },
     "q": "What does an upsert on an External ID field do when loading records into Salesforce?",
     "o": [
@@ -548,14 +569,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Win rate = won / (won + lost). Open deals have no outcome yet, so leave them out: 12 / 23 = 52.2%. Always show the count beside the rate, because 5 of 6 and 50 of 60 are not equally reliable.",
+    "e": "Win rate = won / (won + lost), the formula on the linked HubSpot page. Open deals have no outcome yet, so leave them out: 12 / 23 = 52.2%. Some pages, such as Salesforce's, divide by all opportunities, which here gives 12 / 29 = 41.4%, so say which base you use. Always show the count beside the rate, because 5 of 6 and 50 of 60 are not equally reliable.",
     "w": [
       "That counts open deals as losses.",
       "",
       "That is a count, not a rate.",
       "That divides won by lost."
     ],
-    "s": "https://www.salesforce.com/sales/win-rate/",
+    "s": "https://blog.hubspot.com/sales/how-to-measure-your-sales-process",
     "from": [
       "sales-ops-takehome:so-17"
     ]
@@ -617,7 +638,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Join each row to a survivor map (merged id to survivor id) and count distinct survivors. Dropping rows loses real activity, and keeping raw ids double counts facilities. In the practice data the true count was 50. In Salesforce, each merged-away record keeps the survivor's ID in MasterRecordId.",
+    "e": "Join each row to a survivor map (merged id to survivor id) and count distinct survivors. Dropping rows loses real activity, and keeping raw ids double counts facilities. In Salesforce, each merged-away record keeps the ID of the record that was kept in MasterRecordId. If that record was itself merged away later, follow its MasterRecordId too, until you reach a record that still exists.",
     "w": [
       "Duplicates inflate the count.",
       "",
@@ -639,7 +660,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst"
     ],
     "imp": {
-      "analyst": "less"
+      "analyst": "more"
     },
     "q": "A sales leader asks for \"Salesforce accounts with no owner\". What should you look for?",
     "o": [
@@ -741,7 +762,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst"
     ],
     "imp": {
-      "analyst": "less"
+      "analyst": "more"
     },
     "q": "Your script creates Accounts through the REST API. One create fails because it trips a duplicate rule set to alert, and the error lists the ID of an existing Account. A teammate suggests sending Sforce-Duplicate-Rule-Header with allowSave=true on every call. What do you do instead?",
     "o": [
@@ -842,6 +863,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "more"
+    },
     "q": "Follow one group of deals through the funnel. What share of the deals that entered Discovery were won?",
     "x": "Step | Deals\nEntered Discovery | 200\nReached Proposal | 80\nWon | 30",
     "o": [
@@ -874,6 +898,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "more"
+    },
     "q": "A team won 4 deals of $50,000 each and lost 1 deal of $1,000,000. What is the win rate by value?",
     "o": [
       "80%",
@@ -891,7 +918,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "4% counts only one of the four wins: $50,000 / $1,200,000."
     ],
-    "s": "https://www.salesforce.com/sales/win-rate/",
+    "s": "https://blog.hubspot.com/sales/how-to-measure-your-sales-process",
     "from": [
       "revops-2026-12-23:so-27"
     ]
@@ -905,6 +932,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "less"
+    },
     "q": "There are 150 qualified deals, the average deal is $1,000, the win rate is 25% and the sales cycle is 30 days. What is the sales velocity?",
     "o": [
       "$1,250 a day",
@@ -936,6 +966,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "less"
+    },
     "q": "What is the weighted pipeline of these three open deals?",
     "x": "Deal | Amount | Probability\nA | $100,000 | 75%\nB | $50,000 | 90%\nC | $200,000 | 10%",
     "o": [
@@ -968,6 +1001,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "less"
+    },
     "q": "Next year's target is $9.6 million. The quota is $960,000, and sellers reach 80% of quota on average. How many fully ramped sellers does the plan need?",
     "o": [
       "10",
@@ -999,6 +1035,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "less"
+    },
     "q": "In past quarters, 85% of Commit and 40% of Best Case closed. What forecast do those rates give?",
     "x": "Forecast category | Amount\nClosed | $400,000\nCommit | $300,000\nBest Case | $200,000",
     "o": [
@@ -1031,7 +1070,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
-    "q": "A load file has the same new facility on two rows. An active Salesforce duplicate rule blocks duplicates. What happens when you load it?",
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "A load file has the same new facility on two rows, and both rows are saved together in one batch. An active Salesforce duplicate rule blocks duplicates. What happens when you load it?",
     "o": [
       "Both rows are created",
       "The second row is blocked",
@@ -1062,6 +1104,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "more"
+    },
     "q": "A script merges two Salesforce accounts with the Apex merge statement. The main record has an empty phone field, and the other record has the right phone. What does the merged account show?",
     "o": [
       "The phone from the other record",
@@ -1093,6 +1138,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "more"
+    },
     "q": "A field is marked required on the page layout only. A nightly integration inserts records without it. What happens?",
     "o": [
       "The inserts fail",
@@ -1105,7 +1153,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "e": "Required on the page layout works only on the screen. To require a value on every save, including the API and imports, make the field universally required.",
     "w": [
-      "Only a universally required field would make them fail.",
+      "Only a rule that runs on every save, such as a universally required field or a validation rule on the field, would make them fail.",
       "",
       "No default is filled in unless the field has one set.",
       "Queues hold records for owners. They have nothing to do with required fields."
@@ -1124,6 +1172,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
+    "imp": {
+      "analyst": "more"
+    },
     "q": "A script changes OwnerId on 5,000 accounts through the API. What happens to the accounts' contacts and open opportunities?",
     "o": [
       "They move to the new owners",
@@ -1156,6 +1207,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst",
       "solutions"
     ],
+    "imp": {
+      "analyst": "less",
+      "solutions": "less"
+    },
     "q": "A campaign sent 1,000 emails. 200 bounced and 40 people replied. What is the reply rate on delivered email?",
     "o": [
       "4%",
@@ -1188,6 +1243,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst",
       "solutions"
     ],
+    "imp": {
+      "analyst": "more",
+      "solutions": "less"
+    },
     "q": "You want to know whether a new prompt sorts sales notes better than the old one. Which test is fair?",
     "o": [
       "Run the new prompt on the notes you used to write it",
@@ -1236,12 +1295,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The two rates are swapped.",
       "67% divides the wins by the losses."
     ],
-    "s": "https://www.salesforce.com/sales/win-rate/",
+    "s": "https://blog.hubspot.com/sales/how-to-measure-your-sales-process",
     "from": [
       "revops-2026-12-23:so-38"
     ],
     "imp": {
-      "analyst": "less"
+      "analyst": "more"
     }
   },
   {
@@ -1373,12 +1432,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "10% is more than 30 times the limit.",
       "Google publishes a limit for every sender."
     ],
-    "s": "https://support.google.com/a/answer/81126",
+    "s": "https://support.google.com/mail/answer/81126",
     "from": [
       "revops-2026-12-23:so-42"
     ],
     "imp": {
-      "analyst": "less"
+      "analyst": "less",
+      "solutions": "less"
     }
   },
   {
@@ -1391,6 +1451,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst",
       "solutions"
     ],
+    "imp": {
+      "analyst": "less",
+      "solutions": "less"
+    },
     "q": "Which round is least likely in a GTM engineer interview, going by loops that startups print?",
     "o": [
       "A take-home or timed build",

@@ -1,0 +1,261 @@
+// Online tests and screens guide, part 3c: AI tools, proctoring and disclosure, county and state hiring, and what you can
+// leave out. Every practice item is original. None is an employer's test question.
+(function () {
+  var G = window.INTERVIEW.oa;
+  G.topics = G.topics.concat([
+    // ------------------------------------------------------------ AI tools, proctoring and honest disclosure
+    {
+      id: "airules",
+      group: "ai",
+      imp: "more",
+      title: "AI rules in 2026: banned unless the round says otherwise",
+      terms: ["interview-ai-policy", "proctoring"],
+      see: "se#t-aicoding coding#t-airound",
+      what: "In 2026 the rule is set per round, not per company. An employer announces one round where AI is allowed and keeps the others AI-free, and a round that nobody described as an AI round is not one. In Karat's survey of 400 engineering leaders, 62% ban AI in interviews. [[karat_trends]]",
+      table: {
+        head: ["Employer", "Rule in 2026"],
+        rows: [
+          ["Clipboard", "AI tools encouraged in the take-home [[clip_job]]"],
+          ["Coinbase", "Engineering: an AI-assisted coding test since March 2026, and AI and documentation allowed in live coding [[cb_prepfully cb_blog_ai]]"],
+          ["Appian", "Restricted in live interviews and assessments unless Appian says otherwise. Some assessments include AI by design, announced ahead [[appian_job]]"],
+          ["Amazon", "No generative AI in interviews unless explicitly permitted. The software engineer test has a built-in assistant [[itpro amazon_ai]]"],
+          ["Twilio", "No AI that writes or feeds answers in live interviews. Assessments done on your own. Disclose AI that shaped your writing, code or design [[twilio_ai]]"],
+          ["Salesforce and Microsoft", "Your own work and skills, unless explicitly permitted [[sf_tips ms_tips]]"],
+          ["Bold Orange and Micron", "Suspected AI use ends the candidacy. Using AI to fabricate qualifications disqualifies [[boldorange micron_job]]"],
+          ["Snowflake, Elastic and Cambium", "No AI in application answers, take-homes or coding interviews. Interviews human to human. AI, notes and references banned, camera on [[snow_ai elastic_ai cambium]]"],
+          ["Capital One and ElevenLabs", "No published rule found. Ask before each round [[c1_expect]]"]
+        ]
+      },
+      why: "Every employer in your tracker that publishes a rule bans AI by default, and the penalty they publish is disqualification. A mistake here ends a candidacy, so it matters for every role.",
+      more: [
+        "**Outside your tracker, the same split.** Meta allows AI in one of its two onsite coding rounds since October 2025, Canva in an AI-assisted coding screen since June 2025, while Goldman Sachs bans any outside source, ChatGPT and Google included, in its HireVue interviews. [[meta_hi canva fortune_gs]]",
+        "**In-person rounds are back.** Google, McKinsey and Cisco have added in-person rounds to check remote screens. [[entrepreneur heise]]"
+      ],
+      breaks: [
+        "Assuming that an AI button on the platform means AI is allowed.",
+        "Assuming that one round's rule carries over to the next.",
+        "Using AI \"just for syntax\" where the test bans it, as CodeSignal's general test does.",
+        "A helper app running in the background."
+      ],
+      checks: [
+        "Ask in writing before each round, as in the topic \"When the invitation arrives: what to ask\".",
+        "Read the rules screen at the start of every test.",
+        "When nobody said yes, use no AI.",
+        "Where AI is allowed, use only the tools named.",
+        "Keep a copy of every answer about the rules."
+      ],
+      q: "The invitation to a live coding round says nothing about AI. Last week's take-home from the same employer allowed it. What do you do?",
+      a: "I treat the live round as AI-free until someone tells me otherwise, because in 2026 the rules are set round by round, and a round that nobody called an AI round isn't one. Then I ask the recruiter in writing, a day or two before: for the live round on this date, may I use AI tools, and if so only the platform's assistant or my own, and are documentation and web search allowed? If the answer is no, I close every AI app before the call, so nothing pops up on a shared screen. If it's yes, I use only what they named, and I say out loud what I ask it and why I accept or reject its answer. Either way I keep their reply, so that if a flag comes up later I can show that I followed the rule I was given. The penalty employers publish for misuse is disqualification.",
+      basis: "know",
+      s: "karat_trends twilio_ai"
+    },
+    {
+      id: "detect",
+      group: "ai",
+      imp: "less",
+      title: "How tests detect outside help",
+      terms: ["suspicion-score", "similarity-check", "proctoring"],
+      what: "Detection is layered. Platforms track pastes, tab switches, gaze, phones and code similarity, desktop apps close hidden helper apps, and people ask follow-up questions on custom problems. Every vendor says a person makes the decision, and flags go only to the employer that ran the test.",
+      table: {
+        head: ["Layer", "Examples"],
+        rows: [
+          ["The browser", "Pastes and tab switches, tracked by default on HackerRank since October 2025, plus copying the question text and retyping on CodeSignal [[hr_proctor cs_suspicion]]"],
+          ["Camera and screen", "Webcam snapshots, phone and gaze detection, one monitor [[tg_snap hr_jan26]]"],
+          ["Desktop apps", "HackerRank's and Codility's apps name and close helper apps such as Cluely and InterviewCoder [[hr_desktop cod_cheatapps]]"],
+          ["The code itself", "Similarity checks against past submissions and AI-written solutions [[cod_integrity hr_plag]]"],
+          ["People", "Custom questions, follow-ups on your code, walkthroughs and in-person rounds [[iio]]"]
+        ]
+      },
+      why: "Less important: you pass detection by following each round's rules, not by knowing the detectors. Knowing them helps you avoid innocent habits that look like outside help.",
+      more: [
+        "**People catch what software misses.** In interviewing.io's 32 mock interviews where candidates cheated with ChatGPT, no interviewer raised a concern, yet pass rates fell to 25% on custom questions, against 73% on verbatim LeetCode problems. [[iio]]",
+        "**False flags happen.** HackerRank warns that its detector may flag a legitimate fast coder [[hr_detect]], and 9 in 10 US employers think they may have rejected genuine applicants over suspected fakes [[hrdive_fakes]].",
+        "**Fraud is rising.** CodeSignal says the share of proctored attempts flagged for cheating or fraud rose from 16% in 2024 to 35% in 2025. [[cs_fraud]]",
+        "**An honesty prompt works on its own.** In Talogy's data, a pledge at the start of a test cut outside help from 28% to 13%. [[talogy]]"
+      ],
+      breaks: [
+        "Pasting your own code from a file.",
+        "Switching tabs to read documentation, even where it's allowed, on a platform that tracks tabs.",
+        "Long typing bursts after a silent pause.",
+        "A second monitor still plugged in.",
+        "An overlay or chat app open in the background."
+      ],
+      checks: [
+        "Type code instead of pasting it.",
+        "Keep the test tab in front.",
+        "Close overlay, chat and AI apps before you start.",
+        "Work in the open: type, run, fix and run again.",
+        "If a flag is raised, offer a live walkthrough of your code."
+      ],
+      q: "After a take-home, the recruiter writes that the platform flagged your submission for similarity. You wrote it yourself. How do you reply?",
+      a: "I reply the same day, calmly and with facts. I say that I wrote the solution myself, following the test's rules, and that I'd be glad to show it: I can walk through the code live, explain each choice, and change it on the spot, for example by adding a case or swapping a data structure. I offer my working files, such as drafts or a commit history, if I kept them. If there's an obvious reason for a match, such as a standard approach to a common problem, I mention it in one sentence, without arguing about the detector. Then I ask what the next step is and when. Every vendor says a person makes the decision, so a short, open reply with an offer to explain usually does more than a long defense.",
+      basis: "know",
+      s: "cod_integrity hr_detect"
+    },
+    {
+      id: "disclose",
+      group: "ai",
+      imp: "more",
+      title: "How to state your AI use honestly",
+      terms: ["interview-ai-policy", "take-home"],
+      what: "Where AI is allowed, employers ask for the same three things: name the tool, say what it did, and be ready to explain the result. Twilio says a short note is enough, GitLab asks you to cite AI used in take-home research, and Datadog may disqualify you for not disclosing. [[twilio_ai gitlab datadog]]",
+      table: {
+        head: ["Where", "What to write or say"],
+        rows: [
+          ["A take-home README", "Five short parts: the tools, what the AI did, what you did, how you checked it, and what you didn't use it for"],
+          ["An application form that allows polishing", "One line: I wrote this answer myself and used an AI assistant to tighten the wording; every example is my own."],
+          ["A live round where AI is allowed", "Say what you ask the assistant, and why you accept or reject its answer"],
+          ["Before any round", "One written question to the recruiter, as in the topic \"When the invitation arrives: what to ask\""],
+          ["An accessibility need", "Ask for an accommodation instead of using AI unannounced, as Salesforce and Twilio ask [[sf_tips twilio_ai]]"]
+        ]
+      },
+      why: "Amazon, GitLab, Twilio, Datadog and Elastic all publish disqualification as the penalty, whether misuse is caught live or found later [[itpro gitlab twilio_ai datadog elastic_ai]]. Disclosing allowed use costs nothing, and hiding it carries the full risk.",
+      more: [
+        "**A disclosure also shows judgment.** The AI-allowed rounds that Meta and Canva describe judge how you read, test and fix output, so make the line about how you checked it specific. [[canva meta_hi]]"
+      ],
+      breaks: [
+        "\"I used AI a bit\", with no detail.",
+        "Hiding use that was allowed.",
+        "Claiming parts that you can't explain.",
+        "Mentioning banned use only after it's found."
+      ],
+      checks: [
+        "Keep notes as you work: what you asked and what you changed.",
+        "Write the section before you submit, not after.",
+        "Be ready to explain any line.",
+        "Use the same words in the walkthrough.",
+        "Keep it short. Five lines in a README is enough."
+      ],
+      q: "In a take-home walkthrough the interviewer asks, \"Which parts did the AI write?\" Answer in under a minute.",
+      a: "The AI drafted [two parts, for example the CSV parsing and the first set of unit tests]. I wrote [the data model, the main logic and the checks], and I chose [the approach to the join] over [the option the AI suggested], because [one reason]. Where its code was wrong, I fixed it: [one example, in a sentence]. I checked everything by [running the tests, comparing row counts and checking two results by hand]. The conclusions in the README are mine. I'm happy to walk through any of those lines now, or to change one live.",
+      basis: "frame",
+      s: "twilio_ai gitlab"
+    },
+
+    // ------------------------------------------------------------ county and state hiring
+    {
+      id: "county",
+      group: "gov",
+      imp: "more",
+      title: "County and city jobs: the form is the first test",
+      terms: ["supplemental-questions", "minimum-qualifications"],
+      what: "No posting at Fairfax, Loudoun, Prince William, Alexandria or Arlington names a test vendor. The testing happens in two places: the application form, where scored supplemental questions are checked against your work history, and the panel interview, which may add a practical exercise.",
+      table: {
+        head: ["Employer", "How the form is screened", "Tests the postings name"],
+        rows: [
+          ["Fairfax County", "HR and the supervisor check minimum, special and preferred qualifications in about 10 business days, then refer the top 10 to 15 to panels of three or more [[ffx_hiring]]", "63 of 70 postings say the panel may include an exercise, 20 of them a practical exercise [[ffx_board]]"],
+          ["Loudoun County", "HR checks minimum qualifications, usually within 3 days of closing, and sends an eligible list to the manager [[loudoun_guide]]", "Assessments, technical tests or writing samples for certain positions. None named in 80 postings [[loudoun_board]]"],
+          ["Prince William County", "Only supplemental answers that the education and work sections verify are credited [[pwc_it]]", "A typing test of 30 words a minute and a software test, only where a job needs them [[pwc_faq]]"],
+          ["City of Alexandria", "Supplemental answers decide first eligibility, and thin answers can make you ineligible [[alex_apply]]", "A writing sample in one parks posting"],
+          ["Arlington County", "A person reviews every application, with no AI [[arl_careers]]", "Written exams only for sworn jobs"]
+        ]
+      },
+      why: "Five local government rows are in your tracker, and the jobs are open to you: Fairfax states that lawful permanent residents are eligible, and outside sheriff, police and 911 units the professional, data and IT postings don't mention citizenship [[ffx_faq]].",
+      more: [
+        "**Count experience their way.** Fairfax counts 2,080 hours as a year, prorates part-time work, ignores hours over 40 a week, and needs dates to give credit. [[ffx_equiv]]",
+        "**Claim only what the history proves.** Fairfax checks answers against the application and can reject false statements [[ffx_ch5]]. When a supplemental question asks for years with a tool, the duties for each job must show it.",
+        "**Virginia state agencies.** Every posting must warn that a simulated exercise may be required, but validated scored tests are not used for most jobs. [[va_210]]"
+      ],
+      breaks: [
+        "\"See resume\" in a duties field. All 80 Loudoun postings say such applications are not considered. [[loudoun_board]]",
+        "Choosing a higher experience band than the history shows.",
+        "Leaving out dates or hours a week.",
+        "Forgetting to click Save while building a NEOGOV application at Prince William.",
+        "A typo in your email address."
+      ],
+      checks: [
+        "Complete every field and write full duties for each job. [[ffx_tips arl_tips]]",
+        "Write the proof of every supplemental answer into the duties.",
+        "Mirror the minimum and preferred qualifications, and name every tool.",
+        "Give dates and hours a week for each job.",
+        "Treat a state application as final. Virginia allows changes only by withdrawing and resubmitting while the job is open. [[va_jobs]]"
+      ],
+      q: "A supplemental question asks how many years you have written SQL queries against relational databases, with bands of none, under 1, 1 to 3, 3 to 5, and 5 or more. You have about 4 years. What do you pick, and what must the application show?",
+      a: "I pick 3 to 5 years, because that's what my work history can prove, and a county checks the answer against the application. Picking 5 or more would look better for a moment, but Fairfax can reject false statements, and Prince William credits only answers that the work sections verify. So the duties for each job must name SQL in plain words, for example: wrote SQL queries in PostgreSQL to build daily reports and check pipeline data, about 20 hours a week. Each job also needs its start and end dates and its hours a week, because Fairfax counts 2,080 hours as one year and ignores hours over 40 a week. If a job was part-time, I list its real hours, so the total still adds up. And I never write \"see resume\", which Loudoun says it won't consider.",
+      basis: "know",
+      s: "ffx_ch5 pwc_it ffx_equiv loudoun_board"
+    },
+    {
+      id: "countytest",
+      group: "gov",
+      imp: "more",
+      title: "The county panel and its practical exercise",
+      terms: ["panel-interview", "structured-interview"],
+      what: "A county panel is usually three or more people who ask every candidate the same questions, and it may add a practical exercise. No candidate report on these exercises could be collected, so prepare each skill that the posting names, at the depth its class specification describes.",
+      table: {
+        head: ["Job", "Skills the county names", "An exercise that fits (an inference)"],
+        rows: [
+          ["Fairfax Statistical and Data Specialist II", "Large relational databases, validation queries, the analytics life cycle, requirements sessions and metric design. SAS, SPSS, SQL, ArcGIS and Power BI [[ffx_spec]]", "A set of SQL queries, a data cleaning task, a chart, and an explanation of the result"],
+          ["Loudoun Data Analyst", "Excel, Power BI, SQL, data cleaning, dashboards, statistics and program evaluation [[loudoun_da]]", "Cleaning a data set in Excel and building a small dashboard"],
+          ["Loudoun IT Technician II", "PCs, iPads, peripherals, operating system installs and work orders. ServiceNow, SharePoint and Teams preferred [[loudoun_it]]", "Troubleshooting a PC, network or account problem, and explaining the fix to a user"],
+          ["Prince William jobs that need it", "A typing test of 30 words a minute plus a software test, after an interview invitation [[pwc_faq]]", "Typing practice"]
+        ]
+      },
+      why: "Fairfax and Loudoun are in your tracker, and 63 of Fairfax's 70 open postings say the panel may include an exercise [[ffx_board]].",
+      more: [
+        "**Ask how it is run.** No county page says whether a skills test is taken at home or on site. Read the invitation, and ask HR whether it is proctored, and whether it is pass or fail or ranked.",
+        "**If a vendor runs it.** eSkill, one vendor that sells such tests, recommends Chrome, a wired connection and closing other programs, and reports scores only to the employer. [[eskill]]",
+        "**The panel itself.** The section \"County IT jobs: the application, the panel and the checks\" covers the panel questions and the checks after it."
+      ],
+      breaks: [
+        "Preparing only interview stories when the posting lists tools.",
+        "Explaining a result in jargon that a panel can't follow.",
+        "Rushing into an exercise without stating your assumptions."
+      ],
+      checks: [
+        "List every tool and skill in the posting and its class specification.",
+        "For each one, prepare a 20-minute hands-on task and do it against a timer.",
+        "Practice explaining a result to a non-technical panel in two minutes.",
+        "Keep up typing practice.",
+        "Ask HR how the exercise is run."
+      ],
+      q: "A county panel hands you a spreadsheet of 2,000 service requests, each with a date, a district and a status, and asks for the three districts with the slowest closing times this year, in 20 minutes. Say your steps out loud.",
+      a: "First I restate the task and ask one question: does slowest mean the average or the median days to close? If they leave it to me, I use the median, because a few very old requests can distort an average, and I say so. Then I check the data: blank or impossible dates, duplicate request numbers, and requests still open, which have no closing time and should be counted separately, not dropped silently. I add a column for days to close, filter to this year, and build a small summary table, one row per district, with MEDIAN over FILTER for the median and COUNTIFS for the number of requests. A pivot table would do for an average, but it has no median. Then I sort, take the top three, and check their counts, because a district with five requests isn't a reliable result. Last, I explain it plainly: these three take longest, here's how many requests each had, and here's what I'd check next.",
+      basis: "know",
+      s: "ffx_spec loudoun_da"
+    },
+
+    // ------------------------------------------------------------ what you can leave out
+    {
+      id: "outofreach",
+      group: "end",
+      imp: "skip",
+      title: "What you can leave out, and the evidence for each",
+      terms: ["online-assessment"],
+      what: "A few tests are out of reach for you or not worth the time. Each one here has a source that shows it. A test that is merely unreported stays in the topics above, because a lack of reports is not evidence that a test isn't used.",
+      table: {
+        head: ["Can skip", "Why"],
+        rows: [
+          ["Federal USA Hire tests", "OPM sends them at more than 80 agencies, but the competitive federal service admits only US citizens and nationals, except in narrow cases OPM approves [[usahire cfr73]]"],
+          ["Police, sheriff and 911 exams", "Outside your target roles, and some require citizenship [[pwc_teletype]]"],
+          ["A validated, scored state written test", "Virginia doesn't use these for most jobs. Prepare the simulated exercise instead [[va_210]]"],
+          ["IBM Kenexa Assess as its own platform", "Closed at the end of 2021. Its content now runs on SHL [[riotiq]]"],
+          ["Indeed Assessments", "Ended in October 2024, according to a secondary source [[ophy_indeed]]"],
+          ["Verbal practice aimed only at the UCAT", "The UCAT has no verbal part, though the CCAT does [[ucat]]"],
+          ["Face, tone or background tricks for HireVue's AI", "The AI scores the transcript only [[hv_explain]]"],
+          ["Practice copies of HireVue's games", "HireVue says they can't be tried in advance. Read the directions instead [[hv_prep]]"],
+          ["HireVue at Amazon in the US, and Amazon's software engineer test", "Amazon limits HireVue to some roles in Europe, the Middle East and Africa, and ties the software engineer test to software engineer roles [[amazon_faq]]"],
+          ["Leidos's Vervoe interview", "Reported only for Australian graduates. US analyst reports show no test [[leidos_us leidos_au]]"],
+          ["Cappfinity's 2026 platform", "Built for existing leaders, not applicants [[cappfinity]]"]
+        ]
+      },
+      why: "Tagged Can skip only where a source shows that a test doesn't reach you or doesn't cover the topic.",
+      more: [
+        "**Still in scope, though unreported:** any test at the about 35 employers from A to E that the search never reached, and the full depth of any test where you choose profiles or skill areas. A test that went unreported can still arrive."
+      ],
+      breaks: [
+        "Skipping a test because no candidate wrote about it.",
+        "Skipping depth in a profile you chose."
+      ],
+      checks: [
+        "Before you skip anything, find the source that rules it out.",
+        "If an invitation names a skipped test, open its row and check whether the reason still holds.",
+        "Recheck this list when a vendor or a law changes."
+      ],
+      q: "A friend says you can skip HireVue practice because Amazon doesn't use HireVue. Is that right for you?",
+      a: "Only partly. Amazon's own assessment FAQ limits HireVue to some roles in Europe, the Middle East and Africa, so for my Amazon applications in the US I can skip HireVue practice. But that's evidence about Amazon, not about HireVue in general. Hilton puts HireVue first in about six candidate reports, and UnitedHealth Group describes recorded video questions on its own hiring pages, so for those applications a recorded interview is among the likeliest screens. What I can skip everywhere is trying to impress HireVue's AI with my face, tone or background, because HireVue says its AI scores the transcript only. So I keep practicing short spoken STAR answers with clean audio, and I skip the tricks.",
+      basis: "know",
+      s: "amazon_faq hilton_gd uhg_video hv_explain"
+    }
+  ]);
+})();

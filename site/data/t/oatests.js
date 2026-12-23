@@ -1,0 +1,907 @@
+// Term cards, primary topic Online tests and screens. Same fields as in the other term files.
+window.GLOSSARY = (window.GLOSSARY || []).concat([
+ {
+  "id": "online-assessment",
+  "term": "Online assessment",
+  "topic": "oatests",
+  "match": [
+   "online assessment",
+   "online assessments",
+   "online test",
+   "online tests"
+  ],
+  "short": "A test you take on your own computer as an early hiring screen, such as a coding test, a timed reasoning test, a survey or a recorded video.",
+  "more": "The platform scores it, and the employer sees the result and any flags. Each platform has its own rules on time, retakes, AI tools and proctoring, so read the invitation and the onboarding screen before you start. Every vendor says a person makes the hiring decision, and flags go only to the employer that ran the test.",
+  "ex": "A CodeSignal coding test for Capital One, or Amazon's work style survey and work sample simulation.",
+  "vs": "A take-home is a longer task that people score against the role, with only a deadline. An online assessment is usually shorter, and the platform scores it first.",
+  "test": "For your next invitation, can you name the platform, the time limit, the retake rule and the AI rule?",
+  "see": [
+   "proctoring",
+   "retake-cooldown",
+   "take-home",
+   "work-sample-simulation"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "more",
+   "dc-tech": "more",
+   "devops": "more",
+   "bi-ae": "more"
+  },
+  "from": [
+   "oa-2026-12-23:online-assessment"
+  ]
+ },
+ {
+  "id": "proctoring",
+  "term": "Proctoring",
+  "topic": "oatests",
+  "match": [
+   "proctoring",
+   "proctored"
+  ],
+  "short": "A test platform's own watch for cheating: webcam pictures, screen capture, a locked browser, or tracking of pastes and tab switches.",
+  "more": "The employer picks how much to switch on, and some of it starts on: HackerRank's paste and tab tracking is on by default. CodeSignal's proctored tests take a face photo and a government photo ID before the timer starts, then record camera, microphone and screen, and delete the recordings within 15 days. A flag goes to a person at the employer, who decides.",
+  "ex": "HackerRank's Proctor Mode takes a screenshot every 15 seconds (every 5 after a suspicious event) and a webcam image every 5 seconds, turns copy and paste off, and allows one monitor.",
+  "vs": "A similarity check compares your finished code with other answers. Proctoring watches how you work while the test runs.",
+  "test": "Which of these does your next test use: webcam, screen recording, a locked browser, paste tracking?",
+  "see": [
+   "suspicion-score",
+   "similarity-check",
+   "online-assessment"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "more",
+   "dc-tech": "more",
+   "devops": "more",
+   "bi-ae": "more"
+  },
+  "from": [
+   "oa-2026-12-23:proctoring"
+  ]
+ },
+ {
+  "id": "suspicion-score",
+  "term": "Suspicion Score",
+  "topic": "oatests",
+  "match": [
+   "Suspicion Score"
+  ],
+  "short": "CodeSignal's rating of how suspicious a test session looks, built from signals such as pastes and code similarity.",
+  "more": "It draws on code similarity, suspicious pastes, language switches, copying the question text and retyping. Since October 2026, text pasted from the chat of Cosmo, CodeSignal's own AI assistant, is no longer flagged. The score goes to the employer, and a person makes the decision.",
+  "ex": "You paste a helper function from your notes and switch from Python to Java halfway through: both feed the score.",
+  "vs": "A similarity check looks only at the code. The Suspicion Score also weighs how you worked, such as pastes and language switches.",
+  "test": "Name three things that raise a CodeSignal Suspicion Score.",
+  "see": [
+   "proctoring",
+   "similarity-check"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "from": [
+   "oa-2026-12-23:suspicion-score"
+  ]
+ },
+ {
+  "id": "hidden-test-case",
+  "term": "Hidden test case",
+  "topic": "oatests",
+  "match": [
+   "hidden test case",
+   "hidden test cases"
+  ],
+  "short": "An input and its expected output that the platform runs on your code in grading, without showing it to you.",
+  "more": "HackerRank gives credit for each hidden case passed and recommends 8 to 15 of them to employers. It says they target boundary values and error handling, so empty input, ties, duplicates, nulls and very large inputs are the usual traps. Passing the sample cases you can see says little about the score.",
+  "ex": "A function passes both sample cases but crashes on an empty list, so it fails every hidden case built on empty input.",
+  "vs": "A sample case is shown while you work. A hidden case runs only in grading, and CoderPad says its graders differ from the checks you see.",
+  "test": "Before you submit, can you name four inputs that the hidden cases probably use?",
+  "see": [
+   "edge-case",
+   "partial-credit"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "less",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "more",
+   "bi-ae": "more"
+  },
+  "from": [
+   "oa-2026-12-23:hidden-test-case"
+  ]
+ },
+ {
+  "id": "partial-credit",
+  "term": "Partial credit",
+  "topic": "oatests",
+  "match": [
+   "partial credit"
+  ],
+  "short": "Points for part of an answer, such as some test cases passed or some right options chosen.",
+  "more": "Tests differ a lot here. HackerRank coding questions earn credit per hidden case passed, but its SQL questions are full marks or zero by default. IKM gives partial credit for partial understanding but takes heavy losses on extreme wrong answers, and an Excel simulation task counts only if it is done exactly as asked.",
+  "ex": "A HackerRank coding answer that passes 6 of 10 hidden cases earns credit for 6. A SQL answer with one column out of order earns nothing.",
+  "vs": "No guessing penalty means a wrong answer costs nothing. Partial credit means a half-right answer earns something. A test can have one without the other.",
+  "test": "For your next test, do you know whether a half-working answer earns any points?",
+  "see": [
+   "hidden-test-case",
+   "adaptive-test"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "less",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "more",
+   "bi-ae": "more"
+  },
+  "from": [
+   "oa-2026-12-23:partial-credit"
+  ]
+ },
+ {
+  "id": "percentile-score",
+  "term": "Percentile score",
+  "topic": "oatests",
+  "match": [
+   "percentile score",
+   "percentile scores",
+   "benchmark percentile"
+  ],
+  "short": "The share of a comparison group that scored below you, so the 84th percentile beats about 84 of every 100 test takers.",
+  "more": "Speed tests report it next to the raw count, because a count means little alone. Criteria's CCAT norm group has a median of 24 right and a standard deviation of 7, so, assuming a normal spread, 31 right sits near the 84th percentile and 35 near the 94th; that is arithmetic, not a Criteria table. Employers set their own target ranges by job family.",
+  "ex": "24 of 50 right on the CCAT is the middle of Criteria's norm group, about the 50th percentile.",
+  "vs": "A raw score counts right answers. A percentile score says where that count falls among other test takers.",
+  "test": "With a median of 24 and a standard deviation of 7, about what percentile is 31 right?",
+  "see": [
+   "norm-group",
+   "cognitive-aptitude-test"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "more"
+  },
+  "from": [
+   "oa-2026-12-23:percentile-score"
+  ]
+ },
+ {
+  "id": "norm-group",
+  "term": "Norm group",
+  "topic": "oatests",
+  "match": [
+   "norm group",
+   "norm groups"
+  ],
+  "short": "The large group of earlier test takers that your score is compared with.",
+  "more": "Criteria's CCAT norm group is 106,740 adults, with a median of 24 right and a standard deviation of 7. A percentile means something only next to its norm group. Employers then set target ranges by job family; the one range Criteria publishes, for management jobs, starts at 20.",
+  "ex": "On the CCAT, 24 of 50 right is the median of Criteria's norm group, so finishing far short of 50 is normal.",
+  "vs": "A target range is what one employer wants for one job. The norm group is who you are compared with.",
+  "test": "What is the median CCAT score in Criteria's norm group?",
+  "see": [
+   "percentile-score",
+   "cognitive-aptitude-test"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "from": [
+   "oa-2026-12-23:norm-group"
+  ]
+ },
+ {
+  "id": "adaptive-test",
+  "term": "Adaptive test",
+  "topic": "oatests",
+  "match": [
+   "adaptive test",
+   "adaptive tests",
+   "adaptive testing"
+  ],
+  "short": "A test that picks each next item from your answers so far, so different people can get different items.",
+  "more": "Criteria's CTRS Express gives 12 adaptive items in about 5 minutes on average, SHL's Verify tests are adaptive, and IKM adapts too. Because the next item depends on your last answer, treat every answer as final. HireVue's games are adaptive as well, at under 20 minutes each.",
+  "ex": "On CTRS Express, the difficulty adapts to your answers, with up to 60 seconds for an item.",
+  "vs": "Wonderlic's cognitive items get harder as the test goes on, but that alone does not make a test adaptive. In an adaptive test, the next item depends on your answers.",
+  "test": "On an adaptive test, should you plan to go back and change answers?",
+  "see": [
+   "cognitive-aptitude-test",
+   "partial-credit"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "from": [
+   "oa-2026-12-23:adaptive-test"
+  ]
+ },
+ {
+  "id": "cognitive-aptitude-test",
+  "term": "Cognitive aptitude test",
+  "topic": "oatests",
+  "match": [
+   "cognitive aptitude test",
+   "cognitive ability test",
+   "cognitive test",
+   "speed reasoning test",
+   "CCAT"
+  ],
+  "short": "A short timed test of reasoning, with verbal, math, logic and spatial items, such as the CCAT, the Wonderlic or PI's cognitive test.",
+  "more": "The CCAT gives 50 items in 15 minutes, and Wonderlic and PI give 50 in 12, so 14 to 18 seconds an item. Almost nobody finishes: fewer than 1% answer all 50 CCAT items, and the average is 24 right. The CCAT takes no points for wrong answers and PI counts only correct ones, so a guess beats a blank.",
+  "ex": "Coinbase candidates describe 50 questions in 15 minutes, which matches the CCAT, though no source names the vendor.",
+  "vs": "A personality questionnaire has no right answers and usually no clock. A cognitive aptitude test has right answers and a tight clock.",
+  "test": "How many seconds an item does the CCAT allow, and does a wrong answer cost points?",
+  "see": [
+   "percentile-score",
+   "norm-group",
+   "adaptive-test"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "more"
+  },
+  "from": [
+   "oa-2026-12-23:cognitive-aptitude-test"
+  ]
+ },
+ {
+  "id": "forced-choice",
+  "term": "Forced choice",
+  "topic": "oatests",
+  "match": [
+   "forced choice",
+   "forced-choice"
+  ],
+  "short": "A questionnaire format where you rank or pick among statements that all sound good, instead of rating each one on its own.",
+  "more": "SHL's OPQ32r uses 104 blocks of three statements that you rank, untimed, in 15 to 25 minutes. The result shows your relative preferences, mapped to the job's competencies. As with any personality questionnaire, answer for how you behave at work.",
+  "ex": "Rank three statements for how well they fit you: \"I finish what I start\", \"I enjoy meeting new people\", \"I plan my week ahead\".",
+  "vs": "On a rating scale you can agree strongly with everything. Forced choice makes you put one statement first.",
+  "test": "Do you rank by what the job seems to want, or by what is truest of you at work?",
+  "see": [
+   "work-style-assessment",
+   "game-based-assessment"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "from": [
+   "oa-2026-12-23:forced-choice"
+  ]
+ },
+ {
+  "id": "game-based-assessment",
+  "term": "Game-based assessment",
+  "topic": "oatests",
+  "match": [
+   "game-based assessment",
+   "game-based assessments",
+   "gamified assessment",
+   "gamified assessments"
+  ],
+  "short": "A hiring test made of short browser games that measure traits and some reasoning, instead of questions.",
+  "more": "Harver, which absorbed pymetrics, runs 11 core games covering 14 traits plus 4 cognitive games. The trait games have no correct answer, so play as you naturally would, and use a laptop with a keyboard and a stable connection for the reaction-time games. Prep sites report a wait of about 330 days before a pymetrics retake, so the first attempt is the one that counts.",
+  "ex": "Criteria's Cognify: 3 games in about 10 minutes, where scoring considers more than correct answers.",
+  "vs": "A cognitive aptitude test asks questions with right answers. Trait games show how you tend to act, and they have no right answer.",
+  "test": "Before each game, did you read its instructions and play the practice round?",
+  "see": [
+   "cognitive-aptitude-test",
+   "forced-choice",
+   "accommodation-request"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "from": [
+   "oa-2026-12-23:game-based-assessment"
+  ]
+ },
+ {
+  "id": "one-way-video-interview",
+  "term": "One-way video interview",
+  "topic": "oatests",
+  "match": [
+   "one-way video interview",
+   "one-way video",
+   "recorded video interview"
+  ],
+  "short": "An interview where you record answers to set questions on your own, with nobody on the call, for the employer or its software to review later.",
+  "more": "HireVue is the common one: 5 to 8 questions in 20 to 30 minutes, with preparation time, answer time and retakes set by the employer. Its AI scores the transcript of what you say, not your face, and you can opt out of AI scoring. UnitedHealth Group says a person, not AI, reviews its recorded answers.",
+  "ex": "One Hilton report: 1 minute to prepare, 2 minutes to answer, and 3 takes.",
+  "vs": "An AI interviewer reacts to your answers with follow-up questions. A one-way video only records answers to fixed questions.",
+  "test": "When 3 minutes are allowed, about how long should an answer run?",
+  "see": [
+   "ai-interviewer",
+   "star-method",
+   "bias-audit"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "less",
+   "data-ai": "more",
+   "dc-capacity": "more",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "from": [
+   "oa-2026-12-23:one-way-video-interview"
+  ]
+ },
+ {
+  "id": "ai-interviewer",
+  "term": "AI interviewer",
+  "topic": "oatests",
+  "match": [
+   "AI interviewer",
+   "AI interviewers"
+  ],
+  "short": "Software that runs an interview by voice, video or chat, asks follow-up questions, and scores your answers on a rubric for people to review.",
+  "more": "HackerRank's Chakra, CodeSignal's AI Interviewer and HireVue's AI Interviewer are examples. Chakra's rules say that specific examples count for more, longer answers do not score higher, and a follow-up does not mean an answer was wrong. In Greenhouse's 2026 survey, 63% of US job seekers had faced an AI interview, and 70% said it was not clearly disclosed.",
+  "ex": "CodeSignal's AI Interviewer runs about 15 minutes by phone or browser, one question at a time, scored 1 to 5.",
+  "vs": "A one-way video records answers to fixed questions with no reply. An AI interviewer reacts to what you say.",
+  "test": "Does a follow-up question from an AI interviewer mean your last answer was wrong?",
+  "see": [
+   "one-way-video-interview",
+   "bias-audit",
+   "interview-ai-policy"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "from": [
+   "oa-2026-12-23:ai-interviewer"
+  ]
+ },
+ {
+  "id": "bias-audit",
+  "term": "Bias audit",
+  "topic": "oatests",
+  "match": [
+   "bias audit",
+   "bias audits",
+   "four-fifths rule",
+   "adverse impact"
+  ],
+  "short": "A check of whether a hiring tool passes one group of people at a lower rate than another.",
+  "more": "HireVue says its models are retrained yearly and must pass the four-fifths rule: no group's pass rate may fall below 80% of the highest group's. New York City requires yearly bias audits of automated hiring tools, while Virginia has no AI hiring law. Where the job is based, not where you live, usually decides which rules apply.",
+  "ex": "If 50% of one group pass and 30% of another, the ratio is 30 / 50 = 0.6, below the 0.8 line.",
+  "vs": "A bias audit looks at the pass rates of whole groups. It does not explain why one person passed or failed.",
+  "test": "A tool passes 60% of one group and 45% of another. Does it meet the four-fifths rule?",
+  "see": [
+   "ai-interviewer",
+   "one-way-video-interview",
+   "game-based-assessment"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "from": [
+   "oa-2026-12-23:bias-audit"
+  ]
+ },
+ {
+  "id": "supplemental-questions",
+  "term": "Supplemental questions",
+  "topic": "oatests",
+  "match": [
+   "supplemental question",
+   "supplemental questions",
+   "supplemental questionnaire",
+   "supplemental answer",
+   "supplemental answers"
+  ],
+  "short": "Extra questions on a government job application, often about years of work with named tools, that HR scores to decide who moves on.",
+  "more": "They count only when the work history proves them: Prince William County credits only answers that the education and work sections verify, and Fairfax checks answers against the application. At the City of Alexandria, supplemental answers decide first eligibility, and thin answers can make you ineligible.",
+  "ex": "Loudoun's Data Analyst posting asks about years of data analysis, Power BI, SQL and sector experience.",
+  "vs": "A knockout question ends the application on one answer. Supplemental answers are scored, and each one must be backed by your work history.",
+  "test": "For each supplemental answer, can you point to the job entry that proves it?",
+  "see": [
+   "minimum-qualifications",
+   "structured-interview",
+   "panel-interview"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "less",
+   "analyst": "more",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "from": [
+   "oa-2026-12-23:supplemental-questions"
+  ]
+ },
+ {
+  "id": "minimum-qualifications",
+  "term": "Minimum qualifications",
+  "topic": "oatests",
+  "match": [
+   "minimum qualification",
+   "minimum qualifications"
+  ],
+  "short": "The education and experience a posting says you must have to be considered at all.",
+  "more": "HR checks them from the application form: Loudoun usually within 3 days of closing, and Fairfax in about 10 business days, together with special and preferred qualifications. Fairfax keeps applicants who meet all minimums and as many preferred qualifications as possible, then refers the top 10 to 15 to panels.",
+  "ex": "A posting asks for 2 years of data analysis. Two years at 20 hours a week count as 1 year at Fairfax, which counts 2,080 hours as a year.",
+  "vs": "Preferred qualifications rank the applicants who meet the minimums. Missing a minimum screens you out.",
+  "test": "Do the dates and hours a week on your form add up to the years the posting asks for?",
+  "see": [
+   "supplemental-questions",
+   "structured-interview"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "less",
+   "analyst": "more",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "from": [
+   "oa-2026-12-23:minimum-qualifications"
+  ]
+ },
+ {
+  "id": "retake-cooldown",
+  "term": "Retake cooldown",
+  "topic": "oatests",
+  "match": [
+   "retake cooldown",
+   "retake cooldowns",
+   "retake limit",
+   "retake limits"
+  ],
+  "short": "The wait before you may take the same test again, or the cap on attempts in a set period.",
+  "more": "CodeSignal allows 1, 2 or 3 attempts per 180 days depending on the test, never more than 2 in 30 days. PI allows up to 3 attempts, and an expired or abandoned attempt uses one. Prep sites report about 330 days before a pymetrics retake, and Criteria allows no restart.",
+  "ex": "You spend your one CodeSignal attempt in March on a test you had not prepared for; under a 1-per-180-days rule, the next try waits until about September.",
+  "vs": "Retakes inside one sitting, such as HireVue's takes per question, are set by the employer for that interview. A retake cooldown is the wait between whole attempts.",
+  "test": "Before you click Start, do you know how many attempts this test allows and how long the wait is?",
+  "see": [
+   "online-assessment",
+   "suspicion-score"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "more",
+   "dc-tech": "more",
+   "devops": "more",
+   "bi-ae": "more"
+  },
+  "from": [
+   "oa-2026-12-23:retake-cooldown"
+  ]
+ },
+ {
+  "id": "similarity-check",
+  "term": "Similarity check",
+  "topic": "oatests",
+  "match": [
+   "similarity check",
+   "similarity checks",
+   "code similarity",
+   "plagiarism detection"
+  ],
+  "short": "A comparison of your code with other candidates' answers, to flag work that looks copied.",
+  "more": "HackerRank runs one by default, with an optional AI plagiarism model claimed at 85% precision. Codility compares against more than 12 million assessments, not for SQL, and rates the risk none, low, moderate or high. HackerRank warns that its detector may flag a legitimate fast coder, and every vendor says a person makes the decision.",
+  "ex": "Two candidates paste the same answer from a forum. Their code matches, and the check flags both for a person to review.",
+  "vs": "Proctoring watches how you work during the test. A similarity check compares the finished code afterwards.",
+  "test": "Does Codility's similarity check cover SQL answers?",
+  "see": [
+   "suspicion-score",
+   "proctoring"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "more",
+   "dc-tech": "more",
+   "devops": "more",
+   "bi-ae": "more"
+  },
+  "from": [
+   "oa-2026-12-23:similarity-check"
+  ]
+ },
+ {
+  "id": "accommodation-request",
+  "term": "Accommodation request",
+  "topic": "oatests",
+  "match": [
+   "accommodation request",
+   "accommodation requests",
+   "reasonable accommodation",
+   "reasonable accommodations",
+   "testing accommodation"
+  ],
+  "short": "A written request for a change to a test, such as extra time, because of a disability.",
+  "more": "Send it in writing before the test starts: HireVue's request button appears before the interview, and asking after you start is a common mistake. Virginia law gives a disability accommodation right with a timely, good faith interactive process, and federal Justice Department guidance names online games and personality tests. If you would need AI as an accessibility aid, Salesforce and Twilio ask you to request an accommodation rather than use it unannounced.",
+  "ex": "PI's cognitive test runs 12 minutes, or 18 or 24 with approved extra time.",
+  "vs": "An AI opt-out asks for people to score you instead of software. An accommodation request changes the test itself, such as its time limit.",
+  "test": "Did you send the request in writing before you clicked Start?",
+  "see": [
+   "online-assessment",
+   "game-based-assessment",
+   "one-way-video-interview"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "from": [
+   "oa-2026-12-23:accommodation-request"
+  ]
+ }
+]);

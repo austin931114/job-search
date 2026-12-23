@@ -1,0 +1,418 @@
+// Online tests and screens guide, part 3b: speed reasoning and Excel tests, personality and game tests, and recorded
+// video and AI interviewers. Every practice item is original. None is an employer's test question.
+(function () {
+  var G = window.INTERVIEW.oa;
+  G.topics = G.topics.concat([
+    // ------------------------------------------------------------ speed reasoning and Excel tests
+    {
+      id: "ccat",
+      group: "speed",
+      imp: "more",
+      title: "Criteria CCAT and its shorter forms",
+      terms: ["cognitive-aptitude-test", "percentile-score", "norm-group", "adaptive-test"],
+      what: "The Criteria Cognitive Aptitude Test (CCAT) gives 50 questions in 15 minutes: verbal, math and logic, and spatial items, mixed, with no calculator. A wrong answer costs nothing, and almost nobody finishes. Criteria also sells shorter and newer forms.",
+      table: {
+        head: ["Test", "Items and time", "What to know"],
+        rows: [
+          ["CCAT", "50 in 15 minutes, about 18 seconds each", "The average is 24 right, fewer than 1% answer all 50, and wrong answers carry no penalty [[ccat_prep]]"],
+          ["UCAT", "40 in 20 minutes, about 30 seconds each", "No verbal part [[ucat]]"],
+          ["CTRS Express (June 2025)", "12 adaptive items, about 5 minutes", "Up to 60 seconds an item. Difficulty follows your answers [[ctrs]]"],
+          ["Cognify", "3 games, about 10 minutes", "Scoring looks at more than right answers [[cognify]]"]
+        ]
+      },
+      why: "Coinbase describes a test of cognitive ability for all roles, and candidates describe 50 questions in 15 minutes, which matches the CCAT, though no source names the vendor [[cb_blog cb_prepfully]]. Sovos's privacy notice names Criteria as its assessment vendor, without naming the test [[sovos_privacy]].",
+      more: [
+        "**What a score means.** Criteria's norm group of 106,740 adults has a median of 24 right and a standard deviation of 7 [[ccat_brief]]. With a normal spread, 31 right sits near the 84th percentile and 35 near the 94th. That is arithmetic, not a Criteria table. Employers set their own target ranges, and the one range Criteria publishes, for management jobs, starts at 20 [[ccat_guide]].",
+        "**Practice pays a little.** A review of 50 studies found an average gain of 0.26 standard deviations when people retook a cognitive test [[hausknecht]]. At the CCAT's spread that is about 2 points, so drill the item types at the real pace.",
+        "**The rules.** There are no restarts. A run that is too fast and has no errors is marked an Invalid Result. Employers can switch on AI proctoring, and results are not shared between companies. [[ccat_guide ccat_faq crit_proctor]]"
+      ],
+      breaks: [
+        "Lingering on a hard item while easy ones wait.",
+        "Reaching for a calculator, which the CCAT doesn't allow.",
+        "Counting on a restart. Criteria allows none.",
+        "Taking it on a phone, where spatial items are hard to read."
+      ],
+      checks: [
+        "Answer every item. A blank always loses to a guess.",
+        "Cap each item. Criteria advises about a minute at most before an educated guess [[ccat_prep]], and the real pace is 18 seconds, so move on after about 20.",
+        "Don't plan to finish. Aim for a steady pace and an answer on every item you reach.",
+        "Drill the verbal items first: analogies, word meanings and sentence completion. For an engineer these are the likelier limit, not the math.",
+        "Start with Criteria's own practice questions, then do timed mixed sets of 50 in 15 minutes."
+      ],
+      next: [
+        { q: "The invitation says Criteria but not which test?", a: "Ask the recruiter. A CCAT, a UCAT and a game test need different practice." }
+      ],
+      q: "Which word is most nearly the opposite of SCARCE: rare, plentiful, costly or hidden? Then say how long it should take, and what you do if you are unsure.",
+      a: "Plentiful. Scarce means there isn't enough of something, so the opposite is having more than enough. Rare is close to a synonym, costly often goes with scarce but isn't its opposite, and hidden is unrelated. It should take about 5 to 8 seconds: I define the stem word in my head in two or three words, then look for the option that reverses it. If I'm torn between two options, I pick the one that reverses the meaning most directly and move on, because the CCAT gives no penalty for a wrong answer and an average of 18 seconds an item leaves no room to linger. The seconds I save go to the word problems and the spatial items, which take longer.",
+      basis: "know",
+      s: "ccat_prep"
+    },
+    {
+      id: "wonderlic",
+      group: "speed",
+      imp: "less",
+      title: "Wonderlic Select and PI Cognitive: 50 items in 12 minutes",
+      terms: ["cognitive-aptitude-test", "percentile-score"],
+      what: "Both give 50 items in 12 minutes, about 14 seconds each. They differ in how they treat a guess. PI counts only right answers. Wonderlic weighs each item by its difficulty and by the effect of guessing, so a quick informed guess helps and random clicking doesn't.",
+      table: {
+        head: ["Part", "Wonderlic Select", "PI Cognitive"],
+        rows: [
+          ["Items and time", "Cognitive part: 50 in 12 minutes. Then untimed motivation (58 items) and personality (150 items) parts, about 35 minutes in all [[wl_faq]]", "50 in 12 minutes, or 18 or 24 with approved extra time [[pi_cog]]"],
+          ["Scoring", "No pass mark. Difficulty rises as you go. Each item is weighed by difficulty and the effect of guessing [[wl_cog]]", "Only right answers count, on a scale of 100 to 450 [[pi_score]]"],
+          ["Attempts", "A link stays active for up to 14 days [[wl_faq]]", "Up to 3 attempts, and an expired or abandoned attempt uses one [[pi_score]]"],
+          ["Official practice", "5 free questions in 72 seconds", "A sample test [[pi_sample]]"]
+        ]
+      },
+      why: "Keeper reports describe an adjective list and a cognitive test, which fits PI, but that is an inference [[keeper_gd]]. No employer in your tracker names Wonderlic. The habits are the ones in the topic \"Criteria CCAT and its shorter forms\", so practice there covers most of this.",
+      more: [
+        "**Wonderlic.** Make quick, informed guesses rather than clicking at random at the end, and don't skip an item planning to come back, which Wonderlic advises against [[wl_cog wl_faq]]. The first items are the easiest, so bank them fast. The classic Wonderlic average is about 20 right [[wl_takers]].",
+        "**PI.** Only right answers count, so in the last 30 seconds put an answer on every item you haven't reached. [[pi_score]]"
+      ],
+      breaks: [
+        "Letting a Wonderlic link lapse after 14 days.",
+        "Opening a PI attempt and leaving it, which uses one of the 3.",
+        "Skipping Wonderlic items to come back to later.",
+        "Clicking at random in the last seconds of a Wonderlic test."
+      ],
+      checks: [
+        "Ask which test it is: Wonderlic, PI or a Criteria test.",
+        "Take the official sample on the same computer.",
+        "Drill sets of 50 items in 12 minutes.",
+        "Move fast through the early Wonderlic items.",
+        "On PI, fill every blank before time runs out."
+      ],
+      q: "A train travels 150 miles in 2.5 hours. At the same speed, how far does it go in 4 hours? Say the fast method and how long it should take.",
+      a: "240 miles. The fast way is to find the speed in one step: 150 divided by 2.5 is 60 miles an hour, because 2.5 times 60 is 150. Then 4 hours at 60 is 240. Another quick way is to scale: 4 hours is 1.6 times 2.5 hours, and 150 times 1.6 is 240. Either way it should take about 10 to 12 seconds, in my head, since these tests allow no calculator. I also check the size of the answer: it must be more than 150 and less than double it, so a result like 24 or 2,400 tells me at once that I slipped a decimal. If two options are close, I multiply back to check the one I picked, which takes two seconds.",
+      basis: "know",
+      s: "wl_cog pi_score"
+    },
+    {
+      id: "shl",
+      group: "speed",
+      imp: "less",
+      title: "SHL Verify: adaptive reasoning tests",
+      terms: ["adaptive-test"],
+      what: "SHL's Verify tests are adaptive: the next item depends on your last answer. The Interactive versions use hands-on item types, give partial credit and can be proctored remotely [[shl_vin_cat]]. They give more time per item than the CCAT, 67 to 108 seconds, and each answer is final.",
+      table: {
+        head: ["Test", "Items", "Time", "Per item"],
+        rows: [
+          ["Verify G+, standard", "30", "36 minutes", "72 seconds [[shl_gplus]]"],
+          ["Verify Interactive G+", "Up to 24", "36 minutes", "90 seconds [[shl_vig]]"],
+          ["Verify Interactive Numerical", "Up to 10", "18 minutes", "108 seconds [[shl_vin]]"],
+          ["Verify Interactive Inductive", "Up to 15", "18 minutes", "72 seconds [[shl_vii]]"],
+          ["Verify Deductive", "Up to 18, plus a verification test", "20 minutes", "67 seconds [[shl_ded]]"]
+        ]
+      },
+      why: "No employer in your tracker is known to use SHL Verify. Read this if an invitation names SHL.",
+      more: [
+        "**Practice the exact style.** SHL has 28 free practice tests, including an Excel 365 simulation and a work simulation with an AI helper. Practice the style that the invitation names, interactive or standard. [[shl_practice]]",
+        "**A deductive score gets checked.** The Deductive test can be followed by a short verification test, so expect your score to be checked a second time. [[shl_ded]]"
+      ],
+      breaks: [
+        "Practicing the standard style when the invitation says interactive, or the reverse.",
+        "An outdated browser.",
+        "A simulation that needs a computer, attempted on a phone.",
+        "Expecting to go back and change an answer."
+      ],
+      checks: [
+        "Read the instructions and do the examples before the timed part starts. [[shl_advice]]",
+        "Budget 67 to 108 seconds an item, by test.",
+        "Treat each answer as final.",
+        "Use SHL's free practice in the same style.",
+        "Take it on a computer, not a phone."
+      ],
+      q: "All the analysts on a team know SQL. Some people who know SQL also know Spark. Dana is an analyst on the team. Which must be true: Dana knows Spark, Dana knows SQL, Dana doesn't know Spark, or nobody on the team knows Spark?",
+      a: "Only \"Dana knows SQL\" must be true. The first statement puts every analyst on the team inside the group that knows SQL, and Dana is one of them. The second says only that some SQL users know Spark, not which ones, so Dana may or may not know Spark. That rules out the two options about Dana and Spark, which both claim more than the facts give. \"Nobody on the team knows Spark\" isn't forced either: the facts allow it but don't require it. The quick method is to ask of each option whether some case fits every statement but makes the option false. If one does, the option doesn't have to be true. With practice this takes 20 to 30 seconds, well inside SHL's 67 seconds per deductive item.",
+      basis: "know",
+      s: "shl_ded"
+    },
+    {
+      id: "excel",
+      group: "speed",
+      imp: "less",
+      title: "Excel tests: simulations and multiple choice",
+      terms: ["partial-credit", "xlookup", "pivot"],
+      what: "Excel tests come in two forms. A simulation runs in a working copy of Excel and counts a task only if it's finished exactly as asked. A multiple-choice test asks what a formula or a feature does. Both reward the same short list of skills.",
+      table: {
+        head: ["Test", "Format", "What to know"],
+        rows: [
+          ["Kenexa Prove It, now on SHL", "A full Excel simulation at Normal User or Power User level, timed or untimed", "Most shortcuts work, and a task counts only if done correctly [[kx_catalog shl_ibm]]"],
+          ["SHL Excel 365", "A newer simulation", "Sold alongside the Kenexa content [[shl_excel]]"],
+          ["IKM", "Adaptive multiple choice, 5 options with up to 3 correct", "Partial credit, and extreme wrong answers lose heavily [[ikm]]"],
+          ["TestGorilla", "Excel General 12 minutes (worksheet basics, VLOOKUP, SUMIF), Advanced 10 minutes, a Google Sheets simulation 60 minutes", "No going back, and a skip counts as wrong [[tg_excel tg_excel_adv tg_sheets]]"],
+          ["Criteria Excel 365", "12 questions in about 5 minutes, or 3 simulations plus 12 questions in about 7", "Scored 1 to 20 [[crit_excel]]"]
+        ]
+      },
+      why: "No employer in your tracker is known to use these vendors. Excel skill still gets checked: a 2023 Hilton report mentions an Excel test, and Fairfax data postings ask you to rate your Excel level against set descriptions [[hilton_gd ffx_data]].",
+      more: [
+        "**One study list covers them all:** XLOOKUP and INDEX with MATCH, SUMIFS, nested IF, text and date functions, data cleaning, PivotTables and pivot charts, conditional formatting, data validation, sorting and filtering, Power Query, and basic macros. The Excel subject on this site teaches the formulas.",
+        "**IKM rewards honest doubt.** A question can have up to three right options. Pick only the ones you believe, because a wild pick loses more than it gains [[ikm]]. A prep site describes 30 to 50 questions in 30 to 60 minutes, with no skipping and no going back [[wikijob_ikm]]."
+      ],
+      breaks: [
+        "Trial and error inside a simulation.",
+        "A task done almost as asked. Partial work scores nothing.",
+        "Skipping on TestGorilla, where a skip counts as wrong.",
+        "Not checking the Excel version before starting."
+      ],
+      checks: [
+        "Finish each simulation task exactly as worded.",
+        "Use the fastest method you know. Shortcuts are supported and not penalized.",
+        "In IKM, select only the options you believe.",
+        "Check the Excel version and whether the test is timed.",
+        "Drill the study list until each item takes under a minute."
+      ],
+      q: "Column A holds regions, column B months as text, and column C sales. Write one formula for the total sales of the East region in March, and say why it beats filtering by hand in a simulation.",
+      a: "=SUMIFS(C:C, A:A, \"East\", B:B, \"March\"). SUMIFS takes the column to add first, then pairs of a column and a condition, and adds only the rows where every condition holds. In a simulation it beats filtering and adding by hand for three reasons. First, the task usually checks the cell, and a typed total from a manual sum may not count as finishing the task as asked. Second, the formula updates if the data changes. Third, it's faster: one formula instead of two filters, a selection and a sum. If the months were real dates instead of text, I'd use two date conditions, \">=\"&DATE(2026,3,1) and \"<\"&DATE(2026,4,1), because a date never equals the word March.",
+      basis: "know",
+      s: "kx_catalog crit_excel"
+    },
+
+    // ------------------------------------------------------------ personality, work style and game tests
+    {
+      id: "amazon",
+      group: "self",
+      imp: "more",
+      title: "Amazon's work style survey and work simulation",
+      terms: ["work-style-assessment", "work-sample-simulation"],
+      what: "AWS says its online assessments include a Work Style Assessment of 10 to 20 minutes and a work sample simulation of 20 to 60 minutes, both built on its 16 Leadership Principles. Some roles add a multiple-choice technical test on profiles that you choose. [[aws_hire amazon_lp]]",
+      table: {
+        head: ["Part", "What it is", "How to handle it"],
+        rows: [
+          ["Work Style Assessment", "10 to 20 minutes of statements about how you work [[aws_hire]]", "Answer from real behavior, and the same way each time a theme comes back"],
+          ["Work sample simulation", "20 to 60 minutes of messages, data and choices in a made-up workday [[aws_hire]]", "Read every message and attachment before acting. Choose what helps the customer and keeps the right people informed"],
+          ["Technical profiles, in some roles", "Multiple choice on the areas you pick", "Pick only areas you can go deep in. The Support Engineer II test went deep in each chosen profile [[aws_test]]"]
+        ]
+      },
+      why: "Your Associate Delivery Consultant, AI/ML application at AWS is live, and AWS's general description promises both parts, though only 2 of 9 ProServe candidate reports in an earlier note mentioned an online test. [[aws_hire coverage_fde]]",
+      more: [
+        "**AI tools.** Amazon asks candidates to confirm that they won't use unauthorized tools in interviews or assessments [[nbc_amazon]]. Its software engineer test has had a built-in AI assistant since January 2026, but no page says that the support or consultant tests do [[amazon_ai]].",
+        "**The formats Amazon lists:** a written exercise, a HackerRank assessment, the Workstyle Assessment and the SDE II online assessment. HireVue is limited to some roles in Europe, the Middle East and Africa. [[amazon_faq]]",
+        "**Set the depth from AWS's own lists.** For support profiles, the Cloud Support Associate skills map. For data profiles, the four domains of the Data Engineer Associate exam, weighted 34, 26, 22 and 18 percent. [[aws_skills dea_guide]]"
+      ],
+      breaks: [
+        "Answering the survey to look ideal instead of consistent.",
+        "Choosing broad profiles that you can't go deep in.",
+        "Acting on the first message in the simulation before reading the rest.",
+        "Assuming the software engineer test's AI rule carries over."
+      ],
+      checks: [
+        "Do the Work styles drill on this site until your answers are steady.",
+        "Map each Leadership Principle to one true story.",
+        "In the simulation, read everything first, then act in order of customer impact.",
+        "Pick profiles you can go deep in, and study from AWS's own lists.",
+        "Take it alone, with no AI tool."
+      ],
+      q: "In a work simulation, your queue shows a customer whose production dashboard has been blank for an hour, a teammate asking for a review of their documentation, and a manager asking for a weekly report due tomorrow. What do you do first, and what do you send?",
+      a: "The customer with the blank production dashboard comes first, because they're blocked right now and the other two can wait a few hours. I'd check the facts the simulation gives, such as the status page or the logs, and then reply to the customer within minutes: I'm on it, here is what I know, and here is when you'll hear from me next. If the cause is beyond my access, I escalate to the right team with what I found, so they don't start over. Then I tell my manager that the weekly report may slip by a few hours because of a live customer issue, which is better than missing it silently. The documentation review comes last, and I tell my teammate when I'll get to it. That's the pattern these items reward: the customer first, facts before action, and the right people kept informed.",
+      basis: "know",
+      s: "aws_hire amazon_lp"
+    },
+    {
+      id: "personality",
+      group: "self",
+      imp: "less",
+      title: "Personality questionnaires: answer the same way each time",
+      terms: ["forced-choice", "percentile-score", "norm-group"],
+      see: "se#t-assessment",
+      what: "Personality questionnaires have no right answers and usually no timer. They map your answers to the traits a job needs, and they look for answers that don't hang together. Being consistent counts for more than looking ideal.",
+      table: {
+        head: ["Test", "Format and time", "How it is read"],
+        rows: [
+          ["Hogan HPI, HDS and MVPI", "15 to 20 minutes each, untimed, can stop and resume [[hogan_faq]]", "Percentiles against a job profile. In a 2016 sample, minimums sat near the 10th to 15th percentile and risk scales were capped near the 90th [[hogan_sample]]"],
+          ["PI Behavioral", "Two lists of 86 adjectives, at least 6 picks each, about 6 minutes [[pi_beh]]", "Since May 2026, a 10-point fit rating against a job target [[pi_may26]]"],
+          ["SHL OPQ32r", "104 blocks of 3 statements to rank, 15 to 25 minutes", "Your preferences relative to each other, mapped to job competencies [[shl_opq]]"],
+          ["Criteria EPP", "140 prompts, about 10 minutes, 12 traits [[crit_epp]]", "Fit to a job family"]
+        ]
+      },
+      why: "Keeper reports describe an adjective list, which matches PI Behavioral, and Sovos names Criteria, which sells the EPP [[keeper_gd sovos_privacy]]. No employer in your tracker is confirmed to use one.",
+      more: [
+        "**Faking shows up as a pattern.** Real applicants who retook a personality test after a rejection barely changed: at most 5.2% improved on any scale [[hogan2007]]. After a coaching rumor among about 32,000 retail manager applicants, blanket extreme answers spread, and that is the signature these tests look for [[landers2011]].",
+        "**You don't need the lowest risk scores.** In Hogan's sample the risk scales were capped near the 90th percentile, so ordinary answers pass. [[hogan_sample]]"
+      ],
+      breaks: [
+        "Answering similar items differently.",
+        "Picking too few PI adjectives, or nearly all of them.",
+        "Extreme answers on every item.",
+        "Trying to decode single items. They are scored in groups."
+      ],
+      checks: [
+        "Answer for how you behave at work, not at home.",
+        "Answer honestly and consistently.",
+        "Avoid blanket extremes.",
+        "On PI, pick at least 6 adjectives but not nearly all: first how others expect you to act, then how you really are. [[pi_beh]]",
+        "Take each item at face value and keep moving."
+      ],
+      q: "A forced-choice block asks you to rank three statements from most like you to least like you: I finish tasks ahead of schedule. I enjoy meeting new people. I stay calm when plans change. How do you choose, and why not rank by what the job wants?",
+      a: "I rank them by what is true of me at work. For me that's staying calm when plans change, then finishing ahead of schedule, then enjoying meeting new people. A forced-choice block is meant to make its statements sound about equally good, and a test like SHL's OPQ32r reads my preferences relative to each other across 104 blocks, not one block at a time. If I guess what the job wants, I'll rank the same trait first in one block and last in another, and that inconsistency is what the scoring notices. The true order also matches my interviews, where the same traits come up in my stories. So I decide quickly, in about 10 seconds a block, and I don't go back to second-guess earlier blocks.",
+      basis: "know",
+      s: "shl_opq landers2011"
+    },
+    {
+      id: "games",
+      group: "self",
+      imp: "less",
+      title: "Game-based tests: Harver, pymetrics and others",
+      terms: ["game-based-assessment", "bias-audit"],
+      what: "Some employers use short browser games instead of a questionnaire. Trait games have no correct answer: they measure how you play, such as how you take risks or keep attention. Cognitive games measure speed and accuracy, like a timed test.",
+      table: {
+        head: ["Vendor", "What it is"],
+        rows: [
+          ["Harver, which absorbed pymetrics", "11 core games covering 14 traits, and 4 cognitive games on quantitative reasoning and numerical agility, in a browser with no app [[harver_games]]"],
+          ["Harver's results", "Tiers from do-not-recommend to highly recommend, with the 50th percentile as the line, in a 2025 audit summary [[harver_audit]]"],
+          ["HireVue games", "Adaptive, under 20 minutes each [[hv_games]]"]
+        ]
+      },
+      why: "No employer in your tracker is known to use game tests. Read this if an invitation names one.",
+      more: [
+        "**Bias is still being measured.** A May 2026 study of 1,746 positions found adverse impact on Black applicants in 10.62% of them, and found that 4% of people were rejected by all 10 positions they applied to. [[fortune_harver]]",
+        "**The first attempt is the one that counts.** Prep sites report a wait of about 330 days before a pymetrics retake [[mcc_pymetrics]]. HireVue says its games can't be tried in advance, so read the directions instead [[hv_prep]].",
+        "**Accommodated versions exist.** Harver offers versions for color blindness, dyslexia and ADHD. Ask before you start. [[harver_accom]]"
+      ],
+      breaks: [
+        "Playing a trait game to look a certain way.",
+        "A touchpad or a weak connection in reaction-time games.",
+        "Resting in the middle of a game.",
+        "Hunting for practice copies of HireVue's games."
+      ],
+      checks: [
+        "Read each game's instructions and use its practice round.",
+        "Play the trait games as you naturally would.",
+        "Use a laptop with a mouse and a stable connection.",
+        "Rest between games, not during one.",
+        "Ask for an accommodated version if you need one."
+      ],
+      q: "A risk game pays a few cents for each pump of a balloon, and the balloon may pop and lose that round's money. What is it measuring, and how do you play it?",
+      a: "It's measuring how I take risks and learn from feedback, not whether I win the most money, so there's no single right way to play. I play the way I actually make decisions at work: a few careful pumps at first to learn how the game behaves, an adjustment after a pop, and a steady approach instead of switching at random. Trying to look bold or careful usually backfires, because these games read patterns across many rounds, and a forced style tends to look inconsistent. What I can control is the setup: I read the instructions, use the practice round, play on a laptop with a mouse and a stable connection, and rest between games rather than during one. And because a retake may be about a year away, I treat the first attempt as the real one.",
+      basis: "know",
+      s: "harver_games mcc_pymetrics"
+    },
+
+    // ------------------------------------------------------------ recorded video and AI interviewers
+    {
+      id: "hirevue",
+      group: "video",
+      imp: "more",
+      title: "HireVue: recorded answers scored from the transcript",
+      terms: ["one-way-video-interview", "bias-audit", "accommodation-request"],
+      what: "In a HireVue one-way interview you record answers to 5 to 8 questions on your own, in 20 to 30 minutes: plan for 45. Where AI scores it, it scores the transcript of what you say. Face, body, background and tone are left out. [[hv_faq hv_explain]]",
+      table: {
+        head: ["Part", "What to know"],
+        rows: [
+          ["Time per answer", "Set by the employer: preparation from none to 5 minutes or unlimited, and retakes on or off [[hv_explain]]. In HireVue's own study, candidates used about 1 minute 45 seconds of a 3-minute limit [[liff]]"],
+          ["Scoring", "Rev.ai turns speech into text. A model built on RoBERTa then rates 19 competency models on 5-level scales, agreeing with expert raters at a correlation of 0.69. Short or unclear answers go to a person, and you can opt out of AI scoring [[hv_explain]]"],
+          ["Fairness", "Models are retrained yearly and must pass the four-fifths rule: no group's pass rate may fall below 80% of the highest group's [[hv_explain]]"],
+          ["Proctoring", "Since November 2026, fraud detection for browser switching, pasting from AI tools and live AI answer writing [[hv_fraud hv_cheat]]"],
+          ["Retakes", "The employer's decision. Resetting a deadline does not add attempts [[hv_retake]]"]
+        ]
+      },
+      why: "Hilton puts HireVue first in about 6 candidate reports [[hilton_gd]]. UnitedHealth Group's own pages describe recorded questions of up to 3 minutes, up to 3 takes in most cases, and review by a person [[uhg_hire uhg_video]]. Sovos lists a video step [[sovos_job]].",
+      more: [
+        { title: "The shape of a 90-second answer", items: [
+          "Situation, about 15 seconds: where, when, and what was at stake.",
+          "Task, about 10 seconds: what you had to do.",
+          "Action, about 45 seconds: two or three steps you took, with the tool or method named.",
+          "Result, about 20 seconds: what changed, with a number, and what you learned."
+        ] },
+        "**Clean audio is part of the score.** HireVue reports a word error rate under 10% for US English, against 15 to 25% for other services it tested, and a transcription error goes straight into the score. [[hv_explain]]",
+        "**What changed in 2025 and 2026.** Interview Insights in October 2025, the purchase of Hireguide in March 2026, an AI Interviewer in June 2026 that asks follow-ups and scores on a 1 to 5 rubric, with an opt-out, and the fraud detection in November 2026. [[hv_insights hv_hireguide hv_aiint hv_fraud]]"
+      ],
+      breaks: [
+        "Answers that are too short, which the AI doesn't score at all.",
+        "Long silences, or reading a script.",
+        "Spending retakes on small slips.",
+        "Switching tabs or using AI tools.",
+        "Asking for an accommodation after starting. The request button comes before the interview."
+      ],
+      checks: [
+        "Aim for about 90 seconds to 2 minutes when 3 are allowed.",
+        "Use the STAR order, with a number in the result. HireVue's training questions were built on it. [[liff]]",
+        "Name the competency and the posting's must-haves in plain words, each backed by a specific example. Stuffing keywords doesn't work, because the model reads meaning. [[liff]]",
+        "Use the practice question, and take at least a minute to outline each answer.",
+        "Get clean audio first: a headset or an external microphone, in a quiet room."
+      ],
+      next: [
+        { q: "Should you opt out of AI scoring?", a: "You may. People then rate you on the same scales. It can make sense if a transcript may mangle how you speak." }
+      ],
+      q: "A recorded question asks, \"Tell us about a time you made data easier for others to use.\" You have 1 minute to prepare and 3 to answer. Outline your answer.",
+      a: "Situation: at [company], [team] spent [hours] a week pulling the same numbers by hand from [system]. Task: I was asked to [goal], so that [who] could answer their own questions. Action: I built [the pipeline or dashboard] in [tool], added [one check that kept the numbers right], and showed [the users] how to use it in a 20-minute session. Result: manual pulls dropped from [number] to [number] a week, and [one decision] was made from it within [time]. What I'd do again: [one lesson]. Spoken, this runs about 90 seconds, inside the 3-minute limit and long enough to give the scoring a full answer to read.",
+      basis: "frame",
+      s: "hv_explain liff"
+    },
+    {
+      id: "oneway",
+      group: "video",
+      imp: "less",
+      title: "Spark Hire, Willo and other recorded interviews",
+      terms: ["one-way-video-interview"],
+      what: "Spark Hire and Willo are one-way video tools too. The employer sets the number of questions, the thinking time, the answer time and the retakes, and both vendors say a person makes the decision. Both now add AI scoring of the transcript.",
+      table: {
+        head: ["Tool", "What is new", "What to know"],
+        rows: [
+          ["Spark Hire", "AI Video Review, since about August 2025, scores six factors from 1 to 5 [[sparkhire_ai]]", "Up to 10 questions [[sparkhire_ow]]"],
+          ["Willo", "Scores answers against the employer's Blueprint, and Real Talk flags answers that sound scripted or AI-written [[willo_int]]", "Runs in a browser on a phone, tablet or computer, with unlimited practice [[willo_faq]]"],
+          ["A video you record yourself", "Nash's customer success posting asks for a Loom video of 2 to 3 minutes, though its support posting doesn't [[nash_job]]", "You record it and send a link"]
+        ]
+      },
+      why: "Neither vendor is known at an employer in your tracker. The habits in the topic \"HireVue: recorded answers scored from the transcript\" carry over unchanged.",
+      more: [
+        "**Two additions to the HireVue habits:** use the unlimited practice, and speak from an outline, not a script, since Willo flags answers that sound read aloud. [[willo_int]]"
+      ],
+      breaks: [
+        "Reading a script on a tool that flags scripted answers.",
+        "Skipping the practice question.",
+        "Treating a video you record yourself as a casual message."
+      ],
+      checks: [
+        "Use the practice until the setup feels routine.",
+        "Speak from three or four words on a sticky note, not a script.",
+        "Keep to the answer time.",
+        "Check light, sound and framing in the practice."
+      ],
+      q: "A Spark Hire question gives you 30 seconds to think and 2 minutes to answer: \"Why this role?\" Write the outline you'd keep on a sticky note, and the answer it stands for.",
+      a: "The answer: the posting asks for [two must-haves], and I have done both: [one line of proof for each]. Why this company: [one specific thing about the product or its customers], which I learned from [source]. What I'd do first: in my first months I would [one concrete contribution]. So this is a role where my [skill] helps [their customers or team] from the start. On the sticky note go only four words: must-haves, proof, company, first. That keeps the answer spoken rather than read, which matters on a tool that flags scripted answers, and it fits easily in 2 minutes.",
+      basis: "frame",
+      s: "sparkhire_ow willo_int"
+    },
+    {
+      id: "aiint",
+      group: "video",
+      imp: "less",
+      title: "AI interviewers: Chakra, Alex, Mercor and others",
+      terms: ["ai-interviewer"],
+      see: "hire#t-aiscreen",
+      what: "An AI interviewer holds the conversation itself: it asks questions, follows up and writes a scored summary for the employer. The vendors say people make the decisions. These conversations reward complete, specific answers, not long ones.",
+      table: {
+        head: ["Tool", "How it works", "Scoring, as the vendor describes it"],
+        rows: [
+          ["HackerRank Chakra", "Generally available since October 2026, after more than 500,000 interviews [[techcrunch]]", "The same plan for every candidate. Specific examples count more, longer answers don't score higher, a follow-up doesn't mean an answer was wrong, and people decide [[hr_chakra]]"],
+          ["CodeSignal AI Interviewer", "About 15 minutes by phone or browser, one question at a time since September 2026 [[cs_aiint cs_sep26]]", "Scored 1 to 5"],
+          ["Alex, formerly Apriora", "Video, phone, text message or WhatsApp. A proctor feature watches eye movement and tab switching [[alex_llms]]", "People make every decision, and nothing is rejected automatically [[alex_faq]]"],
+          ["Mercor", "About 20 minutes, and the AI result is the only screen", "Up to 3 retakes across all applications, each visible to hiring managers. Interviews that are too short don't count [[mercor]]"]
+        ]
+      },
+      why: "None is confirmed at an employer in your tracker, but AI already screens at some: Oddball uses AI to review applications, CircleCI may use AI to score applications and offers an opt-out, and Talkdesk records interviews in BrightHire with consent that you can withdraw [[oddball circleci talkdesk]]. One Coinbase report describes an AI-run recruiter screen [[cb_blind]].",
+      more: [
+        "**Candidates are uneasy.** In Greenhouse's 2026 survey, 63% of US job seekers had faced an AI interview, 70% said it wasn't clearly disclosed, and 38% had withdrawn from a process because of one. [[greenhouse26]]",
+        "**Your rights depend on where the job is based.** Virginia has no AI hiring law, but it gives a right to a reasonable accommodation [[va_veto va_accom]]. The topic \"When the first interviewer is an AI\" in First calls and final steps covers the laws and the human path."
+      ],
+      breaks: [
+        "Long silences. Mercor's AI may cut in, so say that you weren't finished.",
+        "Answers written by an AI.",
+        "Sharing the questions, which Mercor forbids.",
+        "Wasting a capped retake.",
+        "Looking away often where a proctor feature tracks eye movement."
+      ],
+      checks: [
+        "Give one specific example for each requirement.",
+        "Treat follow-ups as normal.",
+        "Keep your eyes and cursor in the interview window.",
+        "Use a connection of 10 Mbps or better.",
+        "Where a human path exists, decide in advance whether to take it."
+      ],
+      q: "An AI interviewer asks, \"Walk me through how you would check a dashboard number that a stakeholder says is wrong,\" then follows up: \"What if the source data is correct?\" Answer both, briefly.",
+      a: "First I'd ask which number, on which date and filter, and what they expected, because a wrong number is often a different definition. Then I'd trace it back: rerun the dashboard's query, compare it with a direct count from the source table, and check the filters, the joins and the refresh time. If the counts differ, I've found a pipeline or query problem: I'd fix it, tell the stakeholder, and note what changed. To the follow-up: if the source data is correct and the query matches it, the gap is in the definition. For example, the dashboard counts orders by ship date while the stakeholder counts them by order date. I'd show both numbers side by side, agree on one definition with the owner of the metric, and label the dashboard so the question doesn't come back. A follow-up like this doesn't mean my first answer was wrong. It's how these tools probe for depth.",
+      basis: "know",
+      s: "hr_chakra"
+    }
+  ]);
+})();
