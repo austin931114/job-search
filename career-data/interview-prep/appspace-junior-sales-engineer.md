@@ -38,22 +38,22 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- What they probe: in one report for another role, the first step was with a Talent Acquisition Specialist and opened by asking the candidate to walk through their background ([11]) [candidate reports only]. The posting says a pay range may be shared early ([1]), so expect a check that your expectations fit a junior range [inferred from JD].
+- What they probe: in one report for another role, the first step was with a Talent Acquisition Specialist and opened by asking the candidate to walk through their background (date not shown; [11]) [candidate reports only]. The posting says a pay range may be shared early ([1]), so expect a check that your expectations fit a junior range [inferred from JD].
 - A prep site's Appspace Solutions Consultant guide lists two opening questions: your current role and duties, and what made you apply to Appspace ([18]) [prep-site claim; gated, may be machine-written, and cites no candidate report].
-- Likely questions [inferred from JD]: why move from engineering into pre-sales, and why at junior level; how much travel you can do (the posting states none).
+- Likely questions [inferred from JD]: why move from engineering into pre-sales, and why at junior level; how much travel you can do. Corrected on 2026-12-23 (review): the posting does not mention travel at all ([1]); this line said it "states none". The form asked whether you can travel out of town if required: give the same answer you gave on the form (the application draft records it), and ask how much travel the role really has.
 - Follow-up depth: not reported.
 - A strong answer shows:
   - A one-minute story: you build the kind of systems customers buy and explain them; solution engineer for a client since October 2024; a support classifier that cut processing time 90% ([15]).
-  - Pay: ask for their range first. If they ask for a number, give the same answer you gave on the application form.
+  - Pay: ask for their range first. If they ask for a number, give the same number you gave on the form (the application draft records it; the tracker note does not).
 
 ### Online test (Less important)
-- Not reported for any non-developer role at Appspace. A developer in Malaysia had an online technical test with screen sharing ([14]) [candidate reports only]. The careers page says some specialty roles may add a skills assessment ([2]). No reports either way for this role: ask the recruiter.
+- Not reported for any non-developer role at Appspace. A developer in Malaysia had an online technical test with screen sharing (date not shown; [14]) [candidate reports only]. The careers page says some specialty roles may add a skills assessment ([2]). No reports either way for this role: ask the recruiter.
 - Follow-up depth: not reported.
 
 ### Hiring manager and team interviews (More important)
 - What they probe: the duties in the posting: discovery, technical qualification, demos, solution design, proofs of concept, RFP answers, testing configurations and investigating unexpected behavior, with Sales, Product, Engineering, Support, Customer Success and Implementation (as of 2026-12-18; [1]).
-- Reported for other roles [candidate reports only]: Customer Success Manager loops were mostly talks with prospective managers, with no presentations; one Customer Success Manager candidate was turned down in the final round because they wanted more experience ([12]).
-- Added 2026-12-23 [candidate reports only]: how you structure customer success planning (Customer Success Manager, date not shown; [12]); "Who are our clients?" (role not shown, among customer success results; the summary dated it 2026, but that date is uncertain; [11]).
+- Reported for other roles [candidate reports only]: Customer Success Manager loops were mostly talks with prospective managers, with no demos or presentations (one loop in New York: a recruiter screen, the two US customer success managers, then the US Director of Customer Success; June 2022 by one search summary, 2023 by another); one Customer Success Manager candidate was turned down in the final round because they wanted more experience (date not shown) ([12]).
+- Added 2026-12-23 [candidate reports only]: how you structure customer success planning (Customer Success Manager, date not shown; [12]); "Who are our clients?" ([11]). Corrected on 2026-12-23 (review): a later search summary tied "Who are our clients?" to two Customer Success Manager reports, one dated February 2022, and listed "tell me about yourself" beside it; the 2026 date seen earlier is unconfirmed, so treat the date as uncertain.
 - Prep sites [prep-site claims; gated, may be machine-written]: a Customer Success Engineer guide asks how you used SQL aggregations and simple trends to help a customer decide, and how you would use SQL to investigate a customer issue and explain the findings ([17]); a Solutions Consultant guide lists pre-sales solutioning, implementation consulting, client-facing communication, solution fit and technical requirements discovery as the skills tested ([18]).
 - Likely questions [inferred from JD]:
   - Explain single sign-on, an API integration, or how content reaches a signage screen, to a non-technical buyer.

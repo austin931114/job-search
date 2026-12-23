@@ -115,9 +115,12 @@ A take-home or technical exercise is not reported for this role. The careers pag
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
 In order of importance:
-- More important: [Online tests](../../site/subject.html?id=tests) `tests`: the timed cognitive test reported in 2025.
-- More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: what changes in an implementation loop.
+- More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: the timed cognitive test of about 50 questions reported in 2025, which may be PI's; that report says a fail ends every Keeper application.
+- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: ask the recruiter which test comes, its rules and its time limit, and set up before you open the link.
 - More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SAML SSO, SCIM and the SAML versus OIDC question.
+- More important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: the personality list of adjectives reported in 2025.
+- More important: [Online tests](../../site/subject.html?id=tests) `tests`: the other kinds of test, in case the recruiter names a different one.
+- More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: what changes in an implementation loop.
 - More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk`: Active Directory, Entra ID, Group Policy and device management.
 - More important: [Operating system basics](../../site/subject.html?id=os) `os`: Windows and PowerShell for a Linux person; macOS differences.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: technical discovery is the first named duty.
@@ -129,8 +132,6 @@ In order of importance:
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Bash for diagnosis.
 - More important: [DNS](../../site/subject.html?id=dns) `dns` and [Security groups, network ACLs and flow logs](../../site/subject.html?id=firewalls) `firewalls`: DNS and firewalls are named requirements.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: training admins and end users.
-- More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: the timed cognitive test of about 50 questions, which may be PI's.
-- More important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: the personality list of adjectives reported in 2025.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: the job runs the rollout through training and a clean handoff.
 - Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`, [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk` and [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: milestones, owners, risks and decisions; no reports either way.
 - Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: runbooks and handoff notes.
@@ -138,12 +139,14 @@ In order of importance:
 - Less important: [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [TLS and certificates](../../site/subject.html?id=tls) `tls`, [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s` and [Terraform](../../site/subject.html?id=terraform) `terraform` (preferred).
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: for "why security software": how security companies earn renewals.
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: Keeper posts no range, and the form asked for your expectations.
+- Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: references with your consent before the final offer, then a vendor background check (as of 2026-12-22; [1]).
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
 - Password managers and privileged access management: zero-knowledge encryption, vaults and shared folders, just-in-time access, session recording, secrets rotation. No subject covers them (a word search of the site finds no "privileged access", and "password manager" only in a note on passkeys).
 - Directory sync: how a sync tool reads organizational units and groups. Now on the site: LDAP binds and searches, a term in [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin).
-- Rolling out an endpoint app at scale: browser extensions and desktop apps by Group Policy or device management. Now on the site: a rollout in steps, from a pilot group to everyone, in [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement).
+- Rolling out an endpoint app at scale: browser extensions and desktop apps by Group Policy or device management. Now on the site: going live in small steps, a pilot team first and then everyone, with a number to watch and a way back, in [From a demo to real use](../../site/subject.html?id=design-live), and what Group Policy is, in [Operating system basics](../../site/subject.html?id=os). Still missing: pushing an extension or a desktop app to every PC.
 
 ## Gaps and how to answer them (Less important)
 

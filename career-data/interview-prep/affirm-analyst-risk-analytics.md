@@ -47,7 +47,8 @@ Before any call, AI tools help review applications (Greenhouse Talent Matching, 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter or HR screen (Less important)
-- Reported only as a step: an HR screening call came first in a 2025 loop, and an HR phone call in a Toronto loop; no questions were given ([12]) [candidate reports only]. Likely questions [inferred from JD]: why fraud and identity analytics; remote work with an in-person onboarding; being responsive and available during high-intensity moments (as of 2026-12-22; [1]).
+- Reported: an HR screening call came first in a 2025 loop, and an HR phone call in a Toronto loop ([12]) [candidate reports only]. Mandarin forum posts from 2024 describe a call of about 30 minutes (about 15 of them talk, once on Zoom) on your introduction, why Affirm, how much you know about the company, and pay expectations; HR also described the analytics group and its teams, and looked for real interest in the industry ([29]) [candidate reports only, read as search summaries]. A Blind poster (Analytics Lead, February 2024) was told by HR to expect a case with math in the hiring manager round ([30]) [candidate reports only]. Corrected on 2026-12-23 (review): the card said no questions were reported for this screen.
+- Likely questions [inferred from JD]: why fraud and identity analytics; remote work with an in-person onboarding; being responsive and available during high-intensity moments (as of 2026-12-22; [1]).
 - Follow-up depth: not reported.
 - A strong answer links your SQL, Python and classifier work to fraud decisions in one minute. This posting shows no pay ([1]); if the form asked for a number, give the same one (see the tracker note).
 

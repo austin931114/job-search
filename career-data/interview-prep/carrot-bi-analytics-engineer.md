@@ -110,6 +110,7 @@ In order of importance:
 - More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the basic statistics must-have.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: data quality and documentation are part of the job.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the 60-minute performance task.
+- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the posting names a 45-minute hiring manager interview; walk through one data model or dashboard in depth.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: results explained to non-technical partners.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: named twice in the posting, as daily tooling and as a nice-to-have.
 - More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: two of the four BI tools the posting lists; Tableau is in your CV.
@@ -122,9 +123,11 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting's note on AI asks you to use AI responsibly at work.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: two teams with two numbers.
 - Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: checking the SQL that an AI tool writes is what careful AI use means for a BI engineer; no reports either way, and the posting names AI use only in general.
+- Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: get the AI rule for the performance task in writing before you start; no reports either way, and the posting names AI use only in general.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: timed tasks and the rules on AI at other employers.
-- Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: its small cell terms fit reports that employers see.
 - Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is in Carrot's data engineering postings.
+- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: two of three Glassdoor reports for other Carrot jobs end in silence or a sour ending ([22]).
+- Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: its small cell terms fit reports that employers see.
 
 Missing from the site:
 - Benefits data for employer reports: members and their eligibility periods, employer customers, and per-member metrics. Carrot sells to employers and health plans ([1]); `health` covers claims, claims that arrive late and de-identification, and `ind-health` now covers member months and PMPM with a worked example, but no subject covers eligibility files (each member's coverage dates under each employer) or one report per employer customer.

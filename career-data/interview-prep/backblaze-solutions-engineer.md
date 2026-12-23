@@ -67,7 +67,7 @@ Typical: 4 conversations (as of 2026-11-18, unchanged on 2026-12-23; [1] [2] [5]
   - What do multipart upload, presigned URLs, lifecycle rules and egress mean for a customer moving off AWS S3?
   - How would you design a fair throughput test of B2 against what the customer runs today?
 - Backblaze's own posts reward questions and reasoning: in 2020 the SE manager looked first for asking the right questions and talking at the customer's technical level, and expected SEs to read code and possibly write scripts ([24]); an older post on engineer interviews says the coding exercises judge how you reason more than a perfect answer, and suggests asking for clarification (older, for software engineers, search summary; [25]).
-- Follow-up depth: not reported for this role. One company-wide Glassdoor report, role and date not shown, describes a second interviewer who focused on Python [candidate reports only] ([20]). Ask your clarifying questions out loud before you answer [inferred from [24] [25]].
+- Follow-up depth: not reported for this role. One company-wide Glassdoor report, role and date not shown, describes a second interviewer who focused on Python [candidate reports only] ([20]; seen in one search summary, not found again on 2026-12-23). Ask your clarifying questions out loud before you answer [inferred from [24] [25]].
 - What a strong answer shows:
   - A pipeline you built, drawn as compute, network and storage boxes: Spark ETL into Azure Synapse and Azure Data Lake Storage, and the Azure Spark platform you designed with Terraform ([23]).
   - Training and inference you did: QLoRA fine-tuning and local LLM inference on long patent texts, and where those jobs read and write large files ([23]).
