@@ -128,6 +128,229 @@ The 31 postings ask mostly for doing the work in a tool and talking to people: s
 - 097 Nebius, Logistics Planning Specialist: years not stated. Supply and demand planning, rolling delivery forecast, forecast accuracy, lead times by lane and mode, international shipments; carriers, forwarders, OEM and ODM, 3PL; advanced Excel (pivot tables, VLOOKUP and XLOOKUP); ERP (SAP, Oracle, NetSuite or Dynamics); TMS, Project44, Jira; customs and trade compliance a plus.
 - 112 M.C. Dean, Project Controls Engineer 2: 2+ years with an engineering bachelor's. WBS, logic and lags, quantity take-offs, change orders, vendor quotes into the schedule, procurement schedule tracking, critical chain, baseline against actual, monthly narratives, recovery schedules, earned value metrics and forecasts. Preferred: Primavera P6.
 
+- 103 TTM Technologies, Procurement Buyer (the text calls it Purchasing Associate): years not stated. PO confirmation and tracking, expediting, receiving reconciliation against open POs, invoice matching and price discrepancies, vendor master and part number cleanup, reports on open orders, vendor performance and PO aging, ISO and AS9100, ITAR and EAR rules. Intermediate Excel required; ERP or MRP systems (Oracle, SAP, Epicor) preferred.
+- 104 and 105 M.C. Dean, Scheduler (Ashburn; Manassas; identical text): 0 years with a bachelor's (4 with an associate degree, 6 with high school). Preliminary and master schedules, tracking against baseline schedules and budgets, progress updates, resource and cost loading, short-term schedules and their effect on the master schedule, fragments, proposal schedules, management reports, CMMS maintenance scheduling. Preferred: Primavera P6, the in-house PM Online system, AS400 CMMS.
+- 109 M.C. Dean, Procurement Agent 2: bachelor's plus 2 years. Procurement planning in the bid phase, contract specifications and bills of material, sourcing and prequalifying vendors, RFPs, comparing quotes (scope leveling, vendor matrix), negotiating agreements, the procurement plan, market intelligence (pricing trends, lead times, best value, alternative products), reading drawings, specifications and schedules. Excel, Microsoft Office and SharePoint; familiarity with accounting principles. No certification.
+- 113 M.C. Dean, Project Scheduler 2: 2+ years with a bachelor's (6 with an associate degree, 8 with high school). WBS, logic, calendars and constraints, quantity take-offs, master schedules, progress and variance, critical path and float, schedule risks and recovery, baseline against actual reports, monthly narratives, look-ahead schedules, vendor quotes and lead times, procurement schedules, resource and cost loading, fragments and change orders, earned value, trend analysis, forecasts, schedule quality metrics. Competencies: advanced CPM knowledge and P6 proficiency (to develop, status and analyze schedules); Smartsheet preferred. Preferred: a scheduling or project management certification (none named).
+- 115 Agilent, Procurement Buyer Genomics Materials: 4+ years in procurement, purchasing or supply chain. Strategic sourcing (supplier consolidation, dual sourcing, long-term agreements), supply risk and business continuity, spend, inventory and supplier performance analysis, cost savings and working capital, supplier quality and CAPA, negotiation, inventory control and supply planning. ERP with PO management, MRP and inventory transactions. Preferred: CPSM or CSCP, SAP.
+- 126 Amazon, TPM AWS Availability Product: years not stated (preferred 1+ years with engineering teams). Scope, schedule, budget, quality, risk and critical path management; release schedules; metrics and business cases; SOPs; Gemba walks; Smartsheet; dashboards and monthly business reviews.
+- 155 TEKsystems, Network Deployment Planner (contract): "may require" a bachelor's and 4 to 7 years. Project coordination, deadlines, status reports, capacity management for data center networks, risk management, Remedy ticketing, TCP/IP, fiber and optics.
+- 162 Keeper Security, Technical Implementation Specialist: 4+ years in SaaS implementation, support or systems administration. Discovery, configuration, milestones, owners, risks and decisions across several projects; Bash, PowerShell, reading Python, Docker, APIs and JSON; Salesforce. Preferred: PMP or a SaaS, cloud or security certification; Monday.com.
+- 177 MWAA, Public Safety Financial and Procurement Analyst: 3 years (at least 1 in budget execution, reporting, procurement or contract administration). Budget formulation, forecasting and execution; variance analysis of commitments, encumbrances, POs and invoices; procurement packages (SOW, specifications, independent cost estimates, justifications, evaluation criteria; RFQ, IFB, RFP); contract records and renewal tracking; COTR duties; property and inventory records; reconciliation; capital programs. Advanced Excel (pivot tables, lookups, data validation, large data sets). Preferred: Workday Financial Management, Workday Adaptive Planning, contract lifecycle software. Must be able to obtain a contract oversight or procurement certification after hire.
+- 194 Capital One, Associate Project Manager Regulatory Affairs: 3 years of work (preferred 3+ years of project management). Scheduling and logistics of examinations, milestones, status reporting, risk identification and escalation, AI tools for workflow automation. Preferred: PMP, Lean, Agile or Six Sigma certification.
+- CoreSite, Data Center Capacity Analyst: 3 to 5 years; finance or business degree preferred. Space and power inventory records in inventory software, floor plans and electrical and mechanical schematics in AutoCAD and Revit, capacity and inventory dashboards (Tableau, Power BI), highly utilized electrical equipment and mitigation, capacity utilization and order trends.
+
+#### Years of experience asked (minimum with a bachelor's where the posting gives options)
+| Minimum years | Postings |
+|---|---|
+| 0 | 046 Micron (new grad), 104 and 105 M.C. Dean schedulers |
+| 1 | 092 Hilton, 099 Microsoft |
+| 2 | 037 Fieldguide, 071 MeridianLink (2 to 4), 109, 112 and 113 M.C. Dean |
+| 3 | 025 Eaton, 063 ELLKAY (3 to 5), 094 Fieldwire, 095 Tevora (3 to 5, preferred), 177 MWAA, 194 Capital One, CoreSite (3 to 5) |
+| 4 | 029 Align (4 to 6 years of Procore administration), 031, 032 and 033 Verizon, 115 Agilent, 155 TEKsystems (4 to 7), 162 Keeper |
+| 5 | 030 Snowflake |
+| Not stated | 026 Vultr, 069 Alarm.com, 089 ECRS, 097 Nebius, 103 TTM, 126 Amazon |
+
+Source: the posting files listed above.
+
+#### Skill and duty counts across the 31 postings (hand-coded from the posting text; a posting counts once per row)
+| Skill or duty | Count | Postings |
+|---|---|---|
+| Stakeholder communication (the word "stakeholder") | 22 | most postings; see the files |
+| Schedules, milestones or timelines (any form of "schedule") | 22 | most postings |
+| Risk identification, tracking or escalation | 13 | 025, 030, 063, 069, 092, 097, 113, 115, 126, 155, 162, 177, 194 |
+| Budget tracking, cost or revenue forecasting, variance | 12 | 025, 029, 031, 032, 033, 092, 104, 105, 112, 113, 126, 177 |
+| Vendor or supplier management | 11 | 025, 031, 032, 033, 089, 092, 099, 103, 109, 115, 177 |
+| KPIs, metrics, dashboards | 9 | 029, 046, 063, 069, 092, 097, 126, 177, CoreSite |
+| Contracts (read, execute or administer) | 8 | 026, 033, 092, 099, 109, 112, 113, 177 |
+| Purchase orders | 7 | 025, 092, 097, 099, 103, 115, 177 |
+| Estimates (cost estimates, proposal schedules, take-offs, independent cost estimates) | 7 | 031, 033, 104, 105, 112, 113, 177 |
+| Data center setting | 7 | 025, 026, 029, 099, 126, 155, CoreSite |
+| Implementation work (configure, migrate data, test, go live) | 6 | 030, 037, 071, 089, 094, 162 |
+| Bids or quotes (solicit, compare, level) | 6 | 025, 092, 109, 112, 113, 177 |
+| AI tools or workflow automation | 6 | 032, 033, 037, 063, 069, 194 |
+| Invoice checks and reconciliation | 5 | 025, 029, 092, 103, 177 |
+| Change orders or change control | 5 | 069, 097, 099, 112, 113 |
+| Any capacity planning (team, production or space and power) | 5 | 026, 046, 069, 155, CoreSite |
+| Lean, Six Sigma, Gemba or continuous improvement | 5 | 046, 063, 126, 194, CoreSite |
+| Baselines and progress updates in a project schedule | 4 | 104, 105, 112, 113 |
+| Look-ahead, short-term or recovery schedules, narratives | 4 | 104, 105, 112, 113 |
+| Fragments or schedule impact of changes | 4 | 104, 105, 112, 113 |
+| Supply planning or material allocation | 4 | 031, 032, 033, 097 |
+| Capital versus expense, capital approvals, business cases | 4 | 033, 092, 126, 177 |
+| Lead times and market intelligence | 4 | 097, 099, 109, 113 |
+| Critical path, CPM logic or float | 3 | 112, 113, 126 |
+| Resource or cost loading | 3 | 104, 105, 113 |
+| Formal RFx (RFI, RFP, RFQ, IFB) | 3 | 099, 109, 177 |
+| Negotiation | 3 | 099, 109, 115 |
+| Supplier scorecards, performance or quality | 3 | 099, 103, 115 |
+| Inventory (goods) | 3 | 089, 115, 177 |
+| Warehouse, receiving or property records | 3 | 097, 103, 177 |
+| Master data cleanup | 3 | 089, 097, 103 |
+| WBS | 2 | 112, 113 |
+| Earned value | 2 | 112, 113 |
+| Schedule quality metrics | 2 | 112, 113 |
+| MRP | 2 | 103, 115 |
+| Freight, shipments, carriers or forwarders | 2 | 097, 103 |
+| Customs, trade or export control | 2 | 097, 103 |
+| Agile, Scrum or Kanban | 2 | 069 (named), 194 (certification only) |
+| Root cause analysis | 2 | 046, 097 |
+| Construction accounting (job costing, WIP, commitments, retainage) | 1 | 029 |
+| Critical chain | 1 | 112 |
+| Demand planning, forecast accuracy, S&OP-style review | 1 | 097 |
+| Simulation, optimization, statistics | 1 | 046 |
+| Space and power capacity | 1 | CoreSite |
+| SPC or control charts | 0 | none |
+| DCMA named | 0 | none |
+
+Source: the posting files listed above. A keyword script was used as a cross-check; it over-counted some words (for example "visio" inside other words and "import" inside "important"), so the hand-coded counts above are the ones to use.
+
+### Inferences
+- Depth 4 (in the named tool) is what most of these postings test in practice: Excel at an intermediate to advanced level, plus the employer's own system. Outlines never name a tool, so tool depth must come from postings.
+- The method-heavy postings cluster at one employer: M.C. Dean (104, 105, 109, 112, 113) supplies all 4 P6 mentions, both earned value mentions and every fragment, loading and look-ahead mention. Treat those counts as one employer's style, not a market-wide signal.
+- Procurement postings split in two: transactional (TTM: POs, expediting, receiving, invoice matching) and strategic (Agilent, Microsoft, M.C. Dean procurement agent: sourcing strategy, RFPs, bid leveling, negotiation, supplier performance). A 4-year candidate is asked for both.
+- Program and project postings outside construction (Verizon, Alarm.com, Amazon, Capital One, Tevora) ask for budgets, risk, status reporting and stakeholders far more than for scheduling math; only Amazon names critical path.
+- Certifications are a tiebreaker, not a gate: none is required, and the only credentials from the outlines named at all are PMP (3), CAPM (1), CPSM (1) and CSCP (1). CPIM, CLTD, PMI-SP, AACE PSP and PgMP appear in none.
+
+### Gaps
+- Postings say what is used, not how deep it is tested. Depth in interviews would need interview reports (see `research_notes/Program and behavioral prep check/pm-family-coverage.md` and `supply-family-coverage.md` for what was found earlier).
+- Only one posting each for industrial engineering (Micron, a new grad role), logistics (Nebius) and data center capacity (CoreSite), so the counts for those families rest on one example each.
+
 ## 3. Combined depth by topic
 
-(in progress)
+### Takeaway
+For a candidate with about 4 years, the safe target is: depth 3 (calculate by hand) for every method an outline tests (float, earned value, PERT, MRP, safety stock, forecast error, queuing, control charts, NPV), depth 4 (in the tool) for whatever the posting names (Excel always; P6 for scheduling; Procore, SAP or Workday where named), and depth 5 (defend a choice) for risk responses, recovery options, sourcing strategy, contract type, negotiation and stakeholder conflicts. Topics that postings name but no outline covers (Procore administration, construction accounting, data center space and power) rest on posting evidence alone.
+
+### Cited Findings
+- Outline depth comes from the documents in section 1: [PMP ECO 2026](https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf?rev=af7ae1c6006f43009fee4f613a350f9b), [GAO-16-89G](https://www.gao.gov/assets/gao-16-89g.pdf), [GAO-20-195G](https://www.gao.gov/assets/gao-20-195g.pdf), [CPIM 8.0 ECM](https://www.mty.ascm.org/s/CPIM-8-ECM.pdf), [ASCM 2026 CPIM outline](https://www.ascm.org/globalassets/ascm_website_assets/docs/credentials/2026-cpim-module-content-outline.pdf), [CSCP 5.0 ECM preview](https://www.ascm.org/globalassets/documents--files/learning--development/cscp-v5.0-ecm-preview-.pdf), [ASCM 2026 CLTD outline](https://www.ascm.org/globalassets/ascm_website_assets/docs/credentials/2026-cltd-module-content-outline.pdf), [CLTD 2.0 ECM](https://www.ascm.org/globalassets/ascm_website_assets/docs/ecm/ecm-cltd.pdf), [NCEES PE Industrial](https://ncees.org/wp-content/uploads/2026/01/PE-Ind-Oct-2020_updated-2025.pdf), [NCEES FE Industrial](https://ncees.org/wp-content/uploads/2022/09/FE-Industrial-and-Systems-CBT-specs.pdf), [IISE ISE BoK 2026](https://iise.org/uploadedFiles/IIE/Technical_Resources/Publications/ISE-BoK-Full-v1.pdf), [AACE 37R-06](https://web.aacei.org/docs/default-source/toc/toc_37r-06.pdf?sfvrsn=4), [Deltek DCMA metrics](https://help.deltek.com/Product/Acumen/8.11/GA/DCMA%2014%20Point%20Assessment%20Metric%20Descriptions.html). CPSM shares are from a third party ([open-exam-prep](https://open-exam-prep.com/blog/cpsm-exam-guide-2026.md)) and PMI-SP and PgMP weights from search snippets ([PMI-SP](https://pmi.org/certifications/scheduling-sp), [PgMP](https://www.pmi.org/certifications/program-management-pgmp)).
+- Posting counts come from the 31 posting files listed in section 2.
+
+### Inferences
+
+#### 3.1 Depth table
+Role codes: PM = program or project manager, TPM, coordinator or capital projects associate; PC = project controls and scheduling; PA = Procore administrator and construction software deployment; PR = procurement and buyer; SC = supply chain and logistics; IE = industrial engineer; DC = data center capacity; IM = implementation. Depth: 1 know the term, 2 explain and compare, 3 calculate or do it by hand, 4 do it in the named tool, 5 judge trade-offs and defend a recommendation. "Evidence" in the notes: strong = a primary outline read in full and 3 or more postings; medium = one of the two, or a primary outline with 1 to 2 postings; weak = snippet or third-party outline only, and 0 to 1 postings.
+
+| Topic | Depth level | Roles it matters for | Postings that name it (count) | Outline that sets it | Notes |
+|---|---|---|---|---|---|
+| WBS and scope breakdown | 3 (PC: 4 as WBS in P6) | PM, PC, IM | 3 (112, 113 WBS; 126 scope) | PMP 2026 Process task "scope"; GAO-16-89G best practice 1; GAO-20-195G step 4 | Build a 3-level WBS from a scope statement and map activities to it. Evidence: medium. |
+| CPM logic, critical path, total and free float | 3 (PC: 4) | PM, PC, IE | 3 (112, 113, 126) | GAO-16-89G practices 2, 6, 7; FE and PE Industrial (CPM, PERT); PMI-SP Planning and Development 31% [snippet]; PMP 2026 Process 8 | Forward and backward pass by hand; negative float under an imposed finish date. Evidence: strong for the outline depth, medium for postings. |
+| Building and statusing a schedule (data date, progress, retained logic or progress override, baseline against actual) | 4 | PC | 4 (104, 105, 112, 113) | GAO-16-89G practices 9 and 10; AACE 53R-06 [snippet] | P6 is preferred, not required, in all 4; 113 lists P6 status and analysis as a competency. Evidence: medium. |
+| Schedule quality checks (DCMA 14-point, GAO best practices) | 3 (PC); 1 (PM) | PC; PM on data center builds | 2 (112 relationship lags; 113 schedule quality metrics); DCMA by name 0 | DCMA 14-point (GAO-16-89G appendix VII; Deltek thresholds) | Name each check and threshold and say what a failure means; GAO calls thresholds a starting point, not pass or fail. Evidence: medium. |
+| Calendars, constraints, leads and lags | 3 | PC | 2 (112, 113) | GAO-16-89G; DCMA checks 2, 3 and 5 | Explain how hard constraints and long lags hide the true critical path. Evidence: medium. |
+| Resource and cost loading, leveling and smoothing | 3 (PC: 4) | PC, PM | 3 (104, 105, 113) | PMP 2026 Process 4 (optimize resources); GAO-16-89G practice 3 | Know PMI's split: smoothing stays within float, leveling may move the finish. Evidence: medium. |
+| Look-ahead and recovery schedules, compression (crashing, fast tracking) | 5 (PC); 3 (PM) | PC, PM | 4 (104, 105, 112, 113) | PMP 2026 Process 8 "analyze schedule variation"; GAO-16-89G practice 9 | Pick between crews, overtime and resequencing and defend cost against time. The 2026 PMP outline does not name crashing. Evidence: medium. |
+| Schedule impact of changes (fragnets, time impact analysis) | 3 | PC | 4 (104, 105, 113 fragments; 112, 113 change orders into the schedule) | AACE RP 52R-06 [secondary]; RP 29R-03 for forensic methods | Insert a fragnet and compare finish dates; forensic methods at depth 1 to 2. Evidence: medium. |
+| Schedule narratives and status reports | 4 | PC, PM | 4 (112, 113 narratives; 104, 105 reports) | AACE PSP written memo [snippet]; GAO-16-89G practice 9 | Write a one-page monthly narrative from an update. Evidence: medium. |
+| Schedule levels of detail; master and working schedules | 2 | PC, PM | 3 implied (104, 105, 113 master and short-term schedules) | AACE RP 37R-06 (read) | Level 3 is the first level with a usable critical path. Evidence: medium. |
+| Schedule risk analysis: PERT, three-point estimates, Monte Carlo | 3 for PERT; 2 for Monte Carlo | PC, PM | 1 (113) | GAO-16-89G practice 8; PMP 2026 Process 6 (quantify risk and contingency); FE Industrial (PERT) | Outlines ask more than postings. Evidence: medium. |
+| Critical chain | 2 | PC | 1 (112) | PE Industrial (CCPM) | Buffers against float. Evidence: medium. |
+| Earned value: PV, EV, AC, CV, SV, CPI, SPI, EAC, ETC, VAC, TCPI | 3 (PC: 5 to choose and defend an EAC method) | PC, PM | 2 (112, 113) | GAO-20-195G chapters 17 to 20 and its EAC table; FE Industrial engineering management; PMP 2026 implied only | Compute from a table, explain CPI 0.9, and pick CPI, CPI x SPI or bottom-up EAC with a reason. Evidence: strong for the outline, medium for postings. |
+| Cost estimating: analogous, parametric, bottom-up, three-point; quantity take-offs; independent cost estimates | 3 | PC, PR, PM | 7 (031, 033, 104, 105, 112, 113, 177) | GAO-20-195G 12 steps; PMP 2026 Process 1; AACE CCP (handbook not read) | Basis of estimate and ground rules. Evidence: strong. |
+| Budget tracking, forecasting, variance analysis, cost reports | 4 (Excel, or the named system: Sage Intacct, Workday Adaptive Planning, SAP) | PM, PC, PR (public sector), PA | 12 | PMP 2026 Process 6 Finance; PMBOK 8 Finance domain; GAO-20-195G | The most-named money topic. Evidence: strong. |
+| Contingency and management reserve | 2 (3 to size contingency from a risk register) | PM, PC | 0 | PMP 2026 Process 6 (quantify contingency, manage reserves); GAO-20-195G | PMI and GAO use opposite labels (see pm-method-facts.md in Program and behavioral prep check). Evidence: medium. |
+| Capital against operating spend, capital approvals, business cases (NPV, payback) | 3 | PM (capital projects, telecom), PR (public) | 4 (033, 092, 126, 177) | FE Industrial engineering economics; PE Industrial (break-even, rate of return); CPIM 9 module 9 (business investments) | Classify a spend and compute payback and NPV for a small case. Evidence: medium. |
+| Change control and change orders | 3 (PC, PR: 5 to judge entitlement and escalate) | PC, PR, PA, PM | 5 (069, 097, 099, 112, 113) | PMP 2026 Business Environment task "change control"; GAO-16-89G practice 10 | Log, price, approve, then update schedule and budget baselines. Evidence: strong. |
+| Risk management: register, probability and impact, responses, escalation | 3 (score and rank); 5 (choose a response) | all | 13 | PMP 2026 Business Environment task "risk"; CSCP risk 10%; CPIM 9 module 5; CPSM Leadership risk 22% [secondary] | Postings stress identify, track and escalate. Evidence: strong. |
+| Stakeholder management, status reporting, governance | 5 | all | 22 (keyword "stakeholder") | PMP 2026 People 33% (8 tasks) and governance task; PgMP stakeholder 16%, governance 14% [snippet] | Mostly behavioral questions. Evidence: strong. |
+| Delivery approach: predictive, agile, hybrid; Scrum and Kanban basics | 2 (IT PM: 3, run a board and estimate in story points); 5 to choose an approach on the PMP | PM (IT, TPM) | 2 (069; 194 certification only) | PMP 2026: about 40% predictive, 60% agile or hybrid; CAPM agile 20% [snippet] | Exam weight far above posting weight. Evidence: strong for the outline, weak for postings. |
+| Contract types (fixed price, cost reimbursable, time and materials, unit price) | 2 (PR and PC: 5 to choose a type for a scope) | PR, PM, PC | 8 name contracts; 0 name a contract type | PMP 2026 procurement task (select contract types); PMBOK 8 appendix X4; CPSM legal and contractual 13% [secondary] | Evidence: medium. |
+| KPIs, metrics and dashboards | 4 (Excel, Power BI, Tableau or Smartsheet) | PM, SC, DC, IE, PA | 9 | PMP 2026 Process 9 (develop metrics); CPIM 8 performance monitoring; CSCP measure performance | Outlines do not name tools. Evidence: strong. |
+| Excel: XLOOKUP or VLOOKUP, pivot tables, SUMIFS, data validation, reconciliation | 4 | all except the technical implementation roles | 9 by name (097 and 177 list pivot tables and lookups) | none | Likely practical test material. Evidence: strong from postings only. |
+| SQL and BI tools (Power BI, Tableau) | 4 where named; 1 otherwise | IE, DC, ePMO | SQL 1; Power BI 3; Tableau 2 | none | Evidence: medium. |
+| Primavera P6 | 4 | PC | 4 (104, 105, 112, 113; all M.C. Dean, all preferred) | none | See the schedule statusing row. Evidence: medium. |
+| Microsoft Project | 4 for coordinator roles; 2 otherwise | PM | 1 (095) | none | Evidence: weak. |
+| Work tools: Smartsheet, Jira, Confluence, Asana, Monday.com | 4 for the one named; 2 otherwise | PM, TPM, SC | Smartsheet 2; Jira 2; Confluence 1; Asana 1; Monday.com 1 | none | Evidence: weak to medium. |
+| Procore administration: permission templates, company and project settings, project templates, Tasks tool, financial tools, Sage Intacct integration | 4 (PA); 2 (others in construction) | PA, PC, PM in construction | 2 (025 use; 029 admin, 4 to 6 years) | none; Procore's own certifications are named in 029 | One strong posting. Evidence: medium. |
+| Construction accounting: job costing, WIP, commitments, retainage, schedule of values, pay applications | 3 | PA, PC | 1 (029); 177 has commitments and encumbrances in public budgeting | none of the outlines read (AACE CCP may cover it; handbook not read) | Compute retainage and over or under billing. Evidence: weak. |
+| PO lifecycle, three-way match, invoice discrepancies, PO aging, expediting | 3 (4 in the ERP) | PR, PM (operations), PA | 7 (PO); 5 (invoice checks) | CPIM 9 module 5 purchasing [title only]; CPSM Core sourcing [secondary] | Outlines are thin at this level of detail. Evidence: medium. |
+| Solicitations: RFI, RFP, RFQ, IFB; bid tabs and scope leveling; evaluation criteria and weighted scoring | 3 (PR: 5 to recommend an award) | PR, PC, PM (capital projects) | 6 (bids or quotes); 3 formal RFx (099, 109, 177) | CPSM Core sourcing 30% [secondary]; CSCP sourcing 17%; PMP 2026 procurement task | Evidence: medium. |
+| Negotiation strategy (BATNA, should-cost, concessions, price against total cost) | 5 | PR | 3 (099, 109, 115) | CPSM negotiation 8% [secondary]; PMP 2026 (determine a negotiation strategy) | Evidence: medium. |
+| Total cost of ownership, landed cost, price and cost analysis | 3 | PR, SC | 0 by name (115 cost savings and working capital; 109 best value) | CPIM 8 ECM (landed cost, TCO); CLTD 2.0 (total landed cost); CPSM cost and price 11% [secondary] | Evidence: medium. |
+| Sourcing strategy: single, sole, dual or multiple sourcing; consolidation; long-term agreements; category management; spend analysis | 5 | PR | 3 (099, 109, 115) | CSCP 5.0 (manage categories, evaluate and select suppliers); CPIM 8 (sole, single, multiple sourcing); CPSM category management 6% [secondary] | Evidence: medium. |
+| Supplier performance: scorecards, business reviews, audits, supplier quality and CAPA | 3 (5 for corrective decisions) | PR | 3 (099, 103, 115) | CPSM supplier relationship management 26% [secondary]; CSCP relationships 17% | Evidence: medium. |
+| Contract administration (COTR, deliverable acceptance, renewals, SLAs, closeout) | 3 | PR (public), PM | 3 (033, 099, 177) | CPSM legal and contractual [secondary]; PMP 2026 closure task | Evidence: medium. |
+| SOWs, specifications, drawings and contract documents | 3 | PR, PC, PM (operations) | 5 (025, 109, 112, 113, 177) | GAO-20-195G step 3 (technical baseline) | Write a short SOW; check an SOW against a PO. Evidence: medium. |
+| Lead times and market intelligence | 3 | PR, SC, PC | 4 (097, 099, 109, 113) | CPIM 8 ECM (lead time elements); CLTD | Evidence: medium. |
+| Trade compliance: ITAR and EAR, customs, Incoterms | 2 | PR, SC | 2 (097, 103) | CLTD 2026 global logistics module; CLTD 2.0 (Incoterms, free trade zones) | Evidence: medium. |
+| Demand forecasting and forecast error (MAD, MAPE, bias, tracking signal) | 3 | SC, PR (manufacturing) | 1 (097) | CPIM 8 demand 9% and forecast error list; CSCP demand 10%; CLTD module 2; FE Industrial | Evidence: strong for the outline, weak for postings. |
+| Supply planning and MRP (netting, planned orders, BOM explosion), master schedule and ATP | 3 | SC, PR (manufacturing), IE | 6 (031, 032, 033, 097 supply planning; 103, 115 MRP) | CPIM 8 ECM (MRP record, ATP); CPIM 9 module 4 | Evidence: strong. |
+| Inventory control: safety stock, reorder point, EOQ, ABC, cycle counts, turns | 3 | SC, PR | 3 (089, 115, 177) | CPIM 8 inventory 19%; CLTD inventory 11%; PE Industrial inventory policies | Evidence: strong. |
+| S&OP and the weekly supply and demand review (gap list, options, decisions) | 3 to prepare the gap list; 2 to explain the S&OP steps | SC | 1 (097) | CPIM 9 module 2; CPIM 8 S&OP 9% | Evidence: medium. |
+| Transportation and freight: modes, carriers, forwarders, 3PL, ETAs and tracking | 2 (3 to compare mode cost and time) | SC, PR | 2 (097, 103) | CLTD transportation 15% to 17%; CPSM Integration logistics 35% [secondary] | Evidence: medium. |
+| Warehouse, receiving, property and asset records | 2 | SC, PR (public) | 3 (097, 103, 177) | CLTD warehouse 12% to 13% | Evidence: medium. |
+| Master data quality (item, vendor and lane data; lead time tables) | 3 (clean and validate in Excel or the ERP) | SC, PR, IM | 3 (089, 097, 103) | none | Evidence: medium. |
+| Operations capacity: utilization, efficiency, rated capacity, bottlenecks, Little's Law, OEE, rough-cut and capacity requirements planning | 3 | IE, SC, DC | 1 (046) | CPIM 8 ECM; CPIM 9 module 4; PE Industrial (capacity analysis, bottlenecks, theory of constraints) | Evidence: medium. |
+| Team and resource capacity across concurrent projects | 3 (capacity against demand sheet); 5 (prioritize intake) | PM, TPM | 3 (026, 069, 155) | PMP 2026 Process 4 | Evidence: medium. |
+| Production scheduling and dispatching (priority rules, queue time, cycle time) | 3 | IE | 1 (046) | CPIM 8 detailed schedules 16%; PE Industrial (SPT, due date rules) | Evidence: medium. |
+| Simulation and queuing | 3 (M/M/1 by hand); 2 (design a simulation) | IE | 1 (046) | PE and FE Industrial; IISE BoK operations research | No simulation software is named anywhere. Evidence: medium. |
+| Statistics, SPC, control charts, Cp and Cpk | 3 | IE | 1 (046 statistical methods); SPC 0 | PE Industrial quality; FE Industrial quality; IISE BoK | Evidence: medium. |
+| Lean, Six Sigma and root cause (Gemba, 5 whys, fishbone, DMAIC) | 2 (3 to run a root cause analysis) | IE, PM, ePMO | 5 (046, 063, 126, 194, CoreSite) | CPIM 8 key terms (DMAIC, OEE); CSCP (lean, six sigma, TOC); PE Industrial (root cause, mistake proofing) | Evidence: medium. |
+| Engineering economics: NPV, IRR, payback, break-even | 3 | IE, PM (capital projects), PR | 2 (092, 126 business cases) | FE Industrial (9 to 14 questions); PE Industrial operations | Evidence: medium. |
+| Data center space and power capacity: kW sold against available, utilization, stranded capacity, PDU and breaker loading, floor plans | 3 (4 in DCIM or AutoCAD and Revit) | DC; PM on data center builds | 1 (CoreSite); 097 names DCIM | none found in this check (see dc-capacity-facts.md in Program and behavioral prep check) | Evidence: weak (one posting, no outline). |
+| Data center build and deployment flow (design intake, BOMs, deliveries, commissioning, closeout) | 2 | PM, TPM, PC, PR on data center work | 7 name a data center setting; commissioning 2 (025, 113) | none | Evidence: medium from postings only. |
+| Implementation delivery: discovery, configuration, data migration, testing, go-live, handoff | 3 (4 in the product) | IM | 6 (030, 037, 071, 089, 094, 162) | PMP 2026 closure and knowledge transfer tasks (general only) | Evidence: medium. |
+| AI tools and workflow automation in project work | 2 (4 where a tool is named, such as Asana AI Studio) | PM, IM, ePMO | 6 (032, 033, 037, 063, 069, 194) | PMP 2026 (AI as a job analysis trend); PMBOK 8 appendix X3 | Evidence: medium. |
+| Quality management (cost of quality, ISO and AS9100) | 2 | PM, PR | 3 (033, 103, 126) | PMP 2026 Process 7 (cost of quality); PMBOK 8 quality principle; CPIM 9 module 9 | Evidence: medium. |
+
+#### 3.2 Tool and certification counts across the 31 postings
+Tools (a posting counts once; "preferred" and "required" are not separated here, see the per-posting notes):
+
+| Tool | Count | Postings |
+|---|---|---|
+| Excel (by name) | 9 | 025, 029, 063, 089, 095, 097, 103, 109, 177 |
+| Primavera P6 | 4 | 104, 105, 112, 113 |
+| SAP | 4 | 025, 097, 103, 115 |
+| Google Workspace | 4 | 031, 032, 033, 162 |
+| M.C. Dean in-house tools (PM Online, AS400 CMMS) | 4 | 104, 105, 112, 113 |
+| Any ERP named or required | 5 | 025, 097, 103, 115, 177 |
+| Power BI | 3 | 046, 063, CoreSite |
+| Salesforce | 3 | 025, 069, 162 |
+| Oracle (ERP) | 2 | 097, 103 |
+| Other ERPs (NetSuite, Dynamics, Epicor) | 2 | 097, 103 |
+| Procore | 2 | 025, 029 |
+| Smartsheet | 2 | 113, 126 |
+| Jira | 2 | 069, 097 |
+| Tableau | 2 | 046, CoreSite |
+| DCIM or inventory software | 2 | 097, CoreSite |
+| Python | 2 | 046 (one language among several), 162 (read only) |
+| MS Project | 1 | 095 |
+| SQL | 1 | 046 |
+| Confluence, Asana, Monday.com | 1 each | 069; 063; 162 |
+| CxAlloy, Sage Intacct, Fieldwire | 1 each | 025; 029; 094 |
+| Workday Financial Management or Adaptive Planning; contract lifecycle software | 1 | 177 |
+| TMS or Project44 | 1 | 097 |
+| AutoCAD and Revit | 1 | CoreSite |
+| SharePoint | 1 | 109 |
+| Coupa, Ariba, ServiceNow, Bluebeam | 0 | none |
+
+Certifications (none is required by any posting; 177 requires the ability to obtain a procurement or contract oversight certification after hire):
+
+| Certification | Count | Postings |
+|---|---|---|
+| PMP | 3 | 063, 162, 194 (all preferred or a plus) |
+| Lean or Six Sigma | 2 | 063, 194 |
+| CAPM | 1 | 095 (desirable) |
+| CPSM | 1 | 115 (preferred, either this or CSCP) |
+| CSCP | 1 | 115 |
+| Certified Purchasing Manager | 1 | 099 (preferred) |
+| Procore certifications (Project Manager, Financial Management, Portfolio Financials) | 1 | 029 (preferred) |
+| CMA or a construction accounting certification | 1 | 029 (a plus) |
+| ScrumMaster or a PMI certification | 1 | 069 (preferred) |
+| Agile certification | 1 | 194 |
+| PMI-PBA; Power BI | 1 each | 063 |
+| Unnamed scheduling or project management certification | 1 | 113 |
+| Unnamed project or facilities management qualification | 1 | 092 |
+| Procurement or contract oversight certification (after hire) | 1 | 177 |
+| CPIM, CLTD, PMI-SP, AACE PSP, PgMP | 0 | none |
+
+Source for both tables: the posting files listed in section 2.
+
+### Gaps
+#### 3.3 Limits
+- The sample is small and clustered: 31 postings, of which 5 are M.C. Dean and 3 are near-identical Verizon texts. Every P6, earned value and fragnet count comes from M.C. Dean. Industrial engineering, logistics and data center capacity have one posting each.
+- Postings were saved by the job seeker for fit, not sampled from the market, so they lean toward Northern Virginia, data center work and mid-level roles.
+- Counts are hand-coded by reading each posting. A keyword script was a cross-check only. Mentions are counted whether required or preferred.
+- Postings name tools and duties but rarely say how a skill will be tested, so depth 4 and depth 5 assignments are judgments, informed by the earlier interview-report notes in `research_notes/Program and behavioral prep check/`.
+- Outline gaps: no primary ISM document could be read (CPSM figures are third-party), the CPSM Version 4 spec was not found, PMI-SP task statements and the PgMP and CAPM PDFs were not read, AACE PSP and CCP official blueprints were not found, CPIM 9.0 and CLTD 3.0 weights are not public in the free outlines, and DCMA's own pamphlet was not read.
+- The 2021 PMP outline's approach split and task count (often quoted as about half agile or hybrid, and 35 tasks) were not confirmed from a primary source; only the 2021 domain weights (42, 50, 8) were confirmed, from PMI snippets.
+- No professional body outline covers data center space and power capacity, Procore administration or construction accounting, so their depth rests on postings alone.

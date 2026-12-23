@@ -309,6 +309,7 @@ DNS (10 reports), the URL path (7), slow systems or APIs (7), disk and storage (
 | Topic | Distinct reports | Report IDs | Years seen | Read as |
 |---|---|---|---|---|
 | DNS resolution, DNS records | 10 | R06, R19, R25, R26c, R27, R44, R45, R51, R52, R55 | 2020, 2024, 2025; rest not shown | 2 full page, 8 snippet |
+| Any database topic (one row per report; the topics are split out lower down) | 8 | R29, R30, R31, R32, R33, R34, R41, R43 | 2025; rest not shown | 1 full page, 7 snippet |
 | What happens when you type a URL | 7 | R20, R27, R41, R44, R45, R49, R52 | 2020, 2025; rest not shown | 2 full page, 5 snippet |
 | Slow site, API or server | 7 | R15, R16, R28c, R28d, R28e, R41, R44 | 2020, 2025, 2017 to 2024 | 2 full page, 5 snippet |
 | Disk, storage, inodes, LVM | 6 | R16, R23, R24, R26d, R44, R54 | 2020, 2024, 2025 | 1 full page, 5 snippet |
@@ -321,7 +322,6 @@ DNS (10 reports), the URL path (7), slow systems or APIs (7), disk and storage (
 | HDFS (write path, replication, node loss) | 4 | R09, R11, R12, R14 | 2016; rest not shown | 1 full page, 3 snippet |
 | Site down or unreachable | 4 | R28a, R28b, R28f, R45 | 2022 to 2024 | snippet |
 | HTTP, HTTPS, TLS, certificates | 4 | R41, R44, R52, R53 | 2020, 2025 | 2 full page, 2 snippet |
-| Any database topic | 8 | R29, R30, R31, R32, R33, R34, R41, R43 | 2025; rest not shown | 1 full page, 7 snippet |
 | OSI model | 3 | R21, R42, R51 (plus R22 as an assessment topic) | 2024, 2025 | 1 full page, 2 snippet |
 | File permissions, chmod | 3 | R06, R41, R44 | 2020, 2024, 2025 | full page |
 | DHCP | 3 | R19, R27, R44 | 2020; rest not shown | 1 full page, 2 snippet |

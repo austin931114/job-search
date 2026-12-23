@@ -264,16 +264,18 @@ Correct today but likely to change. Suggested wording: "(as of December 2026)".
 | What | Count |
 |---|---|
 | Site claims checked against a 2025 or 2026 source in this pass | 49 (for one of them, the default Database Insights mode, two AWS pages disagree) |
-| Site claims seen but checked only from stable knowledge, not reopened (for example AQE on since Spark 3.2.0, `acks=all` default, `utcnow()` deprecated since 3.12, microbatch since dbt 1.9) | 9 |
+| Site claims seen but checked only from stable knowledge, not reopened, because they predate 2025 and have not changed (AQE on since Spark 3.2.0; `acks=all` default; `utcnow()` deprecated since 3.12; dict order since 3.7; TaskGroup since 3.11; Hive `external.table.purge` in `q/hadoop.js` 366 and `t/hadoop.js` 196; `MSCK REPAIR ... SYNC PARTITIONS`; dbt microbatch 1.9 and unit tests 1.8; RDS `rds.force_ssl` defaults in `interview/db-topics-4.js` 117) | 10 |
 | Fixes needed in the requested files | 4 (two incomplete `QUALIFY` engine lists, one dbt naming statement, one missing "legacy" note) |
 | Fixes needed outside the requested files | 1 (`t/dsml.js` 503, Python 3.8 and 3.9 example) |
 | Wrong numbers or dates found in More important items | 0 |
 | Items to give an as-of date | 24 |
-| Site claims I could not verify | 5 (four dbt items and one AWS date, see below) |
+| Site claims I could not verify | 10 (five dbt items, one AWS date, four claims not reached, see below) |
+| Site claims looked at in all | 69 |
 | Changes listed in Part A | 78 |
 
 ### Not verified, and why
-- The dbt items "dbt v1.12 has active support until 2027-07-15" (`guide/data-ai.js` 92), "In dbt v2, `dbt build` runs all unit tests first" (`t/dbt.js` 643), "simple metrics replaced measures" from dbt 1.12 (`interview/bi-topics-1.js` 397) and "The certification exam page lists dbt 1.11" (`interview/bi-topics-2.js` 82). docs.getdbt.com refused further fetches (rate limit), and the web search budget was used up.
+- The dbt items "dbt v1.12 has active support until 2027-07-15" (`guide/data-ai.js` 92), "In dbt v2, `dbt build` runs all unit tests first" (`t/dbt.js` 643), "simple metrics replaced measures" from dbt 1.12 (`interview/bi-topics-1.js` 397) and "The certification exam page lists dbt 1.11" (`interview/bi-topics-2.js` 82), and `dbt freshness` as the v2 command (`t/pipelines.js` 810, `guide/data-ai.js` 74). docs.getdbt.com refused further fetches (rate limit), and the web search budget was used up.
 - AWS: the date the Performance Insights dashboard was replaced (see the as-of list). AWS pages no longer state it, and two AWS pages disagree on which Database Insights mode is the default.
+- Not reached: EMR 6.x and 7.x node label behavior (`q/hadoop.js` 594 and 604, `had-18`), the `airflow backfill create` flags (`t/pipelines.js` 222), the catchup example "gets one run, not about 350" (`t/pipelines.js` 187), and "On recent EMR releases, S3A is the default S3 connector" (`guide/support.js` 92; the Glue 6.0 migration notes say S3A is the only S3 filesystem in Glue 6.0, which is a different service).
 - Part A items I could not check before the search budget ran out: dbt Fusion beta (May 2025) and the "dbt Cloud" to "dbt platform" rename; the feature lists of dbt Core 1.10 and 1.11, Kafka 4.1 and 4.3, Airflow 3.1 (other than Deadline Alerts), Flink 2.1 to 2.4 and Iceberg 1.9 and 1.11; Snowflake Intelligence, Openflow, Snowpark Connect for Spark and managed Iceberg tables. The Snowflake Intelligence docs page now describes "Snowflake CoWork", which may be a rename; not confirmed. Also unchecked: NumPy 2.4.0's release date, whether OpenAI's purchase of Astral has closed, the Valkey 9 release date, and the Databricks purchase of Tabular (June 2024, before the window, not reopened).
 - Secondary or summary-only sources: Iceberg 1.12.0's date (vendor blog), Glue 6.0 and 6.1 details (search summaries of AWS pages), MySQL 8.0's last release and the 9.7 date (search summaries; Oracle's blog returned 403), MongoDB 9.0 details (search summary of MongoDB pages), and pip 26.x dates (search summaries of PyPA posts).

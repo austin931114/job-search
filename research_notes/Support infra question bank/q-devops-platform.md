@@ -297,7 +297,47 @@ The 8 most frequent tags: k8s, docker, cloud-aws, cicd, iac, ts-method, beh-resu
 
 ## 6. Process facts
 
-PROCESS_PLACEHOLDER
+### Published by employers
+- **Capital One** (E1, no date on page, copyright 2026): an optional automated skills assessment, a recruiter phone screen, an hour-long online test for some roles, a 30-minute hiring manager pre-screen, then a virtual Power Day. The Power Day has one or two job fit interviews, behavioral "tell me about a time" interviews, and case interviews (a mini-case runs about 30 minutes). Video is on throughout. The page does not describe technical rounds.
+- **GitLab, Infrastructure** (E2, handbook page read as raw markdown on 2026-12-23): recruiter screen 30 minutes, with a few possible technical questions; technical interview 90 minutes with an Infrastructure team member, format varies by team, may come with about an hour of preparation work and needs a GitLab account; hiring manager 60 minutes, behavioral and scenario, STAR answers suggested; peer interview 60 minutes; leadership interview; three references. Feedback typically within three business days. The resume should show Linux administration, CI/CD, Ruby or Go scripting, monitoring, cloud and containers, and on-call.
+- **Veeam, Platform Engineer** (E3, no date, copyright 2026): (1) technical assessment, 15 to 30 minutes, multiple choice on Bash, PowerShell, Terraform and git, on CoderPad; (2) talent acquisition screen, 30 to 35 minutes; (3) hiring manager, 45 to 60 minutes, with some technical questions; (4) coding session, 60 minutes: build a small tool or script that automates an infrastructure or developer task (JavaScript, Python or Go); (5) cloud architecture design and Kubernetes, 60 minutes on a whiteboard, Azure-focused but adaptable to AWS or GCP, plus following and debugging a script (Docker, environment variables, SSH); (6) system design, 60 minutes: tradeoffs of cost, simplicity and scale, IaC and CI/CD basics, security, monitoring, rollback, caching, replication, failure handling.
+
+### Reported by candidates (Northern Virginia, DC and nearby employers)
+- **Capital One, Senior DevOps Engineer, McLean VA, 2025-06** (S8, Taro, read): Power Day of a case study, a behavioral interview and two technical interviews. The candidate found the case study hardest because nothing specific could be prepared.
+- **Capital One, Senior DevOps Engineer, US, 2025-01** (S7, Taro, read): back-to-back Power Day with a one-hour break: coding tech round, behavioral, second technical, use case round, final architecture round. The coding was two cloud-related questions.
+- **Capital One, Platform Engineer, 2025-09** (S23, Glassdoor snippet): the posting described platform engineering but the interview was framed as SRE; two fit interviews mostly on SRE topics and past experience; the posting asked for 2+ years of AWS.
+- **Capital One, DevOps Engineer, Plano TX, 2021-12** (S30, Taro, read; older): recruiter, a video-proctored coding test (4 problems, 1 hour), then a 4-hour Power Day: technical with a senior DevOps engineer, technical with a senior manager, behavioral, case.
+- **Capital One, undated** (S35, Levels.fyi thread, read): a candidate was told to expect 2 technical, 1 behavioral and 1 case interview, and that the case would have a technical part for DevOps. (S36, Interview Query, snippet only: a 90-minute CodeSignal assessment for Cloud and Platform Engineer.)
+- **Verizon, Network DevOps Engineer, Ashburn VA, 2025-03** (S19, Taro, read): three self-paced medium coding tasks online, then a Zoom panel with three engineers, then an in-person round (the candidate withdrew).
+- **Leidos, DevOps engineer** (S9, Glassdoor snippet, date not shown): a 30-minute first round and a 60-minute second round, technical questions but no live coding.
+- **Booz Allen Hamilton, cloud engineer** (S10, Glassdoor snippet, date not shown): recruiter phone screen on cloud concepts and the resume, a STAR video interview with a senior leader, and one technical interview with a senior or staff cloud engineer.
+- **Navy Federal Credit Union** (S33, Glassdoor snippet, Pensacola FL, date not shown): about four weeks; recruiter screen, an in-depth hiring manager interview, then a team panel.
+- **Freddie Mac, DevOps Team Lead, McLean VA, 2022-12** (S32, Glassdoor snippet; older): about three months, starting with a 30-minute hiring manager call.
+- **GEICO, Engineer II, 2024-04 to 2024-06** (S34, 1Point3Acres summary line only): a coding round, an Azure and DevOps round, a behavioral round and a system design round; marked as passed.
+- **SAIC** (S38, Glassdoor snippet, date not shown): a first round that was a conversation with an AI about problem solving and scenarios.
+- **Nioya Tech, Virginia, DevOps Engineer, 2025-03** (S39, Glassdoor snippet): phone screen, then a technical interview with the DevOps team.
+- **NASA (government), DevOps Engineer, 2025-02** (S20, Taro, read): two rounds about a month apart; the candidate called it easy.
+
+### Reported by candidates (other employers)
+- **PwC, Bengaluru, 2025-06** (S4): three rounds within a week. Technical 1: Azure services, Azure DevOps pipelines, Terraform basics, PowerShell. Technical 2: Kubernetes, networking, Docker, CI/CD, automation. Director round: ownership, design decisions, business impact.
+- **Siemens, 2026-10** (S5): technical video call 60 minutes (DevOps basics, Docker, Linux), technical video call 60 minutes (git, Docker, Kubernetes, Jenkins), HR 30 minutes.
+- **NVIDIA, Platform Engineer, 2026-10** (S6): five rounds: Kubernetes and platform basics, platform design, troubleshooting, GitOps scenarios, overall experience.
+- **Optum** (S11, snippets): two technical rounds for a DevOps role; for a senior cloud engineer (2025-10), networking plus reading Terraform first, then an hour-long deeper technical round.
+- **Oracle, Senior DevOps Engineer, 2024-11** (S31, snippet): four rounds, the first on project experience.
+- **Cisco, Senior DevOps Engineer** (S31, snippet, date not clear): a HackerEarth test, then three technical rounds, about two months.
+- **HelloFresh, Platform Engineer, 2025-12** (S14, snippet): three technical interviews (including system design and a basic data structures exercise) and an executive interview.
+- **Svitla Systems, 2025-12** (S14, snippet): phone screen, one internal technical interview, two client technical interviews.
+- **Anaplan, Platform Engineer, London, 2025-12** (S39, snippet): phone interview, skills test, one-on-one interview.
+- **Meta, DevOps Engineer, 2025-06** (S22): recruiter chat, technical screen, full loop. **Meta, Senior DevOps, 2025-04** (S16, snippet): three coding and technical rounds.
+- **Veeva Systems, DevOps Engineer, 2025-08** (S21): recruiter, then a timed CodinGame test the entry-level candidate found very hard for the time.
+- **TikTok USDS, SRE/DevOps, 2025-11** (S17; filed under Apple on Taro): recruiter screen; one or two technical rounds on infrastructure automation, Linux, networking, observability and reliability scenarios; a panel or manager round on collaboration and incident management; a values round. The post is written in the future tense, so it may describe what the candidate expected rather than what happened.
+- **NVIDIA, Senior DevOps, 2025-08** (S18, Taro, read): a remote posting that turned out to need relocation three rounds in; interviewers kept cameras off; questions were "a bunch of Kubernetes trivia".
+- **Microsoft, DevOps (SwiftKey), London, 2019-03** (S28; older): HR screen, hiring manager phone call, then four onsite rounds: three whiteboard coding rounds and one senior management round.
+
+### Patterns (inference from the facts above)
+- Capital One is the best-documented Northern Virginia employer: a timed coding test, then a Power Day with two technical rounds, a behavioral round and a case round. The case round is the one candidates find hardest to prepare for, and older reports say it asks for a cloud design with a cost estimate.
+- Practical automation coding (a script or small tool) is more common in these DevOps and platform loops than algorithm puzzles, but banks and large tech firms (Capital One, Meta, Verizon, Microsoft) also give timed algorithm-style tests.
+- AI is entering screening: one SAIC report describes a first round held with an AI.
 
 ## 7. Sources
 
