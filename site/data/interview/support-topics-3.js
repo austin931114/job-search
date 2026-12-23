@@ -194,7 +194,7 @@
       basis: "know" },
 
     { id: "u-queue", group: "customer", imp: "more", title: "Several tickets at once",
-      why: "More important since 2026-12-23. Prioritizing is asked in reports from Microsoft, Atlassian, Salesforce, ServiceNow, MongoDB and IT panels, ServiceNow gives it a discussion of its own, and 14 of 32 saved postings ask for it. [[r_qtsea r_qtam r_depth]]",
+      why: "More important since 2026-12-23. Prioritizing is asked in 2024 to 2026 reports from Microsoft, Atlassian, Salesforce, Zendesk, Cloudflare and ServiceNow, and 14 of 32 saved postings ask for it. [[r_qtsea r_qtsec r_qtam r_depth]]",
       what: "Sort by damage first, then by the promise you've made, then by age. Loud isn't the same as urgent. Teams set targets: PostHog aims for a first reply in 8 hours for its largest customers and 72 for the smallest. [[j_ph]] GitLab aims to answer at least 95% of priority tickets in time. [[j_glresp]]",
       breaks: [
         "You start with the easiest, because it feels good.",
@@ -213,7 +213,7 @@
         { q: "\"They're all urgent.\"", a: "\"Then I compare the damage. Who can't work at all right now?\"" },
         { q: "You promised an update at ten, and you're in an outage call.", a: "\"I ask a colleague to send two sentences for me. The promise counts, not who types.\"" },
         { q: "How do you handle the pressure?", a: "Say what you do, not how you feel: \"I write the list, decide the order out loud, and tell each person when they'll hear from me. Then I work on one thing at a time.\" Add one real day when that worked, and one thing you stopped doing, such as reading every new message the moment it comes in." },
-        { q: "Here are six tickets. Rank them out loud.", a: "Read all six first. Then sort by damage: an outage or a security report first, then whoever can't work, then deadlines, then questions and feature requests. Say what each one hears from you while it waits. ServiceNow has run a separate prioritization discussion with priority 1 and priority 2 cases. [[r_qtsea]]" }
+        { q: "Here are six tickets. Rank them out loud.", a: "Read all six first. Then sort by damage: an outage or a security report first, then whoever can't work, then deadlines, then questions and feature requests. Say what each one hears from you while it waits. Undated ServiceNow reports describe a prioritization discussion as a round of its own, with priority 1 and priority 2 cases. [[r_qtsea]]" }
       ],
       deep: [
         "PostHog's targets, first and next replies alike: 8, 24, 48 or 72 hours, by plan, on weekdays. [[j_ph]]",
@@ -333,7 +333,7 @@
       basis: "frame" },
 
     { id: "g-how", group: "ready", imp: "more", title: "How people who were hired prepared",
-      why: "More important since 2026-12-23, for its question: how you learn and keep up is asked in reports from Atlassian, Elastic and IT panels, and 9 of 32 saved postings ask for it. The table of how people prepared is background. [[r_qtsea r_qtam r_depth]]",
+      why: "More important since 2026-12-23, for its question: how you learn and keep up is asked in 2024 to 2026 reports from Atlassian, Elastic and IT employers, and 9 of 32 saved postings ask for it. The table of how people prepared is background. [[r_qtsea r_qtam r_qit r_depth]]",
       what: "Seven people who got the job wrote down what they did. Four of them practiced their answers, and three of those did it with other people. A fifth tells you to practice out loud, in front of a mirror.",
       table: { head: ["Who", "What they did"],
         rows: [
@@ -363,7 +363,7 @@
         { q: "How do you know that you've understood it?", a: "\"When I can answer the second question about it, or repair it after I've broken it.\"" },
         { q: "What have you learned in the last month?", a: "One thing, what for, and what you can do with it now." },
         { q: "How do you keep up with changes in this field?", a: "Two habits that you really have, and one thing they taught you lately: the release notes of a product you use, a status page or a newsletter you read, a lab you rebuild. Then one time you used it at work. A long list of sources sounds as if nobody reads them." },
-        { q: "What do you think of [a recent change in the industry]?", a: "Say what changed in one sentence, and only what you've checked. Then who it affects, what their customers would ask, and your view in one sentence. If you don't know the change, say so, and ask what they see from inside. An IT panel asked about VMware after Broadcom bought it, and Elastic asked how customer expectations are changing. [[r_qit r_qtam]]" }
+        { q: "What do you think of [a recent change in the industry]?", a: "Say what changed in one sentence, and only what you've checked. Then who it affects, what their customers would ask, and your view in one sentence. If you don't know the change, say so, and ask what they see from inside. A system administrator interview in 2024 asked about VMware after Broadcom bought it, and Elastic asked TAM candidates how customer expectations are changing. [[r_qit r_qtam]]" }
       ],
       deep: [
         "Look at who's telling the story. The AWS account of 2025 is published by someone who sells interview coaching, and the person had taken that course. [[c_tamloop]] The hours of practice are real. The praise for the course is also an advertisement. The Meta story has no name on it, and that newsletter passes on stories from several people. [[c_meta]]",
@@ -410,7 +410,7 @@
       own: "Choose a real gap that the posting mentions. A made-up one is easy to hear." },
 
     { id: "g-day", group: "ready", imp: "more", title: "What the day looks like",
-      why: "More important since 2026-12-23. The typical day, shifts, onsite work and how you'd help the team are asked in reports from Atlassian, Zendesk, Bloomberg and IT employers, and 12 of 32 saved postings name shifts, weekends or on-call. [[r_qtsea r_qsre r_depth]]",
+      why: "More important since 2026-12-23. The typical day, shifts, onsite work and how you'd help the team are asked in 2024 to 2026 reports from Atlassian, Zendesk, Bloomberg and an IT employer, and 12 of 32 saved postings name shifts, weekends, on-call or handoffs across time zones. [[r_qtsea r_qsre r_qit r_depth]]",
       what: "Knowing the job helps with \"why support?\" and with your own decision. At MongoDB, engineers take cases from a queue, and most of the skill is in reproducing the customer's problem. [[j_mdb]] At Sonar, engineers assign tickets to themselves, and most contact is in writing, not in calls. [[j_sonar]] Redgate counted about 25 calls and 100 emails a month for each person, in 2017. [[j_redgate]] A former web developer at GitLab picked one part of the product to become the expert for. [[j_gldev]]",
       breaks: [
         "You picture a help desk with a script to read from. In AWS support it's closer to consulting: you may sit in a customer's meeting, one of you and ten of them. [[i_eason]]",
@@ -426,7 +426,7 @@
       a: "I'd expect most of it to be writing and testing, not talking. In the morning I'd look at what came in overnight, take over what a colleague in another time zone left for me, and answer the ones that are waiting for a word from us. Then I'd pick one hard case and try to rebuild the customer's problem on a test system, because I can't explain what I can't repeat. Somewhere in between there'd be a call with a customer who's stuck, and a question to an engineer about something I can't see from outside. In the afternoon I'd write up what I found, perhaps correct a page in the documentation, and hand over what's still open. What I can't judge from outside is the amount. How many cases does one person have open here, and how many of them are new problems?",
       next: [
         { q: "How do you feel about shifts and weekends?", a: "Decide before the interview. \"Weekends in turn are fine. Nights for months aren't.\" A clear answer is worth more than a brave one." },
-        { q: "Can you work onsite, or travel?", a: "Know your answer before the call, and say it plainly, with your limit: \"Onsite three days a week is fine. Travel for a few days a month works.\" IT employers ask this early, often in the first call. [[r_qit]]" },
+        { q: "Can you work onsite, or travel?", a: "Know your answer before the call, and say it plainly, with your limit: \"Onsite three days a week is fine. Travel for a few days a month works.\" A help desk interview in 2024 asked about travel and onsite work in the same breath as whether you can do the job. [[r_qit]]" },
         { q: "How would you help your team?", a: "Name what you'd do in the first months that saves others time: write up each new case so that the next person finds it, take the cases nobody likes, pair with a new colleague. Zendesk asked this as a situational question in 2025. [[r_qtsea]]" },
         { q: "What's your working style?", a: "Two or three true habits, each with an example: how you plan the day, how you write things down, when you ask for help. Then one way it fits a support team, such as updates sent at the time you named. Bloomberg asked this together with how you explain technical ideas. [[r_qsre]]" }
       ],
@@ -491,7 +491,7 @@
       basis: "frame", see: "se#t-tam" },
 
     { id: "a-churn", group: "account", imp: "more", title: "An account at risk: low adoption, a quiet customer, a lost champion", terms: ["churn", "health-score", "champion", "use-case-adoption"],
-      what: "The most common account question is a customer who might leave: usage is low, nobody answers, the person who bought it left, or they're unhappy after an outage. In the bank, this kind came from Elastic, Microsoft, Datadog, Salesforce and others in 2024 to 2026. [[r_qtam]] A good answer starts with evidence, not a call to sell: what changed, since when, and who's still there.",
+      what: "The most common account question is a customer who might leave: usage is low, nobody answers, the person who bought it left, or they're unhappy after an outage. In the bank, this kind came from Microsoft, MongoDB, Elastic and New Relic in 2024 to 2026. [[r_qtam]] A good answer starts with evidence, not a call to sell: what changed, since when, and who's still there.",
       breaks: [
         "You start with a discount, or with a call that pushes the renewal.",
         "You plan without looking at the data: usage by team, open cases, the last meetings.",
@@ -536,13 +536,13 @@
       a: "I'd sort them by two things: how much is at risk, and how much could grow. For risk I'd look at the health signs: falling use, open severe cases, a sponsor who stopped coming, and how close the renewal is. For growth I'd look at teams that aren't on the product yet, and new projects the customer has told us about. That gives me three groups. The few accounts at risk or near renewal get real time every week: a call, a plan, someone from engineering if needed. The middle group gets a review every month or quarter, and a check on their numbers every week. The rest, the healthy and small accounts, get shared help, such as office hours, a newsletter and training, so they're not ignored. Each Monday I'd look again, because one bad outage can move an account to the top. And I'd write down what I won't do this week, and tell my manager, so nobody is surprised.",
       next: [
         { q: "Two of your customers have a critical incident at the same time.", a: "Get each one an owner on the call. Support or engineering runs the fix; I join the one with more damage, and ask my manager or a peer to stay on the other. Both customers get updates at named times. Afterwards I'd talk to each, so neither feels second." },
-        { q: "You're not meeting your targets. What do you do?", a: "Find out which accounts are behind and why, then change the plan, not just the effort. Tell your manager early, with what you'll do differently and by when. Cut work that doesn't move the numbers. This was asked in a TAM loop in 2024. [[r_qtam]]" },
+        { q: "You're not meeting your targets. What do you do?", a: "Find out which accounts are behind and why, then change the plan, not just the effort. Tell your manager early, with what you'll do differently and by when. Cut work that doesn't move the numbers. Microsoft candidates for customer success account manager report this question. [[r_qtam]]" },
         { q: "Here are five accounts with their data. Which do you call first?", a: "Read all five before you choose. Say what you sort by, then rank them: the account with damage now, then the one near renewal with falling use, then the one with a growth opening, then the healthy ones. Say what you'd send each one this week." }
       ],
       basis: "frame" },
 
     { id: "a-plan", group: "account", imp: "less", title: "A joint account plan with sales, and saying no", terms: ["account-executive", "success-plan", "executive-sponsor", "nrr"],
-      what: "A TAM plans each large account with the account executive (AE), who owns the deal. Interviews ask how you'd build that plan, how you'd find growth, and how you'd say no to a customer. In the bank this came from Elastic, Microsoft and Salesforce in 2024 to 2026, fewer times than risk and adoption. [[r_qtam]] At GitLab, the success plan sets out the customer's goals, and the TAM works on both keeping and growing the account. [[e_glcsm]]",
+      what: "A TAM plans each large account with the account executive (AE), who owns the deal. Interviews ask how you'd build that plan, how you'd find growth, and how you'd say no to a customer. In the bank this came from MongoDB and Google in 2024 to 2026: a joint account plan, objections, an upsell, and growing revenue over years. [[r_qtam]] At GitLab, the success plan sets out the customer's goals, and the TAM works on both keeping and growing the account. [[e_glcsm]]",
       breaks: [
         "You treat growth as selling more licenses, not as solving another team's problem.",
         "You and the account executive tell the customer different things.",

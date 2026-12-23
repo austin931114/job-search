@@ -12,7 +12,10 @@
   add('image', [
     { q: "Tag or digest in production?", a: "A digest, or a tag that's never used twice, such as the commit. A normal tag can be moved to another image. [[d-best]]" },
     { q: "How do you give a build step a token?", a: "With a secret mount: `RUN --mount=type=secret,id=token ...`. A build argument can stay in the image. [[d-secrets]]" },
-    { q: "What makes it a container?", a: "Two things Linux can do. Namespaces give the process its own view of process IDs, network and files. Cgroups limit its CPU and memory. The kernel is the host's. [[man-ns man-cg]]" }
+    { q: "What makes it a container?", a: "Two things Linux can do. Namespaces give the process its own view of process IDs, network and files. Cgroups limit its CPU and memory. The kernel is the host's. [[man-ns man-cg]]" },
+    { q: "In a multi-stage build, can one stage start from another?", a: "Yes. A `FROM` can name an earlier stage, so the new stage picks up where that one left off, and `COPY --from=NAME` takes only some files from it. `docker build --target NAME` stops at one stage, such as a test stage, and BuildKit builds only the stages that one needs. [[d-multi]]" },
+    { q: "Write a Dockerfile for a React app.", a: "Two stages. The first starts from a Node image, copies the package files, installs the packages, then copies the code and runs the build. The second starts from nginx and copies only the build folder from the first stage, so Node and the source code stay out of the image. For a single-page app, nginx needs `try_files $uri $uri/ /index.html;`, so a deep link with no file of its own falls back to index.html. [[d-multi nginx-try]]" },
+    { q: "Where do the images live?", a: "In a registry, such as Docker Hub or the cloud's own one. `docker push` sends an image there, and a server or a cluster pulls it by name and tag. `docker run` pulls the image first if the machine doesn't have it. [[d-overview d-engine]]" }
   ], [
     "**The cache.** `COPY` is checked by the content and the permissions of the files, so a new date alone changes nothing. `RUN` is checked by the text of the command. [[d-inval]]",
     "**Copy-on-write.** The first time a container changes a file from the image, the whole file is copied into its own layer. So files with many writes belong on a volume. [[d-overlay]]",

@@ -1,4 +1,4 @@
-# Site subject ids (from site/data/subjects.js, read 2026-12-23)
+# Site subject ids (from site/data/subjects.js, read 2026-12-23, refreshed after 12:56 changes)
 
 Link form: site/subject.html?id=ID. Group headings are not subject pages; only the ids in the lists are.
 
@@ -11,6 +11,7 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - limit: When the questions go deeper than you know -- Say what you know, where it ends, and how you would find out the rest.
 - tech-talk: The technical talk without code -- Say how an order gets from a click into a dashboard, and where it can get lost.
 - ai-tools: AI tools, in the interview and at work -- Say how you use AI, how you check its answers, and ask for the rules before a round.
+- worktools: Tools in the posting that you have not used -- Say plainly what you have used, explain how the named tool works, and tie it to a tool you know.
 - takehome: Take-home work and trial days -- Plan the hours, hand in something small that works, and defend every choice in it.
 - tests: Online tests -- Know which kinds there are, and practice the kind that the recruiter names.
 - questions: Your questions to them -- Ask three questions that only somebody who prepared would ask.
@@ -29,11 +30,26 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - rounds-dc: Data center interviews -- Know what planners and technicians are asked, and in which order.
 - rounds-it: County IT interviews: the application, the panel and the checks -- Know how a county screens the application, runs the panel and checks references, and prepare for each.
 
+## First calls, agencies and offers (group hire)
+- hire-intro: Tell me about yourself -- Say who you are in about 60 seconds, in three parts, with one version for each kind of job you apply to.
+- hire-manager: The hiring manager screen -- Walk through one project in depth, say why this team, and show how you work.
+- hire-leaving: Why you left, and what you have done since -- Explain a layoff or a gap, and your freelance work, in a few true sentences, then move on to this job.
+- hire-fit: A new kind of job, less pay, or "overqualified" -- Give the pull toward the new work, proof that you have done some of it, and a reason to stay.
+- hire-auth: Work authorization and citizenship -- Answer the two authorization questions, say where citizenship is really required, and handle a question that should not be asked.
+- hire-agency: Staffing agency calls, contracts and rates -- Ask four questions before you give a rate, compare W2, 1099 and corp-to-corp, and turn any hourly rate into a salary.
+- hire-rtr: Agency submissions and your personal data -- Confirm a right to represent only for one named job, avoid a duplicate submission, and keep your SSN and ID copies until after an offer.
+- hire-pay: The pay question, Virginia's pay law and market pay -- Ask for the range first, give a narrow range inside it, and know what a Virginia employer must post.
+- hire-offer: Negotiating and comparing offers -- Ask once for one number with a reason, compare offers on one year of cash, and value startup options at zero.
+- hire-checks: From the offer to your first day -- Get the offer in writing, ask for time, and know your rights in the background check, the reference calls and Form I-9.
+- hire-follow: Thank-you notes and follow-up -- Send a short note the same day, and follow up at the right times without pestering.
+- hire-mandarin: Interviews in Mandarin, and at Taiwanese and Chinese firms -- Know how these firms interview, pass a short check in Mandarin, and use the technical terms of Taiwan or the mainland.
+
 ## Working with customers (group customer)
 - roleplay: The interviewer plays the customer -- Take a complaint, ask the right questions, and keep the customer calm while you search.
 - reply: First reply, updates and handover -- Write a first reply that names the problem, the next step and the time of the next message.
 - writing: Written answers and ticket exercises -- Write an answer that a tired customer understands, and that needs no second one.
 - angry: Angry customers, and saying no -- Stay on the problem, own what is yours, and refuse a risky request with a better offer.
+- advise: Consulting, scope, and feedback to the product team -- Handle a request beyond the contract, turn down a bad idea with options, and bring a customer need to the product team with evidence.
 - explain: Explain it in plain words -- Explain a technical fault to somebody without a technical job, in under a minute.
 - discovery: Discovery: what does the customer need? -- Run a first talk that ends with the problem, its cost, the people who decide, and a next step.
 - demo: The mock demo -- Show one thing that solves their problem in the time you have, and recover when it breaks.
@@ -103,6 +119,7 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - compute: Auto Scaling, AMIs and Elastic Beanstalk -- Say why a group replaces its servers again and again, and how a new image goes live.
 - aws-news: What changed at AWS lately -- Spot advice that is out of date.
 - azure: Azure operations -- Name the Azure parts that match the AWS ones you know.
+- gcp: Google Cloud for an AWS person -- Name the Google Cloud match for the AWS services you know, and the differences in projects, service accounts and the network.
 
 ## Deployment, containers and pipelines (group ship)
 - deploy: Deployment: the quick review and three core questions -- Answer the three core questions on Terraform, Lambda and a failed release out loud.
@@ -157,6 +174,7 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - code-data: Practical code on messy data -- Read a messy file, join and count it, and talk while you work.
 - code-puzzle: Algorithm puzzles and small functions -- Get from a slow idea to a better one out loud, with a few patterns.
 - code-read: Read and repair code you did not write -- Read an error from the right end, and find the bug in twenty lines.
+- langs: Languages in the posting that you do not use yet -- Answer "do you know Java?" honestly, and explain the main ideas of Java, JavaScript and Go in plain words.
 - scripts: Log files and small scripts -- Count errors in a log with one line of shell, and write a script that fails safely.
 
 ## System and solution design (group design)
@@ -210,4 +228,6 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - growth-ops: Growth operations at a government contractor -- Explain pipeline reviews, win rate by count and by value, PWin, gate reviews, color teams and federal award data.
 - payments: Payment networks -- Follow the money of one card payment, and say who earns what.
 - credit: Credit and fraud risk -- Explain delinquency, default and loss, read a table by year of origin, and say what a score cutoff trades away.
+- health: Healthcare data and privacy rules -- Say what HIPAA covers, what you do when patient data turns up in a ticket or a log, and what HL7 and FHIR are.
+- adtech: Ad tech: the auction, the impression and two counts that disagree -- Say how one ad gets shown, work out fill rate and eCPM, and find why two impression counts differ.
 - gov: Public sector data -- Say which rules apply to personal data, and where a denominator comes from.

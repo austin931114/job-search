@@ -658,7 +658,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cluster insights"
     ],
     "short": "Checks EKS runs on a cluster for problems the next Kubernetes version would cause, such as calls to APIs that it removes.",
-    "more": "They refresh every 24 hours. For now they warn, and do not block an upgrade.",
+    "more": "They refresh every 24 hours, and you can also refresh them by hand. As of December 2026 they warn and don't block an upgrade, because AWS paused the rule that would have needed `--force`. After an upgrade, rollback readiness insights with ERROR status do block a rollback, unless you add `--force`.",
     "topics": [
       "containers"
     ],
@@ -681,7 +681,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "version rollback"
     ],
-    "short": "Since July 2026, an EKS cluster can go back to the previous minor version within 7 days of an in-place upgrade.",
+    "short": "An EKS cluster can go back to the previous minor version within 7 days of an in-place upgrade.",
     "more": "Roll back the managed node groups first. Add-ons are not rolled back. It is not possible after the automatic upgrade at the end of extended support.",
     "see": [
       "eks-extended-support"
@@ -708,7 +708,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "extended support"
     ],
-    "short": "12 more months of support for a Kubernetes version after its 14 months of standard support, at a higher price per cluster.",
+    "short": "12 more months of support for a Kubernetes version after its 14 months of standard support, at a higher price per cluster (as of December 2026).",
     "more": "When it ends, EKS upgrades the control plane by itself, without notice. Nodes and add-ons are not upgraded.",
     "topics": [
       "containers"

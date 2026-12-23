@@ -55,7 +55,7 @@
         { q: "Why did you choose this tool?", a: "What else you looked at, and one thing about it that you regret." },
         { q: "How did you measure that number?", a: "Where it comes from, from when to when, and what it doesn't show." },
         { q: "Introduce yourself in under a minute.", a: "Three sentences: what you do and for how long, one result with a number, and why this job. Then stop, and let them choose where to go. Practice it with a timer. The one-minute version is harder to write than the two-minute one." },
-        { q: "What do you do day to day in your current or last job?", a: "Three real tasks, in the order of the time they take, each with its tool. Expect them to pick one and go technical. In Microsoft support reports, the day-to-day question opened the technical round, and the next question was how you'd troubleshoot that work. [[r_qtsec]] So name only tasks that you can go deep on." }
+        { q: "What do you do day to day in your current or last job?", a: "Three real tasks, in the order of the time they take, each with its tool. Expect them to pick one and go technical. In a 2024 Microsoft support report, this question opened the technical round, and in an older one it led straight into how you'd troubleshoot sign-in problems. [[r_qtsec]] So name only tasks that you can go deep on." }
       ],
       deep: [
         "One page for each project, five lines: what it was for, my part, one fault, one number, one thing I'd do differently.",
@@ -85,8 +85,8 @@
       next: [
         { q: "What would you do differently today?", a: "One concrete thing, and a time when you've done it since." },
         { q: "What exactly did they say?", a: "The real words, if you remember them. It makes the story yours." },
-        { q: "Tell me about a conflict with a colleague.", a: "Pick a disagreement about the work, not about a person: a design, a priority, a deadline. Say what each side wanted, and why theirs made sense too. Then what settled it: data, a small test, or asking the person who decides. End with how you work together now. Google, Meta and Bloomberg reliability loops and IT panels asked this in 2024 to 2026, and a Google round on this kind of question ran to about ten of them: conflict, ownership, unclear goals, hard decisions. [[r_qsre r_qit]]" },
-        { q: "Tell me about a time you had little help, or worked on your own.", a: "Show how you got unstuck without waiting: what you read, what you tried, whom you asked, and when. Name the moment you did ask, because on your own doesn't mean never asking. Datadog support and an Apple reliability team asked this in 2024 and 2025. [[r_qtsed r_qsre]]" },
+        { q: "Tell me about a conflict with a colleague.", a: "Pick a disagreement about the work, not about a person: a design, a priority, a deadline. Say what each side wanted, and why theirs made sense too. Then what settled it: data, a small test, or asking the person who decides. End with how you work together now. Google, Meta and Bloomberg reliability loops and a desktop support interview asked this in 2024 to 2026. One Google round of this kind ran to about ten questions: conflict, ownership, unclear goals, hard decisions. [[r_qsre r_qit]]" },
+        { q: "Tell me about a time you had little help, or worked on your own.", a: "Show how you got unstuck without waiting: what you read, what you tried, whom you asked, and when. Name the moment you did ask, because on your own doesn't mean never asking. Datadog support asked this in 2024, and a county IT panel in 2025. [[r_qtsed r_qit]]" },
         { q: "Our values are on our website. Tell me about a time you showed one of them.", a: "Before the interview, write each value next to one of your stories. In the answer, name the value in the first sentence, tell the story in STAR order, and end with what it changed. Etsy's reliability loop had a round tied to its core values. [[r_qsre]]" }
       ],
       deep: [
@@ -103,7 +103,7 @@
       own: "Choose news that was partly your fault. It shows more than news from somebody else." },
 
     { id: "y-reflect", group: "you", imp: "more", title: "Stories that end in what you learned: mistakes, feedback, growth mindset", terms: ["star-method", "star-r", "growth-mindset"],
-      what: "Some questions want the lesson more than the success: a time you were wrong, missed a target, got hard feedback, or had to change course. Microsoft's careers page asks candidates to answer in STAR(R) order: Situation, Task, Action, Result and Reflection. It names growth mindset among the traits it looks for, and describes it as true learners who pick up new skills fast. [[e_mstips]] In the reports collected for this site, questions like these came from Meta, Microsoft, Google, MongoDB and IT panels. [[r_qsre r_qtam r_qit]]",
+      what: "Some questions want the lesson more than the success: a time you were wrong, missed a target, got hard feedback, or had to change course. Microsoft's careers page asks candidates to answer in STAR(R) order: Situation, Task, Action, Result and Reflection. It names growth mindset among the traits it looks for, and describes it as true learners who pick up new skills fast. [[e_mstips]] In the reports collected for this site, questions like these came from Meta, Microsoft, Google, Capital One and an IT employer in 2024 to 2026. [[r_qsre r_qtam r_qdev r_qit]]",
       breaks: [
         "A mistake that was really someone else's, or one so small that it says nothing.",
         "The story ends at the result. The Reflection is what they listen for: what you've done differently since.",

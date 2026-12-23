@@ -385,10 +385,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Since July 2026, EKS can roll a cluster back to the previous minor version within 7 days of an in-place upgrade. Roll back the managed node groups first. Add-ons are not rolled back. After 7 days, the way back is a new cluster and a migration.",
+    "e": "EKS can roll a cluster back to the previous minor version within 7 days of an in-place upgrade. Roll back the managed node groups first. Add-ons are not rolled back. After 7 days, the way back is a new cluster and a migration.",
     "w": [
       "",
-      "That was true before July 2026.",
+      "That was true before EKS added rollback. Now a cluster can go back one minor version.",
       "The window is 7 days, and only to the previous minor version.",
       "A control plane upgrade cannot be paused or stopped once it starts."
     ],

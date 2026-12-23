@@ -56,7 +56,7 @@
       deep: [
         "**The default window stops early.** In PostgreSQL and most other databases, a window with an `ORDER BY` and no frame runs from the start of the group to the last row that ties with the current one. That is why `last_value` often returns the current row's value there. [[pg-window]] Snowflake is different: its `LAST_VALUE` covers the whole window by default. [[sf-lastvalue]] Write `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`, and it is right in both. Amazon Redshift does not accept a running total without a frame. [[rs-sum]]",
         "**`NOT IN` and nulls.** If the list contains a null and there is no match, `NOT IN` returns null, never true. [[pg-sub]] On the example, `NOT IN` returned 0 rows and `NOT EXISTS` returned the correct 2 (tested).",
-        "**`QUALIFY`** filters on a window function after it has been computed. [[sf-qualify]] DuckDB accepts it too (tested). Amazon Redshift has it as well, and wants a table alias when `QUALIFY` comes right after `FROM`, as in `FROM raw r QUALIFY ...`. [[rs-qualify]] PostgreSQL and SQLite do not have it. There, put the window function in a CTE and filter outside.",
+        "**`QUALIFY`** filters on a window function after it has been computed. [[sf-qualify]] DuckDB accepts it too (tested). Amazon Redshift has it as well, and wants a table alias when `QUALIFY` comes right after `FROM`, as in `FROM raw r QUALIFY ...`. [[rs-qualify]] Apache Spark SQL has it from version 4.2.0 (July 2026). [[spark-420]] PostgreSQL and SQLite do not have it. There, put the window function in a CTE and filter outside.",
         "**`LAG`** looks back one row by default and returns null when there is no earlier row. [[pg-window]] It looks back one row, not one month, so a missing month gives a wrong comparison. See the exercise \"Month over month with a missing month\".",
         "**A key may not be enforced.** Amazon Redshift treats primary keys as hints for its planner. If a key is not really unique, even `SELECT DISTINCT` might return repeats. [[rs-keys]] Test keys yourself.",
         "**Distinct counts do not add up over time.** The example has 2 drivers in October and 3 in November, but 3 in total, not 5 (tested)."
@@ -172,7 +172,7 @@
             ],
             [
               "Snowflake",
-              "Time the warehouse runs. Credits per hour on first-generation (Gen1) warehouses: XS 1, S 2, M 4, L 8, XL 16. [[sf-wh]] In most regions a new standard warehouse is now Gen2 by default, and Gen2 has its own rates [[sf-gen2]]",
+              "Time the warehouse runs. Credits per hour on first-generation (Gen1) warehouses, as of December 2026: XS 1, S 2, M 4, L 8, XL 16. [[sf-wh]] In most regions a new standard warehouse is now Gen2 by default, and Gen2 has its own rates [[sf-gen2]]",
               "Billed per second, with at least 60 seconds at each start [[sf-wh]]"
             ]
           ] }
@@ -358,12 +358,13 @@
           head: ["Tool", "Where the metric lives"],
           rows: [
             ["Looker", "A measure in a LookML view [[lk-terms]]"],
-            ["Power BI", "A DAX measure in the semantic model [[dax-over]]"],
+            ["Power BI", "A DAX measure in the semantic model [[dax-over]]. Since November 2026, semantic views (in preview) also define shared metrics once [[pbi-new]]"],
+            ["Tableau", "Tableau Semantics, the semantic layer of Tableau Next (2025) [[tab-next]]"],
             ["dbt", "YAML next to the model, run by MetricFlow [[dbt-metrics]]"],
             ["Snowflake", "A semantic view, stored in the database [[sf-sem]]"],
             ["Databricks", "A metric view in Unity Catalog [[dbx-metric]]"]
           ] },
-        { title: "dbt metrics that were run (dbt 1.12 format, tested)",
+        { title: "dbt metrics that were run (dbt 1.12 format, tested in December 2026)",
           code: "models:\n  - name: fct_sessions\n    semantic_model:\n      enabled: true\n    agg_time_dimension: started_on\n    columns:\n      - name: session_id\n        entity: {type: primary, name: charging_session}\n      - name: station_id\n        entity: {type: foreign, name: station}\n      - name: started_on\n        granularity: day\n        dimension: {type: time}\n    metrics:\n      - name: charging_revenue\n        type: simple\n        agg: sum\n        expr: fees\n      - name: energy_kwh\n        type: simple\n        agg: sum\n        expr: kwh\n      - name: revenue_per_kwh\n        type: ratio\n        numerator: charging_revenue\n        denominator: energy_kwh",
           note: "The project also had a daily time table, called a time spine, and a semantic model on `dim_stations` with `city` as a dimension." }
       ],
@@ -388,13 +389,13 @@
         { q: "Who should own a metric?", a: "The team that makes decisions with it. The data team owns the code." }
       ],
       q: "What is a semantic layer, and why would a company want one?",
-      a: "A semantic layer is one place where each business number is defined in code. Without it, finance, product and a dashboard can each write their own version of revenue and end up with three answers. With it, you define revenue once, say what it can be grouped by, and every tool uses that definition. The tool writes the SQL. LookML does this for Looker. Power BI has semantic models, and dbt, Snowflake and Databricks each have their own version. It also helps AI tools, because they can use a defined metric instead of guessing at joins. But the tool is the easy part. The hard part is agreeing on the rules: what counts, which date, whether refunds are in, and who owns it. I write that down first, get the owner to agree, and then put it in code.",
+      a: "A semantic layer is one place where each business number is defined in code. Without it, finance, product and a dashboard can each write their own version of revenue and end up with three answers. With it, you define revenue once, say what it can be grouped by, and every tool uses that definition. The tool writes the SQL. LookML does this for Looker. Power BI has semantic models, Tableau has Tableau Semantics, and dbt, Snowflake and Databricks each have their own version. It also helps AI tools, because they can use a defined metric instead of guessing at joins. But the tool is the easy part. The hard part is agreeing on the rules: what counts, which date, whether refunds are in, and who owns it. I write that down first, get the owner to agree, and then put it in code.",
       basis: "know",
-      s: "lk-what pbi-star dbt-metricflow sf-sem dbx-metric",
+      s: "lk-what pbi-star dbt-metricflow sf-sem dbx-metric tab-next",
       deep: [
         "**Result:** Ashburn 0.5333, Reston 0.4286, Fairfax 0.4000, overall 0.4818 (tested). MetricFlow summed the top and bottom before dividing, and turned a zero bottom into null (tested).",
         "**Five metric types:** simple, ratio, derived, cumulative and conversion. [[dbt-metrics]]",
-        "**Older examples look different.** This layout needs dbt 1.12 or later, where simple metrics replaced measures. [[dbt-semantic]] Check the version when you copy a tutorial.",
+        "**Older examples look different.** As of December 2026, this layout needs dbt 1.12 or later, where simple metrics replaced measures. [[dbt-semantic]] Check the version when you copy a tutorial.",
         "**Entity types** are primary, foreign, unique and natural. [[dbt-semantic]]",
         "**Distinct counts** cannot be added across groups or months. The layer has to count again from the detail rows. In the example, 2 drivers plus 3 drivers is 3 people (tested).",
         "**AI use.** Snowflake says its Cortex Agents read the semantic view and write SQL from it. [[sf-sem]] A wrong definition then spreads to every answer."

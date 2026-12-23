@@ -376,3 +376,60 @@ Role codes here: Ctrl for project controls, scheduler, planner and cost roles; P
 | O14 | A scenario on resolving a work issue | Behavioral | pm-j01 to pm-j08 | Covered | |
 | O15 | Your program management experience (B) | Behavioral | pm-s01 | Covered | |
 | O16 | Program sense: phases, workstreams, stakeholders, maturity; cooling and fire systems | DC industry | pm-dcbuild; dcc-cooling | Shallow | Fire protection has one passing hit |
+
+## 3. Roll-ups
+
+Counted rows only: the 106 dated pm-tpm rows and the 135 C and R rows. The 65 undated pm-tpm items and the 16 O rows are shown on their own lines and are not in any total.
+
+### 3a. Per input file
+
+| File and rows | Rows | Covered | Shallow | Missing |
+|---|---|---|---|---|
+| pm-tpm, dated rows 1 to 106 | 106 | 61 | 39 | 6 |
+| pm-tpm without the 6 borderline-date rows (16, 36, 70, 83, 84, 85) | 100 | 58 | 36 | 6 |
+| controls-dc, C rows (candidate reports) | 98 | 65 | 31 | 2 |
+| controls-dc, R rows (recruiter guides and a vendor list) | 37 | 15 | 17 | 5 |
+| controls-dc, C and R together | 135 | 80 | 48 | 7 |
+| **Both files, counted** | **241** | **141** | **87** | **13** |
+| Not counted: pm-tpm undated and older items | 65 | 42 | 17 | 6 |
+| Not counted: controls-dc O rows | 16 | 13 | 2 | 1 |
+
+- The 3 Amazon rows (88, 105, 106) are all Covered.
+- Behavioral rows: in pm-tpm, 28 rows (25 Covered, 1 Shallow, 2 Missing); in controls-dc, 18 rows (15 Covered, 1 Shallow, 2 Missing). In 12 counted rows the match is a prompt of another role (marked Flag).
+- The 13 Missing rows: pm-tpm 13 (master data management), 15 and 30 (product sense), 19 (shortest path and arrival time), 40 (switching programs and depth), 59 (deciding alone); controls C82 and C83 (leadership and management style), R18 to R21 (commissioning test procedures, failed tests, deficiencies, test disputes), R33 (Integrated Baseline Review).
+
+### 3b. Per role group
+
+| Role group | Rows | Covered | Shallow | Missing |
+|---|---|---|---|---|
+| TPM (pm-tpm) | 90 | 51 | 33 | 6 |
+| Program and project manager (pm-tpm) | 15 | 9 | 6 | 0 |
+| Implementation project manager (pm-tpm, dated) | 1 | 1 | 0 | 0 |
+| Project controls and scheduler (C01 to C71, R12 to R16, R23 to R27, R31 to R37) | 88 | 55 | 32 | 1 |
+| Procore (C72 to C74) | 3 | 2 | 1 | 0 |
+| Data center (C75 to C98, R01 to R11, R17 to R22, R28 to R30) | 44 | 23 | 15 | 6 |
+
+The implementation group has only one dated row. Its 11 undated items (U24 to U34) score 7 Covered and 4 Shallow; all 4 Shallow ones are data migration or the first 90 days.
+
+### 3c. Per source strength
+
+| Source | Rows | Covered | Shallow | Missing |
+|---|---|---|---|---|
+| pm-tpm candidate report (Glassdoor, Medium, Blind) | 17 | 11 | 5 | 1 |
+| pm-tpm candidate experience on a vendor site | 28 | 17 | 9 | 2 |
+| pm-tpm practitioner blog | 1 | 0 | 1 | 0 |
+| pm-tpm vendor question list | 60 | 33 | 24 | 3 |
+| controls-dc candidate rows (C) | 98 | 65 | 31 | 2 |
+| controls-dc recruiter guides (R01 to R30) | 30 | 10 | 16 | 4 |
+| controls-dc vendor list (R31 to R37) | 7 | 5 | 1 | 1 |
+| **All candidate-sourced rows** | **144** | **93** | **46** | **5** |
+| **All vendor and recruiter rows** | **97** | **48** | **41** | **8** |
+
+Candidate-sourced questions are Covered 65 percent of the time; vendor and recruiter questions 49 percent. The recruiter guides drill deeper follow-ups (forecast reconciliation, commissioning, forecast defense), and that is where the site is thinnest.
+
+### 3d. Depth, in the terms of depth-standards-and-postings.md
+
+- The site reaches depth 3 (calculate by hand) for the critical path, float, earned value, PUE and rack power: worked examples plus quizzes.
+- P6 stays at depth 2 (explain). No item reaches depth 4 (do it in the tool), which C11, C41, C43, C51 and R24 expect.
+- Cost forecasting reaches depth 3 for EAC formulas, but not depth 5 (judge trade-offs) for reconciling commitments, escalation and contingency, which R09, R23, R26 and R27 ask.
+- TPM system design gets depth 2 to 3 building blocks but no depth 5 worked prompt with trade-offs.
