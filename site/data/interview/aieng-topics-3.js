@@ -291,6 +291,7 @@
       why: "Asked once, at Point72, as an AI system design round: design a scalable recommendation system that uses AI. The candidate wrote afterwards that they should have covered how to evaluate it and the scaling trade-offs (AI-032) [[point72]]. Tagged Less important: 1 row in our count. If it comes up, those two parts are the ones to cover.",
       what: "Large recommenders work in stages. Candidate generation cuts a huge catalog to a few hundred items, a scoring model ranks those, and re-ranking applies rules such as variety and freshness [[g_recs]]. AI comes in through embeddings of users and items, the ranking model, and sometimes an LLM that cleans up item text or explains a pick.",
       terms: ["embedding", "hnsw", "recall-at-k", "ab-test", "data-leakage"],
+      see: "design#t-mlsystem",
       table: { head: ["Stage", "What it does", "How you check it"], rows: [
         ["Candidate generation", "Cuts millions of items to a few hundred, fast: nearest neighbors on embeddings, plus simple sources such as bestsellers", "Recall at k: are the items the user later bought among the candidates?"],
         ["Scoring", "A more precise model ranks the candidates and picks about 10 to show [[g_recs]]", "NDCG at k on a later week of data"],

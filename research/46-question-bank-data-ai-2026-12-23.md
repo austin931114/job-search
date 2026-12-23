@@ -83,7 +83,7 @@ The fill ran in passes. "After the first fill" is the count in section 5 of each
 | Bank | Scored | Before C/S/M | After the first fill C/S/M | Final C/S/M | Coverage file |
 |---|---|---|---|---|---|
 | SQL | 86 | 52/31/3 | 79/7/0 | 86/0/0 | [coverage-sql][c-sql] |
-| Python and coding | 93 | 19/62/12 | 53/40/0 | 91/2/0 | [coverage-python-coding][c-py] |
+| Python and coding | 93 | 19/62/12 | 53/40/0 | 93/0/0 | [coverage-python-coding][c-py] |
 | Statistics and cases | 125 | 31/81/13 | 108/17/0 | 125/0/0 | [coverage-stats-cases][c-st] |
 | Data engineering | 71 | 21/50/0 | 64/7/0 | 71/0/0 | [coverage-data-engineering][c-de] |
 | AI and LLM | 114 | 51/37/26 | 91/21/2 | 106/8/0 | [coverage-ai-llm][c-ai] |
@@ -105,11 +105,11 @@ A row can count under several topics, so the row counts add up to more than 594.
 | # | Topic | Rows | Covered before | Covered now | Shallow | Not scored | Status |
 |---|---|---|---|---|---|---|---|
 | 1 | Business and profit cases | 44 | 6 | 33 | 0 | 11 | Covered |
-| 2 | AI-assisted coding rounds | 39 | 10 | 36 | 1 | 2 | PY-079 open |
+| 2 | AI-assisted coding rounds | 39 | 10 | 37 | 0 | 2 | Covered |
 | 3 | Power BI, Tableau and dashboards | 35 | 13 | 31 | 0 | 4 | Covered |
 | 4 | SQL joins, NULLs, fan-out and dedup | 33 | 23 | 32 | 0 | 1 | Covered |
 | 5 | Metrics: define, diagnose a drop, product cases | 33 | 15 | 29 | 0 | 4 | Covered |
-| 6 | Practical builds (small service, API client, in-memory store, parser) | 30 | 9 | 28 | 1 | 1 | PY-002 open |
+| 6 | Practical builds (small service, API client, in-memory store, parser) | 30 | 9 | 29 | 0 | 1 | Covered |
 | 7 | Agent design and agent failures | 28 | 16 | 26 | 0 | 2 | Covered |
 | 8 | SQL totals by group (GROUP BY, HAVING, ratios, share of total) | 27 | 20 | 27 | 0 | 0 | Covered |
 | 9 | RAG design, chunking and debugging | 27 | 16 | 26 | 1 | 0 | AI-051 open (lab only) |
@@ -118,15 +118,15 @@ A row can count under several topics, so the row counts add up to more than 594.
 | 12 | Statistics: probability, regression, distributions | 26 | 4 | 24 | 0 | 2 | Covered |
 | 13 | A/B test design and pitfalls | 26 | 9 | 26 | 0 | 0 | Covered |
 | 14 | LLM evals, judges, hallucination and guardrails | 26 | 14 | 25 | 0 | 1 | Covered |
-| 15 | Algorithms: graphs, heaps, two pointers, recursion | 24 | 2 | 23 | 1 | 0 | PY-079 open |
+| 15 | Algorithms: graphs, heaps, two pointers, recursion | 24 | 2 | 24 | 0 | 0 | Covered |
 
 **1. Business and profit cases.** Covered: all 33 scored rows. 9 of the 11 unscored rows are Capital One case reports with no date; the other 2 describe a round, not a question: a Capital One Power Day with four cases (ST-113) and a case from a Prosper hiring manager (ST-128). Before, only 6 were Covered.
 - **Where:** [the statistics, tests and cases guide](../site/interview.html?guide=analytics): `analytics#c-breakeven` (break-even and profit, with the numbers read aloud), `c-cannibal`, `c-return`, `c-capacity`, `c-deals`, `c-ev`, `c-income`, `c-card`, `rd-capone`, `rd-takehome`; drills `p18`, `p22`, `p56` to `p60` and `p63` (the cost and benefit of fixing a fee bug, ST-117, added in the review of 2026-12-23); and the exercise `ana-m08` (a weighted average and a mix shift).
 - **Follow-ups:** work out the profit or break-even, then say how sensitive it is to the inputs, then name the risks and levers, then go or no-go, sometimes with a test ([stats-cases][b-st]). Break-even means the volume at which revenue just covers costs.
 
-**2. AI-assisted coding rounds.** You code with an AI tool, then explain and check what it wrote. 36 of 37 scored rows Covered. PY-079 is Shallow: a maze with keys and doors plus a suffix problem, with AI allowed. `coding#bfs` and drill `p40` cover the maze, but the site has no suffix or trie item. The title is senior level, which the owner skips.
+**2. AI-assisted coding rounds.** You code with an AI tool, then explain and check what it wrote. Covered: all 37 scored rows. The last one open was PY-079: a maze with keys and doors plus a suffix problem, with AI allowed. `coding#bfs` and drill `p40` cover the maze, and drill `p87`, added in the review of 2026-12-23, covers the suffix part with a backward trie. The title is senior level, which the owner skips, so `p87` is Less important.
 - **Where:** `coding#airound` (a timed round with an AI assistant allowed), `aitasks`, `debugrepo`, `review`, `stages`, `service`, `apibuild`, `classes`; drills `p66` to `p69` and `p72` to `p74`.
-- **Follow-ups:** how did you check the AI's code, then a new requirement or operator, then add tests and explain each change ([python-coding][b-py]). 34 of the 36 rows with this tag in the Python bank are software engineer rows.
+- **Follow-ups:** how did you check the AI's code, then a new requirement or operator, then add tests and explain each change ([python-coding][b-py]). 32 of the 36 rows with this tag in the Python bank name a software engineer title, 2 are AI engineer rows, and 2 are rounds open to several engineering roles (Canva, AngelList).
 
 **3. Power BI, Tableau and dashboards.** Covered: all 31 scored rows. A review on 2026-12-23 closed the last two:
 - **BI-102:** the follow-up "a Tableau visual that Power BI lacks" is answered in `bi#tableau`: the box plot, which Power BI has only as a custom visual. The migration itself is covered by `dai-bi-15` and `bi#service`.
@@ -142,7 +142,7 @@ A row can count under several topics, so the row counts add up to more than 594.
 - **Where:** `analytics#pr-drop` (diagnosing a metric drop), `pr-success`, `pr-case`, `pr-north`, `ab-network`; `dataeng#method`.
 - **Follow-ups:** a North Star metric (the one number that tracks the value users get), then how to define success, then guardrail metrics that must not get worse, then defend a trade-off between them ([stats-cases][b-st]).
 
-**6. Practical builds.** A small service, an API client, an in-memory store or a parser, built live. 28 of 29 scored rows Covered. PY-002 is Shallow: a Stripe round where drawing the route on a map took the candidate the most time. Reading the docs and calling the API are covered.
+**6. Practical builds.** A small service, an API client, an in-memory store or a parser, built live. Covered: all 29 scored rows. The last one open was PY-002: a Stripe round where drawing the route on a map took the candidate the most time. Reading the docs and calling the API were covered, and the review of 2026-12-23 added the drawing step to a follow-up in `coding#apibuild` (matplotlib, or a text map, then a check of the output).
 - **Where:** `coding#service`, `apibuild`, `api`, `stages`, `lru`, `ratelimit`; drills `p43`, `p54`, `p65`, `p76`; `aieng#d-live`.
 - **Follow-ups:** more parts are added, then a harder level such as login, then a talk about scaling ([python-coding][b-py]).
 
@@ -183,8 +183,8 @@ A row can count under several topics, so the row counts add up to more than 594.
 - **Where:** `aieng#e-offline`, `e-online`, `e-judge`, `e-halluc`, `e-regress`, `d-monitor`, `ps-govern`, `a-secure`, `ps-metrics`.
 - **Follow-ups:** how do you check an answer, then grade retrieval and the answer separately, then how big the eval set should be, then the eval pipeline, then benchmarks, then production metrics. No US candidate report names an LLM-as-judge (a model that grades another model's answers) or prompt injection ([ai-llm][b-ai]). The site still teaches both, because postings name them.
 
-**15. Algorithms: graphs, heaps, two pointers, recursion.** 23 of 24 Covered. PY-079 is the same senior-level row as in topic 2.
-- **Where:** `coding#bfs`, `heap`, `twoptr`, `window`, `intervals`, `backtrack`, `tree`, `greedy`, `hashmap`, `lru`; drills `p10`, `p11`, `p40`, `p44`, `p47`, `p48`, `p53`, `p56`, `p75`.
+**15. Algorithms: graphs, heaps, two pointers, recursion.** Covered: all 24. PY-079, the same senior-level row as in topic 2, was closed by drill `p87`.
+- **Where:** `coding#bfs`, `heap`, `twoptr`, `window`, `intervals`, `backtrack`, `tree`, `greedy`, `hashmap`, `lru`; drills `p10`, `p11`, `p40`, `p44`, `p47`, `p48`, `p53`, `p56`, `p75`, `p87`.
 - **Follow-ups:** the time and space cost, then a faster bound such as O(n log k) with a heap, then write it in SQL, then a bigger version of the same puzzle, such as more robots or a larger map ([python-coding][b-py]). An LRU cache (keep recent items, and drop the least recently used one when full) is the most repeated named problem.
 
 Topics 16 to 27 are fully Covered except one. LLM basics (20 rows) has 4 Shallow lab-only rows: AI-051, AI-056 (RoPE, the way some models encode word position), AI-085 (a custom attention variant with its cost) and AI-088. Excel (13 rows) is Covered since the review on 2026-12-23 added `dai-ex-13` for BI-107 (blank IDs when you flag duplicates). The others are fully Covered: stakeholders and numbers that disagree (24 rows), data models (23), SQL dates and retention (22), requirements and Agile (21), Python dicts and strings (19), SQL window functions (18), Python classes (15), data engineering take-homes and tools (14), debugging an existing repo (13), and AI product sense (12).
@@ -204,9 +204,9 @@ The full list is in [site-changes][changes]. Four new interview guides:
 - **Every topic** has an opening question, a spoken model answer of 75 to 225 words, and a chain of 2 to 5 follow-ups with short answers (most have 3 or 4).
 - **What was run.**
   - Every SQL answer was run in SQLite or PostgreSQL 16.
-  - Every Python answer was run in Python 3.14.2.
-  - pandas and NumPy answers were run in pandas 2.2.2 and NumPy 1.26.4 on Python 3.12.4. They were also checked with pandas 3's string and copy-on-write options switched on.
-- **What was not run.** PySpark code, FastAPI and SQLModel code, and Snowflake task graphs and REVOKE statements. The guides label these "checked against the docs, not run".
+  - Every Python answer was run in Python 3.14.2. The review of 2026-12-23 also ran the pytest, pydantic, FastAPI and SQLModel code there (pytest 9.2.0, pydantic 2.14.4, FastAPI 0.168.4 under uvicorn 0.58.0, SQLModel 0.0.51).
+  - pandas, NumPy and pyarrow answers were run in pandas 3.1.2, NumPy 2.5.5 and pyarrow 27.0.0, and again in pandas 2.2.2, NumPy 1.26.4 and pyarrow 14.0.2 (review of 2026-12-23). The results matched; only the text dtype differs, `str` in pandas 3 and `object` in 2.2.2.
+- **What was not run.** PySpark code (no working Java here), and Snowflake task graphs and REVOKE statements. The guides label these "checked against the docs, not run".
 - **Topics added in the later passes:**
   - analytics: `ba-push`, `ba-notready`, `ba-leaders` and `ba-process` (stakeholders), plus the minimum detectable effect and credit outcomes that arrive late.
   - coding: `history`, `reconcile`, `service`, `apibuild` and `aitasks`.
@@ -383,7 +383,7 @@ Two items have changed since the coverage files were written. The `ana-sql` part
   - DE-043 and DE-067: they are complete only in bi-ae items.
   - 15 Python rows: their best items still lack the role tag. The subject pages link them all the same.
 - **The glossary auto-linker** links some words to the wrong term cards: "static", "region", "recovery", "endpoint" and "500". The new Excel and BI items were reworded around this; for example, they say "fixed rules" instead of "static RLS".
-- **The design guide (solutions session):** `design#t-mlsystem` and `aieng#t-d-recsys` should link to each other. The prices in `design#t-modelcost` hold only for prompts up to 100,000 tokens.
+- **The design guide (solutions session):** done on 2026-12-23. `design#t-mlsystem` and `aieng#t-d-recsys` now link to each other, and `design#t-modelcost` gives both of Claude Haiku 5.5's price levels, below and above 100,000 input tokens. The other current Claude models have one price across the whole context window.
 - **The study map:** check-data notes that the subject `db-server` is on no study sheet.
 
 Two fact problems that the coverage files found are fixed. `dai-ex-11` now names Excel for the web's Slicer Settings path. `coding#debug` now states the Hive 3.0.0 rule for dynamic partitions correctly.

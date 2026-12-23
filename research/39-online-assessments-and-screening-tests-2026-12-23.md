@@ -137,7 +137,7 @@ Criteria sells ability, personality, emotion and skills tests. The CCAT-style sp
 
 ## Wonderlic Select
 
-A 12-minute cognitive section plus untimed motivation and personality sections. The report puts it in the **More important** speed group, though no tracker employer is known to use it.
+A 12-minute cognitive section plus untimed motivation and personality sections. **Less important**: no employer in the tracker names it.
 
 | Claim | Source | Source date | Kind |
 |---|---|---|---|
@@ -147,14 +147,14 @@ A 12-minute cognitive section plus untimed motivation and personality sections. 
 
 ## Predictive Index: Cognitive and Behavioral
 
-A 12-minute Cognitive Assessment and an untimed Behavioral Assessment built on adjective lists. The first is in the **More important** speed group; the second is **Less important**.
+A 12-minute Cognitive Assessment and an untimed Behavioral Assessment built on adjective lists. The Cognitive Assessment is **More important**, because Keeper may use it (one March 2025 candidate report of 6, plus a prep site); the Behavioral Assessment is **Less important**.
 
 | Claim | Source | Source date | Kind |
 |---|---|---|---|
-| Cognitive: 50 items in 12 minutes, only correct answers count, 3 attempts (an expired one uses one), an official sample; Behavioral: two lists of 86 adjectives, about 6 minutes, untimed, unreadable past 80 picks; a 10-point fit rating since May 2026, with no new test version | [Cognitive](https://docs.predictiveindex.com/en/articles/10579885-what-is-the-pi-cognitive-assessment); [Cognitive intro](https://predictiveindex.com/learn/support/introduction-to-the-pi-cognitive-assessment); [sample](https://cogsample.predictiveindex.com/); [Behavioral](https://docs.predictiveindex.com/hire/assessments/what-is-the-pi-behavioral-assessment/); [Behavioral intro](https://www.predictiveindex.com/learn/support/introduction-to-the-pi-behavioral-assessment/); [fit](https://docs.predictiveindex.com/en/articles/14626811-5-5-2026-long-form-job-assessment-numerical-filterable-fit-ratings-enable-cog-admin-for-tpus-hire); [releases](https://docs.predictiveindex.com/en/collections/12282995-release-notes) | 2025-12-10; undated; undated; 2026-03-25; undated; 2026-05-05; 2026 | vendor doc |
-| Keeper: an adjective list and a cognitive test, and a fail may bar all Keeper jobs; postings name assessment providers | [Glassdoor](https://www.glassdoor.co.nz/Interview/Keeper-Security-Senior-Software-Engineer-Interview-Questions-EI_IE748901.0,15_KO16,40.htm); [postings](https://boards-api.greenhouse.io/v1/boards/keepersecurity/jobs?content=true) | one March 2025; live feed | candidate report (snippet only); posting |
+| Cognitive: 50 items in 12 minutes, only correct answers count; 1 attempt by default, which the employer can resend up to 2 more times (an invitation that expires unstarted, or is started and not finished, uses one); an official sample of 20 questions in 4 minutes 48 seconds, the real pace; Behavioral: the same 86 adjectives, twice, about 6 minutes, untimed, unreadable past 80 picks; since May 2026 employers can show fit as a number out of 10 and filter by a minimum (behavioral fit had a 10-point star scale before), with no change to the tests or the fit math | [Cognitive](https://docs.predictiveindex.com/en/articles/10579885-what-is-the-pi-cognitive-assessment); [Cognitive intro](https://predictiveindex.com/learn/support/introduction-to-the-pi-cognitive-assessment); [attempts](https://docs.predictiveindex.com/en/articles/11465247-allowing-and-viewing-multiple-cognitive-assessment-attempts); [sending](https://docs.predictiveindex.com/en/articles/10579881-sending-the-pi-cognitive-assessment-to-candidates); [sample](https://cogsample.predictiveindex.com/); [Behavioral](https://docs.predictiveindex.com/hire/assessments/what-is-the-pi-behavioral-assessment/); [Behavioral intro](https://www.predictiveindex.com/learn/support/introduction-to-the-pi-behavioral-assessment/); [fit](https://docs.predictiveindex.com/en/articles/14626811-5-5-2026-long-form-job-assessment-numerical-filterable-fit-ratings-enable-cog-admin-for-tpus-hire); [releases](https://docs.predictiveindex.com/en/collections/12282995-release-notes) | 2025-12-10; undated; 2026-07-17; 2026-11-23; undated; 2026-03-25; undated; 2026-05-05; 2026 | vendor doc |
+| Keeper: an adjective list and a cognitive test, and a fail may bar all Keeper jobs; a prep site names Predictive Index; postings mention assessment providers but name none | [Glassdoor](https://www.glassdoor.co.nz/Interview/Keeper-Security-Senior-Software-Engineer-Interview-Questions-EI_IE748901.0,15_KO16,40.htm); [Dataford](https://dataford.io/interview-guides/keeper-security/marketing-analytics-specialist); [postings](https://boards-api.greenhouse.io/v1/boards/keepersecurity/jobs?content=true) | one March 2025; undated; live feed | candidate report (snippet only); prep site (search summary only); posting |
 
-**Employers in the tracker:** Keeper (about 3 reports); PI as its vendor is inferred from the format.
+**Employers in the tracker:** Keeper (about 3 reports); PI as its vendor is likely, from the format and one prep site, but not confirmed.
 
 ## SHL: Verify, OPQ32r and the Kenexa Excel line
 
