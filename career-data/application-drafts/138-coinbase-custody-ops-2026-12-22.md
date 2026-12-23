@@ -1,4 +1,4 @@
-Not submitted yet (prepared 2026-12-22 for the owner's batch 4).
+Submitted 2026-12-23 (owner approved in chat, 2026-12-23 batch 4). Greenhouse: Thank you for applying (confirmation page).
 
 # Application draft: Coinbase, Specialist, Custody Product Operations
 
