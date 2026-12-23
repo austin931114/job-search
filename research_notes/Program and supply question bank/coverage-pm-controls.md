@@ -1,6 +1,6 @@
 # Coverage check: study site against reported questions for program, project, TPM, controls, scheduler, Procore and data center roles (2026-12-23)
 
-Status: in progress. Part 1 (the pm-tpm table) is written. The controls table, roll-ups, gap list and top 15 follow.
+Status: complete (2026-12-23).
 
 ## How this check was done
 
@@ -433,3 +433,234 @@ Candidate-sourced questions are Covered 65 percent of the time; vendor and recru
 - P6 stays at depth 2 (explain). No item reaches depth 4 (do it in the tool), which C11, C41, C43, C51 and R24 expect.
 - Cost forecasting reaches depth 3 for EAC formulas, but not depth 5 (judge trade-offs) for reconciling commitments, escalation and contingency, which R09, R23, R26 and R27 ask.
 - TPM system design gets depth 2 to 3 building blocks but no depth 5 worked prompt with trade-offs.
+
+## 4. Ranked gap list
+
+Ordered by the number of counted reports or rows that ask the topic and score Shallow or Missing, most first. "Vendor only" marks a gap that comes only from vendor lists or recruiter guides, with no candidate report behind it. Each gap names where the fix should go: an existing section to deepen, or a new section with a suggested id (all suggested ids were checked and are unused in `site/data`). Follow-up chains come from section 3 of `pm-tpm-questions.md` and section 5b of `controls-dc-questions.md`; a chain marked "inferred" has no report behind it.
+
+### G1. TPM system design: worked product prompts (More important)
+- Reports: 16 dated reports (rows 3, 4, 5, 11, 17, 18, 19, 20, 24, 26, 27, 28, 74, 76, 78, 81). Undated U01, U02, U09, U11, U15, U16, U18 too. 15 Shallow, 1 Missing.
+- Roles: TPM at Google, Microsoft, Meta, Netflix, Capital One and Snowflake. Sources: 12 vendor list, 2 candidate experiences on a vendor site, 1 candidate report, 1 practitioner blog.
+- Where: a new section `pm-sysdesign` (TPM system design: five worked prompts), built on the design guide's structure, clarify, numbers, queue, idempotency, cache, batch, app and recovery topics. One worked prompt for each cluster:
+  - count events once (rows 3, 6);
+  - book a scarce item without selling it twice (11, 28, 78);
+  - a feed or recommendations (17, 76, U11);
+  - alert on unusual metrics or a failing part, then act (4, 18, 20, U09);
+  - control logic with priorities, such as elevators (24, 74, U16).
+  Add a short note on shortest paths for an arrival-time question (19), tagged Less important.
+- Follow-up chain:
+  1. Design a global software deployment system.
+  2. Then the failure cases.
+  3. Then latency.
+  4. Then rollbacks (Google, 2025-12; pm-tpm chain 5).
+  Elevator version: design the control software, then how a hospital's routing differs from a condo's (chain 10), then where idle cars should wait (chain 11, undated). In Meta retrospectives the follow-ups went into outages, latency and end-to-end debugging (chain 13).
+
+### G2. Cost forecasting, billing and month-end (More important)
+- Reports: 7 candidate reports in 6 rows (C47, C48 with two reports, C58, C59, C60, C61) and 4 recruiter rows (R09, R23, R26, R27). 11 in all, all Shallow.
+- Roles: project controls manager, cost controller, project controller, data center PM.
+- Where: a new section `pm-forecast` (Cost forecasting and month-end), linked from pm-cost and pm-changes, with these blocks:
+  - build a budget from the estimate (C59);
+  - a bottom-up EAC that reconciles budget, approved and pending changes, commitments, actuals, escalation, contingency and risk (R09);
+  - check a cash flow against the schedule and the commitments (C47);
+  - a small worked example of the unbilled and over-billed calculation (C48);
+  - the month-end close calendar and accrual cut-off (C60);
+  - the time-related cost of a delay (R27);
+  - contingency drawdown from exposure (R26);
+  - forecast trend and early warning (R23);
+  - the job cost systems a contractor runs on (C58).
+  Add one exercise, suggested id `pm-c01`: build a project cost sheet (C61).
+- Follow-up chains:
+  - R09 (chain 15): forecast final cost at 70 percent; which EAC method; how it reconciles budget, changes, commitments, actuals, escalation, contingency and risk; how it covers unfinished testing, rework and retests.
+  - C61 (chain 11): estimating, cost reporting, benchmarking, cash flow, Excel, forecasting, then build a cost sheet.
+  - R24 and R27 (chain 20): how verified progress led to corrective action; the assumptions, data gaps and trade-offs behind the report; how the delay changed the EAC and the contingency.
+
+### G3. Commissioning and turnover (Less important overall; More important for data center PM and commissioning jobs). Vendor only
+- Reports: 8 rows (R05, R11, R17 to R22) from 2 recruiter guides, and no candidate report. 4 Shallow, 4 Missing.
+- Roles: data center PM, commissioning manager.
+- Where: a new section `pm-commissioning`, placed after pm-dcbuild, with these blocks:
+  - the commissioning plan, from the owner's project requirements and the basis of design;
+  - an early review of access and test points in the design and the submittals;
+  - from an approved sequence of operations to a functional test script;
+  - startup, pre-functional checks, functional tests and IST, told apart;
+  - go or no-go criteria and the readiness tracker;
+  - a failed test: one system's fault, or a failure where systems meet;
+  - the issues log, from discovery to verified closure;
+  - a contractor who disputes a failed test;
+  - turnover with open items and training behind.
+- Follow-up chains:
+  - R11 (chain 16): how you coordinated energization and IST; how you tell startup, pre-functional, functional and IST apart; your go or no-go criteria; how you handled a failed test; what the readiness tracker held.
+  - R19 (chain 18): cooling does not recover in a utility-loss test; then how you tell a single system fault from an integration failure.
+  - R22 (chain 19): handover in two weeks with testing and training behind; then how you check training readiness; then, if the owner accepts with open work, how you record and track each item.
+
+### G4. Leading people you do not manage (More important)
+- Reports: 8 counted rows.
+  - From candidate reports: C82 and C83 (QTS), 97 (Leidos), 98 (ServiceNow), 103 (Salesforce).
+  - From vendor sites: 41 (Google, a candidate experience), 54 and 93 (vendor lists).
+  - Undated: U39, U60, U61.
+  - Scores: 2 Missing, 6 Shallow.
+- Roles: data center PM, project and program manager, TPM.
+- Where:
+  - New prompts in `behavioral.js`: `pm-s13` (your leadership or management style), `pm-s14` (a teammate who underperformed or hurt morale), `pm-s15` (people who resisted a change, or doubted your expertise).
+  - A new block in pm-stakeholders, after "Influence without authority and team conflict": one person, not a team (underperformance, morale, resistance, trust).
+- Follow-up chain: only one report gives an order. C83 asks your favorite and least favorite kinds of project, then your management style. Inferred, not reported: what you said to the person first; when you brought in their manager; what changed afterward.
+
+### G5. P6 in the tool, and controls tools (More important for scheduler and controls jobs)
+- Reports: 6 candidate (C12, C19, C40, C41, C42, C43) and 1 recruiter row (R30). 7 Shallow.
+- Roles: scheduler, planner scheduler, project controls analyst, project controller.
+- Where: deepen pm-p6 with new blocks: layouts, filters and grouping, step by step; resource and cost loading; earned value inside P6 (a cost-loaded baseline, an EV method per activity); how to answer "have you had P6 training". Add a short Less important block on other tools: MS Project, EV tools, newer controls tools. Then add a hands-on practice file in `labs/`, suggested id `pm-p6-lab`, which would be the first depth 4 item.
+- Follow-up chain: P6 layouts, then earned value concepts, then newer tools (Stantec, 2024; chain 4). Older (chain 12): global change, then floats, then constraints, then milestones.
+
+### G6. The update cycle, and defending the forecast (More important for scheduler jobs)
+- Reports: 4 candidate (C16, C17, C20, C29) and 3 recruiter rows (R12, R16, R24). 7 Shallow.
+- Roles: scheduler, cost controller, project controls.
+- Where: a new section `pm-update` (The schedule update cycle), or blocks in pm-p6 after "A monthly update, step by step":
+  - getting update data you can trust;
+  - one update rhythm for many project managers;
+  - building the three-week look-ahead from the master schedule;
+  - schedule KPIs: float erosion, critical path changes, the finish date trend, BEI and CPLI;
+  - a logic revision log;
+  - defending the completion forecast.
+- Follow-up chains:
+  - R12 to R14 (chain 13): explain a logic revision; then negative float; then a recovery plan.
+  - After the P6 test (R15, R16): how you used retained logic or progress override; then defend the completion forecast; then separate actual progress from assumptions; then name the activities that drive turnover.
+
+### G7. Data center construction delivery (More important for data center PM jobs)
+- Reports: 3 candidate (C15 EPC sequencing, C81 hyperscale, C89 design check, procurement and materials) and 4 recruiter rows (R02, R04, R07, R08). 7 Shallow.
+- Roles: data center PM, scheduler, program architect.
+- Where: deepen pm-dcbuild with new blocks:
+  - sequencing power and cooling paths for a reliability target;
+  - MEP coordination and clashes (BIM, field checks, RFIs);
+  - owner-furnished equipment from receipt to warranty;
+  - the first days after a trade falls behind;
+  - what makes a hyperscale program different;
+  - checking a design;
+  - EPC sequencing in the schedule.
+- Follow-up chains:
+  - R04 (chain 17): a tight data hall interface you resolved; then which systems conflicted; then whether field measurements matched the BIM model; then who approved the fix; then which RFI, submittal and change records support it.
+  - C89 (chain 8): how you verify that a design is right; then a procurement problem; then judging construction materials.
+
+### G8. Prioritizing competing work (More important)
+- Reports: 4 (42 is a candidate experience on a vendor site; 53, 61 and 89 are vendor lists). All Shallow.
+- Roles: TPM.
+- Where: a new block in pm-stakeholders, "Ranking competing work":
+  - weigh impact, urgency, the critical path and cost of delay;
+  - set new requests against repeat bugs;
+  - point to MoSCoW in t/ba.
+  Also give pm a copy of the urgent-requests prompt (today only dcc-b15).
+- Follow-up chain: how you juggle several priorities, then when you bring in the right stakeholders (C85, Vantage, the order in one report).
+
+### G9. Technical basics a TPM is asked (Less important; More important for Google and Meta TPM)
+- Reports: 3 dated reports in 4 rows (10 and 14 from two Google candidate experiences, 13 from the same Google report as 14, 22 a Meta vendor list). Undated U13, U14 and U17 add security and cloud models. 3 Shallow, 1 Missing.
+- Where: a new section `pm-techbasics`. It links the monitoring, open, db and code-puzzle subjects, and adds short items: master data management, data governance, Ohm's law and impedance, stored procedures, IaaS against PaaS against SaaS, and threat modeling.
+- Follow-up chain: the impedance formula, then power equals current times voltage, then how you would troubleshoot a circuit board (Google L5, chain 4).
+
+### G10. The program sense round (More important for TPM)
+- Reports: 3 (1 vendor list, 8 a candidate experience on a vendor site, 31 a candidate report), plus O16 (older). 3 Shallow.
+- Where: a new section `pm-sense`:
+  - plan a program from a vague brief: goals, phases, workstreams, metrics, risks;
+  - keep a roadmap when goals shift;
+  - hardware build stages (EVT, DVT, PVT, ramp) and supplier readiness.
+- Follow-up chain: take a product from concept to production and make the rollout succeed, then how you work with suppliers through it (Google L5, chain 1). Older Meta round: phases, workstreams, stakeholders and maturity (O16).
+
+### G11. Baselines and re-baselining (More important for scheduler jobs)
+- Reports: 3 candidate (C21, C23, C71). 3 Shallow.
+- Where: deepen pm-planning "Milestones, baselines and change control", or pm-p6, with a block "Re-forecast or re-baseline": the triggers, who approves, the P6 steps (copy the project, keep the old baseline, record why), and what it does to reporting.
+- Follow-up chain: when you change the initial baseline and how, then how you handle sudden changes (chain 5).
+
+### G12. Facilities technical: refrigeration, energized work, fluids (Less important)
+- Reports: 3 candidate (C91 and C92 at CoreSite, C97 at Amazon). 3 Shallow.
+- Roles: data center facilities and construction.
+- Where:
+  - Deepen dcc-cooling "How heat leaves the hall" with the four steps of the refrigeration cycle and what a heat exchanger does.
+  - Deepen dct-safe "Electrical work" with energized work permits and when energized work is allowed.
+  - Add Bernoulli tagged Can skip.
+- Follow-up chain: none reported.
+
+### G13. Product sense (Less important; TPM at Google and Meta only)
+- Reports: 2 (15 a candidate experience on a vendor site, 30 a candidate report), plus U40 (older). 2 Missing.
+- Where: a new section `pm-product`: user, pain, goal metric, options, trade-off, and how to measure adoption.
+- Follow-up chain: what to ship next for one app, then how to raise adoption of a business product in developing markets; the report says more follow-ups came but does not list them (row 30).
+
+### G14. Estimating without past data (Less important)
+- Reports: 2 (83 vendor list with a borderline date, C62 candidate). 2 Shallow.
+- Where: deepen pm-planning "Estimating" with expert judgment, ranges, a short spike, and points to re-estimate.
+
+### G15. Teams in other time zones (Less important)
+- Reports: 2 (34 vendor list, 44 a candidate experience on a vendor site), plus U46. 2 Shallow.
+- Where: deepen pm-stakeholders "Communication plan" with written decisions, overlap hours and handoff notes.
+
+### G16. Design reviews and the quality plan (Less important)
+- Reports: 2 (7 a candidate experience on a vendor site, 16 a vendor list with a borderline date). 2 Shallow.
+- Where: a new block in pm-delivery, after "Milestone gates in a hybrid program", or a new section `pm-quality`. It covers design review entry criteria, attendees, the decision record and cadence, and QA against QC with acceptance criteria and defect tracking.
+
+### G17. Switching programs, and deciding alone (Can skip). Vendor only
+- Reports: 2 vendor list rows (40, 59). 2 Missing.
+- Where: one prompt each in `behavioral.js` (`pm-s16` and one more).
+
+### G18. Single-report gaps (all Less important)
+- C25, delay analysis methods (candidate): add a block to pm-delay on windows analysis, as-planned against as-built, and concurrent delay. Older O10 asks the same.
+- C55, value engineering when a client cuts specs (candidate): add a block to pm-changes.
+- C73, a mock Procore demo for a construction team (candidate): add a block to pm-procore (More important for a Procore solutions engineer job).
+- C51, a timed assessment of about 1.5 hours (candidate): add a full-length mock in dcc-analysis or pm-p6.
+- Row 80, a business case whose inputs change mid-case (vendor only): add a pm exercise like cs-01. Follow-up chain (Capital One, chain 12): find the break-even; the interviewer then changes an assumption, and you redo the numbers aloud and rank solutions; then draft a rough timeline with metrics.
+- Row 55, putting numbers on risk (vendor only): deepen pm-risk "Scoring" with expected cost and leading indicators.
+- Row 84, closing out a project (vendor only, borderline date): add a "Closing a project" block to pm-delivery.
+- R33, preparing for an Integrated Baseline Review (vendor only): add a block to pm-cost (More important for EVM analyst jobs).
+- R36, a story about helping a team build a WBS (vendor only): add a prompt. The reported follow-up asks how you got colleagues to supply the data.
+
+### Gaps seen only in undated items (not ranked)
+- Data migration mapping, cleansing and re-planning (U24, U32, U33): deepen design: migrate, or add an implementation block.
+- A 30, 60 and 90 day plan (U26, U38): add one to pm-hiring.
+- MS Project (U21; R30 counts above).
+- The payments industry (U19) and dashboard design (U20): these exist for other roles; link them from the pm path.
+
+### Cheap fixes: Covered, but only through another role's prompt or page
+These 12 counted rows score Covered only through another role's material. Tagging that material for pm, or linking it from the pm path, would put it in front of the owner:
+- Rows 50, 94 and 101 use p05 and sup-b17 (a difficult customer or stakeholder).
+- Row 52 uses the ai-tools subject and sup-b07.
+- Row 92 (and C67, C85 for dc-capacity) uses dcc-b15 (urgent requests).
+- Row 64 uses dcc-b18 (negotiation).
+- Row 69 uses dcc-b10 (raising the bar).
+- Row 48 uses dcc-b04 and dcc-b09 (data or a forecast that failed).
+- C64 uses cc-07 and ep-06 (teaching).
+- Rows 67, 95 and 104 use pm-s09 and sef-p05. Row 104 also needs a follow-up ladder: that round ran 20 to 25 minutes on one story, with about three follow-ups per answer.
+
+Pages to link from the pm path: the monitoring subject (row 32), the release subject (row 72), the bizcase subject and quiz cs-01 (rows 75, 80), and the open subject (row 73).
+
+## 5. The 15 most asked topics across both files
+
+Counts are distinct dated or candidate reports, taken from the topic roll-ups in the two input files (section 5 of pm-tpm, section 5a of controls-dc). Recruiter and vendor rows from controls-dc are given in brackets. Scores are this check's scores for the rows in that topic.
+
+| Rank | Topic | Reports | Rows scored | Covered | Shallow | Missing |
+|---|---|---|---|---|---|---|
+| 1 | TPM system design | 19 | 20 | 4 | 15 | 1 |
+| 2 | Behavioral questions in controls and data center rounds | 13 (+2) | 18 | 15 | 1 | 2 |
+| 3 | Cost forecasts, budgets, cash flow and billing | 12 (+4) | 15 | 4 | 11 | 0 |
+| 4 | Stakeholders, influence, trust and vendors | 11 (+2) | 13 | 10 | 3 | 0 |
+| 5 | P6 experience, layouts and use | 10 (+2) | 12 | 7 | 5 | 0 |
+| 6 | Scope change, change orders and change control | 9 (+2) | 12 | 10 | 2 | 0 |
+| 7 | Earned value | 8 (+4) | 10 | 7 | 2 | 1 |
+| 8 | Delay, slip and recovery | 7 (+4) | 11 | 9 | 2 | 0 |
+| 9 | Data center electrical and mechanical | 7 (+2) | 8 | 3 | 5 | 0 |
+| 10 | Practical tests (CPM by hand, Excel, timed test, cost sheet, demo) | 7 (+2) | 9 | 5 | 4 | 0 |
+| 11 | Critical path, CPM and float | 6 (+2) | 7 | 7 | 0 | 0 |
+| 12 | Technical retrospective (your own program's design) | 6 | 7 | 7 | 0 | 0 |
+| 13 | Conflict and difficult situations | 6 | 6 | 6 | 0 | 0 |
+| 14 | Prioritization and competing work | 5 | 5 | 1 | 4 | 0 |
+| 15 | Technical fundamentals for TPM | 5 | 6 | 2 | 3 | 1 |
+
+Notes:
+- Three more topics also have 5 reports: failed projects and missed targets (4 rows, all Covered, 3 of them through other roles' prompts), ambiguity and ownership (3 Covered, 2 Missing), and fit and screening (4 Covered, 1 Shallow).
+- Rows by topic:
+  - Rank 3 counts C24, C46, C47, C48, C58 to C62, C69, R09, R23, R26, R27 and pm-tpm row 87.
+  - Rank 4 counts pm-tpm 37, 47, 50, 63, 64, 98, 106 and controls C17, C78, C85, C86, R06, R07.
+  - Rank 6 counts pm-tpm 2, 49, 54, 68, 85 and controls C22, C53 to C56, R10, R25.
+  - Rank 8 counts pm-tpm 90, 91 and controls C25, C26, C28, C70, C90, R03, R08, R14, R29.
+  - Rank 9 counts C75, C79, C88, C91, C92, C97, R02, R11.
+  - Rank 10 counts C31 to C33, C50, C51, C61, C73, R16, R34.
+  - Rank 11 counts C01, C03, C04, C06, C34, R13, R28.
+- Reading the table: the site is strong where the questions are definitions or worked calculations (critical path, float, earned value, change orders, delay recovery, behavioral stories). It is weak where interviewers push past the definition: the system design follow-ups, cost forecast reconciliation, P6 in the tool, data center delivery and commissioning detail, and prioritization.
+
+## Files
+
+- This file is the only one written. No site file was edited, and git and `tools/git-sync.mjs` were not run.

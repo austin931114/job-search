@@ -565,7 +565,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "VPA"
     ],
     "short": "Changes how much CPU and memory each Pod asks for. It is installed separately.",
-    "more": "Many teams use it only for advice: it says what a Pod really needs. Changing a Pod can mean restarting it.",
+    "more": "Many teams use it only for advice: it says what a Pod really needs. Changing a Pod can mean restarting it. On Kubernetes 1.33 or later, its InPlaceOrRecreate mode (GA in VPA 1.6.0) changes a running Pod without a restart when it can, and recreates the Pod when it can't.",
     "ex": "updateMode: \"Off\" gives advice only.",
     "vs": "HPA: more copies. VPA: larger copies. Don't let both act on the same number.",
     "test": "Requests are guesses: let the VPA watch for a week.",

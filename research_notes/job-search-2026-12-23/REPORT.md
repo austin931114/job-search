@@ -111,6 +111,14 @@ These were moved to Processed in `pipeline.md`:
   - The Hambleton CAPTCHA.
   - Sign-ins for Elliott Davis, TTM, Agilent and Prince William County.
   - M.C. Dean (5 jobs) and PenFed, once iCIMS is back.
+- From batch 5 (section 5), waiting on the owner:
+  - Robot checks on JazzHR, then Submit: Infinitive 160 and 173, Assured Data Protection 199, Axiom Cloud 191. Each form is filled in its own Chrome tab.
+  - Higher Logic 192 is filled. Its form asks the applicant to certify that they personally completed it, so the owner ticks that box and presses Submit.
+  - Sign-ins, then the forms get filled: MWAA 177 first (closes 11:59 p.m. on 12-25), Alexandria 189 (12-29), Navy Federal 164 (12:55 a.m. on 12-30), Vienna 197 (2027-01-10), Equinix 165, Capital One 194, Best Friends 196, Merative 204 and 183, Cambium 171 and Exostar 182. Robert Half 188 needs an account and an email code.
+  - Braid 180: the owner emails the CV or applies on Wellfound.
+  - ISC 185: its form asks the applicant to certify that it was filled out without AI and without another person's input, so only the owner can fill it, or skip it.
+- Held: Vultr 190. Vultr's form allows 2 applications in any 30 days, and 026 and 100 already count. Earliest retry about 2027-01-18.
+- Skipped: NOVEC 181 (owner, in the batch 5 approval).
 
 ## 4. Daily search
 
@@ -268,3 +276,5 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 204 | Merative | Analyst, Technical Support Engineering | 3.5 | Workday (sign-in) | Prepared |
 
 Deadlines: MWAA closes at 11:59 p.m. on 12-25, Alexandria on 12-29, Navy Federal at 12:55 a.m. on 12-30, Vienna on 2027-01-10.
+
+By the end of the open-form pass, 27 of the 48 were submitted (status Applied above). Section 3 lists what waits on the owner. Two form notes: Penn Foster's Dayforce CV reader marked both degrees "Not Completed", misspelled BYU and repeated the middle name; all three were fixed before submitting. Lattice's and NICE's 255-character boxes took the approved short versions.

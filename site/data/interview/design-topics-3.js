@@ -406,7 +406,7 @@
         ]
       },
       more: [
-        "Do you need it at all? If the text is small and everyone may read it, send it all and keep it in the cache. An article by Anthropic from 2024 draws the line at about 200,000 tokens [[ctx_retrieval]]. On a current model that is about 220 pages of 500 words. Most current Claude models accept 1 million tokens [[claude_models]]. Search earns its place when the text is bigger, changes often, or has different readers."
+        "Do you need it at all? If the text is small and everyone may read it, send it all and keep it in the cache. An article by Anthropic from 2024 draws the line at about 200,000 tokens [[ctx_retrieval]]. On a current model that is about 220 pages of 500 words. As of December 2026, all four models in Anthropic's current lineup (Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5) accept 1 million tokens. Some older models still on sale, such as Opus 4.5, take 200,000 [[claude_models]]. Search earns its place when the text is bigger, changes often, or has different readers."
       ],
       ex: {
         label: "Worked scenario: crane manuals",
