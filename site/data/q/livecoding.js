@@ -821,5 +821,224 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "ai-eng-2026-12-23:lc-21"
     ]
+  },
+  {
+    "id": "lc-infra-01",
+    "t": "livecoding",
+    "topics": ["livecoding", "python"],
+    "roles": ["support", "devops"],
+    "imp": { "support": "less", "devops": "more" },
+    "q": "This function checks whether a sentence is a palindrome when you ignore case and signs. What does it cost, and why use two pointers here?",
+    "x": "def is_palindrome(text):\n    i, j = 0, len(text) - 1\n    while i < j:\n        if not text[i].isalnum():\n            i += 1\n        elif not text[j].isalnum():\n            j -= 1\n        elif text[i].lower() != text[j].lower():\n            return False\n        else:\n            i, j = i + 1, j - 1\n    return True",
+    "o": [
+      "O(n) time and O(1) extra memory: each step moves one of the two pointers, and no second string is built",
+      "O(n squared) time, because it compares every letter with every other letter",
+      "O(n) time and O(n) memory, because it copies the text",
+      "O(log n) time, because it halves the text at each step"
+    ],
+    "a": [0],
+    "e": "The pointers start at both ends and meet in the middle, so each character is looked at once at most. The shorter `clean == clean[::-1]` is also O(n) in time, but it builds two new strings. Either is fine in an interview if you say the cost. Test with an empty string and with a string of signs only.",
+    "w": [
+      "",
+      "Each character is compared once, with its mirror, not with all the others.",
+      "It keeps only two numbers, i and j. Copying is what `clean[::-1]` does.",
+      "It moves one step at a time, not by halves."
+    ],
+    "s": "https://docs.python.org/3/library/stdtypes.html",
+    "from": ["support-infra-2026-12-23:lc-infra-01"]
+  },
+  {
+    "id": "lc-infra-02",
+    "t": "livecoding",
+    "topics": ["livecoding", "python"],
+    "roles": ["support", "devops"],
+    "imp": { "support": "less", "devops": "more" },
+    "q": "This recursive depth-first search counts ships on a grid. It passes the small tests, then fails on a 1,000 x 1,000 grid that is one big ship. Why, and what is the fix?",
+    "x": "def sink(grid, r, c, seen):\n    if not (0 <= r < len(grid) and 0 <= c < len(grid[0])):\n        return\n    if grid[r][c] != \"#\" or (r, c) in seen:\n        return\n    seen.add((r, c))\n    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n        sink(grid, r + dr, c + dc, seen)",
+    "o": [
+      "The recursion goes up to a million calls deep, past Python's recursion limit, so it raises `RecursionError`. Use a queue (breadth-first search) or your own stack",
+      "A list of strings can't hold a grid that big",
+      "It is only slow: breadth-first search would be just as slow",
+      "Python can't index past row 999"
+    ],
+    "a": [0],
+    "e": "Python limits how deep calls may go, to protect the C stack, and raises `RecursionError` past the limit. Raising the limit can crash Python on some platforms, so a queue or a list used as a stack is the safe fix. Both versions visit each cell once: O(rows x columns).",
+    "w": [
+      "",
+      "A million short strings fit in memory easily.",
+      "It doesn't get slow, it stops with an error. The cost of both versions is the same.",
+      "Python lists have no such limit."
+    ],
+    "s": "https://docs.python.org/3/library/exceptions.html",
+    "from": ["support-infra-2026-12-23:lc-infra-02"]
+  },
+  {
+    "id": "lc-infra-03",
+    "t": "livecoding",
+    "topics": ["livecoding", "python"],
+    "roles": ["support", "devops"],
+    "imp": { "support": "less", "devops": "less" },
+    "q": "This LRU cache keeps 2 entries. After the four calls at the end, which keys are in it?",
+    "x": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity, self.data = capacity, OrderedDict()\n    def get(self, key):\n        if key not in self.data:\n            return None\n        self.data.move_to_end(key)\n        return self.data[key]\n    def put(self, key, value):\n        self.data[key] = value\n        self.data.move_to_end(key)\n        if len(self.data) > self.capacity:\n            self.data.popitem(last=False)\n\nc = LRUCache(2)\nc.put(\"a\", 1); c.put(\"b\", 2); c.get(\"a\"); c.put(\"c\", 3)",
+    "o": [
+      "a and c. Reading a made b the least recently used, so b was thrown out. Both get and put stay O(1)",
+      "b and c, because a was put in first",
+      "a and b, because put fails when the cache is full",
+      "a, b and c, because an OrderedDict has no size limit"
+    ],
+    "a": [0],
+    "e": "`move_to_end` marks a key as the most recently used, and `popitem(last=False)` removes the entry at the old end. The collections docs say that an OrderedDict suits LRU caches. For the results of a function, `functools.lru_cache` gives the same policy.",
+    "w": [
+      "",
+      "Order of entry would be first in, first out. The `get` moved a to the new end.",
+      "`put` adds the key, then removes the oldest one if there are too many.",
+      "The class removes an entry itself when there are more than 2."
+    ],
+    "s": "https://docs.python.org/3/library/collections.html",
+    "from": ["support-infra-2026-12-23:lc-infra-03"]
+  },
+  {
+    "id": "lc-infra-04",
+    "t": "livecoding",
+    "topics": ["livecoding", "python"],
+    "roles": ["support", "devops"],
+    "imp": { "support": "skip", "devops": "less" },
+    "q": "A function lists every word that a pattern can make, where each `?` is one of 26 letters. How many words does a pattern with 10 wildcards make, and what should the function return?",
+    "o": [
+      "26 to the power 10, about 141 trillion, so time is O(26^k) for k wildcards. Return a generator or a count, never a full list",
+      "26 x 10 = 260 words, so a list is fine",
+      "10 to the power 26 words",
+      "10 factorial words, because the order of the wildcards matters"
+    ],
+    "a": [0],
+    "e": "Each wildcard multiplies the number of words by 26. `itertools.product(letters, repeat=k)` makes the combinations one at a time, so memory stays small, but time can't be saved. With 50 wildcards the number has 71 digits: count it and say so before you try to list anything.",
+    "w": [
+      "",
+      "That would add 26 per wildcard. Each one multiplies instead.",
+      "The base is the number of letters, and the power is the number of wildcards.",
+      "The wildcards stay in their places. Only the letters change."
+    ],
+    "s": "https://docs.python.org/3/library/itertools.html",
+    "from": ["support-infra-2026-12-23:lc-infra-04"]
+  },
+  {
+    "id": "lc-infra-05",
+    "t": "livecoding",
+    "topics": ["livecoding", "python"],
+    "roles": ["support", "devops"],
+    "imp": { "support": "less", "devops": "less" },
+    "q": "Return a list in which each item is the product of all the other numbers. Why not multiply everything once and divide by each number?",
+    "o": [
+      "A zero breaks the division. Two passes, the products to the left of each item and to the right, give O(n) without dividing",
+      "Division is not allowed in Python for whole numbers",
+      "It is fine: dividing by each number is the best answer",
+      "Division is O(n squared)"
+    ],
+    "a": [0],
+    "e": "With one zero, the total is 0 and you can't divide by the zero. With two zeros, every answer is 0. The left and right products handle both without a special case: out[i] is the product of everything before i times the product of everything after i. Test with no zero, one zero and two zeros.",
+    "w": [
+      "",
+      "Python divides whole numbers with `//`. The problem is the zero.",
+      "It fails as soon as the list holds a 0.",
+      "Each division is one step. The problem is the zero, not the cost."
+    ],
+    "s": "https://docs.python.org/3/library/functions.html",
+    "from": ["support-infra-2026-12-23:lc-infra-05"]
+  },
+  {
+    "id": "lc-infra-06",
+    "t": "livecoding",
+    "topics": ["livecoding", "python"],
+    "roles": ["support", "devops"],
+    "imp": { "support": "less", "devops": "less" },
+    "q": "You have 100,000 IP address ranges that don't overlap, each with an owner, and millions of addresses to look up. Which design?",
+    "o": [
+      "Sort the ranges by their first address once, then use binary search (`bisect`) on the starts for each address, and check that it is inside that range: O(log n) per lookup",
+      "Loop over all ranges for each address",
+      "Put every single address of every range in a dictionary",
+      "Sort the addresses, and keep the ranges as they are"
+    ],
+    "a": [0],
+    "e": "`bisect_right(starts, ip) - 1` gives the last range that starts at or before the address. Then check that the address is in it, because it may fall in a gap between ranges. `ipaddress` turns an address into a number with `int()`, and `in` tests whether an address is in a network. The sort is O(n log n), once.",
+    "w": [
+      "",
+      "That is 100,000 steps for each address, so billions in all.",
+      "One /8 range alone has 16 million addresses. Memory runs out.",
+      "Sorting the addresses doesn't help find their range unless the ranges are sorted too."
+    ],
+    "s": "https://docs.python.org/3/library/bisect.html",
+    "from": ["support-infra-2026-12-23:lc-infra-06"]
+  },
+  {
+    "id": "lc-infra-07",
+    "t": "livecoding",
+    "topics": ["livecoding", "python"],
+    "roles": ["support", "devops"],
+    "imp": { "support": "less", "devops": "less" },
+    "q": "In a directed graph you want a node that two start nodes both reach in the same number of steps, counting the fewest steps from each. What is the plan, and its cost?",
+    "o": [
+      "Breadth-first search from each start, two maps from node to distance, then a node with equal distances: O(nodes + edges)",
+      "Depth-first search from each start, because it finds the fewest steps first",
+      "Try every path from both starts and compare the lengths",
+      "Sort the nodes by name and compare the two lists"
+    ],
+    "a": [0],
+    "e": "Breadth-first search hands out nodes in order of distance, so the first time it reaches a node is by the fewest steps. Run it once from each start and compare the two maps of distances. Ask whether longer paths count too, because then it is a different task.",
+    "w": [
+      "",
+      "Depth-first search may reach a node by a long way first.",
+      "The number of paths can grow exponentially with the size of the graph.",
+      "Names say nothing about distances."
+    ],
+    "s": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec9/",
+    "from": ["support-infra-2026-12-23:lc-infra-07"]
+  },
+  {
+    "id": "lc-infra-08",
+    "t": "livecoding",
+    "topics": ["livecoding", "python"],
+    "roles": ["support", "devops"],
+    "imp": { "support": "less", "devops": "less" },
+    "q": "Can the letters of a word be rearranged into a palindrome? Which check is quickest?",
+    "o": [
+      "Count the letters with a hash map (`Counter`). At most one letter may appear an odd number of times. O(n)",
+      "Try every order of the letters, and test each one",
+      "Sort the letters and compare them with their reverse",
+      "Check that the first and the last letters are equal"
+    ],
+    "a": [0],
+    "e": "In a palindrome every letter has a partner on the other side, except one letter in the middle when the length is odd. So count, and check how many counts are odd. `racecar`: r 2, a 2, c 2, e 1, so yes.",
+    "w": [
+      "",
+      "A word of 10 letters has millions of orders.",
+      "Sorted letters are almost never a palindrome, even when the word can be rearranged into one.",
+      "That says nothing about the order the letters could be put in."
+    ],
+    "s": "https://docs.python.org/3/library/collections.html",
+    "from": ["support-infra-2026-12-23:lc-infra-08"]
+  },
+  {
+    "id": "lc-infra-09",
+    "t": "livecoding",
+    "topics": ["livecoding", "python"],
+    "roles": ["support", "devops"],
+    "imp": { "support": "less", "devops": "less" },
+    "q": "A script uses a list as a queue: `queue.append(x)` to add and `queue.pop(0)` to take. With a million items it gets slow. Why?",
+    "o": [
+      "`pop(0)` moves every other item one place, so each call is O(n). `collections.deque` has `popleft()`, which is O(1)",
+      "A list can't hold a million items",
+      "`append` copies the whole list every time",
+      "Python lists are linked lists, so finding the first item is slow"
+    ],
+    "a": [0],
+    "e": "A Python list is an array of references. Taking from the end is cheap, and `append` usually finds room that was set aside. Taking from the front moves everything behind it. The collections docs say a deque appends and pops at either end in about O(1), where a list's `pop(0)` and `insert(0, v)` are O(n).",
+    "w": [
+      "",
+      "Lists of millions of items are normal.",
+      "The list keeps spare room, so most appends don't resize it.",
+      "They are arrays, not linked lists. Reading the first item is fast; removing it is the slow part."
+    ],
+    "s": "https://docs.python.org/3/faq/design.html",
+    "from": ["support-infra-2026-12-23:lc-infra-09"]
   }
 ]);

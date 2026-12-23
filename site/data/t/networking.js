@@ -103,7 +103,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "TLS handshake"
     ],
     "short": "The encryption layer under HTTPS: it encrypts a TCP connection and proves the server's identity with a certificate.",
-    "more": "After TCP connects, the TLS handshake runs: client and server agree on a version and cipher suite, the server sends its certificate, the client checks it, and both derive session keys. SSL is the old name; today it is TLS 1.2 or 1.3.",
+    "more": "After TCP connects, the TLS handshake runs: client and server agree on a version and cipher suite, the server sends its certificate, the client checks it, and both derive session keys. SSL is the old name; today it is TLS 1.2 or 1.3. Since 2025, new systems such as OpenSSL 3.5 and iOS 26 offer a post-quantum key exchange in TLS 1.3, X25519MLKEM768, meant to resist future quantum computers. A server that doesn't support it simply picks another option, but some old servers fail because they can't read the larger first message.",
     "ex": "`openssl s_client -connect app.example.com:443 -servername app.example.com` ends with `Verify return code: 0 (ok)` when the certificate checks out, or names the problem, such as `10 (certificate has expired)`.",
     "vs": "Not TTL, a cache lifetime. TCP delivers the bytes and TLS protects them, so a TLS problem appears only after TCP connects, as a certificate warning or handshake error.",
     "test": "Certificate warning: expired, not trusted (often a missing intermediate), or the hostname is not in the certificate. Failure only for old clients: no TLS version or cipher in common. Either way TCP worked; the problem is TLS.",
@@ -163,7 +163,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "HTTP"
     ],
     "short": "The request and response protocol of the web: the client sends a method, path, and headers; the server answers with a status code, headers, and a body.",
-    "more": "HTTP runs over TCP on port 80, or inside TLS as HTTPS on 443. HTTP/1.1 and HTTP/2 use TCP; HTTP/3 uses UDP.",
+    "more": "HTTP runs over TCP on port 80, or inside TLS as HTTPS on 443. HTTP/1.1 and HTTP/2 use TCP; HTTP/3 uses UDP. In 2025, 50% of requests to Cloudflare used HTTP/2, 29% HTTP/1.x and 21% HTTP/3.",
     "ex": "`curl -v http://app.example.com/health` shows the request `GET /health HTTP/1.1` and the reply `HTTP/1.1 200 OK`. Any status line proves that DNS and TCP already worked.",
     "vs": "HTTPS is the same protocol inside TLS. A connection error means HTTP never started, so there is no status code to read.",
     "test": "HTTP is layer 7. A status code means the network path works: look at the application, load balancer, or permissions. 4xx points at the request, 5xx at the server side.",

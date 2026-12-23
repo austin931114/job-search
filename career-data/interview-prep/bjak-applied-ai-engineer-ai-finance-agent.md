@@ -36,18 +36,20 @@ No report covers an AI Finance Agent role or a US Applied AI Engineer. The detai
 ### Online assessment or practical task (More important)
 - What they probe: build a heap from scratch and solve a shortest-path problem on a graph (AI Engineer); hard LeetCode-style problems, system design and AI and ML multiple choice in 3 hours (computer vision); two LeetCode-style problems plus two tests on ML and PyTorch (AI and ML); generic question banks not tied to the job (AI Engineer Intern); one hard problem in 45 minutes with no hints (fullstack) [candidate reports only, 5 of about 9] (as of 2025 to 2026; [10] to [14]).
 - Which kind this role gets, how long it is, and whether AI tools are allowed: not reported. Ask the recruiter.
+- Follow-up depth: not reported. One fullstack candidate got a single hard problem in 45 minutes with no hints [candidate reports only] ([14]).
 - What a strong answer shows:
   - Python solutions explained as you go: the plan, the code, then the time and space cost; how a heap works inside and when to use `heapq`; breadth-first search for unweighted paths, Dijkstra with a heap for weighted ones [inferred from candidate reports].
   - ML in plain words, and PyTorch refreshed (tensors, a training loop, the loss, the optimizer); PyTorch is in your CV skills list (cv.md).
   - If it is a practical task: a small workflow that works, with a few test cases, a fallback when the model is unsure, and a note on what it does not do, since the posting asks for evaluation, monitoring and fallback flows (as of 2026-12-21; [1]).
 
 ### Technical interview (More important)
-- What they probe: live coding and a system design discussion; one candidate was asked to open their own project code and show they understood async functions [candidate reports only] ([13]). How far the follow-ups went: not reported.
+- What they probe: live coding and a system design discussion [candidate reports only] ([13]).
 - Language: this posting prefers Python and backend systems (as of 2026-12-21; [1]); the shared application form asked whether you used Node.js at work ([18]), and one AI and ML candidate asked why the interview turned to Node.js [candidate reports only] ([11]).
 - Likely questions [inferred from JD]:
   - Design an agent that answers a renewal or claims question from policy data, documents and an internal API, with an evaluation set and a hand-off.
   - When the agent is unsure about a payment, what happens: a rule, a person, or a refusal? The posting asks for judgement on where rule-based systems or human review are better ([1]).
   - How do you prototype with operators and decide what to productionize? What do you monitor after launch?
+- Follow-up depth: not reported, except one candidate who was asked to open their own project code and show they understood its async functions [candidate reports only] ([13]).
 - What a strong answer shows:
   - Evidence instead of claims: the posting rules out people who overclaim AI impact without evidence ([1]). Give the number and how you measured it.
   - Your own code, ready on screen: the Proptimal agent's tool calls, streaming and approval step, and why numbers come from a deterministic engine (cv.md; [18]).
@@ -57,6 +59,7 @@ No report covers an AI Finance Agent role or a US Applied AI Engineer. The detai
 - What it asks: not reported. One summary says only that the last round was with the CEO [candidate reports only] ([13]).
 - Which CEO: BJAK's founder is Wei Low (Bloomberg calls him founder; another outlet calls him founder and chief executive) (as of 2025-12; [6] [9]); BJAK Malaysia has its own CEO, Ronald Lim, per a November 2025 press release ([8]); and the US board lists a CEO - AI Finance posting that owns the AI finance product strategy, P&L and team building, so the final round for this team may be with that person once hired (as of 2026-12-23; [3]) [inferred from [3]]. Ask the recruiter.
 - Likely focus [inferred from JD and [4]]: what you personally built and shipped, with numbers; speed; directness; and the posting's ask that you be "Honest about what AI can and cannot do" ([1]).
+- Follow-up depth: not reported.
 - What a strong answer shows: one highlight in two minutes (the problem, your own part, the number, what you would change), and short, direct answers on results, cost and risk.
 
 ## Values and the behavioral round (Less important)
@@ -110,6 +113,8 @@ In order of importance:
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: for insurance and US finance questions beyond your experience.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: ask the rules before the test.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: it has a row on BJAK's printed steps.
+- Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: this posting prefers Python, but the shared form asked about Node.js and one candidate's interview turned to it; answer at your true level.
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: no US posting shows pay, and the report says it may be below US norms; ask for the range first.
 
 Missing from the site:
 - Insurance basics an agent touches (policy, premium, renewal and claim steps, and where a rule or a person must decide): the posting names claims and renewals, and no subject covers insurance workflows.
@@ -119,7 +124,8 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- Evaluation, accuracy, latency, cost and privacy (partial in the report; [18]): "I measured what I shipped: 69% fewer uncached prompt tokens per agent turn, patent classification accuracy from 62% to 71%, and local LLMs where data could not leave. My CV names no evaluation framework, so here is the test set and the fallback I would build for a renewal agent." If your form answer on AI evaluation frameworks comes up, name only a tool you really used.
+- Evaluation, accuracy, latency, cost and privacy (partial in the report; [18]): "I measured what I shipped: 69% fewer uncached prompt tokens per agent turn, patent classification accuracy from 62% to 71%, and local LLMs where data could not leave. My CV names no evaluation framework, so here is the test set and the fallback I would build for a renewal agent."
+- Form answers that cv.md does not show (reports 062 and 076; [18]): this form, the same as row 62's, asked about Node.js at work and about AI evaluation frameworks, and report 062 notes that cv.md backs neither answer. Be ready with one true example of each, name only tools you really used, and say plainly where your experience ends.
 - The coding test (risk in the report; [18]): practice timed problems in Python; if stuck, write a correct slower version first and say how you would improve it.
 - Insurance claims and renewals: the report rates your fintech and insurance fit strong through the Proptimal financial modeling agent, a crypto market-data agent and support automation ([18]), but you have not built for claims or renewals. Say so, and show the same pattern: data in, checks, a person approves.
 - A second application to BJAK within a day (risk in the report; [18]): be open about it and ask which team fits you best.
