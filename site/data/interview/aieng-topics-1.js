@@ -177,7 +177,7 @@
         note: "Made-up data. Run r2 called the same tool three times, failed each time, and stopped at the limit: the loop that the topic When agents fail: loops, timeouts, wrong tools, and nobody checking describes."
       },
       more: [
-        "LangGraph splits memory the same way: a checkpointer saves one thread's state at every step, and a store keeps data across threads [[lg_persist]].",
+        "LangGraph splits memory the same way: a checkpointer saves one thread's state at every step, and a store keeps data across threads [[lg_persist]]. Its `interrupt()` pauses a run at any point and saves its state, and you resume it later with the same thread id [[lg_interrupts]].",
         "Context is a budget. Claude's docs say accuracy and recall fall as the token count grows, which they call context rot [[c_ctx]]. Anthropic's context guide suggests compaction, notes the agent writes outside the window, and sub-agents with clean windows [[a_ctx]].",
         "Keep the audit log apart from the state. State is changed and compacted. The audit log is only added to."
       ],
@@ -286,7 +286,7 @@
     {
       id: "a-loop", group: "agents", imp: "more",
       title: "Writing the tool loop yourself",
-      why: "Take-homes and onsite builds at Sierra, Hippocratic AI and PromptLayer ask you to build a working agent, and PromptLayer grades whether it works and whether its eval metrics mean something (AI-009, AI-012, AI-048, AI-049, AI-116) [[sierra_ml]] [[sierra_ai]] [[hippo]] [[promptlayer]]. 8 rows in our count are take-homes or builds [[bank]]. A loop you wrote yourself also shows that you know what a framework hides.",
+      why: "Take-homes and onsite builds at Sierra, Hippocratic AI and PromptLayer ask you to build a working agent, and PromptLayer grades whether it works and whether its eval metrics mean something (AI-009, AI-012, AI-048, AI-049, AI-116) [[sierra_ml]] [[sierra_ai]] [[hippo]] [[promptlayer]]. 8 rows in our count are take-homes or builds [[bank]], and our coverage check found that no exercise on this site built the tool loop itself [[cov]]. A loop you wrote yourself also shows that you know what a framework hides.",
       what: "The loop sends the messages and the tool definitions to the model, runs any tool the model asks for, sends back one result per call, and repeats until the model answers in text or a limit stops it.",
       terms: ["agentic-loop", "tool-use", "step-limit", "parallel-tool-calls"],
       see: "se#t-takehome",

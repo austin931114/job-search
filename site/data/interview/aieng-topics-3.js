@@ -9,7 +9,7 @@
     {
       id: "d-stream", group: "design", imp: "more",
       title: "A streaming chatbot that switches models at a rate limit",
-      why: "Asked as a 45-minute design round at Distyl (stream the answers, and switch to another model when the token rate limit is hit), and as a large-scale streaming feature at OpenAI (AI-016, AI-059) [[distyl_sr]] [[openai_app]]. BJAK's finance agent posting asks for fallback flows [[depth]]. Only 2 rows in our count, but it tests rate limits, retries and streaming in one question.",
+      why: "Asked as a 45-minute design round at Distyl (stream the answers, and switch to another model when the token rate limit is hit), and as a large-scale streaming feature at OpenAI (AI-016, AI-059) [[distyl_sr]] [[openai_app]]. BJAK's finance agent posting asks for fallback flows [[depth]]. Only 2 rows in our count, but it tests rate limits, retries and streaming in one question, and our coverage check found no design for it on this site [[cov]].",
       what: "Streaming sends the answer to the user piece by piece as the model writes it. A fallback switches to a second model when the first one is rate limited or overloaded. The hard part is when to switch: before the first token it is easy, in the middle it is not.",
       terms: ["tpm-quota", "token-bucket", "retry-after", "exponential-backoff", "model-routing"],
       see: "design#t-ratelimits design#t-retries",
