@@ -112,14 +112,18 @@ In order of importance:
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: every panel has behavioral questions.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD is named.
 - More important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: round patterns across employers.
+- More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the guide asks you to know what sets Navy Federal apart; it has a sentence for Navy Federal and SR 26-2, the 2026 model risk guidance.
+- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting names AI governance and Responsible AI (report 013); fairness tests and when to delay a launch.
 - Less important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend`, [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`.
 - Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: one 2025 data scientist report asked about classic models.
 - Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`, [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`, [Azure operations](../../site/subject.html?id=azure) `azure`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`: only if a test link came.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the recruiter may ask why an associate title (report 013).
+- Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: a verbal offer, a letter, then a check of employment, education, criminal and credit history.
 - Can skip: none.
 
-Missing from the site: graph databases, because the posting names vector and graph databases; React or Angular with Node.js basics, named in the posting; how a regulated lender reviews AI for fairness and model risk, which the site touches only in passing. Site wording to fix: the AI engineer sheet says Navy Federal "bans" AI in live rounds; its own page asks candidates to "avoid" AI tools or outside help (as of 2026-12-23; [1]).
+Missing from the site: graph databases, because the posting names vector and graph databases; Angular, and Node.js beyond one note on its event loop, named in the posting. Now on the site: what React is (components, props and state) in [Languages in the posting that you do not use yet](../../site/subject.html?id=langs); how a regulated lender reviews AI for fairness and model risk, in [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) (SR 26-2 and decline reasons for credit models) and [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) (fairness tests and the four-fifths rule). Site wording to fix: the AI engineer sheet says Navy Federal "bans" AI in live rounds; its own page asks candidates to "avoid" AI tools or outside help (as of 2026-12-23; [1]).
 
 ## Gaps and how to answer them (Less important)
 
@@ -135,7 +139,7 @@ Missing from the site: graph databases, because the posting names vector and gra
 1. Navy Federal Careers, "Your Guide to Interview Success", https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/interview-guidance, no date shown, read in a browser 2026-12-23. employer page
 2. Navy Federal Careers, "FAQs", https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs, no date shown, read in a browser 2026-12-23. employer page
 3. Navy Federal, "About Us", https://www.navyfederal.org/about.html, no date shown, read 2026-12-23. employer page
-4. Navy Federal, "Associate AI Engineer" (job 34618), https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/34618, posted 2026-12-07, ends 2027-01-08, read through the site's public job feed 2026-12-23. employer page
+4. Navy Federal, "Associate AI Engineer" (job 34618), https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/34618, posted 2026-12-07, ends 2027-01-07 at 11:59 PM Eastern (tracker); the job feed shows 2027-01-08, most likely the same moment in UTC, read through the site's public job feed 2026-12-23. employer page
 5. Navy Federal, "Annual Report 2026" (press release on the 2025 annual report), https://www.navyfederal.org/about/press-releases/2026-press-releases/Annual-Report-2026.html, 2026-05-12, read 2026-12-23. employer page
 6. Navy Federal, "Navy Federal Named #4 on Computerworld's 2026 Best Places to Work in IT List", https://www.navyfederal.org/about/press-releases/2026-press-releases/best-place-to-work-in-it-2026.html, 2026-01-12, read 2026-12-23. employer page
 7. Navy Federal, "2026 Press Releases", https://www.navyfederal.org/about/press-releases/2026-press-releases/, read 2026-12-23. employer page
