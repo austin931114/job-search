@@ -284,7 +284,7 @@ fs.readFileSync(path.join(ROOT, 'career-data', 'data', 'applications.md'), 'utf8
 });
 const textOf = (f) => (f.endsWith('.pdf') ? execFileSync('pdftotext', ['-layout', path.join(JDS, f), '-'], { encoding: 'utf8' }) : fs.readFileSync(path.join(JDS, f), 'utf8'));
 const titleOf = (t, f) => (t.match(/^\W*Title:\**\s*(.+)$/m) || t.match(/^#\s*(.+?):\s/m) || [0, f.split('_')[2].replace(/-/g, ' ')])[1];
-const BOILER = /benefit|insurance|dental|vision|401\(?k|paid time|\bPTO\b|parental|wellness|equal (employment )?opportunity|\bEEO|disabilit|veteran|accommodation|background check|drug|e-?verify|sponsorship|salary|compensation|pay range/i;
+const BOILER = /benefit|insurance|dental|vision (insurance|coverage|care|plans?)|401\(?k|paid time|\bPTO\b|parental|wellness|equal (employment )?opportunity|\bEEO|disabilit|veteran|accommodation|background check|drug|e-?verify|sponsorship|salary|compensation|pay range/i;
 const HEAD = /^\W*(Source|URL|Apply|Retrieved|Fetched|Read|Posted|Pay|Salary|Location|Job ID|Conditions|Employer|Hiring organization)\b[^:]*:/i;
 const PREF = /prefer|nice[ -]to[ -]have|bonus|\ba plus\b|desired|ideal(ly)?|good to have|stand out|extra credit/i;
 const postings = fs.readdirSync(JDS).filter((f) => /\.(md|pdf)$/.test(f)).sort().map((f) => {

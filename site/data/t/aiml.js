@@ -1947,5 +1947,76 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "aws-support-prep:cross-region-inference"
     ]
+  },
+  {
+    "id": "roc-auc",
+    "term": "ROC AUC",
+    "full": "Area under the receiver operating characteristic curve",
+    "topic": "aiml",
+    "match": [
+      "ROC AUC",
+      "ROC curve",
+      "AUC-ROC",
+      "AUROC"
+    ],
+    "short": "The area under the curve of true positive rate against false positive rate across all thresholds: the chance that the model scores a random positive case above a random negative one.",
+    "more": "0.5 is a coin flip and 1.0 is a perfect ranking. The false positive rate divides false alarms by all negatives, so when negatives far outnumber positives, many false alarms still make a small rate and the curve looks strong. Saito and Rehmsmeier (PLOS ONE, 2015) found ROC plots unchanged between balanced and imbalanced data. Google's Machine Learning Crash Course says ROC AUC works well for comparing models when the classes are roughly balanced, and suggests precision-recall curves when they are not.",
+    "ex": "500 fraud cases in 100,000 payments: 1,600 false alarms are a false positive rate of only 0.016, while precision is 0.20.",
+    "vs": "PR AUC (average precision): built from precision and recall, and it changes with the share of positives, so it shows the false alarms that ROC AUC hides.",
+    "test": "Explain why a model with ROC AUC 0.97 can still flag mostly honest cases.",
+    "see": [
+      "pr-auc",
+      "class-imbalance",
+      "confusion-matrix",
+      "ml-recall"
+    ],
+    "topics": [
+      "aiml"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "imp": {
+      "data-ai": "less"
+    },
+    "from": [
+      "data-ai-verify:roc-auc"
+    ]
+  },
+  {
+    "id": "pr-auc",
+    "term": "PR AUC",
+    "full": "Area under the precision-recall curve",
+    "topic": "aiml",
+    "match": [
+      "PR AUC",
+      "average precision",
+      "precision-recall curve",
+      "AUPRC",
+      "AUC-PR"
+    ],
+    "short": "A one-number summary of the precision-recall curve, which plots precision against recall at every threshold. It is the usual measure when positives are rare.",
+    "more": "A model that guesses at random has a flat curve at the share of positives, P / (P + N), so for fraud at 0.5 percent the baseline is 0.005, not 0.5 (Saito and Rehmsmeier, PLOS ONE, 2015). Average precision (AP), as scikit-learn computes it, weights the precision at each threshold by the gain in recall since the previous one. scikit-learn notes that this and the trapezoid area under the curve give different results, so say which one you report. It calls precision-recall a useful measure when the classes are very imbalanced.",
+    "ex": "Fraud at 0.5 percent: ROC AUC 0.97 but AP 0.31, because 4 of every 5 flags at the chosen threshold are honest payments.",
+    "vs": "ROC AUC: does not change with the share of positives, so it can look strong while precision is poor. Accuracy: flagging nothing already scores 99.5 percent when fraud is 0.5 percent.",
+    "test": "Give the baseline of the curve for your data, and say why you compare models by AP instead of ROC AUC when one class is rare.",
+    "see": [
+      "roc-auc",
+      "ml-precision",
+      "ml-recall",
+      "class-imbalance"
+    ],
+    "topics": [
+      "aiml"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "imp": {
+      "data-ai": "less"
+    },
+    "from": [
+      "data-ai-verify:pr-auc"
+    ]
   }
 ]);
