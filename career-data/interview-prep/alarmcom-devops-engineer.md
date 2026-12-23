@@ -35,16 +35,18 @@ Typical: 3 to 5 steps over 2 to 5 weeks [inferred from JD and candidate reports]
 
 ## What each round tests, and how to prepare (More important)
 
-### Recruiter screen (Less important)
-- Reported: Alarm.com engineering loops start with a phone screen ([12], [13]) [candidate reports only].
+### Recruiter or phone screen (More important)
+- Changed 2026-12-23 from Less to More important: this card treated the first call as a short recruiter chat, but a May 2024 Tysons engineering phone screen covered how the internet works and embedded systems, a resume review and two coding questions ([18]) [candidate reports only]. For an engineering role, the first call may be technical.
+- Other reported screens [candidate reports only]: basic questions plus how you use AI (role and date not shown, probably 2025; [19]); a Device Engineer screen mixing behavioral and high-level technical questions, such as something you learned recently and a recent project (March 2020, older; [13]); a brief interview that included a riddle (date not shown; [24]). Alarm.com engineering loops start with a phone screen ([12], [13]).
 - Ask: is there a HackerRank or scripting test for this team, in which language, how many technical rounds, and is one onsite?
-- If asked why you applied to two Alarm.com jobs: both build on the same Azure and platform work; give one consistent answer in both loops. Pay: give the same number you gave on the form (see the tracker note).
-- Follow-up depth: not reported.
+- If asked why you applied to two Alarm.com jobs: both build on the same Azure and platform work; give one consistent answer in both loops. Pay: give the same number you gave on the form (see the tracker note). One engineering report warned that some offers came in well below the posted range ([20]) [candidate reports only].
+- Follow-up depth: code early, two coding questions in one phone screen ([18]); no report says how far the follow-ups went.
+- A strong answer shows: the path from typing an address to a page (DNS, TCP, TLS, HTTP) in a minute; a short coding answer said out loud; and two sentences on how you use AI at work, from your AI & Platform Engineer job at Volvo Cars ([17]).
 
 ### Online test (More important)
-- Reported format: HackerRank, timed (90 minutes in one June 2025 software engineer report, rated difficult), language set by role (C++ for a device intern in 2024, basic C questions in a 2019 report) ([10], [13]) [candidate reports only]. No DevOps report confirms a test, and the problems are not recorded here.
+- Reported format: HackerRank, timed (90 minutes in one June 2025 software engineer report, rated difficult), language set by role (C++ for a device intern in 2024, basic C questions in a 2019 report) ([10], [13]); online coding questions at LeetCode easy to medium level, and a web development loop with an online coding assessment right after the recruiter call (dates not shown; [20]) [candidate reports only]. No DevOps report confirms a test, and the problems are not recorded here.
 - Practice [inferred from JD]: a log-parsing or file task in Bash and in Python; easy array, string and hash map problems; stacks and queues.
-- Follow-up depth: not reported; reports give only the platform, the time limit and how hard it felt.
+- Follow-up depth: not reported; reports give only the platform, the time limit, the level and how hard it felt.
 - A strong answer shows: working code first, then a cleaner version, with one sentence on its cost.
 
 ### Hiring manager screen (More important)
@@ -55,6 +57,7 @@ Typical: 3 to 5 steps over 2 to 5 weeks [inferred from JD and candidate reports]
 
 ### Technical rounds (More important)
 - Reported in engineering loops [candidate reports only]: Linux and writing a script, plus a recent project (device engineer, 2019 to 2020; [13]); graph traversal with pseudo-code for each question (software engineer, 2025; [11]); questions called basic and simple (software engineer, March 2026; [14]); object-oriented basics such as abstract classes and interfaces, stack and queue exercises, Linux scripting, and SQL or Python (platform not stated; [16], [10]).
+- Added 2026-12-23 [candidate reports only]: two back-to-back interviews with two engineers, one on data structure exercises such as a queue built from two stacks, the other on object-oriented programming and threads (software engineering intern, May 2024; [21]); whiteboard questions mostly on thread safety or streaming data (embedded software engineer, 5-week process, date not shown; [20]); how you would test a smart door lock or a video doorbell, plus SQL and Python (quality engineer, Tysons, date not shown; [22]); "pretty standard technical questions" (software engineer, Tysons, in person, date not shown; [23]); a full onsite day whose content ranged from hardware and behavioral to software design, by interviewer (device engineer, 2019 or 2020, older; [24]).
 - Likely topics [inferred from JD]:
   - CI/CD: walk through a pipeline you built; make builds repeatable and fast (caching, artifacts, versioning); a Jenkinsfile versus GitHub Actions versus Bamboo plans.
   - Terraform: remote state and locking, plan in a pull request and apply in CI, modules, drift.
@@ -64,26 +67,30 @@ Typical: 3 to 5 steps over 2 to 5 weeks [inferred from JD and candidate reports]
   - Scripting: a short PowerShell or Bash task (parse a log, rotate files, call an API).
   - Windows Server and Linux administration basics, since the posting names both and lists C#.
   - On-call: triage an escalation from an engineering team, write a runbook, run a blameless review.
-- Follow-up depth: not reported; the reports name topics, but not how far interviewers pushed past the first answer.
+  - Concurrency, since threads came up twice in other loops: a race between two pipeline jobs that write the same file or state, and how a lock (such as Terraform state locking) prevents it [inferred, weak].
+- Follow-up depth: whiteboard work on thread safety in an embedded loop ([20]) and pseudo-code for each graph question in a 2025 loop ([11]); otherwise shallow, with questions described as standard ([23]) or basic and simple ([14]). No Alarm.com report describes a chain of why or what if follow-ups [candidate reports only].
 - A strong answer shows:
   - Depth where you have it: Terraform infrastructure as code, Kubernetes clusters with Helm-deployed services, Azure architecture, Crossplane, GitHub Actions and Bash ([17]).
   - A calm order of checks for a failed deployment: pipeline logs, kubectl describe and events, then a rollback.
   - Honest mapping for the tools you lack: ArgoCD pulls the desired state from Git into the cluster; a Jenkinsfile is a pipeline written as code, like a GitHub Actions workflow.
+  - If a quality engineer asks how to test a device: tie it to the pipeline, which test runs at which stage, and how a firmware or app release reaches devices in stages [inferred from the quality engineer reports].
 
 ### Take-home (Less important)
 - Not reported, and the research could not confirm whether the DevOps loop includes one: no reports either way. Ask the recruiter.
 - Follow-up depth: not reported.
 
-### Panel or final round (Less important)
-- Reported [candidate reports only]: online interviews with team members, then an onsite day (software engineer, Tysons, 2024 or 2025; [11]); for an intern, a behavioral then an easy to medium technical interview, 45 minutes each, 3 weeks in all (2024; [10]).
+### Panel or final round (More important)
+- Changed 2026-12-23 from Less to More important: a March 2024 loop of four rounds (an introduction to the role, a technical interview, an onsite on higher-level topics) ended with a behavioral interview led by a company director, on culture fit and leadership potential ([12]), and a web development loop also ended with a behavioral interview ([20]) [candidate reports only]. The last round tests something the earlier ones do not.
+- Also reported [candidate reports only]: a May 2024 Tysons final round with one easy to medium coding problem, then a discussion of embedded systems concepts ([18]); online interviews with team members, then an onsite day (software engineer, Tysons, 2024 or 2025; [11]); for an intern, a behavioral then an easy to medium technical interview, 45 minutes each, 3 weeks in all (2024; [10]).
 - Likely questions [inferred from JD]: a production incident you drove to resolution, and a time you helped another team fix their pipeline.
-- Follow-up depth: not reported.
+- Follow-up depth: code, then a discussion of concepts, in the May 2024 final round ([18]); not reported for the director's behavioral round.
+- A strong answer shows: one story about leading without authority, such as the [Community] Aden/Hive story, and one about a hard call you made, from real work only [inferred from one 2024 report].
 
 ## Values and the behavioral round (More important)
 
 - Alarm.com's postings name "Keep It Fun" as a core value, described as a strong sense of community, and say employees work in the office 4 days a week (as of 2026-12-22; [1]).
 - The careers page uses three themes (solve problems that matter, make your mark, grow with the best), a people-first culture, and the Alarm.com Impactful Manager Program (AIM) for leaders; it lists no formal values and no hiring steps (as of 2026-12-23; [3]).
-- What the round looks for: the posting stresses clear communication with engineers outside the DevOps organization and fixing production problems with limited direction ([1]). Expect behavioral questions on a production incident you drove to resolution and on helping another team [inferred from JD]. Reports describe mostly resume and behavioral questions plus a project discussion, with no fixed framework named ([14]) [candidate reports only].
+- What the round looks for: the posting stresses clear communication with engineers outside the DevOps organization and fixing production problems with limited direction ([1]). Expect behavioral questions on a production incident you drove to resolution and on helping another team [inferred from JD]. Reports describe mostly resume and behavioral questions plus a project discussion, with no fixed framework named ([14]); one 2024 loop's last round was a director's behavioral interview on culture fit and leadership potential ([12]) [candidate reports only].
 - Stories to have ready (headings from story-bank.md):
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: finding a root cause with limited direction.
   - [Capacity] Platform capacity at Volvo Cars: running Kubernetes for other teams.

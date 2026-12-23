@@ -5,9 +5,9 @@
 **Report:** [061](../reports/061-baublebar-2026-12-21.md)
 **Tracker:** #61, score 4.1/5, status Applied (applied 2026-12-22; as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 2 Glassdoor reviews (read as search summaries, none read in full; older, for non-data roles), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 3 employer pages, 7 news and other (1 news article, 2 interview statistics pages, 1 employee ratings page, 2 company profiles, 1 job site), plus the local evaluation report (2 candidate reports in all, 0 of them from 2025 or 2026)
+**Sources:** 3 Glassdoor reviews (read as search summaries, none read in full; all for non-data roles, 2 older and 1 undated), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found, and these sites refuse direct reads), 0 other candidate reports, 3 employer pages (a careers page returned an error), 8 news and other (1 news article, 2 interview statistics pages, 1 employee ratings page, 2 company profiles, 1 job site, 1 prep site seen as a search summary), plus the local evaluation report (3 candidate reports in all, 0 of them for a data role or dated 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
-**Evidence strength:** Weak: no candidate report exists for an analytics or data role at BaubleBar, the posting prints no steps, and the two reports seen are old summaries for other roles.
+**Evidence strength:** Weak: no candidate report exists for an analytics or data role at BaubleBar in English or Mandarin, the posting prints no steps, BaubleBar publishes no hiring page, and the three reports seen are summaries for other roles.
 
 ## The 15-minute version (More important)
 
@@ -15,11 +15,11 @@
 - Whether there is a SQL test or a take-home: not reported; no source says. Ask the recruiter for the steps, and whether there is a SQL test or take-home, how long it is, in which tool, and whether AI help is allowed. The evaluation report expects a live SQL exercise; that is the evaluator's guess, not a reported step ([12]).
 - Biggest gap: dbt, Snowflake, Fivetran and Power BI are not in cv.md, and the posting says the exact stack is not required ([1] [12]). Honest answer: "I have not used dbt or Snowflake in a job. I built the same layers with Spark ETL into Azure Synapse, SQL Server and BigQuery, with Great Expectations checks; here is how dbt models, tests and refs map onto that work."
 - Why BaubleBar: Glossy reported that the collegiate line grew from 12 schools to 25 with collegiate revenue up more than 50%, that sales split about evenly between BaubleBar's own channels and wholesale (300+ doors), and that a July 2026 rebuild of parts of the site backend added analytics on how customers discover collections and what they buy together (as of 2026-08-20; [4]). That means new event data and new wholesale partners, the source-to-report work this posting describes [inferred from [4] and [1]].
-- Where the evidence is thin: no data-role reports; company-wide statistics only, seen in search snippets ([5] [7]); the steps below are inferred from the posting. The posting is two months old, so the process may be late or near its end [inferred from [2]].
+- Where the evidence is thin: no data-role report in two searches, in English or Mandarin ([16]), and no BaubleBar hiring page ([15]); company-wide statistics only, seen in search snippets ([5] [7]); the steps below are inferred from the posting, and the recruiter call is the only way to learn whether there is a SQL test or a take-home [inferred]. The posting is two months old, so the process may be late or near its end [inferred from [2]].
 
 ## Interview steps, in order (More important)
 
-Typical: not reported for data roles. Company-wide statistics, unverified, seen in a search snippet: Glassdoor counts 54 interviews, about 25 days on average, with a one-on-one interview the most common stage and a phone interview next ([5]); Indeed counts 12 interviews, medium difficulty, a favorable experience, about a week ([7]) (as of 2026). One job site shows a modeled four-stage, 14-day process but says it has no verified reports for BaubleBar, so it is not evidence ([11]).
+Typical: not reported for data roles. Company-wide statistics, unverified, seen in a search snippet: Glassdoor counts 54 interviews, about 25 days on average, with a one-on-one interview the most common stage and a phone interview next ([5]); Indeed counts 12 interviews, medium difficulty, a favorable experience, about a week ([7]) (as of 2026). One job site shows a modeled four-stage, 14-day process but says it has no verified reports for BaubleBar, so it is not evidence ([11]). An Assistant Designer report, date not shown, says the process took about 4 weeks, which fits the Glassdoor average [candidate reports only] ([13]). A prep site says its BaubleBar guide is built from 59 reports but lists only Software Engineer and UX/UI Designer roles; its dates conflict and it could not be opened, so it is not evidence for this role ([14]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -35,7 +35,7 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
 
 ### Recruiter or HR screen (Less important)
 - What they probe: not reported. The application form asked for a target salary and whether you can work core hours of 9:00 am to 6:00 pm Eastern ([1] [12]). Likely: why BaubleBar, the remote setup, pay [inferred from JD].
-- Follow-up depth: not reported.
+- Follow-up depth: none found (no data-role report in two searches).
 - What a strong answer shows: for pay, give the same number you gave on the form (see the tracker note); the posted starting range is $105,000 to $115,000 ([1]). Then ask for the steps and whether there is a SQL test or a take-home.
 
 ### SQL and data modeling (More important)
@@ -45,7 +45,7 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
   - Design a fact table for order lines and wholesale shipments. What does one row mean?
   - A join doubled a revenue total. Why, and how do you prove it?
   - A product's price or category changes. How do you keep history (a slowly changing dimension)?
-- Follow-up depth: not reported.
+- Follow-up depth: none found (no data-role report in two searches).
 - What a strong answer shows:
   - The grain said first and the total checked at the end.
   - Warehouse work with a number: data warehouse performance up 20% and automated ETL for SQL Server at Yatta Ops (cv.md).
@@ -57,7 +57,7 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
   - A Power BI total does not match NetSuite or Shopify. How do you find the cause?
   - How do you change a model that other models and reports depend on?
   - What would you add to a table so that an AI tool answers questions about it correctly?
-- Follow-up depth: not reported.
+- Follow-up depth: none found (no data-role report in two searches).
 - What a strong answer shows:
   - Checks that run on every load: parallel validation scripts and Great Expectations checks that cut validation time 50% at Stampin' Up! (cv.md; [12]).
   - A trace to the root cause: the lost-rows fix, 40 of 301 rows read at first, then all 301 (cv.md; [12]).
@@ -66,7 +66,7 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
 ### Final or leader round (Less important)
 - What it asks: not reported for data roles. Older reports for other roles describe in-person rounds, sometimes with the co-founders, the COO and the CTO [candidate reports only] ([6]).
 - Likely focus [inferred from JD]: business partnership, meaning consistent metric definitions across E-Commerce, Wholesale, Merchandising, Marketing, Supply Chain, Operations and Finance ([1]).
-- Follow-up depth: not reported.
+- Follow-up depth: none found (no data-role report in two searches).
 - What a strong answer shows: a short "why us" built on the collegiate and wholesale growth ([4]), and one example of turning a business question into a data structure.
 
 ## Values and the behavioral round (Less important)
@@ -129,8 +129,8 @@ In order of importance:
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the report reads the seat as a little junior for you; have a true reason this seat fits.
 
 Missing from the site:
-- Retail and wholesale business data (what sell-through reports from retail partners, NetSuite records and Klaviyo events contain, and how they join to Shopify orders): the posting lists retail, wholesale and inventory data and these platforms as helpful. `model`, `payments` and `design-connect` cover a retail sales star, the online order flow and file feeds, and `worktools` covers only how to answer about a platform you have not used.
-- Fivetran basics (connectors, sync schedules, schema changes, re-syncs): Fivetran is in the stack; the site has one line on its default sync, and `worktools` covers only how to answer about a tool you have not used.
+- Retail and wholesale business data (what sell-through reports from retail partners, NetSuite records and Klaviyo events contain, and how they join to Shopify orders): the posting lists retail, wholesale and inventory data and these platforms as helpful. `model`, `payments` and `design-connect` cover a retail sales star, the online order flow and file feeds, `products` covers NetSuite only as the ledger a spend tool syncs to, and `worktools` covers only how to answer about a platform you have not used.
+- Fivetran basics (connectors, sync schedules, schema changes, re-syncs): Fivetran is in the stack; the site has one line on its default sync and one on its 2026 merger with dbt Labs, and `worktools` covers only how to answer about a tool you have not used.
 
 ## Gaps and how to answer them (Less important)
 
@@ -154,3 +154,7 @@ Missing from the site:
 10. Crunchbase, Daniella Yacobovsky (co-founder), https://www.crunchbase.com/person/daniella-yacobovsky, undated, read as a search summary 2026-12-23; founding year 2011 per two other sources in the same search. Company profile.
 11. The Anti-Job Board, BaubleBar, https://www.theantijobboard.com/startups/companies/baublebar, 2026-09, read as a search summary 2026-12-23 (a modeled process, no verified reports). Job site.
 12. Local: career-data/reports/061-baublebar-2026-12-21.md (2026-12-21), read 2026-12-23. Local file.
+13. Glassdoor, BaubleBar interview review RVW101409197 (Assistant Designer), https://www.glassdoor.co.in/Interview/BaubleBar-Interview-E760268-RVW101409197.htm, date not shown, read as a search summary 2026-12-23. Candidate report.
+14. Dataford, BaubleBar company guide (a prep site that retells candidate reports), https://dataford.io/interview-guides/baublebar, date not shown, read as a search summary 2026-12-23; direct reads were refused (HTTP 429) twice. Prep site, unverified.
+15. BaubleBar, careers URL, https://www.baublebar.com/pages/careers, returned HTTP 404 on 2026-12-23. Employer page (error).
+16. Mandarin search results, 2026-12-23, about other companies, for example https://www.1point3acres.com/bbs/thread-566321-1-1.html and https://juejin.cn/post/7146151385707315213, read as search summaries. No BaubleBar post found.

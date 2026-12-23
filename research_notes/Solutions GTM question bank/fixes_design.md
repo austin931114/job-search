@@ -55,7 +55,7 @@ All edits were small Edit-tool edits, made after re-reading the lines. `node che
 | Item | Subject | Field |
 |---|---|---|
 | `design#llmwork` | `ml` ("Machine learning basics"), placed first in `read`, since it is the short serving version of `aieng#b-transformer` and `aieng#b-kv` there | read |
-| `design#mlsystem` | `ml` | read |
+| `design#mlsystem` | `ml` (another session already lists it in the `also` of `pm-sysdesign`, which satisfies the check, but no subject shows it yet) | read |
 | `design#s-feed` | `design-cloud` | cases |
 | `design#s-pos` | `design-connect` | cases |
 | `design-54`, `design-55` | `aicost` (the picker already puts them there) | q |

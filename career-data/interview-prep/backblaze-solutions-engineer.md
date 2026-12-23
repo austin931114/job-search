@@ -118,8 +118,9 @@ The posting says what the four conversations will ask, but no candidate report c
 
 In order of importance:
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the posting's interview section is built around a PoC you ran.
-- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the result the customer did not hope for, and how you reported it.
-- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: you join discovery with the AE from the first call; its page also explains MEDDPICC.
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the result the customer did not hope for, and how you reported it; Backblaze builds the failure into the question.
+- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: you join discovery with the AE from the first call, and a 2020 Backblaze post names asking the right questions as the SE manager's top criterion; its page also explains MEDDPICC.
+- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the posting names a hiring manager conversation, and its topics are a PoC you ran and how you work with AEs.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: the interview asks how you work with Account Executives, and the posting compares cost with AWS and Google.
 - More important: [The technical talk without code](../../site/subject.html?id=tech-talk) `tech-talk`: the principal solutions architect will ask how compute, storage and networking fit together.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a technical problem you dug into yourself.
@@ -130,16 +131,18 @@ In order of importance:
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the posting asks you to carry gaps and requests to Product with evidence.
 - More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: the posting names AWS among the clouds that count, and compares Backblaze's cost with AWS and Google.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the posting asks how Backblaze fits into a customer's AI data pipeline.
+- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the posting names a recruiter screen as the first of the four conversations.
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting says a sales background is not required, and the report's red-flag questions include why you, when you have not held a Solutions Engineer title.
 - More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: it names Backblaze's four conversations and the missing demo round.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: for the recruiter and the hiring manager.
 - Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: your Spark platform is the pipeline you can draw.
 - Less important: [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: the report lists why your last full-time role ended as a red-flag question.
+- Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the current posting asks for scripting, and a 2020 Backblaze post adds reading code ([24]); no reports either way.
 - Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: the posting says the job is not demos and hand-offs and names no demo round, though Glassdoor shows a presentation in about 9% of processes across all roles (unverified; [20]); read it if the recruiter adds one.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the employer prints four conversations and none is a coding round, but the posting names programming fluency and one company-wide report (role not shown) had an interviewer focused on Python; no reports either way for this role.
 
 Missing from the site:
-- Storage in AI training and inference pipelines (how data reaches GPUs, checkpoints during training, where model artifacts live): the posting asks where a storage layer sits and lists checkpointing as a plus; no subject covers it.
+- Storage in AI training and inference pipelines (how data reaches GPUs, checkpoints during training, where model artifacts live): the posting asks where a storage layer sits and lists checkpointing as a plus; no subject covers it, and the site mentions model artifacts and checkpoints only in passing.
 - A fair storage throughput test (object sizes, parallel requests, part size, time to first byte against total time, cost per TB): PoCs and benchmarks are the core duty, and no subject covers a storage benchmark.
 - S3-compatible storage from another provider (pointing an SDK at a non-AWS endpoint, egress pricing, what differs from AWS S3): B2 is sold as S3-compatible with free egress, and no subject covers it.
 
@@ -159,7 +162,7 @@ Missing from the site:
 2. Backblaze, "Solutions Engineer" req 370, Greenhouse, https://job-boards.greenhouse.io/backblaze/jobs/5482299008, first published 2026-11-18, live 2026-12-23, read 2026-12-23. Employer page.
 3. Backblaze, "Manager, Solutions Engineer", Greenhouse, https://job-boards.greenhouse.io/backblaze/jobs/5469723008, first published 2026-11-18, read 2026-12-23. Employer page.
 4. Backblaze, "VP, Solutions Engineering", Greenhouse, https://job-boards.greenhouse.io/backblaze/jobs/5509255008, first published 2026-12-11, read 2026-12-23. Employer page.
-5. Backblaze, Greenhouse board API with posting text (32 jobs), https://boards-api.greenhouse.io/v1/boards/backblaze/jobs?content=true, read 2026-12-23. Employer page.
+5. Backblaze, Greenhouse board API with posting text (32 jobs), https://boards-api.greenhouse.io/v1/boards/backblaze/jobs?content=true, read 2026-12-23, and read again in full the same day, in 4 parts, in a second search. Employer page.
 6. Backblaze, careers page (values, mission, teams), https://www.backblaze.com/careers, read 2026-12-23. Employer page.
 7. Backblaze, jobs page (older values list), https://www.backblaze.com/company/jobs, undated, read as a search summary 2026-12-23. Employer page.
 8. Backblaze, Q3 2026 results, SEC 8-K exhibit 99.1, https://www.sec.gov/Archives/edgar/data/1462056/000162828026068866/ex991blze20260930earningsp.htm, 2026-11-02, read 2026-12-23. Investor relations.
@@ -178,3 +181,9 @@ Missing from the site:
 21. Glassdoor, Backblaze employee review on layoffs, https://www.glassdoor.com/Reviews/Employee-Review-Backblaze-E1197085-RVW97996867.htm, 2026-05, read as a search summary 2026-12-23. Employee review.
 22. TradingKey, "Backblaze (BLZE) Q3 2026 Earnings Call: B2 Growth Accelerates to 47%", https://www.tradingkey.com/news/transcripts/262266233-, 2026-11, read as a search summary 2026-12-23. News.
 23. Local: career-data/reports/008-backblaze-2026-12-16.md (2026-12-16) and research/31-solutions-and-forward-deployed-interviews-2026-12-22.md (2026-12-22), read 2026-12-23. Local file.
+24. Backblaze blog, "We've Got The Solutions (Engineers) For You", https://www.backblaze.com/blog/weve-got-the-solutions-engineers-for-you/, published 2020-06-11, modified 2021-12-22, read in full 2026-12-23. Employer page (older).
+25. Backblaze blog, older posts on the software engineer interview and on a recruiter's day, https://backblaze.com/blog/?p=95153 and https://backblaze.com/blog/?p=82721, dates not shown, read as search summaries 2026-12-23; direct reads returned HTTP 404 and 401. Employer page (older, for engineers).
+26. Backblaze blog, job posts "Needed: Senior Software Engineer", https://www.backblaze.com/blog/needed-senior-software-engineer/ (2018-03-12), and a 2016 post for a Java engineer, https://www.backblaze.com/blog/wanted-java-programmer/ (2016-05-06), read in full 2026-12-23. Employer page (older).
+27. Glassdoor, Backblaze interview pages, for example https://www.glassdoor.com.au/Interview/Backblaze-Interview-Questions-E1197085.htm (the April 2023 report), https://www.glassdoor.ca/Interview/Backblaze-Interview-E1197085-RVW54863409.htm, https://www.glassdoor.co.uk/Interview/Backblaze-Interview-E1197085-RVW43796544.htm and https://www.glassdoor.com/Interview/Backblaze-Interview-E1197085-RVW61355963.htm, dates mostly not shown, read as search summaries 2026-12-23. Candidate reports.
+28. Comparably, Backblaze interviews, https://www.comparably.com/companies/backblaze/interviews, date not shown, read as a search summary 2026-12-23. Statistics, self-reported.
+29. Mandarin search results, 2026-12-23, none about interviews, for example https://www.wikiwand.com/en/articles/Backblaze and https://www.backblaze.com/blog/wp-json/wp/v2/posts/110543, read as search summaries. No 1point3acres, Zhihu or Xiaohongshu post found.

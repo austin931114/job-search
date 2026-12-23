@@ -2,7 +2,7 @@
 
 Status: done. Inputs: `coverage-supply.md` (ranked gaps 1 to 14) and the data center rows of `coverage-pm-controls.md` (C75, C79, C88, C92, C97, R02, O02). Facts were checked against the sources each block cites; every number in a worked example, quiz item and exercise was worked out again in Node.
 
-What was not touched: `site/data/guide/pm.js`, `site/data/guide/pm-rounds.js`, `site/data/behavioral.js`, `career-data/`, the term card files in `site/data/t/`, and gap 10 (Amazon in the behavioral employer list), which another session has. A second request from the coordinator added a buyer ethics block and an Amazon loop block; see section 4.
+What was not touched: `site/data/guide/pm.js`, `site/data/guide/pm-rounds.js`, `site/data/behavioral.js`, `career-data/`, the term card files in `site/data/t/`, and gap 10 (Amazon in the behavioral employer list), which another session has. A second request from the coordinator added a buyer ethics block and an Amazon loop block (section 4), and a third deepened Freight cost analysis (section 5).
 
 ## 1. Change log
 
@@ -203,7 +203,7 @@ Behavioral rows scored against `behavioral.js` (Q17 and similar) stay where they
 | U51 | Shallow | Shallow | dcc-case 'Practice case 3: damaged packages' covers damage; customs holds are unchanged |
 | U52 | Shallow | Covered | dcc-ie 'Lean tools, by what each one fixes'; quiz fab-16, fab-17 |
 
-Not addressed in this pass: Q4, Q12, Q23, Q46 to Q48, Q56, Q63 to Q65, Q69, Q73, Q81, Q85 to Q90, Q95, U4, U5, U10, U12, U25, U27, U28, U36, U39, U48, U53, U54, U56, U57. U10 (CIF from the seller's side) was left because no ICC page with the rule text was opened and checked.
+Not addressed in this pass: Q4, Q12, Q23, Q46 to Q48, Q56, Q63 to Q65, Q69, Q73, U4, U5, U10, U12, U25, U27, U28, U36, U39, U48, U53, U54, U56, U57. U10 (CIF from the seller's side) was left because no ICC page with the rule text was opened and checked.
 
 ### coverage-pm-controls.md, data center rows
 
@@ -259,9 +259,78 @@ site/data/guide/dc-capacity.js | dcc-interview | (section) | 1 more recall check
 
 ### Counts and checks
 
-- 2 new tagged blocks and 1 new follow-up chain, so the file now has 55 new tagged blocks and 25 new chains from this pass, plus an Amazon row in the employer table.
+- 3 new tagged blocks, one of them a follow-up chain, so the file then had 56 new tagged blocks and 25 new chains, plus an Amazon row in the employer table.
 - Re-scores across both requests: 58 rows of coverage-supply.md addressed, 56 now Covered, 2 still Shallow (Q17, U51).
 - `node tools/subject-picks.js`: wrote site/data/picks.js, 208 subjects.
 - `node check-data.js`: 81 problems, none from this pass. They are other sessions' work in progress: 79 unused `qb2_` sources in interview guide se, `data/guide/changes.js` not in files.js, and `linux#kernel` with no subject. On a copy of the site with the unlisted file removed, the only problems left were the same se sources and the linux topic.
 - `node tests/serve-test.js`: 42 passed, 0 failed.
 - In the browser, both blocks render in place, the employer table fits the page, and the link opens the behavioral drill with Amazon selected and its Leadership Principles shown.
+
+## 5. Third request: freight and logistics analysis (2026-12-23)
+
+Research note 47 ranks "Freight and logistics analysis" 10th of the most asked topics: 8 dated rows, all from vendor question lists, scored 1 Covered and 7 Shallow because `dcc-freight` had not been deepened. The 8 rows are Q81, Q85, Q86, Q87, Q88, Q89, Q90 and Q95 in `coverage-supply.md`. Tags follow the evidence: the blocks a logistics analyst posting centers on are tagged More important, each with a follow-up chain; the section's note says it is Less important for the other roles in this family; expediting and 3PLs, asked once each, are tagged Less important. Research note 47 and the day's report were not edited.
+
+### Change log
+
+site/data/guide/dc-capacity.js | dcc-freight | In one minute | two lines added: choosing a mode; comparing quotes by re-rating and suppliers by landed cost | Q87, Q81 | deepened
+site/data/guide/dc-capacity.js | dcc-freight | (relevance note) | says the worked questions come from vendor lists, More important for logistics analysts and planners, Less important for other roles; points buyers to landed cost | all 8 | tag change
+site/data/guide/dc-capacity.js | dcc-freight | A spend analysis on a small table | new block, tagged more: four lanes worked per cwt, consolidation, an outlier lane, accessorials, about $43,500 found with the service cost of each | Q88 | added section
+site/data/guide/dc-capacity.js | dcc-freight | Follow-up chain: freight savings | new block, tagged more (the 8% follow-up, proving a saving) | Q88 | chain
+site/data/guide/dc-capacity.js | dcc-freight | Modes: which one wins when | new block, tagged more: parcel, LTL, volume LTL, truckload, intermodal, air, ocean; air chargeable weight; 60 second answer | Q85 to Q90 (background) | added section
+site/data/guide/dc-capacity.js | dcc-freight | Follow-up chain: choosing a mode | new block, tagged more | (mode choice) | chain
+site/data/guide/dc-capacity.js | dcc-freight | What drives a freight rate | new block, tagged more: distance and lane, weight and minimums, density and class with a worked pallet and the 2025 density scale, discounts, fuel surcharge, accessorials, market; key terms | Q87 | added section
+site/data/guide/dc-capacity.js | dcc-freight | Follow-up chain: what drives your freight rate | new block, tagged more | Q87 | chain
+site/data/guide/dc-capacity.js | dcc-freight | Comparing carrier quotes built differently | new block, tagged more: a per-pound quote and a per-pallet quote re-rated on one week of shipments, and where each wins | Q87 | added section
+site/data/guide/dc-capacity.js | dcc-freight | Follow-up chain: comparing carrier quotes | new block, tagged more | Q87 | chain
+site/data/guide/dc-capacity.js | dcc-freight | Late deliveries: carrier or warehouse? | new block, tagged more: timestamps split into warehouse, pickup and transit time, five late orders worked | Q85 | added section
+site/data/guide/dc-capacity.js | dcc-freight | Follow-up chain: late deliveries | new block, tagged more | Q85 | chain
+site/data/guide/dc-capacity.js | dcc-freight | Matching shipments to carrier invoices | new block, tagged more: key cleaning, three match rounds, accounting for every row, auditing matched pairs | Q86 | added section
+site/data/guide/dc-capacity.js | dcc-freight | Follow-up chain: matching invoices | new block, tagged more | Q86 | chain
+site/data/guide/dc-capacity.js | dcc-freight | Rebalancing a routing guide | new block, tagged more: expected cost per load with tender rejections worked for three set-ups; rules for moving volume | Q89 | added section
+site/data/guide/dc-capacity.js | dcc-freight | Follow-up chain: the routing guide | new block, tagged more | Q89 | chain
+site/data/guide/dc-capacity.js | dcc-freight | Landed cost: comparing suppliers in different places | new block, tagged more: three suppliers worked per unit with duty, fees and the cost of stock in transit; what else to check; duty value in the US against CIF | Q81 | added section
+site/data/guide/dc-capacity.js | dcc-freight | Follow-up chain: landed cost | new block, tagged more (incl. a tariff change) | Q81 | chain
+site/data/guide/dc-capacity.js | dcc-freight | When to pay for faster shipping | new block, tagged less: worked expedite decision, partial expedite, 60 second answer | Q90 | added section
+site/data/guide/dc-capacity.js | dcc-freight | Choosing or renewing a 3PL | new block, tagged less: rate card re-pricing, minimums, service levels, billing audit, liability (warehouse cap, carrier claims), systems, exit, broker registration; 60 second answer | Q95 | added section
+site/data/guide/dc-capacity.js | dcc-freight | (section) | 13 sources added (18 links in all), 4 recall checks, summary line, time 80 minutes | all 8 | source
+site/data/guide/dc-capacity.js | dcc-proc | Comparing bids: leveling, total cost and scorecards | landed cost row with a link to Freight cost analysis | Q81 | deepened
+site/data/guide/dc-capacity.js | dcc-supply | Trucking: LTL, freight class and accessorials | pointer now names modes, freight rates and class by density | Q87 | deepened
+site/data/q/supply.js | su-35 | intermodal on a long lane | new, more | (mode choice) | quiz
+site/data/q/supply.js | su-36 | freight class from density | new, more | Q87 | quiz
+site/data/q/supply.js | su-37 | fuel surcharge on net linehaul | new, more | Q87 | quiz
+site/data/q/supply.js | su-38 | comparing quotes of different shapes | new, more | Q87 | quiz
+site/data/q/supply.js | su-39 | landed cost per unit | new, more | Q81 | quiz
+site/data/q/supply.js | su-40 | late delivery: carrier transit | new, more | Q85 | quiz
+site/data/q/supply.js | su-41 | cleaning PRO keys before matching | new, more | Q86 | quiz
+site/data/q/supply.js | su-42 | routing guide expected cost | new, more | Q89 | quiz
+site/data/q/supply.js | su-43 | expedite only the gap | new, less | Q90 | quiz
+site/data/q/supply.js | su-44 | warehouse liability cap | new, less | Q95 | quiz
+site/data/q/supply.js | su-45 | 9 months to file a freight claim | new, less | Q95 | quiz
+site/data/q/supply.js | su-46 | proving a freight saving | new, less | Q88 | quiz
+site/data/subjects.js | freight | Freight cost analysis | su-35 to su-46 added; "can" line now names modes and quote comparison | all 8 | quiz
+
+Sources opened and checked for this pass: NMFTA on LTL and truckload; Old Dominion on accessorials and on the 2025 density scale; EIA's FAQ on diesel fuel surcharges; Estes and Oak Harbor fuel surcharge pages; AAR on intermodal; FreightWaves on rail intermodal (about 500 miles, about a day slower); Maersk on air chargeable weight; trade.gov on landed cost; 19 U.S.C. 1401a; SAP's X12 214 guide; UCC 7-204; 49 U.S.C. 14706; 49 CFR 387.307; the ASCM CPIM exam content manual for expediting. FMCSA's own pages refused automated fetches (403), so broker registration cites 49 CFR 387.307. UPS's dimensional weight page refused access, so parcel divisors are not given.
+
+### Re-scores
+
+| Id | Old score | New score | Site item that now answers it |
+|---|---|---|---|
+| Q81 | Shallow | Covered | dcc-freight 'Landed cost: comparing suppliers in different places' and its chain; quiz su-39; dcc-proc landed cost row |
+| Q85 | Shallow | Covered | dcc-freight 'Late deliveries: carrier or warehouse?' and its chain; quiz su-40 |
+| Q86 | Shallow | Covered | dcc-freight 'Matching shipments to carrier invoices' and its chain; quiz su-41 |
+| Q87 | Shallow | Covered | dcc-freight 'Comparing carrier quotes built differently', 'What drives a freight rate' and their chains; quiz su-36 to su-38 |
+| Q88 | Covered | Covered, deeper | dcc-freight 'A spend analysis on a small table' and 'Follow-up chain: freight savings'; quiz su-46 |
+| Q89 | Shallow | Covered | dcc-freight 'Rebalancing a routing guide' and its chain; quiz su-42 |
+| Q90 | Shallow | Covered | dcc-freight 'When to pay for faster shipping' (tagged less); quiz su-43 |
+| Q95 | Shallow | Covered | dcc-freight 'Choosing or renewing a 3PL' (tagged less); quiz su-44, su-45 |
+
+The topic moves from 1 Covered and 7 Shallow to 8 Covered. U51 (a shipment delayed, damaged or held in customs) gains the freight claim rule in the 3PL block but stays Shallow: customs holds are still not covered.
+
+### Counts and checks
+
+- dcc-freight: 18 new tagged blocks: 8 More important blocks, each with its follow-up chain (8 chains), and 2 Less important blocks. 12 new quiz items (su-35 to su-46), every wrong option with a reason, no right option the only longest.
+- Across all three requests: 74 new tagged blocks (119 in the file, up from 45), 33 of them follow-up chains; 49 new quiz items; 4 exercises; 65 Shallow or Missing rows of coverage-supply.md addressed, 63 now Covered, 2 still Shallow (Q17, U51); Q88, already Covered, was deepened.
+- `node tools/subject-picks.js`: wrote site/data/picks.js, 225 subjects (other sessions added subjects in the meantime). The freight subject now lists 16 questions.
+- `node check-data.js`: 31 problems, none from this pass: other sessions' unused sources in interview guide coding, and se and design topics with no subject.
+- `node tests/serve-test.js`: 42 passed, 0 failed.
+- In the browser at tablet width (768 px), the Freight cost analysis section fits the page, and none of its nine tables needs to scroll.

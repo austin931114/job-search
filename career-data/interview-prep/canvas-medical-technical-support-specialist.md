@@ -120,6 +120,7 @@ In order of importance:
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a clinician who cannot work; the posting asks for empathy with people who cannot afford downtime.
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: healthcare questions past what you know; the posting asks you to say you do not know yet, then find out.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual support rounds, since Canvas publishes none.
+- Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: three common shapes of a support question, each with its first check, such as an order that stops between the EMR and the lab; no reports either way, and the posting does not name it.
 
 Missing from the site:
 - C-CDA documents, the clinical summaries that EHRs exchange: the posting requires FHIR, HL7 or CCDA; `health` now covers FHIR and HL7 v2, but no subject covers C-CDA.
@@ -139,7 +140,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md (researched 2026-12-23). Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so anything from Glassdoor rests on search-result text.
+Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md and, for sources 24 to 27, pass-2-group-4-canvas-capital-one-carrot-chainguard-chooch.md in the same folder (both researched 2026-12-23). The second pass searched 1point3acres, Zhihu and Xiaohongshu, and the open web with Mandarin terms, and found nothing on Canvas Medical. Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so anything from Glassdoor rests on search-result text.
 
 1. Canvas Medical, "Technical Support Specialist" (Ashby posting), https://jobs.ashbyhq.com/canvas-medical/4e43e06d-0c63-41da-8a17-9d4a14df78ce, posted 2026-12-22, read 2026-12-23 through the saved copy in [2]. employer page
 2. Repository file: career-data/jds/101-2026-12-22_canvas-medical_technical-support-specialist.md (saved copy of [1], fetched 2026-12-22 from Ashby's public job API), read 2026-12-23.
@@ -164,3 +165,7 @@ Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-c
 21. Canvas Medical, careers page, https://www.canvasmedical.com/careers, read 2026-12-23. employer page
 22. Built In, "Canvas Medical" company profile, https://builtin.com/company/canvas-medical, read 2026-12-23; its text describes a different company, so its numbers are not used. news and other (third party)
 23. Repository file: research_notes/Support infra prep verification/web-api.md (report counts for Canvas Medical, 2026-12-22), cited by the research notes.
+24. Canvas Medical job board on Ashby, public posting API, https://api.ashbyhq.com/posting-api/job-board/canvas-medical, 6 postings published 2026-02-19 to 2026-12-22, read in full 2026-12-23; only the Founding Security Engineer posting (2026-12-08) has a "How we hire" section. employer page
+25. Canvas Medical job board on Lever, public postings API, https://api.lever.co/v0/postings/canvasmedical?mode=json, 6 postings created 2025-06-04 to 2025-09-09, read 2026-12-23 (first 100,000 of 111,332 characters); no interview steps in the part read. employer page
+26. Job aggregator listings of this job, for example https://www.remoterocketship.com/ca/company/canvas-medical/jobs/technical-support-specialist-united-states-remote/ and https://jobs.upfront.com/companies/canvas-medical/jobs/73239155-technical-support-specialist (4 listings), one dated 2026-04-03 by the summary; search-result text only, not opened, seen 2026-12-23. news and other (job boards)
+27. Glassdoor pages for other companies named Canvas, https://www.glassdoor.com/Interview/Canvas-Interview-E1612133-RVW76788432.htm and https://www.glassdoor.ca/Interview/CANVAS-Technology-Interview-E1608635-RVW30397860.htm, search-result text only, seen 2026-12-23; not Canvas Medical. news and other (third party)

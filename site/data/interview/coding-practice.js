@@ -1,5 +1,7 @@
 // SQL and Python coding rounds, part 7: quick drills, easy to hard. Every answer was run on made-up data:
-// SQL in SQLite 3.54 or PostgreSQL 16, Python in 3.14, pandas 2.2 and NumPy 1.26. The page shows the answers in a separate section.
+// SQL in SQLite 3.54 or PostgreSQL 16; plain Python in 3.14.2; pandas 2.2.2, NumPy 1.26.4, pyarrow 14.0.2 and pydantic 2.5.3 in
+// Anaconda's Python 3.12.4. The page shows the answers in a separate section. The second pass (2026-12-23) added the drills after
+// "second pass" below: frames without the current row, reconciling, partitions, services, idempotency and the AI-round task shapes.
 // The drills include the rows that were missing from the site before this guide: SQL string functions, carrying state,
 // the LRU cache, bits and Gray code, two pointers, greedy settlement and NumPy without loops.
 (function () {
@@ -76,15 +78,15 @@
     { level: "medium", imp: "less", q: "Flatten a list nested to any depth, such as 1, then a list holding 2 and a deeper list of 3 and 4, then 5 and 6, without recursion.",
       a: "Keep a stack of iterators: take items from the top one; a list pushes its own iterator, anything else goes to the output; pop an iterator when it runs out. The order is kept: 1, 2, 3, 4, 5, 6 (tested)." },
     { level: "medium", imp: "less", q: "Find the nearest of 3 known points for each of 2 query points in NumPy, with no Python loop.",
-      a: "All squared distances at once: `(Q**2).sum(1)[:, None] - 2 * Q @ X.T + (X**2).sum(1)[None, :]`, then `.argmin(axis=1)`. It gave 2 and 1, the same as a plain loop (tested). The shapes (2, 1) and (1, 3) broadcast to (2, 3). [[np-broadcast]] `argmin` returns the first index on a tie. [[np-argmin]] A nearest-neighbor round like this was reported at OpenAI. [[c-openai]]" },
+      a: "All squared distances at once: `(Q**2).sum(1)[:, None] - 2 * Q @ X.T + (X**2).sum(1)[None, :]`, then `.argmin(axis=1)`. It gave 2 and 1, the same as a plain loop (tested with NumPy 1.26.4 on Python 3.12.4). The shapes (2, 1) and (1, 3) broadcast to (2, 3). [[np-broadcast]] `argmin` returns the first index on a tie. [[np-argmin]] A nearest-neighbor round like this was reported at OpenAI. [[c-openai]]" },
     { level: "medium", imp: "less", q: "A 3-point moving average of 1, 2, 3, 4, 5 in NumPy, without a loop.",
-      a: "With a cumulative sum: `c = np.cumsum(np.insert(x, 0, 0.0))`, then `(c[3:] - c[:-3]) / 3` gives 2, 3 and 4 (tested)." },
+      a: "With a cumulative sum: `c = np.cumsum(np.insert(x, 0, 0.0))`, then `(c[3:] - c[:-3]) / 3` gives 2, 3 and 4 (tested with NumPy 1.26.4 on Python 3.12.4)." },
     { level: "medium", imp: "more", q: "pandas: `orders.merge(customers, on='customer_id', validate='m:1')` raises an error. What does it mean, and what would not checking have cost?",
-      a: "A customer id repeats in `customers`. Without the check, 5 orders became 6 rows and revenue went from 150 to 170 (tested with pandas 2.2). [[pd-merge]]" },
+      a: "A customer id repeats in `customers`. Without the check, 5 orders became 6 rows and revenue went from 150 to 170 (tested with pandas 2.2.2 on Python 3.12.4, and the same with pandas 3's string type and copy on write switched on). [[pd-merge]]" },
     { level: "medium", imp: "more", q: "pandas: why did the order with no segment vanish from `groupby('segment').sum()`?",
-      a: "`groupby` drops missing keys by default. Fill them, such as with 'Unknown', or pass `dropna=False` (tested with pandas 2.2)." },
+      a: "`groupby` drops missing keys by default. Fill them, such as with 'Unknown', or pass `dropna=False` (tested with pandas 2.2.2 on Python 3.12.4, and the same with pandas 3's behaviors switched on)." },
     { level: "medium", imp: "less", q: "pandas: what does `pd.Series(['tea', 'jam', 'tea', 'jam', 'oil']).mode()` return?",
-      a: "Both jam and tea, sorted. `mode` returns every tied value (tested). [[pd-mode]]" },
+      a: "Both jam and tea, sorted. `mode` returns every tied value (tested with pandas 2.2.2). With pandas 3's string type switched on, the values were the same and only the dtype changed, from `object` to a string type. [[pd-mode]] [[pd-3]]" },
     // ---- hard
     { level: "hard", imp: "more", q: "Tasks A, A, A, A, A, B, B, C, D with a cooldown of 2 between equal tasks. What is the least total time?",
       a: "13. The most common task appears 5 times and nothing ties with it: (5 - 1) x (2 + 1) + 1 = 13, which is more than the 9 tasks. A step-by-step simulation with a heap agreed (tested)." },
