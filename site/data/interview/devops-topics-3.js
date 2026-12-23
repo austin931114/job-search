@@ -266,6 +266,59 @@
       ],
       q: "Where would you stop using Terraform and start using Ansible?",
       a: "Terraform makes the machine, and Ansible sets it up. That's the short answer. If you'd like more: Terraform is good at things you create and delete, such as networks, servers and databases, and it keeps a record of them. Ansible is good at what's inside a server, such as packages, files and services. It has no record like that. It looks at the server and changes only what's different. With containers, there's less for Ansible to do, because the setup is already in the image. It still helps with older servers, with network devices, and with machines that you can't simply replace. I haven't used Ansible at work, so I know it from its documentation. The part that carries over is the habit. I'd run it in check mode on one server first, read the differences, and only then run it on all of them.",
-      basis: "bridge", s: "an-intro an-play an-check" }
+      basis: "bridge", s: "an-intro an-play an-check" },
+
+    // ---------------------------------------------------------------- Azure and Windows (added 2026-12-23)
+    { id: "azure", group: "cloud", imp: "more", title: "Azure for a DevOps or platform job: AKS, Pipelines and Bicep",
+      terms: ["azure-resource-manager", "managed-identity", "azure-rbac", "arm-what-if", "log-analytics-workspace"],
+      why: "More important if you apply near Washington. About 31% of DevOps postings name Azure, and 39% in Northern Virginia. It's also in 6 of the 10 DevOps, SRE, platform and cloud operations postings saved for this search. The ideas are the ones you know from AWS and GitHub, so what you need is the Azure name for each, and the few places where Azure works differently.",
+      what: "DevOps work on Azure has the same parts as on AWS, under other names. **AKS** runs Kubernetes, **ACR** (Azure Container Registry) holds the images, **Azure Pipelines** runs builds and releases, **Bicep** describes the resources, and **Azure Monitor** collects metrics and logs. Kubernetes itself is the same, so the Kubernetes topics in this guide apply as they are. [[az-akspools az-acr az-pipe az-bicep az-k8smon]]",
+      table: { head: ["On AWS or GitHub", "On Azure", "What's different"], rows: [
+        ["EKS", "AKS [[az-akspools]]", "Nodes come in node pools. A system pool runs cluster parts such as CoreDNS, and user pools run your apps. In production, a single system pool needs at least two nodes, and three are recommended [[az-akspools]]"],
+        ["ECR, and a node role that may pull", "ACR, joined with `az aks update --attach-acr` [[az-acr]]", "It gives the cluster's kubelet identity the AcrPull role on the registry [[az-acr]]"],
+        ["IRSA or EKS Pod Identity", "Microsoft Entra Workload ID [[az-wid]]", "The service account gets an annotation with the identity's client ID, and the Pod needs the label `azure.workload.identity/use: \"true\"` [[az-wid az-widdeploy]]"],
+        ["A GitHub Actions workflow", "An Azure Pipelines YAML file [[az-pipe]]", "Stages hold jobs, and jobs hold steps. Each job runs on an agent. An environment can hold a run until approvals and checks pass [[az-pipe]]"],
+        ["GitHub OIDC to an AWS role", "A service connection with workload identity federation [[az-armconn]]", "Microsoft recommends it, because no secret is stored [[az-armconn]]"],
+        ["CloudFormation, or Terraform", "Bicep, or Terraform [[az-bicep]]", "Bicep has no state file: Azure itself is the record. `what-if` shows what would change before you deploy [[az-bicep]]"],
+        ["CloudWatch", "Azure Monitor [[az-k8smon]]", "Container logs go to a Log Analytics workspace, searched with KQL (Kusto Query Language). Cluster metrics can go to managed Prometheus, read with PromQL and Managed Grafana [[az-k8smon az-la]]"]
+      ] },
+      breaks: [
+        "**The image doesn't pull on AKS.** The kubelet identity has no pull role on that registry, for example after a new registry or a new cluster. `az aks check-acr` tests it from the cluster. [[az-acr]]",
+        "**A cluster on an old version.** AKS supports three minor versions, about 12 months each. From June 1, 2027, it upgrades a cluster that stays on an unsupported version by itself, without waiting for your maintenance window. [[az-aksver]]",
+        "**Ingress NGINX on AKS.** Microsoft's managed NGINX in the application routing add-on got only critical security patches, and only through November 2026. Plan the move to the Gateway API or another controller. [[az-nginx k-ingretire]]",
+        "**A Pod loses its Azure access after a restart.** Without the `azure.workload.identity/use` label, Workload ID doesn't set the Pod up. [[az-wid]]"
+      ],
+      cmds: [
+        { c: "az aks check-acr --resource-group RG --name CLUSTER --acr REGISTRY.azurecr.io", m: "Checks that the cluster can reach and pull from the registry. [[az-acr]]" },
+        { c: "az aks get-upgrades --resource-group RG --name CLUSTER", m: "The versions this cluster can move to next. [[az-aksver]]" }
+      ],
+      q: "This team runs on Azure, and you've used AWS. How would you get productive here?",
+      a: "Most of it carries over, because the ideas are the same and only the names change. Kubernetes is Kubernetes, so on AKS I'd debug a Pod the way I do anywhere: the events first, then the log of the container that died. The images live in Azure Container Registry, and the cluster pulls them with its own identity. So a pull error there is usually a missing role on the registry, and there's a command that checks it. For a Pod that needs Azure access, Workload ID works like IRSA on EKS: the Pod's service account is trusted, and no key is stored. In the pipeline, whether it's Azure Pipelines or GitHub Actions, I'd want a service connection with federation, not a stored secret. For the infrastructure I'd ask if the team uses Terraform or Bicep. I've used Terraform on Azure, and Bicep has no state file, which is one less thing to lose. In my first weeks I'd learn KQL, because that's how you search the logs.",
+      basis: "bridge", s: "az-acr az-wid az-armconn az-bicep az-la" },
+
+    { id: "windows", group: "cloud", imp: "less", title: "Windows Server and PowerShell, for a Linux person",
+      terms: ["event-viewer", "test-netconnection", "active-directory", "rdp"],
+      why: "Less important for most DevOps jobs: the reports of real interviews in this guide don't ask about Windows. But 3 of the 10 DevOps-type postings saved for this search name Windows or PowerShell, mostly cloud operations jobs. If a posting names Windows Server, IIS or Active Directory, make this More important.",
+      what: "The questions are the same as on Linux: is the service running, what do the logs say, and can this machine reach that port? Only the commands differ. PowerShell passes objects from one command to the next, not lines of text, so you pick a field by its name instead of cutting columns. [[ps-pipe]]",
+      table: { head: ["On Linux", "In PowerShell", "Note"], rows: [
+        ["`systemctl status NAME`", "`Get-Service NAME` [[ps-getsvc]]", "Shows running and stopped services [[ps-getsvc]]"],
+        ["`journalctl`, `/var/log`", "`Get-WinEvent` [[ps-winevent]]", "Reads the System and Application logs, newest first [[ps-winevent]]"],
+        ["`nc -zv HOST PORT`", "`Test-NetConnection HOST -Port PORT` [[ps-tnc]]", "Look for `TcpTestSucceeded : True` [[ps-tnc]]"],
+        ["`ss -tln`", "`Get-NetTCPConnection -State Listen` [[ps-nettcp]]", "Add `-LocalPort 443` for one port [[ps-nettcp]]"],
+        ["The exit status, `$?`", "`$LASTEXITCODE` [[ps-auto]]", "The exit code of the last program or script that ran [[ps-auto]]"],
+        ["`ssh`", "`ssh`, or Remote Desktop [[win-ssh]]", "OpenSSH is installed but not turned on in Windows Server 2025. On 2019 and 2022, you add it as an optional feature [[win-ssh]]"]
+      ] },
+      breaks: [
+        "**A script won't run.** On Windows servers the execution policy is RemoteSigned by default, so a script downloaded from the internet needs a signature. Microsoft says the policy isn't a security boundary, so don't count on it to stop anyone. [[ps-exec]]",
+        "**Text tricks don't work.** The output is objects, so `grep` and column numbers don't fit. Filter with `Where-Object` and a field name. [[ps-pipe]]",
+        "**The port test says False.** No TCP connection opened: a firewall, nothing listening, or the wrong address. On the server, check that something listens on that port. [[ps-tnc ps-nettcp]]"
+      ],
+      cmds: [
+        { c: "Get-WinEvent -FilterHashtable @{ LogName='System'; StartTime=(Get-Date).AddHours(-2) } -MaxEvents 50", m: "The newest 50 events of the last two hours in the System log. [[ps-winevent]]" },
+        { c: "Test-NetConnection db01 -Port 1433", m: "Can this machine open a TCP connection to that port? [[ps-tnc]]" }
+      ],
+      q: "Our servers run Windows. How would you troubleshoot a service there, coming from Linux?",
+      a: "I'd ask the questions I ask on Linux and change only the commands. First, is the service running? Get-Service shows that, for stopped services too. Second, what do the logs say? On Windows they're event logs, and Get-WinEvent reads the System and Application logs, newest first, so I'd filter them to the hour around the failure. Third, can the network reach it? Test-NetConnection with a port tells me if a TCP connection opens, and on the server Get-NetTCPConnection shows what's listening. The habit I'd change is how I read output. PowerShell passes objects, not text, so I filter by a field's name instead of cutting columns. Most of my work has been on Linux, so I'd say that openly, and in my first weeks I'd learn how the team connects to its servers and which tools it uses every day.",
+      basis: "bridge", s: "ps-getsvc ps-winevent ps-tnc ps-nettcp ps-pipe" }
   ]);
 })();
