@@ -1935,5 +1935,145 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "supply-gaps-2026-12-23:dcc-m06"
     ]
+  },
+  {
+    "id": "ana-m07",
+    "type": "mc",
+    "roles": [
+      "analyst"
+    ],
+    "topics": [
+      "stats"
+    ],
+    "topic": "stats",
+    "who": "Card issuers",
+    "title": "Read two shares off one chart",
+    "scenario": "The chart shows last month's card applications by channel: each channel's share of all applications, and the approval rate inside that channel. An application picked at random was approved. What is the chance it came through a branch?",
+    "chart": {
+      "kind": "bar",
+      "title": "Card applications last month, by channel",
+      "x": [
+        "Online",
+        "Branch",
+        "Partner"
+      ],
+      "suffix": "%",
+      "series": [
+        {
+          "name": "Share of all applications",
+          "values": [
+            55,
+            25,
+            20
+          ]
+        },
+        {
+          "name": "Approval rate in the channel",
+          "values": [
+            30,
+            60,
+            45
+          ]
+        }
+      ],
+      "note": "The two series measure different things: the first adds up to 100% across channels, the second does not."
+    },
+    "options": [
+      {
+        "t": "60%, the branch approval rate.",
+        "why": "That is the chance of approval given a branch application. The question asks the other way round: the chance of a branch given an approval."
+      },
+      {
+        "t": "25%, the branch share of applications.",
+        "why": "That ignores that branch applications are approved more often, which raises their share among approvals."
+      },
+      {
+        "t": "About 37%.",
+        "why": "Correct. Approvals per 100 applications: online 55 x 0.30 = 16.5, branch 25 x 0.60 = 15, partner 20 x 0.45 = 9, so 40.5 in all. Branch is 15 of 40.5, about 37%."
+      },
+      {
+        "t": "About 41%, the overall approval rate.",
+        "why": "40.5% is the share of all applications that are approved. It does not say which channel an approval came from."
+      }
+    ],
+    "a": 2,
+    "e": "First say what each bar means: a share of the whole, or a rate inside a group. Then turn the shares into counts per 100 and divide. Written as Bayes' rule: P(branch | approved) = P(approved | branch) x P(branch) / P(approved).",
+    "src": "https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology",
+    "from": [
+      "data-ai-qbank-2026-12-23:ST-019"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-m08",
+    "type": "mc",
+    "roles": [
+      "analyst"
+    ],
+    "topics": [
+      "case"
+    ],
+    "topic": "case",
+    "who": "Card issuers",
+    "title": "Every segment went up, the average went down",
+    "scenario": "Average monthly spend per active card fell from $1,171 in 2025 to $1,020 in 2026. In the same year, spend per card rose in every segment. The chart shows each segment's share of active cards, and the table gives spend per card. Which reading is right?",
+    "exhibit": "Segment | Spend per card 2025 | Spend per card 2026\nPremium | $2,300 | $2,400\nStandard | $850 | $900\nStarter | $280 | $300",
+    "chart": {
+      "kind": "bar",
+      "title": "Share of active cards by segment",
+      "x": [
+        "Premium",
+        "Standard",
+        "Starter"
+      ],
+      "suffix": "%",
+      "series": [
+        {
+          "name": "2025",
+          "values": [
+            30,
+            50,
+            20
+          ]
+        },
+        {
+          "name": "2026",
+          "values": [
+            20,
+            50,
+            30
+          ]
+        }
+      ]
+    },
+    "options": [
+      {
+        "t": "The 2026 average should be $1,200, the average of the three segments, so the $1,020 figure is wrong.",
+        "why": "($2,400 + $900 + $300) / 3 = $1,200 gives each segment the same weight. The company average weights each segment by its share of cards."
+      },
+      {
+        "t": "The average fell because the mix moved from Premium to Starter cards. With the 2025 mix, 2026 spend would average $1,230.",
+        "why": "Correct. 2026: 0.20 x 2,400 + 0.50 x 900 + 0.30 x 300 = $1,020. With the 2025 shares: 0.30 x 2,400 + 0.50 x 900 + 0.20 x 300 = $1,230. Spend per card rose; the shift to cheaper segments pulled the average down."
+      },
+      {
+        "t": "The average fell because Premium customers spent less per card.",
+        "why": "Premium spend per card rose from $2,300 to $2,400. What fell is the share of cards that are Premium, from 30% to 20%."
+      },
+      {
+        "t": "The two numbers cannot both be true, so the data has an error.",
+        "why": "They can. This is Simpson's paradox: every group rises while the total falls, because the group sizes changed."
+      }
+    ],
+    "a": 1,
+    "e": "When a total average moves, split it into the change within each segment and the change in mix. Hold one fixed and move the other.",
+    "src": "https://plato.stanford.edu/entries/paradox-simpson/",
+    "from": [
+      "data-ai-qbank-2026-12-23:ST-094"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   }
 ]);
