@@ -844,6 +844,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "EMR step",
     "full": "Amazon EMR",
     "topic": "bigdata",
+    "local": true,
     "match": [
       "EMR step",
       "step log",

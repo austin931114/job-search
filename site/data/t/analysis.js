@@ -177,9 +177,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "full": "",
     "topic": "analysis",
     "match": [
-      "Power BI",
-      "Tableau",
-      "DAX"
+      "Power BI"
     ],
     "short": "Microsoft's business intelligence tool for building reports and dashboards from many data sources; DAX is its formula language. Tableau is a similar tool.",
     "more": "CoreSite names Tableau or Power BI; Legrand prefers Power BI or Tableau.",

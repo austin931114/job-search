@@ -481,8 +481,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions"
     ],
     "match": [
-      "parallel run",
-      "side by side"
+      "parallel run"
     ],
     "short": "Using the old and the new system at the same time for a while, and comparing the results.",
     "more": "It is double work, so keep it short. It is worth it where a wrong number costs money, such as pay or billing.",

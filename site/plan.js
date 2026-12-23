@@ -152,20 +152,21 @@
   }
 
   // ------------------------------------------------------------ quick review or deep dive, for each subject of a plan
-  // A plan of 1 or 4 hours reviews every subject quickly: there is no time to learn something new in depth. A plan of a
-  // day or more, or with no limit, gives a deep dive to a subject that is new to you or that you missed last time, and a
-  // quick review to one you answer right. The answers are read once, when the plan is first opened (planState), so the
-  // blocks do not move while you work through them. A tap on a subject changes its mode in this plan (planMode). For a
-  // tool, o.modes sets the mode: 'quick', 'deep', or { id: mode }.
-  function modeOf(o, id) {
+  // Coverage first. In a plan with a time limit every subject starts as a quick review, so the plan holds as many of the
+  // most asked subjects as it can. The time that is left then goes to deep dives for the subjects that are new to you or
+  // that you missed last time, most asked first, as long as the plan still holds as many subjects (build below). With no
+  // limit, every new or missed subject gets a deep dive. A subject you got right is reviewed quickly. The answers are read
+  // once, when the plan is first opened (planState), so the blocks do not move while you work through them. A tap on a
+  // subject sets its mode in this plan (planMode). For a tool, o.modes sets the mode: 'quick', 'deep', or { id: mode }.
+  // fixed(o, id): the mode set by a tap or by o.modes, else ''.
+  function fixed(o, id) {
     if (o.modes) return (typeof o.modes === 'string' ? o.modes : o.modes[id]) === 'deep' ? 'deep' : 'quick';
-    var s = stored(), k = key(o), over = ((s.planMode || {})[k] || {})[id];
-    if (over) return over;
-    var T = time(o.time) || time('1d');
-    if (!T.days && !T.all) return 'quick';
-    var st = (((s.planState || {})[k] || {}).st || {})[id];
-    return st === 'got' || st === 'learning' ? 'quick' : 'deep';
+    return ((stored().planMode || {})[key(o)] || {})[id] || '';
   }
+  // Is the subject new to you or missed last time, by the answers this plan read?
+  function wantsDeep(o, id) { var st = stateIn(o, id); return st === 'new' || st === 'missed'; }
+  // The mode of a subject in a plan, as build() chose it.
+  function modeOf(o, id) { var p = build(o); return (p && p.modes[id]) || fixed(o, id) || 'quick'; }
   function setMode(o, id, m) {
     P().update(function (s) { var a = s.planMode = s.planMode || {}, x = a[key(o)] = a[key(o)] || {}; if (m) x[id] = m; else delete x[id]; });
   }
@@ -275,9 +276,28 @@
     var cid = m ? m.card : o.card, c = cid ? card(cid) : null, fam = c ? c.job : m ? m.job : o.job, J = fam ? SM().job(fam) : null;
     var K = kind(m ? m.kind : o.kind) || (m ? null : kind('tech')), T = time(o.time) || time('1d');
     if (!T || (cid && !c) || (!m && (!J || !K)) || (fam && !J)) return null;
-    var S = PL().set, text = c ? cardText(c.id) : null, r = m ? mixRanked(m, J && J.id, K && K.id, text) : ranked(fam, K.id, text), all = [];
+    var S = PL().set, text = c ? cardText(c.id) : null, r = m ? mixRanked(m, J && J.id, K && K.id, text) : ranked(fam, K.id, text);
     var role = J ? J.role : ((homeJob(r.more[0]) || {}).role || 'support'), list = T.all ? r.more.concat(r.less) : r.more;
-    list.forEach(function (id) { all = all.concat(pieces(id, role, modeOf(o, id))); });
+    if (T.all || o.modes) { var mm = {}; list.forEach(function (id) { mm[id] = fixed(o, id) || (!o.modes && wantsDeep(o, id) ? 'deep' : 'quick'); }); return make(mm); }
+    // Coverage first: quick reviews, then deep dives with the time left, most asked first. The minutes a deep dive adds are
+    // its extra learning; if packing it into the blocks still costs a subject, the last deep dive picked goes back to quick.
+    var base = {}; list.forEach(function (id) { base[id] = fixed(o, id) || 'quick'; });
+    var p0 = make(base), slack = slackOf(p0), picks = [], acc = 0;
+    list.forEach(function (id) {
+      if (fixed(o, id) || !wantsDeep(o, id) || p0.used.indexOf(id) < 0 || p0.part.indexOf(id) >= 0) return;
+      var extra = learnMin(id, role, 'deep') - learnMin(id, role, 'quick');
+      if (extra > 0 && acc + extra <= slack) { picks.push(id); acc += extra; }
+    });
+    while (picks.length) {
+      var mm2 = {}; Object.keys(base).forEach(function (id) { mm2[id] = base[id]; }); picks.forEach(function (id) { mm2[id] = 'deep'; });
+      var p1 = make(mm2);
+      if (full(p1) >= full(p0)) return p1;
+      picks.pop();
+    }
+    return p0;
+    function make(modes) {
+    var all = [];
+    list.forEach(function (id) { all = all.concat(pieces(id, role, modes[id])); });
     var learn = pack(all), next = 0, days = [], taken = {};
     var head = text ? { type: 'card', key: 'card', minutes: S.card } : J && K ? { type: 'intro', key: 'intro', minutes: S.intro } : null;
     function blockFits(room) { return next < learn.length && learn[next].minutes <= room; }
@@ -338,7 +358,6 @@
     var used = list.filter(function (id) { return all.some(function (p) { return p.id === id && taken[pieceKey(p)]; }); });
     var part = used.filter(function (id) { return all.some(function (p) { return p.id === id && !taken[pieceKey(p)]; }); });
     var blocks = [].concat.apply([], days.map(function (d) { return d.blocks; }));
-    var modes = {}; list.forEach(function (id) { modes[id] = modeOf(o, id); });
     return {
       card: c, text: text, job: J, kind: K, time: T, mix: m, role: role, days: days, blocks: blocks, from: r.from, modes: modes,
       more: r.more, used: used.filter(function (id) { return r.more.indexOf(id) >= 0; }), usedLess: used.filter(function (id) { return r.more.indexOf(id) < 0; }), part: part,
@@ -346,8 +365,21 @@
       empty: r.more.filter(function (id) { return !pieces(id, role).length; }), less: T.all ? [] : r.less,
       study: blocks.filter(function (b) { return b.type !== 'break'; }).reduce(function (a, b) { return a + b.minutes; }, 0),
       breaks: blocks.filter(function (b) { return b.type === 'break'; }).reduce(function (a, b) { return a + b.minutes; }, 0),
-      allMore: pack([].concat.apply([], r.more.map(function (id) { return pieces(id, role, modes[id] || modeOf(o, id)); }))).reduce(function (a, b) { return a + b.minutes; }, 0)
+      allMore: pack([].concat.apply([], r.more.map(function (id) { return pieces(id, role, modes[id]); }))).reduce(function (a, b) { return a + b.minutes; }, 0)
     };
+    }
+  }
+  // The subjects a plan teaches in full, the minutes of learning of a subject in a mode, and the study time a plan has left:
+  // in 1 or 4 hours what the hour or hours leave, in a day plan what each day leaves (a mixed quiz that only fills time counts
+  // as time left).
+  function full(p) { return p.used.length - p.part.length; }
+  function learnMin(id, role, mode) { return pieces(id, role, mode).reduce(function (a, x) { return a + x.learn; }, 0); }
+  function slackOf(p) {
+    var S = PL().set;
+    if (p.time.study) return p.time.study - p.study - p.breaks;
+    return p.days.filter(function (d) { return !d.morning; }).reduce(function (a, d) {
+      return a + Math.max(0, S.day - S.review - d.blocks.filter(function (b) { return b.type !== 'break' && b.type !== 'review' && b.type !== 'again'; }).reduce(function (x, b) { return x + b.minutes; }, 0));
+    }, 0);
   }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 

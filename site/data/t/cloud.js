@@ -333,6 +333,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "FLATTEN and VARIANT",
     "full": "",
     "topic": "cloud",
+    "local": true,
     "match": [
       "FLATTEN",
       "LATERAL FLATTEN",
@@ -487,8 +488,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "full": "",
     "topic": "cloud",
     "match": [
-      "MERGE INTO",
-      "upsert"
+      "MERGE INTO"
     ],
     "short": "Upserts a source into a Delta table: matched rows are updated, unmatched rows are inserted.",
     "more": "Only one source row may match a given target row; several matching source rows can make the merge fail. `WHEN NOT MATCHED BY SOURCE` updates or deletes target rows with no source match. Deduplicate the source first.",
@@ -811,9 +811,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topic": "cloud",
     "match": [
       "Microsoft Fabric",
-      "OneLake",
-      "Azure Data Factory",
-      "Azure Synapse"
+      "OneLake"
     ],
     "short": "A SaaS analytics platform with workloads such as Data Factory, Data Engineering, Data Warehouse, and Power BI over one lake, OneLake.",
     "more": "OneLake is built on ADLS Gen2, and Fabric Data Warehouse stores data in Delta Lake format. Microsoft calls Data Factory in Fabric the next generation of Azure Data Factory, the managed ETL and ELT service built from pipelines, activities, linked services, and integration runtimes. Azure Synapse Analytics contains the same data integration engine as Azure Data Factory.",

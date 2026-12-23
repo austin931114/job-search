@@ -10,7 +10,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Airflow DAG",
       "Airflow DAGs",
       "DAG file",
-      "DAG files"
+      "DAG files",
+      "DAG",
+      "directed acyclic graph"
     ],
     "short": "A set of tasks and their dependencies that Airflow schedules and runs as one unit.",
     "more": "Each scheduled execution is a DAG run with its own data interval. Airflow loads only DAG objects that end up at the top level of a DAG file. Top-level code runs every time the file is parsed, so keep database calls, network calls, and heavy imports out of it.",

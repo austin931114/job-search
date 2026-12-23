@@ -31,21 +31,30 @@ const SP = W.StudyPlan, M = W.StudyMap;
 const learnOf = (p, id) => p.blocks.filter((b) => b.type === 'learn').reduce((a, b) => a + b.pieces.filter((x) => x.id === id).reduce((c, x) => c + x.learn, 0), 0);
 
 // ---------------------------------------------------------------- the two modes
-const job = { job: 'aws-support', kind: 'tech' };
-const h1 = SP.build(Object.assign({ time: '1h' }, job)), d2 = SP.build(Object.assign({ time: '2d' }, job));
-check('a 1-hour plan reviews every subject quickly', Object.keys(h1.modes).every((id) => h1.modes[id] === 'quick'));
-check('with no answers, a 2-day plan gives every subject a deep dive', Object.keys(d2.modes).every((id) => d2.modes[id] === 'deep'));
-const id0 = d2.used[0], q2 = SP.build(Object.assign({ time: '2d', modes: 'quick' }, job));
-check('a deep dive takes at least as long as a quick review', learnOf(d2, id0) >= learnOf(q2, id0), learnOf(d2, id0) + ' vs ' + learnOf(q2, id0));
-check('quick reviews fit more subjects into 2 days than deep dives', q2.used.length > d2.used.length, q2.used.length + ' vs ' + d2.used.length);
+const job = { job: 'aws-support', kind: 'tech' }, full = (p) => p.used.length - p.part.length, deepIn = (p) => p.used.filter((id) => p.modes[id] === 'deep');
+const d2 = SP.build(Object.assign({ time: '2d' }, job)), q2 = SP.build(Object.assign({ time: '2d', modes: 'quick' }, job)), dd = SP.build(Object.assign({ time: '2d', modes: 'deep' }, job));
+const id0 = d2.used[0];
+check('a deep dive takes at least as long as a quick review', learnOf(dd, id0) >= learnOf(q2, id0), learnOf(dd, id0) + ' vs ' + learnOf(q2, id0));
+check('quick reviews fit more subjects into 2 days than deep dives', q2.used.length > dd.used.length, q2.used.length + ' vs ' + dd.used.length);
+// Coverage first: with no answers, a plan holds as many subjects as quick reviews do, and gives the time left to deep dives.
+let same = 0, all = 0, withDeep = 0;
+W.PATHS.jobs.forEach((j) => ['tech', 'final'].forEach((k) => ['1h', '4h', '1d', '2d'].forEach((t) => {
+  const p = SP.build({ job: j.id, kind: k, time: t }), q = SP.build({ job: j.id, kind: k, time: t, modes: 'quick' });
+  all++; if (full(p) >= full(q)) same++; if (deepIn(p).length) withDeep++;
+})));
+check('with no answers, every plan teaches as many subjects in full as quick reviews do', same === all, same + ' of ' + all);
+check('the time left goes to deep dives', withDeep > 0, withDeep + ' of ' + all + ' plans have some');
+const pm = SP.build({ job: 'pm', kind: 'tech', time: '2d' });
+check('a plan with time to spare gives new subjects deep dives', deepIn(pm).length > 0 && full(pm) === pm.more.length, deepIn(pm).length + ' of ' + pm.more.length);
+check('a plan with no time to spare reviews quickly (Amazon, 2 days)', !deepIn(d2).length && full(d2) === full(q2), deepIn(d2).join(' '));
 check('a deep dive of a subject takes its full reading time', SP.pieces('deploy', 'support', 'deep').reduce((a, x) => a + x.learn, 0) >= M.picks('deploy').more - 1);
 // One tap changes the mode of one subject in this plan only.
-SP.setMode(Object.assign({ time: '2d' }, job), id0, 'quick');
+SP.setMode(Object.assign({ time: '2d' }, job), id0, 'deep');
 let again = SP.build(Object.assign({ time: '2d' }, job));
-check('a tap sets one subject to a quick review', again.modes[id0] === 'quick' && Object.keys(again.modes).filter((id) => again.modes[id] === 'quick').length === 1);
-check('the mode is kept per job and round', SP.build({ job: 'aws-support', kind: 'final', time: '2d' }).modes[id0] === 'deep');
+check('a tap sets one subject to a deep dive', again.modes[id0] === 'deep' && deepIn(again).length === 1, deepIn(again).join(' '));
+check('the mode is kept per job and round', SP.build({ job: 'aws-support', kind: 'final', time: '2d' }).modes[id0] !== 'deep');
 SP.setModes(Object.assign({ time: '2d' }, job), '', []);
-check('"By my answers" clears the taps', SP.build(Object.assign({ time: '2d' }, job)).modes[id0] === 'deep');
+check('"By my answers" clears the taps', SP.build(Object.assign({ time: '2d' }, job)).modes[id0] === 'quick');
 
 // ---------------------------------------------------------------- the state of a subject, and the plan's first look at the answers
 const qs = M.split(M.picks(id0).q), at = (h) => new Date(Date.UTC(2026, 11, 20, h)).toISOString();
@@ -60,11 +69,13 @@ state.said = {}; SP.saidKeys(id0).slice(0, 1).forEach((k) => { state.said[k] = [
 check('an answer said out loud and rated Partly makes it missed', !SP.saidKeys(id0).length || st(right) === 'missed');
 check('and it comes back in the review', !SP.saidKeys(id0).length || SP.saidMissed([id0]).indexOf(id0) === 0);
 state.said = {};
+// With no limit, a new or missed subject gets a deep dive and one you got right a quick review.
 state.log = right;
-const o2 = Object.assign({ time: '2d' }, job);
+const o2 = Object.assign({ time: 'all' }, job);
 SP.prepare(o2, () => {});
 check('the plan reads the answers once', ((state.planState || {})[SP.key(o2)] || {}).st[id0] === 'got' || qs.length < 3);
 check('a subject you got right gets a quick review', qs.length < 3 || SP.build(o2).modes[id0] === 'quick');
+check('a new subject gets a deep dive when there is no limit', SP.build(o2).modes[d2.used[1]] === 'deep');
 state.log = [];
 check('the plan keeps what it read until you ask again', qs.length < 3 || SP.build(o2).modes[id0] === 'quick');
 SP.refresh(o2, () => {});

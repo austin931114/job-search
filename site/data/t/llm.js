@@ -616,7 +616,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topic": "llm",
     "local": true,
     "match": [
-      "guardrails",
+      "Foundry guardrails",
       "content filter",
       "content filters"
     ],
@@ -1075,8 +1075,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "TPM",
       "tokens per minute",
       "RPM",
-      "requests per minute",
-      "429"
+      "requests per minute"
     ],
     "short": "The token rate assigned to a model deployment, which also sets its requests-per-minute limit.",
     "more": "Quota is assigned per subscription, region, model, and deployment type, and you split it across deployments. Requests over the limit get HTTP 429. RPM is checked over 1 or 10 second windows, so bursts throttle under the per-minute total. Token limits count actual input and generated tokens. Retry with backoff and honor `retry-after-ms`.",

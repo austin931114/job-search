@@ -1080,6 +1080,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Snapshot",
     "full": "storage backup",
     "topic": "databases",
+    "local": true,
     "match": [
       "DB snapshot",
       "manual snapshot",

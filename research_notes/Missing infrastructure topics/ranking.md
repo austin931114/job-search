@@ -72,6 +72,6 @@ The first counts came from keyword patterns. The section authors read each card 
 - Building an MCP server: Databento (161) names MCP only in the owner's own experience, and Shopify's (24) Checkout MCP is a product, not a build skill.
 - Patch management: Micron (46) and Nash (85) matched only because "dispatch" contains "patch". The cards it covers are RFA (149), Sardine (168), TherapyNotes (91) and Verisign (39).
 - Object storage: Vantage (3) matched "minio" inside "Dominion"; its Missing line has nothing on object storage.
-- GPU infrastructure: 7 of the 13 cards have a GPU item in their Missing lines; the rest name GPUs only in passing.
+- GPU infrastructure: six cards have a GPU item in their Missing part (Backblaze 8, Nebius 97, Twilio 44, Verisign 39, and Vultr's Forward Deployed Engineer 100 and TPM 26), and the section covers all six, plus background for vCluster (64). The other cards in the first count name GPUs elsewhere on the card.
 
 The order of the sections did not change.

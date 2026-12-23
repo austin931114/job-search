@@ -86,8 +86,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "left join",
       "left joins",
       "left outer join",
-      "LEFT (OUTER) JOIN",
-      "outer join"
+      "LEFT (OUTER) JOIN"
     ],
     "short": "A join that keeps every row of the left table and fills the right table's columns with NULL where nothing matches.",
     "more": "It first does an inner join, then adds each unmatched left row once. A condition in the `ON` clause is applied before the join and keeps unmatched rows. The same condition in `WHERE` runs after the join and removes the NULL-filled rows.",
