@@ -64,6 +64,15 @@
     P.mount(root);
     // Hide learning cards that have no videos or reading.
     Array.prototype.forEach.call(root.querySelectorAll('.learn'), function (c) { if (!c.children.length) c.classList.add('hidden'); });
+    // "Only More important" hides what carries another tag (data-imp). In a study guide section the tag is a span in the heading
+    // of a topic: a card with only that topic is tagged whole, and in a card with several topics the heading and what follows it,
+    // up to the next heading.
+    Array.prototype.forEach.call(root.querySelectorAll('h3 > .tier-less, h3 > .tier-skip'), function (t) {
+      var h = t.parentNode, c = h.parentNode, imp = t.classList.contains('tier-skip') ? 'skip' : 'less';
+      if (h.closest('[data-imp]')) return;
+      if (c.classList.contains('card') && c.firstElementChild === h && c.querySelectorAll('h3').length === 1) { c.setAttribute('data-imp', imp); return; }
+      for (var x = h; x && (x === h || !/^H[1-3]$/.test(x.tagName)); x = x.nextElementSibling) x.setAttribute('data-imp', imp);
+    });
   }
   window.Sections = { body: body, finish: finish };
 })();

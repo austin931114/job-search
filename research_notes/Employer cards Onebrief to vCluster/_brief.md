@@ -7,7 +7,7 @@ Shared by every researcher and card writer in this group. Read it all before you
 - AI and data engineer, laid off, about 4 years of Python, SQL, data pipelines, and ML and LLM applications.
 - BS in Statistics; M.Eng. in Industrial Engineering and Operations Research.
 - Lives in Northern Virginia. Wants Northern Virginia jobs or fully remote US jobs.
-- US green card holder, Taiwan citizen. Needs no sponsorship. Cannot hold a US security clearance, so any citizenship or clearance wording is a risk to flag.
+- Work authorization, citizenship and clearance: never write the owner's own status in any file, because the repository is public. Flag any citizenship, clearance, export-control or sponsorship wording in a posting as a question to settle at the first call. (Review, 2026-12-23: the status line that stood here was removed.)
 - Fluent in Mandarin. Weak at LeetCode-style algorithm puzzles, so flag any round that is a timed algorithm test.
 - Has applied to about 87 employers across support, solutions, data, AI, program and supply chain roles.
 - Wants material that is quick to study, covers only what the interviews test, ordered by importance, with every fact current as of December 2026.
