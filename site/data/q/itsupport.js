@@ -268,7 +268,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "A recovery password kept on the device itself would defeat the encryption.",
       "The Windows password is a different secret. The recovery password is a separate 48-digit number.",
-      "Nobody can make a new recovery password for an encrypted drive. Without a stored one, the data is lost."
+      "Nobody can make a new recovery password for an encrypted drive. Without a stored key or another way to unlock it, the data cannot be read."
     ],
     "s": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview",
     "from": [

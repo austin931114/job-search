@@ -968,5 +968,174 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "imp": {
       "bi-ae": "less"
     }
+  },
+  {
+    "id": "snowflake-nondeterministic-merge",
+    "term": "Nondeterministic MERGE (Snowflake)",
+    "full": "",
+    "topic": "cloud",
+    "match": [
+      "nondeterministic MERGE",
+      "ERROR_ON_NONDETERMINISTIC_MERGE"
+    ],
+    "short": "A MERGE in which two or more source rows match the same target row for an update or a delete, so the result would depend on which row wins.",
+    "more": "Snowflake stops such a MERGE with an error by default, because the parameter `ERROR_ON_NONDETERMINISTIC_MERGE` is TRUE. Set to FALSE, it uses one of the rows, and which one is not defined. Source rows that match no target row are all inserted, so a repeated new key gives repeated rows.",
+    "ex": "Two staging rows for `id = 7`, with different emails, meet one row in `dim_customer`.",
+    "vs": "A deterministic MERGE has at most one source row for each target row.",
+    "test": "Keep one row per key in the source first, for example with `QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY loaded_at DESC) = 1`.",
+    "see": [
+      "delta-merge",
+      "row-number"
+    ],
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-snowflake-nondeterministic-merge"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "snowflake-load-metadata",
+    "term": "Load metadata (COPY INTO)",
+    "full": "",
+    "topic": "cloud",
+    "match": [
+      "load metadata",
+      "LOAD_UNCERTAIN_FILES"
+    ],
+    "short": "Snowflake's record, kept for each table, of which files COPY INTO has already loaded, so that a rerun skips them.",
+    "more": "COPY INTO skips a staged file that the load metadata lists, unless the file was changed and staged again, which gives it a new checksum. `FORCE = TRUE` loads every file again and can duplicate rows. The metadata expires after 64 days. After that a file's load status is unknown, and COPY skips it unless `LOAD_UNCERTAIN_FILES = TRUE`.",
+    "ex": "Rerunning yesterday's `COPY INTO raw_orders FROM @orders_stage` loads nothing new.",
+    "vs": "Snowpipe keeps its own load history for each pipe, for 14 days.",
+    "test": "Run a load twice and check that the row count did not change.",
+    "see": [
+      "snowpipe",
+      "pipe-idempotency"
+    ],
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-snowflake-load-metadata"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "snowflake-task",
+    "term": "Task (Snowflake)",
+    "full": "",
+    "topic": "cloud",
+    "match": [
+      "Snowflake task",
+      "Snowflake tasks",
+      "ALTER TASK",
+      "SYSTEM$STREAM_HAS_DATA"
+    ],
+    "short": "A SQL statement or stored procedure that Snowflake runs on a schedule, often to read a stream.",
+    "more": "A new task starts suspended, so run `ALTER TASK ... RESUME` to start it. A condition such as `WHEN SYSTEM$STREAM_HAS_DATA('orders_stream')` skips runs while the stream is empty. Only one run of a scheduled task goes at a time, and a run that would overlap is skipped. A task uses a warehouse that you name or serverless compute, and tasks can be chained into a task graph.",
+    "ex": "`CREATE TASK load_orders WAREHOUSE = etl_wh SCHEDULE = '5 MINUTES' AS INSERT INTO orders_hist SELECT order_id, amount FROM orders_stream;`",
+    "vs": "An Airflow DAG schedules work from outside the warehouse. A task runs inside Snowflake.",
+    "test": "Say why a new task has no run history: it was never resumed.",
+    "see": [
+      "snowflake-stream",
+      "airflow-dag"
+    ],
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-snowflake-task"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "bi-ae": "skip"
+    }
+  },
+  {
+    "id": "snowflake-future-grant",
+    "term": "Future grant (Snowflake)",
+    "full": "",
+    "topic": "cloud",
+    "match": [
+      "future grant",
+      "future grants",
+      "ON FUTURE TABLES"
+    ],
+    "short": "A grant that gives a role a privilege on objects that will be created later in a schema or database.",
+    "more": "`GRANT SELECT ON FUTURE TABLES IN SCHEMA db.s TO ROLE r` covers tables created after the grant. `ON ALL TABLES` covers only the tables that exist when you run it. If both the database and the schema have future grants, the schema's grants win. The role also needs USAGE on the database and the schema.",
+    "ex": "dbt creates `fct_returns`, and analysts can read it without a new grant.",
+    "vs": "A grant `ON ALL TABLES` is a one-time grant on what exists now.",
+    "test": "Create a test table, then query it with the reader role.",
+    "see": [
+      "snowflake-access-control"
+    ],
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-snowflake-future-grant"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "snowflake-access-control",
+    "term": "Access control (Snowflake)",
+    "full": "",
+    "topic": "cloud",
+    "match": [
+      "Snowflake RBAC",
+      "SECURITYADMIN",
+      "SYSADMIN",
+      "USERADMIN",
+      "ACCOUNTADMIN"
+    ],
+    "short": "Snowflake gives privileges to roles, and roles to users and to other roles.",
+    "more": "A role above another in the hierarchy gets all of that role's privileges. Among the system roles, ACCOUNTADMIN holds SYSADMIN and SECURITYADMIN, SECURITYADMIN manages grants, USERADMIN creates users and roles, SYSADMIN creates warehouses and databases, and PUBLIC is given to everyone. Snowflake advises granting the top role of your own hierarchy to SYSADMIN. To read a table, a role needs SELECT on it and USAGE on its database and schema.",
+    "ex": "`GRANT ROLE analyst_ro TO ROLE reporting_admin;` gives reporting_admin everything that analyst_ro can do.",
+    "vs": "A privilege allows one action on one object. A role collects privileges, so you grant one role instead of many privileges.",
+    "test": "Explain why an analyst sees \"does not exist or not authorized\" when only SELECT was granted.",
+    "see": [
+      "snowflake-future-grant"
+    ],
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-snowflake-access-control"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "less"
+    }
   }
 ]);
