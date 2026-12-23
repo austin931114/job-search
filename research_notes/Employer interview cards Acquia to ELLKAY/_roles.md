@@ -1,4 +1,4 @@
-# Roles in this set (from career-data/data/applications.md, read 2026-12-23; group 7 added in the second turn)
+# Roles in this set (from career-data/data/applications.md, read 2026-12-23; group 7 added in the second turn; group 8, row 118, added after the review)
 
 Card file names are fixed here; write each card to career-data/interview-prep/{card}.md.
 
@@ -41,3 +41,4 @@ Card file names are fixed here; write each card to career-data/interview-prep/{c
 | 7 | 174 | 2026-12-23 | Cordance | Customer Support Specialist | 3.1/5 | Applied | career-data/reports/174-cordance-2026-12-23.md | High Confidence | cordance-customer-support-specialist | https://job-boards.greenhouse.io/cordance/jobs/5513751008 |
 | 7 | 195 | 2026-12-23 | Cordance | Onboarding Specialist | 3.6/5 | Applied | career-data/reports/195-cordance-2026-12-23.md | High Confidence (employer's own board; the business it serves is not named) | cordance-onboarding-specialist | https://job-boards.greenhouse.io/cordance/jobs/5513675008 |
 | 7 | 202 | 2026-12-23 | Appfire | Customer Success Manager | 3.3/5 | Applied | career-data/reports/202-appfire-2026-12-23.md | High Confidence | appfire-customer-success-manager | https://job-boards.greenhouse.io/appfire/jobs/4766281005 |
+| 8 | 118 | 2026-12-22 | Amazon Web Services | Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery (job 10495910) | 4.2/5 | Applied | career-data/reports/118-amazon-aiml-delivery-consultant-2026-12-22.md | High Confidence | amazon-web-services-associate-delivery-consultant-ai-ml | https://www.amazon.jobs/en/jobs/10495910 |
