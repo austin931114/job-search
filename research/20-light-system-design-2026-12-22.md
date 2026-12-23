@@ -1017,7 +1017,7 @@ Common follow-ups:
 
 - **Managed sync tools.** Fivetran's default is every 6 hours. One-minute syncs need its Enterprise or Business Critical plan ([Fivetran][fivetran-sync]).
 - **Loading files into Snowflake.** Snowpipe usually loads a file within a minute of learning about it, with no guarantee ([Snowpipe][snowpipe]). Its streaming version can make rows available in as little as 5 seconds ([Snowpipe Streaming][snow-stream]).
-- **Spark.** The normal small-batch mode reaches about 100 milliseconds at best, with exactly-once processing. The experimental continuous mode reaches about 1 millisecond but only at-least-once ([Spark][spark-perf]).
+- **Spark.** The normal small-batch mode reaches about 100 milliseconds at best, with exactly-once processing. The experimental continuous mode reaches about 1 millisecond but only at-least-once ([Spark][spark-perf]). Corrected 2026-12-23: the Spark docs now label continuous mode legacy, and for new low-latency jobs they recommend Real-time Mode (Spark 4.1 and later, update output mode only) ([Spark: real-time mode](https://spark.apache.org/docs/latest/streaming/real-time-mode.html)).
 - **One codebase, two speeds.** On Databricks the same streaming job can run nonstop, on a timer, or once over everything new and then stop ([triggers][dbx-trigger]). So you can start with hourly runs and shorten the interval later.
 - **Duplicate files.** Snowpipe remembers loaded files for 14 days. The same file name staged after that can load again ([Snowpipe][snowpipe]).
 - **Cost in hours.** A cluster that never stops runs 720 hours in a 30-day month. A 15-minute job every hour runs 180. A one-hour nightly job runs 30.

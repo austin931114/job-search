@@ -15,7 +15,7 @@
     { q: "What makes it a container?", a: "Two things Linux can do. Namespaces give the process its own view of process IDs, network and files. Cgroups limit its CPU and memory. The kernel is the host's. [[man-ns man-cg]]" },
     { q: "In a multi-stage build, can one stage start from another?", a: "Yes. A `FROM` can name an earlier stage, so the new stage picks up where that one left off, and `COPY --from=NAME` takes only some files from it. `docker build --target NAME` stops at one stage, such as a test stage, and BuildKit builds only the stages that one needs. [[d-multi]]" },
     { q: "Write a Dockerfile for a React app.", a: "Two stages. The first starts from a Node image, copies the package files, installs the packages, then copies the code and runs the build. The second starts from nginx and copies only the build folder from the first stage, so Node and the source code stay out of the image. For a single-page app, nginx needs `try_files $uri $uri/ /index.html;`, so a deep link with no file of its own falls back to index.html. [[d-multi nginx-try]]" },
-    { q: "Where do the images live?", a: "In a registry, such as Docker Hub or the cloud's own one. `docker push` sends an image there, and a server or a cluster pulls it by name and tag. `docker run` pulls the image first if the machine doesn't have it. [[d-overview d-engine]]" }
+    { q: "What's an image registry?", a: "A service that stores images, so anyone with access can pull them. Docker Hub is the public one and the default, and each cloud has its own. A server or a cluster pulls the image by name and tag, and `docker run` pulls it first if the machine doesn't have it yet. [[d-getstart]]" }
   ], [
     "**The cache.** `COPY` is checked by the content and the permissions of the files, so a new date alone changes nothing. `RUN` is checked by the text of the command. [[d-inval]]",
     "**Copy-on-write.** The first time a container changes a file from the image, the whole file is copied into its own layer. So files with many writes belong on a volume. [[d-overlay]]",
@@ -25,14 +25,18 @@
   ]);
   add('dexit', [
     { q: "It dies too fast to look inside.", a: "Start the same image with a shell in place of the app: `docker run -it --entrypoint sh IMAGE`. [[d-runref]]" },
-    { q: "Should the restart policy be `always`?", a: "A policy is for reboots and rare failures. It doesn't fix a crash. It repeats it. [[d-restart]]" }
+    { q: "Should the restart policy be `always`?", a: "A policy is for reboots and rare failures. It doesn't fix a crash. It repeats it. [[d-restart]]" },
+    { q: "Walk me through a container's life, and name Docker's parts.", a: "The `docker` command is only a client. It talks over an API to the daemon, dockerd, which pulls images and creates and runs the containers. A container is created, then running, and it can be paused or restarting. When its main process ends it's exited, with an exit code, until somebody removes it. `docker ps -a` lists all of them with their state. [[d-engine d-ps]]" }
   ], [
     "**Process 1 is special.** Linux ignores a signal for process 1 unless the program handles it. Use the exec form, `CMD [\"app\"]`, or start the app with `exec` in the script. [[d-ref d-runref]]",
     "**`--init`** adds a small process that passes signals to its direct child. It helps if your app is process 1 and doesn't handle them. It doesn't fix a shell in between. [[d-runref tini]]",
     "**Logs can fill the disk.** The default log driver doesn't rotate them. Set `max-size` and `max-file`. [[d-log d-json]]",
     "**There's no memory limit** unless you set one. [[d-mem]]"
   ]);
-  add('dnet', null, [
+  add('dnet', [
+    { q: "What's Docker Compose, and how does it work?", a: "One file, `compose.yaml`, describes the services of an app with their networks, volumes, configs and secrets, and `docker compose up` starts them together. Compose makes one network for the project, named after it. The containers find each other by service name, and they use the container's own port, not the one published on the host. [[d-compose d-composenet]]" },
+    { q: "The app starts before its database is ready.", a: "`depends_on` alone waits only until the database container runs, not until it's ready. Give the database a healthcheck, and use `condition: service_healthy` on the app. The app should still retry, because the database can also go away later. [[d-order]]" }
+  ], [
     "On a network that you created, Docker runs a small DNS server at `127.0.0.11`. [[d-net]]",
     "With `--network host`, the container uses the host's network directly, and `-p` is ignored with a warning. [[d-host]]"
   ]);
@@ -40,7 +44,11 @@
   // ---------------------------------------------------------------- Kubernetes
   add('pods', [
     { q: "What's a sidecar?", a: "A helper container in the same Pod, such as one that ships the logs. It shares the Pod's address and can share files. [[k-sidecar k-pods]]" },
-    { q: "Two containers in one Pod, or two Pods?", a: "One Pod only if they have to run together on the same machine. Otherwise two, so each can grow by itself. [[k-pods]]" }
+    { q: "Two containers in one Pod, or two Pods?", a: "One Pod only if they have to run together on the same machine. Otherwise two, so each can grow by itself. [[k-pods]]" },
+    { q: "If Docker already runs containers, why Kubernetes?", a: "Docker runs containers on one machine. Kubernetes runs them on many and keeps them the way you described: it restarts or replaces what fails, spreads the load behind one name, rolls a new version out and back, and adds copies when you scale. For one small app on one server, Compose may be enough. [[k-over]]" },
+    { q: "Name the parts of a cluster and what each one does.", a: "The API server is the front door, and every tool and every part talks to it. etcd stores the whole state of the cluster. The scheduler picks a node for each new Pod. The controller manager runs the loops that make the real state match what you asked for. On each node, the kubelet starts containers through the container runtime, and kube-proxy sets up the Service addresses. [[k-comp]]" },
+    { q: "The control plane goes down. What happens to the apps?", a: "The Pods that already run keep running. But nothing can change: no new Pods are scheduled, and a rollout or a scale-up waits. If etcd has lost most of its members for good, Kubernetes treats the cluster as failed, and you restore etcd from a snapshot with the API servers stopped. That's why etcd runs with three or five members, and why you back it up. [[k-etcd]]" },
+    { q: "Deployment or StatefulSet?", a: "A Deployment for copies that are all the same and keep nothing, such as a web API. A StatefulSet when each Pod needs its own identity: a fixed name such as `db-0`, its own volume from `volumeClaimTemplates`, and a start in order. It needs a headless Service, which gives each Pod its own DNS name. [[k-sts]]" }
   ], [
     "**etcd** holds everything the cluster knows. If you run the cluster yourself, back it up. [[k-arch]]",
     "**A Job** tries again up to 6 times by default. `backoffLimit` changes that. [[k-job]]",

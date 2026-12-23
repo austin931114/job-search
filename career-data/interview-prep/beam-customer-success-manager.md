@@ -1,0 +1,142 @@
+# Interview Intel: Beam, Customer Success Manager (US)
+
+**URL:** https://jobs.ashbyhq.com/beam-up/66ffad68-9106-4a5b-a6a6-278d51a1cae1
+**Legitimacy:** High Confidence (evaluation report, Block G): Beam's own Ashby board, posted pay, posted 2026-12-22 ([14]).
+**Report:** [139](../reports/139-beam-2026-12-22.md)
+**Tracker:** #139, score 3.5/5, status Applied (applied 2026-12-23; as of 2026-12-23)
+**Researched:** 2026-12-23
+**Sources:** 0 Glassdoor reviews (none found; search results were read as search summaries, and one "Beam (UK)" page surfaced but was not read and may be another company), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 6 employer pages, 7 news and other (1 news report, 2 job board copies of older Beam postings, 1 set of UK public contract notices, 1 funding profile, 1 podcast listing, 1 unread Glassdoor page), plus the local evaluation report (0 candidate reports in all)
+**Audiences covered:** recruiter-screen, hiring-manager, panel-mixed, founder
+**Evidence strength:** Medium: Beam publishes its four stages and its other US postings print concrete steps, but no candidate report exists for any Beam role.
+
+## The 15-minute version (More important)
+
+- What decides this loop: the hands-on exercise. Beam's careers page lists four stages: a talent partner call, an interview about your past work, one or two role-specific hands-on exercises, and a chat with a leader (as of 2026-12-23; [3]). Its other US customer-facing postings print a take-home task, then a role-play or presentation, then individual finals with the CEO and the CCO (as of 2026-12-23; [2]).
+- The case to practice [inferred from JD]: a plan to lift adoption in a county social care team that rarely logs in, and a mock steering call that leaves the customer clear on progress, risks and next steps ([1] [14]). End with how you would show a county leader the time saved ([14]).
+- Biggest gap: no account portfolio, and no US public sector or human services work in cv.md; customer-facing experience is partial (Aden solution engineer, freelance client work, support tools you built at Volvo Cars) ([14]). Honest answer: "I have not managed an account portfolio or worked with public agencies. I have worked directly with clients, built AI tools that support teams rely on, and measured the result: support processing time down 90%." The posting says you need not have done this exact role, but you need customer-facing experience ([1]).
+- Why Beam: Fairfax County, Virginia, is a named US customer. In Beam's case study, 38 practitioners in its Department of Family Services cut admin time 40% on average ([5]); a TV report says the pilot cut admin work 51% and the county is implementing the tool (as of 2026-07-15; [7]). Over 120,000 frontline workers across 400+ customers use Beam (as of 2026-12-22; [1]).
+- Have a 90-second answer to how you would help accelerate Beam's mission: the application form asked it, with a Loom video preferred ([14]).
+- Where the evidence is thin: no candidate report exists for this Beam, so the steps come from Beam's careers page and its other US postings, and which exercise this role gets is not reported. This Beam is not Beam Benefits, Beamery or Beam AI.
+
+## Interview steps, in order (More important)
+
+Typical: 4 stages, per the careers page (as of 2026-12-23; [3]). Time from application to offer: not reported. Other Beam postings say roles stay live until an offer is made and applications are reviewed on a rolling basis ([2]).
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Talent partner call | 30 minutes in other US postings | The talent team | Motivation, travel, location, pay [inferred from JD] | [3] employer page; [2] other postings |
+| 2 | Interview about your past work | not reported | not reported; in an older US CSM posting, a CS team member could run this stage | Customer-facing work, adoption, a recovered account [inferred from JD] | [3]; [8] older posting |
+| 3 | One or two hands-on exercises | Other US roles: a take-home task, then a role-play or presentation with team members. Older US CSM posting: a case study task, then a role-play or presentation | Team members; in the older CSM posting, also the Chief Customer Officer | An account plan, a steering call or a training session [inferred from JD] | [3]; [2] [8] |
+| 4 | Chat with a leader, or finals | Other US roles: individual finals with the CEO and the CCO. Older US CSM posting: a final with the COO | Leaders; which ones for this role is not reported | Mission, pace and results [inferred from [3]] | [3]; [2] [8] |
+
+- The CSM posting itself lists no steps. It says AI helps the talent team review applications and screening calls, but a person makes every decision not to move a candidate forward; reasonable adjustments go through your Talent Partner (as of 2026-12-22; [1]).
+- An older UK customer success posting for Magic Notes listed a short video call, a timed practical remote test, a presentation to the Customer Success team, and several culture and values meetings (undated, seen as a search summary; [9]).
+
+## What each round tests, and how to prepare (More important)
+
+### Talent partner call (Less important)
+- What they probe [inferred from JD]: motivation and mission; travel, since the posting expects you on site with customers across the US a couple of times a month, more around launches and sometimes at short notice, ideally with a driving licence ([1]); location, since the form asked whether you are based in California, New York or Pennsylvania ([14]); pay.
+- What a strong answer shows: the 90-second mission answer; for pay, give the same number you gave on the form (see the tracker note); the posted pay is $90,000 to $120,000 base, $18,000 to $24,000 bonus, plus equity ([1]). For travel, answer with your own limit (see the evaluation report), and answer the licence and location questions as you did on the form.
+
+### Interview about your past work (More important)
+- What they probe [inferred from JD]: customer-facing work, ideally in SaaS, customer success, account management or implementation; owning a plan to hit KPIs agreed with the customer, from activation to sustained adoption; running steering calls; spotting disengagement early and leading the recovery; working with Forward Deployed Engineers, Product, Engineering and Support (as of 2026-12-22; [1]).
+- Likely questions [inferred from JD]:
+  - Tell me about a time people did not use something you built or ran. What did you do?
+  - How do you read a usage dashboard, and what do you check on the ground before you trust it?
+  - Tell me about a project that slipped and how you got it back on track.
+- What a strong answer shows:
+  - Results with numbers: support processing time down 90% with the GPT classifier you built at Volvo Cars; KPI dashboards built for Aden (cv.md).
+  - Working with engineers and product: technical lead and product owner for a 4-engineer team at Proptimal (cv.md; [14]).
+  - If you have trained or supported non-technical users who never asked for a tool, tell that story. It is not in cv.md, so use it only if it is true.
+
+### Hands-on exercise: take-home, case, role-play or presentation (More important)
+- What they probe: not reported for this role. Other US customer-facing postings use a take-home task and a role-play or presentation ([2]); an older US CSM posting used a case study task or an interview with a CS team member, then a role-play or presentation with team members and the CCO ([8]).
+- Likely tasks [inferred from JD]:
+  - A county team rarely logs in after launch. Build a 30-60-90 day plan using the levers the posting names: champion networks, manager engagement, workflow changes, comms and training ([1]).
+  - Run a steering call for an operational leader: progress, risks and next steps ([1]).
+  - Show the impact the way Beam's Fairfax case study does: admin time saved, note quality, staff confidence ([5]).
+- What a strong answer shows: a short plan with one measure per step; dashboard numbers combined with what users tell you; honesty about what you do not know yet, which the posting asks for ([1]).
+
+### Chat with a leader, or finals (Less important)
+- What it asks: not reported. In other US customer-facing roles, the finals are individual interviews with the CEO, founder Alex Stephany, and the CCO ([2] [12]). Likely focus: mission, pace and results, judged against the values below [inferred from [3]].
+- What a strong answer shows: why frontline public services matter to you; one story where you raised the pace on a slipping project, and one where you chose the harder route for the user [inferred from [1] and [3]].
+
+## Values and the behavioral round (More important)
+
+- Stated values on the careers page: Bring the energy; Raise the pace; Aim high and make it happen; Deliver delight. Mission: building the AI platform that makes frontline support accessible to all (as of 2026-12-23; [3]).
+- The posting's "YOU ARE" list: Customer-obsessed; Relentless about results; High-energy and great with people; A natural collaborator; Curious; Sharp and resourceful; Mission-driven. It asks you to "make technology feel relevant to people who never asked for it" (as of 2026-12-22; [1]).
+- Style of the behavioral round: not reported, since no candidate reports exist. The older UK customer success posting had several culture and values meetings ([9]).
+- Stories to have ready:
+  - [Efficiency] Support processing time at Volvo Cars: a measured result from a tool a support team used.
+  - [Reporting] KPI dashboards for Aden: the numbers behind an impact story.
+  - [Leadership] Technical lead and product owner at Proptimal: keeping work moving when people want different things.
+  - [Community] Guiding the Aden/Hive open-source project: clear feedback to people outside your team.
+  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: digging into what sits behind a number.
+  - Missing from the story bank: helping non-technical users adopt a tool they did not ask for. Add one only if it really happened.
+
+## Company facts (Less important; first three bullets More important)
+
+- (More important) What it sells: AI tools for frontline public sector workers, from a UK company. Beam Notes (formerly Magic Notes) writes case notes from recordings, uploaded files or handwriting, works offline and covers 90+ languages; Beam Interpret does live two-way translation; Beam Talk is a voice agent that answers calls around the clock, flags safeguarding risks, escalates to people and hands over a note. Security claims include AES-256 at rest, TLS 1.3 in transit, customer-set retention, role-based access, US-based storage, and no model training on data without consent (as of 2026-12-23; [4]).
+- (More important) The team: the Customer Success team. Each account has an Account Manager, who leads the commercial relationship and defines what success means, and the CSM, who owns how to get there: steering calls, champion networks, training and comms, early warning on disengagement, and impact evidence for conversions, expansions and renewals (as of 2026-12-22; [1]).
+- (More important) Customers: US case studies name Fairfax County, Virginia, and Union County, New Jersey ([4]). Fairfax's Department of Family Services: 38 practitioners in Child Protective Services and a second family and children's team; admin time down 40% on average; note quality 9 of 10; 81% reported better work-life balance; staff "definitely confident" in their documentation rose from 21% to 71% ([5]). The TV report adds that the six-week pilot ran the previous fall and that the county says it is not taking people out of human services (as of 2026-07-15; [7]).
+- Scale: the careers page says 120k+ caseworkers, 65m+ people supported, 250+ staff and 5 offices; US roles are remote-first, and staff may work from abroad up to six weeks a year (as of 2026-12-23; [3]). The July 2026 figure was 75,000+ workers at 130+ agencies ([7]).
+- US build-out: 34 open roles on 2026-12-23, including this role and a Senior Customer Success Manager (US), both posted 2026-12-22; Founding Account Managers for the East and West Coast (2026-11-13); Senior Founding Account Managers (2026-11-20); a Strategic Account Executive (2026-12-11); a US Compliance Analyst (2026-12-11) ([2]). The many "founding" roles suggest a new US team, so expect questions on building playbooks from scratch [inferred from [2]].
+- Leadership and money: CEO and founder Alex Stephany ([12]); investors named in the posting include the founders of Booking.com, Calm, Shazam and Dropbox ([1]); no 2025 or 2026 funding round found ([11]). Beam ended its original model of crowdfunding job training for homeless people and moved to government funding ([6]). UK councils kept buying in 2026, for example Ealing, Epping Forest and North Somerset ([10]).
+
+## Five questions to ask (More important)
+
+1. Fairfax County cut admin time 40% in its pilot. What did customer success do between the pilot and the full rollout, and which KPI decided it? [the case study, [5]; the TV report, [7]]
+2. You posted founding Account Managers for the East and West Coast in November. Which region and which accounts would I share with my Account Manager, and how many accounts does a CSM carry? [the US build-out, [2]; the team model, [1]]
+3. When do CSMs bring in Forward Deployed Engineers, and what do they usually fix? [the posting, [1]]
+4. With Beam Notes, Beam Interpret and Beam Talk, does a CSM drive adoption of all three in one account, or launch one at a time? [the products, [4]]
+5. What does the hands-on exercise look like for this role: a case study, a take-home, or a mock steering call? [the four stages, [3]; other US postings, [2]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
+
+In order of importance:
+- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: adoption, champions, health scores and renewals are the job.
+- More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: other US roles have a role-play, and a steering call is a likely one.
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: other US roles have a take-home task.
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a slipping account and its recovery.
+- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the mission question on the form and in the talent call.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: making technology relevant to people who never asked for it.
+- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: finals with the CEO and the CCO in other US roles.
+- Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: adoption, renewals and expansion numbers.
+- Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: reading usage dashboards and what sits behind them.
+- Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: from a pilot to a rollout, as at Fairfax.
+- Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: each team's workflows and barriers.
+- Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: steering calls with operational leaders.
+- Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: the posting wants you to challenge when it is right for the customer.
+- Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: client data in public services.
+- Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: account manager and implementation rounds.
+
+Missing from the site:
+- How US county human services work (child protective and adult services, what caseworkers record in case notes, and who decides to buy a tool): the posting calls US public sector or human services experience a big plus, and `gov` covers only data privacy.
+- Running training sessions for frontline staff who did not ask for a tool (a session plan, follow-up, and getting managers involved): training is one of the named levers, and the site has only one line on training in customer success.
+
+## Gaps and how to answer them (Less important)
+
+- Customer-facing experience (partial; [14]): solution engineer for Aden, freelance client work, support tools built at Volvo Cars, but no account portfolio. Lead with client work and measured results, and say plainly that account management is new.
+- Trust from frontline staff to senior leaders (partial; [14]): you present to executives and stakeholders, but frontline training is not in cv.md. Use a real story of supporting users if you have one; otherwise say how you would run a first session.
+- US public sector or human services (missing; [14]): say it is new. Before the loop, learn the basics the report lists: human services case work (case notes, assessments), how US county and state agencies are organized, adoption and activation metrics, and churn signals.
+- No account management (risk in the report; [14]): the posting invites people who have not done this exact role ([1]); show how you would own a plan to agreed KPIs.
+- Travel and the driving licence (flag in the report; [14]): the posting gives no percentage ([1]). Answer with your own limit (see the evaluation report).
+
+## Sources (Can skip)
+
+1. Beam, "Customer Success Manager (US)", Ashby, https://jobs.ashbyhq.com/beam-up/66ffad68-9106-4a5b-a6a6-278d51a1cae1, published 2026-12-22, live 2026-12-23, read 2026-12-23 (saved in career-data/jds/). Employer page.
+2. Beam, public Ashby job board API (34 postings, with interview sections of Founding Account Manager, Senior Founding Account Manager, Senior Account Executive, Strategic Account Executive (US), Founding Account Executive and Senior Product Manager), https://api.ashbyhq.com/posting-api/job-board/beam-up, read 2026-12-23. Employer page.
+3. Beam, careers page, https://beam.org/careers, read 2026-12-23. Employer page.
+4. Beam, US home page, https://beam.org/en-us, read 2026-12-23. Employer page.
+5. Beam, "Moving from paperwork to people-focused work for Fairfax County, Virginia" (case study), https://beam.org/case-studies/fairfax-county-child-welfare-and-beam-case-study, undated, read 2026-12-23. Employer page.
+6. Beam blog, end of crowdfunding, https://beam.org/en-us/blog/end-of-crowdfunding, undated, read as a search summary 2026-12-23. Employer page.
+7. WJLA 7News, "Fairfax County social workers use AI to cut down on paperwork time", https://wjla.com/news/local/fairfax-county-department-of-family-services-uses-ai-cut-down-paperwork-artificial-intelligence-social-work, 2026-07-15, read 2026-12-23. News.
+8. Sequel job board, copy of an older Beam "US Customer Success Manager" posting, https://jobs.sequel.co/companies/beam-3-e5f6a293-7a8e-48c0-b2db-b89a952d2df9/jobs/56070723-us-customer-success-manager, posted more than 6 months before 2026-12-23, closed, read 2026-12-23. Job board copy.
+9. Escape the City, copy of an older Beam "Customer Success Manager - Magic Notes" posting, https://www.escapethecity.org/opportunity/29664-customer-success-manager---magic-notes-at-beam, undated, read as a search summary 2026-12-23. Job board copy.
+10. UK contract notices for Magic Notes and Beam tools, for example https://bidstats.uk/tenders/2026/W29/874381508 and https://www.find-tender.service.gov.uk/Notice/090283-2026, 2026, read as search summaries 2026-12-23. Public records.
+11. Seedtable, Beam (beam-up) funding, https://seedtable.com/companies/beam-up, undated, read as a search summary 2026-12-23. Funding profile.
+12. Apple Podcasts, The Impact Equation, "Alex Stephany, Founder & CEO, Beam", https://podcasts.apple.com/gb/podcast/alex-stephany-founder-ceo-beam/id1776639460?i=1000730235102, 2025, read as a search summary 2026-12-23. Podcast listing.
+13. Glassdoor, "Beam (UK)" interviews, https://www.glassdoor.co.uk/Interview/Beam-UK-Interview-Questions-E3699324.htm, surfaced in search 2026-12-23, not read, not confirmed as this Beam. Unread page.
+14. Local: career-data/reports/139-beam-2026-12-22.md (2026-12-22; includes the application form details), read 2026-12-23. Local file.

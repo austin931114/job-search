@@ -373,7 +373,8 @@
       a: "The customer has done only the first step. The console changes only the volume. Inside the server, the partition and the file system must grow too. So I ask for the output of lsblk and df minus h T. If lsblk shows the disk with 100 and a partition with 50, the next step is growpart. If the disk has no partition, as on many extra data disks, I skip that step. Then the file system must grow. For XFS that is xfs_growfs with the folder, and for ext4 it is resize2fs with the partition, or with the disk itself if there is no partition. All this works while the server is running, but I would tell the customer to take a snapshot first. One more point: a volume can't shrink again. I used Terraform at Volvo Cars, so I would also ask if the volume is managed by code. If it is, the new size must go into the code too, or the code and the real volume no longer match.",
       basis: "work", s: "ebs-extend ebs-modify" },
 
-    { id: "lvm", group: "disk", imp: "less", title: "Logical volumes (LVM), the basics",
+    { id: "lvm", group: "disk", imp: "more", title: "Logical volumes (LVM), the basics",
+      terms: ["lvm", "xfs-ext4"],
       what: "LVM is a flexible layer between disks and file systems. Disks become physical volumes (PV), several PVs form a volume group (VG), and you cut logical volumes (LV) out of the group. [[m-lvm]]",
       breaks: [
         "The EBS volume is bigger, but LVM still sees the old size. Look at `sudo pvs`. If the physical volume is the whole disk, run `pvresize` on the disk. If it is a partition, run `growpart` first, and then `pvresize` on the partition. [[w-pvresize]]",
@@ -384,6 +385,11 @@
         { c: "sudo pvs; sudo vgs; sudo lvs", m: "The disks, the groups and the logical volumes. `VFree` is the space you can still use. On Amazon Linux 2023, install the tools first: `sudo dnf install lvm2`. [[w-pvs m-lvm w-alami]]" },
         { c: "sudo pvresize /dev/nvme1n1", m: "Tells LVM that the disk is bigger. [[w-pvresize]]" },
         { c: "sudo lvextend -r -l +100%FREE /dev/GROUP/NAME", m: "Gives all free space to one logical volume and grows its file system. [[m-lvextend]]" }
+      ],
+      next: [
+        { q: "What is LVM for? Why not plain partitions?", a: "LVM puts a pool between the disks and the file systems. You can grow a volume while it is in use, add a disk to the pool, and move data off a disk while the system runs. A plain partition is fixed to one place on one disk, so growing it often means moving other partitions. [[m-lvm m-pvmove]]" },
+        { q: "The volume group is full, and you can't add a disk. Where do you find space?", a: "First look inside the group with `lvs`: a volume nobody uses, or an old snapshot, can be removed after the owner agrees. Then think about shrinking another volume. ext4 can shrink, but only when it is not mounted, so it needs a short stop. `lvreduce -r` shrinks the file system and the volume together; without `-r`, the data in the part you cut off is lost. XFS can grow but in practice not shrink. Take a backup or snapshot first. [[m-lvm m-lvreduce m-resize2fs m-xfsgrowfs]]" },
+        { q: "How do you take a disk out of a volume group?", a: "Move its data to the other disks with `pvmove`, which works while the volumes are in use. Then `vgreduce` removes the empty disk from the group. The other disks need enough free space first, so check `pvs` before you start. [[m-pvmove m-lvm w-pvs]]" }
       ],
       q: "How do you give more space to a file system on LVM?",
       a: "First I look at what is there, with pvs, vgs and lvs. They show the disks, the group and the logical volumes. The important number is the free space in the group. If there is free space, one command is enough: lvextend with the option minus r. It grows the logical volume and the file system together. If there is no free space, I have two ways. I grow the EBS volume, then the partition if there is one, and run pvresize, so that LVM sees the new size. Or I attach a second volume and add it to the group. Then I run lvextend. Before any change I take snapshots of all disks in the group. I have not run LVM in production. My experience is with containers and cloud platforms. But the idea is the same as with a partition: every layer must grow, from the outside to the inside.",

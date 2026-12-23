@@ -681,7 +681,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "version rollback"
     ],
-    "short": "An EKS cluster can go back to the previous minor version within 7 days of an in-place upgrade.",
+    "short": "Since July 2026, an EKS cluster can go back to the previous minor version within 7 days of an in-place upgrade.",
     "more": "Roll back the managed node groups first. Add-ons are not rolled back. It is not possible after the automatic upgrade at the end of extended support.",
     "see": [
       "eks-extended-support"

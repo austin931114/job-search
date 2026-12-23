@@ -42,7 +42,15 @@
         { q: "You don't know the failing service well. What now?",
           a: "I say so and bring in someone who does, early. I keep leading: the timeline, the updates and the next decision." },
         { q: "How do you know that it's over?",
-          a: "The number that showed the harm is back to normal and stays there through a busy period. Then I close it." }
+          a: "The number that showed the harm is back to normal and stays there through a busy period. Then I close it." },
+        { q: "The site is down right after a deploy, on a system you don't know. What's your first check?",
+          a: "Whether it's down for everyone or only for me: a second network, the status page, the monitoring, a colleague. Then whether the deploy is the cause, by its time and by a rollback. A Bloomberg reliability loop in 2025 asked this chain: down for everyone, whom you tell, what the alerting showed, and whom you bring in. [[r_qsre]]" },
+        { q: "Whom do you tell, and whom do you bring in?",
+          a: "Tell the people who own the service and the people who answer its users, with the effect and the next update time. Bring in the owner of the change, and the owner of the part that's failing. If you're leading, give the roles out loud. Google's SRE book names separate roles for the incident commander, the people who change the system, and the one who sends updates. [[sre_mi]]" },
+        { q: "Should our alerts have caught this before a user did?",
+          a: "Say what alert would have, in one sentence: the error rate on checkout above a limit for five minutes, for example. Add it to the review as an action with an owner. Don't argue about it during the outage." },
+        { q: "Two critical incidents at once. You can't be on both calls.",
+          a: "Each one gets its own lead. Hand one over in so many words, so that nobody wonders who's in charge. Google's SRE book gives the example of saying that the other person is now the incident commander, and waiting for them to agree. [[sre_mi]] Then keep both customers on the same update times. A ServiceNow account role asked this in 2025. [[r_qtam]]" }
       ] },
     { id: "inc-sev", group: "lead", imp: "more", title: "How bad is it? Set the severity", terms: ["case-severity", "sev-business-critical-down", "sev-production-down", "first-response-target"],
       what: "Severity says how much the customer's business is hurt, not how hard the problem is. It decides how fast people respond, so get it right in the first minutes. These are times for a first answer, not for a fix. [[sup_case]]",
@@ -144,7 +152,9 @@
         { q: "The cause was on the customer's side. How do you write that?",
           a: "With facts and times, and without blame: \"The setting was changed at 9:05, and uploads failed from 9:12.\" Then list what both sides will do." },
         { q: "You never find the cause. What do you write?",
-          a: "That, honestly: what we ruled out, what we still suspect, and which log or alarm we added so that we'll know next time." }
+          a: "That, honestly: what we ruled out, what we still suspect, and which log or alarm we added so that we'll know next time." },
+        { q: "Walk me through a real incident you were part of, one decision at a time.",
+          a: "Pick one that you saw from inside, even a small one, such as a failed nightly data load. For each decision say what you knew then, what you chose, and what you'd choose now. End with what changed afterwards. A Datadog on-call round in 2026 asked for each decision point in a real past incident. [[r_qsre]]" }
       ] },
     { id: "adv-leaders", group: "people", imp: "more", title: "Talk to leaders about risk and cost", terms: ["rto", "rpo", "single-point-of-failure", "blast-radius"],
       what: "Leaders decide about money, risk and time, so tell them the effect on the business first and the technology last. Give them two or three choices, and say which one you'd take. [[wa_trade]]",
