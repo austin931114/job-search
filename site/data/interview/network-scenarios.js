@@ -870,7 +870,7 @@
         "Try an internal server by IP address. It works, and the name does not: DNS. The laptop asks a server that does not know internal names.",
         "The IP address fails too: is that network on the VPN's list of routes? With split tunnel, a network that is missing goes out to the internet.",
         "The internet fails as well: the VPN probably sends all traffic into the tunnel, and the other side gives it no way out.",
-        "Ask what changed: a new network, a new VPN profile, or a change to the endpoint's routes, which resets every connection."
+        "Ask what changed: a new network, a new VPN profile, or a change to the endpoint's routes. With split tunnel on, such a change resets every user's connection."
       ],
       fix: "Add the missing route or the internal DNS server to the VPN's settings, then have the user connect again.",
       s: "cvpn-split-tunnel-vpn cvpn-no-internet-access man-resolvedns"

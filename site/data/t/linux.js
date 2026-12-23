@@ -410,6 +410,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Swap",
     "full": "Swap space",
     "topic": "linux",
+    "local": true,
     "match": [
       "swap",
       "swapping"
@@ -425,7 +426,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "oom-killer"
     ],
     "topics": [
-      "linux"
+      "linux",
+      "osbasics",
+      "databases",
+      "itsupport"
     ],
     "roles": [
       "support",
@@ -1274,6 +1278,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "socket",
     "term": "Socket",
     "topic": "linux",
+    "local": true,
     "match": [
       "socket"
     ],
@@ -1289,7 +1294,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "connection-pooling"
     ],
     "topics": [
-      "linux"
+      "linux",
+      "netdeep",
+      "osbasics",
+      "k8s",
+      "web"
     ],
     "roles": [
       "support",
@@ -1757,6 +1766,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Redirection and pipes",
     "full": "Shell syntax: >, >>, 2>&1, |",
     "topic": "linux",
+    "local": true,
     "match": [
       "2>&1",
       "pipe"
@@ -1771,7 +1781,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cron"
     ],
     "topics": [
-      "linux"
+      "linux",
+      "osbasics",
+      "pipetools",
+      "scripts"
     ],
     "roles": [
       "support",
@@ -3867,13 +3880,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "listen-backlog",
     "term": "Listen backlog",
     "topic": "linux",
+    "local": true,
     "match": ["listen backlog", "backlog", "accept queue", "somaxconn"],
     "short": "The queue of new TCP connections that finished the handshake and wait for the program to accept them.",
     "more": "The program asks for a length when it calls `listen`, and the kernel caps it at `net.core.somaxconn`, 4096 on kernels since 5.4 and 128 before. When the queue is full, new connections are refused or ignored, and clients retry.",
     "ex": "During a traffic spike, new connections take 1 or 3 seconds while CPU is low: the app accepts too slowly and the queue overflows.",
     "test": "`sysctl net.core.somaxconn` shows the cap. The app's own backlog setting must be raised too.",
     "see": ["socket", "ss", "sysctl"],
-    "topics": ["linux"],
+    "topics": ["linux", "netdeep", "k8s"],
     "roles": ["support", "devops"],
     "imp": { "support": "less", "devops": "more" },
     "from": ["linux-bank-2026-12-23:listen-backlog"]

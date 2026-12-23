@@ -5,12 +5,12 @@
 **Report:** [169](../reports/169-sereact-2026-12-23.md)
 **Tracker:** #169, score 3.3/5, status Applied (as of 2026-12-23); applied 2026-12-23, batch 5 ([4])
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (1 read in full, 3 seen only as search summaries), 0 Blind posts (not searched), 0 Reddit threads (not searched), 0 LeetCode Discuss posts (not searched), 0 1point3acres or other Mandarin posts (one search for "Sereact 面经 面试", nothing), 0 other candidate reports (one kununu search, nothing), 4 employer pages (one is the whole job board), 6 news and other (4 candidate reports in all, 3 of them from 2025 or 2026; none for a customer-facing job); plus 4 repository files. Not searched or blocked: Indeed, Comparably, RepVue and LinkedIn (not searched); The Robot Report (HTTP 403).
+**Sources:** 9 Glassdoor reviews (7 read in full, 2 seen only as search summaries), 0 Blind posts (not searched), 0 Reddit threads (not searched), 0 LeetCode Discuss posts (not searched), 0 1point3acres or other Mandarin posts (one search for "Sereact 面经 面试", nothing), 0 other candidate reports (one kununu search, nothing), 4 employer pages (one is the whole job board), 6 news and other (9 candidate reports in all, 8 of them from 2025 or 2026; none for a customer-facing job); plus 4 repository files. Not searched or blocked: Indeed, Comparably, RepVue and LinkedIn (not searched); The Robot Report (HTTP 403).
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: Sereact prints one interview plan on 18 of its 47 postings, including its two closest customer-facing jobs, but not on this one, and no customer-facing candidate has reported a question, so every question here is inferred.
 **Process in one line:** likely a 30 to 40 minute cultural fit call, a short take-home with a deadline, a 45 minute technical fit interview, then an on-site visit to work on a real problem and meet a founder; about 4 steps over 5 to 8 weeks (Glassdoor average 39 days).
 **Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [Business cases: why did this number move?](../../site/subject.html?id=bizcase), [Industrial engineering: bottlenecks, dispatching, lean and SPC](../../site/subject.html?id=ie)
-**Biggest risk:** the job asks for a proven record of growing enterprise accounts through renewals and expansion, which your CV does not show, and the travel share is unknown while similar Sereact customer jobs state about 50%.
+**Biggest risk:** the job asks for a proven record of growing enterprise accounts through renewals and expansion, which your CV does not show; and the travel share is not stated, while Sereact's Europe-based customer jobs state about 50% and its North America sales jobs say only "as needed" or occasional travel.
 
 ## The 15-minute version (More important)
 
@@ -18,7 +18,7 @@
 - What decides it: owning warehouse robot sites after the sale: go-live and ramp-up, each station's KPIs against service levels (with Deployment and Support), return on investment shown in quarterly and executive business reviews (QBRs and EBRs), renewals, and expansion with Sales (as of 2026-12-22; [1]).
 - The one exercise: "Three weeks after go-live, picks per hour are 20% under the contract target." Split the number into the robot's side (grasp success, interventions, uptime) and the flow around it (empty totes, slow AutoStore ports, how the warehouse system releases orders); then say who you bring in, what you tell the site leader, what you promise, and how it shows in the next QBR [inferred from JD].
 - Biggest gap: no account management, renewals, expansion, CRM or warehouse job in your CV (as of 2026-12-23; [3]). Answer: "I have not owned a renewal. I am the technical CSM who can read station data, find with Deployment why a number moved, and explain the AI to a site leader."
-- Ask about travel early. The posting says regular site visits with no share; Sereact's Strategic Accounts Manager says up to 50% and its Account Executive about 50% (as of 2026-12-23; [5]). Decide before the call how much travel you can take.
+- Ask about travel and hours early. The posting asks for "regular customer site visits across North America" with no share, and the form asks what share of days a month you can travel: 0%, 25%, 50%, or 75% and more (as of 2026-12-23; [1], [3]). The 50% figures belong to Europe-based jobs: the Strategic Accounts Manager says up to 50% and the Account Executive, Europe about 50%; the North America Account Executive says only "as needed", and the North America Senior Support Engineer about 10% (as of 2026-12-23; [5]). A Boston engineering candidate was asked in August 2026 whether they would work 10 AM to 8 PM (as of 2026-08-25; [8]) [candidate reports only]. Decide before the call how much travel you can take.
 - Expect slow replies: Glassdoor shows 30.4% positive experiences and 39 days on average, and candidates report poor communication and long silences after take-homes (as of 2026-12-23; [8], [9], [10]) [candidate reports only].
 - Why us: a $110M Series B in April 2026 to scale Cortex 2.0 and enter the US (as of 2026-04-27; [11]), and a US headquarters opened in June 2026 in Charlestown, Boston, to grow from 10 staff toward as many as 60 within a year (as of 2026-06-12; [12]). You would help build its North American customer success from the start.
 
@@ -41,7 +41,7 @@ Typical: about 4 steps after the application; plan for 5 to 8 weeks. Glassdoor's
 
 ### Cultural fit interview (More important)
 - What they probe: how you work, what motivates you and what you want, with CV highlights, your "why" and time for your questions (as of 2026-12-23; [5]).
-- Reported questions: none for any business role (as of 2026-12-23; [8]).
+- Reported questions: none for any business role (as of 2026-12-23; [8]). Engineering candidates report an HR screen on a short intro, current interests, work travel and handling several projects (Mechanical Design Engineer, Stuttgart, as of 2026-11-14; [8]), and a 30-minute Boston call with an operations person, because the Boston office then had fewer than 10 staff and no engineers, that asked "Are you willing to work from 10AM-8PM?" (Electrical Engineer, as of 2026-08-25; [8]) [candidate reports only].
 - Likely [inferred from JD]: "Why customer success at a robotics scale-up?"; "Why move from engineering to a commercial seat?"; "How do you work with a headquarters in Germany?"; "How much can you travel?" Follow-up depth: not reported.
 - Your angle: the pull toward customer work, proof you have done some (client-facing solution engineering), and a reason to stay.
 
@@ -66,7 +66,7 @@ Typical: about 4 steps after the application; plan for 5 to 8 weeks. Glassdoor's
 
 ## Values and the behavioral round (More important)
 
-- Stated values: no named list (as of 2026-12-23; [6]). The careers page stresses courage to try new paths, a team of doers and a steep learning curve ([6]); every posting asks for "curious, bold thinkers" (as of 2026-12-23; [5]).
+- Stated values: no named list (as of 2026-12-23; [6]). The careers page stresses courage to try new paths, a team of doers and a steep learning curve ([6]); this posting and 21 of the other 46 ask for "curious, bold thinkers" (as of 2026-12-23; [5]).
 - This posting asks for ownership and execution: working alone, handling ambiguity, and coordinating internal teams to solve customer issues at scale-up speed (as of 2026-12-22; [1]).
 - Where it is tested: the cultural fit interview ([5]). Questions and follow-ups: not reported.
 - Stories to have ready:

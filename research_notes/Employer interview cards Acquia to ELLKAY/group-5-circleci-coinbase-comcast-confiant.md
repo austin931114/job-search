@@ -125,7 +125,7 @@ Coinbase is the only employer in this group that publishes its hiring process. I
   3. Structured assessment: about 30 minutes, from an outside vendor, measuring cognitive ability (logical and spatial, verbal and math reasoning) and culture alignment, scored against internal benchmarks. Product, Engineering and Design applicants also take CodeSignal.
   4. Up to four 1:1 interviews on Google Meet, often back to back, each with a distinct focus that is shared with you in advance; managers do not decide alone.
   5. Work trial: you get a scenario, prepare a solution and a short presentation, and present to the same panel in a 30-minute call, about 10 to 15 minutes of presenting and the rest questions. Engineering roles do live coding instead.
-  6. Offer review: the panel meets; an offer needs no unanimous vote but any risk raised must be addressed; the hiring manager or executive decides; the CEO (Brian Armstrong) or COO (Emilie Choi) reviews every offer.
+  6. Offer review: the panel meets; an offer needs no unanimous vote but any risk raised must be addressed; the hiring manager or executive decides; the CEO (Brian Armstrong, a co-founder) or the COO reviews every offer.
 - The careers page (captured 2026-12-14) still links "How to Interview" to that 2024 post, and lists Mission and Culture, Product Groups and Extraordinary Ability pages (as of 2026-12-14; [26]).
 - A 2023 Coinbase post called CEO and COO approval of all hires a temporary guardrail; whether it still applies is unknown (as of 2026-12-16; [38]).
 

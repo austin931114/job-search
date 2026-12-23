@@ -15,7 +15,7 @@
 ## The 15-minute version (More important)
 
 - The evidence is thin and old. Boomi's blog lists its steps: a recruiter reads the application; a phone call of about 30 minutes with a recruiter (your background, what you want from the job, work authorization and the rest of the process); a first round of up to about an hour, usually with the hiring manager; then 1 to 3 more interviews with peers, a cross-functional partner or the manager's manager. Technical roles may get a technical interview on HackerRank, and you may be asked to prepare a presentation on an assignment (2023-03-16, as of 2026-12-23; [21]) [2023 source; no newer employer page found]. The careers page and the posting give no steps ([1] [3]). The only data and BI reports are 3 Glassdoor search summaries from 2023 and 2024 ([9]); none is for this title, and none of the 3 reports from 2025 or 2026 is for a data role ([10]). How sure: Medium on the steps, which come from Boomi itself but are from 2023; Low to Medium on what each round asks.
-  - Corrected on 2026-12-23 (review): the card said Boomi publishes no steps. Boomi's blog post "What to Expect During the Interview Process at Boomi" (2023-03-16) lists them ([21]).
+  - Corrected on 2026-12-23 (review): the card said Boomi publishes no steps. Boomi's 2023-03-16 blog post on what to expect in its interviews lists them ([21]).
 - The likely technical gate is a timed SQL test or a HackerRank technical interview. Boomi names HackerRank for technical roles ([21]), and the form's accommodation note gives "extra time on assessments" as its example ([2]). Data and BI reports describe a HackerRank-style SQL test of 3 questions, or 30 to 45 minutes with 3 SQL and 3 easy programming questions ([9]) [candidate reports only; 2023 and 2024]. Practice timed SQL (joins, GROUP BY, window functions, removing duplicates) and short Python.
 - Expect every named tool to be checked: in 2023 the recruiter seemed to want a close match to the posting, and the candidate struggled for lack of pure ETL experience ([9]) [candidate reports only]. The stack: Airflow, Snowflake, dbt, AWS, Rivery, Boomi, Python and Terraform ([1]). Know OLAP versus OLTP, which was asked ([9]).
 - Biggest gap: Snowflake, dbt and Airflow, the core of the stack, are not in your CV; you have Azure Synapse, BigQuery and GitHub Actions ([16]). Honest answer: "I haven't used Snowflake, dbt or Airflow at work. The SQL, ETL and data quality work is the same, and here is how each of them works."
@@ -41,16 +41,17 @@ Typical: Boomi's 2023 blog lists a recruiter call, a hiring manager round and 1 
 
 ## What each round tests, and how to prepare (More important)
 
-### Recruiter or HR screen (More important)
+### Recruiter call (More important)
+- Employer prep page: about 30 minutes by phone with a recruiter who interviews for the hiring team; it covers your background, what you want from the job, work authorization, and the rest of the process (2023-03-16; [21]) [2023 source].
 - Reported: the 2023 recruiter focused on skills and seemed to want a close match to the posting; the candidate called the overall experience not great ([9]) [candidate reports only; 2023 source].
-- The form already asked, in full sentences, what excites you most about Boomi; whether you used AI on your resume or application; which languages you speak professionally; any relationship with a Boomi employee; and accommodations ([2]). You answered the AI-use question Yes ([16]), so be ready to say how you used AI, the same way each time.
+- The form already asked, in full sentences, what excites you most about Boomi; whether you used AI on your resume or application; which languages you speak professionally; any relationship with a Boomi employee; and accommodations ([2]). If the AI question comes up again, give the same answer you gave on the form (see the application draft, ../application-drafts/159-boomi-2026-12-23.md; [24]), and if you used AI, say how in the same words each time.
 - Follow-up depth: not reported.
 - Ask: which test comes next, on which platform, for how long, and whether AI tools are allowed in it; and the pay range, which is not posted ([1] [16]).
 - A strong answer shows: each named tool covered, with what you have used and what you have not (`worktools`); why the internal data team; why this level.
 
 ### Online test: timed SQL, maybe Python (More important)
 - Topics and timing only, by rule. Reported [candidate reports only]: a HackerRank-style SQL test of 3 questions, reviewed by HR (Senior Advisor, BI, 2024); 30 to 45 minutes of coding with 3 SQL and 3 programming questions, the programming ones called easy LeetCode-style (Sr Data Engineer, June 2023); an SQL query and a question on join types (engineering, date not shown) ([9] [10]).
-- Employer: the accommodation help text gives extra time on assessments as an example ([2]); an earlier repo note drew the same conclusion and found no platform named ([18]). An aggregator says technical roles may include HackerRank (not counted; [11]).
+- Employer: Boomi's 2023 page says technical roles may have a technical interview on HackerRank ([21]) [2023 source]; the accommodation help text gives extra time on assessments as an example ([2]); an earlier repo note drew the same conclusion from the form and found no platform named in the posting ([18]). An aggregator repeats the HackerRank line from Boomi's page (not counted; [11]).
 - Follow-up depth: a timed test; no live follow-up reported, and no difficulty above easy reported.
 - Prepare [inferred from JD and reports]: joins (inner, left, and rows with no match), GROUP BY with HAVING, window functions (ROW_NUMBER to remove duplicates, running totals, LAG), dates, and exactly the output columns the task asks for; short Python on lists, dictionaries and strings.
 - A strong answer shows: exact output, edge cases checked (NULLs, duplicates, ties), and a submit after each working improvement (`oa-code`).
@@ -65,14 +66,15 @@ Typical: Boomi's 2023 blog lists a recruiter call, a hiring manager round and 1 
   - Honest tool lines: "Synapse and BigQuery, not Snowflake; GitHub Actions, not Airflow" ([16]), then how each named tool works.
   - A load that can run twice without harm, and a check that the total is right.
 
-### Team or hiring manager interview (More important)
+### Hiring manager round, then 1 to 3 more interviews (More important)
+- Employer prep page: a first round of up to about an hour, usually with the hiring manager, on your experience against the role, the job's purpose, the team's structure and goals, and the manager's style, so prepare your own questions; then 1 to 3 more interviews with peers, a cross-functional partner or the manager's manager. Boomi's tips name behavioral questions that start "Tell me about a time when" (2023-03-16; [21]) [2023 source].
 - Reported [candidate reports only]: a group interview with 2 team members (Senior Advisor, BI); pre-written questions about the candidate's own experiences rather than right or wrong answers, and a question on handling conflict (Sr Data Engineer, May 2024); a complex data integration project you worked on (2023 or 2024; [9]).
 - Likely [inferred from JD]: how you would triage requests from other departments; explaining a data issue to a business user; how you use AI tools for development, documentation and analysis ([1]).
 - Follow-up depth: not reported.
 - A strong answer shows: one integration project told end to end with a number; a root-cause fix; plain words for a non-technical partner.
 
-### Take-home (Less important)
-- Not reported for any Boomi data role. An SDR loop had one, and an aggregator says technical roles may include an assignment or a presentation (not counted) ([10] [11]). No reports either way: ask the recruiter.
+### Presentation on an assignment, possible (Less important)
+- Boomi's 2023 page says you may be asked to prepare a presentation on an assignment ([21]) [2023 source]. Not reported for any Boomi data role; an SDR loop had a take-home ([10]) [candidate reports only]. Ask the recruiter whether this role has one.
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)

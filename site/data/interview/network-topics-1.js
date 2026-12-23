@@ -931,7 +931,7 @@
       title: "NAT gateway",
       terms: ["nat-gateway", "private-subnet", "public-subnet", "route-table", "elastic-ip", "network-acl"],
       what: "A NAT gateway lets instances in a private subnet open connections to the internet, while nobody on the internet can open one to them. The normal kind lives in one Availability Zone, in a public subnet, and has an Elastic IP (a fixed public address).",
-      more: ["There is also a newer **regional** NAT gateway. It covers all zones with one ID and needs no public subnet."],
+      more: ["There is also a newer **regional** NAT gateway (November 2025). It covers all zones with one ID, needs no public subnet, and comes with its own route table that already points to the internet gateway. It can take up to 60 minutes to expand into a new zone, and it can't do private NAT."],
       breaks: [
         "It sits in a private subnet, so it has no way out itself.",
         "The private subnet has no route 0.0.0.0/0 to it.",

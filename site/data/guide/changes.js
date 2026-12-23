@@ -507,18 +507,20 @@ window.GUIDE = (window.GUIDE || []).concat([
     "topics": ["webbase"],
     "order": 90,
     "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
-    "sub": "Chrome kept third-party cookies, and Safari allows partitioned ones again.",
+    "sub": "Chrome kept third-party cookies, Safari allows partitioned ones again, and Chrome now asks before it opens an HTTP page.",
     "when": "About 3 minutes",
     "summary": [
-      "Chrome keeps third-party cookies, and Google retired most Privacy Sandbox APIs in October 2025.",
-      "Safari still blocks third-party cookies, but since Safari 26.2 it accepts partitioned ones."
+      "Chrome keeps third-party cookies; in October 2025 Google decided to retire most Privacy Sandbox APIs, and Chrome has since removed them.",
+      "Safari still blocks third-party cookies, but since Safari 26.2 it accepts partitioned ones.",
+      "Since Chrome 154 (September 2026), Chrome asks the user before it opens a page over plain HTTP."
     ],
     "blocks": [
       {
         "h": "Most likely to come up",
         "ul": [
-          "Google retired most Privacy Sandbox APIs on October 17, 2025 and kept Chrome's current third-party cookie choice, so Chrome still allows them in a normal window (as of December 2026). CHIPS (partitioned cookies), FedCM (signing in with another site through the browser) and Private State Tokens stay.",
-          "Safari 26.2 (December 2025) accepts Partitioned cookies again, as \"The browser: headers, cookies, caching and CORS\" explains; other cross-site cookies still need the Storage Access API."
+          "In April 2025 Google decided to keep Chrome's current third-party cookie choice, and on October 17, 2025 it decided to retire most Privacy Sandbox APIs, which Chrome has since removed. So Chrome still allows third-party cookies in a normal window and blocks them in Incognito (as of December 2026). CHIPS (partitioned cookies), FedCM (signing in with another site through the browser) and Private State Tokens stay.",
+          "Safari 26.2 (December 2025) accepts Partitioned cookies again, as \"The browser: headers, cookies, caching and CORS\" explains; other cross-site cookies still need the Storage Access API.",
+          "Since Chrome 154 (September 22, 2026), Chrome asks the user before it opens a page over plain HTTP when it can't reach the site over HTTPS, and an HTTP step in a redirect chain counts too. `localhost` and local IP addresses are exempt. So a site that only speaks HTTP, such as an S3 website endpoint, now shows a warning first: serve it through CloudFront or Amplify Hosting with a certificate."
         ],
         "tier": "more"
       },
@@ -998,9 +1000,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       }
     ],
     "sources": [
-      { "title": "AWS Support FAQs", "url": "https://aws.amazon.com/premiumsupport/faqs/", "why": "The AI assistant, the clock, and the Unified Operations path." },
-      { "title": "AWS Support: case management", "url": "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html", "why": "Severities and first-response targets." },
+      { "title": "AWS Support FAQs", "url": "https://aws.amazon.com/premiumsupport/faqs/", "why": "The AI assistant, the clock, the Unified Operations path, the old critical targets and the opt-in rule." },
+      { "title": "AWS Support: case management", "url": "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html", "why": "Severities, first-response targets, and who can change a severity." },
       { "title": "AWS Support plans", "url": "https://aws.amazon.com/premiumsupport/plans/", "why": "Plans and Ops Agent credits." },
+      { "title": "AWS Support pricing", "url": "https://aws.amazon.com/premiumsupport/pricing/", "why": "The price of each plan." },
       { "title": "AWS Support: end of support for older plans", "url": "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html", "why": "Plans that end on January 1, 2027." }
     ]
   },
@@ -1386,15 +1389,15 @@ window.GUIDE = (window.GUIDE || []).concat([
     "summary": [
       "Premium P capacities retire at renewal and move to Fabric F SKUs (P1 is F64).",
       "Free viewers need F64 or larger; Copilot needs F2 or larger.",
-      "Q&A goes away in February 2027, and standalone Copilot by the end of January 2027."
+      "Microsoft plans to retire standalone Copilot by the end of January 2027 and Q&A in February 2027."
     ],
     "blocks": [
       {
         "h": "Most likely to come up",
         "ul": [
           "Premium per capacity (P1 to P5) retires at each customer's renewal, with P1 mapping to F64 (as of December 2026). On Fabric capacity, free viewers need F64 or larger; on F2 to F32 every viewer still needs Pro or PPU (Premium Per User).",
-          "Copilot in Power BI needs a paid capacity of F2 or larger, or P1, where it used to need F64 (as of December 2026). Standalone Copilot and Copilot in apps retire by the end of January 2027, and Q&A goes away in February 2027, per Microsoft's page.",
-          "Direct Lake now has two kinds: Direct Lake on OneLake (generally available in March 2026) reads several Fabric sources and does not fall back to DirectQuery, while Direct Lake on SQL falls back to DirectQuery for SQL views or SQL-based security.",
+          "Copilot in Power BI needs a paid capacity of F2 or larger, or P1, where it used to need F64. A Pro or PPU license alone is not enough, and trial capacities don't count (as of December 2026). Microsoft plans to retire standalone Copilot and Copilot in apps by the end of January 2027, and Q&A in February 2027, per its pages.",
+          "Direct Lake now has two kinds. Direct Lake on OneLake (generally available in March 2026) reads several Fabric sources and never falls back to DirectQuery: if a table passes the capacity's size limits (guardrails), refresh fails until the tables are made smaller or optimized. Direct Lake on SQL falls back to DirectQuery for SQL views, SQL-based security or a passed guardrail, if fallback is on, and then answers more slowly.",
           "PL-300's skills list of April 20, 2026 adds Copilot tasks, visual calculations, calculation groups and the choice between Direct Lake, DirectQuery and Import; its weights are in \"Power BI: data models and DAX\"."
         ],
         "tier": "more"

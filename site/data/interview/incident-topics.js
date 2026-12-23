@@ -158,7 +158,7 @@
         { q: "You never find the cause. What do you write?",
           a: "That, honestly: what we ruled out, what we still suspect, and which log or alarm we added so that we'll know next time." },
         { q: "Walk me through a real incident you were part of, one decision at a time.",
-          a: "Pick one that you saw from inside, even a small one, such as a failed nightly data load. For each decision say what you knew then, what you chose, and what you'd choose now. End with what changed afterwards. A Datadog on-call round in 2026 asked for each decision point in a real past incident. [[r_qsre]]" }
+          a: "Pick one that you saw from inside, even a small one, such as a failed nightly data load. For each decision say what you knew then, what you chose, and what you'd choose now. End with what changed afterwards. A candidate on a prep vendor's forum says that a Datadog on-call round in 2026 walked through one of Datadog's own past incidents and asked where each decision point was, so be ready to do the same with theirs. [[r_qsre]]" }
       ] },
     { id: "adv-leaders", group: "people", imp: "more", title: "Talk to leaders about risk and cost", terms: ["rto", "rpo", "single-point-of-failure", "blast-radius"],
       what: "Leaders decide about money, risk and time, so tell them the effect on the business first and the technology last. Give them two or three choices, and say which one you'd take. [[wa_trade]]",

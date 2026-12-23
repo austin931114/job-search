@@ -1014,7 +1014,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Direct Lake loads Delta tables from OneLake into memory and answers with the same engine as Import (VertiPaq), so it is usually as fast as Import without a full copy. DirectQuery sends each query to the source. Direct Lake on SQL falls back to DirectQuery for a SQL view, for tables with SQL-level security, or when a size limit (a guardrail) is passed, if fallback is allowed; the Direct Lake behavior property controls this. Direct Lake on OneLake never falls back. A common fix (our advice) is to write the view's result to a Delta table. As of December 2026, Direct Lake needs a Fabric capacity (an F SKU).",
+    "e": "Direct Lake loads Delta tables from OneLake into memory and answers with the same engine as Import (VertiPaq), so it is usually as fast as Import without a full copy. DirectQuery sends each query to the source. Direct Lake on SQL falls back to DirectQuery for a SQL view, for tables with SQL-level security, or when a size limit (a guardrail) is passed, if fallback is allowed; the Direct Lake behavior property controls this. Direct Lake on OneLake never falls back. A common fix (our advice) is to write the view's result to a Delta table. As of December 2026, Direct Lake needs a Fabric capacity (an F SKU), or an older Premium (P) capacity until its subscription ends, because Microsoft is retiring P SKUs.",
     "w": [
       "",
       "A Direct Lake refresh copies only metadata, which Microsoft calls framing. The data is read from the Delta tables when a query needs it.",

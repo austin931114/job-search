@@ -42,11 +42,11 @@ New and certain: Blind 2 (both 2025). Glassdoor added details that may come from
 ## 3. Reported questions and follow-up depth
 
 ### Takeaway
-The new reports describe the FDE technical round as mostly a conversation about your own AI work, after a HackerRank test that one candidate called easy. A 2026 report adds AI prompt questions inside the HackerRank step and a later round where two managers "grill" past experience, agentic AI and the Salesforce platform. One final round centered on requirements gathering. No report records a full follow-up chain.
+The new reports describe the FDE technical round as mostly a conversation about your own AI work, after a HackerRank test that one candidate called easy. One final round centered on requirements gathering. No report records a full follow-up chain. (Review correction, 2026-12-23: the claim below about AI prompt questions and two managers who "grill" candidates is not in any of the 7 Glassdoor FDE reviews that could be read directly on 2026-12-23; see section 6.)
 
 ### Cited Findings
 - FDE, Blind, December 2025: the poster had cleared HackerRank and had a one-hour tech interview next. Replies: "Hackerrank is easy"; "Tech round is mostly communication and behavioral round with AI"; prepare to talk about a RAG system you built, Agentforce, and consulting work resolving customer queries; review RAG pipelines and vector databases. One reply called it "1 virtual last round". Follow-ups: not reported [candidate reports only] (read 2026-12-23; [Blind](https://www.teamblind.com/post/salesforce-fde-tech-interview-od4c5cn4)).
-- FDE, Glassdoor, 2026: round 3 was a HackerRank coding question plus AI prompt questions; round 4 was with 2 managers the candidate might work under, who "grill you over past experience" and the technical side of agentic AI and the Salesforce platform, marked "important" by the candidate [candidate reports only] (search summary, 2026-12-23; Italian-site review, see section 2). Format and topics only; no test items are recorded here.
+- Withdrawn on review (2026-12-23): a search summary said a 2026 Glassdoor FDE review had a HackerRank round with AI prompt questions and a round where 2 managers grilled past experience, agentic AI and the Salesforce platform. Neither Italian-site review says so (RVW103300591 is the 2026-03-25 LangChain review; RVW105360671 is the 2026-08-27 Chicago review), and none of the 7 readable FDE reviews does. Treat it as unsupported.
 - FDE (Agentforce), Glassdoor: the final round was "mostly about how do i collect requirements", how to ask clarifying questions and how to communicate with the business; the same account says there was little room to negotiate pay [candidate reports only] (search summaries, 2026-12-23; [Glassdoor FDE interviews](https://www.glassdoor.co.in/Interview/Salesforce-Forward-Deployed-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,36.htm)).
 - Nearby, Deployment Strategist (leadership), Blind, December 2025: cleared 3 rounds plus 1, then a final in-person round in New York. A commenter who faced similar questions listed: how to qualify accounts; how to define the business value of AI for an account; how to define an AI strategy, architecture and agent evolution; how to ensure consistent adoption when you are accountable for it [candidate reports only] (read 2026-12-23; [Blind](https://www.teamblind.com/post/deployment-strategist-leadership-role-salesforce-6wdlqhu1)).
 - Nearby, Solutions Engineer, Glassdoor (years mixed): why SE, why Salesforce, alignment with previous account executives, how you prioritize conflicting tasks, what an SE's mission is. A Senior Solutions Engineer's final panel was a demo-style presentation, with feedback given right after [candidate reports only] (search summary, 2026-12-23).
@@ -79,11 +79,11 @@ Reports from 2025 and 2026 now exist with some depth (section 3). The in-person 
 ## 5. What changes in the first-round notes
 
 ### Takeaway
-Soften the coding-test risk a little, add AI prompt questions and requirements gathering to the round descriptions, and mark the source list as searched.
+Soften the coding-test risk a little, add requirements gathering to the round descriptions, and mark the source list as searched.
 
 ### Cited Findings
-- HackerRank was called easy in one December 2025 FDE report, and a 2026 report says it held AI prompt questions as well as coding [candidate reports only] (section 3). The first round's "timed coding test is possible" warning still stands, because the test exists.
-- New round content: a final round on requirements, clarifying questions and business communication; a managers' round on past experience, agentic AI and the Salesforce platform [candidate reports only] (section 3).
+- HackerRank was called easy in one December 2025 FDE report [candidate reports only] (section 3). The first round's "timed coding test is possible" warning still stands, because the test exists. (The 2026 "AI prompt questions" detail was withdrawn on review; section 6 has the August 2026 test as a candidate described it.)
+- New round content: a final round on requirements, clarifying questions and business communication [candidate reports only] (section 3).
 - New fact for the card: resume screening uses an automated tool, with an opt-out (section 4).
 - Coverage line for the card: Blind 3 (1 from round one plus 2 new), 1point3acres 0 (searched twice), LeetCode Discuss 0 for FDE (searched), Reddit and Indeed not searched (blocked).
 

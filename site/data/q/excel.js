@@ -990,7 +990,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Each test, such as `(A2:A4=F2)`, gives TRUE or FALSE for every row. Multiplying two tests gives 1 only where both are TRUE, so * works as AND, and + works as OR; Microsoft's FILTER page shows both. Here only row 3 passes, so the result is 26. If two rows matched, FILTER would return both, which shows you a duplicate instead of hiding it, and \"Not found\" covers a missing match. FILTER is in Excel 2021, Excel 2024 and Microsoft 365. In older versions, add a helper column that joins the two keys and look that up.",
+    "e": "Each test, such as `(A2:A4=F2)`, gives TRUE or FALSE for every row. Multiplying two tests gives 1 only where both are TRUE, so * works as AND, and + works as OR; Microsoft's FILTER page shows both. Here only row 3 passes, so the result is 26. If two rows matched, FILTER would return both, which shows you a duplicate instead of hiding it, and \"Not found\" covers a missing match. FILTER is in Excel 2021, Excel 2024 and Microsoft 365. In Excel 2019 and older, use the same two tests in `=INDEX(C2:C4, MATCH(1, (A2:A4=F2)*(B2:B4=G2), 0))`, entered with Ctrl+Shift+Enter as an array formula, or a helper column that joins the two keys.",
     "w": [
       "",
       "+ means OR. It returns every row with P-10 or West: 24 and 26.",
@@ -1063,7 +1063,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Excel stores a real date as a serial number, where 1 January 1900 is 1. ISNUMBER returns TRUE only for a number, and it does not convert text first, so it is FALSE for a date stored as text. For a quick total, compare `=COUNT(A2:A500)` with `=COUNTA(A2:A500)`: the gap is the number of text cells. To fix them, use the Error Checking button's convert option, or DATEVALUE in a helper column, then paste the values back and apply a date format. Refresh the PivotTable and check the counts again.",
+    "e": "Excel stores a real date as a serial number, where 1 January 1900 is 1. ISNUMBER returns TRUE only for a number, and it does not convert text first, so it is FALSE for a date stored as text. For a quick total, compare `=COUNT(A2:A500)` with `=COUNTA(A2:A500)`: the gap is the number of text cells. To fix them: for a text date with a two-digit year, the Error Checking button offers to convert it. For the others, use DATEVALUE in a helper column, then paste the values back and apply a date format. Refresh the PivotTable and check the counts again.",
     "w": [
       "",
       "A format changes how a number is shown. Text stays text, so the problem cells don't change.",
