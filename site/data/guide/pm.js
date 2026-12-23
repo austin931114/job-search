@@ -4204,12 +4204,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Certification",
         "tier": "less",
-        "p": "As of December 2026, Procore's admin certification is a self-paced course in three parts: configure company settings; configure users and projects; manage tools and data. Each part ends with a final exam, and passing all three gives \"Procore Certified: Procore Admin\". The one administrator posting checked listed it as preferred, not required."
+        "p": "As of December 2026, Procore's admin certification is a self-paced course in three parts: configure company settings; configure users and projects; manage tools and data. Each part ends with a final exam, and passing all three earns the Procore Admin certificate. The one administrator posting checked listed it as preferred, not required."
       },
       {
         "h": "Procore's AI tools",
         "tier": "less",
-        "p": "As of December 2026, Procore calls its AI layer **Procore Helix**. **Procore Assist** answers questions about project data. **Agent Builder**, in open beta since October 2025, builds agents from a plain-language description. An agent here is an AI helper that carries out one task: Procore's ready-made ones include an RFI Creation Agent and a Daily Log Agent."
+        "p": "As of December 2026, Procore sells **Procore AI** in Digital Coworker packages, generally available since July 2026: ready-made agents, such as Deep Search, RFI and Daily Log, and in the Enterprise package **Agent Studio** to build your own. An agent here is an AI helper that carries out one task. The 2025 launch used the names Procore Helix and Procore Assist, and its Agent Builder takes no new activations."
       },
       {
         "h": "Say it in 60 seconds",
@@ -4280,6 +4280,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Procore: new AI innovations (Groundbreak 2025)",
         "url": "https://www.procore.com/press/procore-advances-the-future-of-construction-with-new-ai-innovations",
         "why": "Procore Helix, Procore Assist and Agent Builder"
+      },
+      {
+        "title": "Procore: Digital Coworker packages (July 2026)",
+        "url": "https://www.procore.com/press/procore-introduces-digital-coworker-packages-expands-ai-agent-library-and-previews-skills-to-help-construction-teams-put-ai-to-work",
+        "why": "Procore AI packages, the ready-made agents and Agent Studio"
+      },
+      {
+        "title": "Procore: About Agent Builder",
+        "url": "https://support.procore.com/products/online/user-guide/project-level/agent-builder/about-agent-builder",
+        "why": "Agent Builder takes no new activations"
       },
       {
         "title": "Procore: About change events",

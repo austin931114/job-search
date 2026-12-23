@@ -79,11 +79,12 @@ window.INTERVIEW = window.INTERVIEW || {};
       "sec-fs": { g: FIN, t: "US SEC: Beginners' guide to financial statements (the income statement)", u: "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" },
       cfpb: { g: FIN, t: "CFPB: The consumer credit card market report, October 2023 (revolvers, transactors, interchange, rewards)", u: "https://files.consumerfinance.gov/f/documents/cfpb_consumer-credit-card-market-report_2023.pdf" },
       "psu-npv": { g: FIN, t: "Penn State EME 801: net present value", u: "https://courses.ems.psu.edu/eme801/node/557" },
-      "psu-crf": { g: FIN, t: "Penn State EME 460: the capital recovery factor", u: "https://www.e-education.psu.edu/eme460/node/652" },
+      "psu-crf": { g: FIN, t: "Penn State EME 460: the capital recovery factor", u: "https://courses.ems.psu.edu/eme460/node/652" },
 
       // Agile and requirements references
       scrum: { g: AGILE, t: "The Scrum Guide (2020)", u: "https://scrumguides.org/scrum-guide.html" },
-      "aa-story": { g: AGILE, t: "Agile Alliance glossary: user stories (Card, Conversation, Confirmation; not a use case)", u: "https://www.agilealliance.org/glossary/user-stories/" },
+      "aa-story": { g: AGILE, t: "Agile Alliance glossary: user stories (not a use case, and no one-to-one mapping to one)", u: "https://www.agilealliance.org/glossary/user-stories/" },
+      "aa-3c": { g: AGILE, t: "Agile Alliance glossary: the Three C's (Card, Conversation, Confirmation)", u: "https://agilealliance.org/glossary/three-cs/" },
       "aa-dor": { g: AGILE, t: "Agile Alliance glossary: Definition of Ready", u: "https://www.agilealliance.org/glossary/definition-of-ready/" },
       "jira-levels": { g: AGILE, t: "Atlassian: configure the work type hierarchy in Jira (epic, story, subtask, and levels above)", u: "https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/" },
       "jira-types": { g: AGILE, t: "Atlassian: what are work types in Jira (epic, story, task, bug, subtask)", u: "https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-types/" },

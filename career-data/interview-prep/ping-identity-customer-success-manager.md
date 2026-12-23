@@ -29,10 +29,10 @@ Typical: about 4 rounds over 3 to 4 weeks. Glassdoor averages 25 days for CSMs (
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter call | Phone or video; length not reported | Recruiter | Logistics, pay, background | CSM 2024 [18]; CSM 2023 [20] |
-| 2 | Reasoning test (possible) | Emailed link, timed; Ping names no vendor | Nobody | Verbal and non-verbal reasoning; sometimes personality | CSM 2021 and 2023 [20]; support 2025 [23] |
-| 3 | VP or manager of Customer Success | Video; in 2024 mostly your questions | VP of Customer Success or a CS manager | How you run a book of accounts | CSM 2024 [18]; CSM 2021 and 2023 [20] |
+| 2 | Reasoning test (possible) | Online in 2023; length and vendor not reported (sellers say the CCAT, 15 minutes) | Nobody | Verbal and non-verbal reasoning; sometimes personality | CSM 2021 and 2023 [20]; support 2025 [23]; sellers [15], [16] |
+| 3 | VP or manager of Customer Success | A call; in 2024 mostly your questions | VP of Customer Success or a CS manager | How you run a book of accounts | CSM 2024 [18]; CSM 2021 and 2023 [20] |
 | 4 | Peer round | Video, unstructured | Principal or senior CSM | Your resume | CSM 2024 [18] |
-| 5 | Cross-functional or fit round | Video, 1 or 2 calls | Colleagues; in 2021 a solution architect with an account director | Fit with sales and technical teams | CSM 2021 and 2023 [20] |
+| 5 | Cross-functional or fit round | 1 or 2 calls; format not reported | Colleagues; in 2021 a solution architect with an account director | Fit with sales and technical teams | CSM 2021 and 2023 [20] |
 | 6 | Product presentation (possible) | Not reported for CSM | Not reported | A talk on one Ping product | TAM 2026 [21] |
 
 Every row rests on candidate reports only.
@@ -41,12 +41,12 @@ Every row rests on candidate reports only.
 
 ### Recruiter call (More important)
 - Probes logistics, pay and background (as of 2024-06-19; [18]) [candidate reports only].
-- Reported (2 reports, 2021 and 2023): why do you want to leave, and why Ping; follow-ups: not reported (as of 2023-08-06; [20]) [candidate reports only].
-- Ask whether a test follows, and which segment the book is in (enterprise, commercial or public sector). The posting names none, and a public-sector book could bring citizenship rules (as of 2026-12-22; [1]) [inferred from JD].
+- Reported (2 reports, round not stated): why do you want to leave (2023), and why Ping (2021, 2023); follow-ups: not reported (as of 2023-08-06; [20]) [candidate reports only].
+- Ask whether a test follows, and which segment the book is in (enterprise, commercial or public sector). The posting names none (as of 2026-12-22; [1]) [inferred from JD]. If a public-sector book needs a clearance or U.S. citizenship, settle it at this call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`).
 
 ### Reasoning test, if sent (More important)
-- Format: one test before 5 interviews (CSM 2021), verbal and non-verbal reasoning (CSM 2023), cognitive and personality tests (support 2025); no report gives the length or the vendor (as of 2025-02-25; [20], [23]) [candidate reports only].
-- Vendor: two test-prep sellers say it is the CCAT, and one adds webcam monitoring; Ping confirms neither. The posting mentions no assessment, and an archived privacy policy mentions "assessments, exercises, and interviews" without naming a test (as of 2026-12-23; [2], [11], [15], [16]).
+- Format: one test before 5 interviews (CSM 2021), an online verbal and non-verbal reasoning test after the recruiter call (CSM 2023), cognitive and personality tests (support 2025); no report gives the length or the vendor, and none says it was timed or emailed (as of 2025-02-25; [20], [23]) [candidate reports only].
+- Vendor: two test-prep sellers say it is the CCAT, and one adds webcam monitoring; Ping confirms neither. JobTestPrep says Ping "and other Vista Equity Subsidiaries" use it; Vista Equity bought control in 2016 and took Ping public in 2019, and Thoma Bravo has owned it since 2022, so the claim may be old ([13], [15]). The posting mentions no assessment, and an archived privacy policy mentions "assessments, exercises, and interviews" without naming a test (as of 2026-12-23; [2], [11], [15], [16]).
 - Prepare: one timed set of number, word and pattern questions; at 18 seconds a question, skip and return.
 
 ### VP or manager of Customer Success (More important)

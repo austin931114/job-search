@@ -11,7 +11,7 @@
       why: "User stories are the most asked business analyst topic in the bank: 9 rows covering about 16 reported interviews by our count (BI-114 to BI-117, BI-153, BI-155 to BI-157 and BI-160). Almost all of it comes from one prep vendor, MeetAssist, which counts the interviews that reported each question; we found few other reports, so treat the numbers as one source's. Business analyst postings at banks, such as Navy Federal's, ask for requirements and acceptance criteria for agile delivery teams. [[meet-ba meet-agile]]",
       what: "A user story says who wants what and why, in one sentence. Acceptance criteria turn it into checks a tester can mark pass or fail. Write them as Given, When, Then, and include the case the rule blocks and the boundary. [[aa-story]]",
       more: [
-        "**Card, Conversation, Confirmation.** The story is a short card, the details come from a conversation, and the acceptance tests confirm it. [[aa-story]]",
+        "**Card, Conversation, Confirmation.** The story is a short card, the details come from a conversation, and the acceptance tests confirm it. [[aa-3c]]",
         { title: "A transfer that a balance rule can block (made up)", items: [
           "**Story:** As a checking customer, I want to move money to my savings account, so that I can set money aside.",
           "**1. Happy path.** Given an available balance of $500, when I transfer $200 to savings, then both balances update and I see a confirmation number.",
@@ -43,7 +43,7 @@
         { q: "Now write one for checking a patient's insurance before a visit.", a: "As a front desk agent, I want to check a patient's coverage before the visit, so that the patient knows the copay. Criteria: an active plan shows the copay; an inactive plan shows a message and the self-pay price; if the insurer does not answer, the agent can retry or mark it for a manual check." }
       ],
       terms: ["user-story", "given-when-then", "invest", "definition-of-done"],
-      s: "aa-story aa-dor scrum meet-ba meet-agile" },
+      s: "aa-story aa-3c aa-dor scrum meet-ba meet-agile" },
 
     { id: "ba-epic", group: "ba", imp: "less", title: "Splitting an epic, and a user story against a use case",
       why: "Rows BI-117 (split a place-an-order epic into stories that each deliver value), BI-160 (user story against use case, 2 interviews) and BI-114 (turn a stakeholder request into a story developers can build, 3 interviews). Our count: 3 rows, all from MeetAssist, so tagged Less important. [[meet-ba meet-agile]]",

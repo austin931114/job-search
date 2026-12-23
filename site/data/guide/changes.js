@@ -649,7 +649,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "systemd 258 (September 2025) removed cgroup v1, and systemd 260 (March 2026) removed SysV init scripts; Ubuntu 26.04 is the last Ubuntu that runs them. An old service that starts from `/etc/init.d` needs a unit file on newer systems.",
           "Debian 13 (August 2025) keeps /tmp in RAM (a tmpfs), as Ubuntu 26.04 does, so files there are gone after a reboot. On new installs Debian also deletes files in /tmp 10 days after their last use and files in /var/tmp after 30 days.",
-          "OpenSSH 10.0 (April 2025) dropped DSA keys and made a post-quantum key exchange the default; since 10.1 (October 2025) the client warns when the server can't do one. \"\\\"Permission denied (publickey)\\\" and a lost key\" has the fix."
+          "OpenSSH 10.0 (April 2025) dropped DSA keys and made a post-quantum key exchange the default; since 10.1 (October 2025) the client warns when the server can't do one. The fix, a newer OpenSSH on the server, is in the Linux topic on \"Permission denied (publickey)\" and a lost key."
         ],
         "tier": "less"
       }
