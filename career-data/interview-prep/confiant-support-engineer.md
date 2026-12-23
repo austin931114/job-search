@@ -142,7 +142,7 @@ Missing from the site (`adtech` covers the auction, header bidding with Prebid.j
 
 1. Confiant, "Support Engineer" posting, Ashby, https://jobs.ashbyhq.com/confiant/7f99ae2e-4e1f-4fa8-b3fe-20a125f70b6b; saved copy ../jds/073-2026-12-22_confiant_support-engineer.md (2026-12-22), read 2026-12-23. employer page
 2. Evaluation report 073, ../reports/073-confiant-2026-12-22.md, 2026-12-22, read 2026-12-23. local file
-3. Ashby job board API, Confiant, https://api.ashbyhq.com/posting-api/job-board/confiant, read 2026-12-23. employer page
+3. Ashby job board API, Confiant, https://api.ashbyhq.com/posting-api/job-board/confiant, read 2026-12-23, and again in the review the same day with compensation (still listed and open; workplace Remote; pay tiers Support Engineer III $85K to $160K and Support Engineer IV $100K to $180K; no text on gatherings). employer page
 4. Confiant, "About us", https://www.confiant.com/about-us, read 2026-12-23. employer page
 5. Confiant, customers page, https://www.confiant.com/customers, read 2026-12-23. employer page
 6. Confiant, news page and RSS feed, https://www.confiant.com/news and https://www.confiant.com/news/rss.xml, read 2026-12-23. employer page
