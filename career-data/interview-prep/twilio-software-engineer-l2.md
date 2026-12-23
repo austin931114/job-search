@@ -127,15 +127,15 @@ Missing from the site:
 1. Twilio, "Candidate resources", https://www.twilio.com/en-us/careers/candidate-resources, accessed 2026-12-23.
 2. Twilio, "Values", https://www.twilio.com/en-us/company/values, accessed 2026-12-23.
 3. Twilio, "Candidate AI Responsible Use Policy" (PDF), https://www.twilio.com/content/dam/twilio-com/global/en/company/jobs/candidate-assets/candidate-ai-responsible-use-policy.pdf, undated, read 2026-12-23.
-4. Twilio, "Software Engineer (L2)", Req ID 51654, https://job-boards.greenhouse.io/twilio/jobs/8476924, archived in the repository's JD file 2026-12-18.
+4. Twilio, "Software Engineer (L2)", Req ID 51654, https://job-boards.greenhouse.io/twilio/jobs/8476924, archived in the repository's JD file 2026-12-18; re-read through the Greenhouse API on 2026-12-23 (still open, same deadline, pay tiers and excluded states).
 5. Twilio, "Machine Learning Engineer (L3)", https://job-boards.greenhouse.io/twilio/jobs/8476926, read 2026-12-23.
-6. Glassdoor, Twilio interview reviews, for example https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW96854786.htm, https://www.glassdoor.co.uk/Interview/Twilio-Interview-E410790-RVW52701859.htm, https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW61959286.htm, search snippets, 2026-12-23.
-7. Glassdoor, Twilio reviews found by 2026 searches, for example https://www.glassdoor.ie/Interview/Twilio-Interview-E410790-RVW100159209.htm, https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW98379308.htm, https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW34881196.htm, search summaries, 2026-12-23.
-8. Jointaro, SWE II, Toronto, October 2024, https://www.jointaro.com/interviews/companies/twilio/experiences/software-engineer-ii-toronto-on-october-1-2024-no-offer-positive-2cbbd066.
+6. Glassdoor, Twilio interview reviews, read in full 2026-12-23: SWE II, Toronto, interviewed September or October 2024, posted 2025-04-22, https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW96854786.htm; interviewed March 2022, https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW61959286.htm; L2, interviewed December 2023, https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW84451570.htm; L2, posted 2021-09-17, https://www.glassdoor.co.uk/Interview/Twilio-Interview-E410790-RVW52701859.htm.
+7. Glassdoor, Twilio reviews found by 2026 searches: Staff ML Engineer, Bengaluru, 2026-03-20, https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW100159209.htm; 2025-06-30, whose page also shows Software Engineer reviews dated 2026-04-20 (take-home), 2026-10-20 (Karat, San Jose) and 2026-10-30 (Dublin), https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW98379308.htm; L3, 2020, https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW34881196.htm; these read in full 2026-12-23, the rest search summaries.
+8. Jointaro, SWE II, Toronto, October 2024 (the same text as the Glassdoor review RVW96854786 in [6]), https://www.jointaro.com/interviews/companies/twilio/experiences/software-engineer-ii-toronto-on-october-1-2024-no-offer-positive-2cbbd066.
 9. Jointaro, Software Engineer, United States, February 2025, https://www.jointaro.com/interviews/companies/twilio/experiences/software-engineer-united-states-february-17-2025-no-offer-neutral-d9228bb8.
-10. Jointaro, Software Engineer, United States, June 2025, https://www.jointaro.com/interviews/companies/twilio/experiences/software-engineer-united-states-june-30-2025-no-offer-positive-8aa8d8ee.
+10. Jointaro, Software Engineer, United States, June 2025 (matches the 2025-06-30 Glassdoor review in [7]), https://www.jointaro.com/interviews/companies/twilio/experiences/software-engineer-united-states-june-30-2025-no-offer-positive-8aa8d8ee.
 11. LeetCode Discuss, Twilio topic list, https://leetcode.com/discuss/topic/twilio/, read 2026-12-23.
-12. Blind, "Twilio debugging interview", https://www.teamblind.com/post/twilio-debugging-interview-3stotz0u, April, year not shown.
+12. Blind, "Twilio debugging interview", https://www.teamblind.com/post/twilio-debugging-interview-3stotz0u, April 17, shown without a year (Blind's style for current-year posts, so 2026), re-read 2026-12-23.
 13. Blind, "Upcoming Twilio Software Engineer L2 interview", https://www.teamblind.com/post/upcoming-twilio-software-engineer-l2-interview-tjyoqgca, 2022.
 14. Blind, "Twilio onsite coming up", https://www.teamblind.com/post/twilio-onsite-coming-up-2ojfcpvd, 2022-04.
 15. Blind, "Twilio L2/L3 interview tips", https://www.teamblind.com/post/twilio-l2l3-interview-tips-scheduled-8be1kprl, 2022-02.
@@ -145,7 +145,7 @@ Missing from the site:
 19. LeetCode Discuss, Twilio peer coding round, https://leetcode.com/discuss/post/6858027/twilio-peer-coding-round-by-anonymous_us-0gbo/, 2025-06-18.
 20. LeetCode Discuss, multi-company post including Twilio, https://leetcode.com/discuss/post/6344830/agoda-goto-gojek-twilio-tide-syfe-by-ano-mjw2/, 2025-01-29.
 21. 1point3acres, Twilio tag, https://www.1point3acres.com/bbs/tag-1205-2.html, search summary, 2026-12-23.
-22. PracHub, Twilio software engineer interview guide 2026, https://prachub.com/interview-guide/twilio-software-engineer-interview-questions-guide-2026, 2026.
+22. PracHub, Twilio software engineer interview guide 2026, https://prachub.com/interview-guide/twilio-software-engineer-interview-questions-guide-2026, 2026 (a prep site, not counted as a candidate report).
 23. Twilio blog, "LLM-as-judge", https://www.twilio.com/en-us/blog/company/inside-twilio/llm-as-judge, 2024-05-01.
 24. Jam.dev, interview with Twilio's head of AI, https://jam.dev/blog/how-twilio-builds-ai-at-internet-scale-w-head-of-ai/, 2025-12-01.
 25. AI Engineer, "Productionizing LLM Gateways", https://www.ai.engineer/talks/zrZ1amZBSPw-productionizing-llm-gateways-architecture, 2026, search summary.

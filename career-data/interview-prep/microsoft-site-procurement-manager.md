@@ -8,6 +8,9 @@
 **Sources:** 6 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 8 employer pages, 5 news and other (6 candidate reports in all, 2 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: Microsoft publishes its hiring steps, values and AI rule; 6 Glassdoor reports (read as search summaries) cover supply chain and sourcing roles, 2 of them from 2026, none for Site Procurement Manager; the only Mandarin Microsoft posts found are for PM roles from 2019 to 2021 and are not used.
+**Process in one line:** an application review, sometimes a brief screening call, then 2 to 4 structured conversations of up to an hour each with the hiring manager, teammates and partners, by phone, Teams or in person (Microsoft's own steps); about 6 weeks in one 2026 senior supply chain report (candidate reports only; none for this title).
+**Study first:** [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [Vendors, contracts and buying](../../site/subject.html?id=vendors), [Negotiating with suppliers](../../site/subject.html?id=negotiate)
+**Biggest risk:** no procurement, contract or construction work to point to, in structured conversations that ask for real examples from past work.
 
 ## The 15-minute version (More important)
 
@@ -35,6 +38,8 @@ Typical: 2 to 4 conversations after the application review (as of 2026-12-23; [2
 ### Screening call (Less important)
 - In some cases a brief screening conversation decides who is invited (as of 2026-12-23; [2]).
 - Likely topics [inferred from JD]: on-site work at the Dulles campus, travel between local sites, the Microsoft Cloud Background Check on hire and every two years after, and why you are moving into procurement.
+- Pay and level: the posting gives two levels in the Sourcing and Category Management family, IC4 at $97,600 to $188,400 and IC5 at $116,900 to $203,600 base across the US, with higher ranges in the San Francisco and New York areas (as of 2026-12-23; [1]). Report 099 aims at IC4, so ask which level the team is hiring at.
+- Location: you must live within 50 miles of the hub office or relocate, with relocation support (as of 2026-12-23; [1]).
 - Follow-up depth: not reported.
 
 ### Hiring manager conversation (More important)
@@ -69,12 +74,12 @@ Typical: 2 to 4 conversations after the application review (as of 2026-12-23; [2
 ## Company facts (Less important)
 
 - (More important) Microsoft sells cloud services (Azure), software and devices. In fiscal Q1 2027 Azure grew 48% and commercial remaining performance obligation reached $677 billion (as of 2026-10-28; [9] [10]).
-- (More important) The team: CO+I (Cloud Operations + Innovation) Global Supply Chain builds the supply chain for the Microsoft Cloud and supports multi-billion, multi-year datacenter construction and lease projects; this role buys for construction projects at one campus, in the job family Sourcing and Category Management (as of 2026-11-12; [1]).
+- (More important) The team: CO+I (Cloud Operations + Innovation) Global Supply Chain builds the supply chain for the Microsoft Cloud and supports multi-billion, multi-year datacenter construction and lease projects; this role runs material management and purchasing for several construction projects from one campus, with travel between local sites, in the job family Sourcing and Category Management (as of 2026-11-12; [1]).
 - (More important) Spending: capital spending including finance leases was $45.2 billion in fiscal Q1 2027, below forecasts because some third-party capacity deliveries slipped; Microsoft expected more than $50 billion the next quarter and added 24 new datacenters in the quarter (as of 2026-10-28; [9] [10]).
-- Virginia: Microsoft runs and builds datacenters in Mecklenburg (Boydton) and Loudoun Counties and is building in Prince William County (as of 2025-10; [6]). The posting record now lists nine campus locations, Dulles among them (as of 2026-12-23; [1]).
+- Virginia: Microsoft runs and builds datacenters in Mecklenburg (Boydton) and Loudoun Counties and is building in Prince William County (as of 2025-10; [6]). The posting text names nine campuses: Boydton, Atlanta, Charlotte, Dulles, Manassas, San Jose, Quincy, Wenatchee and Milwaukee. The record's location list has eight sites plus "Multiple Locations", with Mount Pleasant and without Manassas or Wenatchee (as of 2026-12-23; [1]).
 - Fairwater AI datacenters: the first Mount Pleasant, Wisconsin facility finished construction on 2026-06-23 ([7]); the Atlanta site began operating in October 2025 ([8]).
 - Job cuts: about 4,800 jobs (about 2%) in July 2026, mainly in Xbox and commercial sales, after voluntary buyouts offered earlier in 2026 to about 7% of the US workforce (as of 2026-07; [11] [12]).
-- Leadership: Cliff Henson is CVP of Microsoft Cloud Supply Chain, which plans, sources and delivers hardware for more than 300 datacenters ([5]). A secondary report says CO+I leader Noelle Walsh and datacenter engineering CVP Wes Kennedy left; no date or successor is confirmed ([13]), so do not raise it.
+- Leadership: Microsoft Cloud Supply Chain, led by a corporate vice president, plans, sources, builds and delivers the cloud's hardware (2021; [5]), and Microsoft manages cloud hardware in more than 300 datacenters (as of 2025-04; [5]). A secondary report says the CO+I leader and the corporate vice president of datacenter engineering left; no date or successor is confirmed ([13]), so do not raise it.
 
 ## Five questions to ask (More important)
 
@@ -123,7 +128,7 @@ Missing from the site: none found now.
 2. Microsoft Careers, "How we hire" (with the Candidate Code of Conduct), https://careers.microsoft.com/v2/global/en/hiring-tips.html, read 2026-12-23. employer page
 3. Microsoft Careers, "Interview tips", https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips.html, read 2026-12-23. employer page
 4. Built In Boston, "Site Procurement Manager" (Microsoft posting), https://www.builtinboston.com/job/site-procurement-manager/10589551, date not shown, read 2026-12-23 as a search summary. employer page
-5. Microsoft, Cliff Henson author page, https://www.microsoft.com/en-us/microsoft-cloud/blog/author/cliff-henson/, date not shown, read 2026-12-23 as a search summary. employer page
+5. Microsoft, "Circular Datacenter" infographic (cloud hardware across millions of servers in more than 300 datacenters), https://datacenters.microsoft.com/wp-content/uploads/2025/04/Circular-Datacenter-Infographic-Final.pdf, 2025-04, read 2026-12-23; and Microsoft Azure Blog, "Advancing reliability through a resilient cloud supply chain", https://azure.microsoft.com/en-us/blog/advancing-reliability-through-a-resilient-cloud-supply-chain/, 2021-09-30, read 2026-12-23. These replace an author page about the supply chain's corporate vice president. employer page
 6. Microsoft, "Microsoft datacenters in Virginia", https://local.microsoft.com/wp-content/uploads/2025/10/Microsoft-datacenters-in-Virginia.pdf, 2025-10, read 2026-12-23 as a search summary. employer page
 7. Microsoft Source, "Microsoft completes construction on first datacenter facility in Mount Pleasant, Wisconsin", https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/, 2026-06-23, read 2026-12-23. employer page
 8. Microsoft Source, "From Wisconsin to Atlanta: Microsoft connects datacenters to build its first AI superfactory", https://news.microsoft.com/source/features/ai/from-wisconsin-to-atlanta-microsoft-connects-datacenters-to-build-its-first-ai-superfactory/, date not shown, read 2026-12-23. employer page

@@ -21,7 +21,7 @@
       more: [
         "The name comes from a 2020 paper that joined a model's own knowledge with a search over a document index, and noted that models alone struggle to give sources and to update what they know [[rag_paper]].",
         "An inverted index (keyword search) maps each word to the chunks that hold it. A vector index finds the chunks whose embeddings are closest to the question's. Most systems use both [[a_retr]].",
-        "You may not need RAG at all. Anthropic's 2024 contextual retrieval post says a knowledge base under 200,000 tokens, about 500 pages, can go into the prompt whole, with prompt caching to cut the cost [[a_retr]]."
+        "You may not need RAG at all. Anthropic's 2024 contextual retrieval post says a knowledge base under 200,000 tokens, about 500 pages, can go into the prompt whole, with prompt caching to cut the cost [[a_retr]]. Windows have grown to about 1M tokens since then (as of December 2026), so the question is now cost, speed and who may see what, as \"What changed in 2025 and 2026: retrieval (RAG)\" explains."
       ],
       breaks: [
         "Saying RAG \"trains the model on your documents\". Nothing is trained. The documents go into the prompt at question time.",
