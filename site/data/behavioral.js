@@ -238,6 +238,21 @@ window.BEHAVIORAL = {
    "id": "built-used",
    "label": "Something you built that others used",
    "audit": false
+  },
+  {
+   "id": "career-change",
+   "label": "A layoff, or a move to a new kind of job",
+   "audit": false
+  },
+  {
+   "id": "intro",
+   "label": "Tell me about yourself",
+   "audit": false
+  },
+  {
+   "id": "weakness",
+   "label": "A weakness you are working on",
+   "audit": false
   }
  ],
  "employers": [
@@ -280,7 +295,7 @@ window.BEHAVIORAL = {
     {
      "id": "amzn-ownership",
      "name": "Ownership",
-     "text": "Act for the long term and for the whole company, not only your team. Never say \"that is not my job\".",
+     "text": "Act for the long term and for the whole company, not only your team. Never say \"that's not my job.\"",
      "role": "pm",
      "src": "https://atoz.amazon/en-us/discover/leadership-principles",
      "from": "pm:amzn-ownership"
@@ -403,11 +418,12 @@ window.BEHAVIORAL = {
      "role": "pm",
      "kind": "evaluation",
      "label": "How it evaluates",
-     "text": "Behavioral questions follow the Leadership Principles. Each loop interviewer asks two or three. Amazon recommends the STAR structure, \"I\" rather than \"we\", and metrics.",
+     "text": "Behavioral questions follow the Leadership Principles. Each loop interviewer typically asks two or three. Amazon recommends the STAR structure, \"I\" rather than \"we\", and metrics. Its interview loop page adds that STAR is one way to structure an answer, not the only way.",
      "src": [
       "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/technical-program-manager",
       "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/program-manager",
-      "https://atoz.amazon/en-us/discover/leadership-principles"
+      "https://atoz.amazon/en-us/discover/leadership-principles",
+      "https://atoz.amazon/en-us/jobs/hiring-process/interview-loop"
      ],
      "from": "pm:track.evaluation"
     },
@@ -415,10 +431,11 @@ window.BEHAVIORAL = {
      "role": "support",
      "kind": "note",
      "label": "Online assessment",
-     "text": "The Work Styles Survey (about 10 minutes in your invitation; Amazon's assessments page says 10 to 20 minutes in general) is built on the Leadership Principles: pick which of two statements describes you, or rate how well a statement fits. The Work Simulation (about 20 minutes in your invitation; Amazon's page says 20 minutes to one hour in general) asks for decisions based on the same principles. Amazon publishes no scoring method or pass mark. All 16 principles are in the study guide section on the Leadership Principles and on the work styles page.",
+     "text": "The Work Styles Survey is built on the Leadership Principles. You pick which of two statements describes you, or say how well a statement fits you. Amazon's assessments page says these take 10 to 20 minutes; your invitation said about 10. The Work Simulation asks for decisions based on the same principles. Amazon's page says 20 minutes to one hour; your invitation said about 20. Amazon publishes no scoring method or pass mark. All 16 principles are in the study guide section on the Leadership Principles and on the work styles page.",
      "src": [
       "https://atoz.amazon/en-us/jobs/hiring-process/assessments",
-      "https://www.aboutamazon.com/about-us/leadership-principles"
+      "https://www.aboutamazon.com/about-us/leadership-principles",
+      "https://atoz.amazon/en-us/faq/assessment"
      ],
      "from": "support:index.html#background"
     },
@@ -567,7 +584,7 @@ window.BEHAVIORAL = {
      "name": "Trust",
      "text": "Build trust every day with customers and with each other.",
      "role": "pm",
-     "src": "https://www.verizon.com/about/our-company/our-culture",
+     "src": "https://www.verizon.com/about/our-company/who-we-are/our-culture",
      "from": "pm:verizon-trust"
     },
     {
@@ -575,7 +592,7 @@ window.BEHAVIORAL = {
      "name": "Care",
      "text": "Care about people and about connecting them to what matters.",
      "role": "pm",
-     "src": "https://www.verizon.com/about/our-company/our-culture",
+     "src": "https://www.verizon.com/about/our-company/who-we-are/our-culture",
      "from": "pm:verizon-care"
     },
     {
@@ -583,7 +600,7 @@ window.BEHAVIORAL = {
      "name": "Excellence",
      "text": "Hold the highest standards of performance and quality. The AI Connect postings also open with a \"Be BOLD Standard\": agility on real customer problems, thoughtful candor, and ownership of outcomes over activity.",
      "role": "pm",
-     "src": "https://www.verizon.com/about/our-company/our-culture",
+     "src": "https://www.verizon.com/about/our-company/who-we-are/our-culture",
      "from": "pm:verizon-excellence"
     }
    ],
@@ -684,9 +701,9 @@ window.BEHAVIORAL = {
     {
      "id": "eaton-attributes",
      "name": "Leadership attributes: ethical, passionate, accountable, efficient, transparent, always learning",
-     "text": "Eaton names these six attributes for its leaders and employees. No US page lists named values. Eaton's interview tips say interviews ask for real examples in the STAR form.",
+     "text": "Eaton's US supply chain page says its leaders and employees work daily to be ethical, passionate, accountable, efficient, transparent and always learning. Its Life at Eaton page calls learning one of its leadership attributes. Eaton's interview tips say interviews ask for real examples in the STAR form.",
      "role": "pm",
-     "src": "https://www.eaton.com/gb/en-gb/company/sustainability/supply-chain-management.html",
+     "src": "https://www.eaton.com/us/en-us/company/sustainability/supply-chain-management.html",
      "from": "pm:eaton-attributes"
     }
    ],
@@ -726,6 +743,7 @@ window.BEHAVIORAL = {
      "text": "Breakout innovation and entrepreneurial thinking, while respecting the strategic plan.",
      "role": "analyst",
      "src": "https://www.capitalonecareers.com/how-we-work",
+     "read": "2026-12-16",
      "from": "analyst:capitalone"
     },
     {
@@ -734,6 +752,7 @@ window.BEHAVIORAL = {
      "text": "Exercise judgement, challenge conventional thinking, and make fact-based decisions.",
      "role": "analyst",
      "src": "https://www.capitalonecareers.com/how-we-work",
+     "read": "2026-12-16",
      "from": "analyst:capitalone"
     },
     {
@@ -742,6 +761,7 @@ window.BEHAVIORAL = {
      "text": "Act ethically and thoughtfully, whatever your role or level.",
      "role": "analyst",
      "src": "https://www.capitalonecareers.com/how-we-work",
+     "read": "2026-12-16",
      "from": "analyst:capitalone"
     },
     {
@@ -750,6 +770,7 @@ window.BEHAVIORAL = {
      "text": "Treats vulnerability as courage, not weakness: show up as yourself, speak your truth, and share your ideas.",
      "role": "analyst",
      "src": "https://www.capitalonecareers.com/how-we-work",
+     "read": "2026-12-16",
      "from": "analyst:capitalone"
     },
     {
@@ -758,6 +779,7 @@ window.BEHAVIORAL = {
      "text": "Share information, time, and knowledge.",
      "role": "analyst",
      "src": "https://www.capitalonecareers.com/how-we-work",
+     "read": "2026-12-16",
      "from": "analyst:capitalone"
     },
     {
@@ -766,6 +788,7 @@ window.BEHAVIORAL = {
      "text": "Treat others with respect and dignity.",
      "role": "analyst",
      "src": "https://www.capitalonecareers.com/how-we-work",
+     "read": "2026-12-16",
      "from": "analyst:capitalone"
     }
    ],
@@ -785,8 +808,9 @@ window.BEHAVIORAL = {
      "role": "analyst",
      "kind": "basis",
      "label": "How solid this is",
-     "text": "Values from Capital One's careers site. Interview format from its own interview-preparation articles, written mainly for student and early-career candidates.",
+     "text": "Capital One's culture page names Excellence and Do the right thing, with one line on each. The six values under them were read on its How We Work page on 2026-12-16. That page no longer shows them (checked 2026-12-23). Interview format from its own interview-preparation articles, written mainly for student and early-career candidates.",
      "src": [
+      "https://www.capitalonecareers.com/culture",
       "https://www.capitalonecareers.com/how-we-work",
       "https://www.capitalonecareers.com/cracking-the-business-analyst-interview-students-101-cdev",
       "https://www.capitalonecareers.com/what-to-expect-during-your-capital-one-interview-students-101"
@@ -1019,20 +1043,23 @@ window.BEHAVIORAL = {
      "role": "analyst",
      "kind": "format",
      "label": "Interview format",
-     "text": "Unconfirmed: required assessments come before the application is complete; the hiring team picks an interview panel; interviews may take several rounds by phone, Microsoft Teams video, or in person, never by text only. Posting 32243 says an assessment may be required.",
+     "text": "Navy Federal's FAQ page lists the steps: explore, apply, screen, interview, offer, background verification and hire. Some roles need an assessment. The posting says so, the link comes after you apply, and it must be done before the application counts as complete. The hiring team chooses who to interview and who sits on the panel. The interview stage often takes about 2 to 3 weeks and can have several rounds, by phone, Microsoft Teams video or in person, never by text only. The interview guidance page says to expect opinion-based, hypothetical and behavioral questions, suggests the STAR method, and asks candidates not to use AI tools in the interview. Posting 32243 says an assessment may be required.",
      "src": [
-      "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs"
+      "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs",
+      "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/interview-guidance"
      ],
+     "read": "2026-12-23",
      "from": "analyst:navyfederal"
     },
     {
      "role": "analyst",
      "kind": "basis",
      "label": "How solid this is",
-     "text": "Weakest entry. No formal values list was found. The interview details come from search-engine snippets of Navy Federal's FAQ page, not a direct read, so treat them as unconfirmed. Job 34692 could not be found on 2026-12-16.",
+     "text": "Interview details were read directly on Navy Federal's FAQ and interview guidance pages on 2026-12-23. Its About page names three values, Service, Integrity and Community, and its interview guidance page tells candidates to learn its core values. Job 34692 could not be found on 2026-12-16.",
      "src": [
-      "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/working-at-navy-federal",
-      "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs"
+      "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs",
+      "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/interview-guidance",
+      "https://www.navyfederal.org/about.html"
      ],
      "from": "analyst:navyfederal"
     },
@@ -1050,7 +1077,7 @@ window.BEHAVIORAL = {
    ],
    "conflicts": [
     {
-     "text": "The analyst role found no formal values list (careers site and posting phrases only). The data and AI role read Service, Integrity and Community on navyfederal.org/about.html on 2026-12-16. Both are kept, each with its source.",
+     "text": "The analyst role first found no formal values list (careers site and posting phrases only). The data and AI role read Service, Integrity and Community on navyfederal.org/about.html on 2026-12-16. Those are company values, so they apply to every role here. Both are kept, each with its source.",
      "src": [
       "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/working-at-navy-federal",
       "https://www.navyfederal.org/about.html"
@@ -2251,6 +2278,19 @@ window.BEHAVIORAL = {
      "from": "dc-capacity:microsoft:growth-mindset"
     },
     {
+     "id": "microsoft-diverse-inclusive",
+     "name": "Diverse and inclusive",
+     "text": "Named on the interview tips page as a focus of the interview process: be open to learning about your own biases, and value differences.",
+     "themes": [
+      "team",
+      "learn"
+     ],
+     "role": "dc-capacity",
+     "src": "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips",
+     "read": "2026-12-23",
+     "from": "dc-capacity:microsoft:diverse-inclusive"
+    },
+    {
      "id": "microsoft-customer-obsession",
      "name": "Customer obsession",
      "text": "Named on the interview tips page as a focus of the interview process.",
@@ -2280,7 +2320,7 @@ window.BEHAVIORAL = {
      "role": "dc-capacity",
      "kind": "note",
      "label": "What the employer says",
-     "text": "Microsoft is the one employer in this family that publishes how it interviews. Its interview tips page recommends the STAR(R) model: Situation, Task, Action, Result, and Reflection, what you learned. Its hiring page says most interviews are 2 to 4 conversations of up to an hour with potential teammates and cross-functional colleagues, using structured interviews and a consistent framework. It also says you may be asked how you would approach a role-related task or scenario, and that you should state your assumptions and ask clarifying questions.",
+     "text": "Microsoft and Google are the employers in this family that publish how they interview. Microsoft's interview tips page recommends the STAR(R) model: Situation, Task, Action, Result, and Reflection, what you learned. Its hiring page says most interviews are 2 to 4 conversations of up to an hour with potential teammates and cross-functional colleagues, using structured interviews and a consistent framework. It also says you may be asked how you would approach a role-related task or scenario, and that you should state your assumptions and ask clarifying questions.",
      "src": [
       "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips",
       "https://careers.microsoft.com/v2/global/en/hiring-tips"
@@ -2428,7 +2468,7 @@ window.BEHAVIORAL = {
       "safe"
      ],
      "role": "dc-capacity",
-     "src": "https://www.aligneddc.com/about/",
+     "src": "https://aligneddc.com/about-aligned/",
      "read": "2026-12-16",
      "from": "dc-capacity:aligned:safety-first-always"
     },
@@ -2440,7 +2480,7 @@ window.BEHAVIORAL = {
       "integ"
      ],
      "role": "dc-capacity",
-     "src": "https://www.aligneddc.com/about/",
+     "src": "https://aligneddc.com/about-aligned/",
      "read": "2026-12-16",
      "from": "dc-capacity:aligned:integrity-in-every-action"
     },
@@ -2453,7 +2493,7 @@ window.BEHAVIORAL = {
       "simple"
      ],
      "role": "dc-capacity",
-     "src": "https://www.aligneddc.com/about/",
+     "src": "https://aligneddc.com/about-aligned/",
      "read": "2026-12-16",
      "from": "dc-capacity:aligned:inspiring-innovation"
     },
@@ -2465,7 +2505,7 @@ window.BEHAVIORAL = {
       "excel"
      ],
      "role": "dc-capacity",
-     "src": "https://www.aligneddc.com/about/",
+     "src": "https://aligneddc.com/about-aligned/",
      "read": "2026-12-16",
      "from": "dc-capacity:aligned:pursuing-excellence"
     },
@@ -2478,7 +2518,7 @@ window.BEHAVIORAL = {
       "learn"
      ],
      "role": "dc-capacity",
-     "src": "https://www.aligneddc.com/about/",
+     "src": "https://aligneddc.com/about-aligned/",
      "read": "2026-12-16",
      "from": "dc-capacity:aligned:lead-with-humility"
     },
@@ -2491,7 +2531,7 @@ window.BEHAVIORAL = {
       "cost"
      ],
      "role": "dc-capacity",
-     "src": "https://www.aligneddc.com/about/",
+     "src": "https://aligneddc.com/about-aligned/",
      "read": "2026-12-16",
      "from": "dc-capacity:aligned:invest-in-shared-wins"
     },
@@ -2504,7 +2544,7 @@ window.BEHAVIORAL = {
       "data"
      ],
      "role": "dc-capacity",
-     "src": "https://www.aligneddc.com/about/",
+     "src": "https://aligneddc.com/about-aligned/",
      "read": "2026-12-16",
      "from": "dc-capacity:aligned:making-an-impact"
     }
@@ -2516,7 +2556,7 @@ window.BEHAVIORAL = {
      "label": "What the employer says",
      "text": "Aligned lists seven values as \"The Aligned DNA\" on its about page. Its careers page says: \"We don't look for perfect resumes. We look for people who care, think critically, and want to do meaningful work.\" The posting also lists competencies such as Analytical, Business Acumen, Cost Consciousness, Ethics, and Planning/Organizing. Aligned publishes no interview stages.",
      "src": [
-      "https://www.aligneddc.com/about/"
+      "https://aligneddc.com/about-aligned/"
      ],
      "read": "2026-12-16",
      "from": "dc-capacity:aligned"
@@ -2552,66 +2592,66 @@ window.BEHAVIORAL = {
     {
      "id": "legrand-we-seize-the-future",
      "name": "We seize the future",
-     "text": "Value as published.",
+     "text": "Legrand explains it as building tomorrow's buildings today, putting sustainability at the center of its growth, and growing the talent the future needs.",
      "themes": [
-      "learn",
-      "simple"
+      "learn"
      ],
      "role": "dc-capacity",
-     "src": "https://legrand.us/about-us/our-story",
-     "read": "2026-12-16",
+     "src": "https://www.legrand.us/about-us/vision-and-values",
+     "read": "2026-12-23",
      "from": "dc-capacity:legrand:we-seize-the-future"
     },
     {
      "id": "legrand-we-move-in-sync",
      "name": "We move in sync",
-     "text": "Value as published.",
+     "text": "Adding value for the whole ecosystem, giving customers the best experience, and moving ahead with its people, brands and partners on one strategy.",
      "themes": [
+      "cust",
       "team"
      ],
      "role": "dc-capacity",
-     "src": "https://legrand.us/about-us/our-story",
-     "read": "2026-12-16",
+     "src": "https://www.legrand.us/about-us/vision-and-values",
+     "read": "2026-12-23",
      "from": "dc-capacity:legrand:we-move-in-sync"
     },
     {
      "id": "legrand-we-embrace-inclusion",
      "name": "We embrace inclusion",
-     "text": "Value as published.",
+     "text": "Respecting people as they are, and treating the diversity of its workforce and stakeholders as a strength.",
      "themes": [
       "team",
       "disagree"
      ],
      "role": "dc-capacity",
-     "src": "https://legrand.us/about-us/our-story",
-     "read": "2026-12-16",
+     "src": "https://www.legrand.us/about-us/vision-and-values",
+     "read": "2026-12-23",
      "from": "dc-capacity:legrand:we-embrace-inclusion"
     },
     {
      "id": "legrand-we-are-dependable",
      "name": "We are dependable",
-     "text": "Value as published.",
+     "text": "Quality and sustainability in what it delivers, less negative impact, responsible business practices, and keeping its commitments.",
      "themes": [
+      "excel",
       "own",
-      "press",
       "integ"
      ],
      "role": "dc-capacity",
-     "src": "https://legrand.us/about-us/our-story",
-     "read": "2026-12-16",
+     "src": "https://www.legrand.us/about-us/vision-and-values",
+     "read": "2026-12-23",
      "from": "dc-capacity:legrand:we-are-dependable"
     },
     {
      "id": "legrand-we-strive-for-simplicity",
      "name": "We strive for simplicity",
-     "text": "Value as published.",
+     "text": "Authentic relationships, transparency and honesty, and products that are easy to install, use and maintain.",
      "themes": [
-      "simple",
-      "cost"
+      "integ",
+      "simple"
      ],
      "role": "dc-capacity",
-     "src": "https://legrand.us/about-us/our-story",
-     "read": "2026-12-16",
+     "src": "https://www.legrand.us/about-us/vision-and-values",
+     "read": "2026-12-23",
      "from": "dc-capacity:legrand:we-strive-for-simplicity"
     }
    ],
@@ -2754,7 +2794,7 @@ window.BEHAVIORAL = {
      "role": "pm",
      "kind": "evaluation",
      "label": "How it evaluates",
-     "text": "Every candidate is assessed with clear rubrics, and the questions are role-related and open-ended. Google recommends STAR (its \"A\" is \"Activity\") and allows no AI tools during interviews.",
+     "text": "Every candidate is assessed with clear rubrics, and the questions are role-related and open-ended. Google recommends STAR (its \"A\" is \"Activity\") and allows no AI tools and no Google Search during interviews. Google suggests stating a result as: accomplished X, as measured by Y, by doing Z.",
      "src": [
       "https://www.google.com/about/careers/applications/how-we-hire/",
       "https://www.google.com/about/careers/applications/interview-tips/",
@@ -6852,7 +6892,7 @@ window.BEHAVIORAL = {
     "fit": true
    },
    "note": "Excellence means the highest standards of performance and quality, which includes checking the measure itself.",
-   "src": "https://www.verizon.com/about/our-company/our-culture",
+   "src": "https://www.verizon.com/about/our-company/who-we-are/our-culture",
    "cluster": "vendor"
   },
   {

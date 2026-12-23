@@ -34,6 +34,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:st-01"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "less"
     }
   },
@@ -69,6 +70,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:st-02"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "less"
     }
   },
@@ -104,6 +106,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:st-03"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -139,6 +142,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:st-04"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "less"
     }
   },
@@ -175,6 +179,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:st-05"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
     }
   },
@@ -210,6 +215,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:st-06"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -233,18 +239,19 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "In a right-skewed distribution the long upper tail pulls the mean above the median. The median, the middle value, is not moved by a few extreme values, which is why agencies report median household income.",
+    "e": "In a right-skewed distribution the long upper tail pulls the mean above the median. The median, the middle value, is not moved by a few extreme values, which is why the Census Bureau's yearly income report leads with median household income.",
     "w": [
       "Using every value is the problem here: the few largest values move the mean the most.",
       "The maximum describes the top, not the typical.",
       "With continuous income values the mode is unstable and rarely reported.",
       ""
     ],
-    "s": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm",
+    "s": "https://www.census.gov/library/publications/2026/demo/p60-289.html",
     "from": [
       "analyst-prep:st-07"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
     }
   },
@@ -280,6 +287,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:st-08"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -315,6 +323,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:st-09"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -350,6 +359,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:st-10"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
