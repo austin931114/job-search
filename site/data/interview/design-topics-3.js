@@ -332,11 +332,11 @@
     {
       id: "basics",
       group: "blocks",
-      imp: "less",
+      imp: "more",
       title: "Quick questions: databases, storage, networks, servers",
-      why: "It rests on architect roles. 9 of all 99 accounts name such questions, and most are for architects [[accounts]]. One prep guide says that Amazon has a round of its own for them, on networks, storage, databases, security and recovery [[amazonguide]]. A former AWS hiring manager calls the network and access basics fair game [[djinn]]. For an architect role, treat this topic as more important.",
+      why: "It rests on architect roles. 9 of all 99 accounts name such questions, and most are for architects [[accounts]]. In the question bank of 2026-12-23, 8 of 417 rows are these basics: SQL or NoSQL, TCP and UDP, warehouses and lakes, JSON, object-oriented code and ACID, and a database against Hadoop, from screens at MongoDB, Databricks and others [[qb3_bank qb3_mongo qb3_dbx_prep]]. One prep guide says that Amazon has a round of its own for them, on networks, storage, databases, security and recovery [[amazonguide]]. A former AWS hiring manager calls the network and access basics fair game [[djinn]]. Tagged More important: each answer is short, but they come up often, and a blank costs a lot.",
       what: "Some rounds start with short questions about the basics. One or two sentences are enough: what it is, and when you would choose it.",
-      terms: ["load-balancer", "cdn", "encryption-at-rest", "latency-and-throughput"],
+      terms: ["load-balancer", "cdn", "encryption-at-rest", "latency-and-throughput", "data-warehouse", "data-lake", "hadoop"],
       table: {
         head: ["They ask", "Say"],
         rows: [
@@ -352,7 +352,11 @@
           ["What does DNS do?", "It turns a name into an address. The answer is kept for a while, so a change does not reach everyone at once"],
           ["Two servers, and users have to sign in again and again. Why?", "The session lives in the memory of one server. Move it to a shared store"],
           ["The app's database, or a separate one for reports?", "The app's database is built for many small reads and writes. Large sums run on a copy or in a warehouse, so that they do not slow the app"],
-          ["A bigger server, or more servers?", "Bigger is simple, and it has an end and a single point that can fail. More servers need an app that keeps nothing in memory"]
+          ["A bigger server, or more servers?", "Bigger is simple, and it has an end and a single point that can fail. More servers need an app that keeps nothing in memory"],
+          ["A warehouse, a lake or a lakehouse?", "A warehouse keeps cleaned tables for reports and fast SQL. A lake keeps files of any kind, cheaply. A lakehouse keeps the files in the lake and adds tables with safe writes on top, so one copy serves both [[qb3_lakehouse]]. More in Lakehouse, warehouse and the medallion layers"],
+          ["What is JSON?", "Text that holds data as names with values, lists, and objects inside objects. Almost every language reads it. Names in one object should be unique, and some readers lose digits on very long numbers, so send long IDs as text [[qb3_json]]"],
+          ["What is object-oriented code?", "Code built from classes. A class bundles data with the functions that change it, and each object made from it keeps its own data. A subclass reuses a class and changes some of its functions [[qb3_pyclass]]"],
+          ["What does ACID mean?", "A transaction happens fully or not at all, keeps the rules, does not see other unfinished work, and stays saved after a crash"]
         ]
       },
       more: [
@@ -374,7 +378,10 @@
       ],
       next: [
         { q: "When would you leave SQL?", a: "When one kind of lookup is so frequent that it hurts the rest, or when the records have no fixed shape. Then I move that part, not everything." },
-        { q: "What happens when I type a web address?", a: "Name to address, connection, encryption, request, load balancer, app, database, and back. I can go deeper at each step." }
+        { q: "What happens when I type a web address?", a: "Name to address, connection, encryption, request, load balancer, app, database, and back. I can go deeper at each step." },
+        { q: "How would you position our database against Hadoop?", a: "They do different jobs. Hadoop spreads very large files and batch jobs over many machines. An operational database answers many small reads and writes from an app in milliseconds. If the customer needs both, the database serves the app and the big jobs read a copy [[qb3_hadoop]]." },
+        { q: "They already run Hadoop. Why add a database?", a: "Because their app needs one record back at once, and a batch job is built to read a lot of data, not to answer quickly. I would ask what the app waits for today, and show that one lookup on both." },
+        { q: "Who looks after each one, then?", a: "The data team keeps the batch side. The app team owns the database, with its backups, alerts and upgrades. I would name those people before the deal, because a second system with no owner is the real risk." }
       ],
       q: "SQL or NoSQL for this, and why?",
       a: "I would take a relational database here. The records belong together: studios, classes, students, payments. And they want reports that we do not know yet, which is where SQL is strong. The most important rule is that a class with 20 places never gets 21 bookings. So I use one update that takes a place only while fewer than 20 are taken. A transaction alone is not enough, because two people can both read 19 at the same moment. The load is small. 18,000 bookings a day is one every five seconds. So one managed database with a copy in a second zone is plenty. I would choose a NoSQL store when I know exactly which lookups I need, when there are very many of them, and when no rule connects the records, for example the last position of each delivery van. What would make me change my mind here? If the schedule page is read thousands of times a second. Then I would first keep a copy of that page close to the users, before I touch the database.",
@@ -385,9 +392,9 @@
         "**The other side of NoSQL.** You design the table for the questions you know. A new question later can mean a new table or a second index [[ddb_design]].",
         "**Firewall rules in AWS.** A security group belongs to a machine and remembers connections. A network ACL belongs to a subnet and does not, so the way back needs its own rule."
       ],
-      s: "ddb_design pg_iso storage",
+      s: "ddb_design pg_iso storage qb3_lakehouse qb3_hadoop",
       own: "one database choice you made, and whether you would make it again.",
-      see: "web#t-web-open db#t-dbtypes db#t-acid network#t-cidr linux#t-container"
+      see: "web#t-web-open db#t-dbtypes db#t-acid network#t-cidr linux#t-container dataeng#t-lakehouse"
     },
     {
       id: "rag",
