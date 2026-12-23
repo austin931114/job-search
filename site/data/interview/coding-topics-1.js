@@ -260,7 +260,7 @@
       ] },
     { id: "latest", group: "sql", imp: "more", title: "The latest row per key, and a cheap upsert",
       why: "Deduplication and the latest row are 7 of 87 SQL questions (our count): each customer's most recent loan (SQL-084, Remitly, prep site) [[p-remitly]], current follows from a log of follow and unfollow events (SQL-038, Meta, prep site) [[p-prachub-de3]], returning duplicate rows (SQL-063) and deduplicating early with `ROW_NUMBER` (SQL-062, Coinbase, prep site). [[p-iq-coinbase]] Updating a cumulative history table cheaply (SQL-065, Snowflake) is the one upsert question, from a search extract only.",
-      what: "Number each key's rows with ROW_NUMBER, newest first, with a tie-breaker, and keep row 1. Do the same to a new batch before a MERGE, or the MERGE fails.",
+      what: "Number each key's rows with ROW_NUMBER, newest first, with a tie-breaker, and keep row 1. Do the same to a new batch before a MERGE: a key that appears twice makes the MERGE fail, load the key twice or keep the wrong row, depending on the engine.",
       more: [
         { title: "Latest loan per customer (tested)",
           code: [
@@ -273,11 +273,11 @@
             ") x",
             "WHERE rn = 1;",
             "",
-            "-- PostgreSQL only, same result:",
+            "-- PostgreSQL and DuckDB only, same result:",
             "SELECT DISTINCT ON (customer_id) customer_id, loan_id",
             "FROM loans ORDER BY customer_id, opened_at DESC, loan_id DESC;"
           ].join("\n"),
-          note: "Customer 8 opened loans 3 and 4 on the same day. Both queries return loan 4 for that customer (tested in SQLite and PostgreSQL 16). A join to `MAX(opened_at)` per customer returned both 3 and 4 (tested)." },
+          note: "Customer 8 opened loans 3 and 4 on the same day. Both queries return loan 4 for that customer (tested in PostgreSQL 16 and DuckDB 2.0.1; SQLite has no `DISTINCT ON`, and the first query gave the same there). A join to `MAX(opened_at)` per customer returned both 3 and 4 (tested)." },
         { title: "A cheap upsert in PostgreSQL: one row per key, newer rows only (tested)",
           code: [
             "MERGE INTO dim d",
@@ -292,7 +292,7 @@
             "WHEN NOT MATCHED THEN",
             "  INSERT (id, city, updated_at) VALUES (s.id, s.city, s.updated_at);"
           ].join("\n"),
-          note: "The batch had two rows for id 1. Run on the raw batch, PostgreSQL 16 stopped with \"MERGE command cannot affect row a second time\" (tested). Its manual says the join must give at most one source row for each target row. [[pg-merge]] Snowflake returns an error in the same case by default, and suggests grouping the source. [[sf-merge]] SQLite has no MERGE; `INSERT ... ON CONFLICT (id) DO UPDATE ... WHERE excluded.updated_at > dim.updated_at` gave the same 3 rows (tested)." },
+          note: "The batch had two rows for id 1. Run on the raw batch, PostgreSQL 16 stopped with \"MERGE command cannot affect row a second time\" (tested). Its manual says the join must give at most one source row for each target row. [[pg-merge]] Snowflake returns an error in the same case by default, and suggests grouping the source. [[sf-merge]] DuckDB 2.0.1 raised no error and kept the older of the two rows (tested), although its manual says this MERGE should fail. [[duck-merge]] SQLite has no MERGE; `INSERT ... ON CONFLICT (id) DO UPDATE ... WHERE excluded.updated_at > dim.updated_at` gave the same 3 rows (tested)." },
         [
           "**Why it is cheap.** It touches only the keys in the batch. Dedup the batch, match on the key, and update only when the incoming row is newer.",
           "**History instead of overwrite.** For a type 2 slowly changing dimension, close the current row and insert a new one; see Slowly changing dimensions, types 1, 2 and 3, in the BI guide."
@@ -300,14 +300,14 @@
       ],
       breaks: [
         "**Ordering by the date only.** Two rows on the same date come back in any order, so the answer can change between runs.",
-        "**MERGE straight from the raw batch.** One key twice in the source is an error in PostgreSQL and, by default, in Snowflake.",
+        "**MERGE straight from the raw batch.** One key twice in the source, when that key is already in the target, is an error in PostgreSQL and, by default, in Snowflake. A new key is inserted twice, unless a primary key stops the second copy (tested in PostgreSQL). [[sf-merge]]",
         "**Updating every matched row.** A late, older row then overwrites newer data. Compare the timestamps.",
         "**`SELECT DISTINCT` to remove duplicates.** It only removes rows that are identical in every column."
       ],
       checks: [
         "**Upsert:** insert a row if its key is new, update it if the key exists.",
         "**Tie-breaker:** a second sort column, such as an id, so the order is always the same.",
-        "**`DISTINCT ON`:** a PostgreSQL form that keeps the first row of each group in the `ORDER BY` order."
+        "**`DISTINCT ON`:** a PostgreSQL extension, also in DuckDB, that keeps the first row of each group in the `ORDER BY` order. [[pg-select]]"
       ],
       next: [
         { q: "Delete duplicate transactions, keeping the smallest id for each customer, date and amount.",
@@ -315,7 +315,7 @@
         { q: "Count the active follows from a log of follow and unfollow events.",
           a: "Keep each follower and followee pair's latest event with `ROW_NUMBER`, then count the pairs whose latest action is follow. The example has 3 (tested)." },
         { q: "The batch has two rows for one key. What does your MERGE do?",
-          a: "It fails, which is the safe outcome. Dedup the batch first with a rule you can state, such as the latest `updated_at` wins." },
+          a: "If that key is already in the target, PostgreSQL stops with an error, which is the safe outcome (tested). A new key is inserted twice, or stopped by the primary key, and DuckDB 2.0.1 kept one of the two rows with no error (tested). So dedup the batch first with a rule you can state, such as the latest `updated_at` wins." },
         { q: "A late row arrives that is older than the one you have.",
           a: "`WHEN MATCHED AND s.updated_at > d.updated_at` skips it. Without that guard, the old value would overwrite the new one." }
       ],

@@ -865,7 +865,9 @@ The 40 rows that section 5 left not Covered (37 Shallow, 3 Missing) were scored 
 
 ### Rows still not Covered
 
-| ID | What is still missing |
+None since the review in section 7. The second pass left these three Shallow:
+
+| ID | What was still missing |
 |---|---|
 | BI-102 | The reported follow-up "a Tableau visual that Power BI lacks" has no answer anywhere. The migration itself is covered. |
 | BI-107 | The reported follow-up on blank IDs is not addressed. Both items on duplicates, Q dai-ex-05 and the COUNTIF row in IT bi#service, say nothing about how a blank ID should be treated. |
@@ -873,9 +875,11 @@ The 40 rows that section 5 left not Covered (37 Shallow, 3 Missing) were scored 
 
 ### Topic tags, final
 
+These counts include the review in section 7.
+
 | Topic tag | Rows | Covered | Shallow | Missing |
 |---|---|---|---|---|
-| excel | 11 | 10 | 1 | 0 |
+| excel | 11 | 11 | 0 | 0 |
 | bi-powerbi-model | 9 | 9 | 0 | 0 |
 | bi-powerbi-dax | 9 | 9 | 0 | 0 |
 | ba-user-stories | 9 | 9 | 0 | 0 |
@@ -884,12 +888,12 @@ The 40 rows that section 5 left not Covered (37 Shallow, 3 Missing) were scored 
 | agile-jira | 7 | 7 | 0 | 0 |
 | analysis-framing | 5 | 5 | 0 | 0 |
 | new:data-quality | 5 | 5 | 0 | 0 |
-| bi-dashboard-design | 5 | 4 | 1 | 0 |
+| bi-dashboard-design | 5 | 5 | 0 | 0 |
 | new:metrics | 4 | 4 | 0 | 0 |
 | bi-rls-governance | 4 | 4 | 0 | 0 |
 | stakeholder-explain | 4 | 4 | 0 | 0 |
 | new:biz-case | 3 | 3 | 0 | 0 |
-| bi-tableau | 3 | 2 | 1 | 0 |
+| bi-tableau | 3 | 3 | 0 | 0 |
 | ba-requirements | 3 | 3 | 0 | 0 |
 | new:powerbi-perf | 3 | 3 | 0 | 0 |
 | ba-process-mapping | 2 | 2 | 0 | 0 |
@@ -898,7 +902,7 @@ The 40 rows that section 5 left not Covered (37 Shallow, 3 Missing) were scored 
 | new:powerbi-service | 1 | 1 | 0 | 0 |
 | ai-ba-usecase | 1 | 1 | 0 | 0 |
 | project-deep-dive | 1 | 1 | 0 | 0 |
-| **Total** | **105** | **102** | **3** | **0** |
+| **Total** | **105** | **105** | **0** | **0** |
 
 ### Facts checked in this pass
 

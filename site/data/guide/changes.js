@@ -574,7 +574,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "RFC 9700, the OAuth 2.0 Security Best Current Practice, came out in January 2025. It says clients should not use the implicit grant (the token came back in the address bar) and must never use the password grant (the app asks for the user's password itself). Every public client, meaning an app that can't keep a secret, must use PKCE, and it is recommended for the others. The topic \"OAuth 2.0 and OpenID Connect\" has the spoken answer.",
+          "RFC 9700 (January 2025), the OAuth 2.0 Security Best Current Practice, is explained with its spoken answer in \"OAuth 2.0 and OpenID Connect\", under \"What is today's best practice for OAuth?\".",
           "A passkey is a key pair made for one site: the site keeps only the public key, and the private key stays on the device or in the user's password manager. It works only on the domain it was made for, so a fake site can't phish it. In a support case, ask which device or password manager holds it: a synced passkey follows the user's account to a new phone, a device-bound one does not."
         ],
         "tier": "more"

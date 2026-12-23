@@ -94,7 +94,7 @@
       table: {
         head: ["Metric", "Formula or meaning", "A real number, with its date"],
         rows: [
-          ["Vacancy", "Empty MW / all MW in a market (1 MW = 1,000 kW)", "Northern Virginia 0.2%, first half of 2026 (CBRE) [[dc_cbre]]; North America 1%, midyear 2026 (JLL) [[dc_jll]]"],
+          ["Vacancy", "Empty MW / all MW in a market (1 MW = 1,000 kW)", "Northern Virginia 0.2%, first half of 2026 (CBRE), when 80.4% of the capacity under construction in CBRE's main markets was already committed [[dc_cbre]]; North America 1%, midyear 2026 (JLL) [[dc_jll]]"],
           ["Colocation revenue", "Monthly fees for reserved power and space, plus cross connects", "American Tower's data centers (CoreSite): $313 million in the third quarter of 2026, up 17.4%, at a 53% operating margin [[dc_amt]]"],
           ["GPU allocation", "GPU hours rented / GPU hours available", "Nebius on-demand list price per GPU hour, December 23, 2026: H100 $4.50, B200 $8.50 [[dc_nbprice]]"],
           ["Backlog (remaining performance obligations)", "Signed revenue not yet earned", "Amazon about $578 billion, mostly AWS, September 30, 2026 [[dc_amzn10q]]; CoreWeave about $132.5 billion, same date [[dc_crwv]]; Micron about $172 billion, with 29 take-or-pay agreements, December 2026 [[dc_murem]]"],
