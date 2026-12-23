@@ -709,6 +709,296 @@ window.GUIDE = (window.GUIDE || []).concat([
    ]
   },
   {
+   "id": "ginf-django",
+   "title": "Python web backends with Django: the request path, migrations, DRF and Celery",
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "topics": [
+    "python",
+    "web",
+    "api",
+    "databases",
+    "pipelines"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "more",
+    "data-ai": "more"
+   },
+   "order": 75,
+   "from": "research/49-gaps-infra-2026-12-23.md#django",
+   "sub": "How a request travels through Django to the database and back, how to read its tracebacks and count its queries, and the parts that FDE and support postings name: migration files, Django REST framework, Celery tasks and an OpenAPI contract with generated TypeScript types.",
+   "when": "About 12 minutes",
+   "blocks": [
+    {
+     "part": "short",
+     "h": "Short answer",
+     "tier": "more",
+     "p": "**A customer says one page of your Django app is slow and another shows a server error. Walk me through how a request moves through Django, and where you would look for each problem.** Django matches the URL against `urlpatterns`, runs the middleware, and calls the view; the view reads the database through the ORM and returns a template or JSON. When a page fails, I read the traceback from the bottom and find the last line in our own code. When it is slow, I count the queries: one query per row is the N+1 problem, fixed with `select_related` or `prefetch_related`. Schema changes go through migration files, and slow or scheduled work goes to Celery workers."
+    },
+    {
+     "part": "points",
+     "h": "Key points",
+     "tier": "more",
+     "ul": [
+      "Request path: middleware runs top-down in `MIDDLEWARE` order, the resolver tries `urlpatterns` in order and calls the first match's view with the captured values, and the response goes back through the middleware in reverse.",
+      "QuerySets are lazy: building one runs no SQL; looping over it or printing it does. A serializer that reads `order.customer.name` on each row turns one query into 1 + N.",
+      "Migrations: `makemigrations` writes a file from model changes, `migrate` applies it, `showmigrations` lists what ran, and `sqlmigrate` prints the SQL for review.",
+      "DRF: a serializer validates input and turns models into JSON, a `ModelViewSet` gives list, retrieve, create, update and destroy, and a router makes the URLs. The default permission is `AllowAny`, so set your own.",
+      "Celery: the app puts task messages on a broker (Redis, RabbitMQ or SQS), workers run them, and one beat process sends scheduled tasks. Tasks can run twice, so make them idempotent."
+     ]
+    },
+    {
+     "part": "who",
+     "p": "Who needs this. Solutions engineer: More important, Chooch FDE posting: Django, DRF, the ORM and migrations, Celery schedules, and OpenAPI with drf-spectacular and generated TypeScript types. Cloud support: More important, Canvas Medical asks support to read Django code with AI co-pilots to find likely causes; its card lists the Django request path as missing. Data and AI: More important, Navy Federal names Django or Flask for back-end services."
+    },
+    {
+     "part": "followups",
+     "h": "Follow-up questions",
+     "tier": "more",
+     "ul": [
+      "**A page returns 500 for an order ID that does not exist. What do you check?** The traceback's last line. `Order.DoesNotExist: Order matching query does not exist.` means the view called `get()` on a missing row. `get_object_or_404` raises `Http404` instead, so the user gets a 404.",
+      "**How do you prove a page has an N+1 problem?** Count the queries. With `DEBUG` on, `connection.queries` lists each SQL statement and its time; in a test, `assertNumQueries` fails when the count changes. Then `explain()` on the slow QuerySet shows its plan.",
+      "**Why is `DEBUG = True` in production a problem?** Django's docs say never to deploy with it on: error pages show details of your code and settings, and Django keeps every SQL query it runs in memory. With `DEBUG` off, `ALLOWED_HOSTS` must be set.",
+      "**Two branches both added a migration 0004. What happens?** `migrate` stops with a `CommandError` about multiple leaf nodes in the migration graph and suggests `makemigrations --merge`. Run it, read the merge migration it writes, run the tests, and commit it.",
+      "**When does DRF return 401, and when 403?** 403 when the user is known but not allowed. With no credentials, 401 only if the first authentication class sends a `WWW-Authenticate` header; otherwise 403.",
+      "**What does `acks_late=True` change in Celery?** The worker acknowledges the message after the task finishes, not just before it starts, so a task cut off by a crash runs again. That is safe only if the task is idempotent."
+     ]
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**I'll import the model class in my data migration.** Use `apps.get_model(\"orders\", \"Order\")`, the model as it was at that migration. Django's docs warn that a direct import gives the wrong version."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**I'll fix a migration conflict by deleting the other branch's file.** Databases that already ran it still record it. Run `makemigrations --merge`, which writes a merge migration that depends on both."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Running beat in every web container gives us redundancy.** Celery's docs say to run one scheduler per schedule, or you get duplicate tasks."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**`prefetch_related` and `select_related` do the same thing.** `select_related` joins a foreign key in the same SQL query; `prefetch_related` runs a separate query per relation and joins in Python, which also handles many-to-many."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: what it is",
+     "tier": "more",
+     "p": "Django is a Python web framework with what a database-backed site needs: URL routing, views, an ORM (object-relational mapper: Python classes for tables, which writes the SQL for you), templates, an admin and migrations. Django REST framework (DRF) adds JSON APIs on top. Celery is a separate task queue for work that should not run inside a web request, such as daily rollups or calls to slow outside services. As of December 2026 the latest release is Django 6.1.4, 5.2 is the long-term support line (supported to April 2028), DRF 3.18 supports Django 5.2 to 6.1, and Celery's stable line is 5.7."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: why the job needs it",
+     "tier": "more",
+     "p": "Chooch's Forward Deployed Engineer posting runs its backend on Django, DRF, Celery and PostgreSQL, asks for the ORM, migrations and data migrations, runs daily rollups on Celery schedules, and keeps an OpenAPI contract with drf-spectacular and generated TypeScript types; its card lists all of these as missing. Canvas Medical's Technical Support Specialist posting asks support to read Django code with AI co-pilots to find likely causes, and its card lists the Django request path as missing. Navy Federal's Associate AI Engineer posting names Django or Flask for back-end services."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: how it works, step by step",
+     "tier": "more",
+     "ol": [
+      "An application server hands the HTTP request to Django, which builds an `HttpRequest` object.",
+      "Middleware (hooks around every request) runs top-down in the order of the `MIDDLEWARE` setting. A middleware can answer early, and then the view never sees the request.",
+      "The URL resolver loads `ROOT_URLCONF` and tries each entry of `urlpatterns` in order; the first match wins. `path(\"orders/<int:pk>/\", views.order_detail)` calls the view with `pk` as an integer.",
+      "The view builds QuerySets through the ORM. No SQL runs until a QuerySet is used, for example by a loop or by a serializer.",
+      "The view returns an `HttpResponse`: a rendered template, or JSON from a DRF serializer.",
+      "The response passes back up through the middleware in reverse order.",
+      "When no pattern matches, or the view raises an exception, Django calls an error-handling view: a 404 for `Http404`, a 500 for an unhandled error such as `DoesNotExist`."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: a worked example, a practice app: a model, a serializer, a viewset, a query-count test and a scheduled task",
+     "tier": "more",
+     "p": "This is the small app worth building before a Django technical round. The order list shows each order's customer name. Without `select_related`, the serializer's `customer.name` costs one more query per order, so 5 orders make 6 queries; the test pins the count at 1. A beat schedule runs a daily rollup at 7:30, and the task retries failed outside calls with backoff. Written from the Django 6.1, DRF 3.18 and Celery 5.7 docs and checked for Python syntax only: Django is not installed on this computer, so it was not run."
+    },
+    {
+     "part": "deep",
+     "code": "# orders/models.py\nfrom django.db import models\n\n\nclass Customer(models.Model):\n    name = models.CharField(max_length=200)\n\n\nclass Order(models.Model):\n    customer = models.ForeignKey(Customer, on_delete=models.CASCADE, related_name=\"orders\")\n    total = models.DecimalField(max_digits=10, decimal_places=2)\n    created = models.DateTimeField(auto_now_add=True)\n\n# orders/serializers.py\nfrom rest_framework import serializers\nfrom .models import Order\n\n\nclass OrderSerializer(serializers.ModelSerializer):\n    customer_name = serializers.CharField(source=\"customer.name\", read_only=True)\n\n    class Meta:\n        model = Order\n        fields = [\"id\", \"customer\", \"customer_name\", \"total\", \"created\"]\n\n# orders/views.py\nfrom rest_framework import viewsets\nfrom .models import Order\nfrom .serializers import OrderSerializer\n\n\nclass OrderViewSet(viewsets.ModelViewSet):\n    # select_related joins each order's customer into the same query.\n    # Without it, customer_name costs one more query per order: 1 + N.\n    queryset = Order.objects.select_related(\"customer\").order_by(\"-created\")\n    serializer_class = OrderSerializer\n\n# proj/urls.py\nfrom django.urls import include, path\nfrom rest_framework import routers\nfrom orders.views import OrderViewSet\n\nrouter = routers.DefaultRouter()\nrouter.register(r\"orders\", OrderViewSet)  # /api/orders/ and /api/orders/{pk}/\nurlpatterns = [path(\"api/\", include(router.urls))]\n\n# orders/tests.py\nfrom django.test import TestCase\nfrom .models import Customer, Order\n\n\nclass OrderListTest(TestCase):\n    def test_list_costs_one_query(self):\n        for i in range(5):\n            Order.objects.create(customer=Customer.objects.create(name=f\"c{i}\"), total=10)\n        with self.assertNumQueries(1):  # fails, showing 6 queries, if select_related is removed\n            self.client.get(\"/api/orders/\")\n\n# proj/celery.py\nimport os\nfrom celery import Celery\nfrom celery.schedules import crontab\n\nos.environ.setdefault(\"DJANGO_SETTINGS_MODULE\", \"proj.settings\")\napp = Celery(\"proj\")\napp.config_from_object(\"django.conf:settings\", namespace=\"CELERY\")\napp.autodiscover_tasks()\napp.conf.beat_schedule = {\n    \"daily-totals\": {\"task\": \"orders.tasks.rollup_yesterday\", \"schedule\": crontab(hour=7, minute=30)},\n}\n\n# orders/tasks.py\nfrom celery import shared_task\nfrom requests import RequestException\n\n\n@shared_task(autoretry_for=(RequestException,), retry_backoff=True, retry_kwargs={\"max_retries\": 5})\ndef rollup_yesterday():\n    # Replace yesterday's row in the report table, never add to it,\n    # so a retry or a second run leaves the same numbers.\n    ..."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: common mistakes",
+     "tier": "more",
+     "ul": [
+      "Calling `get()` with an ID from the URL without handling `DoesNotExist`, so a bad ID becomes a 500 instead of a 404.",
+      "Testing with ten rows and missing the N+1 that shows up with ten thousand. Pin the query count with `assertNumQueries`.",
+      "Leaving `DEBUG = True` in production.",
+      "Combining schema changes and `RunPython` in one migration on PostgreSQL. Django's docs warn of errors such as `cannot ALTER TABLE \"mytable\" because it has pending trigger events`.",
+      "Calling `task.delay()` inside a database transaction: the worker can start before the row is committed and not find it. Use `delay_on_commit()`."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Read a Django traceback",
+     "tier": "more",
+     "p": "Read it from the bottom. The last line names the exception and its message, and the frames above show where it was raised. Find the last frame in your own code, such as `orders/views.py`, and read that line first; the framework frames show how Django got there, not what went wrong. `Order.DoesNotExist: Order matching query does not exist.` means a `get()` found no row, and `MultipleObjectsReturned` means it found more than one. With `DEBUG = True` the browser shows a detailed error page; in production, read the traceback in the server log or the error tracker."
+    },
+    {
+     "part": "deep",
+     "h": "Slow pages: count the queries first",
+     "tier": "more",
+     "ul": [
+      "Get the evidence: with `DEBUG = True`, `django.db.connection.queries` lists every SQL statement and its time, and `reset_queries()` clears the list. In tests, `with self.assertNumQueries(1):` fails when the count changes.",
+      "One query per row is the N+1 problem, explained in the subject on slow queries. For a foreign key or one-to-one, `select_related(\"customer\")` adds a SQL join. For many-to-many or reverse relations, `prefetch_related(\"tags\")` runs one query per relation and joins in Python.",
+      "In DRF, put the fix in the viewset's `queryset` or `get_queryset()`, because the serializer is what walks the relations.",
+      "Then `print(Order.objects.filter(customer_id=7).explain())` shows the database's plan, such as a sequential scan that needs an index."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Migrations: the commands",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Command",
+       "What it does"
+      ],
+      "rows": [
+       [
+        "`makemigrations`",
+        "Writes new migration files from your model changes. Review and commit them with the code."
+       ],
+       [
+        "`migrate`",
+        "Applies the migrations that have not run. `migrate orders 0003` moves the app to that migration, and `migrate orders zero` unapplies all of them."
+       ],
+       [
+        "`showmigrations`",
+        "Lists migrations and marks the applied ones with `[X]`."
+       ],
+       [
+        "`sqlmigrate orders 0004`",
+        "Prints the SQL that a migration will run, for review before production."
+       ],
+       [
+        "`makemigrations --check`",
+        "Exits with an error when models changed without a migration: a cheap CI check."
+       ],
+       [
+        "`makemigrations --merge`",
+        "Fixes a conflict: two migrations that follow the same parent."
+       ],
+       [
+        "`migrate --fake`",
+        "Marks migrations as applied without running their SQL. Only for repairing the record, never to skip a change."
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "A data migration: fill a new column for old rows",
+     "tier": "more",
+     "code": "# orders/migrations/0003_fill_status.py\n# Made with: python manage.py makemigrations --empty orders\n# 0002 added a status field; this fills it for the orders that existed before.\nfrom django.db import migrations\n\n\ndef fill_status(apps, schema_editor):\n    Order = apps.get_model(\"orders\", \"Order\")  # the model as of this migration\n    Order.objects.filter(status=\"\").update(status=\"open\")\n\n\nclass Migration(migrations.Migration):\n    dependencies = [(\"orders\", \"0002_order_status\")]\n    operations = [migrations.RunPython(fill_status, migrations.RunPython.noop)]"
+    },
+    {
+     "part": "deep",
+     "h": "Django REST framework",
+     "tier": "more",
+     "ul": [
+      "Serializer: turns model instances into JSON and checks input. `serializer.is_valid(raise_exception=True)` raises a `ValidationError`, which DRF returns as a 400 that lists each field's errors. A `ModelSerializer` builds its fields and validators from the model and has default `create()` and `update()`.",
+      "ViewSet: one class per resource, with actions instead of `get()` and `post()`. A `ModelViewSet` has `list`, `retrieve`, `create`, `update`, `partial_update` and `destroy`; `@action` adds your own.",
+      "Router: `DefaultRouter` makes the URLs, such as `orders/` (named `order-list`) and `orders/{pk}/` (`order-detail`), plus an API root. Give `basename` when the viewset has no `queryset` attribute.",
+      "Scope data to the user in `get_queryset()`, such as `return self.request.user.accounts.all()`, so one customer cannot read another's rows.",
+      "Permissions: the default is `AllowAny`, so set `DEFAULT_PERMISSION_CLASSES`, for example to `IsAuthenticated`. The subject on sign-in covers the tokens themselves."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Celery: background and scheduled tasks",
+     "tier": "more",
+     "ul": [
+      "Parts: the app sends a task message to a broker (RabbitMQ, Redis and Amazon SQS are the stable choices), a worker (`celery -A proj worker -l INFO`) runs it, and beat (`celery -A proj beat`) sends tasks on a schedule, such as `crontab(hour=7, minute=30)`.",
+      "Run one beat process per schedule. Celery's docs warn that two schedulers send duplicate tasks.",
+      "Retries: `autoretry_for=(RequestException,)` retries on those errors; `retry_backoff=True` waits 1, 2, 4 seconds and so on, up to `retry_backoff_max` (600 seconds by default); `retry_jitter`, on by default, picks a random delay up to that value; `max_retries` defaults to 3.",
+      "Acknowledgment: by default a worker acknowledges a message just before it runs the task, so a task cut off by a crash is not run again. `acks_late=True` acknowledges after the task ends, so it is. Either way, write tasks that are safe to run twice: replace a day's totals instead of adding to them.",
+      "Transactions: `delay_on_commit()` (Celery 5.4 and later) sends the task only after the database transaction commits, so the worker finds the new row."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "An OpenAPI contract and generated TypeScript types",
+     "tier": "more",
+     "code": "# settings.py\nINSTALLED_APPS = [..., \"rest_framework\", \"drf_spectacular\"]\nREST_FRAMEWORK = {\"DEFAULT_SCHEMA_CLASS\": \"drf_spectacular.openapi.AutoSchema\"}\n\n# proj/urls.py: serve the schema and a docs page\nfrom drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView\nurlpatterns += [\n    path(\"api/schema/\", SpectacularAPIView.as_view(), name=\"schema\"),\n    path(\"api/schema/swagger-ui/\", SpectacularSwaggerView.as_view(url_name=\"schema\"), name=\"swagger-ui\"),\n]\n\n# In CI: write the contract, then the TypeScript types, then type-check the frontend\npython manage.py spectacular --file schema.yml\nnpx openapi-typescript schema.yml -o src/api/schema.d.ts\n\n// In the React app: types come from the contract\nimport type { components } from \"./api/schema\";\ntype Order = components[\"schemas\"][\"Order\"];\n// A renamed serializer field now breaks the frontend build, not production.\n\n# drf-spectacular 0.30.0 (PyPI, July 2026) lists Django up to 6.0 and DRF up to 3.17:\n# check its changelog before pairing it with Django 6.1 or DRF 3.18.\n# openapi-typescript reads OpenAPI 3.0 and 3.1, so keep the schema at one of those."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Django: Download and supported versions",
+     "url": "https://www.djangoproject.com/download/",
+     "why": "6.1.4 is the latest release; 5.2 LTS supported to April 2028. Read 2026-12-23."
+    },
+    {
+     "title": "Django 6.1: URL dispatcher",
+     "url": "https://docs.djangoproject.com/en/6.1/topics/http/urls/",
+     "why": "How Django processes a request: ROOT_URLCONF, urlpatterns in order, path converters, error views. Read 2026-12-23."
+    },
+    {
+     "title": "Django 6.1: Middleware",
+     "url": "https://docs.djangoproject.com/en/6.1/topics/http/middleware/",
+     "why": "Request phase top-down, response phase in reverse, short-circuiting. Read 2026-12-23."
+    },
+    {
+     "title": "Django 6.1: QuerySet API reference",
+     "url": "https://docs.djangoproject.com/en/6.1/ref/models/querysets/",
+     "why": "Lazy QuerySets, select_related, prefetch_related, explain(). Read 2026-12-23."
+    },
+    {
+     "title": "Django 6.1: Testing tools",
+     "url": "https://docs.djangoproject.com/en/6.1/topics/testing/tools/",
+     "why": "assertNumQueries; the models FAQ adds connection.queries when DEBUG is on. Read 2026-12-23."
+    },
+    {
+     "title": "Django 6.1: Settings",
+     "url": "https://docs.djangoproject.com/en/6.1/ref/settings/",
+     "why": "Never deploy with DEBUG on; DEBUG keeps every SQL query; ALLOWED_HOSTS. Read 2026-12-23."
+    },
+    {
+     "title": "Django 6.1: django-admin and manage.py",
+     "url": "https://docs.djangoproject.com/en/6.1/ref/django-admin/",
+     "why": "makemigrations (--empty, --check, --merge), migrate (zero, --fake), showmigrations, sqlmigrate. Read 2026-12-23."
+    },
+    {
+     "title": "Django 6.1: Migration operations",
+     "url": "https://docs.djangoproject.com/en/6.1/ref/migration-operations/",
+     "why": "RunPython, historical models, RunPython.noop, the PostgreSQL warning. Read 2026-12-23."
+    },
+    {
+     "title": "Django REST framework: Permissions",
+     "url": "https://www.django-rest-framework.org/api-guide/permissions/",
+     "why": "AllowAny default, DEFAULT_PERMISSION_CLASSES, 401 or 403. Read with the Serializers, ViewSets and Routers pages. Read 2026-12-23."
+    },
+    {
+     "title": "Celery 5.7 user guide: Tasks",
+     "url": "https://docs.celeryq.dev/en/stable/userguide/tasks.html",
+     "why": "autoretry_for, retry_backoff, retry_jitter, max_retries, acks_late and idempotent tasks. Read 2026-12-23."
+    },
+    {
+     "title": "Celery 5.7 user guide: Periodic Tasks",
+     "url": "https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html",
+     "why": "beat, crontab schedules, and only one scheduler per schedule. Read 2026-12-23."
+    },
+    {
+     "title": "drf-spectacular: Sane and flexible OpenAPI schema generation",
+     "url": "https://drf-spectacular.readthedocs.io/en/latest/readme.html",
+     "why": "Settings, the spectacular command and the schema views; openapi-ts.dev for the TypeScript side. Read 2026-12-23."
+    }
+   ]
+  },
+  {
    "id": "ginf-access",
    "title": "Access lifecycle: joiners, movers and leavers",
    "roles": [
@@ -2012,6 +2302,378 @@ window.GUIDE = (window.GUIDE || []).concat([
    ]
   },
   {
+   "id": "ginf-vuln",
+   "title": "Vulnerability management beyond ranking: EPSS, VEX, scanner counts and ASPM",
+   "roles": [
+    "support",
+    "solutions",
+    "devops",
+    "data-ai"
+   ],
+   "topics": [
+    "websec",
+    "docker",
+    "devsecops"
+   ],
+   "imp": {
+    "support": "more",
+    "solutions": "more",
+    "devops": "more",
+    "data-ai": "more"
+   },
+   "order": 75,
+   "from": "research/49-gaps-infra-2026-12-23.md#vuln",
+   "sub": "How to rank findings with KEV, EPSS and CVSS together, why two scanners count one image differently, how to answer \"is my image affected by this CVE\", and what ASPM and CSPM platforms do; for Chainguard and CircleCI support, ArmorCode FDE, TherapyNotes and RFA interviews.",
+   "when": "About 15 minutes",
+   "blocks": [
+    {
+     "part": "short",
+     "h": "Short answer",
+     "tier": "more",
+     "p": "**Your scanner reports 300 findings on one service. How do you decide what to fix first, and what do you say when a second scanner reports a different number?** I rank in three passes. First, anything in CISA's KEV list of flaws known to be used in attacks. Next, EPSS, a daily probability of exploitation in the next 30 days, read with our own context: is the flaw present, and can an attacker reach it? Then CVSS, the 0 to 10 severity score, breaks ties; I never multiply the two. When a second scanner disagrees, I compare package by package against the supplier's advisory and its VEX statement, a machine-readable verdict."
+    },
+    {
+     "part": "points",
+     "h": "Key points",
+     "tier": "more",
+     "ul": [
+      "**EPSS is a probability, not a severity.** FIRST publishes a daily score from 0 to 1 for each published CVE: the chance of exploitation activity in the next 30 days. The percentile only ranks it against the other scores. The current model is EPSS v5, since June 15, 2026 (as of December 2026).",
+      "**Never multiply EPSS by CVSS.** FIRST calls that score laundering. Keep the inputs apart: KEV says exploitation was seen, EPSS how likely it is soon, CVSS how bad a successful attack would be, and your own context whether the flaw is present and reachable.",
+      "**Two scanners count differently** because they read different advisory data, match packages in different ways (Grype falls back to name matching against NVD for binaries, which its docs say may produce false positives), filter unfixed findings differently, and may not have scanned the same image digest.",
+      "**\"Is my image affected?\"** Pin the digest and platform, confirm the package and version are in the image, check the supplier's advisory for the fixed version (it may be a backport), and read its VEX statement. Answer with that evidence, not with a scanner total.",
+      "**ASPM and CSPM.** An ASPM platform (application security posture management) gathers findings from many scanners, removes duplicates, links each to an asset and an owner, ranks them and opens tickets. A CSPM tool (cloud security posture management) checks cloud settings, such as a public S3 bucket."
+     ]
+    },
+    {
+     "part": "who",
+     "p": "Who needs this. Cloud support: More important, Chainguard gives bonus points for vulnerability scanning and its card expects a ticket on two scanners' counts; CircleCI names CVE triage. Solutions engineer: More important, ArmorCode FDE names SAST, DAST, SCA, CSPM, ASPM and remediation SLAs; its card expects an integration that merges scanner findings into tickets. DevOps: More important, TherapyNotes asks its cloud systems engineer to apply vulnerability remediation as part of Design Securely by Default. Data and AI: More important, RFA's automation engineer posting asks you to review known vulnerability findings and deploy automated remediations to client systems."
+    },
+    {
+     "part": "followups",
+     "h": "Follow-up questions",
+     "tier": "more",
+     "ul": [
+      "**What is the difference between the EPSS score and its percentile?** The score is the probability: 0.10 means about a 1 in 10 chance of exploitation activity in 30 days. The percentile ranks it against the other scores and moves when they change; FIRST writes both, as in 15.3% (92nd).",
+      "**A CVE is in KEV, but its EPSS score is low. Which do you trust?** KEV. It records exploitation that already happened, while EPSS is a forecast, and FIRST's guide says to treat a KEV entry as actively exploited whatever its EPSS score.",
+      "**Grype reports a CVE that the image vendor says is fixed. What do you check?** In Chainguard's order: the scanned digest is the tag's current one, the installed version is at or past the fix, the scanner reads the vendor's advisories, and its database is newer than the advisory (`grype db status`).",
+      "**What must a VEX \"not affected\" statement include?** In OpenVEX, a justification or an impact statement. The five justifications run from the component not being present to the vulnerable code never running or being blocked by built-in mitigations.",
+      "**What does an ASPM platform add over the scanners themselves?** One list instead of many: findings in one model, duplicates merged, each tied to an asset and an owner, ranked with KEV, EPSS, reachability and business criticality, and tracked against an SLA in Jira or ServiceNow.",
+      "**What does a CSPM check look at?** Cloud account settings, not code. AWS Security Hub CSPM, for example, checks that the root user has no access key and uses MFA, that S3 buckets block public access, and that no security group opens admin ports to 0.0.0.0/0."
+     ]
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Risk is EPSS times CVSS.** FIRST calls this score laundering: CVSS is an ordinal severity scale and EPSS a probability, so the product means nothing. Use them as separate inputs, with KEV and your own context."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**The scanner with more findings is the more thorough one.** Extra findings are often false matches, such as version-only checks that miss backported fixes, or name matches against NVD. Compare the two lists package by package."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**An EPSS percentile of 90 means a 90% chance of attack.** The percentile is a rank. On FIRST's guide page the 90th percentile is about 0.04, a 4% chance in 30 days."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Not affected in a VEX file means the package is not in the image.** That is one of five justifications. The package can be present while its vulnerable code is missing, never runs, or cannot be controlled by an attacker."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: what it is",
+     "tier": "more",
+     "p": "Vulnerability management is the loop that finds known flaws in what you run, decides which matter, fixes them and proves it. Security and identity already explains a CVE (the public ID of one flaw), CISA's KEV catalog and an SBOM (a list of every component in a piece of software). This section adds the layer that interviews push on next: EPSS (the Exploit Prediction Scoring System, a daily forecast of exploitation from FIRST, the global forum of incident response teams), CVSS v4.0 (the Common Vulnerability Scoring System, a 0 to 10 severity score), VEX (Vulnerability Exploitability eXchange, a supplier's machine-readable statement of whether its product is affected), why scanners disagree, and the platforms above the scanners: ASPM for application findings and CSPM for cloud settings."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: why the job needs it",
+     "tier": "more",
+     "p": "Chainguard's technical support posting gives bonus points for vulnerability scanning, and its card lists two scanners that report different counts for one image as a likely ticket. CircleCI's support engineer posting names CVE triage, and its card notes that the site never shows how to match a CVE to a customer's image. ArmorCode's forward deployed engineer posting names SAST, DAST, SCA, CSPM, ASPM and remediation SLAs, and its card expects technical rounds on an integration that pulls scanner findings, removes duplicates and opens Jira or ServiceNow tickets. TherapyNotes asks its cloud systems engineer for vulnerability remediation by default, and RFA asks its automation engineer to review known findings and deploy automated fixes. These rounds are inferred from the postings; no candidate report gives the questions."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: how it works, step by step",
+     "tier": "more",
+     "ol": [
+      "**Put KEV first.** A CVE in CISA's KEV catalog has been exploited, so it goes to the top. FIRST's own guide says to treat a KEV entry as actively exploited whatever its EPSS score.",
+      "**Add EPSS and your own context.** Read the probability, not only the percentile. Then add what EPSS cannot know: whether the flaw is really present, whether an attacker can reach it, and whether a control already blocks it. FIRST says the best results come where a high score meets confirmed presence, reachability and high consequence.",
+      "**Use CVSS for severity.** CVSS v4.0 names a score by the metric groups used: CVSS-B is the base score alone, and CVSS-BTE adds threat data and your environment. FIRST's user guide says the base score measures severity and should not be used alone to assess risk.",
+      "**Prove the package is there.** Pin the image digest and platform, list the packages in an SBOM, and confirm the exact package and version that the finding names.",
+      "**Read the supplier's verdict.** Check the distribution's or vendor's advisory for the fixed version, and its VEX statement if there is one. Distributions often backport a fix into an older version number, so a version-only match can be wrong.",
+      "**Decide and record.** Fix (rebuild on a patched base image or upgrade the package), mitigate, or accept the risk with an owner and an end date. Record a not-affected decision as VEX with its justification, so the next scan and the next engineer see the reason.",
+      "**Track it against the SLA.** Count findings fixed on time and report overdue ones by owner. Rescan after each fix, because EPSS scores change daily, KEV grows, and new CVEs land in old packages."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: a worked example, ranking five findings (practice data, made up)",
+     "tier": "more",
+     "p": "A service image has five open findings, labeled A to E. Every number is made up for practice, and none belongs to a real CVE. The team uses an EPSS of 0.04, about the 90th percentile on FIRST's guide page, as its line for likely soon. Sorted by CVSS alone, A and B tie for first and C comes fourth. Ranked with KEV, EPSS and context, C comes first and B last, as the table under \"Five findings, ranked (practice data)\" shows. Say the reason for each place out loud. The interviewer is checking that you treat KEV as fact, EPSS as a forecast, CVSS as severity, and the supplier's VEX as evidence that can close a finding."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: common mistakes",
+     "tier": "more",
+     "ul": [
+      "Sorting the whole list by CVSS score. The base score measures severity, not the chance of attack.",
+      "Reading the EPSS percentile as a probability, or comparing scores across a model change. Each new EPSS model shifted scores on the day it started publishing, so a jump on June 15, 2026 may be the model, not the flaw.",
+      "Comparing two scanners by their totals. Compare package by package, on the same digest and platform, with both databases updated the same day.",
+      "Closing a finding because \"we don't use that feature\" without writing it down. Record it as VEX with a justification, or as an accepted risk with an owner and an end date.",
+      "Treating a CVE as fixed because a newer image exists. Confirm that the running workload uses the new digest, then rescan it."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Five findings, ranked (practice data)",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Rank",
+       "Finding and signals",
+       "Context",
+       "Why this place"
+      ],
+      "rows": [
+       [
+        "1",
+        "C: in KEV; EPSS 0.02 (82nd); CVSS-B 6.5 Medium",
+        "Web framework on the internet-facing service",
+        "Exploitation has been seen. KEV comes first, and a low EPSS does not lower it."
+       ],
+       [
+        "2",
+        "A: not in KEV; EPSS 0.35 (98th); CVSS-B 9.3 Critical",
+        "Library in the request path, internet-facing",
+        "Likely soon, severe and reachable. Fix it this sprint."
+       ],
+       [
+        "3",
+        "D: not in KEV; EPSS 0.08 (94th); CVSS-B 7.5 High",
+        "Internal batch job with no internet path",
+        "Above the 0.04 line, but harder to reach. Fix it on the normal schedule."
+       ],
+       [
+        "4",
+        "E: not in KEV; EPSS 0.005 (42nd); CVSS-B 5.3 Medium",
+        "No fixed version released yet",
+        "Nothing to install yet. Mitigate if you can and watch for the fix."
+       ],
+       [
+        "5",
+        "B: not in KEV; EPSS 0.003 (25th); CVSS-B 9.3 Critical",
+        "Supplier VEX: `not_affected`, `vulnerable_code_not_in_execute_path`",
+        "Highest CVSS, but the supplier shows the code never runs here. Record the VEX and revisit it if the statement changes."
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Why two scanners count differently for one image",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Cause",
+       "What happens",
+       "How to check"
+      ],
+      "rows": [
+       [
+        "Different advisory data",
+        "Grype and Trivy both use the distribution's own feeds for OS packages, but each reads its own list of sources, and a database copy older than an advisory does not know the fix.",
+        "Update both databases the same day; `grype db status` shows Grype's."
+       ],
+       [
+        "Name matching against NVD",
+        "For binaries and other packages it cannot tie to an ecosystem, Grype matches CPE names (standard product names) against NVD. Its docs say this may produce false positives, such as the Python package `docker` matched to flaws in the Docker runtime.",
+        "Look for the match type `cpe-match` and check those rows by hand."
+       ],
+       [
+        "Backported fixes",
+        "A distribution can fix a flaw inside an older version number. Red Hat says tools that decide by version number alone give false positives.",
+        "Read the distribution's advisory or VEX for that package, not the upstream version."
+       ],
+       [
+        "Unfixed findings filtered or not",
+        "Trivy's `--ignore-unfixed` hides findings with status affected, will_not_fix, fix_deferred and end_of_life. Grype's `--only-fixed` shows only findings with a fix. One pipeline filters and the other does not.",
+        "Compare the flags in both pipelines."
+       ],
+       [
+        "Not the same image",
+        "A tag can move to a newer build, and a multi-platform tag points to a separate image for each platform, so the two scans may have read different digests.",
+        "Scan by digest and name the platform, as in `--platform linux/amd64`."
+       ],
+       [
+        "Binaries with no version data",
+        "A Go binary built without release-version metadata shows as `(devel)`, and a scanner may then report every CVE known for that module, as Chainguard's docs describe.",
+        "Look for `(devel)` in the version column, and build with version data."
+       ],
+       [
+        "Different severity for one CVE",
+        "Trivy takes severity from the vendor's data first and falls back to NVD. Red Hat rates flaws for its own builds and can differ from NIST.",
+        "Compare where each severity came from, not just the label."
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Is my image affected by CVE-X? Commands",
+     "tier": "more",
+     "code": "# 1. Pin the exact image: the digest the tag points to now\ncrane digest cgr.dev/ORGANIZATION/IMAGE:TAG\n\n# 2. Scan that digest for the platform you run, and check the database date\ngrype registry:cgr.dev/ORGANIZATION/IMAGE@sha256:DIGEST --platform linux/amd64\ngrype db status\n\n# 3. List the packages (SBOM) and scan the list with a second tool\nsyft cgr.dev/ORGANIZATION/IMAGE@sha256:DIGEST -o spdx-json=./spdx.json\ntrivy sbom ./spdx.json\n\n# 4. Compare the installed version with the fixed one (Wolfi apk)\ndocker run --rm cgr.dev/chainguard/wolfi-base apk version -t INSTALLED_VERSION FIXED_VERSION\n\n# 5. Ask OSV.dev which advisories match one package version\ncurl -d '{\"package\": {\"purl\": \"pkg:pypi/jinja2@3.1.4\"}}' \"https://api.osv.dev/v1/query\"\n\n# 6. Read the EPSS score and percentile for one CVE\ncurl \"https://api.first.org/data/v1/epss?cve=CVE-2021-40438\"\n\n# 7. Rescan with the supplier's VEX file, and list what it hid\ngrype registry:cgr.dev/ORGANIZATION/IMAGE@sha256:DIGEST --vex vex-report.json\ntrivy image --vex supplier.csaf.vex --show-suppressed cgr.dev/ORGANIZATION/IMAGE@sha256:DIGEST"
+    },
+    {
+     "part": "deep",
+     "h": "VEX: the supplier's answer, in a file",
+     "tier": "more",
+     "ul": [
+      "**Four statuses** in OpenVEX v0.2.0: `not_affected`, `affected`, `fixed` and `under_investigation`. An `affected` statement must carry an action statement that says how to fix or mitigate.",
+      "**A `not_affected` statement** must include a justification or an impact statement, and the spec asks issuers to use the machine-readable justifications: `component_not_present`, `vulnerable_code_not_present`, `vulnerable_code_not_in_execute_path`, `vulnerable_code_cannot_be_controlled_by_adversary` and `inline_mitigations_already_exist`.",
+      "**Products are named by purl** (package URL, a standard string for a package's type, name and version), such as `pkg:deb/debian/curl@7.50.3-1?arch=i386&distro=jessie`. The spec recommends purl and also recognizes CPE names.",
+      "**CSAF VEX** is the other common format, used by Red Hat for per-CVE files. As of December 2026, since June 12, 2026 Red Hat no longer publishes CVE pages or VEX files generated solely from the CVE program's public data, and no longer generates \"not affected\" files from that data; files based on its own security data continue.",
+      "**Scanners read VEX.** Grype takes `--vex` with an OpenVEX or CSAF file and moves `not_affected` and `fixed` findings to its ignored list. Trivy takes `--vex` too, and `--show-suppressed` lists what was hidden."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "What an ASPM platform does with findings",
+     "tier": "more",
+     "ul": [
+      "**Collect:** pull findings from each scanner through its API or a file import: SAST (reads source code), DAST (tests the running app), SCA (checks open source packages), container and cloud tools.",
+      "**Normalize:** map every tool's fields into one model, such as asset, package, CVE, severity and status. ArmorCode says it normalizes findings into a common model.",
+      "**Remove duplicates:** in ArmorCode's words, the same CVE from three scanners appears as a single issue with all three sources attached.",
+      "**Link and rank:** tie each finding to an application, an asset and an owner, then rank it. ArmorCode's August 2026 post names KEV, EPSS, reachability (whether the vulnerable code can be reached from an entry point) and business criticality, such as an app that handles payment data.",
+      "**Route and track:** open tickets in Jira or ServiceNow by rules you define, track the SLA and escalate when it is breached, and close the finding when a rescan shows the fix.",
+      "**In the integration exercise,** say how you page through the scanner's API and handle rate limits and retries, which fields form the duplicate key (for example CVE, package and asset), and how a rerun updates the existing ticket instead of opening a second one."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "What CSPM checks look at",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Control in AWS Security Hub CSPM",
+       "What it checks"
+      ],
+      "rows": [
+       [
+        "[IAM.4]",
+        "The root user has no access key."
+       ],
+       [
+        "[IAM.9]",
+        "MFA is on for the root user."
+       ],
+       [
+        "[IAM.22]",
+        "IAM user credentials unused for 45 days are removed."
+       ],
+       [
+        "[CloudTrail.1]",
+        "CloudTrail has at least one multi-Region trail that records read and write management events."
+       ],
+       [
+        "[S3.1]",
+        "S3 general purpose buckets have Block Public Access settings on."
+       ],
+       [
+        "[EC2.53]",
+        "No security group allows 0.0.0.0/0 to remote server administration ports."
+       ],
+       [
+        "[EC2.8]",
+        "EC2 instances use IMDSv2 (the token-based version of the instance metadata service)."
+       ],
+       [
+        "[RDS.2]",
+        "RDS database instances are not publicly accessible."
+       ],
+       [
+        "[KMS.4]",
+        "Key rotation is on for KMS keys."
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "How a CSPM tool works",
+     "tier": "less",
+     "p": "AWS Security Hub CSPM runs continuous account-level configuration checks against standards: AWS Foundational Security Best Practices, the CIS AWS Foundations Benchmark (versions 5.0.0, 3.0.0, 1.4.0 and 1.2.0; the controls in the table are from the 5.0.0 list), PCI DSS and NIST. It also receives findings from Amazon GuardDuty, Amazon Inspector and Amazon Macie, keeps them in one format, ASFF (the AWS Security Finding Format), and calculates security scores. A CSPM finding is a setting to change, so the fix is a configuration change, best made in the Terraform or CloudFormation code that created the resource, not a package upgrade."
+    }
+   ],
+   "sources": [
+    {
+     "title": "FIRST: Using EPSS",
+     "url": "https://www.first.org/epss/using-epss",
+     "why": "Score laundering warning, KEV against EPSS, the 0.04 and 90th percentile anchor, what EPSS cannot know. Read 2026-12-23."
+    },
+    {
+     "title": "FIRST: Probability, Percentiles, and Binning, how to understand and interpret EPSS scores",
+     "url": "https://www.first.org/epss/articles/prob_percentile_bins",
+     "why": "What the probability and the percentile mean; the 15.3% (92nd) format; 0.10 means about 1 in 10. Read 2026-12-23."
+    },
+    {
+     "title": "FIRST: EPSS, get the data",
+     "url": "https://www.first.org/epss/data",
+     "why": "Model versions, EPSS v5 since 2026-06-15, and the score shift at each new model. Read 2026-12-23."
+    },
+    {
+     "title": "FIRST: CVSS v4.0 User Guide",
+     "url": "https://www.first.org/cvss/v4.0/user-guide",
+     "why": "The base score measures severity, not risk; CVSS-BTE is closer to risk; Supplemental metrics do not change the score. Read 2026-12-23."
+    },
+    {
+     "title": "OpenVEX Specification v0.2.0",
+     "url": "https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md",
+     "why": "Statuses, the five justifications, the not_affected and affected rules, purl identifiers. Read 2026-12-23."
+    },
+    {
+     "title": "Anchore Grype docs: vulnerability data by ecosystem",
+     "url": "https://oss.anchore.com/docs/guides/vulnerability/ecosystems/",
+     "why": "Distribution feeds, GitHub advisories, the CPE fallback and its false positives, the cpe-match type. Read 2026-12-23."
+    },
+    {
+     "title": "Anchore Grype docs: filter results",
+     "url": "https://oss.anchore.com/docs/guides/vulnerability/filter-results/",
+     "why": "--only-fixed, --ignore-states, --fail-on and --vex with OpenVEX or CSAF. Read 2026-12-23."
+    },
+    {
+     "title": "Trivy docs: Filtering",
+     "url": "https://trivy.dev/latest/docs/configuration/filtering/",
+     "why": "Vulnerability statuses, --ignore-unfixed, .trivyignore, --vex and --show-suppressed. Read 2026-12-23."
+    },
+    {
+     "title": "Chainguard docs: a scanner flags a CVE that Chainguard fixed",
+     "url": "https://www.chainguard.dev/docs/chainguard/containers/security-and-compliance/vulnerability-management/scanner-flags-fixed-cve",
+     "why": "The order of checks, the crane, grype and apk commands, and what to send support. Read 2026-12-23."
+    },
+    {
+     "title": "Red Hat: Backporting Security Fixes",
+     "url": "https://access.redhat.com/security/updates/backporting",
+     "why": "Why version-only scanners give false positives; the PHP 5.3 example. Read 2026-12-23."
+    },
+    {
+     "title": "ArmorCode blog: managing application security vulnerabilities (August 9, 2026)",
+     "url": "https://www.armorcode.com/blog/managing-application-security-vulnerabilities",
+     "why": "Normalizing, removing duplicates, routing by rules, SLA escalation, ranking factors. Read 2026-12-23."
+    },
+    {
+     "title": "AWS: CIS AWS Foundations Benchmark in Security Hub CSPM",
+     "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/cis-aws-foundations-benchmark.html",
+     "why": "Supported CIS versions and the control IDs and titles in the CSPM table. Read 2026-12-23."
+    }
+   ]
+  },
+  {
    "id": "ginf-cloudcost",
    "title": "Cloud and storage cost: allocation, showback and chargeback, shared clusters, and commitments",
    "roles": [
@@ -3111,7 +3773,7 @@ window.GUIDE = (window.GUIDE || []).concat([
    "order": 75,
    "from": "research/49-gaps-infra-2026-12-23.md#dcdata",
    "sub": "What the building and power systems record, how 15-minute meter data becomes a customer's power bill and what to check before it goes out, and what each design phase settles. For the Vantage utility billing data job and data center design program roles.",
-   "when": "About 15 minutes",
+   "when": "About 14 minutes",
    "blocks": [
     {
      "part": "short",
@@ -3132,7 +3794,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "who",
-     "p": "Who needs this. Data and AI: More important, Vantage Data Infrastructure and Systems Specialist: moving BMS and Ignition meter data into PostgreSQL and SQL Server for monthly customer power bills is the job, and the card expects a technical case on interval data. Program manager: More important, Vultr TPM, Data Center Architecture prefers familiarity with data center design processes and schedules design tasks across builds; Hilton coordinates design with architects. The design phase parts are the More important ones for this role. DC capacity: Less important, Power data feeds capacity reports, but CoreSite names drawings and inventory software, not BMS or meter data. DC technician: Less important, Technicians read BMS and power alarms, but no open technician application names them."
+     "p": "Who needs this. Data and AI: More important, Vantage Data Infrastructure and Systems Specialist: moving BMS and Ignition meter data into PostgreSQL and SQL Server for customer power bills is the job, and its card reports a technical interview with a case study. Program manager: More important, Vultr TPM, Data Center Architecture prefers familiarity with data center design processes and schedules design tasks across builds; Hilton coordinates design with architects. The design phase parts are the More important ones for this role. DC capacity: Less important, Power data feeds capacity reports, but CoreSite names drawings and inventory software, not BMS or meter data. DC technician: Less important, Fits technician work on BMS and power alarms, but no technician application is open."
     },
     {
      "part": "followups",
@@ -3156,7 +3818,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**A month has its days times 96 intervals.** The fall-back day has 100 intervals and the spring-forward day 92 at a site in New York. Build the expected list from UTC timestamps."
+     "trap": "**A month has its days times 96 intervals.** The fall-back day has 100 intervals and the spring-forward day 92 on US Eastern time. Build the expected list from UTC timestamps."
     },
     {
      "part": "trap",
@@ -3174,13 +3836,13 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: what it is",
      "tier": "more",
-     "p": "A data center records thousands of points: single values such as a temperature, a setpoint, a breaker status or a meter's kWh. The building management system (BMS, also called a building automation system) controls and records the building's systems: HVAC, fire, electrical, lighting and access. The electrical power monitoring system (EPMS) watches switchgear, UPS and power quality. SCADA (supervisory control and data acquisition) software gathers data from many devices and controls them from one center. A historian stores the time series. A utility billing team turns the meter data into each colocation customer's monthly power bill. Before any of it is built, the design passes through schematic design, design development and construction documents."
+     "p": "The building management system (BMS, also called a building automation system) controls and records the building's systems: HVAC, fire, electrical, lighting and access. The electrical power monitoring system (EPMS) watches switchgear, UPS and power quality. SCADA (supervisory control and data acquisition) software gathers data from many devices and controls them from one center. A historian stores the time series. A utility billing team turns the meter data into each colocation customer's monthly power bill. Before any of it is built, the design passes through schematic design, design development and construction documents."
     },
     {
      "part": "deep",
      "h": "Deep dive: why the job needs it",
      "tier": "more",
-     "p": "Vantage's Data Infrastructure and Systems Specialist posting is on the Utility Billing team. It moves physical meter data from the BMS and Ignition into PostgreSQL and Microsoft SQL Server, writes complex SQL for high-volume interval meter data, traces lineage from source meter tags, runs approved interpolation or correction for missing or inconsistent readings, and checks sample or mock bills. Its card expects a technical case on interval data. Vultr's TPM posting for data center architecture takes design requirements from customer contracts into a design queue, schedules design tasks across builds, and prefers familiarity with data center design processes."
+     "p": "Vantage's Data Infrastructure and Systems Specialist posting is on the Utility Billing team. It moves physical meter data from the BMS and Ignition into PostgreSQL and Microsoft SQL Server, writes complex SQL for high-volume interval meter data, traces lineage from source meter tags, runs approved interpolation or correction for missing or inconsistent readings, and checks sample or mock bills. Its card reports a technical interview with a case study, likely on the job's own data. Vultr's TPM posting for data center architecture takes design requirements from customer contracts into a design queue, schedules design tasks across builds, and prefers familiarity with data center design processes."
     },
     {
      "part": "deep",
@@ -3205,7 +3867,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "deep",
-     "code": "SET TimeZone = 'America/New_York';\n\n-- One row per meter and interval; the latest load wins.\nCREATE TEMP VIEW clean AS\nSELECT DISTINCT ON (meter_id, interval_end) meter_id, interval_end, kwh\nFROM readings\nWHERE interval_end > '2026-11-01 00:00' AND interval_end <= '2026-12-01 00:00'\nORDER BY meter_id, interval_end, loaded_at DESC;\n\n-- 1. Gaps: expected interval ends with no reading.\nSELECT m.meter_id, g.interval_end AS missing\nFROM meters m\nCROSS JOIN generate_series(timestamptz '2026-11-01 00:15', '2026-12-01 00:00',\n                           interval '15 minutes') AS g(interval_end)\nLEFT JOIN clean c ON c.meter_id = m.meter_id AND c.interval_end = g.interval_end\nWHERE c.meter_id IS NULL\nORDER BY 1, 2;\n\n-- 2. Intervals received and the 15-minute peak (kW = kWh x 4).\nSELECT DISTINCT ON (meter_id) meter_id,\n       count(*) OVER (PARTITION BY meter_id) AS intervals,\n       kwh * 4 AS peak_kw, interval_end AS peak_at\nFROM clean\nORDER BY meter_id, kwh DESC, interval_end;\n\n-- 3. Peak on 30-minute intervals (kW = kWh in the half hour x 2).\nSELECT meter_id, max(kw) AS peak_kw_30\nFROM (SELECT meter_id,\n             date_bin('30 minutes', interval_end - interval '15 minutes',\n                      timestamptz '2026-01-01') AS half_hour,\n             sum(kwh) * 2 AS kw, count(*) AS n\n      FROM clean GROUP BY 1, 2) h\nWHERE n = 2\nGROUP BY meter_id ORDER BY 1;\n\n meter_id |        missing\n M-101    | 2026-11-14 02:15:00-05\n M-101    | 2026-11-14 02:30:00-05\n M-101    | 2026-11-14 02:45:00-05\n\n meter_id | intervals | peak_kw  |        peak_at\n M-101    |      2881 | 1820.000 | 2026-11-18 14:45:00-05\n M-102    |      2884 | 1160.000 | 2026-11-20 15:00:00-05\n\n meter_id | peak_kw_30\n M-101    |   1770.000\n M-102    |   1120.000"
+     "code": "SET TimeZone = 'America/New_York';\n\n-- One row per meter and interval; the latest load wins.\nCREATE TEMP VIEW clean AS\nSELECT DISTINCT ON (meter_id, interval_end) meter_id, interval_end, kwh\nFROM readings\nWHERE interval_end > '2026-11-01 00:00' AND interval_end <= '2026-12-01 00:00'\nORDER BY meter_id, interval_end, loaded_at DESC;\n\n-- 1. Gaps: expected interval ends with no reading.\nSELECT m.meter_id, g.interval_end AS missing\nFROM meters m\nCROSS JOIN generate_series(timestamptz '2026-11-01 00:15', '2026-12-01 00:00',\n                           interval '15 minutes') AS g(interval_end)\nLEFT JOIN clean c ON c.meter_id = m.meter_id AND c.interval_end = g.interval_end\nWHERE c.meter_id IS NULL\nORDER BY 1, 2;\n\n-- 2. Intervals received and the 15-minute peak (kW = kWh x 4).\nSELECT DISTINCT ON (meter_id) meter_id,\n       count(*) OVER (PARTITION BY meter_id) AS intervals,\n       kwh * 4 AS peak_kw, interval_end AS peak_at\nFROM clean\nORDER BY meter_id, kwh DESC, interval_end;\n\n-- 3. Peak on 30-minute intervals (kW = kWh in the half hour x 2).\nSELECT meter_id, max(kw) AS peak_kw_30\nFROM (SELECT meter_id,\n             date_bin('30 minutes', interval_end - interval '15 minutes',\n                      timestamptz '2026-01-01') AS half_hour,\n             sum(kwh) * 2 AS kw, count(*) AS n\n      FROM clean GROUP BY 1, 2) h\nWHERE n = 2\nGROUP BY meter_id ORDER BY 1;\n\n-- 4. Duplicates in the raw table (the view keeps the later load).\nSELECT meter_id, interval_end, count(*)\nFROM readings\nGROUP BY 1, 2 HAVING count(*) > 1;\n\n meter_id |        missing\n M-101    | 2026-11-14 02:15:00-05\n M-101    | 2026-11-14 02:30:00-05\n M-101    | 2026-11-14 02:45:00-05\n\n meter_id | intervals | peak_kw  |        peak_at\n M-101    |      2881 | 1820.000 | 2026-11-18 14:45:00-05\n M-102    |      2884 | 1160.000 | 2026-11-20 15:00:00-05\n\n meter_id | peak_kw_30\n M-101    |   1770.000\n M-102    |   1120.000\n\n meter_id |      interval_end      | count\n M-102    | 2026-11-05 09:00:00-05 |     2"
     },
     {
      "part": "deep",
@@ -3252,19 +3914,19 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Points: names, units and protocols",
      "tier": "more",
      "ul": [
-      "A point is one value: a measured input such as a supply air temperature, a setpoint that can be written, a status such as breaker open or closed, or a meter total. Each needs a name, a unit and a status.",
-      "BACnet (ANSI/ASHRAE Standard 135, current edition 135-2024, also EN ISO 16484-5) models each point as an object, such as an Analog Input, whose Present_Value is in engineering units, with Status_Flags (in alarm, fault, overridden, out of service) and a COV_Increment, the smallest change that triggers a change-of-value report.",
+      "A point is one value: a measured input such as a supply air temperature, a setpoint that can be written, a status such as breaker open or closed, or a meter total.",
+      "BACnet (ANSI/ASHRAE Standard 135, also an ISO standard) models each point as an object, such as an Analog Input, whose Present_Value is in engineering units, with Status_Flags (in alarm, fault, overridden, out of service) and a COV_Increment, the smallest change that triggers a change-of-value report.",
       "Modbus has four tables: discrete inputs (one bit, read-only), coils (one bit, read and write), input registers (16 bits, read-only) and holding registers (16 bits, read and write), sent most significant byte first. A kWh total too big for 16 bits spans registers, so the device's register map says how to join them and what scale to apply.",
       "Ignition, which the Vantage posting names, is built on SQL, Python, OPC UA and MQTT and connects plant equipment to SQL databases.",
       "Agree one naming pattern (site, building, room, equipment, measure), and keep a point map from each billing meter tag to its customer, circuit, unit, multiplier and dates.",
-      "Security in one line: NIST SP 800-82 Rev. 3 (September 2023) is the US guide to securing these operational technology systems, and it draws on the ISA/IEC 62443 series."
+      "Security in one line: NIST SP 800-82 Rev. 3 (September 2023), NIST's guide to operational technology security, covers these systems and refers to the ISA/IEC 62443 series."
      ]
     },
     {
      "part": "deep",
      "h": "Trend logs and historians",
      "tier": "more",
-     "p": "A BACnet Trend Log object records one property of one object, with its timestamp, into a buffer: periodically, on a change of value, or when triggered. A historian is the plant-wide store; NIST defines a data historian as a centralized database for analysis with statistical process control techniques. Historians save space by not storing every value. AVEVA's PI System runs an exception test, a simple deadband at the interface, and then compression with a swinging door algorithm that drops values that can be recreated by interpolation. Ignition's Tag Historian stores on change, periodically or by tag group, with an analog or discrete deadband and a maximum time between samples, and it may interpolate across gaps when you query. For billing, read the meter's own interval or register values, or confirm the storage settings and the quality of each value."
+     "p": "A BACnet Trend Log object records one property of one object, with its timestamp, into a buffer: periodically, on a change of value, or when triggered. A historian is the plant-wide store; NIST defines a data historian as a centralized database for analysis with statistical process control techniques. Historians save space by not storing every value. AVEVA's PI System filters with an exception deadband, then drops values that interpolation can recreate (swinging door compression). Ignition's Tag Historian stores on change, periodically or by tag group, with an analog or discrete deadband and a maximum time between samples, and it may interpolate across gaps when you query. For billing, read the meter's own interval or register values, or confirm the storage settings and the quality of each value."
     },
     {
      "part": "deep",
@@ -3283,7 +3945,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "How colocation customers are billed for power",
      "tier": "more",
-     "p": "Capacity planning explains the two models: a fixed charge per committed kW, or metered energy, which wholesale leases often pass through at cost, sometimes with a PUE factor. For a metered customer, every billing circuit or meter must map to the customer. Equinix's power reports mark which circuits and meters are used for billing, name the meter a circuit is measured at, and give kWh per circuit per day. Circuits come in primary and redundant pairs, and a cage's total kWh adds both. Equinix's metered invoices list Usage, Min Commit and Billable Usage, all in kWh, so read the contract for how the minimum applies. Vantage reports an annualized PUE under 1.3, which matters wherever a contract adjusts energy by PUE."
+     "p": "Capacity planning explains the two models: flat-rate power bills the committed kW, and metered power bills the kWh used. Equinix's power reports mark each circuit and meter as used for billing or not (a circuit covered by a billing meter shows No, so filter on Yes), name the meter a circuit is measured at, and give kWh per circuit per day. Circuits come in primary and redundant pairs, and a cage's total kWh adds both. Equinix's metered invoices list Usage, Min Commit and Billable Usage, all in kWh, so read the contract for how the minimum applies. Vantage reports an annualized PUE under 1.3, which matters wherever a contract adjusts energy by PUE."
     },
     {
      "part": "deep",
@@ -3342,7 +4004,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Percent-complete reviews and a design schedule",
      "tier": "more",
-     "p": "Owners review the design at set points. GSA's 2024 P100 Submittal Matrix, one public example, asks for preliminary, developed and final concept submittals, design development at 100 percent, and construction documents at 65 percent, 95 percent and final, with a cost estimate among the items. For a data center the requirements come from the customer contract, and Vultr's TPM posting runs them through one design queue. A plan you can defend: one intake record per build, review dates for each phase on one calendar, architects and engineers assigned by specialty, and the decisions long-lead equipment depends on made before procurement needs the construction documents. Data center construction and commissioning covers RFIs, submittals and the commissioning levels."
+     "p": "Owners review the design at set points. GSA's 2024 P100 Submittal Matrix, one public example, asks for Preliminary Concept, Concept Development and Final Concept submittals, design development at 100 percent, and construction documents at 65 percent, 95 percent and final, with a cost estimate among the items. For a data center the requirements come from the customer contract, and Vultr's TPM posting routes them into a design queue. A plan you can defend: one intake record per build, review dates for each phase on one calendar, architects and engineers assigned by specialty, and the decisions that equipment with long lead times depends on scheduled first. Data center construction and commissioning covers RFIs, submittals and the commissioning levels."
     }
    ],
    "sources": [

@@ -471,5 +471,13 @@ window.TOPIC_LIST = [
   {
     "id": "mkt-launchmetrics",
     "name": "Employer market: Launchmetrics"
+  },
+  {
+    "id": "mkt-hologram",
+    "name": "Employer market: Hologram"
+  },
+  {
+    "id": "mkt-recidiviz",
+    "name": "Employer market: Recidiviz"
   }
 ];

@@ -944,6 +944,142 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ]
   },
   {
+    "id": "mkt-hologram-1",
+    "t": "mkt-hologram",
+    "topics": [
+      "mkt-hologram"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A customer's trackers will run for eight years across several countries. Why does an eUICC SIM matter to them?",
+    "o": [
+      "It makes cellular data free after the first year",
+      "It can download a new carrier profile over the air, so the fleet can change carriers or add a local profile without touching the devices",
+      "It removes the need to set an APN",
+      "It keeps devices working on 3G after the network closes"
+    ],
+    "a": [
+      1
+    ],
+    "e": "An eUICC stores several carrier profiles and can download, update or delete them over the air (Hologram, 2026-12-11). Hologram's Conductor, in alpha on 2026-12-23, switches those profiles by rule when one fails.",
+    "w": [
+      "The price comes from the data plan, not the type of SIM.",
+      "",
+      "The device still needs the right APN to open a data session; Hologram's default is hologram.",
+      "No SIM can bring back a closed network; the modem must support a radio technology that is still running, such as LTE-M."
+    ],
+    "s": "https://www.hologram.io/blog/connectivity-face-off-multi-imsi-vs-multi-core-sims/",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-hologram-1"
+    ]
+  },
+  {
+    "id": "mkt-hologram-2",
+    "t": "mkt-hologram",
+    "topics": [
+      "mkt-hologram"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "Why do 2G and 3G shutdowns create work for an IoT connectivity provider?",
+    "o": [
+      "They affect only phones, not IoT devices",
+      "Devices with 2G-only or 3G-only modems lose service and must be replaced with hardware that uses LTE-M, NB-IoT or LTE Cat-1",
+      "An update to the SIM moves each device to LTE",
+      "Only US devices are affected"
+    ],
+    "a": [
+      1
+    ],
+    "e": "When a network closes, a modem that speaks only that technology has nothing to connect to. By August 2026, 102 operators had finished 3G shutdowns and 56 had fully switched off 2G (Ericsson, November 2026).",
+    "w": [
+      "IoT modules on those networks lose service too, which is why IoT providers publish sunset guides.",
+      "",
+      "The radio technology lives in the modem hardware; a SIM update cannot add LTE to a 3G-only module.",
+      "The shutdowns are worldwide: Ericsson counts 102 operators done with 3G, and US 3G closed back in 2022."
+    ],
+    "s": "https://www.ericsson.com/en/reports-and-papers/mobility-report/dataforecasts/iot-connections-outlook",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-hologram-2"
+    ]
+  },
+  {
+    "id": "mkt-hologram-3",
+    "t": "mkt-hologram",
+    "topics": [
+      "mkt-hologram"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "Hologram calls itself an IoT-focused MVNO. What does that mean?",
+    "o": [
+      "It owns cell towers and spectrum in 190 countries",
+      "It buys access from network operators and resells it with its own platform, billing and support",
+      "It sells software only, with no SIM cards",
+      "It resells a single carrier's network"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A mobile virtual network operator owns no towers; it buys wholesale access from MNOs and adds its own platform, billing and customer experience. Hologram combines more than 550 carriers in 190+ countries behind one SIM (2026-12-02).",
+    "w": [
+      "That describes an MNO, which owns the towers, spectrum licenses and core network.",
+      "",
+      "Hologram sells SIM cards, $3 each on its self-service plan (read 2026-12-23).",
+      "One Hologram SIM reaches more than 550 networks."
+    ],
+    "s": "https://www.hologram.io/blog/mobile-network-operator/",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-hologram-3"
+    ]
+  },
+  {
+    "id": "mkt-hologram-4",
+    "t": "mkt-hologram",
+    "topics": [
+      "mkt-hologram"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "What problem does the GSMA's SGP.32 standard solve?",
+    "o": [
+      "It speeds up LTE-M data",
+      "It lets a fleet owner manage eSIM profiles on devices with no screen or user, choosing carriers without being tied to the first SIM vendor",
+      "It replaces the APN",
+      "It sets battery life rules for IoT devices"
+    ],
+    "a": [
+      1
+    ],
+    "e": "SGP.32 adds an eSIM IoT remote manager (eIM) so the enterprise controls profiles remotely, in bulk, with carrier choice; the older SGP.02 ties profile management to the provider's own platform (Hologram, 2026-12-21).",
+    "w": [
+      "SGP.32 is about loading SIM profiles, not radio speed.",
+      "",
+      "The APN still sets the data gateway after a profile is loaded.",
+      "Battery life depends on the device and the radio technology, not on SGP.32."
+    ],
+    "s": "https://www.hologram.io/blog/sgp-32-new-standard-iot-deployments/",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-hologram-4"
+    ]
+  },
+  {
     "id": "mkt-onebrief-1",
     "t": "mkt-onebrief",
     "topics": [
@@ -1049,6 +1185,108 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://arpa-h.gov/sites/default/files/2025-03/DoD%20-%20Acqusition%20Preference%20for%20OTs%20and%20CSOs%20-%203-6-2025.pdf",
     "from": [
       "gaps-markets-2026-12-23:mkt-onebrief-3"
+    ]
+  },
+  {
+    "id": "mkt-recidiviz-1",
+    "t": "mkt-recidiviz",
+    "topics": [
+      "mkt-recidiviz"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "A state's prison data show 10,000 admissions: 7,000 new court commitments and 3,000 supervision violators. A colleague says only 30% of admissions come from probation or parole failures. What is the problem?",
+    "o": [
+      "None; the violators are exactly the 3,000",
+      "People sent to prison from ordinary probation are usually counted as new court commitments, so 30% can understate supervision failures",
+      "The 3,000 should be divided by releases, not admissions",
+      "New court commitments always include parole violators"
+    ],
+    "a": [
+      1
+    ],
+    "e": "In BJS prison statistics, new court commitments include probation violators, and the violator count covers people returned from parole and other post-prison supervision. That is one reason BJS counted 105,190 violation admissions to state prisons in 2023 while the CSG Justice Center, counting probation revocations too, found nearly 200,000.",
+    "w": [
+      "It misses the probation revocations that sit among the new court commitments.",
+      "",
+      "A share of admissions uses admissions as the denominator; releases answer a different question.",
+      "It is the reverse: parole violators count as violators, and probation violators can count as new court commitments."
+    ],
+    "s": "https://bjs.ojp.gov/document/p23st.pdf",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-recidiviz-1"
+    ]
+  },
+  {
+    "id": "mkt-recidiviz-2",
+    "t": "mkt-recidiviz",
+    "topics": [
+      "mkt-recidiviz"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "In the 2024 BJS data, 46.2% of all parole exits were completions and 22.0% were returns to incarceration, and the type was unknown for 25.2%. Which completion rate should you quote?",
+    "o": [
+      "46.2%, because it uses every exit",
+      "61.6%, the share among exits of known type, stated with the 25.2% that were unknown",
+      "71.4%, counting the unknown exits as completions",
+      "None, because parole data cannot be used"
+    ],
+    "a": [
+      1
+    ],
+    "e": "BJS reports 61.6% completion and 29.4% return to incarceration among parole exits of known type in 2024. Quote the known-type rate with the unknown share, because the unknown exits could be either.",
+    "w": [
+      "It treats every unknown exit as a failure to complete, which pulls the rate down.",
+      "",
+      "It treats every unknown exit as a completion, which pushes the rate up.",
+      "The data are usable once you state the unknown share."
+    ],
+    "s": "https://bjs.ojp.gov/document/ppus24.pdf",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-recidiviz-2"
+    ]
+  },
+  {
+    "id": "mkt-recidiviz-3",
+    "t": "mkt-recidiviz",
+    "topics": [
+      "mkt-recidiviz"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "Recidiviz's 2024 Form 990 shows $24.1 million of revenue: $16.6 million of gifts and grants, $5.3 million of program service revenue and $2.2 million of investment income, against $15.0 million of expenses. What does it tell you?",
+    "o": [
+      "It runs on agency contracts alone",
+      "Gifts still fund most of it, but earned revenue is growing: program service revenue was $1.2 million in 2022",
+      "It lost money in 2024",
+      "Investment income is its main source of money"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Gifts and grants were 69% of 2024 revenue and program service revenue 22%, up from 4% in 2022. Its own 2025 review says government revenue covered 44% of its costs that year.",
+    "w": [
+      "Program service revenue, where agency payments show up, was $5.3 million of $24.1 million.",
+      "",
+      "Revenue of $24.1 million was well over expenses of $15.0 million.",
+      "Investment income, $2.2 million, was the smallest of the three."
+    ],
+    "s": "https://projects.propublica.org/nonprofits/api/v2/organizations/852039256.json",
+    "from": [
+      "gaps-markets-2026-12-23:mkt-recidiviz-3"
     ]
   },
   {
@@ -2247,7 +2485,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "The AAVSB says it does not license or credential technicians; the state or province does.",
       "",
-      "Most jurisdictions require an accredited program and the VTNE; experience alone does not give the title.",
+      "Most jurisdictions require an accredited program and the VTNE; a credential comes from applying to the state, not from time served.",
       "The program must be CVTEA accredited, and no state law adopting the veterinary nurse title was found (as of 2026-12)."
     ],
     "s": "https://www.aavsb.org/vtne-overview/",
@@ -2277,10 +2515,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "Section 127 excludes up to $5,250 a year of employer-paid education from the employee's income, covering tuition, fees, books, supplies and equipment, and since 2020 student loan payments. Unused amounts do not carry forward. The cap is indexed for years after 2026 and is $5,400 for 2027 (IRS, 2026).",
+    "e": "Section 127 excludes up to $5,250 a year of employer-paid education from the employee's income: tuition, fees, books, supplies and equipment, and since 2020 student loan payments, all within the same cap. Unused amounts do not carry forward. The cap is indexed for years after 2026 and is $5,400 for 2027 (IRS, 2026).",
     "w": [
       "The exclusion has a yearly cap: $5,250 in 2026.",
-      "Section 127 covers tuition and fees for courses generally, not only four-year degrees.",
+      "Section 127 covers undergraduate and graduate courses, and they need not be work-related.",
       "",
       "The limit is per calendar year, and unused amounts do not carry forward."
     ],
@@ -2311,7 +2549,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "A vet tech degree takes years (Penn Foster lists an average of 13 months for each of 4 semesters, read 2026-12-23), so a client renews before most learners finish. Penn Foster offers partners progress data by learner or cohort, which shows whether the client's own investment is on track.",
+    "e": "A vet tech degree takes years (Penn Foster lists an average of 13 months for each of 4 semesters, read 2026-12-23), so a client may renew before most learners finish. Penn Foster offers partners progress data by learner or cohort, which shows whether the client's own investment is on track.",
     "w": [
       "Enrollments show interest, not results; the client pays for staff who progress, finish and pass.",
       "",

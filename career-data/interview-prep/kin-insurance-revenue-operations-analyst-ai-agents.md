@@ -104,7 +104,7 @@ In order of importance:
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: agent QA is the first duty.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: building and deploying agents.
 - More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: A/B tests with clean test and control.
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: basic SQL is required; joins and aggregation are a bonus.
+- More important: [SQL](../../site/subject.html?id=sql) `sql`: basic SQL is on Kin's list of what you'll bring; joins and aggregation are a bonus.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: agent health dashboards and the numbers in them.
 - More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: drivers of operational metrics.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: structured written summaries are required.

@@ -102,7 +102,7 @@ window.CARD["kin-insurance-revenue-operations-analyst-ai-agents"] = {
    "ids": [
     "sql"
    ],
-   "why": "basic SQL is required; joins and aggregation are a bonus."
+   "why": "basic SQL is on Kin's list of what you'll bring; joins and aggregation are a bonus."
   },
   {
    "tier": "more",

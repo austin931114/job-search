@@ -407,6 +407,196 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    ]
   },
   {
+   "id": "ginf-django-01",
+   "t": "python",
+   "topics": [
+    "python",
+    "web"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "more",
+    "data-ai": "more"
+   },
+   "q": "A customer reports that opening an old link to a deleted order shows a server error page. Your log has this traceback. What is the best fix?",
+   "x": "Traceback (most recent call last):\n  ... (framework lines trimmed)\n  File \"/app/orders/views.py\", line 8, in order_detail\n    order = Order.objects.get(pk=pk)\n  ... (framework lines trimmed)\norders.models.Order.DoesNotExist: Order matching query does not exist.",
+   "o": [
+    "Wrap the whole view in `try` and `except Exception`, and return an empty page",
+    "Use `get_object_or_404(Order, pk=pk)`, so a missing order returns a 404",
+    "Turn on `DEBUG` in production, so the customer sees the details",
+    "Replace `get()` with `filter().first()` and let the template show nothing when it is `None`"
+   ],
+   "a": [
+    1
+   ],
+   "e": "The last line says `get()` found no row, and an unhandled exception becomes a 500. Django's `get_object_or_404` calls `get()` but raises `Http404` instead of the model's `DoesNotExist`, so a missing order gets the honest answer: 404 Not Found.",
+   "w": [
+    "That hides every other bug too, and answers 200 for a record that does not exist.",
+    "",
+    "Django's docs say never to deploy with `DEBUG` on: it shows code and settings to anyone.",
+    "The page would answer 200 with an empty page, so clients and monitors cannot tell that the order is gone."
+   ],
+   "s": "https://docs.djangoproject.com/en/6.1/topics/http/shortcuts/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-django-01"
+   ]
+  },
+  {
+   "id": "ginf-django-02",
+   "t": "python",
+   "topics": [
+    "python",
+    "databases"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "more",
+    "data-ai": "less"
+   },
+   "q": "A DRF endpoint lists 100 orders, and its serializer shows each order's customer name through `source=\"customer.name\"`. `connection.queries` shows 101 queries for one request. What fixes it?",
+   "o": [
+    "Add a database index on the customer table's primary key",
+    "Cache the whole response for five minutes",
+    "Paginate the endpoint to 10 orders per page",
+    "Set the viewset's queryset to `Order.objects.select_related(\"customer\")`"
+   ],
+   "a": [
+    3
+   ],
+   "e": "One query for the orders plus one per order for its customer is the N+1 problem. `select_related` follows a foreign key with a SQL join, so the customers arrive in the same query and the count drops to 1.",
+   "w": [
+    "A primary key already has an index; the problem is the number of queries, not the speed of each.",
+    "The first request after each expiry still makes 101 queries, and the data goes stale.",
+    "Each page still makes one query per order; it only hides the problem in smaller pieces.",
+    ""
+   ],
+   "s": "https://docs.djangoproject.com/en/6.1/ref/models/querysets/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-django-02"
+   ]
+  },
+  {
+   "id": "ginf-django-03",
+   "t": "python",
+   "topics": [
+    "python",
+    "databases"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "less",
+    "data-ai": "less"
+   },
+   "q": "Before a release, your reviewer wants to see the exact SQL that migration `0005_order_status` will run on the production database. Which command shows it?",
+   "o": [
+    "`python manage.py sqlmigrate orders 0005`",
+    "`python manage.py showmigrations orders`",
+    "`python manage.py makemigrations --dry-run`",
+    "`python manage.py migrate orders 0005 --fake`"
+   ],
+   "a": [
+    0
+   ],
+   "e": "`sqlmigrate` prints the SQL for the named migration without running it, so a reviewer can check for a table rewrite or a long lock before production.",
+   "w": [
+    "",
+    "It lists migrations and marks the applied ones; it shows no SQL.",
+    "It shows what migrations would be made from model changes, not the SQL of an existing one.",
+    "It marks the migration as applied without running it, which leaves the schema out of step with the record."
+   ],
+   "s": "https://docs.djangoproject.com/en/6.1/ref/django-admin/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-django-03"
+   ]
+  },
+  {
+   "id": "ginf-django-04",
+   "t": "python",
+   "topics": [
+    "python",
+    "pipelines"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "less"
+   },
+   "q": "A view creates an order inside `transaction.atomic()` and calls `send_receipt.delay(order.id)` in the same block. Now and then the Celery worker logs `Order.DoesNotExist` for an order that exists a second later. What is the best fix?",
+   "o": [
+    "Set `acks_late=True` on the task",
+    "Add `autoretry_for=(Order.DoesNotExist,)` with a long backoff",
+    "Call `send_receipt.delay_on_commit(order.id)`, so the task is sent only after the transaction commits",
+    "Run more worker processes, so the task starts sooner"
+   ],
+   "a": [
+    2
+   ],
+   "e": "The worker can pick up the task before the view's transaction commits, so it does not see the row yet. `delay_on_commit()`, added in Celery 5.4, sends the task after the commit.",
+   "w": [
+    "Late acknowledgment controls redelivery after a crash; the task still starts before the commit.",
+    "Retries may hide the race, but every receipt waits for a failure first, and a rolled-back order is retried for nothing.",
+    "",
+    "Starting sooner makes the race worse."
+   ],
+   "s": "https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-django-04"
+   ]
+  },
+  {
+   "id": "ginf-django-05",
+   "t": "python",
+   "topics": [
+    "python",
+    "api"
+   ],
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "more"
+   },
+   "q": "A backend change renamed the serializer field `customer_name` to `customer_label`. The React app still compiled, and the order list showed blank names in production. Which practice would have caught this before release?",
+   "o": [
+    "Turn on TypeScript's strict mode in the frontend",
+    "In CI, regenerate the OpenAPI schema with drf-spectacular and the types with openapi-typescript, then type-check the frontend",
+    "Run `makemigrations --check` in CI",
+    "Add a backend unit test that the serializer is valid"
+   ],
+   "a": [
+    1
+   ],
+   "e": "With types generated from the contract, the frontend's use of `customer_name` stops compiling as soon as the field is renamed. Strict mode cannot help when the hand-written types still say the old name.",
+   "w": [
+    "Strict mode checks code against the types it has; the types were out of date.",
+    "",
+    "That checks database migrations, and a serializer field rename changes no table.",
+    "The serializer is valid; the break is between the backend and the frontend."
+   ],
+   "s": "https://openapi-ts.dev/introduction",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-django-05"
+   ]
+  },
+  {
    "id": "ginf-access-01",
    "t": "itsupport",
    "topics": [
@@ -1269,6 +1459,234 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    ]
   },
   {
+   "id": "ginf-vuln-01",
+   "t": "websec",
+   "topics": [
+    "websec",
+    "devsecops"
+   ],
+   "roles": [
+    "support",
+    "solutions",
+    "devops",
+    "data-ai"
+   ],
+   "imp": {
+    "support": "more",
+    "solutions": "more",
+    "devops": "more",
+    "data-ai": "more"
+   },
+   "q": "A customer's dashboard shows two open findings on an internet-facing service. Finding 1 has a CVSS base score of 9.3 and an EPSS score of 0.002. Finding 2 has a CVSS base score of 6.5 and is in CISA's KEV catalog. Their security lead wants to sort all findings by CVSS times EPSS. What do you advise?",
+   "o": [
+    "Sort by CVSS times EPSS; it combines severity and likelihood into one risk number.",
+    "Fix finding 2 first because it is in KEV, and keep CVSS and EPSS as separate inputs instead of multiplying them.",
+    "Fix finding 1 first, because a Critical CVSS score always outranks a Medium one.",
+    "Wait for NVD to publish its own score for both findings, then sort by that."
+   ],
+   "a": [
+    1
+   ],
+   "e": "KEV records exploitation that has already happened, and FIRST's guide says to treat a KEV entry as actively exploited whatever its EPSS score. FIRST also warns that multiplying EPSS by an ordinal score such as CVSS gives a number with no meaning, which it calls score laundering.",
+   "w": [
+    "FIRST calls this score laundering: CVSS is an ordinal severity scale and EPSS a probability, so their product has no meaning.",
+    "",
+    "The CVSS base score measures severity, not the chance of attack, and finding 2 is already being exploited.",
+    "Since April 2026 NIST no longer routinely adds its own severity scores to most CVEs, and waiting leaves a KEV finding open."
+   ],
+   "s": "https://www.first.org/epss/using-epss",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-vuln-01"
+   ]
+  },
+  {
+   "id": "ginf-vuln-02",
+   "t": "websec",
+   "topics": [
+    "websec",
+    "docker"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more"
+   },
+   "q": "A customer runs Trivy and Grype on the same Debian-based image. Trivy reports 41 findings and Grype 63 (practice numbers). Most of Grype's extra rows have the match type `cpe-match`. What is the most likely reason for the gap?",
+   "o": [
+    "Grype has a newer database, so the extra rows are real flaws that Trivy has not learned about yet.",
+    "Trivy hides every High and Critical finding unless you pass a flag.",
+    "Grype fell back to matching CPE names against NVD for those packages, which its docs say may produce false positives; check each one against the advisory for that package.",
+    "The two tools scanned different image tags."
+   ],
+   "a": [
+    2
+   ],
+   "e": "Grype uses distribution feeds for OS packages and GitHub advisories for language packages, and falls back to CPE matching against NVD for binaries and other packages. Its docs say CPE matches may produce false positives and mark them with the match type `cpe-match`, such as the Python package `docker` matched to flaws in the Docker runtime.",
+   "w": [
+    "A newer database adds rows with the normal match types; `cpe-match` marks the name-matching fallback, not newer data.",
+    "Trivy has no such default. It hides unfixed findings only when someone sets `--ignore-unfixed`.",
+    "",
+    "Different tags would change the package list itself; the `cpe-match` type points to how the packages were matched."
+   ],
+   "s": "https://oss.anchore.com/docs/guides/vulnerability/ecosystems/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-vuln-02"
+   ]
+  },
+  {
+   "id": "ginf-vuln-03",
+   "t": "docker",
+   "topics": [
+    "docker",
+    "linux",
+    "websec"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more"
+   },
+   "q": "A CircleCI customer asks whether their build image is affected by a new OpenSSL CVE. The image is built on a Red Hat Enterprise Linux base, and its installed `openssl` package has a lower version number than the upstream release that fixed the flaw. What do you check before you answer?",
+   "o": [
+    "Red Hat's advisory or VEX data for that CVE and package, because Red Hat often backports fixes into the older versions it ships.",
+    "Nothing more: a version lower than the upstream fix means the image is affected.",
+    "The CVE's EPSS score, since a low score means the image is not affected.",
+    "Whether the image has a shell, because an image without a shell cannot be affected."
+   ],
+   "a": [
+    0
+   ],
+   "e": "Red Hat says tools that judge only by version number give false positives, because it backports security fixes into the older package versions it ships. Its advisory and its VEX data say whether the shipped package is fixed.",
+   "w": [
+    "",
+    "That is the version-only check Red Hat warns about; the fix may have been backported into the version it ships.",
+    "EPSS estimates the chance of exploitation in the wild; it says nothing about whether this package in this image is vulnerable.",
+    "No shell reduces what an attacker can do after getting in, but a vulnerable library is still vulnerable."
+   ],
+   "s": "https://access.redhat.com/security/updates/backporting",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-vuln-03"
+   ]
+  },
+  {
+   "id": "ginf-vuln-04",
+   "t": "websec",
+   "topics": [
+    "websec",
+    "docker",
+    "devsecops"
+   ],
+   "roles": [
+    "support",
+    "solutions"
+   ],
+   "imp": {
+    "support": "more",
+    "solutions": "more"
+   },
+   "q": "A customer writes: \"Your VEX file says not_affected for this CVE, but my scanner still shows it, and the package is clearly in the image.\" What is the best reply?",
+   "o": [
+    "The scanner is right and the VEX file is wrong, because a scanner reads the package list directly.",
+    "Add the CVE to `.trivyignore` with no expiry date so it stops showing up.",
+    "Not affected means a fix is planned for the next release, so the finding will clear then.",
+    "Not affected can be true with the package present: the justification may say the vulnerable code is not present or is never run. Point to the justification, and show how to pass the VEX file to the scanner with `--vex`."
+   ],
+   "a": [
+    3
+   ],
+   "e": "OpenVEX allows not_affected with the component present: four of its five justifications describe a component that is there but whose vulnerable code is absent, never runs, cannot be controlled by an attacker, or is blocked by built-in mitigations. A not_affected statement must carry a justification or an impact statement. Grype and Trivy both accept a `--vex` file and then hide the findings it covers.",
+   "w": [
+    "A scanner sees that the package is present; VEX adds what the scanner cannot see, such as whether the vulnerable code runs.",
+    "An ignore entry with no expiry hides the finding with no reason on record. The supplier's VEX already carries the reason, and the scanner can read it.",
+    "Not affected means no fix is needed. A planned fix is status affected, with an action statement, until the fix ships.",
+    ""
+   ],
+   "s": "https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-vuln-04"
+   ]
+  },
+  {
+   "id": "ginf-vuln-05",
+   "t": "devsecops",
+   "topics": [
+    "devsecops",
+    "api"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "less"
+   },
+   "q": "An integration you built for a customer pulls findings from three scanners into Jira. After the first sync, Jira has three tickets for the same CVE in the same package of the same service, one per scanner. What should the integration do?",
+   "o": [
+    "Keep three tickets, so each scanner's team can close its own.",
+    "Normalize each finding into one model, merge findings that share the flaw and the asset into one issue that lists all three sources, and open one ticket for the owner.",
+    "Drop the findings from two of the scanners and keep only the one with the highest severity.",
+    "Open a ticket only when all three scanners agree on a finding."
+   ],
+   "a": [
+    1
+   ],
+   "e": "ArmorCode describes the same CVE from several scanners appearing as a single issue with all the sources attached, after it normalizes findings into a common model and removes duplicates. One issue per flaw and asset, routed to one owner, also keeps SLA counts honest.",
+   "w": [
+    "Three tickets for one fix triple the work and make the SLA counts wrong; the owner fixes the flaw once.",
+    "",
+    "Dropping sources loses evidence: a later scan by one tool may be the only one that sees the fix or a regression.",
+    "Scanners often disagree on real flaws, so waiting for all three to agree hides true findings."
+   ],
+   "s": "https://www.armorcode.com/blog/managing-application-security-vulnerabilities",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-vuln-05"
+   ]
+  },
+  {
+   "id": "ginf-vuln-06",
+   "t": "devsecops",
+   "topics": [
+    "devsecops",
+    "aws-core"
+   ],
+   "roles": [
+    "solutions",
+    "devops"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "less"
+   },
+   "q": "A prospect asks what a CSPM tool would have caught in their AWS account last quarter. Which finding is a CSPM check, not a code or package scan?",
+   "o": [
+    "A SQL injection flaw in the login form.",
+    "A vulnerable version of a logging library inside a container image.",
+    "A security group that allows 0.0.0.0/0 to SSH on port 22.",
+    "A password committed to a Git repository."
+   ],
+   "a": [
+    2
+   ],
+   "e": "CSPM checks cloud account settings against standards. AWS Security Hub CSPM's control [EC2.53] flags security groups that allow ingress from 0.0.0.0/0 to remote server administration ports, and it is in the CIS AWS Foundations Benchmark 5.0.0 list.",
+   "w": [
+    "That is a flaw in application code, found by SAST (reading source code) or DAST (testing the running app).",
+    "That is a known flaw in a package, found by SCA or an image scanner.",
+    "",
+    "That is found by secret scanning of the repository, not by checking cloud settings."
+   ],
+   "s": "https://docs.aws.amazon.com/securityhub/latest/userguide/cis-aws-foundations-benchmark.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-vuln-06"
+   ]
+  },
+  {
    "id": "ginf-cloudcost-01",
    "t": "aws-core",
    "topics": [
@@ -1914,7 +2332,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    ],
    "imp": {
     "data-ai": "more",
-    "dc-capacity": "more"
+    "dc-capacity": "less"
    },
    "q": "The two 15-minute readings in the half hour from 14:30 to 15:00 are 455 kWh and 430 kWh, the highest half hour of the month. The site is billed under Dominion's Schedule GS-4. What demand does that half hour set?",
    "o": [
@@ -1959,7 +2377,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "o": [
     "The EPMS",
     "The BMS",
-    "DCIM",
+    "The utility's 15-minute interval data",
     "The CMMS"
    ],
    "a": [
@@ -1969,7 +2387,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "w": [
     "",
     "A BMS runs and records HVAC and other building systems, and it is slower for electrical events.",
-    "DCIM manages the IT space inventory and capacity, not electrical event capture.",
+    "15-minute averages cannot show the order of events within a second.",
     "A CMMS tracks maintenance work orders, not live electrical events."
    ],
    "s": "https://www.siemens.com/en-us/industries/data-centers/bms-epms-integration/",

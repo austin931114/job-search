@@ -333,9 +333,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "lagging indicator",
       "lagging indicators"
     ],
-    "short": "Leading indicators measure the preventive work that drives results; lagging indicators count results that already happened.",
+    "short": "Leading indicators are early measures that move before the result, such as preventive work done on time or accounts already 30 days late; lagging indicators count results that already happened.",
     "more": "Lagging indicators confirm outcomes. Leading indicators give time to act before the outcome is set.",
-    "ex": "Leading: share of sites with readiness checks done 2 weeks ahead. Lagging: cutovers missed last month.",
+    "ex": "Program: share of sites with readiness checks done 2 weeks ahead (leading); cutovers missed last month (lagging). Lending: share of accounts 30 or more days late at month 3 (leading); the loss at month 12 (lagging).",
     "vs": "A progress count (sites done so far) is lagging, even though it looks like progress.",
     "test": "Pair each lagging KPI with a leading one that the team can influence this week.",
     "see": [

@@ -1343,6 +1343,192 @@ window.GUIDE = (window.GUIDE || []).concat([
     ]
   },
   {
+    "id": "mkt-hologram",
+    "title": "Hologram: cellular connectivity for IoT devices",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "mkt-hologram"
+    ],
+    "order": 70,
+    "from": "research/53-gaps-markets-2026-12-23.md",
+    "cards": [
+      "hologram-solutions-engineer-i.md"
+    ],
+    "sub": "Who sells SIMs that work across carriers, how they earn, the 2G and 3G shutdowns, eSIM for IoT (SGP.32), and the words a customer uses on a call.",
+    "when": "About 5 minutes",
+    "blocks": [
+      {
+        "h": "Short answer",
+        "p": "Hologram sells cellular connectivity for the internet of things (IoT): one SIM that reaches over 550 carrier networks in 190 countries, plus a dashboard and an API to run a fleet of devices. Its customers are companies that build connected devices, such as security cameras, trackers and smart fridges. It earns per SIM each month and per megabyte of data, so it grows when its customers' devices stay online and send data.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "**A big, growing market:** cellular IoT connections are expected to pass 5 billion at the end of 2026 and reach 8.4 billion by 2032 (Ericsson Mobility Report, November 2026).",
+          "**Old networks are closing:** by August 2026, 102 operators had finished shutting 3G and 56 had fully switched off 2G (Ericsson); US carriers closed 3G in 2022. A 2G-only or 3G-only device then needs new hardware, which brings migrations and new SIM orders.",
+          "**Competitors:** KORE, which took over Twilio's IoT SIMs (Twilio's IoT page now redirects to KORE); 1NCE, which sells 10 years of connectivity for $14; emnify; Soracom; Onomondo, with data from 0.003 euros per MB; and Particle, bought by Digi International on 2026-01-27.",
+          "**What changed in 2026: eSIM for IoT.** GSMA's SGP.32 standard reached version 1.3 on 2026-05-22, but device certification was not yet available in December 2026 (Hologram, citing GSMA, 2026-12-21). Rivals already list SGP.32 products; Hologram's Conductor, which switches profiles by rule, was in alpha on 2026-12-23.",
+          "**Hologram's position:** over 8,000 customers, more than 3 TB of data a day, and a 99.95% uptime guarantee (read 2026-12-23). Its Outage Protection SIMs carry two independent mobile cores and fall back to the second when the first fails."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Why us?** Hologram sells staying online, not just data: two independent cores on one SIM, an uptime guarantee and rule-based profile switching. I want to be the one who gets customers' devices live and keeps them there.",
+          "**Who are our competitors?** KORE, now home of Twilio's former IoT SIMs; 1NCE; emnify; Soracom; Onomondo; Particle, now part of Digi; and the big carriers' own IoT plans.",
+          "**What would you improve?** From outside I cannot see your data, so I would ask first. One idea: a migration checklist in the Help Center for fleets leaving 2G and 3G, since every closure forces device swaps.",
+          "**What does SGP.32 change for us?** A fleet owner can change carrier profiles over the air without the first SIM vendor, so lock-in falls and providers must win on coverage, reliability and tools. Most fleets are not there yet."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Calling Hologram a carrier. It owns no towers: it calls itself an IoT-focused MVNO that combines over 550 carriers behind one SIM (2026-12-02).",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Saying any fleet can switch carriers over the air today. That needs an eUICC and a tested device, and SGP.32 device certification was not yet available in December 2026.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Treating 2G and 3G as finished. US 3G closed in 2022, but other countries are still shutting networks, and Ericsson expects 2G to last longer for legacy IoT, so a global fleet needs a plan per country.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Deep dive: how the market works",
+        "p": "Carriers, called MNOs (mobile network operators), own the towers and sell wholesale access. An IoT MVNO such as Hologram buys that access in many countries, often through roaming, and resells it on one SIM with one bill, a dashboard and an API. The device maker's engineers test a few SIMs on a self-service plan, then sign a custom plan with volume discounts and data pools as the fleet grows. Devices stay in the field for years, so a SIM choice sticks unless an eUICC can change profiles over the air.",
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: words to know",
+        "ul": [
+          "**ICCID, IMSI, IMEI, EID:** the profile's serial number, the identity the network sees, the device's own number (its first digits tell the modem model), and the eUICC chip's number.",
+          "**Registration and data session:** the device registers on a tower, then opens a data session through the APN, the name of the gateway to the internet (Hologram's is `hologram`).",
+          "**Roaming and multi-carrier profiles:** Hologram reaches most networks by roaming. Where a country limits permanent roaming, a SIM needs a local profile.",
+          "**Radio technologies:** 2G and 3G are closing; LTE Cat-1 is mid-speed; LTE-M is low power and moves between towers, for trackers; NB-IoT uses the least power, for devices that stay put.",
+          "**eUICC and SGP.32:** a SIM that downloads carrier profiles over the air, and the GSMA standard for managing them across a fleet.",
+          "**AT commands:** text commands to the modem, such as `AT+CSQ` (signal), `AT+CEREG?` (registration) and `AT+CGDCONT?` (the APN)."
+        ],
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: numbers to know",
+        "table": {
+          "head": [
+            "Number",
+            "Value",
+            "As of"
+          ],
+          "rows": [
+            [
+              "Cellular IoT connections",
+              "Over 5 billion at the end of 2026; 8.4 billion by 2032 (forecast)",
+              "November 2026, Ericsson"
+            ],
+            [
+              "Operators finished with old networks",
+              "102 off 3G, 56 fully off 2G",
+              "August 2026, Ericsson"
+            ],
+            [
+              "Hologram self-service plan",
+              "$0.03 per MB, $1 per SIM a month, $3 per SIM",
+              "Read 2026-12-23, pricing page"
+            ]
+          ]
+        },
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: where this job sits",
+        "p": "The Solutions Engineer I works after the sale, in Customer Solutions Engineering. The job takes new customers from first order to devices live, handles Level 2 escalations, and writes runbooks and Help Center articles. Hologram earns mostly when devices pass data, so a fleet that cannot connect earns little and may leave. For the protocols underneath, see TCP, UDP and ports, and Queues, events and workflows.",
+        "tier": "less",
+        "part": "deep"
+      }
+    ],
+    "check": [
+      {
+        "q": "What does Hologram sell, and how does it earn?",
+        "a": "Cellular connectivity for IoT devices: one SIM over 550+ networks in 190+ countries, with a dashboard and an API. It earns per SIM each month and per megabyte, or on custom plans with data pools."
+      },
+      {
+        "q": "Why do 2G and 3G shutdowns matter to a connectivity provider?",
+        "a": "Devices with 2G-only or 3G-only modems lose service and need new hardware, usually LTE-M, NB-IoT or Cat-1. By August 2026, 102 operators had finished shutting 3G; US carriers closed 3G in 2022."
+      },
+      {
+        "q": "What does SGP.32 change, and is it ready?",
+        "a": "The fleet owner can manage carrier profiles over the air, so changing carriers no longer means swapping SIMs or staying with the first vendor. Version 1.3 came out on 2026-05-22, but device certification was not yet available in December 2026."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Hologram: Pricing (read December 23, 2026)",
+        "url": "https://www.hologram.io/pricing/",
+        "why": "Self-service prices, custom plans with data pools, 550+ networks in 190+ countries"
+      },
+      {
+        "title": "Hologram: About (read December 23, 2026)",
+        "url": "https://www.hologram.io/about/",
+        "why": "Over 8,000 customers, more than 3 TB a day, 99.95% uptime guarantee"
+      },
+      {
+        "title": "Hologram Docs: SIM connectivity overview (undated, read December 23, 2026)",
+        "url": "https://docs.hologram.io/guides/get-started/sim-connectivity-overview",
+        "why": "ICCID, IMSI, IMEI and EID, the APN, profiles and Outage Protection"
+      },
+      {
+        "title": "Hologram Docs: Conductor (undated, read December 23, 2026)",
+        "url": "https://docs.hologram.io/guides/sims/conductor",
+        "why": "Conductor in alpha, rule-based failover, SGP.32 SIMs in limited supply"
+      },
+      {
+        "title": "Hologram: MNO vs MVNO vs MVNA, December 2, 2026",
+        "url": "https://www.hologram.io/blog/mobile-network-operator/",
+        "why": "Hologram as an IoT-focused MVNO; carrier agreements and permanent roaming"
+      },
+      {
+        "title": "Hologram: Why SGP.32 could become the new standard for IoT deployments in 2027, December 21, 2026",
+        "url": "https://www.hologram.io/blog/sgp-32-new-standard-iot-deployments/",
+        "why": "SGP.32 versions to v1.3 (May 22, 2026); device certification not yet available, citing GSMA"
+      },
+      {
+        "title": "Hologram: 3G sunset planning guide, February 24, 2022",
+        "url": "https://www.hologram.io/blog/3g-sunset-att-rogers-telstra-vodafone-orange-iot/",
+        "why": "US 3G closures in 2022; LTE Cat-1, LTE-M and NB-IoT as replacements"
+      },
+      {
+        "title": "Ericsson Mobility Report: IoT connections outlook, November 2026",
+        "url": "https://www.ericsson.com/en/reports-and-papers/mobility-report/dataforecasts/iot-connections-outlook",
+        "why": "5 billion cellular IoT connections in 2026, 8.4 billion by 2032; 2G and 3G shutdown counts"
+      },
+      {
+        "title": "Digi International: press releases (Particle acquisition, January 27, 2026)",
+        "url": "https://www.digi.com/company/press-releases",
+        "why": "Digi bought Particle"
+      },
+      {
+        "title": "KORE: Super SIM (twilio.com's IoT page redirects here, checked December 23, 2026)",
+        "url": "https://www.korewireless.com/super-sim-card",
+        "why": "Twilio's former IoT SIM is now sold by KORE"
+      }
+    ]
+  },
+  {
     "id": "mkt-onebrief",
     "title": "Onebrief: planning software for military staffs",
     "roles": [
@@ -1403,7 +1589,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "Saying the Pentagon was renamed by law. Executive Order 14347 (2025-09-05) allows \"Department of War\" as a second title, and statute still says Department of Defense; the defense bill drafts of 2026-12-08 left the rename out (press report). Use the customer's term.",
+        "trap": "Saying the Pentagon was renamed by law. Executive Order 14347 (2025-09-05) allows \"Department of War\" as a second title, and statute still says Department of Defense; both chambers' final drafts of the defense bill left the rename out (press report, 2026-12-09). Use the customer's term.",
         "tier": "more",
         "part": "trap"
       },
@@ -1415,16 +1601,15 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: how the market works",
-        "p": "A commander's staff writes the plans, a command or program office pays, and a contracting office signs. Startups often enter through research awards: Onebrief's first large Air Force vehicle, signed 2023-09-21, was an SBIR Phase III IDIQ, a follow-on to earlier research awards that needs no new competition. After that, each order buys a year of licenses for named networks, often signed in September, before the fiscal year ends. Programs such as NGC2 then buy at scale through Commercial Solutions Openings, Other Transactions and enterprise contracts.",
+        "p": "A commander's staff writes the plans, a command or program office pays, and a contracting office signs. Startups often enter through research awards: Onebrief's first large Air Force vehicle, signed 2023-09-21, was an SBIR Phase III IDIQ, a follow-on to earlier research awards that needs no new competition. After that, orders buy a year of licenses at a time, often signed in September, before the fiscal year ends. Programs such as NGC2 then buy at scale through Commercial Solutions Openings, Other Transactions and enterprise contracts.",
         "tier": "less",
         "part": "deep"
       },
       {
         "h": "Deep dive: customers and buyers",
         "ul": [
-          "**Users:** planners and staff officers in Air Force, Army, Navy, Marine Corps, Space Force and joint commands. The company says it is part of three of the four largest operational plans in the world (read 2026-12-23).",
-          "**Buyers in federal records (2023 to 2026):** Air Mobility Command and Air Combat Command, U.S. Central Command and U.S. Space Command through Air Force contracting, Army units and schools, the Defense Threat Reduction Agency and Washington Headquarters Services.",
-          "**Who keeps them:** Onebrief posts Partner Engagement Managers with commands such as U.S. Army Europe and Africa and the U.S. 7th Fleet (job board, 2026-12-23). Allies: it was picked for NATO's Decision Superiority Challenge (2026-07-17)."
+          "**Users:** planners and staff officers in Air Force, Army and Navy commands and in joint commands. The company says it is part of three of the four largest operational plans in the world (read 2026-12-23).",
+          "**Buyers in federal records (2023 to 2026):** Air Mobility Command and Air Combat Command, U.S. Central Command and U.S. Space Command through Air Force contracting, Army units and schools, the Defense Threat Reduction Agency and Washington Headquarters Services."
         ],
         "tier": "less",
         "part": "deep"
@@ -1555,6 +1740,231 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "ABC News: Congress rejects Trump's Department of War name change, 2026-12-09",
         "url": "https://abcnews.com/Politics/congress-rejects-trumps-department-war-change/story?id=138799969",
         "why": "Press report: neither chamber's defense bill draft includes the rename"
+      }
+    ]
+  },
+  {
+    "id": "mkt-recidiviz",
+    "title": "Recidiviz: software and data for corrections agencies",
+    "roles": [
+      "analyst"
+    ],
+    "topics": [
+      "mkt-recidiviz"
+    ],
+    "order": 90,
+    "from": "research/53-gaps-markets-2026-12-23.md",
+    "cards": [
+      "recidiviz-impact-analytics-data-analyst.md"
+    ],
+    "sub": "What Recidiviz sells, how a nonprofit earns from agencies, how prison and supervision data are counted, and who else works in the space",
+    "when": "About 5 minutes",
+    "blocks": [
+      {
+        "h": "Short answer",
+        "p": "Recidiviz is a nonprofit that builds software for prison, parole and probation agencies. Its tools find people who are eligible for release, early discharge or lighter supervision, cut paperwork for staff, and show leaders how their system is doing. It works with about 20 state corrections departments, the Federal Bureau of Prisons and New York City's jails. Government revenue covered 44% of its costs in 2025, and gifts cover most of the rest.",
+        "tier": "more",
+        "part": "short"
+      },
+      {
+        "h": "Key points",
+        "ul": [
+          "**Competitors:** the state IT teams and vendors behind each agency's offender management system (its main record system), case management vendors such as Equivant, and manual eligibility reviews. Recidiviz argues that 50 state systems with different laws make it hard for for-profit firms to pay for strong engineering (2026-07-09).",
+          "**What changed in 2025 and 2026:** New York became a partner state (2025-04), and the tablet app for people in prison grew from two states to seven plus New York City (2026-12).",
+          "**Its position:** 19 states covering 46% of people in US prisons and on supervision (2025 review), open-source code, and growing earned revenue: $5.3 million of program service revenue in 2024, up from $1.2 million in 2022 (Form 990)."
+        ],
+        "tier": "more",
+        "part": "points"
+      },
+      {
+        "h": "Follow-up questions",
+        "ul": [
+          "**Why us?** You measure impact in people home sooner, and this job builds that measure for product and funders. Getting the definitions of release, discharge and return right is the work I want.",
+          "**Who are our competitors?** Whoever runs the offender management system, state IT or a vendor, plus case management vendors such as Equivant and manual reviews that miss eligible people.",
+          "**What would you improve?** From outside: show each state's definitions next to every impact number, because states record them differently. Florida, for one, reports no technical violation admissions to the Bureau of Justice Statistics (BJS).",
+          "**How does a nonprofit earn from agencies?** Through a contract with each agency, while unrestricted gifts pay to build a tool before any contract does (2026-07-09)."
+        ],
+        "tier": "more",
+        "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Reading the violator count as all supervision failures. BJS counted 105,190 violation admissions to state prisons in 2023; the Council of State Governments (CSG) Justice Center, which also counts probation revocations, found nearly 200,000. BJS files people sent to prison from ordinary probation under new court commitments.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Computing a revocation rate over all exits. BJS gives completion and incarceration shares only for exits of known type, and the type was unknown for 39% of probation exits and 25% of parole exits in 2024.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
+        "trap": "Mixing jurisdiction and custody counts: a person under state jurisdiction may sit in a county jail or a private prison.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Deep dive: how the market works",
+        "p": "A corrections agency (a state department of corrections, the Bureau of Prisons or a city jail) keeps each person's sentence, moves and supervision in its offender management system. Recidiviz reads that data into one standard layer and builds tools on it, or replaces modules such as intake, classification and time computation. In its 2024 Form 990, gifts and grants were $16.6 million of $24.1 million in revenue, program services $5.3 million and investments $2.2 million; expenses were $15.0 million.",
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: admissions, releases and revocations",
+        "table": {
+          "head": [
+            "Term",
+            "What it means",
+            "Watch for"
+          ],
+          "rows": [
+            [
+              "Admission",
+              "Entry to prison: a new court commitment or a person returned from supervision",
+              "74% of 2023 admissions were new court commitments"
+            ],
+            [
+              "Release",
+              "Conditional (to supervision) or unconditional (sentence served)",
+              "About 70% of 2023 releases were conditional"
+            ],
+            [
+              "Revocation",
+              "Supervision ended for a violation: a technical one, such as a missed meeting, or a new crime",
+              "Over 110,000 admissions in 2023 were for technical violations"
+            ],
+            [
+              "Exit from supervision",
+              "Completion, incarceration, absconding, death or other",
+              "Use exits of known type and state the unknown share"
+            ]
+          ]
+        },
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: eligibility and sentence dates",
+        "ul": [
+          "**Sentence dates:** the parole eligibility date (the earliest a parole board may release someone), the projected release date, and the full term date (when the maximum sentence ends). Earned time credits move dates earlier.",
+          "**Early discharge:** ending probation or parole before the full term. Recidiviz's public code builds eligibility as spans of time for each person, from criteria such as enough time on supervision, no recent violation and fines and fees paid, so a new fee invoice can end eligibility for a while.",
+          "**Policy moves the numbers:** after Iowa redesigned its early discharge policy in July 2025, more than 3,000 people were granted early discharge, 22% more than before, by Recidiviz's count."
+        ],
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: numbers to know",
+        "table": {
+          "head": [
+            "Number",
+            "Value",
+            "As of"
+          ],
+          "rows": [
+            [
+              "People in state or federal prison",
+              "1,254,200",
+              "Yearend 2023 (newest found)"
+            ],
+            [
+              "Prison admissions and releases",
+              "472,300 in, 453,200 out",
+              "2023"
+            ],
+            [
+              "Adults on parole",
+              "663,800; of known exits, 62% completed and 29% returned to incarceration",
+              "2024"
+            ],
+            [
+              "Recidiviz reach",
+              "19 states, 46% of US prison and supervision populations",
+              "2025 review"
+            ],
+            [
+              "Recidiviz revenue",
+              "About $41.5 million, split not yet public",
+              "Tax year 2025 (IRS data)"
+            ]
+          ]
+        },
+        "tier": "less",
+        "part": "deep"
+      },
+      {
+        "h": "Deep dive: where this job sits",
+        "p": "The analyst works with the research and impact tracking leads and the growth and fundraising team, and defines usage and impact measures in Recidiviz's aggregated metrics framework and Looker (posting, 2026-10-26). Each measure rests on how a state records admissions, releases and discharges. Impact methods are in the subject \"Statistics and experiments\"; probation, parole and First Step Act credits are in the topic \"Public sector rules: checks, records, access and security\".",
+        "tier": "less",
+        "part": "deep"
+      }
+    ],
+    "check": [
+      {
+        "q": "In BJS prison data, where does a person sent to prison from ordinary probation show up?",
+        "a": "As a new court commitment. The violator count covers people returned from parole or other post-prison supervision, so it misses many probation revocations."
+      },
+      {
+        "q": "Why should a parole completion rate from the 2024 BJS data be quoted with a second number?",
+        "a": "The exit type was unknown for 25% of parole exits. BJS gives 62% completed and 29% returned to incarceration among exits of known type, so say how many were unknown."
+      },
+      {
+        "q": "How did Recidiviz earn its 2024 revenue?",
+        "a": "Mostly gifts and grants, $16.6 million of $24.1 million, plus $5.3 million of program service revenue (up from $1.2 million in 2022) and $2.2 million of investment income (Form 990)."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Recidiviz: Impact Analytics Data Analyst posting (Greenhouse), posted 2026-10-26, read 2026-12-23",
+        "url": "https://job-boards.greenhouse.io/recidiviz/jobs/4713473006",
+        "why": "The team and its partners, the aggregated metrics framework and Looker; over 20 state partners that pay Recidiviz"
+      },
+      {
+        "title": "Recidiviz: 2025 Year in Review (PDF), 2026-02",
+        "url": "https://files.recidiviz.org/recidiviz25.pdf",
+        "why": "19 states, 46% coverage, 44% of costs covered by government revenue; New York, Texas and Iowa in 2025"
+      },
+      {
+        "title": "Recidiviz: The Same Side of the Table, Why Recidiviz is a Nonprofit, 2026-07-09",
+        "url": "https://www.recidiviz.org/updates/the-same-side-of-the-table-why-recidiviz-is-a-nonprofit",
+        "why": "Earned revenue from agencies plus philanthropy; the case that 50 state systems fragment the market"
+      },
+      {
+        "title": "Recidiviz: llms.txt (products and modules), read 2026-12-23",
+        "url": "https://www.recidiviz.org/llms.txt",
+        "why": "Corrections Platform modules that replace or supplement a legacy offender management system"
+      },
+      {
+        "title": "Recidiviz: task eligibility criteria in the pulse-data repository (GitHub), read 2026-12-23",
+        "url": "https://github.com/Recidiviz/pulse-data/tree/main/recidiviz/task_eligibility/criteria/general",
+        "why": "Eligibility built as spans of time from criteria such as an early discharge date and a fines and fees balance"
+      },
+      {
+        "title": "ProPublica Nonprofit Explorer: Recidiviz Inc (EIN 85-2039256), Form 990 data through the API, read 2026-12-23",
+        "url": "https://projects.propublica.org/nonprofits/api/v2/organizations/852039256.json",
+        "why": "Revenue, gifts, program service revenue and expenses for tax years 2021 to 2024; the 2025 total from the IRS master file"
+      },
+      {
+        "title": "Bureau of Justice Statistics: Prisoners in 2023, Statistical Tables (PDF), 2025-09",
+        "url": "https://bjs.ojp.gov/document/p23st.pdf",
+        "why": "Prison population, admissions and releases by type, and the definition of each type"
+      },
+      {
+        "title": "Bureau of Justice Statistics: Probation and Parole in the United States, 2024 (PDF), 2026-04-29",
+        "url": "https://bjs.ojp.gov/document/ppus24.pdf",
+        "why": "Parole population, entries and exits, and exit types with the unknown share"
+      },
+      {
+        "title": "CSG Justice Center: Supervision Violations and Their Impact on Incarceration, 2023 data, read 2026-12-23",
+        "url": "https://projects.csgjusticecenter.org/supervision-violations-impact-on-incarceration/",
+        "why": "Nearly 200,000 violation admissions, over 110,000 of them technical, about $10 billion a year"
+      },
+      {
+        "title": "Equivant: home page, read 2026-12-23",
+        "url": "https://www.equivant.com/",
+        "why": "A vendor of corrections and supervision software for classification and case plans"
       }
     ]
   },
@@ -2579,7 +2989,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**How an MSP earns:** a monthly fee per user or per device, plus paid projects such as office moves (NinjaOne pricing guide, 2026-10-01). RFA describes a per-user monthly fee (2026-01-21) and publishes no prices. Labor is the largest cost (General Catalyst, 2025-08-12), so each ticket a script prevents adds margin.",
           "**The market:** the analyst firm Grand View Research put global managed services at $401.2 billion in 2025, a broad count that includes outsourced back-office work (analyst estimate, 2026-06). Finance is a niche with specialist MSPs.",
-          "**Competitors:** ECI (Eze Castle Integration), Options Technology, and Abacus Technology, formed when Abacus Group merged with Medicus IT in 2025. Agio's old web address now opens the site of Netrio, another MSP (checked 2026-12-23). All now sell AI services.",
+          "**Competitors:** ECI (Eze Castle Integration), Options Technology, and Abacus, formed when Abacus Group merged with Medicus IT in 2025. Agio's old web address now opens the site of Netrio, another MSP (checked 2026-12-23). All now sell AI services.",
           "**Rules:** the SEC's 2024 amendments to Regulation S-P make registered advisers, broker-dealers and funds keep an incident response program, notify affected customers within 30 days, and get vendors such as their MSP to report breaches within 72 hours. Larger firms complied by 2025-12-03, smaller ones by 2026-06-03. The SEC withdrew its 2022 cyber rule proposal for advisers on 2025-06-17."
         ],
         "tier": "more",
@@ -2589,7 +2999,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Follow-up questions",
         "ul": [
           "**Why us?** RFA is rebuilding an MSP around AI agents whose actions engineers approve and log. That is the human-in-the-loop automation I want to build, for clients where a mistake can reach a regulator.",
-          "**Who are our competitors?** Specialist MSPs for finance such as ECI, Abacus Technology, Options Technology and Netrio, general MSPs, and the in-house IT teams of larger funds.",
+          "**Who are our competitors?** Specialist MSPs for finance such as ECI, Abacus, Options Technology and Netrio, general MSPs, and the in-house IT teams of larger funds.",
           "**What would you improve?** I would rank the ticket types that repeat across many clients, such as low disk space, password resets and failed patches, automate the safest first, and report tickets per user before and after.",
           "**What does Regulation S-P change for us?** Clients must make vendors like RFA report a breach of customer information within 72 hours, so every automated action needs a log a client can show an examiner."
         ],
@@ -2736,7 +3146,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "Analyst estimate: $401.2 billion of global managed services in 2025"
       },
       {
-        "title": "Abacus Technology: About, read December 23, 2026",
+        "title": "Abacus: About (abacustechnology.com), read December 23, 2026",
         "url": "https://abacustechnology.com/about/",
         "why": "Abacus Group and Medicus IT merged in 2025"
       }
@@ -3544,18 +3954,18 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "p": "Penn Foster Group runs online career schools, such as Penn Foster, CareerStep and Ashworth College, for over 133,000 active students, paid by the learners or by more than 1,000 partner organizations. In the veterinary vertical, hospital groups such as Banfield, VCA and Petco pay for staff to earn an accredited vet tech degree online while they keep working. The employer pays tuition for each learner, so renewals ride on how many staff enroll, finish and pass the national credential exam.",
+        "p": "Penn Foster Group runs online career schools, such as Penn Foster, CareerStep and Ashworth College, for over 133,000 active students, paid by the learners or by more than 1,000 partner organizations. In the veterinary vertical, hospital groups such as Banfield, VCA and Petco pay for staff to earn an accredited vet tech degree online while they keep working. Sponsoring employers pay tuition per learner, so renewals ride on how many staff enroll, finish and pass the national credential exam.",
         "tier": "more",
         "part": "short"
       },
       {
         "h": "Key points",
         "ul": [
-          "**The credential path:** a vet tech finishes a program accredited by CVTEA (the AVMA committee that approves technician schools), passes the VTNE (the national exam, run by the AAVSB) and applies to the state, which grants the title: RVT, LVT or CVT, depending on the state.",
-          "**Penn Foster's position:** about 78,000 learners finished its programs in 2025, up 23%, and the CEO's goal is 150,000 a year by 2029. In vet tech, 1,400 of its graduates took the VTNE for the first time in 2023 to 2025, roughly a tenth of all US first-time takers (my arithmetic from AAVSB figures), and 69.81% passed in 2025 against 67.83% nationally.",
-          "**Who pays and why:** hospital groups fund staff training to attract and keep people, the case Penn Foster makes to employers. Under section 127 of the tax code, an employer can pay up to $5,250 a year of an employee's education tax-free.",
-          "**Competitors:** for the employer's budget, education benefit firms. Bright Horizons, whose EdAssist runs tuition programs, names EdCor, Guild, InStride and Tuition.io as rivals; its education segment grew 9% in 2025, then held flat through September 2026 (SEC filings). For vet techs, the other accredited programs; assistants need no credential at all.",
-          "**What changed:** the 2025 tax law (P.L. 119-21, 2025-07-04) made student loan payments a permanent part of section 127 and tied the cap to inflation: $5,400 for 2027. Illinois reserved technician titles for state-certified people from 2026-01-01, and Minnesota's technician license law was set to start on 2026-07-01 (press report, 2024)."
+          "**The credential path:** in most states, a vet tech finishes a program accredited by CVTEA (the AVMA committee that approves technician schools), passes the VTNE (the national exam, run by the AAVSB) and applies to the state, which grants the title: RVT, LVT or CVT.",
+          "**Penn Foster's position:** about 78,000 learners finished its programs in 2025, up 23%; the CEO's goal (2025-08-12) is 150,000 a year by 2029. In vet tech, 1,400 of its graduates took the VTNE for the first time in 2023 to 2025, roughly a tenth of first-time takers nationally (worked out from AAVSB figures).",
+          "**Who pays and why:** hospital groups fund training to attract and keep staff, the case Penn Foster makes to employers. Under section 127 of the tax code, up to $5,250 a year of it is tax-free to the employee.",
+          "**Competitors:** for employer budgets, education benefit firms. Bright Horizons, which runs EdAssist, names EdCor, Guild, InStride and Tuition.io as rivals; its education advisory segment grew 9% in 2025, then held flat through September 2026 (SEC filings). For vet techs, the other accredited programs.",
+          "**What changed:** the 2025 tax law (P.L. 119-21, 2025-07-04) made student loan payments a permanent part of section 127 and tied the cap to inflation: $5,400 for 2027. Illinois reserved technician titles for state-certified people from 2026-01-01."
         ],
         "tier": "more",
         "part": "points"
@@ -3563,23 +3973,23 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**Why us?** Penn Foster lets clinic staff move up without quitting work, and this job turns that into results a hospital group renews for: enrollments, progress, completions and VTNE passes.",
-          "**Who are our competitors?** For the employer's budget, Guild, InStride and EdAssist; for vet tech training, other accredited distance and campus programs. Penn Foster's case is a self-paced accredited degree with a pass rate above the national rate.",
+          "**Why us?** Penn Foster lets clinic staff move up without quitting work, and this job turns that into results a hospital group renews for.",
+          "**Who are our competitors?** Benefit firms such as Guild, InStride and EdAssist, and other accredited vet tech programs. Penn Foster's case: self-paced, accredited, and a pass rate higher than the national rate.",
           "**What would you improve?** I would first learn where each client's learners stall, for example between semesters or at the externship, and then build business reviews around that stage.",
-          "**How does a client know it works?** Progress data by learner or cohort, completions, VTNE results and the staff who stay. Penn Foster's pay-raise figures are self-reported, so use them with care."
+          "**How does a client know it works?** Progress data by learner or cohort, completions, VTNE results and the staff who stay; pay-raise figures are self-reported."
         ],
         "tier": "more",
         "part": "followups"
       },
       {
         "h": "Trap",
-        "trap": "Calling the VTNE a national license. The AAVSB runs the exam but says it does not license anyone; each state grants the credential and its title.",
+        "trap": "Calling the VTNE a national license. The AAVSB runs the exam but does not license; each state grants the credential.",
         "tier": "more",
         "part": "trap"
       },
       {
         "h": "Trap",
-        "trap": "Saying techs are now \"veterinary nurses\" by law. NAVTA, the technicians' association, promotes that title, but no state law adopting it was found (as of 2026-12); Illinois instead protects \"veterinary technician\" from 2026-01-01.",
+        "trap": "Saying techs are now \"veterinary nurses\" by law. NAVTA, the technicians' association, promotes that title, but no state law adopting it was found (as of 2026-12).",
         "tier": "more",
         "part": "trap"
       },
@@ -3597,16 +4007,16 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: how the market works",
-        "p": "Employers fund staff education in three main ways: paying the school directly each term (sponsorship or direct billing), paying the employee back after a course is passed (tuition reimbursement), or awarding scholarships. A written section 127 plan keeps up to $5,250 a year tax-free for the employee. Schools sell to employers directly, as Penn Foster does, or through benefit platforms that run the program and offer a catalog of schools. Each vet tech learner also needs two supervised externships at an approved clinic, which the learner finds; Penn Foster does not place students. The law protects the title more than the work: in 31 of 53 jurisdictions NAVTA reviewed in 2024, no task is reserved for credentialed technicians.",
+        "p": "Employers pay the school each term (sponsorship or direct billing), pay staff back after a passed course (tuition reimbursement), or give scholarships, tax-free up to the yearly cap under a written section 127 plan. Schools sell to employers directly or through benefit platforms with a catalog of schools; Penn Foster does both, and joined SkillsWave's network on 2026-01-19. Vet tech learners also need two supervised externships at an approved clinic, which they find themselves. Laws protect the title more than the work: in 31 of 53 jurisdictions NAVTA reviewed in 2024, no task is reserved for credentialed technicians.",
         "tier": "less",
         "part": "deep"
       },
       {
         "h": "Deep dive: customers and buyers",
         "ul": [
-          "**Hospital groups:** companies that own many clinics. Banfield, BluePearl, NVA, Petco, Thrive and VCA are among Penn Foster's listed partners (read 2026-12-23). Banfield has worked with it since 2013, and Petco enrolled 671 students in 2021 to 2025.",
-          "**Who signs and renews:** not public. At a hospital group, expect HR or learning leaders, with medical and operations leaders as sponsors.",
-          "**Learners:** vet assistants and other clinic staff who study while working. The degree is self-paced: 4 semesters, about 2 years at the fastest, with an average of 13 months per semester (Penn Foster, read 2026-12-23). The labor market they work in is covered in Roo: a marketplace for veterinary shifts and hires."
+          "**Hospital groups:** companies that own many clinics. Banfield, BluePearl, NVA, Petco, Thrive and VCA are among Penn Foster's listed partners (read 2026-12-23); Banfield has worked with it since 2013, and Petco enrolled 671 students in 2021 to 2025.",
+          "**Who signs and renews:** not public; likely HR or learning leaders, backed by medical and operations leaders.",
+          "**Learners:** vet assistants and other clinic staff who study while working. The degree has 4 semesters, about 2 years at the fastest, with an average of 13 months per semester (read 2026-12-23). Their labor market is in Roo: a marketplace for veterinary shifts and hires."
         ],
         "tier": "less",
         "part": "deep"
@@ -3614,10 +4024,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Deep dive: words to know",
         "ul": [
-          "**Enrollment:** a learner who started a program in the period.",
           "**Active learner:** enrolled and still making progress, the number to watch between start and finish.",
-          "**Completion rate:** the share of one starting group that finishes within a set time. Do not divide this year's completions by this year's starts.",
-          "**Title protection:** a law that lets only credentialed people use a title such as \"veterinary technician\"."
+          "**Completion rate:** the share of one starting group that finishes within a set time, not this year's completions over this year's starts."
         ],
         "tier": "less",
         "part": "deep"
@@ -3631,11 +4039,6 @@ window.GUIDE = (window.GUIDE || []).concat([
             "As of"
           ],
           "rows": [
-            [
-              "Active students; partners",
-              "133,000+; 1,000+",
-              "read 2026-12-23, Penn Foster"
-            ],
             [
               "Completions, all programs",
               "about 78,000, up 23%",
@@ -3663,7 +4066,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Deep dive: where this job sits",
-        "p": "The Client Success Manager owns a book of strategic veterinary accounts with the Director of Strategic Accounts, and is measured on net revenue retention and renewals, lower churn risk, client outcomes and adoption, account plans, and forecast and CRM accuracy. Because a degree takes years, business reviews must show progress in between: new enrollments, active learners, externships done, completions and VTNE results. The review skills are in Technical account manager rounds: accounts, reviews and presentations.",
+        "p": "The Client Success Manager owns a book of strategic veterinary accounts with the Director of Strategic Accounts, measured on net revenue retention and renewals, churn risk, client outcomes and adoption, account plans, and forecast and CRM accuracy. A degree takes years, so business reviews must show progress in between: enrollments, active learners, externships done, completions and VTNE results. The review skills are in Technical account manager rounds: accounts, reviews and presentations.",
         "tier": "less",
         "part": "deep"
       }
@@ -3704,12 +4107,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "About 78,000 completions in 2025, up 23%; Petco enrolled 671 students 2021 to 2025; pay gains are self-reported survey results"
       },
       {
-        "title": "Penn Foster Group: CEO on the DisruptED podcast, 2025-08-12",
-        "url": "https://www.pennfostergroup.com/news/penn-foster-ceo-on-disrupted-podcast",
-        "why": "The goal of 150,000 completions a year by 2029"
-      },
-      {
-        "title": "IRS: Updates to frequently asked questions about educational assistance programs, 2026",
+        "title": "IRS: FS-2026-10, frequently asked questions about educational assistance programs, April 2026",
         "url": "https://www.irs.gov/newsroom/updates-to-frequently-asked-questions-about-educational-assistance-programs",
         "why": "Section 127: up to $5,250 a year, what it covers, loan payments, the written plan, no carry forward, inflation indexing after 2026"
       },
@@ -3727,6 +4125,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "NAVTA Corner, Today's Veterinary Nurse, Spring 2026",
         "url": "https://todaysveterinarynurse.com/wp-content/uploads/sites/3/2026/03/TVN-2026-02_NAVTA-Corner.pdf",
         "why": "NAVTA's 2024 review of 53 jurisdictions: 31 reserve no task for credentialed technicians"
+      },
+      {
+        "title": "Bright Horizons Family Solutions: Form 10-K for 2025, filed 2026-02-26",
+        "url": "https://www.sec.gov/Archives/edgar/data/1437578/000143757826000006/bfam-20251231.htm",
+        "why": "EdAssist and College Coach are paid by employer clients on contracts that typically run three years; rivals named: EdCor, Guild, InStride, Tuition.io; segment revenue up 9% in 2025 (its Q3 2026 10-Q shows it flat)"
       },
       {
         "title": "Illinois General Assembly: HB 3360, Public Act 104-0299",

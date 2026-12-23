@@ -119,6 +119,84 @@ window.SCEN = (window.SCEN || []).concat([
    ]
   },
   {
+   "id": "ginf-django-s1",
+   "type": "debug",
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "topics": [
+    "python",
+    "databases"
+   ],
+   "title": "migrate stops after two branches merged",
+   "area": "Web apps",
+   "scenario": "Two developers each added a field to the `Order` model on separate branches. Both branches passed CI and were merged into `main`. The deploy job now stops at the migration step with this output.",
+   "exhibit": "$ python manage.py migrate\nCommandError: Conflicting migrations detected; multiple leaf nodes in the migration graph: (0004_order_note, 0004_order_status in orders).\nTo fix them run 'python manage.py makemigrations --merge'",
+   "options": [
+    {
+     "t": "Delete `0004_order_note.py` and run `makemigrations` again, so there is only one 0004",
+     "why": "Wrong. Any database that already ran 0004_order_note, such as a developer's or a test database, still records it, and the new file would try to add the same column again."
+    },
+    {
+     "t": "Run `migrate --fake`, so Django stops checking the graph",
+     "why": "Wrong. `--fake` marks migrations as applied without running their SQL; it does not resolve the two leaves, and faking would leave the columns missing."
+    },
+    {
+     "t": "Rename `0004_order_status.py` to `0005_order_status.py`",
+     "why": "Wrong. The file name is not the graph: the migration still depends on 0003, so there are still two leaves, and databases that ran it under the old name lose track of it."
+    },
+    {
+     "t": "Run `makemigrations --merge`, read the merge migration it writes, run the tests, and commit it",
+     "why": "Right. Two migrations follow the same parent, so the graph has two leaves. The merge migration depends on both and makes one leaf again; check first that the two changes do not touch the same field."
+    }
+   ],
+   "a": 3,
+   "src": "https://docs.djangoproject.com/en/6.1/ref/django-admin/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-django-s1"
+   ]
+  },
+  {
+   "id": "ginf-django-s2",
+   "type": "mc",
+   "roles": [
+    "solutions",
+    "data-ai"
+   ],
+   "topics": [
+    "python",
+    "pipelines"
+   ],
+   "title": "The daily rollup doubled after scaling to two containers",
+   "area": "Data pipelines",
+   "scenario": "The app's container image starts the web server and `celery -A proj beat` together. Since the team scaled to two containers, the daily totals report shows every number twice. The rollup task adds each day's orders to a running total.",
+   "options": [
+    {
+     "t": "Set `acks_late=True` on the rollup task",
+     "why": "Wrong. Late acknowledgment decides what happens after a worker crash; two schedulers still send two tasks, and redelivery can add another run."
+    },
+    {
+     "t": "Run beat as its own single process, and change the task to replace that day's totals instead of adding to them",
+     "why": "Right. Celery's docs say to run only one scheduler for a schedule, or tasks are duplicated. Replacing the day's row makes the task idempotent, so a retry or a stray second run cannot double the numbers."
+    },
+    {
+     "t": "Lower the worker concurrency to 1",
+     "why": "Wrong. Both schedulers still send the task, and one worker simply runs the two copies one after the other."
+    },
+    {
+     "t": "Add `autoretry_for=(Exception,)` to the task",
+     "why": "Wrong. Retries add runs; they do nothing about the duplicate schedule."
+    }
+   ],
+   "a": 1,
+   "src": "https://docs.celeryq.dev/en/stable/userguide/periodic-tasks.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-django-s2"
+   ]
+  },
+  {
    "id": "ginf-access-s1",
    "type": "mc",
    "roles": [
@@ -391,6 +469,45 @@ window.SCEN = (window.SCEN || []).concat([
    ]
   },
   {
+   "id": "ginf-vuln-s1",
+   "type": "debug",
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "topics": [
+    "docker",
+    "websec"
+   ],
+   "title": "The scanner still flags a CVE the vendor fixed",
+   "area": "Vulnerability scanning",
+   "scenario": "A customer's pipeline fails its Grype step on a CVE in a Chainguard image. Chainguard's advisory says the CVE was fixed in package version 3.2.1-r2, published two days ago. The customer says they pulled the image this morning and their scanner database is current. You ask for the details below.",
+   "exhibit": "Practice data (made up)\nPipeline log: image taken from the build cache, digest sha256:1111...\ncrane digest on the tag today: sha256:2222...\nPackage version in the scanned image: 3.2.1-r0\nScanner database built: this morning, after the advisory",
+   "options": [
+    {
+     "t": "The advisory is wrong. Escalate to Chainguard with the scan output.",
+     "why": "Wrong. Chainguard's guide checks the digest first, and here the scanned digest is not the tag's current one. Escalate only after the checks, with the digest, platform, scanner version and database build date."
+    },
+    {
+     "t": "The scanner database is out of date. Run `grype db update` and rescan.",
+     "why": "Wrong. The database was built this morning, after the advisory, so it already knows the fix."
+    },
+    {
+     "t": "The pipeline scanned an older cached image. Pull the tag again and scan its current digest with `--platform` set.",
+     "why": "Right. The scanned digest differs from the tag's current digest, and that older build still has 3.2.1-r0, below the fixed 3.2.1-r2. Chainguard's guide says to compare digests first and rescan by digest."
+    },
+    {
+     "t": "Grype cannot read Chainguard's advisories, so the finding will never clear.",
+     "why": "Wrong. Nothing shows that yet: the scanned image is stale, which explains the finding on its own. Check the current digest first; only if the finding stays there do you check scanner support."
+    }
+   ],
+   "a": 2,
+   "src": "https://www.chainguard.dev/docs/chainguard/containers/security-and-compliance/vulnerability-management/scanner-flags-fixed-cve",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-vuln-s1"
+   ]
+  },
+  {
    "id": "ginf-cloudcost-s1",
    "type": "mc",
    "roles": [
@@ -655,6 +772,44 @@ window.SCEN = (window.SCEN || []).concat([
    "src": "https://lge-ku.com/business/bill/meter-multiplier",
    "from": [
     "gaps-infra-2026-12-23:ginf-dcdata-s1"
+   ]
+  },
+  {
+   "id": "ginf-dcdata-s2",
+   "type": "mc",
+   "roles": [
+    "data-ai",
+    "dc-capacity"
+   ],
+   "topics": [
+    "power",
+    "datacenter"
+   ],
+   "title": "The utility meters read 28 percent more than the customer meters",
+   "area": "Utility billing data",
+   "scenario": "At a single-building site, the customer billing meters, at the outputs of the computer room PDUs, add up to 2,000,000 kWh for November. The utility's meters for the same dates read 2,560,000 kWh. Your manager asks whether the customer meters are under-reading. What do you answer first?",
+   "options": [
+    {
+     "t": "Yes: 560,000 kWh is missing, so have the customer meters tested before bills go out.",
+     "why": "Wrong. The utility meters measure the whole facility, so a gap is expected; find out how big it should be first."
+    },
+    {
+     "t": "The gap is expected: the utility meters also measure cooling, UPS and distribution losses, lighting and any offices. 2,560,000 / 2,000,000 = 1.28 is the month's PUE if the customer meters cover all the IT load, so compare it with the PUE the site reports and with past months, and suspect single meters only if the ratio moved.",
+     "why": "Right. PUE is total facility energy, measured at or near the utility meters, divided by IT equipment energy, typically measured at the outputs of the computer room PDUs. The difference is the energy that supports the IT load."
+    },
+    {
+     "t": "Daylight saving time gave the utility an extra hour.",
+     "why": "Wrong. Both sets of meters cover the same 721 hours, and one hour is about 0.14 percent of the month, not 28 percent."
+    },
+    {
+     "t": "Spread the 560,000 kWh over the customers in proportion to their use.",
+     "why": "Wrong. Whether customers pay for that energy depends on each contract, such as a PUE factor or a flat rate; it is not an error to spread."
+    }
+   ],
+   "a": 1,
+   "src": "https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-dcdata-s2"
    ]
   }
  ]);

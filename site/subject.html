@@ -14,15 +14,28 @@
 <script src="common.js"></script>
 <script src="map.js"></script>
 <script src="plan.js"></script>
+<script src="learn/review.js"></script>
 <script src="sections.js"></script>
 <script src="interview.js"></script>
 <script>
 // One subject on one page: subject.html?id=dns. It puts together what the guides say about it, the best place first, then the
 // cases, the longer texts, the terms and the sources. Which parts belong to a subject is in data/subjects.js, and which files
 // to load for them is in data/picks.js. With &job=..&round=.. the page is one step of a study sheet and links to the next one.
-// With &kind=.. (and card or job, time, b) it is one step of a short plan (plan.js): it shows the part of the subject that the
-// block teaches (&part=), each short answer first with the rest closed, no longer texts, and the follow-ups to say out loud.
+// With &kind=.. (and card or job, time, b), or &mix=.., it is one step of a short plan (plan.js): it shows the part of the
+// subject that the block teaches (&part=), no longer texts, and the follow-ups to say out loud.
+// Two modes, with a switch at the top. Quick review: each question first, the short answer and key points on a tap, the
+// follow-ups and the traps, the rest closed. Deep dive: what it is, why it is asked and how it works first, then the test.
+// In a plan the plan sets the mode (plan.js modeOf) and the switch changes it there. Elsewhere the last choice is kept
+// (state.studyMode); before any choice, a subject you got right opens as a quick review and a new or missed one as a deep dive.
 Prep.ready(function (R) {
+  var SP0 = window.StudyPlan, pl0 = window.PLANS && SP0 && Prep.params.get('id') ? SP0.here() : null;
+  Prep.answers(function (log) { if (pl0) SP0.prepare(pl0, function () { drawSubject(R, log); }, log); else drawSubject(R, log); });
+}, { need: ['map', 'terms', 'diagrams', 'media', 'plan'], gloss: true, more: function () {
+  var k = (window.PICKS || {})[Prep.params.get('id')], SP = window.StudyPlan, x = Prep.params.get('mix'), m = x && SP.mixOf(x);
+  var c = (Prep.params.get('kind') && Prep.params.get('card')) || (m && m.card), cf = c ? SP.cardFile(c) : '';
+  return (k ? StudyMap.split(k.files).map(function (f) { return 'data/' + f + '.js'; }) : []).concat(cf ? [cf] : []);
+} });
+function drawSubject(R, log) {
   var P = Prep, M = StudyMap, esc = P.esc, fmt = P.fmt, root = document.getElementById('subject'), at = M.here();
   var id = P.params.get('id'), s = M.subject(id), IV = window.INTERVIEW || {}, PL = window.PLACES || {}, NAMES = window.GUIDE_NAMES || {};
   var SP = window.StudyPlan, pl = window.PLANS && s ? SP.here() : null, plan = pl && SP.build(pl), blk = plan && SP.block(plan, pl.b);
@@ -36,7 +49,10 @@ Prep.ready(function (R) {
     var p = PL[key]; if (!p) return null;
     return { title: p[0], guide: NAMES[key.split('#')[0]], href: p[1] === id ? '#' + key.replace('#', '-') : M.placeHref(key, at) };
   } };
-  if (pl) page.short = true;
+  // The mode, and the state of the subject from the answer log and the answers said out loud (plan.js stateOf).
+  var saved = P.load(), state = SP.stateOf(id, window.Learn ? window.Learn.states(log, { qstats: saved.qstats }) : {}, saved.said);
+  var mode = pl ? SP.modeOf(pl, id) : saved.studyMode || (state === 'got' || state === 'learning' ? 'quick' : 'deep');
+  page.mode = mode;
   function pen(g) { return pens[g] || (pens[g] = InterviewGuide.pen(IV[g], page)); }
 
   // ------------------------------------------------------------ what there is to read
@@ -45,25 +61,26 @@ Prep.ready(function (R) {
     var i = ref.indexOf('#'), g = ref.slice(0, i), x = ref.slice(i + 1);
     if (i < 0) {
       var sec = (window.GUIDE || []).filter(function (y) { return y.id === ref; })[0];
-      return sec && { id: ref, imp: '', kind: 'section', title: sec.title, from: 'Study guide', topic: (sec.topics || [])[0] || '', html: function () {
-        return '<h2 class="sec-title">' + esc(sec.title) + '</h2>' + (sec.sub ? '<p class="muted">' + fmt(sec.sub) + '</p>' : '') + Sections.body(sec, (sec.topics || [])[0], !P.inRole(sec));
+      return sec && { id: ref, imp: '', kind: 'section', title: sec.title, from: 'Study guide', topic: (sec.topics || [])[0] || '', plain: !sec.blocks, html: function (deep) {
+        return '<h2 class="sec-title">' + esc(sec.title) + '</h2>' + (sec.sub ? '<p class="muted">' + fmt(sec.sub) + '</p>' : '') + Sections.body(sec, (sec.topics || [])[0], !P.inRole(sec), deep ? null : mode);
       }, other: !P.inRole(sec), must: !!(sec.drill && R && (sec.roles || []).indexOf(R.id) >= 0 && /data-imp="more"/.test(sec.html || '')) };
     }
     var pattern = x.indexOf('p-') === 0, list = pattern ? IV[g].patterns : IV[g].topics, y = list.filter(function (t) { return (pattern ? 'p-' : '') + t.id === x; })[0];
     return y && { id: g + '-' + (pattern ? x : 't-' + x), imp: pattern ? 'more' : y.imp, kind: pattern ? 'pattern' : 'topic', x: y, title: pattern ? y.name.replace(/^\d+\. /, '') : y.title, from: NAMES[g], topic: IV[g].topic || '', guide: g, html: function () { return pattern ? pen(g).pattern(y) : pen(g).topic(y); } };
   }
-  function draw(p) { return '<div class="piece" data-topic="' + esc(p.topic) + '"' + (p.guide ? ' data-guide="' + p.guide + '"' : ' id="' + p.id + '"') + (p.other ? ' data-other="1"' : '') + '>' + p.html() + '</div>'; }
+  // whole: a longer text, drawn as on its own page (not in a mode).
+  function draw(p, whole) { return '<div class="piece" data-topic="' + esc(p.topic) + '"' + (p.guide ? ' data-guide="' + p.guide + '"' : ' id="' + p.id + '"') + (p.other ? ' data-other="1"' : '') + (p.plain && !whole ? ' data-plain="1"' : '') + '>' + p.html(whole) + '</div>'; }
   var read = M.split(s.read).map(part).filter(Boolean), deeper = M.split(s.deeper).map(part).filter(Boolean);
   // In a short plan: the More important items of the part the block teaches (the others of the last part stay, behind the filter).
   function inPlan(p) { return p.imp === '' || p.imp === 'more'; }
   if (pl) {
-    var mine = read.filter(inPlan), ps = SP.parts(id), span = pl.part && ps[pl.part - 1] ? ps[pl.part - 1] : [0, mine.length];
+    var mine = read.filter(inPlan), ps = SP.parts(id, mode), span = pl.part && ps[pl.part - 1] ? ps[pl.part - 1] : [0, mine.length];
     read = mine.slice(span[0], span[1]).concat(!pl.part || pl.part >= ps.length ? read.filter(function (p) { return !inPlan(p); }) : []);
   }
   // Follow-up chains (a section with drill: true) of the role being studied are practice, not a longer text: when they have More
   // important chains, they get their own open part after Read. Their other chains stay optional, and "Only More important" hides them.
   var drill = deeper.filter(function (p) { return p.must; }), dm = drill.length && (k.drill || {})[R.id], rest = k.less - (dm ? dm[1] : 0);
-  deeper = pl ? [] : deeper.filter(function (p) { return !p.must; });
+  deeper = pl || mode === 'quick' ? [] : deeper.filter(function (p) { return !p.must; });
   var cases = M.split(s.cases).map(function (ref) {
     var i = ref.indexOf('#'), g = ref.slice(0, i), c = IV[g].scenarios.filter(function (y) { return y.id === ref.slice(i + 1); })[0];
     return { g: g, c: c };
@@ -80,8 +97,9 @@ Prep.ready(function (R) {
     return '<ul class="index">' + list.map(function (p) { return '<li' + (p.imp ? ' data-imp="' + p.imp + '"' : '') + '><a href="#' + p.id + '">' + dot(p.imp) + fmt(p.title.split(':')[0]) + '</a></li>'; }).join('') + '</ul>';
   }
   var piece = pl && (blk.pieces || []).filter(function (p) { return p.id === id && (p.of < 2 || p.part === (pl.part || 1)); })[0];
-  if (read.length) section('read', pl ? 'Learn' : 'Read', pl ? (piece ? 'About ' + P.mins(piece.learn) + ' in your plan. ' : '') + 'Read the question, say your answer out loud, then check the short answer. Open the details only if you missed.'
-    : P.mins(k.more || rest) + ' for the important parts' + (k.more && rest > 0 ? ', ' + P.mins(rest) + ' for the rest' : ''),
+  var how = mode === 'quick' ? 'Read the question, say your answer out loud, then open it and say how you did. The deep dive of each part stays closed.'
+    : 'Read each part: what it is, why it is asked and how it works. Then test yourself at its end.';
+  if (read.length) section('read', mode === 'quick' ? 'Quick review' : 'Deep dive', (pl && piece ? 'About ' + P.mins(piece.learn) + ' in your plan. ' : !pl ? P.mins(k.more || rest) + ' for the important parts' + (k.more && rest > 0 ? ', ' + P.mins(rest) + ' for the rest' : '') + '. ' : '') + how,
     (read.length > 2 ? '<div class="card index-card">' + index(read) + '</div>' : '') + read.map(draw).join(''), read.map(function (p) { return { id: p.id, t: p.title.split(':')[0] }; }));
   if (drill.length) section('drill', 'Say it out loud: follow-up chains',
     (dm ? P.mins(dm[0]) + ' for the More important chains' + (dm[1] > dm[0] ? ', ' + P.mins(dm[1] - dm[0]) + ' for the rest' : '') + '. ' : '') +
@@ -98,13 +116,18 @@ Prep.ready(function (R) {
     }).join('') + (story ? '<div class="card"><h3>Tell it out loud</h3><p>' + esc(s.can) + '</p><p class="small muted">Time it. Then say it again, shorter.</p><p><a class="btn" href="' + esc(P.href('behavioral.html', '', pl.role)) + '">Your stories</a></p></div>' : '');
     if (say) section('say', 'Say it out loud', 'After the quiz. ' + (follows.length ? 'What they ask next: say each answer out loud, then open it.' : 'Say it as you would in the interview.'), say);
   }
+  // Outside a plan: a short test at the end (in a plan, the block's quiz comes next).
+  var nq0 = M.split(k.q).length;
+  if (!pl && nq0) section('test', 'Test yourself', 'Questions on this subject, new ones first. A wrong answer says why, and which part to read again.',
+    '<div class="card"><div class="row"><a class="btn primary" href="' + esc(M.quizHref(id, Math.min(3, nq0), at)) + '">' + (nq0 > 3 ? 'Test me: 3 questions' : 'Test me: ' + M.plural(nq0, 'question')) + '</a>' +
+    (nq0 > 3 ? '<a class="btn" href="' + esc(M.quizHref(id, 10, at)) + '">' + (nq0 > 10 ? '10 of ' + nq0 : 'All ' + nq0) + '</a>' : '') + '</div></div>');
   if (cases.length) section('cases', 'Cases', 'Say your order of checks first, then open it.', '<div class="card"><ol class="rows">' + cases.map(function (x) { return pen(x.g).scenario(x.c); }).join('') + '</ol></div>');
   var links = M.split(s.also).map(function (ref) {
     var i = ref.indexOf('#'), key = i < 0 || ref.slice(i + 1).indexOf('p-') === 0 ? ref : ref.slice(0, i) + '#t-' + ref.slice(i + 1), p = PL[key];
     return p ? '<li><a href="' + esc(M.placeHref(key, at)) + '">' + fmt(p[0]) + '</a> <span class="muted">(' + esc(i < 0 ? 'Study guide' : NAMES[ref.slice(0, i)]) + ')</span></li>' : '';
   }).concat((s.links || []).map(function (l) { return '<li><a href="' + esc(l[1]) + '">' + esc(l[0]) + '</a></li>'; })).filter(Boolean).join('');
   if (!pl && (deeper.length || links)) section('deeper', 'More, if there is time', deeper.length ? 'Longer texts, closed until tapped. You can skip them before an interview.' : '',
-    deeper.map(function (p) { return '<details class="longer" id="in-' + p.id + '"><summary>' + fmt(p.title) + ' <span class="how">' + esc(p.from) + '</span></summary>' + draw(p) + '</details>'; }).join('') +
+    deeper.map(function (p) { return '<details class="longer" id="in-' + p.id + '"><summary>' + fmt(p.title) + ' <span class="how">' + esc(p.from) + '</span></summary>' + draw(p, true) + '</details>'; }).join('') +
     (links ? '<div class="card"><h3>The same subject in other places</h3><ul>' + links + '</ul></div>' : ''));
   var T = {}; (window.GLOSSARY_ALL || []).forEach(function (t) { if (!T[t.id]) T[t.id] = t; });
   var terms = M.split(k.term).map(function (t) { return T[t]; }).filter(Boolean).sort(function (a, b) { return a.term.toLowerCase() < b.term.toLowerCase() ? -1 : 1; });
@@ -127,8 +150,16 @@ Prep.ready(function (R) {
     (ne ? '<a class="btn" href="' + esc(M.exHref(id, at)) + '">' + M.plural(ne, 'exercise') + '</a>' : '');
   var onward = pl ? (then ? '<a class="btn primary" href="' + esc(then.href) + '">' + esc(then.text) + ' <span class="arrow" aria-hidden="true">→</span></a>' : '') + '<a class="btn" href="' + esc(back) + '">Back to my plan</a>' : '';
   function tickBox() { return '<label class="check tick">' + M.box(id) + '<span><b>I can do this</b> <span class="small muted" data-stat></span></span></label>'; }
+  // The switch between the two modes, with the minutes of each and the state of the subject.
+  var rid = (R && R.id) || '', qm = SP.pieces(id, rid, 'quick').reduce(function (a, x) { return a + x.learn; }, 0), dmm = SP.pieces(id, rid, 'deep').reduce(function (a, x) { return a + x.learn; }, 0);
+  var why = { new: 'New to you: no answers yet.', missed: 'You missed some of it last time.', learning: 'Right so far, on too few questions to be sure.', got: 'You got it right before.' }[state];
+  var modes = '<div class="mode-row"><span class="state state-' + (state === 'missed' ? 'learning' : state) + '">' + SP.STATE[state] + '</span><span class="small muted">' + esc(why) + '</span></div>' +
+    '<div class="mode-switch" role="group" aria-label="How to study it">' +
+    '<button type="button" data-mode="quick" aria-pressed="' + (mode === 'quick') + '"><b>Quick review</b><small>' + (qm ? 'about ' + P.mins(qm) : 'the short answers') + '</small></button>' +
+    '<button type="button" data-mode="deep" aria-pressed="' + (mode === 'deep') + '"><b>Deep dive</b><small>' + (dmm ? 'about ' + P.mins(dmm) : 'everything, in order') + '</small></button></div>' +
+    (pl ? '<p class="small muted">Your plan picked this mode from your answers. A change here changes the plan.</p>' : saved.studyMode ? '<p class="small"><button type="button" class="linkish" data-mode="auto">Pick by my answers instead</button></p>' : '<p class="small muted">Picked from your answers. Your choice is kept for the next subject.</p>');
   var filter = '<button type="button" class="small" data-tool="more" aria-pressed="false">Only More important</button>', tools = '<div class="iv-tools">' + filter + '<button type="button" class="small" data-tool="open" aria-pressed="false">Open all answers</button></div>';
-  var top = crumb + '<h1>' + esc(s.name) + '</h1><div class="card goal"><span class="eyebrow">What you should be able to do</span><p class="what">' + esc(s.can) + '</p>' + tickBox() +
+  var top = crumb + '<h1>' + esc(s.name) + '</h1><div class="card goal"><span class="eyebrow">What you should be able to do</span><p class="what">' + esc(s.can) + '</p>' + modes + tickBox() +
     (practice ? '<p class="small muted">Say it out loud first. If you can do it, go straight to the questions, and read only what you miss.</p><div class="row">' + practice + '</div>' : '') +
     (pl ? '<p class="small muted">Can you already do this? Tick it and go on.</p><div class="row">' + onward.replace(' primary', '') + '</div>' : '') + '</div>' + (read.length > 1 || cases.length || drill.length ? tools : '');
   var next = step(pos + 1, 'Next: '), end = pl ? '<div class="card goal end">' + tickBox() + '<div class="row">' + onward + '</div></div>' : '<div class="card goal end">' + tickBox() + '<div class="row">' + (next ? next.replace('<a ', '<a class="btn primary" ') : '') +
@@ -141,15 +172,17 @@ Prep.ready(function (R) {
     '<footer class="note">Unofficial study notes. Original practice, not an employer\'s questions. Not affiliated with any employer or vendor named here.</footer></div></div></main>';
 
   // ------------------------------------------------------------ drawings, links, term pop-ups, ticks
-  // In a short plan a study guide section shows its one-minute version first, and the rest closed under Details.
-  if (pl) Array.prototype.forEach.call(root.querySelectorAll('#read .piece[id]'), function (el) {
+  // In a quick review a study guide section written as one text asks for its one-minute version first, and closes the rest
+  // under Deep dive. (Sections.body does the same for the sections written in blocks.)
+  if (mode === 'quick') Array.prototype.forEach.call(root.querySelectorAll('#read .piece[data-plain]'), function (el) {
     var one = Array.prototype.filter.call(el.querySelectorAll('.callout'), function (c) { var l = c.querySelector('.label'); return l && /^in one minute/i.test(l.textContent.trim()); })[0];
     var title = el.querySelector('.sec-title'), keep = [title, title && title.nextElementSibling && title.nextElementSibling.matches('p.muted') ? title.nextElementSibling : null];
     var d = document.createElement('details'), box = document.createElement('div');
-    d.className = 'model more'; d.innerHTML = '<summary>Details <span class="how">open them only if you missed</span></summary>';
+    d.className = 'model more'; d.innerHTML = '<summary>Deep dive <span class="how">the whole section</span></summary>';
+    if (one) one.parentNode.removeChild(one);
     Array.prototype.slice.call(el.childNodes).forEach(function (n) { if (keep.indexOf(n) < 0) d.appendChild(n); });
     box.className = 'card';
-    if (one) box.appendChild(one); else box.innerHTML = '<p class="small muted">This section has no one-minute version yet. Skim the details.</p>';
+    box.innerHTML = one ? InterviewGuide.recallHtml('sec:' + el.id, 'Say the main points of <b>' + esc(title ? title.textContent : s.name) + '</b>', one.outerHTML, []) : '<p class="small muted">This section has no one-minute version yet. Open the deep dive.</p>';
     el.appendChild(box); el.appendChild(d);
   });
   Sections.finish(root);
@@ -159,6 +192,19 @@ Prep.ready(function (R) {
   function paint() { var t = M.statText(id); Array.prototype.forEach.call(root.querySelectorAll('[data-stat]'), function (n) { n.textContent = t; }); }
   M.wire(root, paint);
   paint();
+  // The mode switch. In a plan the subject can move to another block, so the page goes to its new place.
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mode]'), m = b && b.getAttribute('data-mode');
+    if (!b || m === mode) return;
+    if (pl) {
+      SP.setMode(pl, id, m);
+      var p2 = SP.build(pl), f = p2 && SP.find(p2, id, pl.part);
+      location.href = f ? SP.stepHref(pl, f.block, f.piece) : SP.href(pl);
+      return;
+    }
+    P.update(function (st) { if (m === 'auto') delete st.studyMode; else st.studyMode = m; });
+    location.reload();
+  });
   // A link to a longer text opens it.
   function openLonger() { var d = document.getElementById('in-' + decodeURIComponent(location.hash.slice(1))); if (d) { d.open = true; d.scrollIntoView(); } }
   // A step of a short plan keeps its own setting of the filter, which starts on: only what the plan teaches.
@@ -169,10 +215,7 @@ Prep.ready(function (R) {
   });
   addEventListener('hashchange', openLonger);
   openLonger();
-}, { need: ['map', 'terms', 'diagrams', 'media'].concat(Prep.params.get('kind') ? ['plan'] : []), gloss: true, more: function () {
-  var k = (window.PICKS || {})[Prep.params.get('id')], c = Prep.params.get('kind') && Prep.params.get('card'), cf = c && window.StudyPlan ? window.StudyPlan.cardFile(c) : '';
-  return (k ? StudyMap.split(k.files).map(function (f) { return 'data/' + f + '.js'; }) : []).concat(cf ? [cf] : []);
-} });
+}
 </script>
 </body>
 </html>

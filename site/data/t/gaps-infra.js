@@ -520,6 +520,307 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ]
   },
   {
+   "id": "urlconf",
+   "term": "URLconf",
+   "full": "URL configuration",
+   "topic": "web",
+   "match": [
+    "urlconf",
+    "urlpatterns",
+    "root_urlconf"
+   ],
+   "local": false,
+   "short": "The Python module that maps URL paths to views in Django, through its `urlpatterns` list.",
+   "more": "Django loads the module named in `ROOT_URLCONF`, tries each pattern in order, and calls the view of the first match with the captured values, such as `pk` from `orders/<int:pk>/`. `include()` hands a prefix to another URLconf. When nothing matches, Django answers 404.",
+   "ex": "`path(\"orders/<int:pk>/\", views.order_detail)` sends `/orders/42/` to `order_detail(request, pk=42)`.",
+   "vs": "A DRF router writes URL patterns for a viewset; the URLconf is where you include them.",
+   "test": "Ask how Django finds the code for a URL, or why a new page returns 404.",
+   "see": [],
+   "topics": [
+    "web",
+    "python"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "more",
+    "data-ai": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:urlconf"
+   ]
+  },
+  {
+   "id": "middleware",
+   "term": "Middleware",
+   "full": "",
+   "topic": "web",
+   "match": [
+    "middleware"
+   ],
+   "local": true,
+   "short": "Code that a web framework runs around every request: before the view on the way in, and after it on the way out.",
+   "more": "In Django the `MIDDLEWARE` setting lists the classes in order. On the way in they run top-down, and on the way out bottom-up. A middleware can answer by itself, and then the view and the middleware below it never see the request.",
+   "ex": "A middleware that checks an API key returns 401 before any view runs.",
+   "vs": "A decorator such as `login_required` wraps one view; middleware wraps every request.",
+   "test": "Ask in what order middleware runs, or why a view never received a request.",
+   "see": [],
+   "topics": [
+    "web",
+    "python"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "less",
+    "support": "more",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:middleware"
+   ]
+  },
+  {
+   "id": "queryset",
+   "term": "QuerySet",
+   "full": "",
+   "topic": "databases",
+   "match": [
+    "queryset",
+    "querysets"
+   ],
+   "local": false,
+   "short": "A Django query built in Python, such as `Order.objects.filter(status=\"open\")`, which runs as SQL only when you use its results.",
+   "more": "QuerySets are lazy: filtering and ordering only build the query, and the database is hit when you loop over it, call `len()` or `list()` on it, or print it. Reading a related object on each row can add one query per row. `explain()` returns the database's plan for the query.",
+   "ex": "`q = Order.objects.filter(total__gt=100)` runs nothing; `for o in q:` runs one SELECT.",
+   "vs": "A model is the class for a table; a QuerySet is a query over its rows.",
+   "test": "Ask when Django actually runs the SQL, or why a loop made hundreds of queries.",
+   "see": [
+    "n-plus-1-query",
+    "explain"
+   ],
+   "topics": [
+    "databases",
+    "python"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "more",
+    "data-ai": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:queryset"
+   ]
+  },
+  {
+   "id": "select-related",
+   "term": "select_related and prefetch_related",
+   "full": "",
+   "topic": "databases",
+   "match": [
+    "select_related",
+    "prefetch_related"
+   ],
+   "local": false,
+   "short": "Two Django QuerySet methods that load related rows up front, so a loop does not run one query per row.",
+   "more": "`select_related(\"customer\")` follows a foreign key or one-to-one in the same query, with a SQL join. `prefetch_related(\"tags\")` runs one more query per relation and joins the results in Python, so it also handles many-to-many and reverse relations. In DRF, put them in the viewset's queryset, because the serializer walks the relations.",
+   "ex": "100 orders that show `customer.name`: 101 queries without `select_related`, 1 with it.",
+   "vs": "An index makes one query faster; these cut the number of queries.",
+   "test": "Ask how to fix an N+1 in Django, or which method fits a many-to-many field.",
+   "see": [
+    "n-plus-1-query",
+    "db-index"
+   ],
+   "topics": [
+    "databases",
+    "python"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "more",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:select-related"
+   ]
+  },
+  {
+   "id": "data-migration",
+   "term": "Data migration",
+   "full": "",
+   "topic": "databases",
+   "match": [
+    "data migration",
+    "data migrations",
+    "runpython"
+   ],
+   "local": true,
+   "short": "A migration that changes rows instead of the schema, such as filling a new column for old records.",
+   "more": "In Django, start an empty file with `python manage.py makemigrations --empty orders` and add a `RunPython` operation. Its function gets historical models: `apps.get_model(\"orders\", \"Order\")` is the model as it was at that migration. Give a reverse function, or `RunPython.noop`, or the migration cannot be unapplied. On PostgreSQL, keep schema changes and `RunPython` in separate migrations.",
+   "ex": "0002 adds a `status` column; 0003 sets `status` to `open` on every older order.",
+   "vs": "A schema migration changes tables and columns; a data migration changes the rows in them.",
+   "test": "Ask how to fill a new column for old rows, or why a data migration should not import the model.",
+   "see": [
+    "db-migration",
+    "backfill"
+   ],
+   "topics": [
+    "databases",
+    "python",
+    "deploy"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "less",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:data-migration"
+   ]
+  },
+  {
+   "id": "drf-serializer",
+   "term": "Serializer (Django REST framework)",
+   "full": "",
+   "topic": "api",
+   "match": [
+    "serializer",
+    "serializers",
+    "modelserializer"
+   ],
+   "local": true,
+   "short": "A DRF class that turns model instances into JSON and checks incoming JSON before it is saved.",
+   "more": "A `ModelSerializer` builds its fields and validators from the model and has default `create()` and `update()`. `is_valid()` runs the checks; with `raise_exception=True`, errors become a 400 that lists each field's problem. A field with `source=\"customer.name\"` reads through a relation, which is where N+1 queries start.",
+   "ex": "`OrderSerializer(order).data` gives a dict ready for JSON; `OrderSerializer(data=request.data)` checks input.",
+   "vs": "DRF's docs compare serializers to Django's `Form` and `ModelForm`, which do the same job for HTML forms.",
+   "test": "Ask where an API checks its input, or why a list endpoint got slow after a field was added.",
+   "see": [
+    "http-400",
+    "rest-api"
+   ],
+   "topics": [
+    "api",
+    "python"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "less",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:drf-serializer"
+   ]
+  },
+  {
+   "id": "celery",
+   "term": "Celery",
+   "full": "",
+   "topic": "python",
+   "match": [
+    "celery",
+    "celery beat",
+    "celery worker",
+    "acks_late"
+   ],
+   "local": false,
+   "short": "A Python task queue: the app sends task messages to a broker, and separate worker processes run them.",
+   "more": "Brokers include RabbitMQ, Redis and Amazon SQS. Workers start with `celery -A proj worker`, and one `celery -A proj beat` process sends scheduled tasks. Tasks can retry with `autoretry_for` and `retry_backoff`. With `acks_late=True`, a task cut off by a crash runs again, so tasks should be idempotent.",
+   "ex": "A daily rollup on `crontab(hour=7, minute=30)` that replaces that day's totals, so a second run changes nothing.",
+   "vs": "cron runs a command on one machine; beat puts a task on a queue that any worker can take.",
+   "test": "Ask what happens when a worker crashes in the middle of a task, or why a scheduled job ran twice.",
+   "see": [
+    "message-queue",
+    "at-least-once",
+    "pipe-idempotency",
+    "cron",
+    "exponential-backoff"
+   ],
+   "topics": [
+    "python",
+    "pipelines"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "less",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:celery"
+   ]
+  },
+  {
+   "id": "openapi",
+   "term": "OpenAPI",
+   "full": "OpenAPI Specification",
+   "topic": "api",
+   "match": [
+    "openapi",
+    "openapi schema",
+    "openapi spec",
+    "drf-spectacular",
+    "openapi-typescript"
+   ],
+   "local": false,
+   "short": "A standard format, in YAML or JSON, that describes an HTTP API: its paths, parameters, request bodies and responses.",
+   "more": "The latest version is 3.2.1 (September 2026). Tools read the file to make docs pages, clients and types. drf-spectacular generates it from DRF views and serializers, and openapi-typescript turns an OpenAPI 3.0 or 3.1 file into TypeScript types, so a renamed field becomes a compile error in the frontend.",
+   "ex": "`python manage.py spectacular --file schema.yml`, then `npx openapi-typescript schema.yml -o src/api/schema.d.ts`.",
+   "vs": "A JSON Schema describes one data shape; an OpenAPI file describes a whole API and uses schemas for its bodies.",
+   "test": "Ask how the frontend team learns that the API changed, or how to generate a typed client.",
+   "see": [
+    "rest-api",
+    "content-type"
+   ],
+   "topics": [
+    "api",
+    "web"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "less",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:openapi"
+   ]
+  },
+  {
    "id": "joiner-mover-leaver",
    "term": "Joiner, mover, leaver",
    "full": "JML",
@@ -1708,6 +2009,296 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ]
   },
   {
+   "id": "epss",
+   "term": "EPSS (Exploit Prediction Scoring System)",
+   "full": "Exploit Prediction Scoring System",
+   "topic": "websec",
+   "match": [
+    "epss",
+    "exploit prediction scoring system",
+    "epss score",
+    "epss scores",
+    "epss percentile"
+   ],
+   "local": false,
+   "short": "A daily probability from 0 to 1 that a CVE will see exploitation activity in the next 30 days, published by FIRST for every published CVE.",
+   "more": "The score is the probability itself; the percentile only ranks it against all other scores, so it moves when they change. Scores are recomputed daily, and each new model version shifted scores on its first day; EPSS v5 has published since June 15, 2026 (as of December 2026). EPSS knows nothing about your environment, so add presence, exposure and reachability yourself.",
+   "ex": "A score of 0.10 means about a 1 in 10 chance of exploitation activity within 30 days; FIRST writes a score with its percentile, as in 15.3% (92nd).",
+   "vs": "CVSS rates how severe a flaw is; EPSS forecasts how likely it is to be exploited soon; KEV records that exploitation already happened. FIRST says not to multiply EPSS by CVSS.",
+   "test": "Asked to rank findings, say KEV first, then a high EPSS on a reachable system, with CVSS for severity, and say why you never multiply the two scores.",
+   "see": [
+    "kev",
+    "cve",
+    "cvss"
+   ],
+   "topics": [
+    "websec",
+    "devsecops"
+   ],
+   "roles": [
+    "support",
+    "solutions",
+    "devops",
+    "data-ai"
+   ],
+   "imp": {
+    "support": "less",
+    "solutions": "more",
+    "devops": "less",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:epss"
+   ]
+  },
+  {
+   "id": "cvss",
+   "term": "CVSS (Common Vulnerability Scoring System)",
+   "full": "Common Vulnerability Scoring System",
+   "topic": "websec",
+   "match": [
+    "cvss",
+    "cvss score",
+    "cvss scores",
+    "cvss v4",
+    "cvss v4.0",
+    "cvss-b",
+    "cvss-bte",
+    "common vulnerability scoring system"
+   ],
+   "local": false,
+   "short": "FIRST's 0 to 10 score for how severe a vulnerability is, with ratings from Low to Critical.",
+   "more": "CVSS v4.0 has Base, Threat, Environmental and Supplemental metric groups, and a score is named by the groups used: CVSS-B is the base score alone, CVSS-BTE adds threat data and your environment. FIRST's user guide says the base score measures severity and should not be used alone to assess risk. Supplemental metrics such as Automatable never change the score.",
+   "ex": "A flaw rated CVSS-B 9.3 Critical whose vulnerable code never runs in your image matters less than a 6.5 Medium flaw that is in KEV.",
+   "vs": "EPSS is a probability of exploitation soon; CVSS is severity. NIST, the vendor and your own environment can give different scores for the same CVE.",
+   "test": "Expect: why not sort by CVSS alone? Say it measures how bad a successful attack would be, not how likely an attack is, and name what you add.",
+   "see": [
+    "epss",
+    "kev",
+    "cve"
+   ],
+   "topics": [
+    "websec",
+    "devsecops"
+   ],
+   "roles": [
+    "support",
+    "solutions",
+    "devops",
+    "data-ai"
+   ],
+   "imp": {
+    "support": "more",
+    "solutions": "more",
+    "devops": "more",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:cvss"
+   ]
+  },
+  {
+   "id": "vex",
+   "term": "VEX (Vulnerability Exploitability eXchange)",
+   "full": "Vulnerability Exploitability eXchange",
+   "topic": "websec",
+   "match": [
+    "vex",
+    "vex statement",
+    "vex statements",
+    "vex file",
+    "vex files",
+    "vex document",
+    "openvex",
+    "csaf vex"
+   ],
+   "local": false,
+   "short": "A supplier's machine-readable statement of whether its product is affected by a CVE: not affected, affected, fixed or under investigation.",
+   "more": "In OpenVEX, a not_affected statement must carry a justification or an impact statement, and an affected statement must say what to do. Products are named by purl. Scanners such as Grype and Trivy read VEX files and hide the findings they cover, so a supplier's VEX can cut a noisy scan down to what matters.",
+   "ex": "An image ships a library with a known flaw in a function the product never calls; the supplier's VEX says not_affected with the justification `vulnerable_code_not_in_execute_path`.",
+   "vs": "An SBOM lists what is inside; VEX says whether one CVE matters for it. A scanner ignore file hides a finding with no supplier evidence.",
+   "test": "Asked why a scanner still shows a CVE the vendor calls not affected, explain the justification and show how to pass the VEX file to the scanner.",
+   "see": [
+    "sbom",
+    "cve",
+    "purl"
+   ],
+   "topics": [
+    "websec",
+    "docker",
+    "devsecops"
+   ],
+   "roles": [
+    "support",
+    "solutions",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "solutions": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:vex"
+   ]
+  },
+  {
+   "id": "aspm",
+   "term": "ASPM (application security posture management)",
+   "full": "application security posture management",
+   "topic": "devsecops",
+   "match": [
+    "aspm",
+    "application security posture management"
+   ],
+   "local": false,
+   "short": "A platform that gathers the findings of many security scanners into one list, removes duplicates and ranks them by risk.",
+   "more": "It pulls results from SAST, DAST, SCA, container and cloud tools, maps them into one model, merges the same flaw found by several tools, links each finding to an application, an asset and an owner, and opens and tracks tickets against SLAs. ArmorCode, which sells one, names KEV, EPSS, reachability and business criticality as ranking inputs.",
+   "ex": "The same CVE reported by three scanners becomes one issue with three sources attached, routed to the team that owns the service.",
+   "vs": "A scanner finds flaws in one kind of target; ASPM sits above all the scanners and manages their findings. CSPM checks cloud settings, not application findings.",
+   "test": "Expect to design the integration: page through a scanner API, normalize, pick a duplicate key, and update one ticket per flaw on a rerun.",
+   "see": [
+    "sast",
+    "dast",
+    "dependency-scanning",
+    "remediation-sla",
+    "cspm"
+   ],
+   "topics": [
+    "devsecops",
+    "websec"
+   ],
+   "roles": [
+    "solutions",
+    "devops",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "less",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:aspm"
+   ]
+  },
+  {
+   "id": "cspm",
+   "term": "CSPM (cloud security posture management)",
+   "full": "cloud security posture management",
+   "topic": "devsecops",
+   "match": [
+    "cspm",
+    "cloud security posture management",
+    "security hub cspm"
+   ],
+   "local": false,
+   "short": "A tool that checks cloud account settings against security standards, such as public storage, a root user without MFA, or open admin ports.",
+   "more": "It runs continuous checks of settings, not code, against standards such as the CIS AWS Foundations Benchmark, and reports each failed control as a finding. On AWS the service is Security Hub CSPM; its controls include [IAM.9], MFA for the root user, and [S3.1], Block Public Access on S3 buckets. The fix is a configuration change, best made in the infrastructure code.",
+   "ex": "Security Hub CSPM's control [EC2.53] fails because a security group allows 0.0.0.0/0 to SSH.",
+   "vs": "ASPM manages findings from application scanners; CSPM finds risky cloud settings. Amazon Inspector scans workloads for known CVEs.",
+   "test": "Asked what posture tools check, name three settings and say how you would fix one in Terraform instead of by hand.",
+   "see": [
+    "aspm",
+    "amazon-inspector"
+   ],
+   "topics": [
+    "devsecops",
+    "aws-core"
+   ],
+   "roles": [
+    "solutions",
+    "devops",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "less",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:cspm"
+   ]
+  },
+  {
+   "id": "backporting",
+   "term": "Backporting (a security fix)",
+   "full": "",
+   "topic": "linux",
+   "match": [
+    "backport",
+    "backports",
+    "backported",
+    "backporting"
+   ],
+   "local": true,
+   "short": "Copying a security fix from a newer release of a package into the older version a Linux distribution ships, without changing that version's number.",
+   "more": "Distributions such as Red Hat keep a package at one version for the life of a release and apply fixes to it. Red Hat says tools that judge only by version number give false positives as a result. The distribution's advisory or VEX file says whether the shipped package is fixed.",
+   "ex": "Red Hat kept PHP 5.3 in RHEL 6 after upstream retired it, and backported the fix for CVE-2014-3670 into those PHP 5.3 packages.",
+   "vs": "An upgrade moves to a newer upstream version; a backport keeps the old version number with the fix inside.",
+   "test": "Asked why a scanner flags a RHEL package that is fully patched, explain backporting and point to the vendor's advisory.",
+   "see": [
+    "cve",
+    "package-manager",
+    "vex"
+   ],
+   "topics": [
+    "linux",
+    "websec",
+    "docker"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:backporting"
+   ]
+  },
+  {
+   "id": "purl",
+   "term": "purl (package URL)",
+   "full": "package URL",
+   "topic": "devsecops",
+   "match": [
+    "purl",
+    "purls",
+    "package url",
+    "package urls"
+   ],
+   "local": false,
+   "short": "A standard string that names one package version, such as `pkg:pypi/django@1.11.1`.",
+   "more": "The form is scheme, type, namespace, name, version, qualifiers and subpath. OpenVEX recommends it for naming products, and the OSV.dev API accepts it in a query, so tools can match the same package across sources without guessing from names.",
+   "ex": "`pkg:deb/debian/curl@7.50.3-1?arch=i386&distro=jessie` names one Debian build of curl for one architecture.",
+   "vs": "A CPE name identifies a product for NVD and is matched by name, which Grype's docs say can give false positives; a purl names a package in its own ecosystem.",
+   "test": "In an integration exercise, using the purl in the duplicate key shows you know how findings from two tools are matched.",
+   "see": [
+    "sbom",
+    "vex"
+   ],
+   "topics": [
+    "devsecops",
+    "websec"
+   ],
+   "roles": [
+    "support",
+    "solutions",
+    "data-ai"
+   ],
+   "imp": {
+    "support": "less",
+    "solutions": "less",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:purl"
+   ]
+  },
+  {
    "id": "showback",
    "term": "Showback",
    "full": "",
@@ -2587,7 +3178,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "short": "The system that controls and records a building's HVAC, fire, electrical, lighting and access systems.",
    "more": "NIST lists keeping conditions at setpoints, saving energy, recording history such as temperature and humidity, and alarming on equipment faults among its jobs. In a data center it also holds many meter points, which billing teams read.",
    "ex": "A supply air temperature rises above its setpoint, and the controller opens a valve or raises a fan speed; the BMS trends both values.",
-   "vs": "An EPMS watches the electrical system in far more detail; DCIM tracks the IT space inventory.",
+   "vs": "An EPMS watches the electrical system in far more detail; DCIM keeps the inventory of space, power, cooling and connections.",
    "test": "Name three kinds of points a BMS holds and what a setpoint is.",
    "see": [
     "epms",
@@ -2701,7 +3292,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "local": true,
    "short": "A time-series database that stores values from control systems over time.",
-   "more": "NIST defines it as a centralized database for analysis with statistical process control techniques. To save space, historians store a value only when it changes past a deadband (AVEVA PI's exception and compression, Ignition's deadband), and queries may interpolate across gaps.",
+   "more": "NIST defines it as a centralized database for analysis with statistical process control techniques. To save space, historians store a value only when it changes past a deadband (AVEVA PI's exception and compression tests, Ignition's deadband), and queries may interpolate across gaps.",
    "ex": "A kW tag set to store on change shows one value from 01:00 to 07:00; the meter's own interval data shows whether the load really held steady.",
    "vs": "A meter's interval data has one value per fixed interval; a historian may not.",
    "test": "Explain why a flat line in a historian may not be a steady load.",
@@ -2742,7 +3333,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "more": "Each value is the kWh used in one window, so the average kW is kWh divided by the window's hours. Utilities share it in 15-minute to monthly steps through Green Button. Billing checks count the intervals against the expected list, which changes on daylight saving days.",
    "ex": "A 15-minute value of 455 kWh is an average of 1,820 kW for those 15 minutes.",
    "vs": "A register read is a running total; interval kWh is the difference between two reads, times the multiplier.",
-   "test": "Say how many 15-minute intervals a New York meter has on November 1, 2026 (100).",
+   "test": "Say how many 15-minute intervals a meter on US Eastern time has on November 1, 2026 (100).",
    "see": [
     "kwh",
     "kw",
@@ -2796,7 +3387,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "imp": {
     "data-ai": "more",
-    "dc-capacity": "more"
+    "dc-capacity": "less"
    },
    "from": [
     "gaps-infra-2026-12-23:billing-demand"

@@ -193,6 +193,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topics": [
       "mkt-micron"
     ],
+    "local": true,
     "roles": [
       "data-ai",
       "dc-capacity"
@@ -489,6 +490,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topics": [
       "mkt-torc"
     ],
+    "local": true,
     "roles": [
       "solutions"
     ],
@@ -546,6 +548,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topics": [
       "mkt-torc"
     ],
+    "local": true,
     "roles": [
       "solutions"
     ],
@@ -811,6 +814,119 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ]
   },
   {
+    "id": "mvno",
+    "term": "MVNO",
+    "full": "mobile virtual network operator",
+    "topic": "mkt-hologram",
+    "topics": [
+      "mkt-hologram"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "MVNO"
+    ],
+    "short": "A company that sells mobile service without owning towers or spectrum: it buys access from network operators and adds its own platform, billing and support.",
+    "ex": "Hologram calls itself an IoT-focused MVNO that combines more than 550 carriers in 190+ countries behind one SIM (2026-12-02).",
+    "vs": "An MNO (mobile network operator) owns the towers, spectrum and core network; an MVNA buys airtime in bulk and resells it to MVNOs.",
+    "test": "Ask how the provider covers a country, by a local carrier deal or by permanent roaming, and whether its uptime promise holds there.",
+    "see": [
+      "euicc"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:mvno"
+    ]
+  },
+  {
+    "id": "euicc",
+    "term": "eUICC",
+    "full": "embedded universal integrated circuit card",
+    "topic": "mkt-hologram",
+    "topics": [
+      "mkt-hologram"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "eUICC",
+      "eSIM"
+    ],
+    "short": "A SIM that can hold several carrier profiles and download new ones over the air, so a device can change networks without a SIM swap.",
+    "ex": "Hologram's Hyper SIMs are eUICCs; its Conductor tool, in alpha on 2026-12-23, switches their profiles by rule when one fails.",
+    "vs": "A multi-IMSI SIM carries several identities loaded at the factory; adding a carrier later needs the device in hand (Hologram, 2026-12-11).",
+    "test": "Before you promise a carrier switch, check that the eUICC has room for the profile and that the device passed eUICC compatibility testing.",
+    "see": [
+      "sgp-32",
+      "mvno"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:euicc"
+    ]
+  },
+  {
+    "id": "sgp-32",
+    "term": "SGP.32",
+    "full": "GSMA eSIM IoT technical specification",
+    "topic": "mkt-hologram",
+    "topics": [
+      "mkt-hologram"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "SGP.32"
+    ],
+    "short": "The GSMA standard for managing eSIM profiles on IoT devices with no screen or user, run by the device owner through an eSIM IoT remote manager (eIM).",
+    "ex": "Version 1.3 is dated 2026-05-22, and device certification was not yet available in December 2026 (Hologram, citing GSMA, 2026-12-21).",
+    "vs": "SGP.02, the older machine-to-machine standard, ties profile management to the SIM provider's platform; SGP.22 is for phones, which assume a person and a screen.",
+    "test": "Ask whether the modem supports SGP.32, which needs a small app called an IPA in the device or the SIM, and who runs the eIM.",
+    "see": [
+      "euicc"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:sgp-32"
+    ]
+  },
+  {
+    "id": "lte-m-nb-iot",
+    "term": "LTE-M and NB-IoT",
+    "topic": "mkt-hologram",
+    "topics": [
+      "mkt-hologram"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "LTE-M",
+      "NB-IoT",
+      "Cat-M1"
+    ],
+    "short": "Two low-power cellular technologies made for IoT: LTE-M moves between towers and carries more data; NB-IoT uses the least power, for devices that stay put.",
+    "ex": "The GSMA counted 129 LTE-M and 140 NB-IoT commercial networks in November 2025, and the two reached 1 billion connections at the end of 2025 (cited by Hologram, December 2026).",
+    "vs": "LTE Cat-1 is faster, up to 10 Mbps, and supports voice, but uses more power.",
+    "test": "Match the radio to the device: a moving tracker suits LTE-M, a meter that stays put suits NB-IoT, and check that the country runs that network.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:lte-m-nb-iot"
+    ]
+  },
+  {
     "id": "ngc2",
     "term": "NGC2",
     "full": "Next Generation Command and Control",
@@ -850,6 +966,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topics": [
       "mkt-onebrief"
     ],
+    "local": true,
     "roles": [
       "bi-ae",
       "analyst"
@@ -882,6 +999,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topics": [
       "mkt-onebrief"
     ],
+    "local": true,
     "roles": [
       "bi-ae",
       "analyst"
@@ -934,6 +1052,115 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "see": [],
     "from": [
       "gaps-markets-2026-12-23:siprnet"
+    ]
+  },
+  {
+    "id": "technical-violation",
+    "term": "Technical violation",
+    "topic": "mkt-recidiviz",
+    "topics": [
+      "mkt-recidiviz"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "match": [
+      "technical violation",
+      "technical violations"
+    ],
+    "short": "Breaking a rule of probation or parole, such as missing a meeting or failing a drug test, without committing a new crime.",
+    "ex": "Over 110,000 state prison admissions in 2023 were for technical violations (CSG Justice Center).",
+    "vs": "A new-offense violation is a new crime committed while on supervision; either kind can lead to revocation, the end of supervision and a return to custody.",
+    "test": "When someone quotes a revocation rate, ask whether it counts technical violations, new crimes or both.",
+    "see": [
+      "new-court-commitment"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:technical-violation"
+    ]
+  },
+  {
+    "id": "early-discharge",
+    "term": "Early discharge",
+    "topic": "mkt-recidiviz",
+    "topics": [
+      "mkt-recidiviz"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "match": [
+      "early discharge"
+    ],
+    "short": "Ending a person's probation or parole before the full term, usually after a set time with no violations; the rules differ by state.",
+    "ex": "After Iowa changed its early discharge policy in July 2025, more than 3,000 people were granted early discharge, 22% more than under the old policy (Recidiviz, 2025 review).",
+    "vs": "Early release ends a prison stay sooner; early discharge ends supervision sooner.",
+    "test": "Ask for the state's criteria and the date each person became eligible, then compare that date with the discharge date.",
+    "see": [
+      "technical-violation"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:early-discharge"
+    ]
+  },
+  {
+    "id": "new-court-commitment",
+    "term": "New court commitment",
+    "topic": "mkt-recidiviz",
+    "topics": [
+      "mkt-recidiviz"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "match": [
+      "new court commitment",
+      "new court commitments"
+    ],
+    "short": "In BJS prison data, an admission of a person newly sentenced by a court, including people sent to prison from probation.",
+    "ex": "74% of state and federal prison admissions in 2023 were new court commitments (BJS, 2025-09).",
+    "vs": "A conditional release violator is a person returned to prison from parole or other post-prison supervision.",
+    "test": "Before calling admissions new crimes, ask where the state counts probation revocations.",
+    "see": [
+      "technical-violation"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:new-court-commitment"
+    ]
+  },
+  {
+    "id": "offender-management-system",
+    "term": "Offender management system",
+    "topic": "mkt-recidiviz",
+    "topics": [
+      "mkt-recidiviz"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "match": [
+      "offender management system",
+      "offender management systems"
+    ],
+    "short": "A corrections agency's main record system: each person's sentence, location, moves, programs and supervision.",
+    "ex": "Recidiviz says its Corrections Platform can replace or supplement a legacy offender management system, module by module (read 2026-12-23).",
+    "vs": "Analytics tools, such as most of Recidiviz's, read from the offender management system; the system itself is the record that staff update.",
+    "test": "Ask which system holds the sentence dates, and how often its data reach the analytics copy.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:offender-management-system"
     ]
   },
   {
@@ -1366,6 +1593,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topics": [
       "mkt-roo"
     ],
+    "local": true,
     "roles": [
       "analyst"
     ],
@@ -1774,6 +2002,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topics": [
       "mkt-appfire"
     ],
+    "local": true,
     "roles": [
       "solutions"
     ],
@@ -2070,7 +2299,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "VTNE"
     ],
     "short": "The national exam that most US states and Canadian provinces require before a veterinary technician can be credentialed; the AAVSB owns and runs it.",
-    "ex": "In 2025, 69.81% of Penn Foster's first-time takers passed, against 67.83% nationally (Penn Foster, citing AAVSB data, read 2026-12-23).",
+    "ex": "Penn Foster reports a 69.81% pass rate for its learners in 2025, against 67.83% nationally (citing AAVSB data, read 2026-12-23).",
     "vs": "The VTNE is an exam, not a license: the credential and its title, such as RVT, LVT or CVT, come from the state.",
     "test": "Give a program's first-time pass rate with its period, next to the national rate for the same period.",
     "see": [
@@ -2204,6 +2433,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topics": [
       "mkt-launchmetrics"
     ],
+    "local": true,
     "roles": [
       "solutions"
     ],
@@ -2240,7 +2470,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "share of voice"
     ],
     "short": "One brand's share of all the coverage, or all the media value, that a set of rival brands earned in the same period.",
-    "ex": "Against Nike alone, Polo Ralph Lauren's share of voice at the 2026 US Open was 53%: $5.3 million of $10.0 million MIV (our arithmetic from Launchmetrics' figures, edited 2026-11-30).",
+    "ex": "Against Nike alone, Polo Ralph Lauren's share of voice at the 2026 US Open was 53%: $5.3 million of $10.0 million MIV (worked out from Launchmetrics' figures, edited 2026-11-30).",
     "vs": "Share by voice splits one brand's value into celebrities, media, influencers, partners and owned media; share of voice compares brands.",
     "test": "Name the rival set and the dates first; a different set gives a different share.",
     "see": [],
