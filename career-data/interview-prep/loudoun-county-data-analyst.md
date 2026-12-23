@@ -133,12 +133,14 @@ Missing from the site: program evaluation methods (logic models, plan-do-study-a
 1. Loudoun County HR, "Navigating Our Hiring Process" (PDF), https://www.loudoun.gov/DocumentCenter/View/192800, created 2025-07-31, read 2026-12-23. employer page
 2. Loudoun County, "Prospective Employees", https://www.loudoun.gov/1057/Prospective-Employees, no date shown, read 2026-12-23. employer page
 3. Loudoun County, "HR Handbook, Chapter 2", https://www.loudoun.gov/DocumentCenter/View/81435, effective 2025-07-01, read 2026-12-23. employer page
-4. Loudoun County, "HR Handbook, Chapter 5", https://www.loudoun.gov/DocumentCenter/View/81438, revised 2025, read 2026-12-23. employer page
+4. Loudoun County, "HR Handbook, Chapter 5", https://www.loudoun.gov/DocumentCenter/View/81438, latest change shown approved 2026-04-07 (PDF created 2026-04-29), read 2026-12-23. employer page
 5. Loudoun County on GovernmentJobs, "Data Analyst" (job 27-00843), https://www.governmentjobs.com/careers/loudoun/jobs/5503455/data-analyst, posted 2026-10-05, Continuous; saved copy in career-data/jds/041 read 2026-12-23. employer page
 6. Loudoun County and SEIU Virginia 512, "Collective Bargaining Agreement, FY2026 to FY2028" (PDF), https://lfportal.loudoun.gov/LFPortalinternet/0/edoc/1970582/SEIU%20Final%20CBA%20Update.pdf, 2025, read 2026-12-23. employer page
 7. Loudoun County, news release on the adopted FY 2027 budget, https://www.loudoun.gov/CivicAlerts.aspx?AID=10535, 2026-04, read 2026-12-23. employer page
-8. Loudoun County, news release on the Crisis Receiving and Stabilization Center, https://www.loudoun.gov/CivicAlerts.aspx?AID=10883, 2026-09-21, read as a search summary 2026-12-23. employer page
-9. Loudoun County, "Board Vision and Strategic Goals", https://www.loudoun.gov/vision, vision updated 2024-12, read as a search summary 2026-12-23. employer page
+8. Loudoun County, news release on the Crisis Receiving and Stabilization Center, https://www.loudoun.gov/CivicAlerts.aspx?AID=10883, 2026-09-21, read 2026-12-23. employer page
+9. Loudoun County, "Board Vision and Strategic Goals", https://www.loudoun.gov/vision, vision approved 2024-12-03, read 2026-12-23. employer page
 10. Glassdoor, Loudoun County Virginia interview review, https://www.glassdoor.ca/Interview/Loudoun-County-Virginia-Interview-E228121-RVW90814174.htm, 2024-03, read as a search summary 2026-12-23. candidate report
 11. Glassdoor, Loudoun County Parks and Recreation interview review, https://www.glassdoor.ca/Interview/Loudoun-County-Parks-and-Recreation-Interview-E1324191-RVW88977210.htm, date not shown, read as a search summary 2026-12-23. candidate report
 12. This repository, evaluation report 041, ../reports/041-loudoun-county-2026-12-18.md, 2026-12-18, read 2026-12-23. other
+13. Loudoun County, "Crisis Receiving & Stabilization Center", https://www.loudoun.gov/CrisisCenter, no date shown (still says the center is "scheduled to open in October 2026"), read 2026-12-23. employer page
+14. Connections Health Solutions, "Leesburg" (the center's operator), https://connectionshs.com/leesburg, no date shown, read 2026-12-23. other

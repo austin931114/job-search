@@ -6728,10 +6728,9 @@ window.BEHAVIORAL = {
     }
    ],
    "model": [
-    "Situation: an outage or several broken jobs at the same time.",
+    "Situation: the urgent requests or problems that arrived at the same time, and what each would cost if it waited.",
     "Action: how you ranked them (safety, customer impact, deadline), what you said to each requester, and who you pulled in.",
-    "Result: the order you fixed them and the outcome.",
-    "In a data hall the order is usually: anything unsafe, then customer down, then degraded, then routine tickets, inside the priorities the ticket system sets."
+    "Result: the order you handled them and the outcome."
    ],
    "themeKey": "press",
    "follow": [

@@ -274,7 +274,7 @@
   ]);
   add('failed', [
     { q: "A test fails one run in ten. What do you do?", a: "Run it many times at the same commit to see how often it fails. Then look for what changes between runs: the time, the order of the tests, shared data, the network, two threads racing. Until it's fixed, mark it as flaky with an owner and a date rather than skip it quietly. DORA's advice is not to tolerate flaky tests, because people stop trusting a red build. [[dora-test]]" },
-    { q: "The job was killed, and there's no error message.", a: "Something outside the program ended it. Exit code 137 is 128 plus 9, a SIGKILL, often because the runner ran out of memory. A job that stops at the same minute each time hit its `timeout-minutes`, which is 360 unless the workflow sets another. So I compare the memory and the run time with the last good build. [[bash-exit g-syntax]]" },
+    { q: "The job was killed, and there's no error message.", a: "Something outside the program ended it. Exit code 137 is 128 plus 9, a SIGKILL, often because the runner ran out of memory. A job that stops at the same minute each time hit its `timeout-minutes`, which is 360 minutes unless the workflow sets another value. So I compare the memory and the run time with the last good build. [[bash-exit g-syntax]]" },
     { q: "How would you make a failed run explain itself?", a: "Print the versions of the tools at the start, check needed variables early and stop with a clear message, and keep the test reports as artifacts. In GitHub Actions, a step with `if: failure()` runs only when an earlier step failed, so it can upload the logs exactly when you need them. [[g-expr g-artifacts]]" }
   ]);
   add('post', [

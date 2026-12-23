@@ -8,15 +8,18 @@
 **Sources:** 9 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 2 1point3acres or other Mandarin posts, 2 other candidate reports, 5 employer pages, 7 news and other (13 candidate reports in all, 4 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Lumen publishes its steps and its Vervoe rule; the 13 reports (read as search summaries or snippets) are mostly India-based Java roles and other Lumen jobs, none for this title or team.
+**Process in one line:** for some roles a Vervoe skills assessment, due within 3 days of applying, then a recruiter pre-screen and hiring manager interviews by video, over several weeks (Lumen's own pages); software engineer reports add 1 to 3 technical rounds and a panel (candidate reports only; none for this title).
+**Study first:** [Online tests](../../site/subject.html?id=tests), [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools)
+**Biggest risk:** missing the Vervoe assessment: if one is assigned, only candidates who complete it are considered, and Lumen asks for it within 3 days of applying, so about 2026-12-25.
 
 ## The 15-minute version (More important)
 
-- Do the Vervoe assessment now. Lumen says some roles use a Vervoe skills assessment, to be finished as soon as possible and "at latest within 3 days of your application date" (as of 2026-12-23; [2]). You applied on 2026-12-22 (tracker), so the window ends about 2026-12-25. Look for the separate email with the link, spam folder included. If a Vervoe is assigned, only candidates who complete it stay in consideration ([2]).
-- Vervoe format: tasks that copy the job, mixing video answers, written answers, multiple choice and code; Vervoe technical tests usually take about 40 minutes (vendor; [6]). Lumen scores answers against what its leaders and experts set as a great answer, never on looks, accent or time used ([2]).
+- Do the Vervoe assessment now. Lumen says some roles use a Vervoe skills assessment, to be finished as soon as possible and "at latest within 3 days of your application date" (as of 2026-12-23; [2]). You applied on 2026-12-22 (tracker), so the window ends about 2026-12-25. If an assessment is required, Lumen sends "additional communication after applying" with the instructions ([2]), so check your email, spam folder included. If a Vervoe is assigned, only candidates who complete it stay in consideration ([2]).
+- Vervoe format: tasks that copy the job, mixing video answers, written answers, multiple choice and code; Vervoe's standard technical test takes about 40 minutes, and a longer version with a bigger code challenge about 1.5 hours (vendor; [6]). Lumen scores answers against what its leaders and experts set as a great answer, never on looks, accent or time used ([2]).
 - After Vervoe: a recruiter asks basic pre-screening questions, then the hiring manager asks skill and behavior questions, by video (as of 2026-12-23; [3]). Software engineer reports add one to three technical rounds and a panel ([13]) [candidate reports only].
 - The one thing to practice: a 3-minute demo story of a prototype you built fast with Claude Code or Copilot, and exactly how you checked the AI's code (report 096). Also review data structures and algorithms in Python: the posting asks for strong computer science fundamentals (as of 2026-12-21; [1]).
 - For "why Lumen": the chief technology and product officer wants new product development to take half the time, and engineers already use GitHub Copilot with OpenAI and Anthropic models (as of 2026-03-18; [8]).
-- If pay comes up: give the same number you gave on the form (see the tracker note).
+- If pay comes up: give the same number you gave on the form (see the tracker note). Lumen's posted base range for Virginia is $73,013 to $97,350 (as of 2026-12-23; [1]).
 
 ## Interview steps, in order (More important)
 
@@ -24,7 +27,7 @@ Typical: a Vervoe assessment for some roles, a recruiter pre-screen, then hiring
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Vervoe skills assessment | Online, on demand; video, written, multiple choice and code tasks; about 40 minutes for Vervoe technical tests; due within 3 days of applying | No live person; scored against answers Lumen's experts set, and Talent Acquisition audits the scoring | Skills for the job; Lumen's examples are decision making, Excel, data analysis and communication | [2] [3] employer pages; [6] [7] vendor |
+| 1 | Vervoe skills assessment | Online, on demand; video, written, multiple choice and code tasks; about 40 minutes for Vervoe's standard technical test (about 1.5 hours for a longer one); due within 3 days of applying | No live person; scored against answers Lumen's experts set, and Talent Acquisition audits the scoring | Skills for the job; Lumen's examples are decision making, Excel, data analysis and communication | [2] [3] employer pages; [6] [7] vendor |
 | 2 | Recruiter pre-screen | Video or phone | Recruiter | Basic pre-screening questions | [3] employer page |
 | 3 | Technical round(s) | 1 to 3 rounds, by video | Engineers | Coding, OOP and Java basics, data structures (India reports); conversational Java with no live coding (one 2024 report) | [13] [15] [16] candidate reports |
 | 4 | Hiring manager or panel | Video; a two-hour panel in one 2025 internship report | Hiring manager and team | Skill and behavior questions, communication | [3] employer page; [12] [13] |
@@ -35,7 +38,7 @@ Candidates who describe an "AI interview" first are most likely describing the V
 ## What each round tests, and how to prepare (More important)
 
 ### Vervoe skills assessment (More important)
-- What Lumen says: it shows how your skills fit the basic skills of the job; the link comes in a separate email after you apply; a score is reused for six months for the same assessment; it does not use facial recognition (as of 2026-12-23; [2]). The step asks for real-life examples from your experience (as of 2026-12-23; [3]).
+- What Lumen says: it shows how your skills fit the basic skills of the job; the instructions come in "additional communication after applying"; a score is reused for six months for the same assessment; it does not use facial recognition (as of 2026-12-23; [2]). The step asks for real-life examples from your experience (as of 2026-12-23; [3]).
 - What Vervoe says: tasks copy the job and skip company-specific knowledge unless it is essential; technical tests mix multiple choice, code snippets, video responses and a couple of code challenges; the employer can set a time limit per question or per test; a computer works better than a phone; reviews take 1 to 4 weeks (vendor; [6] [7]).
 - Reported: a 2023 Talent Analyst called the video interview plus assessment unrelated to the job; a 2024 senior sales candidate found it impersonal but said it gathered more relevant information than an HR screen; a November 2024 candidate said it had improved (as of 2024-11; [14]) [candidate reports only, 3 of 13, none for engineers]. A Lumen software engineer intern test on 1point3acres had programming tasks, one of them a Python data-interpretation task, plus behavioral questions (date and platform not visible; [17] [18]) [candidate reports only, 2 of 13].
 - Likely tasks for this role [inferred from JD]: a short coding task in Python, Java, JavaScript or TypeScript; reading or fixing a code snippet; a video answer on how you use AI coding tools and check their output; a written answer on turning a business need into a prototype.
@@ -66,7 +69,7 @@ Candidates who describe an "AI interview" first are most likely describing the V
 ## Values and the behavioral round (More important)
 
 - The Lumen 8 behaviors: Teamwork, Trust, Transparency, Clarity, Courage, Customer Obsession, Growth Mindset, Respect (as of 2026-12-23; [4]). The posting says they guide how people work together and make decisions (as of 2026-12-21; [1]).
-- Lumen's fairness audit of the Vervoe step lists dimensions such as adaptability, communication, drive and initiative, team orientation and willingness to learn (as of 2026-12-23; [2]).
+- Lumen's fairness audit of the Vervoe step lists dimensions such as adaptability, communication, drive and initiative, team orientation and willingness to learn, plus five personality scales (as of 2026-12-23; [2]).
 - Style: skill and behavior questions from the hiring manager ([3]); STAR fits [inferred from [3]].
 - Stories to have ready (headings from story-bank.md):
   - [Agentic] Human-in-the-loop LLM agent at Proptimal: an AI prototype with a person in the loop (Courage, Customer Obsession).

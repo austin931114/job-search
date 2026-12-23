@@ -627,8 +627,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Amazon Linux 2 support ended on June 30, 2026, with no extension, and Amazon Linux 2023 is supported until June 2029. Amazon Linux 2027 has been a preview since September 2026, with SELinux enforcing, as \"SELinux and AppArmor (basics)\" explains.",
-          "Ubuntu 26.04 LTS (April 2026) brought sudo-rs, Rust coreutils, chrony with NTS, Dracut and APT 3.1 without apt-key; \"Amazon Linux or Ubuntu: what matters\" compares the two.",
+          "Amazon Linux 2 support ended on June 30, 2026, so it no longer gets standard security updates, and Amazon Linux 2023 is supported until June 2029. Amazon Linux 2027 has been a preview since September 2026, with SELinux enforcing, as \"SELinux and AppArmor (basics)\" explains.",
+          "Ubuntu 26.04 LTS (April 2026) brought sudo-rs, Rust coreutils (with `cp`, `mv` and `rm` still from GNU), chrony with NTS on new installs, Dracut and APT 3.1 without apt-key; \"Amazon Linux or Ubuntu: what matters\" compares the two.",
           "systemd 259 (December 2025) keeps the journal on disk by default; Amazon Linux 2023 has systemd 252, so the older rule in \"Logs: journalctl, /var/log and app logs\" still applies there."
         ],
         "tier": "more"
@@ -641,7 +641,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "systemd 258 (September 2025) removed cgroup v1, and systemd 260 (March 2026) removed SysV init scripts; Ubuntu 26.04 is the last Ubuntu that runs them. An old service that starts from `/etc/init.d` needs a unit file on newer systems.",
-          "Debian 13 (August 2025) keeps /tmp in RAM and cleans old files from /tmp and /var/tmp on new installs, so a file left there may be gone after a reboot."
+          "Debian 13 (August 2025) keeps /tmp in RAM (a tmpfs), as Ubuntu 26.04 does, so files there are gone after a reboot. On new installs Debian also deletes files in /tmp 10 days after their last use and files in /var/tmp after 30 days."
         ],
         "tier": "less"
       }
@@ -894,7 +894,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Ephemeral values and write-only arguments (Terraform 1.10 and 1.11, OpenTofu 1.11) keep secrets out of state.",
           "Terraform 1.16 (August 2026) allows import blocks in child modules, and 1.17 (October 2026) is the newest (as of December 2026).",
-          "CDK for Terraform was deprecated on December 10, 2025, and HCP Terraform's legacy free plan ended on March 31, 2026, when organizations still on it moved to the newer free tier."
+          "HashiCorp stopped maintaining CDK for Terraform on December 10, 2025 and archived its code, and HCP Terraform's legacy free plan ended on March 31, 2026, when organizations still on it moved to the newer free tier."
         ],
         "tier": "less"
       }
@@ -910,7 +910,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Terraform license", "url": "https://github.com/hashicorp/terraform/blob/main/LICENSE", "why": "BUSL 1.1." },
       { "title": "Terraform S3 backend", "url": "https://developer.hashicorp.com/terraform/language/backend/s3", "why": "`use_lockfile` and the deprecated DynamoDB locking." },
       { "title": "HCSEC-2026-64", "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844", "why": "The CI security issue and the HCP Terraform suspension, December 2026." },
-      { "title": "CDK for Terraform repository", "url": "https://github.com/hashicorp/terraform-cdk", "why": "Its end on December 10, 2025." },
+      { "title": "CDK for Terraform repository", "url": "https://github.com/hashicorp/terraform-cdk", "why": "No more maintenance from December 10, 2025." },
       { "title": "HashiCorp: HCP Terraform's free tier", "url": "https://www.hashicorp.com/blog/continuing-hcp-terraform-s-enhanced-free-tier-experience", "why": "The legacy free plan's end on March 31, 2026." },
       { "title": "OpenTofu: supply chain advice", "url": "https://opentofu.org/blog/supply-chain-26-12-05/", "why": "Relying on lock files." },
       { "title": "Terraform 1.16", "url": "https://www.hashicorp.com/blog/terraform-116-completes-actions-lifecycles-and-brings-imports-into-child-modules", "why": "Imports in child modules." }

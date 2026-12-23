@@ -309,6 +309,8 @@ There is no candidate report for Custody Product Operations. The only nearby rep
 - Whether a Vault launch is planned or already happened in 2025 or 2026 could not be checked after the search limit.
 - The Help Center facts are from a search summary; the page itself refused automated reads.
 
+**Review 2026-12-23.** Nothing in this section was found wrong. Confirmed on 2026-12-23: the job is still open on Greenhouse, first published 2026-12-11, base $95,030 to $111,800, with the limit of 3 applications within a 6-month period; the board files it under the Finance & Accounting department and the Institutional team, which supports the point that no CodeSignal applies, since that test is only for Product, Engineering and Design (https://boards-api.greenhouse.io/v1/boards/coinbase/jobs/8477722, read about 16:10). The 2025 Senior Associate posting is Job P74526, posted 2025-11-14 by the page's data and removed 2025-11-24, with the duties, 5+ years and $130,900 to $154,000 given above (https://www.builtincolorado.com/job/senior-associate-custody-product-operations/7706112, read 2026-12-23). Not re-checked: the Glassdoor snippet in [35] (Glassdoor still refused reads) and the Help Center facts in [37] (the page still refused reads on 2026-12-23).
+
 ---
 
 ## 5. Comcast (FreeWheel), Data Engineer 2, Reston, VA (tracker row 5, score 4.0, Applied about 2026-12-15)

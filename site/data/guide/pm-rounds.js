@@ -469,7 +469,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Prompt 9: an app store, with the database choice",
         "tier": "less",
-        "p": "Reported prompt: design an app store, including the database choice, its structure and why (Snowflake, 2026). The interviewer asked for the tables and the reason for each store, so spend half the time on the data. The design round guide's topic The tables behind an app: keys, links and one rule has the method; this is the app store worked through."
+        "p": "Reported prompt: design an app store, including the database choice, its structure and why (Snowflake, 2026). So spend half the time on the data: the tables, and why each kind of data sits in its store. The design round guide's topic The tables behind an app: keys, links and one rule has the method; this is the app store worked through."
       },
       {
         "code": "Assumed numbers\n  apps                2,000,000\n  users               500,000,000\n  downloads           100,000,000 a day = about 1,157 a second, about 3,500 at a 3x peak\n  average download    50 MB: 100,000,000 x 50 MB = 5 PB a day, a job for a CDN\n  paid downloads      2% = 2,000,000 purchases a day = about 23 a second\n  stored app files    2,000,000 apps x 5 versions x 50 MB = 500 TB in object storage"
@@ -512,7 +512,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "Reports for developers",
               "A data warehouse",
-              "Large scans by day and country, kept off the main database. At Snowflake, expect a question on this part."
+              "Large scans by day and country, kept off the main database. Snowflake sells a data warehouse, so this part may draw questions."
             ]
           ]
         }

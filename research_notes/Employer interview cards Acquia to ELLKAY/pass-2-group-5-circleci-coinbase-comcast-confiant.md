@@ -335,6 +335,8 @@ None. The card says the three reports are all negative in tone; today's summarie
 - No support report and no question for any Confiant role exists in anything I could reach.
 - Blind and Reddit were not searched by name for Confiant.
 
+**Review 2026-12-23.** Nothing in this section was found wrong. The review found one claim in the card that no source supports: "optional monthly gatherings in New York City" is not in the posting text, and the card now drops it (Ashby posting API with compensation, https://api.ashbyhq.com/posting-api/job-board/confiant?includeCompensation=true, read 2026-12-23). The same API shows the job still listed, remote and published 2026-12-21, with two pay tiers: Support Engineer III $85K to $160K and Support Engineer IV $100K to $180K. The card's slow-contact line now gives the roles and dates of the two reviews behind it (Jr Engineer, May 2024; Detection Engineer, October 2023). The three Glassdoor reviews could not be re-read, because Glassdoor refused direct reads, and 1point3acres still returned HTTP 404 for Confiant (https://www.1point3acres.com/interview/company/confiant, 2026-12-23).
+
 ---
 
 ## 5. Not searched or not readable (all four employers)

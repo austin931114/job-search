@@ -188,6 +188,15 @@ Backblaze prints the loop in the posting: four conversations (recruiter, hiring 
 - B2 Neo's launch date rests on one news snippet; the CRO and SVP details rest on snippets.
 - The 2025 restructuring headcount: not found.
 
+### Review 2026-12-23
+- Reqs and pay: confirmed through the Greenhouse board API (https://boards-api.greenhouse.io/v1/boards/backblaze/jobs?content=true, read 2026-12-23). Req 342 ($99,000 to $108,000 base) and req 370 ($128,000 to $144,000) are both listed, first published 2026-11-18, with the same text and the same four conversations; the Manager, Solutions Engineer and VP, Solutions Engineering postings are listed too. The card matches tracker row 8.
+- B2 Overdrive [S32]: the release, read in full 2026-12-23, says from $15 per TB, for multi-petabyte customers through sales, with unlimited free egress to GPU clouds and HPC clusters and private networking to the customer's own systems. It does not say that one rate covers storage, reads, writes and egress, so that wording was wrong.
+- Leadership [S28, S29]: a trade newsletter's copy of the CRO release (2026-04-15, read 2026-12-23; link left out because it carries the executive's name) confirms that B2 grew 26% in 2025, the first eight-figure contract and the SVP of Engineering hire dated 2026-01-06, but gives no new title for the previous CRO. "Chief enterprise sales officer" is unconfirmed; S29's headline says only that Backblaze "doubles up on sales chiefs". S28's title and link carried the new CRO's name, so S28 now points to the Business Wire copy.
+- Lawsuits [S36, S37]: the Rosen Law Firm page (read 2026-12-23) shows status "Investigation" with no class period and no filing date, so "a securities class action covers 2020-04-25 to 2025-04-25" was wrong. The Morpheus report (read 2026-12-23) is dated 2025-04-24, discloses a short position and cites the two former employees' suits of October 2024.
+- SDxCentral [S31], read in full 2026-12-23: dated 2026-06-25; B2 Neo launched in late February 2026, and the CoreWeave deal is $335M and multi-exabyte. That the deal is the largest in Backblaze's history and that its final value depends on usage still rest on S30, a search summary (paywall redirect on 2026-12-23).
+- Glassdoor [S38]: the 25-day average, the "17 interviews, 71% positive" figures and the Python report were not found again in searches on 2026-12-23, and Glassdoor refused direct reads. A search summary of another Glassdoor page showed 79% positive and 2.7 difficulty. Treat all of them as unverified [candidate reports only].
+- Other postings [S23]: the AI Specialist and Executive Program Lead posting asks for your own 90-day plan for the role; it does not call it a presentation (read 2026-12-23).
+
 ---
 
 ## 3. BaubleBar: Analytics Engineer - Remote (row 61, score 4.1)
