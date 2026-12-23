@@ -40,26 +40,25 @@ Typical: 3 to 5 rounds. A marketing hire had an offer about a week after a 15-mi
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- What they probe: background and logistics. Reported (undated): "Tell me about your development background"; depth not reported ([15]) [candidate reports only].
-- For this job [inferred from JD]: pay ($90,000 to $120,000 base plus a bonus program and equity, posted), remote or Rosslyn, start date, and possibly clearance (as of 2026-12-23; [1]).
-- Your angle: give the clearance answer from the 15-minute version, and open with the data side of revenue operations: dashboards, data models, data quality, integrations.
+- What they probe: background and fit. Reported: tell me about yourself, in a casual talk about your projects and career goals with no curve balls (Marketing, 2020-11); your experience and why you fit, where one interviewer kept cutting the candidate off (Office Manager, 2024-10-22); your development background (Senior Software Engineer, posted 2026-03-30 about an older interview). Depth not reported (as of 2026-12-23; [15]) [candidate reports only].
+- For this job [inferred from JD]: pay ($90,000 to $120,000 base plus a bonus program and equity, posted), remote or Rosslyn, start date, hours, and possibly clearance (as of 2026-12-23; [1]).
+- Your angle: if clearance comes up, ask whether any part of the job needs classified access and settle it on this call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth)); then open with the data side of revenue operations: dashboards, data models, data quality, integrations.
 
 ### Hiring manager (More important)
-- What they probe: Interview Query's guide, built on one software engineer report, says the manager and team rounds focus on long-term fit and expectations more than algorithmic coding (as of 2026-12-23; [16]) [candidate reports only].
+- What they probe: fit and expectations. Reported (Data Analyst, 2025-02-18): HR and hiring manager interviews mostly about fit, with plenty of time for your questions, and "What is your experience in defense and avionics?" Interview Query's guide, which retells one software engineer report, says these rounds weigh long-term fit more than coding (as of 2026-12-23; [15] [16]) [candidate reports only].
 - Likely question [inferred from JD]: "Our CRM is in Monday.com. How would you decide whether and how to move to Salesforce?" Likely chain: what you audit first; how you keep closed deals and activity history; the cutover and training plan; how you measure adoption.
 - Likely question [inferred from JD]: "Tell me about a time you got a team that did not report to you to change how they work." Likely chain: what the resistance looked like; the data you used; what you would do differently. The posting asks you to influence "sales teams without direct reporting authority" ([1]).
 - Your angle: the cover letter was required, so expect it to open the talk. Use [Leadership] Technical lead and product owner at Proptimal for influence, and [Standards] Normalized CVE database at CrowdStrike for a data model many teams rely on.
 
-### Team panel or exercise (More important)
-- Reported (software engineer, 2021): a take-home to build a small HTTP echo service in Flask; a 2024 reviewer called the take-home the most interesting part; whether a later round discussed it was not reported (as of 2026-12-23; [15]) [candidate reports only].
-- On the site, for this job family at other employers: a case in 16 of 21 process descriptions, a take-home in 9, a walkthrough in 7, a timed SQL or Excel test in 1 (as of 2026-12-23; [21]).
+### Case study, take-home or team panel (More important)
+- Reported (Data Analyst, 2025-02-18): a case study on materials Shift5 provided, with conclusions presented to the team and a deliverable. Reported (Field Engineer, 2024-07-26): homework for the second interview, then a technical panel of several people; the homework was the most interesting part. Follow-up questions not described (as of 2026-12-23; [15]) [candidate reports only].
 - Likely prompt [inferred from JD]: "Build the first pipeline dashboard for leadership in Tableau. What is on it?" Likely chain: stage definitions and exit criteria; weighted versus category forecast; aging deals; how long federal cycles distort win rate; where the data comes from.
 - Likely prompt [inferred from JD]: "How would you track a federal opportunity from capture to award in the CRM?" Likely chain: qualification gates and probability of win; the contract vehicle and the prime or subcontract role; GovWin and SAM.gov as sources; the handoffs to Contracts and Finance.
 - Likely prompt [inferred from JD]: "Write the SLA for marketing-to-sales handoffs." Likely chain: what counts as a qualified lead; the response time; what happens on a breach; the report that shows it.
 - Your angle: [Automation] Validation automation at Stampin' Up! for data integrity, and [Reporting] KPI dashboards for Aden for leadership reporting.
 
 ### Final with a senior leader (Less important)
-- Reported: a final with the chief executive (2024) or an engineering executive; "Why do you want to work here?", with an implied follow-up on how you feel about working at a defense contractor (2020); one follow-up implied (as of 2026-12-23; [15] [16]) [candidate reports only].
+- Reported: a final with the chief executive (Marketing, 2020-11, about 30 minutes, offer right after; Field Engineer, 2024-07-26) or an engineering executive (Software Engineer, 2025-02-14). In that 2025 loop the candidate was asked why they want to work here, which they read as how they feel about working at a defense contractor; follow-ups not described (as of 2026-12-23; [15] [16]) [candidate reports only]. The CEO since 2026-01 is Toby Magsig ([10] [12]).
 - Your angle: why defense and vehicle data, what the NGC2 award means for the revenue process, and the mission line on the careers page ([4] [13]).
 
 ## Values and the behavioral round (Less important)

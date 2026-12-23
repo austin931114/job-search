@@ -52,7 +52,7 @@ Take-home: not reported. Interviews are never by text message or chat app (as of
   - Questions mostly about your own past projects, in detail, plus some Python coding problems (date not shown; [11]) [candidate reports only, 1 of 8].
   - A 2025 data scientist was asked about Python and SQL, visualization tools, and the properties of models such as ARIMA and random forest (as of 2025; [11]) [candidate reports only, 1 of 8].
   - After presenting model results, a candidate was asked what business strategy they recommend (date not shown; [11]) [candidate reports only, 1 of 8].
-  - An AI engineer intern had behavioral calls and no coding (as of 2026-12-16; [12]) [candidate reports only, 1 of 8].
+  - An AI engineer intern had a recruiter call, then two behavioral calls with the manager and team members that held some technical questions and no coding (page updated 2025-10; [12]) [candidate reports only, 1 of 8].
 - Likely questions [inferred from JD]: how you would build and test a chatbot over policy documents for member service staff; how you catch and reduce wrong answers; what you monitor once it is live; when an agent is worth it over a fixed flow; how you keep member data out of prompts and logs; what you do when evaluation scores drop after a model upgrade.
 - Know the new names: Azure AI Foundry is now Microsoft Foundry, content filters are now "guardrails", and the classic Foundry agents retire on 2027-03-31 (as of 2026-12-16; [15]).
 - Follow-up depth: one report says the project questions went into detail (date not shown; [11]) [candidate reports only, 1 of 8]. Expect "why this design", "how did you measure it" and "what would you change" on each project [inferred from JD].

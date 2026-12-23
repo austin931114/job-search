@@ -98,6 +98,7 @@ Typical: 4 stages, per the careers page and its US version (as of 2026-12-23; [3
 - Scale: the careers page says 120k+ caseworkers, 65m+ people supported, 250+ staff and 5 offices; US roles are remote-first, and staff may work from abroad up to six weeks a year (as of 2026-12-23; [3]). The July 2026 figure was 75,000+ workers at 130+ agencies ([7]).
 - US build-out: 34 open roles on 2026-12-23, including this role and a Senior Customer Success Manager (US), both posted 2026-12-22; Founding Account Managers for the East and West Coast (2026-11-13); Senior Founding Account Managers (2026-11-20); a Strategic Account Executive (2026-12-11); a US Compliance Analyst (2026-12-11) ([2]). The many "founding" roles suggest a new US team, so expect questions on building playbooks from scratch [inferred from [2]].
 - Leadership and money: CEO and founder Alex Stephany ([12]); investors named in the posting include the founders of Booking.com, Calm, Shazam and Dropbox ([1]); no 2025 or 2026 funding round found ([11]). Beam ended its original model of crowdfunding job training for homeless people and moved to government funding ([6]). UK councils kept buying in 2026, for example Ealing, Epping Forest and North Somerset ([10]).
+- Launches: Beam brought Notes, Interpret and Talk to Australia, with Melbourne as its Asia-Pacific office (as of 2026-04-30; [19]; added 2026-12-23, review).
 
 ## Five questions to ask (More important)
 
