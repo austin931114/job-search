@@ -51,12 +51,17 @@ Prep.ready(function (R) {
   function nDone(list) { return list.filter(function (id) { return M.done(id); }).length; }
   function ask(list) { return '<ul>' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
   var sure = '<div class="card"><h2>Where this comes from</h2><p>' + esc(j.sure) + '</p></div>';
+  // A short plan for this job, for when the interview is close: its time left is the last one picked, else 1 day.
+  var lastPick = SP.last(), soon = lastPick && SP.time(lastPick.time) ? lastPick.time : '1d';
+  function planOf(k) { return SP.href({ job: j.id, kind: k, time: soon, role: j.role }); }
+  var plans = '<div class="card plan-pick"><h2>Is the interview in 2 days or less?</h2><p>Open a short plan instead: timed blocks to do in order, the most asked first.</p><div class="chips">' +
+    window.PLANS.kinds.map(function (k) { return '<a href="' + esc(planOf(k.id)) + '">' + esc(k.name) + '</a>'; }).join('') + '</div></div>';
 
   // ------------------------------------------------------------ the rounds of one job
   if (!r) {
     var first = j.rounds.filter(function (x) { return x.kind !== 'recruiter' && x.id !== 'test'; })[0], call = j.rounds.filter(function (x) { return x.kind === 'recruiter'; })[0];
     main.innerHTML = '<p class="crumb"><a href="index.html">All jobs</a></p><h1>' + esc(j.name) + '</h1><p class="lead">' + esc(j.about) + '</p>' +
-      '<p class="small muted">Also for: ' + esc(j.also.join(', ')) + '</p>' +
+      '<p class="small muted">Also for: ' + esc(j.also.join(', ')) + '</p>' + plans +
       '<h2>Which round is next?</h2><ol class="rounds">' + j.rounds.map(function (x) {
         var sh = M.sheet(j.id, x.id), more = ids(sh, 'more'), n = nDone(more);
         return '<li class="card"><a class="over" href="' + esc(M.sheetHref(j.id, x.id)) + '"><h3>' + esc(sh.name) + '</h3></a>' +
@@ -96,7 +101,7 @@ Prep.ready(function (R) {
     (r.also.length ? '<p class="small">The same interview may include: ' + r.also.map(function (id) { var a = M.sheet(j.id, id); return '<a href="' + esc(M.sheetHref(j.id, id)) + '">' + esc(a.name) + '</a>'; }).join('; ') + '.</p>' : '') +
     '<section class="card prio" id="sheet"><div class="spread"><h2>Study sheet</h2><span class="small muted" id="count"></span></div>' +
     '<div class="bar" id="bar" role="progressbar" aria-label="Important subjects done" aria-valuemin="0" aria-valuemax="' + more.length + '"><span style="width:0"></span></div>' +
-    '<div class="row go"><span id="next"></span><a class="btn" href="' + esc(M.quizHref(more, 20, at)) + '">Mixed quiz: 20 questions</a></div>' +
+    '<div class="row go"><span id="next"></span><a class="btn" href="' + esc(M.quizHref(more, 20, at)) + '">Mixed quiz: 20 questions</a><a class="btn" href="' + esc(planOf(SP.kindOf(j.id, r.id))) + '">Short on time? A plan</a></div>' +
     '<p class="small muted">Say it out loud first. If you can do what the line says, tick it and go on. A tick stays for other interviews too.</p>' + groups + '</section>' +
     (r.ask.length ? '<div class="card"><h2>Ask the recruiter</h2>' + ask(r.ask) + '</div>' : '') +
     '<div class="card"><h2>Right before the call</h2><div class="row">' + before.join('') + '</div></div>' +

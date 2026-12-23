@@ -200,6 +200,8 @@
     o.role = (SM().job(o.job) || {}).role;
     return o;
   }
+  // The kind of plan that covers a round of a family (the first kind that lists it), for the links from a study sheet.
+  function kindOf(fam, round) { return (PL().kinds.filter(function (k) { return split((PL().rounds[fam] || {})[k.id]).indexOf(round) >= 0; })[0] || kind('tech')).id; }
   // The steps of block b: a piece of a subject to learn, a quiz on some subjects (n questions), or these question ids again.
   function stepHref(o, b, p, hash) { return P().href('subject.html' + (hash || ''), 'id=' + p.id + ctx(o, b.num) + (p.of > 1 ? '&part=' + p.part : ''), o.role); }
   function quizHref(o, b, ids, n) { return P().href('quiz.html', 'subjects=' + ids.join(',') + '&count=' + n + '&start=1' + ctx(o, b.num), o.role); }
@@ -245,6 +247,6 @@
   window.StudyPlan = {
     kind: kind, time: time, card: card, cardText: cardText, cardFile: cardFile, sheets: sheets, pool: pool, inKind: inKind, ranked: ranked,
     itemsOf: itemsOf, parts: parts, pieces: pieces, pack: pack, build: build, href: href, ctx: ctx, here: here, key: key, done: done, tick: tick,
-    stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, after: after, last: last, remember: remember, name: name, missed: missed, split: split
+    kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, after: after, last: last, remember: remember, name: name, missed: missed, split: split
   };
 })();
