@@ -23,7 +23,8 @@
     "n-vdso": { t: "man page: vdso(7)", u: "https://man7.org/linux/man-pages/man7/vdso.7.html" },
     "k-kthreads": { t: "Linux kernel docs: Reducing OS jitter due to per-cpu kthreads", u: "https://docs.kernel.org/admin-guide/kernel-per-CPU-kthreads.html" },
     // Added by the review on 2026-12-23.
-    "k-dpath": { t: "Linux kernel source: fs/d_path.c (a deleted file's path gets \" (deleted)\")", u: "https://raw.githubusercontent.com/torvalds/linux/master/fs/d_path.c" }
+    "k-dpath": { t: "Linux kernel source: fs/d_path.c (a deleted file's path gets \" (deleted)\")", u: "https://raw.githubusercontent.com/torvalds/linux/master/fs/d_path.c" },
+    "m-setbuf": { t: "man page: setbuf(3) (files are block buffered, stderr is not buffered)", u: "https://man7.org/linux/man-pages/man3/setbuf.3.html" }
   });
   G.topicGroups.push({ id: "inside", title: "Inside Linux: what SRE screens ask" });
   G.topics = G.topics.concat([

@@ -17,7 +17,7 @@
 - Nothing is known about Ethicrithm's own interviews: no hiring page, no Glassdoor page, no candidate report, no news (as of 2026-12-23; [1] [2] [3]).
 - The job mirrors Palantir's own Deployment Strategist: workshops with client staff, find the datasets that matter, decide how Foundry solves the problem, drive adoption through training, measure the value (as of 2026-12-22; [1]; Palantir, not Ethicrithm: [6]).
 - So practice Palantir's core round, decomposition: take a vague operational problem, define success, find causes, name the datasets and joins, write a query that tests your idea, then plan a pilot (as of 2025; [8]; Palantir, not Ethicrithm) [candidate reports only, 1 of 1 detailed].
-- Biggest gap: no Foundry experience, and the form asked about it (report 098; tracker note). Honest answer: "Foundry would be new to me." Then the closest work: Spark pipelines into Synapse, data modeling, and the Proptimal product owner role, plus what you have done to learn Foundry since (Palantir offers free courses and a free Developer Tier, if you choose to sign up; [11]).
+- Biggest gap: no Foundry experience, and the form asked about it (report 098; tracker note). Honest answer: "Foundry would be new to me." Then the closest work: Spark pipelines into Synapse, data modeling, and the Proptimal product owner role, plus what you have done to learn Foundry since (Palantir offers free courses and a Developer Tier that is free for eligible individuals, if you choose to sign up; [11]).
 - Why Ethicrithm: a small Palantir partner where one strategist owns a client's delivery end to end, across North America (as of 2026-12-22; [1]).
 
 ## Interview steps, in order (More important)

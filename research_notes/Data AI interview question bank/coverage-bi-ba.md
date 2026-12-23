@@ -803,11 +803,11 @@ The 40 rows that section 5 left not Covered (37 Shallow, 3 Missing) were scored 
 
 ### Counts
 
-| Score | First pass | Section 5 | Final |
-|---|---|---|---|
-| Covered | 50 (48%) | 65 (62%) | 102 (97%) |
-| Shallow | 46 (44%) | 37 (35%) | 3 (3%) |
-| Missing | 9 (9%) | 3 (3%) | 0 |
+| Score | First pass | Section 5 | Final | After the review (section 7) |
+|---|---|---|---|---|
+| Covered | 50 (48%) | 65 (62%) | 102 (97%) | 105 (100%) |
+| Shallow | 46 (44%) | 37 (35%) | 3 (3%) | 0 |
+| Missing | 9 (9%) | 3 (3%) | 0 | 0 |
 
 **Role tags, final:**
 
@@ -839,11 +839,11 @@ The 40 rows that section 5 left not Covered (37 Shallow, 3 Missing) were scored 
 | BI-097 | Shallow | Covered | Q dai-bi-09 (one dynamic role, dimension filter, security group, measuring the cost) |
 | BI-099 | Shallow | Covered | Q dai-bi-10 (Direct Lake fallback), IT bi#service (next: composite model), Q ae-bi-07 |
 | BI-100 | Shallow | Covered | Q dai-bi-11 (partition refresh through XMLA or the enhanced refresh API, folding), IT bi#service (next) |
-| BI-102 | Shallow | Shallow | Q dai-bi-15 (Tableau parameter to field parameter, migration steps), IT bi#service (migration). See below |
+| BI-102 | Shallow | Shallow, then Covered in the review (section 7) | Q dai-bi-15 (Tableau parameter to field parameter, migration steps), IT bi#service (migration), IT bi#tableau (next: a Tableau visual Power BI lacks, the box plot) |
 | BI-103 | Shallow | Covered | Q dai-ex-01 (the column index, and why an inserted column breaks it), Q ex-01 |
 | BI-104 | Shallow | Covered | Q dai-ex-02 (the four areas), Q dai-ex-03 (Count instead of Sum) |
 | BI-106 | Shallow | Covered | Q dai-ex-04 (binary search with search_mode 2, version support) |
-| BI-107 | Shallow | Shallow | Q dai-ex-05 (a growing range flags only the extra copies). See below |
+| BI-107 | Shallow | Shallow, then Covered in the review (section 7) | Q dai-ex-05 (a growing range flags only the extra copies), Q dai-ex-13 (blank IDs left empty, extra copies and blanks counted) |
 | BI-108 | Shallow | Covered | Q dai-ex-06 (Trace Precedents, hidden rows, SUM ranges, totals against the source, Workbook Links) |
 | BI-109 | Missing | Covered | Q dai-ex-07 (FILTER with two multiplied tests, a duplicate shown, "Not found") |
 | BI-110 | Shallow | Covered | Q dai-ex-08 (COUNT, COUNTIF and COUNTIFS on one table) |
@@ -857,7 +857,7 @@ The 40 rows that section 5 left not Covered (37 Shallow, 3 Missing) were scored 
 | BI-128 | Shallow | Covered | IT analytics#ba-process (work against wait per step, rework, one change compared with a group without it) |
 | BI-130 | Shallow | Covered | IT analytics#ba-notready (a KPI the data cannot support: evidence, a proxy, what the exact one takes, agreed in writing) |
 | BI-137 | Shallow | Covered | IT analytics#ba-notready (next and the story frame: the rule, the number that passed every check, the check added) |
-| BI-140 | Shallow | Shallow | Q dai-ex-11 (slicer Report Connections, timeline, drill by double-click), IT bi#dashboard (next: an executive dashboard in Excel). See below |
+| BI-140 | Shallow | Shallow, then Covered in the review (section 7) | Q dai-ex-11 (slicer Report Connections, timeline, drill by double-click), Q dai-ex-14 (a variance column and a formula rule against a stated limit), IT bi#dashboard (next: an executive dashboard in Excel, now with the anomaly flag) |
 | BI-141 | Shallow | Covered | Q dai-bi-14 (the LOOKUP formula), IT bi#tableau (next: YoY, and why a year filter blanks it) |
 | BI-144 | Shallow | Covered | IT analytics#ba-push (conflicting asks for one dashboard, three levels) |
 | BI-148 | Shallow | Covered | Q dai-bi-13 (Edit interactions), IT bi#dashboard (next: two slicers that disagree, Sync slicers) |

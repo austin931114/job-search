@@ -61,7 +61,7 @@ python3 coding_tasks.py --answers   # tests the model answers in coding_answers.
 
 Write each answer in `coding_tasks.py`, in place of `raise NotImplementedError`, then run the tests. Open `coding_answers.py` only after you tried. Each task should take 10 to 25 minutes. Say the plan and its cost (time and memory) out loud before you write, as in the interview.
 
-Scripts (asked most often in SRE, DevOps and support screens):
+Scripts (about half of the reported coding tasks, and most of them outside Google, Meta, Apple and Bloomberg):
 
 1. Sessions per user from an activity log, with lines out of order and broken lines.
 2. The N most common words, then the same as a command line tool that handles a missing file and a wrong N.

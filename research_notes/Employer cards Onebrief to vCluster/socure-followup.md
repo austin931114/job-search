@@ -66,17 +66,17 @@ The questions are the ones round one found (window-function SQL, a medium Python
 ## 4. Open items from round one
 
 ### Takeaway
-Open item: a report naming Client Analysis, or analyst and data science reports from 2025 and 2026. No report names the team. 2025 data science reports exist (section 2); no 2026 one beyond PracHub's October 2026 summary that round one already used. The postings answer part of the gap: Socure has posted this team's roles at least three times (a senior role removed 2025-07-28, a DS II removed 2026-06-17, and this DS II posted 2026-12-22), and the earlier 2026 copy of this same title offered remote or hybrid work.
+Open item: a report naming Client Analysis, or analyst and data science reports from 2025 and 2026. No report names the team. 2025 data science reports exist (section 2); no 2026 one beyond PracHub's October 2026 summary that round one already used. The postings answer part of the gap: Socure has posted this team's roles at least three times (a senior role removed 2025-11-24, a DS II removed 2026-06-17, and this DS II posted 2026-12-22), and the earlier 2026 copy of this same title offered remote or hybrid work.
 
 ### Cited Findings
 - Earlier 2026 opening, same title (Built In copy, removed 2026-06-17): "Remote or Hybrid", but candidates had to live near a Socure Talent Hub (San Francisco, New York, Seattle, Miami or DC); Socure said it could not sponsor, now or later; the team partners closely with go-to-market staff (Sales, Solution Consultants, Account Managers and Technical Account Managers) (read 2026-12-23). [Built In copy](https://builtin.com/job/data-scientist-ii-client-analysis/9186299)
 - Current opening (Ashby, published 2026-12-22): hybrid, Tuesday and Wednesday in office at a hub; Socure says it can only hire people who live in one of the hub cities; travel up to about 30%; base $150K to $175K in New York and San Francisco and $130K to $155K elsewhere, plus equity and a $75K commission (read 2026-12-23). [Ashby API](https://api.ashbyhq.com/posting-api/job-board/socure?includeCompensation=true); [posting](https://jobs.ashbyhq.com/socure/095be3e2-8fbc-49c6-84cb-1d765d0a8576)
-- Senior Data Scientist, Client Analysis: Built In copies, one removed 2025-07-28; one listing shows 160K to 180K and says Socure cannot sponsor (search summary, 2026-12-23). [Built In, senior](https://builtin.com/job/senior-data-scientist-client-analysis/7188612)
+- Senior Data Scientist, Client Analysis: Built In copy 7188612, removed 2025-11-24 (corrected from 2025-07-28 on review, 2026-12-23); remote anywhere in the US, 160K to 180K, and says Socure cannot sponsor (read 2026-12-23). [Built In, senior](https://builtin.com/job/senior-data-scientist-client-analysis/7188612)
 
 ### Inferences
 - The Washington, DC hub is the nearest for this candidate; round one placed its address in Tysons, Virginia.
 - Repeated postings for the team (senior in 2025, DS II in mid-2026 and again in December 2026) suggest growth or turnover; asking "Is this a new seat or a backfill?" is fair.
-- The sponsorship line does not affect a green card holder.
+- The postings say Socure cannot sponsor a visa, now or later. Settle work authorization at the first call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`).
 
 ### Gaps
 - Who sits on the panel, and whether a sales leader joins it.
