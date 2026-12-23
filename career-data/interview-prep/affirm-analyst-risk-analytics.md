@@ -5,7 +5,7 @@
 **Report:** [087](../reports/087-affirm-2026-12-22.md)
 **Tracker:** #87, score 3.6/5, status Applied, applied 2026-12-22 (as of 2026-12-23; [2] [18])
 **Researched:** 2026-12-23
-**Sources:** about 8 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 6 employer pages, 7 news and other (about 8 candidate reports in all, 2 of them from 2025 or 2026). Every candidate report was read as search summaries, because Glassdoor refused automated reads; a Glassdoor role page and engineering pages were used for context only; Blind, Reddit and LeetCode Discuss were not searched; 2 1point3acres threads were seen as titles only, not read or linked; none covers Trust and Safety. Also 3 local files: the evaluation reports, a research note and the tracker.
+**Sources:** about 8 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched; 2 1point3acres thread titles on Affirm data analyst and credit risk analyst interviews appeared in a search and were seen but not read or linked), 0 other candidate reports, 6 employer pages, 7 news and other (about 8 candidate reports in all, 2 of them from 2025 or 2026). Every candidate report was read as search summaries, because Glassdoor refused automated reads; a Glassdoor role page and engineering pages were used for context only; Blind, Reddit and LeetCode Discuss were not searched; none covers Trust and Safety. Also 3 local files: the evaluation reports, a research note and the tracker.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: about 8 search summaries for Affirm analyst roles, dated 2022 to May 2026, agree on the pattern (screen, SQL, case, take-home, panel), but none is for Trust and Safety and Affirm publishes no steps.
 
@@ -38,28 +38,33 @@ Before any call, AI tools help review applications (Greenhouse Talent Matching, 
 
 ### Recruiter or HR screen (Less important)
 - Not described in detail by any report. Likely questions [inferred from JD]: why fraud and identity analytics; remote work with an in-person onboarding; being responsive and available during high-intensity moments (as of 2026-12-22; [1]).
+- Follow-up depth: not reported.
 - A strong answer links your SQL, Python and classifier work to fraud decisions in one minute. This posting shows no pay ([1]); if the form asked for a number, give the same one (see the tracker note).
 
 ### Hiring manager with SQL (More important)
 - Reported: hiring manager SQL questions (Analyst, October 2025); one fraud-titled report from 2022 said the manager's questions had little to do with the posting, so treat it as an outlier ([12]) [candidate reports only].
 - Likely questions [inferred from JD]: fraud and identity terms (synthetic identity, account takeover, first-party fraud against credit loss, chargebacks, step-up verification); how you would turn an analysis into business logic that raises identity and fraud conversion ([1]).
 - Context to use: an Affirm investor letter says fraud risk is assessed alongside the credit decision and the models keep learning from past decisions (March 2025, search summary; [17]). An Affirm fraud ML manager posting describes representation learning and transformer methods alongside gradient-boosted trees (date not seen; [14]). In 2019 Affirm described checking date of birth, email, name, phone and the last four Social Security digits against one identity, and sometimes asking for ID documents (2019 source; the method may have changed; [15]).
+- Follow-up depth: not reported; the summaries name SQL questions but not how far the manager pushed ([12]) [candidate reports only].
 - A strong answer ties each fraud type to a signal, a metric and a control, and says which step (block, review, step-up check) costs the fewest good customers.
 
 ### SQL and Python round (More important)
 - Reported: SQL at about LeetCode-medium level; whiteboard SQL for a Credit Risk Analyst ([12]) [candidate reports only].
 - Likely questions [inferred from JD]: joins, window functions, a funnel from application to identity check to approval to loan, conversion by cohort and segment, de-duplication, date logic; a pandas analysis of a transactions or applications table.
+- Follow-up depth: not reported; the summaries give the level (about LeetCode medium), not the follow-ups ([12]) [candidate reports only].
 - A strong answer says what one row means before joining, checks the total after, and talks through each step.
 
 ### Case and take-home (More important)
 - Reported case: name three metrics that measure a company's health, then say which one best captures Affirm's success and how to measure it (Analyst, Toronto, date not shown; [12]) [candidate reports only]. Take-homes: SQL exercises plus a data analysis part in 48 hours (June 2024), or a 24-hour turnaround followed by presenting the findings one to one; one Senior Risk Analyst spent two days on a case deck and was turned down without feedback ([12]) [candidate reports only].
 - Likely questions [inferred from JD]: design an A/B test for a new identity verification step (sample size, significance, guardrail metrics such as fraud loss and approval rate); choose a cutoff on a fraud score; set tiered cutoffs by segment (new against repeat users, merchant, product) and keep them maintained.
 - Numbers to know: GMV (gross merchandise volume, the value of purchases paid with Affirm) $14.4 billion, up 34 percent; 30-plus-day delinquency 2.9 percent, up 35 basis points from the prior quarter (quarter ended 2026-09-30; [4]).
+- Follow-up depth: not reported. One take-home was followed by presenting the findings one to one ([12]) [candidate reports only], so be ready to defend each number in your own analysis [inferred].
 - A strong answer ends with one recommendation and the number behind it, and names the trade-off between conversion and fraud loss. Keep a take-home small and finished rather than large.
 
 ### Virtual panel with partners (Less important)
 - Reported: a virtual panel after the take-home (Data Analyst, May 2026; [12]) [candidate reports only].
 - Likely questions [inferred from JD]: present a recommendation to a non-technical product partner; how you would work with ML on fraud strategies for new products, markets and user segments ([1]).
+- Follow-up depth: not reported.
 - A strong answer uses one slide, one recommendation and the trade-off in plain words.
 
 ## Values and the behavioral round (More important)
@@ -95,28 +100,27 @@ Before any call, AI tools help review applications (Greenhouse Talent Matching, 
 Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-analyst)
 
 In order of importance:
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: SQL at about LeetCode-medium level is the most reported item.
+- More important: [SQL](../../site/subject.html?id=sql) `sql`: SQL at about LeetCode-medium level is the most reported item; it includes a signup funnel query and approval rate by channel and month.
 - More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: covers this posting's tiered fraud cutoffs and what a cutoff trades away.
 - More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the posting's online experiments.
-- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the reported metric case.
+- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the reported metric case, plus a loan application funnel and a drop in approvals to break down by step.
 - More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: precision and recall for fraud model cutoffs.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: fluent Python is required.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: take-homes of 24 to 48 hours are reported.
-- More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: you would define and own success metrics.
+- More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: you would define and own success metrics, such as funnel conversion.
 - Less important: [Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric](../../site/subject.html?id=products) `products`: how Affirm's product and money flow work.
 - Less important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: the site's own notes on analyst loops, Affirm included.
-- Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: payment processing basics are in the posting.
+- Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: payment processing basics are in the posting; its deeper reading, Ecommerce basics, explains where a drop in checkout conversion points.
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: you would own dashboards and reports.
 - Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: findings for non-technical partners.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: fraud counts that differ between sources.
 - Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: new data sources go through pipelines with data engineering.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: stories for No fine print and It's on us.
-- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no algorithm puzzle is reported for Affirm analyst roles.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; about 8 short summaries for Affirm analyst roles describe SQL rounds and never mention a puzzle, which is too thin to rule one out ([12]) [candidate reports only], and the posting asks for fluent Python ([1]).
 
 Missing from the site:
-- Fraud and identity types at a lender: synthetic identity, account takeover, first-party fraud against credit loss, and step-up verification: credit covers cutoffs and losses, and the subject list has no match for identity, synthetic or takeover.
-- How fraud loss is measured: chargebacks, disputes and confirmed fraud labels, and how long the labels take to arrive: no match for chargeback or dispute in the subject list; products covers only a merchant's steps when a dispute opens.
-- Funnel analysis for a product flow: drop-off by step (application, identity check, approval, loan), by cohort and by segment: the only funnel subject, salesops, covers sales stages.
+- Fraud and identity types at a lender: synthetic identity, account takeover, first-party fraud against credit loss, and step-up verification: credit covers cutoffs and losses, but no text covers fraud types; the site has no match for synthetic identity, first-party fraud or step-up checks.
+- How fraud loss is measured: chargebacks, disputes and confirmed fraud labels, and how long the labels take to arrive: products explains a dispute from the merchant's side, and two exercises mention chargebacks in passing, but nothing covers how fraud loss is counted or how late the labels come.
 
 ## Gaps and how to answer them (Less important)
 

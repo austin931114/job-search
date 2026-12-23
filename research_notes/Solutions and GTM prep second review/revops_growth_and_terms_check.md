@@ -16,7 +16,7 @@ How pages were read. Most pages were read with the fetch tool. These were read i
 - help.salesforce.com and jobs.ashbyhq.com pages, usaspending.gov/search and a Fed-Spend article, because they render by script.
 - The Cisco 10-K on sec.gov and FAR 16.504, because the fetch tool would not return their full text.
 - Four developer.salesforce.com pages (rows C-08, C-09, C-37, C-42), which returned HTTP 403 to the fetch tool. If reading them in a browser after a 403 counts as working around a block, treat those four rows as Cannot verify.
-- FAR 4.606 and the Varicent page were read with the fetch tool and then reopened in the browser to check their exact wording.
+- FAR 4.606, the two Shipley pages, the Varicent page and the Loopio page were read with the fetch tool and then reopened in the browser to check their exact wording.
 
 Pages that refused or are gone were not worked around: The Muse (HTTP 403), GovConWire (HTTP 403), Federal News Network (HTTP 403), jobg8 (HTTP 410), Himalayas (HTTP 404), and the old Leidos listing for G3 (it opens the careers home page). Glassdoor pages were not opened.
 
@@ -708,5 +708,5 @@ Where I disagree:
 - Fixes needed: 29 (RB-1 to RB-29): 10 in the guide (one of them, RB-2, adds a source line to the sources file), 5 in the term cards and 14 in the count note. Six more copies of the same wording outside the scope are listed as RX-1 to RX-6.
 - Tags: all six topic tags follow from the counts and the note's rule; none changes after the recount.
 - Answers: all six model answers are between 128 and 148 words, and no fix changes one. All tables have at most 3 columns, the same number of cells in every row, and no [[key]] in a heading.
-- Links checked: 73 distinct pages are cited in this file, and all were opened or tried on 2026-12-23: 69 opened and read (with the fetch tool, the built-in browser, or curl for the two GitHub notes), and the 4 count note links G2, G3, G4 and G8 failed. All 12 sources the six topics cite open, with correct titles, and back their claims.
+- Links checked: 74 distinct pages are cited in this file, and all were opened or tried on 2026-12-23: 70 opened and read (with the fetch tool, the built-in browser, or curl for the two GitHub notes), and the 4 count note links G2, G3, G4 and G8 failed. All 12 sources the six topics cite open, with correct titles, and back their claims.
 - Links that failed: 7. Four are count note links: G2 jobg8 (HTTP 410), G3 Leidos listing (opens the careers home page), G4 The Muse (HTTP 403) and G8 Himalayas (HTTP 404). Three are pages I tried that are not cited here: a GovConWire article for the CGO (HTTP 403), a Federal News Network article on award lead times (HTTP 403) and a GitLab handbook page on coverage (HTTP 404). In addition, developer.salesforce.com refused the fetch tool (HTTP 403) for the 4 pages read in the built-in browser, and the fetch tool would not return the full text of the Cisco 10-K and FAR 16.504, which were also read in the browser.

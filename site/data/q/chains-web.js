@@ -34,10 +34,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "less"},
     "q": "A team turned on SnapStart for a Python function. Now records written by different execution environments sometimes have the same 'unique' ID. The ID generator is seeded when the module is imported. Why?",
     "o": [
-      "Every environment is restored from one snapshot taken after init, so state made during init is the same in all of them",
-      "SnapStart runs all calls in a single execution environment",
+      "All environments start from one snapshot taken after init, so they share its state",
+      "SnapStart runs every call in one execution environment, one at a time",
       "SnapStart shares memory between environments through provisioned concurrency",
-      "Python's random module is not supported with SnapStart"
+      "Python's random module can't run inside a restored snapshot"
     ],
     "a": [0],
     "e": "SnapStart takes a snapshot of the initialized environment when you publish a version, and new environments are restored from that snapshot. Anything made during init, such as a random seed, a unique ID or an open connection, is copied into every one of them. Make unique values inside the handler, or refresh them after the restore.",
@@ -125,9 +125,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "After turning on ReportBatchItemFailures for an SQS trigger, the metric NumberOfMessagesDeleted drops to 0 and the queue keeps growing. The code puts each failed message's receipt handle in itemIdentifier. Why?",
     "o": [
-      "itemIdentifier must be the message ID; a value that isn't a message ID in the batch makes Lambda treat the whole batch as failed",
-      "Receipt handles expire after 30 seconds",
-      "The visibility timeout is too long",
+      "itemIdentifier must be the messageId; an unknown value makes the whole batch fail",
+      "Receipt handles expire after 30 seconds, so Lambda can't use them",
+      "The visibility timeout is too long for partial batch responses",
       "Partial batch responses work only with FIFO queues"
     ],
     "a": [0],
@@ -149,9 +149,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "A Kinesis stream triggers a function, with an SQS queue as the on-failure destination. A week after a failure, the team reads the queue to replay the skipped records. They find only a shard ID and sequence numbers, and the records can no longer be read from the stream. Why?",
     "o": [
-      "An SQS or SNS destination gets only metadata about the batch, and the records expired from the stream",
-      "SQS removes the message body after 24 hours",
-      "Kinesis deletes records as soon as Lambda reads them",
+      "The destination got only metadata, and the records expired from the stream",
+      "SQS removes the body of a destination record after 24 hours",
+      "Kinesis deletes each record as soon as Lambda has read it",
       "The destination keeps records only when BisectBatchOnFunctionError is on"
     ],
     "a": [0],
@@ -173,10 +173,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "To stop a bad release, someone set the reserved concurrency of a function that S3 calls to 0. An hour later it was set back. The files uploaded in that hour were never processed. The function has no dead-letter queue and no destination. What happened?",
     "o": [
-      "With reserved concurrency 0, asynchronous events are not retried; with no dead-letter queue or destination, they were lost",
-      "The events wait in Lambda's queue and will still run within 6 hours",
-      "S3 keeps the events and sends them again when the function can run",
-      "Reserved concurrency 0 stops only synchronous calls, so the files failed for another reason"
+      "At reserved concurrency 0, async events skip retries, and with no destination they were lost",
+      "The events still wait in Lambda's queue and will run within 6 hours",
+      "S3 keeps the events and sends them again once the function can run",
+      "Reserved concurrency 0 stops only synchronous calls, so something else failed"
     ],
     "a": [0],
     "e": "Reserved concurrency 0 throttles every call on purpose. For asynchronous calls, Lambda then sends the events straight to the dead-letter queue or the on-failure destination, without retries. With neither set up, they are gone. Replay those uploads from a list of the objects, and add an on-failure destination before using this off switch again.",
@@ -198,9 +198,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An asynchronous function fails now and then. Its dead-letter queue shows the failed events, but the team also needs the error the function returned for each one. What should they add?",
     "o": [
       "An on-failure destination, whose invocation record includes the function's response",
-      "More retries, up to 5",
-      "A FIFO queue as the dead-letter queue",
-      "A second dead-letter queue on an SNS topic"
+      "More retries, up to 5, so the error is recorded more often",
+      "A FIFO queue as the dead-letter queue, to keep the errors in order",
+      "A second dead-letter queue on an SNS topic, which adds the error text"
     ],
     "a": [0],
     "e": "A dead-letter queue keeps the event plus a few attributes: RequestID, ErrorCode, and only the first 1 KB of ErrorMessage. An on-failure destination gets an invocation record with the request, the response with the error, the condition such as RetriesExhausted, and the number of tries. Destinations can be SQS, SNS, S3, Lambda or EventBridge.",
@@ -221,10 +221,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "An edge-optimized REST API in API Gateway returns 504 for a report that takes 40 seconds to build. The team asks AWS to raise the integration timeout. What do you tell them?",
     "o": [
-      "Request a higher timeout for the edge-optimized API",
-      "Switch to an HTTP API, which allows longer calls",
+      "Request a higher integration timeout for the edge-optimized API",
+      "Switch to an HTTP API, which allows longer integration calls",
       "Raise the Lambda function's timeout to 15 minutes",
-      "Return at once and build the report asynchronously, or move to a Regional API, whose timeout can be raised by request"
+      "Make the work asynchronous, or move to a Regional API and request a higher timeout"
     ],
     "a": [3],
     "e": "A REST API's integration timeout is 50 milliseconds to 29 seconds. For Regional and private APIs it can be raised by request, which might lower the account's throttle quota in that Region. For edge-optimized APIs it can't be raised. Long work is better started asynchronously, with the client asking for the result later.",
@@ -245,8 +245,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "A REST API uses a non-proxy (custom) Lambda integration. When an order isn't found, the function raises an error. The client gets status 200, with a body that contains errorMessage. Why?",
     "o": [
-      "In a non-proxy integration, Lambda errors come back as 200 unless an integration response maps them to another status",
-      "API Gateway always hides backend errors from clients",
+      "Non-proxy integrations return Lambda errors as 200 unless an integration response maps them",
+      "API Gateway always hides backend error codes from clients for security",
       "The method's request validator is turned off",
       "Lambda turns raised errors into successful results"
     ],
@@ -269,10 +269,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "An EC2 instance has a role that allows s3:PutObject. The Python app on it gets AccessDenied, and the error names arn:aws:iam::111122223333:user/old-deploy as the caller. What is the likely cause?",
     "o": [
-      "Old access keys in environment variables come before the instance role in boto3's search for credentials",
+      "Old keys in environment variables come before the instance role in boto3's search",
       "The instance role takes up to a day to start working",
-      "The instance role must trust s3.amazonaws.com",
-      "The bucket is in another Region"
+      "The instance role's trust policy must name s3.amazonaws.com",
+      "The bucket is in another Region than the instance"
     ],
     "a": [0],
     "e": "boto3 uses the first credentials it finds. Environment variables come long before EC2 instance metadata, so leftover AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY values win, and the call runs as that old user. The caller named in the error proves it. Remove the variables, and confirm with aws sts get-caller-identity.",
@@ -365,7 +365,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "less"},
     "q": "A DynamoDB TransactWriteItems call with three actions fails with TransactionCanceledException. CancellationReasons is [None, ConditionalCheckFailed, None]. What was written?",
     "o": [
-      "Nothing: the second action's condition failed, so the whole transaction was cancelled",
+      "Nothing, because one failed condition cancels the whole transaction",
       "The first and third actions",
       "Only the first action",
       "All three, and the condition is checked again later"
@@ -413,7 +413,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "more"},
     "q": "An SQS FIFO queue uses the customer ID as the message group ID. One customer's orders stop moving, while other customers' orders flow. One message for that customer fails every time. Why?",
     "o": [
-      "No more messages from a group are returned until the first one is deleted or becomes visible again",
+      "The failing message holds back every later message in its group",
       "The queue's throughput limit is used up",
       "The 5-minute deduplication removed the later orders",
       "The consumer's reserved concurrency is too low"
@@ -437,10 +437,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "less"},
     "q": "An SQS FIFO queue uses content-based deduplication. A producer sends the same order twice, 2 seconds apart, and both copies are delivered. The body includes a sentAt time. Why?",
     "o": [
-      "Content-based deduplication hashes the whole body, and the different sentAt times make different hashes",
+      "The hash covers the whole body, and the different sentAt times change it",
       "Deduplication works only for messages more than 5 minutes apart",
-      "Content-based deduplication checks the message attributes, not the body",
-      "FIFO queues never remove copies sent by the producer"
+      "Content-based deduplication hashes the message attributes, not the body",
+      "FIFO queues never remove copies that a producer sends"
     ],
     "a": [0],
     "e": "With content-based deduplication, the deduplication ID is a SHA-256 hash of the message body only. Two bodies that differ in any character are different messages. Set an explicit MessageDeduplicationId, such as the order ID, so a second copy within the 5-minute interval is acknowledged but not delivered.",
@@ -461,10 +461,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {"support": "less"},
     "q": "A job writes about 10,000 new objects per second, all under the S3 prefix logs/2026/12/23/. Some PUT requests fail with 503 Slow Down. What should the team do?",
     "o": [
-      "Spread the keys across more prefixes, for example with a hash near the start, and retry with exponential backoff",
-      "Ask AWS to raise the bucket's request limit",
+      "Spread keys over more prefixes, and retry with exponential backoff",
+      "Ask AWS Support to raise the bucket's request limit",
       "Turn off the SDK's retries so the failures show sooner",
-      "Write to a new bucket each day"
+      "Write each day's objects to a new bucket instead"
     ],
     "a": [0],
     "e": "S3 supports at least 3,500 PUT, COPY, POST or DELETE requests per second per partitioned prefix, and this job sends all its writes to one prefix. S3 scales up gradually and can answer 503 while it does. Spreading keys over several prefixes splits the load, and retries with exponential backoff, which the AWS SDKs do automatically, handle the 503s that still happen.",
