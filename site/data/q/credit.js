@@ -507,6 +507,146 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027",
     "from": [
       "analyst-prep:cr-15"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-cr-01",
+    "t": "credit",
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A lender compares three score cutoffs. Each loan is $1,000 and earns $60 of revenue, and a defaulted loan loses the full $1,000. Which cutoff earns the most, before other costs?",
+    "x": "cutoff   approved loans   loss rate\n640         10,000          3.0%\n660          9,200          2.4%\n680          8,000          2.0%",
+    "o": [
+      "640, because it approves the most loans",
+      "660",
+      "680, because it has the lowest loss rate",
+      "All three earn the same"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Profit = loans x ($60 revenue - loss rate x $1,000). At 640: 10,000 x ($60 - $30) = $300,000. At 660: 9,200 x ($60 - $24) = $331,200. At 680: 8,000 x ($60 - $20) = $320,000. Raising the cutoff lowers both the number of approvals and the loss rate, and the best cutoff balances the two. The OCC's credit card booklet says that when scores are used to grant credit, quality is controlled by setting the cutoff score based on the desired loss rate.",
+    "w": [
+      "The most approvals, but losses take half of the revenue: $300,000 of profit.",
+      "",
+      "The lowest loss rate, but it turns away too many good loans: $320,000 of profit.",
+      "They differ: $300,000, $331,200 and $320,000."
+    ],
+    "s": "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/credit-card-lending/pub-ch-credit-card.pdf",
+    "from": [
+      "analyst-interview:ana-cr-01"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-cr-02",
+    "t": "credit",
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A fraud model flags orders with a score of 80 or more. Last month it flagged 1,000 orders, and 200 of them were fraud. There were 250 fraud orders in all. What are the model's precision and recall at this cutoff?",
+    "o": [
+      "Precision 80%, recall 20%",
+      "Precision 20%, recall 80%",
+      "Precision 25%, recall 80%",
+      "Precision 20%, recall 20%"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Precision = true positives / (true positives + false positives) = 200 / 1,000 = 20%: one flag in five is fraud. Recall = true positives / (true positives + false negatives) = 200 / 250 = 80%: the model catches four in five fraud orders. Lowering the cutoff usually raises recall and lowers precision. The business picks the point by comparing the cost of missed fraud with the cost of blocking or reviewing good orders.",
+    "w": [
+      "Swapped. Precision divides by the flags (1,000), recall by all the fraud (250).",
+      "",
+      "250 / 1,000 mixes the total fraud count with the flags. Precision is 200 / 1,000.",
+      "Recall divides the 200 caught by the 250 fraud orders in all: 80%."
+    ],
+    "s": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "from": [
+      "analyst-interview:ana-cr-02"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-cr-03",
+    "t": "credit",
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A payments team uses two cutoffs on a fraud score from 0 to 99: block at 75 or more, send 65 to 74 to manual review, and allow everything below 65. Why use two cutoffs instead of one?",
+    "o": [
+      "Two cutoffs catch all fraud",
+      "The middle band is too risky to allow and too likely to be good to block, so people review it, which keeps both fraud losses and wrongly declined customers lower than one cutoff could",
+      "Manual review is free, so more review is always better",
+      "Regulators require exactly two cutoffs"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Stripe Radar works this way by default. Each payment gets a risk score from 0 to 99; 65 or above is elevated risk and 75 or above is high risk. High risk payments are blocked by default, and elevated risk payments are allowed by default and can be sent to a review queue. Tiers let you spend review time only where the model is unsure.",
+    "w": [
+      "No cutoff catches all fraud. Some fraud always scores low.",
+      "",
+      "Review costs staff time and delays good customers, so the band is kept narrow.",
+      "No such rule exists. The bands are a business choice."
+    ],
+    "s": "https://docs.stripe.com/radar/risk-evaluation",
+    "from": [
+      "analyst-interview:ana-cr-03"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-cr-04",
+    "t": "credit",
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Losses on this quarter's new loans look lower than on loans made a year ago. Before you say underwriting improved, what do you compare?",
+    "o": [
+      "Total losses this quarter against the same quarter last year",
+      "Each group of loans at the same number of months since it was made, in a vintage chart, because new loans have had less time to go bad",
+      "Losses as a share of all loans outstanding today",
+      "The approval rate in each quarter"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The OCC's credit card booklet describes vintage analysis as grouping loans by the period they were made, such as a quarter, and comparing each vintage with the others at a similar time on book. It calls vintage tables and charts the most fundamental and indispensable model and portfolio management tools. A loan made last month cannot have defaulted yet, so it always looks good.",
+    "w": [
+      "Totals mix loans of every age and size. A growing book can lose more dollars even when quality improves.",
+      "",
+      "Fast growth adds many new loans to the denominator that have not had time to default, which pulls the rate down.",
+      "The approval rate says who got a loan, not how they paid."
+    ],
+    "s": "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/credit-card-lending/pub-ch-credit-card.pdf",
+    "from": [
+      "analyst-interview:ana-cr-04"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   }
 ]);

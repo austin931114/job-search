@@ -6532,7 +6532,7 @@ window.BEHAVIORAL = {
     "se-fde:sef-p03"
    ],
    "cluster": "bad-news",
-   "q": "Tell me about a time when you told a customer something that hurt your own side.",
+   "q": "Tell me about a time when you told a customer something that cost your own company, such as a sale.",
    "theme": "Honest at a price",
    "emp": [
     "affirm",
@@ -6628,8 +6628,8 @@ window.BEHAVIORAL = {
     "se-fde:sef-p06"
    ],
    "cluster": "proudest",
-   "q": "Tell me about something that you took from a first talk to daily use.",
-   "theme": "From the first talk to daily use",
+   "q": "Tell me about something you took from the first conversation with a user to daily use.",
+   "theme": "From the first conversation to daily use",
    "emp": [
     "outreach",
     "rescale",
