@@ -3,11 +3,14 @@
 **URL:** https://jobs.ashbyhq.com/bjakcareer/a88550fb-d5ce-4ecf-ba8a-9583629a02d7
 **Legitimacy:** Proceed with Caution: BJAK is a real company, but this one role is posted for 23 locations on a board of 1,543 postings and no US posting shows pay, which the evaluation report reads as talent pooling rather than one open seat (as of 2026-12-23; [3] [18]).
 **Report:** [062](../reports/062-bjak-2026-12-21.md)
-**Tracker:** #62, score 3.8/5, status Applied (applied 2026-12-22; as of 2026-12-23)
+**Tracker:** #62, score 3.8/5, status Applied (as of 2026-12-23); applied 2026-12-22, in the owner-approved "Top 10 tonight" batch from the 2026-12-21 list
 **Researched:** 2026-12-23
-**Sources:** about 9 Glassdoor reviews in a first search and up to 3 more accounts in a second (read as search summaries, none read in full; some may be the same person), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found, and these sites refuse direct reads), 0 other candidate reports, 6 employer pages and 1 set of China postings, 7 news and other (4 news, 1 set of employee reviews, 2 job aggregators), plus the local evaluation reports (about 9 to 12 candidate reports in all, on pages dated 2025 or 2026)
+**Sources:** about 9 Glassdoor reviews in a first search and up to 3 more accounts in a second (read as search summaries, except one review page with 3 product designer reports that the coordinator read in full on 2026-12-23; some may be the same person), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found, and these sites refuse direct reads), 0 other candidate reports, 8 employer pages and 1 set of China postings, 8 news and other (5 news, 1 set of employee reviews, 2 job aggregators), plus the local evaluation reports (about 9 to 12 candidate reports in all, on pages dated 2025 or 2026)
 **Audiences covered:** online-test, peer-tech, founder-or-CEO, recruiter-screen (in some reports only, before or after the test)
-**Evidence strength:** Medium: the posting prints the three steps; about 9 to 12 candidate reports exist, all Glassdoor search summaries for other titles and mostly other regions, and a second search on 2026-12-23 added the HR call and the test's timing but no US Applied AI Engineer report.
+**Evidence strength:** Medium: the posting prints the three steps; about 9 to 12 candidate reports exist, all for other titles and mostly other regions, read as Glassdoor search summaries except one page of 3 product designer reports read in full on 2026-12-23; none covers a US Applied AI Engineer.
+**Process in one line:** posting: an online assessment or practical task, a technical interview, then a CEO or final round, with an offer within 1 week for strong candidates; reports for other roles add a timed TestGorilla test, live coding and system design, and an HR call before or after the test, over 2 to 4 weeks [candidate reports only].
+**Study first:** [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle), [Machine learning basics](../../site/subject.html?id=ml), [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other)
+**Biggest risk:** the timed online test comes first and decides most outcomes, and HR may undersell it, so practice timed Python problems on heaps and graphs plus ML and PyTorch basics with no AI help, and take the test in a long, quiet slot the day the link arrives.
 
 ## The 15-minute version (More important)
 

@@ -387,8 +387,8 @@ The depth also backed tags. For example, `sql` on the forward deployed code roun
 
 ### Found while writing this note
 
-- **Shopify's Life Story.** The solutions recruiter round's note on `tests` says "Shopify asks for a written Life Story", while `se#t-partner` "Partner solutions architect" calls it a talk, from the posting and Shopify's 2022 engineering blog, and says to use the same outline if the invitation asks for writing. The bank row PD-46 says written. Check the posting and make the two places agree.
-- **The Excel quiz button.** The coordinator changed the button in `ana-excel` "Excel" ([`site/data/guide/analyst.js`](../site/data/guide/analyst.js)) from 16 to 21 questions, because six Excel items (`ops-ex-01` to `ops-ex-06`) were added at the end of [`q/excel.js`](../site/data/q/excel.js). Later the same afternoon another session added 12 more (`dai-ex-01` to `dai-ex-12`), so the file now holds 33 items whose main topic is Excel, all open to the analyst role. The count on the button may need another look.
+- **Shopify's Life Story.** The bank row PD-46 says it is written. `se#t-partner` "Partner solutions architect" calls it a talk, from the posting and Shopify's 2022 engineering blog, and says to use the same outline if the invitation asks for writing. The solutions recruiter round's note on `tests` said "a written Life Story" and now says "a Life Story talk", to match the posting. If an invitation asks for writing, follow the invitation.
+- **The Excel quiz button.** The coordinator changed the button in `ana-excel` "Excel" ([`site/data/guide/analyst.js`](../site/data/guide/analyst.js)) from 16 to 21 questions, because six Excel items (`ops-ex-01` to `ops-ex-06`) were added at the end of [`q/excel.js`](../site/data/q/excel.js). Later the same afternoon another session added 12 more (`dai-ex-01` to `dai-ex-12`), so the file now holds 33 items whose main topic is Excel, all open to the analyst role, and the button now says 33.
 
 ### Suggestions in the scoring files that were not applied
 
@@ -414,7 +414,7 @@ From the coordinator's hand-over; not done here:
 ### Not updated
 
 - `private/solutions-fde-guide/`, the longer guide with the owner's own answers, is not on this computer, so its text was not updated. Search it for the old tags and facts when it is available.
-- The earlier tags still stand in the verification notes behind note 36, which record what was decided then: [se_guide_tags_and_topics.md][v-tags] (lines 18 and 19), [coverage_se_presales.md][v-cov-se] (lines 317, 319 and 320) and [coverage_fde_implementation.md][v-cov-fde] (line 747). A dated line in each saying that the tags changed on 2026-12-23 would help ([fixes_se1.md][f-se1], section 5).
+- The earlier tags still stand in the verification notes behind note 36, which record what was decided then: [se_guide_tags_and_topics.md][v-tags], [coverage_se_presales.md][v-cov-se] and [coverage_fde_implementation.md][v-cov-fde]. Each now opens with a dated line that points to this note, and so does note 36 ([fixes_se1.md][f-se1], section 5).
 
 ## Sources
 

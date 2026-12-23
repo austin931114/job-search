@@ -1,5 +1,7 @@
 # What interviews test for post-sale and deployment technical roles, and what the study site covers (checked 2026-12-23)
 
+> **Later the same day (2026-12-23):** [research note 45](../../research/45-question-bank-solutions-gtm-2026-12-23.md) scored 417 questions reported from 2024 to 2026 against the site and changed some tags recorded here: `rfp`, `upset`, `fit` and `change` went from Can skip to Less important, and `teach`, `assessment`, `learning` and `aicoding` from Less to More important. Where this file and note 45 differ, use note 45 and the site.
+
 Roles covered:
 - Forward deployed engineer (FDE).
 - Foundry deployment strategist, at Palantir and at Palantir partner firms.

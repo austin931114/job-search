@@ -1,5 +1,7 @@
 # SE guide: tag changes and new topics (2026-12-23)
 
+> **Later the same day (2026-12-23):** [research note 45](../../research/45-question-bank-solutions-gtm-2026-12-23.md) scored 417 questions reported from 2024 to 2026 against the site and changed some tags recorded here: `rfp`, `upset`, `fit` and `change` went from Can skip to Less important, and `teach`, `assessment`, `learning` and `aicoding` from Less to More important. Where this file and note 45 differ, use note 45 and the site.
+
 This log covers the solutions engineer interview guide (`site/interview.html?guide=se`). It lists each tag change and the count behind it, each new topic, and each new source.
 
 **Where the counts come from.** Most counts come from two notes in this folder:
