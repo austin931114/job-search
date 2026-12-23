@@ -80,7 +80,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst"
     ],
     "imp": {
-      "analyst": "skip"
+      "analyst": "less"
     },
     "q": "In a four-party card network such as Visa or Mastercard, who are the four parties?",
     "o": [
@@ -182,7 +182,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst"
     ],
     "imp": {
-      "analyst": "skip"
+      "analyst": "less"
     },
     "q": "A customer pays $100 by card. The merchant's acquirer passes on 1.80% interchange and 0.13% in network fees, and adds its own 0.40% markup. How much does the merchant receive?",
     "o": [

@@ -2,7 +2,7 @@
 
 ## 1. The short version
 
-668 interview questions reported from 2024 to 2026 were collected for the data, analytics and AI job family, and 594 of them were matched to the study site and scored. The family covers data analyst, senior data analyst, BI analyst, analytics engineer, data engineer (Snowflake included), statistical and data specialist, technology product analyst, AI business analyst, the applied, associate, growth, agentic and enterprise enablement AI engineer titles, and software engineer II or L2. **Before this work the site had 224 Covered, 307 Shallow and 63 Missing. After it, the site has 581 Covered, 13 Shallow and 0 Missing.** The other 74 rows only describe a round, list an employer's topics, or carry no date, so they were not scored.
+668 interview questions reported from 2024 to 2026 were collected for the data, analytics and AI job family, and 594 of them were matched to the study site and scored. The family covers data analyst, senior data analyst, BI analyst, analytics engineer, data engineer (Snowflake included), statistical and data specialist, technology product analyst, AI business analyst, the applied, associate, growth, agentic and enterprise enablement AI engineer titles, and software engineer II or L2. **Before this work the site had 224 Covered, 307 Shallow and 63 Missing. After it, the site has 581 Covered, 13 Shallow and 0 Missing.** The other 74 rows only describe a round, list an employer's topics, carry no date, or come from outside the US, so they were not scored.
 
 **To study, you don't need this note. Open [the start page](../site/index.html)** and choose the job and the round. The ranked lists are in [Study these first](#8-study-these-first).
 
@@ -14,7 +14,7 @@ How the scores work ([counts][counts] and the six coverage files):
 
 Site items are written `guide#topic`. For example, `coding#fanout` is the topic `fanout` in [the SQL and Python rounds guide](../site/interview.html?guide=coding). Drills are `guide#pN`. Ids such as `dai-bi-05` are quiz questions and `ana-m07` is an exercise.
 
-**What interviews ask, in short.** Business and profit cases lead (44 rows, almost all Capital One). Next come AI-assisted coding rounds (39 rows, almost all software engineer), Power BI, Tableau and dashboards (35), SQL joins and row counts (33) and metric questions (33). SQL is asked in every data loop. Agents, RAG, evals and LLM system design together hold about 108 rows, nearly all for AI engineer titles. Algorithm puzzles (24 rows) are a software engineer topic. Only 7 of 44 saved postings print their interview steps, and none prints a LeetCode step.
+**What interviews ask, in short.** Business and profit cases lead (44 rows, almost all Capital One). Next come AI-assisted coding rounds (39 rows, almost all software engineer), Power BI, Tableau and dashboards (35), SQL joins and row counts (33) and metric questions (33). SQL is the one skill nearly every data posting names: 9 of 13 analyst postings and every BI and data engineer posting. Agents, RAG, evals and LLM system design hold 28, 27, 26 and 27 rows, nearly all for AI engineer titles. Algorithm puzzles (24 rows) are a software engineer topic. Only 7 of 44 saved postings print their interview steps, and none prints a LeetCode step.
 
 **How sure this is.** About half the rows (338 of 668) come from prep vendor pages that say a question was asked. 196 are candidate reports read in full, 107 were seen only as a search snippet, and 27 are employer or official pages. 405 rows are from 2026. No question-level report was found for 6 of the 14 target titles: associate AI engineer, AI growth engineer, enterprise AI enablement engineer, AI business analyst, technology product analyst, and the county statistical and data specialist. Their study lists borrow from the nearest roles.
 
@@ -91,9 +91,9 @@ The fill ran in passes. "After the first fill" is the count in section 5 of each
 | **All** | **594** | **224/307/63** | **460/129/5** | **581/13/0** | |
 
 What each bank lacked before, and what closed it. The topic counts come from the topic ranking in [counts][counts].
-- **Python and coding was the thinnest bank: 19 of 93 Covered.** The site had algorithm patterns, but few practical builds (9 of 30 rows Covered before), no class design (0 of 14 Covered) and only 2 of 23 algorithm rows at the depth asked. Two more passes took it from 53 to 82, then to 91 Covered.
+- **Python and coding was the thinnest bank: 19 of 93 Covered.** The site had algorithm patterns, but few practical builds (9 of 29 scored rows Covered before), no class design (0 of 14) and only 2 of 24 algorithm rows at the depth asked. Two more passes took it from 53 to 82, then to 91 Covered.
 - **Statistics and cases: 31 of 125 Covered.** The site taught break-even and payback, but not the case variants Capital One asks most. Of the 47 scored Capital One rows, only 6 were Covered before; all 47 are Covered now. A second pass took the bank to 123 Covered, and the two chart exercises (`ana-m07`, `ana-m08`) closed the last 2.
-- **AI and LLM had the most Missing rows: 26.** LLM basics had 2 of 15 scored rows Covered and LLM system design 6 of 26. 13 of the 114 scored rows are lab only. Leave those out and the AI bank is 101 of 101 Covered. The 8 Shallow rows that remain are all lab only.
+- **AI and LLM had the most Missing rows: 26.** LLM basics had 2 of 19 scored rows Covered and LLM system design 6 of 26. 13 of the 114 scored rows are lab only. Leave those out and the AI bank is 101 of 101 Covered. The 8 Shallow rows that remain are all lab only.
 - **Data engineering had no Missing rows but 50 Shallow.** The site named the topics, but not the chains: keys and cardinality, partitioning past 1 TB, type 2 history. Data models had 5 of 23 rows Covered before.
 - **BI, business analyst and employers: 50 of 105 Covered.** Excel had 2 of 11 scored rows Covered, and requirements and Agile 7 of 21. 55 of its 160 rows are not scored: 35 have no date, 12 describe an employer's round format and 8 describe a government panel.
 - **SQL was the strongest bank: 52 of 86 Covered.** The gaps were follow-ups, such as predicting the row count when a join key repeats, which the new `coding` topics answer.
@@ -173,7 +173,7 @@ A row can count under several topics, so the row counts add up to more than 594.
 
 **12. Statistics: probability, regression, distributions.** Covered: all 24 scored rows. Before, only 4 were Covered.
 - **Where:** `analytics#st-bayes`, `st-regression`, `st-logistic`, `st-sd`, `st-tests`, `st-pvalue`, `st-errors`, `st-causal`, `c-ev`; drills `p39`, `p40`, `p54`; the exercise `ana-m07` (Bayes read off a bar chart).
-- **Follow-ups:** critique a model's output for someone who is not a statistician, then which inputs are coded wrongly (a category treated as a number), then which model gives a probability (logistic regression), then what correlated inputs do to the model ([stats-cases][b-st]). Most of these rows are Capital One's statistics role play.
+- **Follow-ups:** critique a model's output for someone who is not a statistician, then which inputs are coded wrongly (a category treated as a number), then which model gives a probability (logistic regression), then what correlated inputs do to the model ([stats-cases][b-st]). The regression rows come almost all from Capital One's statistics role play.
 
 **13. A/B test design and pitfalls.** Covered: all 26.
 - **Where:** `analytics#ab-design`, `ab-pitfalls`, `ab-strat`, `ab-network`, `ab-readout`, `ab-did`, `ab-defend`, `pr-notest`.
@@ -185,9 +185,9 @@ A row can count under several topics, so the row counts add up to more than 594.
 
 **15. Algorithms: graphs, heaps, two pointers, recursion.** 23 of 24 Covered. PY-079 is the same senior-level row as in topic 2.
 - **Where:** `coding#bfs`, `heap`, `twoptr`, `window`, `intervals`, `backtrack`, `tree`, `greedy`, `hashmap`, `lru`; drills `p10`, `p11`, `p40`, `p44`, `p47`, `p48`, `p53`, `p56`, `p75`.
-- **Follow-ups:** the time and space cost, then a faster bound such as O(n log k) with a heap, then write it in SQL, then more agents or maps in the same puzzle ([python-coding][b-py]). An LRU cache (keep the most recently used items, drop the oldest) is the most repeated named problem.
+- **Follow-ups:** the time and space cost, then a faster bound such as O(n log k) with a heap, then write it in SQL, then a bigger version of the same puzzle, such as more robots or a larger map ([python-coding][b-py]). An LRU cache (keep recent items, and drop the least recently used one when full) is the most repeated named problem.
 
-Topics 16 to 27 are all Covered except 3 rows. LLM basics (20 rows) has 4 Shallow lab-only rows: AI-051, AI-056 (RoPE, the way some models encode word position), AI-085 (a custom attention variant with its cost) and AI-088. Excel (13 rows) has BI-107 Shallow. The others are fully Covered: stakeholders and numbers that disagree (24 rows), data models (23), SQL dates and retention (22), requirements and Agile (21), Python dicts and strings (19), SQL window functions (18), Python classes (15), data engineering take-homes and tools (14), debugging an existing repo (13), and AI product sense (12).
+Topics 16 to 27 are fully Covered except two. LLM basics (20 rows) has 4 Shallow lab-only rows: AI-051, AI-056 (RoPE, the way some models encode word position), AI-085 (a custom attention variant with its cost) and AI-088. Excel (13 rows) has BI-107 Shallow. The others are fully Covered: stakeholders and numbers that disagree (24 rows), data models (23), SQL dates and retention (22), requirements and Agile (21), Python dicts and strings (19), SQL window functions (18), Python classes (15), data engineering take-homes and tools (14), debugging an existing repo (13), and AI product sense (12).
 
 ## 5. What was added to the site
 
@@ -228,11 +228,11 @@ The study map ([research/34][r34] explains it):
 - **`paths.js`:** new review lists link the guides from the rounds of 6 job families: analytics-eng, data-analyst, data-eng, data-sci, ai-eng and swe. New evidence lines were added for data-eng, data-sci and ai-eng.
 - **`roles/analyst.js`:** a new tier, "Python and pandas for analysts". It is Less important and takes about 20 minutes, because Python is required in only 3 of 13 analyst postings.
 
-`node check-data.js` was run on 2026-12-23 after the last pass and ended with "No problems found".
+`node check-data.js` ended with "No problems found" after the last pass of this work. A rerun at about 15:45 found 1 problem: `site/data/picks.js` is out of date. Another session was editing `guide/analyst.js` at that moment, so the fix (`node tools/subject-picks.js`) is left to that session.
 
 ## 6. Tag changes
 
-**No existing tag was changed by this work.** All the tags below are on new items, set when each item was written. The rule from the coverage files: a topic asked in 3 or more rows, or named as core by the postings ([job-postings-depth][depth]), is More important. A topic asked in 1 or 2 rows is Less important.
+**No existing tag was changed by this work.** All the tags below are on new items, set when each item was written. Each new topic has a `why` line that names the bank rows and employers behind its tag, so the reason for every tag can be read on the page. The depth table in [job-postings-depth][depth] was used where the postings make a topic core.
 
 | Where | More important | Less important | Can skip |
 |---|---|---|---|
@@ -254,7 +254,7 @@ Where the Less important topics sit:
 - **dataeng:** `active`, `docs`, `platform`, `retention`, `bridge`, `cumulative`, `fitness`, `contracts`, `flaky`, `temporal`.
 - **aieng:** `b-kv`, `b-lab`, `d-docs`, `d-lb`, `d-recsys`, `e-judge`, `e-online`, `e-regress`, `ps-rollout`, `r-access`, `r-fresh`.
 
-**Changes the coverage files proposed for older items, not yet made.** These items belong to the data verification session's files, so they were left for that session. Each was checked on 2026-12-23 and still has its old tag.
+**Changes the coverage files proposed for older items, not yet made.** These items belong to the data verification session's files, so they were left for that session. Each was checked again at about 15:45 on 2026-12-23 and still had its old tag.
 
 | Item | File | Tag now | Proposed | Rows behind it |
 |---|---|---|---|---|
@@ -263,13 +263,13 @@ Where the Less important topics sit:
 | Part "Structured Streaming: watermarks" | `guide/data-ai.js` | Less | More | DE-037 |
 | Parts "Delta Lake on Databricks" and "Lakehouse building blocks" | `guide/data-ai.js` | Less | More for Databricks jobs | DE-003, DE-007, DE-010, DE-011 |
 | Quiz `strm-01` to `strm-08`; `dbt-01` to `dbt-03`; `bi#incremental` | `q/`, `interview/bi-*.js` | Less | More, to match "Incremental models" | DE-056, DE-057 |
-| `ana-sql` part "Window functions" | `guide/analyst.js` | Less | More | 4 of 15 analyst SQL rows |
 | `ana-pay` (payment networks) | `guide/analyst.js` | Can skip | Less for Capital One | BI-010 (a 2025 Power Day card authorization case) |
-| `psk-frameworks` (agent frameworks) | `guide/posting-skills.js` | Can skip | Less | AI-021 is Covered by it; framework choice is a reported agent follow-up |
+
+Two items have changed since the coverage files were written. The `ana-sql` part "Window functions" is now More important, as the SQL coverage file proposed (4 of 15 analyst SQL rows). `psk-frameworks`, which the AI coverage file read as Can skip, now shows Less important on each part.
 
 `ana-c02` (a network fee cut case) is also Can skip for analysts. The statistics coverage file first flagged it, then noted that `analytics#c-deals` now covers the same Capital One rows, so the tag no longer leaves a gap.
 
-**No new item was tagged Can skip.** Can skip needs evidence that interviews do not test a topic, and the banks hold none. A lack of reports is not that evidence, and every search here ran out of budget before it ran out of results. Lab-only topics such as `aieng#b-lab` are Less important, not Can skip, because an LLM core team at Capital One did ask them.
+**No new item was tagged Can skip.** Can skip needs evidence that interviews do not test a topic, and the banks hold none. A lack of reports is not that evidence, and several sources could not be read in full. Lab-only topics such as `aieng#b-lab` are Less important, not Can skip, because an LLM core team at Capital One did ask them.
 
 ## 7. Process facts that change how to prepare
 
@@ -277,7 +277,7 @@ Where the Less important topics sit:
 
 | Role group | Employer | What the process is | What it changes | How sure | Source |
 |---|---|---|---|---|---|
-| Software engineer | Capital One | A level 4 full-stack Power Day (Capital One's final round day) had 2 AI coding parts with Claude inside CodeSignal (an online coding platform): a bug fix, then a new feature. A case-study coding task followed, with rules that changed. Another loop had a CodeSignal test, a business case and an agentic coding final. That candidate was warned that the highest reasoning setting could run past the time limit. | Practice fixing and extending a small repo with an AI tool on the clock, and pick a fast model setting (`coding#airound`, `coding#debugrepo`) | 2 candidate reports, read directly (PracHub, 2026) | [PracHub][c1-swe] |
+| Software engineer | Capital One | A level 4 full-stack Power Day (Capital One's final round day) had 2 AI coding parts with Claude inside CodeSignal (an online coding platform): a bug fix, then a new feature. A case-study coding task followed, with rules that changed. Another loop had a CodeSignal test, a business case and an agentic coding final. That candidate was warned that the highest reasoning setting could run past the time limit. | Practice fixing and extending a small repo with an AI tool on the clock, and pick a fast model setting (`coding#airound`, `coding#debugrepo`) | 2 candidate reports on PracHub, read directly; one is from 2026-11 | [PracHub][c1-swe] |
 | Software engineer | Stripe, Bloomberg, Salesforce | Debug an existing repo: failing tests in a Python project (Stripe); about 5 planted bugs with AI allowed (Bloomberg); an AI agent assessment that runs until all tests pass (Salesforce) | Read the tests first, fix, explain, add a test (`coding#debugrepo`) | 3 candidate reports, read directly | [python-coding][b-py] |
 | Software engineer | Canva | Candidates use their own AI tools on a problem built so that one prompt cannot solve it. The round replaced the computer science fundamentals screen | Show your checking and your design, not only the code | Employer page, 2025-06-11 | [Canva][canva] |
 | Software engineer | Shopify | An empty repo, requirements that grow, and the result pushed to a branch, in an easy AI-allowed format | `coding#stages` | Prep vendor that draws on candidate reports (Hello Interview), 3 rows | [Hello Interview][hi-shop] |
@@ -306,7 +306,7 @@ Where the Less important topics sit:
 
 ## 8. Study these first
 
-**For the whole family**, ranked by rows and by how many role groups ask the topic. Each line gives the tag that the study sheets use.
+**For the whole family**, ranked by rows and by how many role groups ask the topic. Each line gives the tag to study it at, by role.
 
 | Rank | Topic | Rows | Tag | Where on the site |
 |---|---|---|---|---|
@@ -324,7 +324,7 @@ Where the Less important topics sit:
 1. **More important:** SQL. 11 data analyst rows in the SQL bank, and 9 of 13 analyst postings name it: `coding#fanout`, `coding#having`, `coding#dates`, then `coding#nth`.
 2. **More important:** business cases, for Capital One above all: `analytics#c-breakeven`, `c-cannibal`, `c-return`, `c-deals`, `rd-capone`, and `ana-m08`.
 3. **More important:** statistics read aloud. 16 data analyst rows in the statistics bank: `analytics#st-regression`, `st-pvalue`, `st-bayes`, then `ana-m07`.
-4. **More important:** Excel and one BI tool. 60 data analyst rows in the BI bank: quiz `dai-ex-01` to `dai-ex-12`, `bi#powerbi`, `bi#dashboard`.
+4. **More important:** Excel and one BI tool. A BI tool is named in 7 of 13 analyst postings and Excel in 4: quiz `dai-ex-01` to `dai-ex-12`, `bi#powerbi`, `bi#dashboard`.
 5. **More important:** stakeholders and numbers that disagree: `analytics#ba-push`, `analytics#ba-leaders`, `coding#reconcile`. Then **Less important:** pandas for online tests, through `coding#pandas` and `ana-py-01` to `ana-py-03`.
 
 **BI analyst and analytics engineer** (54 BI and 9 analytics engineer rows):
@@ -373,7 +373,7 @@ Where the Less important topics sit:
 | Single BI rows | BI-102, BI-107, BI-140 | A Tableau visual that Power BI lacks; blank IDs when you flag duplicates; flagging anomalies in an Excel dashboard | 1 vendor row each; the main skill is covered | A follow-up on `bi#tableau`; a blank-ID step in `dai-ex-05`; conditional formatting in `dai-ex-11` |
 
 **Left for other sessions** ([site-changes][changes]):
-- **The data verification session's facts and tags:** "WHERE cannot use an alias" in `ana-sql`; the window functions tag in `ana-sql`; the evidence lines of `dai-sql` and `ana-stats`; `ana-pay` at Can skip; the wording on temperature and top-p; Snowflake Gen2 warehouses as the default. The tag proposals in [Tag changes](#6-tag-changes) belong to the same session.
+- **The data verification session's facts and tags:** "WHERE cannot use an alias" in `ana-sql`; the evidence lines of `dai-sql` and `ana-stats`; `ana-pay` at Can skip; the wording on temperature and top-p; Snowflake Gen2 warehouses as the default. The tag proposals in [Tag changes](#6-tag-changes) belong to the same session.
 - **Role tags on other sessions' items:**
   - SQL-071: its best items are tagged support only.
   - SQL-079 and SQL-081: their best items are not tagged analyst.
@@ -393,7 +393,7 @@ Two fact problems that the coverage files found are fixed. `dai-ex-11` now names
 - **No employer rubric** was found for a data engineer take-home.
 - **No dated report** asked for customer lifetime value, a sample ratio mismatch check, or a correction for multiple tests.
 - **Some sites could not be read in full.** Reddit, Glassdoor and 1point3acres blocked reading. PracHub locks many questions, so only the visible part is recorded.
-- **Every count is a floor.** The search budget ran out in every bank.
+- **Every count is a floor**, because some pages could not be read and the searches did not reach every source.
 
 **Ask the recruiter:**
 1. Is there an online test? On which platform, how long, and which areas: SQL, Excel, statistics, Python?

@@ -67,7 +67,7 @@ window.ROLES.push({
       "name": "Payment networks",
       "tier": "less",
       "guide": "ana-pay",
-      "who": "Card network jobs only"
+      "who": "Capital One cases; card network jobs"
     },
     {
       "id": "credit",
@@ -237,7 +237,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 60,
       "name": "Business cases: Capital One and Affirm",
-      "why": "Capital One says business analyst candidates face a mini case and then 2 to 3 more cases on Power Day, with \"a good deal of math\", and Affirm gave a case in 4 of 9 candidate accounts. Do the case scenarios out loud. Payment networks: Can skip unless the job is at a card network.",
+      "why": "Capital One says business analyst candidates face a mini case and then 2 to 3 more cases on Power Day, with \"a good deal of math\", and Affirm gave a case in 4 of 9 candidate accounts. Do the case scenarios out loud. Payment networks: Less important. Know who does what in a card purchase, because one 2025 Power Day case asked about card authorization; the rest is for a job at a card network.",
       "links": [
         [
           "Guide",
