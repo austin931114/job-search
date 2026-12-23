@@ -104,7 +104,7 @@ In order of importance:
 - Can skip: none with evidence. No report shows a Verisign SRE round that leaves a topic out; subjects the posting does not name are left off.
 
 Missing from the site:
-- Serving LLMs on your own hardware: GPU nodes and how a pod gets a GPU (device plugins), model storage, quotas per team. Inference servers are partly covered: "How a language model works" in `ml` explains prefill, decode, the KV cache, batching and vLLM's settings.
+- Serving LLMs on your own hardware: GPU nodes and how a pod gets a GPU (device plugins), model storage, quotas per team. On inference servers, "How a language model works" in `ml` now explains prefill, decode, the KV cache, batching and vLLM's settings.
 - Change management for platform work: `it-desk` now covers change windows, approvals and a rollback plan, for IT desk changes ("Tickets, priorities and changes"); patch cycles, and the same steps for a platform, are still missing ([3]).
 - Bare-metal Kubernetes upkeep: `k8s` now has version upgrades ("Drains, upgrades and disruption budgets") and when to restore etcd from a snapshot (a follow-up in "Pods, Deployments and what happens after apply"); certificate rotation and admission policies such as Kyverno are still missing ([3]).
 - Access lifecycle for an internal platform: onboarding, access reviews, offboarding ([1]). The site has only the SaaS version, in the case "Five thousand people, one sign-in" (`design-access`).

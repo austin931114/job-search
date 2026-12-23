@@ -196,3 +196,47 @@ The owner's rule: a lack of reports is not evidence that a topic is untested. So
 - PX-38 was scored against the site's method for learning a product, as the C38 rule says. That method does not reach an industry question, so it is Missing.
 - PX-41, PX-46, PX-59 and PX-63 are Shallow even though facts exist in several places: no one item takes the angle that was asked, and the pieces sit in three or four topics, some on other roles' sheets.
 - None of the 77 rows comes from the LockedIn AI pages that another session flagged as AI-generated. The sources are aced.io, 1point3acres, Glassdoor search snippets and Prepfully.
+
+## After the fixes (2026-12-23)
+
+The 28 rows scored Shallow or Missing above, scored again with the same rules against the site as it is now. Each item was opened in site/data, loaded the way the site loads it. The editors' logs were used only to find the items.
+
+| ID | Score | Site items now | Note |
+|---|---|---|---|
+| PX-4 | Covered | se#t-screen (break: a model and never the code around it; next: what your code did around the call, an answer that fails the schema, how a new prompt is tested) | Now answered: timeout, retry on 429 and 5xx with growing waits, schema check, key in a secret store, cost per call, a small test set. |
+| PX-5 | Covered | se#t-why (next: what you care about, customers that people argue about, AI safety; check: the mission page, contested customers and one critic) | The belief follow-up now has an answer. |
+| PX-6 | Covered | sef-l01, se#t-learning (next: why you wrote the query this way, the wrong link between two objects; check: queries on paper) | Practice in an invented language, and both reported follow-ups. |
+| PX-7 | Covered | se#t-decomp (next: three causes and how to rule each out, the tables and the column that links them, the query that tests it, a holdout; deep: a worked query), dec-15, dec-16, dec-17, sef-d08 | Causes tested against data, tables and join keys, and the query are there now. |
+| PX-8 | Covered | se#t-stories (next: the weakness that could get in your way, when it last showed and who noticed, why you do it), sef-p13, all-b03 | How it shows with a customer or a teammate, and the second level. |
+| PX-9 | Covered | se#t-algo (next: a hard problem with 70 minutes; deep: a hard grid case walked through, a queue or a heap; check: five harder exercises), sef-s15 (Hard), se#t-assessment (row: timed code with hidden tests) | Format row: a plan for a hard timed problem, and a hard exercise. |
+| PX-11 | Covered | se#t-unfamiliar (more: a very large code base; next: 300 files in 40 minutes, a part you have read only half of), sef-s20 | Finding your way in a large repository, and answering on code read in part. |
+| PX-17 | Covered | se#t-learning (next: a new rule applies; check: the invented language exercise), se#t-change (next: one more rule, and then another), sef-l01 (question 4 adds a rule) | Rules added after you learned the tool, with practice. |
+| PX-18 | Covered | sef-b05, se#t-unfamiliar (more: faults that search code often has) | A debugging exercise on search code with a wrong count, and the usual faults. |
+| PX-19 | Covered | sol-decomp (part: when the case starts from a dataset), sef-d11, dec-18, se#t-decomp (more: shapes in recent reports) | A dataset first case, a week to ship, and a close in the users' words. |
+| PX-23 | Covered | se#t-coding (next: the office manager asks why you built it this way), se#t-teach (next: explain your approach to someone who does not code) | Your own choice and its cost, in plain words, inside a coding round. |
+| PX-33 | Covered | se#t-sa (next: your cloud experience, in one minute), se#t-recruiter (next: your cloud experience) | A one-minute frame: one system, its services, a number, what broke, what you have not used. |
+| PX-36 | Covered | se#t-why (next chains: what you care about, then contested customers; your next role, then "Why that?" two or three times, then three years, then how long you would stay), se#t-recruiter (next: the big choices in your career) | The probing follow-ups now have answers. |
+| PX-37 | Covered | design#t-pipeline (next: hourly files into Snowflake, when to pick each way, a load that loaded nothing), dataeng#t-sfchange | The four ways in, when to pick each, and sharing without a copy. |
+| PX-38 | Covered | se#t-recruiter (more: the Snowflake question; next: most of our customers are banks, why should a bank trust you), industry#t-answer, industry#t-fin-rules | An honest answer on industry experience, how banks buy, and a frame for the industry question. |
+| PX-39 | Covered | design#t-migrate (next: forty applications, which go first) | Accounts, network and sign-in first, a map of who calls whom, a small first wave, then waves. |
+| PX-41 | Covered | design#t-batch (next: a five-minute dashboard with 20-second charts) | Freshness agreed in minutes, and a summary table that a small job refreshes. |
+| PX-46 | Covered | se#t-demo (next: a head of engineering and a product manager on one call, an engineer who keeps cutting in, which part first), demo-15 | What each of the two leaders needs to see. |
+| PX-55 | Covered | design#t-app (next: traffic and the bill doubled, what you can fix this week) | The usual cost levers, and cost per user first. |
+| PX-56 | Covered | sef-p12, se#t-stories (table row and more: something you built or explained helped a customer say yes) | A prompt with a frame, and a tip for people without sales history. |
+| PX-58 | Shallow | network#t-vpc, network#t-tgw (both unchanged) | Still no layout for production, staging and development: separate accounts or VPCs, ranges that do not overlap, no route from test to production, one template. |
+| PX-59 | Covered | design#t-apidesign (next: outside partners will build on this API) | One revocable key per partner, narrow scopes, consent through OAuth, only the needed fields, a limit and a log per partner. |
+| PX-62 | Covered | se#t-sfdc (new), revops#t-bulk (more: limits per transaction; next: fails when 5,000 are loaded), so-48, revops#q-49 | Governor limits and triggers that hold up under a load, with a model answer. |
+| PX-63 | Covered | design#t-security (next: a public bucket with contracts, the first hour; who downloaded the files; how to stop it again; row: encrypted on the way and at rest) | The steps in order, with the logs and the call to security. |
+| PX-69 | Covered | se#t-recruiter (next: what you built or learned lately that nobody asked you to; do you still code) | A frame: what, why, what it taught you, how it ties to this job. |
+| PX-72 | Covered | design#t-production (next: where the model step goes in a running nightly pipeline, empty or malformed answers, the provider down at 2 a.m.) | Placement, an output check, a run beside the current step, and a switch to turn it off. |
+| PX-75 | Shallow | se#t-decomp (more: shapes in recent reports, practice each shape), sef-d07 to sef-d12, dec-15 to dec-19 | Detection now has practice (sef-d12, dec-19). Still no strategy case where AI replaced a company's main product, and no traffic or transit case. |
+| PX-77 | Covered | se#t-why (next: how long you would stay, your next role, three years) | The stay question now has a direct answer. |
+
+Counts for these 28 rows. Before: Covered 0, Shallow 26 (weighted 20), Missing 2 (weighted 1.5). After: Covered 26 (weighted 20.5), Shallow 2 (weighted 1), Missing 0. With the 49 rows that were Covered before, which were not scored again, all 77 rows stand at Covered 75 (weighted 56.5), Shallow 2 (weighted 1) and Missing 0.
+
+Judgment calls in this pass:
+
+- PX-6 is Covered although sef-l01 reads one table. The objects and links of the report appear only in the follow-up on a wrong link.
+- PX-9 is still scored as a format row. se#t-algo and sef-s15 are tagged Less important, and the why of se#t-algo raises it for timed online tests.
+- PX-38 now meets an industry guide (industry#t-answer and the fintech topics) that was not in the earlier inventory.
+- PX-75 counts sef-d10 (a launch in a new country) and sef-d11 (a city's parking meters) as near shapes, not as the strategy and transit cases on the list.
