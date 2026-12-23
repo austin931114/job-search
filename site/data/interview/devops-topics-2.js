@@ -46,7 +46,7 @@
       basis: "work", own: "One Proptimal release where the database changed too, and the order you did it in.", s: "a-bluegreen k-deploy h-rb" },
 
     { id: "svc", group: "k8s", imp: "more", title: "Services and DNS: finding a Pod",
-      terms: ["label-selector", "endpointslice", "readiness-probe", "dns", "connection-refused", "network-policy"],
+      terms: ["label-selector", "endpointslice", "readiness-probe", "dns", "connection-refused", "k8s-network-policy"],
       what: "Pods come and go, and each one gets a new address. A Service puts one fixed name in front of them. It finds Pods by their labels, and it sends traffic only to the ones that are ready. [[k-svc k-probes]] **Names:** `orders` works inside the same namespace. From another one, use `orders.shop`. [[k-dns]]",
       breaks: [
         "**The labels don't match.** The Pods are healthy, but the Service has nothing behind it. [[k-dbgsvc]]",
