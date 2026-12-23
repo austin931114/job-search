@@ -40,7 +40,9 @@ window.ROLES.push({
         "sup-dep-incident",
         "sup-dep-basics",
         "sup-dep-tools",
-        "sup-dep-compare"
+        "sup-dep-compare",
+        "sup-chd-release",
+        "sup-chd-config"
       ]
     },
     {
@@ -50,7 +52,10 @@ window.ROLES.push({
       "minutes": 70,
       "guide": "sup-dep-terraform",
       "guides": [
-        "sup-dep-cfn"
+        "sup-dep-cfn",
+        "sup-chd-terraform",
+        "sup-chd-cfn",
+        "sup-chd-cfn2"
       ]
     },
     {
@@ -61,7 +66,8 @@ window.ROLES.push({
       "guide": "sup-dep-pipeline",
       "guides": [
         "sup-dep-codedeploy",
-        "sup-dep-beanstalk"
+        "sup-dep-beanstalk",
+        "sup-chd-pipeline"
       ]
     },
     {
@@ -71,7 +77,9 @@ window.ROLES.push({
       "minutes": 45,
       "guide": "sup-dep-ecs",
       "guides": [
-        "sup-dep-eks"
+        "sup-dep-eks",
+        "sup-chd-ecs",
+        "sup-chd-eks"
       ]
     },
     {
@@ -79,21 +87,33 @@ window.ROLES.push({
       "name": "Docker",
       "tier": "more",
       "minutes": 25,
-      "guide": "dev-docker"
+      "guide": "dev-docker",
+      "guides": [
+        "sup-chd-docker"
+      ]
     },
     {
       "id": "k8s",
       "name": "Kubernetes and Helm",
       "tier": "more",
       "minutes": 35,
-      "guide": "dev-k8s"
+      "guide": "dev-k8s",
+      "guides": [
+        "sup-chd-k8s"
+      ]
     },
     {
       "id": "serverless",
       "name": "Lambda and API Gateway",
       "tier": "more",
       "minutes": 20,
-      "guide": "sup-dep-lambda"
+      "guide": "sup-dep-lambda",
+      "guides": [
+        "sup-ch-lambda",
+        "sup-ch-apigw",
+        "sup-ch-messages",
+        "sup-ch-dynamo"
+      ]
     },
     {
       "id": "deployops",
@@ -104,7 +124,8 @@ window.ROLES.push({
       "guides": [
         "sup-dep-ssm",
         "sup-dep-asg",
-        "sup-dep-elb"
+        "sup-dep-elb",
+        "sup-chd-auto"
       ]
     },
     {
@@ -133,7 +154,10 @@ window.ROLES.push({
       "minutes": 55,
       "guide": "sup-netfirst",
       "guides": [
-        "sup-netdeep"
+        "sup-netdeep",
+        "sup-ch-route",
+        "sup-ch-hybrid",
+        "sup-ch-aws-path"
       ]
     },
     {
