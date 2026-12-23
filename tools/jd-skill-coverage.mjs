@@ -172,7 +172,7 @@ const SKILLS = [
   ['AI frameworks (LangChain, LangGraph, LlamaIndex)', /LangChain|LangGraph|LlamaIndex|CrewAI|AutoGen|DSPy|Semantic Kernel/i, 'agents'],
   ['MCP and tool calling', /\bMCP\b|Model Context Protocol|tool[- ]calling|function[- ]calling|tool use/i, 'agents'],
   ['AI guardrails, safety and governance', /guardrails?|responsible AI|AI (governance|safety|ethics|risk)|model risk/i, 'agents aieval'],
-  ['AI coding tools (Claude Code, Copilot, Cursor)', /Claude Code|GitHub Copilot|(?<!(Microsoft|365) )\bCopilot\b(?! Studio)|Cursor\b|Codex|AI[- ](coding|assisted (coding|development))|Windsurf/, 'ai-tools'],
+  ['AI coding tools (Claude Code, Copilot, Cursor)', /Claude Code|GitHub Copilot|(?<!(Microsoft|365) )\bCopilot\b(?! (Studio|experiences))|Cursor\b|Codex|AI[- ](coding|assisted (coding|development))|Windsurf/, 'ai-tools'],
   ['AI tools at work', /AI tools|AI-first|ChatGPT|use of AI|using AI|leverag(e|ing) AI|AI (adoption|literacy|fluency|assistants?|productivity)/i, 'ai-tools'],
   ['Machine learning', /machine learning|\bML\b|predictive model|classification|clustering|scikit|XGBoost/, 'ml'],
   ['Deep learning frameworks (PyTorch, TensorFlow)', /PyTorch|TensorFlow|Keras|(?<!(companies|customers|clients|brands|industries) (like|including|such as) [^.]{0,120})Hugging ?Face/i, 'ml'],
@@ -248,14 +248,14 @@ const SKILLS = [
   ['IT certifications (CompTIA, CCNA)', /CompTIA|\bA\+|Network\+|Security\+|\bCCNA\b|\bCCNP\b|\bMCSA\b|\bRHCSA\b|\bCKA\b|\bCISSP\b/, 'it-desk', /CompTIA|CCNA|certif/],
   // ------------------------------------------------ domains
   ['SaaS and B2B software', /\bSaaS\b|B2B software|enterprise software/i, 'metrics'],
-  ['Healthcare', /health ?care (industry|data|technology|organi[sz]ations|clients|customers|providers|systems|IT|software|space)|healthcare\b(?! (benefits|coverage|plans?|insurance|options|administration))|clinical|\bpatients\b|patient (care|data|records?|safety|outcomes|experience|engagement)|(?<!animal )\bhospitals?\b|pharma|\bpayers?\b/i, 'health', /health ?care|clinical|patients?\b|hospital|HIPAA/i],
+  ['Healthcare', /health ?care (industry|data|technology|organi[sz]ations|clients|customers|providers|systems|IT|software|space)|healthcare\b(?! (benefits|coverage|plans?|insurance|options|administration))|clinical|\bpatients\b|patient (care|data|records?|safety|outcomes|experience|engagement)|(?<!animal )\bhospitals?\b(?![^.]{0,60}veterinar)|(?<!(companies|customers|clients|brands|industries) (like|including|such as) [^.]{0,120})pharma|\bpayers?\b/i, 'health', /health ?care|clinical|patients?\b|hospital|HIPAA/i],
   ['Financial services and banking', /financial services|banking|\bbanks?\b|fintech|lending|credit (cards?|risk)|mortgage|capital markets/i, 'credit payments'],
   ['Payments', /payments? (processing|industry|networks?|platforms?|infrastructure|methods|systems|gateways?|processors?|rails|data)|card networks?|\bacquir(er|ing) banks?|card issuers?|\bPCI\b|checkout|payment flows?/i, 'payments'],
-  ['Advertising technology', /\bad[- ]?tech\b|programmatic (advertising|ads?|media|ecosystem|buying|trading)|header bidding|Prebid|\bDSPs?\b|\bSSPs?\b|\bad (serving|servers?|exchanges?|operations|ops)\b|\b(ad|advertising|media) impressions|impressions (served|delivered)/i, 'adtech'],
+  ['Advertising technology', /\bad[- ]?tech\b|programmatic (advertising|ads?|media|ecosystem|buying|trading)|header bidding|Prebid|\bDSPs?\b|(?<!Plans \()\bSSPs?\b|\bad (serving|servers?|exchanges?|operations|ops)\b|\b(ad|advertising|media) impressions|impressions (served|delivered)/i, 'adtech'],
   ['Government and public sector', /public sector|government (agencies|customers|clients|contracts?|contracting|programs?|entities)|federal (agencies|government|customers|clients|contracts?|civilian)|state and local|\bFOIA\b|county (government|agencies|departments)|\bGovCon\b/i, 'gov rounds-it'],
   ['Construction and data center builds', /construction|commissioning|general contractor|subcontract|change orders?/i, 'dc-build bids changes'],
   ['Manufacturing and semiconductors', /manufactur|semiconductor|\bfab\b|wafer|yield/i, 'fab ie'],
-  ['Ecommerce and retail', /e-?commerce|(?<!(companies|customers|clients|brands|industries) (like|including|such as) [^.]{0,120})\bretail(ers?)?\b|(?<!(companies|customers|clients|brands|industries) (like|including|such as) [^.]{0,120})Shopify|merchant/i, 'payments'],
+  ['Ecommerce and retail', /e-?commerce|(?<!(companies|customers|clients|brands|industries) (like|including|such as) [^.]{0,120})\bretail(ers?)?\b|(?<!(companies|customers|clients|brands|industries) (like|including|such as) [^.]{0,120})Shopify(?!,\s*[A-Z][\w+]*,)|merchant/i, 'payments'],
   ['Security products and threat tools', /cybersecurity (products|tools|platforms|space|workflows|frameworks|operations)|security (products|vendors?|tools|platforms)|threat (detection|intelligence|hunting|models?|actors)|\bSIEM\b|\bEDR\b|\bSOAR\b|identity security/, 'websec']
 ];
 
