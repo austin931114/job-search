@@ -18,7 +18,7 @@
 - The process for this job is unknown. Engineering candidates had a recruiter call on role and pay, then live coding in CoderPad (as of 2026-12-23; [7]) [candidate reports only]. Ask what the technical step is and whether AI assistants are allowed in it, since the job expects them (as of 2026-12-22; [1]).
 - The one exercise: 45 minutes of SQL in a plain editor: monthly active users per customer organization with the change from last month (a CTE and a window function), a query whose totals are too high (a join that repeats rows), and how you would check an AI-written version [inferred from JD].
 - Biggest gap: ARR, retention and unit economics are required, and your CV shows no SaaS metrics work (as of 2026-12-22; [1] [2]). Say: "I have not owned SaaS finance metrics. I build numbers from source tables and tie them to an independent total, as with the Excel export I verified against a separate recalculation engine. For a contract business I would define ARR from contract dates first and reconcile it to what Finance books."
-- Clearance: only preferred, with no citizenship line; the form notes that not all roles need one (as of 2026-12-22; [1] [2]). Say: "I am a permanent resident, so I am a U.S. person for export control, and I cannot hold a clearance" (as of 2026-12-23; [18] [21]). Jobs that say "U.S. citizen required" or need a clearance stay closed to you.
+- Clearance: only preferred, with no citizenship line; the form notes that not all roles need one (as of 2026-12-22; [1] [2]). Do not raise it yourself; if asked, say: "I am a permanent resident, so I am a U.S. person for export control, and I cannot hold a clearance" (as of 2026-12-23; [18] [21]). Jobs that say "U.S. citizen required" or need a clearance stay closed to you.
 - Why Onebrief: the Army chose its planning software for Next Generation Command and Control (NGC2) work in 2026, after a $200 million Series D at a $2.15 billion valuation and the purchase of the simulation startup Battle Road Digital in January (as of 2026-10-20; [12] [13]). Fast growth plus an acquisition is why teams count "active user" and "ARR" differently, which this job fixes [inferred].
 - Work setting: all-remote, with company-wide meetings, all-hands and team offsites; office use is optional (as of 2025-12-09; [5]). Ask how often people meet.
 
@@ -39,7 +39,7 @@ Typical [inferred from JD]: about 4 to 5 rounds; time to offer for business role
 ### Recruiter call (More important)
 - Reported (2 engineering reports, 2025 or 2026): the role and pay expectations; your experience with testing; follow-ups: not reported (as of 2026-12-23; [7] [9]) [candidate reports only].
 - Likely [inferred from JD]: Why defense software? An active clearance? Which SQL dialects and BI tools? How do you check AI-written SQL?
-- Your angle: pay is posted ($126,000 to $154,000 plus equity) and the form asked no salary question (as of 2026-12-22; [1] [22]); stay inside the range. For "testing", talk about data tests: row counts, uniqueness, totals tied to finance. After you explain the clearance limit, ask: "Does any part of this job need classified access?"
+- Your angle: pay is posted ($126,000 to $154,000 plus equity) and the form asked no salary question (as of 2026-12-22; [1] [22]); stay inside the range. For "testing", talk about data tests: row counts, uniqueness, totals tied to finance. If asked about clearance, use the 15-minute line, then ask: "Does any part of this job need classified access?"
 
 ### Fit or situational round (Less important)
 - Reported: a first round that mostly checked personality fit, and situational questions with no feedback; follow-ups: not reported (years not visible; [8] [9]) [candidate reports only]. Have a two-minute "why Onebrief" and two values stories ready.
@@ -59,7 +59,7 @@ Typical [inferred from JD]: about 4 to 5 rounds; time to offer for business role
 
 ### Finance, Product or Sales talks (More important)
 - No reports. Likely [inferred from JD]: "Two reports show different ARR for one quarter. Why?" Follow-ups: booked versus recognized revenue; contract start and end dates; multi-year orders; which report Finance signs; where the agreed definition lives. "How would you measure feature adoption for pricing and packaging?" Follow-ups: per seat versus per unit; cohorts by contract start; cohort profit when cost data is thin.
-- Context: revenue comes through purchase orders, enterprise contracts and an IDIQ (Company facts), so ARR likely rests on contract periods and license counts [inferred].
+- Context: revenue comes through purchase orders, enterprise contracts and an IDIQ, so ARR likely rests on contract periods and license counts [inferred].
 
 ## Values and the behavioral round (More important)
 
@@ -86,7 +86,7 @@ Typical [inferred from JD]: about 4 to 5 rounds; time to offer for business role
 
 ## Site topics to study for this job (More important)
 
-Study sheet for the job family: [Analytics engineer or BI engineer](../../site/prepare.html?job=analytics-eng), where the site files this title; [Data analyst](../../site/prepare.html?job=data-analyst) is the second choice.
+Study sheet for the job family: [Analytics engineer or BI engineer](../../site/prepare.html?job=analytics-eng); [Data analyst](../../site/prepare.html?job=data-analyst) is the second choice.
 
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: window functions, CTEs and other people's queries are required.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: ARR, retention and cohorts, the required gap.
@@ -108,9 +108,9 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- SaaS metrics (required, partial): use the 15-minute answer; learn ARR, gross and net revenue retention and cohorts first.
-- Clearance (preferred, missing): "A green card holder is a U.S. person under the ITAR (22 CFR 120.62) and is not a foreign person under the EAR (15 CFR 772.1), so the deemed export rule does not apply (BIS FAQ A.6). Clearances are separate: the NISPOM keeps non-citizens out of classified work except for rare Limited Access Authorizations (32 CFR 117.10(k))" (as of 2026-12-23; [18] [19] [20] [21]). Work inside the classified deployments is closed to you; internal business data normally needs no clearance [inferred].
-- Defense domain (preferred, missing): "I have not worked in defense. I learn a domain by tracing one record from source to report; here, how a deployment becomes a license, a contract line and a usage count."
+- SaaS metrics (required, partial; as of 2026-12-22; [2]): use the 15-minute answer; learn ARR, gross and net revenue retention and cohorts first.
+- Clearance (preferred, missing; as of 2026-12-22; [2]): "A green card holder is a U.S. person under the ITAR (22 CFR 120.62) and is not a foreign person under the EAR (15 CFR 772.1), so the deemed export rule does not apply (BIS FAQ A.6). Clearances are separate: the NISPOM keeps non-citizens out of classified work except for rare Limited Access Authorizations (32 CFR 117.10(k))" (as of 2026-12-23; [18] [19] [20] [21]). Work inside the classified deployments is closed to you; internal business data normally needs no clearance [inferred].
+- Defense domain (preferred, missing; as of 2026-12-22; [2]): "I have not worked in defense. I learn a domain by tracing one record from source to report; here, how a deployment becomes a license, a contract line and a usage count."
 - Level: the pay is above your usual target, so the bar may be higher (as of 2026-12-22; [2]). In live coding, say your plan, write the simple version, and test it on a tiny example.
 
 ## Sources (Can skip)

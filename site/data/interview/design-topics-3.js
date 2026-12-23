@@ -320,7 +320,8 @@
       ],
       next: [
         { q: "But the customer insists on real time.", a: "Then I show two prices. Every 15 minutes: live in three weeks. Within seconds: live in three months, with someone on call. Then they choose." },
-        { q: "Can you start slow and get faster later?", a: "Yes. I build a job that reads only what is new. Then I can run it every hour, and later every five minutes, with the same code." }
+        { q: "Can you start slow and get faster later?", a: "Yes. I build a job that reads only what is new. Then I can run it every hour, and later every five minutes, with the same code." },
+        { q: "The dashboard shows the last five minutes, and each chart takes 20 seconds. What do you change?", a: "I stop adding up raw rows each time someone opens the page. A small job every few minutes writes summary tables, and the charts read those. The levers on the warehouse side are in Query speed and warehouse cost." }
       ],
       q: "The customer says they need real time. What do you say?",
       a: "I ask one question: what happens in the minute after the number changes? If a person or a machine has to react within seconds, for example to stop a stolen card, then they need it, and we talk about events or streaming. But often the answer is: someone looks at it in the morning meeting. Then a nightly job is cheaper, simpler and easier to run again. In between is the most common case. Someone acts within half an hour, and a small job every five minutes is enough. I also ask what the source can do. If their system sends one file a day, no dashboard will be live. So I pick the slowest option that still meets the need, and I say what each step faster would cost. Usually I build a job that reads only what is new, because I can run it every hour today and every five minutes later, with the same code.",
@@ -332,7 +333,8 @@
         "**Late events in streaming.** A watermark says how long to wait before a time window closes. Waiting longer is more complete and needs more memory."
       ],
       s: "airflow postings",
-      own: "a pipeline you ran, how often, and why that was often enough."
+      own: "a pipeline you ran, how often, and why that was often enough.",
+      see: "bi#t-speed design#t-cache"
     },
     {
       id: "basics",
@@ -444,7 +446,9 @@
       next: [
         { q: "How do you know that it works?", a: "About 100 real questions with the right answer and the right page, 20 of them without an answer. First I check whether the page was found, then whether the answer is right." },
         { q: "How do rights work?", a: "Every passage carries the groups that may read it. The search passes the groups of the signed-in person. The model never sees the rest." },
-        { q: "It is slow and expensive.", a: "Send fewer passages, keep the fixed start of the prompt in the cache, and use a smaller model for easy questions. The test set tells me if quality drops." }
+        { q: "It is slow and expensive.", a: "Send fewer passages, keep the fixed start of the prompt in the cache, and use a smaller model for easy questions. The test set tells me if quality drops." },
+        { q: "Where does the time go?", a: "I time each part: the search, reading the long prompt, and writing the answer. A long prompt delays the first word, and a long answer delays the last one. How a language model works explains why." },
+        { q: "Fewer passages make the answers worse. Then?", a: "Then I keep the passages and save elsewhere: cache the fixed start of the prompt, stream the answer so the first words show early, and send easy questions to a smaller model. The test set shows which change costs quality." }
       ],
       q: "How would you build an assistant over our documents?",
       a: "First I would ask who asks the questions, which documents, who may see what, and what a wrong answer costs. Then there are two flows. The first prepares the documents: collect them, get the text, split it into passages, add the title, the date and who may read it, and put them in a search index. The second answers. We take the question and the person, search by keyword and by meaning, keep only what this person may read, and give the best passages to the model. It may answer only from those, with a link to the page. If nothing fits, it says that it does not know. Every night it reads what changed and removes what was deleted. Before the launch I would test it with about 100 real questions and score two things separately: did we find the right page, and is the answer right? After the launch I look every week at the questions that failed. The first version covers one team and one set of documents that everyone may read.",
@@ -466,7 +470,7 @@
       group: "ai",
       imp: "more",
       title: "An AI agent that acts: tools, steps, limits",
-      why: "AI agents are in 10 of our 56 reports and exercises, and 32% of the 269 postings name them [[accounts postings]]. One post on Blind about a Google interview, maybe second-hand, lists stuck agents, limits and handing over to a person [[b_google2]].",
+      why: "AI agents are in 10 of our 56 reports and exercises, and 32% of the 269 postings name them [[accounts postings]]. One post on Blind about a Google interview, maybe second-hand, lists stuck agents, limits and handing over to a person [[b_google2]]. GitLab's instructions for the peer interview of solutions architects include a question on how you think about agentic workflows [[qb3_gitlab_peer]].",
       what: "An agent is a model in a loop. It picks a tool, looks at the result, and decides the next step. Give it a short list of tools and hard limits, and use one only when fixed steps are not enough.",
       terms: ["workflow-or-agent", "agentic-loop", "tool-allowlist", "step-limit", "mcp"],
       table: {
@@ -503,8 +507,11 @@
       next: [
         { q: "Why not several agents?", a: "Each one adds cost, delay and new ways to fail. I would split only when two parts need different data or different rights." },
         { q: "What if it gets stuck?", a: "That is a normal state with an owner. It stops, saves what it found and why it stopped, and a person takes over from there." },
+        { q: "How does it know that it is stuck?", a: "From limits in the code, not from the model's own view: a cap on steps, on time and on cost, and a check for the same tool call with the same input twice in a row. Reaching any of them counts as stuck." },
+        { q: "A person takes over. What do they see?", a: "The request, what the agent tried, each tool result, and why it stopped, on one page. They finish the task or send it back with a note. Their fix becomes a new case in the test set." },
         { q: "One run takes ten minutes. What does the user see?", a: "It runs in the background. The page shows which step it is in, and a message comes when it is done. We save after each step, so it can go on from there after a crash." },
-        { q: "How do you follow what it did?", a: "One ID for each run. Under it, every model call and every tool call with input, result, time and cost." }
+        { q: "How do you follow what it did?", a: "One ID for each run. Under it, every model call and every tool call with input, result, time and cost." },
+        { q: "Where would you use agents in software delivery?", a: "Where the result can be checked and a person reviews it: a first fix for a failed pipeline, a first review of a merge request, a draft change from an issue. GitLab's agent platform has flows for these, and people review the changes before they are merged [[qb3_gitlabduo]]." }
       ],
       q: "Design an AI agent that handles requests from our customers.",
       a: "I would first ask what these requests are. Say that most of them move a delivery to another day. Then I look for the simplest design. If the steps were always the same, I would write them in code and use the model only to read the email. Here the emails differ a lot, so one agent with a few tools makes sense. It can read this customer's orders and the free slots, ask the customer a question at the contact we have on file, move a delivery, or hand over to a person. Nothing else. The rules are in the tools and not in the prompt: only this customer, only the next 14 days, only once for each order. A sender address can be faked, so the customer confirms the change through the phone number we already have. While it waits for the answer, the run is saved and the clock stops. Each run has limits: eight steps, one minute, twenty cents. If it hits a limit, a person gets the case with everything it found. For the first two weeks it only proposes, and our staff clicks yes. I would test it on 60 old emails first, and count one thing above all: how often the delivery ends up on the right day.",
@@ -558,6 +565,8 @@
       ],
       next: [
         { q: "When do you take the person out?", a: "Step by step, by type of case. When 300 proposals in a row had no serious error, small amounts go through, and we check a sample." },
+        { q: "Why 300 in a row?", a: "If the true error rate were 1 in 100, 300 clean cases in a row would happen less than 5 times in 100, because 0.99 to the power of 300 is about 0.05. So 300 makes 1 in 100 unlikely. For 1 in 1,000, you need about ten times as many." },
+        { q: "And after the person is out?", a: "We still check a sample each week, say 20 cases, and keep the daily limit. If a serious error shows up, that type of case goes back to review, and the count starts again." },
         { q: "What can't be undone here?", a: "A payment, an email to a customer, a deleted record. Those three get an approval, a delay or a daily limit." },
         { q: "The customer wants full automation on day one.", a: "I show them week one of the numbers first. If 4 of 100 are wrong and each costs $400, they usually choose the review themselves." }
       ],

@@ -41,7 +41,7 @@ Which round, if any, happens in Charlotte is not reported (as of 2026-12-23; [2]
 ### Recruiter call (More important)
 - Reported: basic screening questions (year not visible; [5]) [candidate reports only]. A 2026 prep guide for RVO software engineers says to have a two-minute resume summary, a reason for RVO, pay expectations and a start date (as of 2026; [10]); it is a prep site, not a candidate.
 - Likely [inferred from JD]: Can you interview in Charlotte? Which warehouse and BI tools have you used? Why a consumer health company?
-- Your angle: the posted pay is $70,000 to $95,000 and depends on location (as of 2026-12-18; [1]). Ask for the band for a remote hire in Northern Virginia and aim at the upper part. Ask what the "#LI-Hybrid" tag beside "Remote- US" means ([1]).
+- Your angle: the posted pay is $70,000 to $95,000 and depends on location (as of 2026-12-18; [1]). Ask for the band for a remote hire in Northern Virginia and aim at the upper part. Ask what the "#LI-Hybrid" tag beside "Remote- US" means (as of 2026-12-18; [1]).
 
 ### Hiring manager (More important)
 - Reported (1 report, marketing role): how you multitask and set priorities; follow-ups: not reported (year not visible; [5]) [candidate reports only].
@@ -81,7 +81,7 @@ The posting adds its own picture: the best analysts are entrepreneurial, are han
 - (More important) What it is: a joint venture of Red Ventures and UnitedHealth Group's Optum, formed in July 2022 (older source, 2022, still true as history; [15]), based in Charlotte, NC. Brands: Healthline Media (Healthline, Medical News Today, Psych Central, Greatist, Bezzy), Healthgrades, Optum Perks, Wellos and virtual coaching (as of 2026-12-23; [3]). RVO's pages give different monthly audience figures; the newest, from June 2026, is nearly 63 million people a month (as of 2026-06-04; [12]).
 - (More important) The team: an embedded analyst inside the Optum Perks business unit, between engineering and executive business leaders, setting up tracking upstream and using AI tools to work faster (as of 2026-12-18; [1]). Optum Perks offers prescription savings and virtual care for over 45 health needs (as of 2026-12-23; [3]).
 - (More important) Leaders and direction: the CEO is Jeff Hallock according to business directories (CB Insights, ZoomInfo); no RVO Health page read names him (as of 2026-12-23; [18]). RVO launched a Digital Health Services division for drug makers and other health organizations (as of 2025-08-07; [11]). Its B2B platform, Fullspan Health, partnered with Ada Health on clinical AI (as of 2025-10-21; [13]) and launched Healthline AI, a health-specific AI agent (as of 2026-06-04; [12]). RVO bought Vincere Health, whose engagement and incentive tools support its tobacco and weight programs (release undated; [14]).
-- Stability: no news of RVO layoffs was found (as of 2026-12-23; [2]). Employee reviews from September 2025 and 2026 describe repeated quiet layoffs (as of 2026; [8]) [employee reviews only]. Revelio estimates 928 staff in 2025, down 10.8% from 2024 (as of 2025; [19]); other headcount figures conflict.
+- Stability: no news of RVO layoffs was found (as of 2026-12-18; [2]). Employee reviews from September 2025 and 2026 describe repeated quiet layoffs (as of 2026; [8]) [employee reviews only]. Revelio estimates 928 staff in 2025, down 10.8% from 2024 (as of 2025; [19]); other headcount figures conflict.
 
 ## Five questions to ask (More important)
 

@@ -18,13 +18,13 @@
 - What decides it: correct data work done live, then careful impact claims. The job builds statistical models in Python and SQL that measure past impact and estimate future impact, defines usage and impact metrics in Recidiviz's aggregated metrics framework and Looker, and helps design experimental and quasi-experimental rollouts; the one-year goal is a model of Recidiviz's impact over the next several years (as of 2026-12-18; [1]).
 - The one exercise, in SQL and then in pandas: "For people released in a given year, what share returned to prison within 12 months?" Define a return, leave out people released too recently to have 12 months of follow-up, handle people with several releases, and check the denominator; in pandas, check row counts after every merge [inferred from JD].
 - Biggest gap and answer: pandas is not on your CV, and forecasting and causal inference are missing (as of 2026-12-18; [2]). Say: "My daily tools are Python, SQL and Spark, and pandas uses the same group, join and reshape steps. For impact, I would compare states that launched with states that had not launched yet, check that their trends matched before launch, and report a range, not one number."
-- Values, by their names: "Assume good intent", "Be a person", "If you find a problem, you fix it", "Creatively unstick yourself" and "Grow from failure" (as of 2026-12-23; [3]). Interviews use structured questions, objective grading, several decision makers and no trick questions ([3]).
+- Values, by their names: "Assume good intent", "Be a person", "If you find a problem, you fix it", "Creatively unstick yourself" and "Grow from failure" (as of 2026-12-23; [3]). Interviews use structured questions, objective grading, several decision makers and no trick questions (as of 2026-12-23; [3]).
 - Pay is a fixed $97,000, and Recidiviz does not negotiate offers (as of 2026-12-18; [1] [2]). Do not plan a counteroffer.
 - Why Recidiviz: it works with 19 state corrections departments that hold almost 1 in 2 people in US prisons and on supervision, and says it has helped over 250,000 people get home sooner (as of 2026-12-23; [4]); Fast Company named it a 2026 Most Innovative Company, not-for-profit category (as of 2026-03-24; [7]).
 
 ## Interview steps, in order (More important)
 
-Typical: the June 2026 Policy/Data Analyst counted seven interviews, all one-on-one, two of them live technical rounds in SQL and Python; rated difficult; no offer (as of 2026-06; [8]) [candidate reports only]. Glassdoor's figures: data analyst hiring is Recidiviz's slowest, about 42 days; 23 days on average across 17 interviews for all roles; 58.8% positive experiences; difficulty 3.24 of 5 (as of 2026-12-23; [9]) [candidate reports only]. A third-party guide says 3 to 5 weeks ([10]).
+Typical: the June 2026 Policy/Data Analyst counted seven interviews, all one-on-one, two of them live technical rounds in SQL and Python; rated difficult; no offer (as of 2026-06; [8]) [candidate reports only]. Glassdoor's figures: data analyst hiring is Recidiviz's slowest, about 42 days; 23 days on average across 17 interviews for all roles; 58.8% positive experiences; difficulty 3.24 of 5 (as of 2026-12-23; [9]) [candidate reports only]. A third-party guide says 3 to 5 weeks (as of 2026; [10]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -32,7 +32,7 @@ Typical: the June 2026 Policy/Data Analyst counted seven interviews, all one-on-
 | 2 | Technical interview | 45 minutes, or a take-home project; for this job, live coding in SQL and pandas | Not reported | SQL on large data; pandas analysis and charts | [3] [2]; [8] [candidate reports only] |
 | 3 | Follow-up interview | After the technical stage; length not reported | Not reported | Likely your code or take-home, explained [inferred] | [3] |
 | 4 | Experience interviews | 3 to 4 video interviews; structured questions, objective grading | Several decision makers | Past work, values, working with government partners | [3] |
-| 5 | Decision | Within a few days after each stage; an answer within a week after interviews | People operations | Not applicable | [3] |
+| 5 | Decision | Within a few days after each stage; an answer within a week after interviews | No meeting | Not applicable | [3] |
 
 Note: the study site's analyst guide calls live SQL and pandas Recidiviz's "first gate". Recidiviz's own order, above, puts the people operations call first, and offers a take-home as an alternative to the live technical interview (as of 2026-12-23; [3]).
 
