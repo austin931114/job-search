@@ -158,7 +158,7 @@ window.PATHS = {
           more: ['rag', 'agents', 'design-defend', 'design-how', 'aieval', 'design-live', 'design-connect'], less: ['aicost', 'design-blocks', 'design-access', 'design-cloud', 'pipes', 'model'], review: ['design'] },
         { id: 'takehome', kind: 'takehome', what: '12 of 45 reports had one, and 6 of 25 jobs print it. You explain it afterwards.', more: ['takehome', 'design-defend', 'design-live'], less: ['code-data', 'aieval', 'demo'] },
         { id: 'enable', name: 'Teaching session or low-code build, for enablement titles', short: 'Enablement', time: '30 to 60 minutes', what: 'Enablement titles land on this sheet. In 12 sources about them, 4 have a teaching session and 4 an AI or low-code flow that you build and explain.',
-          more: ['explain', 'project', 'demo'], less: ['ai-tools', 'agents', 'rounds-similar'] },
+          more: [['rounds-similar', 'Start with the topic "Product enablement engineer".'], 'explain', 'project', 'demo', 'ai-tools'], less: ['agents'] },
         { id: 'trial', name: 'Trial day', time: 'half a day or more', what: '8 of 25 jobs have one: you work with the team on something real or close to it.', more: ['takehome', 'vague', 'code-data', 'ai-tools'], less: ['explain', 'questions', 'git'] },
         { id: 'final', kind: 'final', name: 'Senior leader and values', what: '18 of 25 jobs name a founder or another senior leader. Sometimes it is the first call, so prepare it early.', more: ['leader', 'why', 'stories', 'project'], less: ['onboarding'] }
       ] },
@@ -176,12 +176,12 @@ window.PATHS = {
           more: ['onboarding', 'roleplay', 'explain', 'discovery'], less: ['angry', 'project', 'vague', 'plan', 'pm-people', 'demo', 'writing', 'products', 'metrics'], review: ['se'] },
         { id: 'takehome', kind: 'takehome', more: ['takehome', 'onboarding'], less: ['writing', 'reconcile'] },
         { id: 'build', name: 'API build, for integration engineers', short: 'API build', time: 'a take-home, or 1 to 2 hours live', what: '5 of 7 integration engineer employers have you build against an API, as a take-home or live: read the docs, call it, handle errors, and explain your choices.',
-          more: ['api', 'code-data', 'design-connect', 'api-fault'], less: ['signin', 'takehome', 'scripts', 'ai-tools'], review: ['design'] },
+          more: [['rounds-similar', 'Start with the topic "Integration engineer".'], 'api', 'code-data', 'design-connect', 'api-fault'], less: ['signin', 'takehome', 'scripts', 'ai-tools'], review: ['design'] },
         { id: 'test', name: 'SQL and Excel test, for implementation analysts', short: 'SQL and Excel test', time: '15 to 60 minutes', what: 'For implementation analysts, timed tests are most of the evidence: SQL at 6 of 8 employers and Excel at 4 of 8.',
           more: ['sql', 'excel', 'tests'], less: ['reconcile', 'quality'] },
         { id: 'aws', name: 'AWS Professional Services: Leadership Principles and cloud basics', short: 'AWS Professional Services', time: '45 to 60 minutes each',
           what: 'For delivery consultants at AWS Professional Services, 7 of 9 reports describe Leadership Principle questions and 6 of 9 a phone screen on cloud basics. AWS also prints work style and work sample tests.',
-          more: [['stories', 'Prepare true stories for the Leadership Principles, each with your own part and a number.'], 'aws-core', 'net-short', 'tests'], less: ['why', 'project', 'compute', 'docker'],
+          more: [['rounds-similar', 'Start with the topic "Delivery consultant".'], ['stories', 'Prepare true stories for the Leadership Principles, each with your own part and a number.'], 'aws-core', 'net-short', 'tests'], less: ['why', 'project', 'compute', 'docker'],
           links: [['Amazon prompts and your stories', 'behavioral.html?employer=amazon']] },
         { id: 'final', kind: 'final', what: '6 of 7 customer success jobs name a founder or another senior leader.', more: ['leader', 'stories'] }
       ] },

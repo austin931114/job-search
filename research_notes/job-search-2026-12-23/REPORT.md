@@ -111,3 +111,101 @@ These were moved to Processed in `pipeline.md`:
   - The Hambleton CAPTCHA.
   - Sign-ins for Elliott Davis, TTM, Agilent and Prince William County.
   - M.C. Dean (5 jobs) and PenFed, once iCIMS is back.
+
+## 4. Daily search
+
+The routine ran in the afternoon: scanner, title review, JazzHR reader, the wider sources, then triage. Verdicts are in `career-data/data/pipeline.md` as notes dated 2026-12-23: "triage PASS" is Apply and "triage MARGINAL" is Consider. Failed postings moved to Processed with the reason.
+
+### 4.1 Sources
+
+| Source | What was read | Result |
+|---|---|---|
+| Scanner (`node scan.mjs`) | 49,355 jobs; 98 new (tracked companies 51, Built In remote 23, Jobicy 14, HN 10) | 8 Apply, 6 Consider, 84 fail (55 at a glance on pay, title, field or place; 29 after reading the posting) |
+| Title review (`node tools/title-review.mjs`) | 67 jobs the title filter dropped in Northern Virginia or remote US; 8 read | 1 Apply (Navy Federal, over the employer cap); Fieldguide below the pay floor; Zillow not confirmed; 5 fail |
+| JazzHR reader (`node tools/jazzhr-sitemap.mjs`) | 4,008 title-passing links, all checked before | 0 new |
+| Older Pending lines | 20 links from the JazzHR reader and earlier searches, plus MWAA | 3 Apply (Infinitive, Axiom Cloud, Assured Data Protection), 3 Consider; the rest closed or failed |
+| Web search (helper) | Greenhouse site searches for Northern Virginia towns and remote roles, remote-job digests, staffing firms, 10 follow-ups | 3 Apply (Databento, Hologram, Cordance), 6 Consider; Pushpay below the pay floor |
+| Built In (helper) | about 430 listing cards on 53 pages, then 41 follow-ups (20 not reached) | 6 Apply, 7 Consider; its Merative lead was confirmed by hand |
+| Local boards (helper) | M.C. Dean (RSS), NOVA, Arlington County, 8 local governments, NOVEC | 1 Apply (Town of Vienna), 2 Consider (NOVEC); nothing new at M.C. Dean since 12-17 |
+| Boards read by hand in Chrome | Equinix, CyrusOne, Vantage, QTS, Cisco, Freddie Mac, Fannie Mae, JCI, TransUnion, Rosendin, MWAA, NRECA, PBS, Merative, Thomson Reuters, Red Hat, Unisys, Exostar | Apply: Cisco, Merative, Equinix (title question). Consider: MWAA, Exostar, a second Merative job |
+| Public-board sweep (`scan-ats-full.mjs --since 2` on Lever, Ashby, BambooHR, Paylocity, Workable, JOIN) | still running when this was written | its finds go to the next triage |
+
+### 4.2 Apply (24, best first)
+
+| Score | Company | Role | Place | Pay | Flags |
+|---|---|---|---|---|---|
+| 4.2 | Telnyx | Forward Deployed Engineer, GTM (RevOps) | United States, remote status unclear | not posted | technical exercise likely; the form asks an OFAC question |
+| 4.2 | PointClickCare | Database Analyst, Data Operations (SQL Server) | Remote US | $84,300-$105,400 | SQL test likely |
+| 4.2 | Deepgram | People AI Operations Specialist | Remote US | $110,000-$133,000 outside SF, NYC and Seattle | HR tools are a gap |
+| 4.1 | Boomi | Data Engineer I | United States, remote status unclear | not posted | 1-2 years; Snowflake, dbt and Airflow gaps |
+| 4.0 | Infinitive | Consultant, Data Engineer | McLean client site, hybrid | $75,000-$120,000 | Databricks gap |
+| 4.0 | Databento | Technical Support Engineer (L1) | Remote US | $65,000-$150,000 | posted in March, still open |
+| 4.0 | Keeper Security | Technical Implementation Specialist | Remote US (Virginia allowed) | not posted | 4+ years; Active Directory and PowerShell gaps |
+| 3.8 | Hologram | Solutions Engineer I | Remote US | $100,000-$120,000 | IoT and cellular gap; take-home |
+| 3.8 | Navy Federal Credit Union | Business Transform Analyst I | Vienna, VA, hybrid | $79,200-$124,500 | over the employer cap (would be the 5th since 12-17); ends 12-30 |
+| 3.7 | Axiom Cloud | Software Engineer | Remote, Pacific hours | not posted | |
+| 3.7 | Higher Logic | Technical Support Specialist | Remote US | not posted, may be under $80,000 | |
+| 3.7 | Equinix | Sr Associate Engineer, Product Software | Ashburn among its locations | $102,000-$154,000 in Ashburn | the title says Sr Associate |
+| 3.6 | Cisco | Business Operations Analyst | Herndon among 7 locations | $96,600-$122,200 | closes 12-31 |
+| 3.6 | Capital One | Associate Project Manager, Regulatory Affairs | McLean, hybrid | $81,700-$93,300 | 2nd Capital One application (the cap allows it) |
+| 3.6 | Cordance | Onboarding Specialist | Remote US | not posted | background check |
+| 3.6 | Best Friends Animal Society | National Operations Data Analyst | Remote US | $75,000-$80,000 | travel up to 15%; driver license |
+| 3.6 | Town of Vienna | ERP Systems & Operations Specialist | Vienna, VA, on site | $75,619-$121,746 | closes 2027-01-10 |
+| 3.6 | Zero Networks | Customer Success Engineer | Remote (Charlotte preferred) | $130,000-$160,000 | not confirmed on the employer page |
+| 3.5 | Assured Data Protection | Technical Account Manager | Herndon, hybrid 3 days | not posted | backup and Rubrik gap |
+| 3.5 | Quest Analytics | Product Operations Manager | Remote (Virginia is a preferred state) | not posted | |
+| 3.5 | Roo | Revenue Operations Analyst | Remote US | by area tier, $85,000-$155,000 (DC tier $100,000-$140,000) | HubSpot or Salesforce admin gap |
+| 3.5 | Appfire | Customer Success Manager | Remote US | base $71,925-$102,750 | part of the pay is commission |
+| 3.5 | RainFocus | Client Care Analyst | Remote US | not posted, may be under $80,000 | 24/7 desk with shifts |
+| 3.5 | Merative | Analyst, Technical Support Engineering | Remote US | $65,918-$98,878 | travel up to 10% |
+
+### 4.3 Consider (26)
+
+| Score | Company | Role | Why not Apply |
+|---|---|---|---|
+| 3.4 | Vultr | Customer Reliability Engineer | $135,000-$150,000; GPU servers, InfiniBand and BGP; over the employer cap (2 already) |
+| 3.4 | Testlio | Data Quality Analyst | contract through 2027-12-31; pay not posted |
+| 3.3 | iManage | Customer Success Manager, Closing Folders | $90,000-$125,000; Pacific hours |
+| 3.3 | Sardine | IT Helpdesk Technician | $82,000-$107,000 on Built In only; internal IT support |
+| 3.3 | Sereact | Customer Success Manager - North America | $85,000-$110,000; site visits; remote status unclear |
+| 3.3 | Solera Health | Client Success Manager | pay not posted; non-technical |
+| 3.3 | Cambium Learning Group | Lifecycle Customer Success Manager | pay not posted; 3+ years of customer success |
+| 3.2 | Maven Clinic | Client Success Operations Manager | $106,000-$120,000; 5+ years of customer success |
+| 3.2 | Infinitive | Data Engineer (Temporal and Kafka required) | $90,000-$154,000; 4+ years; neither tool in the CV |
+| 3.2 | Cordance | Customer Support Specialist | pay not posted, likely lower |
+| 3.2 | Shift5 | Revenue Operations Specialist | Rosslyn or remote; $90,000-$120,000; Salesforce admin |
+| 3.2 | Lone Wolf Technologies | Customer Success Manager | $75,000-$85,000; travel up to 20% |
+| 3.1 | MWAA | Public Safety Financial and Procurement Analyst | Dulles; about $68,000-$96,000; closes 12-26; Workday sign-in |
+| 3.1 | Lattice | GTM Engineer (Temporary) | $68-$75 an hour; 6-month contract |
+| 3.1 | Penn Foster Group | Client Success Manager | not confirmed on the employer page |
+| 3.1 | Braid Technologies | DevOps Engineer | $110,000-$135,000; not on an employer job board |
+| 3.0 | NOVEC | Network Engineer I | Manassas, on site; $67,500-$82,500; optical networks a must |
+| 3.0 | NOVEC | Key Accounts/Senior Key Accounts Manager | Manassas, hybrid; $87,435-$118,295 at the base level; mixed Senior title; energy sales |
+| 3.0 | Exostar | Customer Success Manager | Herndon, hybrid; $100,000-$115,000 plus commission; CMMC knowledge |
+| 3.0 | Merative | Technical Support Engineer I | $53,560-$80,340 |
+| 3.0 | NICE | Product Solution Consultant | $104,793-$141,471; 5+ years of presales |
+| 3.0 | ISC | Business Systems Analyst III | $95,774-$119,718; 5+ years of insurance analysis |
+| 3.0 | Evio | Software Engineer (AWS / Python) | $100,000-$130,000; 5+ years; healthcare claims data |
+| 3.0 | Launchmetrics | Customer Success Manager | pay not posted; may be a talent pool |
+| 3.0 | Robert Half | Systems Business Analyst (contract) | $50-$80 an hour; Dynamics 365 |
+| 3.0 | City of Alexandria | HRIS Technician II | $55,547-$97,749; closes 12-29 |
+
+### 4.4 Near misses and notable fails
+
+- Below the pay floor: Core Managed ($46,000-$52,000), Fieldguide (up to $75,000), Pushpay (up to $78,489).
+- Citizenship or a clearance required: QTS Enterprise IT Support Engineer, Thomson Reuters Special Services Analyst (McLean), Unisys Incident Response Support Team, Exostar Junior Software Engineer - AI, Cardinal Technology, CyrusOne data center planning manager.
+- Too many years asked: QTS Customer Success Manager (9+), Thomson Reuters Business & Data Analyst (5-8+), Qualio (5+).
+- Red Hat Site Reliability Engineer: $115,770-$185,070, a midpoint just over the $150,000 ceiling, and the wording reads like a labor-certification ad.
+- PBS Technical Administration I, Software: $80,000-$85,000 desktop administration, past its stated close date (about 2.9).
+- Unisys Monitoring and observability: 0-2 years with rotating nights and weekends, pay not posted (about 2.8).
+- Closed: Iron Mountain Business Operations Analyst, Equinix JR-163140 and JR-155130, Leidos Buyer, Virginia Department of Health District IT Analyst, Clark Project Controls Analyst.
+- Vantage reposted Data Infrastructure and Systems Specialist, already applied to (row 3).
+
+### 4.5 Blocked or not reached
+
+- Cloudflare refused the scanner (HTTP 429) on Workday boards: Equinix, CyrusOne, QTS, Cisco, NVIDIA, Freddie Mac, TransUnion, JCI, Rosendin, MWAA, HPE, nVent, Southland, and Prime (403). The ones on the hand-check list were read in Chrome instead.
+- iCIMS is still down (careers-*.icims.com names have no address), so M.C. Dean and PenFed still cannot take applications.
+- PBS moved its Workday board from wd5 to wd115; `_custom.md` now has the new address.
+- Town of Herndon returned HTTP 403, City of Falls Church needs JavaScript, and Manassas Park has no job list.
+- Built In blocks keyword search and its state filter in robots.txt. Its Apply button asks for a name and email before it shows the employer link, so it was not used.
+- Not confirmed on the employer's own page: Zero Networks (Apply), Penn Foster and Braid (Consider). Not found on the employer's site at all: VSP Vision Care Business Data Analyst, Willis Towers Watson Business Analyst 3, Fortive (Censis) Data Specialist, Precisely Sales Engineer, Nielsen IT Support Specialist II, Schneider Electric EcoCare Customer Success Manager.
