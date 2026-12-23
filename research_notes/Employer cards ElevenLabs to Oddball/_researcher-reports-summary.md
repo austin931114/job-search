@@ -18,7 +18,7 @@ The coordinator copied these points from the researchers' final replies, for the
 
 ## Company changes worth knowing (details and sources in each card)
 
-- Freestar: bought by Stagwell on 2026-10-26, staff kept.
+- Freestar: bought by Stagwell on 2026-10-23 and announced 2026-10-26, staff kept. (Corrected 2026-12-23: Stagwell's 10-Q for the quarter ended 2026-09-30 gives the 2026-10-23 date and a price of $50.0 million plus up to $60.0 million in earn-outs.)
 - MeridianLink: private under Centerbridge since 2025-10-24.
 - Machinify: closed its Performant purchase 2025-10-21; a July 2026 report that its owner wants to sell it was seen only as a search summary.
 - Inovalon: agreed in November 2026 to buy DrFirst.

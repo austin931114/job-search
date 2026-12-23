@@ -69,7 +69,7 @@ Each point below was checked against its card on 2026-12-23. An application to a
 **Ownership and leadership changes that touch the team**
 
 - NICE, Product Solution Consultant (#184): NICE is selling Actimize, the unit this job sits in. Brookfield was reported in exclusive talks at about $2 billion (2026-09-23), and NICE gave no update on 2026-11-04. NICE also announced about 500 job cuts, about 5% of its staff, with its November 2026 results. [card](nice-product-solution-consultant.md), [card for #65](nice-ai-interactions-engineer-cx.md)
-- Freestar (#45): Stagwell bought it on 2026-10-26, and all staff and the leadership team stay. [card](freestar-data-support-engineer.md)
+- Freestar (#45): Stagwell bought it on 2026-10-23 (announced 2026-10-26) for $50.0 million plus up to $60.0 million more if earnings targets are met, by its quarterly filing; all staff and the leadership team stay. [card](freestar-data-support-engineer.md)
 - MeridianLink (#71): private, under Centerbridge Partners, since 2025-10-24. [card](meridianlink-implementation-analyst.md)
 - Machinify (#128): closed its purchase of Performant on 2025-10-21. Axios Pro reported on 2026-07-24 that its owner, New Mountain, is looking to sell Machinify; this was read only as a search summary, so it is unconfirmed. [card](machinify-migration-discovery-analyst.md)
 - EverHealth (#106): EverCommerce has had a new CEO since August 2026. EverHealth's CEO was to leave about 2026-10-16, with its Chief Revenue Officer in charge for now, and full-year guidance was cut on 2026-11-05. [card](everhealth-data-engineer.md)

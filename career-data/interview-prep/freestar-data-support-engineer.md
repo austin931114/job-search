@@ -5,7 +5,7 @@
 **Report:** [045](../reports/045-freestar-2026-12-18.md)
 **Tracker:** #45, score 4.2/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 4 employer pages, 11 news and other (4 candidate reports in all, 3 of them from 2025 or 2026)
+**Sources:** 4 Glassdoor reviews (read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 4 employer pages, 12 news and other (4 candidate reports in all, 3 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: Freestar publishes no interview steps; 4 Glassdoor reports read as search summaries, none for a data role; the posting is very specific about the skills, and the technical points come from Prebid, Google and Airflow documentation. Mandarin sources searched 2026-12-23, none found.
 
@@ -15,7 +15,7 @@
 - Is there a SQL test? No source says. The posting's list (window functions, deduplication, join grain and fan-out, cost-aware querying of partitioned tables) is specific enough to prepare for a live SQL exercise, as report 045 also judged [inferred from JD].
 - The one case to practice: "Yesterday's revenue in our dashboard is 4% below a partner's report." Align date range, time zone, currency and the revenue definition; compare at the lowest shared grain; check that day's pipeline run; look for duplicates and fan-out; then write it up. Google says gaps of up to 20% are common for third-party ad tags (as of 2026-12-23, date read; [10]).
 - Biggest gaps: Airflow, finance reconciliation and ad tech (report 045). Honest answer: Airflow is new on paper but you read and debug Python pipeline code; ad tech is listed as "can be learned on the job" (as of 2026-12-16; [1]); reconciliation is the same root cause method with money attached.
-- Know the news: Stagwell bought Freestar on 2026-10-26, kept all employees and leaders, and plans to use Freestar's inventory and data to help train its agentic "Media Machine" ([5]). Trustworthy data is now worth even more.
+- Know the news: Stagwell bought Freestar on 2026-10-23 and announced it on 2026-10-26, kept all employees and leaders, and plans to use Freestar's inventory and data to help train its agentic "Media Machine" ([5], [19]). Trustworthy data is now worth even more.
 - The application asked whether you completed the Culture Index Survey (as of 2026-12-18; [18]). It is a self-report survey of work traits, not a test of ability (as of 2026-12-23, date read; [13]); answer it honestly, nothing to study.
 
 ## Interview steps, in order (More important)
@@ -82,7 +82,7 @@ Typical: 3 steps (screen, written assignment, final interview), about 4 weeks, f
 
 - (More important) What it sells: monetization for publishers (header bidding and programmatic ads); more than 1,000 publishers and nearly a billion ad requests a day (as of 2026-10-26; [5]). Fully remote, 170+ employees in over 10 countries (as of 2026-12-23; [3]).
 - (More important) The team: Data Support Engineering explains how revenue and performance data are produced, reported and reconciled, and finds why a number is wrong, late or disputed, for Finance, Engineering, Customer Success, Yield, Demand and Product. Tools named: Zendesk, Jira, Airflow, Dataflow, BigQuery, Python, Claude Code (as of 2026-12-16; [1]).
-- (More important) Ownership: Stagwell acquired Freestar on 2026-10-26 (closed; price not disclosed) into its Owned Media group. All employees and the leadership team stay; CEO Kurt Donnell said publishers keep the same account, yield and support people ([5], [6]).
+- (More important) Ownership: Stagwell acquired Freestar (legal name Publisher First, Inc.) on 2026-10-23 and announced it on 2026-10-26, into its Owned Media group. The press said the price was not disclosed, but Stagwell's quarterly filing gives $50.0 million ($30.0 million in Stagwell shares and $20.0 million in cash), plus up to $60.0 million more if earnings targets are met (as of 2026-12-23; [19]). All employees and the leadership team stay; CEO Kurt Donnell said publishers keep the same account, yield and support people ([5], [6]).
 - Product: pubOS (2026-02-26) has a custom Prebid wrapper, an AI yield optimization engine and unified analytics at its core, plus a partner marketplace and managed services that include support engineers ([4]).
 - Employee reviews: Glassdoor shows 3.8 of 5 from 76 reviews; a February 2025 review complained of repeated layoffs. No layoff news was found (as of 2026-12-23, read as a search summary; [17]).
 
@@ -149,5 +149,6 @@ Missing from the site:
 16. Glassdoor, Freestar interview review (account manager, no steps shown), https://www.glassdoor.co.in/Interview/Freestar-Interview-E1918852-RVW45167296.htm, 2025-03, read as a search summary 2026-12-23. candidate report
 17. Glassdoor, Freestar employee reviews, https://www.glassdoor.com/Reviews/Employee-Review-Freestar-E1918852-RVW94956616.htm, read as a search summary 2026-12-23. other
 18. This repository, evaluation report 045 (application form questions read from Greenhouse's form API on 2026-12-18), ../reports/045-freestar-2026-12-18.md. other
+19. Stagwell Inc., Form 10-Q for the quarter ended September 30, 2026, note 1, "Recent Development", https://www.sec.gov/Archives/edgar/data/0000876883/000087688326000033/stgw-20260930.htm, read 2026-12-23. other
 
 Searches with no result: no Glassdoor report for a data role at Freestar; a 1point3acres search covering Freestar found no thread about it (2026-12-23). Separate Zhihu and Xiaohongshu searches were not run in the first pass because the shared web search budget ran out. A second pass on 2026-12-23 ran them (Zhihu: Freestar 面试; Xiaohongshu: Freestar 面经 面试) and two 1point3acres searches of its own (Freestar 面经; Freestar interview questions), and 1point3acres has no Freestar company page: no interview post found. Zhihu returned only pages on the STAR answer method (details in research_notes/Employer cards ElevenLabs to Oddball/g10-gap-fill-b.md).
