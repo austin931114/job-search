@@ -68,7 +68,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "HTTP/3"
   ],
   "short": "Newer versions of HTTP. They send many requests over one connection at the same time.",
-  "more": "HTTP/2 runs over TCP. HTTP/3 runs over QUIC, which uses UDP, so a firewall that blocks UDP port 443 sends browsers back to HTTP/2. Methods, status codes and headers mean the same in all versions.",
+  "more": "HTTP/2 runs over TCP. HTTP/3 runs over QUIC, which uses UDP, so a firewall that blocks UDP port 443 sends browsers back to HTTP/2. Methods, status codes and headers mean the same in all versions. In 2025, 50% of requests to Cloudflare used HTTP/2, 29% HTTP/1.x and 21% HTTP/3.",
   "ex": "`curl -sI --http1.1 https://example.com` checks whether a problem goes away with the old version.",
   "vs": "With HTTP/1.1, a browser opens about six connections to a site and waits in each one.",
   "test": "In developer tools, turn on the column \"Protocol\".",
@@ -285,7 +285,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "cross-site cookie"
   ],
   "short": "A cookie that belongs to another site than the one in the address bar, such as a sign-in or chat box placed inside a page.",
-  "more": "It can only travel between sites if it is set with `SameSite=None` and `Secure`. Even then, Safari blocks it by default, and Firefox keeps it in a separate cookie jar for each site. Chrome still sends it by default, but not in an Incognito window or when the user turns it off.",
+  "more": "It can only travel between sites if it is set with `SameSite=None` and `Secure`. Even then, Safari blocks it by default, and Firefox keeps it in a separate cookie jar for each site. As of December 2026, Chrome still sends it by default, but not in an Incognito window or when the user turns it off. In April 2025 Google decided to keep it that way and not add a new prompt.",
   "ex": "A shop at `shop.example` shows a chat box from `chat.example.net`. There, the chat box's cookie is a third-party cookie, so in Safari the chat box forgets who you are.",
   "vs": "A first-party cookie belongs to the site in the address bar. Browsers keep sending those.",
   "test": "Does it fail only in Safari, or only in a private window? Suspect a third-party cookie.",
