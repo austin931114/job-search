@@ -212,7 +212,12 @@ These counts are rows in the counted table (N = 75). They are not true rates. Gl
 
 **By source type, counted table:** Glassdoor 42 rows (all from snippets), Jointaro 21 (one of them also on Glassdoor), Naukri Code 360 5, employer job postings 5, employer careers page 1, Reddit 1.
 
-**By role family, counted table (approximate):** integration engineer titles 36 rows (Adyen is counted as implementation), implementation engineer, analyst, specialist or consultant titles 28, onboarding titles 5, enablement and training titles 6.
+**By role family, counted table:**
+- **Implementation engineer, analyst, specialist, consultant or manager titles: 37 rows.** Adyen, Seismic, impact.com, Tennr, Govini, Toast, Rippling, Panaseer, Tealium, Simpro, Userpilot, ServiceTitan, Enforce, S&P Global, Verloop, TrackVia, MeridianLink, Ashby.
+- **Integration engineer titles: 30 rows.** Blend, Built, Airbnb, Stripe, Epic, Heidi Health, InsideTrack, and 2 Boomi rows whose role the snippet did not state.
+- **Onboarding titles: 4 rows.** Agave, Autodesk, AlignOps, TrustedTech.
+- **Enablement and training titles: 4 rows.** Staffbase, Databricks, r/Training.
+- **Analyst titles specifically: 2 rows** (IM-56 Enforce, IM-57 S&P Global, the second with the title unconfirmed). Dated analyst evidence is thin, so SQL and Excel rows from other titles are the best guide.
 
 **Signals worth acting on:**
 - **Integration engineers are asked API basics, by name.**
@@ -237,8 +242,8 @@ These counts are rows in the counted table (N = 75). They are not true rates. Gl
 
 | Key question | Rows |
 |---|---|
-| Implementation analyst SQL | IM-7, 15, 48, 71 |
-| Implementation analyst Excel | IM-56, 57 |
+| SQL, any of these titles (no dated analyst report names its SQL topics) | IM-7, 15, 48, 71 |
+| Excel, analyst titles | IM-56, 57 |
 | Project questions | IM-25, 54, 46 |
 | API questions | IM-1, 2, 5, 6, 9, 10, 14, 16, 74 |
 | Data formats | IM-58 |
