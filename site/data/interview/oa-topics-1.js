@@ -252,11 +252,11 @@
           ["Attempts", "1, 2 or 3 in 180 days, depending on the test, never more than 2 in 30 days [[cs_cooldown]]"]
         ]
       },
-      why: "Capital One names CodeSignal on its own page, and about 7 candidate reports agree. Coinbase names it for engineering, and ElevenLabs is reported by one prep site. [[c1_aiml cs_customers eleven_aced]]",
+      why: "Capital One names CodeSignal on its own page, and about 7 candidate reports agree. Coinbase named it in 2024 for product, engineering and design [[cb_blog]], and ElevenLabs is reported by one prep site. [[c1_aiml cs_customers eleven_aced]]",
       more: [
         "**The data tests fit you better.** The SQL Assessment gives 4 tasks in 60 minutes, from basic SELECT to aggregations, nested queries and complex joins [[cs_sql]]. The Data Science and Data Engineering assessments give 4 tasks in 90 minutes [[cs_ds cs_de]]. The Data Analytics Assessment gives 1 coding task and 14 quiz questions in 70 minutes on downloaded files, which you may work in Excel, Sheets, R or Python [[cs_daa]].",
         "**Capital One.** A data scientist reported four CodeSignal tasks in 90 minutes in August 2026: Python data handling, table work, feature engineering, and a classification or regression model on unbalanced data, judged by precision and recall [[c1_ds_report]]. Its page for AI and machine learning engineers describes a 70-minute test of four data structure and algorithm questions, graded pass or fail, open for 10 days but done in one sitting [[c1_aiml]].",
-        "**Coinbase.** Engineers described one problem in 4 levels, the format that CodeSignal calls the Industry Coding Assessment: 90 minutes, each level building on the last, and Level 4 forcing a refactor that keeps the earlier behavior working [[cs_ica]]. Coinbase replaced it with an AI-assisted coding test in March 2026, and a senior analytics engineer reported a screen of 4 SQL and 2 Python questions [[cb_prepfully cb_blind]]."
+        "**Coinbase.** Engineers described one problem in 4 levels, the format that CodeSignal calls the Industry Coding Assessment: 90 minutes, each level building on the last, and Level 4 forcing a refactor that keeps the earlier behavior working [[cs_ica]]. Coinbase's own post says that since March 2026 the first engineering test is an AI-assisted coding test, without naming the platform [[cb_blog_ai]]. A senior analytics engineer reported a screen of 4 SQL and 2 Python questions [[cb_blind]]."
       ],
       breaks: [
         "Leaving a task without submitting it. Unsubmitted code is lost.",
@@ -339,7 +339,7 @@
           ["Proctoring", "Paste and tab tracking on by default, and a code similarity check. Employers can add Secure Mode, Proctor Mode (a screenshot every 15 seconds, a webcam image every 5, copy and paste off, one monitor) or the desktop app, which closes overlay tools [[hr_proctor hr_desktop]]. 2026 added phone and gaze detection [[hr_jan26 hr_jul26]]"]
         ]
       },
-      why: "Twilio says its tests and live interviews may use HackerRank [[twilio_res]], and Exiger's own recruiter posting names it [[exiger_job]]. Reports add Comcast FreeWheel, Affirm (engineering), Salesforce and a Snowflake support test [[sf_scaler affirm_gd snow_gd]]. Amazon lists it among its formats [[amazon_faq]].",
+      why: "Twilio says its tests and live interviews may use HackerRank [[twilio_res]], and Exiger's own recruiter posting names it [[exiger_job]]. Reports add Comcast FreeWheel, Affirm (engineering), Salesforce and a Snowflake support test [[sf_scaler affirm_gd snow_gd]]. Amazon lists it among its formats and ties it to software development engineer roles, so it is unlikely in a support or consultant test [[amazon_faq]].",
       more: [
         "**Study from HackerRank's own lists for the role.** Its Data Engineer role lists Problem Solving (Basic), SQL (Intermediate), system design, Spark, Hadoop and Kafka. Its Data Analyst role lists SQL (Advanced), Python (Basic), statistics, Excel, Power BI and Tableau. SQL (Advanced) covers window functions, recursive CTEs, execution plans, stored procedures and prepared statements. [[hr_de_role hr_da_role hr_sqladv]]",
         "**AI now runs through it too.** Employers can turn on an AI assistant, guarded or not [[hr_ai]]. An AI fluency grade has appeared since January 2026, and the July 2026 redesign added plan, build and review tasks written like support tickets. Candidates who barely use the assistant get no fluency grade rather than a low one [[hr_jul26]].",

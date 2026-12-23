@@ -22,7 +22,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: an online assessment, then 2 interviews (managers, then a director, in one IE report) or a manager round and then a team panel (a Manassas planning engineer); about 4 weeks in one Manassas report (date not shown; [18]); and 15 to 21 days in Glassdoor's averages, with 19 days across 55 Engineer interviews and no average for industrial engineers (date not shown; Glassdoor pages read 2026-12-23 as a search summary) (as of 2025-04 for the planning engineer; [15] [17] [18]) [candidate reports only]. Micron recruits new college grads all year; the August to March window on its page is for internships (as of 2026-11-25; [2]).
+Typical: an online assessment, then 2 interviews (managers, then a director, in one IE report; date not shown; [15]) or a manager round and then a team panel (a Manassas planning engineer; as of 2025-04; [17]); about 4 weeks in one Manassas report (date not shown; [18]); and 15 to 21 days in Glassdoor's averages, with 19 days across 55 Engineer interviews and no average for industrial engineers (date not shown; Glassdoor pages read 2026-12-23 as a search summary) [candidate reports only]. Micron recruits new college grads all year; the August to March window on its page is for internships (as of 2026-11-25; [2]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -101,8 +101,10 @@ Typical: an online assessment, then 2 interviews (managers, then a director, in 
 Study sheet for the job family: [Industrial engineering](../../site/prepare.html?job=ie)
 
 In order of importance:
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the eligibility gate; a new college grad job with work years behind you can bring "overqualified", and the recruiter's answer can end the application.
 - More important: [Industrial engineering: bottlenecks, dispatching, lean and SPC](../../site/subject.html?id=ie) `ie`: the core of every technical round; the posting names cycle time, throughput, utilization and dispatching.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: two Micron IE reports start with an online assessment.
+- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the online assessment is a gate and its platform is not confirmed, so ask which test it is before you study for it.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: a minimum qualification.
 - More important: [Semiconductor fab basics](../../site/subject.html?id=fab) `fab`: shifts, cleanroom pace and how a fab runs come up at Manassas.
 - More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: statistics is named for capacity planning.
@@ -113,15 +115,14 @@ In order of importance:
 - Less important: [Excel](../../site/subject.html?id=excel) `excel`: common in IE work; not named in the posting.
 - Less important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic AI is a preferred skill.
 - Less important: [Data quality](../../site/subject.html?id=quality) `quality` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: for root cause work on 24/7 systems.
-- Less important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: a prep site says HackerRank, 60 to 90 minutes; Micron has not confirmed it, and SQL and Python are required.
+- Less important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code` and [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: a prep site says HackerRank, 60 to 90 minutes, with no AI assistants allowed; Micron has not confirmed it, and SQL and Python are required.
 - Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: its table has a row for this Manassas job; for "why Micron".
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a new college grad job with work years behind you can bring "overqualified".
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- Discrete-event simulation of a tool group: the posting names simulation; `ie` covers tool counts, critical ratio and control charts, not building a simulation.
+- Discrete-event simulation of a tool group: the posting names simulation; `ie` covers tool counts, critical ratio and control charts, and says to test a dispatching change in a simulation, but does not teach building one.
 - Now on the site: queue-time limits and how a fab manages them, a More important part of [Industrial engineering: bottlenecks, dispatching, lean and SPC](../../site/subject.html?id=ie).
-- Semiconductor memory basics (DRAM versus NAND, the front-end process flow): `fab` covers cleanrooms, wafers and tool installs only. Now on the site: what Manassas makes (DDR4 and LPDDR4) and why memory is scarce in 2026, in [Cloud, data centers and chips](../../site/subject.html?id=ind-dc).
+- Semiconductor memory basics (DRAM versus NAND, and what HBM is): the site names these chips only in a table row. Now on the site: the front-end process flow at outline level (deposition, lithography, etch, implant, polishing, measurement), cycle time, X-factor and equipment states in [Semiconductor fab basics](../../site/subject.html?id=fab); and what Manassas makes (DDR4 and LPDDR4) and why memory is scarce in 2026, in [Cloud, data centers and chips](../../site/subject.html?id=ind-dc).
 
 ## Gaps and how to answer them (Less important)
 
@@ -143,7 +144,7 @@ Missing from the site:
 8. Winter Simulation Conference, Micron paper on AI-assisted fab scheduling, https://informs-sim.org/wsc24papers/cea104.pdf, 2024, read 2026-12-23 as a search summary. news and other
 9. Stock Analysis, Apple and Micron memory agreement for Virginia, https://stockanalysis.com/news/apple-micron-modem-memory-virginia/, 2026-12, read 2026-12-23 as a search summary. news
 10. SEMI, "Where fab cycle time really goes: scheduling around the bottleneck tools in high-mix wafer fabs", https://www.semi.org/en/blogs/where-fab-cycle-time-really-goes-scheduling-around-the-bottleneck-tools-in-high-mix-wafer-fabs, date not shown, read 2026-12-23 as a search summary. news and other
-11. techprep, "Micron online assessment", https://www.techprep.app/companies/micron/rounds/online-assessment, date not shown, read 2026-12-23. news and other (prep site)
+11. techprep, "Micron online assessment", https://www.techprep.app/companies/micron/rounds/online-assessment, date not shown, read 2026-12-23 (the page refused a direct read on 2026-12-23; checked as a search summary). news and other (prep site)
 12. JobTestPrep, "Micron Technology preparation", https://www.jobtestprep.co.uk/micron-technology-inc-preparation, date not shown, read 2026-12-23. news and other (test-prep vendor)
 13. The Register, Micron ends the Crucial consumer business, https://www.theregister.com/2025/12/03/micron_cuts_crucial/, 2025-12-03, read 2026-12-23 as a search summary. news
 14. Glassdoor, Micron interview, Industrial Engineer, https://www.glassdoor.ca/Interview/Micron-Technology-Interview-E1648-RVW98613660.htm, 2025, read 2026-12-23 as a search summary. candidate report
@@ -153,7 +154,7 @@ Missing from the site:
 18. Glassdoor, Micron interview, Engineer, Manassas (offer accepted), https://www.glassdoor.co.uk/Interview/Micron-Technology-Interview-E1648-RVW95416693.htm, date not shown, read 2026-12-23 as a search summary. candidate report
 19. Glassdoor, Micron Operations Improvement Engineer interview, Manassas, page not identified (found through a Glassdoor search), 2016-12, read 2026-12-23 as a search summary. candidate report
 20. Glassdoor, "Micron Technology Process Engineer interview questions" (Singapore), https://static.glassdoor.it/Interview/Micron-Technology-Process-Engineer-Interview-Questions-EI_IE1648.0,17_KO18,34.htm, date not shown, read 2026-12-23 as a search summary. candidate report
-21. Taro, Micron Engineer, Manassas, https://www.jointaro.com/interviews/companies/micron-technology/experiences/engineer-manassas-virginia-february-27-2025-accepted-offer-positive-a418377c, 2025-02-27, read 2026-12-23 as a search summary. candidate report
+21. Taro, Micron Engineer, Manassas, https://www.jointaro.com/interviews/companies/micron-technology/experiences/engineer-manassas-virginia-february-27-2025-accepted-offer-positive-a418377c, 2025-02-27, read 2026-12-23 as a search summary; it may be a copy of the same interview as [18]. candidate report
 22. Two reports from other fabs: a Glassdoor panel that asked for the cycle time against WIP curve, and a TSMC manufacturing engineer question page on SPC alarms and yield drops, pages not identified (found through search), dates not shown, read 2026-12-23 as search summaries. candidate report
 23. GoodJob, Micron Taiwan interview experiences (IE engineer, 2025-09, offer, content hidden), https://www.goodjob.life/companies/台灣美光(台灣美光晶圓%2F台灣美光記憶體%2F美光亞太)%20MICRON/interview-experiences?p=6, visible part read 2026-12-23. candidate report
 24. interview.tw, Micron Taiwan IE engineer video interview, https://interview.tw/c/xrbe, 2026-05, visible part read 2026-12-23. candidate report

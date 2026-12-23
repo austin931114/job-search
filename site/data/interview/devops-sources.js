@@ -515,7 +515,8 @@ window.INTERVIEW.devops = {
     "nr-node": { t: "New Relic: install the Node.js agent", g: "Datadog, New Relic and Splunk", u: "https://docs.newrelic.com/docs/apm/agents/nodejs-agent/installation-configuration/install-nodejs-agent/" },
     "nr-pyconf": { t: "New Relic: Python agent configuration", g: "Datadog, New Relic and Splunk", u: "https://docs.newrelic.com/docs/apm/agents/python-agent/configuration/python-agent-configuration/" },
     "nr-pynodata": { t: "New Relic: no data appears (Python)", g: "Datadog, New Relic and Splunk", u: "https://docs.newrelic.com/docs/apm/agents/python-agent/troubleshooting/no-data-appears-python/" },
-    "sp-monitor": { t: "Splunk: monitor files and directories with inputs.conf", g: "Datadog, New Relic and Splunk", u: "https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/9.3/get-data-from-files-and-directories/monitor-files-and-directories-with-inputs.conf" },
+    "nr-pyadmin": { t: "New Relic: Python agent admin script, advanced usage (run-program)", g: "Datadog, New Relic and Splunk", u: "https://docs.newrelic.com/docs/apm/agents/python-agent/installation/python-agent-admin-script-advanced-usage/" },
+    "sp-monitor": { t: "Splunk Enterprise 10.2: monitor files and directories with inputs.conf", g: "Datadog, New Relic and Splunk", u: "https://help.splunk.com/en/splunk-enterprise/get-started/get-data-in/10.2/get-data-from-files-and-directories/monitor-files-and-directories-with-inputs.conf" },
     "sp-crc": { t: "Splunk Lantern: file monitoring on forwarders, the fishbucket and CRC", g: "Datadog, New Relic and Splunk", u: "https://lantern.splunk.com/Manage_Performance_and_Health/Understanding_file_monitoring_on_Splunk_Forwarders%3A_The_basics_of_fishbucket_and_CRC" }
   }
 };

@@ -5,12 +5,12 @@
 **Report:** [044](../reports/044-twilio-2026-12-18.md)
 **Tracker:** #44, score 3.6/5, status Applied (as of 2026-12-23); applied 2026-12-18
 **Researched:** 2026-12-23
-**Sources:** about 24 Glassdoor reviews (search snippets only; some may repeat), 6 Blind posts, 0 Reddit threads (searches returned none), 4 LeetCode Discuss posts, 1 1point3acres post (2022; two 2025 posts are hidden), 6 other candidate reports (Jointaro 3, a prep guide summarizing 3), 9 employer pages, 6 news and other (about 40 candidate reports in all, about 21 of them from 2025 or 2026; 4 of those are dated 2026 only by a search summary). Indeed was searched and had none.
+**Sources:** about 27 Glassdoor reviews (mostly search snippets; 9 review pages re-read in full on 2026-12-23, which corrected several dates; some may repeat), 7 Blind posts, 0 Reddit threads (searches returned none), 6 LeetCode Discuss posts, 1 1point3acres post (2022; two 2025 posts are hidden), 1 other candidate report (Jointaro 3, two of them copies of Glassdoor reviews), 9 employer pages, 7 news and other, including a 2026 prep site that is not counted as a candidate report (about 42 candidate reports in all, about 19 of them from 2025 or 2026; 4 of those are dated 2026 only by a search summary). Indeed was searched and had none.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Medium: published steps, a written AI policy and about 40 candidate reports, but no 2025 or 2026 US L2 loop on this team, and a Twilio employee says each team designs its own loop.
-**Process in one line:** likely a HackerRank test, a recruiter call on values, a hiring manager deep dive, 3 to 5 team interviews (coding, debugging or pair programming, system design, values), maybe a technical assessment, then the offer; 45 to 60 minutes per interview.
+**Evidence strength:** Medium: Twilio's published steps and AI policy are clear, but no 2025 or 2026 report covers a US L2 loop on this team, the test length rests on reports from 2021 to 2024, and a Twilio employee says each team designs its own loop.
+**Process in one line:** maybe a timed coding test (HackerRank in most reports; a Karat live round in one 2026 report), a recruiter call on values, a hiring manager deep dive, 3 to 5 team interviews (coding, debugging or pair programming, system design, values), maybe a technical assessment or take-home, then the offer; 45 to 60 minutes per interview.
 **Study first:** [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle), [Read and repair code you did not write](../../site/subject.html?id=code-read), [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval)
-**Biggest risk:** a timed HackerRank test of about 100 minutes at LeetCode medium level, with no AI help allowed [candidate reports only].
+**Biggest risk:** a timed coding test at LeetCode medium level, on HackerRank in most reports, with lengths from 60 to 120 minutes (90 most often), and no AI help unless the interviewer provides it [candidate reports only].
 
 ## The 15-minute version (More important)
 

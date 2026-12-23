@@ -8,11 +8,14 @@
 **Sources:** 7 Glassdoor reviews (read as search summaries, plus undated items from summaries of other Exiger reviews), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 6 employer pages, 2 news and other (7 candidate reports in all, 4 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Exiger publishes no interview steps; 7 Glassdoor reports read as search summaries, 4 from 2025 or 2026, none for a technical account manager. Mandarin sources searched 2026-12-23, none found.
+**Process in one line:** a phone screen on background, salary and industry knowledge, then a round with one technical and one behavioral interviewer, then a mostly behavioral panel or one-on-ones, 2 to 3 rounds [candidate reports only, intern 2025 and research associate 2026; none for a TAM]; time to offer from about 3 weeks to 12 months in other roles' reports.
+**Study first:** [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [An API call fails, or is slow](../../site/subject.html?id=api-fault)
+**Biggest risk:** the posting asks for 3 to 6 years in a client-facing technical role, and SFTP, SAML and webhooks are not yet in your record, so the technical round is where the gap shows.
 
 **Government customers, citizenship and clearance (read first):**
 - The posting has no citizenship, clearance, public trust, federal or background check wording. It describes "a portfolio of enterprise customer accounts" in the Client Delivery organization, department "Delivery: Technical Account Management" (as of 2026-12-23; [1]).
 - Exiger as a whole serves 80+ government and defense industrial organizations and is FedRAMP authorized (as of 2026-09-10; [4]).
-- On 2026-12-23, 25 of the 49 postings on Exiger's board carried citizenship or clearance wording: government delivery, government customer success, federal account executives, and some engineering roles. Application Support Specialist in McLean, a team the TAM works with, requires US citizenship and a Top Secret clearance after the first year. Government customer success sits in separate departments, for example Customer Success Manager, Department of War (as of 2026-12-23; [2]).
+- On 2026-12-23, 25 of the 49 postings on Exiger's board carried citizenship or clearance wording: 12 in government delivery, 3 of the 5 federal account executive jobs, a government pre-sales engineer, 3 forward deployed strategy jobs in go to market, 4 software engineering jobs, a technical recruiter, and Application Support Specialist in McLean, a team the TAM works with, which requires US citizenship and a Top Secret clearance after the first year. The three government customer success postings, for example Customer Success Manager, Department of War, sit in separate departments and carry no such wording (as of 2026-12-23; [2]).
 - So, by its own text, this seat is commercial and asks for neither. Ask the recruiter in the first call whether any account in the portfolio is a government account, or needs US citizenship for data access [inferred from [1] and [2]].
 
 ## The 15-minute version (More important)
@@ -83,7 +86,7 @@ Typical: 2 to 3 rounds after the application; from about 3 weeks (intern, April 
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells: an AI platform for supply chain, procurement, trade compliance and third-party risk; 550+ customers, including 150 Fortune 500 companies and 80+ government and defense industrial organizations; FedRAMP authorized. Owned by Carlyle, Insight Partners and JMI Equity, which led a $1.2B investment in 2023. CEO Brandon Daniels (as of 2026-09-10; [4]). About 800 employees and 10 offices (as of 2026-12-23; [3]).
+- (More important) What it sells: an AI platform for supply chain, procurement, trade compliance and third-party risk; 550+ customers, including 150 Fortune 500 companies and 80+ government and defense industrial organizations; FedRAMP authorized. Backed by the investors Carlyle, Insight Partners and JMI Equity, which led a $1.2B investment in 2023. CEO Brandon Daniels (as of 2026-09-10; [4]). About 800 employees and 10 offices (as of 2026-12-23; [3]).
 - (More important) The team: Client Delivery. The TAM is the dedicated technical owner of a portfolio after implementation, beyond reactive support, working with Customer Success, Engineering, Product, Application Support and Implementation, and presenting technical account health at QBRs. Hybrid in McLean (as of 2026-12-23; [1]).
 - (More important) 1EXIGER.AI (2026-09): an AI execution layer built on an AI product development lifecycle, described as an autonomous agentic workforce ([4]).
 - News: a free AI tool to find forced labor in supply chains, launched at Davos (2026-01; [6]); the platform listed in AWS Marketplace (2026-03; [5]). Acquisitions found are from 2024: Versed AI and aDolus (2024-07; [7]) and XSB (2024-08; [8]). No 2025 or 2026 acquisition, funding round or layoff found.
@@ -131,7 +134,7 @@ Missing from the site:
 
 - Client-facing years below the 3 to 6 asked: "My client-facing work is solution engineering and client delivery rather than a TAM title. I can show the same core: owning a client's technical problem to the end and explaining it."
 - Snowflake, SFTP, SAML and webhooks not in your record: "I have built on REST APIs and cloud warehouses. File transfers, SAML sign-in and webhooks follow the same method: check what was sent, what arrived, and what changed."
-- Government and defense customers: ask whether any account needs US citizenship before the technical round.
+- Government and defense accounts: the posting does not say whether this portfolio has any (as of 2026-12-23; [1]). Ask in the first call what any such account requires, and bring the exact answer back before preparing further.
 
 ## Sources (Can skip)
 

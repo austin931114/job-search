@@ -41,7 +41,7 @@ Added 2026-12-23 (review): a review search showed the October 2024 report ([12])
 ### Recruiter screen (More important)
 - What they probe [inferred from JD]: whether 4 years with strong agent and API work can stand in for the 7+ years the posting asks; travel; pay. The form did not ask for salary ([13]).
 - Reported: candidates came through a recruiter in 2024, and one security engineer said HR explained the whole process clearly ([10]) [candidate reports only].
-- The nearest customer-facing posting, Customer Success Engineer - CSE / Sr. CSE (US), asks 7 or more years in a technical customer-facing role with a cybersecurity background, the same bar as this job (remote; first published 2026-11-19; [17]), so expect the years question in any customer-facing loop here [inferred]. Corrected on 2026-12-23 (review): this said the Customer Success Engineer posting asks 6 or more years; that figure came from older postings that are now closed ([16]).
+- The nearest customer-facing posting, Customer Success Engineer - CSE / Sr. CSE (US), asks 7 or more years in a technical customer-facing role with a cybersecurity background, the same bar as this job (remote; first published 2026-11-19; [17]), so expect the years question in any customer-facing loop here [inferred]. Corrected on 2026-12-23 (review): this said the Customer Success Engineer posting asks 6 or more years; that figure came from older postings seen in search summaries, and their Greenhouse and Built In addresses are now closed ([16]).
 - Follow-up depth: not reported.
 - A strong answer shows:
   - The security link in the first lines: the agent builds, the solution engineer client work and the CrowdStrike CVE and threat work, as the evaluation advises ([13]).
@@ -60,8 +60,8 @@ Added 2026-12-23 (review): a review search showed the October 2024 report ([12])
 - A strong answer shows: judgment about build versus configure, and a calm, ordered first hour (what you check, who you tell, when you update them).
 
 ### Technical rounds (More important)
-- Reported [candidate reports only]: a customer support engineer was asked AppSec, operating system and networking questions, called fair for the posting, plus Linux and security questions and how to inspect an API call in Chrome's developer tools (March 2024; [9]). An engineer had problem solving in Spring Boot, system design and a project deep dive (October 2024; [12]).
-- Added 2026-12-23, engineering loops on AmbitionBox [candidate reports only]: deadlocks, specifically the circular wait condition, in a one-on-one round (January 2025); why microservices matter, with real cases from your own work (date not shown); a system design round after the coding test (senior engineering analyst, India) ([14]).
+- Reported [candidate reports only]: a customer support engineer was asked AppSec, operating system and networking questions, called fair for the posting, plus Linux and security questions and how to inspect an API call in Chrome's developer tools (March 2024; [9]). An engineer, probably for a Team Lead role in Gurgaon, had problem solving in Spring Boot, system design and a project deep dive with an engineering manager (October 2024; [12]).
+- Added 2026-12-23, engineering loops on AmbitionBox [candidate reports only]: deadlocks, specifically the circular wait condition, in a one-on-one round (January 2025); why microservices matter, with real cases from your own work (date not shown); a system design round after the coding test (senior engineering analyst, India) ([14]). Added 2026-12-23 (review): one engineering report had a low-level design question to code in about 30 minutes (date not shown; [14]) [candidate reports only].
 - A prep site's topic list for ArmorCode engineering [prep-site retelling; it cites no sources]: what happens when you enter a URL, and how a DNS lookup works; diagnosing out-of-memory errors; slow performance in a distributed system; reversing a linked list several ways; comparing sorting algorithms; searching a large unsorted dataset; Spring JDBC against Spring JPA; database transactions under high concurrency; and SQL on keyset pagination and join fan-out ([15]).
 - Likely questions [inferred from JD]:
   - Build or design an integration: pull findings from a scanner's REST API (pagination, auth, rate limits), normalize the JSON, remove duplicates, and push tickets to Jira or ServiceNow through webhooks.
@@ -80,7 +80,7 @@ Added 2026-12-23 (review): a review search showed the October 2024 report ([12])
 - A strong answer shows: something small that works, with a few tests and a short README, and a defense of every choice.
 
 ### Panel or final round (More important)
-- Reported: a round with the CEO in 2024, and a final interview with the CEO in 2026 ([11], [8]) [candidate reports only]. Engineering loops in India report a round with the CTO focused on databases ([14]) [candidate reports only], so a technical hire's leadership round may be with the CTO [inferred].
+- Reported: a round with the CEO in 2024, and a final interview with the CEO in 2026 ([11], [8]) [candidate reports only]. Engineering loops in India report a round with the CTO focused on databases ([14]), and the October 2024 Gurgaon loop ended with an onsite with a director and a senior QA manager ([12]) [candidate reports only], so a technical hire's leadership round may be with the CTO or a director [inferred].
 - Likely [inferred from JD]: a workshop, enablement session or executive readout, since the posting says FDEs run them and present to CISOs ([1]); for example, explain a risk reduction result to a CISO in two minutes.
 - Follow-up depth: not reported.
 - A strong answer shows: results, cost and risk in a few sentences, in the 5H vocabulary below; and, for a CTO round, one practice pass on SQL and data modeling for findings data: keys that remove duplicates, joins and pagination [inferred, weak].
@@ -101,9 +101,9 @@ Added 2026-12-23 (review): a review search showed the October 2024 report ([12])
 - (More important) What it sells, and to whom: a platform it calls the Agentic Control Plane for Unified Exposure Management. It takes in findings from 400+ security tools, links them to business context in its Context Risk Graph, and uses Anya AI agents to prioritize, route and verify fixes. The posting claims more than 400 billion findings a year and names Visa, PayPal, Volvo Group and Johnson Controls as users (as of 2026-11-30; [1]); the May 2026 release said over 200 billion a year, so the figure grew or the wording changed ([4]). Founded 2020, headquartered in Palo Alto ([7], search summary only). Gartner Peer Insights lists 51 to 200 employees, a 4.6 rating from 84 ASPM reviews and a 2026 Customers' Choice badge ([6], search summary only). Founder and CEO: Nikhil Gupta ([3]).
 - (More important) The team: the FDE is the technical embed on ArmorCode's most strategic accounts and writes production code when configuration is not enough: custom integrations with scanners, CI/CD, ticketing, cloud and data sources; automations; reporting; and AI agents such as triage assistants and remediation workflows. The FDE sits between Customer Success, Engineering and Product, next to the Customer Success Manager (who owns the relationship) and the Customer Success Engineer (who owns adoption). Success is measured by time to first value and to production, customer health and CSAT or NPS, net revenue retention and expansion, reusable integrations and playbooks, and field builds hardened into product. Remote in the US, travel up to 25%, pay not posted, posted 2026-11-30 (as of 2026-12-22; [1]). Team size: not reported.
 - (More important) Recent news, 2025 and 2026:
-  - 2026-03-03: $16M in new strategic funding led by Cheyenne Ventures, $81M raised in all. Revenue doubled year over year (no figure given). Phil Venables, former CISO of Google Cloud and Goldman Sachs, joined the board. The money is for the agentic platform, sales and channel growth in North America and EMEA, AI Exposure Management, and scaling customer success with more solution architects and AI security specialists ([3]).
-  - 2026-05-19: Anya Agents launched: Remediation, Zero-Day Exposure Hunting, Finding Overview and Risk Analyzer. They run inside ArmorCode or outside it through APIs and MCP servers, and customers can build custom agents. Two US patents were announced. Chief Product Officer: Mark Lambert ([4]).
-  - September 2025: named a Leader in the IDC MarketScape for ASPM ([5], search summary only).
+  - 2026-03-03: $16M in new strategic funding led by Cheyenne Ventures, $81M raised in all. The release says ArmorCode "has doubled year over year" but gives no figure and does not say what doubled. A former CISO of Google Cloud and Goldman Sachs joined the board. The money is for the agentic platform, sales and channel growth in North America and EMEA, AI Exposure Management, and scaling customer success with more solution architects and AI security specialists ([3]). Corrected on 2026-12-23 (review): this said revenue doubled, which the release does not say, and named the new board member, whom this public card names only by past roles.
+  - 2026-05-19: Anya Agents launched: Remediation, Zero-Day Exposure Hunting, Finding Overview and Risk Analyzer. They run inside ArmorCode or outside it through APIs and MCP servers, and customers can build custom agents. Two US patents were announced ([4]).
+  - 2025-09-09: named a Leader in the IDC MarketScape: Worldwide ASPM 2025 Vendor Assessment ([5]).
   - Acquisitions or layoffs: none found (search summaries only).
 - (Less important) Interview statistics: Glassdoor's overall hiring process average is 26 days, with no overall difficulty or percent-positive figure seen; one 2024 report was labeled positive and average difficulty ([8]) [candidate reports only].
 
@@ -158,13 +158,13 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- 7+ years in a customer-facing technical role is missing: 4+ years in all, solution engineer for a client since October 2024, and the screener answered No ([13]). Do not stretch the years. Answer it once, plainly, then move to what you have built.
+- 7+ years in a customer-facing technical role is missing: 4+ years in all, solution engineer for a client since October 2024 ([13]). The form asks it as a required Yes or No question: give the same answer you gave on the form (see the tracker note). Do not stretch the years. Answer it once, plainly, then move to what you have built.
 - AppSec and vulnerability management are partial: at CrowdStrike you built a Llama threat classifier and a BigQuery database of normalized CVE data, but you have not run SAST, DAST or SCA scanners ([13]). Learn the terms and say where your work stops.
 - Jira, ServiceNow, Jenkins and scanners are partial: GitHub Actions, Azure, AWS, GCP, Kubernetes and Terraform are in the CV; the named tools are not ([13]). Say so, and show how their APIs look like the ones you have used.
 - Cybersecurity domain is partial: a data science internship at CrowdStrike, August 2023 to May 2024 ([13]).
 - Security certifications are missing (a nice-to-have): none ([13]). Say so without apology.
 - Pay is not posted and the form did not ask ([13]): ask for the range.
-- Travel up to 25%: the form answer was Yes ([13]). Keep the same answer in every round.
+- Travel up to 25% ([1]): the form asks about it. Give the same answer you gave on the form (see the tracker note), and keep it the same in every round.
 
 ## Sources (Can skip)
 

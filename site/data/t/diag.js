@@ -100,6 +100,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "POST",
     "full": "Power-on self-test",
     "topic": "diag",
+    "local": true,
     "match": [
       "POST"
     ],
@@ -115,7 +116,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "py": "POST",
     "zhSrc": "https://www.h3c.com/cn/d_202104/1397764_30005_0.htm",
     "topics": [
-      "diag"
+      "diag",
+      "itsupport",
+      "hiring"
     ],
     "roles": [
       "dc-tech"
@@ -128,6 +131,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "alarm",
     "term": "Alarm severity",
     "topic": "diag",
+    "local": true,
     "match": [
       "critical alarm",
       "alarm",

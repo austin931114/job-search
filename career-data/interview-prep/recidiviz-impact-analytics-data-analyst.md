@@ -5,7 +5,7 @@
 **Report:** [035](../reports/035-recidiviz-2026-12-18.md)
 **Tracker:** #35, score 3.6/5, status Applied (as of 2026-12-23); applied 2026-12-18 ([13])
 **Researched:** 2026-12-23
-**Sources:** 6 Glassdoor reviews (interview reports, read as search summaries), 0 Blind posts (not searched), 0 Reddit threads (searched; none returned), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched with "面经"), 0 other candidate reports, 8 employer pages, 2 news and other (6 candidate reports in all, 1 of them from 2025 or 2026); plus 2 repository files. Blind and Indeed were not searched.
+**Sources:** 6 Glassdoor reviews (interview reports, read as search summaries), 0 Blind posts (not searched), 0 Reddit threads (searched; none returned), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched with "面经"), 0 other candidate reports, 9 employer pages, 2 news and other (6 candidate reports in all, 1 of them from 2025 or 2026); plus 2 repository files. Blind and Indeed were not searched.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Recidiviz publishes its stages, this job's form names live SQL and pandas coding, and a June 2026 report confirms two live technical rounds; no report covers this exact job or records follow-ups.
 **Process in one line:** a 30-minute people operations call, then a 45-minute technical interview or a take-home with a follow-up (for this job, live SQL and pandas coding), then 3 to 4 video experience interviews; one June 2026 analyst counted seven one-on-one interviews; data analyst hiring averages about 42 days.
@@ -14,11 +14,11 @@
 
 ## The 15-minute version (More important)
 
-- Recidiviz's own order: a 30-minute intro call with people operations; a technical stage (a 45-minute technical interview or a take-home project, plus a follow-up interview); then 3 to 4 video experience interviews, with a decision within a few days after each stage (as of 2026-12-23; [3]). For this job the form says the technical part is live coding in SQL and Python with pandas (as of 2026-12-18; [2]).
+- Recidiviz's own order: a 30-minute intro call with people operations; a technical stage (a 45-minute technical interview or a take-home project, plus a follow-up interview); then 3 to 4 video experience interviews, with a decision within a few days after each stage (as of 2026-12-23; [3]). For this job the form says the technical part is live coding in SQL and Python with pandas (as of 2026-12-23; [1] [2]).
 - What decides it: correct data work done live, then careful impact claims. The job builds statistical models in Python and SQL that measure past impact and estimate future impact, defines usage and impact metrics in Recidiviz's aggregated metrics framework and Looker, and helps design experimental and quasi-experimental rollouts; the one-year goal is a model of Recidiviz's impact over the next several years (as of 2026-12-18; [1]).
 - The one exercise, in SQL and then in pandas: "For people released in a given year, what share returned to prison within 12 months?" Define a return, leave out people released too recently to have 12 months of follow-up, handle people with several releases, and check the denominator; in pandas, check row counts after every merge [inferred from JD].
 - Biggest gap and answer: pandas is not on your CV, and forecasting and causal inference are missing (as of 2026-12-18; [2]). Say: "My daily tools are Python, SQL and Spark, and pandas uses the same group, join and reshape steps. For impact, I would compare states that launched with states that had not launched yet, check that their trends matched before launch, and report a range, not one number."
-- Values, by their names: "Assume good intent", "Be a person", "If you find a problem, you fix it", "Creatively unstick yourself" and "Grow from failure" (as of 2026-12-23; [3]). Interviews use structured questions, objective grading, several decision makers and no trick questions (as of 2026-12-23; [3]).
+- Values: the careers page lists five guiding principles, "Assume good intent", "Be a person", "If you find a problem, you fix it", "Creatively unstick yourself" and "Grow from failure" (as of 2026-12-23; [3]); the team page names three core values: humility, transparency and collaboration (as of 2026-12-23; [5]). Interviews use structured questions, objective grading, several decision makers and no trick questions (as of 2026-12-23; [3]).
 - Pay is a fixed $97,000, and Recidiviz does not negotiate offers (as of 2026-12-18; [1] [2]). Do not plan a counteroffer.
 - Why Recidiviz: it works with 19 state corrections departments that hold almost 1 in 2 people in US prisons and on supervision (as of 2026-12-23; [4]), and says its tools have helped more than 350,000 people earn release, early discharge or lighter supervision sooner, up from 250,000 a year earlier (as of 2026-12-17; [14]); Fast Company named it a 2026 Most Innovative Company, not-for-profit category (as of 2026-03-24; [7]).
 
@@ -66,7 +66,7 @@ Note: the study site's analyst guide calls live SQL and pandas Recidiviz's "firs
 
 ## Values and the behavioral round (More important)
 
-Recidiviz's careers page names five values (as of 2026-12-23; [3]):
+Recidiviz's careers page lists five guiding principles (as of 2026-12-23; [3]), and its team page names three core values, humility, transparency and collaboration (as of 2026-12-23; [5]). Stories for the five principles:
 - "If you find a problem, you fix it": [Data Accuracy] Lost rows in the Proptimal extraction pipeline (you compared counts with the source).
 - "Creatively unstick yourself": [Agentic] Human-in-the-loop LLM agent at Proptimal (the model proposes edits; a deterministic engine computes every number).
 - "Grow from failure": not in the story bank yet: a mistake of your own, who it reached and the check you added.
@@ -77,9 +77,9 @@ The posting adds kindness, humility, listening, working side by side with govern
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it is: a nonprofit that builds software and data tools for state corrections departments. It began as a volunteer project at Google in 2017 and became an independent 501(c)(3) in 2019 (as of 2026-12-23; [6]). Co-founders: Clementine Jacoby, Andrew Warren and Joshua Essex (as of 2026-12-23; [5]). The posting says over 20 state partners, the about page 19 (as of 2026-12-23; [1] [4]); say "about 20 states".
+- (More important) What it is: a nonprofit that builds software and data tools for state corrections departments. It began as a volunteer project at Google in 2017 and became an independent 501(c)(3) in 2019 (as of 2026-12-23; [6]). Co-founders: Clementine Jacoby, the CEO, Andrew Warren and Joshua Essex (as of 2026-12-23; [5] [15]). The posting says over 20 state partners, the about page 19 (as of 2026-12-23; [1] [4]); say "about 20 states".
 - (More important) The team: the impact analytics team measures Recidiviz's interventions; the analyst works beside the research and impact tracking leads, consults the data analysis and data science team, and works with growth and fundraising (as of 2026-12-18; [1]). The team page shows about 109 people, 18 of them in Data Analysis and Data Science (as of 2026-12-23; [5]). The job is remote in the US, with offices in Oakland and New York ([1]).
-- (More important) Products and claims: a modular Corrections Platform; a tablet app for incarcerated people with nearly 40,000 logins; an AI Case Planning Assistant that saves about an hour per first assessment in early results; an estimated $1.5 billion saved for partner agencies since 2019, by Recidiviz's own estimate (as of 2026-03-24; [7]). AI keeps a person in the loop; controls are aligned with SOC 2 Type 2, CJIS, NIST 800-53 and HIPAA; it runs on Google Cloud; its code is open source (as of 2026-12-23; [6]).
+- (More important) Products and claims: a modular Corrections Platform; an AI Case Planning Assistant that saves about an hour per first assessment in early results; an estimated $1.5 billion saved for partner agencies since 2019, by Recidiviz's own estimate (as of 2026-03-24; [7]). The Opportunities tablet app for incarcerated people grew in 2026 from two states to seven states and New York City, with more than 100,000 people logged in; New York City and the Federal Bureau of Prisons became the first city and federal partners, and staff passed 100 full-time employees (as of 2026-12-17; [14]). AI keeps a person in the loop; controls are aligned with SOC 2 Type 2, CJIS, NIST 800-53 and HIPAA; it runs on Google Cloud; its code is open source (as of 2026-12-23; [6]).
 - Iowa: the state paid Recidiviz $680,000 from October 2025 to July 2026, from US Department of Justice grants, to clean and standardize data from nine prisons; officials say the tools inform and people decide, while critics questioned how well officials understand the tools and raised bias in risk tools (as of 2026-12-14; [11]).
 - Code you can read: the aggregated metrics framework is public in the `pulse-data` repository (as of 2026-12-23; [12]). Its folder names show how metrics are built from assignments and time periods.
 - Money: state partners pay, and foundations fund it, among them the Ford Foundation, MacKenzie Scott, Arnold Ventures and the Chan Zuckerberg Initiative (as of 2026-12-18; [1]). Report 035 found no 2026 layoffs or funding cuts ([2]).
@@ -125,9 +125,9 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-1. Recidiviz on Greenhouse, "Impact Analytics Data Analyst", https://job-boards.greenhouse.io/recidiviz/jobs/4713473006, posted 2026-10-26, read 2026-12-18 ([saved copy](../jds/035-2026-12-18_recidiviz_impact-analytics-data-analyst.md)). employer page
+1. Recidiviz on Greenhouse, "Impact Analytics Data Analyst", https://job-boards.greenhouse.io/recidiviz/jobs/4713473006, posted 2026-10-26, read 2026-12-18, and again 2026-12-23 through Greenhouse's public API: still open, text, pay and form unchanged ([saved copy](../jds/035-2026-12-18_recidiviz_impact-analytics-data-analyst.md)). employer page
 2. Evaluation report 035, [../reports/035-recidiviz-2026-12-18.md](../reports/035-recidiviz-2026-12-18.md), 2026-12-18 (form's live coding line, fixed pay, CV match). repository file
-3. Recidiviz, Careers (stages, principles, values), https://www.recidiviz.org/careers, accessed 2026-12-23. employer page
+3. Recidiviz, Careers (stages, hiring principles, guiding principles), https://www.recidiviz.org/careers, accessed 2026-12-23. employer page
 4. Recidiviz, About, https://www.recidiviz.org/about, accessed 2026-12-23. employer page
 5. Recidiviz, Team, https://www.recidiviz.org/team, accessed 2026-12-23. employer page
 6. Recidiviz, llms.txt (history, products, data rules), https://www.recidiviz.org/llms.txt, accessed 2026-12-23. employer page
@@ -139,3 +139,4 @@ Missing from the site:
 12. GitHub, Recidiviz `pulse-data`, aggregated_metrics folder, https://github.com/Recidiviz/pulse-data/tree/main/recidiviz/aggregated_metrics, accessed 2026-12-23. employer page
 13. Tracker row #35, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
 14. Recidiviz, "2026, A Year of Milestones", https://www.recidiviz.org/updates/2026-a-year-of-milestones, 2026-12-17. employer page
+15. Recidiviz, team profile of the CEO, https://www.recidiviz.org/team/cjacoby, accessed 2026-12-23. employer page

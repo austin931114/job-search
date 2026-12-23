@@ -6,6 +6,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "ESD",
     "full": "Electrostatic discharge",
     "topic": "safety",
+    "local": true,
     "match": [
       "ESD",
       "electrostatic discharge",

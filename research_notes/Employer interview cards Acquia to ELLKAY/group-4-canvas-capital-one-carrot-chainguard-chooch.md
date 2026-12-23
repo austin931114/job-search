@@ -561,6 +561,15 @@ Tie the questions to the performance task, the data stack, the new AI products a
 #### Gaps
 - None beyond those above.
 
+### Review 2026-12-23
+- Names: section 3.4 named the COO, who is not a founder (Healthcare Brew [S52], read 2026-12-23, describes the COO joining later as a senior vice president). The name was removed under the repository's rule on naming staff below the CEO and the founders.
+- Glassdoor (search summaries only, 2026-12-23; the pages refused reads): there are 3 Carrot interview reviews, not 4. The take-home with no final interview and the sales enablement report are one review, RVW102072009 (Sales Enablement and Proposal Specialist, January 2026: a hiring manager call, a take-home with two days to finish it, then silence after a follow-up and a rejection more than a week later). The Data Engineer review RVW102167033 is dated January 2026 in that day's summaries, against June 2025 in this note and the second pass.
+- The posting: still open on 2026-12-23, first published 2026-08-24, updated 2026-11-19, same four steps (https://boards-api.greenhouse.io/v1/boards/carrotfertility/jobs/6144245004). All 10 open Carrot postings were read that day (https://boards-api.greenhouse.io/v1/boards/carrotfertility/jobs?content=true); only this one has a performance task.
+- Data stack: the open Sr. Data Engineer posting (updated 2026-09-17) names Python, dbt, Prefect or Airflow, Snowflake, AWS (S3, Redshift) and Google Cloud, but not Fivetran; Fivetran was in older, closed postings. Question 2 in 3.6 now names only Snowflake, dbt and Prefect in the card.
+- Customers and privacy: the April 2026 Carrot Intelligence post [S54], read 2026-12-23, gives no customer count and says nothing on de-identified data. Both "more than 1,500" customers and "never shares individual conversations with employers" come from the Good Answers release (PR Newswire, 2026-12-01, read through https://www.webull.com/news/16018509791716352). More than 1,500 does not conflict with the posting's "more than a thousand".
+- Values: the Built In culture page (https://builtin.com/company/carrot-fertility/faq/culture-values, updated 2026-09-08, read 2026-12-23) names no values, only the mission; the five value names in 3.3 came from a search summary and are not on the page, so the stories in 3.3 should not be tied to them.
+- The posting's must-haves are SQL, a BI tool, basic statistics, turning needs into requirements and explaining to non-technical people; correct, reusable models and trusted dashboards are duties.
+
 ---
 
 ## 4. Chainguard: Technical Support Engineer, AMER - East (row 36, score 3.9, applied 2026-12-18)

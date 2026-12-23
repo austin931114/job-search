@@ -21,6 +21,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "The 30-minute limit (November 2026), the name Event Functions for ordinary functions (June 2026) and Web Functions (October 2026) are explained in \"Timeout and memory\", \"How Lambda runs your code\" and \"Lambda Web Functions: a whole web app on Lambda\".",
           "New kinds of compute: Managed Instances (November 2025) run functions on EC2 capacity that Lambda manages, durable functions (December 2025) save a checkpoint after each step of long work, and MicroVMs (June 2026) run for up to 8 hours (as of December 2026). Limits differ by kind, so ask which one the customer runs before you quote a number.",
+          "Two payload limits rose in 2025: an asynchronous call may carry 1 MB since October 2025, up from 256 KB, with one more request billed for each 64 KB past the first 256 KB, and a streamed response may be 200 MB since July 2025, up from 20 MB (Node.js and custom runtimes). A synchronous call still carries at most 6 MB each way (as of December 2026).",
           "Node.js 20 (April 2026), provided.al2 (July 2026), Python 3.10 (October 2026) and .NET 8 (November 2026) are deprecated, and the newest runtimes are Node.js 26, Python 3.15, Java 25, .NET 10 and Ruby 4.0 (as of December 2026). A deprecated runtime gets no security patches, so a function on it is a finding to raise with the customer.",
           "AWS announces a deprecation at least 180 days ahead, then blocks creating functions on that runtime at least 30 days after it and updating them at least 60 days after it. For most runtimes deprecated in 2025 and 2026, the deprecation policy page sets those blocks for July 29, 2027 and August 31, 2027 (as of December 2026)."
         ],
@@ -28,13 +29,13 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Older material still says",
-        "trap": "Lambda stops a function after 15 minutes. Since November 2026 an on-demand function may run 30 minutes, and the other kinds of compute have their own limits."
+        "trap": "Lambda stops a function after 15 minutes, and an asynchronous event can't be over 256 KB. Since November 2026 an on-demand function may run 30 minutes, and the other kinds of compute have their own limits. Since October 2025 an asynchronous event may be 1 MB."
       },
       {
         "h": "Good to know",
         "ul": [
           "Since September 2026, SnapStart (new copies start from a saved snapshot, so cold starts are shorter) works for container images too; \"Lambda and API Gateway deployments\" lists its runtimes.",
-          "Unchanged (as of December 2026): 6 MB for a synchronous request or response (200 MB when streamed), 1 MB for an asynchronous event, and 1,000 concurrent executions by default."
+          "Unchanged (as of December 2026): 1,000 concurrent executions per Region by default."
         ],
         "tier": "less"
       }
@@ -46,7 +47,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "Why ask which kind of function the customer runs?",
-        "a": "Because the limits differ. An Event Function on demand may run 30 minutes, a Web Function answers up to 64 requests at once per copy by default, Managed Instances allow 90 minutes for calls that are not synchronous, and a MicroVM runs up to 8 hours."
+        "a": "Because the limits differ. An Event Function on demand may run 30 minutes, a Web Function answers up to 64 requests at once per copy by default, Managed Instances allow 90 minutes for most calls that are not synchronous, and a MicroVM runs up to 8 hours."
       }
     ],
     "sources": [
@@ -233,7 +234,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "CloudTrail Lake, the SQL store for CloudTrail events, has taken no new customers since May 31, 2026. Trails, CloudTrail Insights and the 90-day event history are not affected, and AWS points new customers to CloudWatch.",
+          "CloudTrail Lake, the SQL store for CloudTrail events, has taken no new customers since May 31, 2026. Accounts that already use it keep it, with only critical and security fixes. Trails, CloudTrail Insights and the 90-day event history are not affected, and AWS points new customers to CloudWatch.",
           "Since February 2026 the X-Ray SDKs and daemon get only security fixes, as \"X-Ray: following one request\" explains; new code uses OpenTelemetry."
         ],
         "tier": "more"
@@ -241,7 +242,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "Amazon DevOps Guru ends on September 29, 2027 (as of December 2026), so don't build a new answer around it."
+          "Amazon DevOps Guru ends on September 29, 2027 (as of December 2026), so don't build a new answer around it. AWS points to CloudWatch for anomaly detection and alarms, and to AWS Ops Agent (called DevOps Agent until December 2026) for investigations."
         ],
         "tier": "less"
       }
@@ -249,13 +250,15 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A new customer wants to run SQL over a year of CloudTrail events. What do you suggest?",
-        "a": "Not CloudTrail Lake, which has taken no new customers since May 31, 2026. A trail keeps the events in S3 beyond the 90-day event history, and for queries AWS now points new customers to CloudWatch."
+        "a": "Not CloudTrail Lake, which has taken no new customers since May 31, 2026. A trail keeps the events as files in S3 beyond the 90-day event history, and Athena, AWS's service for SQL over files in S3, can query them. For a managed store with queries, AWS now points new customers to CloudWatch."
       }
     ],
     "sources": [
       { "title": "CloudTrail Lake availability change", "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html", "why": "No new customers from May 31, 2026, and what is not affected." },
       { "title": "X-Ray SDK and daemon timeline", "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html", "why": "Security fixes only since February 25, 2026." },
-      { "title": "AWS services in sunset", "url": "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html", "why": "DevOps Guru's end date." }
+      { "title": "AWS services in sunset", "url": "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html", "why": "DevOps Guru's end date and the services AWS points to." },
+      { "title": "AWS What's New: Ops Agent code change risk analysis", "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/", "why": "Ops Agent was called DevOps Agent until December 2, 2026." },
+      { "title": "Athena: query CloudTrail logs", "url": "https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html", "why": "SQL over the trail's files in S3." }
     ]
   },
   {
@@ -655,7 +658,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Docker Hub allows 100 pulls per 6 hours without login, 200 with a free account and no pull limit within fair use on paid plans (as of December 2026); the stricter limits planned for April 2025 were dropped. A build server that pulls without logging in hits the limit first, so log in or pull from your own registry.",
+          "Docker Hub allows 100 pulls per 6 hours without login, 200 with a free account and no pull limit within fair use on paid plans (as of December 2026); the stricter limits planned for April 1, 2025 were never enforced. A build server that pulls without logging in hits the limit first, so log in or pull from your own registry.",
           "Docker Engine 29 (November 2025) uses the containerd image store on new installs, and it refused clients older than API v1.44 until 29.3.0 (March 2026) lowered the minimum to v1.40. An old CI client that fails with an API version error right after an engine upgrade points here.",
           "The command is `docker compose` (Compose v2, now v5); the old `docker-compose` v1 is retired, and the `version:` line in a compose file is optional."
         ],
@@ -664,7 +667,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "Engine 29 removed Docker Content Trust from the CLI and deprecated cgroup v1.",
+          "Engine 29 removed Docker Content Trust from the CLI and deprecated cgroup v1, which it still supports until at least May 2029.",
           "Docker Hardened Images have been free since December 2025; \"Image security: scan, list, sign\" covers where they fit."
         ],
         "tier": "less"
@@ -673,12 +676,12 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "CI builds fail with a pull rate limit error every afternoon. What do you suggest?",
-        "a": "The runners pull without logging in, so they count against the 100 pulls per 6 hours that anonymous pulls get. Log in to Docker Hub with an account, or copy the base images into your own registry, such as ECR, and pull from there."
+        "a": "The runners pull without logging in, so they count against the 100 pulls per 6 hours that anonymous pulls get, counted per IP address, so runners behind one NAT gateway share them. Log in to Docker Hub with an account, or copy the base images into your own registry, such as ECR, and pull from there."
       }
     ],
     "sources": [
       { "title": "Docker Hub usage and limits", "url": "https://docs.docker.com/docker-hub/usage/", "why": "The pull limits." },
-      { "title": "Docker: revisiting Docker Hub policies", "url": "https://www.docker.com/blog/revisiting-docker-hub-policies-prioritizing-developer-experience/", "why": "The stricter limits that were dropped." },
+      { "title": "Docker: revisiting Docker Hub policies", "url": "https://www.docker.com/blog/revisiting-docker-hub-policies-prioritizing-developer-experience/", "why": "The stricter limits that were never enforced." },
       { "title": "Docker Engine release notes", "url": "https://docs.docker.com/engine/release-notes/", "why": "Engine 29: image store, API versions and Content Trust." },
       { "title": "Docker Compose history", "url": "https://docs.docker.com/compose/intro/history/", "why": "Compose v1 retired, and the `version:` line." },
       { "title": "Docker Hardened Images for every developer", "url": "https://www.docker.com/blog/docker-hardened-images-for-every-developer/", "why": "Free since December 2025." }
