@@ -209,3 +209,62 @@ The routine ran in the afternoon: scanner, title review, JazzHR reader, the wide
 - Town of Herndon returned HTTP 403, City of Falls Church needs JavaScript, and Manassas Park has no job list.
 - Built In blocks keyword search and its state filter in robots.txt. Its Apply button asks for a name and email before it shows the employer link, so it was not used.
 - Not confirmed on the employer's own page: Zero Networks (Apply), Penn Foster and Braid (Consider). Not found on the employer's site at all: VSP Vision Care Business Data Analyst, Willis Towers Watson Business Analyst 3, Fortive (Censis) Data Specialist, Precisely Sales Engineer, Nielsen IT Support Specialist II, Schneider Electric EcoCare Customer Success Manager.
+
+## 5. Batch 5
+
+The owner picked the Apply jobs at 3.8 and up, Equinix ("Sr Associate" cleared as mid-level), all 26 Consider jobs, and then the 14 Apply jobs at 3.5 to 3.7. Vultr's third application in 30 days and Navy Federal's fifth since 12-17 have the owner's yes. NOVEC Key Accounts/Senior Key Accounts Manager was skipped (owner: mixed Senior title). Cisco's Business Operations Analyst (2033566) was gone from Cisco's own Workday board before preparation, so report number 193 is not used.
+
+Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft and tracker row (status Evaluated). They re-read every posting, and several scores moved. The table is ordered by report number.
+
+| # | Company | Role | Score | Form | Status |
+|---|---|---|---|---|---|
+| 156 | Telnyx | Forward Deployed Engineer, GTM (RevOps) | 4.2 | Greenhouse | Prepared |
+| 157 | PointClickCare | Database Analyst, Data Operations (SQL Server) | 4.0 | Lever | Prepared |
+| 158 | Deepgram | People AI Operations Specialist | 4.2 | Ashby | Prepared |
+| 159 | Boomi | Data Engineer I | 3.9 | Greenhouse | Prepared |
+| 160 | Infinitive | Consultant, Data Engineer | 4.0 | JazzHR | Prepared |
+| 161 | Databento | Technical Support Engineer (L1) | 4.0 | Greenhouse | Prepared |
+| 162 | Keeper Security | Technical Implementation Specialist | 3.6 | Greenhouse | Prepared |
+| 163 | Hologram | Solutions Engineer I | 3.8 | Greenhouse | Prepared |
+| 164 | Navy Federal Credit Union | Business Transform Analyst I | 3.8 | Oracle (sign-in) | Prepared |
+| 165 | Equinix | Senior Associate Engineer, Product Software | 3.6 | Workday (sign-in) | Prepared |
+| 166 | Testlio | Data Quality Analyst, Measurement Operations (contract) | 3.3 | Greenhouse | Prepared |
+| 167 | iManage | Customer Success Manager, Closing Folders (West Coast) | 3.2 | Greenhouse | Prepared |
+| 168 | Sardine | IT Helpdesk Technician | 3.0 | Ashby | Prepared |
+| 169 | Sereact | Customer Success Manager - North America | 3.3 | Ashby | Prepared |
+| 170 | Solera Health | Client Success Manager | 3.2 | Greenhouse | Prepared |
+| 171 | Cambium Learning Group | Lifecycle Customer Success Manager | 3.2 | Workday (sign-in) | Prepared |
+| 172 | Maven Clinic | Client Success Operations Manager | 3.1 | Greenhouse | Prepared |
+| 173 | Infinitive | Data Engineer (Temporal & Apache Kafka) | 3.2 | JazzHR | Prepared |
+| 174 | Cordance | Customer Support Specialist | 3.1 | Greenhouse | Prepared |
+| 175 | Shift5 | Revenue Operations Specialist | 3.1 | Greenhouse | Prepared |
+| 176 | Lone Wolf Technologies | Customer Success Manager - MLS & Associations | 3.2 | Lever | Prepared |
+| 177 | Metropolitan Washington Airports Authority | Public Safety Financial and Procurement Analyst | 3.1 | Workday (sign-in) | Prepared |
+| 178 | Lattice | GTM Engineer (Temporary) | 3.1 | Greenhouse | Prepared |
+| 179 | Penn Foster Group | Client Success Manager, Veterinary Vertical | 3.1 | Dayforce | Prepared |
+| 180 | Braid Technologies | DevOps Engineer | 3.1 | email or Wellfound | Prepared, not confirmed on an employer page |
+| 181 | NOVEC | Network Engineer I | 2.8 | UKG Ready (sign-in) | Prepared |
+| 182 | Exostar | Customer Success Manager | 3.0 | UKG (sign-in) | Prepared |
+| 183 | Merative | Technical Support Engineer I | 3.0 | Workday (sign-in) | Prepared |
+| 184 | NICE | Product Solution Consultant | 3.0 | Greenhouse | Prepared |
+| 185 | ISC (Integrated Specialty Coverages) | Business Systems Analyst III | 3.0 | Greenhouse | Prepared; the form requires signing a no-AI statement |
+| 186 | Evio | Software Engineer (AWS / Python) | 2.8 | Greenhouse | Prepared |
+| 187 | Launchmetrics | Customer Success Manager (talent pool) | 3.0 | Teamtailor | Prepared |
+| 188 | Robert Half (client: an energy company) | Systems Business Analyst (contract) | 3.0 | Robert Half (account) | Prepared |
+| 189 | City of Alexandria | HRIS Technician II | 3.0 | governmentjobs (account) | Prepared |
+| 190 | Vultr | Customer Reliability Engineer | 3.4 | Ashby | Prepared |
+| 191 | Axiom Cloud | Software Engineer (Fully Remote) | 3.5 | JazzHR | Prepared |
+| 192 | Higher Logic | Technical Support Specialist | 3.9 | Greenhouse | Prepared |
+| 194 | Capital One | Associate Project Manager, Regulatory Affairs | 3.6 | Workday (sign-in) | Prepared |
+| 195 | Cordance | Onboarding Specialist | 3.6 | Greenhouse | Prepared |
+| 196 | Best Friends Animal Society | National Operations Data Analyst | 3.6 | Workday (sign-in) | Prepared |
+| 197 | Town of Vienna | ERP Systems & Operations Specialist | 3.6 | governmentjobs (account) | Prepared |
+| 198 | Zero Networks | Customer Success Engineer | 3.6 | Comeet | Prepared |
+| 199 | Assured Data Protection | Technical Account Manager | 3.5 | JazzHR | Prepared |
+| 200 | Quest Analytics | Product Operations Manager | 3.4 | Lever | Prepared |
+| 201 | Roo | Revenue Operations Analyst | 3.5 | Greenhouse | Prepared |
+| 202 | Appfire | Customer Success Manager | 3.3 | Greenhouse | Prepared |
+| 203 | RainFocus | Client Care Analyst (Remote) | 3.5 | Lever | Prepared |
+| 204 | Merative | Analyst, Technical Support Engineering | 3.5 | Workday (sign-in) | Prepared |
+
+Deadlines: MWAA closes at 11:59 p.m. on 12-25, Alexandria on 12-29, Navy Federal at 12:55 a.m. on 12-30, Vienna on 2027-01-10.
