@@ -216,7 +216,7 @@
         ]
       },
       more: [
-        "**No sponsorship is worth more in 2026.** Since September 21, 2025, a new H-1B petition for a worker outside the US has carried a $100,000 payment. [[dla_h1b]] And the government has acted against employers that favor visa holders: nine Justice Department settlements by April 2026, and an EEOC lawsuit in September 2026 over an \"ONLY H-1B\" recruiting email. [[doj_compunnel eeoc_sibi]] Say it plainly once; there is no need to dwell on it.",
+        "**Sponsorship stays costly and uncertain.** From September 21, 2025, a new H-1B petition for a worker outside the US needed a $100,000 payment. Courts have blocked it since mid-2026, and USCIS is not collecting it now. But a September 2026 proclamation extends it on paper to September 21, 2027, the government is appealing, and DHS has proposed a separate $103,265 fee on H-1B petitions that go through the lottery. [[uscis_h1b gnf_order procl_h1b dhs_fee]] The government has also acted against employers that favor visa holders over US workers: 15 Justice Department settlements by October 2026 under an initiative relaunched in 2025, and an EEOC lawsuit in September 2026 over an \"ONLY H-1B\" recruiting email. [[doj_compunnel doj_instacart eeoc_sibi]] If you need no sponsorship, say it plainly once; there is no need to dwell on it. This is general information as of December 2026, not legal advice.",
         "**Documents come after you accept.** Form I-9 and E-Verify may not be run before you accept an offer, and you choose which documents to show. [[eeoc_cit]] \"Form I-9 and E-Verify\" has the steps.",
         "**Federal law protects permanent residents, with a timing limit.** Citizenship status discrimination is barred against \"protected individuals\", and a permanent resident stops being one for that claim if they don't apply for citizenship within six months of becoming eligible. Protection against national origin discrimination covers everyone authorized to work. [[usc1324b]] This is background, not an interview answer, and not legal advice."
       ],
@@ -236,7 +236,7 @@
       a: "Yes, I'm authorized to work in the US, and [no, I won't need sponsorship, now or in the future / yes, I will: I'm on (your status), so a new employer would need to (file an H-1B transfer, or sponsor me by a date)]. When we get to an offer, I'll complete Form I-9 like everyone else. Is there anything about the role itself, such as a security clearance or a citizenship requirement from a government contract, that I should know about? I'd rather we both find that out now than later, so neither of us loses time on a role that doesn't fit.",
       basis: "frame",
       own: "Keep only the part that is true for you. Your own answers are kept outside this public site.",
-      s: "ier_letter ier_fact eeoc_cit dla_h1b"
+      s: "ier_letter ier_fact eeoc_cit dla_h1b uscis_h1b gnf_order"
     },
     {
       id: "citizen",
