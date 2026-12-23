@@ -129,7 +129,7 @@ All from Amazon's pages, checked 2026-12-15.
 - Response targets for critical cases are 5 minutes on Unified Operations, 15 on Enterprise Support, and 30 on Business Support+.
 - The customer gets a designated team: a Technical Account Manager, Domain Specialist Engineers on a follow-the-sun model, and on-demand Incident Management Engineers.
 - The team runs Critical Workload Reviews and GameDay exercises. Both match the duties in the posting.
-- The bundled AI agent is "AWS Ops Agent (formerly DevOps Agent)".
+- The bundled AI agent is "AWS Ops Agent (formerly DevOps Agent)". It was called DevOps Agent until December 2026 (added 2026-12-23; [Ops Agent FAQ](https://aws.amazon.com/ops-agent/faqs/)).
 - The older Developer, Business, and Enterprise On-Ramp plans end on 2027-01-01.
 - Product page: https://aws.amazon.com/premiumsupport/plans/unified-operations/
 - Team roles: https://docs.aws.amazon.com/awssupport/latest/user/unified-operations-team.html

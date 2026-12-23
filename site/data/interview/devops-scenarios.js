@@ -394,7 +394,7 @@
       steps: [
         { do: "What did AWS do?", tells: "It got the token and refused it. So compare what the token says with what the role trusts. [[awscreds]]" },
         { do: "What does the role trust?", cmd: "aws iam get-role --role-name NAME", tells: "It starts with `repo:acme/shop:`, the old name." },
-        { do: "What does the token say now?", tells: "`repo:acme@123456/shop-api@456789:ref:refs/heads/main`. A renamed repository gets ID numbers in its subject now. [[g-oidc]]" }
+        { do: "What does the token say now?", tells: "`repo:acme@123456/shop-api@456789:ref:refs/heads/main`. A repository created, renamed or transferred after July 15, 2026 gets ID numbers in its subject. [[g-oidc]]" }
       ],
       fix: "Put the exact new value into the trust policy. Don't use a wildcard because it's quicker. And add \"update the cloud roles\" to the list for renaming a repository. [[g-oidcaws]]" },
 

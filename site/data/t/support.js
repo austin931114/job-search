@@ -301,7 +301,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "It adds critical workload reviews with personalized runbooks, application architecture guidance, infrastructure event management, 24/7 security and performance monitoring, and one AWS Countdown Premium subscription (as of December 2026).",
     "ex": "A bank's payment platform fails. Under Unified Operations, an Incident Management Engineer responds within 5 minutes and coordinates the technical teams during the incident.",
     "vs": "Enterprise Support has a TAM and a 15-minute business-critical target, but no Domain Specialist Engineer and no 5-minute response.",
-    "test": "Business-critical system down: 5 minutes on Unified Operations, the fastest target. Its extras: Domain Specialist Engineer, critical workload reviews, AWS Countdown Premium.",
+    "test": "Business-critical system down: 5 minutes on Unified Operations (as of December 2026), the fastest target. Its extras: Domain Specialist Engineer, critical workload reviews, AWS Countdown Premium.",
     "see": [
       "domain-specialist-engineer",
       "tam",

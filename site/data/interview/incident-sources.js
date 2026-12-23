@@ -76,7 +76,7 @@ window.INTERVIEW.incident = { id: "incident", roles: ["support", "devops"], topi
     wa_fis: { t: "Well-Architected REL12-BP04: chaos engineering", u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel12-bp04.html" },
     fis_what: { t: "AWS Fault Injection Service: what it is", u: "https://docs.aws.amazon.com/fis/latest/userguide/what-is.html" },
     wa_load: { t: "Well-Architected REL07-BP04: load tests", u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07-bp04.html" },
-    opsagent: { t: "AWS Ops Agent (formerly DevOps Agent)", u: "https://aws.amazon.com/devops-agent/" },
+    opsagent: { t: "AWS Ops Agent (called DevOps Agent until December 2026)", u: "https://aws.amazon.com/devops-agent/" },
     wa_perft: { t: "Well-Architected: trade-offs in performance",
       u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/perf-understanding-tradeoffs.html" },
     wa_sect: { t: "Well-Architected: trade-offs in security",

@@ -125,7 +125,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "\"toomanyrequests\" is Docker Hub's pull rate limit, which shared build hosts reach more often than a laptop. Pulling through ECR, for example with a pull through cache rule, or logging in to Docker Hub with your own account, avoids it. A pull through cache rule for Docker Hub needs Docker Hub credentials in Secrets Manager.",
+    "e": "\"toomanyrequests\" is Docker Hub's pull rate limit (as of December 2026, 100 pulls per 6 hours without logging in and 200 with a free account), which shared build hosts reach more often than a laptop. Pulling through ECR, for example with a pull through cache rule, or logging in to Docker Hub with your own account, avoids it. A pull through cache rule for Docker Hub needs Docker Hub credentials in Secrets Manager.",
     "w": [
       "",
       "Privileged mode lets Docker run. It does not change Docker Hub's limit.",

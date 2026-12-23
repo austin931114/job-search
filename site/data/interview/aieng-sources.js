@@ -167,6 +167,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       vllm: { g: PAPER, t: "Kwon and others: PagedAttention and vLLM, KV cache memory for serving (2023)", u: AX + "2309.06180" },
       gqa: { g: PAPER, t: "Ainslie and others: GQA, grouped-query attention (2023)", u: AX + "2305.13245" },
       mteb: { g: PAPER, t: "Muennighoff and others: MTEB, the massive text embedding benchmark (2022)", u: AX + "2210.07316" },
+      hnsw: { g: PAPER, t: "Malkov and Yashunin: approximate nearest neighbor search with Hierarchical Navigable Small World graphs (HNSW, 2016)", u: AX + "1603.09320" },
       // ---------------------------------------------------------------- laws, rules and frameworks
       nist_rmf: { g: LAW, t: "NIST AI Risk Management Framework 1.0 (January 2023, PDF)", u: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" },
       nist_page: { g: LAW, t: "NIST: the risk management framework page, with the draft update of 2026-12-09", u: "https://www.nist.gov/itl/ai-risk-management-framework" },

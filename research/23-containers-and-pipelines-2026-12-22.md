@@ -450,7 +450,7 @@ Errors worth recognizing on sight:
 | `failed to compute cache key: ... "/main.c": not found` | `COPY` can't find the file in the build context ([build context][d-ctx]) | The path, the folder you build from, and `.dockerignore` |
 | `Cannot connect to the Docker daemon`, or in Docker 29 `failed to connect to the docker API` | The client can't reach `dockerd` ([daemon troubleshooting][d-trouble]) | Is it running? Is `DOCKER_HOST` set by mistake? |
 | `pull access denied`, or `requested access to the resource is denied` | Wrong image name, or you aren't logged in ([registry error codes][oci-err]) | Spelling first, then `docker login` |
-| `toomanyrequests: You have reached your pull rate limit` | Docker Hub's pull limit ([Docker Hub limits][d-hub], [registry error codes][oci-err]) | Log in, or pull through a cache or your own registry |
+| `toomanyrequests: You have reached your pull rate limit` | Docker Hub's pull limit: as of December 2026, 100 pulls per 6 hours without logging in and 200 with a free account ([Docker Hub limits][d-hub], [registry error codes][oci-err]) | Log in, or pull through a cache or your own registry |
 | A bare `429 Too Many Requests` | Docker Hub's separate abuse limit, which is the same for every account ([Docker Hub limits][d-hub]) | Slow the requests down. Logging in doesn't help |
 | `Bind for 0.0.0.0:8080 failed: port is already allocated` | Another container holds that host port ([Docker source][d-src-port]) | `docker ps`, then stop it or pick another port |
 | Exit 127, `executable file not found` | The command isn't in the image ([docker run exit status][d-exit]) | Typo, wrong base image, or no shell in the image |
@@ -1078,7 +1078,7 @@ kubectl events --for pod/POD                      # what Kubernetes tried, in or
 |---|---|---|
 | `not found` or `manifest unknown` | Wrong name or tag, or the image was never pushed ([registry error codes][oci-err]) | Check the exact tag in the registry |
 | `unauthorized`, `denied` or `403` | No permission to pull, or the image name is wrong ([registry error codes][oci-err], [containerd source: pull errors][ctrd-resolver]) | Check the name first. Then check `imagePullSecrets` in the Pod's own namespace. On EKS, check the node's role, or the Pod execution role on Fargate ([images][k-images], [ECR with EKS][a-ecrpull], [Fargate pod role][a-fargatepull]) |
-| `429` or `toomanyrequests` | The registry's pull limit ([Docker Hub limits][d-hub], [registry error codes][oci-err]) | Log in for pulls, or use your own registry |
+| `429` or `toomanyrequests` | The registry's pull limit. On Docker Hub, as of December 2026: 100 pulls per 6 hours without logging in and 200 with a free account ([Docker Hub limits][d-hub], [registry error codes][oci-err]) | Log in for pulls, or use your own registry |
 | The platform or architecture | The image wasn't built for this CPU ([multi-platform builds][d-plat]) | Build for the node's CPU type |
 | A timeout or `no such host` | The node can't reach the registry | Check DNS, proxy and firewall from the node |
 
@@ -1683,7 +1683,7 @@ terraform {
 }
 ```
 
-- The run needs permission to read, write and delete the lock file. Locking through DynamoDB still works but is deprecated. ([S3 backend][t-s3])
+- The run needs permission to read, write and delete the lock file. Locking through DynamoDB still works but is deprecated (still so in Terraform 1.17, December 2026). ([S3 backend][t-s3])
 - On Azure, the `azurerm` backend locks with a built-in feature of Blob Storage. ([azurerm backend][t-azurerm])
 - **Commands:** `terraform state list`, `terraform state show ADDRESS`, and `terraform state pull > backup.tfstate` before anything risky. ([state commands][t-statecmd], [recover state][t-recover])
 
@@ -2408,7 +2408,7 @@ Sources: [concurrency][g-conc], [workflow syntax][g-syntax], [re-running jobs][g
 **Check:**
 
 1. The trust policy still says `repo:acme/shop:ref:refs/heads/main`.
-2. The new subject is `repo:acme@123456/shop-api@456789:ref:refs/heads/main`. The first part of it is shown in the repository's settings.
+2. The new subject is `repo:acme@123456/shop-api@456789:ref:refs/heads/main`. The first part of it is shown in the repository's settings. (Added 2026-12-23: GitHub uses this form for repositories created, renamed or transferred after July 15, 2026 ([OIDC reference][g-oidc]).)
 
 **Fix:** change the `sub` condition to the new value. Don't use a wildcard just because it's quicker.
 

@@ -211,9 +211,10 @@
       a: "I would not start with everyone. I would begin with a pilot of two or three teams whose tasks suit it, measure time per task before and during, and collect what people actually use it for. That gives me real examples and a first number for time saved.\n\nThen I would roll out in waves, team by team. Each wave gets a short training session built on that team's own tasks, a page of good prompts for their work, and a champion inside the team. The data rules come first: which data the assistant may reach, and what people must not paste into it.\n\nFor the numbers, I keep adoption apart from value. Adoption is enabled users against active users, and the active rate per team, which the admin reports usually give. Value is time saved per active user against the baseline, turned into money and compared with the license cost. If a team's active rate stays low after training, I move its licenses to a team that wants them. I report both numbers every month.",
       basis: "frame",
       next: [
-        { q: "Adoption is stuck at 30%. What do you do?", a: "Ask some of the people who stopped, in short interviews, then fix the top reason: no clear use in their job, poor answers on their data, or not knowing how to ask. Then train on their own tasks." }
+        { q: "Adoption is stuck at 30%. What do you do?", a: "Ask some of the people who stopped, in short interviews, then fix the top reason: no clear use in their job, poor answers on their data, or not knowing how to ask. Then train on their own tasks." },
+        { q: "How do you stop people pasting company data into public AI tools?", a: "Give them an approved tool that is easy to use, block or warn on the unapproved ones, and say plainly which data may go where. In Microsoft tools, data policies can block risky connectors [[pp_dlp]]." }
       ],
-      s: "m365_usage depth"
+      s: "m365_usage pp_dlp depth"
     },
     {
       id: "p-govern", group: "product", imp: "more",
