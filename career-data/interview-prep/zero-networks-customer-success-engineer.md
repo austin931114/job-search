@@ -48,9 +48,9 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 
 ### Hiring manager: firewalls, Windows and scope (More important)
 - Reported (2 reports, 2024, Customer Engineer): "What OSI layer do firewalls operate at?" and "At what OSI layer does Windows Firewall operate?"; follow-ups not reported (as of 2024-09-12; [19]) [candidate reports only].
-- Likely follow-ups [inferred from JD]: the ladder in the 15-minute version, then Active Directory: "Explain users, groups, OUs and Group Policy. What is a service account, and why do attackers want one?" and the admin protocols attackers use to move between machines (RDP, SMB, WinRM, SSH).
+- Likely follow-ups [inferred from JD]: the firewall ladder in the 15-minute version; "Explain users, groups, OUs and Group Policy. What is a service account, and why do attackers want one?"; the admin protocols attackers use to move between machines (RDP, SMB, WinRM, SSH).
 - Scope: a 2024 hiring manager described a job mixing presales, post-sales, customer success, support, scripting, trade shows and travel, and the candidate stopped there; Zero Networks replied that it outlines daily duties to candidates (as of 2024-09-12; [19]) [candidate reports only]. Ask how this job splits.
-- Follow-up depth: not reported. Rehearse two or three steps below each first answer: the check, the expected result, the next action.
+- Follow-up depth: not reported; rehearse two steps below each first answer.
 
 ### Technical or scenario round (More important)
 - Reported: no customer-facing question beyond the OSI one; skills tests are 30% of company stages (as of 2026-09-28; [18]). For this job: no reports either way.
@@ -58,12 +58,12 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
   - The backup job that fails after enforcement. Likely follow-ups: how you find the blocked connection, a rule or a return to learning, how you stop a repeat, what you tell the customer.
   - "An admin cannot RDP to a server since MFA went live." Follow-ups: where the MFA prompt comes from, the identity provider, break-glass access.
   - "Write or describe a script that lists every asset still in learning and exports a CSV through the REST API." Follow-ups: the API token, paging, rate limits, errors, PowerShell or Python.
-  - "Plan the first training for a new customer's admins." "Only 30% of assets are protected after three months. What do you do?"
+  - "Only 30% of assets are protected after three months. What do you do?"
 - Practice material: the public scripts (almost all PowerShell) also find Group Policy objects that carry firewall rules, read WinRM entries in server logs, purge Kerberos tickets and enroll Linux assets (as of 2026-12-23; [13]).
 
 ### Senior director and CEO (More important)
 - Reported question (1 report, 2026, sales): "Talk about a loss that you learned from"; follow-ups not reported (as of 2026-08-18; [20]) [candidate reports only].
-- Prepare results, cost and risk in a few sentences, why Zero Networks, and how you would learn the Windows stack fast. Glassdoor shows 91% approval of the CEO (as of 2026-12-23; [23]).
+- Prepare results, cost and risk in a few sentences, why Zero Networks, and how you will learn the Windows stack fast. Glassdoor shows 91% CEO approval (as of 2026-12-23; [23]).
 
 ## Values and the behavioral round (Less important)
 
@@ -72,19 +72,17 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 - Stories to have ready:
   - Perseverance and Raising the bar: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 to all 301 rows).
   - Security work: [Standards] Normalized CVE database at CrowdStrike.
-  - Growth: learning a new stack fast, which is also your Active Directory answer.
   - Friendship: [Community] Guiding the Aden/Hive open-source project.
   - Transparency (a mistake you owned) and "Don't break, don't bother" (a change that did not disturb users): not in the story bank yet; use real events only.
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: Network Segmentation, Identity Segmentation (admin and service accounts limited to what operations need), Secure Remote Access (a VPN replacement), AI Segmentation (launched 2026-04-21), network-layer just-in-time MFA and an RPC Firewall (as of 2026-12-23; [10], [11]). It uses Active Directory to classify systems and puts MFA in front of protocols such as RDP (2023 review, older, used for the design; [24]); OT devices are segmented through existing switches and routers (as of 2026-12-23; [10]); rules can be simulated before enforcement (secondary source; [25]).
+- (More important) What it sells: Network Segmentation, Identity Segmentation (admin and service accounts limited to what operations need), Secure Remote Access (a VPN replacement), AI Segmentation (launched 2026-04-21), network-layer just-in-time MFA and an RPC Firewall (as of 2026-12-23; [10], [11]). It uses Active Directory to classify systems (2023 review, older, design only; [24]), segments OT devices through existing switches and routers (as of 2026-12-23; [10]), and can simulate rules before enforcing them (secondary source; [25]).
 - (More important) Growth: a $55 million Series C led by Highland Europe in June 2025, more than $100 million raised in all, with customers such as Evercore, Vermeer, B. Riley Financial, Greenhill & Co. and Baron Capital Group (as of 2025-06-03; [26]). On 2026-09-03 it reported enterprise customers up 230%, 99% customer retention, 15 Fortune 500 customers and 97% of policies written by the platform (company figures; as of 2026-09-04; [27]). OT customers rose 80% in a year (as of 2026-06-01; [28]).
-- (More important) The team: Customer Engineering holds this job, a Ramat Gan CSE (hybrid, 5+ years) and a Chicago presales Customer Engineer (travel, $160,000 to $180,000). Technical support is a separate team "building a new support practice" whose engineers need Active Directory, Group Policy, Windows, Linux and PowerShell or Python, so CSEs probably absorb some support work for now [inference]. R&D is in Ramat Gan; sales development works in the Charlotte office (as of 2026-12-23; [5]).
+- (More important) The team: Customer Engineering holds this job, a Ramat Gan CSE (hybrid, 5+ years) and a Chicago presales Customer Engineer (travel, $160,000 to $180,000). Technical support is a separate team "building a new support practice" whose engineers need Active Directory, Group Policy, Windows, Linux and PowerShell or Python, so CSEs probably absorb some support work for now [inference]. R&D is in Ramat Gan, 7 hours ahead of US Eastern; sales development works in the Charlotte office (as of 2026-12-23; [5]).
 - Leadership and size: Co-Founder and CEO Benny Lakunishok; a new CFO in September 2026; "100s" of customers and an NPS of +76 (company claims; as of 2026-12-23; [8], [12]). 51 to 200 employees, headquarters Tel Aviv-Yafo, rated 4.4 of 5 from 21 ratings (as of 2026-12-23; [23]).
 - 2026 news: a Lateral Movement Exposure Report (2026-06-10); controls that enforce least agency for AI agents (2026-08-03); an expanded Palo Alto Networks integration (2026-08-20); Anthropic's Cyber Verification Program (2026-10-21); rising demand from law firms (2026-12-22) (as of 2026-12-23; [12]).
 - Tools for customers: a PowerShell module (updated 2026-12-07; [14]), a Python SDK its README calls not ready for production (2026-11-17; [15]), and a Terraform provider (2026-04-30; [16]).
-- Hours: R&D and some support sit in Israel, 7 hours ahead of US Eastern, so escalations may mean early meetings [inferred; [5]].
 
 ## Five questions to ask (More important)
 
@@ -98,10 +96,9 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 
 Study sheet for the job family: [Support engineer at a software company](../../site/prepare.html?job=support); second, [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
-- More important: [Networking in short](../../site/subject.html?id=net-short) `net-short` and [Layers, IP addresses and subnet math](../../site/subject.html?id=ip) `ip`: the OSI question was asked twice.
-- More important: [TCP, UDP and ports](../../site/subject.html?id=tcp) `tcp`: a firewall drop gives a timeout, a closed port gives "refused".
-- More important: [Security groups, network ACLs and flow logs](../../site/subject.html?id=firewalls) `firewalls`: written for AWS, but stateful versus stateless and proving a block carry over.
-- More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk` and [Operating system basics](../../site/subject.html?id=os) `os`: Active Directory accounts and groups, a few AD PowerShell commands, and what differs on Windows.
+- More important: [Networking in short](../../site/subject.html?id=net-short) `net-short`, [Layers, IP addresses and subnet math](../../site/subject.html?id=ip) `ip` and [TCP, UDP and ports](../../site/subject.html?id=tcp) `tcp`: the OSI question, twice; a drop gives a timeout, a closed port "refused".
+- More important: [Security groups, network ACLs and flow logs](../../site/subject.html?id=firewalls) `firewalls`: written for AWS; stateful filtering and proving a block carry over.
+- More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk` and [Operating system basics](../../site/subject.html?id=os) `os`: AD accounts and groups, a few AD PowerShell commands, Windows differences.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer on AD and PowerShell.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: the REST API and scripting must-haves.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: from purchase to protected assets.
@@ -110,13 +107,13 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: CEO rounds in 2 of 3 customer-facing reports.
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: Active Directory depth.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (MFA and identity providers), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, [Connected networks: peering, VPN, Direct Connect](../../site/subject.html?id=hybrid) `hybrid` (VPN), [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`, [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`, [The mock demo](../../site/subject.html?id=demo) `demo` (presales overlap in 2024), [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`, [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`.
+- Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (MFA and identity providers), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, [Connected networks: peering, VPN, Direct Connect](../../site/subject.html?id=hybrid) `hybrid` (VPN), [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`, [The mock demo](../../site/subject.html?id=demo) `demo` (presales overlap in 2024), [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no customer-facing report mentions an algorithm round, but Customer Engineer stages include a skills test ([19]), so it is not Can skip.
-- Can skip: none; no report shows what the CSE rounds leave out.
+- Can skip: none; no report shows what the CSE rounds leave out ([17]).
 
 Missing from the site:
 - Microsegmentation and zero trust basics: east-west traffic, lateral movement, allow lists, learning then enforcement, blast radius. A site search finds no "microsegmentation" (2026-12-23).
-- Windows Defender Firewall in depth: profiles, inbound and outbound rules, rule order, Group Policy and local rules, the firewall log, PowerShell firewall commands. The site has it only as a one-line term and inside an AWS remote desktop case.
+- Windows Defender Firewall in depth: profiles, rule order, Group Policy and local rules, the firewall log, PowerShell firewall commands. The site has it only as a one-line term and in an AWS remote desktop case.
 - Admin protocols and lateral movement: RDP, SMB, WinRM, WMI, RPC, SSH, PsExec, and why just-in-time MFA on those ports slows ransomware.
 - Active Directory for segmentation: domain controllers and their traffic, service accounts, Kerberos and NTLM. `it-desk` covers accounts, lockouts and groups, not these.
 - PowerShell for admins: modules, Invoke-RestMethod with a token, CSV in and out, loops over assets. `scripts` uses shell and Python.
@@ -133,7 +130,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer cards Onebrief to vCluster/zero-networks.md (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor was read without signing in until a list page showed a security check (HTTP 403); only single review pages were opened after that.
+Compiled from research_notes/Employer cards Onebrief to vCluster/zero-networks.md (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor was read without signing in; after a list page showed a security check, only single review pages were opened.
 
 1. Zero Networks, "Customer Success Engineer (Remote, North Carolina, US)", https://zeronetworks.com/careers/details?uid=F5.778, updated on Comeet 2026-12-22, read through [2]. employer page
 2. Repository file: career-data/jds/198-2026-12-23_zero-networks_customer-success-engineer.md (saved copy of [1]).
@@ -146,12 +143,12 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/zero-networks.m
 9. Zero Networks, network segmentation, https://zeronetworks.com/platform/network-segmentation. employer page
 10. Zero Networks, site summary for AI readers (llms.txt), https://zeronetworks.com/llms.txt. employer page
 11. Zero Networks, home page and product menus, https://zeronetworks.com/. employer page
-12. Zero Networks, press releases (dates from the linked Business Wire releases), https://zeronetworks.com/news/press-releases. employer page
+12. Zero Networks, press releases, https://zeronetworks.com/news/press-releases. employer page
 13. GitHub, zeronetworks/Community (scripts "for configuring, managing, and troubleshooting"), https://github.com/zeronetworks/Community. employer page
 14. GitHub, zeronetworks/zeronetworks-powershell, https://github.com/zeronetworks/zeronetworks-powershell, updated 2026-12-07. employer page
 15. GitHub, zeronetworks/zeronetworks-python-sdk, https://github.com/zeronetworks/zeronetworks-python-sdk, updated 2026-11-17. employer page
 16. GitHub, zeronetworks/terraform-provider-zeronetworks, https://github.com/zeronetworks/terraform-provider-zeronetworks, updated 2026-04-30. employer page
-17. Repository file: research_notes/Employer cards Onebrief to vCluster/zero-networks.md (the searches run, the GitHub API listing, and what was not found).
+17. Repository file: research_notes/Employer cards Onebrief to vCluster/zero-networks.md (the searches run and what was not found).
 18. Glassdoor, Zero Networks interview questions (24 interviews, updated 2026-09-28), https://www.glassdoor.com/Interview/Zero-Networks-Interview-Questions-E4266763.htm. news and other
 19. Glassdoor review, Customer Engineer, dated 2024-09-12 (older; the page also holds the 2024-06-26 Customer Engineer review and the role's statistics), https://www.glassdoor.com/Interview/Zero-Networks-Interview-E4266763-RVW90973074.htm. candidate reports
 20. Glassdoor review, Regional Sales Manager, dated 2026-08-18, https://www.glassdoor.com/Interview/Zero-Networks-Interview-E4266763-RVW105236364.htm. candidate report
@@ -164,4 +161,4 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/zero-networks.m
 27. TechIntelPro, Zero Networks growth release coverage, https://techintelpro.com/news/cybersecurity/ai/zero-networks-accelerates-growth-as-ai-speed-attacks-reshape-segmentation, 2026-09-04. news
 28. SecurityBrief UK, Zero Networks OT customer base rises 80%, https://securitybrief.co.uk/story/zero-networks-ot-customer-base-rises-80-amid-demand, 2026-06-01. news
 
-The 7 reports from 2025 or 2026: [20], the two QA reviews on [21], the three engineering reviews on [22], and a December 2025 Lead Frontend Engineer report seen only as a search summary (https://www.glassdoor.com.au/Interview/Zero-Networks-Interview-E4266763-RVW102980161.htm; 7 rounds with live coding). Two 2024 engineering summaries are counted but not used. R&D questions (Python, data structures, API tests) do not apply to this job.
+The 7 reports from 2025 or 2026: [20], two on [21], three on [22], and a December 2025 Lead Frontend Engineer search summary (7 rounds with live coding; [17]). Two 2024 engineering summaries are counted, not used; R&D questions do not apply to this job.

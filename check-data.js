@@ -363,6 +363,12 @@ ROLES.forEach((r) => { if (served.indexOf("'" + r.id + "'") < 0) bad('serve.js',
 const prompts = B.prompts || [];
 uniqueIds(prompts, 'behavioral prompt');
 prompts.forEach((p) => tags(p, 'behavioral prompt ' + p.id));
+// behavioral.html reads these on every prompt, so one prompt without them stops the page for its role.
+prompts.forEach((p) => {
+  const w = 'behavioral prompt ' + p.id;
+  ['emp', 'values', 'look', 'avoid'].forEach((k) => { if (!Array.isArray(p[k])) bad(w, k + ' must be a list (it may be empty)'); });
+  ['q', 'theme', 'cluster'].forEach((k) => { if (!isStr(p[k])) bad(w, 'no ' + k); });
+});
 (B.employers || []).forEach((e, i) => { if (e.roles) tags({ roles: e.roles }, 'employer ' + (e.id || i)); });
 (B.choices || []).forEach((c, i) => { if (c.roles) tags({ roles: c.roles }, 'behavioral choice ' + (c.id || i)); });
 if (!prompts.length) bad('data/behavioral.js', 'no prompts');
