@@ -546,11 +546,12 @@
     {
       id: "pilot",
       group: "customer",
-      imp: "more",
+      imp: "less",
       title: "Planning a proof of concept",
       terms: ["proof-of-concept", "proof-of-value", "success-criteria", "time-box", "evaluation-plan", "scope-creep"],
       see: "design#t-golive",
       what: "A proof of concept (POC) is a short test, best done with the customer's own data. Many people also say proof of value or pilot, but ask what the company means. At GitLab, a pilot is a test with a small group of real users. [[gl_pov]] The test exists to settle one decision. Interviewers ask how you would plan one, and about one that you ran.",
+      why: "2 of the 20 solutions engineer loops that print their steps ask about a proof of concept that you ran. Backblaze wants one whose result the customer did not hope for, and Deepgram a past win with its success criteria and trade-offs. [[tally_se backblaze deepgram]] None of the 10 named forward deployed employers asks about one, and none of 24 implementation employers. [[tally_fde]] The work itself is common: proofs of concept are named in 60% of solutions engineer postings and in 19% of forward deployed ones. [[tally]] Treat it as More important for Backblaze, and for deployment strategist jobs that ask you to defend a pilot's result, as Cursor does. [[ac_cursor]]",
       table: {
         head: ["On one page", "Example with a made-up clinic group"],
         rows: [
@@ -562,7 +563,6 @@
           ["After it", "If all tests pass, contract talks start within a week"]
         ]
       },
-      more: ["**Why this tag.** Proofs of concept are named in 60% of solutions engineer postings and in 19% of forward deployed ones. [[tally]] Backblaze says in its posting that it will ask about one you ran. [[backblaze]]"],
       breaks: [
         "Starting before anyone has written down what success is.",
         "Saying yes to 90 days with everything open.",
@@ -682,6 +682,7 @@
       terms: ["workshop"],
       see: "support#t-r-learn",
       what: "You explain one technical idea to someone who does not know it. It is short, but it shows the daily work: finding the right level, and noticing when the other person is lost.",
+      why: "As a round of its own it is rare: none of the 20 solutions engineer loops that print their steps has one. [[tally_se]] As a question it does come up. One hiring guide has it as a standard question and calls it a small version of the whole job. [[quota]] GitLab says it may ask you to explain technical ideas at different levels. [[gl_peer]] Sauna has it in the first call for forward deployed engineers. [[sauna]] Move it up for enablement jobs, where a teaching session is in 4 of 12 sources. See Product enablement engineer. [[tally_fde]]",
       table: {
         head: ["Listener", "What a database index is"],
         rows: [
@@ -690,7 +691,6 @@
           ["An engineer", "A sorted copy of one or more columns that points to the rows. Reads that start with the first column get fast. Every new row has to go into it too, and so does every change to an indexed column"]
         ]
       },
-      more: ["**Why this tag.** One hiring guide has it as a standard question and calls it a small version of the whole job. [[quota]] GitLab says it may ask you to explain technical ideas at different levels. [[gl_peer]] Sauna has it in the first call for forward deployed engineers. [[sauna]] It is still one question, not a round."],
       breaks: [
         "Starting with a definition.",
         "Three new words in one sentence.",
@@ -714,16 +714,16 @@
     {
       id: "upset",
       group: "customer",
-      imp: "less",
+      imp: "skip",
       title: "The upset customer",
       terms: ["account-escalation", "service-level-agreement", "root-cause"],
       see: "support#t-u-angry incident#t-inc-update incident#t-adv-hard",
       what: "Someone plays a customer whose system is down, or who was promised something that did not come. We found it in a guide, an exercise and a posting: at Stripe and Ethyca for forward deployed jobs, and at Sira for customer success. [[ac_stripe ethyca sira]]",
+      why: "None of the 20 solutions engineer loops that print their steps has an upset customer, and no implementation or integration report names one. [[tally_se tally_fde]] It comes from forward deployed and customer success sources. Acting with a customer is in at least 4 of the 76 reports, and in 9 of the 54 jobs that print their steps. [[tally]] Stripe mixes a customer support simulation into a design round, says a prep guide. [[ac_stripe]] Ethyca's published exercise asks for the reply to the customer as well as the technical finding. [[ethyca]] Keep it for customer success jobs, and for the role plays that 3 of 24 implementation employers run. [[tally_fde]]",
       ex: {
         label: "An update in five lines, for a made-up fault",
         code: "What you see: orders placed since 9:10 are missing from your dashboard.\nWhat we know: the orders are safe. The copy to the dashboard has stopped.\nWhat we are doing: two people are on it. They are testing a restart now.\nWhat you can do: use the order list in the shop system until then.\nNext update: 10:30, even if nothing has changed."
       },
-      more: ["**Why this tag.** Acting with a customer is in at least 4 of the 76 reports, and in 9 of the 54 jobs that print their steps. [[tally]] Stripe mixes a customer support simulation into a design round, says a prep guide. [[ac_stripe]] Ethyca's published exercise asks for the reply to the customer as well as the technical finding. [[ethyca]]"],
       breaks: [
         "Explaining the cause before you show that you understand the damage.",
         "Saying when it will be fixed, without knowing.",
@@ -747,11 +747,12 @@
     {
       id: "rfp",
       group: "customer",
-      imp: "less",
+      imp: "skip",
       title: "Security questionnaires and requests for proposal",
       terms: ["request-for-proposal", "security-questionnaire", "soc-2-report", "data-residency"],
       see: "design#t-security",
       what: "A request for proposal (RFP) is a long list of questions that a buyer sends to several sellers. A security questionnaire is the same idea for security. Both are part of the work at larger companies, and seldom a round of their own.",
+      why: "None of the 20 solutions engineer loops that print their steps has a round on it. It shows up only as one essay on an application form and as a duty in one posting. [[tally_se]] Requests for proposal are named in 2% of solutions engineer postings, and security reviews in 3%. [[tally]] Managers rated filling in requests for proposal second lowest of nine parts of the job, at 5.8 out of 10. The survey did not ask about security questionnaires. [[survey]] Keep it at Less important for presales consultant jobs at large companies, where this work is part of the job.",
       table: {
         head: ["Security area", "What buyers want to know"],
         rows: [
@@ -763,7 +764,7 @@
           ["AI", "Is our data used to train a model? How long is it kept, and where does the model run? [[kore1]]"]
         ]
       },
-      more: ["**Why this tag.** Requests for proposal are named in 2% of solutions engineer postings, and security reviews in 3%. [[tally]] Managers rated filling in requests for proposal second lowest of nine parts of the job, at 5.8 out of 10. The survey did not ask about security questionnaires. [[survey]] The first five areas come from a pre-sales community guide. [[psc_sec]] The questions about AI are new: a staffing firm says that they now come up in nearly every security review at large companies, so practice them in plain words. [[kore1]]"],
+      more: ["**Where the table comes from.** The first five areas come from a pre-sales community guide. [[psc_sec]] The questions about AI are new: a staffing firm says that they now come up in nearly every security review at large companies, so practice them in plain words. [[kore1]]"],
       breaks: [
         "Guessing an answer about security. It ends up in a contract.",
         "Answering every request, also the ones that you cannot win.",

@@ -512,5 +512,107 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "dc-it-2026-12-23:its-15"
     ]
+  },
+  {
+    "id": "its-16",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A change to how overtime is calculated in the payroll system is ready. What should happen before it goes live?",
+    "o": [
+      "Run written test cases, including edge cases, in the test environment, and have the payroll staff try it and sign off",
+      "Turn it on in production on a quiet day, and watch for complaints",
+      "Test it in production on your own record only",
+      "Nothing, if the vendor says the change is safe"
+    ],
+    "a": [
+      0
+    ],
+    "e": "CompTIA's A+ lists what a change needs, including testing in a sandbox, a rollback plan and the users' acceptance at the end. Test cases written from what the change should do, the edge cases among them, are run in a test environment, the results are recorded, and the people who use the system confirm that it does what they need.",
+    "w": [
+      "",
+      "Complaints arrive after the pay is wrong, which is too late for the people paid.",
+      "One record tests one case, and it still changes production.",
+      "The vendor does not know your rules and your data. You test it in your own system."
+    ],
+    "s": "https://lecbyo.files.cmp.optimizely.com/download/cefedfb2b8a511ef809306d06d323538",
+    "from": [
+      "dc-it-2026-12-23:its-16"
+    ]
+  },
+  {
+    "id": "its-17",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "HR asks you for data to answer a public records request under Virginia's Freedom of Information Act. Within what time must the county respond to the request?",
+    "o": [
+      "Five working days, with seven more if it says in writing that it needs them",
+      "Thirty days",
+      "There is no deadline",
+      "One year"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Under Code of Virginia section 2.2-3704, a public body must respond promptly, and in all cases within five working days. If it is not practically possible, it says so in writing within that time and gets seven more working days. So the data pull must be quick and exactly what was asked for.",
+    "w": [
+      "",
+      "That is not the Virginia rule. The law sets five working days.",
+      "The law sets a deadline, and a late answer breaks it.",
+      "The law sets five working days."
+    ],
+    "s": "https://law.lis.virginia.gov/vacode/title2.2/chapter37/section2.2-3704/",
+    "from": [
+      "dc-it-2026-12-23:its-17"
+    ]
+  },
+  {
+    "id": "its-18",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "In a user account audit, which finding needs action first?",
+    "o": [
+      "An active account of someone who left the county last month",
+      "An account whose display name has an old spelling",
+      "A user who belongs to three distribution groups",
+      "An account created last week for a new hire who has already signed in"
+    ],
+    "a": [
+      0
+    ],
+    "e": "An audit compares who has access with who should have it. A person who has left must not keep access, so that account is disabled first, through the normal process, and the off-boarding checklist is fixed so that it does not happen again. In Active Directory, `Search-ADAccount -AccountInactive` also finds accounts that nobody has used for a while.",
+    "w": [
+      "",
+      "Worth fixing, but a name gives no access.",
+      "Distribution groups are email lists and carry no permissions.",
+      "This is the normal case: a new hire who is using the account."
+    ],
+    "s": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/search-adaccount",
+    "from": [
+      "dc-it-2026-12-23:its-18"
+    ]
   }
 ]);

@@ -29,9 +29,11 @@
       breaks: [
         "Naming tools without saying what they are for.",
         "Claiming an area, and then failing the second question about it.",
-        "A guess that sounds like a fact."
+        "A guess that sounds like a fact.",
+        "The wrong balance between technical depth and selling. It is one of the two reasons for a no that candidates name most. [[tally_se]] One Google customer engineer did well on the technical questions and poorly on the sales ones. [[c_gce19]] Another was too technical in the role-related round: the panel wanted a short message for executives, and depth only when it asked. [[c_gce20]]"
       ],
       checks: [
+        "Say the same point twice, once for an engineer and once for an executive. Then practice switching when a listener changes.",
         "Pick two areas to know deeply. In each, answer five \"why\" questions in a row.",
         "For every other area, have two sentences: what it is, and when you would use it.",
         "Read the company's own page on how the product is built. Explain it in one minute.",

@@ -448,5 +448,113 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "dc-it-2026-12-23:kb-article"
     ]
+  },
+  {
+    "id": "test-environment",
+    "term": "Test environment",
+    "topic": "itsupport",
+    "local": true,
+    "match": [
+      "test environment",
+      "test instance",
+      "sandbox"
+    ],
+    "short": "A copy of a system, apart from the one people use, where changes are tried first.",
+    "more": "A change is tested there with written test cases, and the users try it before it reaches production, the system used for real work. A+ lists testing in a sandbox among the steps of a change.",
+    "ex": "A new overtime rule is run against test records of a part-time worker and a mid-period hire before payday.",
+    "vs": "Production is the live system; nothing is tried there first.",
+    "test": "Never test a change in production.",
+    "see": [
+      "cab"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "dc-it-2026-12-23:test-environment"
+    ]
+  },
+  {
+    "id": "otbi",
+    "term": "OTBI",
+    "full": "Oracle Transactional Business Intelligence",
+    "topic": "itsupport",
+    "match": [
+      "OTBI",
+      "Oracle Transactional Business Intelligence"
+    ],
+    "short": "The reporting tool built into Oracle's cloud applications, such as Oracle HCM, for analyses of live data.",
+    "more": "Information is grouped into subject areas, each built around a fact, a number such as headcount or salary, and their names end in \"Real Time\". BI Publisher builds formatted reports from data models, which can join subject areas.",
+    "ex": "An analysis of salaries starts from a Compensation subject area.",
+    "vs": "A BI Publisher report is formatted for printing or sending; an OTBI analysis is built by picking columns from one subject area.",
+    "test": "Know the words subject area, fact and analysis.",
+    "see": [
+      "fast-formula"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "dc-it-2026-12-23:otbi"
+    ]
+  },
+  {
+    "id": "fast-formula",
+    "term": "Fast Formula",
+    "topic": "itsupport",
+    "match": [
+      "Fast Formula",
+      "Fast Formulas"
+    ],
+    "short": "Oracle HCM's formula language: formulas written with English words and basic math.",
+    "more": "In payroll it validates entries, calculates values, such as proration after a change in the middle of a pay period, and converts data for HCM Data Loader. It uses data from the database without the writer knowing its structure.",
+    "ex": "A formula checks that an entered overtime value is within the allowed range.",
+    "vs": "SQL reads data for reports; Fast Formula sets rules inside the application.",
+    "test": "Know what it is for, and say plainly if you have not written one.",
+    "see": [
+      "otbi"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "dc-it-2026-12-23:fast-formula"
+    ]
+  },
+  {
+    "id": "foia",
+    "term": "FOIA",
+    "full": "Freedom of Information Act",
+    "topic": "itsupport",
+    "match": [
+      "FOIA",
+      "Freedom of Information Act"
+    ],
+    "short": "The law that opens public records to the public. Virginia has its own act for its state and local governments.",
+    "more": "Under Virginia's act, a public body must respond promptly, and in all cases within five working days, or say in writing why it needs up to seven more. It may charge only its actual cost, and a request does not need to mention the law.",
+    "ex": "HR asks the analyst for a list of positions and pay grades to answer a request.",
+    "vs": "The federal FOIA covers federal agencies; Virginia's act covers Virginia's public bodies, counties among them.",
+    "test": "Five working days.",
+    "see": [
+      "service-request"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "dc-it-2026-12-23:foia"
+    ]
   }
 ]);
