@@ -139,6 +139,8 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: responsible generative AI with human oversight is required; the AI questions and the AI-assisted round.
 - More important: [Git](../../site/subject.html?id=git) `git`: GitHub pull requests and CI/CD are required.
 - More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Looker and Tableau are named; you prepare the datasets behind them.
+- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: Coinbase's guide says the recruiter asks about your crypto experience or interest ([4]); have a one-minute answer on how Coinbase earns money.
+- More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the content for that answer. It explains how Coinbase earns money from trading, USDC and staking, sums up the GENIUS Act's stablecoin rules, and has a practice answer on how much crypto this job needs; it does not explain how crypto itself works.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: the reasoning assessment that every candidate takes; one timed practice set is the preparation.
 - More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: a 2026 report gave 50 reasoning questions in 15 minutes ([14]), the pace of a CCAT, though no source names the vendor.
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: ask which test comes and set up the computer the day before; a 2025 data analyst had trouble with the software in the SQL and Python screen ([20]).
@@ -150,8 +152,8 @@ In order of importance:
 - Less important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: A/B tests came up in both 2025 data scientist reports ([17] [18]), but the posting names no experiments and no analytics engineering report has one.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the BTC volatility case and the revenue drop theme are data scientist cases ([17] [21]); the posting names none.
 
-Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the industry guide added that day):
-- Crypto basics for the recruiter's crypto question, narrowed on 2026-12-23: the industry guide added that day (site/data/interview/industry-fin.js) now explains how Coinbase earns money from trading, USDC and staking, the GENIUS Act, and how much crypto this job needs. Still missing: how an exchange matches trades, what a wallet and an onchain transfer are, and how staking works: no subject explains them (`payments` covers card networks only).
+Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the 9 industry subjects added that day):
+- Crypto basics for the recruiter's crypto question, narrowed on 2026-12-23: `ind-fin` now explains how Coinbase earns money from trading, USDC and staking, the GENIUS Act, and how much crypto this job needs. Still missing: how an exchange matches trades, what a wallet and an onchain transfer are, and how staking works: no subject explains them (`payments` covers card networks only).
 - Hex, one of the three BI tools the posting names: no subject (`looker` covers Tableau and Looker only; "hex" elsewhere means hex encoding). Low priority.
 
 ## Gaps and how to answer them (Less important)
