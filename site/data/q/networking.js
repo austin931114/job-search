@@ -876,7 +876,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "devops": "less",
-      "support": "less"
+      "support": "more"
     },
     "q": "A customer wants requests for `/api/*` to go to one group of servers and requests for `/images/*` to another. Which component can do this, and why?",
     "o": [

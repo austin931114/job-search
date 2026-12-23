@@ -439,10 +439,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "STAR format"
     ],
     "short": "The order of a story in a behavioral interview: the situation, your task, what you did, and the result, with a number.",
-    "more": "Amazon calls it the cornerstone of its behavioral interviews. Spend most of the time on what you did, say \"I\" for your own part, and end with what you learned.",
+    "more": "Amazon calls it the cornerstone of its behavioral interviews, and says an answer typically lasts 2 to 3 minutes. Spend most of the time on what you did, say \"I\" for your own part, and end with the result and what you learned.",
     "ex": "Our nightly load failed twice in March (situation). I owned the fix (task). I added a check on the input file and an alert (action). It hasn't failed since (result).",
     "vs": "At GitLab, STAR is also a Support Ticket Attention Request, a way to raise attention on one slow ticket.",
-    "test": "Time one story: about two minutes, with at least half of it on the action.",
+    "test": "Time one story: 2 to 3 minutes, with at least half of it on the action.",
     "see": [
       "interview-loop",
       "bar-raiser"

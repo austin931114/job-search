@@ -18,7 +18,7 @@
     "**Copy-on-write.** The first time a container changes a file from the image, the whole file is copied into its own layer. So files with many writes belong on a volume. [[d-overlay]]",
     "**ENTRYPOINT and CMD.** In the exec form, CMD holds the default arguments, and what you type after the image name replaces them. The shell form of ENTRYPOINT ignores both. [[d-ref d-runref]]",
     "**One tag, several CPU types:** `docker buildx build --platform linux/amd64,linux/arm64`. [[d-plat]]",
-    "**BuildKit** has been the builder on Linux since Docker Engine 23.0 (February 2023). It skips stages the result doesn't need and builds stages that don't depend on each other at the same time. Secret mounts need it. [[d-rn23 d-buildkit d-secrets]]"
+    "**BuildKit** has been the builder on Linux since Docker Engine 23.0 (February 2023). It skips stages the result doesn't need, and builds stages that don't depend on each other at the same time. The old builder runs only if you set `DOCKER_BUILDKIT=0`. [[d-rn23 d-buildkit]]"
   ]);
   add('dexit', [
     { q: "It dies too fast to look inside.", a: "Start the same image with a shell in place of the app: `docker run -it --entrypoint sh IMAGE`. [[d-runref]]" },

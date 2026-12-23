@@ -49,7 +49,7 @@ The evidence for the four employers the owner applied to:
 | Stripe | **Scoping round:** from a list of requests, choose what a team can deliver in two weeks.<br>**AI tools:** allowed in the last coding round. | Prep site: [Aced](https://www.aced.io/guides/stripe-forward-deployed-engineer-interview), as cited in [note 31](../../research/31-solutions-and-forward-deployed-interviews-2026-12-22.md) |
 | ElevenLabs | **Recruiter:** 30 minutes.<br>**Online test:** 60 minutes of automated coding on CodeSignal.<br>**Live coding:** in a shared document, after a short behavioral start.<br>**Customer case study:** mostly talk, drawn on Excalidraw.<br>**Founder:** the CTO or a senior technical leader.<br>No take-home, and no separate behavioral round. 4 to 5 weeks, or about 2 with a referral. | Prep site: [Aced](https://www.aced.io/guides/elevenlabs-forward-deployed-engineer-interview) |
 | Salesforce, Agentforce forward deployed engineer | **Recruiter.**<br>**Hiring manager:** past AI projects.<br>**Technical round:** agent design, and coding in Agentforce patterns (Apex, Flow, integration).<br>**Panel:** a customer scenario and behavioral questions.<br>**Two Glassdoor reports differ.** One had 5 rounds, with a HackerRank test that included generative AI questions. The other ended with a round on gathering requirements and talking with the business.<br>Salesforce publishes no process. | Prep site: [Scaler, October 2026](https://www.scaler.com/topics/salesforce-forward-deployed-engineer-interview-questions/), built on 2 prep guides and 2 Glassdoor reports. [Glassdoor](https://www.glassdoor.co.in/Interview/Salesforce-Forward-Deployed-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,36.htm) shows 2 interviews and about 60 days to a hire (snippet) |
-| Honeycomb | **For engineers in general:** an exercise like real work. Set up the app, improve its README, add one to three small features or fixes in older code, and refactor. Then you talk through your pull request with two engineers. They hire for strengths, not for a lack of weaknesses.<br>A secondhand summary adds a design talk.<br>Nothing is published for forward deployed engineers. | Employer: [blog](https://www.honeycomb.io/blog/observations-on-the-enterprise-of-hiring) and [talk slides by its VP of Engineering, 2021](https://leaddev.com/sites/default/files/2021-11/hiring%20for%20culture%20add%20not%20culture%20fit.pdf). Aggregator: [techprep](https://www.techprep.app/blog/honeycomb-interview-process) |
+| Honeycomb | **For engineers in general:** an exercise like real work. Set up the app, improve its README, add one to three small features or fixes in older code, and refactor. Then you talk through your pull request with a couple of engineers. They hire for strengths, not for a lack of weaknesses.<br>A secondhand summary adds a design talk.<br>Nothing is published for forward deployed engineers. | Employer: [blog](https://www.honeycomb.io/blog/observations-on-the-enterprise-of-hiring) and [talk slides by its VP of Engineering, 2021](https://leaddev.com/sites/default/files/2021-11/hiring%20for%20culture%20add%20not%20culture%20fit.pdf). Aggregator: [techprep](https://www.techprep.app/blog/honeycomb-interview-process) |
 | Vultr | A recruiter, a peer, the hiring manager and a director, all by video. The technical part had no puzzles. 2 weeks. The report does not name the role. | Candidate report, [Glassdoor, January 2026](https://www.glassdoor.ca/Interview/Vultr-Interview-Questions-E1426275.htm) (snippet) |
 
 **Items, counted.**
@@ -96,7 +96,7 @@ The evidence for the four employers the owner applied to:
 - Palantir 3 to 4 weeks ([Aced](https://www.aced.io/guides/palantir-forward-deployed-engineer-interview)).
 - ElevenLabs 4 to 5 weeks ([Aced](https://www.aced.io/guides/elevenlabs-forward-deployed-engineer-interview)).
 - Vultr 2 weeks ([Glassdoor](https://www.glassdoor.ca/Interview/Vultr-Interview-Questions-E1426275.htm)).
-- In 59 reports that give it, the middle value is 21 days ([note 31](../../research/31-solutions-and-forward-deployed-interviews-2026-12-22.md)).
+- Across 59 reports that give it, the middle value is 21 days. These are solutions, forward deployed and customer success reports together ([note 31](../../research/31-solutions-and-forward-deployed-interviews-2026-12-22.md)).
 
 ### Inferences
 **Recommended tags.**
@@ -570,7 +570,7 @@ R9 and R11 are left out of this count; see Gaps.
 Most rejected candidates never learn why. Where they do, the most common reason for forward deployed and solutions jobs is a missing experience that the job needed: 6 of 16 people who say why. Next come weak answers about themselves (5 of 16), then code that was not finished in time (4 of 16).
 
 Other jobs:
-- **Implementation jobs:** the most common outcome is no reason at all. 4 got little or no feedback, and 5 more got no offer and no reason. Feedback that contradicted the interview comes next (2).
+- **Implementation and integration jobs:** the most common outcome is no reason at all. 4 got little or no feedback. 5 more got no offer and no reason: 4 for integration jobs, and 1 for a forward deployed job at Fieldguide. Feedback that contradicted the interview comes next (2).
 - **AWS:** the recruiter often says that Amazon gives no feedback. The one stated reason, from 2021, was LP stories with too little data.
 
 ### Cited Findings

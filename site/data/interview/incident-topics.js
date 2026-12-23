@@ -238,6 +238,10 @@
       next: [
         { q: "How is this different from a helpdesk?",
           a: "A helpdesk answers the question that was asked. Here you're expected to see the question behind it, know the customer's system, and stop the next problem before it starts." }
+      ],
+      deep: [
+        "AWS's own page lists seven roles on the team: the four in the table, a Senior Billing and Account Specialist, a Migrations and Events Engineer, and the AWS Customer Incident Response Team. [[uo_intro]]",
+        "A Technical Account Manager also comes with Enterprise Support, the plan below Unified Operations, together with strategic business reviews. [[sup_plans]] How a business review, a success plan and a health score work is in the guide section \"Customer success and onboarding\"."
       ] },
     { id: "adv-review", group: "design", imp: "more", title: "Review a design in ten minutes", terms: ["single-point-of-failure", "static-stability", "multi-az"],
       what: "A Well-Architected review walks through a system with questions about six areas, called pillars, to find the biggest risks. The result is a short list of improvements, not a grade. [[wa_def wat_wafr]]",

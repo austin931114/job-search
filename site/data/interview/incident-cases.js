@@ -99,6 +99,8 @@
       a: "Operational excellence, security, reliability, performance efficiency, cost optimization and sustainability. If you forget one, say what it's about: \"and one is about using less energy\". [[wa_def]]" },
     { level: "easy", imp: "more", q: "What goes into the first message after an outage starts?",
       a: "Who is affected and since when, what you're doing, and the time of the next message. No guess about the cause." },
+    { level: "easy", imp: "less", q: "What is a business review with a customer, and what isn't it?",
+      a: "A planned meeting with the customer's leaders, each quarter or each year, that looks back at their results and agrees on the next goals. It isn't a sales pitch, and it isn't a list of every ticket. In interviews for a Technical Account Manager job it can come up as a task, but candidates rarely report it. [[gl_ebr]]" },
     { level: "medium", imp: "more", q: "The error graph is back to normal. Can you close the incident?",
       a: "Not yet. Watch it through a busy hour, look for work that was lost, such as failed orders, tell the customer, and set a date for the review." },
     { level: "medium", imp: "more", q: "The alarm came 40 minutes after the first failed order. What do you change?",

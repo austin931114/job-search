@@ -67,7 +67,7 @@ Smaller wording points, all Less important:
 - sef-p06 "Tell me about something that you took from a first talk to daily use." "A first talk" is unclear. Suggested: "Tell me about something you took from the first conversation with a user to daily use."
 - sef-p03 "...told a customer something that hurt your own side." Suggested: "...told a customer something that cost your own company, such as a sale."
 - byRole.bi-ae.scoring "Amazon asks two or three behavioral questions in each of its five interviews." Suggested: "Amazon's BI engineer page says the loop has five 55-minute interviews, and each interviewer typically asks two or three behavioral questions." ([Amazon: BIE prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer))
-- Word targets differ between roles: most pages check 150 to 350 words, the capacity page 200 to 350. At the 140 words a minute the pages assume, 2 minutes is about 280 words. Pick one range.
+- Word targets differ between roles: the support, DevOps and program manager checks use 150 to 350 words, the solutions and capacity checks 200 to 350, and the analyst check under 250. At the 140 words a minute the capacity page assumes, 2 minutes is about 280 words. One shared range would be simpler.
 
 Checks that passed:
 - Em dashes and en dashes: 0 in behavioral.js, workstyles.js, behavioral.html and workstyles.html (counted with grep, including escaped forms).
@@ -126,8 +126,8 @@ Note: "Tell me about yourself" is not behavioral, but it opens most interviews. 
 - Amazon: "Why Amazon?" helps the interviewer learn what motivates you; think about what excites you about the role and the team. [Amazon: Interview loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop)
 
 ### Inferences
-- The question types that need a story about other people (failure, conflict, deadline, influence, disagreement, an unhappy customer) take up most of the top 14. Questions about technical results come up mostly as "a decision based on data" and "a change you led".
-- For someone changing job families after a layoff, rank 17 understates the risk. Every interviewer sees the CV, and the solutions reports show weak answers about a gap or "why us" among the stated reasons for rejection. Treat it as More important even though its frequency is unknown.
+- Most of the highest-ranked types ask how you handled people or pressure: a failure, a conflict, influence, a deadline, a disagreement, competing work, an unhappy customer. Technical results come up mainly as "a decision based on data" and "a change you led", which rank lower.
+- For someone changing job families after a layoff, rank 18 understates the risk. Every interviewer sees the CV, and the solutions reports show weak answers about a gap or "why us" among the stated reasons for rejection. Treat it as More important even though its frequency is unknown.
 - The guides agree on one pattern: short, honest, not defensive, and ending on the new role. They disagree only on whether to raise the layoff first; the LinkedIn survey leans toward raising it.
 
 ### Gaps
@@ -139,7 +139,7 @@ Note: "Tell me about yourself" is not behavioral, but it opens most interviews. 
 ## 4. Coverage matrix: the owner's stories against the common questions and the 16 principles
 
 ### Takeaway
-The 14 stories in the public story bank are strong on technical results and weak on situations with other people. None is written around a conflict, a mistake, a disagreement, an unhappy customer, a missed date or competing priorities, and these are 6 of the 8 most common question types. Against Amazon's principles, Dive Deep, Highest Standards, Deliver Results, Invent and Simplify and Frugality are covered. Have Backbone, Earn Trust, Bias for Action, Think Big and Strive to be Earth's Best Employer have no story yet. One core set can serve every job family once four people stories are added, plus two or three stories for specific families.
+The 14 stories in the public story bank are strong on technical results and weak on situations with other people. None is written around a conflict, a mistake, a disagreement, a deadline under pressure, competing priorities or an unhappy customer. Four of these are among the eight most common question types, and the other two are in the top 12. Against Amazon's principles, Dive Deep, Highest Standards, Deliver Results, Invent and Simplify and Frugality are covered. Have Backbone, Earn Trust, Bias for Action, Think Big and Strive to be Earth's Best Employer have no story yet. One core set can serve every job family once four people stories are added, plus two or three stories for specific families.
 
 ### Cited Findings
 Story labels. Public stories, in the order of [story-bank.md](../../career-data/interview-prep/story-bank.md): B1 data validation automation; B2 KPI dashboards; B3 missing rows in an extraction pipeline; B4 support ticket classifier; B5 leading a small engineering team; B6 cloud platform capacity; B7 faster data warehouse; B8 one standard format for vulnerability data; B9 a spreadsheet export users can check; B10 an AI agent where a person approves each edit; B11 lower AI cost per turn; B12 better classification accuracy for a research client; B13 reviewing outside contributors' work; B14 a model deployed as an API.
@@ -148,8 +148,9 @@ Private outlines (outside the repository): 10 outlines, one per principle. Five 
 
 - Every story in the public bank was written from report #001 (a capacity analyst role) or report #004 (a sales engineer role), and the bank's own format asks for 5 to 10 deep stories that bend to most questions. [story-bank.md](../../career-data/interview-prep/story-bank.md)
 - Amazon asks candidates to have a few examples that show different strengths, including risks, successes and failures, and says not every story has to be a success. [Amazon: Interview loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop)
-- Amazon asks you to reference recent situations whenever possible ([phone screening](https://atoz.amazon/en-us/jobs/hiring-process/phone-screening)) and to prepare examples from recent projects without confidential information ([PgM prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/program-manager)). B8 comes from an internship, so it is the oldest story.
+- Amazon asks you to reference recent situations whenever possible ([phone screening](https://atoz.amazon/en-us/jobs/hiring-process/phone-screening)) and to prepare examples from recent projects without confidential information ([PgM prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/program-manager)). B8 comes from an internship; if it is several years old, a recent story makes the same point better.
 
+### Inferences
 Matrix A: common questions. S = answers it as written. P = could answer it once you add facts only you know (who, what was said, what it cost). Blank = no.
 
 | Question type (rank) | B1 | B2 | B3 | B4 | B5 | B6 | B7 | B8 | B9 | B10 | B11 | B12 | B13 | B14 | Planned private outline |
@@ -157,21 +158,21 @@ Matrix A: common questions. S = answers it as written. P = could answer it once 
 | 1 Why this role and company | | | | | | | | | | | | | | | prepared answer, not a story |
 | 2 Failure or mistake | | | P | | | | | | | | | | | | P5 |
 | 3 Teamwork | | | | P | P | | | | | | | | P | | |
-| 4 Conflict with coworker or manager | | | | | P | | | | | | | | P | | P1a, P1b |
+| 4 Conflict with a coworker | | | | | P | | | | | | | | P | | P1a, P1b |
 | 5 Leading, or leading without the title | | | | | P | | | | | | | | P | | P4 |
-| 6 Tight deadline or pressure | | | | | | | | | | | | | | | P6 could be written as one |
-| 7 Strengths and weaknesses | | | | | | | | | | | | | | | prepared answer |
-| 8 Influence without authority | | | | P | | | | | | | | | P | | P8, P1a |
-| 9 Prioritizing competing work | | | | | P | | | | | | | | | | |
-| 10 Above and beyond | P | | P | | | | | | | | | | | | |
-| 11 Decision based on data | | P | P | | | | P | | | | P | P | | | |
-| 12 Learning something fast | | | | | | | | P | | P | | P | | P | |
-| 13 Difficult or angry customer | | | | | | | | | | | | | | | none |
-| 14 Disagreeing with a decision | | | | | | | | | | P | | | | | P1a, P1b |
-| 15 Adapting to change | | | | | P | | | | | | | | | | |
-| 16 Handling ambiguity | | | | | P | | | | | P | | | | | P6 |
-| 17 Career change or layoff gap | | | | | | | | | | | | | | | prepared answer |
-| 18 A change you led | S | | | S | | | | | | | | | P | | P8 |
+| 6 Influence without authority | | | | P | | | | | | | | | P | | P8, P1a |
+| 7 Tight deadline or pressure | | | | | | | | | | | | | | | P6 could be written as one |
+| 8 Disagreeing with a decision or a manager | | | | | | | | | | P | | | | | P1a, P1b |
+| 9 Strengths and weaknesses | | | | | | | | | | | | | | | prepared answer |
+| 10 Prioritizing competing work | | | | | P | | | | | | | | | | |
+| 11 Above and beyond | P | | P | | | | | | | | | | | | |
+| 12 Difficult or angry customer | | | | | | | | | | | | | | | none |
+| 13 Decision based on data | | P | P | | | | P | | | | P | P | | | |
+| 14 Learning something fast | | | | | | | | P | | P | | P | | P | |
+| 15 Handling ambiguity | | | | | P | | | | | P | | | | | P6 |
+| 16 Adapting to change | | | | | P | | | | | | | | | | |
+| 17 A change you led | S | | | S | | | | | | | | | P | | P8 |
+| 18 Career change or layoff gap | | | | | | | | | | | | | | | prepared answer |
 | Family extra: explain technical work plainly | | P | | | | | | | | P | | P | | P | |
 | Family extra: stopped work for safety or risk | | | | | | | | | | P | | | | | |
 | Family extra: cost, vendor or negotiation | | | | | | | | | P | | S (cost only) | | | | |
@@ -210,8 +211,7 @@ Matrix C: which stories to lead with in each job family.
 | Data center capacity and technician | B6, B3, B1 | B6 as capacity planning; B3 as attention to detail; B1 as checks on every load | a safety stop; a procedure followed exactly; a handover; several urgent requests at once |
 | BI and analytics engineer | B2, B7, B3, B9 | B2 as a dashboard in use; B7 as performance work | two teams with different numbers; a "not yet" to a request; a report nobody used |
 
-### Inferences
-- Can one story set serve every job family? Yes, with additions. A core of eight (the six in section 5, plus B10 and B11) answers 15 of the 18 common question types for every family. The rest come from family-specific add-ons: vendor and negotiation for procurement; safety, procedure and handover for the data center technician; a frustrated customer for support and solutions.
+- Can one story set serve every job family? Yes, with additions. A core of eight stories (the six in section 5, plus B10 and B11) answers 14 of the 18 common question types. Three prepared answers (why this role, a weakness, the layoff and the move) cover three more. The last type, an angry customer, matters most for support and solutions. The rest come from family-specific add-ons: vendor and negotiation for procurement; safety, procedure and handover for the data center technician; a frustrated customer for support and solutions.
 - Amazon needs more stories than other employers. Its BI engineer loop is five interviews, each with typically two or three behavioral questions, so 10 to 15 behavioral questions in one loop ([Amazon: BIE prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer)). Amazon also assigns different principles to different interviewers and has them take notes for the rest of the team ([PgM prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/program-manager); [loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop)). That supports the BI page's advice to prepare about ten stories for Amazon.
 - Several public stories rest on one product (B3, B5, B9, B10, B11). Interviewers in one loop will hear the same setting more than once. Telling different events from that setting is fine; telling the same event twice is the risk.
 
@@ -222,7 +222,7 @@ Matrix C: which stories to lead with in each job family.
 ## 5. The 6 stories to prepare first
 
 ### Takeaway
-Prepare two new people stories first (a disagreement and a mistake of your own), then sharpen three existing ones (B3, B4, B5), then write one new pressure story. Together they cover 13 of the 18 common question types, all eight job families, and 10 of the 16 principles. Three common questions need prepared answers instead of stories: why this role and company, the layoff and career change, and a weakness.
+Prepare two new people stories first (a disagreement and a mistake of your own), then sharpen three existing ones (B3, B4, B5), then write one new pressure story. Together they cover 13 of the 18 common question types, all eight job families, and 12 of the 16 principles (all but Frugality, Think Big, Strive to be Earth's Best Employer, and Success and Scale). Three common questions need prepared answers instead of stories: why this role and company, the layoff and career change, and a weakness.
 
 ### Cited Findings
 - Have Backbone was the weakest principle in the owner's practice runs. [AGENTS.md](../../AGENTS.md)
@@ -232,17 +232,17 @@ Prepare two new people stories first (a disagreement and a mistake of your own),
 ### Inferences
 | Order | Story (neutral label) | New or existing | Common questions it covers (rank numbers from section 3) | Principles | Families |
 |---|---|---|---|---|---|
-| 1 | A disagreement (P1a, or better P1b: you lost and made the other plan work) | New, from a real event | 4 conflict, 14 disagreeing, 8 influence, 3 teamwork | Have Backbone, Earn Trust, Are Right A Lot | all eight |
-| 2 | A mistake of your own (P5) | New, from a real event | 2 failure or mistake; also the analyst's "error found after sharing", the solutions "failure after go-live" and the technician's "mistake, how you found it"; a source for a real weakness (7) | Earn Trust, Ownership, Learn and Be Curious | all eight |
-| 3 | B3, missing rows | Existing; add how you found the cause | 11 data, 10 above and beyond; 2 mistake if the defect was yours | Dive Deep, Highest Standards, Deliver Results, Ownership | support, data and AI, analyst, BI, both data center families |
-| 4 | B4, support ticket classifier | Existing; add how you learned the need and how the result was measured | 18 a change you led, 11 data, 8 influence if people had to adopt it, 13 customer focus | Customer Obsession, Invent and Simplify, Deliver Results | support, solutions, program, data and AI, analyst |
-| 5 | B5, leading a small team, joined with P4 ownership | Existing; add a situation, a result, and one coaching moment | 5 leading, 9 prioritizing, 16 ambiguity, 15 change, 4 conflict inside the team if one happened | Ownership, Hire and Develop the Best, Deliver Results | program, solutions, support, data and AI, BI |
-| 6 | Under pressure: an incident, a launch or a deadline where you acted before all the facts were in (P6) | New, from a real event | 6 deadline, 9 prioritizing, 16 ambiguity, and the "bad news" prompts (a missed date, a risky design) | Bias for Action, Deliver Results, Earn Trust | support, program, both data center families, solutions |
+| 1 | A disagreement (P1a, or better P1b: you lost and made the other plan work) | New, from a real event | 4 conflict, 8 disagreeing, 6 influence, 3 teamwork | Have Backbone, Earn Trust, Are Right A Lot | all eight |
+| 2 | A mistake of your own (P5) | New, from a real event | 2 failure or mistake; also the analyst's "error found after sharing", the solutions "failure after go-live" and the technician's "mistake, how you found it"; a source for a real weakness (9) | Earn Trust, Ownership, Learn and Be Curious | all eight |
+| 3 | B3, missing rows | Existing; add how you found the cause | 13 data, 11 above and beyond; 2 mistake if the defect was yours | Dive Deep, Highest Standards, Deliver Results, Ownership | support, data and AI, analyst, BI, both data center families |
+| 4 | B4, support ticket classifier | Existing; add how you learned the need and how the result was measured | 17 a change you led, 13 data, 6 influence if people had to adopt it | Customer Obsession, Invent and Simplify, Deliver Results | support, solutions, program, data and AI, analyst |
+| 5 | B5, leading a small team, joined with P4 ownership | Existing; add a situation, a result, and one coaching moment | 5 leading, 10 prioritizing, 15 ambiguity, 16 adapting to change, 4 conflict inside the team if one happened | Ownership, Hire and Develop the Best, Deliver Results | program, solutions, support, data and AI, BI |
+| 6 | Under pressure: an incident, a launch or a deadline where you acted before all the facts were in (P6) | New, from a real event | 7 deadline, 10 prioritizing, 15 ambiguity, and the "bad news" prompts (a missed date, a risky design) | Bias for Action, Deliver Results, Earn Trust | support, program, both data center families, solutions |
 
 Next after these six: B11 for cost and Frugality (procurement); B10 for judgment, risk and Success and Scale (solutions, data and AI); an angry customer story (support, solutions); B12 for learning fast; a vendor story (procurement, program).
 
 ### Gaps
-- Stories 1, 2 and 6 cannot be drafted here. They need real events that only the owner knows. Do not invent them: Amazon says interviewers dig into the details ([Amazon: Interview loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop)), and the site's own advice says an invented story does not survive follow-up questions.
+- Stories 1, 2 and 6 cannot be drafted here. They need real events that only the owner knows. Do not invent them: Amazon says it is the interviewer's job to get the details they need ([Amazon: Interview loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop)), Google says to expect follow-up questions ([Google: Interview tips](https://www.google.com/about/careers/applications/interview-tips/)), and the site's own advice says a true story you can defend in follow-up questions is worth more than a polished one you cannot.
 
 ## 6. Proposed additions to the site
 

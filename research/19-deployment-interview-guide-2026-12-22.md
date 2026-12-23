@@ -50,7 +50,7 @@ The research run checked these claims with three votes each (`research_notes/dep
 
 - **Refuted, 1 vote to 2:** "four to six interviews of 45 to 60 minutes". The sentence is on Amazon's interview guide (aboutamazon.com, 2025-04-08). The verifiers rejected it as a general rule, because the Interview Loop page says two to seven people. The guide leads with two to seven.
 - **Bar Raiser veto:** Amazon's hiring pages do not mention a veto. An AWS Executive Insights page says Bar Raisers "have full veto power". The guide does not discuss a veto.
-- **Chime:** Amazon's hiring pages still name Amazon Chime. A verifier reported that the Chime service ended on 2026-02-20, but this was not rechecked. The guide says to use the link the recruiter sends.
+- **Chime:** Amazon's hiring pages still name Amazon Chime. Rechecked on 2026-12-23: AWS's Chime administration guide says support ended on February 20, 2026, after which nobody can host Chime meetings ([Amazon Chime transition guide](https://docs.aws.amazon.com/chime/latest/ag/amazon-chime-transition-features.html)). The Chime SDK is not affected. The guide says so and tells the owner to use the link the recruiter sends.
 - **STAR:** Amazon calls it one way to answer, not the only one. Say "I", and remember that not every story has to be a success.
 
 Sources: [Interview Loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop), [A to Z interview prep FAQ](https://atoz.amazon/en-us/faq/interview-prep), [How We Hire](https://atoz.amazon/en-us/jobs/hiring-process), [Amazon interview guide](https://www.aboutamazon.com/news/workplace/amazon-interview-guide), [Security Engineer prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/security-engineer).
