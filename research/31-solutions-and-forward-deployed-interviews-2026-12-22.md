@@ -154,7 +154,7 @@ Hardly any of them publishes numbers. PostHog does. For its technical customer s
 - **A former head of forward deployed recruiting at Palantir** ([First Round][firstround], February 2026) looked for independent thinking and grit. Someone "set in their ways" was a red flag, and so were more than ten years at one of the biggest tech companies.
 - **A recruiter at Cresta** ([November 2026][cresta]) tells of a candidate with working code after 30 minutes who was turned down, because the task called for questions and a comparison of options first. The same recruiter says that solutions engineers often fail the technical round for forward deployed jobs, because demos don't need much code.
 - **An article on [Salesforce's blog][sf_what]** (May 2024) describes the usual last round for sales engineers: 30 to 45 minutes with slides and a demo, and the sales leader plays the customer. It speaks about the job in general, not only about Salesforce.
-- **A staffing firm** ([KORE1][kore1]) tells employers to break the demo on purpose, and to ask for a written answer to a customer who wants a 90-day trial without a goal.
+- **A staffing firm** ([KORE1][kore1]) tells employers to break the demo on purpose, and to hand the candidate a customer's email that asks for a 90-day trial without a goal, then ask what they would write back.
 - **Loops are getting shorter in some places.** A [newsletter for engineers][pragmatic] heard in May 2026 that Google had gone from four to six forward deployed interviews over several weeks to as few as two in two days.
 - **References.** 67% of the managers in the survey call people whom the candidate did not name. An account executive you worked with is a good person to have on your side.
 
@@ -217,7 +217,7 @@ You may also be interviewed by an AI. In a [survey by Greenhouse][gh_ai], which 
 - **Solutions architect.** At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At AWS the account solutions architect advises the customer from the first meeting through production and after, so the job is before and after the sale, with more design ([AWS posting][aws_sa]). Google Cloud's version was not checked. Microsoft's [cloud solution architect](https://careers.microsoft.com/v2/global/en/locations/dc-metro.html) works mostly after the sale, so bring stories about getting people to use something. Amazon adds an online assessment and many questions on its Leadership Principles, and many teams there ask for a presentation or a written sample, says a [prep guide][ac_aws]. [One former architect][raj] says to build it around the customer's problem. A [former hiring manager there][exaws] says that a list of services fails. They want a few decisions, each with a reason from the customer's limits, such as cost or time.
 - **Technical account manager and customer success.** Numbers about the accounts you looked after (Cursor), a presentation made from customer data (PagerDuty), and questions about how you keep customers and measure success (eBay). ClickHouse adds live SQL. A customer success manager at [Amazon][amz_csm] works with the companies whose products Amazon.com sells, not with AWS customers.
 - **Implementation.** Few accounts of these interviews exist. The postings name kickoff, data mapping, training and going live, so the cases on the site practice those. [Agave][agave] prints a mock onboarding call.
-- **Deployment strategist.** It differs a lot between companies: a vague problem at Palantir, live SQL at Scale AI, a chain of prompts, each working on the last answer, and AI design at Distyl, a presentation and a live agent design at Sierra, a panel with work prepared at home at [Mistral][mistral].
+- **Deployment strategist.** It differs a lot between companies: a vague problem at Palantir, live SQL at Scale AI, a chain of prompts, each working on the last answer, and AI design at Distyl, a presentation and a live agent design at Sierra, a panel with work prepared at home in most of the 2026 postings at [Mistral][mistral_jobs].
 
 ## Pay, as far as it is known
 
@@ -267,6 +267,7 @@ The Bureau of Labor Statistics counts all sales engineers in the United States. 
 [zymbly]: https://www.ycombinator.com/companies/zymbly/jobs/ueWPYCh-forward-deployed-engineer
 [turing]: https://www.ycombinator.com/companies/turing-labs-inc/jobs/TrS7dJW-forward-deployed-engineer
 [mistral]: https://jobs.ashbyhq.com/mistral.ai/196d6d6c-94fc-4bea-af95-0f410da90ff7
+[mistral_jobs]: https://jobs.ashbyhq.com/mistral.ai
 [openai]: https://openai.com/interview-guide/
 [pal_hired]: https://www.palantir.com/careers/getting-hired/
 [pal_open]: https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/

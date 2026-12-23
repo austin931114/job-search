@@ -393,8 +393,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "cloudfront-origin"
   ],
   "topics": [
-   "webbase",
-   "web"
+   "webbase"
   ],
   "roles": [
    "support"
