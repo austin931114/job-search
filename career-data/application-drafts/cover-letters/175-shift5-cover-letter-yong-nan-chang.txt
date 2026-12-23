@@ -1,0 +1,12 @@
+Dear Shift5 Hiring Team,
+
+I am applying for the Revenue Operations Specialist role. Your posting asks for someone who keeps data clean across tools, connects systems so data flows between them, and turns revenue data into dashboards and recommendations for leadership. That is the data work I have done for 4+ years as an AI and data engineer, including at Volvo Cars.
+
+I build the data systems that reports rely on. As a solution engineer for Aden, I built interactive business intelligence dashboards for KPI tracking and developed the backend API and data pipelines for high-throughput enterprise data. At Stampin' Up! I built Spark ETL pipelines that load data from REST APIs into Azure Synapse Analytics, and cut validation time 50% with automation scripts and Great Expectations data quality checks. At Yatta Ops I improved data warehouse performance by 20%. Tableau and data modeling are part of my skill set.
+
+I also lead work across people. As technical lead and product owner for a 4-engineer team, I turned requirements into specs, assigned work and reviewed code, and I present to executives and stakeholders. Salesforce administration and federal sales cycles would be new to me, and I would learn them quickly.
+
+I live in Aldie, in Loudoun County, and can work from Rosslyn or remotely. I would welcome the chance to talk about how I can help build Shift5's revenue operations.
+
+Sincerely,
+Yong Nan Chang

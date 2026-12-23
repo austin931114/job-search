@@ -359,7 +359,7 @@ window.PATHS = {
       ] },
 
     { id: 'pm', name: 'Program or project manager', short: 'Program manager', role: 'pm',
-      match: 'program (manager|coordinator|associate|support|and operations|analyst)|project (manager|engineer|lead|coordinator|operation|planner)|\\btpm\\b|\\bpmo\\b|epmo|scrum|delivery manager|operations? lead|product (analyst|manager|owner)|capital projects|construction',
+      match: 'program (manager|coordinator|associate|support|and operations|analyst)|project (manager|engineer|lead|coordinator|operation|planner)|\\btpm\\b|\\bpmo\\b|epmo|scrum|delivery manager|operations? lead|product (analyst|manager|owner)|capital projects|construction (manager|project|program|coordinator)',
       also: ['Technical Program Manager', 'Project Manager', 'Program Manager', 'IT Project Manager'],
       about: 'You bring work of many people to an end date, and say early when it will not hold.',
       sure: 'From the hiring pages of Amazon, Google, Verizon and Eaton, and from candidate reports: behavioral questions in more than 25 (strong); methods, the life cycle or program against project in 6, and a project that slipped in 6 (medium); Leadership Principles in 5 at Amazon (strong, with Amazon\'s own pages). Most knowledge topics rest on 0 to 2 reports and on postings (weak). (Research notes 10 and 38)',
