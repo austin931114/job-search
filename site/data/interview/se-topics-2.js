@@ -1275,7 +1275,7 @@
           ["Anthropic", "References may be asked for early, says a prep guide [[ac_anth]]"]
         ]
       },
-      more: ["**Why this tag.** 67% of managers in the survey asked people they knew about a candidate, and 60% took formal references. [[survey]] You cannot practice this part, but you can prepare it in an hour."],
+      more: ["**Why this tag.** 67% of managers in the survey published in 2023 asked people they knew about a candidate, and 60% took formal references. [[survey]] You cannot practice this part, but you can prepare it in an hour."],
       breaks: [
         "Asking a former manager for a reference on the day it is needed.",
         "Using another offer as a threat.",
@@ -1310,7 +1310,7 @@
           ["Brain teasers", "AWS says that it avoids them [[aws_hire]]"],
           ["Learning 200 cloud services", "A former AWS hiring manager calls it wasted effort [[exaws]]"],
           ["A long written plan for your first 90 days", "None of the 54 jobs that print their steps asks for one, and no recent report that we could read names it [[tally]]. But the question exists: a presales reply from 2019 names a 30, 60 and 90 day plan, and a 2026 prep newsletter for forward deployed jobs lists one [[qb2_plan90 qb2_aiei]]. So have a three-line answer ready, and leave out the long document"],
-          ["Studying for personality and thinking tests in general", "Each was used by just under 20% of managers [[survey]]. But when an employer requires one, it is not optional. Veeva requires a personality test [[veeva]], Shopify has an online assessment that its posting does not describe [[shopify_psa]], and AWS has a work style test [[aws_hire]]. Google's customer engineer loop has had a general cognitive ability interview, says a prep guide, and a 2020 candidate names one [[iga_gce c_gce20]]. See Online tests"]
+          ["Studying for personality and thinking tests in general", "Each was used by just under 20% of managers in a survey published in 2023 [[survey]]. But when an employer requires one, it is not optional. Veeva requires a personality test [[veeva]], Shopify has an online assessment that its posting does not describe [[shopify_psa]], and AWS has a work style test [[aws_hire]]. Google's customer engineer loop has had a general cognitive ability interview, says a prep guide, and a 2020 candidate names one [[iga_gce c_gce20]]. See Online tests"]
         ]
       },
       breaks: ["Spending the last evening on these, because they feel like studying. Speaking out loud feels worse, and helps more."],

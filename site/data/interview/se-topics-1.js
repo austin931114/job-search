@@ -188,7 +188,7 @@
         ]
       },
       more: [
-        "**Why this tag.** About 95% of the managers in the survey used this interview, and about 88% rated it a strong or good way to judge people. [[survey]] In 11 of the 76 reports the writer's own past work is a clear part, but few of them describe a whole round on one project. [[tally]]",
+        "**Why this tag.** About 95% of the managers in the survey published in 2023 used this interview, and about 88% rated it a strong or good way to judge people. [[survey]] In 11 of the 76 reports the writer's own past work is a clear part, but few of them describe a whole round on one project. [[tally]]",
         "**For solutions jobs, bring deals as well.** An older Databricks guide, from April 2025, names deals that you won and lost. [[dbx_pdf]] Two hiring guides suggest asking about a deal that you lost for a technical reason, and about one that you told your salesperson to walk away from. [[quota kore1]] No deals yet? Take a project that you stopped, or one that a customer turned down.",
         "**Managers also ask about your risks in the new job.** A Pennylane partner architect was asked which risks they saw for themselves six months in. That comes from a search summary of one review from September 2025. [[qb1_psa_risk]] It is the same skill as a weakness question, aimed at this job."
       ],
@@ -232,7 +232,7 @@
       title: "Why this job, why us, why now",
       terms: ["solutions-engineer", "forward-deployed-engineer"],
       see: "support#t-y-why support#t-y-product hire#t-switch hire#t-citizen",
-      what: "These are three questions, and each needs its own answer. Pre-sales managers gave motivation 9.3 out of 10 for importance, and technical skills that a person already has on the first day 6.1. [[survey]] That does not make technical skill optional. The same managers gave demos 9.1.",
+      what: "These are three questions, and each needs its own answer. In a survey published in 2023, pre-sales managers gave motivation 9.3 out of 10 for importance, and technical skills that a person already has on the first day 6.1. [[survey]] That does not make technical skill optional. The same managers gave demos 9.1.",
       table: {
         head: ["Question", "A strong answer has", "A weak answer has"],
         rows: [
@@ -272,7 +272,7 @@
         { q: "Where do you want to be in three years?", a: "Name a direction that this job leads to, such as harder customers, one industry, or teaching others." },
         { q: "And \"If we hired you, how long would you stay?\"", a: "Say what you want to learn and do there over two or three years, and what would keep you longer. Do not promise a number of years." },
         { q: "Why not stay in engineering?", a: "Say what you will miss, and why the trade is worth it. An answer with only good sides is hard to believe." },
-        { q: "\"Which part of presales matters most?\"", a: "Pick one and defend it. Trust is a good pick: pre-sales managers rated building trust 9.4 out of 10, above discovery at 8.4. [[survey]] Then say how you earn it: honest limits, and doing what you promised by the date." },
+        { q: "\"Which part of presales matters most?\"", a: "Pick one and defend it. Trust is a good pick: in a survey published in 2023, pre-sales managers rated building trust 9.4 out of 10, above discovery at 8.4. [[survey]] Then say how you earn it: honest limits, and doing what you promised by the date." },
         { q: "\"This team works for government agencies. Why would you want that?\"", a: "One real reason, such as work at public scale or rules that make it matter, and any work that you did with public bodies. Ask early whether the work needs US citizenship or a clearance. \"Are you a US citizen?\" Clearances and Northern Virginia, in the hiring guide, says how." }
       ],
       q: "You are an engineer. Why do you want to spend your day with customers?",
@@ -360,7 +360,7 @@
         ]
       },
       more: [
-        "**Why this tag.** 34 of the 54 jobs that print their steps name a founder, an executive or another senior leader: 10 of 22 solutions jobs, 18 of 25 forward deployed ones and 6 of 7 in customer success. In 23 of them it is one of the last steps. In the others it is the first call or a round in the middle, so prepare it early. [[tally]] In the survey, about 89% of pre-sales managers used a senior manager besides the hiring manager. About 17% call that a strong sign, and another 56% a good one. Together that is as much as for the demo. [[survey]]",
+        "**Why this tag.** 34 of the 54 jobs that print their steps name a founder, an executive or another senior leader: 10 of 22 solutions jobs, 18 of 25 forward deployed ones and 6 of 7 in customer success. In 23 of them it is one of the last steps. In the others it is the first call or a round in the middle, so prepare it early. [[tally]] In the survey published in 2023, about 89% of pre-sales managers used a senior manager besides the hiring manager. About 17% call that a strong sign, and another 56% a good one. Together that is as much as for the demo. [[survey]]",
         "**Salespeople count, too.** One hiring guide wants the account executive you would work with in the room for 40 minutes. [[kore1]] The survey's author says that their yes helps a lot. [[psc_inside]] Grafana Labs adds a talk with somebody from another team for sales and senior jobs. [[grafana]]",
         "**The table is our own reading.** No employer prints it.",
         "**Questions about what you want.** Palantir's screens have asked which problem you would choose to solve, and what you would build with unlimited resources. [[qb1_pal_ds1 qb1_pal_ds2]] One intern's behavioral screen ended on what they want in their career and what they would like to create one day. [[qb1_pal_goal]] Palantir's own page says that its onsite interviews ask what you are passionate about. [[pal_hired]] OpenAI asked one solutions architect candidate whether they were used to working with executives. [[qb1_oai_exec]] Short answers to all of these are under What they ask next, in this topic."
@@ -418,7 +418,7 @@
       },
       more: [
         "**One setup you may meet.** A staffing firm tells companies to run it for 30 minutes, plus 15 to talk about it. You get one paragraph the day before. The \"buyer\" holds back four facts. Finding two is normal, and three is good. [[kore1]]",
-        "**Why this tag.** About 42% of managers in the survey used a separate discovery exercise, and 75% rated the skill 8 or more out of 10. [[survey]] Discovery is named in 59% of solutions engineer postings and in 19% of forward deployed ones. [[tally]] Practice it for both. Cognition and Zymbly play a customer with forward deployed candidates, too. [[ac_cog zymbly]]",
+        "**Why this tag.** About 42% of managers in the survey published in 2023 used a separate discovery exercise, and 75% rated the skill 8 or more out of 10. [[survey]] Discovery is named in 59% of solutions engineer postings and in 19% of forward deployed ones. [[tally]] Practice it for both. Cognition and Zymbly play a customer with forward deployed candidates, too. [[ac_cog zymbly]]",
         "**Partner architect loops are different.** None of the partner sources in our counts has a discovery call or a demo with a buyer. [[tally_se]] The partner reports in our question bank, from Pennylane, Lakeside and older AWS pages, and Shopify's posting agree. [[qb1_partner]] For those jobs, see Partner solutions architect."
       ],
       breaks: [
@@ -449,7 +449,7 @@
       deep: [
         "GitLab's handbook tells its people to plan each call: the result they want, the questions and their order, the likely objections, and the next step they will suggest. [[gl_disc]]",
         "An open guide lists four people the interviewer may play: a skeptical engineering leader, an executive who watches cost, a security team that blocks the project, and a customer of a competitor. Each one needs different proof. [[dg_sa]]",
-        "Managers rated building trust at 9.4 out of 10, higher than discovery itself at 8.4. [[survey]] So do not trade the person for the checklist."
+        "Managers in a survey published in 2023 rated building trust at 9.4 out of 10, higher than discovery itself at 8.4. [[survey]] So do not trade the person for the checklist."
       ]
     },
     {
@@ -459,7 +459,7 @@
       title: "The mock demo",
       terms: ["mock-demo", "feature-tour", "parking-lot", "demo-environment", "before-and-after-scenario"],
       see: "design#t-defense",
-      what: "You show a product to a panel that plays a customer. For solutions engineers it is one of the three steps that weigh most, next to the hiring manager and the panel. [[survey]] Forward deployed engineers more often show their own project or take-home.",
+      what: "You show a product to a panel that plays a customer. For solutions engineers it is one of the three steps that weigh most in a survey published in 2023, next to the hiring manager and the panel. [[survey]] Forward deployed engineers more often show their own project or take-home.",
       table: {
         head: ["Minutes", "Part", "What you do"],
         rows: [
@@ -473,7 +473,7 @@
       },
       more: [
         "**This plan is ours, for 30 minutes.** GitLab's panel has 10 to 15 minutes of discovery, 20 to 30 of demo and 15 to 20 of discussion. [[gl_panel]] Sourcegraph puts discovery and demo into 20 to 30 minutes, with notes from the sales team to start from. [[sourcegraph]] An article on Salesforce's blog describes the usual round as 30 to 45 minutes with slides and a demo, and the sales leader plays the customer. [[sf_what]]",
-        "**Why this tag.** About 81% of managers in the survey used a demo exercise, and about 71% call it a strong or a good sign. [[survey]] A demo or a presentation is in 15 of the 22 solutions jobs that print their steps. Demos are named in 59% of solutions engineer postings, by 29 of 32 employers, and in 20% of forward deployed ones. [[tally]]",
+        "**Why this tag.** About 81% of managers in the survey published in 2023 used a demo exercise, and about 71% call it a strong or a good sign. [[survey]] A demo or a presentation is in 15 of the 22 solutions jobs that print their steps. Demos are named in 59% of solutions engineer postings, by 29 of 32 employers, and in 20% of forward deployed ones. [[tally]]",
         "**Two cases from our question bank.** ThoughtSpot has asked how you would change a demo for a CTO and for a product manager. That comes from a list of users' questions. [[qb1_pf_sol]] Samsara's final round for one sales engineer was a demo with the company's own devices, which the candidate installed. [[qb1_samsara]] Partner architect loops are the exception: no source that we have shows a demo to a buyer there. [[qb1_partner]] See Partner solutions architect."
       ],
       breaks: [
@@ -486,7 +486,7 @@
       checks: [
         "If you may choose the product, take one that you know well. If they give you theirs, learn two jobs in it, not ten.",
         "Ask for a practice run or a short call before the day. Then use the advice, and let them see that you did.",
-        "If the brief says very little, ask. It may be short on purpose. The survey's author tells companies to do this, and to offer a call, to see who asks questions. [[survey]]",
+        "If the brief says very little, ask. It may be short on purpose. The author of a survey published in 2023 tells companies to do this, and to offer a call, to see who asks questions. [[survey]]",
         "Write down the one sentence that they should repeat to a colleague afterwards.",
         "Have a backup: screenshots in the right order, a second account, one recorded minute.",
         "Send an agenda first. One Datadog candidate invented a company and gave each of the five people in the panel a role, duties and worries. Later they heard that this had set them apart. [[oscar]]"
@@ -586,7 +586,7 @@
           ["\"Not now.\"", "Another project comes first", "\"What would have to change for this to matter?\""]
         ]
       },
-      more: ["**Why this tag.** Managers rated handling objections 8.6 out of 10, close to demos at 9.1. [[survey]] Salesforce's recruiters for sales jobs want to see how you handle them, and how you close a meeting. [[sf_tips]] Competitors, or phrases such as \"competitive scenarios\", come up in 24% of solutions engineer postings, more than half of them from Databricks, and in 2% of forward deployed ones. [[tally]] So this matters more for solutions engineers."],
+      more: ["**Why this tag.** Managers in a survey published in 2023 rated handling objections 8.6 out of 10, close to demos at 9.1. [[survey]] Salesforce's recruiters for sales jobs want to see how you handle them, and how you close a meeting. [[sf_tips]] Competitors, or phrases such as \"competitive scenarios\", come up in 24% of solutions engineer postings, more than half of them from Databricks, and in 2% of forward deployed ones. [[tally]] So this matters more for solutions engineers."],
       breaks: [
         "Answering at once. The first sentence is often not the real worry.",
         "Speaking badly about the competitor. Somebody in the room may have chosen it.",
@@ -683,7 +683,7 @@
       more: [
         "**The last row matters most.** It shows which number the decision depends on. Here it is the share that needs no person. So that is what a pilot has to measure.",
         "**Saved hours are not always money.** They count when people do other useful work with them, or when overtime and temporary staff go away. Say which of the two you mean.",
-        "**Why this tag.** In the survey, about 52% of managers used a business case exercise, and 42% a separate discovery exercise. [[survey]] Postings rarely say \"business case\", only 3% of them for solutions engineers. But 42% talk about business value, return on investment, total cost or the like. For forward deployed jobs it is 15%. [[tally]] Mistral has a talk of 45 minutes on business sense in its solution architect postings. [[tally]]"
+        "**Why this tag.** In the survey published in 2023, about 52% of managers used a business case exercise, and 42% a separate discovery exercise. [[survey]] Postings rarely say \"business case\", only 3% of them for solutions engineers. But 42% talk about business value, return on investment, total cost or the like. For forward deployed jobs it is 15%. [[tally]] Mistral has a talk of 45 minutes on business sense in its solution architect postings. [[tally]]"
       ],
       breaks: [
         "A number that you made up. If you have to guess, say so: \"I'll assume $30. Please correct me.\"",
@@ -722,7 +722,7 @@
           ["Close", "Negotiates and signs", "Hand over what was promised"]
         ]
       },
-      more: ["**Why this tag.** Managers rated working in account teams 9.2 out of 10, about the same as demos at 9.1 and above every other part of the job. [[survey]] Account executives are named in 31% of solutions engineer postings and in 3% of forward deployed ones, so there this topic matters less. [[tally]]",
+      more: ["**Why this tag.** Managers in a survey published in 2023 rated working in account teams 9.2 out of 10, about the same as demos at 9.1 and above every other part of the job. [[survey]] Account executives are named in 31% of solutions engineer postings and in 3% of forward deployed ones, so there this topic matters less. [[tally]]",
         "**How much it matters in the job.** A working sales engineer wrote in 2026 that everything depends on how well you get along with your account executive. With a good one it is the best job, and without that it is hard, tiring work. [[hn_se]]",
         "**When you are the seller.** Some jobs hold both halves, such as a technical account executive. PostHog's technical interview for that job asks about talks with engineers, prospecting and closing, and long customer relationships. [[posthog]] Prospecting means finding the companies and the people to contact. Closing means getting to a signed yes."],
       breaks: [
@@ -732,7 +732,7 @@
         "Promising dates or prices."
       ],
       checks: [
-        "Prepare one clear story about work with a salesperson. Salespeople may interview you, and their yes helps a lot. [[psc_inside]] The survey says that this skill is often tested with only a few general questions. [[survey]] So a good example can set you apart. If you never worked with sales, take a colleague whose goal was different from yours.",
+        "Prepare one clear story about work with a salesperson. Salespeople may interview you, and their yes helps a lot. [[psc_inside]] A survey published in 2023 says that this skill is often tested with only a few general questions. [[survey]] So a good example can set you apart. If you never worked with sales, take a colleague whose goal was different from yours.",
         "Learn the words pipeline, quota, stage and champion. The Terms part of this site explains them.",
         "Prepare what you would say when a colleague has promised too much. That is the question below."
       ],
@@ -835,7 +835,7 @@
       terms: ["request-for-proposal", "security-questionnaire", "soc-2-report", "data-residency"],
       see: "design#t-security",
       what: "A request for proposal (RFP) is a long list of questions that a buyer sends to several sellers. A security questionnaire is the same idea for security. Both are part of the work at larger companies, and seldom a round of their own.",
-      why: "Named in 3 of the 10 solutions and presales postings that we read in depth: Appspace, SAI360 and NICE ask you to answer requests for proposal or for information. [[qb1_jd]] No source says that interviews leave it out, so it is not Can skip. As a round it is rare. None of the 20 solutions engineer loops that print their steps has a round on it. It shows up only as one essay on an application form and as a duty in one posting. [[tally_se]] Requests for proposal are named in 2% of solutions engineer postings, and security reviews in 3%. [[tally]] Managers rated filling in requests for proposal second lowest of nine parts of the job, at 5.8 out of 10. The survey did not ask about security questionnaires. [[survey]] Keep it at Less important for presales consultant jobs at large companies, where this work is part of the job.",
+      why: "Named in 3 of the 10 solutions and presales postings that we read in depth: Appspace, SAI360 and NICE ask you to answer requests for proposal or for information. [[qb1_jd]] No source says that interviews leave it out, so it is not Can skip. As a round it is rare. None of the 20 solutions engineer loops that print their steps has a round on it. It shows up only as one essay on an application form and as a duty in one posting. [[tally_se]] Requests for proposal are named in 2% of solutions engineer postings, and security reviews in 3%. [[tally]] Managers in a survey published in 2023 rated filling in requests for proposal second lowest of nine parts of the job, at 5.8 out of 10. The survey did not ask about security questionnaires. [[survey]] Keep it at Less important for presales consultant jobs at large companies, where this work is part of the job.",
       table: {
         head: ["Security area", "What buyers want to know"],
         rows: [

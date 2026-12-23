@@ -5,7 +5,7 @@
 window.GUIDE = (window.GUIDE || []).concat([
   {
     "id": "pm-sysdesign",
-    "title": "TPM system design: five worked prompts",
+    "title": "TPM system design: nine worked prompts",
     "roles": [
       "pm"
     ],
@@ -18,7 +18,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "For TPM loops at Google, Meta, Microsoft and others: design a product's backend, then answer what fails, how fast it is and how you roll back.",
     "summary": [
       "TPM design rounds give a product prompt, then push on three things: what fails, how fast it is, and how you roll back.",
-      "Five kinds of prompt cover most reports: count events once, sell a scarce item once, a feed, alerts that lead to action, and control logic with priorities.",
+      "Nine kinds of prompt cover the reports: count events once, sell a scarce item once, a feed, alerts that lead to action, control logic with priorities, a filter with human review, an ad auction, live video, and an app store with its tables.",
       "Use the same frame each time: ask, size it, draw the main path, break it, choose, then ship it as a program.",
       "The building blocks (queues, idempotency, caches, go-live) are explained in the design round guide; this section applies them to the reported prompts.",
       "More important for TPM jobs. Can skip for capital projects and controls jobs unless the posting asks for system design."
@@ -27,7 +27,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Who gets this round",
         "tier": "more",
-        "p": "Sixteen dated reports from 2024 to 2026 ask TPMs to design a product system, at Google, Meta, Microsoft, Netflix, Capital One and Snowflake among others. Interviewers want structure and trade-offs, not code: one Netflix TPM screen asked for trade-off reasoning instead of pseudocode. Learn this for TPM jobs. For capital projects, controls and IT project manager jobs it can be skipped unless the posting asks for system design."
+        "p": "Sixteen dated reports from 2024 to 2026 ask TPMs to design a product system, at Google, Meta, Microsoft, Netflix, Capital One and Snowflake among others. Interviewers want structure and trade-offs, not code: one Netflix TPM screen asked for trade-off reasoning instead of pseudocode. Prompts 1 to 5 are the kinds asked more than once. Prompts 6 to 9 are four prompts reported once each: an ad filter (Google), an ad exchange and live streaming (Meta), and an app store (Snowflake). They are tagged Less important; learn the one closest to the company you are meeting. Learn this for TPM jobs. For capital projects, controls and IT project manager jobs it can be skipped unless the posting asks for system design."
       },
       {
         "h": "The frame for every prompt",
@@ -283,6 +283,285 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "h": "Prompt 6: block election ads from foreign actors, with a model and reviewers",
+        "tier": "less",
+        "p": "Reported prompt: propose an ad filtering engine that uses predictive models to block foreign election interference (Google, 2026). The model is the easy part to name. The design is what happens around it: the rules, the review queue, what a wrong block costs, the appeals, and the labels that train the next model."
+      },
+      {
+        "code": "Ask first: which elections and countries, which ad formats, and what the policy blocks.\nIn the US, federal law bars foreign nationals from spending in connection with any election,\nand Google lets only advertisers who complete election ads verification run US election ads.\n\nAssumed numbers\n  new or changed ads      2,000,000 a day = about 23 a second, so review need not be instant\n  sent to review          2% of them = 40,000 ads a day\n  one reviewer            400 ads a day\n  reviewers needed        40,000 / 400 = 100 a day\n                          (at 1%, 50 reviewers, but more bad ads slip through)"
+      },
+      {
+        "code": "ad submitted     the ad, the advertiser account, how it pays, where it signs in from\nrules first      an election ad from an advertiser who is not verified: blocked, no model needed\nmodel scores     is it an election ad, and how likely is the advertiser foreign or fake\n                 (account age, payment country, linked accounts, the ad's text and images)\nthree bands      high score: blocked, and the advertiser is told why\n                 middle: held for a reviewer before it can run\n                 low: approved\nreview queue     sorted by risk and by how soon the election is, with the model's reasons shown\nlabels           every reviewer decision trains the next model\nappeals          a second reviewer, not the first; an overturned block is a label too\nserving          the ad server serves only ads whose status is approved"
+      },
+      {
+        "ul": [
+          "**Rules before the model.** Where a rule is certain, such as a missing verification, use the rule. The model is for the cases a rule cannot decide.",
+          "**Set the threshold by what a mistake costs.** A higher threshold blocks fewer ads, good and bad; a lower one catches more and also blocks more legitimate ads. Here a wrong block can silence a real candidate days before a vote, and a miss lets a foreign ad run. So the band that blocks on its own is narrow, and the band that goes to people is wide. Precision and recall, the two numbers for this trade, are explained in A machine learning system: features, training, serving and drift in the design round guide.",
+          "**Measure the misses.** Nobody reviews approved ads, so a model can look perfect while it misses. Each day reviewers check a random sample of approved ads, for example 1,000, to estimate what slips through.",
+          "**A person decides the hard cases.** The design round guide covers this in Safe actions: limits in code, and a person who approves, and in How do you know that the AI works: test sets and graders."
+        ]
+      },
+      {
+        "h": "Follow-ups on prompt 6",
+        "tier": "less",
+        "table": {
+          "head": [
+            "They ask",
+            "A short answer"
+          ],
+          "rows": [
+            [
+              "The model service is down.",
+              "Election ads wait in the queue and show as under review; nothing unchecked runs. Ads with no political content take the normal path, so most advertisers see no change."
+            ],
+            [
+              "How fast must it be?",
+              "Minutes, not milliseconds: the check runs when an ad is submitted, before it can serve. Serving only reads the stored status. Promise advertisers a review time, such as within a day, and staff for it."
+            ],
+            [
+              "Reviewers fall behind in the last week before an election.",
+              "Volume rises as the vote gets near, so plan reviewer numbers from the election calendar, sort the queue by spend and reach, and train extra reviewers before that week, not during it."
+            ],
+            [
+              "The bad actors change their wording.",
+              "The random sample and the appeals show the drift. Retrain on the new labels on a fixed cycle, and add rules for patterns reviewers find, such as many new accounts paying with the same card."
+            ],
+            [
+              "How do you roll out a new model?",
+              "Shadow mode first: it scores real ads for two weeks without acting, and you compare its calls with the reviewers'. Then let it act in one country, keep the old model ready, and keep the thresholds as settings you can change without a release."
+            ],
+            [
+              "An advertiser says the block was wrong.",
+              "The appeal goes to a second reviewer, who sees the model's reasons. Overturned blocks go into training and show where the threshold blocks too much."
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Ship prompt 6 as a TPM",
+        "tier": "less",
+        "ul": [
+          "**Teams.** Policy, which defines an election ad and a foreign actor; legal; the machine learning team; review operations; ads serving; the advertiser tools that show a block and take an appeal; and reviewers for each language.",
+          "**Milestones.** Policy signed; a labelled set of past ads; the model meets its precision and recall targets on that set; two weeks in shadow mode; live in one country; live everywhere well before the first election date, which does not move.",
+          "**Launch risks.** Blocking a real candidate, too few reviewers in the final weeks, languages with no trained reviewers, an appeals backlog, and bad actors who adapt after launch. Give each an owner and a number to watch: queue age, the share of appeals that win, and the miss rate from the random sample."
+        ]
+      },
+      {
+        "h": "Prompt 7: a programmatic ad exchange",
+        "tier": "less",
+        "p": "Reported prompt: build a programmatic ad exchange platform (Meta, 2026). An exchange runs an auction each time a page or an app has an ad slot to fill. It sends a bid request to buyers, waits a fixed time, picks a winner and returns the ad. OpenRTB, the IAB Tech Lab standard, defines these messages, so name it: it shows you know the field."
+      },
+      {
+        "code": "Assumed numbers\n  ad requests at peak         100,000 a second\n  buyers asked per request    10\n  bid requests sent           100,000 x 10 = 1,000,000 a second\n  at about 1 KB each          about 1 GB a second, or 8 Gbit/s, going out\n\nLatency budget, for a page that waits 200 ms for its ad (assumed)\n  receive the request, add user data and the floor price      10 ms\n  wait for bids: tmax (the spec's example request uses 120)   120 ms\n  run the auction, build the response                          10 ms\n  network to and from the page                                 60 ms\n  total                                                       200 ms\n\nLogs, with the average at about half the peak\n  50,000 x 86,400 = 4.32 billion auctions a day\n  at 500 bytes a row, about 2.2 TB a day\n  all 10 bids of each auction: 43.2 billion rows a day, so keep bid rows short"
+      },
+      {
+        "code": "page or app     asks for an ad: the slot, the page, the device, the user's consent signals\nexchange edge   checks the request, drops invalid traffic, adds the floor price\nfan out         sends a bid request to each buyer at once, with tmax\nbuyers          answer with a bid and the ad, or with no bid (an empty HTTP 204)\nauction         drops late bids and bids under the floor, picks the highest\nresponse        the winning ad goes back to the page\nnotices         a win notice to the winner (nurl), then a billing notice\n                when the ad becomes billable (burl)\nlog             each auction and its bids to a durable log, then to the warehouse\nbilling         counts each billable ad once, invoices buyers, pays publishers"
+      },
+      {
+        "ul": [
+          "**One auction, from the spec's own example.** The floor is $0.85 CPM, meaning per thousand ads shown. Bids come in at $1.00, $0.90 and $0.80. The $0.80 bid is under the floor. In a first price auction (`at` = 1), the $1.00 bid wins and pays $1.00. In the spec's second price illustration (`at` = 2, second price plus), it pays the second-best price plus $0.01: $0.91.",
+          "**The wait is a setting.** `tmax` is the time the exchange allows for bids, network included. Bids that arrive later are dropped, and the auction goes ahead without them.",
+          "**A win is not yet a bill.** The spec keeps the win notice apart from the billing notice, because an ad that won may never be shown. Bill on the billing event, and count each one once by its id: see Idempotency: twice has the same effect as once in the design round guide.",
+          "**The logs are the money.** Write each auction to a durable log before anything else reads it, as in Queues: let the sender finish before the receiver starts. Billing, buyer reports and fraud checks all read from it."
+        ]
+      },
+      {
+        "h": "Follow-ups on prompt 7",
+        "tier": "less",
+        "table": {
+          "head": [
+            "They ask",
+            "A short answer"
+          ],
+          "rows": [
+            [
+              "A buyer is slow or down.",
+              "The auction does not wait past tmax; its bids are dropped and the others compete. Track each buyer's timeout rate, and send fewer requests to one that times out often."
+            ],
+            [
+              "The exchange is too slow.",
+              "Go through the budget line by line. The bid wait is the largest part, and it is a setting. Keep user and floor data in memory near the edge, run in several regions close to the pages, and watch the slowest 1 percent of requests, not the average."
+            ],
+            [
+              "Billing does not match the buyer's numbers.",
+              "Count billable events once each by event id, then compare counts with each buyer every day, as in Prove that two systems agree: matching and reconciliation in the design round guide."
+            ],
+            [
+              "A whole region fails.",
+              "Pages time out and show a backup ad, and new requests go to the next region. Lost auctions are lost revenue, not lost data; the logs of the auctions that did happen must never be lost."
+            ],
+            [
+              "How do you change the auction, for example to first price?",
+              "Tell buyers first, because it changes how they bid. Then run it as an A/B test on 1 percent of traffic. Watch revenue per thousand requests, the share of slots filled, the timeout rate and buyer complaints, then widen it or switch back."
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Ship prompt 7 as a TPM",
+        "tier": "less",
+        "ul": [
+          "**Teams.** The auction and serving team, buyer integrations, publisher integrations (the app kit and the page tags), data and billing, ad quality and invalid traffic, privacy and legal for consent rules, and finance for invoices and payouts.",
+          "**Milestones.** The bid request format agreed with the first buyers, meaning which OpenRTB version and which extras; tests with two buyers against a test endpoint; shadow traffic, real requests with no ad shown and no win notice; 1 percent live; billing matched with buyers for several weeks before the first invoice; then all traffic.",
+          "**Launch risks.** Latency that makes pages time out, billing gaps with buyers, buyers not ready on the date, invalid traffic, and privacy rules that differ by country. The numbers to watch: timeout rate, fill rate and the billing gap."
+        ]
+      },
+      {
+        "h": "Prompt 8: live streaming for audio and video",
+        "tier": "less",
+        "p": "Reported prompt: design a live streaming platform for audio and video (Meta, 2026). Three steps carry the design. Ingest takes in the broadcaster's stream. Transcoding turns it into several qualities. Delivery sends short segments of each quality to every viewer through a CDN, a network of caches near the viewers."
+      },
+      {
+        "code": "Assumed numbers\n  live broadcasts at peak      10,000\n  viewers at peak              2,000,000\n  source stream                6 Mbit/s each: 10,000 x 6 = 60 Gbit/s coming in\n\nLadder, three rows from Apple's example list of video variants\n  1920 x 1080    6,000 kbit/s\n  1280 x 720     3,000 kbit/s\n   640 x 360       365 kbit/s\n  plus an audio track\n  3 video encodes x 10,000 broadcasts = 30,000 encodes running at once\n\nDelivery\n  2,000,000 viewers x 3 Mbit/s average (assumed) = 6 Tbit/s, about 2.7 PB an hour\n  only a CDN can serve that; the origin must not\n\nHow far behind live, with 6-second segments\n  a player should not start less than 3 target durations from the end\n  of a live playlist: 3 x 6 = 18 seconds or more, plus encoding and delivery"
+      },
+      {
+        "code": "broadcaster app   sends one stream with its stream key, over RTMPS or SRT\ningest point      the nearest one; checks the key, passes the stream on\ntranscoder        makes the ladder, with a key frame every 2 seconds\npackager          cuts each rendition into 6-second segments and updates its playlist;\n                  a multivariant playlist lists the renditions\norigin            holds the newest segments and playlists, and saves them for replay\nCDN               caches segments near viewers, so few requests reach the origin\nplayer            picks a rendition by its measured bandwidth (adaptive bitrate),\n                  re-reads the playlist, keeps a few segments in its buffer\nbeside it         chat, viewer counts, moderation, recordings"
+      },
+      {
+        "ul": [
+          "**Delay behind live is a choice with a price.** Standard segments are easy to cache and leave viewers 18 seconds or more behind; Amazon's IVS guide says a traditional stream may be up to 30 seconds behind. Low-latency HLS splits segments into parts, and Apple recommends parts of one second. Managed services such as Amazon IVS promise under 5 seconds, and IVS sells real-time stages at under 300 ms, which cost more. Ask what the product needs: a concert can be 20 seconds behind, a live quiz cannot.",
+          "**Segments are files, so the CDN does the heavy work.** A segment never changes once written, so it can be cached for a long time. A live playlist changes every few seconds, so cache it only briefly. The design round guide covers this in A web app that stays up: the standard cloud picture and Caches: keep a copy, and decide how old it may be.",
+          "**Transcoding is the biggest compute bill.** One way to save is to give the full ladder only to broadcasts with enough viewers and to pass small ones through at one quality. An audio-only broadcast, such as a live talk, needs no video encoding at all.",
+          "**Ingest near the broadcaster.** SRT is built for poor networks, with lost packets and changing bandwidth; RTMPS is RTMP over TLS. Offer both."
+        ]
+      },
+      {
+        "h": "Follow-ups on prompt 8",
+        "tier": "less",
+        "table": {
+          "head": [
+            "They ask",
+            "A short answer"
+          ],
+          "rows": [
+            [
+              "A transcoder crashes mid-stream.",
+              "Viewers play on from the segments already in their buffer while a standby takes over the input. For the biggest streams, run two transcoders at once so a crash costs nothing."
+            ],
+            [
+              "The broadcaster's network is poor.",
+              "The app lowers its own bit rate, SRT copes with lost packets, and viewers see a short reconnecting screen instead of an error."
+            ],
+            [
+              "One huge event: 2 million viewers on a single stream.",
+              "Warm the CDN before it starts, put one cache layer between the edges and the origin so the origin sees few requests, hold a contract with a second CDN, and load test with simulated viewers before the date."
+            ],
+            [
+              "Viewers wait too long for the picture to start.",
+              "Measure the time to the first frame. Start on a middle rendition and let adaptive bitrate step up, and keep playlists small and cached at the edge."
+            ],
+            [
+              "How do you roll out a new encoder setting or player version?",
+              "On a few percent of streams or players first. Compare rebuffering (the share of watch time spent waiting), start time and errors with the rest. An encoder setting switches back by configuration; a player app goes out in stages, like any app update."
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Ship prompt 8 as a TPM",
+        "tier": "less",
+        "ul": [
+          "**Teams.** The broadcaster app, ingest, media processing (transcode and package), CDN and network, player teams for web, iOS, Android and TV, chat, trust and safety for live moderation, data for the quality numbers, and finance for the CDN bill.",
+          "**Milestones.** One stream end to end inside the company; delay and rebuffering targets met on test networks; a load test at peak with simulated viewers; CDN contracts sized for the peak; a beta with chosen creators; then the public launch, not on the day of the biggest event.",
+          "**Launch risks.** CDN capacity and cost at a big event; live content that breaks policy, where moderation has seconds, not hours; old devices that cannot play some renditions; and a delay target the budget cannot pay for. The numbers to watch: rebuffering, start time, delay behind live and cost per viewer hour."
+        ]
+      },
+      {
+        "h": "Prompt 9: an app store, with the database choice",
+        "tier": "less",
+        "p": "Reported prompt: design an app store, including the database choice, its structure and why (Snowflake, 2026). The interviewer asked for the tables and the reason for each store, so spend half the time on the data. The design round guide's topic The tables behind an app: keys, links and one rule has the method; this is the app store worked through."
+      },
+      {
+        "code": "Assumed numbers\n  apps                2,000,000\n  users               500,000,000\n  downloads           100,000,000 a day = about 1,157 a second, about 3,500 at a 3x peak\n  average download    50 MB: 100,000,000 x 50 MB = 5 PB a day, a job for a CDN\n  paid downloads      2% = 2,000,000 purchases a day = about 23 a second\n  stored app files    2,000,000 apps x 5 versions x 50 MB = 500 TB in object storage"
+      },
+      {
+        "h": "Which store holds what, and why",
+        "tier": "less",
+        "table": {
+          "head": [
+            "Data",
+            "Store",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Developers, apps, versions, releases, purchases, rights to download, reviews",
+              "A relational database, such as PostgreSQL",
+              "Money and rights need transactions and unique keys, and the rows link to each other. About 23 purchases a second is small for one main database."
+            ],
+            [
+              "Search over names and descriptions",
+              "A search index, updated from the database by events",
+              "Ranked word search. A database scan with LIKE does not rank and slows down as the catalog grows."
+            ],
+            [
+              "App files, icons and screenshots",
+              "Object storage behind a CDN",
+              "Large files that never change once uploaded."
+            ],
+            [
+              "Store pages",
+              "Cached copies, a few minutes old",
+              "The same page is read millions of times."
+            ],
+            [
+              "Download counts, average ratings, top charts",
+              "Counted from events in batches",
+              "A counter updated on every download in the app's row becomes one row everyone fights over."
+            ],
+            [
+              "Reports for developers",
+              "A data warehouse",
+              "Large scans by day and country, kept off the main database. At Snowflake, expect a question on this part."
+            ]
+          ]
+        }
+      },
+      {
+        "code": "developer     (id, name, payout_id)\napp           (id, developer_id, name, category, price)\napp_version   (id, app_id, version_code, file_key, size, sha256, review_status)\nrelease       (id, app_version_id, track, country, rollout_percent, status)\npurchase      (id, user_id, app_id, price, currency, payment_id UNIQUE, status)\nentitlement   (user_id, app_id) PRIMARY KEY: a user owns an app once\nreview        (user_id, app_id, stars, text) UNIQUE (user_id, app_id): one review each\n\nUpload and release\n  developer uploads a build    the file goes to object storage; a new app_version, in review\n  checks and review            automated scans, then a reviewer queue; approved or rejected\n  release                      a row with a track and a rollout percent, for example 5%\n  catalog and search           an event refreshes the cached page and the search index\n\nGet and download\n  user taps Get                the store checks the entitlement: free, or bought before\n  buy                          payment with an idempotency key; the purchase and the\n                               entitlement are written in one transaction\n  download                     a short-lived signed link to the CDN; the device checks the hash\n  install event                to the event log, for counts, charts and developer reports"
+      },
+      {
+        "h": "Follow-ups on prompt 9",
+        "tier": "less",
+        "table": {
+          "head": [
+            "They ask",
+            "A short answer"
+          ],
+          "rows": [
+            [
+              "Why not one NoSQL store for everything?",
+              "The catalog could live in one. But a purchase and its entitlement must be written together, with a unique key on the payment, and a relational database does that directly. The size fits too. If purchases outgrow one database, split them by user id."
+            ],
+            [
+              "A bad update ships.",
+              "Staged rollout. Google Play, for example, lets the developer choose the share of users, does not raise it on its own, and after a halt no new users get that version, while users who have it keep it. So the way back is halt, then release a fixed version on top. Watch the crash rate by version at each step."
+            ],
+            [
+              "The payment provider is down.",
+              "No entitlement without a confirmed payment. Retry with the same idempotency key, show the purchase as pending, and match payments with purchases every few minutes."
+            ],
+            [
+              "Store pages are slow during a big launch.",
+              "Pages come from the cache and the CDN. Only the Get button reaches the main database, through the entitlement check; other reads go to read copies of the database."
+            ],
+            [
+              "Search still shows an app that was removed.",
+              "The index is a copy, a few seconds behind. Check the app's status again at download time, so a removed app cannot be installed even while search still lists it."
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Ship prompt 9 as a TPM",
+        "tier": "less",
+        "ul": [
+          "**Teams.** The developer console, app review and policy, catalog and storefront, search and ranking, payments and tax, the store app on each device, storage and CDN, fraud, and legal for each country.",
+          "**Milestones.** Upload, review and release working for a pilot group of developers; payments in one country; a storefront beta; a download load test at the peak; launch; then more countries one at a time.",
+          "**Launch risks.** Payment and tax rules that differ by country; a review backlog when many developers arrive at once; a bad update that reaches everyone, so staged rollout ships on day one; and the CDN bill. The numbers to watch: review queue age, failed purchases and download errors."
+        ]
+      },
+      {
         "h": "Follow-up chain: a global software deployment system",
         "tier": "more",
         "ol": [
@@ -343,7 +622,18 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Fan-out on write, fan-out on read**: copy a post into followers' feeds when it is written, or build the feed when it is read.",
           "**Shadow mode**: new logic runs on real data and logs what it would do, without acting.",
           "**Canary**: a release to a small share first, compared with the rest before it goes wider.",
-          "**Destination dispatch**: elevator riders enter their floor before boarding, and the system groups them by destination."
+          "**Destination dispatch**: elevator riders enter their floor before boarding, and the system groups them by destination.",
+          "**Classification threshold**: the score above which a model's answer counts as yes. Raising it gives fewer false alarms and more misses.",
+          "**Precision, recall**: of the ads a model blocks, the share that should be blocked; of the ads that should be blocked, the share it catches.",
+          "**Bid request, `tmax`**: the message an exchange sends to buyers, and the time in milliseconds it allows for their bids, network included.",
+          "**Floor price, CPM**: the lowest bid the exchange accepts, quoted per thousand ads shown.",
+          "**Win notice, billing notice**: the calls an exchange makes when a bid wins, and later when the ad becomes billable.",
+          "**Transcode, rendition, ladder**: turn one stream into several qualities; each quality is a rendition, and the set is the ladder.",
+          "**Segment, playlist**: a few seconds of media in one file, and the list of segments that the player keeps re-reading.",
+          "**Adaptive bitrate**: the player switches rendition as its measured bandwidth changes.",
+          "**CDN**: a content delivery network, caches near users that serve files so the origin does not have to.",
+          "**Staged rollout**: an update offered to a chosen share of users, raised step by step, and halted if the numbers turn bad.",
+          "**Entitlement**: the record that a user may download an app, free or bought."
         ]
       }
     ],
@@ -359,6 +649,22 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "How would you roll out new anomaly detection rules?",
         "a": "In shadow mode: they log what they would do for a couple of weeks, you compare with real incidents and tune them, and only then let them page people."
+      },
+      {
+        "q": "An ad filter's model may block election ads on its own. Why keep that band narrow?",
+        "a": "Because a wrong block can silence a real candidate days before a vote. Block alone only where a rule is certain or the score is very high, send the middle band to reviewers, and measure misses with a random sample of approved ads."
+      },
+      {
+        "q": "In an ad exchange, a buyer often answers after tmax. What happens?",
+        "a": "Its late bids are dropped and the auction goes ahead with the others. The exchange tracks that buyer's timeout rate and sends it fewer requests."
+      },
+      {
+        "q": "With 6-second segments, why is a live viewer at least 18 seconds behind?",
+        "a": "A player should not start less than three target durations from the end of a live playlist, so it starts at least 3 x 6 = 18 seconds back, plus the time to encode and deliver."
+      },
+      {
+        "q": "A staged rollout of a bad app update is halted. What happens to users who already have it?",
+        "a": "They keep it. A halt only stops new users getting that version, so the way back is a fixed version released on top."
       }
     ],
     "sources": [
@@ -401,6 +707,46 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "MIT OpenCourseWare 6.006, Spring 2020, lecture 13: Dijkstra",
         "url": "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-13-dijkstra",
         "why": "Dijkstra's single-source shortest paths with non-negative edge weights."
+      },
+      {
+        "title": "IAB Tech Lab: OpenRTB 2.6 specification",
+        "url": "https://github.com/InteractiveAdvertisingBureau/openrtb2.x/blob/main/2.6.md",
+        "why": "tmax, the auction types, the floor price in CPM, a no-bid as an empty HTTP 204, the separate win and billing notices, and the floor and price example behind prompt 7."
+      },
+      {
+        "title": "RFC 8216: HTTP Live Streaming",
+        "url": "https://www.rfc-editor.org/rfc/rfc8216",
+        "why": "Segments, playlists and variant streams, and the rule that a live player should not start less than three target durations from the end of the playlist."
+      },
+      {
+        "title": "Apple: HLS authoring specification for Apple devices",
+        "url": "https://developer.apple.com/documentation/http-live-streaming/hls-authoring-specification-for-apple-devices",
+        "why": "Target durations of 6 seconds, a key frame every two seconds, the example list of video variants, and the recommended one-second part for low-latency HLS."
+      },
+      {
+        "title": "Amazon IVS Low-Latency Streaming User Guide: what is Amazon IVS",
+        "url": "https://docs.aws.amazon.com/ivs/latest/LowLatencyUserGuide/what-is.html",
+        "why": "RTMP, RTMPS and SRT ingest; under 5 seconds for low latency and under 300 ms for real-time stages, against up to 30 seconds for a traditional stream."
+      },
+      {
+        "title": "Google Machine Learning Crash Course: thresholds and the confusion matrix",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+        "why": "A higher threshold gives fewer positives, true and false, and the threshold should reflect which mistake costs more."
+      },
+      {
+        "title": "Google Ads policy: political content",
+        "url": "https://support.google.com/adspolicy/answer/6014595",
+        "why": "US election ads may run only from advertisers who complete US election ads verification, with a paid-for-by disclosure."
+      },
+      {
+        "title": "FEC: foreign nationals",
+        "url": "https://www.fec.gov/help-candidates-and-committees/foreign-nationals/",
+        "why": "Federal law bars contributions, expenditures and disbursements by foreign nationals in connection with any US election."
+      },
+      {
+        "title": "Play Console Help: release app updates with staged rollouts",
+        "url": "https://support.google.com/googleplay/android-developer/answer/6346149",
+        "why": "Choose the share of users; it does not rise on its own; a halt stops new users getting the version, and users who have it keep it."
       }
     ]
   },

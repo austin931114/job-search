@@ -219,7 +219,7 @@ After the second pass, the Deployment guide has 23 sections, 46 customer scenari
 - **OpsWorks reached its end of life in May 2024:** May 26 for Stacks in an AWS blog post, May 1 on AWS's list of services in full shutdown. Its user guide is gone.
 - **Service status on 2026-12-22** (as of December 2026; these change often, so check AWS's [maintenance](https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html) and [sunset](https://docs.aws.amazon.com/general/latest/gr/sunset_services.html) lists before quoting them):
   - App Runner closed to new customers on 2026-04-30.
-  - Proton shut down on 2026-10-07. (A check on 2026-12-23 found this date only in a search snippet, not on an AWS page.)
+  - Proton shut down on 2026-10-07. Its console and Proton resources are gone, and the infrastructure it deployed keeps running (checked on 2026-12-23 on AWS's [full shutdown](https://docs.aws.amazon.com/general/latest/gr/full_shutdown_services.html) list and the [AWS Proton](https://aws.amazon.com/proton/) page).
   - CodeCatalyst closed to new customers on 2025-11-07.
   - ECS has had built-in blue/green since July 2025, and linear and canary since October 2025.
   - EKS has had version rollback since July 2026 ([What's New, 2026-07-01](https://aws.amazon.com/about-aws/whats-new/2026/07/amazon-eks-version-rollback/); source added 2026-12-23, because the EKS rollback page itself gives no start date).

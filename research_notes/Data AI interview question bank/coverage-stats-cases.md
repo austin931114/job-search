@@ -552,6 +552,7 @@ The analytics guide had a second pass after section 5. It now has 37 topics and 
 How this pass was scored:
 
 - Every row that section 5 left Shallow was scored again, with the same rules; section 5 left no row Missing.
+- ST-019 and ST-094 were scored once more after two exercises with drawn charts, ana-m07 and ana-m08, were added at the end of `site/data/scen/mc.js` (role analyst). Both were read in full, and their numbers are right.
 - Covered rows stay Covered. All 118 items cited for them in sections 1 and 5 still exist on the site (checked by id).
 - No site file was changed.
 
@@ -561,35 +562,37 @@ How this pass was scored:
 |---|---|---|---|
 | Section 1 (first pass) | 31 | 81 | 13 |
 | Section 5 (after the analytics guide) | 108 | 17 | 0 |
-| **Final** | **123** | **2** | **0** |
-| Capital One rows (47), final | 45 | 2 | 0 |
+| Second pass, before the chart exercises | 123 | 2 | 0 |
+| **Final** | **125** | **0** | **0** |
+| Capital One rows (47), final | 47 | 0 | 0 |
 
-The 2 Shallow rows carry the tags stats-probability-bayes (5 Covered, 1 Shallow) and new:weighted-average-mix (1 Shallow). Every other tag is now fully Covered.
+Final counts: 125 Covered, 0 Shallow, 0 Missing. Every topic tag is now fully Covered.
 
-### Rows that changed in this pass (15, all Shallow to Covered)
+### Final status of the 17 rows that section 5 left Shallow
 
-| Q-ID | Items |
-|---|---|
-| ST-014 | analytics#st-bayes: the formula, with prior, posterior and likelihood, worked on the fraud table |
-| ST-021 | analytics#st-regression: hour of day as bands or a piecewise line, and the plot of the residuals against the hour that shows the problem |
-| ST-029 | analytics#p54 (sketch from the signs of f' and f''), analytics#p40 |
-| ST-032 | analytics#p39: what each part of ARIMA does, when it fits, and what a random forest is good and bad at |
-| ST-042 | analytics#ab-design: ads ranking checked offline (AUC, calibration), then online with metrics for users, advertisers and the platform, plus the shared-budget catch |
-| ST-052 | analytics#ab-network: the ICC from past data with a one-way ANOVA (worked), and a contamination check |
-| ST-059 | analytics#pr-notest: recommendations checked on past data, a popular list for new users, and a holdout |
-| ST-080 | analytics#pr-case: say first whether you judge one feature, one screen or the whole app, with a main metric for each |
-| ST-088 | analytics#pr-case, follow-up 3: pick the goal from where non-subscribers meet the feature |
-| ST-099 | analytics#c-cannibal: keep both burgers or replace beef (worked), and a price for a target margin; analytics#p59 |
-| ST-104 | analytics#c-return: when the buyer is a government, and the lowest contract price that still earns 10% |
-| ST-107 | analytics#c-income: season pass holders against single visitors, and whether to sell more passes; analytics#p60 |
-| ST-108 | analytics#c-capacity: what one ride-sharing trip earns, and driver utilization; analytics#p56 |
-| ST-111 | analytics#c-ev: the lowest price at which to sell; analytics#p58 |
-| ST-114 | analytics#c-capacity: what one grocery order earns, prices by region, and growth; analytics#p57 |
+All 17 are now Covered: 15 by the second pass of the analytics guide, and ST-019 and ST-094 by the two exercises with drawn charts.
 
-### Rows still not Covered (2, both Shallow)
+| ID | Section 5 | Final | Item |
+|---|---|---|---|
+| ST-014 | Shallow | Covered | analytics#st-bayes: the formula, with prior, posterior and likelihood, worked on the fraud table |
+| ST-019 | Shallow | Covered | ana-m07: Bayes read off a drawn bar chart (share of applications and approval rate by channel), with the trap of a share against a rate; analytics#c-ev |
+| ST-021 | Shallow | Covered | analytics#st-regression: hour of day as bands or a piecewise line, and the plot of the residuals against the hour that shows the problem |
+| ST-029 | Shallow | Covered | analytics#p54 (sketch from the signs of f' and f''), analytics#p40 |
+| ST-032 | Shallow | Covered | analytics#p39: what each part of ARIMA does, when it fits, and what a random forest is good and bad at |
+| ST-042 | Shallow | Covered | analytics#ab-design: ads ranking checked offline (AUC, calibration), then online with metrics for users, advertisers and the platform, plus the shared-budget catch |
+| ST-052 | Shallow | Covered | analytics#ab-network: the ICC from past data with a one-way ANOVA (worked), and a contamination check |
+| ST-059 | Shallow | Covered | analytics#pr-notest: recommendations checked on past data, a popular list for new users, and a holdout |
+| ST-080 | Shallow | Covered | analytics#pr-case: say first whether you judge one feature, one screen or the whole app, with a main metric for each |
+| ST-088 | Shallow | Covered | analytics#pr-case, follow-up 3: pick the goal from where non-subscribers meet the feature |
+| ST-094 | Shallow | Covered | ana-m08: a weighted average from a drawn chart of segment shares and a table of spend per card, with the mix shift; analytics#c-ev, analytics#p55 |
+| ST-099 | Shallow | Covered | analytics#c-cannibal: keep both burgers or replace beef (worked), and a price for a target margin; analytics#p59 |
+| ST-104 | Shallow | Covered | analytics#c-return: when the buyer is a government, and the lowest contract price that still earns 10% |
+| ST-107 | Shallow | Covered | analytics#c-income: season pass holders against single visitors, and whether to sell more passes; analytics#p60 |
+| ST-108 | Shallow | Covered | analytics#c-capacity: what one ride-sharing trip earns, and driver utilization; analytics#p56 |
+| ST-111 | Shallow | Covered | analytics#c-ev: the lowest price at which to sell; analytics#p58 |
+| ST-114 | Shallow | Covered | analytics#c-capacity: what one grocery order earns, prices by region, and growth; analytics#p57 |
 
-- **ST-019 (a probability case built on charts, Capital One senior data analyst).** analytics#c-ev now does Bayes on chart shares, but it gives the bars as a table. No item draws a chart to read, so there is no practice with axes, stacked bars, or shares against counts.
-- **ST-094 (a weighted average case with graphs, the same Capital One report).** This is the same gap. The weighted average is taught on a table (analytics#c-ev) and a bar chart described in words (analytics#p55), but no item draws a chart. An exercise with a drawn chart in `site/data/scen/mc.js` (which already draws charts, as in ae-m01), tagged analyst, would close both rows.
+**The two chart rows.** ana-m07 draws two bar series that measure different things: each channel's share of applications (they add up to 100%) and the approval rate inside each channel (they do not). It asks the chance that an approved application came through a branch: 25 x 0.60 = 15 of 40.5 approvals per 100 applications, about 37%. Its wrong options are the usual misreadings, 60% (the reverse condition) and 25% (the share alone). ana-m08 draws segment shares for two years beside a table of spend per card. Every segment's spend rose, yet the average fell from $1,171 to $1,020. At the 2025 mix, 2026 spend would average $1,230, so the fall comes from the mix. Both were checked by hand. Both are tagged analyst only, which fits: the site files data scientist jobs under the analyst role (section 5).
 
 ### Notes on Covered rows that are now resolved
 

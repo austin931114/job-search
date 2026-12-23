@@ -19,7 +19,7 @@
 - **The one exercise:** The Challenge. Prepare a 10-minute demo of something you shipped, best the Proptimal agent with human approval, plus a one-page design for the HR answer bot the posting describes: grounded in the handbook, handing off to a ticket, never showing someone else's pay or leave (as of 2026-12-17; [3]) [inferred from JD]. No AI rule is published, so ask whether AI tools are allowed in it ([1]).
 - **What decides it:** shipped work. The posting cares "more about what you have shipped than the title you held" (as of 2026-12-17; [3]), and vCluster's engineering postings say its structured interviews look for "High Agency" people who find problems and solve them on their own (as of 2026-12-23; [2]).
 - **Biggest gap and the answer:** Ashby, Rippling, Carta, TypeScript and Cloudflare Workers are not in your CV, and no HR or forecasting model is named in it (as of 2026-12-21; [14]). Say so, then map your OAuth REST integrations, webhooks and AWS Lambda work and your statistics degree to the job. Before the panel, build one small Cloudflare Worker that receives a webhook, and name it only once it exists.
-- **Kubernetes basics anyway.** The company builds on Kubernetes, and its one public report asked how the kubelet and the API server work (older source, 2022; [13]) [candidate reports only]. Know pods, nodes, the kubelet, the API server and what a virtual cluster is, in plain words.
+- **Kubernetes basics anyway.** The company builds on Kubernetes, and its one public report asked how the kubelet and the API server work (older source, 2022, the only public report; [13]) [candidate reports only]. Know pods, nodes, the kubelet, the API server and what a virtual cluster is, in plain words.
 - **Best "why us" fact:** vCluster's software runs "over 100,000 GPUs and 1 million CPUs across 50+ AI clouds and Fortune 500 companies", and the People team is building agents instead of adding headcount to every people workflow (as of 2026-12-17; [3]). The company had 43 open jobs on 2026-12-23 ([2]), so hiring automation matters now.
 
 ## Interview steps, in order (More important)
@@ -58,7 +58,7 @@ Typical: 5 conversations plus The Challenge; "decisions made in days, not months
 - Prepare: the demo and the bot design from the 15-minute version. If AI helped you build it, say how and how you checked its output.
 
 ### Executive interview and offer (Less important)
-- "a conversation with a member of our executive team", then a debrief and the offer ([1]). The 2022 report had one business-side interviewer and one deeply technical one (older source, 2022; [13]) [candidate reports only].
+- "a conversation with a member of our executive team", then a debrief and the offer ([1]). The 2022 report had one business-side interviewer and one deeply technical one (older source, 2022, the only public report; [13]) [candidate reports only].
 - Prepare a two-minute "why vCluster": the AI cloud business, the people workflows you would automate first, and the hours you expect to save.
 
 ## Values and the behavioral round (More important)

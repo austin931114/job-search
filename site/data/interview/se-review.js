@@ -4,7 +4,7 @@
 
   G.ideas = [
     { imp: "more", t: "Ask before you show", d: "Start a demo, a case or a design with a question. One candidate had working code after 30 minutes and still got a no, because the task called for questions first. [[cresta]]" },
-    { imp: "more", t: "Rehearse the round you act out", d: "About 71% of 103 pre-sales managers call a demo exercise a strong or a good sign. [[survey]] At Eightfold, people who had interviewed flawlessly often failed it. [[pslc]] So speak out loud more than you read." },
+    { imp: "more", t: "Rehearse the round you act out", d: "In a survey published in 2023, about 71% of 103 pre-sales managers call a demo exercise a strong or a good sign. [[survey]] At Eightfold, people who had interviewed flawlessly often failed it. [[pslc]] So speak out loud more than you read." },
     { imp: "more", t: "Two jobs, one family", d: "A solutions engineer wins the customer's technical yes before the sale. A forward deployed engineer builds with the customer, mostly after it, so those interviews often add code and a vague problem. [[tally firstround]]" },
     { imp: "more", t: "Get the rounds in writing", d: "Rounds differ between teams at one company, as OpenAI says itself. [[openai]] Ask for the length, the people, what to prepare, and the rule on AI tools." },
     { imp: "more", t: "Put the answer first", d: "Say the recommendation or the result in the first sentence. Then the reason. Then stop, and let them ask." },

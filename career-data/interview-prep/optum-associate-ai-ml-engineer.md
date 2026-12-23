@@ -43,7 +43,7 @@ Typical: 2 to about 5 rounds in AI and ML reports (as of 2025 to 2026; [15] [16]
 - Prepare: easy problems in Python against a 45-minute timer, and one practice of adding a feature to code you did not write.
 
 ### Recorded HireVue answers (More important)
-- Topics only: yourself, your projects, why Optum, why you would be a great candidate (undated; [16]); a 2022 UHG recorded interview asked for a self-introduction and the hardest feedback you had received (as of 2022-10; [19]) [candidate reports only]. It is one-way, so there are no follow-ups.
+- Topics only: yourself, your projects, why Optum, why you would be a great candidate (undated; [16]); a 2022 UHG recorded interview asked for a self-introduction and the hardest feedback you had received (older source, 2022-10, the only dated recorded-question report; [19]) [candidate reports only]. It is one-way, so there are no follow-ups.
 - Practice four 90-second answers aloud on camera, each with one real situation and a number.
 
 ### Recruiter screen (More important)
@@ -57,7 +57,7 @@ Typical: 2 to about 5 rounds in AI and ML reports (as of 2025 to 2026; [15] [16]
 - AI and ML reports: Python and pandas coding, SQL coding (as of 2025; [16]) [candidate reports only].
 
 ### Technical: ML and LLM concepts (More important)
-- Reported (4 reports): binomial probability, with one panelist on statistics and one on programming and ML algorithms (Bengaluru, as of 2025-05; [16]); case studies with ML and deep learning concepts (as of 2025; [16]); LLMs, LoRA, GRPO, QLoRA and transformer architecture right after live coding (undated; [16]); bias and variance, overfitting, imbalanced data and deployment (UHG, Minnetonka, as of 2024-07; [17]) [candidate reports only]. A Blind reply on an older lead-role interview, not naming Optum, recalled quantization, catastrophic forgetting, RAG and knowledge graphs (as of 2025-11-13; [18]) [candidate reports only].
+- Reported (4 reports): binomial probability, with one panelist on statistics and one on programming and ML algorithms (Bengaluru, as of 2025-05; [16]); case studies with ML and deep learning concepts (as of 2025; [16]); LLMs, LoRA, GRPO, QLoRA and transformer architecture right after live coding (undated; [16]); bias and variance, overfitting, imbalanced data and deployment (UHG, Minnetonka, older source, 2024-07, kept as a US report; [17]) [candidate reports only]. A Blind reply on an older lead-role interview, not naming Optum, recalled quantization, catastrophic forgetting, RAG and knowledge graphs (as of 2025-11-13; [18]) [candidate reports only].
 - Follow-up depth: the one chain went from code into model internals ([16]). Expect [inferred from JD]: what LoRA changes, why QLoRA saves memory, when fine-tuning beats RAG. You fine-tuned with QLoRA and Unsloth ([32]), so they may push here.
 
 ### Technical: AI design (More important)
@@ -72,7 +72,7 @@ Typical: 2 to about 5 rounds in AI and ML reports (as of 2025 to 2026; [15] [16]
 ## Values and the behavioral round (More important)
 
 - Mission: to help people live healthier lives and make the health system work better for everyone. Values: Integrity ("We do the right thing and follow through on our commitments."), Compassion, Inclusion, Relationships, Innovation, Performance (as of 2026-12-23; [4]).
-- What it looks for: a work example per posting responsibility and the same recorded questions for everyone (as of 2026-12-23; [3]), plus questions on decisions and collaboration (as of 2025-12-20; [11]) [candidate reports only]. UHG's pages do not mention STAR.
+- What it looks for: a work example per posting responsibility (as of 2026-12-23; [3]) and questions on decisions and collaboration (as of 2025-12-20; [11]) [candidate reports only]; UHG's pages do not mention STAR.
 - Stories (story bank tags): [Agentic] for Integrity (a deterministic engine computes every number, not the model); [Data Accuracy] for Performance (40 rows read, then all 301); [Efficiency] for Compassion (support processing time down 90%); [Fine-Tuning] for Innovation; [Leadership] for Relationships; [Deployment] for healthcare (a cancer detection model on AWS).
 
 ## Company facts (Less important; the first three bullets More important)
@@ -118,7 +118,6 @@ Missing from the site:
 - Java, Spring Boot, Kafka: answer as in the 15-minute version. Report 047 suggests building a small Spring Boot REST service that calls an LLM and publishes to Kafka before an interview, and naming it only once it exists (as of 2026-12-18; [32]).
 - Front end: React and Next.js are in your skills list with no project bullet ([32]). Say what you built, and no more.
 - Healthcare: no healthcare employer. Use the cancer detection model, and know PHI terms from `health`.
-- Agent tooling and governance: name LangGraph, tool calling, human approval, logging and tests; that is what a 2026 manager asked about ([14]).
 - The gap since March 2026: freelance AI engineer since August 2023, available now ([32]).
 
 ## Sources (Can skip)

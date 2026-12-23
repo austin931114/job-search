@@ -117,11 +117,12 @@ In order of importance:
 - More important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: BigQuery is a datashare target the posting names; this covers Google Cloud access (projects, IAM, service accounts).
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for Snowflake, Databricks and dbt, named in the posting and not in your CV.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: a nice-to-have, and Dune has a dbt connector.
+- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the founder call; both Dune reports with steps end with a founder, the CEO or the CTO.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when a customer's figure differs from Dune's.
 - Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the first call with an institution.
-- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the founder call.
+- Less important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: for the screening call that opens one of the two reports with steps, and for the intro call.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, so ask for the range first.
-- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for this role; the posting names SQL, Python and APIs, and the one Dune report, for an engineer, describes pair programming and system design.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for this role; the posting names SQL, Python and APIs, and the two Dune reports with steps, both apparently for engineers, describe pair programming, system design and technical rounds.
 
 Missing from the site:
 - Onchain data basics: how a blockchain transaction, its event logs and traces, token transfers, DEX trades and stablecoin transfers appear as table rows. No site file mentions blockchain, onchain data, Ethereum or stablecoins.
@@ -151,6 +152,11 @@ From the evaluation report (as of 2026-12-21; [2]):
 10. Dune docs, query engine overview (DuneSQL), https://dune.com/docs/query-engine/overview, no date shown, read 2026-12-23. docs (employer page)
 11. Dune docs, writing efficient queries, https://dune.com/docs/query-engine/writing-efficient-queries, no date shown, read 2026-12-23. docs (employer page)
 12. Glassdoor, Dune Analytics software engineer review (Oct 2024), https://www.glassdoor.com/Interview/Dune-Analytics-Interview-E6746061-RVW92252915.htm, seen as a search summary 2026-12-23. candidate report (search summary)
-13. Glassdoor, Dune Analytics review (Jan 2026; the summary did not show which of these two URLs holds it), https://www.glassdoor.co.nz/Interview/Dune-Analytics-Interview-E6746061-RVW103124789.htm and https://fr.glassdoor.ch/Entretien/Dune-Analytics-Entretien-E6746061-RVW103966990.htm, seen 2026-12-23. candidate report (search summary)
+13. Glassdoor, Dune Analytics review (Jan 2026), https://www.glassdoor.co.nz/Interview/Dune-Analytics-Interview-E6746061-RVW103124789.htm, seen 2026-12-23. Corrected on 2026-12-23: the first pass also listed the fr.glassdoor.ch address here, but the second pass found that one is a separate review, with steps, now [16]. candidate report (search summary)
 14. Built In, Dune "Solutions Architect (SIM IDX)" posting, removed 2025-07-21, https://builtin.com/job/sales-solutions-engineer-crypto/6201210, read 2026-12-23. old posting copy
 15. Research notes for this card, `research_notes/Employer interview cards Acquia to ELLKAY/group-6-coresite-dataiku-dune-ecrs-ellkay.md`, 2026-12-23. local file
+16. Glassdoor, Dune Analytics French-language review RVW103966990 (steps: an initial screening, the engineering manager, a couple of technical rounds, the CEO or CTO; no questions shown), https://fr.glassdoor.ch/Entretien/Dune-Analytics-Entretien-E6746061-RVW103966990.htm, role and date not shown (probably early 2026, judging only by its review number), seen 2026-12-23. candidate report (search summary)
+17. Dune blog, "Levelling Frameworks at Dune", https://dune.com/blog/levelling-frameworks-at-dune, published 2023-02-07, read 2026-12-23. employer page (old)
+18. resumegeni, "How to Apply to Dune", https://resumegeni.com/companies/dune/how-to-apply, date not shown, seen 2026-12-23 as a search summary (the page returns HTTP 410 Gone; no sources shown). prep site (not counted as a candidate report; unverified)
+19. Copies of Dune's October 2025 "Blockchain Data Solutions Engineer" posting, https://web3.career/i/1YTO3MTM (shown as about 1 year old) and https://simplify.jobs/p/3a08faca-43c0-4ad0-8644-609204301b7b/Blockchain-Data-Solutions-Engineer (posted 2025-10-06, marked inactive), both read 2026-12-23; neither describes an interview process. old posting copies
+20. Second-pass research notes, `research_notes/Employer interview cards Acquia to ELLKAY/pass-2-group-6-coresite-dataiku-dune-ecrs-ellkay.md`, 2026-12-23 (reported questions, follow-up depth, the Mandarin search and the employer prep page search). local file
