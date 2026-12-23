@@ -134,3 +134,57 @@ Covered means: a prompt with guidance that also prepares at least 3 of the 4 fol
 - coverage-pm-implementation G2 also suggests a write exercise for a 500-word fit essay (`pm-w05`). Not added here: it belongs in an exercise file, which needs a subject. pm-s18's tip gives the structure meanwhile.
 - coverage-supply G10 also suggests an Amazon row in the dc-capacity guide ("What is published"). Not done: guide files were out of scope.
 - The Amazon entry has no dc-capacity post or about note, so dc-capacity readers see the posts of the pm, support and dc-tech roles, each marked with its role.
+
+## Second pass: coverage-supply rows still open (2026-12-23)
+
+Input: the rows that `applied-supply.md` left open for the behavioral page (its re-score table: Q17 and Q62; its "Not addressed" list: Q3, Q4, Q46 to Q48, Q53, Q63 to Q65, Q73, U53, U54, and the buyer ethics rows Q78, Q83, U19). Old scores are the ones in `coverage-supply.md`. `behavioral.js` was read fresh before the edit; prompts that other sessions added in the meantime are untouched.
+
+### Change log
+
+One line per change: file | item id | what changed | gap id | kind.
+
+- behavioral.js | sef-p07 | roles + dc-capacity, + pm (advice you did not like at first, and used anyway) | coverage-supply:Q47 | role reach
+- behavioral.js | pm-s15 | roles + dc-capacity (your leadership style, when most people do not report to you) | coverage-supply:Q48 | role reach
+- behavioral.js | dcc-b15 | follow: how you plan your own work and stay organized; when you bring in stakeholders (C85 in coverage-pm-controls); why that order | coverage-supply:Q73 | deepened prompt
+- behavioral.js | all-b02 | third follow-up: a five-minute introduction, and keeping to time when candidates take turns | coverage-supply:Q64 | deepened prompt
+- behavioral.js | all-b12 | tip: one sentence names the three reported buyer cases (skip the quotes for a favored supplier, a gift or dinner, an off-site meeting), and one gives the usual rule shape (competitive quotes above a set amount, a written reason for a single source, limits on gifts), with "read the employer's own policy" | coverage-supply:Q78, Q83, U19 | deepened prompt
+- behavioral.js | dcc-b26 | added "Tell me about a bottleneck you found in a process or a production line, and how you fixed it."; role dc-capacity; cluster simplify; theme key simple; More important; tip, look, avoid, model with placeholders, why, and 3 follow-ups that match 'Follow-up chain: the bottleneck you found' in the industrial engineering study guide section | coverage-supply:Q62 | added prompt
+
+No prompt was added for a row that an existing prompt already answered. cb-04 was not given dc-capacity for Q47: it asks about feedback on code or a model.
+
+### Re-scores
+
+"This pass" means the change above. "First pass" means a change already logged earlier in this file, which `coverage-supply.md` was written before.
+
+| Row | Question | Old score | New score | Prompt that answers it now (when) |
+|---|---|---|---|---|
+| Q3 | Why this particular Amazon org | Shallow | Covered | all-b04, with Amazon and its 16 values now in the dc-capacity employer picker (first pass, G10). The Amazon row in the dc-capacity interview guide section is still absent; guide files were out of scope |
+| Q4 | A fast decision without enough data | Shallow | Covered | sup-b10 (a decision before you had all the facts, and how you checked it), Amazon, roles pm and dc-capacity, 3 follow-ups (first pass) |
+| Q17 | Adapted to a changed task or a tight deadline | Shallow | Covered | sef-p04 (goal changed halfway) and pm-s10 (started before the goal was clear), both with dc-capacity (first pass); dcc-b16 for the deadline. The recorded video advice is in the dc-capacity interview guide section (the supply writer's pass) |
+| Q46 | A time you led a project | Shallow | Covered | all-b06 (project end to end, all 9 roles) and all-b08 (leading a team), both with follow-ups (first pass) |
+| Q47 | Tough feedback from a stakeholder | Shallow | Covered | sef-p07, now with dc-capacity and pm (this pass); all-b15's follow-up on feedback you received (first pass) |
+| Q48 | Your leadership style | Missing | Covered | pm-s15, now with dc-capacity (this pass); all-b08's tip names the same question |
+| Q53 | Why Amazon | Shallow | Covered | as Q3 |
+| Q62 | A bottleneck you found and fixed | Shallow | Covered | dcc-b26 (this pass), with the study guide's bottleneck method and chain |
+| Q63 | Teamwork: how to split many tasks | Shallow | Covered | all-b09's tip: split by strength and by dependency, one owner for each (first pass) |
+| Q64 | Five minute self intro, in turns | Shallow | Covered | all-b02's new follow-up (this pass) |
+| Q65 | Why should we hire you | Missing | Covered | all-b11 (strengths, and why should we hire you), all 9 roles (first pass) |
+| Q73 | How you plan and stay organized | Shallow | Covered | dcc-b15's new follow-ups (this pass) |
+| U53 | Motivate a teammate; manage conflict in a project | Shallow | Covered | all-b08 (someone on the team was struggling; all roles but dc-tech) and all-b07 (conflict; all 9 roles), both first pass |
+| U54 | Managerial or technical career track | Missing | Covered | all-b02's follow-up on the managerial or technical track (first pass) |
+| Q78 | Manager asks you to skip quotes for a favored supplier | Missing | Covered, at the level of method | all-b12's tip and model: one clarifying question, the decision, the rule, who you tell (this pass). No study guide text on purchasing policy |
+| Q83 | Supplier offers a gift or dinner | Missing | Covered, at the level of method | as Q78 |
+| U19 | Vendor suggests meeting off site | Missing | Covered, at the level of method | as Q78 |
+
+### Counts and checks
+
+- Behavioral prompts: 162 (161 before this pass, plus dcc-b26). Prompts with follow-ups: 45. Prompts for dc-capacity: 49 (46 before). Prompts for pm: 53.
+- `node tools/subject-picks.js`: ran; wrote `site/data/picks.js` (208 subjects). Behavioral prompts belong to no subject.
+- `node check-data.js`: exit 1 with 43 problems, none from this pass: six data files that other sessions are writing are not listed in `data/files.js` (`data/guide/changes.js`, five `data/interview/dataeng-*.js`), 33 `coding#*` items belong to no subject, and four ids from `coverage-pm-controls` (G5, C25, 55) are each named by two shared items, none of them in `behavioral.js`. No problem names `behavioral.js` or a dash. It counts 162 behavioral prompts.
+- `node tests/serve-test.js`: 42 passed, 0 failed.
+- `behavioral.js` has no en dash or em dash.
+
+### Still open after the second pass
+
+- A buyer ethics section in the procurement study guide (competitive quote rules, written single-source reasons, gifts and conflicts of interest) would take Q78, Q83 and U19 past the level of method. Guide files were out of scope here.
+- An Amazon row in the dc-capacity interview guide section (Q3, Q53), as listed above under G10.

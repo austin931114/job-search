@@ -1207,6 +1207,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Follow-up chain: planning from the start",
+        "tier": "more",
+        "ol": [
+          "**They ask:** You are handed a new project. How do you plan it? **You say:** I start from the charter: the goals, the scope, who decides and the budget and milestones the sponsor approved. Then I break the scope into a WBS, turn the work packages into activities with durations and links, and find the critical path.",
+          "**Then:** What makes a good WBS? **You say:** It lists deliverables, not teams, and it covers all of the work, contractors' included; that is the 100% rule. The lowest level is the work package, where work is planned and progress is measured. Far-off work can stay in planning packages until it is clear.",
+          "**Then:** How do you link the activities? **You say:** Mostly finish-to-start. Start-to-start with a finish-to-finish for overlapping work. A vendor's lead time is its own activity, not a lag, so it can be updated when the vendor's date changes.",
+          "**Then:** Who owns what? **You say:** A RACI with exactly one accountable person per deliverable or decision, agreed with the leads before the work starts."
+        ]
+      },
+      {
         "h": "Worked example: critical path",
         "code": "Network (all links finish-to-start, durations in days)\n\nA(3) --+--> B(4) --+--> E(6) ---------------+\n       |           |                        +--> G(2)\n       |           +--> D(2) --+            |\n       |                       +--> F(3) ---+\n       +--> C(5) --------------+\n\nA Site survey   B Power design   C Cage build   D Cooling design\nE Power install F Rack install   G Commissioning\n\nForward pass: ES = latest EF of predecessors, EF = ES + duration\nBackward pass: LF = earliest LS of successors, LS = LF - duration\nTotal float = LS - ES\n\nAct  Dur  ES  EF  LS  LF  Float\nA     3    0   3   0   3    0\nB     4    3   7   3   7    0\nC     5    3   8   5  10    2\nD     2    7   9   8  10    1\nE     6    7  13   7  13    0\nF     3    9  12  10  13    1\nG     2   13  15  13  15    0\n\nPaths: A-B-E-G = 15 (critical)  A-B-D-F-G = 14  A-C-F-G = 13",
         "tier": "more"
@@ -1979,6 +1989,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Follow-up chain: change control and escalation",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Walk me through your change control process. **You say:** A written request: what changes, why now, and who asks. I assess its effect on scope, schedule, cost, resources and quality. The sponsor or the change board approves, rejects, defers or swaps scope. I record who decided and why, update the baseline and tell the people affected.",
+          "**Then:** A director asks for a change in the hallway. **You say:** I log it and say when the impact will be ready, without a yes or no on the spot. Informal changes are how scope creeps.",
+          "**Then:** A risk has happened. What changes? **You say:** It moves to the issue log, and the owner runs the response we planned. It is now judged by its consequence, not its probability, and it may create new risks.",
+          "**Then:** When do you escalate? **You say:** On thresholds agreed in advance, for example anything that would move a milestone by more than a week goes to the steering group within one business day, with options and a recommendation."
+        ]
+      },
+      {
         "h": "Controls and compliance in the plan",
         "tier": "more",
         "ul": [
@@ -2233,6 +2253,16 @@ window.GUIDE = (window.GUIDE || []).concat([
           "At GitLab, a DRI (directly responsible individual) owns a decision after consulting others; collaboration is not consensus."
         ],
         "tier": "more"
+      },
+      {
+        "h": "Follow-up chain: status and decisions",
+        "tier": "more",
+        "ol": [
+          "**They ask:** How do you report status to executives? **You say:** The bottom line first: on track, at risk or off track, with the one sentence they must know. Then what changed, the risks and the asks with dates, and the next milestones. A decision request opens with the ask, the amount, the deadline and the cost of no decision.",
+          "**Then:** Your project is green, and today you learn a date will slip. **You say:** I change the status now and say what happened, what it does to the dates and what I need. A late red costs more trust than an early at risk.",
+          "**Then:** Two leads both think they own a decision. **You say:** I name one accountable person on the RACI, with the other consulted, and get the sponsor to confirm it. A row with two As is a defect.",
+          "**Then:** How do you tailor communication to different stakeholders? **You say:** By power and interest: manage the sponsor closely, keep end users and site operations informed, and keep a regulator or inspector who signs off satisfied with short, timely updates. I review the map when people or priorities change."
+        ]
       },
       {
         "h": "Running a meeting that decides",
@@ -3596,6 +3626,16 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Schedule of values**: the contract price split into billable lines, approved before the first payment. Each monthly pay application bills progress against it. On AIA contracts the forms are G702, the cover sheet, and G703, the continuation sheet with the lines.",
           "**Retainage**: part of each payment held back until the work is finished, usually per line.",
           "**Overbilling** means billing ahead of the work done; **underbilling** is the reverse. Correct overbilling in the next pay application, and tell the client if a report overstated progress."
+        ]
+      },
+      {
+        "h": "Follow-up chain: the monthly cost report",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Walk me through a cost report. **You say:** Per cost code: the original budget, approved changes, the revised budget, committed cost, actual cost, cost to complete, the EAC as actual plus cost to complete, and the variance against the revised budget. Pending changes sit on their own line.",
+          "**Then:** Is cost to complete the budget left over? **You say:** No. Budget left is revised budget minus actual cost; cost to complete is a new estimate of the work left. In the worked example, $160,000 is left but the work left costs $260,000, so the EAC is $600,000 and the code is $100,000 over.",
+          "**Then:** Earned value gives a lower EAC. Which do you report? **You say:** The bottom-up $600,000, with the reason it is above the $566,700 trend: the crew's estimate says the remaining work will cost more than today's efficiency.",
+          "**Then:** How does that reach the client's billing? **You say:** Billing follows the schedule of values and work in place, with retainage held back. Change work is billed only after the change order is signed, and if a pay application overstated progress, I correct it in the next one."
         ]
       },
       {
