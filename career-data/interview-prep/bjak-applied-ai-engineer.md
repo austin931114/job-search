@@ -110,12 +110,12 @@ No report covers a US Applied AI Engineer. The test and interview details come f
 
 Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng)
 
-In order of importance:
-- More important: [Online tests](../../site/subject.html?id=tests) `tests`: the first step is a timed test, and fast finishers go first.
-- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the link can come right after shortlisting, and HR once quoted far too short a length; it covers what to ask, the setup the day before, and the time per item.
-- More important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: candidate reports name TestGorilla; its topic "TestGorilla: short tests where a skip counts as wrong" covers no going back, webcam snapshots and one display.
+In order of importance (reordered on 2026-12-23 in the review, so that what the test asks comes before how tests work):
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: heaps and graphs came up in AI test reports; it covers heaps and breadth-first search, and its topic "When the coding round is a puzzle" walks through Dijkstra's method with a heap.
 - More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML questions came up in three AI test reports and PyTorch in two, one dated November 2025 [candidate reports only]. Its longer text "PyTorch basics for an LLM application engineer" covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23).
+- More important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: candidate reports name TestGorilla; its topic "TestGorilla: short tests where a skip counts as wrong" covers no going back, webcam snapshots and one display.
+- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: HR once quoted far too short a length, and a product designer's clock started when the email was sent [candidate reports only]; it covers what to ask, the setup the day before, and the time per item.
+- More important: [Online tests](../../site/subject.html?id=tests) `tests`: the first step is a timed test, and fast finishers go first.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the posting asks for strong practical coding in Python, and the first step may be a practical task.
 - More important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: candidates describe a proctored test (screen share, a phone camera, in one report AI proctoring), and the AI rule for this test is not reported; ask for it in writing.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents with tool calls and guardrails for KYC and support are the job.
@@ -125,7 +125,7 @@ In order of importance:
 - More important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`: the posting rules out people who see AI as demos rather than working systems.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the technical call may open your own code.
 - More important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: the posting names latency and cost; the study sheet marks it More important for BJAK.
-- More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the posting names KYC, risk review and payments for a neobank app; it covers what KYC and anti-money laundering rules ask of a bank, what identity and document checks cost, and an audit trail for each decision. Its sample answer has a sentence for BJAK; check its user count against this card's dated figure before you use it.
+- More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the posting names KYC, risk review and payments for a neobank app; it covers what KYC and anti-money laundering rules ask of a bank, what identity and document checks cost, and an audit trail for each decision. Its sample answer has a sentence for BJAK with the same figure as BJAK's own pages, more than 9 million users (checked 2026-12-23).
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: TypeScript and JavaScript are named in the posting, and cv.md lists Next.js and React but not the languages; answer at your true level.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the last round is with a CEO.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: one 2026 report describes an HR call with behavioral and past-experience questions, before or after the test [candidate reports only].
@@ -136,6 +136,8 @@ In order of importance:
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: for KYC and banking questions beyond your experience.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: ask the rules before the test.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: no US posting shows pay, and the report says it may be below US norms; ask for the range first.
+- Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: a US product designer's verbal offer was withdrawn a day later when the job was canceled (October 2025) [candidate reports only]; get any offer in writing (added 2026-12-23 in the review).
+- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: reports describe silence after tests, no feedback and a booked HR call that never took place [candidate reports only]; follow up at set times without pestering (added 2026-12-23 in the review).
 
 Missing from the site:
 - Sanctions screening, and how a KYC review agent splits the work between automatic checks and a person: the posting names KYC and risk review; `ind-fin` now covers customer identification, anti-money laundering reports, the cost of identity and document checks, and an audit trail for each decision, but no subject covers sanctions screening or the review flow itself. (Narrowed on 2026-12-23.)

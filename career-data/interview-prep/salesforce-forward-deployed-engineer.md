@@ -122,7 +122,7 @@ Where the site differs: `rounds-fde` lists Salesforce's timed coding test on one
 ## Gaps and how to answer them (Less important)
 
 - No Salesforce platform work (report 017, section B; [35]). Answer: "I have not built on Salesforce yet. Agentforce actions are tools with permissions, which is what I built at Proptimal; here is how I would map it."
-- The senior bar in the same loop: one requisition covers both levels (as of 2026-12-16; [1]). Answer with components you owned and customer work, and ask for the mid level by name.
+- The senior bar in the same loop, and a 2026 rejection that cited no formal leadership ([1] [13]): answer with components you owned, the 4 engineers you led at Proptimal and customer work, and ask for the mid level by name.
 - Snowflake and Databricks not used: tie them to your warehouse work at Yatta Ops ([Performance]: 20% faster) and say what you would check first [inferred from JD].
 
 ## Sources (Can skip)

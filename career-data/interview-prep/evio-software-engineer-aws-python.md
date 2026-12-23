@@ -13,7 +13,7 @@
 
 - No reports exist, so prepare from the posting. What decides it [inferred from JD]: can you design and defend AWS data workflows (Glue ETL in Python, Step Functions, Lambda, Kinesis, S3, Redshift and RDS) over health care claims under HIPAA, and write advanced SQL with views, stored procedures and triggers (as of 2026-12-22; [1]).
 - The one thing to practice [inferred from JD]: a daily pipeline for pharmacy claims files from a health plan. Files land in S3; checks reject bad rows; a Glue (PySpark) job standardizes and removes duplicates; Step Functions runs the steps with retries; Redshift receives the load; counts are reconciled and alerts fire; reversed and late claims are handled; PHI is encrypted and every access is logged. Then a SQL task on the result: paid amount per member per month with a window function, written once as a view and once as a stored procedure.
-- Biggest gap: the form asked for continuous, exclusive AWS use over multiple years, even across employers (as of 2026-12-23; [3]); most of your cloud work is on Azure (report 186). Honest answer: repeat what you wrote on the form, then map the pattern: Spark ETL into Synapse and Data Lake Storage is the same job as Glue into Redshift and S3, and Terraform carries over.
+- Biggest gap: the form asked for continuous, exclusive AWS use over multiple years, even across employers (as of 2026-12-23; [3]); your CV shows most of your cloud work on Azure, and Glue, Step Functions and MWAA are not in it (report 186). Honest answer: answer as you did on the form (see report 186), then map the pattern: Spark ETL into Synapse and Data Lake Storage is the same job as Glue into Redshift and S3, and Terraform carries over.
 - Second gap: claims data is required (as of 2026-12-22; [1]). Learn the words: medical claims travel as X12 837 (professional, institutional, dental); retail pharmacy claims as NCPDP D.0, which F6 replaces between 2027-08-14 and 2028-04-14 (as of 2026-12-23; [10]).
 - Why Evio: owned by six Blue Cross plans; Blue Cross Blue Shield of Michigan credits its biosimilar work with Evio for moving about 99% of members on Humira and Stelara to biosimilars and saving $80 million in 2025 (as of 2026-02-17; [13]).
 - If pay comes up: the form asked no pay question; the posted base is $100,000 to $130,000 plus variable pay (as of 2026-12-22; [1]), so name a figure inside that range.
@@ -33,12 +33,12 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter or HR call (More important)
-- What they probe: not reported. The form's only screening question was about AWS work with Glue, Lambda, Step Functions and MWAA (Airflow), and which service you know best (as of 2026-12-23; [3]), so expect it again.
+- What they probe: not reported. Besides the contact, LinkedIn and work authorization fields, the form's one screening question was about AWS work with Glue, Lambda, Step Functions and MWAA (Airflow), and which service you know best (as of 2026-12-23; [3]), so expect it again.
 - Check first: Evio never interviews by text only, and its real mail comes only from @evio.com addresses (as of 2026-12-22; [1]).
 - Likely questions [inferred from JD]: Walk me through your AWS work: which services, for how long, at what scale? Have you worked with medical or pharmacy claims, or HL7? Tell me about leading other engineers. Why Evio?
 - Follow-up depth: not reported. Expect "which of those ran in production?" after any list of services [inferred from JD].
 - What a strong answer shows:
-  - The same facts you gave on the form, in the same order (report 186 records them): that most of your cloud work was on Azure, which AWS services you used, and that you have not yet used Glue, Step Functions or MWAA on the job.
+  - On your AWS history: answer as you did on the form (see report 186). The gap in plain words: your CV shows most of your cloud work on Azure; on AWS, a model deployed as an API, with S3, EC2, Lambda and SageMaker in the skills list; Glue, Step Functions and MWAA are not in it (report 186).
   - Technical leadership: you led a team of 4 engineers as technical lead and reviewed code ([Leadership] Technical lead and product owner at Proptimal).
   - Why Evio: drug costs and biosimilars ([13]), and claims analytics that six owner plans use ([1] [9]).
 
@@ -135,7 +135,7 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- Multi-year, AWS-only work (missing, report 186): say what the form answer said: most of your cloud work was on Azure, which AWS services you used, and that you have not yet used Glue, Step Functions or MWAA on the job. Then map the pattern. Do not stretch any AWS claim.
+- Multi-year, AWS-only work (missing, report 186): answer as you did on the form (see report 186). The gap: your CV shows most of your cloud work on Azure, and Glue, Step Functions and MWAA are not in it. Then map the pattern. Do not stretch any AWS claim.
 - Health care claims data (required, missing): "I have not worked with claims." Then show the habits: reconcile counts, reject bad rows with reasons, handle reversals and late records, and keep PHI to the minimum a task needs ([20]).
 - 5+ years with technical leadership (partial, report 186): your years fall short; lead with the technical lead role and the code reviews.
 - Stored procedures, API Gateway and Glue (partial): name what you used in production and what you studied, separately.
