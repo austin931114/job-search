@@ -162,13 +162,14 @@
         (has(t.deep) ? '<details class="model deep"><summary>' + fmt(say('deep', 'Go deeper')) + ' <span class="how">' + t.deep.length + (t.deep.length === 1 ? ' point' : ' points') + '</span></summary>' + list(t.deep) + '</details>' : '') + alsoSee(t.see) + '</article>';
     }
     // The body of a topic between its first lines and what they ask next: lists, tables, code, how it breaks and how to check it.
-    function parts(t) {
+    // noBreaks leaves out how it breaks, for a quick review that shows the traps already.
+    function parts(t, noBreaks) {
       return (own.more ? '<h4>' + fmt(own.more) + '</h4>' : '') +
         (t.diagram ? '<div data-diagram="' + esc(t.diagram) + '"></div>' : '') +
         (t.table ? table(t.table.head, t.table.rows.map(function (r) { return r.map(txt); })) : '') +
         (t.more || []).map(block).join('') +
         (t.ex ? '<h4>' + fmt(t.ex.label) + '</h4><pre><code>' + esc(t.ex.code) + '</code></pre>' + (t.ex.note ? '<p class="small">' + txt(t.ex.note) + '</p>' : '') : '') +
-        (t.breaks && t.breaks.length ? '<h4>' + fmt(say('breaks', 'How it breaks')) + '</h4>' + list(t.breaks) : '') +
+        (t.breaks && t.breaks.length && !noBreaks ? '<h4>' + fmt(say('breaks', 'How it breaks')) + '</h4>' + list(t.breaks) : '') +
         (t.checks || t.cmds ? '<h4>' + fmt(say('checks', 'How to check it')) + '</h4>' + (t.checks ? list(t.checks) : '') + (t.cmds ? '<dl class="cmds">' + t.cmds.map(function (c) { return '<div><dt>' + command(c.c) + '</dt><dd>' + txt(c.m) + '</dd></div>'; }).join('') + '</dl>' : '') : '');
     }
     function question(q, i) {
@@ -191,7 +192,8 @@
           return '<li>' + (s.sim ? '<details class="model"><summary>' + fmt(say('simStep', 'Say your next check, then open')) + '</summary>' + step + '</details>' : step) + '</li>';
         }).join('') + '</ol><p class="fix"><b>' + fmt(say('fix', 'Then:')) + '</b> ' + txt(s.fix) + '</p>' + (s.tell ? '<p><b>' + fmt(say('tell', 'Tell the customer:')) + '</b> "' + txt(s.tell) + '"</p>' : '') + sources(s.s) + '</details></li>';
     }
-    return { has: has, say: say, cite: cite, txt: txt, list: list, table: table, topic: topic, question: question, pattern: pattern, scenario: scenario };
+    return { has: has, say: say, cite: cite, txt: txt, list: list, table: table, topic: topic, question: question, pattern: pattern, scenario: scenario,
+      recall: recall, follows: follows, traps: traps };
   }
 
   // ------------------------------------------------------------ the whole guide as HTML text
@@ -353,6 +355,52 @@
       steady(function () { if (b.getAttribute('data-tool') === 'more') setMore(on); else setOpen(on); });
       spy();
     });
+
+    // Saying an answer out loud (recall() above): a timer, the answer on a tap, then a rating. The ratings stay in this
+    // browser, in s.said[key] (the last six). They are not sent to serve.js, which refuses a whole batch with an unknown kind.
+    var Prep = typeof window !== 'undefined' && window.Prep;
+    function lastSaid(key) { var l = Prep ? (Prep.load().said || {})[key] : null; return l && l.length ? l[l.length - 1] : null; }
+    function clock(s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+    function paintSaid(box) {
+      var last = lastSaid(box.getAttribute('data-say')), art = box.closest('.item'), chip = art && art.querySelector('.ih [data-state]');
+      all('[data-say="' + box.getAttribute('data-say') + '"] [data-r]').forEach(function (b) { b.setAttribute('aria-pressed', last && last.r === b.getAttribute('data-r') ? 'true' : 'false'); });
+      if (chip) { var st = !last ? 'new' : last.r === 'got' ? 'got' : 'learning'; chip.textContent = { new: 'New', got: 'Got it', learning: 'Learning' }[st]; chip.className = 'state state-' + st; }
+      // The points left out last time are marked, so they get the attention this time.
+      Array.prototype.forEach.call(box.querySelectorAll('[data-pt]'), function (c) { c.closest('li').classList.toggle('missed-last', !!(last && last.pts && last.pts.indexOf(+c.getAttribute('data-pt')) < 0)); });
+    }
+    function stopTimer(box) {
+      var b = box.querySelector('[data-timer]');
+      if (!b || !b.running) return;
+      clearInterval(b.running); b.running = 0;
+      var secs = Math.round((Date.now() - b.started) / 1000);
+      box.setAttribute('data-secs', secs); b.textContent = 'You took ' + clock(secs) + '. Again';
+    }
+    root.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-timer]'), r = e.target.closest('[data-r]'), box;
+      if (t) {
+        box = t.closest('[data-say]');
+        if (t.running) { stopTimer(box); return; }
+        t.started = Date.now(); box.removeAttribute('data-secs'); t.textContent = '0:00 Stop';
+        t.running = setInterval(function () { t.textContent = clock(Math.round((Date.now() - t.started) / 1000)) + ' Stop'; }, 1000);
+        return;
+      }
+      if (!r || !Prep) return;
+      box = r.closest('[data-say]'); stopTimer(box);
+      var key = box.getAttribute('data-say'), boxes = box.querySelectorAll('[data-pt]'), rec = { r: r.getAttribute('data-r'), at: new Date().toISOString() };
+      if (box.getAttribute('data-secs')) rec.secs = +box.getAttribute('data-secs');
+      if (boxes.length) { rec.of = boxes.length; rec.pts = Array.prototype.filter.call(boxes, function (c) { return c.checked; }).map(function (c) { return +c.getAttribute('data-pt'); }); }
+      Prep.update(function (s) { s.said = s.said || {}; var l = s.said[key] = s.said[key] || []; l.push(rec); if (l.length > 6) l.splice(0, l.length - 6); });
+      paintSaid(box);
+      var note = box.querySelector('[data-rated]');
+      if (note) note.textContent = rec.r === 'got' ? ' Saved.' : ' Saved. It comes back in your review.';
+      root.dispatchEvent(new CustomEvent('said', { detail: { key: key, r: rec.r } }));
+    });
+    // Opening the answer stops the timer.
+    root.addEventListener('toggle', function (e) {
+      var d = e.target, box = d.classList && d.classList.contains('reveal') && d.open && d.closest('[data-say]');
+      if (box) stopTimer(box);
+    }, true);
+    all('[data-say]').forEach(paintSaid);
 
     // A link to a hidden or closed item shows it first.
     function show() {

@@ -2,7 +2,7 @@
 
 The employer cards of 2026-12-23 end with a list "Missing from the site", and three indexes in `career-data/interview-prep/` collect the gaps that came up for more than one employer. This note records the data, analytics and business systems part of that work: what was added to the study site, where the facts come from, how the items were tagged, and what is still missing.
 
-**To study,** open a subject: [Integration platforms](../site/subject.html?id=ipaas), [Customer training](../site/subject.html?id=training), [A book of accounts](../site/subject.html?id=renewals), [Time to event](../site/subject.html?id=time-to-event), or the tree models section in [Machine learning basics](../site/subject.html?id=ml). The study sheets of the job families below now list them.
+**To study,** open a subject: [Integration platforms](../site/subject.html?id=ipaas), [Customer training](../site/subject.html?id=training), [A book of accounts](../site/subject.html?id=renewals), [Time to event](../site/subject.html?id=time-to-event), or the tree models section in [Machine learning basics](../site/subject.html?id=ml). The study sheets named under each topic now list them.
 
 ## The short version
 

@@ -66,7 +66,7 @@
     { level: "medium", imp: "less", q: "Criteria flags a CCAT run that is unusually fast and has no errors. What is the flag called, and what does it mean for you?",
       a: "An Invalid Result. Criteria reads it as a sign that you have seen that version of the test before, and a separate Candidate Integrity section flags signs of outside help. Work at a normal pace and expect no restart: only the employer can send a new link." },
     { level: "medium", imp: "less", q: "What is the four-fifths rule that HireVue's models must pass?",
-      a: "No group's pass rate may fall below 80% of the pass rate of the group that passes most often. It comes from the federal Uniform Guidelines, whose selection standards the EEOC voted on 2026-12-08 to rescind, from 30 days after the change appears in the Federal Register. On 2026-12-23 it had not appeared, so the rule still stood, and HireVue's own test is unchanged [[eeoc_ugesp fr_eeoc]]." },
+      a: "No group's pass rate may fall below 80% of the pass rate of the group that passes most often. It comes from the federal Uniform Guidelines of 1978. The EEOC voted on 2026-12-08 to rescind their selection standards, from 30 days after the change appears in the Federal Register. On 2026-12-23 it had not appeared, so the rule still stood [[eeoc_ugesp fr_eeoc]]." },
 
     // ------------------------------------------------------------ hard
     { level: "hard", imp: "more", q: "Speed test practice: A is taller than B. C is shorter than B. D is taller than A. Who is the second tallest?",
