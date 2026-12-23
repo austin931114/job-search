@@ -144,28 +144,31 @@
       table: {
         head: ["Rule", "What it is, as of December 2026", "What it means for you"],
         rows: [
-          ["SOC 2 and ISO 27001", "SOC 2 Type II: an auditor's report on whether controls worked over months. ISO 27001: a certification for the whole security program", "Alarm.com's program manager posting names both, with SOX [[sec_alarm_pm_job]]"],
-          ["FedRAMP", "92 new certifications in fiscal 2026, 26 on the faster 20x path; 570+ certified offerings [[sec_fedramp15]]", "Exiger leads with \"FedRAMP authorized\" [[sec_exiger_job]]"],
-          ["CMMC 2.0", "The Pentagon's check on defense contractors; Phase 2 suspended July 13, 2026 [[sec_hunton]]", "Tevora sells CMMC work; Exiger serves 80+ defense and government customers [[sec_tevora sec_exiger_job]]"],
-          ["CVE and KEV (More important for Chainguard and ArmorCode)", "A CVE is the ID of one flaw; KEV lists the flaws used in attacks, 1,863 on December 23, 2026 [[sec_kev]]", "Fix KEV first; NIST now scores fewer CVEs, reported by NIST, not checked [[sec_nvd]]"],
-          ["SBOM", "A list of every component in a piece of software; CISA's 2026 minimum elements add the hash and license, reported by Help Net Security, not checked [[sec_sbom]]", "Support answers \"is my image affected?\" from it"],
+          ["SOC 2 and ISO 27001 (More important)", "SOC 2 Type II: an auditor's report that proves controls worked over months, not that a breach can't happen. ISO 27001: a certificate that the whole security program meets the standard; clients had to move to its 2022 edition by October 31, 2025 [[sec_iso]]", "Alarm.com's program manager posting names both, with SOX [[sec_alarm_pm_job]]"],
+          ["FedRAMP (More important for Exiger and Tevora)", "Proves one cloud product meets federal security rules, so agencies may use it: 92 new certifications in fiscal 2026, 26 on the faster 20x path; 570+ certified offerings [[sec_fedramp15]]", "Exiger leads with \"FedRAMP authorized\" [[sec_exiger_job]]"],
+          ["CMMC 2.0 (More important for Tevora and Exiger)", "The Pentagon's check that proves a defense contractor protects sensitive unclassified data; Phase 2 suspended July 13, 2026, with no end date announced as of November 10 [[sec_hunton]]", "Tevora sells CMMC work; Exiger serves 80+ defense and government customers [[sec_tevora sec_exiger_job]]"],
+          ["CVE and KEV (More important for Chainguard and ArmorCode)", "A CVE is the ID of one flaw; KEV lists the flaws used in attacks, 1,867 on December 23, 2026 [[sec_kev]]", "Fix KEV first: since June 10, 2026 federal fix-by dates follow risk, as short as 3 days [[sec_bod]]; NIST now fully enriches mainly CVEs in KEV or in federal or critical software [[sec_nvd]]"],
+          ["SBOM", "A list of every component in a piece of software; CISA's 2026 minimum elements of July 29, 2026 add the component hash, license, the tool that made it and how it was made [[sec_sbom]]", "Support answers \"is my image affected?\" from it"],
           ["OAuth, OIDC, SAML and SCIM (More important for Ping)", "Tokens for apps, a signed ID token, older XML single sign-on, and account provisioning", "Exiger's posting names \"SSO/SAML\" [[sec_exiger_job]]"]
         ]
       },
       more: [
-        "**Who does the work.** Customer success and account managers share the SOC 2 report, often through a trust center, and answer security questionnaires. Support, SRE and DevOps produce the evidence: change tickets, access reviews and incident records."
+        "**Who does the work.** Customer success and account managers share the SOC 2 report, often through a trust center, and answer security questionnaires. Support, SRE and DevOps produce the evidence: change tickets, access reviews and incident records.",
+        "**Beyond ranking (More important for ArmorCode).** EPSS, from FIRST, the global incident response forum, gives every CVE a daily estimate from 0 to 1 of the chance it is exploited in the next 30 days; use it beside KEV and CVSS [[sec_epss]]. One flaw found by three tools is one finding, so platforms remove duplicates, link each finding to an asset and an owner, and add business context: ArmorCode \"correlates them with business context\" and routes and verifies fixes. Its posting also names SAST (reads source code), DAST (tests the running app), SCA (checks open source packages), CSPM (checks cloud settings) and ASPM (gathers all their findings in one place). [[sec_armor_job]]",
+        "**Why two scanners disagree, and is my image affected? (More important for Chainguard.)** Scanners read different vulnerability data, and one that compares only version numbers flags flaws that a Linux distribution already fixed by copying the patch into the older version, called backporting [[sec_redhat]]. A VEX statement is a supplier's machine-readable answer for one CVE: not affected, affected, fixed or under investigation; \"not affected\" needs a reason, such as the vulnerable code not being in the execution path. [[sec_vex]]"
       ],
       breaks: [
         "Saying \"we are SOC 2 certified\". SOC 2 is a report that an auditor writes; ISO 27001 is a certification.",
         "Answering \"yes, we're FedRAMP\" for the whole company. A certification covers one product.",
-        "Ranking fixes by CVSS score alone. A flaw in KEV is being used in attacks now, whatever its score."
+        "Ranking fixes by CVSS score alone. A flaw in KEV is being used in attacks now, whatever its score.",
+        "Quoting the old flat KEV deadlines of BOD 22-01. CISA's BOD 26-04 replaced it on June 10, 2026 and sets each date by risk. [[sec_bod]]"
       ],
       checks: [
         "Find the employer's trust center or security page, and note which reports and certifications it lists.",
         "For a federal seller, look up its product on the FedRAMP Marketplace."
       ],
       next: [
-        { q: "\"A federal customer asks if we are FedRAMP authorized. What do you say?\"", a: "Check the Marketplace listing for that exact product and class, and answer only for it. FedRAMP now says certified, and it issued 92 certifications in fiscal 2026. [[sec_fedramp15]]" },
+        { q: "\"A federal customer asks if we are FedRAMP authorized. What do you say?\"", a: "Check the Marketplace listing for that exact product and class, and answer only for it. FedRAMP now mostly says certified, and it issued 92 certifications in fiscal 2026. [[sec_fedramp15]]" },
         { q: "\"Is CMMC in force?\"", a: "Partly. Phase 2 was suspended on July 13, 2026 and had not restarted as of November 10, 2026; self-assessments still apply. [[sec_hunton]]" }
       ],
       q: "\"Our posting mentions SOC 2 and ISO 27001. What do they mean for this job?\" (Alarm.com, program manager)",
@@ -173,9 +176,9 @@
       basis: "know",
       s: "sec_alarm_pm_job",
       deep: [
-        "FedRAMP now writes \"certification\" where it used to write \"authorization\". Its Class D and Class G pilots start in January 2027, and the first full 20x Class C certification came in October 2026. [[sec_fedramp15]]",
+        "FedRAMP now mostly writes \"certification\" where it used to write \"authorization\", though some names keep the old word. Its Class D and Class G pilots start in January 2027, and the first full 20x Class C certification came in October 2026. [[sec_fedramp15]]",
         "CISA says to use KEV \"as an input to their vulnerability management prioritization framework\", not as the whole plan. [[sec_kev]]",
-        "What NIST changed, reported by NIST, not checked: since April 15, 2026 it fully enriches mainly CVEs that are in KEV, in federal software or in critical software, and it set about 29,000 older CVEs to \"Not Scheduled\". [[sec_nvd]]",
+        "What NIST changed: since April 15, 2026 it enriches CVEs in KEV within one business day, and otherwise mainly CVEs in federal software or in critical software; older backlogged CVEs published before March 1, 2026 were set to \"Not Scheduled\". NIST gave no count for them. [[sec_nvd]]",
         "**Secure by Design pledge (Can skip).** CISA's pledge for software makers is voluntary: CISA \"does not enforce nor verify adherence\", and \"hundreds of companies\" signed it. [[sec_pledge]]"
       ]
     },

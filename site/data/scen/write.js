@@ -317,7 +317,7 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "topics": [],
     "title": "Write a risk entry and response",
-    "scenario": "Write one entry for the program risk register, then a short response plan. Aim for 70 to 150 words.\n\nSituation: the only qualified supplier of a cooling distribution unit for your liquid-cooled racks has a 20-week lead time. Your install date is in 22 weeks. The supplier missed two delivery dates on another program last year.",
+    "scenario": "Write one entry for the program risk register, then a short response plan. Aim for 70 to 150 words.\n\nSituation: the only qualified supplier of a coolant distribution unit for your liquid-cooled racks has a 20-week lead time. Your install date is in 22 weeks. The supplier missed two delivery dates on another program last year.",
     "checks": [
       {
         "label": "States the cause",
@@ -361,7 +361,7 @@ window.SCEN = (window.SCEN || []).concat([
       "The trigger is a date or an observable event.",
       "Someone specific owns it."
     ],
-    "model": "Risk R-12. Cause: one qualified supplier for the cooling distribution unit, with a 20-week lead time and two missed deliveries last year. Event: delivery may slip past week 20. Effect: liquid-cooled rack install (week 22) and energization slip by the length of the delay.\nProbability: high (4 of 5). Impact: high (5 of 5). Owner: supply chain lead.\n\nResponse: mitigate. Place the order this week. Ask for a delivery schedule with milestones (factory test week 14, ship week 18) and check them weekly. Start qualifying a second supplier now. Ask engineering whether a temporary rear-door heat exchanger could support a partial install.\nTrigger: if the factory test is not confirmed by week 14, escalate to the program sponsor and decide on the second supplier.",
+    "model": "Risk R-12. Cause: one qualified supplier for the coolant distribution unit, with a 20-week lead time and two missed deliveries last year. Event: delivery may slip past week 20. Effect: liquid-cooled rack install (week 22) and energization slip by the length of the delay.\nProbability: high (4 of 5). Impact: high (5 of 5). Owner: supply chain lead.\n\nResponse: mitigate. Place the order this week. Ask for a delivery schedule with milestones (factory test week 14, ship week 18) and check them weekly. Start qualifying a second supplier now. Ask engineering whether a temporary rear-door heat exchanger could support a partial install.\nTrigger: if the factory test is not confirmed by week 14, escalate to the program sponsor and decide on the second supplier.",
     "basis": "original",
     "from": [
       "pm-prep:pm-w03"

@@ -81,7 +81,7 @@ A row counts once for a topic even if it has two of its tags. Format-only tags (
 | 19 | Requirements, user stories and Agile | 21 | 7 | 21 | 0 | 0 | 0 | ba-user-stories, ba-requirements, ba-process-mapping, agile-jira |
 | 20 | LLM basics (attention, tokens, sampling, fine-tuning) | 20 | 2 | 15 | 4 | 0 | 1 | llm-attention, llm-basics, llm-prompting, new:lora, new:rlhf-alignment |
 | 21 | Python dicts, strings and data structures | 19 | 5 | 19 | 0 | 0 | 0 | python-dicts-strings, algo-hashmap |
-| 22 | SQL window functions (ranking, LAG, running totals) | 18 | 12 | 18 | 0 | 0 | 0 | sql-window-rank, sql-window-lag |
+| 22 | SQL window functions (ranking, LAG and LEAD; the 4 running total rows are not counted here) | 18 | 12 | 18 | 0 | 0 | 0 | sql-window-rank, sql-window-lag |
 | 23 | Python classes and object design | 15 | 0 | 14 | 0 | 0 | 1 | python-oop |
 | 24 | Data engineering take-homes and tools (dbt, warehouse against lake) | 14 | 3 | 12 | 0 | 0 | 2 | de-takehome, de-dbt, de-warehouse-vs-lake |
 | 25 | Debugging an existing repo | 13 | 4 | 13 | 0 | 0 | 0 | python-debug-repo, new:sql-debug |

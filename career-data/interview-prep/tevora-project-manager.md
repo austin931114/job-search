@@ -5,7 +5,7 @@
 **Report:** [095](../reports/095-tevora-2026-12-22.md)
 **Tracker:** #95, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([26])
 **Researched:** 2026-12-23
-**Sources:** about 15 Glassdoor reviews (14 read one by one, about 1 from search summaries), 0 Blind posts (searched: 1 company review, no interview posts; [23]), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Tevora 面经 面试"), 0 other candidate reports, 8 employer pages, 5 news and other (about 15 candidate reports in all, 3 of them from 2025 or 2026; the only Project Manager report is from 2020); plus 3 employee reviews, a Blind company page and 2 repository files. Indeed was not searched (blocked).
+**Sources:** about 15 Glassdoor reviews (14 read one by one, about 1 from search summaries), 0 Blind posts (searched: 1 company review, no interview posts; [23]), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Tevora 面经 面试"), 0 other candidate reports, 9 employer pages, 5 news and other (about 15 candidate reports in all, 3 of them from 2025 or 2026; the only Project Manager report is from 2020); plus 3 employee reviews, a Blind company page and 2 repository files. Indeed was not searched (blocked).
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: the only Project Manager report is from 2020; the three reports from 2025 or 2026 are for the consultant program, a SOC internship and a developer job.
 **Process in one line:** recruiter screen, possibly a take-home or writing exercise (all three 2026 reports, for other jobs, had one), the hiring manager or team managers, then a director or team round, then a likely background check; about 3 to 4 rounds over 3 to 4 weeks.
@@ -119,21 +119,24 @@ Missing from the site:
 6. Tevora, News and events, https://www.tevora.com/news-events/, accessed 2026-12-23. employer page
 7. Tevora, C3PAO release, https://www.tevora.com/news-events/tevora-authorized-to-conduct-official-cmmc-audits-for-defense-contractors-with-c3pao-status/, 2026-09-14. employer page
 8. Tevora, Fairfax office release, https://www.tevora.com/news-events/tevora-announces-new-office-in-fairfaxvirgina/, 2025-06-03 or 2026-06-02. employer page
-9. Defense Department CIO, About CMMC, https://dodcio.defense.gov/CMMC/About/, accessed 2026-12-23. other
+9. Defense Department CIO, About CMMC, https://dodcio.defense.gov/CMMC/About/, accessed 2026-12-23 (HTTP 403 in review on 2026-12-23; its facts were checked in [27] and [28]). other
 10. 32 CFR 170.9, Cornell Legal Information Institute, https://www.law.cornell.edu/cfr/text/32/170.9, read 2026-12-23. other
 11. 32 CFR 170.4, Cornell Legal Information Institute, https://www.law.cornell.edu/cfr/text/32/170.4, read 2026-12-23. other
-12. CMMC accreditation body (CAICO), FAQ for current CCPs and CCAs, https://cyberab.org/portals/0/Documents/FAQforcurrentCCPCCA9252024.pdf, 2024-09-25 (older; no later list of equivalents found). other
-13. Defense Department, CMMC FAQ version 5, https://dowcio.war.gov/Portals/0/Documents/CMMC/CMMC-FAQsv5.pdf, not readable (HTTP 403); question D-Q4 seen in a search summary, 2026-12-23. other
-14. eCFR official text, 22 CFR 120.62 (https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-22?part=120&section=120.62), 15 CFR 772.1 (https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-15?subtitle=B&chapter=VII&subchapter=C&part=772&section=772.1) and 32 CFR 117.10 (https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-32?subtitle=A&chapter=I&subchapter=D&part=117&section=117.10), read 2026-12-23. other
-15. Bureau of Industry and Security, Deemed Export FAQs, https://www.bis.gov/media/documents/deemed-exports-faqs.pdf, before 2013 (older; matches the current 15 CFR 772.1). other
+
+Sources 12 to 15 were removed in review on 2026-12-23, together with the text they supported.
+
 16. Glassdoor, Tevora Project Manager interviews (the 2020 PM report, a 2019 consultant program report, summary of 2), https://www.glassdoor.com/Interview/Tevora-Project-Manager-Interview-Questions-EI_IE966150.0,6_KO7,22.htm, accessed 2026-12-23. candidate reports
 17. Glassdoor, review RVW40307565 (Project Coordinator), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW40307565.htm, 2021-01-08 (older; same PMO). candidate report
 18. Glassdoor, review RVW72912299 (Account Manager), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW72912299.htm, 2023-01-23. candidate report
 19. Glassdoor, review RVW87425487 (Consultant Development Program, March 2024), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW87425487.htm, 2024-05-19. candidate report
-20. Glassdoor, review RVW88512068 and the program reviews on its page (May 2023, two in 2024, November 2026), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW88512068.htm, accessed 2026-12-23. candidate reports
-21. Glassdoor (Brazil site), Tevora interviews (an Information Security Analyst report and one other; years not shown), https://www.glassdoor.com.br/Entrevista/Tevora-Perguntas-entrevista-E966150.htm, search summary 2026-12-23. candidate reports
+20. Glassdoor, review RVW88512068 and the program reviews on its page (May 2023, two in 2024, November 2026; in review on 2026-12-23 the page also showed a Winter 2027 SOC internship report dated 2026-12-11 and an Associate Developer 1 report dated 2026-09-20), https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW88512068.htm, accessed 2026-12-23. candidate reports
+21. Glassdoor (Brazil site), Tevora interviews (an Information Security Analyst report and one other; years not shown), https://www.glassdoor.com.br/Entrevista/Tevora-Perguntas-entrevista-E966150.htm, search summary 2026-12-23 (in review the page showed only the three newest reports, so the analyst report was read in [29]). candidate reports
 22. Glassdoor, Tevora Management Consulting Development Program (2021), https://www.glassdoor.ca/Interview/Tevora-Management-Consulting-Development-Program-Interview-Questions-EI_IE966150.0,6_KO7,48.htm, read as a search summary 2026-12-23. candidate report
 23. Blind, Tevora company page (1 review, no interview posts), https://www.teamblind.com/company/Tevora, read as a search summary 2026-12-23. other
 24. Glassdoor, Tevora employee reviews, https://www.glassdoor.com/Reviews/Employee-Review-Tevora-E966150-RVW48332535.htm, accessed 2026-12-23. other
 25. Evaluation report 095, [../reports/095-tevora-2026-12-22.md](../reports/095-tevora-2026-12-22.md), 2026-12-22. repository file
 26. Tracker row #95, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
+27. McGuireWoods, "DoW suspends CMMC Phase II requirements, launches 60-day review", https://blogs.mcguirewoods.com/2026/07/14/dow-suspends-cmmc-phase-ii-requirements-launches-60-day-review/, 2026-07-14, read 2026-12-23. news
+28. 32 CFR 170.15 and 170.16 (Level 1 and Level 2 self-assessments), Cornell Legal Information Institute, https://www.law.cornell.edu/cfr/text/32/170.15 and https://www.law.cornell.edu/cfr/text/32/170.16, read 2026-12-23. other
+29. Glassdoor, Tevora Information Security Analyst interviews (4 interviews, updated 2023-08-01; reports dated 2023-08-01, 2022-08-16 and 2015-03-06), https://www.glassdoor.com/Interview/Tevora-Information-Security-Analyst-Interview-Questions-EI_IE966150.0,6_KO7,35.htm, read 2026-12-23. candidate reports
+30. Tevora, "Atlas Introduces Unified Compliance" release, https://www.tevora.com/news-events/atlas-introduces-unified-compliance-submit-evidence-once-apply-it-everywhere/, 2026-10-05, read 2026-12-23. employer page

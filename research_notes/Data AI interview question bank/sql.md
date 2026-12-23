@@ -15,7 +15,7 @@ Location: most question-level sources do not say where the candidate interviewed
 
 ### Takeaway
 
-Across 87 reported questions, the most common types are aggregation at the right grain (often with a HAVING or a rate, 24 rows), joins (including how keys, NULLs and duplicates change row counts, 17), date filters or rolling windows (15), and ranking or top N per group (14). NULL handling (9), deduplication or the latest row (7), query speed (7), CTEs and subqueries (6) and streaks or sessions (gaps and islands, 5) come next. Retention, funnels, pivots and MERGE are rare at the question level, and no row in this period is about Snowflake-only syntax (QUALIFY, FLATTEN, MERGE).
+Across 87 reported questions, the most common types are aggregation at the right grain (often with a HAVING or a rate, 24 rows), joins (including how keys, NULLs and duplicates change row counts, 17), date filters or rolling windows (15), and ranking or top N per group (14). NULL handling (9), deduplication or the latest row (7), query speed (7), CTEs and subqueries (6) and streaks or sessions (gaps and islands, 5) come next. Retention, funnels, pivots and MERGE are rare at the question level, and no row in this period is about Snowflake syntax such as QUALIFY, FLATTEN or MERGE (QUALIFY and MERGE also exist in other engines).
 
 ### Cited Findings
 
