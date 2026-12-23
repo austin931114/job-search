@@ -1001,7 +1001,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "imp": {
-   "support": "less"
+   "support": "more"
   },
   "q": "A partner sends you a price file every day. It isn't secret. But you have to be sure that it comes from them and that nobody changed it. What do you need?",
   "o": [

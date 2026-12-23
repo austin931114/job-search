@@ -420,7 +420,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-prep:api-12"
     ],
     "imp": {
-      "support": "less"
+      "support": "more"
     }
   },
   {
@@ -674,7 +674,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support"
     ],
     "imp": {
-      "support": "less"
+      "support": "more"
     },
     "q": "A program sends 40 calls per minute. The limit is 60 per minute, but some calls get a 429. The calls all start in the first two seconds of each minute. What explains it?",
     "o": [
@@ -1082,7 +1082,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support"
     ],
     "imp": {
-      "support": "less"
+      "support": "more"
     },
     "q": "Since last night, some app servers refuse every new token with \"unknown key\". Others accept the same token. The sign-in service changed its signing key at midnight. What is going on?",
     "o": [
