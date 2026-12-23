@@ -1,0 +1,12 @@
+Dear University Business Consulting Hiring Team,
+
+I am applying for the Consultant role in University Business Consulting. Your posting describes work that gathers and analyzes data, turns it into clear recommendations, and keeps several projects on schedule for university leaders. That mix of analysis and delivery is the work I enjoy most, and I hold an M.Eng. in Industrial Engineering and Operations Research from UC Berkeley (GPA 4.00), a field built around improving how organizations operate.
+
+I already know university clients. As an ML engineering consultant for UC Berkeley's Haas School of Business, I raised patent classification accuracy from 62% to 71%. At Volvo Cars I cut customer support processing time by 90% with a text classification system and built a chatbot that validates internal processes. For a client I built business intelligence dashboards for KPI tracking.
+
+I also coordinate projects. As technical lead and product owner for a 4-engineer team, I turned requirements into specs, assigned work and reviewed code. I present to executives and stakeholders, and I explain results in plain terms. Formal change management methods would be new to me, and I would learn them quickly.
+
+I live in Loudoun County and would welcome the chance to talk about how I can help UBC support George Mason's schools and units.
+
+Sincerely,
+Yong Nan Chang
