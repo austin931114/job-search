@@ -111,16 +111,17 @@ In order of importance:
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: the accrual against the invoice, and one dashboard against another.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: unit economics and one source of truth need one definition per number.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: strong Excel and Google Sheets are required.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the posting asks you to explain a cloud bill to an engineer, an accountant and an executive.
 - More important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: the monthly cost review and the commitment recommendations.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the move from data and AI engineering into FinOps and FP&A will come up first; give the pull toward finance, the cost work you have done (prompt caching), and a reason to stay.
+- More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: the posting asks for core cloud concepts (compute, storage, data transfer, tagging); say what each line on the bill is for.
+- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the posting asks for Domo and CloudZero dashboards for leaders.
+- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake spend is in scope.
+- More important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: GCP spend is in scope; the project, Google Cloud's unit of billing, is close to an AWS account.
+- More important: [SQL](../../site/subject.html?id=sql) `sql`: the posting calls SQL a plus with Domo.
+- More important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: the posting names AI foundation models and prompting; Acquia AI adds model costs, and your prompt caching story fits here.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the move from data and AI engineering into FinOps and FP&A is a likely recruiter question [inferred from JD]; give the pull toward finance, the cost work you have done (prompt caching), and a reason to stay.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: one thing about Acquia you looked up, such as Acquia AI or Cloud Next on Amazon EKS.
-- Less important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: say what each line on the bill is for.
-- Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake spend is in scope.
 - Less important: [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive`: what running across two availability zones costs.
-- Less important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: Acquia AI adds model costs, and your prompt caching story fits here.
-- Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: Domo and CloudZero dashboards for leaders.
-- Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: explain a bill to an engineer, an accountant and an executive.
-- Less important: [SQL](../../site/subject.html?id=sql) `sql`: the posting calls SQL a plus with Domo.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; coding rounds and online tests appear only in Acquia engineering reports, and the posting names no coding test.
 - Less important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: no reports either way; the posting does not name Kubernetes, though Cloud Next runs on Amazon EKS ([9]).
 

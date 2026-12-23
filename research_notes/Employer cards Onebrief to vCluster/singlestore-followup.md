@@ -26,7 +26,7 @@ Access limits this round, for every employer: Reddit could not be read at all (t
 ## 2. New reports counted, by site and year
 
 ### Takeaway
-About 9 new reports, all for engineering or customer success; 1 to 2 are from 2025 on Glassdoor, and the LeetCode posts are undated. 0 new support reports.
+8 to 10 new reports, all for engineering or customer success: LeetCode Discuss 4 (undated), Glassdoor Customer Success Manager 3 (2015 to 2018), Glassdoor engineering 1 (2021) plus 0 to 2 from 2025 that may repeat round one's 2025 engineering reports. 0 new support reports.
 
 ### Cited Findings
 - LeetCode Discuss, software engineer, 4 posts (titles above); one summary says some are about two years old [candidate reports only] (search summaries, 2026-12-23).
@@ -85,7 +85,7 @@ No change to the support steps. Add the "unfamiliar environment" pattern from 20
 - Round one listed 1point3acres, Reddit, Blind and LeetCode Discuss as not searched (2026-12-23). [singlestore.md](singlestore.md)
 
 ### Inferences
-- Card Sources line: add LeetCode Discuss 4 (engineering, undated), Glassdoor engineering 2 (2021, 2025) and CSM 3 (2015 to 2018), 1point3acres 0 (two searches, none found), Blind 0, Reddit 0 (not reachable), Indeed 0 (blocked).
+- Card Sources line: round one's 13, plus LeetCode Discuss 4 (engineering, undated), Glassdoor engineering 1 to 3 (2021; 2025, may overlap) and CSM 3 (2015 to 2018), for about 21 to 23 in all; 1point3acres 0 (two searches, none found), Blind 0, Reddit 0 (not reachable), Indeed 0 (blocked).
 - Support reports from 2025 or 2026 stay at 0, so evidence strength for the support loop stays Medium to Weak.
 
 ### Gaps

@@ -108,14 +108,14 @@ In order of importance:
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: fluent Python is required.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: take-homes of 24 to 48 hours are reported.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: you would define and own success metrics, such as funnel conversion.
-- Less important: [Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric](../../site/subject.html?id=products) `products`: how Affirm's product and money flow work.
+- More important: [Payment networks](../../site/subject.html?id=payments) `payments`: payment processing basics are in the posting; its deeper reading, Ecommerce basics, explains where a drop in checkout conversion points.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the posting asks you to explain findings to technical and non-technical audiences.
+- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the posting asks for actionable dashboards and reports.
+- More important: [Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric](../../site/subject.html?id=products) `products`: the posting asks you to understand how the product works; this covers Affirm's checkout and money flow.
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the posting names collaboration, influence and juggling priorities; have a true story for each, and for No fine print and It's on us.
+- More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the posting asks you to help data engineering maintain the pipelines for core datasets.
 - Less important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: the site's own notes on analyst loops, Affirm included.
-- Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: payment processing basics are in the posting; its deeper reading, Ecommerce basics, explains where a drop in checkout conversion points.
-- Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: you would own dashboards and reports.
-- Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: findings for non-technical partners.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: fraud counts that differ between sources.
-- Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: new data sources go through pipelines with data engineering.
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: stories for No fine print and It's on us.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; about 8 short summaries for Affirm analyst roles describe SQL rounds and never mention a puzzle, which is too thin to rule one out ([12]) [candidate reports only], and the posting asks for fluent Python ([1]).
 
 Missing from the site:

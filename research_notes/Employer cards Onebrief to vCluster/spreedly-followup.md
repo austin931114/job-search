@@ -7,11 +7,11 @@ Access limits this round, for every employer: Reddit could not be read at all (t
 ## 1. Sources searched this round
 
 ### Takeaway
-No Mandarin, LeetCode or new Blind source exists for Spreedly. Glassdoor summaries add detail to the July 2025 report and one new 2025 Account Manager report. The big gains are from Spreedly's own pages: the posting itself, the About page, the Connect page and the developer docs.
+No Mandarin, LeetCode or new Blind source exists for Spreedly. Glassdoor summaries add detail to the July 2025 report and describe a 2025 Account Manager project stage that may belong to it. The big gains are from Spreedly's own pages: the posting itself, the About page, the Connect page and the developer docs.
 
 ### Cited Findings
 - 1point3acres: searched "Spreedly 面经"; none found (2026-12-23).
-- Glassdoor: 2 searches (support engineer; 2025 take-home); found 1 new report and new detail on 1 known report; no Support Engineer report (search summaries, 2026-12-23). [Glassdoor, Spreedly interviews](https://www.glassdoor.com.au/Interview/Spreedly-Interview-Questions-E1362343.htm)
+- Glassdoor: 2 searches (support engineer; 2025 take-home); found at most 1 new report and new detail on 1 known report; no Support Engineer report (search summaries, 2026-12-23). [Glassdoor, Spreedly interviews](https://www.glassdoor.com.au/Interview/Spreedly-Interview-Questions-E1362343.htm)
 - LeetCode Discuss: one domain-limited search covering Spreedly, Torc Robotics and SingleStore; nothing for Spreedly (2026-12-23).
 - Blind: no new thread beyond round one's two 2023 threads (search results, 2026-12-23). [Blind thread, 2023](https://www.teamblind.com/post/interview-with-company-called-spreedly-any-insights-1p2bbqe5)
 - Reddit: not reachable. Indeed: no Indeed result in any search (2026-12-23).
@@ -26,7 +26,7 @@ No Mandarin, LeetCode or new Blind source exists for Spreedly. Glassdoor summari
 ## 2. New reports counted, by site and year
 
 ### Takeaway
-1 new report (Glassdoor, 2025, Account Manager) and new detail that re-dates a known one to July 2025. Still 0 Support Engineer reports. Round one's total of 8 becomes 9, 3 of them from 2025 or 2026.
+0 to 1 new report (Glassdoor, 2025, Account Manager, which may be round one's July 2025 Account Manager report) and new detail on the July 2025 Durham loop. Still 0 Support Engineer reports. Round one's total of 8 becomes 8 or 9, 2 or 3 of them from 2025 or 2026.
 
 ### Cited Findings
 - Glassdoor, July 2025, Durham, NC: about 2 weeks; the second round was four interviewers back to back, about 30 minutes each; mostly conversational, with broad questions about the candidate's experience; the candidate was told Spreedly chose someone else [candidate reports only] (search summary, 2026-12-23). [Glassdoor, Spreedly interviews](https://www.glassdoor.com.au/Interview/Spreedly-Interview-Questions-E1362343.htm)
@@ -95,7 +95,7 @@ Settle the two disagreements (use 140+; the job is remote) and add the posting's
 - The 7.9% retry figure is a strong "why us" fact and a natural lead-in to a routing question.
 - CockroachDB and PostgreSQL in Spreedly's stack overlap with the distributed SQL study for Yugabyte; one study session serves both cards.
 - Headcount of roughly 200+ answers round one's gap on size.
-- Card Sources line: Glassdoor about 7 (search summaries), Blind 2 (2023), 1point3acres 0 (searched, none found), LeetCode Discuss 0, Indeed 0, Reddit 0 (not reachable); 0 Support Engineer reports.
+- Card Sources line: Glassdoor about 6 or 7 (search summaries), Blind 2 (2023), 1point3acres 0 (searched, none found), LeetCode Discuss 0, Indeed 0, Reddit 0 (not reachable); 0 Support Engineer reports.
 
 ### Gaps
 - Hours, incident duty and on-call for Tier 2 remain unknown; ask the recruiter.

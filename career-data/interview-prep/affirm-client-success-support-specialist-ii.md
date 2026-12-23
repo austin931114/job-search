@@ -101,20 +101,20 @@ In order of importance:
 - More important: [Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric](../../site/subject.html?id=products) `products`: Affirm's product and checkout flow, the basics a merchant asks about.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: the reported merchant who wants to leave Affirm.
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: difficult clients are a reported theme.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a recruiter may ask why a technical person wants this job ([2]); give the pull toward merchant work, proof from your client work, and a reason to stay.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting names Salesforce and Google Workspace, and Salesforce is not on your CV; it shows how to answer for a tool you have not used, explains CRM objects and workflows, and has a Google Sheets section.
+- More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: Salesforce is named; this covers its data model and clean records.
 - More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: a merchant whose Affirm sales fell.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: retention and churn, defined so that two people get the same number.
+- More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the posting asks you to coordinate fixes with internal teams and communicate progress.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the posting asks you to explain performance and Affirm's solutions to merchants.
+- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: the posting asks for clear writing, such as answers to merchants.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: difficult client, priorities, competing demands.
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a take-home exercise is reported ([11]) [candidate reports only].
+- More important: [Excel](../../site/subject.html?id=excel) `excel`: Google Workspace is named, and its spreadsheet uses the same lookups and pivot tables for performance reviews.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a recruiter may ask why a technical person wants this job ([2]); give the pull toward merchant work, proof from your client work, and a reason to stay.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: one fact for why Affirm, such as the 48 percent growth in active merchants.
 - Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: its deeper reading, Ecommerce basics, explains checkout conversion and average order value, two numbers of a merchant business review.
-- Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: Affirm's value to a merchant in plain words.
-- Less important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: keep a merchant informed while another team fixes the issue.
-- Less important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the Salesforce data model and clean records.
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: a merchant performance dashboard.
-- Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: clear written answers to merchants.
-- Less important: [Excel](../../site/subject.html?id=excel) `excel`: performance reviews in a spreadsheet (Google Workspace is named).
-- Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a take-home exercise is reported.
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: no reports either way; the posting names no API or coding work, the evaluation report expects no coding test ([2]), and products already covers the checkout calls merchants ask about.
 
 Missing from the site:
