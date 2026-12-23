@@ -195,7 +195,7 @@ More important, in this order:
 12. `stories` (Stories: mistakes, conflict, bad news): STAR rounds, a deployment that went wrong.
 
 Less important:
-- `design-defend` (the LLM-choice pushback), `aicost` (model choice, cost and speed), `pilot` (proofs of concept and MVPs in days), `design-live` (from a demo to real use), `explain`, `objections` (sales teams and customer architects), `demo` and `roleplay` (if the panel includes a presentation), `model` and `pipes` (data modeling and pipelines), `warehouse` (Snowflake and Databricks), `dash` and `metrics` (agent performance dashboards and KPI reporting), `api`, `signin` (OAuth for integrations), `design-access` (security review and trust), `code-read`, `ai-tools` (AI tools at work; interview rules unknown), `leader`, `why`, `recruiter`, `questions`, `offer` (which band slice applies).
+- `limit` (When the questions go deeper than you know: the Salesforce platform questions), `design-defend` (the LLM-choice pushback), `aicost` (model choice, cost and speed), `pilot` (proofs of concept and MVPs in days), `design-live` (from a demo to real use), `explain`, `objections` (sales teams and customer architects), `demo` and `roleplay` (if the panel includes a presentation), `model` and `pipes` (data modeling and pipelines), `warehouse` (Snowflake and Databricks), `dash` and `metrics` (agent performance dashboards and KPI reporting), `api`, `signin` (OAuth for integrations), `design-access` (security review and trust), `code-read`, `ai-tools` (AI tools at work; interview rules unknown), `leader`, `why`, `recruiter`, `questions`, `offer` (which band slice applies).
 
 Not on the study list: networking, Linux and data center topics. They are outside this posting, and there are no reports either way.
 
@@ -210,7 +210,7 @@ Not on the site yet: Salesforce platform basics (objects, permission sets and sh
 The main risks are a possible timed coding test, a platform the candidate has not used, an in-person interview before any offer, and travel at the owner's 25% limit. No clearance or citizenship wording appears on this posting.
 
 ### Cited Findings
-- Timed test: HackerRank in one FDE report [candidate reports only] and in Salesforce's 2026 engineering roadmap, which assesses algorithms and data structures (read 2026-12-23; sources in section 1).
+- Timed test: HackerRank in one FDE report [candidate reports only] and in Salesforce's 2026 engineering roadmap, which assesses algorithms and data structures (read 2026-12-23; sources in section 1). A nearby AI Engineer loop had a take-home exam with two coding questions (August 2026) [candidate reports only] (section 3).
 - In-person interview at a Salesforce office before any offer, for all candidates; Salesforce covers travel for engineering candidates (read 2026-12-23; [How we hire](https://www.salesforce.com/company/careers/culture/how-we-hire/), [Trailhead engineering](https://trailhead.salesforce.com/content/learn/modules/strategies-for-successful-software-engineer-interviews-26/explore-your-interview-roadmap)).
 - Travel about 25% (the owner's limit) and pods that sometimes sit on site with one client for about three months (as of 2026-12-16, report 017; as of 2025-11-19, [Salesforce blog](https://www.salesforce.com/blog/forward-deployed-engineer/)).
 - "Office - Flexible": Salesforce's hybrid guidelines describe about three office days a week for flexible roles (report 017, citing [Salesforce hybrid work guidelines](https://www.salesforce.com/news/stories/hybrid-work-guidelines/); not re-read on 2026-12-23).
