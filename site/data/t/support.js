@@ -328,11 +328,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Business Support",
       "Enterprise On-Ramp"
     ],
-    "short": "Three older AWS Support plans, Developer Support, Business Support and Enterprise On-Ramp, that end on 2027-01-01 everywhere except the AWS GovCloud (US) Regions.",
+    "short": "Three older AWS Support plans, Developer Support, Business Support and Enterprise On-Ramp, that end on 2027-01-01 everywhere except the AWS GovCloud (US) Regions (as of December 2026).",
     "more": "As of December 2026, Developer Support and Business Support customers can move to Business Support+. They must opt in before January 1, 2027; AWS says a Developer Support customer who doesn't choose is moved down to Basic Support. Enterprise On-Ramp customers are being upgraded to Enterprise Support automatically during 2026.",
     "ex": "Older study material quotes Enterprise On-Ramp response times. For the test, use the current plans: Business Support+, Enterprise Support and Unified Operations.",
     "vs": "Business Support+ is the new plan. Business Support, without the plus, is the old one being retired.",
-    "test": "Current plans: Basic, Business Support+, Enterprise Support, Unified Operations. The three retiring plans remain only in AWS GovCloud (US).",
+    "test": "Current plans (as of December 2026): Basic, Business Support+, Enterprise Support, Unified Operations. The three retiring plans remain only in AWS GovCloud (US).",
     "see": [
       "business-support-plus",
       "enterprise-support",

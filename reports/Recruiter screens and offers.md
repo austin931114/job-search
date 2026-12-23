@@ -270,3 +270,97 @@ The scams are large and growing. The FBI received **24,688 employment scam compl
 | Contract-to-hire fee schedules | Less important | Contract-to-hire roles only |
 | Agency margins and VITA caps | Less important | Useful when a rate seems low |
 | C2C business setup | Can skip | Only if choosing C2C |
+
+## Virginia now makes employers post the range and skip pay history
+
+"What are you expecting?" used to be a trap with no map. Since mid-2026 a Northern Virginia candidate usually has the map before the call, because the range must be in the posting.
+
+### What the 2026 law requires, and what it leaves open
+
+Virginia Code section 40.1-28.7:12, rewritten by SB 215 and HB 636 (2026 Acts chapters 996 and 1063), lists six things an employer may not do: **seek a candidate's pay history, rely on it in considering the candidate, rely on it to set starting pay, refuse to hire or retaliate against someone who declines to share it or asks for the range, post a job, promotion or transfer without "the wage, salary, or wage or salary range", or set that range in bad faith**, judged in part by "the breadth of such wage or salary range" ([Va. Code 40.1-28.7:12](https://law.lis.virginia.gov/vacode/title40.1/chapter3/section40.1-28.7:12/)). Pay history a candidate volunteers may be used only to raise an offer. Penalties run up to $1,000 for a first violation and $5,000 for later ones, a candidate may sue within one year, and for the two posting rules an employer that fixes the posting within **15 business days** of written notice avoids a lawsuit (one law firm summary says "15 days"; the Code says business days) ([McGuireWoods, 2026-05-05](https://www.mcguirewoods.com/client-resources/alerts/2026/5/new-virginia-law-requires-employers-post-wage-ranges-prohibits-requesting-salary-history/)). Governor Spanberger signed the bills on April 22, 2026, after two vetoes by the previous governor, and the law took effect **July 1, 2026** ([Epstein Becker Green, 2026-06-09](https://www.ebglaw.com/workforce-bulletin/virginia-pay-transparency-requirements-take-effect-july-1-2026)). It sets **no employer size threshold** ([Morgan Lewis, 2026-05-05](https://www.morganlewis.com/pubs/2026/05/virginia-law-will-require-pay-transparency-restrict-employers-from-seeking-wage-history)). Three things remain open: whether it reaches remote jobs filled by Virginia residents for out-of-state employers, whether an employer must give the range to a candidate who asks about a job with no posting, and whether benefits must be described (the text does not require it) ([Cooley, 2026-07-06](https://www.cooley.com/news/insight/2026/2026-07-06-show-me-the-money-or-the-wage-range-new-state-pay-transparency-laws); [Williams Mullen, 2026-06-08](https://www.williamsmullen.com/insights/news/legal-news/virginia-mandates-pay-transparency-and-bans-pay-history-inquiries-starting)). How it applies to staffing agencies posting for unnamed clients was not settled in any source read.
+
+A posted range is not a promise of the top. Fairfax County says its postings "do list the full pay range", but new hires usually start at the minimum, pay is "not to exceed the midpoint", and offers above the midpoint need "additional approvals" ([Fairfax County HR, no date](https://www.fairfaxcounty.gov/hr/frequently-asked-questions-faqs)). Loudoun County's Data Analyst posting lists **$74,222.61 to $129,889.56** and says "Salary offers are based on information contained within the application and any attachments (licenses, certifications, etc.)" ([Loudoun County, no date](https://www.governmentjobs.com/careers/loudoun/jobs/5503455/data-analyst)), which means certifications belong on the application itself, because they move the offer. The Fairfax grades show how wide these bands are ([Fairfax Pay Plan S, FY 2027](https://www.fairfaxcounty.gov/hr/sites/hr/files/Assets/documents/HR/CompensationPlans/FY2027/splan.pdf); [Fairfax classification plan, 2026-07-23](https://www.fairfaxcounty.gov/hr/sites/hr/files/Assets/documents/hr/compensationplans/FY2027/classplan.pdf)).
+
+| Fairfax grade | Example titles | Minimum | Midpoint | Maximum |
+|---|---|---|---|---|
+| S23 | IT Technician II | $66,784.22 | $91,828.46 | $116,872.50 |
+| S24 | Business Analyst I, Data Analyst I, Buyer II | $70,149.87 | $96,456.05 | $122,762.22 |
+| S25 | IT Technician III, Programmer Analyst I | $73,567.94 | $101,156.02 | $128,743.89 |
+| S26 | Business Analyst II, Network/Telecommunications Analyst II | $76,983.71 | $105,852.66 | $134,721.60 |
+| S27 | Data Analyst II, Programmer Analyst II, Management Analyst III | $80,776.80 | $111,068.26 | $141,359.50 |
+| S29 | Data Analyst III, Business Analyst III | $88,765.46 | $122,052.53 | $155,339.60 |
+
+### Maryland, DC and other states put ranges on many remote postings
+
+The neighbors moved first. Maryland has required ranges in postings since October 1, 2024, and requires the range before any pay discussion and on request ([Maryland Department of Labor, no date](https://labor.maryland.gov/labor/wages/esswagerangefaq.shtml)). The District of Columbia has required ranges since June 30, 2024, requires employers to disclose **healthcare benefits before the first interview**, bans pay history questions, and fines $1,000 up to $20,000 ([DC Attorney General, 2025-07-23](https://oag.dc.gov/release/attorney-general-schwalb-issues-business-advisory)). For remote jobs, the employer's state often decides: New York's law covers jobs performed outside New York that report to a supervisor or office in New York ([NY Labor Law 194-b, revised 2023-09-22, older](https://www.nysenate.gov/legislation/laws/LAB/194-B)), and California, Colorado, Illinois, New Jersey (from 2025-06-01) and Vermont (from 2025-07-01) cover certain remote roles ([Jackson Lewis, 2026-01-30](https://www.jacksonlewis.com/publication/navigating-2026-pay-transparency-laws-and-employer-obligations)). Washington covers employers with 15 or more employees and also bans pay history questions ([Washington L&I, no date](https://lni.wa.gov/workers-rights/wages/equal-pay-opportunities-act/)); Massachusetts covers 25 or more employees from October 29, 2025 ([Mass. G.L. c. 149 105F](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section105F)); Minnesota covers 30 or more ([Minn. Stat. 181.173](https://www.revisor.mn.gov/statutes/cite/181.173)); and Maine (2026-07-29), Connecticut (2026-10-01) and Delaware (2027-09-26) are newer or coming ([Cooley, 2026-07-06](https://www.cooley.com/news/insight/2026/2026-07-06-show-me-the-money-or-the-wage-range-new-state-pay-transparency-laws)). The practical effect: a remote posting from a company based in one of these states usually shows a range even when the candidate lives in Loudoun County.
+
+### Answer with the posted range, not with pay history
+
+The old advice was never to name the first number, because the first number anchors the range ([Kalzumeus, 2012-01-23, older](https://www.kalzumeus.com/2012/01/23/salary-negotiation/)). A posted range has already named it, so the modern answer places the candidate inside the range with a reason. Indeed's guide says to research the market, give a narrow range with the target near its lower end, ask about the duties first if the role is unclear, and weigh total compensation ([Indeed, updated 2026-07-30](https://www.indeed.com/career-advice/interviewing/interview-question-what-are-your-salary-expectations)). Declining to share pay history does not stand out: in a survey of US workers under salary history bans, about **25% always disclosed, 17% never did and 58% followed the ban** ([Agan, Cowgill and Gee, 2020-05, older](https://www.aeaweb.org/articles?id=10.1257/pandp.20201123)). Research on transparency finds that public ranges move workers toward higher-paying employers and encourage them to negotiate, though transparency among coworkers can lead employers to bargain harder ([Cullen, Winter 2024, older](https://www.aeaweb.org/articles?id=10.1257/jep.38.1.153)). The risk on the other side is real too: 82% of hiring managers have ghosted a candidate whose expectations were above budget ([Resume Genius, 2026-07-30, vendor survey](https://resumegenius.com/blog/job-hunting/hiring-trends-report-2026)), so an answer far above the range ends the process quietly.
+
+**"What are your salary expectations?" when a range is posted (More important).**
+
+> **Draft:** "I saw the posted range of [low] to [high]. From what I know about the role so far, I'd expect to land in the [middle or upper part] of that range, and I'm open to talking about the full package."
+
+**The same question with no posted range (More important).**
+
+> **Draft:** "Could you share the range budgeted for this role?" If pressed: "Based on market data for this kind of role in Northern Virginia, I'm looking at [target] to [target plus about 10 to 15 percent] in base pay, depending on the level and the rest of the package."
+
+**"What do you make now?" or "What did you make?" (More important).**
+
+> **Draft:** "I don't share my current pay, but I'm happy to tell you what I'm looking for." A firmer version, for a Virginia employer: "I'd rather keep the focus on this role. Virginia's law since July 1, 2026 doesn't let employers ask about pay history, so let's work from the range for this position."
+
+Volunteering past pay makes sense only when it is higher than the posted range, since under the Virginia law it can only raise an offer.
+
+### Market pay: BLS medians and December 2026 postings
+
+Federal wage data give the baseline. The table shows the BLS May 2025 estimates for the Washington, DC metro area (which includes Loudoun County) and the US median, read from the BLS data service ([BLS OEWS release, 2026-05-15](https://www.bls.gov/news.release/archives/ocwage_05152026.htm); [BLS API, read 2026-12-23](https://api.bls.gov/publicAPI/v2/timeseries/data/)). The metro area pays well above the national median in nearly every code, and the 25th percentile is a fair guide to where a mid-level hire changing job families might start.
+
+| BLS code | Occupation (closest job family) | DC metro 25th | DC metro median | DC metro 75th | US median |
+|---|---|---|---|---|---|
+| 15-1232 | Computer user support specialists (support) | $61,470 | $77,860 | $97,070 | $61,860 |
+| 15-1231 | Computer network support specialists (support) | $77,520 | $92,400 | $116,020 | $76,220 |
+| 15-1244 | Network and computer systems administrators (support, operations) | $98,650 | $125,430 | $153,220 | $99,130 |
+| 15-1211 | Computer systems analysts (solutions, data) | $99,690 | $127,040 | $161,310 | $105,850 |
+| 15-1252 | Software developers (AI engineering) | $123,720 | $154,930 | $176,230 | $135,980 |
+| 15-2051 | Data scientists (data, AI) | $105,700 | $132,200 | $172,960 | $120,230 |
+| 15-2031 | Operations research analysts (data, supply chain) | $85,450 | $127,600 | $166,840 | $88,940 |
+| 15-1242 | Database administrators (data) | $92,350 | $108,750 | $141,840 | $104,620 |
+| 15-1243 | Database architects (data engineering) | $128,050 | $162,870 | $196,630 | $139,500 |
+| 41-9031 | Sales engineers (solutions) | $132,240 | $153,410 | $153,410 (as returned) | $124,900 |
+| 13-1111 | Management analysts (operations) | $101,400 | $126,830 | $156,750 | $101,860 |
+| 13-1082 | Project management specialists (operations) | $95,150 | $127,030 | $163,550 | $102,320 |
+| 13-1081 | Logisticians (supply chain) | $81,410 | $104,330 | $135,260 | $82,320 |
+| 13-1020 | Buyers and purchasing agents (supply chain) | $77,690 | $104,880 | $135,510 | $77,710 |
+| 17-2112 | Industrial engineers (operations, supply chain) | $98,410 | $117,600 | $154,170 | $102,440 |
+| 15-1221 | Computer and information research scientists (AI) | $129,730 | $161,090 | $201,170 | not read |
+
+Posted ranges in December 2026 tell the same story with more spread. The postings below were read on 2026-12-23 and show what a range looks like in practice, not what any one candidate will be offered.
+
+| Posting (location) | Posted range | Source |
+|---|---|---|
+| AWS Support Engineer II | $95,600 to $160,000 | [Amazon job 10624392](https://www.amazon.jobs/en/jobs/10624392/support-engineer-ii-aws-support-engineering) |
+| AWS Support Engineer III, posted 2026-12-07 | $121,000 to $163,700 | [Amazon job 10622518](https://www.amazon.jobs/en/jobs/10622518/support-engineer-iii) |
+| Amazon Operations Engineer (Arlington), posted 2026-12-21 | $76,600 to $114,900 | [Amazon job 10634446](https://www.amazon.jobs/en/jobs/10634446/operations-engineer) |
+| Amazon Business Analyst III, posted 2026-12-08 | $118,327 to $160,000 | [Amazon job 10623793](https://www.amazon.jobs/en/jobs/10623793/business-analyst-iii) |
+| Amazon Data Center Technician (Louisa), posted 2026-12-18 | $30.91 to $54.18 an hour | [Amazon job 10633558](https://www.amazon.jobs/en/jobs/10633558/data-center-technician) |
+| Capital One Associate Project Manager (McLean), posted 2026-11-30 | $81,700 to $93,300 | [Capital One R1004762](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Associate-Project-Manager--Regulatory-Affairs_R1004762-2) |
+| Capital One Senior Data Analyst (McLean), posted 2026-12-15 | $111,200 to $126,900 | [Capital One R1005307](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Data-Analyst---Emerging-Payments---AirKey_R1005307-2) |
+| Capital One Associate Data Scientist (McLean), posted 2026-12-21 | $116,600 to $133,100 | [Capital One R1005289](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Associate--Data-Scientist---US-Card_R1005289-1) |
+| Capital One Data Engineer 4 (McLean), posted 2026-12-08 | $197,300 to $225,100 | [Capital One R1007260](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Data-Engineer-4_R1007260-1) |
+| Capital One Integration Engineer 4 (remote) | $149,800 to $171,000 | [Capital One R1007358](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Integration-Engineer-4--Shopping-Tech--Remote--Eligible-_R1007358) |
+| Snowflake Implementation Engineer (remote), 2026-12-11 | $119,000 to $156,400 | [Snowflake on Ashby](https://jobs.ashbyhq.com/snowflake/7e7eb6a8-fc30-46dd-b9d7-c881447b04c9) |
+| Databricks AI Forward Deployed Engineer, public sector (MD, VA, DC) | $182,000 to $250,208 | [Databricks](https://databricks.com/company/careers/open-positions/job?gh_jid=8931449002) |
+| Salesforce Forward Deployed Engineer, all levels, posted 2026-11-02 | $88,970 to $287,910 | [Salesforce JR349466](https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/California---San-Francisco/Forward-Deployed-Engineer--All-Levels-_JR349466) |
+| Equinix Data Center Critical Facilities IV (Ashburn), posted 2026-12-18 | $69,000 to $103,000 | [Equinix JR-165369](https://equinix.wd1.myworkdayjobs.com/en-US/External/job/Ashburn/Data-Center-Critical-Facilities-IV_JR-165369) |
+
+Two patterns stand out. Ranges for the same title can span $60,000 or more (AWS Support Engineer II) or cover every level at once (Salesforce), so the midpoint says more than the top. And the most direct AI, data engineering and forward deployed postings in the region start near or above $150,000, while support, analyst, operations and supply chain postings cluster between about $80,000 and $135,000, which matches the BLS medians.
+
+| Item | Tag | How often it comes up |
+|---|---|---|
+| A range-based answer to "what are you expecting" | More important | Every recruiter screen |
+| Declining pay history questions | More important | Still asked by some recruiters and agencies |
+| Virginia's 2026 law, in outline | More important | Background for every Virginia posting |
+| DC, Maryland and remote-state rules | Less important | Remote and DC or Maryland jobs |
+| BLS medians and posted ranges for your target families | More important | Before every pay conversation |
+| Penalty amounts and cure periods | Can skip | Only if filing a complaint |
