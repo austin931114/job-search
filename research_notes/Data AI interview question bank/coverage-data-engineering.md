@@ -366,3 +366,37 @@ Mostly closed. Before, the best item on 35 rows lacked the row's role tag. Now t
 6. **de-dbt (1: DE-054). Azure Data Factory.** **Answer:** A story about a real problem, told as cause, fix and the check that now catches it. Common Data Factory examples are a copy activity breaking on a schema change, parameters passed wrong between pipelines, and retries that load a file twice. The story has to be the owner's own. **Where:** one follow-up in dataeng#dbtinc, or a Data Factory row in dai-cloud (AWS, Azure, and Google Cloud). **Subject:** data/dbt, with talk/project.
 
 The new topics were spot-checked against the vendor docs as known to the checker, not reopened. All of these were right: Snowflake micro-partition size, Fail-safe, Time Travel limits, the HyperLogLog error, Kafka consumer defaults and retention, the Spark join choice order and hint priority, the Databricks partitioning advice, Schema Registry's default, and the volume sums (600 million a day is about 7,000 a second, and about 440 TB raw over two years at 1 KB). None was found wrong.
+
+## 6. Final, after the second pass (2026-12-23)
+
+Third pass, the same day. The dataeng guide now has 34 topics and 53 drills. The 7 rows that section 5 left Shallow were scored again against the files as they are now, with the same rules (including the design rule in section 5). Still read only: no site file was changed.
+
+| Q-ID | Before | After | Items |
+|---|---|---|---|
+| DE-008 | Shallow | Covered | dataeng#docs (content hash, a metadata table, OCR only for scanned pages, retry or review queue, extractor version, sizing in worker hours; next: duplicates and corrected copies, what to rerun, checking extraction quality) |
+| DE-014 | Shallow | Covered | dataeng#spark (next: when to still pick Hadoop MapReduce: existing Hive or MapReduce jobs, memory against writing to storage between steps, Spark on HDFS and YARN) |
+| DE-034 | Shallow | Covered | dataeng#thload (PySpark: declared schema with a corrupt record column, nested fields by path, explode_outer, Parquet partitioned by date with dynamic overwrite, a count check; a local SparkSession test with assertDataFrameEqual) |
+| DE-038 | Shallow | Covered | dataeng#rides (next: pick a KPI and improve it: split it into parts, find the lever, one change, a success number and a guardrail, test by city and hour, what the model must store) |
+| DE-054 | Shallow | Covered | dataeng#dbtinc (next: problems with Data Factory, Snowflake and dbt, told as cause, fix and check; Data Factory's terms and how they map to Airflow) |
+| DE-060 | Shallow | Covered | dataeng#thload (the PySpark pipeline and its test), dataeng#threview (the tour, live changes) |
+| DE-068 | Shallow | Covered | dataeng#scd2 (near real time: a task graph with dimensions before facts, placeholders filled in place, type 1 for slow attributes, a dynamic table with a target lag), dataeng#p51, dataeng#p52 |
+
+### Counts, final
+
+| | Covered | Shallow | Missing |
+|---|---|---|---|
+| First pass (sections 1 and 2) | 21 | 50 | 0 |
+| After the new guides (section 5) | 64 | 7 | 0 |
+| Final | 71 | 0 | 0 |
+
+Every topic tag is now fully Covered.
+
+### Rows still not Covered
+
+None of the 71 counted rows. DE-040, DE-041 and DE-063 stay not counted (employer topic lists, and a take-home format with no topic).
+
+Two partial role tag gaps remain on Covered rows, and the second pass did not change them:
+- **DE-043:** the full checklist for defining a vague metric is still only in bi#semantic and ae-des-02 (bi-ae). dataeng#method gives data-ai only the order: start from the metric, then the grain.
+- **DE-067:** dashboard charts are still only in bi#dashboard and ae-des-03 (bi-ae).
+
+Every other row now rests on an item tagged for its role.

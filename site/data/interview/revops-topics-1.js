@@ -316,7 +316,7 @@
           ["Route", "To the owner of the account if there is one, else by a rule", "Two sellers on one account"]
         ]
       },
-      why: "Of 20 employers with GTM engineer postings, 18 name enrichment, 17 APIs, 16 signals and 14 scoring or routing. [[gtmcount]] Adaption asks for enrichment across several providers. [[adaption_job]]",
+      why: "In 30 GTM engineer postings read on 2026-12-23, 20 name enrichment, 22 APIs or webhooks, 22 signals and 17 scoring or routing. [[gtmrecount]] Adaption asks for enrichment across several providers. [[adaption_job]]",
       more: [
         "**Keep the evidence.** For each enriched field, keep where it came from and when. When two sources disagree, have a rule, and send close calls to review.",
         "**Match on something stable.** A website domain is a better key than a company name, but one company can own many domains, and one domain can cover many locations.",
