@@ -319,7 +319,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "`ls -l` shows them as `-rw-r-----`: owner read and write, group read, others nothing. On a directory, execute lets you enter it and write lets you create or delete files.",
     "ex": "`ls -ld ~/.ssh` shows `drwxrwxr-x`. The group can write there, so `sshd` ignores the user's keys; `chmod 700 ~/.ssh` fixes the login.",
     "vs": "IAM permissions control AWS API actions; file permissions control what a Linux user can do inside the instance. Fixing one never fixes the other.",
-    "test": "`Permission denied` on a file: check owner and mode with `ls -l`, and execute on every parent directory. For SSH, too open is also wrong: `~/.ssh` 700, `authorized_keys` 600.",
+    "test": "`Permission denied` on a file: check owner and mode with `ls -l`, and execute on every parent directory. For SSH, too open matters too: `sshd` won't use `authorized_keys` if other users can write to it, to `~/.ssh` or to the home folder. The recommended values are `~/.ssh` 700 and `authorized_keys` 600.",
     "see": [
       "chmod",
       "authorized-keys",
@@ -352,7 +352,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Each digit adds read 4, write 2 and execute 1, for owner, group and others in that order, so `400` means read for the owner only. `chmod u+x script.sh` changes one right instead.",
     "ex": "`chmod 400 mykey.pem` makes a private key readable only by you, which `ssh` requires. On the server, the usual settings are `chmod 700 ~/.ssh` and `chmod 600 ~/.ssh/authorized_keys`.",
     "vs": "`chown` changes who owns the file; `chmod` changes what the owner, group and others may do with it.",
-    "test": "For SSH, too open is wrong: the private key `400` (or `600`), `~/.ssh` 700, `authorized_keys` 600. `chmod 777` is never the fix for a permission error: find who needs which right.",
+    "test": "For SSH, too open is wrong: the `ssh` client ignores a private key that others can access (use `400` or `600`), and `sshd` won't use `authorized_keys` if other users can write to it, to `~/.ssh` or to the home folder. The recommended values are `~/.ssh` 700 and `authorized_keys` 600. `chmod 777` is never the fix for a permission error: find who needs which right.",
     "see": [
       "file-permissions",
       "authorized-keys",

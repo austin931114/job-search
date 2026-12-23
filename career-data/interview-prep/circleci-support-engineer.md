@@ -4,15 +4,16 @@
 **Legitimacy:** High Confidence
 **Report:** [022](../reports/022-circleci-2026-12-17.md)
 **Tracker:** #22, score 4.2/5, status Applied, applied 2026-12-17 (as of 2026-12-23; [2] [21])
-**Researched:** 2026-12-23
-**Sources:** 11 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 1 other candidate report (a CircleCI support engineer's blog post), 8 employer pages, 5 news and other (12 candidate reports in all, 4 of them from 2025 or 2026, and none of those 4 is for support). Glassdoor refused every direct read, so all 11 Glassdoor reviews were read as search summaries; the blog post is the only report read in full. Reddit could not be searched. Also 3 local sources: the evaluation report, earlier local research and the tracker.
+**Researched:** 2026-12-23 (second pass the same day)
+**Sources:** 12 Glassdoor reviews (plus 2024 reviews for other roles, number not given), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 2 1point3acres posts (both for software engineers, 2022 and 2025; none for support), 1 other candidate report (a CircleCI support engineer's blog post), 9 employer pages, 8 news and other, 2 of them prep sites (15 candidate reports in all, 5 of them from 2025 or 2026, and none of those 5 is for support). Glassdoor refused every direct read, so all Glassdoor reviews were read as search summaries; 1point3acres shows only titles and tags without a sign-in; the blog post is the only report read in full. Reddit could not be searched. Also 3 local sources: the evaluation report, earlier local research and the tracker.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: CircleCI publishes only a guide to how it interviews engineers (updated 2023), and the newest support reports are Glassdoor search summaries from 2021 or earlier; no 2025 or 2026 support report exists in the research.
+**Evidence strength:** Weak: CircleCI publishes only a guide to how it interviews engineers (updated 2023), the newest support report is a 2023 Glassdoor search summary that adds one question, and no 2025 or 2026 report exists for any support role, in English or Mandarin.
 
 ## The 15-minute version (More important)
 
-- The evidence is thin. No 2025 or 2026 support report exists in the research. The newest support reports are Glassdoor snippets dated about 2019 to 2021 (marked [2021 source] below), and CircleCI's only published guide is for engineers, updated 2023 (marked [2023 source]) ([5] [15] [16] [17]). Read every step below as a best guess.
+- The evidence is thin. No 2025 or 2026 report exists for any support role, in English or Mandarin. The newest support report is a 2023 Glassdoor snippet with one question; the rest date from about 2019 to 2021 (marked [2021 source] below). CircleCI's only published guide is for engineers, updated 2023 (marked [2023 source]) ([5] [15] [16] [17] [22]). Read every step below as a best guess.
 - What decides it: the posting splits the job between building and testing AI support agents and solving the hard cases the agents cannot, and it names Kubernetes, Helm, self-hosted installs, iOS code signing and SSO (as of 2026-12-17; [1]). Expect questions on both halves [inferred from JD].
+- Engineers in 2026, per a prep site's retelling of 6 reports: a 45-minute behavioral hiring manager screen, then either live coding with tests alongside two engineers or a 90-minute round building a small product with AI tools ([24]) [candidate reports only]. No source reports either for support, but the posting requires hands-on AI tool use, so be ready to build and check work with AI tools out loud, and ask what each round allows [inferred from JD].
 - The one exercise to practice: older reports describe a practical exercise with a walkthrough of each step: a take-home and a live challenge for a customer engineer, a Docker troubleshooting take-home for a solutions engineer ([16] [17]) [candidate reports only] [2021 source]. Practice report 022's case: take one public CircleCI build failure, write the customer reply and the help article an AI agent would use, and list three test questions that check the agent's answer ([2]).
 - The biggest gap: iOS code signing is missing from your CV, and SSO troubleshooting is thin ([2]). Honest answer: "I have not debugged iOS signing. I would start from the exact error, then check the certificate, the provisioning profile and the keychain on the build machine." That fits the principle Learn fast ([4]).
 - For "why us": CircleCI's support already answers customers with Kapa-based AI agents in the docs, in the app, on the support form and through an MCP server (vendor page, as of 2026-12-21; [11]), and you built a multi-agent LangGraph chatbot that answers support requests at Volvo Cars ([2]).
@@ -20,44 +21,49 @@
 
 ## Interview steps, in order (More important)
 
-Typical: about 4 to 6 steps after the application, and about 1 to 3 weeks from application to offer. Glassdoor's Support Engineer page gave 7 days on average to hire, against 20 days for CircleCI overall, and a customer engineer applicant in January 2021 said three weeks (read 2026-12-23; [15] [16]) [candidate reports only] [2021 source]. No source covers this title after 2021, so the steps are pieced together from CircleCI's engineer guide and from support, customer engineer and solutions engineer reports.
+Typical: about 4 to 6 steps after the application. For support, Glassdoor's Support Engineer page gave 7 days on average to hire, against 20 days for CircleCI overall, and a customer engineer applicant in January 2021 said three weeks ([15] [16]) [candidate reports only] [2021 source]. 2024 reviews for other roles give a recruiter intro of about 30 minutes, a hiring manager screen of about 60 minutes, then deep-dive interviews, over 1 to 6 weeks ([23]) [candidate reports only]. Changed on 2026-12-23: this card said 1 to 3 weeks; allow up to 6. No support source is newer than 2023, so the steps are pieced together from CircleCI's engineer guide and from support, customer engineer, solutions engineer and engineer reports.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter screen | A call; its content is not described in any source | Recruiter | Not reported; for this seat expect time zone, on-call and pay [inferred from JD] | [5] for engineers [2023 source]; [16] [candidate reports only] [2021 source] |
-| 2 | Hiring manager screen | A call; length not reported | Hiring manager | Engineers: experience, communication, running your own code in production. Customer engineer: background and support experience | [5] [2023 source]; [16] [candidate reports only] [2021 source] |
-| 3 | Practical exercise | Customer engineer: a take-home, then a demo and a live challenge with the team lead. Solutions engineer: a Docker troubleshooting take-home with one week, then a walkthrough of each step. Engineers: pairing on CircleCI code in a language you choose, no whiteboard | Team lead or engineers | How you troubleshoot, and how you explain each step | [5] [2023 source]; [16] [17] [candidate reports only] [2021 source] |
-| 4 | Presentation or demo | Glassdoor's Support Engineer page lists a one-on-one interview and a presentation as common stages; a solutions engineer ended with a pitch to a panel | A panel | Clear explanation to a group | [15] [17] [candidate reports only] [2021 source] |
+| 1 | Recruiter screen | A call; for support its content is not described. Engineers (2024): about 30 minutes | Recruiter | Not reported; for this seat expect time zone, on-call and pay [inferred from JD] | [5] [2023 source]; [16] [2021 source]; [23] [candidate reports only] |
+| 2 | Hiring manager screen | A call; length not reported for support. Engineers: about 60 minutes (2024), or 45 minutes of behavioral questions (2026) | Hiring manager | Engineers: experience, communication, running your own code in production. Customer engineer: background and support experience | [5] [2023 source]; [16] [2021 source]; [23] [24] [candidate reports only] |
+| 3 | Practical exercise | Customer engineer: a take-home, then a demo and a live challenge with the team lead. Solutions engineer: a Docker troubleshooting take-home with one week, then a walkthrough of each step. Engineers: pairing on CircleCI code in a language you choose, no whiteboard (2023); live coding with tests alongside two engineers, or a 90-minute build with AI tools (2026) | Team lead or engineers | How you troubleshoot, and how you explain each step | [5] [2023 source]; [16] [17] [2021 source]; [24] [candidate reports only] |
+| 4 | Presentation or demo, possible | Weak evidence. One summary of Glassdoor's Support Engineer page lists a one-on-one interview and a presentation as common stages; a newer summary of the same page says that figure rests on 1 interview and names a phone interview. A solutions engineer ended with a pitch to a panel | A panel | Clear explanation to a group | [15] [22] [17] [candidate reports only] [2021 source] |
 | 5 | Team interviews | Engineers: a team screen with several members. Customer engineer: three final interviews with the team and sister teams | Team members and sister teams | Fit, and how you would adapt | [5] [2023 source]; [16] [candidate reports only] [2021 source] |
 | 6 | Wrap-up | Engineers: a talk about growth, career path and team structure | Hiring manager or department director | Two-way fit | [5] [2023 source] |
 
+- Changed on 2026-12-23: row 4 used to give the presentation as a common support stage. Two summaries of the same Glassdoor page now disagree, and both rest on one or two old reviews, so plan for it as possible, not expected ([15] [22]).
+- How decisions are made (engineers, 2019): each interviewer rates you privately within 24 hours, then the group discusses ([27]) [2019 source]. Engineering managers (2020): a hiring manager phone screen, a pairing exercise, a product thinking and work breakdown talk, then a final round ([26]) [2020 source].
 - Online test: not reported for any support role. A 2025 Senior Software Engineer had a first screen run by Karat with an easy LeetCode-style problem ([18]) [candidate reports only].
 - AI in hiring: an AI tool may score applications for recruiters, but no one is rejected on an AI score alone. With advance notice an AI note-taker may join interviews; you may opt out at any stage and it does not affect you (as of 2026-12-17; [1]).
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter and hiring manager screens (More important)
-- Reported, round not stated: describe your customer-facing support experience, and have you worked remotely before (2 Support Engineer reports; one rated the difficulty 2 of 5) ([15]) [candidate reports only] [2021 source]. A CircleCI support engineer's blog mentions being asked where you see yourself in three years ([19]) [candidate reports only] [2023 source].
+- Reported, round not stated: describe your customer-facing support experience, and have you worked remotely before (about 2019 to 2021; one rated the difficulty 2 of 5) ([15]) [candidate reports only] [2021 source]; your experience with customers (2023) ([22]) [candidate reports only]. A CircleCI support engineer's blog mentions being asked where you see yourself in three years ([19]) [candidate reports only] [2023 source].
+- Engineers (2026, prep site): the hiring manager screen is 45 minutes of behavioral questions ([24]) [candidate reports only].
 - Likely [inferred from JD]: why support after engineering work; the Mountain or Central time header; on-call; the posted base of $68,000 to $92,250 ([1]). On pay, give the same number you gave on the form (see the tracker note; [21]).
-- Follow-up depth: not reported.
+- Follow-up depth: not reported for any role, support or engineering (as of 2026-12-23; [22] [23] [24]).
 - A strong answer: lead with the support chatbot and the 90% cut in support processing time at Volvo Cars, and say plainly that your resume has no support title (report 022's red-flag list; [2]).
 
 ### Practical exercise: a broken build or install (More important)
 - What they probe: your troubleshooting method, step by step, and then your explanation of each step ([16] [17]) [candidate reports only] [2021 source]. The Docker take-home in these reports belonged to a solutions engineer, not support ([20]).
-- The engineer guide says CircleCI tests real skills and opposes whiteboard interviews ([5]) [2023 source]. So a puzzle round looks unlikely, and a script to reproduce a problem looks likely [inferred from JD].
+- Engineers (2026, prep site): practical coding tasks done live with two engineers, including tests, and fewer LeetCode-style problems than at many companies ([24]). A 2025 software engineer's video interview was titled as being about technical challenges; its details are behind a sign-in ([25]) [candidate reports only].
+- The engineer guide says CircleCI tests real skills and opposes whiteboard interviews ([5]) [2023 source]. So a puzzle round looks unlikely, and a script that reproduces a problem, with a test, looks likely [inferred from JD].
 - Likely cases [inferred from JD]: a CircleCI server install on Kubernetes with Helm, read through a support bundle (for example pods in CrashLoopBackOff); an iOS build that fails at signing; an SSO or OAuth sign-in failure; a build that fails on DNS, a proxy or a certificate ([1] [2]).
-- Follow-up depth: after the take-home, a solutions engineer walked the interviewers through each troubleshooting step, and a customer engineer gave a demo and did a live challenge with the team lead ([16] [17]) [candidate reports only] [2021 source]. How hard they pushed is not reported.
+- Follow-up depth: after the take-home, a solutions engineer walked the interviewers through each troubleshooting step, and a customer engineer gave a demo and did a live challenge with the team lead ([16] [17]) [candidate reports only] [2021 source]. How hard they pushed is not reported, for support or for engineers ([24]).
 - A strong answer: say your plan, change one thing at a time, and walk the kubectl describe, logs and events path ([2]). Tie it to [Capacity] Platform capacity at Volvo Cars (Kubernetes clusters and Helm with logging and metrics).
 
 ### The AI agent half of the job (More important)
-- No source reports an AI agent exercise, but the posting makes it half the job: write agent instructions, workflows and sources, test answers for accuracy and clarity, fix errors, and keep help articles current (as of 2026-12-17; [1]).
+- No source reports an AI agent exercise for support, but the posting makes it half the job: write agent instructions, workflows and sources, test answers for accuracy and clarity, fix errors, and keep help articles current (as of 2026-12-17; [1]).
+- Engineers (2026, prep site): one option for the technical round is 90 minutes building a small product with AI tools ([24]) [candidate reports only]. An AI-assisted exercise for this seat is plausible, but no source reports one [inferred from JD]. Ask which AI tools each round allows.
 - Likely tasks [inferred from JD]: grade a set of agent answers and fix the source or instruction behind a wrong one; write a help article that an agent can use; decide when the agent should hand a ticket to a person.
 - Context: in a February 2025 beta, an AI answer appeared on the ticket form in about 10 to 15 seconds; the customer could use it or go on, and the ticket then went to Customer Success and Support Engineering (as of 2025-02-21; [9]).
 - Follow-up depth: not reported.
 - A strong answer: [Agentic] Human-in-the-loop LLM agent at Proptimal (the model proposes edits, a calculation engine computes every number, and a person approves) and [Cost] Prompt caching at Proptimal (69% fewer uncached prompt tokens per agent turn), plus a small test set and the result that would stop a launch ([2]).
 
 ### Presentation and team interviews (Less important)
-- Older reports describe a presentation or demo, and team interviews about fit and how you would adapt ([5] [15] [17]) [candidate reports only] [2021 source] [2023 source].
+- Older reports describe a presentation or demo, now weak evidence for support (row 4), and team interviews about fit and how you would adapt ([5] [15] [17] [22]) [candidate reports only] [2021 source] [2023 source].
 - Follow-up depth: not reported.
 - Prepare a 10-minute walkthrough of one real debug that ends with the customer update and the help article [inferred from JD].
 - The posting asks you to describe what the product can and cannot do, without overselling ([1]). When it is true, say "it cannot do that today" and offer what it can do.
@@ -87,7 +93,7 @@ Typical: about 4 to 6 steps after the application, and about 1 to 3 weeks from a
 - Chunk Sidecars and Microbuilds run checks inside an AI coding agent's loop before code is pushed, in preview for Performance and Scale plans (as of 2026-06-19; [10]).
 - Other 2026 news: the 2026 State of Software Delivery report (February 2026; [12]) and a Smarter Testing release (November 2026; [13]), both found by report 022 and not re-opened.
 - Layoffs and funding: no layoffs found for 2025 or 2026; earlier cuts were about 17% in December 2022 and about 100 jobs in January 2024 (read as search summaries; [14]). No 2025 or 2026 funding round found.
-- Hiring: Greenhouse listed 17 CircleCI jobs, among them a Senior Support Engineer in Japan posted 2026-11-19 (as of 2026-12-23; [3]).
+- Hiring: Greenhouse listed 17 CircleCI jobs, among them a Senior Support Engineer in Japan posted 2026-11-19 (as of 2026-12-23; [3]). The careers page has no hiring process, candidate advice or FAQ, and nothing on support hiring was found (as of 2026-12-23; [4]).
 
 ## Five questions to ask (More important)
 
@@ -105,8 +111,10 @@ In order of importance:
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: half the job is building and fixing support agents.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: testing agent answers for accuracy is a listed duty.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: agents answer from sources and help articles that you keep current, a named duty.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting requires hands-on use of AI tools at work, and a 2026 prep site reports a 90-minute round building with AI tools for engineers ([24]).
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: the old reports describe a walkthrough of each troubleshooting step.
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: reading logs and writing scripts to reproduce problems are required.
+- More important: [Inside Linux: signals, open files and tracing](../../site/subject.html?id=linux-inside) `linux-inside`: the posting requires the Linux command line; a build killed by a signal or stuck on open files is read with these tools [inferred from JD].
 - More important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: kubectl and failing installs are named in the posting.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Helm and self-hosted installs are required; Helm is covered here.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: the product is CI/CD, and a build that turns red with no code change is a typical ticket.
@@ -120,12 +128,13 @@ In order of importance:
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting names iOS code signing, support bundles and identity providers, which are gaps for you.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why support" after engineering work.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a gap is that your CV has no support title, and the posted band is below your usual target (report 022).
-- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no support reports either way; the posting names no algorithms, and only a 2025 Senior Software Engineer screen had one ([18]).
+- Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the AI-tools round is reported for engineers only ([24]); no reports either way for support, so ask for each round's AI rule in writing.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no support reports either way; the posting names no algorithms; a 2025 Senior Software Engineer screen had an easy one ([18]), and a 2026 prep site says CircleCI asks fewer of them than many companies ([24]).
 
-Missing from the site:
+Missing from the site (checked again on 2026-12-23 against site/data, which gained 22 subjects that day; none covers these):
 - Supporting a customer's self-hosted install: what a support bundle collects, and how to read it for a CircleCI server install that fails on Kubernetes: no subject; no match for support bundle or self-hosted (`k8s` covers Helm only).
-- iOS builds and code signing: certificates, provisioning profiles, keychains on a CI machine and Fastlane match: no subject; no match for iOS, code signing, provisioning or Fastlane (`mobile` covers push messages, not signing).
-- CircleCI's own concepts: config.yml, orbs, executors (Docker, machine, macOS, Windows, Arm), contexts, workflows, credits and self-hosted runners: no match for CircleCI, orb or runner (`pipeline` uses GitHub Actions and Jenkins).
+- iOS builds and code signing: certificates, provisioning profiles, keychains on a CI machine and Fastlane match: no subject; no match for code signing, provisioning profile or Fastlane (`mobile` covers push messages, not signing).
+- CircleCI's own concepts: config.yml, orbs, executors (Docker, machine, macOS, Windows, Arm), contexts, workflows, credits and self-hosted runners: no match for orb or runner; CircleCI appears only in the online test guide and a career-move topic (`pipeline` uses GitHub Actions and Jenkins).
 - CVE triage, a nice to have in the posting: read a CVE (a public vulnerability record) and decide whether a customer's build image is affected: no subject; CVE appears only in one glossary term, Amazon Inspector.
 
 ## Gaps and how to answer them (Less important)
@@ -143,7 +152,7 @@ Missing from the site:
 1. CircleCI, "Support Engineer" posting (requisition P000590), Greenhouse, https://job-boards.greenhouse.io/circleci/jobs/8950379002, first published 2026-12-07 (per the Greenhouse API, [3]); saved copy ../jds/022-2026-12-17_circleci_support-engineer.md (2026-12-17), read 2026-12-23. employer page
 2. Evaluation report 022, ../reports/022-circleci-2026-12-17.md, 2026-12-17, read 2026-12-23. local file
 3. Greenhouse job board API, CircleCI, https://boards-api.greenhouse.io/v1/boards/circleci/jobs and https://boards-api.greenhouse.io/v1/boards/circleci/jobs/8950379002, read 2026-12-23. employer page
-4. CircleCI, careers page, https://circleci.com/careers/, read 2026-12-23. employer page
+4. CircleCI, careers page, https://circleci.com/careers/, read in full 2026-12-23 (twice; the second read found no hiring process, candidate advice or FAQ). employer page
 5. CircleCI blog, "How we interview engineers at CircleCI", https://circleci.com/blog/how-we-interview-engineers-at-circleci/, last updated 2023-08-10, read 2026-12-23. employer page
 6. CircleCI, about page, https://circleci.com/about.md, page updated 2026-12-22, read 2026-12-23. employer page
 7. CircleCI blog, "Introducing Chunk", https://circleci.com/blog/introducing-chunk, 2025-09-23, read 2026-12-23. employer page
@@ -161,3 +170,10 @@ Missing from the site:
 19. A CircleCI support engineer's own blog post, "Reflections from software engineering to technical support", 2023-10-19, linked in ../../research/29-support-interview-experiences-2026-12-22.md, read in full 2026-12-23. candidate report
 20. Local research: ../../research/29-support-interview-experiences-2026-12-22.md and ../../research_notes/Support infra prep verification/web-api.md, 2026-12-22 to 2026-12-23, read 2026-12-23. local file
 21. Tracker, ../data/applications.md, row 22 (Notes column), read 2026-12-23. local file
+22. Glassdoor, "CircleCI Support Engineer Interview Questions" (Dutch mirror of [15]), https://clear.glassdoor.nl/Interview/CircleCI-Support-Engineer-Interview-Questions-EI_IE919755.0,8_KO9,25.htm, reviews from 2019, 2021 and 2023 per this summary, whose stage figure rests on 1 interview and names a phone interview; read as a search summary 2026-12-23. candidate report
+23. Glassdoor, CircleCI reviews for other roles from 2024, seen through two search summaries read 2026-12-23; addresses returned include https://www.glassdoor.com/Interview/CircleCI-Interview-E919755-RVW67570575.htm, https://www.glassdoor.com/Interview/CircleCI-Interview-E919755-RVW68211193.htm, https://www.glassdoor.co.uk/Interview/CircleCI-Interview-E919755-RVW64589218.htm and https://www.glassdoor.co.uk/Interview/CircleCI-Software-Engineer-Interview-Questions-EI_IE919755.0,8_KO9,26.htm (the summaries did not say which address holds which item or how many reviews there are). candidate report
+24. TechPrep, "CircleCI's Interview Process" (2026), https://www.techprep.app/blog/circleci-interview-process, based on 6 candidate reports per the summary (their dates and roles are not known); the page refused automated reads, so read as a search summary 2026-12-23. news and other (prep site)
+25. 1point3acres, CircleCI interview list, https://www.1point3acres.com/interview/company/circleci: 2 software engineer posts, an onsite (April to June 2022, posted 2022-04-26) and a video interview about technical challenges (April to June 2025, posted 2025-07-02); listing read 2026-12-23, details behind a sign-in. candidate report (Mandarin site)
+26. CircleCI blog, "What we've learned about hiring engineering managers", https://circleci.com/blog/what-we-ve-learned-about-hiring-engineering-managers/, updated 2020-08-01, read as a search summary 2026-12-23. employer page
+27. Increment, "Ask an expert: How do you interview an engineer?", https://increment.com/teams/ask-an-expert-how-do-you-interview-an-engineer/, 2019, with CircleCI's director of engineering, read as a search summary 2026-12-23. news and other
+28. techinterview.org, "CircleCI Interview Guide", https://www.techinterview.org/companies/circleci-interview-guide/?format=md, updated 2026-07-12, read in full 2026-12-23. Not used: it cites no candidate report or employer page, and its algorithm rounds conflict with CircleCI's own guide ([5]) and with [24]. news and other (prep site)

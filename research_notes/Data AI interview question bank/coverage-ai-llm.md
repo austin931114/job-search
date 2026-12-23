@@ -26,6 +26,7 @@ This note scores each row of `ai-llm.md` in this folder against the study site i
   - Prompt writing: 2 rows, no guide or exercise.
 - Without the four `psk-*` sections added at 12:55, the counts would be 50 Covered, 37 Shallow and 27 Missing. `psk-frameworks` lifts AI-021 to Covered and AI-033 to Shallow.
 - Part 5 scores the file again after the `aieng` and `coding` interview guides were added later the same day. After them, 91 rows are Covered, 21 Shallow and 2 Missing (86, 13 and 2 without the lab only rows).
+- Part 6 is the final score, after a second pass on the `aieng` guide: 106 Covered, 8 Shallow and 0 Missing. Without the lab only rows, all 101 are Covered. The 8 Shallow rows are all lab only.
 
 ## 1. The questions, one by one
 
@@ -722,3 +723,77 @@ Checked and correct (do not change them):
   - The drills: p29 ($1,200 against $60), p23 (D1 0.0325, D3 0.0323), p7 (42% and 98%), p35 (0.88), p38 (0.67).
   - Kappa in `aieng#e-judge` (0.53) and the z test in `aieng#e-online` (2.31, p = 0.021).
   - The return on investment in `aieng#ps-rollout` ($180,000 of licenses, $900,000 or $300,000 saved) and `aieng#ps-intake` ($120,000).
+
+## 6. Final, after the second pass (2026-12-23)
+
+The `aieng` guide had a second pass later on 2026-12-23. It now has 39 topics and 52 drills. This part scores again every row that part 5 left Shallow or Missing, against the files as they stood at about 14:30, with the same rules. The 13 lab only rows are kept apart as before. No site file was changed.
+
+What the second pass added:
+
+- Two new topics, `aieng#d-live` (a streaming endpoint, cancelling on disconnect, and job states) and `aieng#d-recsys` (recommender design).
+- New follow-ups, notes or code in ten topics: `aieng#r-defend`, `aieng#r-fresh`, `aieng#e-offline`, `aieng#d-stream`, `aieng#d-docs`, `aieng#b-sampling`, `aieng#b-choose`, `aieng#ps-metrics`, `aieng#ps-prompt` and `aieng#a-secure`.
+- Two new drills, p37 (one product for several customers) and p47 (a speech-to-text take-home).
+
+The drill numbers in part 5 are the old ones. From p37 on they moved: old p37 to p45 are now p38 to p46, and old p46 to p49 are now p48 to p51. For example, the booking eval cited as p42 in part 5 is now p43.
+
+### 6.1 Counts
+
+| | Covered | Shallow | Missing | Rows |
+|---|---|---|---|---|
+| All rows, part 1 | 51 | 37 | 26 | 114 |
+| All rows, part 5 | 91 | 21 | 2 | 114 |
+| All rows, final | 106 (93%) | 8 (7%) | 0 | 114 |
+| Without the lab only rows, part 1 | 51 | 37 | 13 | 101 |
+| Without the lab only rows, part 5 | 86 | 13 | 2 | 101 |
+| Without the lab only rows, final | 101 (100%) | 0 | 0 | 101 |
+| Lab only rows, final | 5 | 8 | 0 | 13 |
+
+AI-022 and AI-044 are still not scored, because they record a round with no question.
+
+### 6.2 Rows that moved to Covered in the second pass (15)
+
+| Q-ID | Part 5 | Final | What answers it now | Still thin |
+|---|---|---|---|---|
+| AI-114 | Shallow | Covered | `aieng#d-live`: the question itself, with tested code for a stream, a cancel when the client hangs up, and job states with allowed moves, plus the follow-up on keeping work going after the tab closes | Nothing named |
+| AI-018 | Shallow | Covered | `aieng#r-defend`: BM25 in plain Python, each document scored by its best chunk, the top 3 with a tie rule (tested) | Nothing named |
+| AI-062 | Shallow | Covered | `aieng#ps-prompt`: the "don't explain, just write it" follow-up, and reading for spelling and matching keys | Nothing named |
+| AI-032 | Missing | Covered | `aieng#d-recsys`: the stages, offline tests split by time, recall at k and NDCG (tested), an A/B test, cold start, where an LLM helps | Nothing named |
+| AI-015 | Missing | Covered | `aieng` p47: chunks and a sliding window, partial and final text, a buffer per speaker, diarization, what makes it slow, and the hosted options | No code |
+| AI-069 | Shallow | Covered | `aieng#r-fresh`: the follow-up on an ML prediction against a retrieved record (a rule set in advance, structured fields, a person for conflicts) | Nothing named |
+| AI-095 | Shallow | Covered | `aieng#a-secure`: the follow-up on consumer safety (minors, self-harm, limits per account, reports, red-teaming, wrong refusals) | Nothing named |
+| AI-060 | Shallow | Covered | `aieng#d-docs`: the follow-up on video generation on GPUs (a queue with priorities, quotas, cost in GPU seconds, checkpoints, retries under one job id, signed links) | Nothing named |
+| AI-096 | Shallow | Covered | `aieng#d-stream`: the follow-up on a model playground, on top of the streaming design | Nothing named |
+| AI-087 | Shallow | Covered | `aieng#b-sampling`: greedy and beam search in code, with summed log probabilities and division by length (tested) | Nothing named |
+| AI-055 | Shallow | Covered | `aieng#e-offline`: MMLU, GPQA, SWE-bench and HumanEval with what each measures, leaked test questions and crowded top scores | Nothing named |
+| AI-017 | Shallow | Covered | `aieng` p37: shared against custom, settings versioned per customer, pinned releases that move after the customer's test set passes, and when a customer gets its own deployment | Nothing named |
+| AI-045 | Shallow | Covered | `aieng#ps-metrics`: the follow-up on a vision for AI, tied to the employer's product | Nothing named |
+| AI-104 | Shallow | Covered | `aieng#ps-metrics`: the follow-up on the skills that matter next, with a reason for each | Nothing named |
+| AI-094 | Shallow | Covered | `aieng#b-choose`: the follow-up on a strategy for a fine-tuning product, starting from OpenAI's shutdown of self-serve fine-tuning | Nothing named |
+
+### 6.3 Rows still not Covered (8, all lab only, all Shallow)
+
+The second pass did not change `aieng#b-lab`, `aieng#b-kv`, `aieng#d-cost` or `aieng#b-transformer`, so these rows stand as in part 5. They matter only for applications to a model lab or an LLM core team. Part 5.3 has a short answer for each.
+
+- **AI-051, LoRA from first principles.** `aieng#b-lab` gives the formula and the count of trained numbers. Not yet: why a low rank is enough, B starting at zero, merging B A into W, and a worked count.
+- **AI-052, quantization with the math.** `aieng#b-lab` and p49 give the memory at 16 and 4 bits. Not yet: why fewer bytes make each token faster, and how a weight maps to an integer with a scale.
+- **AI-053, speculative decoding with the theory.** `aieng#b-kv` explains it in words only. Not yet: the acceptance rule, and what sets the speedup.
+- **AI-056, RoPE.** `aieng#b-lab` gives one sentence. Not yet: how the rotation of each pair of dimensions works, and why that gives relative distance.
+- **AI-085, a custom attention mechanism.** `aieng#b-transformer` has standard attention in code and its n squared cost. Not yet: a variant, such as a sliding window, written and its cost worked out.
+- **AI-088, debug a small transformer, then add a KV cache.** `aieng#b-kv` explains the cache in words. Not yet: a list of typical bugs, and code that adds a cache to a generation loop.
+- **AI-089, batching on one GPU.** `aieng#d-cost` describes the batcher in two sentences. Not yet: code with a queue, a size and a wait limit, and a result for each caller.
+- **AI-090, an API for batched sampling.** It has the same two sentences, plus paged attention in `aieng#b-kv`. Not yet: the API shape and continuous batching.
+
+### 6.4 Checks on the second pass
+
+- **The new code runs as the site says.** I ran three examples with `python3 -I`, and each printed what the site shows. `aieng#d-live` ends with a cancelled job and a done job, and refuses a move that is not allowed. The BM25 example in `aieng#r-defend` ranks refunds, then gift cards, then delivery. The greedy and beam search example in `aieng#b-sampling` gives A x at 0.20 against B z at 0.36. The NDCG example in `aieng#d-recsys` (0.84) was checked by hand.
+- **The new facts match their sources (read on 2026-12-23).**
+  - **Spend and ramp limits.** The `aieng#d-stream` rows on `enforced_spend_limit_reached` and `ramp_limit_exceeded`, and the rule to raise traffic by at most one step a minute, match https://platform.claude.com/docs/en/api/rate-limits.
+  - **The resend rule.** Resending a stream that used structured outputs or strict tools, and not continuing it, matches https://platform.claude.com/docs/en/build-with-claude/streaming.
+  - **OpenAI speech-to-text (p47).**
+    - Realtime transcription sends text pieces as speech arrives, and a final transcript for each committed turn.
+    - It gives no speaker labels.
+    - `whisper-1` shuts down on 2027-02-26.
+    - Sources: https://developers.openai.com/api/docs/guides/realtime-transcription and https://developers.openai.com/api/docs/deprecations.
+  - **FastAPI.** FastAPI 0.135.0 added server-sent events with `EventSourceResponse`, a keep-alive comment every 15 seconds, and the `X-Accel-Buffering: no` header. Source: https://fastapi.tiangolo.com/tutorial/server-sent-events/.
+  - **The GSM1k figure in `aieng#e-offline`.** The current version of the paper says accuracy dropped by up to 8%. Its first version said 13%. Source: https://arxiv.org/abs/2405.00332.
+- **Nothing removed.** No topic was removed. The 37 earlier topics are all still there, so no Covered row lost its item.

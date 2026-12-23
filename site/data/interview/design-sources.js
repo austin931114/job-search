@@ -317,7 +317,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb3_snowshare: { g: ARC, t: "Snowflake: Secure Data Sharing", u: "https://docs.snowflake.com/en/user-guide/data-sharing-intro" },
       qb3_dbxarch: { g: ARC, t: "Databricks: high-level architecture, and what runs in your account", u: "https://docs.databricks.com/aws/en/getting-started/overview" },
       qb3_fabric: { g: ARC, t: "Microsoft Fabric: overview", u: "https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview" },
-      qb3_helm: { g: ARC, t: "Helm: the helm upgrade command", u: "https://helm.sh/docs/helm/helm_upgrade/" }
+      qb3_helm: { g: ARC, t: "Helm: the helm upgrade command", u: "https://helm.sh/docs/helm/helm_upgrade/" },
+      qb3_pricing: { g: AIS, t: "Claude: pricing, with the two Haiku 5.5 prices by prompt length", u: "https://platform.claude.com/docs/en/about-claude/pricing" }
     }
   };
 })();

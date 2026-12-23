@@ -43,34 +43,53 @@ Typical: 4 to 6 steps after the application: an online test and a recruiter call
 - Reported format: CodeSignal, 90 minutes, four tasks in Jupyter-style notebooks, scored by hidden tests; pacing was the hard part (probably 2025, and 2026-08; [23], [25]) [candidate reports only, 2 read in full].
 - Reported topic areas: cleaning and merging tables in pandas (CSV files, SQL-style merges), computing metrics and summary statistics, feature preparation (missing values, ordinal encoding, fitting versus transforming), and a basic model with a train and test split, judged on imbalanced data by precision and recall ([23], [25]) [candidate reports only].
 - An intern report: three of the four tasks were pandas work on a real-world table (search summary, date not shown; [28]). A November 2026 principal-level candidate lost about 20 of the 90 minutes when the notebook did not load, and still passed (search summary; [27]) [candidate reports only].
+- A different test in an October 2025 report filed as data scientist, whose author calls the job a senior data analyst one: 70 minutes, 15 questions (14 multiple choice, 1 SQL), on one data file and then four more to merge; the time was tight ([38]) [candidate reports only]. No new report on the data science notebook turned up on 2026-12-23.
 - Follow-up depth: does not apply. Hidden tests score the notebook, and no interviewer is present ([23], [25]) [candidate reports only].
 - Strong preparation: timed pandas drills (merge, groupby, missing values, encoding); a scikit-learn split with the transform fitted on the training data only; then precision and recall on an imbalanced target.
 
+### Recruiter screen (Less important)
+- Reported: 15 to 20 minutes, before the online test (March 2026; [37]); an HR call on the day the test result came, with no technical questions (October 2025; [38]) [candidate reports only].
+- Follow-up depth: not reported.
+- Use it to ask which assessment applies and which Power Day mix this team uses (question 4 below).
+
 ### Statistics role play (More important)
 - Reported: critique a flawed model and explain its problems to a non-technical stakeholder; the topics were encoding variables, choosing a model that gives probabilities, and multicollinearity ([23]) [candidate reports only, 1 read in full]. One Glassdoor reviewer says Power Day leaned heavily on statistics (search summary; [29]) [candidate reports only].
-- Follow-up depth: the reports name the topics, not how far each question went. Read together, they put statistics and the cases where interviewers push hardest ([23], [29]) [candidate reports only].
-- A strong answer gives plain words first, then the fix: what is wrong, why it matters to the business, and what you would change. Practice p-values, A/B tests, overfitting and multicollinearity in plain words.
+- Reported in 2026: explain to a product manager with no technical background why a model that did well on validation data did worse after launch (March 2026; [37]) [candidate reports only].
+- PracHub's question bank lists: explain an A/B test regression table, its p-value and its R-squared to a non-technical partner (intern, bank date 2026-05-11); a role play on airport data covering missing values, model choice and reading regression output (2026-09-11); critique an airline delay analysis deck in a short time (2025-10-13) ([39]) [prep-site retelling].
+- Follow-up depth: no report counts the follow-ups; the answer is spoken, in plain words ([37], [43]). An older Zhihu summary says one round pressed hard on regression and tree models ([42]) [candidate reports only].
+- A strong answer gives plain words first, then the fix: what is wrong, why it matters to the business, and what you would change. Practice p-values, A/B tests, overfitting and multicollinearity in plain words, and read a regression table aloud; the `stats` subject has a worked one.
 
 ### Business cases (More important)
 - Reported case themes: revenue from given assumptions and an income statement ([23]); pricing and capacity for an amusement park ([24]); network economics, with net value per customer, break-even with fixed and variable costs, and a graph of demand against price and profit ([26]); insurance, with the target customer, the break-even claim rate and choosing risk groups ([26]) [candidate reports only, 3 reports]. One summary describes briefing a pretend client after 15 minutes with slides ([29]) [candidate reports only].
-- Capital One says the case is a made-up scenario like the work of the job ([9]); its AI and machine learning case uses products the public can see and needs no financial background ([6]); strategy cases have a numbers part, and calculators are allowed when appropriate ([10]). It advises candidates to explain their process and use feedback during the interview ([7]).
-- Follow-up depth: one case was led by the interviewer through the income statement ([23]); an older Glassdoor summary counts about ten follow-ups on machine learning and data problems in one case (mixed years, mostly before 2024; search summary; [29]) [candidate reports only].
-- A strong answer gives a structure first, does the arithmetic out loud, and ends with a recommendation that weighs cost against risk. Prepare one fraud case and one credit case: class imbalance, the threshold, the cost of a false positive against a false negative, precision, recall and AUC.
+- Reported in 2025 and 2026: a credit case, such as a credit line increase for a customer segment or the profit of a new product, where the candidate's advice was to set the goal, split profit into revenue minus losses minus operating cost, name the levers (interest rate, credit line, risk model), and not jump to modeling (March 2026; [37]); conversion for a shared-workspace marketplace, then the profit of a client software project at two sizes, overtime against new hires, and whether to take the client, ending in an open-ended question (October 2025; [38]) [candidate reports only].
+- PracHub's question bank adds a vegan burger's product mix, margins and break-even volume; four short cases on a subscription, insurance, an app and a card; growth and pricing for a grocery delivery startup; and the unit economics of a restaurant's group-deal offer (bank dates 2025-10 to 2026-12; [39]) [prep-site retelling].
+- Capital One says the case is a made-up scenario like the work of the job ([9]); its AI and machine learning case uses products the public can see and needs no financial background ([6]); strategy cases have a numbers part, and calculators are allowed when appropriate ([10]). It advises candidates to explain their process and use feedback during the interview ([7]), and its case tips ask for full cases practiced out loud, in a structure with no overlaps and no gaps (search summary, 2026-12-23; [9], [10]).
+- Follow-up depth: numbers every time: simple mental math ([37]); several calculations, a cost comparison and an open-ended last question ([38]); an early calculator slip that the interviewer pointed out ([24]); one case led by the interviewer through the income statement ([23]); an older Glassdoor summary counts about ten follow-ups on machine learning and data problems in one case (mixed years, mostly before 2024; search summary; [29]) [candidate reports only].
+- A strong answer gives a structure first, does the arithmetic out loud, and ends with a recommendation that weighs cost against risk. Say each number aloud, so that the interviewer can catch a slip (an inference from [24]). Prepare one fraud case and one credit case: class imbalance, the threshold, the cost of a false positive against a false negative, precision, recall and AUC.
 
-### Technical round: code review or data challenge deep dive (More important)
-- Code review, reported once: basic shell scripting, explaining a Python class, judging unit test coverage, and finding maintainability problems in a script ([23]) [candidate reports only]. Another report had a coding-style case ([24]).
-- Data challenge deep dive: walk through your slides ([24]) [candidate reports only].
-- Older Glassdoor text (mixed years, mostly before 2024): easy algorithm-style coding with harder SQL (search summary; [29]) [candidate reports only].
-- Follow-up depth: on the data challenge, the follow-ups went to why Python or R, which packages and charts, how one variable was used, and which part you enjoyed most: your choices, not proofs ([24]). For the code review: not reported [candidate reports only].
-- A strong answer reads the code aloud, names the risk in each problem, and proposes the test you would add.
+### Technical round: live SQL, Python and machine learning, or a code review (More important)
+- Live round, March 2026: machine learning questions, SQL with window functions such as RANK() and complex joins, and Python data wrangling ([37]) [candidate reports only].
+- Code review, reported once: basic shell scripting, explaining a Python class, judging unit test coverage, and finding maintainability problems in a script ([23]). Another report had a coding-style case ([24]). On 1point3acres, a 2025 data science intern's Power Day opened with explaining a shell script and running code in a virtual environment (search summary; [40]) [candidate reports only].
+- PracHub's question bank: code-review a scikit-learn style transformer, its tests and a shell test script (intern, bank date 2026-05-11); choose metrics and a decision threshold for a binary classifier (2026-10-23); SQL on average transaction amount by card type and month (2026-11-24), counts on a flights table (2026-07-13), and joins with window functions to rank within groups (2026-03-01) ([39]) [prep-site retelling].
+- Pooled Glassdoor snippets, mostly from senior data analyst and senior data scientist reports and not tied to single reviews: boosting against bagging, how LoRA works, SQL joins and Spark, retrieval-augmented generation (RAG), and design questions ([43]). Older Glassdoor text: easy algorithm-style coding with harder SQL (search summary; [29]). An undated Zhihu summary says a newer technical round may touch Docker, version control and basic Hadoop or Spark ([42]) [candidate reports only].
+- Capital One's page for AI and machine learning engineers, a nearby role, splits its technical hour into 30 minutes of live coding in CodeSignal and 30 minutes on machine learning, and says interviewers give hints, redirect you, and score how you use the feedback (read 2026-12-23; [6]).
+- Follow-up depth: several. Name XGBoost, and the next questions are how it handles missing values and how you prevent overfitting, along with SQL and Python to write ([37]). The code review asks you to read code and its tests and name the problems ([39]) [candidate reports only].
+- A strong answer reads the code aloud, names the risk in each problem, and proposes the test you would add. For the live kind: SQL with window functions and joins, pandas wrangling, and two or three follow-ups ready on any model you name: missing values, overfitting, the metric and the threshold (an inference from [37], [39]).
+
+### Data Science Challenge and its defense (More important)
+- Capital One still says data science candidates do a take-home before Power Day, on data and engineering analytics, written communication and predictive modeling (read 2026-12-23; [5]).
+- Reported (topic and format only): about 9 days from start to submission, cleaning and analysis of an airline data set, open-ended, where sound reasoning counted more than one right answer, presented on Power Day as a 20-page deck (October 2025; [38]); slides on flight delay times in another report from that month ([24]) [candidate reports only]. In both, the defense filled the technical slot of Power Day. The question bank lists a senior take-home on preparing housing data and building a price model (bank date 2026-11-30; [39]) [prep-site retelling].
+- Follow-up depth: after the deck, several specific "why" questions: why Python or R, which package made a chart, how one variable was used, and the reasons for code choices ([24], [38]) [candidate reports only].
+- A strong defense gives the reason for each choice before anyone asks, and says what you would change with more time.
 
 ### Job fit and hiring manager (More important)
-- Every candidate has one or two job fit interviews on Power Day, and behavioral interviews assess skills such as problem solving, influence or results focus (checked 2026-12-16; [5]).
-- Reported content: team preferences and an ethics question about AI and customers ([23]); helping others, a mistake and an achievement ([24]) [candidate reports only].
-- Follow-up depth: not reported.
+- Every candidate has one or two job fit interviews on Power Day, and behavioral questions start "Tell me about a time when" and assess problem solving, influence or results focus (read 2026-12-23; [5]).
+- Reported content: team preferences and an ethics question about AI and customers ([23]); helping others, a mistake and an achievement ([24]); an accomplishment, a failure and helping others, in about 15 minutes ([38]); STAR stories on a conflict, a hard technical problem and unclear requirements (March 2026; [37]) [candidate reports only]. The question bank adds a successful collaboration and your part in it, and conflict and ambiguity stories ([39]) [prep-site retelling].
+- Follow-up depth: about one follow-up per story, on what the manager said ([38]) [candidate reports only, 1].
 
 ### Team matching (Less important)
 - After Power Day, HR shares results with hiring managers, and an interested team sets up a short call ([26]); one candidate was invited the same night ([24]); a Senior Data Scientist in August 2025 was rejected after matching stalled (search summary; [29]) [candidate reports only].
+- Teams differ: one October 2025 candidate was matched to a team doing mostly data engineering work, ETL and reconciliation in Python ([24]), and a 2026 internship candidate to an AI training team (search summary; [40]) [candidate reports only]. Ask what the team's work is.
 - Follow-up depth: not reported; the reports describe only a short get-to-know-you call ([26]).
 
 ## Values and the behavioral round (More important)
@@ -79,7 +98,7 @@ Typical: 4 to 6 steps after the application: an online test and a recruiter call
   - Excellence: Strategically Bold, Intellectually Rigorous, Responsible.
   - Do the right thing: Vulnerable, Teamwork Mindset, Respectful.
 - The page files Responsible under Excellence, and lists no value called Succeed Together ([34]). Strategically Bold means breakout ideas and thinking like an entrepreneur while respecting the strategic plan; Responsible means acting ethically and thoughtfully in any role; Vulnerable is framed as courage; Teamwork Mindset means sharing information, time and knowledge ([34]). No text was captured for Intellectually Rigorous or Respectful.
-- Style: one or two job fit interviews for every candidate, judged on problem solving, influence or results focus ([5]); an ethics question was reported once ([23]) [candidate reports only]. The sources do not name STAR.
+- Style: one or two job fit interviews for every candidate, judged on problem solving, influence or results focus ([5]); an ethics question was reported once ([23]) [candidate reports only]. A March 2026 report and Capital One's page for AI and machine learning engineers both name STAR ([37], [6]).
 - Stories to have ready (the value match follows the evaluation report's story table, [3]):
   - Intellectually Rigorous: [Fine-Tuning] Patent classification at UC Berkeley Haas, with how you validated it.
   - Responsible: [Agentic] Human-in-the-loop LLM agent at Proptimal, told around the choice to let a deterministic engine compute every number.
@@ -103,7 +122,7 @@ Typical: 4 to 6 steps after the application: an online test and a recruiter call
 1. "New cards were due on the Discover network by the end of Q3 2026, with the whole base by Q1 2027. How is US Card data science handling the change in transaction data for fraud and authorization models?" [the network move; [17], [16]]
 2. "The posting covers marketing, acquisitions, underwriting and fraud. Which of these is this seat in, and what decision does the team's main model drive?" [the team description; [1]]
 3. "Do you model in Databricks and PySpark today? What do validation and model risk review look like before a model goes live?" [the stack in the posting; [1]]
-4. For the recruiter: "Which assessment applies here: the CodeSignal notebook, the take-home Data Science Challenge, or both?" [Capital One's interview page and an August 2026 report; [5], [25]]
+4. For the recruiter: "Which assessment applies here: the CodeSignal notebook, the take-home Data Science Challenge, or both? And is the technical round live SQL and Python, a code review, or a defense of the challenge?" [Capital One's interview page and reports from 2025 and 2026; [5], [25], [37], [38]]
 5. "I have read that team matching follows Power Day. How does matching work for this requisition?" [two reports; [24], [26]]
 
 ## Site topics to study for this job (More important)
@@ -111,30 +130,32 @@ Typical: 4 to 6 steps after the application: an online test and a recruiter call
 Study sheet for the job family: [Data scientist](../../site/prepare.html?job=data-sci)
 
 In order of importance:
-- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the statistics role play, in plain words.
-- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: overfitting, precision and recall, and data splits.
-- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: Power Day cases heavy on numbers.
-- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the 90-minute pandas notebook test.
-- More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: underwriting and fraud trade-offs, and what a score cutoff trades away.
-- More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the reported code review round.
-- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: the posting asks for a command-line interface, and one code review report had basic shell scripting.
+- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the statistics role play: a regression table, its p-value and R-squared read aloud, and multicollinearity.
+- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: every 2025 and 2026 case has arithmetic; its deeper guide has mental math practice.
+- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: overfitting, precision and recall, and data splits, plus two or more follow-ups on any model you name.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the 90-minute pandas notebook test, and live pandas wrangling.
+- More important: [SQL](../../site/subject.html?id=sql) `sql`: live SQL with window functions and joins in a March 2026 round, and SQL items in the 2026 question bank.
+- More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: the reported test is CodeSignal, and the site's CodeSignal section covers Capital One's data science test.
+- More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: the credit case: profit as revenue minus losses minus operating cost, and what a score cutoff trades away.
+- More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the code review: a Python class, a transformer and its tests.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a model's flaw, or a drop after launch, explained to a business partner.
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the Data Science Challenge, which Capital One still puts before Power Day.
+- More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the challenge defense, with a "why" for each choice, and one full model story.
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: failure, conflict and ambiguity stories in job fit, about one follow-up each.
+- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: the posting asks for a command-line interface, and code review reports include shell scripts.
+- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: pacing was the hard part, and one candidate lost 20 minutes to a notebook that did not load.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: find out which test applies, then practice that kind.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a model's flaw explained to a business partner.
-- More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the data challenge deep dive and one full model story, both reported.
-- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the Data Science Challenge, reported in several accounts, if it is assigned.
-- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: mistake and achievement questions are reported in job fit.
-- More important: [SQL](../../site/subject.html?id=sql) `sql`: named in the posting's stack; SQL-style merges in the test, and harder SQL in older reports.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Databricks is in the posting's stack: how to answer "have you used Databricks?" and tie it to your Spark work.
-- More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: PySpark is in the posting's stack; no reports either way.
+- More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: PySpark is in the posting's stack, and an undated Zhihu summary says a newer technical round may touch basic Spark.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: "why Associate?" and "why data science, after engineering titles?", both likely questions in the report.
 - Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: who earns what on a card payment, for the network move.
 - Less important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: AWS is in the posting, but no reported round asks about it; your AWS deployment story covers it.
-- Less important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: Capital One's analyst process, the nearest family on the site.
+- Less important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: Capital One's analyst process, the nearest family on the site; two of the reports here may be analyst loops.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: older reports mention easy puzzle-style coding; the data science test reported in 2025 and 2026 is pandas.
 
 Missing from the site:
-- Encoding categories (ordinal and one-hot) and fitting an encoder or scaler on the training data only (fit versus transform): a reported test topic ([25]); `ml` covers splits and leakage, but no subject covers encoding.
-- Multicollinearity: how to spot it (correlated features, unstable coefficients, variance inflation) and why it matters when you explain a model: reported in the statistics role play ([23]); no subject covers it.
+- Ordinal encoding, and fitting an encoder, an imputer or a scaler on the training data only (fit versus transform): a reported test topic ([25]) and a question bank topic ([39]); `stats` now shows category indicator columns in a regression, and `ml` covers splits and leakage, but no subject covers encoding in a pipeline or fit versus transform.
+- Tree ensembles: bagging (random forest) against boosting (XGBoost), how XGBoost handles missing values, and how to keep boosted trees from overfitting: reported follow-ups ([37]) and pooled Glassdoor snippets ([43]); `ml` covers overfitting in general, but no subject explains tree ensembles.
 
 ## Gaps and how to answer them (Less important)
 

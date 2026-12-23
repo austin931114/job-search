@@ -742,7 +742,7 @@
       a: "First I look at where the money goes. Is it many cheap calls, or a few very long ones? Often most of each prompt is the same every time: instructions, rules, examples. The provider can keep that part in a cache, and then it costs a tenth or less. Second, I look at the questions. Usually a large part is simple, and a small model answers those just as well for a fraction of the price. Hard cases still go to the better model. Third, not everything has to happen now. Summaries of old tickets can run at night as a batch, for half the price. And some cases need no model at all, because a simple rule gives the answer. I change one thing at a time and run the test set after each step, so I know what it does to quality. And I set a daily limit for each customer, because the worst bills come from a loop that nobody noticed.",
       basis: "sample",
       deep: [
-        "**Prices on 2026-12-22, per million tokens in and out.** Claude Opus 5.6: $4 and $20. Sonnet 5.6: $2 and $10. Haiku 5.5: from $0.10 and $0.50 [[claude_models]]. So the small one is about 20 times cheaper than Sonnet for short prompts.",
+        "**Prices on 2026-12-23, per million tokens in and out.** Claude Opus 5.6: $4 and $20. Sonnet 5.6: $2 and $10. Haiku 5.5: $0.10 and $0.50 for prompts up to 100,000 tokens, and $0.50 and $2.50 for longer prompts [[claude_models qb3_pricing]]. So the small one is about 20 times cheaper than Sonnet below that line, and 4 times cheaper above it.",
         "**Batch (as of December 2026).** Half price, up to 100,000 requests in one batch, most finish within an hour, and it ends after 24 hours [[claude_batch]].",
         "**Why output is expensive.** It costs five times the input here, and the model writes it one token after the other. The tokens it uses to think count as output too [[claude_think]]. Ask for short answers, and test a lower effort setting.",
         "**Limits count too.** AI services limit requests and tokens per minute [[claude_rl]]. A big first load can block your live users, so give it its own share or run it at night."
@@ -806,7 +806,7 @@
       ],
       s: "qb3_rules_ml qb3_sk_cv qb3_fs qb3_mlflow qb3_monitor qb3_bank",
       own: "one model or pipeline you put into use, and how you knew a month later that it still worked.",
-      see: "design#t-pipeline design#t-production aieng#t-d-monitor"
+      see: "design#t-pipeline design#t-production aieng#t-d-monitor aieng#t-d-recsys"
     }
   ]);
 })();

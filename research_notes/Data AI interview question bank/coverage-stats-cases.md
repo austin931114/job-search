@@ -544,3 +544,75 @@ Where things stand now:
   - The quick review says the 50,600 against 49,400 split has "a chi-square p of about 0.0001", while ab-pitfalls says 0.00015. Both round 0.000148. Using 0.00015 in both would be consistent.
   - analytics#st-sd gives the population standard deviation (0.7 and 6.9) without saying so. The sample formula gives 0.76 and 7.3.
   - The mulch loss leader in analytics#c-deals assumes one bag per buyer, 10,000 buyers. Saying so would make the 5.6% break-even easy to follow.
+
+## 6. Final, after the second pass (2026-12-23)
+
+The analytics guide had a second pass after section 5. It now has 37 topics and 61 drills; the seven new drills are added at the end, as analytics#p54 to analytics#p60, so the earlier drill numbers still hold. Everything that changed in `site/data/interview/analytics-*.js` since section 5 was read in full.
+
+How this pass was scored:
+
+- Every row that section 5 left Shallow was scored again, with the same rules; section 5 left no row Missing.
+- Covered rows stay Covered. All 118 items cited for them in sections 1 and 5 still exist on the site (checked by id).
+- No site file was changed.
+
+### Counts
+
+| | Covered | Shallow | Missing |
+|---|---|---|---|
+| Section 1 (first pass) | 31 | 81 | 13 |
+| Section 5 (after the analytics guide) | 108 | 17 | 0 |
+| **Final** | **123** | **2** | **0** |
+| Capital One rows (47), final | 45 | 2 | 0 |
+
+The 2 Shallow rows carry the tags stats-probability-bayes (5 Covered, 1 Shallow) and new:weighted-average-mix (1 Shallow). Every other tag is now fully Covered.
+
+### Rows that changed in this pass (15, all Shallow to Covered)
+
+| Q-ID | Items |
+|---|---|
+| ST-014 | analytics#st-bayes: the formula, with prior, posterior and likelihood, worked on the fraud table |
+| ST-021 | analytics#st-regression: hour of day as bands or a piecewise line, and the plot of the residuals against the hour that shows the problem |
+| ST-029 | analytics#p54 (sketch from the signs of f' and f''), analytics#p40 |
+| ST-032 | analytics#p39: what each part of ARIMA does, when it fits, and what a random forest is good and bad at |
+| ST-042 | analytics#ab-design: ads ranking checked offline (AUC, calibration), then online with metrics for users, advertisers and the platform, plus the shared-budget catch |
+| ST-052 | analytics#ab-network: the ICC from past data with a one-way ANOVA (worked), and a contamination check |
+| ST-059 | analytics#pr-notest: recommendations checked on past data, a popular list for new users, and a holdout |
+| ST-080 | analytics#pr-case: say first whether you judge one feature, one screen or the whole app, with a main metric for each |
+| ST-088 | analytics#pr-case, follow-up 3: pick the goal from where non-subscribers meet the feature |
+| ST-099 | analytics#c-cannibal: keep both burgers or replace beef (worked), and a price for a target margin; analytics#p59 |
+| ST-104 | analytics#c-return: when the buyer is a government, and the lowest contract price that still earns 10% |
+| ST-107 | analytics#c-income: season pass holders against single visitors, and whether to sell more passes; analytics#p60 |
+| ST-108 | analytics#c-capacity: what one ride-sharing trip earns, and driver utilization; analytics#p56 |
+| ST-111 | analytics#c-ev: the lowest price at which to sell; analytics#p58 |
+| ST-114 | analytics#c-capacity: what one grocery order earns, prices by region, and growth; analytics#p57 |
+
+### Rows still not Covered (2, both Shallow)
+
+- **ST-019 (a probability case built on charts, Capital One senior data analyst).** analytics#c-ev now does Bayes on chart shares, but it gives the bars as a table. No item draws a chart to read, so there is no practice with axes, stacked bars, or shares against counts.
+- **ST-094 (a weighted average case with graphs, the same Capital One report).** This is the same gap. The weighted average is taught on a table (analytics#c-ev) and a bar chart described in words (analytics#p55), but no item draws a chart. An exercise with a drawn chart in `site/data/scen/mc.js` (which already draws charts, as in ae-m01), tagged analyst, would close both rows.
+
+### Notes on Covered rows that are now resolved
+
+- ST-037: analytics#ab-design names the minimum detectable effect and defines it. It also shows the MDE you get from a given sample, and the power when the true effect is below the MDE.
+- ST-071: analytics#pr-success ("When the outcome arrives months later") and analytics#c-card (four past vintages, a leading indicator, and how long the test runs) cover outcomes that arrive months later.
+- The three small wording fixes from section 5 are made:
+  - the quick review now says p is about 0.00015;
+  - analytics#st-sd says it uses the population formula and gives the sample one;
+  - the mulch loss leader states one bag per buyer.
+- Still open from section 4, outside this guide: the two out-of-date evidence lines in ana-stats, and the timing assumption in cs-06.
+
+### Checks on the new text
+
+- **Numbers checked by hand and found right:**
+  - the burger choices ($48,000, $44,000 and $30,500, a gap of $13,500) and the $15.42 price for a 40% margin;
+  - $45.80 a MWh;
+  - the chart case (68%, then 62.5% of non-renewers on monthly plans);
+  - the trip ($2.30 to the platform, $28.13 an hour to the driver, 62.5% utilization, $33.75 at 3 trips);
+  - the order ($4.20; $1.20 where delivery costs $11; a fee of $8 or a basket of about $74; about 23,800 orders to cover $100,000);
+  - the season pass ($49.5M, $18.75 a visit, +$10 and -$200);
+  - the vintages (ratios about 2.5, correlation 0.995, about 13,500 accounts per group);
+  - the MDE (1.2 and 0.6 points, and 29% power at half the MDE);
+  - the ICC (mean square 4.58 between cities, 0.42, ICC about 0.14);
+  - the sample standard deviations (0.76 and 7.3);
+  - drills p54 to p60 (x^3 - 3x; 4.5% and 44%; $32 and 67%; $1.60 and a $6.40 fee; $4.8M; $12; 500,000 visit days and $20.4M).
+- **Source checked:** the CFPB page on disputing a credit report says the company that supplied the information generally must investigate and respond within 30 days, as analytics#pr-success says.

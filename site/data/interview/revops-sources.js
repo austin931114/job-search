@@ -104,6 +104,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb4_ms_ttc: { g: DOCS, t: "Microsoft Support: split text into columns with the Convert Text to Columns Wizard", u: "https://support.microsoft.com/en-us/office/split-text-into-different-columns-30b14928-5550-41f5-97ca-7a3e9c363ed7" },
       qb4_ms_text: { g: DOCS, t: "Microsoft Support: the TEXT function", u: "https://support.microsoft.com/en-us/excel/functions/text-function" },
       qb4_ms_cf: { g: DOCS, t: "Microsoft Support: use formulas to apply conditional formatting", u: "https://support.microsoft.com/en-us/office/use-formulas-to-apply-conditional-formatting-fed60dfa-1d3f-4e13-9ecb-f1951ff89d7f" },
+      qb4_ms_refs: { g: DOCS, t: "Microsoft Support: relative, absolute and mixed references, such as $B4", u: "https://support.microsoft.com/en-us/office/switch-between-relative-absolute-and-mixed-references-dfec08cd-ae65-4f56-839e-5f0d8d0baca9" },
       qb4_ms_minifs: { g: DOCS, t: "Microsoft Support: the MINIFS function", u: "https://support.microsoft.com/en-us/excel/functions/minifs-function" },
       qb4_ms_maxifs: { g: DOCS, t: "Microsoft Support: the MAXIFS function", u: "https://support.microsoft.com/en-us/excel/functions/maxifs-function" },
       qb4_ms_macro: { g: DOCS, t: "Microsoft Support: automate tasks with the Macro Recorder", u: "https://support.microsoft.com/en-us/office/automate-tasks-with-the-macro-recorder-974ef220-f716-4e01-b015-3ea70e64937b" },
