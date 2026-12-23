@@ -12,7 +12,7 @@ Reports from 2024 to 2026 describe 4 to 6 rounds over about 2 to 5 weeks: recrui
 ### Cited Findings
 - The posting is live on Socure's Ashby board, published 2026-12-22 per the Ashby API (the evaluation report read 2026-12-21), department "Commercial", primary location "Hub - New York", hybrid two days a week (Tuesday and Wednesday) at a hub (as of 2026-12-23; [Ashby API](https://api.ashbyhq.com/posting-api/job-board/socure), [posting](https://jobs.ashbyhq.com/socure/095be3e2-8fbc-49c6-84cb-1d765d0a8576)).
 - A Glassdoor reviewer says Socure follows "a standard four-round interview process" starting with an HR call `[candidate reports only]`; undated snippet (search run 2026-12-23; [Glassdoor](https://www.glassdoor.com/Interview/Socure-Interview-Questions-E1627708.htm)).
-- May 2024 report: technical interview with a data scientist, behavioral with a lead, a panel of four where the candidate presented a take-home, then a final interview with a VP `[candidate reports only]` (older source; [Glassdoor](https://www.glassdoor.com/Interview/Socure-Interview-E1627708-RVW42595760.htm), snippet).
+- May 2024 report: technical interview with a data scientist, behavioral with a lead, a panel of four where the candidate presented a take-home, then a final interview with a VP `[candidate reports only]` (older source; search snippet from a result set of Socure review pages such as [RVW42595760](https://www.glassdoor.com/Interview/Socure-Interview-E1627708-RVW42595760.htm) and [RVW92174355](https://www.glassdoor.com.au/Interview/Socure-Interview-E1627708-RVW92174355.htm); which page holds this review is not confirmed).
 - November 2025 report: the last round was billed as behavioral but became ML case studies; no feedback after four weeks `[candidate reports only]` ([Glassdoor](https://www.glassdoor.com/Interview/Socure-Interview-Questions-E1627708.htm), snippet).
 - Glassdoor snippets put the data scientist process at about 2 to 4 weeks; several candidates said they were ghosted after strong interviews, others praised the interviewers `[candidate reports only]` (reports dated 2022 to 2025 per the search summary; [Glassdoor](https://www.glassdoor.com/Interview/Socure-Interview-Questions-E1627708.htm)).
 - PracHub's guide lists six stages (HR screen, technical screen, hiring manager, take-home, panel presentation, leadership call), all marked unconfirmed, built from 5 candidate summaries dated 2024-07, 2024-10, 2025-01, 2025-02 and 2026-10 (updated 2026-09-24; [PracHub](https://prachub.com/interview-guide/socure-data-scientist-interview-questions-guide-2026)).
@@ -155,7 +155,7 @@ No citizenship or clearance risk. The risks are a live SQL and Python screen tha
 
 ### Cited Findings
 - No clearance or citizenship line (report, 2026-12-22).
-- Hybrid: Tuesday and Wednesday at a hub; the Tysons hub is about 23 miles away; travel up to about 30% (report and posting, 2026-12-22).
+- Hybrid: Tuesday and Wednesday at a hub; the nearest is Tysons, Virginia; travel up to about 30% (report and posting, 2026-12-22).
 - A medium Python problem and a PySpark surprise in the technical screen; a final that turned into ML case studies; ghosting `[candidate reports only]` (section 1 and 2 sources).
 - Fraud and identity experience is "strongly preferred" (posting, 2026-12-22).
 

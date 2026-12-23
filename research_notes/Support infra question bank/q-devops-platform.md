@@ -70,6 +70,10 @@ Blocked or empty:
 | DEV-42 | Docker CMD versus ENTRYPOINT. | DevOps engineer | Siemens | technical | 2026-10 | medium | [S5](#s5) | browser | docker |
 | DEV-43 | How do you monitor a Kubernetes cluster, and how does Kubernetes load balancing work? | DevOps engineer | Siemens | technical | 2026-10 | medium | [S5](#s5) | browser | k8s, obs, net-lb |
 | DEV-44 | Explain Jenkins architecture. | DevOps engineer | Siemens | technical | 2026-10 | medium | [S5](#s5) | browser | cicd |
+| DEV-45 | Kubernetes platform basics: OIDC and RBAC, workload identity on AWS, Terraform versus Helm, controller versus operator. | Platform engineer (10 years) | NVIDIA | technical | 2026-10 | leetcode | [S6](#s6) | browser | k8s, auth, iac |
+| DEV-46 | Design a cluster platform: shared versus dedicated clusters, multi-tenancy, quotas, NetworkPolicy, upgrades, Terraform state. Follow-ups: why, what if it fails, how does it scale? | Platform engineer (10 years) | NVIDIA | technical | 2026-10 | leetcode | [S6](#s6) | browser | k8s, design, iac |
+| DEV-47 | Troubleshooting: resource requests and limits, QoS classes, pod eviction, and enforcing resource policies. | Platform engineer (10 years) | NVIDIA | technical | 2026-10 | leetcode | [S6](#s6) | browser | k8s, ts-method |
+| DEV-48 | GitOps scenarios: managing many clusters with Argo CD or Flux, drift, Helm, developer self-service. | Platform engineer (10 years) | NVIDIA | technical | 2026-10 | leetcode | [S6](#s6) | browser | k8s, cicd, iac |
 
 
 ## 3. Older, not counted
