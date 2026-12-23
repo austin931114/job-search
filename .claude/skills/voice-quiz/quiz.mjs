@@ -2,8 +2,9 @@
 // Voice quiz over the practice site's question bank, for the voice-quiz skill (SKILL.md next to this file).
 // It picks questions the way the site does, prints one at a time without its answer, grades the letter the learner
 // says, and records each answer in the site's answer log, so the missed and due lists on study.html update.
-// Answers go to POST /api/answers of a running serve.js, or, when none answers, are appended to the log file
-// (ANSWERS_FILE, else private/answers.jsonl, which .gitignore keeps out of git). Node 18 or later, no packages.
+// Answers go to the log file named by --log or ANSWERS_FILE when one is set (and no --server or QUIZ_SERVER is), else to
+// POST /api/answers of a running serve.js, else to private/answers.jsonl, which .gitignore keeps out of git.
+// Node 18 or later, no packages.
 //
 //   node quiz.mjs find <words>                 subject, job and topic ids that match the words
 //   node quiz.mjs start [choice] [options]     choose the questions and show the first one
@@ -88,7 +89,41 @@ function subjectOf(D, qid) {
 function plain(s) { return String(s == null ? '' : s).replace(/`([^`]+)`/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/<[^>]+>/g, ''); }
 
 // ------------------------------------------------------------------ the answer log: server first, then the file
-const SERVER = String(opt.server || process.env.QUIZ_SERVER || 'http://localhost:8080').replace(/\/+$/, '');
+const SERVER = String((opt.server !== true && opt.server) || process.env.QUIZ_SERVER || 'http://localhost:8080').replace(/\/+$/, '');
+// A log file named on purpose wins over the default server, so a test run never reaches the owner's running site.
+const SERVER_SET = !!((opt.server && opt.server !== true) || process.env.QUIZ_SERVER);
+// A path inside the repository relative to it, any other one in full.
+function where(f) { const r = path.relative(ROOT, f); return r && !r.startsWith('..') && !path.isAbsolute(r) ? r : f; }
+// Full addresses of a site page: this computer first, then this computer's Wi-Fi addresses for an iPad.
+function pageLinks(server, rel) {
+  const out = [server + '/site/' + rel];
+  let u = null; try { u = new URL(server); } catch (e) { /* not an address */ }
+  if (u && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(u.hostname)) {
+    Object.values(os.networkInterfaces()).forEach((l) => (l || []).forEach((a) => {
+      if ((a.family === 'IPv4' || a.family === 4) && !a.internal && !a.address.startsWith('169.254.')) out.push(u.protocol + '//' + a.address + (u.port ? ':' + u.port : '') + '/site/' + rel);
+    }));
+  }
+  return out;
+}
+function printLinks(server, rel) {
+  const l = pageLinks(server, rel);
+  console.log('On this computer: ' + l[0]);
+  l.slice(1).forEach((x) => console.log('On the iPad (same Wi-Fi, while serve.js runs): ' + x));
+}
+// A question's importance tag. With role all, the tag only when every role agrees (impFor), or the highest one (impBest).
+function impFor(q, role) {
+  const m = q.imp || {};
+  if (role !== 'all') return m[role] || '';
+  const v = Object.values(m).filter((x, i, a) => a.indexOf(x) === i);
+  return v.length === 1 ? v[0] : '';
+}
+function impBest(q, role) {
+  const m = q.imp || {};
+  if (role !== 'all') return m[role] || '';
+  const v = Object.values(m);
+  return ['more', 'less', 'skip'].filter((x) => v.indexOf(x) >= 0)[0] || '';
+}
+function cut(t, n) { t = plain(t); if (t.length <= n) return t; const s = t.slice(0, n); return s.slice(0, Math.max(s.lastIndexOf(' '), n - 20)) + '...'; }
 async function serverUp(server) {
   try {
     const r = await fetch(server + '/api/answers', { method: 'HEAD', signal: AbortSignal.timeout(1500) });
@@ -128,7 +163,7 @@ async function send(s, entry) {
   keep.forEach((k) => { if (entry[k] !== undefined) line[k] = entry[k]; });
   fs.mkdirSync(path.dirname(s.file), { recursive: true });
   fs.appendFileSync(s.file, JSON.stringify(line) + '\n');
-  return 'recorded in ' + path.relative(ROOT, s.file);
+  return 'recorded in ' + where(s.file);
 }
 
 // ------------------------------------------------------------------ session file (outside the repository)
@@ -141,7 +176,7 @@ async function flush(s) {
   if (!s.staged) return '';
   const st = s.staged; s.staged = null;
   const how = await send(s, st.entry);
-  s.results.push({ id: st.entry.id, ok: st.entry.ok, guess: !!st.entry.guess, conf: st.entry.conf || '', repeat: !!st.entry.repeat, how });
+  s.results.push({ id: st.entry.id, ok: st.entry.ok, guess: !!st.entry.guess, conf: st.entry.conf || '', repeat: !!st.entry.repeat, chosen: st.entry.chosen, how });
   save(s);
   return how;
 }
@@ -152,10 +187,10 @@ function showQuestion(D, s) {
   if (!item) { console.log('No more questions. Run: end'); return; }
   const q = D.byId[item.id];
   if (!q) { console.log('Question ' + item.id + ' is no longer in the bank. Run: skip'); return; }
-  const firsts = s.queue.filter((x) => !x.repeat).length;
+  const firsts = s.queue.filter((x) => !x.repeat).length, reps = s.queue.filter((x) => x.repeat).length;
   const sub = item.subject && D.subjects[item.subject] ? D.subjects[item.subject].name : '';
-  const imp = q.imp && (q.imp[s.role] || (s.role === 'all' && Object.values(q.imp)[0]));
-  console.log((item.repeat ? 'Again, a question you missed (' + (s.idx + 1) + ' of ' + s.queue.length + ')' : 'Question ' + (s.idx + 1) + ' of ' + firsts) +
+  const imp = impFor(q, s.role);
+  console.log((item.repeat ? 'Again, missed question ' + s.queue.slice(0, s.idx + 1).filter((x) => x.repeat).length + ' of ' + reps : 'Question ' + (s.idx + 1) + ' of ' + firsts) +
     ' [id ' + q.id + ']' + (sub ? ', subject: ' + sub : '') + ', topic: ' + (D.topics[q.t] || q.t) + (imp ? ', ' + (imp === 'more' ? 'More important' : imp === 'less' ? 'Less important' : 'Can skip') : '') + '.');
   console.log('');
   console.log('ASK FIRST, WITHOUT THE OPTIONS:');
@@ -202,13 +237,14 @@ async function start() {
   const s = { root: ROOT, role, label: label.join(' + '), server: SERVER, dryRun: !!opt['dry-run'], log: opt.log && opt.log !== true ? String(opt.log) : '',
     interviewAt: opt.interview ? new Date(String(opt.interview)).getTime() : 0, startedAt: Date.now(), idx: 0, queue: [], results: [], staged: null };
   if (opt.interview && !s.interviewAt) fail('Cannot read the interview time "' + opt.interview + '". Write it like 2026-12-25T14:00.');
-  s.target = (await serverUp(SERVER)) ? 'server' : 'file';
+  s.target = !SERVER_SET && (s.log || process.env.ANSWERS_FILE) ? 'file' : (await serverUp(SERVER)) ? 'server' : 'file';
   s.file = s.target === 'file' ? logFile(s) : null;
 
   // States from the shared log, with the same rules as study.html (site/learn/review.js).
   const log = await readLog(s);
   const st = Learn.states(log, { ids: D.byId, now: Date.now(), interviewAt: s.interviewAt || undefined });
   let chosen = pool.filter((id) => !(opt['no-exhibits'] && D.byId[id].x));
+  // --imp more with role all keeps a question that any role tags More important.
   if (opt.imp && opt.imp !== true) chosen = chosen.filter((id) => { const m = D.byId[id].imp || {}; return role === 'all' ? Object.values(m).indexOf(String(opt.imp)) >= 0 : m[role] === String(opt.imp); });
   const L = Learn.lists(st, chosen);
   const redo = Learn.redo(st, chosen, { interviewAt: s.interviewAt || undefined });
@@ -220,7 +256,7 @@ async function start() {
     chosen = redo.concat(chosen).filter((id, i, a) => want[id] && a.indexOf(id) === i);
   } else {
     // Missed and due first, then new questions (More important first), then the rest.
-    const rank = (id) => { const m = D.byId[id].imp || {}; const t = role === 'all' ? (Object.values(m)[0] || '') : (m[role] || ''); return t === 'more' ? 0 : t === 'less' ? 2 : t === 'skip' ? 3 : 1; };
+    const rank = (id) => { const t = impBest(D.byId[id], role); return t === 'more' ? 0 : t === 'less' ? 2 : t === 'skip' ? 3 : 1; };
     const fresh = L.unseen.slice().sort((a, b) => rank(a) - rank(b));
     const rest = L.learning.concat(L.mastered).filter((id) => redo.indexOf(id) < 0);
     chosen = redo.concat(fresh, shuffle(rest)).filter((id, i, a) => a.indexOf(id) === i && chosen.indexOf(id) >= 0);
@@ -235,7 +271,8 @@ async function start() {
   const counts = { missed: 0, due: 0, unseen: 0, other: 0 };
   chosen.forEach((id) => { const x = st[id]; if (!x || !x.n) counts.unseen++; else if (x.status === 'missed') counts.missed++; else if (x.due || (x.short && x.short.due)) counts.due++; else counts.other++; });
   console.log('Quiz: ' + s.label + '. ' + chosen.length + ' questions: ' + counts.missed + ' missed before, ' + counts.due + ' due again, ' + counts.unseen + ' new' + (counts.other ? ', ' + counts.other + ' seen and right' : '') + '.');
-  console.log('Answers: ' + (s.dryRun ? 'not recorded (dry run)' : s.target === 'server' ? 'sent to ' + s.server + '/api/answers' : s.file ? 'written to ' + s.file : 'NOT recorded (no server, no log file)') + '. Role: ' + role + '.' +
+  console.log('A miss or a guess comes back once at the end, so the quiz can run longer than ' + chosen.length + '. Run end to stop at any time.');
+  console.log('Answers: ' + (s.dryRun ? 'not recorded (dry run)' : s.target === 'server' ? 'sent to ' + s.server + '/api/answers' : s.file ? 'written to ' + where(s.file) : 'NOT recorded (no server, no log file)') + '. Role: ' + role + (role === 'all' ? ' (name one with --role to see its tags)' : '') + '.' +
     (s.interviewAt ? ' Interview: ' + new Date(s.interviewAt).toString().slice(0, 21) + (Learn.isShortNotice(s.interviewAt) ? ' (short schedule on).' : ' (more than 48 hours away: day schedule).') : ''));
   console.log('');
   showQuestion(D, s);
@@ -287,12 +324,15 @@ async function answer() {
   const others = item.order.filter((i) => q.a.indexOf(i) < 0 && picked.indexOf(i) < 0 && W[i]);
   if (others.length) console.log('The other options, only if asked: ' + others.map((i) => L(i) + ': ' + plain(W[i])).join(' | '));
   if (q.s) console.log('Source: ' + q.s);
-  console.log('Progress: ' + (s.idx + 1) + ' of ' + s.queue.length + ' asked. The answer is recorded when you run next, skip or end.');
+  const firsts = s.queue.filter((x) => !x.repeat).length, reps = s.queue.filter((x) => x.repeat).length;
+  console.log('Progress: ' + (item.repeat ? 'missed question ' + s.queue.slice(0, s.idx + 1).filter((x) => x.repeat).length + ' of ' + reps + ' asked again'
+    : (s.idx + 1) + ' of ' + firsts + ' questions' + (reps ? ', then ' + reps + ' missed to ask again' : '')) + '. The answer is recorded when you run next, skip or end.');
 }
 async function recallMissed() {
   const s = load(); if (!s || !s.staged) fail('No answer is waiting to be recorded.');
   const e = s.staged.entry;
-  if (!e.guess) {
+  if (e.guess) { console.log('Already counted as missed: it was a guess, so it comes back at the end and stays on the redo list.'); return; }
+  {
     e.guess = true; e.conf = 'guess';
     const item = s.queue[s.staged.idx];
     if (e.ok && item && !item.repeat && !s.queue.slice(s.staged.idx + 1).some((x) => x.id === e.id && x.repeat)) s.queue.push({ id: e.id, subject: item.subject, order: shuffle(item.order), repeat: true });
@@ -344,7 +384,14 @@ async function end() {
   const missed = c.firsts.filter((r) => !r.ok || r.guess), sureWrong = c.firsts.filter((r) => !r.ok && r.conf === 'sure');
   const notSent = s.results.filter((r) => /^NOT/.test(r.how));
   console.log('Done: ' + s.label + '. ' + c.right + ' of ' + c.n + ' right without guessing.');
-  if (sureWrong.length) console.log('Wrong although sure (read these twice): ' + sureWrong.map((r) => plain(D.byId[r.id] ? D.byId[r.id].q : r.id).slice(0, 90)).join(' | '));
+  if (sureWrong.length) {
+    console.log('Wrong although sure (have them say the right answer back once more):');
+    sureWrong.forEach((r) => {
+      const q = D.byId[r.id]; if (!q) return;
+      const said = (r.chosen || []).filter((i) => q.a.indexOf(i) < 0).map((i) => '"' + cut(q.o[i], 90) + '"').join(' and ');
+      console.log('- ' + r.id + ': the answer is ' + q.a.map((i) => '"' + cut(q.o[i], 110) + '"').join(' and ') + (said ? ', not ' + said : '') + '.');
+    });
+  }
   if (missed.length) console.log('To answer again: ' + missed.map((r) => r.id).join(', '));
   // When they come back, by the same rules as the site.
   const log = await readLog(s);
@@ -355,7 +402,7 @@ async function end() {
     console.log(times.length ? 'Short schedule: the first of these comes back at ' + new Date(times[0]).toTimeString().slice(0, 5) + ', the last at ' + new Date(times[times.length - 1]).toTimeString().slice(0, 5) + '. Run the quiz with --due --interview ' + new Date(s.interviewAt).toISOString().slice(0, 16) + ' then.'
       : 'Short schedule: nothing from this quiz comes back before the final review.');
   } else if (missed.length) console.log('The missed ones stay on study.html until you answer them right in a later session.');
-  if (missed.length) console.log('On the iPad: site/quiz.html?ids=' + missed.map((r) => r.id).join(',') + '&start=1');
+  if (missed.length) { console.log('To redo them on the quiz page:'); printLinks(s.server || SERVER, 'quiz.html?ids=' + missed.map((r) => r.id).join(',') + '&start=1'); }
   if (notSent.length) console.log('WARNING: ' + notSent.length + ' answers were not recorded: ' + notSent[0].how);
   fs.rmSync(SESSION, { force: true });
 }
@@ -454,7 +501,8 @@ function endTalk(s) {
   console.log('Done: ' + firsts.filter((r) => r.rated === 'got').length + ' of ' + firsts.length + ' said fully.');
   if (weak.length) {
     console.log('Say these again later today:');
-    weak.forEach((r) => console.log('- ' + spoken(r.q) + ' (' + r.rated + '; site/interview.html?guide=' + r.id.split('#')[0] + '#t-' + r.id.split('#')[1].split(':')[0] + ')'));
+    weak.forEach((r) => console.log('- ' + spoken(r.q) + ' (' + r.rated + '; ' + pageLinks(SERVER, 'interview.html?guide=' + r.id.split('#')[0] + '#t-' + r.id.split('#')[1].split(':')[0])[0] + ')'));
+    console.log('On the iPad, use the address serve.js prints instead of localhost.');
   }
   fs.rmSync(SESSION, { force: true });
 }
