@@ -14,7 +14,7 @@
 - This is a product owner job and a builder job in one. One half is discovery, user stories, backlog and adoption; the other is Python, SQL, LLM APIs, tool calling and testing agents (as of 2026-09-17; [1]). Expect both halves in the same loop [inferred from JD].
 - No report covers this title. Manassas engineers report a recruiter, a manager round of 30 minutes or more, then a technical panel of team members, about 4 weeks in all (as of 2025-04; [13] [14]) [candidate reports only, 2 of 13]. Micron tells students that some roles add a technical assessment (as of 2026-11-25; [2]), so ask the recruiter whether one comes first.
 - The one case to practice: a business team (finance or supply chain) says "we want an AI assistant". Turn that into users, a first version, a test set, an adoption measure and a rollout plan [inferred from JD].
-- Biggest gap: no semiconductor background and no product owner title (report 002). Honest answer: you owned product decisions as technical lead and product owner at Proptimal, and you have learned how Micron's memory is made and sold (see Gaps).
+- Biggest gap: no semiconductor background, and no product you owned through launch and adoption, because Proptimal is pre-launch (report 002). Honest answer: you owned product decisions as technical lead and product owner at Proptimal, and you have learned how Micron's memory is made and sold (see Gaps).
 - For "why Micron": Micron says its AI spending paid back more than 10 times in fiscal 2026, and AI spending will grow several fold in fiscal 2027 (as of 2026-12-17; [4]).
 - The posting is 97 days old. In the recruiter call, ask whether the team or the scope has changed since it opened (as of 2026-12-23; [1]).
 
