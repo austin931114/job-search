@@ -185,7 +185,7 @@
       },
       why: "Your Associate Delivery Consultant, AI/ML application at AWS is live, and AWS's general description promises both parts, though only 2 of 9 ProServe candidate reports in an earlier note mentioned an online test. [[aws_hire coverage_fde]]",
       more: [
-        "**AI tools.** Amazon asks candidates to confirm that they won't use unauthorized tools in interviews or assessments [[nbc_amazon]]. Its software engineer test has had a built-in AI assistant since January 2026, but no page says that the support or consultant tests do [[amazon_ai]].",
+        "**AI tools.** Amazon asks candidates to confirm that they won't use unauthorized tools in interviews or assessments [[nbc_amazon]]. In January 2026 Amazon said that it had reimagined its software engineer test so that candidates can work with an AI assistant. It gave no start date, and no page says that the support or consultant tests have one [[amazon_ai]].",
         "**The formats Amazon lists:** a written exercise, a HackerRank assessment, the Workstyle Assessment and the SDE II online assessment. HireVue is limited to some roles in Europe, the Middle East and Africa. [[amazon_faq]]",
         "**Set the depth from AWS's own lists.** For support profiles, the Cloud Support Associate skills map. For data profiles, the four domains of the Data Engineer Associate exam, weighted 34, 26, 22 and 18 percent. [[aws_skills dea_guide]]"
       ],

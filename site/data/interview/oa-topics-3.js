@@ -18,7 +18,7 @@
           ["Clipboard", "AI tools encouraged in the take-home [[clip_job]]"],
           ["Coinbase", "Engineering: an AI-assisted coding test since March 2026, and AI and documentation allowed in live coding [[cb_prepfully cb_blog_ai]]"],
           ["Appian", "Restricted in live interviews and assessments unless Appian says otherwise. Some assessments include AI by design, announced ahead [[appian_job]]"],
-          ["Amazon", "No generative AI in interviews unless explicitly permitted. The software engineer test has a built-in assistant [[itpro amazon_ai]]"],
+          ["Amazon", "No generative AI in interviews unless explicitly permitted. Its reimagined software engineer test lets candidates work with an AI assistant [[itpro amazon_ai]]"],
           ["Twilio", "No AI that writes or feeds answers in live interviews. Assessments done on your own. Disclose AI that shaped your writing, code or design [[twilio_ai]]"],
           ["Salesforce and Microsoft", "Your own work and skills, unless explicitly permitted [[sf_tips ms_tips]]"],
           ["Bold Orange and Micron", "Suspected AI use ends the candidacy. Using AI to fabricate qualifications disqualifies [[boldorange micron_job]]"],

@@ -332,7 +332,7 @@ window.SUBJECTS = [
     { id: 'quality', name: 'Data quality', can: 'Check that data arrived, that it is complete, and that the total is right.',
       read: 'bi#quality dataeng#monitor dataeng#contracts', cases: 'bi#s-green bi#s-3pct', topics: 'pipelines dbt', find: 'fresh|\\btests?\\b|not_null|unique|zero rows|missing|quality' },
     { id: 'pipes', name: 'Data pipelines: load, schedule, repair', can: 'Design a daily load that can run twice without harm, and handle late rows.',
-      read: 'design#pipeline design#batch dataeng#daily dataeng#cdc dataeng#airflow dataeng#flaky dataeng#temporal dataeng#answer dataeng#active dataeng#clicks dataeng#platform', deeper: 'dai-pipe', cases: 'support#s-load support#s-flood', all: 'pipelines' },
+      read: 'design#pipeline design#batch dataeng#daily dataeng#cdc dataeng#airflow dataeng#flaky dataeng#temporal dataeng#answer dataeng#active dataeng#clicks dataeng#platform dataeng#docs', deeper: 'dai-pipe', cases: 'support#s-load support#s-flood', all: 'pipelines' },
     { id: 'stream', name: 'Spark, Kafka and Hadoop', can: 'Explain a shuffle, a skewed key and a consumer that falls behind.',
       read: 'sup-spark sup-hadoop dataeng#spark dataeng#kafka dataeng#trending', deeper: 'dai-strm sup-bd sup-ch-hadoop sup-ch-spark', cases: 'support#s-skew support#s-lag', all: 'spark hadoop streaming bigdata' },
     { id: 'warehouse', name: 'Warehouses: speed and cost', can: 'Say why a query is slow or expensive in Snowflake, BigQuery or Redshift, and what you would change.',

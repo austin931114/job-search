@@ -370,3 +370,8 @@ Render test:
 - Pages viewed: subject.html?id=lambda and guide.html#sup-ch-apifault.
 - The chains, callouts, follow-up boxes and links render, and the console shows no errors.
 - No answers were written, and the server is stopped.
+
+## Corrections after the second review, 2026-12-23
+
+- sup-ch-lambda: "Function times out during Init phase (Sandbox.Timedout)" is a heading in the Lambda troubleshooting guide, not the logged text. The caller gets "Task timed out after N seconds". Source: https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.html
+- "Cold starts: what are your options?" is now More important, because cold starts are in study-first topic 8 of research/43.

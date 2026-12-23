@@ -177,3 +177,9 @@ No problems found.
 ```
 
 The first run said `data/picks.js: out of date`; another session had changed data at the same time. After `node tools/subject-picks.js` ran again, the check passed.
+
+## Corrections after the second review, 2026-12-23
+
+- sup-ch-route: the local route is not always used for addresses inside the VPC. A route for a whole subnet's range can point to a NAT gateway, a network interface or a Gateway Load Balancer endpoint, and the local route's target can be replaced. Source: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html
+- sup-ch-ec2: three status checks run on every instance: system, instance and attached EBS (StatusCheckFailed_AttachedEBS, Nitro instances). Source: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
+- "VPC endpoints, and the bucket policy that locks everyone out" is now More important, because endpoints are in study-first topic 13 of research/43.

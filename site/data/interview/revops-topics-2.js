@@ -168,7 +168,7 @@
       group: "crm",
       imp: "less",
       title: "Leads, contacts, accounts and opportunities",
-      terms: ["lead-conversion", "account-hierarchy", "external-id"],
+      terms: ["lead-conversion", "account-hierarchy", "sf-external-id"],
       see: "design#t-crm",
       what: "A **lead** is a person who may become a customer but hasn't been qualified yet. An **account** is a company, a **contact** is a person at it, and an **opportunity** is a possible deal with an amount, a stage and a close date. Converting a qualified lead creates or matches an account and a contact, and also an opportunity unless the seller says not to. [[sf_convert sf_leadconvert]]",
       table: {
@@ -292,7 +292,7 @@
       group: "crm",
       imp: "more",
       title: "Bulk changes without breaking production",
-      terms: ["upsert", "external-id", "dry-run", "idempotent", "sandbox"],
+      terms: ["upsert", "sf-external-id", "dry-run", "idempotent", "sandbox"],
       see: "design#t-idempotency design#t-sync se#t-sfdc",
       what: "Changing thousands of records at once is where operations does the most damage. A safe bulk change has a **backup**, a **dry run** that shows what would change, a small first batch, and a way to **undo**. A job that runs every night must give the same result when it runs twice.",
       table: {

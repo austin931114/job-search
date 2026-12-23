@@ -213,3 +213,10 @@ An earlier run in this session, before those files appeared, ended with 1 proble
 - The tags (More or Less important) follow the bank scores and the deployment question reports; a low report count does not prove a topic is untested.
 - The `when` minutes on each section are estimates.
 - No research note was written for these chains; the sources are inline in each chain.
+
+## Corrections after the second review, 2026-12-23
+
+- sup-chd-cfn, "UPDATE_ROLLBACK_FAILED", Follow-up 2, and quiz chd-04: in ResourcesToSkip, NestedStackName is the nested stack's own name from its stack ID or ARN (such as WebInfra-Storage-Z2VKC706XKXT), not its logical ID in the parent template. A logical ID alone skips the nested stack resource itself, and only when that stack is in DELETE_IN_PROGRESS, DELETE_COMPLETE or DELETE_FAILED. The quiz key is now Root-Messaging-1A2B3C4D5E6F.Queue, and Messaging.Queue is a wrong option. Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html
+- sup-chd-ecs: describe-tasks returns stopped tasks for at least one hour, the same window as the console, so the CLI gives no extra time. Older failures need an EventBridge rule that keeps task state change events. Source: https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeTasks.html
+- sup-chd-ecs, Follow-up 1: half the desired count, from 3 to 200, is the default circuit breaker threshold (BOUNDED_PERCENT, 50). UNBOUNDED_PERCENT and COUNT change it, and resetOnHealthyTask (default true) resets the count. Source: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html
+- sup-chd-terraform, "Infrastructure as code for many teams": the StackSets follow-up was a sideways step and is now a link to "StackSets: one template, many accounts and Regions" in sup-dep-cfn.

@@ -106,7 +106,7 @@
     { level: "hard", imp: "less", q: "Temporal workflow code reads the clock directly. What breaks?",
       a: "On replay, the workflow runs again from its history and can make a different decision. Workflow code must be deterministic, so outside calls belong in activities, whose results are recorded. [[tmp_wf]]" },
     { level: "hard", imp: "more", q: "A volume check compares today with yesterday. Why is that weak, and what is better?",
-      a: "Many pipelines have a weekly pattern, so every Monday looks like a drop. Compare with the same weekday over the last four weeks. In our test, leaving the weekday out pulled the usual count from 1,010 down to 868 (tested)." }
+      a: "Many pipelines have a weekly pattern, so every Monday looks like a drop. Compare with the same weekday over the last four weeks. In our test, leaving the weekday out pulled the usual count from 1,010 down to 868 (tested)." },
     { level: "hard", imp: "more", q: "A star in Snowflake loads every 5 minutes. The root task checks only the customer stream. What breaks?",
       a: "When no customer changed, the root task skips its run, and a skipped root stops the whole graph, so new sales wait. Test both streams with OR in the root's WHEN. [[sf_graphs]] [[sf_createtask]]" },
     { level: "hard", imp: "more", q: "A sale arrived before its customer and got a placeholder. The customer's row arrives. Why must the dimension load fill the placeholder in place?",

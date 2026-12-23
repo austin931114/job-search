@@ -1148,5 +1148,31 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "qbank-2026-12-23:dynamic-dashboard"
     ]
+  },
+  {
+    "id": "sf-external-id",
+    "term": "External ID (Salesforce)",
+    "topic": "salesops",
+    "match": [
+      "External ID"
+    ],
+    "local": true,
+    "short": "A Salesforce field marked as an External ID holds the record's ID in another system, such as the billing system, so loads and syncs can find the record by it.",
+    "test": "Upsert on an External ID creates a record when none matches, updates it when one matches, and writes nothing when several match.",
+    "vs": "In AWS, an external ID is something else: a value that guards access to a customer's account.",
+    "see": [
+      "upsert",
+      "external-id"
+    ],
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "from": [
+      "qbank-2026-12-23:sf-external-id"
+    ]
   }
 ]);

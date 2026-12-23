@@ -321,7 +321,15 @@
           ["Running the account", "-$60", "-$60"],
           ["Profit", "+$280", "$0"]
         ] },
-        "With 300,000 accounts, 60% revolvers: 180,000 x $280 = $50.4M a year. A transactor breaks even at $60 / (2% - 1%) = $6,000 of spend, or $12,000 if rewards rise to 1.5% (worked out)."
+        "With 300,000 accounts, 60% revolvers: 180,000 x $280 = $50.4M a year. A transactor breaks even at $60 / (2% - 1%) = $6,000 of spend, or $12,000 if rewards rise to 1.5% (worked out).",
+        { title: "When the final loss arrives a year later: four past vintages (made up, tested in python3)", head: ["Accounts opened in", "30+ days late at month 3", "Charged off by month 12", "Ratio"], rows: [
+          ["January", "2.0%", "5.0%", "2.50"],
+          ["February", "2.4%", "6.1%", "2.54"],
+          ["March", "1.8%", "4.4%", "2.44"],
+          ["April", "2.2%", "5.4%", "2.45"]
+        ] },
+        "**A leading indicator against the final loss.** A charge-off, the loss, comes many months after an account opens, so a test of higher limits cannot wait a year for every answer. Measure early what moves first: the share of accounts 30 or more days late at month 3, how much of the limit is used, and payments below the minimum. In these past vintages the month-12 loss is about 2.5 times the month-3 late rate, and the two move together (correlation 0.995). If treatment is 2.3% late at month 3 against 2.0% for control, the expected loss is about 5.7% against 5.0%, 0.75 points more. That extra loss must be paid for by the extra interest and spend.",
+        "**How long the test runs.** Enroll new accounts for a few weeks, then wait until the last of them reaches month 3, about four months in all, for a first read on the leading indicator. Keep both groups apart and follow each group as a vintage to month 12 to confirm the loss. Trust the early read only if the indicator tracked the loss in past vintages; a change such as a higher limit can also change that link, for example by letting people delay being late. Size the test on the final loss: on a 5% base, finding 0.75 points takes 16 x 0.05 x 0.95 / 0.0075^2, about 13,500 accounts per group (tested in python3)."
       ],
       breaks: [
         "**Charging interest to every account.** Only revolvers pay it.",
@@ -343,7 +351,7 @@
         { q: "Which segment would you give a cashback launch?", a: "The one where the extra spend pays for the extra rewards: heavy spenders bring interchange, but revolvers also bring losses. Rank segments by expected profit per account after rewards and losses, then test the launch on a random part of the best one." },
         { q: "How would you estimate the default chance of a new segment?", a: "Fit a logistic regression on similar past accounts, with an outcome such as default within 12 months and inputs such as the credit score and how much of the limit is used. Then expected loss is PD x LGD x EAD." }
       ],
-      terms: ["interchange", "pd-lgd-ead"],
+      terms: ["interchange", "pd-lgd-ead", "vintage", "leading-indicator"],
       s: "cfpb pc-cap-stat pc-cap-ab" },
 
     { id: "c-churn", group: "cases", imp: "less", title: "A churn and lifetime value case",

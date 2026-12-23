@@ -60,7 +60,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       amazon_faq: { g: OWN, t: "Amazon: assessment FAQ, listing its test formats", u: "https://atoz.amazon/en-us/faq/assessment" },
       aws_hire: { g: OWN, t: "AWS: how we hire, with the Work Style Assessment and work sample simulation", u: "https://aws.amazon.com/careers/how-we-hire/" },
       amazon_lp: { g: OWN, t: "Amazon: the 16 Leadership Principles", u: "https://www.aboutamazon.com/about-us/leadership-principles" },
-      amazon_ai: { g: OWN, t: "About Amazon: AI in Amazon's hiring, with the AI assistant in the software engineer test (2026-01-22)", u: "https://www.aboutamazon.com/news/workplace/artificial-intelligence-resume-jobs-hiring-amazon" },
+      amazon_ai: { g: OWN, t: "About Amazon: how Amazon uses AI in hiring, including an AI assistant in its reimagined software engineer test (2026-01-22)", u: "https://www.aboutamazon.com/news/workplace/artificial-intelligence-resume-jobs-hiring-amazon" },
       aws_skills: { g: OWN, t: "AWS: Cloud Support Associate skills map (PDF)", u: "https://pages.awscloud.com/rs/112-TZM-766/images/AWS%20STJ%20Cloud%20Support%20Associate%20Skills%20Map.pdf" },
       dea_guide: { g: OWN, t: "AWS: Data Engineer Associate exam guide, with its domain weights", u: "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html" },
       snow_ai: { g: OWN, t: "Snowflake: how and when to use AI in your Snowflake interview (2026-01-20)", u: "https://careers.snowflake.com/us/en/blogarticle/ai-cheat-sheet-how-and-when-to-use-ai-in-your-snowflake-interview" },

@@ -4,7 +4,7 @@
 
   G.topics = (G.topics || []).concat([
     { id: "pr-success", group: "product", imp: "more", title: "Defining success for a feature, with a target",
-      why: "Defining metrics is 10 rows by our count (ST-063 to ST-072): Meta (email engagement, metrics for a product problem, the success of Groups, data for group video calls), Affirm (five metrics for a new in-app feature, and one metric for the company), Google (retention), OpenAI (metrics after a feature changes behavior), Kikoff (a credit dispute feature) and Chime (an early engagement metric). [[aced-meta gd-meta gd-affirm aced-google pc-kikoff4 pc-chime]]",
+      why: "Defining metrics is 10 rows by our count (ST-063 to ST-072): Meta (email engagement, metrics for a product problem, the success of Groups, data for group video calls), Affirm (five metrics for a new in-app feature, and one metric for the company), Google (retention), OpenAI (metrics after a feature changes behavior), Kikoff (a credit dispute feature, whose credit score and revenue only move months later, ST-071) and Chime (an early engagement metric). [[aced-meta gd-meta gd-affirm aced-google pc-kikoff4 pc-chime]]",
       what: "Success is a change in what a named user does, tied to a business goal. Give one primary metric with a target and a time frame, a few supporting metrics, and one or two guardrails (harm you will not accept).",
       more: [
         { title: "A feature that helps users dispute errors on their credit report (made-up numbers)", head: ["Part", "Example"], rows: [
@@ -21,6 +21,11 @@
           "**Repeat use:** share still using it in week 4.",
           "**Effect on the goal:** the primary metric above.",
           "**Guardrail:** what must not get worse, such as complaints or time to finish a task."
+        ] },
+        { title: "When the outcome arrives months later", items: [
+          "**The chain is slow.** A dispute goes out, the company that supplied the information generally must investigate within 30 days of receiving it, and only then is the report fixed and the score recomputed. [[cfpb-dispute]] Metrics such as a credit score or revenue per user move a month or more after the user files.",
+          "**Measure early what moves first:** disputes filed, disputes accepted and fixed within 45 days, and users who come back to check the result. Then read the score change at 90 days, and revenue and retention after a quarter.",
+          "**Run the test long enough for the slow metric.** Enroll users for two to four weeks, then follow each group to day 90. Decide early on the leading indicator only if, in past data, users whose errors were fixed did see their scores rise. The same method for credit losses, with worked numbers, is in A credit card portfolio case."
         ] }
       ],
       breaks: [
@@ -43,7 +48,7 @@
         { q: "What one metric shows the whole company is succeeding?", a: "The number of customers who got the core value this month, such as members who made an on-time payment. Then say what it misses; North star metrics and guardrails covers how to choose it." },
         { q: "Name five metrics for a new feature, quickly.", a: "Reach, adoption, repeat use in week 4, its effect on the goal it serves, and one guardrail." }
       ],
-      terms: ["metric-definition", "ratio-metric", "guardrail-metric"],
+      terms: ["metric-definition", "ratio-metric", "guardrail-metric", "leading-indicator"],
       s: "aced-meta gd-meta gd-affirm aced-google pc-kikoff4 pc-chime" },
 
     { id: "pr-drop", group: "product", imp: "more", title: "Diagnosing a metric drop: the follow-ups",
