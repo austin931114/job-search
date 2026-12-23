@@ -5,7 +5,7 @@
 **Report:** [162](../reports/162-keeper-security-2026-12-23.md)
 **Tracker:** #162, score 3.6/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 6 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 9 employer pages, 5 news and other (6 candidate reports in all, 4 of them from 2025 or 2026)
+**Sources:** 6 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 10 employer pages, 5 news and other (6 candidate reports in all, 4 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Keeper's careers page gives only a general order of steps; 6 Glassdoor reports read as search summaries, 4 from 2025 or 2026, all for engineering or design, none for implementation, support or customer success.
 
@@ -20,7 +20,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: a recruiter call, then the team or hiring manager, with some teams adding an assessment (as of 2026-12-23; [2]). Engineering reports describe 1 to 2 weeks in all [candidate reports only, 2 of 6]. No report covers this title; the steps below come from Keeper's careers page and from engineering and design reports.
+Typical: a recruiter call, then the team or hiring manager, with some teams adding an assessment (as of 2026-12-23; [2]). Engineering reports describe 1 to 2 weeks in all [candidate reports only, 3 of 6]. No report covers this title; the steps below come from Keeper's careers page and from engineering and design reports.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -71,7 +71,7 @@ A take-home or technical exercise is not reported for this role. The careers pag
   - Stories that fit: [Capacity] Platform capacity at Volvo Cars (containers, Kubernetes and Terraform); [Data Accuracy] Lost rows in the Proptimal extraction pipeline (evidence before a fix).
 
 ### Senior leader or panel (Less important)
-- Reported for engineering only: time with developers and then "higher-ups" (about a week in all), and a first talk with the CTO for engineers ([2], [16]) [candidate reports only, 2 of 6]. No reports either way for this title.
+- Keeper's careers page says engineering candidates meet the CTO (as of 2026-12-23; [2]). An older engineering report describes developers first, then "higher-ups", about a week in all ([16]) [candidate reports only, 1 of 6]. No reports either way for this title.
 - Likely [inferred from JD]: running several projects across time zones; tracking milestones, owners, risks and decisions; explaining a technical issue to a customer executive.
 - Follow-up depth: not reported.
 
@@ -92,7 +92,7 @@ A take-home or technical exercise is not reported for this role. The careers pag
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells: zero-knowledge, zero-trust password, passkey, secrets, remote connection and privileged access management; core offering KeeperPAM; sold in 150+ countries (as of 2026-12-22; [1]). More than 100,000 enterprise customers and 5 million paid users; co-founders Darren Guccione (CEO) and Craig Lurey (CTO) (as of 2026-12-21; [8]). ARR above $225 million, profitable and debt free; the CEO spoke of an "optionality for a public offering" at $1 billion ARR, with no filing (as of 2026-07-09; [9]). Offices in Chicago (headquarters), El Dorado Hills, Cork and Tokyo (as of 2026-12-23; [2]).
+- (More important) What it sells: zero-knowledge, zero-trust password, passkey, secrets, remote connection and privileged access management; core offering KeeperPAM; sold in 150+ countries (as of 2026-12-22; [1]). More than 100,000 enterprise customers and 5 million paid users; co-founders Darren Guccione (CEO) and Craig Lurey (CTO) (as of 2026-12-21; [8]). ARR above $225 million, profitable and debt free; the CEO said a path to $1 billion ARR would give "optionality for a public offering", and no filing was found (as of 2026-07-09; [9]). Offices in Chicago (headquarters), El Dorado Hills, Cork and Tokyo (as of 2026-12-23; [2]).
 - (More important) The team: B2B Support (Greenhouse department "Enterprise Support"); the role works with Product, Support, Sales and Customer Success and keeps records in Salesforce (as of 2026-12-22; [1]). Keeper's docs name 1:1 admin training, end-user training, webinars and implementation support, and a Customer Success contact (read 2026-12-23; [4]).
 - (More important) Product direction in 2026: KeeperDB (a database client with a built-in AI agent), Self-Managed Keeper (on-premises for air-gapped sites), agentic AI governance in Endpoint Privilege Manager, KeeperPAM approval workflows, Universal Secrets Sync, controls in Slack, Teams and Google Chat, and ServiceNow, Freshservice and Jira apps (as of 2026-12-21; [8]). Commander gained a Service Mode API server and KeeperPAM commands (2025-04; [7]).
 - News: placed in Gartner's 2026 Magic Quadrant for privileged access management (2026-10) and named the second fastest-growing security software vendor in Gartner's 2025 market share analysis (2026-05) ([8]); a 2026 MSP partner program ([8]); new North America sales leaders for private and public sector (2026-09; [10]); Self-Managed Keeper launched (2026-11; [11]). No funding round, layoff or acquisition found for 2025 or 2026 (search 2026-12-23).

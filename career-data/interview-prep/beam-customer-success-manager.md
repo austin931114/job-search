@@ -60,8 +60,8 @@ Typical: 4 stages, per the careers page (as of 2026-12-23; [3]). Time from appli
 - Follow-up depth: not reported.
 - What a strong answer shows: a short plan with one measure per step; dashboard numbers combined with what users tell you; honesty about what you do not know yet, which the posting asks for ([1]).
 
-### Chat with a leader, or finals (Less important)
-- What it asks: not reported. In other US customer-facing roles, the finals are individual interviews with the CEO, founder Alex Stephany, and the CCO ([2] [12]). Likely focus: mission, pace and results, judged against the values below [inferred from [3]].
+### Chat with a leader, or finals (More important)
+- What it asks: not reported (no reports either way); Beam's careers page names this stage. In other US customer-facing roles, the finals are individual interviews with the CEO, founder Alex Stephany, and the CCO ([2] [12]). Likely focus: mission, pace and results, judged against the values below [inferred from [3]].
 - Follow-up depth: not reported.
 - What a strong answer shows: why frontline public services matter to you; one story where you raised the pace on a slipping project, and one where you chose the harder route for the user [inferred from [1] and [3]].
 

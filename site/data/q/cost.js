@@ -461,7 +461,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Procore sets access per tool through permissions templates, with the levels None, Read Only, Standard and Admin. Give the least access the work needs: Standard on RFIs and None on the budget. Build it as a template for that role, so everyone in the role gets the same access.",
+    "e": "Procore sets access per tool through permissions templates, with the levels None, Read Only, Standard and Admin (as of December 2026; Procore keeps adding finer permissions). Give the least access the work needs: Standard on RFIs and None on the budget. Build it as a template for that role, so everyone in the role gets the same access.",
     "w": [
       "Admin on the project opens every tool, including the budget. Procore advises giving only the access the work needs.",
       "",

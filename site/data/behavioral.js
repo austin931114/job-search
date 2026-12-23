@@ -7837,6 +7837,111 @@ window.BEHAVIORAL = {
    ]
   },
   {
+   "id": "sup-b18",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "question-bank-2026-12-23:map-SUP"
+   ],
+   "cluster": "mistake",
+   "q": "Tell me about a time you were sure you were right, convinced others, and then found out you were wrong. What did you do, and what do you do differently now?",
+   "theme": "Wrong after convincing others",
+   "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). End with the Reflection: one habit you use since, and a later time it helped.",
+   "look": [
+    "You said so quickly and plainly.",
+    "You fixed what it had cost.",
+    "You name one habit you use since, and a later time it helped."
+   ],
+   "avoid": [
+    "A mistake that was really someone else's."
+   ]
+  },
+  {
+   "id": "sup-b19",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "question-bank-2026-12-23:map-SUP"
+   ],
+   "cluster": "diff-style",
+   "q": "Tell me about a disagreement with a colleague about the work. How was it settled, and how do you work together now?",
+   "theme": "A disagreement with a colleague",
+   "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). End with the Reflection: what you would do the same way next time, and what you would change.",
+   "look": [
+    "You described their view fairly.",
+    "Data, a test or the person who decides settled it.",
+    "The working relationship is fine now."
+   ],
+   "avoid": [
+    "A story about a person's character instead of the work."
+   ]
+  },
+  {
+   "id": "sup-b20",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "question-bank-2026-12-23:map-SUP"
+   ],
+   "cluster": "bad-news",
+   "q": "Tell me about a goal or target you missed. When did you see it coming, and whom did you tell?",
+   "theme": "A missed target",
+   "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). End with the Reflection: how you set targets since.",
+   "look": [
+    "You told people early, with a new date or plan.",
+    "You cut or changed something on purpose.",
+    "You changed how you set targets afterwards."
+   ],
+   "avoid": [
+    "Finding out at the deadline."
+   ]
+  },
+  {
+   "id": "sup-b21",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "question-bank-2026-12-23:map-SUP"
+   ],
+   "cluster": "learn-fast",
+   "q": "Tell me about feedback on your work that was hard to hear. What did you do with it?",
+   "theme": "Hard feedback",
+   "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). Microsoft's careers page asks for this kind of growth mindset story.",
+   "look": [
+    "You checked whether it was right before you reacted.",
+    "You changed something specific.",
+    "You asked again later whether it worked."
+   ],
+   "avoid": [
+    "Agreeing only to look good."
+   ]
+  },
+  {
+   "id": "sup-b22",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "question-bank-2026-12-23:map-SUP"
+   ],
+   "cluster": "not-my-job",
+   "q": "Tell me about a time you had little help and had to get unstuck on your own. When did you ask for help?",
+   "theme": "Getting unstuck with little help",
+   "tip": "**More important.** Asked in support, SRE and IT loops in 2024 to 2026 (research/44). Say what you had ruled out before you asked.",
+   "look": [
+    "You tried, read and tested first.",
+    "You asked at the right moment, with what you had ruled out.",
+    "The work got done."
+   ],
+   "avoid": [
+    "Never asking, or asking at once."
+   ]
+  },
+  {
    "id": "sef-p01",
    "roles": [
     "solutions"

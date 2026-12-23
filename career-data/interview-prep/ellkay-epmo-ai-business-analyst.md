@@ -5,7 +5,7 @@
 **Report:** [063](../reports/063-ellkay-2026-12-21.md)
 **Tracker:** #63, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-22, in the "Top 10 tonight" batch the owner approved in chat
 **Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews read in full and about 5 read as search summaries (the main page returned an error); 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched); 0 other candidate reports (Indeed: none found); 5 employer pages, the posting included; 7 news and other (3 ELLKAY releases or news items seen only as search summaries, 3 pages about Asana, and 1 third-party guide not counted as a candidate report); 2 local files (about 5 candidate reports in all, 1 of them from 2025 or 2026)
+**Sources:** 0 Glassdoor reviews read in full and about 5 read as search summaries (the main page returned an error); 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched); 0 1point3acres or other Mandarin posts (not searched); 0 other candidate reports (Indeed: none found); 5 employer pages, the posting included; 7 news and other (3 ELLKAY releases or news items seen only as search summaries, 3 pages about Asana, and 1 third-party guide not counted as a candidate report); 2 local files (about 5 candidate reports in all, 1 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed (a director round)
 **Evidence strength:** Weak: about five Glassdoor reports, all read as search summaries, none for a business analyst role; the steps come from project manager reports and from reports whose role is not shown.
 
@@ -39,26 +39,31 @@ Typical: 2 or 3 rounds; about 2 weeks in a 2021 report ([10] [candidate reports 
 ### Recruiter screen (More important)
 - Reported: no questions. One candidate said the process felt rushed and the recruiter stopped replying ([10] [candidate reports only, 1 of about 5]).
 - Likely questions [inferred from JD]: your no-code and Asana experience; PMO or healthcare background; years of experience (3 to 5 required, 5 or more preferred); pay. The posted base is $125,000 to $145,000 (as of 2026-12-17; [1]). If asked for a number, give the same number you gave on the form (see the tracker note).
+- Follow-up depth: not reported.
 - A strong answer: lead with automation that saved measured time (support processing time down 90% at Volvo Cars, validation time down 50% at Stampin' Up!), requirements turned into specs as product owner at Proptimal, and BI dashboards for KPI tracking at Aden; then say plainly that Asana AI Studio is new to you [2].
 
 ### Hiring manager, likely the Senior Director, ePMO (More important)
 - Reported for a project manager candidate: how you handled a general work situation, and which project methods you use (Sep 2024; [10] [candidate reports only, 1 of about 5]).
 - What the posting asks (as of 2026-12-17; [1]): design, configure, test and deploy workflows with Asana AI Studio, AI Teammates, rules and integrations; automate project intake, risk identification, executive reporting and process compliance, with exceptions flagged for review; monitor accuracy, adoption and value; gather requirements, map workflows and find manual steps and bottlenecks; write functional requirements and acceptance criteria; keep a prioritized backlog; analyze portfolio performance, resource use, delivery metrics and risks; build dashboards and scorecards; set baselines (time saved, manual effort, throughput, costs avoided); set data quality rules and exception reports in Asana; manage access and oversight for AI workflows.
 - Likely questions [inferred from JD]: how you would automate project intake and send exceptions to a person; how you set a baseline and prove time saved; a dashboard you built and who used it; how you gather requirements when stakeholders disagree; how you control access and review for AI workflows [2] [15].
+- Follow-up depth: not reported. The Sep 2024 project manager questions were general (a work situation, project methods), and a project manager review dated 2026-01-28 called the difficulty average ([10] [candidate reports only, 2 of about 5]).
 - A strong answer: map the process as it runs today, count the manual steps and the time they take (the baseline), design the rules and the review step, pilot with one team, and report before and after numbers. Tie it to "[Agentic] Human-in-the-loop LLM agent at Proptimal" for review steps and to "[Reporting] KPI dashboards for Aden" for dashboards.
-- Less important, healthcare context: the role sits inside the project office, so deep clinical data questions are less likely ([15]) [inferred from JD]. Know what ELLKAY sells (see Company facts) and basic HIPAA awareness, which a third-party guide flags for ELLKAY project roles ([11], an aggregator).
+- Less important, healthcare rules: no reports either way. The posting names healthcare technology experience only as a plus and names no privacy rule, but it does ask you to keep access controls and oversight on AI workflows [1]. Know what ELLKAY sells (see Company facts) and what HIPAA means for project data, which a third-party guide flags for ELLKAY project roles ([11], an aggregator).
 
 ### Case or working session (More important)
-- Not reported. Possibly a working session or case on an Asana workflow or a dashboard [inferred from JD].
+- No reports either way: none is reported. The posting names workflow design and testing and dashboards for leaders, so a working session or case on an Asana workflow or a dashboard is possible [1] [inferred from JD].
+- Follow-up depth: not reported.
 - Asana facts to know: AI Studio is Asana's no-code builder for AI-powered workflows. AI Teammates are agents announced in 2025 (2025-09-25, per a search summary) that show their step-by-step plan and take feedback, with admin controls over data access, permissions and credits; Asana's release says they are in beta, with general availability expected in the first quarter of its fiscal year 2027 ([12] [13]). An Asana forum post, seen as a search summary, limited the beta to AI Studio Pro customers ([14]).
 - Prepare [inferred from JD]: the intake workflow from the 15-minute version, plus one scorecard for executives: which projects are on track, where risks are growing, and whether a process change worked [1]. The evaluation suggests trying Asana's AI Studio material before an interview [2]. Whether a free plan includes AI Studio was not checked, and any account would be one you create yourself.
 
-### Director round (Less important)
-- Reported: a director after the hiring manager, with nothing on its content ([10] [candidate reports only, 1 of about 5]).
-- Prepare [inferred from JD]: results, cost and risk in a few sentences, and one recommendation you made to senior leaders and what changed; the posting prefers experience presenting recommendations to senior leaders [1].
+### Director round (More important)
+- Reported: a director after the hiring manager, with nothing on its content ([10] [candidate reports only, 1 of about 5]). The posting prefers experience presenting recommendations to senior leaders, so tag it by the posting [1].
+- Follow-up depth: not reported.
+- Prepare [inferred from JD]: results, cost and risk in a few sentences, and one recommendation you made to senior leaders and what changed [1].
 
-### Online test (Can skip)
-- None reported (as of 2026-12-23; [10]).
+### Online test (Less important)
+- No reports either way: none is reported (as of 2026-12-23; [10]), and the posting names none [1]. Ask the recruiter whether a test or exercise comes before the case.
+- Follow-up depth: not reported.
 
 ## Values and the behavioral round (Less important)
 
@@ -89,17 +94,19 @@ Typical: 2 or 3 rounds; about 2 weeks in a 2021 report ([10] [candidate reports 
 
 ## Site topics to study for this job (More important)
 
-Study sheet for the job family: [Business, sales or revenue operations](../../site/prepare.html?job=bizops) (the site files business analyst titles here). Less important: the [Program or project manager](../../site/prepare.html?job=pm) sheet, for the project office side.
+Study sheet for the job family: [Business, sales or revenue operations](../../site/prepare.html?job=bizops) (the site files business analyst titles here; its pipeline, territory and lead routing subjects are sales work, which this posting does not name). Less important: the [Program or project manager](../../site/prepare.html?job=pm) sheet, for the project office side.
 
 In order of importance:
 - More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: requirements, acceptance criteria and a backlog; its longer text uses this ELLKAY posting as its process-mapping example.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: AI Teammates, and keeping risky actions behind a person.
+- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: its longer text covers no-code automation (Zapier, Make and n8n: triggers, actions, failed steps, and no-code versus code), the required skill you lack.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for Asana AI Studio and Power BI; its longer text covers Power Automate flows (triggers, actions, connectors).
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: monitoring the accuracy of AI workflows.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: dashboards and scorecards for operational and executive leaders.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: baselines and success criteria that two people compute the same way.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: data quality standards, validation rules and exception reports.
-- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: executive reporting that a director reads in one minute.
-- More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: for an open case such as "automate our project intake".
+- Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: executive reporting that a director reads in one minute.
+- Less important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: for an open case such as "automate our project intake".
 - Less important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: risk identification is one of the four automation targets.
 - Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: piloting an AI workflow with an end date and a measure.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: prompting and human review are preferred skills.
@@ -109,24 +116,23 @@ In order of importance:
 - Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how project office interviews run at other employers.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the work-situation questions reported for project managers.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why a project office role, and why healthcare data.
-- Less important: the site also has a newer subject, Healthcare data and privacy rules (HIPAA, PHI, HL7 and FHIR). It was added after the subject list this card was checked against, so it is not linked here; open it from the site's subject list.
-- Can skip: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops` and [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing`: the sales parts of the sheet, which this job does not use.
-- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no coding round is reported.
+- Less important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA, PHI, HL7 and FHIR. ELLKAY is a healthcare data company, but the posting names healthcare technology only as a plus and names no privacy rule.
+- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: one candidate said the recruiter stopped replying, and 824 people applied.
 
 Missing from the site:
-- Asana's no-code tools: rules (trigger, condition, action), custom fields, portfolios, reporting, AI Studio and AI Teammates. No site file mentions Asana, and no-code tools get only two sentences in one solutions guide section (Make, n8n, Zapier).
-- Healthcare data networks and legacy archiving, as context for ELLKAY's project portfolio: what CommonWell and a QHIN are, and what an archive and decommission project for an old clinical system involves. The newer healthcare subject covers HIPAA, HL7 and FHIR, but neither of these.
+- Asana itself: its rules (trigger, condition, action), custom fields, portfolios, reporting, AI Studio and AI Teammates. No site file mentions Asana. No-code automation in general is now covered: Connect two systems has a section on Zapier, Make and n8n, and Tools in the posting that you have not used has one on Power Automate.
+- Healthcare data networks and legacy archiving, as context for ELLKAY's project portfolio: what CommonWell and a QHIN are, and what an archive and decommission project for an old clinical system involves. Healthcare data and privacy rules covers HIPAA, PHI, HL7 and FHIR, but neither of these.
 
 ## Gaps and how to answer them (Less important)
 
 From the evaluation report (as of 2026-12-21; [2]):
-- Workflows on a no-code or low-code platform (required, missing): "I build workflows in code, Python and LangGraph, with a person approving the risky steps. I have not used a no-code platform at work yet." Then show how the same logic maps to rules: a trigger, a condition, an action and a review task.
-- Asana: rules, custom fields, portfolios, reporting, AI Studio, AI Teammates (preferred, missing): say so, and learn the vocabulary before the hiring manager round (see Missing from the site).
+- Workflows on a no-code or low-code platform (required, missing): "I build workflows in code, Python and LangGraph, with a person approving the risky steps. I have not used a no-code platform at work yet." Then show how the same logic maps to rules: a trigger, a condition, an action and a review task. The no-code section of Connect two systems gives the words.
+- Asana: rules, custom fields, portfolios, reporting, AI Studio, AI Teammates (preferred, missing): say so, and learn the vocabulary before the hiring manager round (see Missing from the site). Tools in the posting that you have not used gives the method for the honest answer.
 - Power BI and Excel (preferred, partial): Tableau and BI dashboards for KPI tracking at Aden, and a formula-driven Excel export; no Power BI.
-- PMO, program management or healthcare experience (preferred, partial): you led a 4-engineer team as technical lead and product owner, but have no PMO or healthcare job. The nearest healthcare work is a cancer-detection model deployed as an API on AWS; say it was a model, not hospital operations.
+- PMO, program management or healthcare experience (preferred, partial): you led a 4-engineer team as technical lead and product owner, but have no PMO or healthcare job. The nearest healthcare work is a cancer-detection model deployed as an API on AWS; say it was a model, not hospital operations. Healthcare data and privacy rules gives the basics to show you know the setting.
 - PMP, PMI-PBA or Lean Six Sigma (a plus, missing): none. Say how you measure a process change anyway: a baseline from the current process, then the same measure after the change.
 - Experience: 3 to 5 years required and 5 or more preferred [1]; you have 4+ years.
-- Competition: 824 applicants by 2026-12-21 [1]. A short recap after each round keeps you visible ([15]).
+- Competition: 824 applicants by 2026-12-21 [1]. A short recap after each round keeps you visible ([15]); see Thank-you notes and follow-up.
 
 ## Sources (Can skip)
 

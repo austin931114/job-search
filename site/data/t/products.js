@@ -249,7 +249,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "integration user"
     ],
     "short": "The Salesforce user whose permissions Outreach uses to read and write CRM records.",
-    "more": "The user who authorizes the connection needs a full Salesforce user license, because the Salesforce Integration license lacks the needed objects. The profile needs API Enabled and field-level security to view and edit every mapped field. Salesforce Essentials editions do not have the REST API access Outreach needs.",
+    "more": "As of December 2026, the user who authorizes the connection needs a full Salesforce user license, because the Salesforce Integration license lacks the needed objects. The profile needs API Enabled and field-level security to view and edit every mapped field. Salesforce Essentials editions do not have the REST API access Outreach needs.",
     "ex": "Outbound updates fail with field errors until the admin gives the profile edit access to the custom field `Persona__c`.",
     "vs": "An Outreach admin configures sync in Outreach. The integration user is the Salesforce identity the sync runs as.",
     "test": "In onboarding, check the integration user first: license, API Enabled, and field-level security cause most early sync errors.",

@@ -114,7 +114,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Outreach connects to Salesforce over OAuth and REST API calls made as the authorizing user. Outreach documents that this user needs a full Salesforce user license, because the Salesforce Integration license does not have access to the required objects. The profile also needs API Enabled and field-level security on every mapped field.",
+    "e": "Outreach connects to Salesforce over OAuth and REST API calls made as the authorizing user. Outreach documents that this user needs a full Salesforce user license, because the Salesforce Integration license does not have access to the required objects (as of December 2026). The profile also needs API Enabled and field-level security on every mapped field.",
     "w": [
       "Adding a permission does not give the Integration license access to the required objects.",
       "",
