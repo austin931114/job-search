@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "On a Lenovo SR650 V3, the power LED blinks fast, about four times a second, and the power button does nothing. What is going on?",
     "o": [
       "The power supply failed",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "A Lenovo power supply shows input LED green, output LED off and error LED yellow. The second supply is normal. What is the most likely state?",
     "o": [
       "No AC input reaches the supply",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "skip"
+    },
     "q": "On a Supermicro X14DBT system, the information LED blinks red once a second. What does the board manual say it means?",
     "o": [
       "Overheat",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "What is the difference between a corrected and an uncorrected memory error?",
     "o": [
       "There is none",
@@ -135,6 +147,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "Correctable errors keep appearing on DIMM A1. You swap the DIMMs in A1 and B1. Next day the errors are on B1. What does that tell you?",
     "o": [
       "The slot A1 is faulty",
@@ -166,6 +181,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "skip"
+    },
     "q": "In IPMI sensor output, what does the threshold column \"ucr\" stand for?",
     "o": [
       "Upper critical",
@@ -197,6 +215,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "skip"
+    },
     "q": "You run `ipmitool chassis identify` with no number. How long does the identify (UID) light stay on?",
     "o": [
       "Until you turn it off",
@@ -228,6 +249,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "CompTIA Server+ SK0-005 lists an 8-step troubleshooting method. Which step comes right before \"document findings, actions, and outcomes\"?",
     "o": [
       "Identify the problem",
@@ -259,6 +283,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "A link is down. You reseat the cable, swap the optic and move to another switch port all at once. The link comes up. What is wrong with this approach?",
     "o": [
       "Nothing, the link works",
@@ -290,6 +317,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "Each time a server loses power, its clock goes back to a default date. What part is most likely failing?",
     "o": [
       "A DIMM",
@@ -321,6 +351,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "On a Linux server with rasdaemon, which command shows memory error counts per DIMM?",
     "o": [
       "`ras-mc-ctl --error-count`",
@@ -352,6 +385,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "The BMC event log shows \"Power Supply AC lost\" for PSU 2. The supply's LEDs are all off. What should you check first?",
     "o": [
       "Order a new power supply",

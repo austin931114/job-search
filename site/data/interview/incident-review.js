@@ -31,7 +31,17 @@
     { imp: "more", t: "A copy isn't a backup.",
       d: "A second zone or Region copies the mistake too. Deleted data comes back only from an earlier point in time. [[wa_dr ddb_pitr]]" },
     { imp: "more", t: "What you haven't practiced doesn't work yet.",
-      d: "Restore a backup, switch over, go back. Do it on a quiet morning, with everybody watching. [[wa_drtest wa_game]]" }
+      d: "Restore a backup, switch over, go back. Do it on a quiet morning, with everybody watching. [[wa_drtest wa_game]]" },
+    { imp: "more", t: "A written reply puts the answer first.",
+      d: "Then the evidence, then the exact steps and a way to test them. Write it so that it still works when it's forwarded to their boss." },
+    { imp: "more", t: "Ask what the business needs most before you trade.",
+      d: "No system is the fastest, the safest and the cheapest at once. Say what a choice gains, what it costs, and which one you'd take. [[wa_trade]]" },
+    { imp: "more", t: "Two zones first, a second Region only for a reason.",
+      d: "Two or three Availability Zones survive the loss of one. A second Region protects against a rarer failure, and it makes the data, the cost and the switch much harder. [[az_def wa_multi]]" },
+    { imp: "more", t: "Timeouts, a few retries and a plan B keep a failure small.",
+      d: "When one service gets slow, its callers wait and fail too. Retry with backoff and a limit, never at once and never forever. [[wa_timeout wa_retry]]" },
+    { imp: "more", t: "What an AI tool says is a proposal.",
+      d: "It's good at reading long logs and drafting replies. Check its claim against one real log line or graph before anybody acts on it. [[wa_ai]]" }
   ];
   G.symptoms = [
     { imp: "more", see: "\"Everything is down!\"", check: "Size it. Who can't do what, since when, and how many?",

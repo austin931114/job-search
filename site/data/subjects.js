@@ -162,7 +162,7 @@ window.SUBJECTS = [
     { id: 'linux-in', name: 'Get into an instance', can: 'Name four ways into an instance, and what each one needs.',
       read: 'linux#ways linux#pubkey linux#imds linux#distros', cases: 'linux#sc-timeout linux#sc-refused linux#sc-pubkey linux#sc-ssm linux#sc-locked network#nsc-3', topics: 'linux aws-core networking', find: '\\bSSH\\b|key pair|Session Manager|serial console|\\bIMDS|instance metadata|authorized_keys|Amazon Linux|Ubuntu' },
     { id: 'os', name: 'Operating system basics', can: 'Explain a process and a thread, virtual memory, and what is different on Windows.',
-      read: 'sup-osbasics', deeper: 'dct-cli', also: 'web#code-cs', all: 'osbasics', rest: 'linuxnet' }
+      read: 'sup-osbasics', deeper: 'dct-cli devops#windows', also: 'web#code-cs', all: 'osbasics', rest: 'linuxnet' }
   ] },
 
   { id: 'web', name: 'Web, APIs and sign-in', list: [
@@ -202,7 +202,7 @@ window.SUBJECTS = [
     { id: 'aws-news', name: 'What changed at AWS lately', can: 'Spot advice that is out of date.',
       read: 'web#news network#news' },
     { id: 'azure', name: 'Azure operations', can: 'Name the Azure parts that match the AWS ones you know.',
-      read: 'dai-ops', all: 'ops' }
+      read: 'dai-ops devops#azure', all: 'ops' }
   ] },
 
   { id: 'ship', name: 'Deployment, containers and pipelines', list: [
