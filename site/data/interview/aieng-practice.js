@@ -87,7 +87,7 @@
     { level: "medium", imp: "more", q: "In an AI-assisted coding interview, what is the interviewer watching?",
       a: "How you break down a vague task, when you use the AI tool, and whether you read and fix the code it writes. Canva lists those skills for its AI-assisted coding round [[canva]]." },
     { level: "medium", imp: "more", q: "A screen passes 45 of 150 applicants from group A and 24 of 120 from group B. Does it fail the four-fifths rule?",
-      a: "A's rate is 30% and B's is 20%. 20 / 30 = about 0.67, below 0.8, so it is evidence of adverse impact and needs a review [[cfr1607]]." },
+      a: "A's rate is 30% and B's is 20%. 20 / 30 = about 0.67, below 0.8, so it is evidence of adverse impact and needs a review [[cfr1607]]. The EEOC voted in December 2026 to rescind this rule, so check whether that has taken effect; the ratio is still a quick first check [[eeoc_ugesp]]." },
 
     // Hard
     { level: "hard", imp: "more", q: "Write the stopping rule for an agent that researches a company and writes a one-page brief.",

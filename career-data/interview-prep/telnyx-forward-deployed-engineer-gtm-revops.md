@@ -39,12 +39,12 @@ For this seat the manager is likely from RevOps or GTM engineering, and the tech
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter call (More important)
-- What they probe: background and target pay; the Forward Deployed Engineer report (2026-10-14) covered past experience against the job's requirements ([11]) [candidate reports only]. The form asks about work location, pay with currency, work authorization, sponsorship and sanctioned countries (as of 2026-12-23; [1]); if the recruiter raises any of them, settle it on this call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`).
+- What they probe: background and logistics; sales-side calls of about 30 minutes cover background, interest in Telnyx and its APIs ([11]) [candidate reports only]. The form asks about work location, pay with currency, work authorization, sponsorship and sanctioned countries (as of 2026-12-23; [1]); if the recruiter raises any of them, settle it on this call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`).
 - Likely [inferred from JD]: why a GTM role after data and AI engineering; which agent you shipped that acts on its own; your pay range.
 - Your angle: confirm US remote and any travel; ask the steps, whether the technical step is a take-home or live, and whether AI tools are allowed. Ask for the band before you name a number, and get it in writing (see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay)).
 
 ### Hiring manager (More important)
-- What they probe: a manager "digging into my past experiences, future plans" (as of 2021-10-24, older source; [14]); in 2026, your technical background and the most technical topic you learned recently (vendor associate, 2026-05-04; [11]) [candidate reports only]. Follow-up depth: not reported.
+- What they probe: one report describes a manager "digging into my past experiences, future plans" (Backend API Engineer, undated; [14]) [candidate reports only]. Follow-up depth: not reported.
 - Likely [inferred from JD]: "Walk me through an agent you shipped that acts on its own": what state it keeps, what happens on a tool error halfway, how a person approves risky actions, what you log. Also: which GTM workflow you would automate first, and how you would prove it moved pipeline.
 - Your angle: the Proptimal tool-calling agent (SSE streaming, human-in-the-loop approval, a deterministic engine that computes every number) and the multi-agent LangGraph chatbot at Volvo Cars. Proptimal is pre-launch, so "production" rests mostly on the Volvo work (as of 2026-12-23; [2]).
 

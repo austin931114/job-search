@@ -167,7 +167,7 @@ Correct today but likely to change. Suggested wording: "(as of December 2026)".
 
 - `site/data/guide/data-ai.js` line 92 (`dai-dbt`): dbt v2.0 date, `pip install dbt` installs v2, "dbt v1.12 has active support until 2027-07-15" (I could not open dbt's support page to confirm this date). Worth adding: on PyPI, `dbt-core` still installs v1 (1.12.8, 2026-12-02); v2 comes from the `dbt` or `dbt-oss` package.
 - `site/data/t/dbt.js` lines 786 to 787 (`dbt-versions`): "dbt v2 is the current default install" and "`python -m pip install dbt` installs v2".
-- `site/data/t/dbt.js` line 643 (`dbt-build`, More important for bi-ae and data-ai): "In dbt v2, `dbt build` runs all unit tests first." Not confirmed in this pass; date it.
+- `site/data/t/dbt.js` line 643 (`dbt-build`, More important for bi-ae and data-ai): "In dbt v2, `dbt build` runs all unit tests first." Not confirmed in this pass; date it. (Found wrong in the review of 2026-12-23 and corrected: unit tests run per model before it is built, and v2 runs checks first.)
 - `site/data/t/pipelines.js` line 810 (`dq-freshness`, More important) and `site/data/guide/data-ai.js` line 74 (`dai-pipe`): `dbt freshness` in v2 and `dbt source freshness` on v1.
 - `site/data/interview/bi-topics-2.js` line 82 (`dbt`): exam lists dbt 1.11 and a 1.12 study guide.
 - `site/data/interview/bi-topics-1.js` lines 366 and 397 (`semantic`): "dbt 1.12 format" and "needs dbt 1.12 or later, where simple metrics replaced measures".

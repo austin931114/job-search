@@ -187,7 +187,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "S3A"
     ],
     "short": "Connectors that let Hadoop and Spark on EMR read and write Amazon S3 like a file system, through `s3://` paths.",
-    "more": "EMRFS was the EMR connector for `s3://` paths. On recent EMR releases the open-source S3A connector handles them by default. Either way the data lives in S3 and outlives the cluster.",
+    "more": "EMRFS was the EMR connector for `s3://` paths. From EMR 7.10.0 the open-source S3A connector handles them by default, and AWS Glue 6.0 has only S3A. Either way the data lives in S3 and outlives the cluster.",
     "ex": "`spark.read.parquet('s3://amzn-s3-demo-bucket/sales/')` reads straight from S3, so the cluster can terminate after the job and the data stays.",
     "vs": "HDFS stores data on the cluster's own disks: fast, but lost when the cluster ends.",
     "test": "Durable data on EMR: S3 through EMRFS or S3A. Temporary data: HDFS. Access errors on `s3://` paths usually come from the cluster's EC2 instance profile or the bucket policy.",

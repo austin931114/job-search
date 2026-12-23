@@ -1789,16 +1789,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "Start a new attempt from the invitation page right away",
    "Switch to your phone, which has its own data connection",
    "Wait for the recruiter to send a new link before anything",
-   "Reopen the same link, since several platforms let you resume"
+   "Reload the page or reopen the link, since several platforms let you resume"
   ],
   "a": [
    3
   ],
-  "e": "Reopen the same link first: HireVue, Alex and Criteria all resume (Criteria with your Event ID at oda1.com). Do not start a fresh attempt on a platform with retake limits, since PI counts an expired or abandoned attempt and CodeSignal allows only 1 to 3 attempts per 180 days. Then email the recruiter with screenshots, because retakes are the employer's call. Next time, use wired Ethernet or strong Wi-Fi of at least 15 Mbps.",
+  "e": "First try to get back into the same test. CodeSignal says to refresh the page (once you leave it, the link can show an \"Assessment not Found\" error), HireVue resumes from the same link, and Criteria continues when you open ondemandassessment.com and enter your Event ID. Don't start a fresh attempt where attempts are limited: PI gives one by default, and a test started and not finished uses it, while CodeSignal allows only 1 to 3 per 180 days. Then write to the employer with screenshots, and for CodeSignal also to support@codesignal.com, since an attempt it rules a technical issue doesn't count against your limit. Next time, use wired Ethernet or strong Wi-Fi.",
   "w": [
-   "On a platform with retake limits, a new attempt can use one up. PI counts an abandoned attempt.",
-   "Several platforms rule out phones, and taking a test on a phone is a common mistake.",
-   "Reopening the link first may save the attempt. Email the recruiter after that, with screenshots.",
+   "Where attempts are limited, a new attempt can use one up. PI counts a test started and not finished as a used attempt.",
+   "Several platforms, HackerRank and Codility among them, rule out phones. Get back into the test on the same computer.",
+   "Getting back in first may save the attempt. Write to the employer after that, with screenshots.",
    ""
   ],
   "s": "https://www.hirevue.com/candidates/faq",
