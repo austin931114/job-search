@@ -42,7 +42,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "AEs"
     ],
     "short": "The salesperson who owns the deal, the price and the relationship with the customer.",
-    "more": "The account executive opens the deal, agrees on dates and money, and gets the signature. The solutions engineer owns the technical side. Pre-sales managers in a survey rated work in account teams about as highly as demos, above all other parts of the job.",
+    "more": "The account executive opens the deal, agrees on dates and money, and gets the signature. The solutions engineer owns the technical side. Pre-sales managers in a survey published in 2023 rated work in account teams about as highly as demos, above all other parts of the job.",
     "ex": "\"I bring the right people to the call. You show that it works. I ask for the signature.\"",
     "vs": "A solutions engineer proves that the product fits. The account executive closes the deal.",
     "test": "Have one story about a colleague whose goal was different from yours, and say something good about them.",
@@ -229,7 +229,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "mock demos",
       "demo round"
     ],
-    "short": "A product demo to interviewers who play the customer. In a survey of 103 pre-sales managers, about 81% used one.",
+    "short": "A product demo to interviewers who play the customer. In a survey of 103 pre-sales managers, published in 2023, about 81% used one.",
     "more": "You get a brief, or you choose a product yourself. Common lengths are 15 to 30 minutes. They interrupt on purpose, so plan less than the time that you have. Their questions can count for more than your talk.",
     "ex": "Three roles in the room: a user, an engineer and a manager. Each of them asks a different kind of question.",
     "vs": "A real demo has to win a customer. A mock demo has to show how you think, listen and recover.",
@@ -328,7 +328,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "back-channel references"
     ],
     "short": "Someone at the company asks a person they know about you, without telling you.",
-    "more": "In a survey of 103 pre-sales managers, about 67% did this, and 60% took formal references. You can't stop it. But you can part well, and keep your story the same everywhere.",
+    "more": "In a survey of 103 pre-sales managers, published in 2023, about 67% did this, and 60% took formal references. You can't stop it. But you can part well, and keep your story the same everywhere.",
     "ex": "Your interviewer once worked with your old colleague, and sends them a short message.",
     "vs": "You choose the people for a formal reference. A back-channel reference happens without you.",
     "test": "Tell the same true story in your resume, in the interview and to your references.",

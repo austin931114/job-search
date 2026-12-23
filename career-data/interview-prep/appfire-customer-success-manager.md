@@ -34,7 +34,7 @@ Typical: six steps on Appfire's join page (as of 2026-12-23; [2]). About two wee
 - The sixth step on the join page is the first week ([2]). The order may vary by role: the careers-page summary put the craft step right before the background check and offer, with no separate team step ([3]).
 - Other reports ([12]) [candidate reports only]: a CSM in March 2026 called the interview uncomfortable, with one interviewer who seemed disengaged; a Senior CSM in Barcelona (March 2026, through a referral) called it very positive; one undated report (role not shown) had four virtual stages (a recruiter screen, then technical and hiring manager interviews) and a fifth step to verify credentials. Glassdoor's page shows 34 interview ratings, a mixed experience and average difficulty (seen in a search summary, 2026-12-23); no percentages were seen.
 - Online test or take-home: not reported. A third-party guide for Customer Success Engineer (not CSM) claims 4 steps and 67% behavioral questions; it is an aggregator, not counted ([13]).
-- The form (as of 2026-12-23; [1]) asked for desired pay in fixed bands, a start date, your time zone, whether you have worked with channel or partner-led accounts, whether you have worked in a technical SaaS environment, your years in customer success or account management, a privacy notice acknowledgment, and your location and eligibility without sponsorship. Give the same answers and the same pay band you gave on the form (see the tracker note; [15]).
+- The form (as of 2026-12-23; [1]) asked for desired pay in fixed bands, a start date, your time zone, whether you have worked with channel or partner-led accounts, whether you have worked in a technical SaaS environment, your years in customer success or account management, a privacy notice acknowledgment, and your location and eligibility without sponsorship. Give the same answers you gave on the form; on pay, give the same band you chose on the form (see the tracker note; [15]).
 - Posting check: open on 2026-12-23 (requisition 916, rolling applications), pay unchanged since the evaluation; a twin CSM posting for Canada was published the same day ([1] [14]).
 
 ## What each round tests, and how to prepare (More important)
@@ -53,7 +53,7 @@ Typical: six steps on Appfire's join page (as of 2026-12-23; [2]). About two wee
 - Likely [inferred from JD]: how you would run a mid-market portfolio; a renewal at risk; how you would build a weekly renewal forecast; GRR against NRR; a Data Center customer who is not ready to move; an upsell you would bring to Sales; a partner-led account ([1]).
 - A strong answer:
   - A customer story, told from the customer's problem first: [Efficiency] Support processing time at Volvo Cars (the support classifier; [14]).
-  - Data that shows risk early: [Reporting] KPI dashboards for Aden; name the signal you would watch for a renewal at risk ([14]).
+  - Data for spotting risk: [Reporting] KPI dashboards for Aden, then name the signal you would watch for a renewal at risk ([14]).
   - Terms [general term]: ARR is annual recurring revenue; GRR is the share of starting recurring revenue kept after churn and downgrades, before any expansion, so it cannot exceed 100%; NRR adds expansion, so it can exceed 100% ([16]).
   - A worked example with made-up numbers: a book starts the year at $1,000,000 ARR; $60,000 churns, $40,000 is downgraded and $150,000 is added by expansion. GRR = (1,000,000 - 60,000 - 40,000) / 1,000,000 = 90%. NRR = (1,000,000 - 100,000 + 150,000) / 1,000,000 = 105%.
 
@@ -78,8 +78,8 @@ Typical: six steps on Appfire's join page (as of 2026-12-23; [2]). About two wee
 - Values (careers page, seen as a search summary, as of 2026-12-23; [3]): Move as one; Lead with integrity; Stay grounded and stay curious; Create with purpose; Own the outcome. The culture page calls them character-forward ([4]). An older list of seven values on The Muse, such as "be human", is probably out of date ([9]).
 - Style: the reports describe behavioral questions about customers, and one final talk was personal ([12]) [candidate reports only].
 - Stories to have ready [inferred from JD]:
-  - Spotting a risk in data before it became churn: [Reporting] KPI dashboards for Aden.
-  - Working across teams to close an escalation: [Leadership] Technical lead and product owner at Proptimal.
+  - Spotting a risk in data before it turns into churn: no story-bank heading is about churn; [Reporting] KPI dashboards for Aden is the closest, if it holds a true example.
+  - Working across teams, as the posting's escalations with Support, Product and Engineering need ([1]): [Leadership] Technical lead and product owner at Proptimal.
   - An outcome you owned when it went wrong (Own the outcome): [Data Accuracy] Lost rows in the Proptimal extraction pipeline.
   - Winning back an unhappy user: no story-bank heading is about that, so prepare one true example; [Efficiency] Support processing time at Volvo Cars shows what users gained.
 

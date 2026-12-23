@@ -371,7 +371,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "References are common. In a survey of 103 pre-sales managers, 60% took formal ones, and 67% asked around among people they knew. So ask your three people early, send them the posting, and remind them of two things that you did together. Expect also that somebody asks a former colleague without telling you.",
+    "e": "References are common. In a survey of 103 pre-sales managers, published in 2023, 60% took formal ones, and 67% asked around among people they knew. So ask your three people early, send them the posting, and remind them of two things that you did together. Expect also that somebody asks a former colleague without telling you.",
     "w": [
       "It may cost you the job that you have. Companies hear this reason often, and accept it.",
       "The reason is fine, but the answer stops there. Offer people who can talk now.",
