@@ -479,7 +479,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "more"
+      "devops": "more",
+      "support": "more"
     },
     "q": "`curl https://shop.example.com` fails with `SSL certificate problem: certificate has expired`. Which steps of the request worked?",
     "o": [
@@ -514,7 +515,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "more"
+      "devops": "more",
+      "support": "more"
     },
     "q": "A browser shows a certificate warning for `https://example.com`, while `https://www.example.com` on the same load balancer loads fine. The certificate has not expired. Which cause is most likely?",
     "o": [
@@ -549,7 +551,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "support": "less"
     },
     "q": "A customer switched their Application Load Balancer's HTTPS listener to a security policy that allows only TLS 1.2 and 1.3. Browsers still work, but a payment terminal that has not been updated for years now fails, and `ClientTLSNegotiationErrorCount` rises. What happened?",
     "o": [
@@ -584,7 +587,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "more"
+      "devops": "more",
+      "support": "more"
     },
     "q": "A customer reports HTTP 403 from an API. Their token is valid, and the same request sent without a token gets 401 instead. What does the 403 mean?",
     "o": [
@@ -619,7 +623,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "more"
+      "devops": "more",
+      "support": "more"
     },
     "q": "A customer's client retries every failed API call. Which two responses are worth retrying with backoff, because the same request can succeed later? (Select 2)",
     "o": [
@@ -655,7 +660,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "more"
+      "devops": "more",
+      "support": "more"
     },
     "q": "Users get HTTP 500 errors from a site behind an Application Load Balancer. In CloudWatch, `HTTPCode_Target_5XX_Count` rises with the errors, while `HTTPCode_ELB_5XX_Count` stays at zero. Where should you look first?",
     "o": [
@@ -690,7 +696,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "support": "more"
     },
     "q": "Users in one branch office say a website is slow, while other offices are fine. Which tool shows each router hop on the path from that office and where the delay or loss begins?",
     "o": [
@@ -725,7 +732,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "support": "less"
     },
     "q": "Which two tools capture or display raw packets so you can see a TCP handshake fail? (Select 2)",
     "o": [
