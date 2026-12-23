@@ -44,6 +44,8 @@
       next: [
         { q: "They have 40 custom fields.", a: "We sync the ten that someone uses this month. The rest come later, when someone asks." },
         { q: "Which access do you ask for?", a: "Read on deals and accounts, and nothing else. If we write back later, then only to the fields we own, and never delete. I send the list with one reason for each line." },
+        { q: "Their admin won't give read access to all accounts. Now?", a: "I ask for an integration user that sees only the records we need, such as one region. The admin sets that up on their side, and we start with that slice and show that it works." },
+        { q: "How do you keep that integration user safe?", a: "It has only the rights we listed, no person signs in with it, and its secret sits in our secret store and is changed on a schedule. Every change it makes carries its name in their history. If they want to stop us, they switch off one user." },
         { q: "Should reps see our data in the CRM?", a: "If they want reports, we copy a few totals each night. If they only want to look, a live panel is simpler." },
         { q: "The customer has two CRMs after a merger.", a: "Then I ask which one stays. Until then I connect one, and add a column that says where each record came from." }
       ],
@@ -101,7 +103,9 @@
       next: [
         { q: "How do you do the first match?", a: "Export both sides, match on a strong field such as email plus phone, store both IDs in a link table, and give the unclear ones to a person." },
         { q: "How do you prove it is in sync?", a: "Three numbers every night: missing, extra, different. They should be small and falling." },
-        { q: "Overnight it made 4,000 updates that nobody asked for.", a: "That looks like a loop. I stop one direction and read the history of one record. Then I add the missing rule: if the value is already the same, do not write." }
+        { q: "Overnight it made 4,000 updates that nobody asked for.", a: "That looks like a loop. I stop one direction and read the history of one record. Then I add the missing rule: if the value is already the same, do not write." },
+        { q: "How do you find which records it touched?", a: "From the change history: every write by our integration user since the loop began. That is why our writes carry their own user name. I list the records, with the old value of each field." },
+        { q: "Can you undo them?", a: "If we kept the old values, yes. I write them back with the same tool, in small batches, and check a few by hand first. If not, the other system's history or last night's backup is the source. Then I tell the customer what changed and when." }
       ],
       q: "How would you keep two systems in sync?",
       a: "I would first try to make it one-way, because two-way doubles the ways to fail. If it has to be two-way, I settle four things with the customer. First, which system owns each field, so that there is rarely a conflict. Second, how records match: a shared ID stored on both sides, set up once in a careful first load. Third, how we notice changes: events if there are any, plus a question for everything that changed since the last run. Fourth, how we avoid loops: we compare before we write. If the other side already has the value, we do nothing, so our own change stops after one round. Each change goes through a queue and is written as update-or-insert, so repeats do no harm. Deletes are only flagged, and a sudden wave of them stops the sync. Every night a job compares both sides and reports what is missing, extra or different.",
@@ -122,7 +126,7 @@
       group: "integ",
       imp: "more",
       title: "Webhooks and events: accept fast, work later",
-      why: "It rests on exercises. Webhooks, message queues or events are in only 6% of the 269 postings [[postings]]. But two of our 16 employer exercises are built on events: Cassi with webhooks for invoices, and a payments company with payment events. In a third, from Ethyca, you find out why a customer's API call fails [[accounts cassi]]. Cassi grades whether \"replayed / out-of-order events\" are handled [[cassi]]. It is also the standard answer to \"how does the change reach us?\"",
+      why: "It rests on exercises. Webhooks, message queues or events are in only 6% of the 269 postings [[postings]]. But two of our 16 employer exercises are built on events: Cassi with webhooks for invoices, and a payments company with payment events. In a third, from Ethyca, you find out why a customer's API call fails [[accounts cassi]]. Cassi grades whether \"replayed / out-of-order events\" are handled [[cassi]]. It is also the standard answer to \"how does the change reach us?\" In the question bank of 2026-12-23, an Adyen implementation round asked why you need a webhook when you already have event handlers, in one report seen only in a search summary [[qb3_adyen]].",
       what: "A webhook is a call that another system makes to you when something happens. Check it, save it, put it in a queue, answer, and do the work after that. Expect repeats, and expect gaps.",
       terms: ["webhook", "webhook-signature", "at-least-once", "dlq", "transactional-outbox"],
       table: {
@@ -155,6 +159,9 @@
       ],
       next: [
         { q: "Webhooks, or asking every few minutes?", a: "If someone acts within minutes, webhooks. If hourly is fine, or their network can't call us, we ask. Every minute is 1,440 calls a day for each thing we check." },
+        { q: "Our app already has event handlers. Why do we need a webhook?", a: "A handler in the page or the app hears only what happens while it runs there. Many payment events happen later and somewhere else: the bank confirms a payment, or a customer disputes a charge. Only the provider knows, and a webhook is how it tells our server [[stripe_webhooks qb3_disputes]]." },
+        { q: "The page says paid, but no webhook came. Which do you trust?", a: "The provider's record. A page can be closed, faked or early. I mark the order as waiting, and if no webhook comes within a few minutes, my server asks the provider's API for the payment's status." },
+        { q: "How would you notice that webhooks stopped coming?", a: "I count them each hour and compare with the same hour last week, and a drop to zero raises an alert. A nightly job also compares our orders with the provider's list, and catches the few that were missed." },
         { q: "How do you know that it is really them?", a: "Each call is signed with a secret we share. I compute it again over the raw body and compare. If the time is part of what they sign, I also refuse old calls." },
         { q: "How do you test it?", a: "I replay saved events on a test copy: a normal one, a repeat, a late one and a broken one." }
       ],
@@ -211,6 +218,8 @@
         { q: "How do you know your matching is good?", a: "I label 500 pairs by hand. Then I count two mistakes: wrong merges and missed matches. I tell the customer both numbers." },
         { q: "How sure are you that these two are the same person?", a: "I give each match a level: certain, likely, not enough. I save the reason with it, so that we can undo a merge. The likely ones go to a person." },
         { q: "The customer says that the numbers feel off.", a: "I ask for one number that looks wrong and follow that one record through both systems. One real case shows me more than ten totals." },
+        { q: "The record shows that the mistake is ours. What next?", a: "I find the rule that caused it. Then I count with a query how many other records it touched, not by looking. I fix the rule first, so the number stops growing, and then the records." },
+        { q: "How do you tell the customer?", a: "Early, and in writing: what was wrong, how many records, since when, what we fixed, and what they need to do, if anything. I tell them before they find more themselves." },
         { q: "How often do you compare?", a: "Every night for most things, and after each big load. Not every minute, because changes on their way would look like errors." }
       ],
       q: "The customer says: I don't trust your numbers. What do you do?",
@@ -432,6 +441,8 @@
       next: [
         { q: "A bank wants its own database.", a: "Possible, for a price. The same code runs for both, and only a setting says which database. I would not build a second product." },
         { q: "How do you test it?", a: "Two test customers in every test. Customer A asks for B's record and must get \"not found\"." },
+        { q: "Which places do you test besides the API?", a: "Every place where data leaves in another shape: search, exports, reports, caches, file links, emails and background jobs. Those are often written later, by someone who did not think of the customer ID." },
+        { q: "Who makes sure new code does not skip the check?", a: "The code, more than people. Every query goes through one helper that adds the customer ID, and the database applies its own rule to each row. The test with two customers runs on every change, so a new page that leaks fails before release." },
         { q: "One customer saw another's invoice. First step?", a: "I switch that page off and call our security lead at the same moment, because a legal clock may be running. Then we find out from the logs who saw what, and we keep those logs." }
       ],
       q: "We have 200 customers in one database. How do you keep their data apart?",
@@ -451,9 +462,9 @@
       group: "access",
       imp: "more",
       title: "The security review: what data, where, who, how long",
-      why: "Security or compliance is in a quarter of the 269 postings, and in 40% of those for architects and similar roles [[postings]]. The case that GitLab publishes for its architect panel is about risk and automated compliance at a financial company [[gitlabpanel]]. Expect it as a follow-up in other rounds too: some of this data is sensitive, so what changes?",
+      why: "Security or compliance is in a quarter of the 269 postings, and in 40% of those for architects and similar roles [[postings]]. The case that GitLab publishes for its architect panel is about risk and automated compliance at a financial company [[gitlabpanel]]. Expect it as a follow-up in other rounds too: some of this data is sensitive, so what changes? A prep site lists a question credited to AWS on how to secure a public S3 bucket that holds sensitive data [[qb3_prep_sa]].",
       what: "Before a large customer goes live, their security team asks questions. A good design already has the answers: a short list of fields, a map of every copy, and a date when each copy is gone.",
-      terms: ["security-questionnaire", "soc-2-report", "audit-log", "encryption-at-rest", "data-residency", "business-associate-agreement", "fedramp"],
+      terms: ["security-questionnaire", "soc-2-report", "audit-log", "encryption-at-rest", "data-residency", "business-associate-agreement", "fedramp", "s3-block-public-access"],
       table: {
         head: ["They ask", "Your answer", "Example"],
         rows: [
@@ -490,7 +501,10 @@
         { q: "This data may not leave the country.", a: "I go box by box: storage, queue, logs, backups, the AI service, and our support staff. Then I ask which fields the rule covers. Removing them early may be cheaper than moving everything." },
         { q: "They are a hospital in the US.", a: "Then HIPAA probably applies. The hospital signs a business associate agreement with us. We sign one with each service that touches patient data, such as the cloud and the AI service. Their privacy officer confirms it." },
         { q: "They are a federal agency.", a: "Then I ask early about FedRAMP, because it can decide which cloud services we may use at all." },
-        { q: "Our staff already paste customer data into a public AI tool.", a: "A ban alone will not stop it, because the tool helps them. I would give them one that is approved, with a contract, and say in one line what may go in. Then I look at which data has already left." }
+        { q: "Our staff already paste customer data into a public AI tool.", a: "A ban alone will not stop it, because the tool helps them. I would give them one that is approved, with a contract, and say in one line what may go in. Then I look at which data has already left." },
+        { q: "You find a storage bucket that anyone can read, and it holds contracts. What do you do in the first hour?", a: "I turn on Block Public Access for the bucket, which overrides any policy or access list that makes it public, and tell the security lead at once. Then I find out who needed it public, and give them a safer way, such as a link that expires [[qb3_s3block s3_presign]]." },
+        { q: "Can you tell who downloaded the files?", a: "Only if reads were logged. CloudTrail does not log reads of objects by default: those data events must be turned on, and they cost extra. If neither they nor the bucket's access logs were on, I say that we can't know, and the customer treats it as a possible leak [[qb3_s3trail]]." },
+        { q: "How do you stop it from happening again?", a: "Block Public Access for every account, set once for the whole organization, so one bucket can't open up again. An alert from IAM Access Analyzer when anything becomes public. And one reviewed way to share files that must go out [[qb3_s3block]]." }
       ],
       q: "Our security team has to approve this. What will they ask, and what do you tell them?",
       a: "I would bring one page with me. At the top is a map: every place where the data is stored, including the backups and the logs, and every outside service that sees it. Below it is the list of fields, and what we decided to leave out, because data that we do not have can't leak. Then the people: who in your company sees what, and that our support staff get access only for an hour, with a reason, and it is logged. Then time: how many days each copy lives, and how we erase a person. Then the basics: encrypted on the way and at rest, one sign-in with your accounts, keys in a secret store. I would add the audit report, and who calls you if something goes wrong, and how fast. And I would say what I don't know yet. Two questions go back to them: which rule applies to this data, and who has to sign? I would ask those in week one, because the answer can change the design.",
@@ -503,7 +517,7 @@
         "**A wish that is not safe.** Name the harm in one sentence, and offer a safe way with nearly the same effort. \"If the key is in the page, every visitor can read it. Our server can make the call, and it takes the same day of work.\"",
         "**Questions with no clear answer.** \"I will find out by Thursday\" is a good answer, if you write it down and do it."
       ],
-      s: "postings aws_srm aws_soc aws_hipaa",
+      s: "postings aws_srm aws_soc aws_hipaa qb3_s3block qb3_s3trail",
       own: "sensitive data you worked with, and what you left out or hid.",
       see: "se#t-rfp web#t-web-attacks devops#t-cisecret"
     },

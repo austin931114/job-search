@@ -86,7 +86,7 @@
       s: "aa-story meet-ba meet-agile" },
 
     { id: "ba-jira", group: "ba", imp: "less", title: "Jira's levels, and what a BRD holds",
-      why: "Rows BI-158 (organize requirements in Jira as epics, stories and other work types), BI-159 (set up Jira for a team: boards, work types, workflows, priorities) and BI-119 (how you gather a business requirements document, common mistakes, and the handover). Our count: 3 rows, all from MeetAssist, so tagged Less important. [[meet-agile meet-ba]]",
+      why: "Rows BI-158 (organize requirements in Jira as epics, stories and other work types), BI-159 (set up Jira for a team: boards, work types, workflows, priorities) and BI-119 (how you gather a business requirements document, common mistakes, and the handover). Our count: 3 rows, all from MeetAssist, so tagged Less important. BI-119 also asks how you gather the requirements, and BI-159 how you choose sprint work from capacity and velocity. [[meet-agile meet-ba]]",
       what: "Jira's default levels are epic, then story, task and bug, then subtask. Premium and Enterprise plans can add levels above epic. A business requirements document (BRD) records what the business needs and why, before the stories are written. [[jira-levels]]",
       more: [
         { title: "The default levels [[jira-levels jira-types]]", head: ["Level", "Work types", "Holds"], rows: [
@@ -103,7 +103,19 @@
           "Numbered business requirements and business rules, each testable.",
           "Data needed, assumptions and constraints."
         ] },
-        "**Common mistakes.** Writing solutions instead of needs, no out-of-scope list, requirements that cannot be tested, no sign-off, and no link from each requirement to its stories and tests (a traceability matrix)."
+        "**Common mistakes.** Writing solutions instead of needs, no out-of-scope list, requirements that cannot be tested, no sign-off, and no link from each requirement to its stories and tests (a traceability matrix).",
+        { title: "How you gather what goes into the BRD [[wiki-elicit]]", head: ["Way", "Best for", "Watch out for"], rows: [
+          ["Interviews, one person at a time", "Each stakeholder's goals, pains and rules", "People describe the process as it should be, not as it is"],
+          ["Workshops, a group in one room", "Agreeing scope and priorities, and settling conflicts", "The loudest person wins; send an agenda and decide who signs off"],
+          ["Watching the work (observation)", "Steps and workarounds no one thinks to mention", "People work differently while watched; watch more than once"],
+          ["Reading what exists (documents, reports, old tickets)", "Rules, volumes and past problems", "Documents can be out of date; confirm with the owner"]
+        ] },
+        "Start with documents and interviews, watch the work to check what you heard, then use a workshop to agree scope and priorities. Write each requirement back to the person who gave it, and ask them to confirm it.",
+        { title: "Setting up a workflow in Jira [[jira-wf]]", items: [
+          "A Jira workflow is a set of **statuses** (the steps, such as To do, In progress, In review, Done) and **transitions** (the moves between them).",
+          "Transitions go one way. To let an item move back, such as from In review to In progress, you add a second transition.",
+          "Keep the statuses few, and match them to how work really moves. Add a rule to a transition only where it prevents a real mistake, such as requiring a reviewer before Done."
+        ] }
       ],
       breaks: [
         "**Everything as a story.** Big themes become epics.",
@@ -122,10 +134,11 @@
       next: [
         { q: "What goes in a BRD?", a: "The goal and how success is measured, scope in and out, stakeholders and sign-off, the as-is and to-be process, numbered requirements and rules, data needs, assumptions and constraints." },
         { q: "What is the most common BRD mistake?", a: "Writing solutions, such as screens, instead of needs, and leaving out what is out of scope. Both cause arguments later." },
-        { q: "How would you set up a board for the team?", a: "Columns that match how work really moves, such as To do, In progress, In review and Done, one work type for each kind of item, and one agreed rule for priority, kept by the product owner." }
+        { q: "How would you set up a board for the team?", a: "Columns that match how work really moves, such as To do, In progress, In review and Done, one work type for each kind of item, and one agreed rule for priority, kept by the product owner. Behind the board, a workflow of statuses and one-way transitions, with a second transition wherever work can move back. [[jira-wf]]" },
+        { q: "How do you gather the requirements in the first place?", a: "Read what exists, then interview each stakeholder, then watch the work to see the steps and workarounds people forget to mention. A workshop at the end agrees the scope and the priorities, and each requirement goes back to its owner to confirm. [[wiki-elicit]]" }
       ],
       terms: ["traceability-matrix", "as-is-to-be"],
-      s: "jira-levels jira-types meet-agile meet-ba" },
+      s: "jira-levels jira-types jira-wf wiki-elicit meet-agile meet-ba" },
 
     { id: "ba-scrum", group: "ba", imp: "less", title: "The business analyst in Scrum and SAFe",
       why: "Rows BI-121 (what a business analyst does in SAFe, 2 interviews), BI-123 (the Scrum events and the analyst's part in each) and BI-154 (a change request in the middle of a sprint, 4 interviews). Our count: 3 rows, all from MeetAssist. Agile against waterfall (BI-151) is in Agile, Scrum and requirements on this site. [[meet-ba meet-agile]]",
@@ -157,9 +170,10 @@
       next: [
         { q: "And in SAFe?", a: "Many teams form one Agile Release Train that plans together at PI Planning, a 2-day event every 8 to 12 weeks. The analyst helps prepare features with criteria and dependencies before it, and splits them into stories with the teams. [[safe-pi]]" },
         { q: "A change request arrives in the middle of a sprint.", a: "Take it to the Product Owner with what it would cost: what would have to come out, and whether it endangers the Sprint Goal. If it can wait, it goes into the backlog for the next sprint. [[scrum]]" },
-        { q: "What is the difference between the Product Owner and the analyst?", a: "The Product Owner decides what is built and in what order, and is accountable for value. The analyst helps by finding and writing the details that make each item clear and testable." }
+        { q: "What is the difference between the Product Owner and the analyst?", a: "The Product Owner decides what is built and in what order, and is accountable for value. The analyst helps by finding and writing the details that make each item clear and testable." },
+        { q: "How does the team decide how much work fits in the sprint?", a: "From velocity and capacity: velocity is the points the team finished in recent sprints, and capacity is how much of the team is there this sprint. If velocity averages 30 points and holidays leave 40 of 50 person-days, plan about 30 x 0.8 = 24 points. The Scrum Guide says knowing past performance and upcoming capacity makes the forecast more confident. [[scrum]]" }
       ],
-      terms: ["product-owner", "sprint-goal", "sprint-review"],
+      terms: ["product-owner", "sprint-goal", "sprint-review", "velocity"],
       s: "scrum safe-pi meet-ba meet-agile" },
 
     { id: "ba-uat", group: "ba", imp: "less", title: "Running user acceptance testing",

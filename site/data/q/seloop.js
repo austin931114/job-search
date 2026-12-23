@@ -485,5 +485,107 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "se-fde:sel-14"
     ]
+  },
+  {
+    "id": "sel-15",
+    "t": "seloop",
+    "topics": [
+      "seloop"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "In a screen for a forward deployed job, you are asked why you want it, and not a software engineer job on a product team. Which answer shows best that you know the difference?",
+    "o": [
+      "\"Both jobs write code for customers, so I want the one with more customer contact.\"",
+      "\"A product engineer builds one product for many users, from a roadmap. Here I would solve one customer's problem inside their data and systems, in short cycles, and be judged by whether they use it. That is the part of my last job that I liked most.\"",
+      "\"A forward deployed engineer is a solutions engineer who also codes, so I would bring my demos and deals.\"",
+      "\"A forward deployed engineer builds the core features of the product, faster than the product team can.\""
+    ],
+    "a": [
+      1
+    ],
+    "e": "The best answer contrasts the two jobs: what is built, for whom, how fast, and how success is judged. Then it ties the choice to proof from your own work. In our question bank of 2026-12-23, this is the forward deployed question that comes back most, in 8 Palantir reports from October 2024 to March 2026. The contrast is our frame, not an employer's.",
+    "w": [
+      "It does not say how the two jobs differ, which is what the question checks.",
+      "",
+      "It mixes up two jobs. A forward deployed engineer writes far more code than a solutions engineer, and has fewer demos.",
+      "The product team builds the core product. A forward deployed engineer builds for one customer, and passes what many customers need back to the product team."
+    ],
+    "s": "https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20GTM%20question%20bank/fde_strategist.md",
+    "from": [
+      "question-bank-2026-12-23:FD-2"
+    ]
+  },
+  {
+    "id": "sel-16",
+    "t": "seloop",
+    "topics": [
+      "seloop"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "An interviewer asks you to explain to a manager how AI, machine learning and deep learning relate. Which explanation is right?",
+    "o": [
+      "AI and machine learning are the same thing. Deep learning is the part of it that writes text.",
+      "AI is the broad field of software that does tasks we link with thinking. Machine learning is the part of AI in which the program learns from data, instead of from rules that people write. Deep learning is the part of machine learning that uses neural networks with many layers.",
+      "Machine learning is the broad field, and AI is the part of it that uses neural networks.",
+      "Deep learning is AI with rules written by experts, and machine learning is AI that learns from data."
+    ],
+    "a": [
+      1
+    ],
+    "e": "The three are nested, from the widest to the narrowest: AI, then machine learning, then deep learning, which is built on neural networks. Generative AI, which makes new text, images or code, relies on large foundation models trained on huge amounts of data. Interviews at Elastic and Snowflake asked about these terms, in search summaries of single reviews in our question bank.",
+    "w": [
+      "Machine learning is one part of AI, not all of it. And deep learning does far more than write text.",
+      "",
+      "This turns the nesting around. Machine learning sits inside AI.",
+      "Rules written by experts are an older kind of AI, often called expert systems. Deep learning learns from data, like all machine learning."
+    ],
+    "s": "https://www.ibm.com/think/topics/ai-vs-machine-learning-vs-deep-learning-vs-neural-networks",
+    "from": [
+      "question-bank-2026-12-23:SE-40"
+    ]
+  },
+  {
+    "id": "sel-17",
+    "t": "seloop",
+    "topics": [
+      "seloop"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "q": "You lead a project for a client who is away today. A choice has to be made before they are back, and it is inside the limits that you agreed with them. What do you do?",
+    "o": [
+      "Wait until they are back. A decision for a client is never yours to make.",
+      "Choose what they would most likely want, prefer an option that can be undone, tell them the same day, and write the decision down.",
+      "Make the choice that is best on the merits, and mention it at the next weekly meeting.",
+      "Choose the cheapest option, because cost is what clients care about most."
+    ],
+    "a": [
+      1
+    ],
+    "e": "Deciding for a client is a matter of trust. Weigh what they would want, whether the choice can be undone, and the cost and the risk. Decide alone only inside limits that you agreed with them before, and tell them at once, so that they can still change it. A Stripe loop for forward deployed engineers asked how you would decide on a client's behalf, in one report. The answer is our frame, not Stripe's.",
+    "w": [
+      "Inside agreed limits, waiting can cost the client more than a careful choice.",
+      "",
+      "A week is too late. They should hear it from you the same day, while they can still change it.",
+      "Cost is one factor. What they would want, and whether it can be undone, count as much."
+    ],
+    "s": "https://www.aced.io/experiences/stripe-forward-deployed-engineer-interview-6a178a",
+    "from": [
+      "question-bank-2026-12-23:FD-79"
+    ]
   }
 ]);

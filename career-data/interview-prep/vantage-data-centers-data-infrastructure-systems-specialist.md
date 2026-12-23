@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 4 conversations for most roles; several months for the analyst; one Critical Facility Engineer's process took 1 day. Several candidates heard nothing after interviews, and after a March 2025 complaint Vantage replied that it would improve recruiting communication (as of 2026-12-23; [9] [10]) [candidate reports only]. No algorithm round is reported for any Vantage role ([2] [9]).
+Typical: 3 to 4 conversations for most roles; several months for the analyst; one Critical Facility Engineer's process took 1 day. Several candidates heard nothing after interviews; in March 2025 Vantage told one it would improve its communication (as of 2026-12-23; [9] [10]) [candidate reports only]. No algorithm round is reported for any Vantage role ([2] [9]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -36,7 +36,7 @@ Typical: 3 to 4 conversations for most roles; several months for the analyst; on
 ## What each round tests, and how to prepare (More important)
 
 ### HR or recruiter screen (More important)
-- Reported: a recruiter call about the company and the role, then routine questions (Critical Facility Engineer); questions on data center experience and knowledge (a corporate role, March 2025); follow-ups: not reported (as of 2025-03; [10]) [candidate reports only].
+- Reported: a recruiter call about the company and the role, then routine questions (Critical Facility Engineer, year not visible; [10]); questions on data center experience and knowledge (a corporate role, as of 2025-03; [10]); follow-ups: not reported [candidate reports only].
 - Likely [inferred from JD]: years on PostgreSQL or SQL Server; Go or Java; 3 days on site and which site.
 - Your angle: ask about Ashburn (VA11) and the Virginia pay here (questions 1 and 2 below). Offer a live SQL exercise if the years question stalls the call, as report 003 suggests (as of 2026-12-15; [2]).
 
@@ -45,7 +45,7 @@ Typical: 3 to 4 conversations for most roles; several months for the analyst; on
 - Your angle: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (counts compared with the source before trusting a report); [Automation] Validation automation at Stampin' Up! (checks on every load; validation time cut 50%).
 
 ### Technical interview and case study (More important)
-- Reported: a case study whose content is not described (analyst; [10]); a Denver technical round in 2025 asked how you would handle a specific situation and was not difficult (as of 2025; [10]) [candidate reports only].
+- Reported: a case study whose content is not described (analyst, year not visible; [10]); a Denver technical round in 2025 asked how you would handle a specific situation and was not difficult (as of 2025; [10]) [candidate reports only].
 - The case is likely a data or process problem from the job, such as matching meter data to a utility bill or onboarding a new building's meters [inferred from JD].
 - Chains to prepare [inferred from JD]:
   - Missing readings and monthly totals (above). Follow-ups: interval energy versus a cumulative register; meter multipliers; time zones; peak demand as the highest 15-minute value; tying the total to the utility's invoice.
@@ -63,8 +63,8 @@ Typical: 3 to 4 conversations for most roles; several months for the analyst; on
 Vantage's careers page names four values; meanings are paraphrased (as of 2026-12-23; [3]):
 - Trust (assume positive intent, communicate honestly, act with integrity): not in the story bank yet: a time you told someone plainly that a number was wrong.
 - Accountability (take ownership, follow through, own mistakes, look for solutions, ask for feedback): [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read became all 301).
-- Respect (share ideas freely, treat others as you want to be treated, welcome different views): [Community] Guiding the Aden/Hive open-source project (clear feedback to contributors outside your team).
-- Agility (adapt quickly, embrace new ideas, keep learning, be resourceful): [Agentic] Human-in-the-loop LLM agent at Proptimal (a new kind of tool, built so a deterministic engine computes every number).
+- Respect (share ideas freely, treat others as you want to be treated, welcome different views): [Community] Guiding the Aden/Hive open-source project (feedback to outside contributors).
+- Agility (adapt quickly, embrace new ideas, keep learning, be resourceful): [Agentic] Human-in-the-loop LLM agent at Proptimal (a new kind of tool; a deterministic engine computes every number).
 - No Ego and No Arrogance, from the posting (as of 2026-12-15; [1]): not in the story bank yet: a time you asked for help or gave someone else the credit.
 
 

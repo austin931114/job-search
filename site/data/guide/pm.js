@@ -3649,7 +3649,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Worked example: one cost code",
         "tier": "more",
-        "code": "Cost code: electrical rough-in\nRevised budget          $500,000\nActual cost to date     $340,000\nBudget left over        500,000 - 340,000 = $160,000\nCost to complete        $260,000  (the crew's estimate of the work left)\nEAC                     340,000 + 260,000 = $600,000\nVariance                500,000 - 600,000 = -$100,000  (overrun)\n\nEarned value check: the work is 60% done\nEV  = 0.60 x 500,000   = $300,000\nCPI = 300,000 / 340,000 = about 0.88\nBAC / CPI = 500,000 / 0.88 = about $566,700"
+        "code": "Cost code: electrical rough-in\nRevised budget          $500,000\nActual cost to date     $340,000\nBudget left over        500,000 - 340,000 = $160,000\nCost to complete        $260,000  (the crew's estimate of the work left)\nEAC                     340,000 + 260,000 = $600,000\nVariance                500,000 - 600,000 = -$100,000  (overrun)\n\nEarned value check: the work is 60% done\nEV  = 0.60 x 500,000   = $300,000\nCPI = 300,000 / 340,000 = about 0.882\nBAC / CPI = 500,000 / 0.882 = about $566,700"
       },
       {
         "p": "The two forecasts differ. `BAC / CPI` assumes the rest of the work goes at today's cost efficiency. The crew's estimate says the remaining work will cost more than that. This is the bottom-up EAC in Budget, earned value and KPIs. Report the bottom-up EAC, and explain why it is higher than the trend."

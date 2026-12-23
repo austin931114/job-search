@@ -405,5 +405,73 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "solutions-prep:demo-13"
     ]
+  },
+  {
+    "id": "demo-14",
+    "t": "demo",
+    "topics": [
+      "demo"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "q": "Your final round is a demo with the company's own devices, which you install yourself. Which plan lowers the risk most?",
+    "o": [
+      "Unpack and set up the devices on the morning of the demo, so that everything is fresh.",
+      "Install and test them days before, on a network like the one that you will use. Record a short video of them working, and decide what you show if one fails.",
+      "Learn every setting of the devices, so that you can answer any question.",
+      "Show slides instead, because hardware can fail in front of the panel."
+    ],
+    "a": [
+      1
+    ],
+    "e": "Hardware can fail in ways that software does not: power, the network, a device that will not connect. Test days ahead, on a similar network, so that there is time to fix things. Keep a recording and a plan for a failed device, so that you can keep talking about the customer's task. The plan is ours. Samsara's final round for one enterprise sales engineer was a demo with devices that the candidate installed.",
+    "w": [
+      "No time is left to fix anything that goes wrong.",
+      "",
+      "The panel judges the demo and how you handle the customer, not your memory of every setting.",
+      "Skipping the task that they set looks like avoiding it. A backup is better than no demo."
+    ],
+    "s": "https://www.jointaro.com/interviews/companies/samsara/experiences/enterprise-sales-engineer-chicago-il-february-1-2025-no-offer-neutral-b27c4335/",
+    "from": [
+      "question-bank-2026-12-23:SE-20"
+    ]
+  },
+  {
+    "id": "demo-15",
+    "t": "demo",
+    "topics": [
+      "demo"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A head of engineering and a product manager from the same customer join one demo. What does each of them most likely need to see?",
+    "o": [
+      "Both need every feature, in the same order, so that nobody misses anything.",
+      "The product manager needs the user's job and the result. The head of engineering needs how it fits their systems, how it is kept secure, and the work to run it.",
+      "The product manager needs the price, and the head of engineering needs the roadmap.",
+      "Only the head of engineering matters, because engineers choose the tools."
+    ],
+    "a": [
+      1
+    ],
+    "e": "Ask each person what they need to see, then give each their part, with one customer story running through both. A product leader judges whether users can do their job better. A technical leader judges the fit, the security and the cost of running it. ThoughtSpot has asked how you would change a demo for a CTO and for a product manager, on a list of questions that users report.",
+    "w": [
+      "A tour of every feature loses both of them. Pick what matters to each.",
+      "",
+      "Price and roadmap can come up, but neither one is what each person needs to judge the product.",
+      "Product managers often shape the choice too. Losing them can lose the deal."
+    ],
+    "s": "https://prepfully.com/interview-questions/r/solutions-engineer",
+    "from": [
+      "question-bank-2026-12-23:PX-46"
+    ]
   }
 ]);

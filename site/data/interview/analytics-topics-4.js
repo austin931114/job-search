@@ -124,7 +124,7 @@
       s: "gd-meta2 gd-affirm blind-meta" },
 
     { id: "pr-case", group: "product", imp: "more", title: "A product case: scope, size, target and a recommendation",
-      why: "Product cases are 10 rows by our count (ST-080 to ST-089): Meta product analyst cases (Instagram, group video calls, reactions, growth), Robinhood (fractional shares), Kikoff (a banner that invites a dispute), a feature only subscribers can use, and TikTok (choosing between leaders' strategies). [[aced-meta pc-meta-pa pc-kikoff4 pc-nda pc-da aced-st]]",
+      why: "Product cases are 10 rows by our count (ST-080 to ST-089): Meta product analyst cases (Instagram, group video calls, reactions, growth), Robinhood (fractional shares), Kikoff (a banner that invites a dispute), a feature only subscribers can use, and TikTok (choosing between leaders' strategies). The follow-ups ask you to say first whether you judge a feature, a screen or the whole app (ST-080), and to pick the goal yourself (ST-088). [[aced-meta pc-meta-pa pc-kikoff4 pc-nda pc-da aced-st]]",
       what: "A product case asks whether to build, launch or grow something. Clarify the goal and the user, size the opportunity, pick a metric with a target, say how you will learn whether it works, and recommend.",
       more: [
         { head: ["Step", "Say something like", "Minutes in a 30-minute case"], rows: [
@@ -136,6 +136,12 @@
           ["Risks and decision", "\"Launch to new users first, because...\"", "6"]
         ] },
         "The minutes are a suggestion. Ask how long the case is.",
+        { title: "At Clarify, say the level first", head: ["Level", "Example", "A main metric that fits"], rows: [
+          ["One feature", "Stories in a photo app", "Stories viewed per daily user"],
+          ["One screen", "The search screen", "Share of visits to the screen that end in a tap on a result"],
+          ["The whole app", "The photo app itself", "Weekly active users who post or send a message"]
+        ] },
+        "\"Are we judging the feature, this screen or the whole app?\" Each level needs a different main metric, and a target only makes sense at one level. If they leave it to you, pick one, say why, and keep the other levels as guardrails.",
         "**Signs of an unmet need in data.** For group video calls: how often a one-to-one call is followed within minutes by another call to a third person, or by a group chat. A workaround people already use shows the need."
       ],
       breaks: [
@@ -155,14 +161,14 @@
       next: [
         { q: "How big is the opportunity, roughly?", a: "Users who could use it, times the share who will, times the value of each. Here 400,000 small accounts x 25% gives 100,000 new buyers; the value per buyer comes from what similar users are worth after a year." },
         { q: "Two leaders disagree: one wants more notifications, the other a better first week. How do you choose?", a: "Estimate each from past data: how many users it reaches, how much it moved similar metrics before, and the cost. Run a small test of each if you can, and pick the higher expected gain per week of work, with guardrails on both." },
-        { q: "A feature only subscribers can use. What is its goal?", a: "Either to make people subscribe or to keep subscribers. The metric differs: conversion to paid for the first, subscriber churn for the second. Ask which before you pick." },
+        { q: "A feature only subscribers can use. What is its goal? You choose.", a: "Look at where people who do not subscribe meet it. If they see it locked, its job is to make them subscribe, and the metric is conversion to paid among those who saw it; if only subscribers ever see it, its job is to keep them, and the metric is subscriber churn. Revenue comes from both, so it is the result, not the goal of one feature." },
         { q: "What would make you say no?", a: "If small accounts who buy fractions leave as fast as those who do not, the feature brings activity, not value. That is what the month after the test would show." }
       ],
       terms: ["sizing-estimate", "funnel-conversion"],
       s: "aced-meta pc-meta-pa pc-kikoff4 pc-nda pc-da aced-st" },
 
     { id: "pr-notest", group: "product", imp: "less", title: "Recommending without a test",
-      why: "Row ST-059 (recommend content when no experiment can be run, at Meta), ST-062 (decide with imperfect or past data when you cannot run many experiments, at OpenAI) and ST-089 (choose between strategies). Our count: 3 rows. Less important by count; it is the natural follow-up when you answer \"I would run a test\". [[pc-meta-l5 aced-st pc-da]]",
+      why: "Row ST-059 (recommend content when no experiment can be run, at Meta), ST-062 (decide with imperfect or past data when you cannot run many experiments, at OpenAI) and ST-089 (choose between strategies). Our count: 3 rows. Less important by count; it is the natural follow-up when you answer \"I would run a test\". In ST-059 the task is to build the recommendations themselves, not to measure a launch. [[pc-meta-l5 aced-st pc-da]]",
       what: "When you cannot test, use the best comparison you have, say how strong the evidence is, and make the decision easy to undo: a staged rollout, a holdout, or a natural experiment.",
       more: [
         { title: "From the strongest evidence to the weakest", head: ["Method", "What it rules out", "What can still fool you"], rows: [
@@ -172,7 +178,12 @@
           ["Before and after, against a forecast", "Little", "The season, other launches"],
           ["Correlation in past data", "Nothing by itself", "Who chose to use it"]
         ] },
-        "Say which row you are on. \"We have a before-and-after only, so I would treat a 5% lift as likely but not proven.\""
+        "Say which row you are on. \"We have a before-and-after only, so I would treat a 5% lift as likely but not proven.\"",
+        { title: "Building recommendations when you cannot test them", items: [
+          "**Check candidate models on past data first.** Hide each user's last week, and ask: does the model put near the top what the user later clicked or watched? Compare that against a simple popular list.",
+          "**New users have no history.** Show them a popular list, perhaps by region or by sign-up source, and switch to personal lists once they have a few clicks.",
+          "**Keep a small holdout** on the popular list, so you can still measure the personal lists after launch."
+        ] }
       ],
       breaks: [
         "**Presenting a before-and-after as proof.**",
@@ -190,7 +201,8 @@
       next: [
         { q: "What is a holdout?", a: "A small random group kept on the old version after launch, so you can keep comparing. It costs a little of the gain for that group, in exchange for knowing the effect." },
         { q: "How do you use past data?", a: "Find something similar that launched earlier in one place and not another, and compare the changes; Difference in differences, when you cannot run a test explains the check you need." },
-        { q: "How sure would you be?", a: "Say it as a level: \"likely but not proven\" for a before-and-after, \"fairly sure\" for a holdout. Then say what result would change your mind." }
+        { q: "How sure would you be?", a: "Say it as a level: \"likely but not proven\" for a before-and-after, \"fairly sure\" for a holdout. Then say what result would change your mind." },
+        { q: "You have to recommend content with no experiment at all. Where do you start?", a: "Check candidate models on past data: hide the last week and see whether each model ranks near the top what users later chose. Give new users a popular list until they have history, then personal lists, and keep a small holdout." }
       ],
       terms: ["comparison-group"],
       s: "pc-meta-l5 aced-st pc-da" },

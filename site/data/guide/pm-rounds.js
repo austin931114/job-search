@@ -481,14 +481,15 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Which EAC method, and why",
         "tier": "more",
-        "code": "Earned value check on the same project\n  BAC = revised budget             $9,900,000\n  EV  = 70% x 9,900,000            $6,930,000\n  AC                               $7,000,000\n  CPI = 6,930,000 / 7,000,000      0.99\n  SPI                              0.95 (from the schedule)\n\n  EAC = BAC / CPI = 9,900,000 / 0.99            = $10,000,000\n  EAC = AC + (BAC - EV) / (CPI x SPI)\n      = 7,000,000 + 2,970,000 / 0.9405          = about $10,158,000\n  Bottom-up EAC with risk                         $10,234,000"
+        "code": "Earned value check on the same project\n  BAC = revised budget             $9,900,000\n  EV  = 70% x 9,900,000            $6,930,000\n  AC                               $7,000,000\n  CPI = 6,930,000 / 7,000,000      0.99\n  SPI                              0.95 (from the schedule)\n\n  EAC = BAC / CPI = 9,900,000 / 0.99            = $10,000,000\n  EAC = AC + (BAC - EV) / (CPI x SPI)\n      = 7,000,000 + 2,970,000 / 0.9405          = about $10,158,000\n  Bottom-up EAC with risk                         $10,234,000\n  less pending change work, not in BAC             -$250,000\n  Bottom-up EAC on the same scope as BAC           $9,984,000"
       },
       {
         "ul": [
-          "**The CPI forecast is a floor here.** GAO's cost guide says the cumulative CPI forecast tends to be a best case. At 70 percent, most of what is left is testing, commissioning and closeout, which the cost efficiency of the build does not predict.",
-          "**CPI x SPI** gives a higher number when the project is behind schedule, because late work tends to cost more. Use it as the middle of the range.",
-          "**Report the bottom-up number** and show the other two as a check. If your bottom-up number is below the CPI forecast, explain why the rest will go better, or raise it.",
-          "**Say the range in one line**: $10.0 million on the trend, $10.16 million on cost and schedule, $10.23 million bottom-up with the risks; we report $10.23 million."
+          "**Compare like with like.** BAC is the revised budget, $9,900,000, and it does not hold the pending changes. So take the $250,000 of pending change work out of the bottom-up number before you compare: $9,984,000.",
+          "**The CPI forecast tends to be a best case.** GAO's cost guide says so for the cumulative CPI forecast. Here the bottom-up number on the same scope, $9.98 million, is a little below it and well below CPI x SPI. That is a warning sign: either the rest will cost less than the work so far, and you can say why, or the bottom-up number misses something. At 70 percent, most of what is left is testing, commissioning and closeout, so look first at retests, overtime and escalation.",
+          "**CPI x SPI** gives a higher number when the project is behind schedule, because late work tends to cost more. Here SPI is 0.95, so ask whether winning the time back will cost money that the bottom-up number does not show yet.",
+          "**Report the bottom-up number** only after that check, with the other two beside it. If you keep a number below the CPI forecast, give the reason in one sentence, or raise it.",
+          "**Say the range in one line**: on the approved scope, $10.0 million on the cost trend and $10.16 million on cost and schedule, against $9.98 million bottom-up, so we are re-checking the commissioning and recovery costs; with the pending changes, the bottom-up forecast is $10.23 million."
         ]
       },
       {
@@ -657,7 +658,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ol": [
           "**They ask:** The project is 70 percent complete. How do you forecast the final cost? **You say:** Bottom-up: actual cost, plus open commitments, plus the uncommitted work priced today with escalation, plus pending change work, plus the expected cost of the risks left. Then I check it against the earned value forecasts.",
-          "**Then:** Which EAC method do you use, and why? **You say:** The bottom-up one, because what is left is mostly testing and closeout, which past cost efficiency does not predict. The CPI forecast tends to be a best case, so I show it, and CPI x SPI, as the range.",
+          "**Then:** Which EAC method do you use, and why? **You say:** The bottom-up one, because what is left is mostly testing and closeout, which past cost efficiency does not predict. I check it on the same scope as the budget against the CPI forecast, which tends to be a best case, and CPI x SPI. If my number is below the CPI forecast, I explain why or raise it.",
           "**Then:** How does it reconcile budget, changes, commitments, actuals, escalation, contingency and risk? **You say:** Budget side: original budget plus approved changes, with pending changes apart. Cost side: actuals, commitments, uncommitted work, escalation, change work and risk. The gap is the variance, and I compare it with the contingency left.",
           "**Then:** How does it cover unfinished testing, rework and retests? **You say:** Each is a priced risk: the chance a test fails times the cost of a retest, including the extra weeks on site, plus the rework already known. Those lines come out of the forecast when the tests pass."
         ]

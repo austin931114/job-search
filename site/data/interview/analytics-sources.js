@@ -85,6 +85,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       "aa-dor": { g: AGILE, t: "Agile Alliance glossary: Definition of Ready", u: "https://www.agilealliance.org/glossary/definition-of-ready/" },
       "jira-levels": { g: AGILE, t: "Atlassian: configure the work type hierarchy in Jira (epic, story, subtask, and levels above)", u: "https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/" },
       "jira-types": { g: AGILE, t: "Atlassian: what are work types in Jira (epic, story, task, bug, subtask)", u: "https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-types/" },
+      "jira-wf": { g: AGILE, t: "Atlassian: understand workflows in Jira (statuses and one-way transitions)", u: "https://support.atlassian.com/jira-cloud-administration/docs/work-with-issue-workflows/" },
+      "wiki-elicit": { g: AGILE, t: "Wikipedia: requirements elicitation (interviews, workshops, user observation and other practices)", u: "https://en.wikipedia.org/wiki/Requirements_elicitation" },
       "safe-pi": { g: AGILE, t: "SAFe (Scaled Agile Framework): PI Planning", u: "https://framework.scaledagile.com/pi-planning" },
       "uark-uat": { g: AGILE, t: "University of Arkansas IT knowledge base: UAT exit criteria", u: "https://uark.teamdynamix.com/TDClient/33/Portal/KB/PrintArticle?ID=674" },
 
@@ -120,6 +122,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       "gd-census": { g: BANK, t: "Glassdoor: a US Census Bureau mathematical statistician interview (candidate report)", u: "https://www.glassdoor.co.uk/Interview/US-Census-Bureau-Interview-E33473-RVW88159206.htm" },
       "gd-fairfax": { g: BANK, t: "Glassdoor: Fairfax County interviews (candidate reports)", u: "https://www.glassdoor.ca/Interview/Fairfax-County-Virginia-Interview-Questions-E253855.htm" },
       "meet-ba": { g: BANK, t: "MeetAssist: business analyst interview questions (prep vendor, says reported in interviews)", u: "https://meetassist.io/interview-questions/business-analyst" },
+      "gd-navy": { g: BANK, t: "Glassdoor: a Navy Federal Credit Union interview (candidate report)", u: "https://www.glassdoor.ca/Interview/Navy-Federal-Credit-Union-Interview-E7281-RVW91337743.htm" },
       "meet-agile": { g: BANK, t: "MeetAssist: agile and Scrum interview questions (prep vendor)", u: "https://meetassist.io/interview-questions/agile-scrum" }
     }
   };

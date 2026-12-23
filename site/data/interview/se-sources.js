@@ -334,6 +334,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb2_rfc429: { g: HOW, t: "RFC 6585: the status code 429 Too Many Requests, and Retry-After", u: "https://www.rfc-editor.org/rfc/rfc6585.html" },
       qb2_backoff: { g: HOW, t: "Amazon Builders' Library: timeouts, retries and backoff with jitter (2019)", u: "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter" },
       qb2_skl_cv: { g: HOW, t: "scikit-learn: cross-validation, with the split for data ordered in time", u: "https://scikit-learn.org/stable/modules/cross_validation.html" },
-      qb2_rules_ml: { g: HOW, t: "Google: Rules of Machine Learning, with the causes of training-serving skew", u: "https://developers.google.com/machine-learning/guides/rules-of-ml" }
+      qb2_rules_ml: { g: HOW, t: "Google: Rules of Machine Learning, with the causes of training-serving skew", u: "https://developers.google.com/machine-learning/guides/rules-of-ml" },
+      qb2_plan90: { g: CAND, t: "Pre-sales engineer interview questions, with a 30, 60 and 90 day plan (Blind, 2019)", u: "https://www.teamblind.com/post/pre-sales-engineer-soft-skill-interview-questions-modtoejv" },
+      qb2_aiei: { g: PREP, t: "AI Engineering Insider: a prep newsletter for forward deployed interviews, with a realistic first 90 days (July 2026)", u: "https://aiengineeringinsider.substack.com/p/cracking-the-forward-deployed-ai" }
     } };
 })();

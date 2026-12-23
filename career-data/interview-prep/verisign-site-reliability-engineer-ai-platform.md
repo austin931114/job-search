@@ -9,12 +9,12 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no Verisign SRE or platform report exists; the steps come from software, analyst and intern loops, and the questions from the posting, its sister SRE postings and one DNS report with real follow-up depth.
 **Process in one line:** recruiter or HR screen, hiring manager, one or two technical rounds with engineers, a director, then checks after the offer; 3 to 5 conversations over about 3.5 weeks to 2 months [candidate reports only].
-**Study first:** [Kubernetes in short](../../site/subject.html?id=k8s), [Linux in short](../../site/subject.html?id=linux-short), [DNS](../../site/subject.html?id=dns)
+**Study first:** [Kubernetes: how it works](../../site/subject.html?id=k8s), [Linux in short](../../site/subject.html?id=linux-short), [DNS](../../site/subject.html?id=dns)
 **Biggest risk:** Ansible is required and is not on your CV; build a small playbook before the screen.
 
 ## The 15-minute version (More important)
 
-- What decides this job: running a new team's on-premises AI and LLM platform on Kubernetes: deploy and support clusters in development, QA and production, do maintenance under change management, onboard users and manage their access, write runbooks, support CI/CD, automate with Ansible (required), and handle alerts with other teams (as of 2026-12-23; [1]). It is the junior grade: 2+ years and $89,900 to $121,700 base plus bonus, against 8+ years for the sister Kubernetes SRE posting ([1], [3]).
+- What decides this job: running a new team's on-premises AI and LLM platform on Kubernetes: clusters in development, QA and production, maintenance under change management, user onboarding and access, runbooks, CI/CD, Ansible automation (required) and alert response with other teams (as of 2026-12-23; [1]). It is the junior grade: 2+ years and $89,900 to $121,700 base plus bonus, against 8+ years for the sister Kubernetes SRE posting ([1], [3]).
 - No SRE report exists, so every step is borrowed from other Verisign roles [candidate reports only]. Ask the recruiter for this team's rounds; one report says the process differs by department ([23]).
 - The one exercise to practice: the DNS chain. A Software Engineer II candidate on Verisign's DNS and Security Platform team was taken past DNS basics into zone transfers, DNSSEC, key rotation and caching behavior [candidate reports only; [18]]. Practice it out loud: how a resolver finds an answer; what a zone transfer does and who may ask for one; a signed name returns SERVFAIL, so is it a signing fault or a resolver fault; what a key rollover changes and what breaks if a resolver misses it; how TTLs and negative caching keep a fix from showing [inferred from JD].
 - Ansible: required ([1]) and not on your CV ([2]). Before the screen, write a playbook that sets up a RHEL node (users, packages, a systemd service, an SELinux context), run it in check mode, then twice to show the second run changes nothing. Answer: "Not at work yet. I ran Kubernetes with Helm at Volvo Cars and wrote Terraform on Azure, and I built this playbook to learn Ansible."
@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 5 conversations over about 3.5 weeks to 2 months for experienced hires; a 2024 university hire took about 3 months ([18] to [20]) [candidate reports only]. Verisign publishes no hiring steps (as of 2026-12-23; [9]).
+Typical: 3 to 5 conversations over about 3.5 weeks to 2 months for experienced hires; a 2024 university hire took about 3 months ([18] to [20], [22]) [candidate reports only]. Verisign publishes no hiring steps (as of 2026-12-23; [9]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -39,7 +39,7 @@ Typical: 3 to 5 conversations over about 3.5 weeks to 2 months for experienced h
 ### Recruiter or HR screen (More important)
 - Reported: a 2025 analyst loop opened with a recruiter screen; wording not reported ([21]) [candidate reports only]. Follow-up depth: not reported.
 - What they probe [inferred from JD]: office days and the 70-mile rule; how much Ansible you have; why Verisign; pay. Ask for their range first and give a number inside the posted $89,900 to $121,700 (as of 2026-12-23; [1]).
-- The form has required yes or no disclosure questions: past US government work, and ties to a non-US government official or a state-owned company; Verisign does not say how answers are used (as of 2026-12-23; [1]). They read like conflict-of-interest screening, not eligibility rules [inference]. If asked, answer plainly.
+- The form asks required yes or no disclosure questions (past US government work; ties to a non-US government official or a state-owned company) and does not say how answers are used (as of 2026-12-23; [1]). They read like conflict-of-interest screening, not eligibility rules [inference]; if asked, answer plainly.
 
 ### Hiring manager (More important)
 - Reported: a July 2025 software loop began with an online hiring manager interview; wording not reported ([19]) [candidate reports only]. Older reports describe being drilled on the architecture of your most complex system ([24]) [candidate reports only]. Follow-up depth: why this design, then what broke, then how you knew, then what you would change [inferred from those reports].
@@ -48,24 +48,24 @@ Typical: 3 to 5 conversations over about 3.5 weeks to 2 months for experienced h
 
 ### Technical rounds (More important)
 - Reported: the DNS chain in the 15-minute version ([18]); about an hour of networking questions from a senior engineer (about 2016, older source; [22]); how DNS works (2022 intern) and how a resolver works (older reports) ([23], [24]) [candidate reports only].
-- What they probe [inferred from JD]: Linux administration and production troubleshooting; Kubernetes and containers; Ansible; source control and CI/CD; foundational networking and access controls ([1]). The sister posting's house stack: bare-metal clusters across data centers, monthly patching in change windows, GitOps, Kyverno admission policies, Prometheus, Grafana and Splunk (as of 2026-12-23; [3]). Name each piece and what it does.
+- What they probe [inferred from JD]: Linux administration and production troubleshooting; Kubernetes and containers; Ansible; source control and CI/CD; foundational networking and access controls ([1]). The sister posting's house stack: bare-metal clusters across data centers, monthly patching in change windows, GitOps, Kyverno admission policies, Prometheus, Grafana and Splunk (as of 2026-12-23; [3]). Name each piece and its job.
 - Likely chains [inferred from JD]:
   - "A pod asking for a GPU is stuck Pending": what the scheduler needs to see on the node; the node shows no GPUs, so check the driver, the device plugin and the node's logs; fix every node without touching each one (Ansible).
   - "Your playbook changes a file on every run": why that is a problem (idempotency); test it first (check mode, a test group); take it through the change window.
   - "A service will not start after patching": `systemctl status`, `journalctl`; SELinux denies it; roll back inside the window.
-- Elsewhere in 2025 and 2026, SRE loops swapped live coding for troubleshooting from real incidents and reviewing a pull request or AI-written Terraform ([28]).
+- Elsewhere, 2025 and 2026 SRE loops favored troubleshooting real incidents and reviewing a pull request over live coding ([28]).
 - Timed algorithm test: no reports either way for SRE. Software and intern loops: an easy round, then an easy to medium round (2024; [20]); a Java question, then an easy to medium problem (intern, 2025; [21]); Codility, three problems in 90 minutes (2015, older; [26]) (format only) [candidate reports only]. The posting desires Python or Bash ([1]).
 
 ### Director (Less important)
 - Reported: the July 2025 software loop and the about-2016 loop ended with a director, mixing technical and behavioral questions ([19], [22]) [candidate reports only]. A 2021 Blind thread is titled as a system design final (role not shown; [25]). Follow-up depth: not reported.
-- Prepare: ownership and judgment stories, and a light design question such as rolling a change across a fleet safely.
+- Prepare: ownership and judgment stories, and a light design question, such as rolling a change across a fleet.
 
 ## Values and the behavioral round (Less important)
 
 - Four values on the mission page (checked 2026-12-23; [8]): stewards of the internet and of the company; passion for technology and continuous improvement; respect and integrity; responsibility and a higher standard. The posting calls the role hands-on platform operations built on dependable execution, automation and continuous improvement ([1]).
 - How it is scored: not published; director rounds mix behavioral and technical questions ([19], [22]) [candidate reports only].
 - Story map: Stewardship and responsibility, a change you rolled back or a mistake you owned (the story bank still needs an own-mistake story; [29]); Improvement, [Automation] Validation automation at Stampin' Up!; Integrity, saying plainly that Ansible is new and showing the playbook; Higher standard, [Data Accuracy] Lost rows in the Proptimal extraction pipeline (checked against the source count, 40 rows read to all 301).
-- Mood: 2025 employee review titles complain about leadership and morale (search summaries; [27]); Blind rates Verisign 3.7 from 15 reviews, management 3.0 (as of 2026-12-23; [25]). Expect "why Verisign" to be probed; mission and stability are honest answers (average tenure about 11 years; as of 2026-02-05; [10]).
+- Mood: 2025 employee reviews complain about leadership and morale ([27]); Blind rates Verisign 3.7 of 5 (as of 2026-12-23; [25]). Expect "why Verisign"; mission and stability (average tenure about 11 years, as of 2026-02-05; [10]) are honest answers.
 
 ## Company facts (Less important; the first three bullets More important)
 
@@ -74,16 +74,16 @@ Typical: 3 to 5 conversations over about 3.5 weeks to 2 months for experienced h
 - (More important) Numbers: Q3 2026 revenue $443.0 million, up 5.7%; 182.5 million .com and .net names, up 6.1%; a record 13.1 million new registrations (as of 2026-10-22; [11]). 2026 guidance for domain growth rose from 1.5% to 3.5% in February to 6.5% to 7.0% in October, and the company credits AI website tools (as of 2026-10-23; [17]). Full year 2025: revenue $1.66 billion, net income $826 million ([12]).
 - Leader: Jim Bidzos, Executive Chairman, President and CEO (as of 2026-02-05; [10]).
 - People: 928 employees at the end of 2025, about 93% in the US ([10]). No layoffs found (as of 2026-12-23; [2], [25]).
-- AI in the 10-K: AI makes attacks more sophisticated and feeds DDoS growth, and demand for AI compute raises costs ([10]). Keeping the platform on-premises fits that view [inference].
+- AI in the 10-K: AI sharpens attacks and DDoS, and AI compute raises costs ([10]); an on-premises platform fits that view [inference].
 - Hiring: 19 postings, two of them the Kubernetes SRE jobs in Reston and Switzerland (as of 2026-12-23; [4], [6]); a network management posting also names a 24x7 rotation ([5]).
 
 ## Five questions to ask (More important)
 
-1. The Kubernetes SRE posting describes bare-metal clusters with Kyverno, GitOps and monthly patching. Does the AI platform run on that shared platform or on its own GPU clusters, and what serves the models? [3]
+1. The Kubernetes SRE posting describes bare-metal clusters with Kyverno, GitOps and monthly patching. Does the AI platform share them or run its own GPU clusters, and what serves the models? [3]
 2. Both Kubernetes SRE postings name a 24x7 tier 2/3 rotation; this one names alert response only. Will this role join a rotation, at what tier, and how is it paid? [1], [3], [4]
 3. The 10-K says most staff are in the office at least two days a week. Which days does this team keep? [10]
 4. This is a new team. What must the platform deliver in its first six months, who are its first users, and how will you know it works? [1] [inferred from JD]
-5. Where does Ansible sit next to GitOps and Terraform here, such as node builds, GPU drivers and RHEL settings, and how much is expected on day one? [1], [3]
+5. Where does Ansible sit next to GitOps here (node builds, GPU drivers, RHEL settings), and how much is expected on day one? [1], [3]
 
 Spare: what data may go into the platform, and how are models and containers vetted before they run? [10]
 
@@ -92,14 +92,14 @@ Spare: what data may go into the platform, and how are models and containers vet
 Study sheet for the job family: [DevOps, SRE or platform engineer](../../site/prepare.html?job=devops)
 
 In order of importance:
-- More important: [Kubernetes in short](../../site/subject.html?id=k8s) `k8s` (RBAC) and [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad` (it has a pod Pending on a GPU request).
-- More important: [Linux in short](../../site/subject.html?id=linux-short) `linux-short`, [Processes, users and permissions](../../site/subject.html?id=process) `process` (SELinux), [Boot, services and packages](../../site/subject.html?id=boot) `boot` (systemctl, journalctl, dnf), plus `disk`, `load`, `linux-logs` and `linux-net`: the posting requires Linux administration and desires RHEL.
-- More important: [Terraform and infrastructure as code](../../site/subject.html?id=terraform) `terraform`: it holds the site's Ansible topic. The site tags Ansible Less important overall; for this job it is More important.
+- More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s` (RBAC) and [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad` (it has a pod Pending on a GPU request).
+- More important: [Linux in short](../../site/subject.html?id=linux-short) `linux-short`, [Processes, users and permissions](../../site/subject.html?id=process) `process` (SELinux), [Boot, services and user data](../../site/subject.html?id=boot) `boot` (systemctl, journalctl, dnf), plus `disk`, `load`, `linux-logs` and `linux-net`: the posting requires Linux administration and desires RHEL.
+- More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: it holds the site's Ansible topic. The site tags Ansible Less important overall; for this job it is More important.
 - More important: [DNS](../../site/subject.html?id=dns) `dns`, with its section on DNS at a company that runs DNS (zone transfers, DNSSEC, anycast). That section names Verisign but predates the 2026 KSK rollover ([30]).
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`, [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`, [Lead an incident](../../site/subject.html?id=incident) `incident` and [After the incident](../../site/subject.html?id=postmortem) `postmortem`: alert response and problem isolation.
 - More important: `pipeline` and `git` (CI/CD, source control, GitOps); `rounds-devops`; `project` and `stories` (the architecture drill and the director).
-- Less important: `net-short`, `tcp`, `tls`, `lb`, `firewalls`, `net-tools` (foundational networking); `docker`; `release`; `design-infra` (rolling a change across a fleet); `iam` and `signin` (least privilege, though both lean on AWS and web apps); `aicost` (model, speed and cost, what the platform's users care about).
-- Less important: `hw` and `hw-diag` (bare-metal servers, GPU hosts; no reports either way); `pm-risk` (the nearest the site has to change control, for projects); `explain` (onboarding engineers); `scripts`; `ai-tools`; `ready`; `why-that`; `why`; `recruiter`; `questions`; `hire-pay`; `aws-core` (lowest; a 2017 systems engineer report asked AWS security questions, [24]).
+- Less important: `net-short`, `tcp`, `tls`, `lb`, `firewalls`, `net-tools` (foundational networking); `docker`; `release`; `design-infra` (rolling a change across a fleet); `iam` and `signin` (least privilege; both lean on AWS and web apps); `aicost` (what the platform's users weigh).
+- Less important: `hw` and `hw-diag` (bare-metal servers, GPU hosts; no reports either way); `pm-risk` (change control, for projects); `explain` (onboarding engineers); `scripts`; `ai-tools`; `ready`; `why-that`; `why`; `recruiter`; `questions`; `hire-pay`; `aws-core` (lowest; a 2017 systems engineer report asked AWS security questions, [24]).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for SRE; one light session.
 - Can skip: none with evidence. No report shows a Verisign SRE round that leaves a topic out; subjects the posting does not name are left off.
 
@@ -112,7 +112,6 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- Ansible: see the 15-minute version; the playbook is the answer.
 - RHEL administration: report 039 found Linux only as listed skills and Kubernetes work ([2]). Practice on a RHEL-compatible machine: `systemctl`, `journalctl`, `dnf`, SELinux contexts.
 - GPUs and model serving: your self-hosted Qwen work shows you have served models; say how you would expect GPUs to reach pods (a device plugin) and admit what you have not run.
 - Change management: not in your CV. Describe a change you would plan: ticket, window, rollback plan, check after.
@@ -139,17 +138,17 @@ All read 2026-12-23 unless stated; Glassdoor pages were read as search summaries
 16. Root server operators, https://root-servers.org/. other
 17. webhosting.today, Verisign's Q3 2026 results, https://webhosting.today/2026/10/23/verisign-record-13-1-million-new-com-and-net-names-as-growth-speeds-up/, 2026-10-23. news
 18. Glassdoor, Software Engineer II, DNS and Security Platform team, Reston (date not shown, probably late 2024 or early 2025), https://www.glassdoor.ie/Interview/Verisign-Interview-E7492-RVW93788374.htm. candidate report
-19. Glassdoor, Software Engineer, July 2025, Herndon (hiring manager, onsite, director; about a month), https://www.glassdoor.com/Interview/Verisign-Interview-E7492-RVW288103.htm. candidate report
-20. Glassdoor, Software Engineer, 2024, Reston (two coding rounds; about 3 months), https://www.glassdoor.co.in/Interview/Verisign-Interview-E7492-RVW92655012.htm. candidate report
-21. Glassdoor, 2025 and 2026 reports: analyst, May 2025 (recruiter, hiring manager, panel), https://www.glassdoor.co.in/Interview/Verisign-Interview-E7492-RVW97727509.htm; intern, April 2025, RVW96889067; campus, 2026, RVW102074744. candidate report
+19. Glassdoor, Software Engineer, July 2025, Herndon, https://www.glassdoor.com/Interview/Verisign-Interview-E7492-RVW288103.htm. candidate report
+20. Glassdoor, Software Engineer, 2024, Reston, https://www.glassdoor.co.in/Interview/Verisign-Interview-E7492-RVW92655012.htm. candidate report
+21. Glassdoor, 2025 and 2026 reports: analyst, May 2025, https://www.glassdoor.co.in/Interview/Verisign-Interview-E7492-RVW97727509.htm; intern, April 2025, RVW96889067; campus, 2026, RVW102074744. candidate report
 22. Glassdoor, networking-heavy loop (role not named, about 2016), https://www.glassdoor.ie/Interview/Verisign-Interview-E7492-RVW11788176.htm. candidate report
-23. Glassdoor, Verisign Reston interviews (2022 intern DNS question; process varies by department), https://www.glassdoor.sg/Interview/Verisign-Reston-Interview-Questions-EI_IE7492.0,8_IL.9,15_IC1130404.htm. candidate report
-24. Glassdoor, older reports with resume and architecture drills (systems engineer, 2017), https://www.glassdoor.ie/Interview/Verisign-Interview-E7492-RVW16695832.htm, and the Software Developer page, https://www.glassdoor.com/Interview/Verisign-Software-Developer-Interview-Questions-EI_IE7492.0,8_KO9,27.htm. candidate report
-25. Blind, Verisign company page (2 interview threads from 2021; ratings; no layoff posts), https://www.teamblind.com/company/Verisign/. candidate report
+23. Glassdoor, Verisign Reston interviews, https://www.glassdoor.sg/Interview/Verisign-Reston-Interview-Questions-EI_IE7492.0,8_IL.9,15_IC1130404.htm. candidate report
+24. Glassdoor, older reports (systems engineer, 2017), https://www.glassdoor.ie/Interview/Verisign-Interview-E7492-RVW16695832.htm, and the Software Developer page, https://www.glassdoor.com/Interview/Verisign-Software-Developer-Interview-Questions-EI_IE7492.0,8_KO9,27.htm. candidate report
+25. Blind, Verisign company page, https://www.teamblind.com/company/Verisign/. candidate report
 26. Taro, Software Engineer IV, Switzerland, 2015, https://www.jointaro.com/interviews/companies/verisign/experiences/software-engineer-iv-switzerland-september-22-2015-accepted-offer-positive-7a94ec80. candidate report
 27. Glassdoor, 2025 employee reviews (search summaries), https://www.glassdoor.com.hk/Reviews/Verisign-upper-management-Reviews-EI_IE7492.0,8_KH9,25.htm. other
 28. Repository file: research/30-devops-interview-experiences-2026-12-22.md. other
 29. Repository file: career-data/interview-prep/story-bank.md. other
 30. Repository file: site/data/guide/support.js (section sup-net). other
 
-Searches with no result (2026-12-23): 1point3acres "Verisign 面经" and "Verisign 面试 一亩三分地"; Glassdoor SRE, systems engineer and DevOps reports; LeetCode Discuss; Indeed.
+Searches with no result (2026-12-23): 1point3acres "Verisign 面经" and "Verisign 面试"; Glassdoor SRE and DevOps reports; LeetCode Discuss; Indeed.

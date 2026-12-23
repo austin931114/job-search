@@ -357,7 +357,10 @@
       ],
       next: [
         { q: "\"Now it has to work in Europe as well.\"", a: "Ask why: the law, or speed? The first moves the data, the second may need only copies." },
-        { q: "\"What does it cost?\"", a: "Name the biggest part and what drives it. Give a rough range, and say how you would check it." }
+        { q: "\"What does it cost?\"", a: "Name the biggest part and what drives it. Give a rough range, and say how you would check it." },
+        { q: "\"A staff member got an answer from a document that they may not open. How?\"", a: "Then the access filter ran after the search, or a passage was stored without its group. Follow one case from end to end: the passage, its group in the index, and the groups of that person. Fix it at the search step, and check every passage stored before the fix." },
+        { q: "\"The model provider is down for an hour. What do the users see?\"", a: "A timeout on the call, then a clear message with the source documents that the search found, so that people can still read them. Count each failure in the log. If an hour matters to them, keep a second model ready behind the same interface. [[qb2_backoff]]" },
+        { q: "\"What would you build in the first two weeks?\"", a: "One team, one kind of question, read only: the search with the access filter, the model, the source under every answer, and a log of questions without a good answer. At the end, the share of correct answers on a test set of 30 real questions. [[evals]]" }
       ],
       q: "A company wants an assistant that answers staff questions from 10,000 internal documents. What do you draw first?",
       a: "Before I draw, I ask four things. Who asks, and what do they do with the answer? Are all staff allowed to see all documents? How often do the documents change? And what happens today when somebody gets a wrong answer? The second one matters most, because access rules shape everything. Then I draw one line from left to right: a person, a small app, a search step, a model, an answer with its source. Below it I draw how documents get in. We split them into passages, store them for search, and keep the owner and the access group with each passage. The search looks only at passages which that person may read. The rule is applied before the model sees anything. My three decisions are these. Answers always show their source. If the search finds nothing good, the assistant says so. And we start with one department and its 500 documents, not with all 10,000. The risk I'd name is old documents. The first two weeks would be 50 real questions with known answers, so that we can measure it.",
@@ -424,7 +427,7 @@
       terms: ["eval-set", "grader", "rubric", "outcome-check", "pass-at-k", "regression-set"],
       see: "design#t-aieval design#t-guardrails bi#t-ai",
       what: "This is how you know that an AI feature works before a customer relies on it. You need real cases, a way to score the answers, and a number that must not fall. People call these tests **evals**. At AI companies, treat this topic as More important.",
-      why: "Evals are named in 23% of forward deployed postings, by 12 employers. In solutions engineer postings it is 11%, and most of those are at Anthropic and OpenAI. [[tally]] Nine of the 76 reports have questions on running AI for real, such as agents, evals or the choice of a model. [[tally]] None of the 20 solutions engineer loops that print their steps tests it. [[tally_se]] So for a solutions engineer job you can skip it, unless the employer sells AI.",
+      why: "Evals are named in 23% of forward deployed postings, by 12 employers. In solutions engineer postings it is 11%, and most of those are at Anthropic and OpenAI. [[tally]] Nine of the 76 reports have questions on running AI for real, such as agents, evals or the choice of a model. [[tally]] None of the 20 solutions engineer loops that print their steps tests it. [[tally_se]] That is a lack of reports, not proof. So for a solutions engineer job it can come after the other topics, unless the employer sells AI.",
       table: {
         head: ["Step", "Example: an assistant for refund questions"],
         rows: [
@@ -714,11 +717,15 @@
       checks: [
         "Read the posting for the words demo, prospects and account executive. They tell you if it is a solutions engineer job. If you read adoption and customer success instead, bring stories about getting people to use something.",
         "For AWS, expect a test, a phone round that goes wide, and four to six interviews at the end. Many teams also ask for a presentation or a written work sample. Build it around the customer's problem, not around the services. [[ac_aws raj]]",
-        "For Google, practice drawing on camera while you talk. One person with an offer wished they had. Another found the topics of the Professional Cloud Architect exam useful. [[aced_sa]]"
+        "For Google, practice drawing on camera while you talk. One person with an offer wished they had. Another found the topics of the Professional Cloud Architect exam useful. [[aced_sa]]",
+        "For Databricks, practice data frames and Spark, as in Coding on messy data. Its interview guide lists a coding assignment with data frame work, and one search summary has a challenge with Spark and MLflow for resident architects. [[dbx_pdf qb2_dbx_rsa]]"
       ],
       next: [
         { q: "\"Which AWS service would you use?\"", a: "Name one, the reason, and the one that you would not use here." },
-        { q: "\"Do you have the certificate?\"", a: "Yes or no. If no, say what you have built instead. A certificate shows that you studied. It does not show that you can build." }
+        { q: "\"Do you have the certificate?\"", a: "Yes or no. If no, say what you have built instead. A certificate shows that you studied. It does not show that you can build." },
+        { q: "\"Tell me about your cloud experience.\"", a: "One minute, one system: what it did and for whom, the three or four services and what each one did, one number such as rows a day or cost a month, one thing that broke and what you changed, and what you have not used yet. One Amazon recruiter screen checked past cloud work in this way. [[qb2_amz_cloud]]" },
+        { q: "\"Why that database, and not another one?\"", a: "Give the reason in terms of the work: how the data is read, how much there is, and how fast it must answer. Then name the option that you turned down, and when it would have been the better choice." },
+        { q: "\"What breaks first if the traffic grows tenfold?\"", a: "Name the part with a fixed limit: one database that takes all the writes, a quota on an API, or a job on one machine. Say how you would see it coming, such as a queue that grows, and the change that buys the most room." }
       ],
       q: "They ask about a cloud service that you have never used. What do you say?",
       a: "\"I haven't used that one in a project. Let me tell you what I'd expect, and then how I'd check.\" Then I reason from something I know. \"From the name and from what you've said, it's a managed queue. So I'd expect that messages are kept until a worker confirms them, and that a message can arrive twice. If that's right, my worker has to handle repeats, and I'd keep a list of ids that are already done.\" Then I say where I'm unsure. \"What I don't know is how long it keeps a message, and what it costs at your size. I'd look up both before I put it in front of a customer.\" That takes less than a minute. It's honest, and it still shows how I think. What I try not to do is hide it. The next question goes one level deeper, and then the interviewer stops believing the things that I do know.",
@@ -761,7 +768,8 @@
       ],
       next: [
         { q: "\"Two customers need you at the same time.\"", a: "Say who is losing what, right now. Help that one first, and give the other a time." },
-        { q: "\"How do you measure success?\"", a: "By use and results, then by renewal. A happy call is not a measure." }
+        { q: "\"How do you measure success?\"", a: "By use and results, then by renewal. A happy call is not a measure." },
+        { q: "\"How would you grow an existing account?\"", a: "Map it first: which teams use the product, for what, and who decides. Prove one result in the team that uses it most, in numbers. Then ask your champion, the person inside who wants you to win, which team has the same problem, and plan that step with the account executive. One Google Cloud customer engineer got this question. [[qb2_gce_grow]]" }
       ],
       q: "A customer pays for your product but hardly uses it. The contract ends in four months. What do you do?",
       a: "I find out why before I offer anything. I look at who used it, when it dropped, and what they tried last. Then I call the person who uses it, not only the one who signed. \"Show me how you did this task last week.\" Often it's something small. A person who knew it well has left, or the first setup was never finished. Then I pick one job that matters to them, and I get it working with them in two weeks. Not ten features, one job. I agree on a number with their manager, such as hours saved a week. After a month I show it. If it's good, the talk about the contract is easy, and I bring in the account manager early. If it isn't, I say so. Sometimes the honest answer is a smaller contract. PostHog tells of a customer whose bill they helped to cut by about a fifth, and who later signed again for about double. Four months is enough for this, if I start this week.",
@@ -823,7 +831,10 @@
       ],
       next: [
         { q: "\"The customer does not send the data.\"", a: "Find out what is hard about it. Offer to do the first export together on a call. Then show what the delay does to the date." },
-        { q: "\"Do you go live on Friday?\"", a: "Not if nobody is there on Saturday." }
+        { q: "\"Do you go live on Friday?\"", a: "Not if nobody is there on Saturday." },
+        { q: "\"How would you move a client from their old workflows to the new system?\"", a: "Map today's work with the people who do it, step by step. Design the target with standard features first, and build custom parts only where a rule demands it. Move one team or one region at a time, with a test for each step, and keep the old way until the new one passes. [[qb2_sf_tc]]" },
+        { q: "\"And the client resists changing how they work.\"", a: "Find out what the old way protects: a report that someone needs, a step that they trust, or fear of extra work. Keep what they need, and move one willing team first. Let the others see that team's work get easier before they move. [[qb2_sf_tc]]" },
+        { q: "\"Then build us an operating model for onboarding.\"", a: "Say what it covers: which kinds of customer, who does what from the signed contract to daily use, where work changes hands, how many customers one person can carry, and the numbers that show it works, such as days to go live. Then walk one customer through it. One Rippling candidate presented a case like this. [[qb2_rippling_om]]" }
       ],
       q: "You start a new implementation on Monday. What do you do in the first week?",
       a: "On Monday I read what we sold them, and I ask our salesperson what was promised out loud. Those two are not always the same. On Tuesday I meet the customer. I want three people there: the one who pays, the one who will use it every day, and the one who has the data. I ask what must work on the first day, and what date can't move, such as the end of the quarter. On Wednesday I ask for a sample of the real data, the ugly part too. Old records, special characters, empty fields. On Thursday I load that sample, and I count. If a thousand rows went in, are there a thousand, and is the total the same? That's where I find the surprises, while there's still time. On Friday I send half a page. What we agreed, who owes what by when, the two risks I see, and the test that decides whether we go live. Then I ask them to correct it. If that page is right, the next six weeks are much easier.",
@@ -991,7 +1002,8 @@
       more: [
         "**What the job adds.** Prep pages name rate limits, and one take-home without an employer's name was mostly emails to a client. No report with an employer's name tests rate limits, written messages or troubleshooting yet. [[tally_fde]] Learn them for the job, after the build.",
         "**Feedback is rare.** Four integration candidates got no offer and no reason. [[tally_fde]] Silence says little about your work.",
-        "**Health care jobs** may use HL7, a standard for health care messages, as one take-home did. [[tally_fde]] Learn it only if the posting names it."
+        "**Health care jobs** may use HL7, a standard for health care messages, as one take-home did. [[tally_fde]] Learn it only if the posting names it.",
+        "**Two employers in more detail.** At Stripe, one professional services integration engineer had a coding test on HackerRank about debugging and edge cases, a design round for a point of sale, and a solutioning case: the interviewer plays a client on an intake call, in 35 minutes with 10 to read and ask first. [[qb2_stripe_pse]] Another Stripe candidate presented a case with a working demo on Stripe's API, and was told that it was not advanced enough, although the task had asked for a basic version. [[qb2_stripe_ie]] At Epic, integration engineers had a test of quick math, logic and coding, and then one long meeting with many customer situations. [[qb2_epic qb2_epic2]]"
       ],
       breaks: [
         "Coding before reading how the API signs you in, splits results into pages, and limits requests.",
@@ -1007,7 +1019,9 @@
       ],
       next: [
         { q: "\"The API allows 100 requests a minute, and you need 50,000 records.\"", a: "Ask for the largest page size first. Then spread the calls over time, read the limit headers, and wait as long as a 429 says before you try again." },
-        { q: "\"What if the same webhook arrives twice?\"", a: "Keep the event's id, and skip one that you have already handled. Then twice has the same effect as once." }
+        { q: "\"What if the same webhook arrives twice?\"", a: "Keep the event's id, and skip one that you have already handled. Then twice has the same effect as once." },
+        { q: "\"How familiar are you with APIs? Give me examples.\"", a: "Your level in one sentence, two examples with what you built and its result, then where your experience ends: \"I've built clients for REST APIs with paging, retries and webhooks, such as a nightly load of orders. I haven't designed a public API.\" The edge is what they test next. One Boomi candidate got this question. [[qb2_boomi]]" },
+        { q: "\"Now build it in an integration platform, ready for production.\"", a: "Start from the API's specification. Then add what production needs: who may call it and how often, a clear error for each failure, a log with an id for each request, and a way to deploy and roll back. A Salesforce consultant had a MuleSoft case like this. Salesforce platform basics for consultants and forward deployed engineers has the layers. [[qb2_sf_tc]]" }
       ],
       q: "You get the documentation of an API that you have never used, and two hours to load its orders into our system. How do you go about it?",
       a: "I spend the first fifteen minutes reading, not typing. I look for four things: how I sign in, how the results are split into pages, what the limits are, and what an error looks like. Then I make one call by hand, with a tool like curl, and look at one real order. The field names in the documentation and in the data are not always the same. Next I write the smallest version: one page of orders, mapped to our fields, and saved. I run it and count. Then I add the pages, and I stop when the API says that there are no more. After that come the errors. If I get a 429, I wait as long as the API asks and try again. If a single order is broken, I write it to a list of failures and go on, so that one bad row doesn't stop the whole load. At the end I compare three counts: how many orders the API reported, how many I saved, and how many failed, each with its reason. In the last ten minutes I write down how to run it, and what I'd add next, such as loading only the new orders.",
@@ -1102,7 +1116,9 @@
       ],
       next: [
         { q: "\"The salespeople don't come to your training.\"", a: "Ask their manager what they struggle with this month. Teach exactly that in 15 minutes, inside a meeting that they already have." },
-        { q: "\"The product changes every month. How do you keep the training current?\"", a: "Keep each piece short and tied to one feature, with an owner and a date to check it. Then a change replaces one piece, not the whole course." }
+        { q: "\"The product changes every month. How do you keep the training current?\"", a: "Keep each piece short and tied to one feature, with an owner and a date to check it. Then a change replaces one piece, not the whole course." },
+        { q: "\"How do you know that the training worked?\"", a: "Measure what people do, not who came: the share of new salespeople who give the demo alone by their fourth week, or fewer support tickets about the feature. Compare before and after, and ask two managers what changed." },
+        { q: "\"Build a small flow that saves the sales team time.\"", a: "Pick one task that they repeat, such as a call summary that goes into the CRM. Build the smallest flow: a trigger, one step that calls a model, a check, and where the result goes. Show it on a real example, and say what one run costs and what happens when the model is wrong." }
       ],
       q: "Teach us something in 15 minutes. What would you choose, and how would you run it?",
       a: "I'd choose one small task that the listeners will do this week, not the whole product. Say it's how to set up a rule that sends urgent tickets to the right team. I'd start with why it matters, in one minute: \"Last month urgent tickets waited two hours on average, because nobody saw them.\" Then I'd show it once, slowly, and say each click out loud. Then they do it themselves in a test account, while I watch and help. That's the main part, about eight minutes. Next I'd show the one mistake that people make most, and how to spot it. At the end I'd ask one question that shows whether it worked: \"A ticket from your biggest customer comes in at night. Where does it go?\" If two people get it wrong, I know what to fix in the next session. I'd also leave a one-page sheet with the steps, because nobody remembers clicks a day later. Fifteen minutes is short, so I'd practice it twice with a timer, and cut whatever didn't fit.",
@@ -1140,7 +1156,10 @@
         "Keep pay and holidays for the recruiter."
       ],
       next: [
-        { q: "There is time for only one question.", a: "\"What would the person in this job have to do in the first six months for you to say that it was a good choice?\"" }
+        { q: "There is time for only one question.", a: "\"What would the person in this job have to do in the first six months for you to say that it was a good choice?\"" },
+        { q: "\"Good question. What made you ask it?\"", a: "Give the reason in one line, tied to the job: \"In my last team, the demo system broke before big calls, so I'd like to know who looks after it here.\" It shows that the question comes from experience, not from a list." },
+        { q: "\"Honestly, the last pilot failed because we promised too much.\"", a: "Thank them, and go one level deeper: \"What would you do differently now, and would that be part of this job?\" Then say in one sentence how you would help, without promising to fix it alone." },
+        { q: "\"Is there anything that would stop you from taking this job?\"", a: "Be honest and short. Name one open point, such as travel or which team you would join, and ask the question that would settle it. A vague no now can surprise both sides at the offer." }
       ],
       q: "What questions do you have for us?",
       a: "\"Three, if we have time. First, you said earlier that security reviews slow down most of your deals. Who works on those today, and would that be part of this job? Second, tell me about the last pilot that didn't turn into a customer. What did the team learn from it? I ask because I'd like to know how you talk about things that went wrong. And third, think of the best person you've had in this role. What did they do that others didn't?\" Then I listen, and I ask one more thing about whatever sounded most honest. If only a minute is left, I take the third one. For the manager I'd add how success is measured, and by whom. For a future colleague I'd ask what they spent yesterday on. That gives a better picture of the job than any posting. At the end I ask about the next step and the date, and I thank them.",
@@ -1232,10 +1251,10 @@
         head: ["Leave out", "Because"],
         rows: [
           ["Saying MEDDPICC letter by letter", "Only 2 of the 32 employers in our count name it [[tally]]. Backblaze is not in that count, and lists it as a plus [[backblaze]]. For the others, know what it is for"],
-          ["Hard algorithm puzzles", "Solutions engineers can leave them out. For forward deployed jobs, learn the eight patterns in \"When the coding round is a puzzle\", and stop there. Scale AI is harder [[c_scale]]"],
+          ["Hard algorithm puzzles, unless a round names them", "Most solutions engineer loops print none, but a TikTok solutions loop, Tennr's implementation loop and an AWS Professional Services phone screen had puzzles [[qb2_tiktok qb2_tennr qb2_pro_blind]]. So learn the eight patterns in \"When the coding round is a puzzle\" first. Go on to hard problems only for Palantir, Scale AI or a timed online test [[c_scale qb2_pal_grid]]"],
           ["Brain teasers", "AWS says that it avoids them [[aws_hire]]"],
           ["Learning 200 cloud services", "A former AWS hiring manager calls it wasted effort [[exaws]]"],
-          ["A plan for your first 90 days", "None of the 54 jobs that print their steps asks for one, and no report that we could read names it [[tally]]"],
+          ["A long written plan for your first 90 days", "None of the 54 jobs that print their steps asks for one, and no recent report that we could read names it [[tally]]. But the question exists: a presales reply from 2019 names a 30, 60 and 90 day plan, and a 2026 prep newsletter for forward deployed jobs lists one [[qb2_plan90 qb2_aiei]]. So have a three-line answer ready, and leave out the long document"],
           ["Studying for personality and thinking tests in general", "Each was used by just under 20% of managers [[survey]]. But when an employer requires one, it is not optional. Veeva requires a personality test [[veeva]], Shopify has an online assessment that its posting does not describe [[shopify_psa]], and AWS has a work style test [[aws_hire]]. Google's customer engineer loop has had a general cognitive ability interview, says a prep guide, and a 2020 candidate names one [[iga_gce c_gce20]]. See Online tests"]
         ]
       },
@@ -1245,7 +1264,7 @@
         "Use the time for one more practice run, out loud, with another person."
       ],
       q: "You have one week before the interviews. What do you leave out?",
-      a: "I start from the rounds, not from the subject. I write down what each round will ask me to do, and I leave out everything that none of them needs. For most of these jobs, that means no hard algorithm puzzles, no long lists of cloud services, and no sales method by heart. What stays is short, and I put it in the order of how often the rounds test it. First the demo or the talk, out loud, at least once with a friend who interrupts. Then vague problems, or a design, with a timer. Then small programs on messy data, but only if there's a coding round. Then my six stories, each cut to two minutes. Last the company: I use the product, read a customer story and write three questions. If I'm not sure whether something belongs on the list, I ask the recruiter. That costs one email, and it can save me two days.",
+      a: "I start from the rounds, not from the subject. I write down what each round will ask me to do, and I leave out everything that none of them needs. For most of these jobs, that means no hard algorithm puzzles unless a round names them, no long lists of cloud services, and no sales method by heart. What stays is short, and I put it in the order of how often the rounds test it. First the demo or the talk, out loud, at least once with a friend who interrupts. Then vague problems, or a design, with a timer. Then small programs on messy data, but only if there's a coding round. Then my six stories, each cut to two minutes. Last the company: I use the product, read a customer story and write three questions. If I'm not sure whether something belongs on the list, I ask the recruiter. That costs one email, and it can save me two days.",
       basis: "know",
       s: "tally exaws"
     }

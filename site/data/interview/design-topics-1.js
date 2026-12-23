@@ -53,6 +53,8 @@
       next: [
         { q: "Nobody knows the volume. Now what?", a: "I assume a number, say which box depends on it, and move on. We can correct it later." },
         { q: "Now make it ten times bigger.", a: "I name the one box that fills up first. It is usually the worker or the other system's limit. The rest often stays." },
+        { q: "The worker fills up first. What do you do?", a: "I add workers, because the queue lets them share the load. Then I check what they call next, since ten times the workers also means ten times the calls to the database and to the partner." },
+        { q: "The partner allows only 50 calls a second. Now?", a: "Then more workers do not help. I keep the queue, hold our rate under their limit, and ask whether they take many records in one call. If the busy hour still does not fit, the line gets longer and empties later, and I tell the customer by when." },
         { q: "You have two weeks.", a: "One team, one direction, one type of record. A person handles the rare cases by hand." },
         { q: "Which part would you build first?", a: "The riskiest one that I can test in a day. Often that is access to the other system." }
       ],
@@ -113,17 +115,21 @@
       next: [
         { q: "What do you ask the recruiter?", a: "Is it a case, a design, a live build or a presentation? How long? Who plays the customer? May I draw? Is AI help allowed? Do you have a preparation guide?" },
         { q: "May I use AI in the interview?", a: "Only if they say so. Anthropic allows no AI help in live interviews or in take-homes unless it says otherwise. OpenAI says to ask the recruiter [[anthropicai openaiguide]]." },
-        { q: "The prompt is one sentence. Is that all?", a: "Yes. A short prompt is a test of your questions. Take a minute, write down five, and start with the need." }
+        { q: "The prompt is one sentence. Is that all?", a: "Yes. A short prompt is a test of your questions. Take a minute, write down five, and start with the need." },
+        { q: "Which five questions would you write down?", a: "Who uses it and what they do today, how many records a day, which systems it must talk to, what may never go wrong, and by when. Each answer moves a box, so each one is worth the minute." },
+        { q: "They answer only two of them. Then?", a: "I assume the other three out loud, write them at the side, and start. A design built on named guesses is easy to fix. Later I come back to the guess that would change the most boxes." },
+        { q: "They will watch you deploy two small apps with Docker and Helm. What do you set up before?", a: "Everything that can fail in the first minute: Docker running, a cluster I can reach, Helm installed, their command-line tool signed in, and one test deploy the day before. In the round I use `helm upgrade --install` with `--wait`, so a rerun is safe and I see when it is ready [[qb3_helm]]." }
       ],
       q: "We run a chain of clinics. We like your product. Make it work for us. Where do you start?",
       a: "I start by finding out what kind of problem this is. \"Make it work for us\" can mean four things. Maybe your data has to flow into our product, and that is an integration. Maybe your staff want one sign-in. Maybe something works today and annoys people, and then I look for the cause first. Or maybe you have a goal, such as fewer missed appointments, and nobody knows yet what to build. So my first question is: what would be different in three months if this goes well? Then I ask to see one real case from last week, from the first phone call to the end. That shows me the systems, the people and the step that hurts. After that I repeat the goal in one sentence, with a number in it, and ask if I have it right. Only then do I choose what to design, and I start with the smallest part that one clinic can use.",
       basis: "sample",
       deep: [
         "**By role.** Postings for solutions and sales engineers name demos (89%) and proofs of concept (68%) most often [[postings]]. Forward deployed engineers meet AI systems, broad problems and systems that somebody else built. They also get coding: 21 of 55 forward deployed reports name it, and none of the 26 for architects [[accounts]]. The guide for solutions engineers counts other postings and only 76 reports, so its numbers differ a little. They point the same way [[note33]].",
-        "**Implementation roles.** We could not open any report for this role, and none of our 16 exercises is for it. The guide for solutions engineers describes one take-home from a job in professional services, which is close: a call, a written recap, a build and a call to show it. A search summary says that Adyen gave an hour-long case about an integration plan [[note20]]. In the 28 postings, 71% name APIs or integrations, 57% troubleshooting, 50% going live, 39% SQL or data models and 18% a migration [[postings]]. So learn one integration, finding a fault and going live first.",
+        "**Implementation roles.** The first count for this guide found no report for this role that we could open, and none of its 16 exercises is for it. The question bank of 2026-12-23 found some. A Stripe integration engineer had a system design round, an online point of sale, and a solutioning round: two parts in 35 minutes, 10 minutes to read and ask, a writing tool, and the interviewer as a client on an intake call. That rests on one report [[qb3_stripe_ie]]. Tennr asked for a rate limiting system, and Adyen asked why you need a webhook when you already have event handlers [[qb3_tennr qb3_adyen]]. The guide for solutions engineers describes one take-home from a job in professional services, which is close: a call, a written recap, a build and a call to show it. A search summary says that Adyen gave an hour-long case about an integration plan [[note20]]. In the 28 postings, 71% name APIs or integrations, 57% troubleshooting, 50% going live, 39% SQL or data models and 18% a migration [[postings]]. So learn one integration, finding a fault and going live first.",
         "**At Amazon and AWS.** One prep guide says that some teams give a written work sample and no talk: a broken template to repair at home, and a short proposal for a customer [[amazonguide]]. A former AWS architect who sells a course says that three of five final rounds are now behavioral, and that the other two are a design round and a depth round for the role [[saha]].",
         "**Databricks.** On Blind, a commenter with a Databricks tag says that the forward deployed design round is about a whole system, with questions from data engineering and machine learning, and more about your way of working than about tools [[b_dbx]]. A forum post, so treat it as a hint.",
-        "**Google.** One forward deployed candidate reports a 60-minute role-play with a customer's CTO. The process also had coding [[b_google1]]. Another reports short scenarios one after another, without a drawing [[p_google]]."
+        "**Google.** One forward deployed candidate reports a 60-minute role-play with a customer's CTO. The process also had coding [[b_google1]]. Another reports short scenarios one after another, without a drawing [[p_google]].",
+        "**A live deployment.** A Mistral AI applied AI round in November 2026 asked the candidate to set up Docker, Helm and the company's command-line tool beforehand, then deploy small applications while sharing the screen. That rests on one report [[qb3_mistral_deploy]]."
       ],
       s: "accounts postings note33",
       own: "which of the eight shapes you have already done at work, and one example of it.",
@@ -169,7 +175,9 @@
       next: [
         { q: "How long do you ask?", a: "5 to 8 minutes of 45. I stop when the next answer would not change a box." },
         { q: "Everything is important. What first?", a: "Then I ask about cost: \"Which of these cost you money last week?\" That usually leaves two." },
-        { q: "I can't tell you that.", a: "Fine. I will assume one and mark it. If it turns out different, this box changes and the others stay." }
+        { q: "I can't tell you that.", a: "Fine. I will assume one and mark it. If it turns out different, this box changes and the others stay." },
+        { q: "What do you assume, and why that number?", a: "A round number, with what it rests on: \"You have 40 stores, so I assume 2,000 orders a day, and five times the average rate in the busiest hour.\" A number with a reason is easy to correct." },
+        { q: "Your guess was ten times too low. What changes?", a: "I go back to the box that depended on it, as I said at the start. Usually the number of workers and the partner's limit change, and the rest stays. If the database was sized on that number, I say what it costs to grow it." }
       ],
       q: "You have five minutes with the customer's operations lead. What do you ask?",
       a: "I ask for a real case first: show me the last time this went wrong. Who noticed, what did it cost, and what did they do by hand? A real case gives me names, numbers and steps that a general description hides. Then I ask three short ones. How many of these a day? How soon does someone act on it? And who else touches this data? Now I know the size, the speed and the people. Then I ask what they already tried, because that saves me from proposing it again. My last question is about the end: what would make you call this a success in three months? I want a number, such as fewer calls or a day saved. Then I say it all back in two sentences and ask what I got wrong. They almost always correct something, and that correction is the most useful minute of the talk.",
@@ -227,6 +235,8 @@
       next: [
         { q: "Where does your factor of ten come from?", a: "It is my assumption for the busy hour. I would check it in their logs. If it is 20, we need twice as many workers for that hour, or the line gets longer and empties a little later. Then you choose." },
         { q: "What will it cost per month?", a: "Three lines: what runs all the time, what we pay per use, and the hours of the person who looks after it. The third is often the largest." },
+        { q: "The bill came in at twice your estimate. Where do you look first?", a: "At the bill split by service and by day. A jump on one day points to a change or a loop. A steady rise points to use itself. I also check logs and data sent between zones or out to the internet, because both are billed and easy to forget." },
+        { q: "How do you stop that from happening again?", a: "A budget alert at 80 percent of the plan, tags that say which team and feature each cost belongs to, and a look at the bill every week in the first month. Then a surprise shows up within days, not at the end of the month." },
         { q: "How would you prove the value?", a: "One number, measured the same way before and after, in one team, over four weeks." }
       ],
       q: "What will this cost us, and what do we get for it?",
@@ -286,6 +296,8 @@
       ],
       next: [
         { q: "My team has never run a queue.", a: "Then that is a real cost. For 5,000 orders a day, a table with a status column and a job every minute does the same. I would start there." },
+        { q: "How does a table with a status column work?", a: "Each order is a row with a status: new, sent or failed. A job every minute picks up the new rows, sends them, and writes the result back. A failed row waits for the next run, and the table itself shows what is stuck." },
+        { q: "When does that stop being enough?", a: "When two copies of the job pick up the same row, or one run can't finish before the next one starts. The first needs a lock on each row a job takes. The second is when a real queue with several workers pays for itself." },
         { q: "Just put the password in the script. It is only for us.", a: "Then everyone who can read the script can open your customer data. I put it in your secret store. That takes ten minutes, and you can change it without me." },
         { q: "What is the weakest part?", a: "The partner's limit at six in the morning, when everything from the night goes out. I would test it with one real night of orders in week one." },
         { q: "Convince me in one sentence.", a: "This version loses no order when the partner is down, and your two people can run it." }
@@ -344,6 +356,8 @@
       next: [
         { q: "What would you do with more time?", a: "Name two real gaps and the order: \"First alerts, then the second region. I left both out because the pilot does not need them.\"" },
         { q: "How sure are you?", a: "Give a level and a test: \"Fairly sure about the queue. Not sure about the match rate. I would test it with 500 records.\"" },
+        { q: "How would the test with 500 records work?", a: "I take 500 real records from both sides, run the match, and check a sample of 100 by hand. I count wrong matches and missed ones apart, because they cost different things." },
+        { q: "The match rate is lower than you hoped. Then?", a: "I look at the misses for a pattern, such as a field typed in two ways. If a rule fixes it, I add the rule and test again. If not, the unclear ones go to a person, and I tell the customer how many that is each day." },
         { q: "Explain it to the finance director.", a: "\"Today your team retypes 200 orders a day. After this, they check 10. If the link breaks, nothing is lost. We try it in one warehouse first.\"" }
       ],
       q: "What does a good solution design look like to you?",

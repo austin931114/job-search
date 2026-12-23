@@ -1,4 +1,4 @@
-# Site subject ids (from site/data/subjects.js, read 2026-12-23, refreshed after 12:56 changes)
+# Site subject ids (from site/data/subjects.js, read 2026-12-23, refreshed after the 14:19 changes)
 
 Link form: site/subject.html?id=ID. Group headings are not subject pages; only the ids in the lists are.
 
@@ -13,7 +13,7 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - ai-tools: AI tools, in the interview and at work -- Say how you use AI, how you check its answers, and ask for the rules before a round.
 - worktools: Tools in the posting that you have not used -- Say plainly what you have used, explain how the named tool works, and tie it to a tool you know.
 - takehome: Take-home work and trial days -- Plan the hours, hand in something small that works, and defend every choice in it.
-- tests: Online tests -- Know which kinds there are, and practice the kind that the recruiter names.
+- tests: Online tests -- Know which kinds there are, which ones your employers send, and practice the kind that the recruiter names.
 - questions: Your questions to them -- Ask three questions that only somebody who prepared would ask.
 - offer: Pay, references and the offer -- Give a range, ask for time, and know what a reference call is about.
 - practice: How to practice, and why people get a no -- Practice out loud on real systems, and avoid the reasons that others name for a no.
@@ -44,6 +44,16 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - hire-follow: Thank-you notes and follow-up -- Send a short note the same day, and follow up at the right times without pestering.
 - hire-mandarin: Interviews in Mandarin, and at Taiwanese and Chinese firms -- Know how these firms interview, pass a short check in Mandarin, and use the technical terms of Taiwan or the mainland.
 
+## Online tests and screens (group screens)
+- oa-start: Before any online test: the rules, the setup and the pace -- Ask which test it is and what its rules are, set up the computer the day before, and know the time per item of the test you get.
+- oa-code: CodeSignal and HackerRank -- Submit after every improvement, match SQL output exactly, and know what each platform scores and tracks.
+- oa-code-other: CoderPad, Karat, Codility and TestGorilla -- Know how each one times and scores a task, and where its rules differ from HackerRank.
+- oa-speed: Speed reasoning tests: CCAT, Wonderlic, PI and SHL -- Keep a pace of 14 to 18 seconds an item, leave no blank, and know how each test scores a guess.
+- oa-self: Work style surveys, simulations and games -- Answer the way you work, the same way each time, and sort the messages of a simulation by impact and urgency.
+- oa-video: Recorded video and AI interviewers -- Give answers of 90 seconds to 2 minutes in STAR order with clean sound, and know what the software scores and what it leaves out.
+- oa-ai: AI tools, proctoring and disclosure in tests -- Ask for the AI rule of each round in writing, know what the platforms track, and describe allowed AI use in three parts.
+- oa-gov: County and state applications and tests -- Write duties that prove every supplemental answer, count your experience in hours, and prepare for the panel exercise.
+
 ## Working with customers (group customer)
 - roleplay: The interviewer plays the customer -- Take a complaint, ask the right questions, and keep the customer calm while you search.
 - reply: First reply, updates and handover -- Write a first reply that names the problem, the next step and the time of the next message.
@@ -56,6 +66,7 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - objections: Objections, competitors and salespeople -- Answer a hard objection without arguing, and split the work with a salesperson.
 - pilot: Proof of concept, business case and questionnaires -- Plan a test with an end date, a measure for success and a decision at the end.
 - onboarding: Onboarding and customer success -- Bring a customer from the contract to daily use, and see early when they are about to leave.
+- tam-account: Technical account manager rounds: accounts, reviews and presentations -- Say how the job differs from support, rescue an account that may not renew, split your week across many accounts, and run a mock business review or onboarding.
 - vague: Break down a vague problem -- Turn one vague sentence into users, a first version, a measure and a list of risks.
 - products: Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric -- Say in two sentences what the product does and who buys it.
 
@@ -92,6 +103,7 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - process: Processes, users and permissions -- Read ps and ls -l, stop a process the right way, and explain "Permission denied".
 - disk: Disks, mounts and full disks -- Free a full disk safely, and add or grow a volume that is still there after a reboot.
 - load: CPU, memory and load -- Say what a load of 8 means, and how you find out that the kernel killed a program.
+- linux-inside: Inside Linux: signals, open files and tracing -- Explain signals and file descriptors, read vmstat and iostat line by line, and use strace and /proc to see what a process does.
 - linux-net: Networking on a Linux server -- Check on the server itself if a service listens, and on which address.
 - linux-logs: Logs and scheduled jobs -- Find the right log for the right time, and say why a job runs by hand but not from cron.
 - linux-in: Get into an instance -- Name four ways into an instance, and what each one needs.
@@ -145,6 +157,7 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - db-change: Moves, upgrades and table changes -- Plan a move with a way back, and change a big table while people use it.
 - db-choose: How a database works, and which kind to choose -- Say what happens when a query runs, and when you would not use a relational database.
 - db-server: The server under the database -- Say what fills a disk that holds only a little data, and read iostat.
+- db-products: Database products: Redis and MongoDB -- Explain how Redis keeps data and fails over, and where to start with a slow MongoDB Atlas cluster.
 
 ## Data and analytics (group data)
 - reconcile: When two numbers disagree -- Agree on the meaning first, compare row by row, and put a figure on every cause.
@@ -169,6 +182,7 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - aicost: Which model, how fast, how much -- Name four ways to make an AI feature cheaper after it works.
 - ml: Machine learning basics -- Explain overfitting, precision and recall, and how you split data.
 - aidata: Data for AI tools, and AI-written SQL -- Make tables that an AI tool can read, and check the SQL that it writes.
+- ai-biz: AI at work: use cases, value and rules -- Say when an LLM is the wrong tool, rank use cases by value and risk, measure a rollout, and name the reviews that a risky use needs.
 
 ## Coding (group code)
 - code-data: Practical code on messy data -- Read a messy file, join and count it, and talk while you work.
@@ -185,6 +199,7 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - design-access: Many customers, sign-in and the security review -- Keep customers apart, and answer the questions of a security team.
 - design-cloud: A web app that stays up -- Draw a web app in one cloud, name its parts in the other two, and plan for the loss of a zone.
 - design-live: From a demo to real use -- Say what a demo still needs before customers may use it, and find a fault in a design.
+- design-infra: Infrastructure design for SRE rounds -- Size a system out loud, design a log or metrics pipeline, and roll a change across a fleet.
 
 ## Projects and programs (group pm)
 - plan: Scope, schedule and critical path -- Find the critical path in a small plan, and say what a delay does to the end date.
@@ -198,6 +213,13 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - delay: Delays and recovery schedules -- Measure what a late delivery does to the finish date in a copy of the schedule, and propose a way to win the time back.
 - capex: Capex, opex and budget tracking -- Tag spending as capital or operating, and explain a budget variance and an accrual.
 - procore: Procore administration -- Set up permissions templates by role, and find out why a user cannot see a tool.
+- pm-sysdesign: TPM system design prompts -- Design a counting, booking, feed, alerting or elevator system, then say what fails, how fast it is and how you roll back.
+- pm-forecast: Cost forecasting, billing and month-end -- Forecast the final cost bottom-up, work out over and under billing, price a delay, and close the month.
+- pm-commissioning: Commissioning: tests, failures and turnover -- Turn a sequence of operations into a test script, sort out a failed test, and hand over with work still open.
+- pm-techbasics: Technical basics for TPM interviews -- Answer the impedance, master data, stored procedure, cloud model and threat model questions some TPM loops add.
+- program-sense: Program sense: plan from a vague brief -- Turn a one-line brief into goals, workstreams, phases, metrics and risks, and take hardware from concept to production.
+- pm-implement: Implementation delivery: test, go live, hand over -- Answer UAT with open defects, set go or no-go criteria, run hypercare, and present an onboarding plan.
+- pm-capital: The owner's side of capital projects -- Say who signs what on a capital project, explain MEP, plan work in an occupied building, and run closeout to final payment.
 
 ## Data centers and hardware (group dc)
 - dc-basics: Data center and colocation basics -- Explain a rack, power, cooling and a cross-connect to somebody new.
@@ -218,6 +240,8 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - freight: Freight cost analysis -- Find savings in a year of freight bills, and say what each saving costs in service.
 - dc-forecast: Delivery and capacity forecasts -- Keep a rolling delivery forecast, sort its gaps, and learn from each miss.
 - ie: Industrial engineering: bottlenecks, dispatching, lean and SPC -- Work out how many tools a step needs, pick the next lot by critical ratio, and read a control chart.
+- sc-case: Supply chain cases out loud -- Work a spoken supply chain case in a set order, ask for the data that is not there, and end on one recommendation with its trigger.
+- demand: Demand forecasting and S&OP -- Make a moving average and a smoothed forecast, score it with bias, MAD and the tracking signal, and walk through the S&OP cycle.
 
 ## Business knowledge (group biz)
 - salesops: Pipeline and forecast numbers -- Work out win rate, stage conversion, coverage and forecast error, and say what each one leaves out.

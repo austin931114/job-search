@@ -1104,9 +1104,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "margin and markup",
     "topic": "salesops",
     "match": [
+      "margin on a deal",
       "gross margin",
-      "deal margin",
-      "markup"
+      "deal margin"
     ],
     "local": true,
     "short": "Margin is profit divided by price. Markup is the same profit divided by cost, so it is always the larger number when there is a profit.",
