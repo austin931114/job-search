@@ -16,7 +16,7 @@
 - What likely decides it [inferred from JD]: a scenario such as "here is our project intake process: how would you automate it in Asana and measure the result?" The researcher expects the answer to be rules, custom fields and review steps, not code ([15]).
 - The one thing to practice: one intake workflow on paper: the form fields, the rules (trigger, condition, action), where an AI step sorts or drafts, where a person reviews the exceptions, and the baseline you measure before and after. It covers the evaluation's three predicted questions: automating intake with human review of exceptions, proving time saved against a baseline, and a dashboard you built and who used it (as of 2026-12-21; [2]).
 - Biggest gap: the posting requires workflows built on a no-code or low-code platform and prefers advanced Asana; neither is in your CV [1] [2]. Honest answer, as the evaluation suggests: "Asana AI Studio is new to me. I build the same logic in code: a tool-calling agent in which a person approves each proposed edit, and a multi-agent chatbot that validates internal processes." [2]
-- "Why us" fact: ELLKAY, a healthcare data company in business since 2002, is building up AI. Its homepage sells "AI-ready" data infrastructure, and its open roles on 2026-12-23 include a Senior AI Engineer for LLM and agentic workflows and a Director of AIML Engineering ([3] [5] [6]). This role partners with the enterprise AI and engineering teams [1].
+- "Why us" fact: ELLKAY, a healthcare data company in business since 2002, is building up AI. Its homepage sells "AI-ready" data infrastructure, and its open roles on 2026-12-23 include a Senior AI Engineer for LLM and agentic workflows and a Director of AIML Engineering ([3] [5] [6]). This role partners with the enterprise AI and engineering teams [1]. For the industry around it (TEFCA, the QHINs and the FHIR API rules of January 1, 2027), study `ind-health`.
 - Expect a quick pace and weak follow-up: one candidate said the process felt rushed and the recruiter stopped replying ([10] [candidate reports only, 1 of about 6]). Send a short recap after each round ([15]). The posting had 824 applicants by 2026-12-21 [1].
 
 ## Interview steps, in order (More important)
@@ -118,6 +118,7 @@ In order of importance:
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: strong problem-solving is required; for an open case such as "automate our project intake".
 - More important: [Program sense: plan from a vague brief](../../site/subject.html?id=program-sense) `program-sense`: the posting prefers leading cross-functional initiatives and translating strategy into measurable goals; this turns a one-line brief into goals, workstreams, phases, metrics and risks. Its hardware part does not apply.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA, PHI, HL7 and FHIR. ELLKAY is a healthcare data company, and the posting names healthcare technology experience as a plus.
+- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: the industry around ELLKAY, for the same plus in the posting: it has an ELLKAY row (links between EHRs, labs, hospitals and health plans, and moving old systems' data), explains TEFCA and the QHINs, CommonWell among them, and names the CMS FHIR API rules of January 1, 2027 as ELLKAY's main 2027 deadline.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: preferred, and not in your CV.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: a preferred analytics tool.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the work-situation question reported for a project manager (Sep 2024).
@@ -128,7 +129,7 @@ In order of importance:
 
 Missing from the site:
 - Asana itself: its rules (trigger, condition, action), custom fields, portfolios, reporting, AI Studio and AI Teammates. No site file mentions Asana. No-code automation in general is now covered: Connect two systems has a section on Zapier, Make and n8n, and Tools in the posting that you have not used has one on Power Automate.
-- Legacy archiving, as context for ELLKAY's project portfolio: what an archive and decommission project for an old clinical system involves (the LKOasis side of the business). Narrowed on 2026-12-23: the site's new subject Healthcare: who pays whom, health data and the 2027 deadlines now explains TEFCA and QHINs and names CommonWell, but mentions moving old systems' data only in passing; Healthcare data and privacy rules covers HIPAA, PHI, HL7 and FHIR.
+- Legacy archiving, as context for ELLKAY's project portfolio: what an archive and decommission project for an old clinical system involves (the LKOasis side of the business). Narrowed on 2026-12-23: `ind-health` now explains TEFCA and QHINs and names CommonWell, but mentions moving old systems' data only in passing, in its ELLKAY row; Healthcare data and privacy rules covers HIPAA, PHI, HL7 and FHIR.
 
 ## Gaps and how to answer them (Less important)
 

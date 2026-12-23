@@ -114,6 +114,7 @@ In order of importance:
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: de-escalation is one of the two topics the only recent ECRS report shows being asked in rounds HR joined (2025, for a customer care job).
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: expect "why this role", since the evaluation calls it below your level.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why ECRS, for the final.
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it lists ECRS among software vendors for one industry, whose edge is deep knowledge of that industry's rules, which helps for why ECRS; its pricing and contract parts are far from the posting's data work, and there are no reports either way.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: reading a messy product file, joining it to another and counting it, if Python is allowed; the posting names Excel and APIs, not code.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: in case the role writes SQL; ask.
 - Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: what implementation interviews ask at other employers.
@@ -122,8 +123,8 @@ In order of importance:
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the short recap after each round, with 190 applicants in the first day.
 
 Missing from the site:
-- Retail point-of-sale item and price data: UPC and PLU codes, SKU and vendor item codes, case pack and unit of measure, and price batches. The only UPC on the site is a fiber connector, and PLU and case pack appear nowhere.
-- Supplier EDI for item data: how suppliers send item, cost and price updates to a retailer by EDI instead of spreadsheets, as with ECRS's Gateway EDI and EDI Fast Track. The site mentions EDI only in passing in the text behind Connect two systems, and as healthcare X12 files (claims and coverage checks) in its new healthcare industry subject; nothing covers retail supplier item EDI.
+- Retail point-of-sale item and price data: UPC and PLU codes, SKU and vendor item codes, case pack and unit of measure, and price batches. The only UPC on the site is a fiber connector, and PLU and case pack appear nowhere. Checked on 2026-12-23: none of the new industry subjects covers retail; `ind-saas` names ECRS in one line only.
+- Supplier EDI for item data: how suppliers send item, cost and price updates to a retailer by EDI instead of spreadsheets, as with ECRS's Gateway EDI and EDI Fast Track. The site mentions EDI only in passing in the text behind Connect two systems, and as healthcare X12 files (claims and coverage checks) in `ind-health`; nothing covers retail supplier item EDI.
 
 ## Gaps and how to answer them (Less important)
 

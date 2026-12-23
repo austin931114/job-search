@@ -234,3 +234,51 @@ All Shallow and Missing rows weigh 1, so weighted rows equal rows. Ties are orde
 2. **No coding round printed at GitLab, Backblaze, PostHog or Talkdesk; a MongoDB "tech interview" with no technical questions; a Samsara loop with behavioral questions only** (`se_presales.md`). These bear on `se#t-coding`, `se#t-screen` and subject `code-data` (all More important). The same section gives counter-evidence at Databricks, Datadog, Arize, Snowflake and Fireworks AI. So coding appears at data and AI vendors and not at the others. The solutions sheet's code round already calls it rare and names Databricks as the best known exception. Keep the tags; naming the other data and AI vendors (Datadog, Arize, Snowflake's SQL test, Fireworks AI's take-home) in the round's text would say it exactly.
 3. **SageMaker and Bedrock named in no dated report** (`partner_delivery.md`). This bears on the SageMaker and Bedrock blocks of `sup-ml` (More important, support role). Keep them: their tag rests on the AWS support test, which went deep on AI and ML, and a lack of reports is not proof that a topic is untested.
 4. Consistent with the tags, no change: no algorithm puzzle at a named presales employer (`code-puzzle` is Can skip on the solutions code round); no 10-minute presentation in AWS loops beyond one prep site (`se#t-delivery` already says so); AWS uses no brain teasers; a Google customer engineer RRK round with no behavioral questions (PD-24; other rounds have them); one AWS GenAI and ML loop that discussed no AI (PD-8; the Blind post for the same title lists three ML rounds, PD-9 to PD-11).
+
+## After the fixes (2026-12-23)
+
+The 41 rows scored Shallow or Missing above, scored again with the same rules against the site as it stood at 19:56 UTC (391 data files, fingerprint 8fe7f6b42cdecc5c: the after inventory plus later edits to `se-topics-2.js`, `se-sources.js` and `picks.js`). Each item was opened in `site/data`; the editors' logs served only as pointers. Of the 41 rows, 36 are now Covered, 4 Shallow and 1 Missing. With the 79 rows that were Covered before, the file stands at 115 Covered, 4 Shallow and 1 Missing (weighted 110.5, 4 and 1 of 115.5).
+
+| ID | Score | Site items now | Note |
+|---|---|---|---|
+| SE-2 | Covered | `sol-devsecops` (new part "DevSecOps in plain words, at two levels", Check yourself) | Five principles, each with where a customer raises it; a version for an executive and one for an engineer |
+| SE-3 | Covered | `sol-devsecops` (new part "AI agents in software delivery"), `se#t-aicoding` next, `design#t-agents` next | |
+| SE-5 | Covered | `sol-devsecops` (new part "Remote work: challenges and benefits", with a frame and a practice question), `se#t-screen` next, `se#t-loopse` next | |
+| SE-9 | Covered | `design#t-basics` (row "A warehouse, a lake or a lakehouse?"), `dataeng#t-lakehouse` | |
+| SE-10 | Covered | `design#t-pipeline` (next items name the ML topic), `design#t-mlsystem` (new) | |
+| SE-12 | Covered | `design#t-clouds` next "A data platform says that it runs in your cloud account. What runs where?", `design#s-owncloud`, `design#t-app` | A short answer: control plane, compute, storage, private link |
+| SE-13 | Covered | `se#t-coding` (more "At data and AI vendors, expect a data frame", a check, next "Now do it with a data frame" and the Spark follow-up), `se#t-sa` more | The practice sits in other roles' guides, named by title |
+| SE-15 | Covered | `se#t-why` deep (product map with Databricks as the example), `se#t-why` next "Tell me what you know about us." | |
+| SE-20 | Covered | `se#t-demo` (more on Samsara, next "You will set up our devices yourself and demo them."), `demo-14` | |
+| SE-29 | Covered | `se#t-recruiter` (more, next "Most of our customers are banks. Have you worked with any?" and "Why should a bank trust you with this?") | |
+| SE-34 | Covered | `se#t-teach` next (an AI agent for the office manager, then for an engineer), `design#t-agents`, `design#t-llmwork` (new) | |
+| SE-35 | Covered | `se#t-why` next "Which part of presales matters most?" | |
+| SE-36 | Covered | `design#t-basics` (rows "What is JSON?", "What is object-oriented code?", "What does ACID mean?"), `db#t-acid` | |
+| SE-37 | Covered | `design#t-basics` next (three rows on Hadoop), `se#t-objections` next "Why yours, and not Hadoop?" | |
+| SE-38 | Covered | `se#t-coding` (more on Datadog's terminal test, a check, see `linux#t-textlogs`) | |
+| SE-39 | Covered | `sol-devsecops` (paragraph "A newly announced flaw in an open source library"), `design#t-security` next, `devops#t-supply` | The paragraph is tagged Less important |
+| SE-40 | Covered | `se#t-teach` next "AI and machine learning: are they the same thing?", `sel-16`, `design#t-llmwork` | |
+| SE-42 | Missing | none | No wireless standards anywhere on the site; only a Cisco or wireless seller needs them |
+| SE-43 | Covered | `se#t-coding` (the Arize format and pandas practice), `design#t-mlsystem` (data science basics), `design#t-ownproject`, `se#t-demo` | The Arize line does not point to the data science topic |
+| SE-55 | Covered | `se#t-sales` (more "When you are the seller", next on finding new customers, getting to a yes, and a yes that stalls), `se#t-tam` | |
+| PD-9 | Covered | `design#t-mlsystem` (new), `sol-des-06` (new), `design-56`, `design-57`, `se#t-delivery` next (the split, worse in production, on AWS) | |
+| PD-10 | Shallow | `se#t-delivery` more (the ML coding round: ask the recruiter what it holds), `design#t-mlsystem` (the plan), `sol-des-06`, `se#t-algo` | No ML code to write anywhere: split, fit and evaluate with a library, rare classes |
+| PD-11 | Shallow | `design#t-mlsystem` (deep on the data science round, more on splits and rare classes), `se#t-delivery` next, `sup-ml` and `q/aiml.js` (support and data-ai roles) | Depth on the ML life cycle is there; the breadth is thin: model families, methods without labels, feature engineering |
+| PD-15 | Covered | `design#s-feed` (new), `design#t-app` | |
+| PD-17 | Covered | `se#t-tam` next "How would you grow an existing account?", `sol-cs` (new part "Growing an account you already have") | |
+| PD-19 | Covered | `se#t-present` (more, next "Prepare a talk about the cloud for leaders who are not technical."), `se#t-teach` | |
+| PD-21 | Covered | `design#s-grocery` (new last step: a national chain with a sale for millions of shoppers), `design#t-app` | |
+| PD-25 | Covered | `se#t-present` (more "Some panels want more architecture, not less", next chain from "We expected more architecture.") | |
+| PD-27 | Covered | `design#t-clouds` next "Pick one Microsoft service and say how you would use it." (Microsoft Fabric) | |
+| PD-28 | Covered | `se#t-teach` next "So what is generative AI?", `sel-16` | |
+| PD-29 | Covered | `design#t-mlsystem` (table row and next "What is a feature store?"), `design-57` | |
+| PD-32 | Covered | `se#t-coding` more (names the Spark and MLflow challenge, says what MLflow is) and the Spark follow-up, `se#t-sa` more, `design#t-mlsystem` deep (MLflow registry and aliases), `sup-spark` | MLflow at a basic level only, with no hands-on exercise |
+| PD-35 | Covered | `se#t-manager` (more, next chain from "Six months in, what is most likely to go wrong for you here?"), `sef-p13` | |
+| PD-37 | Covered | `se#t-impl` next ("How would you move a client from their old workflows to the new system?", "And the client resists changing how they work.") | |
+| PD-38 | Shallow | `se#t-sfdc` (new: triggers on 200 records, test classes, sharing defaults, events, MuleSoft) | No Lightning Web Components; automation (Flow) is only named as an agent action |
+| PD-39 | Shallow | `se#t-sfdc` (the sharing model, async Apex, a trigger scenario) | The security model covers record sharing only: no profiles, permission sets or field-level security |
+| PD-40 | Covered | `se#t-integration` next "Now build it in an integration platform, ready for production.", `se#t-sfdc` (MuleSoft's three layers), `design#t-apidesign`, `design#t-production` | |
+| PD-42 | Covered | `se#t-sfdc` (governor limits row, next on the limit you hit most and on a million records each night, model answer) | |
+| PD-43 | Covered | `se#t-sfdc` (table row, next "Platform Events or Change Data Capture?", deep) | |
+| PD-46 | Covered | `se#t-partner` (more with the Life Story outline, next "Tell me about a turning point in your career.") | The site calls it a talk, from the posting and Shopify's 2022 blog, and gives the outline for a written version too; PD-46 says written. Worth checking against the posting |
+| PD-47 | Covered | `se#t-partner` (more and next "How did you get good at what you do?"), `se#t-assessment` (Shopify row) | |
