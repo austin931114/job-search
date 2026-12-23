@@ -5,7 +5,7 @@
 **Report:** [128](../reports/128-machinify-2026-12-22.md)
 **Tracker:** #128, score 3.8/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 14 employer pages, 8 news and other (0 candidate reports in all, 0 of them from 2025 or 2026)
+**Sources:** 0 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 13 employer pages, 8 news and other (0 candidate reports in all, 0 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no candidate report was found for any Machinify role (Indeed refused the read, and the Glassdoor, Blind, Reddit and Mandarin searches could not run); Machinify's candidate notice describes how its interviews are run.
 

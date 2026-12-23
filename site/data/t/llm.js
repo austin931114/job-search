@@ -885,7 +885,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Foundry resource"
     ],
     "short": "Microsoft's platform for building agents, deploying models, and running evaluations under one Azure resource.",
-    "more": "The Foundry resource (`Microsoft.CognitiveServices/accounts`, kind `AIServices`) is the top-level resource for networking, security, and model deployments. Docs list the rename: Azure AI Studio and Azure AI Foundry became Microsoft Foundry; Azure AI Services became Foundry Tools. Hub-based projects live in the Foundry (classic) portal.",
+    "more": "The Foundry resource (`Microsoft.CognitiveServices/accounts`, kind `AIServices`) is the top-level resource for networking, security, and model deployments. As of December 2026, the docs list the rename: Azure AI Studio and Azure AI Foundry became Microsoft Foundry; Azure AI Services became Foundry Tools. Hub-based projects live in the Foundry (classic) portal.",
     "ex": "One Foundry resource holds shared model deployments; the payments team and the member-help team each work in their own project.",
     "vs": "Standalone Azure OpenAI resource: model access only, without agent hosting and evaluation.",
     "test": "Use the current name and mention the rename so you sound current and accurate.",
@@ -945,7 +945,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "hosted agent"
     ],
     "short": "A managed service in Microsoft Foundry for building, hosting, and scaling agents.",
-    "more": "Agent types are prompt agents (configuration only), voice-based prompt agents, and hosted agents (your code in a container). Built-in tools include web search, file search, code interpreter, and memory; custom tools come from functions, OpenAPI specs, and MCP servers. The new API uses conversations, items, and responses; the classic API used threads, messages, and runs, and classic agents retire March 31, 2027.",
+    "more": "Agent types are prompt agents (configuration only), voice-based prompt agents, and hosted agents (your code in a container). Built-in tools include web search, file search, code interpreter, and memory; custom tools come from functions, OpenAPI specs, and MCP servers. The new API uses conversations, items, and responses; the classic API used threads, messages, and runs, and classic agents retire March 31, 2027 (as of December 2026).",
     "ex": "Classic run statuses: `queued`, `in_progress`, `requires_action` (your app must submit function results), `completed`, `failed`, `cancelled`, `expired`.",
     "vs": "Responses API used directly: an ephemeral agent defined in your code, with no saved agent resource.",
     "test": "Name the agent types and say that function tools run in your own code.",

@@ -1000,11 +1000,11 @@ Three things changed the industry in 2025 and 2026:
 
 ## 5. A 60-second spoken answer to "What do you know about our industry?"
 
-Spoken answer, 156 words, about one minute at a normal speaking pace. Sources are in sections 2 to 4.
+Spoken answer, 155 words, about one minute at a normal speaking pace. Sources are in sections 2 to 4.
 
-> Here is how I see the industry. AI now drives demand for computing, and the hardest limits are power and memory, not land. In Loudoun County, where I live, data centers draw at least 3 gigawatts, and since March 2025 new ones need a county board vote. PJM, the grid operator, cleared four capacity auctions in a row at the price cap, and the latest fell about 16 gigawatts short of its target. Spending is enormous: Amazon expects about 220 billion dollars of capital spending in 2026, Microsoft about 170 billion. That money flows to campus builders, colocation providers, GPU clouds, fiber networks and memory makers. Memory is the other tight link: Micron's quarterly revenue more than quadrupled in a year, and its HBM is sold out for 2027. So the work that matters is forecasting capacity, buying long-lead equipment early, and billing and supporting customers well. That is where my data and AI skills fit.
+> Here is my view. AI now drives demand for computing, and the hardest limits are power and memory, not land. In Loudoun County, where I live, data centers draw at least 3 gigawatts, and the county board, which must approve each new one, paused those votes in November 2026. PJM, the grid operator, cleared four capacity auctions in a row at the price cap, and the latest fell about 16 gigawatts short of its target. Amazon expects about 220 billion dollars of capital spending in 2026, Microsoft about 170 billion. That money flows to campus builders, colocation providers, GPU clouds, fiber networks and memory makers. Memory is the other tight link: Micron's quarterly revenue more than quadrupled in a year, and its HBM is sold out for 2027. So the work that matters is forecasting capacity, buying long-lead equipment early, and billing and supporting customers well. That is where my data and AI skills fit.
 
-To tailor it, put the employer's sentence below in place of the sentence that starts "That money flows". The tailored answer stays between 163 and 170 words.
+To tailor it, put the employer's sentence below in place of the sentence that starts "That money flows". The tailored answer stays between 162 and 169 words.
 
 One sentence per employer, to put in place of "That money flows ...":
 - **CoreSite:** "At CoreSite, customers stay for interconnection, the cross connects and cloud on-ramps inside the building, and data center revenue grew 17% in the third quarter of 2026."
@@ -1021,32 +1021,32 @@ One sentence per employer, to put in place of "That money flows ...":
 - **AWS:** "At AWS, revenue grew 39% in the third quarter of 2026 to 46 billion dollars, so support and delivery teams are scaling with customers' AI workloads."
 
 ---
-
 ## 6. Five terms to define without notes
 
-1. **Price per kW per month.**
+1. **Price per kW per month.** Tag: More important (CoreSite and Vantage price this way, and Microsoft and AWS lease on it).
    - Definition: what a colocation customer pays each month for each kilowatt of power it has reserved; the space and cooling for that power are usually priced into it.
    - Example: on a flat-rate contract, a customer that reserves 2 MW at 150 dollars per kW per month pays 300,000 dollars a month even if its servers draw less.
-2. **PUE (power usage effectiveness).**
+2. **PUE (power usage effectiveness).** Tag: More important (every data center employer here uses it, and interviewers ask it often).
    - Definition: the total energy a data center uses in a year divided by the energy its IT equipment uses, so 1.0 would mean no energy goes to cooling or power losses.
    - Example: a site that used 13,140 MWh while its IT used 8,760 MWh has a PUE of 1.5.
-3. **Cross connect.**
+3. **Cross connect.** Tag: More important for CoreSite, whose business is built on it; Less important for the rest.
    - Definition: a physical cable or virtual link inside a data center that connects one customer directly to a carrier, a cloud or another customer, billed with a setup fee and a monthly fee.
    - Example: a bank in CoreSite's Virginia campus orders a cross connect to a cloud on-ramp so its traffic reaches AWS without crossing the public internet.
-4. **HBM (high bandwidth memory).**
+4. **HBM (high bandwidth memory).** Tag: More important (it is Micron's fastest-growing product, and its shortage raises costs for every cloud here).
    - Definition: DRAM chips stacked on top of each other and joined by vertical connections, placed next to a GPU so it can move data very fast.
    - Example: Micron says each bit of HBM3E takes about three times the wafer area of a standard DRAM bit, so every HBM order squeezes the supply of ordinary memory.
-5. **Neocloud.**
+5. **Neocloud.** Tag: More important (Vultr and Nebius are neoclouds, and Backblaze and Lumen sell to them).
    - Definition: a cloud company that specializes in renting GPUs for AI, by the hour or on multi-year contracts, instead of offering hundreds of general services like AWS or Azure.
    - Example: Nebius is a neocloud. Microsoft signed a five-year, 17.4 billion dollar contract with it for dedicated GPU capacity from its Vineland, New Jersey data center.
 
 ---
 
-## 7. The 3 facts to know first
+## 7. The 3 facts to know first (all More important)
 
 1. **Power is the limit in Northern Virginia.**
-   - Loudoun's data centers draw at least 3 GW, and since March 18, 2025 new ones need a special exception from the county board ([Loudoun, Energy](https://www.loudoun.gov/6404/Data-Centers-Energy-Issues-and-Considera); [Loudoun, Standards](https://www.loudoun.gov/datacenterstandards)).
+   - Loudoun's data centers draw at least 3 GW. New ones have needed a special exception from the county board since March 18, 2025, and on November 17, 2026 the board paused those votes for up to 12 months ([Loudoun, Energy](https://www.loudoun.gov/6404/Data-Centers-Energy-Issues-and-Considera); [Loudoun, Standards](https://www.loudoun.gov/datacenterstandards); [Loudoun News Flash](https://www.loudoun.gov/m/newsflash/Home/Detail/10993)).
    - PJM's capacity auctions cleared at the cap four times in a row. The 2029/2030 auction (posted December 22, 2026) came up 16,313 MW short of the reliability requirement ([PJM](https://insidelines.pjm.com/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply/)).
+   - From January 1, 2027, Dominion's GS-5 class makes customers of 25 MW or more pay minimum demand charges on the power they contract, with 14-year contracts for new customers. The Supreme Court of Virginia upheld it on December 23, 2026 ([opinion](https://www.vacourts.gov/opinions/opnscvwp/1260277.pdf)).
 2. **AI spending is enormous and contracted.**
    - In 2026, Amazon expects about $220 billion of capital spending, Microsoft about $170 billion and Meta $135 billion to $145 billion (sources in 4.1).
    - Neoclouds hold long contracts: Nebius has about $17.4 billion from Microsoft, and CoreWeave has a backlog of about $132.5 billion.
@@ -1059,44 +1059,44 @@ One sentence per employer, to put in place of "That money flows ...":
 
 ## 8. Twelve practice questions with short answers
 
-1. **What limits data center growth in Northern Virginia right now?**
+1. **What limits data center growth in Northern Virginia right now?** (More important)
    - Power delivery, not land. Loudoun's data centers already draw at least 3 GW.
    - PJM's capacity auctions cleared at the cap four times in a row, and the latest was 16,313 MW short.
-   - North American vacancy is about 1%, with new leases for 2028 delivery (sections 2.3 and 3.5).
-2. **What changed in Loudoun County in 2025?**
+   - Space is nearly gone: CBRE put Northern Virginia vacancy at 0.2% in H1 2026, and most new leases are for 2028 delivery (sections 2.2, 2.3 and 3.5).
+2. **What changed in Loudoun County in 2025 and 2026?** (More important)
    - On March 18, 2025, the Board made data centers a special exception use where they had been by right, so each new one needs a public vote.
-   - Phase 2 standards for noise, design and substations are expected in 2027.
-3. **What is the PJM capacity auction, and why should a data center company care?**
+   - On November 17, 2026, it paused votes on legislative data center and substation applications for up to 12 months, until its Phase 2 standards are adopted, expected in summer 2027.
+3. **What is the PJM capacity auction, and why should a data center company care?** (More important)
    - It is PJM's yearly purchase of power plant capacity for a future year, priced per MW-day. It ran $329 to $338 per MW-day at the cap from 2026/2027 to 2029/2030.
    - The cost flows into power bills, and the shortfalls mean new data centers may be connected only if they accept curtailment.
-4. **How does a colocation provider make money?**
+4. **How does a colocation provider make money?** (More important)
    - Monthly rent for space and power, usually per kW reserved, plus one-time installation fees, plus interconnection fees for cross connects and cloud on-ramps.
    - For example, 2 MW at $150 per kW per month is $300,000 a month.
-5. **Why does interconnection matter so much to CoreSite?**
+5. **Why does interconnection matter so much to CoreSite?** (More important for CoreSite; Less important for the rest)
    - Cross connects and cloud on-ramps make a building hard to leave: a customer that moves loses its direct links to carriers and clouds.
    - American Tower calls CoreSite an interconnection-focused platform, and its 2026 news is mostly new links (AWS 400G, Google peering, Oracle FastConnect, internet exchanges).
-6. **What is PUE, and what affects it?**
-   - Total facility energy divided by IT energy over a year.
-   - Cooling and power losses push it up. Climate, free cooling and full halls bring it down.
-   - Uptime says averages barely moved in 2025 and improved slightly in 2026.
-7. **What is a neocloud, and how does it make money?**
+6. **What is Dominion's GS-5 rate class, and why does it matter to a data center company?** (More important)
+   - A new rate class from January 1, 2027 for customers of 25 MW or more at a load factor of 75% or more, which fits most data centers.
+   - They pay minimum demand charges: the higher of actual demand or a set share of contracted demand (60% for generation, and 80% or 85% for transmission and distribution; the court opinion gives both). New customers sign 14-year contracts.
+   - So power that is reserved but not used now costs money, and the forecast of how much power to contract matters more. The Supreme Court of Virginia upheld it on December 23, 2026.
+7. **What is a neocloud, and how does it make money?** (More important)
    - A GPU-focused cloud such as Nebius, Vultr or CoreWeave.
    - It rents GPUs by the hour (Nebius lists an H100 at $4.50 an hour on demand), as spot capacity, and as dedicated clusters on multi-year contracts such as Nebius's $17.4 billion Microsoft deal.
-8. **Why did memory prices rise in 2025 and 2026?**
+8. **Why did memory prices rise in 2025 and 2026?** (More important)
    - AI servers need far more DRAM and HBM, and HBM takes about 3 times the wafer area per bit, so it squeezes ordinary DRAM.
    - Big buyers locked in long-term agreements.
    - TrendForce forecast 4Q26 DRAM contract prices up 10% to 15%.
-9. **How does Backblaze price B2, and how is that different from big clouds?**
+9. **How does Backblaze price B2, and how is that different from big clouds?** (More important for Backblaze; Less important for the rest)
    - $6.95 per TB per month, with free egress up to 3 times the data stored and $0.01 per GB after that, and most API calls free.
    - The selling point is a predictable bill with low download fees.
-10. **Which tariffs touch data center equipment in 2026?**
+10. **Which tariffs touch data center equipment in 2026?** (Less important; More important for the procurement and logistics roles)
     - Since April 6, 2026, Section 232 tariffs on steel, aluminum and copper apply to the full value of listed products, at 50% or 25%. Steel racks were added in June 2026.
     - Certain advanced chips pay 25% since January 15, 2026, but chips for US data centers are exempt.
     - Check the product lists before quoting a specific item.
-11. **What is Virginia's data center sales tax exemption?**
+11. **What is Virginia's data center sales tax exemption?** (Less important)
     - No state sales tax on servers, network gear, chillers and backup generators for data centers that invest at least $150 million and create 50 well-paid jobs ($70 million and 10 jobs in distressed areas). It runs through June 30, 2035, with longer terms for very large operators.
     - JLARC put its cost at $928 million in fiscal 2023.
-12. **What did Lumen sell to AT&T, and what is Lumen now?**
+12. **What did Lumen sell to AT&T, and what is Lumen now?** (More important for Lumen; Less important for the rest)
     - It sold its consumer fiber-to-the-home business for $5.75 billion (announced May 21, 2025, completed February 2, 2026) and used the money to cut debt.
     - Lumen is now a business network company growing through high-capacity fiber deals for cloud and AI firms, with over $13.5 billion signed.
 

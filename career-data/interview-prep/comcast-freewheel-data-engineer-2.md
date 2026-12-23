@@ -37,19 +37,23 @@ Typical: two to four or more rounds after the online test, sometimes with system
 ### Online test (More important)
 - Reported: SQL plus one or two algorithm problems; FreeWheel software engineer reports put them at LeetCode easy to medium ([15]) [candidate reports only]. Report 005 calls this the biggest hiring risk for you ([2]).
 - Ask the recruiter what the assessment covers and on which platform before you start (report 005; [2]). Report 005 (2026-12-15) said an algorithm loop for a software engineer role would hit one of your hard limits; since 2026-12-17 your profile treats a likely coding test as a flag, not a stop (../modes/_profile.md, Flags).
+- Follow-up depth: not reported. The 2018 report says a phone interview followed the test, with no detail ([15]) [candidate reports only].
 - A strong answer: clean SQL with window functions, then readable Python on arrays, strings and hash maps. Say your approach before you code.
 
 ### SQL and Python rounds (More important)
 - Reported: joins, window functions, ranking, LEAD and LAG, removing duplicates, and query tuning ([15]) [candidate reports only]. The posting adds complex queries, stored procedures and database performance ([1]).
+- Follow-up depth: not reported.
 - A strong answer: [Performance] Warehouse performance at Yatta Ops (SQL tuning, a 20% gain) and [Automation] Validation automation at Stampin' Up! (Spark ETL with Great Expectations checks; validation time cut 50%). Report 005's recommended case is the Stampin' Up! pipeline, with the lost-rows fix as the troubleshooting deep dive ([2]).
 
 ### Spark, streaming and pipeline design (More important)
 - Not reported for this team. Likely [inferred from JD] (and from the 2024 case study, [12]): event time and processing time, watermarks, late and duplicate events, checkpoints, exactly-once delivery and backpressure; and a design for a log-delivery or reporting pipeline from Kinesis or Kafka to S3 and a warehouse, with data quality checks and replays.
 - The team's system (2024 vendor case study; [12]) [2024 source]: the streaming application reads ad events from Kinesis at over 5 GB a second, handles over 3 million events a second (over 400 TB a day) and writes to hundreds of destinations, including the S3 data lake, customers' log endpoints and the reporting warehouse. The old Java application failed and lagged; FreeWheel chose Spark Structured Streaming on Databricks over Flink and others, and rewrote it in Scala. Results it reports: about 7 times lower latency, error incidents down from 15 to 4, and delivery mostly exactly-once instead of at-least-once.
+- Follow-up depth: not reported. Report 005 expects follow-ups on late or duplicate events, checkpoints and backpressure after a first streaming answer ([2]) [inferred from JD].
 - A strong answer: your batch Spark work at Stampin' Up! and the Azure Spark platform at Volvo Cars, then the streaming ideas, said as ideas. Do not stretch a batch story into a streaming one; report 005 says that would be easy to spot ([2]).
 
 ### Hiring manager and project walkthrough (Less important)
 - Reported: a behavioral talk with the hiring manager and a project walkthrough ([15]) [candidate reports only]. A 2024 Comcast data engineer said the questions were about daily work plus behavior, and whiteboards and LeetCode were less likely ([15]) [candidate reports only; 2024 source].
+- Follow-up depth: not reported.
 - Likely [inferred from JD]: report 005's red-flag questions ([2]). "Why data engineering?": pipelines run through your whole history, and LLM systems only work on clean data. "Java or Scala?": say what your CV shows (Python, SQL, C#); offer to learn Scala only if that is true. "Nights and weekends?": decide your answer before the screen, and ask what on-call looks like.
 
 ## Values and the behavioral round (Less important)
@@ -89,13 +93,16 @@ Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data
 
 In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: SQL is in every reported round and in the test.
-- More important: [Online tests](../../site/subject.html?id=tests) `tests`: the HackerRank-style test is the main risk.
-- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: one or two algorithm problems in the test.
+- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: one or two algorithm problems in the test, the main risk.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and PySpark data problems.
 - More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: streaming is the first duty and your biggest gap.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: real-time and batch log delivery, reruns and late rows.
 - More important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`: stored procedures and query tuning are named.
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: system design appears in some reports.
+- More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: the platform's data is ad events from a demand-side platform, and ad tech is new to you.
+- Less important: [Online tests](../../site/subject.html?id=tests) `tests`: the kinds of timed tests; ask which one comes.
+- Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: the posting names Java and Scala; Python is accepted, so this is a lower-importance gap.
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Databricks, Teradata, Redshift and minIO are named and not on your CV.
 - Less important: [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`: duplicates and exactly-once delivery.
 - Less important: [Data quality](../../site/subject.html?id=quality) `quality`: checks through ingestion, processing and loading.
 - Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Redshift and Databricks are named.
@@ -106,10 +113,9 @@ In order of importance:
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: streaming questions past your experience.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "Why data engineering?"
 
-Missing from the site:
-- Reading a Spark job in Scala, the language of the team's log application: no match for Scala beyond one line on Datasets (the new `langs` subject covers Java, JavaScript and Go). Low priority, since the posting accepts Python.
-- Teradata and minIO, the on-premises warehouse and object store in the posting's second duty list: no match for Teradata, and minIO appears only on a data center page. Low priority.
-- Note: ad tech basics (SSP, DSP, OpenRTB bid requests, header bidding, impressions, fill rate) are covered by a subject added to the site on 2026-12-23, "Ad tech: the auction, the impression and two counts that disagree" (`adtech`). It is not yet in the card id list, so it is not linked above.
+Missing from the site (ad tech basics are now covered by `adtech`; checked in site/data/subjects.js and the guide files):
+- Reading a Spark job in Scala, the language of the team's log application: no match for Scala beyond one line on Datasets (`langs` covers Java, JavaScript and Go, not Scala). Low priority, since the posting accepts Python.
+- Teradata and minIO, the on-premises warehouse and object store in the posting's second duty list: no match for Teradata, and minIO appears only on a data center page (`worktools` gives the general way to talk about an unused tool, not these two). Low priority.
 
 ## Gaps and how to answer them (Less important)
 

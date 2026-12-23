@@ -489,7 +489,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "In the MCP specification (version 2026-07-28), every tool annotation, such as `readOnlyHint`, is only a hint. The schema says that annotations may not describe the tool faithfully, and that clients should never decide how to use a tool based on annotations from servers that they don't trust. The server writes them about itself. And a tool that only reads can still send what it read somewhere else.",
+  "e": "In the MCP specification (version 2026-07-28, the current one as of December 2026), every tool annotation, such as `readOnlyHint`, is only a hint. The schema says that annotations may not describe the tool faithfully, and that clients should never decide how to use a tool based on annotations from servers that they don't trust. The server writes them about itself. And a tool that only reads can still send what it read somewhere else.",
   "w": [
    "",
    "The specification says the opposite: annotations from a server that you don't trust are only hints.",
@@ -523,7 +523,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "The specification has two kinds of errors. Tool execution errors, such as input that fails validation (a date in the wrong format, a value out of range), a failed API call or a broken business rule, come back inside the tool result with `isError: true`. Their message is meant for the model, so that it can correct itself and try again. Protocol errors, such as an unknown tool or a malformed request, are JSON-RPC errors. JSON-RPC is the message format that MCP uses.",
+  "e": "The specification (version 2026-07-28, the current one as of December 2026) has two kinds of errors. Tool execution errors, such as input that fails validation (a date in the wrong format, a value out of range), a failed API call or a broken business rule, come back inside the tool result with `isError: true`. Their message is meant for the model, so that it can correct itself and try again. Protocol errors, such as an unknown tool or a malformed request, are JSON-RPC errors. JSON-RPC is the message format that MCP uses.",
   "w": [
    "",
    "An unknown tool is a protocol error. A bad value for a tool that exists is a tool execution error, so the model sees the message and can try again.",

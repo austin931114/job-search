@@ -614,5 +614,413 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "dc-it-2026-12-23:its-18"
     ]
+  },
+  {
+    "id": "its-19",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A user's PC shows a blue screen twice a day since yesterday. What is the best first step?",
+    "o": [
+      "Write down the stop code, and find out what changed recently, such as a new driver, an update or a new device",
+      "Reinstall Windows, because a stop error means the system files are damaged",
+      "Replace the memory, because blue screens are nearly always a hardware fault",
+      "Turn off automatic restart and wait for it to happen again"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Microsoft says that about 70 percent of stop errors come from drivers written by other companies and about 10 percent from hardware. So the stop code and the recent changes point to the cause fastest: roll back or update the changed driver, remove new hardware, and install updates.",
+    "w": [
+      "",
+      "A reinstall is a last resort, and it loses the evidence of what changed.",
+      "Hardware is a minority of cases. Test memory later, if the changes explain nothing.",
+      "Waiting collects no new facts; the stop code and the dump file already exist."
+    ],
+    "s": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-code-error-troubleshooting",
+    "from": [
+      "infra-bank-2026-12-23:its-19"
+    ]
+  },
+  {
+    "id": "its-20",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "After a blue screen, where does Windows put a small memory dump, and which command in WinDbg names the likely cause?",
+    "o": [
+      "`%SystemRoot%\\Minidump`, and `!analyze -v`",
+      "`C:\\Users\\Public\\Dumps`, and `sfc /scannow`",
+      "`%TEMP%`, and `chkdsk /f`",
+      "The Recycle Bin, and `!analyze -v`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A small memory dump, 256 KB, goes to `%SystemRoot%\\Minidump`; a kernel or complete dump goes to `%SystemRoot%\\MEMORY.DMP`. In WinDbg, `!analyze -v` reads the dump and names the driver or module that most likely caused the stop.",
+    "w": [
+      "",
+      "That folder is not where crash dumps go, and SFC checks system files, not dumps.",
+      "Dumps from a stop error do not go to the temp folder, and chkdsk checks the file system.",
+      "Dumps are not put in the Recycle Bin."
+    ],
+    "s": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-code-error-troubleshooting",
+    "from": [
+      "infra-bank-2026-12-23:its-20"
+    ]
+  },
+  {
+    "id": "its-21",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An app crashes every time it starts. After a clean boot it works. What does that show, and what next?",
+    "o": [
+      "Another service or startup program conflicts with it; turn them back on half at a time to find which one",
+      "The app's files are damaged; reinstall the app",
+      "Windows system files are damaged; run `sfc /scannow`",
+      "The hardware is failing; run a memory test"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A clean boot starts Windows without other companies' services and startup apps. If the app then works, one of those conflicts with it. Turning half of them back on at a time finds the one in a few restarts.",
+    "w": [
+      "",
+      "Damaged app files would make it crash after a clean boot too.",
+      "Damaged system files would not be fixed by a clean boot either.",
+      "A hardware fault does not go away when services are turned off."
+    ],
+    "s": "https://support.microsoft.com/en-us/topic/how-to-perform-a-clean-boot-in-windows-da2f9573-6eec-00ad-2f8a-a97a1807f3dd",
+    "from": [
+      "infra-bank-2026-12-23:its-21"
+    ]
+  },
+  {
+    "id": "its-22",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "You suspect damaged Windows system files. In which order does Microsoft suggest running the tools, from an administrator command prompt?",
+    "o": [
+      "`DISM.exe /Online /Cleanup-image /Restorehealth`, then `sfc /scannow`",
+      "`sfc /scannow`, then `chkdsk /r`",
+      "`gpupdate /force`, then `sfc /scannow`",
+      "`ipconfig /flushdns`, then `DISM.exe /Online /Cleanup-image /Restorehealth`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "DISM first repairs the store of good files that SFC copies from; then SFC checks the system files and replaces damaged ones. SFC writes what it found to `%windir%\\Logs\\CBS\\CBS.log`.",
+    "w": [
+      "",
+      "chkdsk checks the disk's file system, not Windows system files.",
+      "gpupdate applies Group Policy; it repairs no files.",
+      "Flushing the DNS cache has nothing to do with system files."
+    ],
+    "s": "https://support.microsoft.com/en-us/topic/use-the-system-file-checker-tool-to-repair-missing-or-corrupted-system-files-79aa86cb-ca52-166a-92a3-966e85d4094e",
+    "from": [
+      "infra-bank-2026-12-23:its-22"
+    ]
+  },
+  {
+    "id": "its-23",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A user deleted a message from Deleted Items five days ago in Exchange Online. What is the usual way to get it back?",
+    "o": [
+      "The user opens Recover Deleted Items in Outlook or Outlook on the web and restores it from Recoverable Items",
+      "Restore last night's backup of the whole mailbox server",
+      "It is gone: Exchange Online deletes it at once",
+      "Ask the sender to send it again; there is no other way"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Mail deleted from Deleted Items moves to the Recoverable Items folder, and Exchange Online keeps it there for 14 days by default (an admin can raise it to 30). The user can restore it with Recover Deleted Items. If the user purged it from there too, an admin may still find it with an eDiscovery search, if single item recovery or a hold is on.",
+    "w": [
+      "",
+      "Exchange Online is a cloud service; the help desk does not restore its servers.",
+      "Deleted mail stays in Recoverable Items for 14 days by default.",
+      "That may work, but the user can usually restore it in a minute."
+    ],
+    "s": "https://learn.microsoft.com/en-us/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
+    "from": [
+      "infra-bank-2026-12-23:its-23"
+    ]
+  },
+  {
+    "id": "its-24",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A user on a train wants to read and write email in Outlook while the connection keeps dropping. Which setting helps?",
+    "o": [
+      "Cached Exchange Mode, which keeps a copy of the mailbox on the computer",
+      "Online mode, which works directly on the server",
+      "A larger mailbox quota",
+      "Turning off Autodiscover"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In Cached Exchange Mode, Outlook keeps a copy of the mailbox on the computer, so the user can keep working when the network is slow or unavailable; by default 12 months of mail are kept offline. It is set under File, Account Settings, Change, and needs a restart of Outlook. The new Outlook for Windows does not have it.",
+    "w": [
+      "",
+      "Online mode needs the connection all the time.",
+      "The quota limits the mailbox's size; it does not help offline.",
+      "Outlook needs Autodiscover to find the mailbox; turning it off would break things."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/turn-on-cached-exchange-mode-7885af08-9a60-4ec3-850a-e221c1ed0c1c",
+    "from": [
+      "infra-bank-2026-12-23:its-24"
+    ]
+  },
+  {
+    "id": "its-25",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "What does Autodiscover do for Outlook?",
+    "o": [
+      "It tells Outlook where the mailbox is and how to connect, from only the email address and password, and gives the addresses for free/busy and the offline address book",
+      "It finds and deletes spam before it reaches the inbox",
+      "It discovers other people's calendars and shares them automatically",
+      "It backs up the mailbox to the computer every night"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Autodiscover lets Outlook set itself up with minimal input. Domain-joined computers find it through a service connection point in Active Directory; others use DNS, usually a CNAME record for autodiscover. Without the DNS record, free/busy, the offline address book and Out of Office fail. The Microsoft Remote Connectivity Analyzer tests it.",
+    "w": [
+      "",
+      "Spam filtering is a separate service.",
+      "Calendar sharing is set by sharing policies and the user, not by Autodiscover.",
+      "Cached Exchange Mode keeps a local copy; Autodiscover backs nothing up."
+    ],
+    "s": "https://learn.microsoft.com/en-us/exchange/architecture/client-access/autodiscover",
+    "from": [
+      "infra-bank-2026-12-23:its-25"
+    ]
+  },
+  {
+    "id": "its-26",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An account was taken over. You reset the password, but the attacker still reads the mail for a while. Why, and what else do you do?",
+    "o": [
+      "Apps already signed in keep their tokens; revoke the user's sessions too",
+      "The new password needs 24 hours to sync; wait",
+      "The attacker guessed the new password; reset it again",
+      "Mail can't be protected by a password; nothing more can be done"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A reset stops new sign-ins, but access tokens last an hour by default and refresh tokens get new ones. Revoke sessions on the user's page in the Microsoft Entra admin center, or run `Revoke-MgUserSignInSession`, so every app must sign in again. In a hybrid setup, disable or reset the account in Active Directory as well.",
+    "w": [
+      "",
+      "The problem is the tokens already issued, not the sync of the password.",
+      "Nothing suggests that; the old session never needed the new password.",
+      "Revoking the sessions ends the attacker's access."
+    ],
+    "s": "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access",
+    "from": [
+      "infra-bank-2026-12-23:its-26"
+    ]
+  },
+  {
+    "id": "its-27",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "Which of these is the strongest sign that an email is phishing?",
+    "o": [
+      "It says your account will be closed today unless you sign in through its link, and the link's real address does not match the company's site",
+      "It comes from a colleague and has a meeting invitation",
+      "It has the company logo in the signature",
+      "It arrived outside office hours"
+    ],
+    "a": [
+      0
+    ],
+    "e": "CISA lists the signs: a false sense of urgency, a request for account details, a link whose real address (hover to see it) differs from its text, a sender address that imitates a known one, and an attachment nobody expected. Check through a channel you already know, and report it.",
+    "w": [
+      "",
+      "A normal invitation from a known colleague is not a sign of phishing by itself.",
+      "Logos are easy to copy, so they prove nothing either way.",
+      "The time it arrived says little; urgency and a mismatched link say much more."
+    ],
+    "s": "https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks",
+    "from": [
+      "infra-bank-2026-12-23:its-27"
+    ]
+  },
+  {
+    "id": "its-28",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Conditional Access requires a compliant device for email. A newly enrolled PC has no compliance policy assigned yet. With Intune's default settings, what happens?",
+    "o": [
+      "It counts as compliant, so it gets email; set the tenant setting to Not compliant to close that gap",
+      "It counts as noncompliant, so it is blocked",
+      "Intune retires it at once",
+      "Conditional Access ignores devices without a policy and asks for MFA instead"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The tenant setting Mark devices with no compliance policy assigned as is Compliant by default. When Conditional Access relies on compliance, Microsoft advises setting it to Not compliant. A device that has not reported within the validity period, 30 days by default, counts as noncompliant.",
+    "w": [
+      "",
+      "That happens only after the setting is changed to Not compliant.",
+      "Retiring is an action for noncompliance after some time, and an admin confirms it.",
+      "Conditional Access uses the device's compliance status that Intune reports."
+    ],
+    "s": "https://learn.microsoft.com/en-us/intune/intune-service/protect/device-compliance-get-started",
+    "from": [
+      "infra-bank-2026-12-23:its-28"
+    ]
+  },
+  {
+    "id": "its-29",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "You help a user with Quick Assist. Who creates the security code, and what must happen before you can use their mouse and keyboard?",
+    "o": [
+      "You, the helper, get the code and read it to the user; the user allows screen sharing, then allows your request for control",
+      "The user creates the code and reads it to you; control starts at once",
+      "Nobody needs a code inside the same company",
+      "The code comes by email from Microsoft to both of you"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The helper selects Help someone and gets a time-limited code, then gives it to the user, who enters it and allows screen sharing. Control needs a second Allow from the user. For User Account Control prompts the user may have to respond. Only connect when the user contacted IT, because scammers ask for remote sessions too.",
+    "w": [
+      "",
+      "The helper creates the code, and control needs the user's permission.",
+      "Quick Assist always uses a code; Remote Help is the tool built for one organization.",
+      "The helper's Quick Assist app shows the code; it is shared by phone or chat."
+    ],
+    "s": "https://learn.microsoft.com/en-us/windows/client-management/client-tools/quick-assist",
+    "from": [
+      "infra-bank-2026-12-23:its-29"
+    ]
+  },
+  {
+    "id": "its-30",
+    "t": "itsupport",
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Why has UEFI replaced the old BIOS on modern PCs?",
+    "o": [
+      "UEFI starts from GPT disks, which are not limited to four partition entries like MBR, and it brings Secure Boot, which checks the signature of each piece of boot software",
+      "UEFI makes the processor run faster",
+      "UEFI removes the need for drivers",
+      "UEFI lets Windows run without a disk"
+    ],
+    "a": [
+      0
+    ],
+    "e": "MBR disks hold only four partition entries; on GPT disks Windows allows up to 128 partitions, and 64-bit Windows starts from GPT only on UEFI. With Secure Boot, the firmware checks the signature of the boot software, including the operating system, so a tampered boot loader does not run. Windows 11 needs both.",
+    "w": [
+      "",
+      "Firmware does not change the processor's speed.",
+      "Windows still needs drivers for its devices.",
+      "Windows still needs storage to start from."
+    ],
+    "s": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-and-gpt-faq",
+    "from": [
+      "infra-bank-2026-12-23:its-30"
+    ]
   }
 ]);

@@ -1,8 +1,20 @@
 // Linux interview guide, part 3c: the Linux internals that SRE and production engineer screens ask (added 2026-12-23).
 // Signals, file descriptors, vmstat and iostat, strace and /proc, at the level of a spoken answer with follow-ups.
-// Load it after linux-topics-2.js. Its sources are in linux-sources.js, with the other Linux sources.
+// Load it after linux-topics-2.js. The sources that only these topics cite are added here; the others are in linux-sources.js.
+// Each page was opened and checked on 2026-12-23.
 (function () {
   var G = window.INTERVIEW.linux;
+  Object.assign(G.sources, {
+    "m-dup": { t: "man page: dup(2)", u: "https://man7.org/linux/man-pages/man2/dup.2.html" },
+    "k-vfs": { t: "Linux kernel docs: Overview of the Linux Virtual File System", u: "https://docs.kernel.org/filesystems/vfs.html" },
+    "n-wchan": { t: "man page: proc_pid_wchan(5)", u: "https://man7.org/linux/man-pages/man5/proc_pid_wchan.5.html" },
+    "n-pstack": { t: "man page: proc_pid_stack(5)", u: "https://man7.org/linux/man-pages/man5/proc_pid_stack.5.html" },
+    "n-pstatus": { t: "man page: proc_pid_status(5)", u: "https://man7.org/linux/man-pages/man5/proc_pid_status.5.html" },
+    "n-interrupts": { t: "man page: proc_interrupts(5)", u: "https://man7.org/linux/man-pages/man5/proc_interrupts.5.html" },
+    "n-sigsafety": { t: "man page: signal-safety(7)", u: "https://man7.org/linux/man-pages/man7/signal-safety.7.html" },
+    "n-setsid": { t: "man page: setsid(1)", u: "https://man7.org/linux/man-pages/man1/setsid.1.html" },
+    "m-systemdkill": { t: "man page: systemd.kill(5)", u: "https://man7.org/linux/man-pages/man5/systemd.kill.5.html" }
+  });
   G.topicGroups.push({ id: "inside", title: "Inside Linux: what SRE screens ask" });
   G.topics = G.topics.concat([
     { id: "signals", group: "inside", imp: "more", title: "Signals: handlers, masks and protecting a process",
