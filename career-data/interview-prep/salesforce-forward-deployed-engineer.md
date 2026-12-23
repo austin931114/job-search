@@ -21,7 +21,7 @@
 - The one exercise to practice: a requirements walk-through for a vague customer ask (your first five questions, how you confirm the success metric, how you write it back), plus the reported scenario of a client who insists on a different large language model than the one you proposed (as of 2025-10-21; [13]) [candidate reports only].
 - Biggest gap and the answer: you have not built on Salesforce, and in two 2026 reports the final interviewer wanted prior Salesforce experience (as of 2026-08-27 and 2026-12-16; not re-read: blocked; [13]) [candidate reports only]. Say so, then map its building blocks (Agentforce topics, instructions and actions, Agent Script, Apex and Flow, Data 360) to agent work you have shipped: tools, approval steps, evaluation [inferred from JD].
 - Best "why us" fact: Salesforce started its FDE team in April 2025 with a goal of 1,000 FDEs, in pods of one Deployment Strategist and two FDEs that stay about three months with a client (as of 2025-11-19; [7]); in September 2026 it named FDE one of four "hot" AI roles (as of 2026-09-18; [32]).
-- Limits to check: open until 2027-03-31; travel about 25%, inside your limit of about 30% (`_profile.md`; report 017 used the older 25% limit); "Office - Flexible" means about three office days a week under Salesforce's hybrid guidelines (as of 2026-12-23 and 2024-07-09; [1] [34]). Ask how the travel is spread and what that means for Virginia - Remote.
+- Limits to check: open until 2027-03-31; travel about 25%, inside your 30% limit; "Office - Flexible" means about three office days a week under Salesforce's hybrid guidelines (as of 2026-12-23 and 2024-07-09; [1] [34]). Ask how the travel is spread and what that means for Virginia - Remote.
 
 ## Interview steps, in order (More important)
 
