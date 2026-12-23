@@ -36,6 +36,10 @@ Blocked: Glassdoor review pages return HTTP 403 to WebFetch.
 | ID | Question (paraphrase) | Role | Employer | Round | Date | Source type | Source | Read how | Tags |
 |---|---|---|---|---|---|---|---|---|---|
 | IT-O1 | Describe a time you juggled several tasks at once. | IT Technical Support Analyst II | Los Angeles County, CA | unknown | 2016-05 | glassdoor | [G3](https://www.glassdoor.com/Interview/information-technology-technician-interview-questions-SRCH_KO0,33.htm) | snippet | cust-priority, beh-story |
+| IT-O2 | Describe a time you could not solve a problem. | Technical Support Specialist | Fairfax County Public Schools, VA | unknown | date not shown | glassdoor | [G8](https://www.glassdoor.com/Interview/Fairfax-County-Public-Schools-Technical-Support-Specialist-Interview-Questions-EI_IE132623.0,29_KO30,58.htm) | snippet | cust-unknown, beh-story |
+| IT-O3 | How do you make technical processes clear to people who are not tech savvy? | Technical Support Specialist | Fairfax County Public Schools, VA | unknown | date not shown | glassdoor | [G8](https://www.glassdoor.com/Interview/Fairfax-County-Public-Schools-Technical-Support-Specialist-Interview-Questions-EI_IE132623.0,29_KO30,58.htm) | snippet | cust-explain |
+| IT-O4 | A school has lost its computer lab to space needs. How would you handle that? | School-Based Technology Specialist (SBTS) | Fairfax County Public Schools, VA | panel | about 2015 (page last updated) | glassdoor | [G9](https://www.glassdoor.com/Interview/Fairfax-County-Public-Schools-SBTS-Interview-Questions-EI_IE132623.0,29_KO30,34.htm) | snippet | other:k12-tech, cust-priority |
+| IT-O5 | What is the best instructional technology you have seen used? | SBTS | Fairfax County Public Schools, VA | panel | about 2015 | glassdoor | [G9](https://www.glassdoor.com/Interview/Fairfax-County-Public-Schools-SBTS-Interview-Questions-EI_IE132623.0,29_KO30,34.htm) | snippet | other:k12-tech, beh-learn |
 
 ## 4. Counts
 
