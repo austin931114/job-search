@@ -106,7 +106,7 @@ Missing from the site:
 - Patching a Windows Server and RHEL fleet.
 - Azure backup and restore testing (the site's restore-test text is about databases).
 - Audit evidence from infrastructure work for HIPAA and HITRUST: access reviews, patch records, backup test records.
-- Site disagreement that changes what you study: `langs` tags C# Can skip because no 2025 or 2026 source asked about it, but TherapyNotes developer tests are in C# and .NET ([7]). If the recruiter says the cloud test includes C#, review C# basics, which your CV lists.
+- C# on the site: the topic "C#, Ruby and the rest" in `langs` is Less important, and More important when the posting or the employer's own test names C# or .NET; since the 2026-12-23 review it cites the TherapyNotes developer test ([7]). (It was Can skip when this card was written.) If the recruiter says the cloud test includes C#, review C# basics, which your CV lists.
 
 ## Gaps and how to answer them (Less important)
 
