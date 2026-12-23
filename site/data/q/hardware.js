@@ -1,5 +1,5 @@
 // Quiz questions, primary topic Server hardware and parts. Original practice questions written from the source in s.
-// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// Fields: id, t (primary topic), topics, roles, imp (more, less or skip per role), q, x (exhibit), o (options), a (right option indexes), e (explanation),
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
@@ -408,6 +408,74 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://pubs.lenovo.com/sr650-v3/remove_a_hot-swap_drive",
     "from": [
       "technician-prep:hw-12"
+    ]
+  },
+  {
+    "id": "hw-13",
+    "t": "hardware",
+    "topics": [
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "less"
+    },
+    "q": "Your team wants to script BMC tasks, such as reading sensors or powering servers on, across many servers over the network. Which interface is the newer standard for this?",
+    "o": [
+      "Redfish: a REST interface over HTTPS that returns JSON",
+      "IPMI over LAN: a REST interface that returns XML",
+      "SNMP traps sent by the operating system",
+      "The serial console on the crash cart"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Redfish is the DMTF's standard for managing servers through the BMC. A client sends HTTPS requests and gets JSON back, and the DMTF describes Redfish as a secure replacement for IPMI over the network. IPMI, used with ipmitool, is the older standard and still common.",
+    "w": [
+      "",
+      "IPMI is an older binary protocol, not a REST interface, and it does not return XML.",
+      "SNMP traps report events. They are not the newer standard for scripting BMC tasks, and they come from the operating system only when it is up.",
+      "A serial console reaches one server at a time, and someone has to be at the rack."
+    ],
+    "s": "https://www.dmtf.org/sites/default/files/standards/documents/DSP2044_1.0.4.pdf",
+    "from": [
+      "dc-it-2026-12-23:hw-13"
+    ]
+  },
+  {
+    "id": "hw-14",
+    "t": "hardware",
+    "topics": [
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "Three drives in the same server go offline within the same minute. What should you suspect first?",
+    "o": [
+      "A part they share, such as the backplane, the RAID controller or a cable between them",
+      "Three unrelated drive failures",
+      "The operating system's file system",
+      "The network switch"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Drives rarely fail together by chance. When several drop at once, look at what they share: the backplane they plug into, the RAID controller or HBA, and the cables between them. CompTIA Server+ lists backplane failure and controller failure among the causes of hardware and storage problems. Read the controller log and the SEL before you replace any drive.",
+    "w": [
+      "",
+      "Three failures in one minute by chance is far less likely than one shared fault.",
+      "A file system problem does not take drives offline at the controller.",
+      "The switch carries network traffic, not the link between the drives and their controller."
+    ],
+    "s": "https://lecbyo.files.cmp.optimizely.com/download/1eba6d54bef111ef9480da43816a42bf",
+    "from": [
+      "dc-it-2026-12-23:hw-14"
     ]
   }
 ]);
