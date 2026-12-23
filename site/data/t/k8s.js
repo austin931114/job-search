@@ -916,7 +916,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "devops": "more"
     },
     "from": [
-      "devops:svc"
+      "devops:kube-proxy"
     ]
   },
   {
@@ -949,7 +949,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "devops": "less"
     },
     "from": [
-      "devops:rbac"
+      "devops:k8s-operator"
     ]
   }
 ]);

@@ -96,9 +96,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "Prompt caching reuses an exact prefix in the order `tools`, `system`, `messages`, up to the block marked with `cache_control`. A cache hit needs 100 percent identical content up to that block, and a change at one level invalidates that level and everything after it. Put changing values such as timestamps or user data after the cache breakpoint. The default lifetime is 5 minutes and is refreshed for free each time the cache is used.",
+    "e": "Prompt caching reuses an exact prefix in the order `tools`, `system`, `messages`, up to the block marked with `cache_control`. A cache hit needs 100 percent identical content up to that block, and a change at one level invalidates that level and everything after it. Put changing values such as timestamps or user data after the cache breakpoint. As of December 2026, the default lifetime is 5 minutes and is refreshed for free each time the cache is used.",
     "w": [
-      "6,000 tokens is above every documented minimum (the largest is 4,096 tokens).",
+      "6,000 tokens is above every documented minimum (the largest is 4,096 tokens, as of December 2026).",
       "Calls every few seconds stay well inside 5 minutes, and each hit refreshes the lifetime.",
       "Tools are the first level of the cached prefix, before `system` and `messages`.",
       ""
@@ -267,7 +267,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Overlap repeats a small amount of text between neighboring chunks so context carries across the boundary. The Azure AI Search chunking guide recommends starting with 512 tokens (about 2,000 characters) and 25 percent overlap, then tuning by content type. Chunking also keeps input under model limits, such as the roughly 8,000 input tokens of text-embedding-3-small (8,191 in the Azure docs, 8,192 in OpenAI's guide).",
+    "e": "Overlap repeats a small amount of text between neighboring chunks so context carries across the boundary. The Azure AI Search chunking guide recommends starting with 512 tokens (about 2,000 characters) and 25 percent overlap, then tuning by content type. Chunking also keeps input under model limits, such as the roughly 8,000 input tokens of text-embedding-3-small (8,191 in the Azure docs, 8,192 in OpenAI's guide, as of December 2026).",
     "w": [
       "Long PDFs exceed embedding input limits, and one vector represents a document with many topics poorly.",
       "",

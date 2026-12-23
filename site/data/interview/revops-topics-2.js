@@ -139,7 +139,7 @@
         "**Weight by your own history.** Closed plus each category times its past close rate: $400K + $300K x 85% + $200K x 40% = $735K. The rates must come from your own data.",
         "**A manager's adjustment** changes the forecast only, never the deals. So a report on the deals and the forecast page can differ by the amount of the adjustment. [[th_forecast]]",
         "**Error.** Forecast $2.0M, actual $1.7M: the error is minus $300K, or minus 17.6% of the actual. With the forecast as the base it would be minus 15.0%, so say which base you use. If a team reports \"forecast accuracy\", ask how they compute it. [[fpp]]",
-        "**Names changed.** Salesforce now calls the feature Salesforce Forecasting. Older material says Collaborative Forecasts, so know both names. [[sf_map]]"
+        "**Names changed.** As of December 2026, Salesforce calls the feature Salesforce Forecasting. Older material says Collaborative Forecasts, so know both names. [[sf_map]]"
       ],
       breaks: [
         "Adding Commit and Best Case as if both will close.",
@@ -211,7 +211,7 @@
           ["Salesforce matching rule", "Finds possible duplicates, by exact or fuzzy comparison of fields", "Does nothing until a duplicate rule uses it [[th_dupes]]"],
           ["Salesforce duplicate rule", "Blocks the save, or allows it with an alert, and can report it", "Through the API, an alert rule blocks the save [[sf_duprules]]"],
           ["Salesforce merge", "A main record plus up to two others", "The main record's values win, even blank ones [[sf_merge]]"],
-          ["HubSpot", "Matches contacts by email and companies by domain; merges two at a time", "Merges can't be undone [[hs_dedupe hs_merge]]"]
+          ["HubSpot", "Matches contacts by email and companies by domain; merges two at a time (as of December 2026)", "Merges can't be undone [[hs_dedupe hs_merge]]"]
         ]
       },
       why: "Clipboard's posting names merges, deduplication, account mapping and enrichment as duties. [[clip_job]] No description in our count names cleanup as the task (0 of 21), but duplicates break the counts in an analysis case, and one hiring vendor's practice task plants a possible duplicate among its problems. [[count opus_ws]]",

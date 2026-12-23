@@ -848,7 +848,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "support": "more"
     },
     "from": [
-      "devops:ddagent"
+      "devops:datadog-agent"
     ]
   },
   {
@@ -880,7 +880,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "support": "less"
     },
     "from": [
-      "devops:ddagent"
+      "devops:dogstatsd"
     ]
   },
   {
@@ -913,7 +913,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "support": "less"
     },
     "from": [
-      "devops:ddagent"
+      "devops:unified-service-tagging"
     ]
   },
   {
@@ -946,7 +946,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "support": "less"
     },
     "from": [
-      "devops:newrelic"
+      "devops:apm-agent"
     ]
   },
   {
@@ -978,7 +978,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "support": "less"
     },
     "from": [
-      "devops:splunk"
+      "devops:universal-forwarder"
     ]
   }
 ]);
