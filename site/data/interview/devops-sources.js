@@ -320,6 +320,8 @@ window.INTERVIEW.devops = {
     "az-armconn": { t: "Use an Azure Resource Manager service connection", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/connect-to-azure" },
     "az-bicep": { t: "What is Bicep?", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview" },
     "az-k8smon": { t: "Kubernetes monitoring in Azure Monitor", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/azure-monitor/containers/kubernetes-monitoring-overview" },
+    "az-la": { t: "Overview of Log Analytics in Azure Monitor", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview" },
+    "az-widdeploy": { t: "Deploy and configure workload identity on an AKS cluster", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/aks/workload-identity-deploy-cluster" },
     "ps-getsvc": { t: "Get-Service", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service" },
     "ps-winevent": { t: "Get-WinEvent", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent" },
     "ps-tnc": { t: "Test-NetConnection", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection" },

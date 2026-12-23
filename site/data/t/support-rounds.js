@@ -397,5 +397,128 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "support-rounds:panel-interview"
     ]
+  },
+  {
+    "id": "interview-loop",
+    "term": "Interview loop",
+    "topic": "customers",
+    "match": [
+      "interview loop",
+      "loop interview"
+    ],
+    "short": "Amazon's final round: four to six interviews of 45 to 60 minutes each, on one or two days.",
+    "more": "One of the interviewers is a Bar Raiser from outside the hiring team. Amazon aims to give an answer within five business days after the loop. Each interviewer can ask for stories about the Leadership Principles, in technical interviews too.",
+    "ex": "For a support job, two interviews may be technical and two about how you worked in the past.",
+    "vs": "A panel interview is several interviewers at once. A loop is several interviews, one after the other.",
+    "test": "Ask the recruiter how many interviews there are, which ones are technical, and whether there is an exercise.",
+    "see": [
+      "bar-raiser",
+      "star-method",
+      "panel-interview"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-rounds:interview-loop"
+    ]
+  },
+  {
+    "id": "star-method",
+    "term": "STAR method",
+    "full": "Situation, Task, Action, Result",
+    "topic": "customers",
+    "match": [
+      "STAR method",
+      "STAR format"
+    ],
+    "short": "The order of a story in a behavioral interview: the situation, your task, what you did, and the result, with a number.",
+    "more": "Amazon calls it the cornerstone of its behavioral interviews. Spend most of the time on what you did, say \"I\" for your own part, and end with what you learned.",
+    "ex": "Our nightly load failed twice in March (situation). I owned the fix (task). I added a check on the input file and an alert (action). It hasn't failed since (result).",
+    "vs": "At GitLab, STAR is also a Support Ticket Attention Request, a way to raise attention on one slow ticket.",
+    "test": "Time one story: about two minutes, with at least half of it on the action.",
+    "see": [
+      "interview-loop",
+      "bar-raiser"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-rounds:star-method"
+    ]
+  },
+  {
+    "id": "work-style-assessment",
+    "term": "Work style assessment",
+    "topic": "customers",
+    "match": [
+      "work style assessment",
+      "work styles survey"
+    ],
+    "short": "An online survey in Amazon's assessments about how you prefer to work, built on the Leadership Principles. It takes about 10 to 20 minutes.",
+    "more": "AWS's hiring page gives no scoring for it. Answer as you really work, and don't spend long on one item.",
+    "ex": "It can arrive in the same email as a work sample simulation, with one deadline for both.",
+    "vs": "A work sample simulation asks you to do tasks from the job. The work style assessment asks how you prefer to work.",
+    "test": "There is nothing to learn for it. Take it rested, and answer honestly.",
+    "see": [
+      "work-sample-simulation",
+      "interview-loop"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-rounds:work-style-assessment"
+    ]
+  },
+  {
+    "id": "work-sample-simulation",
+    "term": "Work sample simulation",
+    "topic": "customers",
+    "match": [
+      "work sample simulation",
+      "work simulation"
+    ],
+    "short": "An online test in Amazon's assessments with virtual tasks like those in the job. It takes about 20 to 60 minutes.",
+    "more": "AWS says the tasks can ask you to make decisions based on the Leadership Principles. For a support job, practice judging customer cases: which comes first, and which reply to send.",
+    "ex": "A practice task of this kind: three customers write at once, and you choose the order and the best first reply.",
+    "vs": "The work style assessment asks how you like to work. This one asks you to do the work.",
+    "test": "Read every instruction and every attachment before you answer. The fact that decides a case is often in a log line or a second message.",
+    "see": [
+      "work-style-assessment",
+      "triage",
+      "case-severity"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-rounds:work-sample-simulation"
+    ]
   }
 ]);

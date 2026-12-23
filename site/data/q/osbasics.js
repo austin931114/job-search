@@ -742,5 +742,107 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "from": [
    "support-reports:os-24"
   ]
+ },
+ {
+  "id": "os-25",
+  "t": "osbasics",
+  "topics": [
+   "osbasics"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "q": "A user is locked out of the domain every morning, minutes after you unlock the account. Where do you find the computer that keeps sending the wrong password?",
+  "o": [
+   "In event 4740 on the domain controller, which names the caller computer",
+   "In the Application log of the user's own laptop",
+   "In the output of `ipconfig /all` on the user's laptop",
+   "Nowhere: Windows doesn't record where a lockout came from"
+  ],
+  "a": [
+   0
+  ],
+  "e": "Each lockout of a domain account writes event 4740 in the Security log of the domain controller. Its field Caller Computer Name is the computer that sent the bad sign-ins. On that computer, look for whatever still uses the old password: a saved password, a mapped drive, a scheduled task or a service. If you only unlock the account, it locks again.",
+  "w": [
+   "",
+   "Lockouts are in the Security log, and for a domain account on the domain controller.",
+   "This shows the network settings, not the sign-ins.",
+   "Event 4740 records it, with the caller computer."
+  ],
+  "s": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4740",
+  "from": [
+   "support-reports:os-25"
+  ]
+ },
+ {
+  "id": "os-26",
+  "t": "osbasics",
+  "topics": [
+   "osbasics"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "q": "A laptop says \"The trust relationship between this workstation and the primary domain failed\". What is the usual fix?",
+  "o": [
+   "Repair the computer's secure channel with the domain, for example with `Test-ComputerSecureChannel -Repair` as a local administrator",
+   "Reset the user's password",
+   "Run `ipconfig /flushdns`",
+   "Reinstall Windows"
+  ],
+  "a": [
+   0
+  ],
+  "e": "The computer has its own account in the domain, with its own password. When the two no longer match, the computer can't prove who it is, whatever the user types. `Test-ComputerSecureChannel -Repair` rebuilds the channel through the Netlogon service. It needs a local administrator, and it is a command of Windows PowerShell 5.1.",
+  "w": [
+   "",
+   "The user's password isn't the problem: the computer's own account is.",
+   "An old DNS cache doesn't break the computer's account.",
+   "It works, but it destroys the user's setup for a problem that one command fixes."
+  ],
+  "s": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel?view=powershell-5.1",
+  "from": [
+   "support-reports:os-26"
+  ]
+ },
+ {
+  "id": "os-27",
+  "t": "osbasics",
+  "topics": [
+   "osbasics"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "q": "A new Group Policy setting has not reached one computer. Which command shows the policies that the computer and the user actually received?",
+  "o": [
+   "`gpresult /r`",
+   "`gpupdate /force`",
+   "`ipconfig /all`",
+   "`netstat -ano`"
+  ],
+  "a": [
+   0
+  ],
+  "e": "`gpresult /r` shows the result: which policies were applied to the computer and to the signed-in user. `gpupdate /force` fetches the policies again, so run it first if the setting is new, and then check with `gpresult /r`. If the policy is still missing, check that the computer or the user is in the OU or group that it is linked to.",
+  "w": [
+   "",
+   "It fetches the policies again, but it doesn't show which ones apply.",
+   "This shows the network settings.",
+   "This lists network connections."
+  ],
+  "s": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult",
+  "from": [
+   "support-reports:os-27"
+  ]
  }
 ]);

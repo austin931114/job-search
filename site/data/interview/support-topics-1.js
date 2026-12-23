@@ -10,7 +10,7 @@
     { id: "ready", title: "Getting ready" }
   ];
   G.topics = (G.topics || []).concat([
-    { id: "r-path", group: "rounds", imp: "more", title: "The usual path, round by round",
+    { id: "r-path", group: "rounds", imp: "more", title: "The usual path, round by round", terms: ["interview-loop", "work-sample", "panel-interview", "role-play"],
       what: "Support interviews are put together from these six parts, in different orders and under different names, so ask which ones you'll get. The numbers here come from 15 accounts about support jobs at 7 companies, written between 2020 and 2024. None of them has all six parts: the writing exercise and the broken machine come from companies that publish their process. One account is advice from a Microsoft engineer who runs interviews, and 9 people applied from college. Each is one person's memory.",
       table: { head: ["Part", "What it tests", "Examples"],
         rows: [
@@ -40,16 +40,17 @@
         { q: "Can you do the writing exercise this week?", a: "\"Yes. When does the clock start, and may I ask questions while I work on it?\"" }
       ],
       deep: [
+        "GitLab, as published: the written take-home comes first (6 calendar days), then a 40-minute recruiter call, the 90-minute technical interview, a 60-minute panel with two support managers, 60 minutes with a senior manager or director, and three references. [[e_gl]]",
         "PostHog, as published: a first talk, 45 minutes of support scenarios with the team lead, 30 minutes with an executive, then a paid day of work. [[e_ph]]",
         "One support manager's five steps: a first call, a broken Linux machine with a written reply, a critique of old tickets, a talk with the manager, and a small cloud project shown to the team. [[i_process]]",
         "Google, one account from 2020: a test, a coding round, a round on systems, a round of support scenarios, a talk about behavior, and four weeks later one more hour of debugging. [[c_gt20]]",
         "Google, a candidate with 4 years of experience, 2020: the first round was mostly Unix and networking, with a couple of questions on databases. There was code to read and debug, and none to write. What came in the later rounds isn't known. [[c_gtx]]",
         "Microsoft, support for Azure Linux, Europe, 2022: one technical round and one about behavior. [[c_msel]]",
-        "AWS's order is in the other guides on this site. It is a phone interview first, then a loop of usually four. Reports from 2025 about AWS cloud support are in the guide \"Containers and pipelines\", in its topic \"What people report about these interviews\"."
+        "AWS's order is in the other guides on this site. It is a phone interview first, then a loop. Amazon's own guide gives four to six interviews of 45 to 60 minutes, and support candidates mostly report four. [[a_guide]] Reports from 2025 about AWS cloud support are in the guide \"Containers and pipelines\", in its topic \"What people report about these interviews\"."
       ],
       basis: "frame" },
 
-    { id: "r-ladder", group: "rounds", imp: "more", title: "Questions that get harder until you stop",
+    { id: "r-ladder", group: "rounds", imp: "more", title: "Questions that get harder until you stop", terms: ["bar-raiser", "interview-loop", "panel-interview"],
       what: "The interviewer starts with something easy and goes one step deeper each time, until you can't answer. They may then start again with another topic. Reaching the end is part of the plan. It isn't a failure. 3 of the 15 accounts describe it. [[c_gtse c_nx25 c_netapp]] Someone who passed at AWS saw the same: the deeper they answered, the deeper the next question went. [[c_tamloop]] At Amazon, one person met it with network questions. [[c_dep21]] An AWS interviewer says it from the other side: they push every candidate until they hear \"I don't know\". [[i_nick]]",
       breaks: [
         "You guess when you reach the end, and you say it as a fact. In 2012, a Microsoft support engineer who interviewed students described two camps: people who say \"I don't know\", and people who make up a reason. For them, the first was the right answer. [[i_msblog]] For the AWS interviewer, a wrong answer counts four times worse than \"I don't know\", and a secret search during the call is worse still. [[i_nick]]",
@@ -77,7 +78,7 @@
       ],
       basis: "know" },
 
-    { id: "r-broken", group: "rounds", imp: "more", title: "The broken system round",
+    { id: "r-broken", group: "rounds", imp: "more", title: "The broken system round", terms: ["work-sample", "mitigation", "workaround", "root-cause"],
       what: "You get a machine or a web page that's broken on purpose, often in more than one place. You type, or you tell the interviewer what to type. They score how you search. GitLab's technical interview is built on this. [[e_gl]] Candidates report it at a large cloud provider and, for a reliability engineer, at ThousandEyes. [[c_beops c_te]] At Google, one person got only the spoken version. [[c_gtse]] In one support team, the engineer who runs the round is asked a single question afterwards: would you want to work on a problem with this person again? [[i_pair]]",
       table: { head: ["Version", "What happens"],
         rows: [
@@ -123,7 +124,7 @@
       ],
       basis: "know" },
 
-    { id: "r-role", group: "rounds", imp: "more", title: "The customer role play",
+    { id: "r-role", group: "rounds", imp: "more", title: "The customer role play", terms: ["role-play", "triage", "workaround", "known-issue"],
       what: "The interviewer becomes the customer. Sometimes you get the story before the call. Sometimes they just start. 4 of the 15 accounts had one. [[c_ms2 c_sfj c_git c_nx25]] In a fifth, the task was to explain something to a client. [[c_nx24]] A Microsoft candidate in Taiwan got the situation in advance and played it in English. [[c_mstw]] Elastic says that its panel may include one. [[e_elhire]]",
       breaks: [
         "You solve it in your head and forget the person.",

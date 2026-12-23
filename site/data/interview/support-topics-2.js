@@ -3,7 +3,7 @@
 (function () {
   var G = window.INTERVIEW.support;
   G.topics = (G.topics || []).concat([
-    { id: "y-why", group: "you", imp: "more", title: "Why support, and not development?",
+    { id: "y-why", group: "you", imp: "more", title: "Why support, and not development?", terms: ["on-call", "follow-the-sun", "swarming"],
       what: "10 of the 15 accounts were asked why they want this kind of work, or had a developer-style resume pointed out. In 5 of them it was clearly about the development background. [[c_ms2 c_nx21 c_nx23 c_nx25 c_netapp]] The worry behind it: will you be bored, and will you leave? One support manager wants every hiring process to find out whether you even want to deal with customers. [[i_process]]",
       breaks: [
         "\"I couldn't find a developer job.\" Even when it's true, it says that you'll leave.",
@@ -34,7 +34,7 @@
       basis: "frame",
       own: "Put in one real person and one real problem. This answer stands or falls with the example." },
 
-    { id: "y-resume", group: "you", imp: "more", title: "Your resume, line by line",
+    { id: "y-resume", group: "you", imp: "more", title: "Your resume, line by line", terms: ["star-method", "panel-interview", "interview-loop"],
       what: "10 of the 15 accounts had questions about the person's own resume or projects. In one, that was the whole technical round. [[c_crest]] In another, nearly all of the last round. [[c_nx25]] A Microsoft engineer who runs these interviews says that the technical questions come from the resume, so know every item on it in depth. [[c_az]]",
       breaks: [
         "A tool you used once, three years ago. That's the one they'll pick.",
@@ -62,7 +62,7 @@
       basis: "frame",
       own: "Write it down once with every blank filled. Then tell it from memory, not from the page." },
 
-    { id: "y-stories", group: "you", imp: "more", title: "Stories about people",
+    { id: "y-stories", group: "you", imp: "more", title: "Stories about people", terms: ["star-method", "bar-raiser", "interview-loop"],
       what: "14 of the 15 accounts had a round, or part of one, about the person: with a manager, HR or a director. Themes that came up: an upset customer (twice), feedback, a colleague who's wrong, and working with other teams. [[c_ms2 c_git c_sfj c_az]] At Amazon, such questions come in nearly every round, and one of them was about a conflict. [[c_amz]] One person who passed there prepared 22 stories and used 13. [[c_tamloop]] Another wrote 26 and used 16, none of them twice. [[c_nde]]",
       breaks: [
         "One story for every question.",

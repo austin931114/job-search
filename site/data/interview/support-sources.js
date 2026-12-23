@@ -22,6 +22,7 @@ window.INTERVIEW.support = { id: "support", roles: ["support", "devops"], topic:
   sources: {
     e_gl: { g: "Companies that publish how they interview", t: "GitLab handbook: interviewing for Customer Support", u: "https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/" },
     e_ph: { g: "Companies that publish how they interview", t: "PostHog handbook: Technical Support Engineer hiring", u: "https://posthog.com/handbook/people/hiring-process/support-hiring" },
+    a_guide: { g: "Companies that publish how they interview", t: "Amazon: interview guide (April 2025), read 2026-12-23", u: "https://www.aboutamazon.com/news/workplace/amazon-interview-guide" },
     e_crdb: { g: "Companies that publish how they interview", t: "Cockroach Labs: exercises for technical support positions (open-source interview process)", u: "https://raw.githubusercontent.com/cockroachlabs/open-sourced-interview-process/master/TechnicalSupportExercises.md" },
     e_elhire: { g: "Companies that publish how they interview", t: "Elastic: how we hire", u: "https://www.elastic.co/careers/how-we-hire" },
     e_elai: { g: "Companies that publish how they interview", t: "Elastic: AI guidelines for the interview process (July 2026)", u: "https://www.elastic.co/blog/ai-guidelines-interview-process" },

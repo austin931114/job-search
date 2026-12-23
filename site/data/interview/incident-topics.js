@@ -9,7 +9,7 @@
     { id: "ready", title: "Before the big day, and AI" }
   ];
   G.topics = [
-    { id: "inc-lead", group: "lead", imp: "more", title: "Lead an incident: the first 15 minutes",
+    { id: "inc-lead", group: "lead", imp: "more", title: "Lead an incident: the first 15 minutes", terms: ["incident-lead", "mitigation", "blast-radius", "health-dashboard"],
       what: "In an incident, the first job is to stop the harm, and finding the cause comes second. One person leads: they decide, hand out tasks and keep everyone informed.",
       table: { head: ["Step", "What happens"],
         rows: [
@@ -44,7 +44,7 @@
         { q: "How do you know that it's over?",
           a: "The number that showed the harm is back to normal and stays there through a busy period. Then I close it." }
       ] },
-    { id: "inc-sev", group: "lead", imp: "more", title: "How bad is it? Set the severity",
+    { id: "inc-sev", group: "lead", imp: "more", title: "How bad is it? Set the severity", terms: ["case-severity", "sev-business-critical-down", "sev-production-down", "first-response-target"],
       what: "Severity says how much the customer's business is hurt, not how hard the problem is. It decides how fast people respond, so get it right in the first minutes. These are times for a first answer, not for a fix. [[sup_case]]",
       table: { head: ["Severity", "What it means", "First answer within"],
         rows: [
@@ -71,7 +71,7 @@
         { q: "The customer insists on the highest severity, and you don't agree. What do you do?",
           a: "On an AWS case, the customer picks the level. So ask what stops working for their users. If there's real harm, the level is right. If not, explain what it's for, and give them a firm time for the next step. Don't argue about the label while something burns. [[sup_case]]" }
       ] },
-    { id: "inc-update", group: "lead", imp: "more", title: "Updates that keep people calm",
+    { id: "inc-update", group: "lead", imp: "more", title: "Updates that keep people calm", terms: ["incident-lead", "mitigation", "workaround"],
       what: "A good update says what we know, what we're doing and when you'll hear from us again. During an incident, a short update on time is worth more than a perfect one that's late. In a big incident this is somebody's whole job. In Unified Operations, an Incident Management Engineer handles the messages to everyone involved. [[uo_team]]",
       ex: { label: "An update you can copy",
         code: "10:40  Checkout fails for about 3 in 10 customers since 10:05.\n       Your team rolled back the 10:00 release, and errors are going down.\n       We don't know the cause yet.\n       Next update at 11:00, or sooner if something changes." },
@@ -95,7 +95,7 @@
         { q: "You find out that your last update was wrong. What now?",
           a: "Correct it at once, in plain words: \"At 10:40 I said the database was the cause. That was wrong. It's the network.\" People forgive a correction. They don't forgive finding out by themselves." }
       ] },
-    { id: "inc-escalate", group: "lead", imp: "more", title: "Escalate early, and hand over well",
+    { id: "inc-escalate", group: "lead", imp: "more", title: "Escalate early, and hand over well", terms: ["swarming", "follow-the-sun", "on-call", "repro-steps"],
       what: "To escalate means to bring in someone with more knowledge or more authority, before you've been stuck for long. A good handover lets the next person start at once, without asking the customer the same questions again. [[wa_escal]]",
       ex: { label: "A handover in six lines",
         code: "Effect:     uploads fail for all users in Europe, since 09:12 UTC\nChanged:    new storage policy at 09:05\nTried:      rolled back the app (no change), tested from another Region (works)\nRuled out:  DNS, certificate, app code\nEvidence:   3 request IDs, screenshot of the error graph\nNeed:       someone who can read the storage policy, now" },
@@ -115,7 +115,7 @@
         { q: "The specialist says it isn't their service. What now?",
           a: "I don't pass the customer on. I ask what evidence made them say that, and I bring both teams into one call with the same facts." }
       ] },
-    { id: "inc-review", group: "lead", imp: "more", title: "After the incident: the review",
+    { id: "inc-review", group: "lead", imp: "more", title: "After the incident: the review", terms: ["post-incident-analysis", "coe", "five-whys", "blameless", "root-cause"],
       what: "A review after an incident asks why it happened, why it took time to see and to fix, and what will stop it next time. It looks for several causes that worked together, not for one root cause and not for a guilty person. [[wa_pia coe_why]] Sources for the table: [[wa_pia coe_doc]]",
       table: { head: ["Part", "For example"],
         rows: [
@@ -146,7 +146,7 @@
         { q: "You never find the cause. What do you write?",
           a: "That, honestly: what we ruled out, what we still suspect, and which log or alarm we added so that we'll know next time." }
       ] },
-    { id: "adv-leaders", group: "people", imp: "more", title: "Talk to leaders about risk and cost",
+    { id: "adv-leaders", group: "people", imp: "more", title: "Talk to leaders about risk and cost", terms: ["rto", "rpo", "single-point-of-failure", "blast-radius"],
       what: "Leaders decide about money, risk and time, so tell them the effect on the business first and the technology last. Give them two or three choices, and say which one you'd take. [[wa_trade]]",
       ex: { label: "A decision on half a page",
         code: "Today:      one database in one zone. If that zone fails, orders stop.\nRisk:       maybe once in some years, for hours. About 3,000 orders per hour.\nOption A:   add a second copy in another zone. Costs more each month, 1 week of work.\nOption B:   keep it, and practice the restore. Costs little, but orders stop\n            for about 2 hours, and the last minutes of orders are lost.\nI'd take:   A, because two hours without orders cost more than a year of the second copy.\nI need:     a decision by Friday." },
@@ -168,7 +168,7 @@
           a: "With one picture from daily life and one number. \"You have one key to the shop. If it's lost, you're closed until a new one is made. That takes about two hours.\"" },
         { q: "You were wrong in front of a leader. What do you do?", a: "Say it quickly, say what's right, and say what changes because of it." }
       ] },
-    { id: "adv-hard", group: "people", imp: "more", title: "Angry customers, and requests you have to refuse",
+    { id: "adv-hard", group: "people", imp: "more", title: "Angry customers, and requests you have to refuse", terms: ["workaround", "known-issue", "csat"],
       what: "An angry customer usually wants two things: to know that you understand what it costs them, and to see that something is happening. When you have to refuse a request, start from what they need, say why, and offer the nearest safe thing that you can do. [[z_lp]]",
       breaks: [
         "You defend yourself or AWS before you've said one word about their problem.",
@@ -186,7 +186,7 @@
         { q: "The customer keeps coming back to one old mistake. How do you move on?",
           a: "Say it once, clearly: \"You're right, we lost two hours yesterday.\" Then ask for the next step: \"Here's what we do now.\"" }
       ] },
-    { id: "adv-write", group: "people", imp: "more", title: "A written reply that needs no second one",
+    { id: "adv-write", group: "people", imp: "more", title: "A written reply that needs no second one", terms: ["first-meaningful-response", "repro-steps", "workaround"],
       what: "A written reply is often the only part of your work that a customer sees, and they may read it at night and forward it to their boss. So the answer comes first, then the evidence, then the exact steps and a way to test them. The facts in it: a browser's check call never carries a sign-in, and a changed method works only after a new deployment. [[w_cors a_deploy]]",
       ex: { label: "The same case, answered twice",
         code: "WEAK\nHi, thanks for contacting us. This looks like a CORS issue. Please check\nyour CORS configuration and let us know if the problem persists.\n\nBETTER\nYour page is fine. API Gateway refuses the browser's check call, so your\nfunction is never called.\n\nWe saw:  OPTIONS /orders got a 401 at 10:42 UTC (request ID 8c1f2e90).\nWhy:     this method asks for a sign-in. Browsers never send one with it.\nTo do:   set the authorization of OPTIONS /orders to NONE, then deploy.\nTest:    curl -i -X OPTIONS https://api.example.com/orders\n         should say 200 and show access-control-allow-origin.\n\nIf it still fails, send us the new request ID and the time." },
@@ -236,7 +236,7 @@
         { q: "How is this different from a helpdesk?",
           a: "A helpdesk answers the question that was asked. Here you're expected to see the question behind it, know the customer's system, and stop the next problem before it starts." }
       ] },
-    { id: "adv-review", group: "design", imp: "more", title: "Review a design in ten minutes",
+    { id: "adv-review", group: "design", imp: "more", title: "Review a design in ten minutes", terms: ["single-point-of-failure", "static-stability", "multi-az"],
       what: "A Well-Architected review walks through a system with questions about six areas, called pillars, to find the biggest risks. The result is a short list of improvements, not a grade. [[wa_def wat_wafr]]",
       table: { head: ["Pillar", "A question to ask"],
         rows: [
@@ -267,7 +267,7 @@
         { q: "Where does a customer do this by themselves?",
           a: "In the AWS Well-Architected Tool. It has the questions, saves the answers and lists the risks. [[wat_wafr]]" }
       ] },
-    { id: "adv-trade", group: "design", imp: "more", title: "Trade-offs: what you gain, and what you pay",
+    { id: "adv-trade", group: "design", imp: "more", title: "Trade-offs: what you gain, and what you pay", terms: ["single-point-of-failure", "graceful-degradation", "multi-az", "rto"],
       what: "A trade-off means that one good thing gets better while another gets worse. No system is the fastest, the safest and the cheapest at once, so first find out which one this business needs most. [[wa_perft wa_trade]]",
       table: { head: ["Choice", "You gain", "You pay"],
         rows: [

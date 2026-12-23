@@ -323,7 +323,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "gpupdate"
   ],
   "short": "Settings that an Active Directory domain pushes to its computers and users, such as password rules, mapped drives or software.",
-  "more": "A policy is linked to a site, a domain or an OU (a folder in the directory), and it reaches the computers and users inside it. Computers fetch it at start and then every hour and a half or so, users at sign-in.",
+  "more": "A policy is linked to a site, a domain or an OU (a folder in the directory), and it reaches the computers and users inside it. Computers fetch it at start, users at sign-in, and both again about every 90 minutes.",
   "ex": "`gpupdate /force` fetches the policies again. `gpresult /r` shows which ones were applied to this computer and to the signed-in user.",
   "vs": "Microsoft Intune sets similar rules for computers that are managed from the cloud.",
   "test": "\"The setting didn't arrive\": check the OU or group first, then run `gpresult /r`.",

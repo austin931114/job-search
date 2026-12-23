@@ -110,7 +110,7 @@
     { q: "Can you go from 1.35 straight to 1.37?", a: "Not for the control plane. You go one minor version at a time, the control plane first and then the nodes. A kubelet may be up to three minor versions older than the API server, never newer. [[k-kubeadmup k-version a-eksupdate]]" }
   ], [
     "**EKS** can roll a control plane back to the previous minor version within 7 days. Plan as if you can't, and test on another cluster first. [[a-eksupdate]]",
-    "**AKS** supports three minor versions at a time and about 12 months for each. From June 1, 2027, it upgrades clusters left on an unsupported version by itself, outside your maintenance window, and that upgrade can override a disruption budget. [[az-aksver]]"
+    "**AKS** supports three minor versions at a time and about 12 months for each. From June 1, 2027, it upgrades a cluster by itself once it has stayed on an unsupported version past a 60-day grace period. That upgrade doesn't follow your maintenance window and can override a disruption budget. [[az-aksver]]"
   ]);
 
   // ---------------------------------------------------------------- Helm and pipelines

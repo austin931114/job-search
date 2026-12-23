@@ -2,7 +2,7 @@
 (function () {
   var G = window.INTERVIEW.support;
   G.topics = (G.topics || []).concat([
-    { id: "u-first", group: "customer", imp: "more", title: "The first reply",
+    { id: "u-first", group: "customer", imp: "more", title: "The first reply", terms: ["first-meaningful-response", "time-to-resolution", "workaround", "repro-steps"],
       what: "A first reply does three jobs. It shows that you understood, it moves the problem forward, and it says when they'll hear from you. \"We've received your request\" does none of them. One support manager counts the time to the first reply that means something, not to the first reply. [[j_initial]] GitLab's engineers start every ticket by restating the problem. [[j_glresp]]",
       breaks: [
         "One question per email. Each round costs the customer hours.",
@@ -30,7 +30,7 @@
       ],
       basis: "know" },
 
-    { id: "u-angry", group: "customer", imp: "more", title: "The angry customer",
+    { id: "u-angry", group: "customer", imp: "more", title: "The angry customer", terms: ["csat", "workaround", "known-issue", "blast-radius"],
       what: "6 of the 15 accounts had a question or a role play about handling a customer, and two asked about an upset one directly. [[c_ms2 c_git]] So do two of the short reports about Microsoft in Taiwan. [[c_mstw]] Elastic's support director names it too: being able to calm a heated situation and talk it through is key. [[i_sager]] The skill is to take the problem seriously and not take the anger personally.",
       breaks: [
         "\"Please calm down.\"",
@@ -284,7 +284,8 @@
       ],
       basis: "know" },
 
-    { id: "g-labs", group: "ready", imp: "more", title: "Free places to practice",
+    { id: "g-labs", group: "ready", imp: "less", title: "Free places to practice",
+      why: "Less important, because no interview asks about these sites. They are tools for practicing the More important rounds: the broken system and the customer on the line. Use one or two of them, and don't study the list.",
       what: "The live rounds test what your hands and your voice do under time pressure. Reading doesn't train that. These sites do, and all of them have a free part.",
       table: { head: ["Site", "What you practice", "Good to know"],
         rows: [
@@ -359,7 +360,7 @@
       ],
       basis: "frame" },
 
-    { id: "g-fail", group: "ready", imp: "more", title: "Why people weren't hired",
+    { id: "g-fail", group: "ready", imp: "more", title: "Why people weren't hired", terms: ["bar-raiser", "work-sample", "star-method"],
       what: "Companies rarely say why. These are the reasons that candidates and interviewers give themselves. Two things come back: a gap in the basics, and a weak round about the person.",
       table: { head: ["What happened", "What to take from it"],
         rows: [
