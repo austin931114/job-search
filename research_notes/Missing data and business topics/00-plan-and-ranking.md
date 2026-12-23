@@ -80,3 +80,7 @@ Eight writers ran in parallel, one per group of topics, with one shared brief (k
 - gaps-health-risk (research/51) takes healthcare claims, fraud, audits and privacy laws. It leaves eligibility files, benefits enrollment data and COBOL or mainframe files to this work.
 - gaps-industries (research/52) takes the industry subjects (`ind-*`), shipping data and trade risk.
 - No file name, id or subject clashes with either.
+
+## State at the end of 2026-12-23
+
+5 of the 14 topics are on the site: integration platforms, customer training, renewals and a book of accounts, time to event, and tree models. The other 9 have no draft, because 7 of the 8 writers stopped at the account's weekly usage limit at about 18:00 (resets 2026-12-30, 1 PM Eastern). `research/50-gaps-data-biz-2026-12-23.md` has the record, and the notes for the finished topics are in the files 01, 05, 06 and 08 of this folder.
