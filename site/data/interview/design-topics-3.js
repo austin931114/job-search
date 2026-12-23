@@ -507,7 +507,7 @@
       next: [
         { q: "Why not several agents?", a: "Each one adds cost, delay and new ways to fail. I would split only when two parts need different data or different rights." },
         { q: "What if it gets stuck?", a: "That is a normal state with an owner. It stops, saves what it found and why it stopped, and a person takes over from there." },
-        { q: "How does it know that it is stuck?", a: "From limits in the code, not from the model's own view: a cap on steps, on time and on cost, and a check for the same tool call with the same input twice in a row. Reaching any of them counts as stuck." },
+        { q: "How does it know that it is stuck?", a: "From limits in the code, not from the model's own view: a cap on steps, on time and on cost, and a check for the same tool call with the same input three times in a row. Reaching any of them counts as stuck." },
         { q: "A person takes over. What do they see?", a: "The request, what the agent tried, each tool result, and why it stopped, on one page. They finish the task or send it back with a note. Their fix becomes a new case in the test set." },
         { q: "One run takes ten minutes. What does the user see?", a: "It runs in the background. The page shows which step it is in, and a message comes when it is done. We save after each step, so it can go on from there after a crash." },
         { q: "How do you follow what it did?", a: "One ID for each run. Under it, every model call and every tool call with input, result, time and cost." },
