@@ -7,15 +7,15 @@
 **Researched:** 2026-12-23
 **Sources:** 1 Glassdoor review (read as a search summary), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 17 employer pages, 6 news and other (1 candidate report in all, 0 of them from 2025 or 2026: it was posted in August 2025 about an April 2023 interview)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
-**Evidence strength:** Weak: Evolv publishes no interview steps, and the only candidate report is a 2023 sales interview; the posting and Evolv's SEC filings are detailed on the job and the company.
+**Evidence strength:** Weak: Evolv publishes no interview steps, and the only candidate report is a 2023 sales interview; the posting and Evolv's SEC filings are detailed on the job and the company. Mandarin sources searched 2026-12-23, none found.
 
 ## The 15-minute version (More important)
 
 - What decides this loop: whether you can bring stadium and arena security teams from contract to confident daily use, run value reviews from their dashboards, and keep renewals safe. It is a customer success job, not a technical one (as of 2026-12-18; [1]).
 - The one thing to practice: a 10-minute mock QBR for a stadium, built on visitor scans, alerts, detections and training completion. Use only the venue's own measured numbers. The 2024 FTC order bars unsupported claims about detection and false alarm rates (as of 2024-11-26; [6]) [inferred from JD].
 - Biggest gap: no account portfolio, CRM or renewal history. Honest answer: say so plainly, then show the parts you have done: dashboards that leaders used to track KPIs, support tooling that cut processing time, and turning stakeholder needs into delivered work as a technical lead.
-- Know the history before any round. CEO fired in October 2024 during an internal review of sales accounting; FTC order in December 2024; new CEO John Kedzierski since December 2024; a $15.0M investor settlement approved in 2026; a $3.5M SEC settlement in principle disclosed in November 2026, still subject to SEC approval ([6], [7], [10], [13]). If asked, be brief and factual, and move to what the company has done since.
-- Why us: 2026 renewals with upgrades at large venues (Bank of America Stadium in March, Hollywood Park and SoFi Stadium in November) and ARR up 20% in Q3 2026. Keeping and growing those renewals is this team's work ([8], [21], [22]).
+- Know the history before any round. CEO fired in October 2024 during an internal review of sales accounting; FTC order in December 2024; new CEO John Kedzierski since December 2024; a $15.0M investor settlement approved in 2026; a $3.5M SEC settlement in principle disclosed in November 2026, still subject to SEC approval (as of 2026-11; [6], [7], [10], [13]). If asked, be brief and factual, and move to what the company has done since.
+- Why us: 2026 renewals with upgrades at large venues (Bank of America Stadium in March, Hollywood Park and SoFi Stadium in November) and ARR up 20% in Q3 2026. Keeping and growing those renewals is this team's work (as of 2026-11; [8], [21], [22]).
 - Confirm at the first call: travel of 25 to 30 percent, with some nights, weekends and holidays (as of 2026-12-18; [1]).
 
 ## Interview steps, in order (More important)
@@ -24,7 +24,7 @@ Typical: not known for this title. The one report, for a Senior Account Executiv
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter screen | Call; length not reported | Recruiter | Fit, location, travel, pay range for your location | [1] employer page; [4] candidate report |
+| 1 | Recruiter screen | Call; length not reported | Recruiter | Fit, location, travel, pay range for your location | [1] employer page (as of 2026-12-18); [4] candidate report (sales role, 2023) |
 | 2 | Hiring manager interview | Not reported | Hiring manager | Not reported | [4] candidate report (sales role, 2023) |
 | 3 | Two further interviews | Not reported | Not reported | Not reported | [4] candidate report (sales role, 2023) |
 | 4 | Online test | Not reported | | | No source |
@@ -53,8 +53,8 @@ No report covers customer success at Evolv. Steps 1 to 3 come from one sales int
 - Follow-up depth: not reported. Prepare two levels down: which numbers you would pull, which person you would call, and what you would do the next week.
 - What a strong answer shows:
   - A health score with defined inputs: system usage, alerts per thousand visitors, training completion, open tickets, a champion who left, days to renewal. Say how each is counted.
-  - The alert trade-off in plain words: a higher sensitivity setting gives more alerts and slower entry. Evolv's own brief shows Express-only alert rates rising with each higher sensitivity level for one customer (undated vendor data; [23]). Settings are tuned with Support and Technical Sales & Solutions, and you never promise a detection rate ([6]).
-  - A clear escalation path: Support and Technical Sales & Solutions for faults, the Red Accounts team for get-well plans ([1]).
+  - The alert trade-off in plain words: a higher sensitivity setting gives more alerts and slower entry. Evolv's own brief shows Express-only alert rates rising with each higher sensitivity level for one customer (undated vendor data, as of 2026-12-23, date read; [23]). Settings are tuned with Support and Technical Sales & Solutions, and you never promise a detection rate (as of 2024-11-26; [6]).
+  - A clear escalation path: Support and Technical Sales & Solutions for faults, the Red Accounts team for get-well plans (as of 2026-12-18; [1]).
 
 ### Further interviews (Less important)
 - Who you meet: not reported. The posting names Sales, Program Management, Support, Technical Sales & Solutions, Channel Operations, Marketing and Senior Customer Enablement Managers as partners, so expect some of them (as of 2026-12-18; [1]) [inferred from JD].
@@ -64,13 +64,13 @@ No report covers customer success at Evolv. Steps 1 to 3 come from one sales int
 
 ### QBR practice, for any round (More important)
 - No Evolv source mentions a presentation. QBRs are a named duty, so have a 10-minute outline ready anyway [inferred from JD]: goals from the success plan; scans, alerts and detections against last quarter; training completion; open issues and owners; next quarter's plan; the renewal date.
-- Earlier Evolv CSM postings named renewal rate, system usage, NPS and upsell rate as the job's KPIs (date not shown; [24]).
+- Earlier Evolv CSM postings named renewal rate, system usage, NPS and upsell rate as the job's KPIs (date not shown, as of 2026-12-23, date read; [24]).
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
 
 - Stated values: Do the right thing, always; Put people first; Own it; Win together; Be bold, stay curious (as of 2026-12-18; [1], [3]).
-- Style: not reported beyond the one self-awareness question ([4]) [candidate reports only, 1 of 1]. Use short STAR stories with a number.
+- Style: not reported beyond the one self-awareness question (as of 2023-04; [4]) [candidate reports only, 1 of 1]. Use short STAR stories with a number.
 - Stories to have ready:
   - [Reporting] KPI dashboards for Aden: a value review built from dashboards (Own it).
   - [Efficiency] Support processing time at Volvo Cars: learning how a support team really works before changing it (Put people first).
@@ -89,9 +89,9 @@ No report covers customer success at Evolv. Steps 1 to 3 come from one sales int
   - 2025-01-21: a reduction in force of about 40 employees, about 14% of staff ([14]).
   - 2025-02-03: Robert Marshall Jr. named Chief Revenue Officer ([15]). 2025-04-23: Chris Kutsor named CFO ([16]).
   - 2025-08-07: the DOJ told Evolv it is no longer a subject of its investigation ([7]).
-  - Securities class action: a $15.0M settlement (about $14.0M expected from insurance), final approval after a 2026-09-24 hearing, case dismissed with prejudice ([7], [17]).
-  - Stockholder derivative suit: governance reforms and no payment by the company; preliminary approval 2026-08-06, final hearing set for 2026-10-21 ([7]).
-  - SEC: a settlement in principle with SEC staff for a $3.5M civil penalty over alleged reporting, books and records and internal accounting controls violations. The filing says it does not concern marketing; it still needs SEC approval and has no insurance recovery (Q3 2026 10-Q, read as a search summary of the filing; [7]).
+  - Securities class action: a $15.0M settlement (about $14.0M expected from insurance), final approval after a 2026-09-24 hearing, case dismissed with prejudice (as of 2026-11; [7], [17]).
+  - Stockholder derivative suit: governance reforms and no payment by the company; preliminary approval 2026-08-06, final hearing set for 2026-10-21 (as of 2026-11; [7]).
+  - SEC: a settlement in principle with SEC staff for a $3.5M civil penalty over alleged reporting, books and records and internal accounting controls violations. The filing says it does not concern marketing; it still needs SEC approval and has no insurance recovery (as of 2026-11, Q3 2026 10-Q, read as a search summary of the filing; [7]).
 - Results: Q3 2026 revenue $47.3M, up 10%; ARR $140.5M, up 20%; 51 new customers; net loss $15.6M; adjusted EBITDA $4.7M; 2026 revenue guidance $182M to $185M. The CEO credits a renewal and expansion motion (as of 2026-11-10; [8]).
 - Venue news: Sports Illustrated Stadium and the New York Red Bulls partnership (2025-02; [18]); eXpedite passed one million bags screened (2025-11; [19]); Shell Energy Stadium signed a multi-year Express subscription (2026-02; [20]); Bank of America Stadium renewed, upgraded to Gen2 and added eXpedite (2026-03; [21]); Hollywood Park renewed and moved 27 Express systems to Gen2 with eXpedite (2026-11, date from the release address; [22]).
 
@@ -160,4 +160,4 @@ Missing from the site:
 23. Evolv Technology, unified screening solution brief (Express and eXpedite), https://learn.evolvtechnology.com/hubfs/Active%20DoCenter%20Content/Continuously%20Synching%20Content/LIVE%20Seismic%20Content%20-%20DO%20NOT%20EDIT/Public%20(Website)%20Content%20ONLY/Product%20Brochures/Solution%20Briefs/Unified%20Screening_with_Evolv%20Express_Evolv%20eXpedite_Solution_Brief.pdf, undated, read as a search summary 2026-12-23. employer page
 24. DCVC job board, earlier Evolv "Customer Success Manager" posting, https://jobs.dcvc.com/companies/evolv-technology/jobs/25482542-customer-success-manager, date not shown, read as a search summary 2026-12-23. employer page
 
-Searches with no result: Glassdoor beyond the one review; Mandarin searches for Evolv with 面经 and 面试 found no posts (2026-12-23).
+Searches with no result: Glassdoor beyond the one review; Mandarin searches for Evolv with 面经 and 面试 found no posts (2026-12-23). A second pass on 2026-12-23 searched Zhihu (Evolv Technology 面试), Xiaohongshu (Evolv Technology 面经) and 1point3acres (Evolv Technology interview questions), and 1point3acres has no company page for "Evolv Technology" or "Evolv": no interview post found. Zhihu returned only articles about the company itself, and 1point3acres only an H-1B salary page for a similarly named filer (details in research_notes/Employer cards ElevenLabs to Oddball/g10-gap-fill-b.md).

@@ -7,29 +7,29 @@
 **Researched:** 2026-12-23
 **Sources:** 2 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 15 employer pages, 5 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
 **Audiences covered:** hiring-manager, take-home, peer-tech, cross-team, leadership, executive
-**Evidence strength:** Medium: Hologram prints all six steps and their lengths for this posting, but no candidate has reported a solutions engineer loop; the 2 Glassdoor reports found are for data engineering (2022 and 2023).
+**Evidence strength:** Medium: Hologram prints all six steps and their lengths for this posting, but no candidate has reported a solutions engineer loop; the 2 Glassdoor reports found are for data engineering (2022 and 2023). Mandarin sources searched 2026-12-23, none found.
 
 ## The 15-minute version (More important)
 
 - What decides this loop: whether you can get a customer's devices online and keep them there: SIM provisioning, device configuration, connectivity troubleshooting from logs, API responses and device configs, Level 2 escalations, runbooks and Help Center articles, and AI-driven support tooling (as of 2026-12-11; [1]).
-- The take-home comes second, right after a 15-minute intro with the hiring manager, and takes 45 to 60 minutes ([1]). Its content is not public; no reports either way. Expect it to look like the job [inferred from JD].
-- The one case to practice: "A customer's tracker shows as connected but sends no data." Follow Hologram's own order: SIM state in the dashboard, coverage and radio technology, roaming, the APN, an SMS test (SMS does not use the APN, so it proves the device is registered), a data test, the SIM in an unlocked phone, the status page, then modem diagnostics with AT commands ([8]). A zero-byte session means the device attached but passed no data; a wrong APN is one cause, and many of them in a row can mean a device stuck reconnecting ([9]).
+- The take-home comes second, right after a 15-minute intro with the hiring manager, and takes 45 to 60 minutes (as of 2026-12-11; [1]). Its content is not public; no reports either way. Expect it to look like the job [inferred from JD].
+- The one case to practice: "A customer's tracker shows as connected but sends no data." Follow Hologram's own order: SIM state in the dashboard, coverage and radio technology, roaming, the APN, an SMS test (SMS does not use the APN, so it proves the device is registered), a data test, the SIM in an unlocked phone, the status page, then modem diagnostics with AT commands (as of 2026-12-23, date read; [8]). A zero-byte session means the device attached but passed no data; a wrong APN is one cause, and many of them in a row can mean a device stuck reconnecting (as of 2026-12-23, date read; [9]).
 - Biggest gap: hands-on cellular networks, IoT devices, radio access technologies (RATs), eUICC, TCP/IP, UDP and MQTT (report 163). Honest answer: "I have not deployed cellular devices. I have debugged data systems from logs and API responses, and I have learned how a Hologram SIM connects: profile, APN, registration, data session."
-- Your strongest card: AI tooling in real support work, which the posting requires ([1]): [Efficiency] Support processing time at Volvo Cars (GPT classifier, 90%).
+- Your strongest card: AI tooling in real support work, which the posting requires (as of 2026-12-11; [1]): [Efficiency] Support processing time at Volvo Cars (GPT classifier, 90%).
 - Why Hologram: Conductor (April 2026) switches eUICC profiles over the air with rules-based failover ([16]), and 2G and 3G networks are shutting down across 2025 and 2026, so many fleets must move ([14]).
 
 ## Interview steps, in order (More important)
 
-Typical: the six steps printed on the posting, with no recruiter screen printed (as of 2026-12-11; [1]). Time to offer is not reported. Earlier Solutions Engineer I postings printed other loops, one with a CEO interview, a reference check and a background check ([3], [4], [5]); the current posting names none of these. Hologram's sales postings add an email Q&A with the CEO; this loop does not ([2]).
+Typical: the six steps printed on the posting, with no recruiter screen printed (as of 2026-12-11; [1]). Time to offer is not reported. Earlier Solutions Engineer I postings printed other loops, one with a CEO interview, a reference check and a background check (dates not shown, as of 2026-12-23, date read; [3], [4], [5]); the current posting names none of these. Hologram's sales postings add an email Q&A with the CEO; this loop does not (as of 2026-12-23; [2]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Hiring Manager Intro | 15 min; platform not stated | Hiring manager | Motivation, customer-facing work, fit | [1] employer page |
-| 2 | Take-Home Technical Assessment | 45 to 60 min; platform and tasks not stated | No live person | Troubleshooting and a written answer [inferred from JD] | [1] employer page |
-| 3 | Peer Technical Interview | 60 min | Solutions engineers (peers) | Connectivity, protocols, scripting, SQL, APIs | [1] employer page |
-| 4 | Cross-Team Interview | 30 min | Another team (not named) | Working with product, engineering and sales | [1] employer page |
-| 5 | Area Leadership Interview | 60 min | Leader of the area (not named) | Escalations, onboarding, priorities | [1] employer page |
-| 6 | Executive Interview | 30 min | An executive (not named) | Values and motivation | [1] employer page |
+| 1 | Hiring Manager Intro | 15 min; platform not stated | Hiring manager | Motivation, customer-facing work, fit | [1] employer page (as of 2026-12-11) |
+| 2 | Take-Home Technical Assessment | 45 to 60 min; platform and tasks not stated | No live person | Troubleshooting and a written answer [inferred from JD] | [1] employer page (as of 2026-12-11) |
+| 3 | Peer Technical Interview | 60 min | Solutions engineers (peers) | Connectivity, protocols, scripting, SQL, APIs | [1] employer page (as of 2026-12-11) |
+| 4 | Cross-Team Interview | 30 min | Another team (not named) | Working with product, engineering and sales | [1] employer page (as of 2026-12-11) |
+| 5 | Area Leadership Interview | 60 min | Leader of the area (not named) | Escalations, onboarding, priorities | [1] employer page (as of 2026-12-11) |
+| 6 | Executive Interview | 30 min | An executive (not named) | Values and motivation | [1] employer page (as of 2026-12-11) |
 
 ## What each round tests, and how to prepare (More important)
 
@@ -40,7 +40,7 @@ Typical: the six steps printed on the posting, with no recruiter screen printed 
 - What a strong answer shows:
   - A 60-second story: client-facing solution engineering, support automation, Python, SQL and APIs.
   - One sentence on what you have already learned (SIM profiles, the APN, Conductor).
-  - Pay: the posted range is $100,000 to $120,000 plus RSUs ([1]); the form did not ask for salary (report 163). If asked, give a number inside the range.
+  - Pay: the posted range is $100,000 to $120,000 plus RSUs (as of 2026-12-11; [1]); the form did not ask for salary (report 163). If asked, give a number inside the range.
 
 ### Take-Home Technical Assessment (More important)
 - Format: 45 to 60 minutes; the posting gives no platform, number or kind of tasks (as of 2026-12-11; [1]). The only Hologram take-home a candidate has described was in a 2022 data engineering loop, and the candidate found the task unclear ([20]) [candidate reports only, 1 of 2]. No reports either way for this title.
@@ -54,9 +54,9 @@ Typical: the six steps printed on the posting, with no recruiter screen printed 
 ### Peer Technical Interview (More important)
 - What they probe [inferred from JD]: cellular networks, IoT devices, RATs and eUICC; TCP/IP, UDP and MQTT; Python or Ruby, SQL and REST APIs; troubleshooting from logs, API responses and device configs (as of 2026-12-11; [1]).
 - Facts from Hologram's docs to know:
-  - A Hologram SIM holds several connectivity profiles (one per mobile core); only one is active at a time; eUICC SIMs can take new profiles over the air; with Outage Protection a SIM moves to a backup profile after a fallback event, by default after 15 minutes ([10]).
-  - The device needs the APN "hologram" to reach the internet ([10]). The APN (access point name) tells the carrier which data network the device joins.
-  - The IMEI identifies the device's modem and its first digits (the TAC) give the modem model; networks do not always send it, so the dashboard shows the last known one ([10]).
+  - A Hologram SIM holds several connectivity profiles (one per mobile core); only one is active at a time; eUICC SIMs can take new profiles over the air; with Outage Protection a SIM moves to a backup profile after a fallback event, by default after 15 minutes (as of 2026-12-23, date read; [10]).
+  - The device needs the APN "hologram" to reach the internet (as of 2026-12-23, date read; [10]). The APN (access point name) tells the carrier which data network the device joins.
+  - The IMEI identifies the device's modem and its first digits (the TAC) give the modem model; networks do not always send it, so the dashboard shows the last known one (as of 2026-12-23, date read; [10]).
   - LTE-M (also called Cat-M1) is a radio technology built for IoT; NB-IoT is a low-power wide-area technology; carriers usually favor ordinary 4G and 5G traffic over both ([11], [12]).
 - Questions reported: none. Likely [inferred from JD]:
   - SMS works but data does not. What does that tell you, and what next?
@@ -71,7 +71,7 @@ Typical: the six steps printed on the posting, with no recruiter screen printed 
   - Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 to 301 rows); [Efficiency] Support processing time at Volvo Cars (GPT classifier, 90%).
 
 ### Cross-Team Interview (Less important)
-- What they probe [inferred from JD]: advocating for customers inside the company, raising product gaps with product and engineering, and partnering with engineering on systemic issues ([1]).
+- What they probe [inferred from JD]: advocating for customers inside the company, raising product gaps with product and engineering, and partnering with engineering on systemic issues (as of 2026-12-11; [1]).
 - Questions reported: none. Likely: tell me about a time you turned repeated customer problems into a fix in the product or the docs.
 - Follow-up depth: not reported.
 - Stories: [Leadership] Technical lead and product owner at Proptimal; [Community] Guiding the Aden/Hive open-source project.
@@ -84,14 +84,14 @@ Typical: the six steps printed on the posting, with no recruiter screen printed 
 - Stories: [Efficiency] Support processing time at Volvo Cars (GPT classifier, 90%); [Agentic] Human-in-the-loop LLM agent at Proptimal.
 
 ### Executive Interview (Less important)
-- 30 minutes; the executive is not named. Hologram's named leaders are CEO Ben Forgan and CTO Pat Wilbur (as of 2026-04-29; [16]). An earlier Solutions Engineer I posting had a CEO interview ([5]).
+- 30 minutes; the executive is not named. Hologram's named leaders are CEO Ben Forgan and CTO Pat Wilbur (as of 2026-04-29; [16]). An earlier Solutions Engineer I posting had a CEO interview (date not shown, as of 2026-12-23, date read; [5]).
 - What they probe [inferred]: values, motivation and judgment.
 - Follow-up depth: not reported.
 - Prepare: why IoT connectivity now; one view on Conductor and eUICC; one question on where the business is going.
 
 ## Values and the behavioral round (More important)
 
-- Stated values (careers page headings, paraphrased): ownership and follow-through; steadiness under pressure; amplifying impact through collaboration, inclusion and judgment; simplicity (fix problems at the root, measure success by what you remove); relentless excellence (experiment and learn from failure) (as of 2026-12-23; [7]). The posting wants people who "dig deeper when things break" and ask why before how ([1]). Older blog posts named ownership, transparency and mindfulness ([15]).
+- Stated values (careers page headings, paraphrased): ownership and follow-through; steadiness under pressure; amplifying impact through collaboration, inclusion and judgment; simplicity (fix problems at the root, measure success by what you remove); relentless excellence (experiment and learn from failure) (as of 2026-12-23; [7]). The posting wants people who "dig deeper when things break" and ask why before how (as of 2026-12-11; [1]). Older blog posts named ownership, transparency and mindfulness (undated, as of 2026-12-23, date read; [15]).
 - Style: not reported. The cross-team, area leadership and executive steps are the likely places [inferred].
 - Stories to have ready:
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 to 301 rows): finding the root cause and following through (ownership, simplicity).
@@ -103,10 +103,10 @@ Typical: the six steps printed on the posting, with no recruiter screen printed 
 ## Company facts (Less important; first three bullets More important)
 
 - (More important) What it sells: cellular IoT connectivity: SIMs (Hyper eUICC SIMs), a dashboard and an API, for more than 6,000 businesses in 190 countries over 550 carrier networks; more than 3 TB of data a day; a contractual 99.95% uptime SLA (as of 2026-04-29; [16]). The posting cites more than 5 billion transactions a month (as of 2026-12-11; [1]).
-- (More important) The team: Customer Solutions Engineering, under Revenue ([2]); post-sales; remote-first, with a $1,000 hiring bonus and a $250 monthly home-office stipend ([1]). A staff solutions engineer described customers whose devices have no Wi-Fi or Ethernet (e-scooters, remote patient monitors, container trackers), each different by country, carrier and modem ([17]) [2022 source, fact unchanged].
+- (More important) The team: Customer Solutions Engineering, under Revenue (as of 2026-12-23; [2]); post-sales; remote-first, with a $1,000 hiring bonus and a $250 monthly home-office stipend (as of 2026-12-11; [1]). A staff solutions engineer described customers whose devices have no Wi-Fi or Ethernet (e-scooters, remote patient monitors, container trackers), each different by country, carrier and modem ([17]) [2022 source, fact unchanged].
 - (More important) Conductor (April 2026): policy-based SIM orchestration that provisions, switches and audits eUICC profiles over the air, with rules-based failover and profile switches triggered by API; in alpha on current Hyper SIMs; new SGP.32 Hyper SIMs in limited supply, with full Conductor API support expected in summer 2026 ([16]). SGP.32 is the GSMA's eSIM standard, first published in July 2023, for loading SIM profiles over the air onto IoT devices with limited networks or screens ([22]).
-- News: a May 2026 product update (proactive alerts, cleaner billing, coverage visibility, faster device setup) ([13]); Hologram's 2026 trends post counts 37 operators phasing out 2G and 39 retiring 3G during 2025 and 2026 ([14]); customers quoted include Verkada and Farmer's Fridge, which cut connectivity cost 50% across 2,000 smart fridges ([16]).
-- Funding and size: a $65 million Series B in 2021 ([18]); headquarters Chicago, founded 2013 ([19]). No 2025 or 2026 funding, layoff, acquisition or leadership change found (search 2026-12-23).
+- News: a May 2026 product update (proactive alerts, cleaner billing, coverage visibility, faster device setup) ([13]); Hologram's 2026 trends post counts 37 operators phasing out 2G and 39 retiring 3G during 2025 and 2026 ([14]); customers quoted include Verkada and Farmer's Fridge, which cut connectivity cost 50% across 2,000 smart fridges (as of 2026-04-29; [16]).
+- Funding and size: a $65 million Series B in 2021 ([18]); headquarters Chicago, founded 2013 (as of 2026-12-23; [19]). No 2025 or 2026 funding, layoff, acquisition or leadership change found (search 2026-12-23).
 
 ## Five questions to ask (More important)
 
@@ -135,7 +135,8 @@ In order of importance:
 - Less important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag` and [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: for the AI support tooling.
 - Less important: [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [DNS](../../site/subject.html?id=dns) `dns`, [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Can skip: [The mock demo](../../site/subject.html?id=demo) `demo` and [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: the printed loop has no demo step and the role is post-sales ([1]).
+- Less important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: the role is post-sales and the printed loop has no sales step, but the cross-team interview's team is not named, so a customer objection or a handoff with Sales could still come up; no reports either way (as of 2026-12-11; [1]).
+- Can skip: [The mock demo](../../site/subject.html?id=demo) `demo`: the printed loop has no demo step (as of 2026-12-11; [1]).
 
 Missing from the site:
 - Cellular IoT basics: SIM identifiers (ICCID, IMSI, IMEI), network registration and the data session, the APN, roaming and multi-carrier profiles, radio technologies (2G, 3G, LTE Cat-1, LTE-M, NB-IoT) and the network shutdowns, eUICC and SGP.32, and AT commands to query a modem. A word search of the site finds no "eUICC", "LTE-M", "NB-IoT" or "roaming".
@@ -146,7 +147,7 @@ Missing from the site:
 - Cellular networks, IoT devices, RATs and eUICC (missing): "This is new to me. I have learned Hologram's own troubleshooting order and how profiles and failover work, and I have picked up a new stack at each freelance client."
 - TCP/IP, UDP and MQTT (partial): "I have built and debugged REST APIs and services over HTTP and TCP; I know why IoT devices often pick UDP or MQTT to save power and data."
 - A deployment, rollout or onboarding beyond tickets (partial): "I have deployed services and models to production; I have not run a customer onboarding program, and I would follow your onboarding playbook from day one."
-- Ruby (not needed): the posting accepts Python or Ruby ([1]).
+- Ruby (not needed): the posting accepts Python or Ruby (as of 2026-12-11; [1]).
 
 ## Sources (Can skip)
 

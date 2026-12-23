@@ -7,43 +7,43 @@
 **Researched:** 2026-12-23
 **Sources:** 7 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 1 other candidate report (Indeed's summary), 12 employer pages, 7 news and other (8 candidate reports in all, 2 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed, case
-**Evidence strength:** Weak: Maven publishes no interview steps; 7 Glassdoor reports read as search summaries (2 dated 2025) and an Indeed summary, none for client success.
+**Evidence strength:** Weak: Maven publishes no interview steps; 7 Glassdoor reports read as search summaries (2 dated 2025) and an Indeed summary, none for client success. Mandarin sources searched 2026-12-23, none found.
 
 **Location rule (read first):** remote staff within about 90 minutes of a hub city with more than 20 employees (currently Boston, DC, Chicago, Seattle and San Francisco) "are expected to attend" Maven-hosted Work Together Days; the posting does not say how often (as of 2026-12-10; [1]). For this role that means some days in the DC area. Ask the recruiter how often and where.
 
 ## The 15-minute version (More important)
 
 - What decides this loop: whether you can run programs for the whole book of employer clients with numbers behind them: quarterly reporting for all Client Resources clients, HubSpot employer campaigns and monthly webinars, the Employer Resource Hub, the infrastructure that surfaces upsell leads (with an assigned revenue target), Salesforce data integrity, and escalation trends with the Wallet and Client Delivery teams (as of 2026-12-10; [1]).
-- Likely loop: a recruiter phone screen, a hiring manager video interview, then three separate video interviews with cross-functional partners, about 30 days from application to offer [candidate reports only, 1 of 8]. Some Maven loops add a case: a take-home case presented to a panel (role not shown), or a forecast model in a 2025 finance loop [candidate reports only, 2 of 8].
+- Likely loop: a recruiter phone screen, a hiring manager video interview, then three separate video interviews with cross-functional partners, about 30 days from application to offer (date not shown, as of 2026-12-23, date read; [20]) [candidate reports only, 1 of 8]. Some Maven loops add a case: a take-home case presented to a panel (role and date not shown, as of 2026-12-23, date read; [23]), or a forecast model in a 2025 finance loop (as of 2025-10; [22]) [candidate reports only, 2 of 8].
 - The one case to practice: "Enrollment is flat across 40 mid-size employers. Build the quarterly report and find upsell leads." Define enrollment rate (members enrolled divided by eligible employees), split it by program and client size, find clients with many eligible employees but low enrollment, and find whitespace (programs a client does not buy yet). Then plan a HubSpot campaign, measure clicks and enrollment lift rather than opens alone, and hand qualified leads to Sales [inferred from JD].
 - Biggest gap: 5+ years in account management or customer success, a revenue target, and HubSpot and Salesforce (report 172). Honest answer: "My client work is technical consulting and solution engineering, not account management. What I bring to this seat is reporting, data integrity and automation: KPI dashboards, automated checks that cut validation time in half, and a GPT classifier that cut support processing time 90%."
-- Why Maven: the values "Lead with data" and "Embrace a service mindset" describe this seat ([3]). New programs in 2026 give the book more to enroll in: the Wellthy caregiving partnership ([11]) and the Maeve assistant's Fertility Navigator and Hypertension Pathway ([16]).
+- Why Maven: the values "Lead with data" and "Embrace a service mindset" describe this seat (as of 2026-12-23; [3]). New programs in 2026 give the book more to enroll in: the Wellthy caregiving partnership (as of 2026-04-07; [11]) and the Maeve assistant's Fertility Navigator and Hypertension Pathway (as of 2026-12-08; [16]).
 
 ## Interview steps, in order (More important)
 
-Typical: Maven publishes no steps (as of 2026-12-23; [1], [3]). Reports for other roles describe 3 to 5 or more rounds over 2 weeks to 2 months [candidate reports only, 4 of 8]. Interview invitations come only from an @mavenclinic.com address ([1]).
+Typical: Maven publishes no steps (as of 2026-12-23; [1], [3]). Reports for other roles describe 3 to 5 or more rounds over 2 weeks to 2 months (the dated reports are from 2023 to 2025; [20], [21], [22], [24]) [candidate reports only, 4 of 8]. Interview invitations come only from an @mavenclinic.com address (as of 2026-12-10; [1]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter phone screen | Phone; length not reported | Recruiter | Background, why Maven, pay, location | [20], [23] candidate reports |
-| 2 | Hiring manager | Video; length not reported | Hiring manager | Program ownership, reporting, commercial sense | [20] candidate report |
-| 3 | Cross-functional interviews | Three separate video interviews | Partners; the posting names Sales, PMM, Wallet, Client Delivery Implementation and Analytics | Collaboration, data, communication | [20] candidate report; [1] employer page |
+| 1 | Recruiter phone screen | Phone; length not reported | Recruiter | Background, why Maven, pay, location | [20], [23] candidate reports (dates not shown) |
+| 2 | Hiring manager | Video; length not reported | Hiring manager | Program ownership, reporting, commercial sense | [20] candidate report (date not shown) |
+| 3 | Cross-functional interviews | Three separate video interviews | Partners; the posting names Sales, PMM, Wallet, Client Delivery Implementation and Analytics | Collaboration, data, communication | [20] candidate report (date not shown); [1] employer page (as of 2026-12-10) |
 | 4 | Case (possible) | A take-home case presented to a panel; or a forecast model (finance, 2025) | Panel | Analysis and presentation | [22], [23] candidate reports |
-| 5 | Offer | About 30 days in one report; 2 weeks to 2 months in others | | | [20], [21], [22], [24] |
+| 5 | Offer | About 30 days in one report; 2 weeks to 2 months in others | | | [20], [21], [22], [24] (the dated ones from 2023 to 2025) |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter phone screen (More important)
-- What they probe: why Maven and your past projects; a frontend candidate's recruiter screen asked both ([23]) [candidate reports only, 1 of 8].
+- What they probe: why Maven and your past projects; a frontend candidate's recruiter screen asked both (date not shown, as of 2026-12-23, date read; [23]) [candidate reports only, 1 of 8].
 - Questions reported: why Maven; walk me through your past projects (another role). Likely for this role [inferred from JD]: tell me about a book of clients you supported; have you owned a revenue or pipeline number; are you near a hub city.
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - A one-minute story that leads with reporting, data integrity, automation and client-facing work.
   - A real reason for women's and family health.
-  - Pay: the form did not ask for salary (report 172). If asked, give a number inside the posted base range of $106,000 to $120,000 ([1]).
+  - Pay: the form did not ask for salary (report 172). If asked, give a number inside the posted base range of $106,000 to $120,000 (as of 2026-12-10; [1]).
 
 ### Hiring manager (More important)
-- What they probe [inferred from JD]: owning programs for a high-volume book; quarterly reporting for every Client Resources client, from deployment through later improvements; HubSpot campaigns; turning client data into reports, narratives and recommendations; the upsell lead process and its revenue target; Salesforce data integrity ([1]).
+- What they probe [inferred from JD]: owning programs for a high-volume book; quarterly reporting for every Client Resources client, from deployment through later improvements; HubSpot campaigns; turning client data into reports, narratives and recommendations; the upsell lead process and its revenue target; Salesforce data integrity (as of 2026-12-10; [1]).
 - Questions reported: none for this role. Likely [inferred from JD]:
   - Walk me through a report you built that changed a decision.
   - How would you surface qualified upsell leads across hundreds of employer clients?
@@ -55,14 +55,14 @@ Typical: Maven publishes no steps (as of 2026-12-23; [1], [3]). Reports for othe
 - Stories: [Reporting] KPI dashboards for Aden; [Automation] Validation automation at Stampin' Up! (50% validation cut).
 
 ### Cross-functional interviews (More important)
-- Reported: three separate video interviews with cross-functional partners as the last round (date not shown; [20]) [candidate reports only, 1 of 8]. The posting's partners are Sales, PMM (product marketing), Wallet (Maven's benefit payment product), Client Delivery Implementation, Analytics, and channel and payer partners ([1]).
+- Reported: three separate video interviews with cross-functional partners as the last round (date not shown, as of 2026-12-23, date read; [20]) [candidate reports only, 1 of 8]. The posting's partners are Sales, PMM (product marketing), Wallet (Maven's benefit payment product), Client Delivery Implementation, Analytics, and channel and payer partners (as of 2026-12-10; [1]).
 - What they probe [inferred from JD]: with Sales, lead quality and handoffs; with PMM, campaigns and messages; with Wallet and Client Delivery, escalation trends and root causes; with Analytics, report definitions.
 - Questions reported: none for this role.
 - Follow-up depth: not reported.
 - Stories: [Efficiency] Support processing time at Volvo Cars (GPT classifier, 90%) for escalation themes; [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 to 301 rows) for data integrity; [Leadership] Technical lead and product owner at Proptimal for working across teams.
 
 ### Case or take-home (Less important)
-- Reported at Maven for other roles: a take-home case presented to the panel before three more interviews (role and date not shown; [23]), and a forecast model for a new business line that the candidate called fairly easy (finance, October 2025; [22]) [candidate reports only, 2 of 8]. No reports either way for client success.
+- Reported at Maven for other roles: a take-home case presented to the panel before three more interviews (role and date not shown, as of 2026-12-23, date read; [23]), and a forecast model for a new business line that the candidate called fairly easy (finance, October 2025; [22]) [candidate reports only, 2 of 8]. No reports either way for client success.
 - Likely shapes if it comes [inferred from JD]: a quarterly report for one employer from enrollment and engagement data; an upsell lead list from usage data; a communications plan for open enrollment.
 - Follow-up depth: not reported.
 - Prepare a one-page layout: the headline number, the trend, a split by segment, one recommendation, the next step and its owner.
@@ -70,7 +70,7 @@ Typical: Maven publishes no steps (as of 2026-12-23; [1], [3]). Reports for othe
 ## Values and the behavioral round (More important)
 
 - Stated values: Keep healthcare human; Walk through walls; Embrace a service mindset; Lead with data; Continuously learn; Move fast, better care can't wait (as of 2026-12-23; [3]). A 2026 product posting says the culture is "resetting around speed, data-driven decision-making" ([5]).
-- Style: not reported for any role; the cross-functional interviews are the reported last round ([20]).
+- Style: not reported for any role; the cross-functional interviews are the reported last round (date not shown, as of 2026-12-23, date read; [20]).
 - Stories to have ready:
   - [Reporting] KPI dashboards for Aden: Lead with data.
   - [Automation] Validation automation at Stampin' Up! (50% validation cut): move fast by removing manual work.
@@ -81,10 +81,10 @@ Typical: Maven publishes no steps (as of 2026-12-23; [1], [3]). Reports for othe
 ## Company facts (Less important; first three bullets More important)
 
 - (More important) What it sells: a virtual clinic for women and families. Maven Enterprise serves more than 2,300 employers and health plans across fertility and family building, maternity and newborn care, parenting and pediatrics, and menopause and midlife; there is also a consumer platform. Founded 2014 by CEO Kate Ryder; more than $425 million raised (as of 2026-12-10; [1]). 28 million covered lives (as of 2026-12-08; [16]).
-- (More important) The team and its tools: the Client Resources Team in the Client Success organization serves the whole book of employer clients at scale ([1]). Wallet is an employer-funded tool that reimburses family-building costs; employers choose the programs and amounts; Green members get reimbursement, and Gold members also get direct payment to fertility clinics ([6], [7]). Employer Resource Hub files sit on Maven's HubSpot file host ([8]), which suggests the hub runs in HubSpot [inferred].
+- (More important) The team and its tools: the Client Resources Team in the Client Success organization serves the whole book of employer clients at scale (as of 2026-12-10; [1]). Wallet is an employer-funded tool that reimburses family-building costs; employers choose the programs and amounts; Green members get reimbursement, and Gold members also get direct payment to fertility clinics (as of 2026-12-23, date read; [6], [7]). Employer Resource Hub files sit on Maven's HubSpot file host (as of 2026-12-23, date read; [8]), which suggests the hub runs in HubSpot [inferred].
 - (More important) Leadership: in June 2025 Maven named Stephanie Glenn Chief Commercial Officer over sales, marketing and client success (14 years at Salesforce) and Katie Rooney CFO, and said its client base had grown more than 170% in a year ([9]).
 - 2026 news: direct-to-consumer GLP-1 and hormone care (March; [13]); Maven Intelligence, an AI orchestration layer (2026-03-17; [10]); a Wellthy partnership for employers (2026-04-07; [11]); tools for employers as fertility benefit laws take shape ([12]); 32% fewer NICU admissions among high-risk pregnancies (2026-08-28; [14]); wider in-network access (2026-11-11; [15]); Fertility Navigator and Hypertension Pathway from the Maeve assistant (2026-12-08; [16]).
-- Funding and stability: no 2025 or 2026 round found; the last round on CB Insights is a Series F ([17]). Built In's unreviewed, AI-written summary mentions layoffs and reorganizations in late 2024 ([18]); no announced 2025 or 2026 layoff was found (search 2026-12-23).
+- Funding and stability: no 2025 or 2026 round found; the last round on CB Insights is a Series F (as of 2026-12-23; [17]). Built In's unreviewed, AI-written summary mentions layoffs and reorganizations in late 2024 (as of 2026-01; [18]); no announced 2025 or 2026 layoff was found (search 2026-12-23).
 
 ## Five questions to ask (More important)
 

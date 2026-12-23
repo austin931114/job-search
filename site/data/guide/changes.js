@@ -520,6 +520,59 @@ window.GUIDE = (window.GUIDE || []).concat([
     ]
   },
   {
+    "id": "chg-signin",
+    "title": "What changed in 2025 and 2026: OAuth rules and passkeys",
+    "roles": ["support", "solutions"],
+    "topics": ["web"],
+    "order": 90,
+    "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
+    "sub": "The OAuth rules to cite now, where OAuth 2.1 stands, and why passkeys come up more often.",
+    "when": "About 3 minutes",
+    "summary": [
+      "Cite RFC 9700 (January 2025) as today's OAuth best practice: no implicit grant, never the password grant, and PKCE in every public client.",
+      "OAuth 2.1 is still an IETF draft (as of December 2026), so say \"OAuth 2.0 with the RFC 9700 rules\".",
+      "Passkeys are now common at large consumer services, so a sign-in case can involve one."
+    ],
+    "blocks": [
+      {
+        "h": "Most likely to come up",
+        "ul": [
+          "RFC 9700, the OAuth 2.0 Security Best Current Practice, came out in January 2025. It drops the implicit grant (the token came back in the address bar) and the password grant (the app asks for the user's password itself), and asks for PKCE in every public client, meaning an app that can't keep a secret. The topic \"OAuth 2.0 and OpenID Connect\" has the spoken answer.",
+          "A passkey is a key pair made for one site: the site keeps only the public key, and the private key stays on the device or in the user's password manager. It works only on the domain it was made for, so a fake site can't phish it. In a support case, ask which device or password manager holds it: a synced passkey follows the user's account to a new phone, a device-bound one does not."
+        ],
+        "tier": "more"
+      },
+      {
+        "h": "Good to know",
+        "ul": [
+          "OAuth 2.1 gathers the RFC 9700 rules into one document, but it is still a draft: draft 18 is dated December 11, 2026 (as of December 2026).",
+          "The FIDO Alliance estimated 7 billion passkeys in use in October 2026. Its Passkey Index of 15 large consumer services says more than a third of successful sign-ins there use one (as of October 2026)."
+        ],
+        "tier": "less"
+      },
+      {
+        "h": "Older material still says",
+        "trap": "Older guides teach the implicit grant for browser apps and the password grant for an app's own login page. Both are out: use the authorization code flow with PKCE."
+      }
+    ],
+    "check": [
+      {
+        "q": "Which document do you cite for OAuth best practice, and what are its three main rules?",
+        "a": "RFC 9700 from January 2025: no implicit grant, never the password grant, and PKCE in every public client. OAuth 2.1 puts the same rules in one place, but it is still a draft."
+      },
+      {
+        "q": "Why is a passkey hard to phish?",
+        "a": "It is tied to the domain it was made for, and the private key never leaves the device or the password manager. A fake site on another domain gets nothing that it can use."
+      }
+    ],
+    "sources": [
+      { "title": "IETF: RFC 9700, Best Current Practice for OAuth 2.0 Security", "url": "https://datatracker.ietf.org/doc/rfc9700/", "why": "Published January 2025: the grant rules and PKCE." },
+      { "title": "IETF: The OAuth 2.1 Authorization Framework (draft)", "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/", "why": "Still a draft; draft 18 of December 11, 2026." },
+      { "title": "FIDO Alliance: passkeys", "url": "https://fidoalliance.org/passkeys/", "why": "What a passkey is, synced and device-bound passkeys." },
+      { "title": "FIDO Alliance: 7 billion passkeys and counting", "url": "https://fidoalliance.org/7-billion-passkeys-and-counting-the-next-chapter-of-passwordless-authentication/", "why": "The October 2026 estimate and the Passkey Index." }
+    ]
+  },
+  {
     "id": "chg-linux-short",
     "title": "What changed in 2025 and 2026: Linux distributions and systemd",
     "roles": ["support", "devops"],
@@ -1326,7 +1379,7 @@ window.GUIDE = (window.GUIDE || []).concat([
   {
     "id": "chg-looker",
     "title": "What changed in 2025 and 2026: Looker and Tableau",
-    "roles": ["bi-ae"],
+    "roles": ["bi-ae", "analyst"],
     "topics": ["looker"],
     "order": 90,
     "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
@@ -1516,7 +1569,7 @@ window.GUIDE = (window.GUIDE || []).concat([
   {
     "id": "chg-aieval",
     "title": "What changed in 2025 and 2026: AI evaluation tools",
-    "roles": ["solutions"],
+    "roles": ["solutions", "data-ai"],
     "topics": ["evals"],
     "order": 90,
     "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
@@ -1562,7 +1615,7 @@ window.GUIDE = (window.GUIDE || []).concat([
   {
     "id": "chg-aicost",
     "title": "What changed in 2025 and 2026: model prices, caching and retired models",
-    "roles": ["solutions"],
+    "roles": ["solutions", "data-ai"],
     "topics": ["llm"],
     "order": 90,
     "from": "research/40-recent-changes-2025-2026-2026-12-23.md",

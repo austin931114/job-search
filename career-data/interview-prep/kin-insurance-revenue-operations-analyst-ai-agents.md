@@ -7,40 +7,40 @@
 **Researched:** 2026-12-23
 **Sources:** 3 Glassdoor reviews with dates (read as search summaries), plus a search summary of other Kin engineering and product reviews from 2019 to 2026 whose count was not shown, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 9 employer pages, 4 news and other (3 dated candidate reports in all, 1 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: the posting names the kinds of interviews and a skills assessment but not their order or content; no report covers revenue operations; the AI agent work is well described by Kin's posting and a vendor case study.
+**Evidence strength:** Weak: the posting names the kinds of interviews and a skills assessment but not their order or content; no report covers revenue operations; the AI agent work is well described by Kin's posting and a vendor case study. Mandarin sources searched 2026-12-23, none found.
 
 ## The 15-minute version (More important)
 
 - What decides this loop: whether you can keep Kin's sales and cross-sell AI agents healthy and measurable. That means QA across the agents, dashboards on agent health, A/B tests of models, prompts or workflows "with clean test and control environments", and root cause analysis turned into recommendations. Entry level (0 to 2 years), remote; applications close 2027-01-11 (as of 2026-12-18; [1]).
-- What the agents are: at least one is a Regal phone agent that qualifies callers and hands them to licensed sales or service agents. Kin role-played and stress-tested it before launch, then reviewed live calls in a feedback loop; Regal reports 95% customer satisfaction, 0-second response and 3 times shorter handle time (undated vendor case study; [10]). The posting also names HubSpot, Bland, QA applications and telephony ([1]).
+- What the agents are: at least one is a Regal phone agent that qualifies callers and hands them to licensed sales or service agents. Kin role-played and stress-tested it before launch, then reviewed live calls in a feedback loop; Regal reports 95% customer satisfaction, 0-second response and 3 times shorter handle time (undated vendor case study, as of 2026-12-23, date read; [10]). The posting also names HubSpot, Bland, QA applications and telephony (as of 2026-12-18; [1]).
 - Practice two things out loud [inferred from JD]: a weekly QA plan for a phone sales agent (call sample, scorecard, error categories, owner and fix date), and an A/B test of two prompts (one change, random split, one main metric and guardrails, volume decided in advance, a readout with a decision).
-- The assessment: the posting promises a skills assessment "relevant to the position, if applicable" and says no more ([1]). Ask the recruiter whether it is SQL, a dashboard or a case.
+- The assessment: the posting promises a skills assessment "relevant to the position, if applicable" and says no more (as of 2026-12-18; [1]). Ask the recruiter whether it is SQL, a dashboard or a case.
 - Biggest gaps: no insurance, Looker, Databricks or contact-center tools in your record, and the posting asks for 0 to 2 years, so expect "why this level?" (report 070). Honest answers are below.
 - Why us: record policy sales in Q3 2026 (up 53%), and Kin opening its quoting to AI shopping agents in late 2026 (Muse, WebMCP, the Personal Agent Protocol) ([5], [6]).
 
 ## Interview steps, in order (More important)
 
-Typical: not stated for this role. The posting says the process varies by role ([1]). Reported lengths: about 4 weeks (engineering manager, 2024; [16]) and 5 days (customer service supervisor, 2022; [17]) [candidate reports only, 2 of 3]. No report covers revenue operations; the order below is a guess built from the posting and other Kin reports.
+Typical: not stated for this role. The posting says the process varies by role (as of 2026-12-18; [1]). Reported lengths: about 4 weeks (engineering manager, 2024; [16]) and 5 days (customer service supervisor, 2022; [17]) [candidate reports only, 2 of 3]. No report covers revenue operations; the order below is a guess built from the posting and other Kin reports.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter call | Short call | Recruiter | Background and fit | [1] employer page; [14] candidate reports |
-| 2 | Hiring manager interview | Not reported | Hiring manager | Not reported for this role | [1] employer page |
-| 3 | Skills assessment, if applicable | Not described | | "relevant to the position" | [1] employer page |
-| 4 | Team interviews | Not reported for this role; one Kin onsite had 8 people over 4 hours (role not shown) | Team members | Culture fit, background, KPI and performance management | [1] employer page; [14] candidate reports |
-| 5 | Take-home | Reported for a product manager (round 3) and engineers (code challenge), not for this role | | | [14] candidate reports |
+| 1 | Recruiter call | Short call | Recruiter | Background and fit | [1] employer page (as of 2026-12-18); [14] candidate reports (2019 to 2026) |
+| 2 | Hiring manager interview | Not reported | Hiring manager | Not reported for this role | [1] employer page (as of 2026-12-18) |
+| 3 | Skills assessment, if applicable | Not described | | "relevant to the position" | [1] employer page (as of 2026-12-18) |
+| 4 | Team interviews | Not reported for this role; one Kin onsite had 8 people over 4 hours (role not shown) | Team members | Culture fit, background, KPI and performance management | [1] employer page (as of 2026-12-18); [14] candidate reports (2019 to 2026) |
+| 5 | Take-home | Reported for a product manager (round 3) and engineers (code challenge), not for this role | | | [14] candidate reports (2019 to 2026) |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter call (More important)
-- What they probe: most Kin processes start with a short recruiter call ([14]) [candidate reports only].
+- What they probe: most Kin processes start with a short recruiter call (reviews of 2019 to 2026; [14]) [candidate reports only].
 - Likely questions [inferred from JD]: Why revenue operations and AI agents? Why an entry-level seat? Are you willing to attend huddles, review call recordings and shadow agents? Which allowed state do you live in?
 - Follow-up depth: not reported.
-- What a strong answer shows: a clear reason for this level (hands-on agent QA and experiments are what you want to do), and comfort with listening to calls. The posted pay is $70K to $80K plus equity ([1]); the form asked no salary question (see the tracker note).
+- What a strong answer shows: a clear reason for this level (hands-on agent QA and experiments are what you want to do), and comfort with listening to calls. The posted pay is $70K to $80K plus equity (as of 2026-12-18; [1]); the form asked no salary question (see the tracker note).
 
 ### Hiring manager interview (More important)
-- What they probe [inferred from JD]: QA across agents and escalation of issues; building, iterating and deploying agents; dashboards and reports on agent health; A/B tests with clean test and control environments and readouts; drivers of operational metrics; written summaries; working with RevOps, Product, Finance and Marketing; how agents interact with the CRM and the policy administration platform ([1]).
-- Reported at Kin (other roles): questions on culture fit, background, KPI management, performance management and motivating a team ([14]) [candidate reports only].
+- What they probe [inferred from JD]: QA across agents and escalation of issues; building, iterating and deploying agents; dashboards and reports on agent health; A/B tests with clean test and control environments and readouts; drivers of operational metrics; written summaries; working with RevOps, Product, Finance and Marketing; how agents interact with the CRM and the policy administration platform (as of 2026-12-18; [1]).
+- Reported at Kin (other roles): questions on culture fit, background, KPI management, performance management and motivating a team (reviews of 2019 to 2026; [14]) [candidate reports only].
 - Likely questions [inferred from JD]:
   - How would you QA a sales AI agent each week?
   - Transfers from the AI agent to licensed agents dropped 15% last week. How do you find the cause?
@@ -53,20 +53,20 @@ Typical: not stated for this role. The posting says the process varies by role (
   - Stories that fit: [Agentic] Human-in-the-loop LLM agent at Proptimal; [Efficiency] Support processing time at Volvo Cars; [Reporting] KPI dashboards for Aden; [Cost] Prompt caching at Proptimal.
 
 ### Skills assessment (More important)
-- Not described for this role ([1]). Elsewhere at Kin: code challenges and a pairing day for engineers, and a take-home in round 3 for a product manager; one engineer found the pairing short and often interrupted ([14]) [candidate reports only].
-- Prepare for the likely kinds [inferred from JD]: basic SQL (aggregating and joining several tables, which the posting lists as a bonus) ([1]); a metric or dashboard case; an agent QA or experiment case.
+- Not described for this role (as of 2026-12-18; [1]). Elsewhere at Kin: code challenges and a pairing day for engineers, and a take-home in round 3 for a product manager; one engineer found the pairing short and often interrupted (reviews of 2019 to 2026; [14]) [candidate reports only].
+- Prepare for the likely kinds [inferred from JD]: basic SQL (aggregating and joining several tables, which the posting lists as a bonus) (as of 2026-12-18; [1]); a metric or dashboard case; an agent QA or experiment case.
 - Follow-up depth: not reported.
 - What a strong answer shows: a query you check against a total, and a recommendation with the number behind it.
 
 ### Team interviews (Less important)
-- Reported: "members of teams" are promised ([1]); one Kin onsite had 8 people over 4 hours ([14]) [candidate reports only].
+- Reported: "members of teams" are promised (as of 2026-12-18; [1]); one Kin onsite had 8 people over 4 hours (reviews of 2019 to 2026; [14]) [candidate reports only].
 - Likely questions [inferred from JD]: working with shifting priorities; keeping stakeholders current; when to escalate a question and to whom.
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
 
-- Stated values: Run through walls, together; Raise the bar. Drop the ego; Act like an owner; Operate lean. Deliver more; Keep asking "What if?" (as of 2026-12-18; [1], [3]). Kin says it hires for alignment with these values, and the last value says it experiments and bases decisions on data ([1]).
-- Style: behavioral questions on culture fit, background and KPIs (other roles; [14]) [candidate reports only].
+- Stated values: Run through walls, together; Raise the bar. Drop the ego; Act like an owner; Operate lean. Deliver more; Keep asking "What if?" (as of 2026-12-18; [1], [3]). Kin says it hires for alignment with these values, and the last value says it experiments and bases decisions on data (as of 2026-12-18; [1]).
+- Style: behavioral questions on culture fit, background and KPIs (other roles, reviews of 2019 to 2026; [14]) [candidate reports only].
 - Stories to have ready:
   - [Agentic] Human-in-the-loop LLM agent at Proptimal: an AI agent with guard rails (Act like an owner).
   - [Cost] Prompt caching at Proptimal: the same work for less (Operate lean. Deliver more).
@@ -75,13 +75,13 @@ Typical: not stated for this role. The posting says the process varies by role (
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells: home insurance sold directly to consumers (homeowners, mobile home, landlord, condo, flood and auto) plus home financing, focused on catastrophe-prone areas; 14 states, Virginia among them; 200,000+ customers (as of 2026-12-23; [4], [13]). About 800 employees ([13]). FY2025 revenue $201.6M, up 29% (2026-02; [8]); a $50M Series E at a $2B valuation (2025-09; [7]).
-- (More important) The team: Operations, Revenue Operations, working on "the AI stack behind our sales and cross-sell workflows", guided by the RevOps team (as of 2026-12-18; [1], [2]). Remote-first; non-sales roles may sit in 41 states, Virginia included ([1]).
-- (More important) Agents and tools: the Regal phone agent described above ([10]); Regal sells AI agents for phone, text and chat ([11]); Bland sells AI phone agents for regulated industries including insurance, without naming Kin ([12]). Kin built its own policy administration system and a quote versioning tool for human sales agents (2025-11; [9]). Built In lists Python, SQL, Redshift, Ruby on Rails and Kustomer in Kin's stack ([13]).
+- (More important) What it sells: home insurance sold directly to consumers (homeowners, mobile home, landlord, condo, flood and auto) plus home financing, focused on catastrophe-prone areas; 14 states, Virginia among them; 200,000+ customers (as of 2026-12-23; [4], [13]). About 800 employees (as of 2026-12-23; [13]). FY2025 revenue $201.6M, up 29% (2026-02; [8]); a $50M Series E at a $2B valuation (2025-09; [7]).
+- (More important) The team: Operations, Revenue Operations, working on "the AI stack behind our sales and cross-sell workflows", guided by the RevOps team (as of 2026-12-18; [1], [2]). Remote-first; non-sales roles may sit in 41 states, Virginia included (as of 2026-12-18; [1]).
+- (More important) Agents and tools: the Regal phone agent described above (as of 2026-12-23, date read; [10]); Regal sells AI agents for phone, text and chat (as of 2026-12-23; [11]); Bland sells AI phone agents for regulated industries including insurance, without naming Kin (as of 2026-12-23; [12]). Kin built its own policy administration system and a quote versioning tool for human sales agents (2025-11; [9]). Built In lists Python, SQL, Redshift, Ruby on Rails and Kustomer in Kin's stack (as of 2026-12-23; [13]).
 - Q3 2026 (2026-11-10): revenue $63.7M, up 24%; new policy sales up 53%, the most in any quarter; 91% of customers renew when offered; baseline adjusted EBITDA margin 50%; an adjusted EBITDA loss of $3.7M from higher growth spending; renewing customers add auto insurance and home financing over time; most business processes use AI ([6]).
 - Cross-sell launches: home financing in Florida (2025-10); auto insurance in Florida and Texas (2026-01) and Colorado (2026-11); a licensed home equity lender in Florida (2026-08); a home equity line of credit in California (2026-09) ([5]).
 - AI shopping agents: quoting opened to Muse (2026-09), WebMCP (2026-10), design partner in the Personal Agent Protocol (2026-11) ([5]).
-- Other 2026 news: Okta's CFO joined the board (2026-04); Oklahoma launch (2026-04); a $335M catastrophe bond (2026-05); Douglas Everson named Chief Product Officer (2026-05); home policies in force above 250,000 (2026-06). No IPO filing, layoff or acquisition appears in the newsroom ([5]).
+- Other 2026 news: Okta's CFO joined the board (2026-04); Oklahoma launch (2026-04); a $335M catastrophe bond (2026-05); Douglas Everson named Chief Product Officer (2026-05); home policies in force above 250,000 (2026-06). No IPO filing, layoff or acquisition appears in the newsroom (as of 2026-12-23; [5]).
 
 ## Five questions to ask (More important)
 
@@ -140,4 +140,4 @@ Missing from the site:
 16. Glassdoor, Kin Insurance engineering manager interview page, https://www.glassdoor.co.in/Interview/Kin-Insurance-Engineering-Manager-Interview-Questions-EI_IE2124326.0,13_KO14,33.htm, review of 2024-01, read as a search summary 2026-12-23. candidate report
 17. Glassdoor, Kin Insurance customer service supervisor interview page, https://www.glassdoor.co.in/Interview/Kin-Insurance-Customer-Service-Supervisor-Interview-Questions-EI_IE2124326.0,13_KO14,41.htm, review of 2022-03, read as a search summary 2026-12-23. candidate report
 
-Searches with no result: no report for revenue operations at Kin; a Mandarin search for Kin Insurance with 面经 and 面试 returned only a Chinese summary of the English Glassdoor reviews, no Chinese-language post (2026-12-23). The shared web search budget ran out before a second Kin search.
+Searches with no result: no report for revenue operations at Kin; a Mandarin search for Kin Insurance with 面经 and 面试 returned only a Chinese summary of the English Glassdoor reviews, no Chinese-language post (2026-12-23). The shared web search budget ran out before a second Kin search. A second pass on 2026-12-23 searched Zhihu (Kin Insurance 面试; it returned only posts about KEYENCE, 基恩士), Xiaohongshu (Kin Insurance 面经) and 1point3acres (Kin Insurance interview questions), and 1point3acres has no company page for "Kin Insurance" or "Kin": no Kin interview post found (details in research_notes/Employer cards ElevenLabs to Oddball/g10-gap-fill-b.md).

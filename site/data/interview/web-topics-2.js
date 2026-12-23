@@ -484,7 +484,7 @@
           a: "No. CPU grows with it. A slow start or heavy code often gets faster with more memory. [[l_memory]]" }
       ] },
     { id: "lam-limits", group: "lambda", imp: "less", title: "Timeout and memory",
-      what: "You set how long one call may run (3 seconds by default, 30 minutes at most for a function that runs on demand) and how much memory it gets (128 MB by default). More memory also means more CPU. [[l_timeout l_memory]]",
+      what: "You set how long one call may run (3 seconds by default, 30 minutes at most for a function that runs on demand, as of December 2026) and how much memory it gets (128 MB by default). More memory also means more CPU. [[l_timeout l_memory]]",
       breaks: [
         "The timeout sits just above the average, so slower calls fail. [[l_timeout]]",
         "The timeout is very long, so a stuck call holds its place for minutes and uses up concurrency.",

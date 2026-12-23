@@ -221,7 +221,7 @@ C91, R11 and R19 sit in files this pass did not own (dct-safe, pm-dcbuild) and w
 
 ## 3. Counts and checks
 
-- Guide: 2 new sections (dcc-case, dcc-demand); 10 sections deepened (dcc-ie, dcc-analysis, dcc-supply, dcc-mrp, dcc-negotiate, dcc-interview, dcc-proc, dcc-power, dcc-cooling, dcc-capacity) and a link added in dcc-forecast. 34 new tagged blocks, 28 of them new follow-up chains. The file now has 16 sections.
+- Guide: 2 new sections (dcc-case, dcc-demand); 10 sections deepened (dcc-ie, dcc-analysis, dcc-supply, dcc-mrp, dcc-negotiate, dcc-interview, dcc-proc, dcc-power, dcc-cooling, dcc-capacity) and a link added in dcc-forecast. 53 new tagged blocks (98 in the file, up from 45), 24 of them follow-up chains (the file had none). The file now has 16 sections.
 - Quiz: 37 new items (pr-20 to pr-24, su-20 to su-34, cp-14 to cp-16, pw-14 to pw-16, cl-13 to cl-15, fab-12 to fab-19). Every wrong option has a reason, and no right option is the longest.
 - Exercises: 4 new (dcc-c09, dcc-c10, dcc-c11, dcc-m06).
 - Subjects: 2 new (sc-case, demand), 5 changed. The role dc-capacity now has 130 questions, 25 scenarios and 17 guide sections in check-data.js's count (16 in its own file plus one shared).

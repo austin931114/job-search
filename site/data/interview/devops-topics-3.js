@@ -170,7 +170,7 @@
     { id: "state", group: "iac", imp: "more", title: "Terraform state and the lock",
       terms: ["terraform-state", "terraform-backend", "state-lock", "terraform-workspace"],
       what: "State is the record that links each line of your code to one real thing in the cloud. A team keeps it in one shared place, such as an S3 bucket with versions and encryption turned on. A lock stops two runs from changing it at the same time. [[t-purpose t-state t-lock t-s3]]",
-      ex: { label: "A shared state with a lock", code: "terraform {\n  backend \"s3\" {\n    bucket       = \"acme-tf-state\"\n    key          = \"orders/prod.tfstate\"\n    region       = \"us-east-1\"\n    encrypt      = true\n    use_lockfile = true\n  }\n}", note: "Locking through a DynamoDB table still works, but it's deprecated. [[t-s3]]" },
+      ex: { label: "A shared state with a lock", code: "terraform {\n  backend \"s3\" {\n    bucket       = \"acme-tf-state\"\n    key          = \"orders/prod.tfstate\"\n    region       = \"us-east-1\"\n    encrypt      = true\n    use_lockfile = true\n  }\n}", note: "Locking through a DynamoDB table still works in Terraform 1.17 (December 2026), but it's deprecated. [[t-s3]]" },
       breaks: [
         "**`Error acquiring the state lock`.** Read to the end. With a Lock Info part, someone holds it, or a dead run left it. With \"access denied\", the role may not write the lock file, and unlocking doesn't help. [[t-src-lock t-src-s3]]",
         "**The plan wants to create everything.** Terraform opened an empty state: wrong folder, wrong workspace, wrong key. Don't apply. [[t-purpose t-ws]]",

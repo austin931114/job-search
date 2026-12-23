@@ -7,20 +7,20 @@
 **Researched:** 2026-12-23
 **Sources:** 3 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 13 employer pages, 7 news and other (3 candidate reports in all, 1 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
-**Evidence strength:** Weak: Lone Wolf publishes no interview steps; 3 Glassdoor reports read as search summaries (2017, 2024 and 2025), none for customer success.
+**Evidence strength:** Weak: Lone Wolf publishes no interview steps; 3 Glassdoor reports read as search summaries (2017, 2024 and 2025), none for customer success. Mandarin sources searched 2026-12-23, none found.
 
 ## The 15-minute version (More important)
 
 - What decides this loop: whether you can own outcomes for a portfolio of MLS and REALTOR association customers: success plans with milestones, adoption measured from usage data, health and risk with documented recovery plans, and renewal readiness that follows each customer's board approvals, budget cycles and review timelines (as of 2026-11-11; [1]). An MLS (multiple listing service) is the shared database of homes for sale that agents in a region use; a REALTOR association is a membership body of agents, and many run an MLS.
-- Know who buys and who uses: associations and MLSs buy Lone Wolf products as a member benefit, and their agents use them. In May 2022, 76 associations offered Transactions (zipForm Edition) to more than 665,000 agents ([6]); in October 2025 the California Association of REALTORS signed a five-year deal giving 190,000+ members the Foundation suite (Transact, Relationships, Deal Tracker) ([5]). The posting says each customer's success is judged both by its own health and by the value it gives its members ([1]).
-- Likely loop: an HR screen, then the hiring manager with another manager, then a final round; a 2025 candidate for a key account implementation role went from HR screen to a next-day Zoom, was promised a final round and heard nothing more [candidate reports only, 1 of 3].
+- Know who buys and who uses: associations and MLSs buy Lone Wolf products as a member benefit, and their agents use them. In May 2022, 76 associations offered Transactions (zipForm Edition) to more than 665,000 agents ([6]); in October 2025 the California Association of REALTORS signed a five-year deal giving 190,000+ members the Foundation suite (Transact, Relationships, Deal Tracker) ([5]). The posting says each customer's success is judged both by its own health and by the value it gives its members (as of 2026-11-11; [1]).
+- Likely loop: an HR screen, then the hiring manager with another manager, then a final round; a 2025 candidate for a key account implementation role went from HR screen to a next-day Zoom, was promised a final round and heard nothing more (as of 2025-06-28; [21]) [candidate reports only, 1 of 3].
 - The one case to practice: "A statewide association renews in 6 months, and member logins fell 30% this year." Say: find the cause in usage data, check the customer's goals and board calendar, write a recovery plan (actions, owners, dates), run member training through the association, and give Sales an evidence-based view of renewal risk well before the board meets [inferred from JD].
 - Biggest gap: 3+ years in a SaaS customer success or account management role, a named portfolio, and renewals (report 176). Honest answer: "I have not held a customer success title. I have worked directly with clients as a consultant and solution engineer, diagnosed problems to the root cause, and built the dashboards that show usage and health."
-- Know the new leaders: CEO Matt Fischer (2026-02-18; [13]) and Chief Customer Officer J.R. Stricker, who joined in April 2026 and owns the whole customer journey from sales through onboarding to support ([10]).
+- Know the new leaders: CEO Matt Fischer (2026-02-18; [13]) and Chief Customer Officer J.R. Stricker, who joined in April 2026 and owns the whole customer journey from sales through onboarding to support (as of 2026-05-11; [10]).
 
 ## Interview steps, in order (More important)
 
-Typical: Lone Wolf publishes no steps (as of 2026-12-23; [1], [3]). Reports for other roles describe an HR call, then the hiring manager, then a final round [candidate reports only, 2 of 3], and 3 to 4 rounds in a 2024 report [candidate reports only, 1 of 3]; the 2025 process ran 4 days before it went quiet [candidate reports only, 1 of 3]. Hiring messages come only from Lever and @lwolf.com addresses, and Lone Wolf asks for no sensitive personal data before an official offer ([1]).
+Typical: Lone Wolf publishes no steps (as of 2026-12-23; [1], [3]). Reports for other roles describe an HR call, then the hiring manager, then a final round (as of 2025-06-28; [21]; and 2017; [23]) [candidate reports only, 2 of 3], and 3 to 4 rounds in a 2024 report (as of 2024-09-17; [22]) [candidate reports only, 1 of 3]; the 2025 process ran 4 days before it went quiet (as of 2025-06-28; [21]) [candidate reports only, 1 of 3]. Hiring messages come only from Lever and @lwolf.com addresses, and Lone Wolf asks for no sensitive personal data before an official offer (as of 2026-11-11; [1]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -33,16 +33,16 @@ Typical: Lone Wolf publishes no steps (as of 2026-12-23; [1], [3]). Reports for 
 ## What each round tests, and how to prepare (More important)
 
 ### HR or recruiter screen (More important)
-- What they probe [inferred from JD]: customer-facing experience, interest in real estate technology, travel up to 20% for customer meetings and industry events, and pay ([1]).
+- What they probe [inferred from JD]: customer-facing experience, interest in real estate technology, travel up to 20% for customer meetings and industry events, and pay (as of 2026-11-11; [1]).
 - Questions reported: none. Likely [inferred from JD]: tell me about a customer you helped succeed; why real estate technology; are you comfortable presenting to a board; can you travel.
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - A one-minute story: client-facing consulting and solution engineering, dashboards, root-cause troubleshooting, and real estate software work at Proptimal (commercial real estate; report 176).
-  - Pay: the posted range is $75,000 to $85,000 ([1]). If asked, give a number inside it.
+  - Pay: the posted range is $75,000 to $85,000 (as of 2026-11-11; [1]). If asked, give a number inside it.
 
 ### Hiring manager interview (More important)
 - Reported: in 2025 the hiring manager and another manager met the candidate together by Zoom the day after the HR screen ([21]) [candidate reports only, 1 of 3].
-- What they probe [inferred from JD]: success plans; connecting adoption to measurable outcomes; discovery, active listening and constructive challenge; managing competing priorities across a portfolio; health indicators and recovery plans; working with Support, implementation, Product and Sales while you own the communication ([1]).
+- What they probe [inferred from JD]: success plans; connecting adoption to measurable outcomes; discovery, active listening and constructive challenge; managing competing priorities across a portfolio; health indicators and recovery plans; working with Support, implementation, Product and Sales while you own the communication (as of 2026-11-11; [1]).
 - Questions reported: none for this role. Likely [inferred from JD]:
   - Walk me through how you would build a success plan for a new MLS customer.
   - Which health indicators would you watch, and what tells you a customer is at risk?
@@ -54,10 +54,10 @@ Typical: Lone Wolf publishes no steps (as of 2026-12-23; [1], [3]). Reports for 
 - Stories: [Reporting] KPI dashboards for Aden; [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 to 301 rows).
 
 ### Presentation or success plan (More important)
-- No reports either way. The posting names presenting to boards, committees and group audiences, and the customer Success Plan, so prepare both ([1]).
+- No reports either way. The posting names presenting to boards, committees and group audiences, and the customer Success Plan, so prepare both (as of 2026-11-11; [1]).
 - What it would test [inferred from JD]: executive presence, a clear story from data, and a plan the customer can act on.
 - Follow-up depth: not reported.
-- Prepare a 5-minute board update for an association: member adoption this quarter, what members gain, one risk and its recovery plan, the decision you need from the board. Lone Wolf's Association Hub shows the kind of material an association gets: product spotlights, training through the Lone Wolf Learning Lab, and marketing kits with member email templates ([4]).
+- Prepare a 5-minute board update for an association: member adoption this quarter, what members gain, one risk and its recovery plan, the decision you need from the board. Lone Wolf's Association Hub shows the kind of material an association gets: product spotlights, training through the Lone Wolf Learning Lab, and marketing kits with member email templates (as of 2026-12-23, date read; [4]).
 
 ### Final round (Less important)
 - Reported: the 2025 candidate was told they would move to a final round, then heard nothing; Lone Wolf later apologized for the missing follow-up ([21]). In 2017 the final step was an onsite with the hiring manager ([23]) [candidate reports only, 2 of 3].
@@ -67,7 +67,7 @@ Typical: Lone Wolf publishes no steps (as of 2026-12-23; [1], [3]). Reports for 
 
 ## Values and the behavioral round (More important)
 
-- Stated values: no named list. The careers page describes "Earn, Learn, Grow", a remote-first company and a community focused on innovation, collaboration, flexibility and professional development ([3]). The posting asks for a "vocal team player and emerging leader" and a culture of accountability, learning, collaboration and continuous improvement ([1]). In 2025, 71% of employees called it a great place to work, against 57% at a typical US company ([9]).
+- Stated values: no named list. The careers page describes "Earn, Learn, Grow", a remote-first company and a community focused on innovation, collaboration, flexibility and professional development (as of 2026-12-23; [3]). The posting asks for a "vocal team player and emerging leader" and a culture of accountability, learning, collaboration and continuous improvement (as of 2026-11-11; [1]). In 2025, 71% of employees called it a great place to work, against 57% at a typical US company ([9]).
 - Style: not reported.
 - Stories to have ready:
   - [Leadership] Technical lead and product owner at Proptimal: speaking up and leading, as the posting's emerging leader line asks.
@@ -78,11 +78,11 @@ Typical: Lone Wolf publishes no steps (as of 2026-12-23; [1], [3]). Reports for 
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells: residential real estate software for agents, brokerages, MLSs and associations: transactions and forms (zipForm, Transact), eSignature (Authentisign), comparative market analyses and MLS search (Cloud Agent Suite), and broker analytics ([7], [8], [19]). The Foundation suite (Transact, Relationships, Deal Tracker) is the newer platform ([5], [10]).
-- (More important) The team: the "Success" team in the Operations department ([2]); the Chief Customer Officer owns the customer journey from sales through onboarding to support ([10]). The posting has been listed since 2026-11-11 (report 176).
-- (More important) Direction in 2026: Lone Wolf says it spent about two years rebuilding its data foundation, with new capabilities from mid-2026 led by broker analytics and transaction management; Alan Matuszak (CTO, May 2026) leads the Foundation platform ([10]). Also: an API portal and integration hub (2026-02-02; [11]); a 2026 PropTech Advisory Board with MLS and association leaders (2026-02-12; [12]); Lone Wolf Boost inside ICE's Paragon Connect MLS platform (2026-03-30; [17]); BrokerMetrics Talent with an AI assistant using licensed MLS data, due fall 2026 (2026-07-28; [18]).
+- (More important) What it sells: residential real estate software for agents, brokerages, MLSs and associations: transactions and forms (zipForm, Transact), eSignature (Authentisign), comparative market analyses and MLS search (Cloud Agent Suite), and broker analytics (as of 2026-12-23, date read; [7], [8]; and 2020-10; [19]). The Foundation suite (Transact, Relationships, Deal Tracker) is the newer platform (as of 2026-05-11; [5], [10]).
+- (More important) The team: the "Success" team in the Operations department (as of 2026-12-23; [2]); the Chief Customer Officer owns the customer journey from sales through onboarding to support (as of 2026-05-11; [10]). The posting has been listed since 2026-11-11 (report 176).
+- (More important) Direction in 2026: Lone Wolf says it spent about two years rebuilding its data foundation, with new capabilities from mid-2026 led by broker analytics and transaction management; Alan Matuszak (CTO, May 2026) leads the Foundation platform (as of 2026-05-11; [10]). Also: an API portal and integration hub (2026-02-02; [11]); a 2026 PropTech Advisory Board with MLS and association leaders (2026-02-12; [12]); Lone Wolf Boost inside ICE's Paragon Connect MLS platform (2026-03-30; [17]); BrokerMetrics Talent with an AI assistant using licensed MLS data, due fall 2026 (2026-07-28; [18]).
 - Ownership and size: Stone Point Capital became lead investor in October 2020, buying Vista Equity Partners' stake ([19], [20]); no later change found. "Hundreds" of US employees; headquarters Dallas (as of 2025-06-06; [9]). No 2025 or 2026 layoff, funding round or acquisition found (search 2026-12-23).
-- Product names are changing: C.A.R.'s page says zipForm Plus and zipTMS were renamed Lone Wolf Transactions, zipForm Edition, and also describes Transact ([16]). A claim that zipForm will be retired in favor of Transact after 2026 could not be verified; ask rather than state it.
+- Product names are changing: C.A.R.'s page says zipForm Plus and zipTMS were renamed Lone Wolf Transactions, zipForm Edition, and also describes Transact (as of 2026-12-23, date read; [16]). A claim that zipForm will be retired in favor of Transact after 2026 could not be verified; ask rather than state it.
 
 ## Five questions to ask (More important)
 

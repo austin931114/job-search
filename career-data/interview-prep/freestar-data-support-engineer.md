@@ -7,16 +7,16 @@
 **Researched:** 2026-12-23
 **Sources:** 4 Glassdoor reviews (read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 4 employer pages, 11 news and other (4 candidate reports in all, 3 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
-**Evidence strength:** Weak: Freestar publishes no interview steps; 4 Glassdoor reports read as search summaries, none for a data role; the posting is very specific about the skills, and the technical points come from Prebid, Google and Airflow documentation.
+**Evidence strength:** Weak: Freestar publishes no interview steps; 4 Glassdoor reports read as search summaries, none for a data role; the posting is very specific about the skills, and the technical points come from Prebid, Google and Airflow documentation. Mandarin sources searched 2026-12-23, none found.
 
 ## The 15-minute version (More important)
 
-- What decides this loop [inferred from JD]: can you take a revenue number in a dashboard, trace it back to raw feeds and pipeline jobs, find why it is wrong, late or disputed, and write up what is confirmed and what is not. Advanced BigQuery SQL is the first requirement ([1]).
+- What decides this loop [inferred from JD]: can you take a revenue number in a dashboard, trace it back to raw feeds and pipeline jobs, find why it is wrong, late or disputed, and write up what is confirmed and what is not. Advanced BigQuery SQL is the first requirement (as of 2026-12-16; [1]).
 - Is there a SQL test? No source says. The posting's list (window functions, deduplication, join grain and fan-out, cost-aware querying of partitioned tables) is specific enough to prepare for a live SQL exercise, as report 045 also judged [inferred from JD].
-- The one case to practice: "Yesterday's revenue in our dashboard is 4% below a partner's report." Align date range, time zone, currency and the revenue definition; compare at the lowest shared grain; check that day's pipeline run; look for duplicates and fan-out; then write it up. Google says gaps of up to 20% are common for third-party ad tags ([10]).
-- Biggest gaps: Airflow, finance reconciliation and ad tech (report 045). Honest answer: Airflow is new on paper but you read and debug Python pipeline code; ad tech is listed as "can be learned on the job" ([1]); reconciliation is the same root cause method with money attached.
+- The one case to practice: "Yesterday's revenue in our dashboard is 4% below a partner's report." Align date range, time zone, currency and the revenue definition; compare at the lowest shared grain; check that day's pipeline run; look for duplicates and fan-out; then write it up. Google says gaps of up to 20% are common for third-party ad tags (as of 2026-12-23, date read; [10]).
+- Biggest gaps: Airflow, finance reconciliation and ad tech (report 045). Honest answer: Airflow is new on paper but you read and debug Python pipeline code; ad tech is listed as "can be learned on the job" (as of 2026-12-16; [1]); reconciliation is the same root cause method with money attached.
 - Know the news: Stagwell bought Freestar on 2026-10-26, kept all employees and leaders, and plans to use Freestar's inventory and data to help train its agentic "Media Machine" ([5]). Trustworthy data is now worth even more.
-- The application asked whether you completed the Culture Index Survey ([18]). It is a self-report survey of work traits, not a test of ability ([13]); answer it honestly, nothing to study.
+- The application asked whether you completed the Culture Index Survey (as of 2026-12-18; [18]). It is a self-report survey of work traits, not a test of ability (as of 2026-12-23, date read; [13]); answer it honestly, nothing to study.
 
 ## Interview steps, in order (More important)
 
@@ -25,7 +25,7 @@ Typical: 3 steps (screen, written assignment, final interview), about 4 weeks, f
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | HR screen | Call; described as relaxed (2025) and friendly (2026) | HR or recruiter | Background and fit | [14] [15] candidate reports |
-| 2 | Culture Index Survey | Online self-report survey; when it comes is not reported | None | Work traits | [18] form question; [13] |
+| 2 | Culture Index Survey | Online self-report survey; when it comes is not reported | None | Work traits | [18] form question (as of 2026-12-18); [13] |
 | 3 | Technical or SQL round | Not reported | Not reported | Not reported | No source; see the round notes |
 | 4 | Written assignment | Reported for a marketing role, between the screen and the final (2025) | | Not reported for data roles | [14] candidate report |
 | 5 | Final interview | Reported for a marketing role (2025) | Not reported | Not reported | [14] candidate report |
@@ -39,7 +39,7 @@ Typical: 3 steps (screen, written assignment, final interview), about 4 weeks, f
 - What a strong answer shows: "I like finding out why a number is wrong and explaining it" in one sentence, then one example with a count. If pay comes up, give the same number you gave on the form (see the tracker note).
 
 ### Technical or SQL round (More important)
-- What they probe [inferred from JD]: BigQuery SQL; Python to read and debug Airflow DAGs and to pull APIs; Zendesk and Jira tickets on revenue discrepancies, mapping gaps and partner feed differences; monitoring Airflow DAGs and Dataflow jobs; month-end revenue share, payout and invoice reconciliation; Claude Code with output checked before any number is shared ([1]).
+- What they probe [inferred from JD]: BigQuery SQL; Python to read and debug Airflow DAGs and to pull APIs; Zendesk and Jira tickets on revenue discrepancies, mapping gaps and partner feed differences; monitoring Airflow DAGs and Dataflow jobs; month-end revenue share, payout and invoice reconciliation; Claude Code with output checked before any number is shared (as of 2026-12-16; [1]).
 - Likely questions [inferred from JD]:
   - Remove duplicate partner rows and keep the latest row per key.
   - A join of impressions to partner line items doubled revenue. Why, and how do you prove it?
@@ -50,11 +50,11 @@ Typical: 3 steps (screen, written assignment, final interview), about 4 weeks, f
 - What a strong answer shows:
   - Grain first: "one row per what?" before any join; count rows before and after the join to catch fan-out.
   - BigQuery cost: filter on the partition column. Functions, arithmetic, subqueries or an OR with another column on the partition column stop pruning; "require partition filter" blocks unfiltered queries; a dry run shows bytes before running ([11]).
-  - Airflow: each DAG run covers a data interval; catchup is off by default; a backfill re-runs past dates; clearing a failed task re-runs it ([12]). Do backfills with Engineering, as the posting says ([1]).
+  - Airflow: each DAG run covers a data interval; catchup is off by default; a backfill re-runs past dates; clearing a failed task re-runs it ([12]). Do backfills with Engineering, as the posting says (as of 2026-12-16; [1]).
   - Stories that fit: [Data Accuracy] Lost rows in the Proptimal extraction pipeline; [Performance] Warehouse performance at Yatta Ops; [Standards] Normalized CVE database at CrowdStrike (BigQuery).
 
 ### Ad tech basics, for any round (More important, basics only)
-- The posting lists ad tech as nice to have and learnable on the job ([1]), but every ticket in this job is about ad revenue, so learn the flow:
+- The posting lists ad tech as nice to have and learnable on the job (as of 2026-12-16; [1]), but every ticket in this job is about ad revenue, so learn the flow:
   - Header bidding: the page asks several demand partners for bids before the ad server is called; bids that arrive before a timeout go to the ad server as key-values; matching line items let the ad server weigh them against other demand and pick the winner ([7]).
   - Prebid sends the price as key-values (hb_pb is the main one). If the price granularity does not match the line items, no line item matches the bid; a setup can need thousands of line items ([8], [9]).
   - Discrepancies: different counting and invalid traffic filtering, latency, a server failing to log, ad blockers, passbacks, frequency caps. First align the date range, time zone and line items, and compare day by day ([10]).
@@ -65,7 +65,7 @@ Typical: 3 steps (screen, written assignment, final interview), about 4 weeks, f
 - Follow-up depth: not reported.
 
 ### Culture Index Survey (Less important)
-- A self-report survey of work traits used in hiring; it does not measure cognitive ability ([13]). Freestar's use of it shows only in the form question ([18]).
+- A self-report survey of work traits used in hiring; it does not measure cognitive ability (as of 2026-12-23, date read; [13]). Freestar's use of it shows only in the form question (as of 2026-12-18; [18]).
 - Follow-up depth: not applicable; it is a survey, not an interview.
 
 ## Values and the behavioral round (Less important)
@@ -84,7 +84,7 @@ Typical: 3 steps (screen, written assignment, final interview), about 4 weeks, f
 - (More important) The team: Data Support Engineering explains how revenue and performance data are produced, reported and reconciled, and finds why a number is wrong, late or disputed, for Finance, Engineering, Customer Success, Yield, Demand and Product. Tools named: Zendesk, Jira, Airflow, Dataflow, BigQuery, Python, Claude Code (as of 2026-12-16; [1]).
 - (More important) Ownership: Stagwell acquired Freestar on 2026-10-26 (closed; price not disclosed) into its Owned Media group. All employees and the leadership team stay; CEO Kurt Donnell said publishers keep the same account, yield and support people ([5], [6]).
 - Product: pubOS (2026-02-26) has a custom Prebid wrapper, an AI yield optimization engine and unified analytics at its core, plus a partner marketplace and managed services that include support engineers ([4]).
-- Employee reviews: Glassdoor shows 3.8 of 5 from 76 reviews; a February 2025 review complained of repeated layoffs. No layoff news was found (read as a search summary; [17]).
+- Employee reviews: Glassdoor shows 3.8 of 5 from 76 reviews; a February 2025 review complained of repeated layoffs. No layoff news was found (as of 2026-12-23, read as a search summary; [17]).
 
 ## Five questions to ask (More important)
 
@@ -146,4 +146,4 @@ Missing from the site:
 17. Glassdoor, Freestar employee reviews, https://www.glassdoor.com/Reviews/Employee-Review-Freestar-E1918852-RVW94956616.htm, read as a search summary 2026-12-23. other
 18. This repository, evaluation report 045 (application form questions read from Greenhouse's form API on 2026-12-18), ../reports/045-freestar-2026-12-18.md. other
 
-Searches with no result: no Glassdoor report for a data role at Freestar; a 1point3acres search covering Freestar found no thread about it (2026-12-23). Separate Zhihu and Xiaohongshu searches were not run because the shared web search budget ran out.
+Searches with no result: no Glassdoor report for a data role at Freestar; a 1point3acres search covering Freestar found no thread about it (2026-12-23). Separate Zhihu and Xiaohongshu searches were not run in the first pass because the shared web search budget ran out. A second pass on 2026-12-23 ran them (Zhihu: Freestar 面试; Xiaohongshu: Freestar 面经 面试) and two 1point3acres searches of its own (Freestar 面经; Freestar interview questions), and 1point3acres has no Freestar company page: no interview post found. Zhihu returned only pages on the STAR answer method (details in research_notes/Employer cards ElevenLabs to Oddball/g10-gap-fill-b.md).

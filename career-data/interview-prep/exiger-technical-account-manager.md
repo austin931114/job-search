@@ -7,7 +7,7 @@
 **Researched:** 2026-12-23
 **Sources:** 7 Glassdoor reviews (read as search summaries, plus undated items from summaries of other Exiger reviews), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 6 employer pages, 2 news and other (7 candidate reports in all, 4 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: Exiger publishes no interview steps; 7 Glassdoor reports read as search summaries, 4 from 2025 or 2026, none for a technical account manager.
+**Evidence strength:** Weak: Exiger publishes no interview steps; 7 Glassdoor reports read as search summaries, 4 from 2025 or 2026, none for a technical account manager. Mandarin sources searched 2026-12-23, none found.
 
 **Government customers, citizenship and clearance (read first):**
 - The posting has no citizenship, clearance, public trust, federal or background check wording. It describes "a portfolio of enterprise customer accounts" in the Client Delivery organization, department "Delivery: Technical Account Management" (as of 2026-12-23; [1]).
@@ -19,7 +19,7 @@
 
 - What decides this loop: whether you can be the technical owner of live enterprise integrations: read logs, trace a data flow, coordinate a change, and explain it to a client. The required list is mostly data engineering (Python, SQL, pipelines, PostgreSQL or Snowflake, ML deployment on AWS or Azure) (as of 2026-12-23; [1]).
 - The one case to practice: "After our release, a client's nightly supplier load fails." Say how you find the cause from logs, compare documented and actual configuration, fix or escalate under the SLA, and tell the client what changed [inferred from JD].
-- Biggest gap: the posting asks for 3 to 6 years in a client-facing technical role, and SFTP, SAML and webhooks are not yet in your record ([1]; report 080). Honest answer: name the client-facing solution and support work you have done, then show the integration method on one real fault.
+- Biggest gap: the posting asks for 3 to 6 years in a client-facing technical role, and SFTP, SAML and webhooks are not yet in your record (as of 2026-12-23; [1]; report 080). Honest answer: name the client-facing solution and support work you have done, then show the integration method on one real fault.
 - Exiger's own reports describe a phone screen on salary and industry knowledge, then a mixed technical and behavioral round or a mostly behavioral panel (2025 and 2026; [9], [10]) [candidate reports only, 2 of 7].
 - Why us: 1EXIGER.AI (launched 2026-09-10) turns the platform into an AI execution layer for supply chain work, and the TAM keeps each client's integrations stable as it changes ([4]).
 
@@ -29,7 +29,7 @@ Typical: 2 to 3 rounds after the application; from about 3 weeks (intern, April 
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Phone screen | Phone; length not reported | Recruiter | Background, salary expectations, knowledge of the industry | [9] [10] candidate reports |
+| 1 | Phone screen | Phone; length not reported | Recruiter | Background, salary expectations, knowledge of the industry | [9] [10] candidate reports (2025, 2026) |
 | 2 | Technical and behavioral round | Two interviewers, one technical and one behavioral (intern, 2025) | Team members | Technical depth and conduct | [9] candidate report |
 | 3 | Panel or one-on-ones | Mostly behavioral panel (research associate, 2026); group panel, phone and one-on-one (implementation manager, 2023) | Panel | Behavior, fit, first steps in the role | [10]; [13] [14] [15] candidate reports |
 | 4 | Online test or timed case | Reported for research roles only: a timed case and a language test (2023); a research test of about a week (undated) | | Research skills | [13] [14] [15]; [17] candidate reports |
@@ -39,7 +39,7 @@ Typical: 2 to 3 rounds after the application; from about 3 weeks (intern, April 
 
 ### Phone screen (More important)
 - What they probe: salary expectations and whether you know the industry (research associate, March 2026; [10]) [candidate reports only, 1 of 7].
-- Questions reported: tell me about yourself; how did you hear about us; what made you apply; why this role ([16]) [candidate reports only].
+- Questions reported: tell me about yourself; how did you hear about us; what made you apply; why this role (as of 2026-12-23, date read; [16]) [candidate reports only].
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - A one-minute story: client-facing technical work, pipelines and integrations, and one fault you traced end to end.
@@ -62,19 +62,19 @@ Typical: 2 to 3 rounds after the application; from about 3 weeks (intern, April 
   - Stories that fit: [Data Accuracy] Lost rows in the Proptimal extraction pipeline; [Deployment] Cancer-detection model on AWS.
 
 ### Panel or hiring manager (More important)
-- What they probe: mostly behavioral questions (research associate, 2026; [10]); STAR-style questions (undated; [17]) [candidate reports only].
-- Questions reported: a time you resolved an issue between two colleagues; your preferred management style; how you manage deadlines; what you would do first in the new role ([16]) [candidate reports only].
+- What they probe: mostly behavioral questions (research associate, 2026; [10]); STAR-style questions (undated, as of 2026-12-23, date read; [17]) [candidate reports only].
+- Questions reported: a time you resolved an issue between two colleagues; your preferred management style; how you manage deadlines; what you would do first in the new role (as of 2026-12-23, date read; [16]) [candidate reports only].
 - Follow-up depth: not reported.
 - What a strong answer shows: a first-90-days plan for a TAM: learn each account's integrations, configuration and open escalations; build a technical health view; prepare the next QBR with the CSM.
 
 ### Case or test (Less important)
-- Reported only for research roles, not for client delivery ([13], [14], [15]; [17]) [candidate reports only]. No reports either way for a TAM. If one comes, expect SQL or Python on a data flow [inferred from JD].
+- Reported only for research roles, not for client delivery (a 2023 report, [13], [14], [15]; and an undated one, as of 2026-12-23, date read; [17]) [candidate reports only]. No reports either way for a TAM. If one comes, expect SQL or Python on a data flow [inferred from JD].
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
 
 - Stated values: Mission Inspired, Imagination Driven, Trust Anchored, Compassion Focused (as of 2026-12-23; [3]).
-- Style: largely behavioral panels with STAR-style questions ([10], [17]) [candidate reports only].
+- Style: largely behavioral panels with STAR-style questions (as of 2026-03; [10]; and undated, as of 2026-12-23, date read; [17]) [candidate reports only].
 - Stories to have ready:
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: a data flow fixed and proven with counts (Trust Anchored).
   - [Automation] Validation automation at Stampin' Up!: checks that catch a problem before the client does.
@@ -87,7 +87,7 @@ Typical: 2 to 3 rounds after the application; from about 3 weeks (intern, April 
 - (More important) The team: Client Delivery. The TAM is the dedicated technical owner of a portfolio after implementation, beyond reactive support, working with Customer Success, Engineering, Product, Application Support and Implementation, and presenting technical account health at QBRs. Hybrid in McLean (as of 2026-12-23; [1]).
 - (More important) 1EXIGER.AI (2026-09): an AI execution layer built on an AI product development lifecycle, described as an autonomous agentic workforce ([4]).
 - News: a free AI tool to find forced labor in supply chains, launched at Davos (2026-01; [6]); the platform listed in AWS Marketplace (2026-03; [5]). Acquisitions found are from 2024: Versed AI and aDolus (2024-07; [7]) and XSB (2024-08; [8]). No 2025 or 2026 acquisition, funding round or layoff found.
-- Market (Less important): the posting calls Exiger a 2x Leader in the Gartner Magic Quadrant for Supplier Risk Management ([1]).
+- Market (Less important): the posting calls Exiger a 2x Leader in the Gartner Magic Quadrant for Supplier Risk Management (as of 2026-12-23; [1]).
 
 ## Five questions to ask (More important)
 
@@ -149,4 +149,4 @@ Missing from the site:
 16. Glassdoor, Exiger interview questions across reviews, https://www.glassdoor.com/Interview/Exiger-Interview-E958023-RVW81444527.htm, read as a search summary 2026-12-23. candidate report
 17. Glassdoor, Exiger interview reviews summarized in Chinese by the search tool (STAR questions, a four-step assessment process, a research test of about a week; roles and dates not shown), https://www.glassdoor.com.hk/Interview/Exiger-Interview-E958023-RVW94506082.htm, read as a search summary 2026-12-23. candidate report
 
-Notes: the 2025 and 2026 reports are [9], [10], [11] and [12]; the summaries did not show which review sits at [11] and which at [12], nor which of the older reviews sits at [13], [14] and [15]. Mandarin searches for Exiger (面经, 面试, 一亩三分地) found no Chinese-language posts, only summaries of the English Glassdoor reviews (2026-12-23).
+Notes: the 2025 and 2026 reports are [9], [10], [11] and [12]; the summaries did not show which review sits at [11] and which at [12], nor which of the older reviews sits at [13], [14] and [15]. Mandarin searches for Exiger (面经, 面试, 一亩三分地) found no Chinese-language posts, only summaries of the English Glassdoor reviews (2026-12-23). A second pass on 2026-12-23 searched Zhihu (Exiger 面试), Xiaohongshu (Exiger 面经) and 1point3acres (Exiger interview questions), and 1point3acres has no Exiger company page: no interview post found. Zhihu returned only posts about Accenture (details in research_notes/Employer cards ElevenLabs to Oddball/g10-gap-fill-b.md).

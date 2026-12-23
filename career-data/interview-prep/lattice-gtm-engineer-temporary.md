@@ -7,22 +7,22 @@
 **Researched:** 2026-12-23
 **Sources:** 6 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 2 other candidate reports (Taro), 9 employer pages, 10 news and other (8 candidate reports in all, 5 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, take-home, panel-mixed, values
-**Evidence strength:** Weak: Lattice publishes no steps for this role; 6 Glassdoor and 2 Taro reports (5 from 2025 or 2026) cover engineering, product, security and marketing, none for RevOps, GTM or business systems.
+**Evidence strength:** Weak: Lattice publishes no steps for this role; 6 Glassdoor and 2 Taro reports (5 from 2025 or 2026) cover engineering, product, security and marketing, none for RevOps, GTM or business systems. Mandarin sources searched 2026-12-23, none found.
 
 **Lattice is the HR and performance software company (lattice.com), not Lattice Semiconductor.** This is a six-month contract that may convert to a permanent role (as of 2026-12-23; [1]).
 
 ## The 15-minute version (More important)
 
 - What decides this loop: whether you can both set an AI roadmap for Sales, Marketing and Customer Success and personally build the tools: weekly forecasting risk analysis, executive business review generation, pipeline health and inspection, revenue summaries and anomaly detection, using LLM workflows, APIs, SQL, Python and Salesforce data (as of 2026-12-23; [1]).
-- It is revenue operations with AI, not lead generation: the posting names no Clay, enrichment, lead scoring or outbound ([1]). Learn the numbers a sales leader watches: pipeline, coverage, forecast categories, win rate, slipped deals and net revenue retention.
+- It is revenue operations with AI, not lead generation: the posting names no Clay, enrichment, lead scoring or outbound (as of 2026-12-23; [1]). Learn the numbers a sales leader watches: pipeline, coverage, forecast categories, win rate, slipped deals and net revenue retention.
 - The one case to practice: "Build a weekly forecast risk summary for the head of sales." Pull Salesforce opportunities (stage, amount, close date, forecast category, last activity, stage history); flag risk with rules (close date pushed twice, no activity in 14 days, stuck in a stage); compute every number in SQL or Python; let the model only write the narrative and cite the deals; check the totals against the official forecast; post it every Monday; measure hours saved and how often leaders open it [inferred from JD].
 - Biggest gap: 4 to 7 years in RevOps, Sales Ops or GTM systems, plus Salesforce (report 178). Honest answer: "My years are in AI and data engineering, not revenue operations. I build the workflows this role describes, agents with human approval, cached prompts and reporting, and I would learn the sales process and Salesforce setup from the RevOps team in the first weeks."
 - The form asked for an agentic use case in 255 characters and an AI fluency rating (report 178). Expect to expand that same story: [Agentic] Human-in-the-loop LLM agent at Proptimal.
-- AI rules for candidates: you may use AI to prepare, practice and research, but not to generate answers during live interviews or to misrepresent your experience; interviews may be recorded by AI notetakers, and people make the decisions ([2]).
+- AI rules for candidates: you may use AI to prepare, practice and research, but not to generate answers during live interviews or to misrepresent your experience; interviews may be recorded by AI notetakers, and people make the decisions (as of 2026-12-23; [2]).
 
 ## Interview steps, in order (More important)
 
-Typical: no steps printed for this role (as of 2026-12-23; [1], [2]). A 2026 engineering loop had a phone screen, a take-home and an onsite of about 5 hours [candidate reports only, 1 of 8]; a 2025 engineering loop took about 2 weeks [candidate reports only, 1 of 8]; a 2025 marketing candidate called the process lengthy [candidate reports only, 1 of 8]. A prep site estimates about 4 rounds ([18]). Messages come only from Lattice email, Greenhouse or ModernLoop ([2]).
+Typical: no steps printed for this role (as of 2026-12-23; [1], [2]). A 2026 engineering loop had a phone screen, a take-home and an onsite of about 5 hours (as of 2026-04-27; [26]) [candidate reports only, 1 of 8]; a 2025 engineering loop took about 2 weeks (as of 2025-02; [20]) [candidate reports only, 1 of 8]; a 2025 marketing candidate called the process lengthy (as of 2025-03; [21]) [candidate reports only, 1 of 8]. A prep site estimates about 4 rounds (as of 2026-12-23, date read; [18]). Messages come only from Lattice email, Greenhouse or ModernLoop (as of 2026-12-23; [2]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -41,11 +41,11 @@ Typical: no steps printed for this role (as of 2026-12-23; [1], [2]). A 2026 eng
 - What a strong answer shows:
   - A one-minute story: agents and automations built for business users, with measured results.
   - A plain answer on Salesforce, then what you have done to learn it.
-  - Pay: the posted rate is $68 to $75 an hour ([1]); the form did not ask (report 178). If asked, give a number inside the posted range.
+  - Pay: the posted rate is $68 to $75 an hour (as of 2026-12-23; [1]); the form did not ask (report 178). If asked, give a number inside the posted range.
   - Ask what converts the contract to a permanent role.
 
 ### Hiring manager (More important)
-- What they probe [inferred from JD]: understanding of GTM functions and metrics; choosing use cases by business impact, feasibility and team capacity; keeping a roadmap; building and launching solutions yourself; defining success measures; stakeholder management ([1]).
+- What they probe [inferred from JD]: understanding of GTM functions and metrics; choosing use cases by business impact, feasibility and team capacity; keeping a roadmap; building and launching solutions yourself; defining success measures; stakeholder management (as of 2026-12-23; [1]).
 - Questions reported: none for this role. Likely [inferred from JD]:
   - Ten teams ask for AI help. How do you pick the first three?
   - Walk me through an agent you built: its tools, guardrails, the human approval step, and the result.
@@ -57,31 +57,31 @@ Typical: no steps printed for this role (as of 2026-12-23; [1], [2]). A 2026 eng
 - Stories: [Agentic] Human-in-the-loop LLM agent at Proptimal; [Cost] Prompt caching at Proptimal (69% and 55%); [Efficiency] Support processing time at Volvo Cars (GPT classifier, 90%).
 
 ### Take-home or build exercise (More important)
-- No reports either way for this title. The posting asks for hands-on building with APIs, SQL, Python and LLM workflows ([1]), so prepare for one. Lattice engineering candidates in 2026 had a take-home before the onsite ([26]) [candidate reports only, 1 of 8].
+- No reports either way for this title. The posting asks for hands-on building with APIs, SQL, Python and LLM workflows (as of 2026-12-23; [1]), so prepare for one. Lattice engineering candidates in 2026 had a take-home before the onsite ([26]) [candidate reports only, 1 of 8].
 - Likely shapes [inferred from JD]: from an export of opportunities, build a forecast risk report with an LLM summary; or design an executive business review generator and show one output.
 - Follow-up depth: not reported. Expect to walk through it and defend choices.
 - Prepare:
   - Compute numbers in code; give the model only the facts it needs; ask it to cite deal IDs.
   - Test on a few deals whose answer you know; show what happens when data is missing.
   - Say the cost per run and how you would schedule it.
-  - Ask the recruiter whether AI tools may be used for any take-home; the live-interview rule is in the 15-minute version ([2]).
+  - Ask the recruiter whether AI tools may be used for any take-home; the live-interview rule is in the 15-minute version (as of 2026-12-23; [2]).
 
 ### Panel or onsite (Less important)
 - Reported for engineering only: an onsite of about 5 hours in 2026 ([26]) [candidate reports only, 1 of 8]. No reports either way for this title.
-- What they probe [inferred from JD]: working with RevOps, Marketing Ops, CS Ops, Finance and Data; turning an unclear problem into a plan; making revenue data trusted ([1]).
+- What they probe [inferred from JD]: working with RevOps, Marketing Ops, CS Ops, Finance and Data; turning an unclear problem into a plan; making revenue data trusted (as of 2026-12-23; [1]).
 - Follow-up depth: not reported.
 - Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 to 301 rows) for trusted data; [Reporting] KPI dashboards for Aden.
 
 ### Values interview (More important)
 - Lattice wrote in 2021 that its values go on interviewer scorecards and that questions test fit without hinting at the wanted answer ([4]) [2021 source, not confirmed since]; a 2017 loop had a separate values interview ([27]) [candidate reports only, 1 of 8].
-- Reported behavioral questions: past experience, and how you handled adversity (date not shown; [22]) [candidate reports only, 1 of 8]. A prep site says behavioral rounds probe empathy for HR and people teams, Lattice's customers ([19]).
+- Reported behavioral questions: past experience, and how you handled adversity (date not shown, as of 2026-12-23, date read; [22]) [candidate reports only, 1 of 8]. A prep site says behavioral rounds probe empathy for HR and people teams, Lattice's customers (as of 2026; [19]).
 - Follow-up depth: not reported.
 - Prepare one story per value (next section).
 
 ## Values and the behavioral round (More important)
 
 - Stated values: Ship, shipmate, self (customers first, team results over individual wins); Own the outcome (accountable for results and setbacks, decide with an incomplete picture); Clear eyes (honest and pragmatic); What's next (keep learning) (as of 2026-12-23; [2], [3]).
-- Style: values on interviewer scorecards ([4]); behavioral questions on adversity ([22]).
+- Style: values on interviewer scorecards (as of 2021; [4]); behavioral questions on adversity (date not shown, as of 2026-12-23, date read; [22]).
 - Stories to have ready:
   - [Agentic] Human-in-the-loop LLM agent at Proptimal: Own the outcome, with a safe design.
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 to 301 rows): Clear eyes about a number that was wrong.
@@ -91,11 +91,11 @@ Typical: no steps printed for this role (as of 2026-12-23; [1], [2]). A 2026 eng
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells: a people platform for performance reviews, engagement surveys, feedback, goals and career planning, with nearly 5,000 customers such as Brilliant Earth, Calm, Figma, Intercom, NPR and Tide (as of 2026-06-10; [5]). The posting says more than 5,000 ([1]). Offices in San Francisco, New York and London, plus remote staff ([2]).
+- (More important) What it sells: a people platform for performance reviews, engagement surveys, feedback, goals and career planning, with nearly 5,000 customers such as Brilliant Earth, Calm, Figma, Intercom, NPR and Tide (as of 2026-06-10; [5]). The posting says more than 5,000 (as of 2026-12-23; [1]). Offices in San Francisco, New York and London, plus remote staff (as of 2026-12-23; [2]).
 - (More important) Strategy change: in November 2025 Lattice told customers it would close its HRIS and Payroll products (payroll ended 2026-03-31, HRIS 2026-07-31) to "focus fully on the Talent Suite + AI" ([16]). Blind's layoff tracker lists 150 people on 2025-11-07, with no primary source found ([17]); a 2026 candidate report mentions about 10% ([26]).
 - (More important) AI direction in 2026: bought Mandala's AI coaching technology (March; [6]); promoted Sophie Hurcombe to Chief People and Operations Officer to lead its own AI transformation (2026-06-04; [7]); launched early access to Lattice MCP (Model Context Protocol, a standard way for AI assistants to reach a product's data) and AI Leverage Insights (2026-06-10; [5]); bought Pando, a performance platform, and named its founder Barbra Gago Chief Marketing and Strategy Officer (2026-08-19; [8]); named Sophie Roberts Chief Product and Technology Officer (2026-09-02; [9]).
-- Leadership and funding: CEO Sarah Franklin since January 2024, formerly at Salesforce ([14]); the last primary round found is a $175 million Series F at a $3 billion valuation in 2021 ([15]) [2021 source, not confirmed since].
-- The role: in Revenue Operations, at the meeting point of GTM, RevOps, Data and Business Systems ([1]). Lattice's RevOps postings name Salesforce and Gong ([12], [13]). The same role was posted about six months earlier as "GTM Engineer" at the same hourly pay; a job board dated a copy 2026-06-02 ([10], [11]).
+- Leadership and funding: CEO Sarah Franklin since January 2024, formerly at Salesforce (as of 2024-05-06; [14]); the last primary round found is a $175 million Series F at a $3 billion valuation in 2021 ([15]) [2021 source, not confirmed since].
+- The role: in Revenue Operations, at the meeting point of GTM, RevOps, Data and Business Systems (as of 2026-12-23; [1]). Lattice's RevOps postings name Salesforce and Gong (dates not shown, as of 2026-12-23, date read; [12], [13]). The same role was posted about six months earlier as "GTM Engineer" at the same hourly pay; a job board dated a copy 2026-06-02 ([10], [11]).
 
 ## Five questions to ask (More important)
 
