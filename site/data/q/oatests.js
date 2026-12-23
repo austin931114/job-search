@@ -2055,5 +2055,55 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "from": [
    "oa-2026-12-23:oat-41"
   ]
+ },
+ {
+  "id": "oat-42",
+  "t": "oatests",
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "more",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "q": "A proctored test asked for your phone as a second camera. Ten minutes in, the phone's video stops. What do you do?",
+  "o": [
+   "Stop, and pair the phone again before you answer anything more",
+   "Keep going, since the webcam still films you",
+   "Hold the phone up so that it films your screen",
+   "Start a new attempt from the invitation link"
+  ],
+  "a": [
+   0
+  ],
+  "e": "Testlify's guide for candidates says not to continue while the phone camera is disconnected: the phone has to be set up again before you can go on. To keep it from dropping, keep it charged, on one network, unlocked and still.",
+  "w": [
+   "",
+   "Testlify says not to continue while the phone camera is disconnected. The webcam alone is not the setup the test asked for.",
+   "Testlify says the phone stays where the setup screen put it, not moved or covered.",
+   "Testlify says to ask the employer who invited you for a new attempt, and the phone still has to be paired first."
+  ],
+  "s": "https://help.testlify.com/article/749-dual-camera-proctoring-candidate-setup-and-troubleshooting",
+  "from": [
+   "oa-2026-12-23:oat-42"
+  ]
  }
 ]);

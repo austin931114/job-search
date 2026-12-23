@@ -96,7 +96,7 @@ Penn Foster Group is a private online education company (Penn Foster High School
 - Revenue, headcount, the veterinary vertical's number of clients and its share of revenue: not found.
 - 2025 or 2026 layoffs: none found (search "Penn Foster layoffs" returned nothing relevant).
 - The CRM tool: not named in any posting read.
-- Pay for this job: not posted. Glassdoor's Penn Foster Group Client Success Manager estimate, from 3 salaries, last updated 2026-10-08: base $73K to $105K a year (median $88K), total pay $80K to $118K, bonus $7K to $13K ([Glassdoor salaries](https://www.glassdoor.com/Salary/Penn-Foster-Group-Client-Success-Manager-Salaries-E154220_D_KO18,40.htm), read 2026-12-23). A search result for the JobLeads copy of a Penn Foster "Client Success Manager" posting (United States, remote) shows USD 45,000 to 55,000; JobLeads refused the fetch (HTTP 403), so it is unchecked: it may copy this posting or the multi-vertical one, and the figure may be an aggregator estimate (search summary, 2026-12-23).
+- Pay for this job: not posted. Glassdoor's Penn Foster Group Client Success Manager estimate, from 3 salaries, last updated 2026-10-08: base $73K to $105K a year (median $88K), total pay $80K to $118K, bonus $7K to $13K ([Glassdoor salaries](https://www.glassdoor.com/Salary/Penn-Foster-Group-Client-Success-Manager-Salaries-E154220_D_KO18,40.htm), seen 2026-12-23 by a script read before the coordinator's fetch rule; not re-read: blocked). A search result for the JobLeads copy of a Penn Foster "Client Success Manager" posting (United States, remote) shows USD 45,000 to 55,000; JobLeads refused the fetch (HTTP 403), so it is unchecked: it may copy this posting or the multi-vertical one, and the figure may be an aggregator estimate (search summary, 2026-12-23).
 
 ## 5. Five questions to ask
 
@@ -131,7 +131,7 @@ The site covers customer success and account rounds (`onboarding`, `tam-account`
 ## 7. Risks for this candidate
 
 ### Takeaway
-Pay is not posted, so the $80,000 floor cannot be checked until the recruiter screen; Glassdoor's estimate from 3 salaries ($73K to $105K base) straddles it, and an unchecked aggregator copy of a Penn Foster Client Success Manager posting shows $45,000 to $55,000 (section 4). The job is commercial (net revenue retention, renewals, forecast accuracy) and the CV shows no account management, renewal, forecasting or CRM history. Travel is occasional but its amount is not stated. No clearance or citizenship wording; the I-9 may need one in-person identity step. Recent candidates report going unanswered after late rounds.
+Pay is not posted, so the $80,000 floor cannot be checked until the recruiter screen; Glassdoor's estimate from 3 salaries ($73K to $105K base; not re-read: blocked) straddles it, and an unchecked aggregator copy of a Penn Foster Client Success Manager posting shows $45,000 to $55,000 (section 4). The job is commercial (net revenue retention, renewals, forecast accuracy) and the CV shows no account management, renewal, forecasting or CRM history. Travel is occasional but its amount is not stated. No clearance or citizenship wording; the I-9 may need one in-person identity step. Recent candidates report going unanswered after late rounds.
 
 ### Cited Findings
 - CV match: account management, renewals, forecasting and CRM missing; client results in numbers strong ([evaluation report 179](../../career-data/reports/179-penn-foster-2026-12-23.md)).

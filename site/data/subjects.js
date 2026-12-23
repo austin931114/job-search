@@ -98,8 +98,8 @@ window.SUBJECTS = [
       read: 'hire#firms hire#langcheck hire#mterms' }
   ] },
   { id: 'screens', name: 'Online tests and screens', list: [
-    { id: 'oa-start', name: 'Before any online test: the rules, the setup and the pace', can: 'Ask which test it is and what its rules are, set up the computer the day before, and know the time per item of the test you get.',
-      read: 'oa#invite oa#station oa#pace', q: 'oat-30 oat-36', term: 'online-assessment retake-cooldown accommodation-request', rest: 'oatests' },
+    { id: 'oa-start', name: 'Before any online test: the rules, the setup and the pace', can: 'Ask which test it is and what its rules are, set up the computer, and the phone if the test asks for it, the day before, and know the time per item of the test you get.',
+      read: 'oa#invite oa#station oa#phonecam oa#pace', q: 'oat-30 oat-36 oat-42', term: 'online-assessment retake-cooldown accommodation-request second-camera', rest: 'oatests' },
     { id: 'oa-code', name: 'CodeSignal and HackerRank', can: 'Submit after every improvement, match SQL output exactly, and know what each platform scores and tracks.',
       read: 'oa#codesignal oa#hackerrank oa#exactsql', deeper: 'oa#cschanges', links: [['SQL and databases', 'subject.html?id=sql'], ['Coding with data', 'subject.html?id=code-data']], q: 'oat-11 oat-12 oat-13 oat-14 oat-15 oat-16 oat-17', term: 'suspicion-score hidden-test-case partial-credit' },
     { id: 'oa-code-other', name: 'CoderPad, Karat, Codility and TestGorilla', can: 'Know how each one times and scores a task, and where its rules differ from HackerRank.',

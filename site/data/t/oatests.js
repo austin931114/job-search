@@ -951,5 +951,52 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "from": [
    "oa-2026-12-23:skills-assessment"
   ]
+ },
+ {
+  "id": "second-camera",
+  "term": "Second camera (dual camera proctoring)",
+  "topic": "oatests",
+  "match": [
+   "second camera",
+   "secondary camera",
+   "dual camera"
+  ],
+  "short": "Your phone on a stand during a proctored test, filming you, your keyboard and your screen as a second view next to the webcam.",
+  "more": "It runs in the phone's browser, with no app. You pair it by scanning a QR code on the test screen or by opening the same test link on the phone, and on some platforms, such as Testlify, the test won't start until it connects. Vendors differ on where it goes: Talview says diagonally and no more than 2 to 2.5 feet away, Mettl about 3 meters, so follow the setup screen of your test.",
+  "ex": "A proctored coding test shows a QR code before it starts. You scan it with your phone, allow the camera, and set the phone on a shelf to your left, so that it shows you, the keyboard and the screen.",
+  "vs": "A webcam films your face from the front. A second camera films you from the side, so it also sees your hands, your desk and your screen.",
+  "test": "Before the test starts, is your phone charged, on the same Wi-Fi as the computer, set not to lock, and on a stand?",
+  "see": [
+   "proctoring",
+   "online-assessment"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "more",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "from": [
+   "oa-2026-12-23:second-camera"
+  ]
  }
 ]);

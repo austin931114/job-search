@@ -142,6 +142,8 @@ Prep.ready(function (R) {
         (text.missing.length ? '<p class="small muted"><b>Not on this site yet:</b> ' + fmt(text.missing.join(' ')) + '</p>' : '') + '</details>';
     }
     var first = SP.sheets(J.id, K.id)[0];
+    // The questions to ask them: the card's, else those of the round, else the subject about questions to ask.
+    var askHref = (text && text.ask.length) || (!text && first && first.ask.length) ? '#ask' : M.subjectHref('questions');
     function introBody() {
       return first ? '<p>' + esc(first.what) + '</p>' + (first.time ? '<p class="small muted">' + esc(first.time.charAt(0).toUpperCase() + first.time.slice(1)) + '.</p>' : '') + (first.ask.length ? '<h4 id="ask">Ask the recruiter</h4>' + list(first.ask) : '')
         : '<p>An online test before the interviews. Ask which platform it is, how long it takes, and what its rules on AI tools are.</p>';
@@ -160,7 +162,7 @@ Prep.ready(function (R) {
       var what = { review: 'Redo the questions you missed' + (b.short ? '' : ' today') + ', then say again the answers you were unsure of. Nothing new.', again: 'A mixed quiz on everything so far, then say the follow-ups of one block again.',
         second: 'Before anything new: a quiz on day 1. Testing it again a day later is what makes it stay.', morning: 'Redo your missed questions, at most 10, and read the card again. Nothing new.' }[b.type];
       var links = b.type === 'again' || b.type === 'second' ? link(SP.quizHref(o, b, b.subjects, 20), 'Quiz: 20 questions', true) : '<span class="small muted" data-missed="' + b.num + '">Counting your missed questions.</span>';
-      if (b.type === 'morning') links += link('#b-1', text ? 'Read the card again' : 'How the round goes') + link('#ask', 'Your questions to ask');
+      if (b.type === 'morning') links += link('#b-1', text ? 'Read the card again' : 'How the round goes') + link(askHref, 'Your questions to ask');
       return li(b, title, what, links);
     }
     function block(b) {
@@ -169,7 +171,7 @@ Prep.ready(function (R) {
       if (b.type === 'intro') return li(b, 'How this round goes', 'What the round is, how long it takes, and what to ask.', '', introBody());
       if (b.type === 'learn') return learn(b);
       if (b.type === 'before') return li(b, 'Right before the call', 'Say your one-minute introduction and your answer to the biggest risk. Pick two questions to ask.',
-        link('#ask', 'Your questions to ask') + link(P.href('behavioral.html', '', o.role), 'Your stories'));
+        link(askHref, 'Your questions to ask') + link(P.href('behavioral.html', '', o.role), 'Your stories'));
       return review(b);
     }
     function dayName(d) { return d.morning ? 'The morning of the interview' : T.days > 1 ? 'Day ' + d.n : T.days === 1 ? 'Today' : 'Now'; }

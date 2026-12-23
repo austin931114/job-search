@@ -38,7 +38,7 @@
       { imp: "more", t: "Write down what you said", d: "The range, the rate, the dates and the names, in your log, so the next call matches the last one." }
     ],
     table: { title: "Fit the answer to the call", head: ["Call", "How long", "What they want first"], rows: [
-      ["Recruiter screen", "15 to 30 minutes", "The four limits, then one result with a number [[c1 amz shrm_screen]]"],
+      ["Recruiter screen", "15 to 45 minutes", "The four limits, then one result with a number [[c1 amz shrm_screen]]"],
       ["Hiring manager screen", "About 30 minutes at Capital One [[c1]]", "One project you can explain in depth, and why this team"],
       ["Staffing agency call", "Often short", "Your rate and tax type, your start date, and consent to submit you"],
       ["AI interviewer", "Set by the tool", "A full answer to the exact question asked"],
