@@ -197,7 +197,7 @@ No source says how many hours of preparation are enough. Treat every number abou
 
 | Employer | Rule |
 |---|---|
-| [Google][google] | Not allowed during interviews, says its hiring page. In May 2026 Google said that it would test Gemini in one round for some software engineers ([Entrepreneur][google_pilot]). Whether the test has started is not confirmed |
+| [Google][google] | Not allowed during interviews, says its hiring page. In May 2026 a Google spokesperson confirmed to Business Insider a pilot, from the second half of 2026, in which some software engineer candidates on chosen US teams may use Gemini in one round ([Entrepreneur][google_pilot]). *Review 2026-12-23:* in October 2026, sites citing Business Insider said the pilot had been widened, still as a pilot; this was not checked against Business Insider itself |
 | [Anthropic][anth_ai] | Not in live interviews and not in take-homes, unless they say so |
 | [Snowflake][snow_ai] | Not live, not in take-homes, and not for the answers on its application form |
 | Amazon, Palantir | Not allowed, say two prep guides ([Amazon][ac_aws], [Palantir][ac_pal]). Palantir publishes no rule of its own. In January 2026, [Amazon][amz_ai] said its technical assessments for software development engineers now let candidates work with an AI assistant, so ask what your own round allows |

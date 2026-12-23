@@ -215,19 +215,19 @@
       group: "agency",
       imp: "more",
       title: "What personal data to share, and when",
-      what: "Before an offer, a real agency needs your resume, contact details, a yes or no on work authorization and sponsorship, your rate, your availability and interview times. Some client systems also want a partial identifier for duplicate checks. Your full Social Security number, full date of birth, ID copies and bank details belong to onboarding, after you accept an offer, through the agency's secure portal. JPMorgan Chase's onboarding form for contractors, for example, asks for the full date of birth and Social Security number, and the agency files it after the offer is accepted. [[jpmc]] Job scams are large and growing: the FBI logged 24,688 employment scam complaints with $362.9 million in losses in 2025, up from 20,044 and $264.2 million in 2024. [[ic3_2025]]",
+      what: "Before an offer, a real agency needs your resume, contact details, a yes or no on work authorization and sponsorship, your rate, your availability and interview times. Some client systems also want identifiers for their duplicate checks, such as a date of birth or part of a national ID number, in a format each client sets. [[beeline_dup]] Your full Social Security number, ID copies and bank details belong to onboarding, after you accept an offer, through the agency's secure portal. The usual exception is a background check before an offer: it comes with a consent form and runs through a secure portal, as Kforce, for one, explains. [[kforce_fraud]] JPMorgan Chase's onboarding form for contractors, for example, asks for the full date of birth and Social Security number, and the agency files it after the offer is accepted. [[jpmc]] Job scams are large and growing: the FBI logged 24,688 employment scam complaints with $362.9 million in losses in 2025, up from 20,044 and $264.2 million in 2024. [[ic3_2025]]",
       table: {
         head: ["Step", "Share", "Don't share yet"],
         rows: [
           ["First contact", "Resume with city and state only, the two work authorization answers, availability, a rate range", "SSN, date of birth, ID copies, bank details"],
           ["The RTR", "Nothing sensitive: just your confirmation", "Anything beyond the client, job, rate and end date"],
-          ["Submission", "At most a partial identifier that the named client system needs, by phone or the agency portal", "The full SSN or full date of birth"],
+          ["Submission", "Only the identifier the named client's system needs, entered in the agency's portal", "Your full SSN, and anything by email, text or chat"],
           ["Interview", "Your face on camera; it is normal to ask them to verify who they are", "Documents"],
           ["After you accept", "Full name, date of birth, SSN, Form I-9 documents of your choice and direct deposit, through the secure portal", "Anything by plain email or text"]
         ]
       },
       more: [
-        "**Red flags of a fake recruiter.** An email domain that isn't the agency's, or a lookalike; a move to WhatsApp, Telegram or text; an offer without a real interview; any fee, equipment purchase or check to deposit; a request for your SSN, bank data or ID copies by email, text or chat, or before an offer anywhere but the agency's own secure portal; a recruiter who can't describe the role; pressure to act today. [[ftc_scam kforce_fraud]]",
+        "**Red flags of a fake recruiter.** An email domain that isn't the agency's, or a lookalike; a move to WhatsApp, Telegram or text; an offer without a real interview; any fee, equipment purchase or check to deposit; a request for your SSN, bank data or ID copies by email, text or chat, or before an offer anywhere but the agency's own secure portal; a recruiter who can't describe the role; pressure to act today. The FTC adds high pay for little work, an offer you never applied for, and any job reshipping packages. [[ftc_scam ftc_text ftc_jobs kforce_fraud]]",
         "**Why clients check faces now.** The FBI has warned about North Korean IT workers using stolen identities to get remote jobs, so camera-on interviews and identity checks are increasingly normal. [[ic3_nk]]",
         "**A copy of your green card, passport or other ID before an offer.** An agency should not ask for one. Say: \"I'm authorized to work in the US. I'll complete Form I-9 with my choice of documents after I accept an offer.\" [[ier_letter]] A request to email or text an image of your ID before an offer is a warning sign twice over: it is not how Form I-9 works, and it is what scammers ask for."
       ],
@@ -241,13 +241,13 @@
         "Keep your resume free of your street address and date of birth."
       ],
       next: [
-        { q: "\"The client's system needs your date of birth for the submission.\"", a: "\"Which system is it, and which part does it need? I can give the month and day by phone, but not the year or my SSN before an offer.\"" },
-        { q: "\"Send your SSN so we can run the background check today.\"", a: "\"I'll enter it in your secure background check portal after I accept a written offer.\"" }
+        { q: "\"The client's system needs your date of birth for the submission.\"", a: "\"Which system is it, and which part does it need? I'll enter that part in your secure portal, not by email or text.\"" },
+        { q: "\"Send your SSN so we can run the background check today.\"", a: "\"I don't send my SSN by email or text. Please send the background check disclosure and consent form, and I'll enter my details in the screening company's secure portal.\"" }
       ],
       q: "A recruiter on WhatsApp says you got the job without an interview, and asks for your bank details to buy equipment. What do you do?",
       a: "I'd stop there and not send anything. A real agency interviews you before an offer, never asks you to buy equipment or send money, and collects bank details only after you accept a written offer, through its own secure portal. Moving the conversation to WhatsApp is another warning sign. I'd look up the agency's official website myself, not through the link in the message, and contact its fraud or security address to ask whether the recruiter is real. If it's a scam, I'd report it to the FBI's internet crime center and to the FTC, and block the number. If I had already shared anything, I'd freeze my credit.",
       basis: "sample",
-      s: "jpmc ic3_2025 ftc_scam kforce_fraud ic3_nk ier_letter"
+      s: "jpmc ic3_2025 beeline_dup kforce_fraud ftc_scam ftc_text ftc_jobs ic3_nk ier_letter"
     }
   ]);
 })();

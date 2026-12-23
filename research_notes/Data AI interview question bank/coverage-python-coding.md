@@ -620,24 +620,24 @@ Every other tag is fully Covered.
 | PY-063 | Shallow | Covered | coding#pandas (the groupby in PySpark) |
 | PY-064 | Shallow | Covered | coding#aitasks, coding#p67, coding#bfs |
 | PY-065 | Shallow | Covered | coding#classes, coding#lru |
-| PY-070 | Shallow | Covered | coding#greedy, coding#p75, coding#p41 |
+| PY-070 | Shallow | Covered | coding#greedy, coding#p76, coding#p42 |
 | PY-074 | Shallow | Covered | coding#debugrepo (full-stack watch list trace), coding#airound |
-| PY-075 | Shallow | Covered | coding#p56, coding#bfs |
-| PY-076 | Shallow | Covered | coding#p69 |
+| PY-075 | Shallow | Covered | coding#p57, coding#bfs |
+| PY-076 | Shallow | Covered | coding#p70 |
 | PY-077 | Shallow | Covered | coding#service, coding#heap |
-| PY-078 | Shallow | Covered | coding#aitasks, coding#p72 |
-| PY-079 | Shallow | Covered (review, 2026-12-23) | coding#bfs, coding#p40, coding#p87 (longest shared ending with a backward trie) |
+| PY-078 | Shallow | Covered | coding#aitasks, coding#p73 |
+| PY-079 | Shallow | Covered (review, 2026-12-23) | coding#bfs, coding#p41, coding#p88 (longest shared ending with a backward trie) |
 | PY-081 | Shallow | Covered | coding#aitasks (logger class, hand_key) |
-| PY-083 | Shallow | Covered | coding#plain (judging a rollout), coding#p55 |
-| PY-084 | Shallow | Covered | coding#aitasks, coding#p67 |
-| PY-085 | Shallow | Covered | coding#p68, coding#aitasks |
-| PY-086 | Shallow | Covered | coding#p68, coding#aitasks, coding#classes |
-| PY-087 | Shallow | Covered | coding#aitasks, coding#p73 |
-| PY-088 | Shallow | Covered | coding#aitasks, coding#p74 |
+| PY-083 | Shallow | Covered | coding#plain (judging a rollout), coding#p56 |
+| PY-084 | Shallow | Covered | coding#aitasks, coding#p68 |
+| PY-085 | Shallow | Covered | coding#p69, coding#aitasks |
+| PY-086 | Shallow | Covered | coding#p69, coding#aitasks, coding#classes |
+| PY-087 | Shallow | Covered | coding#aitasks, coding#p74 |
+| PY-088 | Shallow | Covered | coding#aitasks, coding#p75 |
 | PY-089 | Shallow | Covered | coding#apibuild, coding#classes, coding#tests |
-| PY-092 | Shallow | Covered | coding#apibuild, coding#p57 |
+| PY-092 | Shallow | Covered | coding#apibuild, coding#p58 |
 | PY-093 | Shallow | Covered | coding#service |
-| PY-094 | Shallow | Covered | coding#service, coding#p54 |
+| PY-094 | Shallow | Covered | coding#service, coding#p55 |
 | PY-095 | Shallow | Covered | coding#service |
 | PY-096 | Shallow | Covered | coding#aitasks, coding#service, coding#airound |
 

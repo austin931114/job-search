@@ -14,7 +14,7 @@
     { imp: "more", t: "Ask the agency four things before the rate", d: "Who is the client, what is the requisition number, is it W2 or corp-to-corp, and how long does it run? A rate without those is a guess, and the rate you say goes straight into the submission. [[vita_sa]]" },
     { imp: "more", t: "Turn every hourly rate into a salary", d: "Divide a salary by 2,080 hours. A W2 contract with no benefits needs about 1.33 to 1.38 times that, and 1099 or corp-to-corp about 1.43 to 1.47 times, from federal data on employer benefit costs in September 2026. [[ecec]]" },
     { imp: "more", t: "One job, one agency", d: "Confirm a right to represent only when it names the client, the requisition, the rate and an end date. Keep a submission log, so a second agency never submits you to the same job. [[leon_dup]]" },
-    { imp: "more", t: "No SSN, birth date or ID copies before an offer", d: "Those belong to onboarding, through the agency's secure portal, after you accept. The FBI logged 24,688 employment scam complaints with $362.9 million in losses in 2025. [[ic3_2025 jpmc]]" },
+    { imp: "more", t: "No SSN, birth date or ID copies before an offer", d: "Those belong to onboarding, through the agency's secure portal, after you accept. The usual exception is a background check before an offer, which comes with a consent form and a secure portal, never email or text. The FBI logged 24,688 employment scam complaints with $362.9 million in losses in 2025. [[ic3_2025 jpmc]]" },
     { imp: "more", t: "Negotiate once, with one number and a reason", d: "In ZipRecruiter's survey of people hired in late 2025, 90.2% of those who negotiated got something more, but only 30.4% negotiated. Ask for one number tied to the scope or the range, then ask for the offer in writing. [[zip_q4]]" },
     { imp: "more", t: "Ask each person what only they can answer", d: "Having no questions was a top mistake for 25% of hiring managers in a 2024 LinkedIn survey reported by CNBC. Ask the manager about the first 90 days and the hardest problem, and always ask for the next steps. [[li_mistakes]]" },
     { imp: "more", t: "Thank them the same day, then wait without worry", d: "Send a short email the same day. Silence is normal: in Ashby's data, it takes about 21 days to close out an interviewed candidate who is not hired. [[ashby]]" },
@@ -50,7 +50,7 @@
       "\"Before I give a number, could you share the range for this role?\"",
       "\"Is this W2 or corp-to-corp, and who is the client?\"",
       "\"I'll confirm the right to represent once the client and the rate are in the email.\"",
-      "\"I'll enter that in your secure portal after I accept a written offer.\"",
+      "\"I don't send that by email or text. I'll enter it in your secure portal after a written offer, or with the consent form if it's for a background check.\"",
       "\"Could you send the offer in writing, so I can read it carefully? I can answer by Friday.\"",
       "\"What would the person in this role need to do in the first 90 days for you to call it a good hire?\"",
       "\"What are the next steps, and when should I expect to hear back?\""
