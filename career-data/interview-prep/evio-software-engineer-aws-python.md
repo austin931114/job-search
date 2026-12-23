@@ -8,6 +8,9 @@
 **Sources:** 0 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 11 employer pages, 9 news and other (0 candidate reports in all, 0 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Evio publishes no interview steps and no candidate report exists for Evio Pharmacy Solutions (the Glassdoor page named "EVIO" belongs to another company); the round notes rest on this posting, Evio's other 2026 engineering postings and one prep-site snapshot from another health insurer.
+**Process in one line:** application review (AI-assisted tools, with people involved), then a recruiter or HR call by phone or video, then technical rounds on SQL, Python and AWS data design [inferred from JD]; the number of rounds, any test and the time to offer are not reported, and the posting gives no deadline.
+**Study first:** [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes), [SQL](../../site/subject.html?id=sql), [Warehouses: speed and cost](../../site/subject.html?id=warehouse)
+**Biggest risk:** the form asked for continuous, exclusive AWS use over multiple years, and your CV shows most of your cloud work on Azure, with Glue, Step Functions and MWAA not in it (report 186).
 
 ## The 15-minute version (More important)
 
@@ -20,7 +23,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: not published, and no candidate report exists for Evio Pharmacy Solutions (as of 2026-12-23; [2] [17]). The Glassdoor employer page "EVIO" holds project engineer reports from India (2022 and 2023, with PLC and HMI questions), so it is another company; the one report used in the Evio associate card sits on that page too ([17]). Time to offer: not reported. This posting gives no deadline; the associate posting from the same team takes applications until January 4 and reviews them in the first week of January ([4]), so a reply in January 2027 is likely [inferred from JD]. The steps below come from Evio's own postings.
+Typical: not published, and no candidate report exists for Evio Pharmacy Solutions (as of 2026-12-23; [2] [17]). The Glassdoor employer page "EVIO" holds project engineer reports from India (2022 and 2023, with PLC and HMI questions) and a sales manager report from Andheri, India (interview in 2019), so it is another company ([17]). Time to offer: not reported. This posting gives no deadline; the associate posting from the same team takes applications until January 4 and reviews them in the first week of January ([4]), so a reply in January 2027 is likely [inferred from JD]. The steps below come from Evio's own postings.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -90,7 +93,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells, and to whom: help with high-cost drugs for health plans: claims analytics (Evio Insights and Evio Compass, on the Aetion Evidence Platform), contracts with drug makers, Evio Connect advice inside the prescriber's EHR, and Evio Engage reporting (as of 2026-12-23; [9]). Owned by six Blue Cross plans (as of 2026-12-22; [1]); Wellmark joined in 2025 (as of 2025-03-06; [14]). A founding investor in Synergie Medication Collective, a Blue Cross drug contracting company for drugs given in a clinic (as of 2023-01-05; [15]) [2023 source, fact unchanged]; Evio's CEO sits on Synergie's board (as of 2026-12-23; [8]). LinkedIn shows the 11 to 50 size band (as of 2026-12-23; [18]).
+- (More important) What it sells, and to whom: help with high-cost drugs for health plans: claims analytics (real-world evidence studies run on the Aetion Evidence Platform and delivered in the Evio Insights portal, over more than 20 million lives of medical and pharmacy claims; and Evio Compass, which runs algorithms across medical and pharmacy claims to find high-risk patients), contracts with drug makers, Evio Connect advice inside the prescriber's EHR, and Evio Engage reporting (as of 2026-12-23; [9]). Owned by six Blue Cross plans (as of 2026-12-22; [1]); Wellmark joined in 2025 (as of 2025-03-06; [14]). A founding investor in Synergie Medication Collective, a Blue Cross drug contracting company for drugs given in a clinic (as of 2023-01-05; [15]) [2023 source, fact unchanged]; Evio's CEO sits on Synergie's board (as of 2026-12-23; [8]). LinkedIn shows the 11 to 50 size band (as of 2026-12-23; [18]).
 - (More important) The team: Technology, led by a Head of Technology; no CTO is listed (as of 2026-12-23; [8]). It is hiring three roles at once: this one, Associate AI Software Engineer and Systems Analyst (as of 2026-12-23; [2]). The 2026 postings show the stack: Python first, Lambda, Step Functions, Glue (PySpark), API Gateway, ECS and Fargate, S3, Redshift, Iceberg, Aurora, MWAA, GitHub Actions, CDK or Terraform (as of 2026-05; [6] [7]).
 - (More important) News: no 2026 press release, funding, layoff, acquisition or leadership change found (as of 2026-12-23; [11]). The latest dated items: Evio Access for drug makers (2025-02; [12]), Wellmark as sixth owner (2025-03; [14]), and Blue Cross Blue Shield of Michigan's 2025 biosimilar results (2026-02; [13]).
 - Claims standards for context: X12 837 version 5010 for medical claims, except retail pharmacy (as of 2026-03-16; [19]); NCPDP D.0 for retail pharmacy until F6, which may be used from 2027-08-14 and is the only one allowed from 2028-04-14 (as of 2026-12-23; [10]). The Systems Analyst posting names NDC and HCPCS drug reference codes, rebate operations and drug contracting (as of 2026-10-26; [5]).
@@ -101,7 +104,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
 2. The full stack posting names Apache Iceberg. Are claims tables moving to Iceberg on S3, or staying in Redshift? [[6]]
 3. Do the six owner plans send medical and pharmacy claims in one format, or one per plan, and who maps them? [[1] [9]]
 4. Retail pharmacy claims move from NCPDP D.0 to F6 between August 2027 and April 2028. Will that change the files you receive? [[10]]
-5. For Evio Compass on the Aetion platform, which data does this team prepare, and how is it checked before analysts use it? [[9]]
+5. For Evio Compass and the studies behind Evio Insights, which claims data does this team prepare, and how is it checked before analysts use it? [[9]]
 
 ## Site topics to study for this job (More important)
 
@@ -126,6 +129,7 @@ In order of importance:
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [Online tests](../../site/subject.html?id=tests) `tests`: no reports either way, and the posting names no test.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the recruiter call may cover pay; name a figure inside the posted range.
+- Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: how software engineer loops run elsewhere, since no Evio report exists.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
@@ -161,5 +165,5 @@ Missing from the site:
 16. LockedIn AI, Elevance Health senior data engineer practice snapshot (the page calls itself AI-generated), https://www.lockedinai.com/company-details/ELV/239996aa-c33f-4f53-bd31-089e543969c4, 2026-03-13, read 2026-12-23. news and other (prep site; not counted as a candidate report)
 17. Glassdoor, employer page "EVIO" (E1150032; project engineer reports from India, another company), https://www.glassdoor.co.nz/Interview/EVIO-Interview-E1150032-RVW79653142.htm, read 2026-12-23 as a search summary. news and other (checked and excluded)
 18. LinkedIn, Evio Pharmacy Solutions company page, https://www.linkedin.com/company/eviopharmacysolutions, read 2026-12-23 as a search summary. news and other
-19. CMS, "Adopted Standards and Operating Rules", https://www.cms.gov/about-cms/what-we-do/administrative-simplification/hipaa/adopted-standards-operating-rules, updated 2026-03-16, read 2026-12-23 as a search summary. news and other
+19. CMS, "Adopted Standards and Operating Rules", https://www.cms.gov/about-cms/what-we-do/administrative-simplification/hipaa/adopted-standards-operating-rules, updated 2026-03-16, read 2026-12-23. news and other
 20. Cornell Legal Information Institute, 45 CFR 164.502, part (b), the minimum necessary standard, https://www.law.cornell.edu/cfr/text/45/164.502, read 2026-12-23. news and other

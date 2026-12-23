@@ -3,9 +3,9 @@
 **URL:** https://jobs.ashbyhq.com/onebrief/250263de-521e-440a-bc42-7722f75dd75f
 **Legitimacy:** High Confidence
 **Report:** [078](../reports/078-onebrief-2026-12-22.md)
-**Tracker:** #78, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([22])
+**Tracker:** #78, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([18])
 **Researched:** 2026-12-23
-**Sources:** 8 Glassdoor reviews (engineering or unnamed roles, read as search summaries; 2 may repeat others), 0 Blind posts (searched; company page 404), 0 Reddit threads (searched), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched with "面经"), 1 other candidate report (Jointaro, May 2025), 4 employer pages, 12 news and other (about 9 candidate reports in all, at least 3 of them from 2025 or 2026); plus 2 repository files. Indeed was not searched. No report covers a BI, data or business role at Onebrief.
+**Sources:** 8 Glassdoor reviews (engineering or unnamed roles, read as search summaries; 2 may repeat others), 0 Blind posts (searched; company page 404), 0 Reddit threads (searched), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched with "面经"), 1 other candidate report (Jointaro, May 2025), 4 employer pages, 8 news and other (about 9 candidate reports in all, at least 3 of them from 2025 or 2026); plus 2 repository files. Indeed was not searched. No report covers a BI, data or business role at Onebrief.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Onebrief publishes no hiring steps, and every candidate report is for an engineering role, so the rounds for this job come from the posting.
 **Process in one line:** engineers report a recruiter call, sometimes a fit call, then live coding in CoderPad; for this job expect a recruiter screen, the Business Operations hiring manager, a SQL or data exercise, and partner-team talks, about 4 to 5 rounds (inferred; time to offer not reported).
@@ -39,7 +39,7 @@ Typical [inferred from JD]: about 4 to 5 rounds; time to offer for business role
 ### Recruiter call (More important)
 - Reported (2 engineering reports, 2025 or 2026): the role and pay expectations; your experience with testing; follow-ups: not reported (as of 2026-12-23; [7] [9]) [candidate reports only].
 - Likely [inferred from JD]: Why defense software? An active clearance? Which SQL dialects and BI tools? How do you check AI-written SQL?
-- Your angle: pay is posted ($126,000 to $154,000 plus equity) and the form asked no salary question (as of 2026-12-22; [1] [22]); stay inside the range. For "testing", talk about data tests: row counts, uniqueness, totals tied to finance. If asked about clearance, use the 15-minute line, then ask: "Does any part of this job need classified access?"
+- Your angle: pay is posted ($126,000 to $154,000 plus equity) and the form asks no salary question (as of 2026-12-23; [1] [18]); stay inside the range. For "testing", talk about data tests: row counts, uniqueness, totals tied to finance. If asked about clearance, use the 15-minute line, then ask: "Does any part of this job need classified access?"
 
 ### Fit or situational round (Less important)
 - Reported: a first round that mostly checked personality fit, and situational questions with no feedback; follow-ups: not reported (years not visible; [8] [9]) [candidate reports only]. Have a two-minute "why Onebrief" and two values stories ready.
@@ -110,13 +110,13 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - SaaS metrics (required, partial; as of 2026-12-22; [2]): use the 15-minute answer; learn ARR, gross and net revenue retention and cohorts first.
-- Clearance (preferred, missing; as of 2026-12-22; [2]): "A green card holder is a U.S. person under the ITAR (22 CFR 120.62) and is not a foreign person under the EAR (15 CFR 772.1), so the deemed export rule does not apply (BIS FAQ A.6). Clearances are separate: the NISPOM keeps non-citizens out of classified work except for rare Limited Access Authorizations (32 CFR 117.10(k))" (as of 2026-12-23; [18] [19] [20] [21]). Work inside the classified deployments is closed to you; internal business data normally needs no clearance [inferred].
+- Clearance (preferred, not required; as of 2026-12-23; [1]): no citizenship line, and the form says not all roles need a clearance. If it comes up, settle it at the first call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`). Onebrief plans to run Battle Road on classified networks (as of 2026-01-23; [4]), so ask whether this job touches classified deployments; internal business data normally needs no clearance [inferred].
 - Defense domain (preferred, missing; as of 2026-12-22; [2]): "I have not worked in defense. I learn a domain by tracing one record from source to report; here, how a deployment becomes a license, a contract line and a usage count."
 - Level: the pay is above your usual target, so the bar may be higher (as of 2026-12-22; [2]). In live coding, say your plan, write the simple version, and test it on a tiny example.
 
 ## Sources (Can skip)
 
-1. Onebrief on Ashby, "Business Intelligence Analyst", https://jobs.ashbyhq.com/onebrief/250263de-521e-440a-bc42-7722f75dd75f, published 2026-12-17, read 2026-12-22 ([saved copy](../jds/078-2026-12-22_onebrief_business-intelligence-analyst.md)). employer page
+1. Onebrief on Ashby, "Business Intelligence Analyst", https://jobs.ashbyhq.com/onebrief/250263de-521e-440a-bc42-7722f75dd75f, published 2026-12-17, read 2026-12-22, and again 2026-12-23 through Ashby's public API: still open, text, pay and form unchanged ([saved copy](../jds/078-2026-12-22_onebrief_business-intelligence-analyst.md)). employer page
 2. Evaluation report 078, [../reports/078-onebrief-2026-12-22.md](../reports/078-onebrief-2026-12-22.md), 2026-12-22. repository file
 3. Onebrief, Careers, https://onebrief.com/careers, accessed 2026-12-23. employer page
 4. Onebrief blog, "Grant's Take", https://onebrief.com/content-hub/onebrief-acquires-battle-road-blog, 2026-01-23. employer page
@@ -133,8 +133,4 @@ Missing from the site:
 15. HigherGov, Air Force IDIQ FA440723D0003, https://www.highergov.com/idv/FA440723D0003, accessed 2026-12-23. other
 16. HigherGov, Army purchase order W56ZLW26P0006, https://www.highergov.com/contract/W56ZLW26P0006/, 2026-03, search summary. other
 17. Built In, Onebrief hires a CTO, https://builtin.com/articles/onebrief-hires-cto-20260204, 2026-02-04. news
-18. eCFR, 22 CFR 120.62, https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-22?part=120&section=120.62, accessed 2026-12-23. other
-19. eCFR, 15 CFR 772.1, https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-15?subtitle=B&chapter=VII&subchapter=C&part=772&section=772.1, accessed 2026-12-23. other
-20. BIS, Deemed Export FAQs, answer A.6, https://www.bis.gov/media/documents/deemed-exports-faqs.pdf, older source (before 2013), read 2026-12-23; kept because it matches the current 772.1 text. other
-21. eCFR, 32 CFR 117.10, https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-32?subtitle=A&chapter=I&subchapter=D&part=117&section=117.10, accessed 2026-12-23. other
-22. Tracker row #78, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
+18. Tracker row #78, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file

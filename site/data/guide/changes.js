@@ -27,16 +27,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Older material still says",
+        "trap": "Lambda stops a function after 15 minutes. Since November 2026 an on-demand function may run 30 minutes, and the other kinds of compute have their own limits."
+      },
+      {
         "h": "Good to know",
         "ul": [
           "Since September 2026, SnapStart (new copies start from a saved snapshot, so cold starts are shorter) works for container images too; \"Lambda and API Gateway deployments\" lists its runtimes.",
           "Unchanged (as of December 2026): 6 MB for a synchronous request or response (200 MB when streamed), 1 MB for an asynchronous event, and 1,000 concurrent executions by default."
         ],
         "tier": "less"
-      },
-      {
-        "h": "Older material still says",
-        "trap": "Lambda stops a function after 15 minutes. Since November 2026 an on-demand function may run 30 minutes, and the other kinds of compute have their own limits."
       }
     ],
     "check": [
