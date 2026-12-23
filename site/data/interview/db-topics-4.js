@@ -122,7 +122,7 @@
       deep: [
         "Policies are checked for every row, so index the columns they test. In Supabase, write `(select auth.uid())` in a policy, so the value is worked out once for the query instead of once per row. [[sb_rls]]",
         "SQL Server's error 18456 has a state in the server's log. State 8, for example, means a wrong password. The client never sees it. [[ms_18456]]",
-        "RDS for PostgreSQL 14 and older allow connections without encryption by default. From 15 on, `rds.force_ssl` is 1. [[rds_ssl]]"
+        "RDS for PostgreSQL 14 and older allow connections without encryption by default. From 15 on, `rds.force_ssl` is 1. [[rds_ssl]] The PostgreSQL project stopped supporting version 14 on November 12, 2026, so as of December 2026 the oldest supported version is 15. [[pg_versions]]"
       ] },
     pool: {
       next: [
