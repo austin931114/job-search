@@ -144,7 +144,7 @@ Ask about hours, how success is measured, the renewals split, the AI features' a
 Study the customer success and customer-conversation subjects first; the site has no legal or deal-closing material, which this job needs.
 
 ### Cited Findings
-- Subject ids and names from `site/data/subjects.js` (checked 2026-12-23). `onboarding` reads the site's customer success term cards (`site/data/t/cs.js`: CSM, success plan, cadence call, EBR, QBR, health score). An extra subject, `advise` (Consulting, scope, and feedback to the product team), exists in `subjects.js` though it is not in the scratchpad list.
+- Subject ids and names from `site/data/subjects.js` (checked 2026-12-23). `onboarding` reads the site's customer success term cards (`site/data/t/cs.js`: CSM, success plan, cadence call, EBR, QBR, health score). Some valid subjects in `subjects.js` are missing from the brief's scratchpad list: `advise`, `worktools`, `hire-intro`, `hire-manager`, `hire-leaving`, `hire-fit`, `hire-auth`, `hire-follow`, `langs`, `health`, `gcp` (checked 2026-12-23); they are used below where they fit.
 
 ### Inferences
 Study sheet for the job family: `site/prepare.html?job=implementation` (closest to customer success; `solutions` second).
@@ -158,8 +158,10 @@ Study sheet for the job family: `site/prepare.html?job=implementation` (closest 
   - `objections` Objections, competitors and salespeople: expansion with Sales; a partner who says the old way works.
   - `metrics` Metric definitions and SaaS numbers: adoption, retention, renewal, expansion terms.
   - `recruiter`, `why`, `questions`: the screen will ask about Pacific hours and why legal tech.
+  - `hire-fit` A new kind of job, less pay, or "overqualified": the candidate has no customer success title; this subject is about exactly that answer.
+  - `hire-intro` Tell me about yourself: a 60-second version aimed at customer success.
 - Less important:
-  - `rounds-similar` (account manager and implementation interviews), `pilot` (business case and ROI for a practice group), `angry` (an unhappy partner), `advise` (feedback to Product), `leader` (department head final), `ai-tools` (iManage's 2026 AI push), `writing` (follow-up emails and training notes).
+  - `rounds-similar` (account manager and implementation interviews), `pilot` (business case and ROI for a practice group), `angry` (an unhappy partner), `advise` (feedback to Product), `leader` (department head final), `ai-tools` (iManage's 2026 AI push), `writing` (follow-up emails and training notes), `hire-manager` (the hiring manager screen), `hire-leaving` (the layoff and freelance work), `hire-follow` (follow-up, since slow replies are reported).
 - Can skip:
   - `code-puzzle`, `code-data`, and the networking, AWS and Linux groups: the JD lists no technical skill beyond "a passion for technology", and the customer-facing iManage reports describe scenarios and culture fit, with no coding (Technical Support Engineer 2026; even the 2025 engineering intern reports "no coding problem").
 Missing from the site:

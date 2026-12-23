@@ -5,7 +5,7 @@
 **Report:** [146](../reports/146-chooch-2026-12-22.md)
 **Tracker:** #146, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-23 with a cover note ([3], [4])
 **Researched:** 2026-12-23
-**Sources:** 1 Glassdoor review (read as a search summary; 2022, a different job), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 6 employer pages, 4 news and other (1 candidate report in all, 0 of them from 2025 or 2026); plus 3 source entries that are files in this repository
+**Sources:** 1 Glassdoor review (read as a search summary; 2022, a different job), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 6 employer pages, 4 news and other (1 candidate report in all, 0 of them from 2025 or 2026); plus 3 source entries that are files in this repository
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: the posting lists no process, and the only candidate report is a 2022 Glassdoor review for an ML Ops job in Istanbul, read as a search summary.
 
@@ -42,6 +42,7 @@ Typical: not published. The steps below are inferred, three to five rounds; time
 - Travel first: the posting says travel frequency "will be confirmed during the hiring process" (as of 2026-12-20; [1]). Ask how often, and to which sites. The tracker note says to withdraw if it is over about 30% ([4]).
 - Pay: if asked, give the same number you gave on the form, if the form asked (see the tracker note); the posted base is $120,000 to $150,000 ([1]).
 - Likely questions [inferred from JD]: why a forward deployed job; your Kubernetes and Helm work; a customer you worked with directly.
+- Follow-up depth: not reported. No reports either way, so the tag follows the posting, which leaves travel to this stage.
 
 ### Technical deep dive (More important)
 - What the job owns (as of 2026-12-20; [1]):
@@ -53,11 +54,13 @@ Typical: not published. The steps below are inferred, three to five rounds; time
   - daily rollups, Celery schedules, indexes and query tuning.
 - Must-haves: 4+ years building and running production web apps; strong Python and Django (DRF, ORM, migrations) and PostgreSQL (query plans, indexing, data migrations); strong React and JavaScript or TypeScript; CI/CD and Docker with at least basic Kubernetes ([1]).
 - Likely questions [inferred from JD]: a slow report page (read EXPLAIN ANALYZE and add the right index); change a Django model and migrate the data safely; a nightly Celery rollup failed; how a typed API contract catches a breaking change.
+- Follow-up depth: not reported. No reports either way, so the tag follows the posting's must-haves.
 - A strong answer starts from the symptom, shows the plan or the log, changes one thing, and says how to roll back. Stories: [Performance] Warehouse performance at Yatta Ops for database work (warehouse performance up 20%), and [Capacity] Platform capacity at Volvo Cars for Kubernetes and Helm.
 
 ### Practical exercise (More important)
 - Not reported. The posting's plan: by day 30, run the full stack locally and ship a first fix through CI and preview; the platform is being moved into one repository (a monorepo) with a typed API contract ([1]). An exercise in an existing codebase, or a pull request review, fits that [inferred from JD].
 - Daily upkeep in the posting: update dependencies, fix security alerts, refactor large components, and keep tests and lint passing ([1]).
+- Follow-up depth: not reported. No reports either way, so the tag follows the posting, which makes taking over a codebase safely a must-have.
 - A strong answer reads before it changes, adds a failing test first, and keeps the change small. Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (from 40 rows to all 301), and [Community] Guiding the Aden/Hive open-source project (reviewing other people's pull requests).
 
 ### Customer scenario (More important)
@@ -69,10 +72,12 @@ Typical: not published. The steps below are inferred, three to five rounds; time
   - it runs in a dedicated Microsoft cloud; no patient data is processed, and people in images are blurred.
 - It drafts replenishment orders into the ERP ([11]), and runs large vision models and ensemble models on images taken on a schedule ([10]).
 - Likely scenarios [inferred from JD]: a change for one hospital behind a feature flag, with a staged rollout and customer sign-off; one hospital's camera feed went dark; counts in the ERP do not match Chooch's counts; the incident note you would write.
+- Follow-up depth: not reported. No reports either way, so the tag follows the posting, which makes customer work a must-have.
 - A strong answer asks what the customer sees first, then walks the data path: camera, image schedule, model, daily rollup, ERP. Story: [Leadership] Technical lead and product owner at Proptimal (requirements turned into specs).
 
 ### Leadership talk (Less important)
 - Not reported. The CEO is Anubhav Saxena (as of 2026-10-06; [6]). Speak in results, cost and risk, not detail [inferred from JD].
+- Follow-up depth: not reported; no reports either way.
 
 ## Values and the behavioral round (Less important)
 

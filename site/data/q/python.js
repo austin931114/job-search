@@ -547,7 +547,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "In pandas 3.0, Copy-on-Write is the default and only mode. Chained assignment, which selects with one `[]` and assigns with a second, never updates the original DataFrame. A single `.loc` call with the row mask and the column name writes to `df` directly.",
+    "e": "In pandas 3.0, Copy-on-Write is the default and only mode (still so in pandas 3.1.2, December 2026). Chained assignment, which selects with one `[]` and assigns with a second, never updates the original DataFrame. A single `.loc` call with the row mask and the column name writes to `df` directly.",
     "w": [
       "Copy-on-Write is always enabled in pandas 3.0; the `copy_on_write` option is deprecated and has no effect.",
       "",

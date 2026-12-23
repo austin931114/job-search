@@ -136,7 +136,7 @@ Ask about the North American book, the contract KPIs, the commercial model, the 
 The site covers customer success, KPI and business-case thinking and industrial engineering; it has nothing on warehouse fulfillment, robot picking metrics or robotics business models, which this job needs.
 
 ### Cited Findings
-- Subject ids and names from `site/data/subjects.js` (checked 2026-12-23); `onboarding` includes the customer success term cards in `site/data/t/cs.js` (QBR, EBR, health score, success plan).
+- Subject ids and names from `site/data/subjects.js` (checked 2026-12-23); `onboarding` includes the customer success term cards in `site/data/t/cs.js` (QBR, EBR, health score, success plan). Valid subjects missing from the brief's scratchpad list and used below: `worktools`, `hire-intro`, `hire-manager`, `hire-leaving`, `hire-fit` (checked in `subjects.js`).
 
 ### Inferences
 Study sheet for the job family: `site/prepare.html?job=implementation` (customer onboarding and success); `logistics` and `ie` sheets for the warehouse side.
@@ -150,7 +150,10 @@ Study sheet for the job family: `site/prepare.html?job=implementation` (customer
   - `discovery`, `objections`: expansion with Sales; an operator who distrusts the robots.
   - `explain` Explain it in plain words: explaining AI picking failures to operators and site leaders.
   - `stories`, `why`, `recruiter`, `leader` (founder meeting at the on-site), `questions`.
+  - `hire-fit` A new kind of job, less pay, or "overqualified": a technical person moving into a commercial CSM seat is the core story of the cultural fit call.
+  - `worktools` Tools in the posting that you have not used: HubSpot or Salesforce.
 - Less important:
+  - `hire-intro`, `hire-manager`, `hire-leaving`: the cultural fit call asks for "CV highlights, your why".
   - `dash` Improve a dashboard: customer reporting.
   - `ml` Machine learning basics: enough to describe Cortex in plain words.
   - `crm-data` CRM data: HubSpot or Salesforce records.

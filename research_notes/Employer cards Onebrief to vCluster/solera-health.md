@@ -140,7 +140,7 @@ Ask about the clients and lines of business, the checklist, the reports and data
 ## 7. Site subjects to study, and topics the site lacks
 
 ### Takeaway
-The site covers onboarding, project tracking, reporting, Excel and difficult-client stories; it has nothing on US health insurance, digital health programs or member data rules, which this job needs.
+The site covers onboarding, project tracking, reporting, Excel, difficult-client stories and HIPAA basics (`health`); it has nothing on US health insurance or digital health programs, which this job needs.
 
 ### Cited Findings
 - Subject ids and names from `site/data/subjects.js` (checked 2026-12-23).
@@ -155,15 +155,17 @@ Study sheet for the job family: `site/prepare.html?job=implementation`; `pm` sec
   - `dash` Improve a dashboard: client reports and outcomes.
   - `reconcile` When two numbers disagree: client data from several sources.
   - `angry` Angry customers, and saying no: the reported "challenging clients" question.
+  - `health` Healthcare data and privacy rules: HIPAA and what to do with member data in reports (valid subject in `subjects.js`, missing from the brief's scratchpad list).
+  - `hire-fit` A new kind of job, less pay, or "overqualified": the candidate is above the 1 to 3 year bar.
   - `stories`, `why`, `recruiter`, `questions`.
 - Less important:
-  - `pm-risk` Risk, issues and change control; `crm-data` CRM data: clean records; `metrics` Metric definitions; `writing` Written answers; `explain`; `rounds-similar`; `discovery`.
+  - `pm-risk` Risk, issues and change control; `crm-data` CRM data: clean records; `metrics` Metric definitions; `writing` Written answers; `explain`; `rounds-similar`; `discovery`; `worktools` (the Solera CRM tool, PowerPoint); `hire-intro`, `hire-leaving`.
 - Can skip:
   - `code-puzzle`, `code-data`, networking, AWS and Linux: the JD lists no technical or coding skill, and all client success reports at Solera (4 Client Success Director reports, 2022 to 2025) describe conversations only.
 Missing from the site:
 - US health insurance basics: payer, fully insured versus self-funded employer, ASO, TPA, PBM, commercial versus Medicare Advantage versus Medicaid, member eligibility files, claims.
 - Digital health point solutions: the CDC Diabetes Prevention Program, musculoskeletal, behavioral health and weight programs, engagement and outcomes, vendor sprawl, pay-for-performance contracts.
-- Member data rules for client reports: HIPAA, PHI, minimum necessary, business associate agreements, de-identified reporting.
+- Member data rules for client reports beyond the basics in `health`: minimum necessary, business associate agreements, de-identified and small-cell reporting to an employer client.
 - Building a client PowerPoint deck (status or business review deck).
 
 ### Gaps
@@ -196,7 +198,7 @@ Evidence strength: Medium for the general process (52 Glassdoor interviews, 4 fo
 - Candidate reports counted: 8. Glassdoor reviews read in full: 6 (Client Success Director 2025, Client Success Director 2022 twice, Sr. Director Network Partnerships 2026, PCC Team Lead 2026 with uncertain attribution, Regional Sales Director 2025). Glassdoor seen only as search snippets: 2 (Senior Product Manager, a case-study mention; dates unknown). From 2025 or 2026: 4. Employer's own interview material: none (the careers page has no process). Aggregates: Glassdoor statistics (52 interviews; 4 for Client Success Director).
 - Not searched or blocked: Indeed (not searched; blocked for another employer by a security check); Comparably, Blind, Reddit, RepVue (not searched, budget); Fierce Healthcare (no Solera item surfaced in searches); GlobeNewswire and Becker's (fetch refused, 403). 1point3acres: one search, nothing.
 - Sparse: the CSM loop, any skills test, follow-up depth, pay, lines of business.
-- Missing site topics: US health insurance basics; digital health point solutions and pay-for-performance; HIPAA and PHI in reporting; client PowerPoint decks.
+- Missing site topics: US health insurance basics; digital health point solutions and pay-for-performance; member data rules in client reports beyond the `health` subject; client PowerPoint decks.
 
 ### Inferences
 - The card should describe the CSD process as the closest model and tell the owner to ask for the pay range at the first call.

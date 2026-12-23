@@ -596,7 +596,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "`Int64` (capital I) is a pandas integer dtype that holds missing values as `pd.NA` instead of turning into float.",
     "more": "A NumPy `int64` column cannot hold `NaN`, so pandas casts it to `float64` when missing values appear, for example after a left merge. `NaN == NaN` is `False`, so detect missing values with `isna()`. Nullable dtypes are not the default; ask for them with `dtype=\"Int64\"` or `convert_dtypes()`.",
     "ex": "`pd.Series([1, 2], dtype=\"int64\").reindex([0, 1, 2])` has dtype `float64`; `pd.Series([1, 2, None], dtype=\"Int64\")` stays `Int64`.",
-    "vs": "In pandas 3, the default string dtype `str` uses `NaN` for missing values, not `pd.NA`.",
+    "vs": "In pandas 3 (3.1.2 as of December 2026), the default string dtype `str` uses `NaN` for missing values, not `pd.NA`.",
     "test": "Explain why an id column became `1.0, 2.0` after a merge and how to keep it integer.",
     "see": [
       "pandas-copy-on-write",
@@ -623,7 +623,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "ChainedAssignmentError"
     ],
     "short": "The pandas 3.0 behavior, default and only mode, where a derived object behaves as a copy and never writes back to its parent.",
-    "more": "Chained assignment such as `df[\"a\"][mask] = 0` never updates `df` and raises a `ChainedAssignmentError` warning. Assign in one step with `.loc`. The pandas 2.x `copy_on_write` option is deprecated in 3.0 and has no effect.",
+    "more": "Chained assignment such as `df[\"a\"][mask] = 0` never updates `df` and raises a `ChainedAssignmentError` warning. Assign in one step with `.loc`. The pandas 2.x `copy_on_write` option is deprecated in 3.0 and has no effect (still so in pandas 3.1.2, December 2026).",
     "ex": "`df.loc[df[\"refund\"].isna(), \"refund\"] = 0`",
     "vs": "A single `df.loc[rows, col] = v` writes to `df`; `df[col][rows] = v` and `df[rows][col] = v` are chained and do not.",
     "test": "Rewrite a chained assignment as a single `.loc` call.",
@@ -653,9 +653,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "free threading"
     ],
     "short": "The CPython lock that lets only one thread run Python bytecode at a time.",
-    "more": "The GIL is always released during I/O, so threads help I/O-bound work. `ProcessPoolExecutor` side-steps the GIL for CPU-bound work, but its functions and data must be picklable. Since Python 3.13 there is an optional free-threaded build with the GIL disabled, and Python 3.14 lists it as officially supported (PEP 779).",
+    "more": "The GIL is always released during I/O, so threads help I/O-bound work. `ProcessPoolExecutor` side-steps the GIL for CPU-bound work, but its functions and data must be picklable. Since Python 3.13 there is an optional free-threaded build with the GIL disabled, and Python 3.14 lists it as officially supported (PEP 779). Python 3.15 (October 2026) adds a stable ABI for it, a binary interface that lets one compiled package work across Python versions, and the python.org macOS installer now includes the free-threaded build by default.",
     "ex": "`ThreadPoolExecutor` to download 50 files; `ProcessPoolExecutor` to parse them on 8 cores.",
-    "vs": "Free threading is a separate build, not the default; `sys._is_gil_enabled()` reports whether the GIL is active.",
+    "vs": "As of December 2026, free threading is a separate build, not the default; `sys._is_gil_enabled()` reports whether the GIL is active.",
     "test": "Pick threads for I/O-bound and processes for CPU-bound work on the standard build, and give the reason.",
     "see": [
       "py-logging",

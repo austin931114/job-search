@@ -37,6 +37,7 @@ Typical: 4 stages, per the careers page (as of 2026-12-23; [3]). Time from appli
 ### Talent partner call (Less important)
 - What they probe [inferred from JD]: motivation and mission; travel, since the posting expects you on site with customers across the US a couple of times a month, more around launches and sometimes at short notice, ideally with a driving licence ([1]); location, since the form asked whether you are based in California, New York or Pennsylvania ([14]); pay.
 - What a strong answer shows: the 90-second mission answer; for pay, give the same number you gave on the form (see the tracker note); the posted pay is $90,000 to $120,000 base, $18,000 to $24,000 bonus, plus equity ([1]). For travel, answer with your own limit (see the evaluation report), and answer the licence and location questions as you did on the form.
+- Follow-up depth: not reported.
 
 ### Interview about your past work (More important)
 - What they probe [inferred from JD]: customer-facing work, ideally in SaaS, customer success, account management or implementation; owning a plan to hit KPIs agreed with the customer, from activation to sustained adoption; running steering calls; spotting disengagement early and leading the recovery; working with Forward Deployed Engineers, Product, Engineering and Support (as of 2026-12-22; [1]).
@@ -44,6 +45,7 @@ Typical: 4 stages, per the careers page (as of 2026-12-23; [3]). Time from appli
   - Tell me about a time people did not use something you built or ran. What did you do?
   - How do you read a usage dashboard, and what do you check on the ground before you trust it?
   - Tell me about a project that slipped and how you got it back on track.
+- Follow-up depth: not reported.
 - What a strong answer shows:
   - Results with numbers: support processing time down 90% with the GPT classifier you built at Volvo Cars; KPI dashboards built for Aden (cv.md).
   - Working with engineers and product: technical lead and product owner for a 4-engineer team at Proptimal (cv.md; [14]).
@@ -55,10 +57,12 @@ Typical: 4 stages, per the careers page (as of 2026-12-23; [3]). Time from appli
   - A county team rarely logs in after launch. Build a 30-60-90 day plan using the levers the posting names: champion networks, manager engagement, workflow changes, comms and training ([1]).
   - Run a steering call for an operational leader: progress, risks and next steps ([1]).
   - Show the impact the way Beam's Fairfax case study does: admin time saved, note quality, staff confidence ([5]).
+- Follow-up depth: not reported.
 - What a strong answer shows: a short plan with one measure per step; dashboard numbers combined with what users tell you; honesty about what you do not know yet, which the posting asks for ([1]).
 
 ### Chat with a leader, or finals (Less important)
 - What it asks: not reported. In other US customer-facing roles, the finals are individual interviews with the CEO, founder Alex Stephany, and the CCO ([2] [12]). Likely focus: mission, pace and results, judged against the values below [inferred from [3]].
+- Follow-up depth: not reported.
 - What a strong answer shows: why frontline public services matter to you; one story where you raised the pace on a slipping project, and one where you chose the harder route for the user [inferred from [1] and [3]].
 
 ## Values and the behavioral round (More important)
@@ -95,6 +99,8 @@ Typical: 4 stages, per the careers page (as of 2026-12-23; [3]). Time from appli
 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
+No candidate report exists for any Beam role, so the tags follow the job description and Beam's own pages (no reports either way). Topics marked "named in the posting" are Less important only because More important is kept to eight.
+
 In order of importance:
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: adoption, champions, health scores and renewals are the job.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: other US roles have a role-play, and a steering call is a likely one.
@@ -103,18 +109,20 @@ In order of importance:
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the mission question on the form and in the talent call.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: making technology relevant to people who never asked for it.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: finals with the CEO and the CCO in other US roles.
-- Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: adoption, renewals and expansion numbers.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a move into customer success with no account portfolio, which the report lists as a risk; give the pull toward the work and proof you have done some of it.
+- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: named in the posting: being the voice of the customer and bringing what frontline teams need back to Product and Engineering.
+- Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: named in the posting: adoption, renewals and expansion numbers.
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: reading usage dashboards and what sits behind them.
 - Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: from a pilot to a rollout, as at Fairfax.
 - Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: each team's workflows and barriers.
-- Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: steering calls with operational leaders.
+- Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: named in the posting: steering calls with operational leaders.
 - Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: the posting wants you to challenge when it is right for the customer.
 - Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: client data in public services.
 - Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: account manager and implementation rounds.
 
 Missing from the site:
 - How US county human services work (child protective and adult services, what caseworkers record in case notes, and who decides to buy a tool): the posting calls US public sector or human services experience a big plus, and `gov` covers only data privacy.
-- Running training sessions for frontline staff who did not ask for a tool (a session plan, follow-up, and getting managers involved): training is one of the named levers, and the site has only one line on training in customer success.
+- Running training sessions for frontline staff who did not ask for a tool (a session plan, follow-up, and getting managers involved): training is one of the named levers; the site has one line on training in customer success, and `advise` covers workshops where a customer decides something, not training for end users.
 
 ## Gaps and how to answer them (Less important)
 
