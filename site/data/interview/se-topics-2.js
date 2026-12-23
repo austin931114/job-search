@@ -713,11 +713,12 @@
     {
       id: "impl",
       group: "similar",
-      imp: "less",
+      imp: "more",
       title: "Implementation and onboarding",
-      terms: ["field-map", "data-migration-validation", "user-acceptance-test", "cutover", "hypercare"],
-      see: "design#t-crm design#t-golive design#t-migrate",
+      terms: ["field-map", "data-migration-validation", "user-acceptance-test", "cutover", "hypercare", "pivot", "xlookup"],
+      see: "design#t-crm design#t-golive design#t-migrate bi#t-sql",
       what: "You take a customer from the signed contract to daily use: plan, data, connections, training, going live. The titles are implementation analyst, consultant, specialist or engineer. The work is close to forward deployed work, with more planning and less new code.",
+      why: "For implementation engineers, consultants and specialists, a case study, take-home or work sample is in the interviews of 12 of 24 employers, and 7 of the 24 have you present a case or a topic. A mock customer call is rarer, at 3 of 24. For implementation analysts, a SQL test is in the interviews of 6 of 8 employers, and an Excel test in 4 of 8. [[tally_fde]] Most of this comes from short excerpts of reviews, many of them old, so read each number as a lower limit.",
       table: {
         head: ["Stage", "What they ask about it"],
         rows: [
@@ -728,7 +729,23 @@
           ["Going live", "What do you do if it fails on the first morning?"]
         ]
       },
-      more: ["**Why this tag.** We found few reports for these jobs, so the evidence is thin. The best picture comes from one take-home for a job in professional services: a kickoff call with a played customer, a written recap, a build, and a call to show the result. We found it in a private person's account, so we do not name or link it. MeridianLink says that its video interview may include an exercise for the job. [[meridian]] Agave prints a mock onboarding call of 30 minutes, with a team member as the customer. [[agave]]"],
+      more: [
+        "**Our count, by title.** Reports for 8 analyst employers and for 24 employers of implementation engineers, consultants and specialists. The title changes the interview more than the company does. [[tally_fde]]",
+        { head: ["What the interview has", "Analysts, of 8", "Engineers and consultants, of 24"], rows: [
+          ["SQL, as a test or a task", "6", "2"],
+          ["Excel, as a test", "4", "0"],
+          ["A case study, take-home or work sample", "0, but MeridianLink may add an exercise", "12"],
+          ["Presenting a case or a topic you pick", "0", "7"],
+          ["A recruiter screen", "3", "11"],
+          ["Behavioral questions", "2", "6"],
+          ["A mock customer call", "0", "3"],
+          ["A paid day or a day of shadowing", "0", "2"],
+          ["Questions on mapping data, going live or troubleshooting", "0", "0"]
+        ] },
+        "**What employers print.** Ashby gives a take-home, then a 30-minute deep dive on it with two implementation specialists. [[ashby_impl]] In 2 of its 4 postings it also has a 60-minute mock customer call. [[ashby_spec tally_fde]] Agave prints a mock onboarding call of 30 minutes, with a team member as the customer. [[agave]] MeridianLink says that its video interview may include an exercise for the job. [[meridian]]",
+        "**The job and the interview differ.** Postings name mapping data, going live and troubleshooting often, but no report for these titles asks about them. [[tally_fde]] Learn them for the job, and practice the case, the test and the call for the interview.",
+        "**One take-home in full.** One take-home for a job in professional services had four parts: a kickoff call with a played customer, a written recap, a build, and a call to show the result. We found it in a private person's account, so we do not name or link it."
+      ],
       breaks: [
         "Starting with the software and not with the customer's day.",
         "No plan for wrong or missing data.",
@@ -736,6 +753,8 @@
         "Hiding a delay until the last week."
       ],
       checks: [
+        "For an analyst title, take a timed SQL test and an Excel test at home: joins and grouping, a pivot table, a lookup, splitting text and fixing dates. Give each about 15 minutes.",
+        "For an engineer or consultant title, practice a case: read it, plan it, and present it in 10 minutes, then take questions.",
         "Write a one-page plan for a made-up customer: five stages, who does what, and one test for each stage.",
         "Practice the recap. Half a page after a call: what we agreed, what does not fit together, what happens next.",
         "Prepare the check for moved data: count the rows, add up one amount, and open ten records by hand."
@@ -757,17 +776,23 @@
       terms: ["deployment-strategist", "problem-statement", "work-and-waiting-time"],
       see: "design#t-kinds design#t-agents",
       what: "You find out where a customer should use the product, prove that it pays, and get people to use it. There is less code than in a forward deployed job, and more presenting to leaders.",
+      why: "The job is newer and rarer. Mistral prints its steps. [[mistral_jobs]] Palantir prints none for its deployment strategists, only a timeline for students and new graduates, so most of what we know rests on candidate reports and prep sites. [[pal_students tally_fde]] The rounds are close to those for forward deployed engineers: a vague problem, a talk and a customer. If you apply to Palantir or to one of its partner firms, treat it as More important.",
       table: {
-        head: ["Employer", "What people report"],
+        head: ["Employer", "What is printed or reported"],
         rows: [
-          ["Palantir", "A talk about motivation, a vague problem, a new query language or a data case [[pf_pal]]"],
+          ["Palantir, printed for students and new graduates", "A coding test on HackerRank, a 30-minute recruiter chat, a 30 to 45 minute technical interview with an engineer, then two one-hour interviews, learning and decomposition, and a hiring manager interview based on them [[pal_students]]"],
+          ["Palantir, reported for strategists", "A talk about motivation, a vague problem, a new query language or a data case [[pf_pal]]. Lately some candidates build a demo in Foundry at home and record a short video about it. A prep guide calls this recent and not universal [[ac_palds tally_fde]]"],
+          ["Palantir's partner firms", "Firms that deliver Foundry projects, such as Unit8, use the title too, and run their own interviews [[unit8]]. The two reports that we found had live coding or a build in Foundry [[tally_fde]]"],
           ["Sierra", "Values, a take-home that you present, a talk about designing an agent, the hiring manager [[ac_sierra]]"],
           ["Cursor", "Teach a large group with a live demo, then defend the result of a pilot to executives. No coding [[ac_cursor]]"],
           ["OpenAI", "Fast questions on product and project decisions, then a presentation [[c_oaids]]"],
           ["Mistral, printed", "Most 2026 postings: 45 minutes on business sense, 60 minutes deep on LLMs, a panel on work that you prepare at home, a 30 minute value talk, then references. One Palo Alto posting for physics uses the panel for a customer meeting to play and a use case to scope [[mistral mistral_jobs]]"]
         ]
       },
-      more: ["**Why this tag.** The job is newer and rarer. Mistral prints its steps, but Palantir prints none for its deployment strategists, so most of what we know rests on candidate reports and prep sites. [[mistral_jobs]] The rounds are the same as for forward deployed engineers: a vague problem, a talk and a customer."],
+      more: [
+        "**Foundry is Palantir's data platform.** A posting titled Foundry deployment strategist is usually at a partner firm, not at Palantir. Unit8's posting for the United States asked for deep hands-on skill in Foundry and in AIP, Palantir's AI platform. [[unit8]]",
+        "**Pay.** Palantir's own postings in Chicago pay deployment strategists $110,000 to $170,000 a year, and forward deployed software engineers $135,000 to $200,000. Both may add restricted stock. [[pal_ds_pay pal_fdse_pay]] Unit8's posting paid $130,000 to $180,000 before it was removed in October 2026. [[unit8]]"
+      ],
       breaks: [
         "Talking about the technology to people who asked about money.",
         "A result with no \"before\". Nobody can tell what changed.",
@@ -776,7 +801,8 @@
       checks: [
         "Prepare one example of a pilot result with before, after, cost, and what else could explain it.",
         "Teach something to a group of three or more people, and ask them what was unclear.",
-        "Write one page for an executive: the result, the decision that you want, the risk."
+        "Write one page for an executive: the result, the decision that you want, the risk.",
+        "For Palantir or a partner firm, be ready to build a small thing in Foundry and to show it in a short recorded video. Partner firms test the hands-on work that their client projects need. [[tally_fde]]"
       ],
       next: [
         { q: "\"How do you get people to use it?\"", a: "Start with one team that wants it. Let them show it to the others." },

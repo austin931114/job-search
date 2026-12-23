@@ -188,7 +188,7 @@ window.PATHS = {
 
     { id: 'gtm', name: 'GTM engineer', short: 'GTM engineer', role: 'solutions',
       match: 'gtm engineer|go-to-market engineer|\\bgtme\\b|gtm (systems|automation|data) engineer',
-      also: ['GTM Engineer', 'Founding GTM Engineer', 'Go-to-Market Engineer'],
+      also: ['Founding GTM Engineer', 'Go-to-Market Engineer', 'GTM Systems Engineer'],
       about: 'You build the systems that find possible customers, add facts about them, rank them and reach them, often with Clay, APIs and AI. At Clay the same title is also a customer-facing technical seller: for that job, use the solutions engineer sheet as well.',
       sure: 'Counted in 8 startup postings that print their steps, and in the postings of 20 employers. None of the 8 has a mock discovery call or a product demo. No loop from a large company was found. (Research note 36)',
       rounds: [

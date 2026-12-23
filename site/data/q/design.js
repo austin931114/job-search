@@ -519,7 +519,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "design"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "q": "An assistant answers questions from company documents. Some files are only for the finance team. Where do you apply this rule?",
     "o": [
@@ -543,7 +544,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-design:q16"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -587,7 +589,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "design"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "q": "A clinic wants your AI assistant. The questions can contain health data. What do you check first?",
     "o": [
@@ -611,7 +614,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-design:q18"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -927,7 +931,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "design"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "q": "Mechanics ask an assistant about \"bolt AX-4471\", and it answers with another bolt. The right page exists, but it was not among the passages. What do you change first?",
     "o": [
@@ -951,7 +956,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-design:q28"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -961,7 +967,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "design"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "q": "A company wants to sort incoming invoices, read five fields, check them against the order, and book them. The steps are always the same. What fits best?",
     "o": [
@@ -985,7 +992,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-design:q29"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -995,7 +1003,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "design"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "q": "An AI agent may pay back money. Above $100, a person must agree. Where does this rule belong?",
     "o": [
@@ -1019,7 +1028,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-design:q30"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -1029,7 +1039,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "design"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "q": "An agent calls the same search tool again and again with the same words. The bill grows. What should the design have?",
     "o": [
