@@ -401,7 +401,21 @@ window.SUBJECTS = [
     { id: 'capex', name: 'Capex, opex and budget tracking', can: 'Tag spending as capital or operating, and explain a budget variance and an accrual.',
       read: 'pm-capex', q: 'cost-13 cost-14' },
     { id: 'procore', name: 'Procore administration', can: 'Set up permissions templates by role, and find out why a user cannot see a tool.',
-      read: 'pm-procore', q: 'cost-15 cost-16' }
+      read: 'pm-procore', q: 'cost-15 cost-16' },
+    { id: 'pm-sysdesign', name: 'TPM system design prompts', can: 'Design a counting, booking, feed, alerting or elevator system, then say what fails, how fast it is and how you roll back.',
+      read: 'pm-sysdesign', also: 'design#structure design#clarify design#numbers design#queue design#idempotency design#cache design#golive design#ownproject design#debug', links: [['The design round guide', 'interview.html?guide=design']] },
+    { id: 'pm-forecast', name: 'Cost forecasting, billing and month-end', can: 'Forecast the final cost bottom-up, work out over and under billing, price a delay, and close the month.',
+      read: 'pm-forecast', also: 'pm-cost pm-changes', q: 'cost-17 cost-18 cost-19 cost-20 cost-21 cost-22 cost-23', ex: 'pm-c01' },
+    { id: 'pm-commissioning', name: 'Commissioning: tests, failures and turnover', can: 'Turn a sequence of operations into a test script, sort out a failed test, and hand over with work still open.',
+      read: 'pm-commissioning', also: 'pm-dcbuild', q: 'dc-15 dc-16 dc-17 dc-18' },
+    { id: 'pm-techbasics', name: 'Technical basics for TPM interviews', can: 'Answer the impedance, master data, stored procedure, cloud model and threat model questions some TPM loops add.',
+      read: 'pm-techbasics', links: [['Monitoring, targets and alerts', 'subject.html?id=monitoring'], ['What happens when you open a website', 'subject.html?id=open'], ['SQL', 'subject.html?id=sql'], ['Algorithm puzzles and small functions', 'subject.html?id=code-puzzle']] },
+    { id: 'program-sense', name: 'Program sense: plan from a vague brief', can: 'Turn a one-line brief into goals, workstreams, phases, metrics and risks, and take hardware from concept to production.',
+      read: 'pm-sense' },
+    { id: 'pm-implement', name: 'Implementation delivery: test, go live, hand over', can: 'Answer UAT with open defects, set go or no-go criteria, run hypercare, and present an onboarding plan.',
+      read: 'pm-implement', also: 'se#impl design#golive design#migrate' },
+    { id: 'pm-capital', name: "The owner's side of capital projects", can: 'Say who signs what on a capital project, explain MEP, plan work in an occupied building, and run closeout to final payment.',
+      read: 'pm-capital', also: 'pm-changes pm-cost' }
   ] },
 
   { id: 'dc', name: 'Data centers and hardware', list: [
