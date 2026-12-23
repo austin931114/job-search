@@ -42,22 +42,22 @@ Typical: 3 to 5 conversations over about 4 weeks to 2 months for experienced hir
 - The form asks required yes or no disclosure questions (past US government work; ties to a non-US government official or a state-owned company) and does not say how answers are used (as of 2026-12-23; [1]). They read like conflict-of-interest screening, not eligibility rules [inference]; if asked, answer plainly.
 
 ### Hiring manager (More important)
-- Reported: a software engineer loop (interviewed July 2024, posted 2025) began with an online hiring manager interview; wording not reported ([19]) [candidate reports only]. A 2014 report describes being drilled on the architecture of your most complex system (older; [24]) [candidate reports only]. Follow-up depth: why this design, then what broke, then how you knew, then what you would change [inferred from those reports].
+- Reported: a software engineer loop (Herndon, interviewed July 2024) began with an online hiring manager interview; wording not reported ([19]) [candidate reports only]. A 2014 report describes being drilled on the architecture of your most complex system (older; [24]) [candidate reports only]. Follow-up depth: why this design, then what broke, then how you knew, then what you would change [inferred from those reports].
 - Likely questions [inferred from JD]: walk through the Kubernetes platform you ran; onboard a new engineer to an internal AI platform and remove access when they leave; what goes into a runbook; how you work inside change windows; how you report risks.
 - Stories: [Capacity] Platform capacity at Volvo Cars (the system to be drilled on); [Automation] Validation automation at Stampin' Up! (50% less validation time); [Deployment] Cancer-detection model on AWS.
 
 ### Technical rounds (More important)
-- Reported: how DNS works (intern, interviewed 2022; [18]); how a resolver works (2016; [24]) and how name resolution works (2020; [31]); about an hour of networking questions, BGP among them, from a senior engineer (DDoS engineer, 2016, older; [22]); a coding round, then a pull request review for tests, design patterns and passwords in plain text (data engineer, Fribourg, 2026; [31]); network security and Linux basics (security engineer, Reston, 2026; [31]) [candidate reports only]. Follow-up depth past basics: not reported.
+- Reported: how DNS works (intern, 2022; [18]); how a resolver works (older reports; [24]); about an hour of networking questions from a senior engineer (about 2016, older; [22]) [candidate reports only]. Not re-read (blocked): a 2026 Fribourg data engineer loop with a coding round and a pull request review for production readiness, and a 2026 Reston security engineer screen on network security and Linux basics ([31]). Follow-up depth past basics: not reported.
 - What they probe [inferred from JD]: Linux administration and production troubleshooting; Kubernetes and containers; Ansible; source control and CI/CD; foundational networking and access controls ([1]). The sister posting's house stack: bare-metal clusters across data centers, monthly patching in change windows, GitOps, Kyverno admission policies, Prometheus, Grafana and Splunk (as of 2026-12-23; [3]).
 - Likely chains [inferred from JD]:
   - "A pod asking for a GPU is stuck Pending": what the scheduler needs to see on the node; the node shows no GPUs, so check the driver, the device plugin and the node's logs; fix every node without touching each one (Ansible).
   - "Your playbook changes a file on every run": why that is a problem (idempotency); test it first (check mode, a test group); take it through the change window.
   - "A service will not start after patching": `systemctl status`, `journalctl`; SELinux denies it; roll back inside the window.
 - Elsewhere, 2025 and 2026 SRE loops favored troubleshooting real incidents and reviewing a pull request over live coding ([28]).
-- Timed algorithm test: no reports either way for SRE. Software and intern loops: an easy round, then an easy to medium round (2024; [20]); a resume-based technical round, then harder technical rounds (intern, 2025; [21]); general AI questions, then easy to medium problems in 30 minutes (intern, 2026; [31]); Codility, three problems in 90 minutes (2015, older; [26]) (format only) [candidate reports only]. The posting desires Python or Bash ([1]).
+- Timed algorithm test: no reports either way for SRE. Software and intern loops: an easy round, then an easy to medium round (2024; [20]); a Java framework question, then an easy to medium problem (intern, 2025; a search summary that may mix up two reviews; not re-read: blocked; [21]); Codility, three problems in 90 minutes (2015, older; [26]) (format only) [candidate reports only]. The posting desires Python or Bash ([1]).
 
 ### Director (Less important)
-- Reported: the 2024 software loop and the 2016 DDoS engineer loop ended with a director; the older one mixed technical and behavioral questions ([19], [22]) [candidate reports only]. An April 2021 Blind thread is titled as a system design final (role not shown; [25]). Follow-up depth: not reported.
+- Reported: the July 2024 software loop and the about-2016 loop ended with a director; the older one mixed technical and behavioral questions ([19], [22]) [candidate reports only]. An April 2021 Blind thread is titled as a system design final (role not shown; [25]). Follow-up depth: not reported.
 - Prepare: ownership and judgment stories, and a light design question, such as rolling a change across a fleet.
 
 ## Values and the behavioral round (Less important)
@@ -108,7 +108,7 @@ Missing from the site:
 - Change management for platform work: `it-desk` now covers change windows, approvals and a rollback plan, for IT desk changes ("Tickets, priorities and changes"); patch cycles, and the same steps for a platform, are still missing ([3]).
 - Bare-metal Kubernetes upkeep: `k8s` now has version upgrades ("Drains, upgrades and disruption budgets") and when to restore etcd from a snapshot (a follow-up in "Pods, Deployments and what happens after apply"); certificate rotation and admission policies such as Kyverno are still missing ([3]).
 - Access lifecycle for an internal platform: onboarding, access reviews, offboarding ([1]). The site has onboarding and offboarding only for company apps with single sign-on, in the case "Five thousand people, one sign-in" (`design-access`), and `ind-sec` only names access reviews as audit evidence.
-- Reviewing a pull request for production readiness (tests, design, secrets), which a 2026 Verisign data engineer loop used ([31]).
+- Reviewing a pull request for production readiness, which SRE loops elsewhere now favor over live coding ([28]).
 - Registry and root zone primer: registry versus registrar (the site covers registrars only as where name servers are set, and `ind-sec` the registry's fee for each name), the root zone maintainer, KSK and ZSK, and the 2026 KSK rollover ([14], [15]).
 
 ## Gaps and how to answer them (Less important)
@@ -119,7 +119,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-All read 2026-12-23 unless stated; Glassdoor reports were read in full from the list pages ([31]).
+All read 2026-12-23 unless stated; Glassdoor pages were read as search summaries.
 
 1. Verisign (Greenhouse), "Site Reliability Engineer - AI Platform", Req ID 7889, https://job-boards.greenhouse.io/verisign/jobs/8010830003, and its API record with the form, https://boards-api.greenhouse.io/v1/boards/verisign/jobs/8010830003?questions=true; first published 2026-10-27, updated 2026-11-30. employer page
 2. Repository file: career-data/reports/039-verisign-2026-12-18.md (evaluation report, 2026-12-18). other
