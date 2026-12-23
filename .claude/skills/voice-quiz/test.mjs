@@ -141,7 +141,7 @@ ok('a sure wrong answer is named at the end with the right option, and the links
   const wrong = 'ABCDEFGHIJ'[item.order.findIndex((i) => q.a.indexOf(i) < 0)];
   const fb = quiz(['answer', wrong, '--sure'], env);
   assert.match(fb, /^WRONG, although you were sure/m);
-  assert.match(fb, /Progress: 1 of 1 questions, then 1 missed to ask again\./);
+  assert.match(fb, /Progress: 1 of 1 question, then 1 missed to ask again\./);
   const out = quiz(['end'], env);
   assert.match(out, /Wrong although sure/);
   assert.ok(out.indexOf('- ' + q.id + ': the answer is "') >= 0, out);
