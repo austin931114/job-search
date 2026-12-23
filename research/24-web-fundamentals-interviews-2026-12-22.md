@@ -1801,7 +1801,7 @@ The first ten rest mostly on the posting count and the two employer guides. The 
 19. **OpenID Connect and JWT checks** (JWT 1). Ready when you can decode a token and list what to verify.
 20. **Caching headers** (3). Ready when you can explain no-cache, no-store, private, ETag and Vary.
 
-**Leave for later.** SCIM, unless you apply to an identity or enterprise software company. Server-sent events, unless you apply to an LLM API company. The new HTTP QUERY method.
+**Leave for later.** SCIM, unless you apply to an identity or enterprise software company. Server-sent events, unless you apply to an LLM API company. The HTTP QUERY method, a safe request with a body, which became RFC 10008 in June 2026 ([RFC 10008][rfc10008]).
 
 **Not covered here.** Kubernetes and Docker (23 of 47) and cloud platforms (25 of 47) are named more often than most web topics. [Guide 23](23-containers-and-pipelines-2026-12-22.md) covers containers, [guide 22](22-database-troubleshooting-2026-12-22.md) covers databases and SQL problems, and [guide 20](20-light-system-design-2026-12-22.md) covers designing with webhooks, queues and retries.
 

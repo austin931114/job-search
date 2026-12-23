@@ -20,7 +20,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: not published. The two reports show at least 4 steps after the application, and a possible values talk would make 5; time to offer not reported; one candidate waited more than two weeks between steps (as of 2025-12; [15], [16]) [candidate reports only, 2].
+Typical: not published. Together the two reports show at least 4 steps after the application ([15], [16]), and a possible values talk would make 5 [inferred from JD]; time to offer not reported; one candidate waited more than two weeks between steps (as of 2025-12; [15]) [candidate reports only, 2].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -128,7 +128,7 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- Support work on container issues (critical, partial; [3]): the tools match; the gap is the support role itself. Before the screen, pull a few public Chainguard images, break and fix them (no shell, a non-root user, a missing library, a -dev multi-stage build), and describe it as practice, not job experience.
+- Support work on container issues (critical, partial; [3]): the tools match; the gap is the support role itself. Before the screen, pull a few public Chainguard images, break and fix them (no shell, a non-root user, a missing library, a -dev multi-stage build), and describe it as practice, not job experience. The report also suggests a one-page case study: move a small Python app to a Chainguard image, scan both images with a free scanner, and write up what broke and how you fixed it ([3]).
 - 3+ years supporting enterprise customers (high, partial; [3]): no support title; client-facing work since August 2023; at Volvo Cars you built the classifier that cut support processing time 90% and a chatbot that answers support requests. Give the honest count.
 - 3+ years with Linux, Docker and Kubernetes (high, partial; [3]): about 1 year 7 months of Kubernetes and Helm at Volvo Cars, plus Docker and Linux across roles. Review image pull and signature failures, `imagePullSecrets`, debugging images without a shell, and Helm value overrides.
 - On-call (missing; [3]): a willingness question, not a skill gap. You decide; ask how often it comes around and whether it is paid.

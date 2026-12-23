@@ -26,7 +26,7 @@ Typical: a recruiter or phone screen, then one or two interviews; the interview 
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Online assessment | Only if the posting needs one; the link comes right after you apply | Nobody | Not reported for project manager jobs | [2] employer page |
 | 2 | Recruiter or phone screen | Phone | Talent Acquisition recruiter | Qualifications, interest, schedule | [1] [2] employer pages; [10] candidate reports |
-| 3 | Panel interview | Microsoft Teams or in person; "multiple rounds" possible | Hiring manager and hiring team; in the 2024 report, the hiring manager and a neutral person from another department | Behavioral questions on prioritizing, conflict and delivery | [1] [2] employer pages; [10] [candidate reports only, 4 of 8] |
+| 3 | Panel interview | Microsoft Teams or in person; "multiple rounds" possible | Hiring manager and hiring team; in the 2024 report, the hiring manager and a neutral person from another department | Behavioral questions on prioritizing, conflict and delivery | [1] [2] employer pages; [10] [candidate reports only, 5 of 8] |
 | 4 | Offer and background check | Verbal offer, then a letter by email; check of employment, education, criminal and credit history | Recruiter, onboarding team | Not a test | [2] employer page |
 
 Case, take-home or tool test: not reported.
@@ -42,7 +42,7 @@ Case, take-home or tool test: not reported.
 - Follow-up depth: not reported.
 
 ### Panel interview (More important)
-- What they probe (the posting, as summarized in report 054): schedules, budgets, risk, stakeholder communication, MS Project or Smartsheet, PMP preferred, at an entry to mid level working "under the guidance of senior project managers" (as of 2026-12-21; [4]). A Navy Federal security and fraud project manager posting uses the same phrase and lists Smartsheet and MS Project (as of 2026-07; [11]).
+- What they probe (the posting, as summarized in report 054): schedules, budgets, risk, stakeholder communication, MS Project or Smartsheet, PMP preferred, at an entry to mid level working "under the guidance of senior project managers" (as of 2026-12-21; [4]). A Navy Federal security and fraud project manager posting uses the same phrase and lists Smartsheet and MS Project (date not shown; [11]).
 - Questions reported, paraphrased:
   - How do you prioritize tasks? (as of 2024-09; [10]) [candidate reports only, 1 of 8]
   - What would you do if you could not finish a project on time because you were waiting on someone else's work? (as of 2014; [10]) [candidate reports only, 1 of 8] [2014 source; the panel style matches 2024 reports]
@@ -82,7 +82,7 @@ Case, take-home or tool test: not reported.
 2. Which tool is the standard, MS Project or Smartsheet, and who keeps the templates? [4] [11]
 3. How do projects report status to sponsors, and how often? [inferred from JD]
 4. When a date slips, how does the team weigh member impact against scope and cost? ["We Put Members First", [3]]
-5. What is the path from this role to a more senior project manager, and does Navy Federal support the PMP? [PMP preferred, [4]; internal mobility in the FAQ, [2]]
+5. What is the path from this role to a more senior project manager, and does Navy Federal support the PMP? [PMP preferred, [4]]
 
 ## Site topics to study for this job (More important)
 
@@ -115,12 +115,12 @@ Missing from the site: Smartsheet and MS Project basics (task lists, dependencie
 
 1. Navy Federal Careers, "Your Guide to Interview Success", https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/interview-guidance, no date shown, read in a browser 2026-12-23. employer page
 2. Navy Federal Careers, "FAQs", https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs, no date shown, read in a browser 2026-12-23. employer page
-3. Navy Federal, "About Navy Federal", https://www.navyfederal.org/about.html, no date shown, read 2026-12-23. employer page
+3. Navy Federal, "About Us", https://www.navyfederal.org/about.html, no date shown, read 2026-12-23. employer page
 4. This repository, evaluation report 054 (summary of the posting for job 35513, posted 2026-12-18, closed 2026-12-21), ../reports/054-navy-federal-pm-2026-12-21.md, read 2026-12-23. other
 5. Navy Federal, public job feed query for job 35513, https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=%2235513%22,siteNumber=CX_1001, returned no record, read 2026-12-23. employer page
-6. Navy Federal, "2025 Annual Report Shows Navy Federal on Sound Financial Ground", https://www.navyfederal.org/about/press-releases/2026-press-releases/Annual-Report-2026.html, 2026-05-12, read 2026-12-23. employer page
+6. Navy Federal, "Annual Report 2026" (press release on the 2025 annual report), https://www.navyfederal.org/about/press-releases/2026-press-releases/Annual-Report-2026.html, 2026-05-12, read 2026-12-23. employer page
 7. Navy Federal, "2026 Press Releases", https://www.navyfederal.org/about/press-releases/2026-press-releases/, read 2026-12-23. employer page
-8. Virginia Business, "Banking and finance 2026: Dietrich Kuhlmann", https://virginiabusiness.com/banking-finance-2026-dietrich-kuhlmann/, 2026-08-30, read 2026-12-23. news
-9. CFPB, "Navy Federal Credit Union (overdraft, 2024)" enforcement action, https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union-overdraft-2024/, order terminated 2025-07-01, read as a search summary 2026-12-23. news
+8. Virginia Business, "Banking and finance 2026: Dietrich Kuhlmann" (title taken from the page address), https://virginiabusiness.com/banking-finance-2026-dietrich-kuhlmann/, 2026-08-30, read 2026-12-23. news
+9. CFPB, "Navy Federal Credit Union" (enforcement action, overdraft, 2024), https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union-overdraft-2024/, order terminated 2025-07-01, read as a search summary 2026-12-23. news
 10. Glassdoor, "Navy Federal Credit Union Interview Questions", https://www.glassdoor.com/Interview/Navy-Federal-Credit-Union-Interview-Questions-E7281.htm, 8 reports used (2014 to 2025), read as search summaries 2026-12-23 (the page itself could not be opened). candidate report
-11. The Muse, Navy Federal "DoW SkillBridge Fellowship, Project Manager (Security and Fraud)" posting, https://www.themuse.com/jobs/navyfederalcreditunion/dow-skillbridge-hoh-fellowship-project-manager-security-fraud, posted 2026-07, read as a search summary 2026-12-23. employer page
+11. The Muse, Navy Federal SkillBridge fellowship posting for a Project Manager in Security and Fraud (job title taken from the page address), https://www.themuse.com/jobs/navyfederalcreditunion/dow-skillbridge-hoh-fellowship-project-manager-security-fraud, date not shown, read as a search summary 2026-12-23. employer page

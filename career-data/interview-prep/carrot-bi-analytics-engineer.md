@@ -38,7 +38,7 @@ Typical: 4 steps after the application, about 3 hours of live time; time from ap
 
 ### Recruiter screen (Less important)
 - What they probe: not reported. Likely why Carrot's mission, remote setup and pay [inferred from JD].
-- Pay: the application recorded no pay answer ([3]); the posted base is $98,000 to $125,000 plus equity, with no bonus (as of 2026-11-19; [1]).
+- Pay: the form answers recorded in the evaluation report include no pay figure ([3]); the posted base is $98,000 to $125,000 plus equity, with no bonus (as of 2026-11-19; [1]).
 - Ask what the performance task looks like, and where it falls in the order.
 
 ### Hiring manager interview (More important)
@@ -77,7 +77,7 @@ Typical: 4 steps after the application, about 3 hours of live time; time from ap
   - Spring 2026: a pelvic floor therapy partnership with Origin (2026-04-30; [11]); OB/GYN visits for rural members (May 2026; [12]); Sprints widened to menopause and metabolic care (2026-05-14; [18]).
   - 2026-12-01: Good Answers, an AI agent that finds and grades clinical evidence, starting with pregnancy and postpartum ([16], [17]).
   - No funding round, acquisition or layoff was found for 2025 or 2026 (as of 2026-12-23).
-- Funding: about $114.9M in all through a Series C, per CB Insights ([21]); Healthcare Brew gives only a loose figure ([13]).
+- Funding: about $114.9M in all through a Series C, per CB Insights ([21]); Healthcare Brew says "tens of millions" ([13]). The two figures do not match.
 - Business climate: the COO said tariffs hit some manufacturing clients, and federal policy changes made customers unsure (as of 2026-03-16; [13]).
 - Competitors and market context: not reported.
 
@@ -116,7 +116,7 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- dbt (nice to have, missing; [3]): "I have not used dbt. My SQL work already has tests and documentation: my Great Expectations checks at Stampin' Up! cut validation time 50%. dbt is SQL plus tests and docs, so I would learn it fast." Read up on dbt models, tests, sources and docs before the panel.
+- dbt (nice to have, missing; [3]): "I have not used dbt. My SQL work already comes with tests: at Stampin' Up! I cut validation time 50% with automation scripts and Great Expectations data quality checks. dbt is SQL plus tests and docs, so I would learn it fast." Read up on dbt models, tests, sources and docs before the panel.
 - Healthcare or regulated data (nice to have, missing; [3]): the closest is cybersecurity vulnerability (CVE) data at CrowdStrike. "I have not worked with health data. I would follow your rules on grouped, de-identified reporting from day one."
 - BI tools (partial; [3]): Tableau is in your skills, and you built KPI dashboards for Aden; no Looker, DOMO or Power BI. The posting never names Carrot's tool, so ask.
 - The 60-minute performance task (flag; [3]): practice a timed SQL and short write-up exercise.

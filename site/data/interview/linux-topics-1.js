@@ -163,7 +163,7 @@
       ],
       deep: [
         "**What is in `/etc/passwd`, and what is in `/etc/shadow`?** `/etc/passwd` has the user name, the number (UID), the home folder and the shell. Everybody can read it. The password hashes (scrambled passwords) are in `/etc/shadow`, which normal users can't read. [[x-passwd5 n-shadow]]",
-        "**Why do you edit the sudo rules with `visudo`?** It checks the file before it saves it. A mistake in the wrong line can take away your own sudo rights. In sudo before version 1.9.3, one mistake stopped it for everybody. [[x-visudo s-sudoers]]"
+        "**Why do you edit the sudo rules with `visudo`?** It checks the file before it saves it. A mistake in the wrong line can take away your own sudo rights. In the original sudo before version 1.9.3, one mistake stopped it for everybody. Amazon Linux 2023 has the original sudo, newer than 1.9.3. Ubuntu 26.04 runs sudo-rs by default, a rewrite in Rust with its own version numbers, so this rule does not tell you how it behaves there. The original is still available as `sudo.ws`. [[x-visudo s-sudoers w-alami u-rel2604 u-sudors]]"
       ],
       q: "You added a user to a group, but they still can't open the shared folder. Why?",
       a: "The most likely reason is that the user has not logged in again. The groups are read at login, so an open session keeps the old list. I compare two commands. id with the user name shows the groups in the system, and id alone, in the user's session, shows what the session really has. If they are different, a new login fixes it. If both show the group, I check the folder. Does the group own it, and does it have r and x there? And can this user enter every folder above it? That needs x, for the user, for one of their groups or for all others. I did this kind of support at Volvo Cars. We had a data platform with more than 1,000 users, and I helped people with sign-in and group access. Many of them were not comfortable with the terminal, so I know how important clear steps in plain words are.",
@@ -201,7 +201,7 @@
       breaks: [
         "In enforcing mode (the mode that blocks), a service gets `Permission denied` although owner and rights are correct. [[x-selinux8]]",
         "A file has the wrong label for its place. `restorecon` sets the default label again. [[x-restorecon]]",
-        "Amazon Linux 2027, which is only a preview now, blocks by default. A service that works on 2023 can fail there. [[al27-compare]]",
+        "Amazon Linux 2027 blocks by default. It has been a preview since September 3, 2026, with no release date as of December 2026. A service that works on 2023 can fail there. [[al27-compare al27-news]]",
         "Somebody switches SELinux off to fix one error. That removes the protection for all services."
       ],
       cmds: [

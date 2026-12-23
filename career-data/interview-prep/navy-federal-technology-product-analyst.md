@@ -14,7 +14,7 @@
 - The posting is open until 2027-01-06 (as of 2026-12-23; [4]). The job is half business analyst, half hands-on engineer for Enterprise Data Governance: requirements from data stewards, plus Python and SQL code for data quality, metadata, lineage and automation (as of 2026-12-22; [4]).
 - What decides it: a recruiter screen, then interviews with the hiring manager and team, often a panel of three or four that mixes technical and behavioral questions (as of 2026-12-23; [1] [2]; 2025 reports in [11]) [candidate reports only, 3 of 7].
 - Practice this: write SQL that finds duplicate and orphan member records, turn it into a data quality rule with a threshold, and explain to a data steward in plain words what fails and who fixes it.
-- Biggest gaps (report 086): the posting says typically 5 to 8 years, and names Ataccama, Alation, Collibra, Unity Catalog, Erwin and Hackolade. Honest answer: give your years as they are, show the governance work inside your pipeline jobs (validation, standard definitions, lineage of a broken number), and say which tools you have not used.
+- Biggest gaps (report 086; [14]): the posting says typically 5 to 8 years, and names Ataccama, Alation, Collibra, Unity Catalog, Erwin and Hackolade. Honest answer: give your years as they are, show the governance work inside your pipeline jobs (validation, standard definitions, lineage of a broken number), and say which tools you have not used.
 - Rule for every round: Navy Federal asks candidates to avoid AI tools or other outside help during interviews (as of 2026-12-23; [1]).
 - "Why us": the job protects "sensitive and Navy Federal member data" and makes it trustworthy for more than 15 million members (as of 2026-12-22; [4]; as of 2026-05; [5]).
 
@@ -30,7 +30,7 @@ Typical: a recruiter screen and one to three interviews; the interview stage "ca
 | 4 | Panel | Teams or on site in Vienna; "multiple rounds" possible | Hiring manager and team; 3 or 4 people in reports | Technical and behavioral, mixed | [1] [2] employer pages; [11] [candidate reports only, 3 of 7] |
 | 5 | Offer and background check | Verbal offer, then a letter by email; check of employment, education, criminal and credit history | Recruiter, onboarding team | Not a test | [2] employer page |
 
-Coding test or take-home: none named in the posting (as of 2026-12-22; [14]); no reports either way.
+Coding test or take-home: none named in the posting (as of 2026-12-22; [4]); no reports either way.
 
 ## What each round tests, and how to prepare (More important)
 
@@ -39,7 +39,7 @@ Coding test or take-home: none named in the posting (as of 2026-12-22; [14]); no
 
 ### Recruiter screen (More important)
 - Prepare the elevator pitch the guide asks for (as of 2026-12-23; [1]).
-- Expect your years against "typically 5-8 years" and your Python, SQL and cloud data work (as of 2026-12-22; [4]). Navy Federal postings say it may fill a role at a higher or lower grade (as of 2026-12; [4]), so a lower grade may be offered. If asked about pay, give the same number you gave on the form (see the tracker note).
+- Expect your years against "typically 5-8 years" and your Python, SQL and cloud data work (as of 2026-12-22; [4]). If asked about pay, give the same number you gave on the form (see the tracker note).
 - You have applied to several Navy Federal jobs this month; be ready to say in one sentence why this one fits [inferred from the tracker].
 - Follow-up depth: not reported.
 
@@ -88,7 +88,7 @@ Coding test or take-home: none named in the posting (as of 2026-12-22; [14]); no
 ## Company facts (Less important; first three bullets More important)
 
 - (More important) Navy Federal is a not-for-profit credit union for the military community, founded in 1933, with more than 15 million members, a workforce of over 25,000 and 383 locations (as of 2026-05; [3] [5]).
-- (More important) The team: Enterprise Data Governance, working with business units, data stewards, data modelers and engineers; hybrid at the Vienna headquarters, Monday to Friday 8:00 to 4:30; pay range $97,100 to $143,150 (as of 2026-12-22; [4]).
+- (More important) The team: Enterprise Data Governance, working with business units, data stewards, data modelers and engineers; hybrid in Vienna, Monday to Friday 8:00 to 4:30; pay range $97,100 to $143,150 (as of 2026-12-22; [4]).
 - (More important) Why governance matters there now: in February 2026 an appeals court revived a proposed class in a lawsuit over Navy Federal's semi-automated mortgage underwriting (as of 2026-03; [10]), and Navy Federal's AI Center for Enablement is building generative AI services that depend on well-governed data (as of 2026-12-23; [13]).
 - Leadership: CEO Dietrich Kuhlmann, a retired Navy rear admiral, since 2024; assets $203.58 billion on March 31 (as of 2026-08; [8]). EVP and CIO Tony Gallardy was quoted when Navy Federal ranked No. 4 on Computerworld's 2026 Best Places to Work in IT (as of 2026-01; [6]).
 - Regulators: the CFPB's November 2024 overdraft order was terminated in mid-2025 (as of 2025-07; [9]).
@@ -138,15 +138,15 @@ Missing from the site: data governance practice and tools (catalogs such as Coll
 
 1. Navy Federal Careers, "Your Guide to Interview Success", https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/interview-guidance, no date shown, read in a browser 2026-12-23. employer page
 2. Navy Federal Careers, "FAQs", https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs, no date shown, read in a browser 2026-12-23. employer page
-3. Navy Federal, "About Navy Federal", https://www.navyfederal.org/about.html, no date shown, read 2026-12-23. employer page
+3. Navy Federal, "About Us", https://www.navyfederal.org/about.html, no date shown, read 2026-12-23. employer page
 4. Navy Federal, "Technology Product Analyst" (job 33203), https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/33203, posted 2026-12-22, ends 2027-01-06; checked in the public job feed 2026-12-23; saved copy in career-data/jds/086. employer page
-5. Navy Federal, "2025 Annual Report Shows Navy Federal on Sound Financial Ground", https://www.navyfederal.org/about/press-releases/2026-press-releases/Annual-Report-2026.html, 2026-05-12, read 2026-12-23. employer page
+5. Navy Federal, "Annual Report 2026" (press release on the 2025 annual report), https://www.navyfederal.org/about/press-releases/2026-press-releases/Annual-Report-2026.html, 2026-05-12, read 2026-12-23. employer page
 6. Navy Federal, "Navy Federal Named #4 on Computerworld's 2026 Best Places to Work in IT List", https://www.navyfederal.org/about/press-releases/2026-press-releases/best-place-to-work-in-it-2026.html, 2026-01-12, read 2026-12-23. employer page
 7. Navy Federal, "2026 Press Releases", https://www.navyfederal.org/about/press-releases/2026-press-releases/, read 2026-12-23. employer page
-8. Virginia Business, "Banking and finance 2026: Dietrich Kuhlmann", https://virginiabusiness.com/banking-finance-2026-dietrich-kuhlmann/, 2026-08-30, read 2026-12-23. news
-9. CFPB, "Navy Federal Credit Union (overdraft, 2024)" enforcement action, https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union-overdraft-2024/, order terminated 2025-07-01, read as a search summary 2026-12-23. news
-10. ABA Banking Journal, "Fourth Circuit revives class action challenging Navy Federal's mortgage lending practices", https://bankingjournal.aba.com/2026/03/fourth-circuit-revives-class-action-challenging-navy-federals-mortgage-lending-practices/, 2026-03-02, read 2026-12-23. news
+8. Virginia Business, "Banking and finance 2026: Dietrich Kuhlmann" (title taken from the page address), https://virginiabusiness.com/banking-finance-2026-dietrich-kuhlmann/, 2026-08-30, read 2026-12-23. news
+9. CFPB, "Navy Federal Credit Union" (enforcement action, overdraft, 2024), https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union-overdraft-2024/, order terminated 2025-07-01, read as a search summary 2026-12-23. news
+10. ABA Banking Journal, "Fourth Circuit revives class action challenging Navy Federal's mortgage lending practices" (title taken from the page address), https://bankingjournal.aba.com/2026/03/fourth-circuit-revives-class-action-challenging-navy-federals-mortgage-lending-practices/, 2026-03-02, read 2026-12-23. news
 11. Glassdoor, "Navy Federal Credit Union Interview Questions", https://www.glassdoor.com/Interview/Navy-Federal-Credit-Union-Interview-Questions-E7281.htm, 7 reports used, read as search summaries 2026-12-23 (the page itself could not be opened). candidate report
-12. The Muse, Navy Federal "Technology Product Analyst III" posting, https://themuse.com/jobs/navyfederalcreditunion/technology-product-analyst-iii, date not shown, read as a search summary 2026-12-23. employer page
-13. The Muse, Navy Federal "Generative AI Engineer" posting, https://www.themuse.com/jobs/navyfederalcreditunion/generative-ai-engineer, date not shown, read as a search summary 2026-12-23. employer page
+12. The Muse, Navy Federal posting for a Technology Product Analyst III (job title taken from the page address), https://themuse.com/jobs/navyfederalcreditunion/technology-product-analyst-iii, date not shown, read as a search summary 2026-12-23. employer page
+13. The Muse, Navy Federal posting for a Generative AI Engineer (job title taken from the page address), https://www.themuse.com/jobs/navyfederalcreditunion/generative-ai-engineer, date not shown, read as a search summary 2026-12-23. employer page
 14. This repository, evaluation report 086, ../reports/086-navy-federal-2026-12-22.md, 2026-12-22, read 2026-12-23. other

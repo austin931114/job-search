@@ -1184,7 +1184,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "gp3"
     ],
     "short": "The current General Purpose SSD volume type for EBS; every gp3 volume gets a baseline of 3,000 IOPS and 125 MiB/s, whatever its size.",
-    "more": "More IOPS and throughput can be bought separately from size, up to 80,000 IOPS and 2,000 MiB/s. There are no burst credits, so performance does not sag after a busy period.",
+    "more": "More IOPS and throughput can be bought separately from size, up to 80,000 IOPS and 2,000 MiB/s (as of December 2026). There are no burst credits, so performance does not sag after a busy period.",
     "ex": "A customer moves a 2 TiB volume from gp2 to gp3 and disk I/O gets slower. gp2 gave 6,144 IOPS (3 per GiB); gp3 starts at 3,000. They must provision at least 6,144 IOPS on gp3.",
     "vs": "gp2 performance grows with size, at 3 IOPS per GiB, and small volumes burst on credits. gp3 performance is set independently of size and costs up to 20% less per GiB.",
     "test": "gp3 has no burst credits, so it does not slow down after a busy period the way a small gp2 volume does. Changing gp2 to gp3 needs no detach; for a large gp2 volume, provision at least the IOPS it had.",
@@ -1720,7 +1720,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "AWS Lambda"
     ],
     "short": "AWS serverless compute: you upload a function, and Lambda runs it in response to events or requests, scaling automatically and billing per request and run time.",
-    "more": "The timeout defaults to 3 seconds and can be set up to 1,800 seconds (30 minutes). Memory ranges from 128 MB to 10,240 MB, and CPU grows with it. By default an account can run 1,000 executions at once per Region.",
+    "more": "As of December 2026, the timeout defaults to 3 seconds and can be set up to 1,800 seconds (30 minutes). Memory ranges from 128 MB to 10,240 MB, and CPU grows with it. By default an account can run 1,000 executions at once per Region.",
     "ex": "A function in a VPC times out calling an external API: `Task timed out after 3.01 seconds`. Functions in a VPC get no public IP address, so their private subnets need a route to a NAT gateway.",
     "vs": "EC2 is a server you keep running and patch; Lambda runs only when invoked. Longer work belongs in Step Functions, ECS or AWS Batch.",
     "test": "Work longer than the maximum timeout cannot be fixed by a quota request: move it to ECS, AWS Batch or Step Functions. In a VPC, internet access needs private subnets routed to a NAT gateway; AWS services can use VPC endpoints.",
@@ -1749,7 +1749,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Lambda Managed Instances"
     ],
     "short": "A Lambda option that runs functions on EC2 instances in your own account and VPC, which Lambda still launches, patches and scales for you.",
-    "more": "It suits steady, high-volume workloads. Unlike standard Lambda, one copy of the function can handle several requests at once. Asynchronous and most event source mapping invocations may run up to 5,400 seconds (90 minutes).",
+    "more": "It suits steady, high-volume workloads. Unlike standard Lambda, one copy of the function can handle several requests at once. As of December 2026, asynchronous and most event source mapping invocations may run up to 5,400 seconds (90 minutes).",
     "ex": "Why does a function on Lambda Managed Instances accept a 60-minute timeout for queue work, when standard functions stop at 30 minutes? The higher limit exists only there, for asynchronous and event source mapping invocations.",
     "vs": "Standard Lambda functions run on capacity AWS owns, with a 1,800-second maximum timeout. Lambda Managed Instances run on EC2 capacity in your account.",
     "test": "1,800 seconds is the maximum for standard functions. 5,400 seconds applies only on Lambda Managed Instances, to asynchronous and event source mapping invocations, except Amazon MQ and Amazon DocumentDB sources.",

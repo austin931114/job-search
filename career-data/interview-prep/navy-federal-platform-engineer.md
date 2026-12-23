@@ -11,7 +11,7 @@
 
 ## The 15-minute version (More important)
 
-- The posting stopped taking applications when it ended on 2026-12-23 (as of 2026-12-18; [4]); your application from 2026-12-18 is already in.
+- The posting stopped taking applications at the end of 2026-12-22, Eastern time (as of 2026-12-18; [4]); your application from 2026-12-18 is already in.
 - What decides it: a recruiter screen, then interviews with the hiring manager and team, often a panel of three or four mixing technical and behavioral questions (as of 2026-12-23; [1] [2]; 2025 reports in [11]) [candidate reports only, 3 of 5].
 - Practice this, out loud: "After an AKS upgrade, some pods are Pending and users get 502 errors through the ingress." Give your checks in order (events, node status, resource requests, ingress logs, DNS), what each result would mean, and how you would roll back.
 - Biggest gaps (report 040; [10]): cluster administration depth, scale numbers, Kubernetes networking and storage, RBAC, Azure DevOps, Bicep, Prometheus and Grafana. Honest answer: name the clusters you ran and at what size, only as they were, then show you know the AKS way of doing each task.
@@ -82,7 +82,7 @@ Live coding or a hands-on lab: no reports either way at Navy Federal. Take-home:
 ## Company facts (Less important; first three bullets More important)
 
 - (More important) Navy Federal is a not-for-profit credit union for the military community, founded in 1933, with more than 15 million members, a workforce of over 25,000 and 383 locations (as of 2026-05; [3] [5]).
-- (More important) The team: platform engineering for Kubernetes, preferably AKS, supporting application, infrastructure and operations teams, in Vienna or Pensacola; 2 to 5 years asked; pay range $79,200 to $124,500 (as of 2026-12; [4]).
+- (More important) The team: platform engineering for Kubernetes, preferably AKS, working with application development, infrastructure and operations teams, in Vienna or Pensacola; 2 to 5 years asked; pay range $79,200 to $124,500 (as of 2026-12; [4]).
 - (More important) Technology workplace: No. 4 among large employers on Computerworld's 2026 Best Places to Work in IT; EVP and CIO Tony Gallardy was quoted (as of 2026-01; [6]).
 - Leadership: CEO Dietrich Kuhlmann, a retired Navy rear admiral, since 2024; assets $203.58 billion on March 31 (as of 2026-08; [8]).
 - Regulators: the CFPB's November 2024 overdraft order was terminated in mid-2025 (as of 2025-07; [9]).
@@ -133,13 +133,13 @@ Missing from the site: Azure DevOps pipelines and Bicep (two passing mentions ea
 
 1. Navy Federal Careers, "Your Guide to Interview Success", https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/interview-guidance, no date shown, read in a browser 2026-12-23. employer page
 2. Navy Federal Careers, "FAQs", https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs, no date shown, read in a browser 2026-12-23. employer page
-3. Navy Federal, "About Navy Federal", https://www.navyfederal.org/about.html, no date shown, read 2026-12-23. employer page
-4. Navy Federal, "Platform Engineer" (job 33977), https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/33977, posted 2026-12-09, ended 2026-12-23; saved copy from the public job feed in career-data/jds/040 read 2026-12-23. employer page
-5. Navy Federal, "2025 Annual Report Shows Navy Federal on Sound Financial Ground", https://www.navyfederal.org/about/press-releases/2026-press-releases/Annual-Report-2026.html, 2026-05-12, read 2026-12-23. employer page
+3. Navy Federal, "About Us", https://www.navyfederal.org/about.html, no date shown, read 2026-12-23. employer page
+4. Navy Federal, "Platform Engineer" (job 33977), https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/33977, posted 2026-12-09, ended 2026-12-23 05:00 UTC; saved copy from the public job feed in career-data/jds/040 read 2026-12-23. employer page
+5. Navy Federal, "Annual Report 2026" (press release on the 2025 annual report), https://www.navyfederal.org/about/press-releases/2026-press-releases/Annual-Report-2026.html, 2026-05-12, read 2026-12-23. employer page
 6. Navy Federal, "Navy Federal Named #4 on Computerworld's 2026 Best Places to Work in IT List", https://www.navyfederal.org/about/press-releases/2026-press-releases/best-place-to-work-in-it-2026.html, 2026-01-12, read 2026-12-23. employer page
 7. Navy Federal, "2026 Press Releases", https://www.navyfederal.org/about/press-releases/2026-press-releases/, read 2026-12-23. employer page
-8. Virginia Business, "Banking and finance 2026: Dietrich Kuhlmann", https://virginiabusiness.com/banking-finance-2026-dietrich-kuhlmann/, 2026-08-30, read 2026-12-23. news
-9. CFPB, "Navy Federal Credit Union (overdraft, 2024)" enforcement action, https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union-overdraft-2024/, order terminated 2025-07-01, read as a search summary 2026-12-23. news
+8. Virginia Business, "Banking and finance 2026: Dietrich Kuhlmann" (title taken from the page address), https://virginiabusiness.com/banking-finance-2026-dietrich-kuhlmann/, 2026-08-30, read 2026-12-23. news
+9. CFPB, "Navy Federal Credit Union" (enforcement action, overdraft, 2024), https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union-overdraft-2024/, order terminated 2025-07-01, read as a search summary 2026-12-23. news
 10. This repository, evaluation report 040, ../reports/040-navy-federal-platform-2026-12-18.md, 2026-12-18, read 2026-12-23. other
 11. Glassdoor, "Navy Federal Credit Union Interview Questions", https://www.glassdoor.com/Interview/Navy-Federal-Credit-Union-Interview-Questions-E7281.htm, 5 reports used, read as search summaries 2026-12-23 (the page itself could not be opened). candidate report
 12. This repository, study sheet "DevOps, SRE or platform engineer", ../../site/prepare.html?job=devops (12 reports at other employers, research notes 23 and 30), read 2026-12-23. other

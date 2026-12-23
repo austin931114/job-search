@@ -25,7 +25,7 @@ Every topic and question has one tag:
 
 **Sources.** Facts have a link. "(blog)", "(forum)", "(vendor)" and "(news)" mark claims that don't rest on official pages. A sentence with no link is my own reasoning or arithmetic. All practice questions are original.
 
-**What was tested.** I checked the command flags against kubectl 1.36 and Docker 29.9 on this computer. Nothing ran on a real cluster. The Helm, Terraform, GitHub Actions and Jenkins examples were checked against the documentation and not run.
+**What was tested.** I checked the command flags against kubectl 1.36 and Docker 29.9 on the computer used for these checks. (Reworded 2026-12-23: this said "on this computer", but the computer that read this note on 2026-12-23 has kubectl client 1.34.1 and Docker client 29.1.3.) Nothing ran on a real cluster. The Helm, Terraform, GitHub Actions and Jenkins examples were checked against the documentation and not run.
 
 **For AWS Support interviews in the Deployment area,** start with the Deployment guide on the practice site (`site/guide.html?role=support`, explained in research note 19). Then use topics [5](#5-pods-deployments-and-rollouts), [10](#10-the-four-bad-pod-states-crashloopbackoff-imagepullbackoff-pending-oomkilled), [16](#16-terraform-plan-apply-and-partial-failure) and [17](#17-terraform-compared-with-cloudformation-rollback) here for more depth.
 
@@ -470,7 +470,7 @@ Common follow-ups:
 #### Level 3: deep dive
 
 - **128 plus a signal number** usually means the process was ended by that signal: 137 is 9 (`SIGKILL`), 143 is 15 (`SIGTERM`). A program can also return a high number itself, such as 255, so read the logs too. ([Bash exit status][bash-exit], [docker run exit status][d-exit])
-- **Exit code 1 can come from Docker too.** When the client can't reach the daemon, it ends with 1, not 125. I tested this with Docker 29.9.2. So read the message as well as the number.
+- **Exit code 1 can come from Docker too.** When the client can't reach the daemon, it ends with 1, not 125. I tested this with Docker 29.9.2 on the computer used for these checks. So read the message as well as the number.
 - **137 has two common causes:** an out-of-memory kill, or `docker stop` running out of patience. `docker stop` sends `SIGTERM`, waits 10 seconds on Linux, then sends `SIGKILL`. ([docker stop][d-stop])
 - **PID 1 is special.** Linux ignores signals for process 1 unless the program handles them. With the shell form of `ENTRYPOINT`, your app runs under a shell, and the Docker docs say it won't get `SIGTERM`. Some shells replace themselves with a single simple command, so the behavior can vary. Use the exec form, or start the app with `exec`. `--init` solves a different problem: it helps when your app itself is process 1 and doesn't handle signals. It passes a signal only to its direct child, so it doesn't fix the shell form. ([Dockerfile reference][d-ref], [docker run][d-runref], [tini][tini])
 - **Restart timing.** The wait doubles from 100 milliseconds up to 1 minute, and it resets once the container has run for 10 seconds. ([docker run][d-runref])

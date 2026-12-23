@@ -6,6 +6,7 @@
     { id: "rounds", title: "The rounds" },
     { id: "you", title: "Questions about you" },
     { id: "customer", title: "The customer" },
+    { id: "account", title: "Technical account manager rounds" },
     { id: "tools", title: "Logs and evidence" },
     { id: "ready", title: "Getting ready" }
   ];
@@ -78,6 +79,36 @@
       ],
       basis: "know" },
 
+    { id: "r-method", group: "rounds", imp: "more", title: "\"How do you troubleshoot?\" Your method, out loud", terms: ["triage", "repro-steps", "workaround", "root-cause"],
+      what: "Many loops ask for the method itself, with no system in front of you. In this site's question bank, 65 of the 481 reported questions from 2024 to 2026 are about the troubleshooting method or a scenario that tests it, at Datadog, Zendesk, MongoDB, Microsoft, Splunk, Snowflake, ServiceNow, Meta and county IT panels. [[r_bank]] 28 of 32 saved postings ask for it too. [[r_depth]] The follow-ups go three ways: how you keep people informed while it gets fixed, what you do with little information, and \"what else?\" until you run out.",
+      breaks: [
+        "You list tools, not steps. \"I'd check the logs\" says nothing about which logs, or why.",
+        "You start to fix it before you've said what's broken, for whom, and since when.",
+        "You change two things at once, so nobody knows which one helped.",
+        "Your method ends at the fix. A Zendesk follow-up asked how you get it fixed while engineering and the customer stay informed. [[r_qtsea]]",
+        "You give a textbook list and no example. Follow it with one real case, two minutes long."
+      ],
+      checks: [
+        "Learn the eight steps in the part \"How to answer\" of this guide, and say them in this order: say it back, ask, stop the damage, see it, guess, narrow down, repair and test, close.",
+        "Prepare one real case where your first idea was wrong, and say how the method found the real cause.",
+        "Have one sentence for each kind of evidence: what a log shows, what a metric shows, what a reproduction shows.",
+        "End every answer with the handover: what an engineer would need from you if you had to escalate."
+      ],
+      q: "How do you troubleshoot? Walk me through your method.",
+      a: "I start by making sure that I'm solving the right problem. I say it back in one sentence: who can't do what, since when, and how many people. Then I ask what changed just before, because most faults follow a change. If people can't work, I look for a way to help them now, such as going back to the last version, before I know the cause. Next I try to see the fault myself, with the smallest test that shows it, because I'll run the same test at the end. Then I narrow it down one layer at a time, from the outside in: the name, the connection, the service, the app, the data. Before each check I say what I expect, and afterwards what it ruled out. I change one thing at a time. When it works, I run the first test again and look for a second fault. Last, I write two sentences for the customer and one for the team: the cause, and what stops it from coming back. If I've found nothing new for about 30 minutes, I escalate with what I've ruled out.",
+      next: [
+        { q: "And how do you get it fixed while the customer and the engineers stay informed?", a: "\"I own the updates, even when someone else owns the fix. The engineers get one written summary: the effect, the steps to reproduce it, what I ruled out, and one question. The customer gets an update at the time I named, with what changed since the last one. If nothing changed, I still write.\" This is the follow-up from the Zendesk report. [[r_qtsea]]" },
+        { q: "It happens only sometimes. What do you collect?", a: "The exact times of a few failures, with the time zone, and of a success close to them. What differs between them: user, network, server, size of the data. Then more logging or a request ID, so that the next failure leaves a trace. One clean failure with an ID is worth more than a week of guesses." },
+        { q: "What else could it be?", a: "Name one more cause, and the check that tells the two apart. If they ask again, do it again. When you run out, say so: \"Those are the causes I know. Next I'd search our known issues and ask the team that owns this part.\" One Google interviewer kept asking until the candidate ran out, on purpose. [[r_qtsec]]" },
+        { q: "Tell me about a time your usual steps didn't find it.", a: "A real case: the steps you took, the clue they missed, and what you did differently, such as reading the code, comparing a working and a failing setup line by line, or building a copy of the customer's setup. End with what you check first now. The topic \"Stories that end in what you learned\" has the frame." }
+      ],
+      deep: [
+        "Some loops score the same method live. GitLab's technical interview is a broken system with customer scenarios. In Datadog's final round an engineer plays the customer while you work, and a prep vendor says that the round scores your questions, your debugging and how you calm the client. [[e_gl r_qtsed]]",
+        "If the question names a product you don't know, say so and use the method anyway: \"I don't know your product, so I'll start with what the user sees and work inward.\" Microsoft's careers page says that it doesn't expect candidates to know everything, and asks them to ask clarifying questions and state their assumptions. [[e_mstips]]",
+        "Have a 30-second version for a phone screen: say it back, what changed, see it, narrow it down, prove the fix, close it."
+      ],
+      basis: "know" },
+
     { id: "r-broken", group: "rounds", imp: "more", title: "The broken system round", terms: ["work-sample", "mitigation", "workaround", "root-cause"],
       what: "You get a machine or a web page that's broken on purpose, often in more than one place. You type, or you tell the interviewer what to type. They score how you search. GitLab's technical interview is built on this. [[e_gl]] Candidates report it at a large cloud provider and, for a reliability engineer, at ThousandEyes. [[c_beops c_te]] At Google, one person got only the spoken version. [[c_gtse]] In one support team, the engineer who runs the round is asked a single question afterwards: would you want to work on a problem with this person again? [[i_pair]]",
       table: { head: ["Version", "What happens"],
@@ -144,7 +175,8 @@
       next: [
         { q: "\"That's what the last person told me too.\"", a: "\"Then you've been through this once already, and I'm sorry. What happened when you tried it?\"" },
         { q: "\"Can't you just fix it?\"", a: "\"I can do this part now. For the other part we need your administrator. I'll send you the exact sentence for them.\"" },
-        { q: "How do you think that went?", a: "One thing that worked, one thing you'd do differently. Two sentences." }
+        { q: "How do you think that went?", a: "One thing that worked, one thing you'd do differently. Two sentences." },
+        { q: "You may open our docs while we talk. How do you use them without losing me?", a: "Say what you're looking for, and keep the customer with you: \"I'm opening the page on agent status. Give me ten seconds.\" Read out the one line that matters, then ask them to run it and tell you what they see. Datadog's role play in 2026 allowed the documentation: ask questions and use the docs provided. [[r_qtsed]]" }
       ],
       deep: [
         "There's usually a hidden cause. You get to it with three questions: what changed, who else has it, and since when.",
@@ -153,7 +185,8 @@
       ],
       basis: "know" },
 
-    { id: "r-tickets", group: "rounds", imp: "less", title: "The written ticket exercise",
+    { id: "r-tickets", group: "rounds", imp: "more", title: "The written ticket exercise",
+      why: "More important since 2026-12-23. GitLab's written assessment and Datadog's question on how you'd write a ticket reply are in the reports of 2024 to 2026, and 11 of 17 saved support engineer postings ask for written replies or live calls. [[r_qtsea r_qtsed r_depth]]",
       what: "You get made-up tickets and write the replies. Some teams give you days, some give you an hour. Some show you an old reply and ask what you'd do better.",
       table: { head: ["Version", "What it looks like"],
         rows: [
@@ -162,6 +195,9 @@
           ["Three channels", "A phone ticket, a public forum post and a GitHub issue. [[e_crdb]]"],
           ["Critique", "An old ticket: how could the engineer have handled it better? [[i_process]]"]
         ] },
+      ex: { label: "One ticket, and a reply that needs no second one",
+        code: "TICKET\nSince this morning every call from our integration gets 401. Nothing changed\non our side. This is urgent.\n\nREPLY\nSubject: 401 since 08:12 UTC: the API key in use was revoked\n\nHi [name],\n\nYour calls fail because the key they send was revoked at 08:12 UTC today.\nYour account and your data are fine.\n\nWhat we saw:  1,284 calls with 401 since 08:12 UTC, all with the key ending\n              in 7f3a. The key was revoked in your admin console at 08:12.\nTo do:        1. In Settings, API keys, create a new key.\n              2. Put it where the integration reads its key, and restart it.\nTest:         curl -i -H \"Authorization: Bearer NEW_KEY\" https://api.example.com/v1/ping\n              should answer 200.\nGood to know: a call that got 401 did nothing, so you can send it again.\n\nIf it still fails, reply with the time and request ID of one failed call.\nI'll look at this ticket again at 15:00 UTC either way.",
+        note: "Made up for practice. The answer comes in the first two lines, then the evidence, the steps, a test, and when they'll hear from you. The customer said that nothing changed, and the reply corrects that with a fact, not with blame." },
       breaks: [
         "You start with ticket 1, and time runs out before the urgent one.",
         "You answer the first question in a ticket and miss the second.",

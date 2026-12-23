@@ -140,7 +140,7 @@ Candidate reports (Glassdoor, read only as search-result summaries; none for gro
 - Mandarin: searches for Leidos with 面经 and 一亩三分地 returned only Glassdoor pages (0 posts).
 
 ### Inferences
-- The owner, a permanent resident who cannot hold a clearance, is eligible for this job as posted. The export-control questions on the application are routine. If a recruiter mentions customer-site access or a public trust investigation, ask whether it needs US citizenship; the posting names neither.
+- Nothing in the posting or the FAQ requires US citizenship or a clearance for this job. The export-control questions on the application are routine. If a recruiter mentions customer-site access or a public trust investigation, ask whether it needs US citizenship; the posting names neither.
 - The panel will most likely test the pipeline vocabulary (submissions, awards, bookings, win rate, PWin, gate reviews), CRM data quality, Excel and PowerPoint, and AI automation, because the posting names ChatGPT and Claude as basic skills. Expect "show us how you used AI to automate a report" and "how do you keep AI output correct".
 - "Remote, United States" with "Remote Type: Yes, 10%" is unclear; ask what the 10 percent means.
 

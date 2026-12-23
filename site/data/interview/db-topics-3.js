@@ -157,8 +157,9 @@
       a: "First I ask what a duplicate is here, for example the same email. To find them, I group by email and keep the groups with more than one row. Then I decide which one stays, usually the newest, and I ask the owner of the data, because the older row may have orders attached. To delete the others, I number the rows inside each email with row number, newest first, and delete everything above one. I look at that list before I delete, and I do it inside a transaction. To stop it, I add a unique constraint, so the database refuses the next copy. And I look for the cause. Often a job was repeated after a timeout, without a check. At work, scripts in SQL, Bash and C#, together with Great Expectations checks, cut our validation time by half. So I like checks that run on every load, not once a year.",
       basis: "work", s: "pg_agg pg_win" },
 
-    { id: "window", group: "sql", imp: "less", title: "Window functions",
+    { id: "window", group: "sql", imp: "more", title: "Window functions",
       what: "They calculate over a group of rows but keep every row. Use them for \"the latest per customer\" and \"compared with the row before\". [[pg_win]]",
+      why: "More important since 2026-12-23. Support candidates at two vendors reported window function questions, and the timed SQL screens that support and data support roles report usually include ranking or \"latest per group\" tasks.",
       ex: { label: "The newest order of each customer (tested)",
         code: "select customer_id, id, amount\nfrom (\n  select o.*, row_number() over\n    (partition by customer_id\n     order by created_at desc) as rn\n  from orders o\n) t\nwhere rn = 1;",
         note: "You can't write `where row_number() ... = 1` directly, because window functions run after `WHERE`. That's why there is an outer query. [[pg_win]]" },

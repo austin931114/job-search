@@ -1,6 +1,6 @@
 # Interview Intel: Leidos, Growth Operations Analyst
 
-**Citizenship and clearance (checked 2026-12-23):** the posting says "Clearance: None" and has no US citizenship line (as of 2026-12-23; [1]). Leidos's FAQ says US citizenship is not required in general, "but there may be eligibility requirements", and its application asks every candidate about place of birth, residence and citizenships for export-control rules (as of 2026-12-23; [2]). Nothing found bars a permanent resident from this job.
+**Citizenship and clearance (checked 2026-12-23):** the posting says "Clearance: None" and has no US citizenship line (as of 2026-12-23; [1]). Leidos's FAQ says US citizenship is not required in general, "but there may be eligibility requirements", and its hiring process asks about place of birth, residence and current and past citizenships for export-control rules; some candidates may be ineligible for some projects (as of 2026-12-23; [2]). Nothing found in the posting or the FAQ requires US citizenship or a clearance for this job.
 
 **URL:** https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824
 **Legitimacy:** High Confidence
@@ -17,7 +17,7 @@
 - Practice this: from a small table of opportunities, build a three-slide monthly pipeline review: submissions, awards, win rate by count and by value, and the top risks. Then explain how you would automate it with an AI tool and how you check the AI's numbers.
 - The posting puts AI first: "Advance proficiency in ChatGPT, Claude, Excel, PowerPoint" is a basic qualification (as of 2026-12-23; [1]). Bring one real example of AI automation of a report, with the check that caught an error.
 - Biggest gaps (report 053; [13]): no business development or capture job, no WinIT, and the posting says typically 4 to 8 years. Honest answer: say so, then show you know the pipeline words (gate reviews, PWin, color teams) and that CRM data quality is data work you have done.
-- "Why us": Homeland sector revenue grew 32 percent in the third quarter of 2026, with the Entrust purchase and air traffic management demand (as of 2026-11; [6]). Fast growth makes clean pipeline data and quick reporting matter more.
+- "Why us": Homeland sector revenue grew 32 percent in the third quarter of 2026, with the Entrust purchase and air traffic management demand (as of 2026-11; [6]). Inference: fast growth makes clean pipeline data and quick reporting matter more.
 
 ## Interview steps, in order (More important)
 
@@ -31,7 +31,7 @@ Typical: 2 interviews after the application in the clearest 2025 report; Leidos 
 | 4 | Case or Excel question | A group case and an Excel question in one 2025 report | Panel | Analysis and Excel | [11] [candidate reports only, 1 of 8] |
 | 5 | Offer and checks | Clearance needs are listed in the posting (none here); E-Verify | Recruiter | Not a test | [1] [2] employer pages |
 
-Take-home: none in any report read (as of 2026-12-23; [11] [12]) [candidate reports only]. Some older reports describe longer loops, such as three hours with three senior managers (date not shown; [11]) [candidate reports only, 1 of 8].
+Take-home: none in any report read (as of 2026-12-23; [11] [12]) [candidate reports only]. One undated report describes a longer loop: three hours with three senior managers (date not shown; [11]) [candidate reports only, 1 of 8].
 
 ## What each round tests, and how to prepare (More important)
 
@@ -71,7 +71,7 @@ Take-home: none in any report read (as of 2026-12-23; [11] [12]) [candidate repo
 
 ## Values and the behavioral round (More important)
 
-- Values: Integrity, Inclusion, Innovation, Agility, Collaboration, Commitment; Commitment includes ownership, servant leadership and urgency for customers and teams (as of 2026-12-23; [4]).
+- Values: Integrity, Inclusion, Innovation, Agility, Collaboration, Commitment; Commitment includes servant leadership and urgency for customers and teams (as of 2026-12-23; [4]).
 - Style: situational and competency questions, with values asked directly in a 2025 report (as of 2025-01; [11]) [candidate reports only, 1 of 8]; behavioral questions from each panelist (as of 2025-02; [11]) [candidate reports only, 1 of 8]. Answer in STAR form.
 - Stories to have ready:
   - [Automation] Validation automation at Stampin' Up! (automating a recurring task).
@@ -85,8 +85,8 @@ Take-home: none in any report read (as of 2026-12-23; [11] [12]) [candidate repo
 - (More important) The team: the Homeland sector's Global Sector Growth organization, job category Market and Growth Intelligence (as of 2026-12-23; [1]). From 2026 the Homeland sector, led by Roy Stevens, covers homeland security, air traffic management (including FAA mission software), energy infrastructure, and commercial and international work; it had $3.1 billion of revenue in 2025 at a 9.2 percent margin (as of 2026-02; [7]).
 - (More important) Growth: third-quarter 2026 Homeland revenue was $1.02 billion, up 32 percent, on air traffic management and power distribution engineering demand, including $142 million from Entrust, bought on March 27, 2026 (as of 2026-11; [6]). Company bookings were $5.5 billion in the quarter and backlog $49.6 billion (as of 2026-11; [6]).
 - Security screening moved out: Leidos put its Security Enterprise Solutions, Ports and Borders, and Industrial Automation businesses into a joint venture with Analogic, announced in April 2026 and completed in October 2026; Leidos keeps 41.5 percent (as of 2026-10; [8] [9]). Full-year 2026 revenue guidance fell to $18.0 to $18.2 billion as a result (as of 2026-11; [6]).
-- Contracts: TSA chose Leidos for its Screening Equipment Deployment Services II checkpoint contract, a $672 million single-award IDIQ, on September 28, 2026 (as of 2026; [10]).
-- AI inside Leidos: an Enterprise Transformation Leader was named to drive "AI-enabled" process redesign and cost cuts (as of 2026-02; [7]). Leidos bought Kudu Dynamics, a cyber company, in May 2025 (as of 2026-02; [7]).
+- Contracts: TSA chose Leidos for its Screening Equipment Deployment Services II checkpoint contract, a $672 million single-award IDIQ, on September 28, 2026 (as of 2026-09; [10]).
+- AI inside Leidos: an Enterprise Transformation Leader was named to drive "AI-enabled" process redesign (as of 2026-02; [7]). Leidos bought Kudu Dynamics, a cyber company, in May 2025 (as of 2026-02; [7]).
 
 ## Five questions to ask (More important)
 
@@ -129,15 +129,15 @@ Missing from the site: WinIT and Deltek Vantagepoint CRM basics, because the pos
 ## Sources (Can skip)
 
 1. Leidos, "Growth Operations Analyst" (R-00199234), https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824, posted 2026-12-16, read 2026-12-23 (saved copy in career-data/jds/053). employer page
-2. Leidos, "Careers FAQs", https://www.leidos.com/careers/faqs, no date shown, read 2026-12-23. employer page
-3. Leidos Careers, "FAQ", https://careers.leidos.com/pages/faq, no date shown, read 2026-12-23. employer page
-4. Leidos, "Mission, Vision and Values", https://www.leidos.com/company/mission-vision-and-values, no date shown, read 2026-12-23. employer page
+2. Leidos, "Frequently Asked Career Questions", https://www.leidos.com/careers/faqs, no date shown, read 2026-12-23. employer page
+3. Leidos Careers, FAQ page with a fraud notice (no page title of its own), https://careers.leidos.com/pages/faq, no date shown, read 2026-12-23. employer page
+4. Leidos, "Who We Are" (mission, vision and values), https://www.leidos.com/company/mission-vision-and-values, no date shown, read 2026-12-23. employer page
 5. Leidos, "Company", https://www.leidos.com/company, no date shown, read 2026-12-23. employer page
-6. Leidos, third-quarter 2026 results release, via Finviz, https://finviz.com/news/413958/leidos-delivers-strong-third-quarter-and-enhances-full-year-guidance, 2026-11-03, read 2026-12-23. employer page
+6. Leidos, "Leidos Delivers Strong Third Quarter and Enhances Full-Year Guidance" (results release, via Finviz), https://finviz.com/news/413958/leidos-delivers-strong-third-quarter-and-enhances-full-year-guidance, 2026-11-03, read 2026-12-23. employer page
 7. The Motley Fool, "Leidos (LDOS) Q4 2025 Earnings Call Transcript", https://www.fool.com/earnings/call-transcripts/2026/02/17/leidos-ldos-q4-2025-earnings-call-transcript/, 2026-02-17, read 2026-12-23. news
 8. Washington Technology, "Leidos sheds security screening unit in agreement with Analogic", https://washingtontechnology.com/companies/2026/04/leidos-sheds-security-screening-unit-agreement-analogic/412868/, 2026-04, read as a search summary 2026-12-23. news
-9. Pulse 2.0, "Leidos and Altaris Complete Analogic Security Screening Joint Venture", https://pulse2.com/leidos-and-altaris-complete-analogic-security-screening-joint-venture/, 2026-10, read as a search summary 2026-12-23. news
-10. GovConWire, "Leidos Wins $672M TSA Checkpoint Screening Deployment Contract", https://www.govconwire.com/articles/tsa-leidos-672m-seds-ii-checkpoint-equipment-deployment-contract, 2026, read as a search summary 2026-12-23. news
+9. Pulse 2.0, "Leidos And Altaris Complete Analogic Security Screening Joint Venture", https://pulse2.com/leidos-and-altaris-complete-analogic-security-screening-joint-venture/, 2026-10, read as a search summary 2026-12-23. news
+10. GovConWire, article on the TSA award of the SEDS II checkpoint equipment deployment contract to Leidos (title not seen; the site refused automated reads), https://www.govconwire.com/articles/tsa-leidos-672m-seds-ii-checkpoint-equipment-deployment-contract, 2026, read as a search summary 2026-12-23. news
 11. Glassdoor, "Leidos Interview Questions", https://www.glassdoor.com/Interview/Leidos-Interview-Questions-E730545.htm, 8 reports used (2021 to 2025, some undated), read as search summaries 2026-12-23 (the page itself was not opened). candidate report
 12. This repository, study sheet "Business, sales or revenue operations", ../../site/prepare.html?job=bizops (4 earlier Leidos reports for other jobs, mostly from before 2024, research note 36; they may overlap with [11]), read 2026-12-23. other
 13. This repository, evaluation report 053, ../reports/053-leidos-growth-operations-analyst-2026-12-18.md, 2026-12-18, read 2026-12-23. other

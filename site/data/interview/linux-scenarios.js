@@ -373,7 +373,7 @@
       steps: [
         { do: "Which time does the server have?", cmd: "date -u", tells: "Compare it with your own clock, in UTC. AWS refuses requests with an old time. [[w-sigv4]]" },
         { do: "Is the clock synchronized?", cmd: "timedatectl", tells: "`System clock synchronized: no` is the reason. [[m-timedatectl]]" },
-        { do: "Which time servers are used?", cmd: "chronyc sources -v", tells: "On EC2, the Amazon time service is `169.254.169.123`. `*` marks the one in use. No `chronyc` on Ubuntu? Use `timedatectl timesync-status`. [[y-ec2ntp s-chrony m-timedatectl]]" }
+        { do: "Which time servers are used?", cmd: "chronyc sources -v", tells: "On EC2, the Amazon time service is `169.254.169.123`. `*` marks the one in use. Ubuntu 26.04 uses chrony on new installs, with NTS (Network Time Security, which checks that the time comes from the real server) turned on, so `chronyc` works there too. On Ubuntu 24.04, which uses systemd-timesyncd, use `timedatectl timesync-status`. [[y-ec2ntp s-chrony m-timedatectl u-rel2604]]" }
       ],
       fix: "Start the time service and check it again. Then find out who stopped it. [[y-ec2ntp]]" },
 
