@@ -101,6 +101,7 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: client reports built from several data sources.
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: the reported challenging-client question.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA, business associates, minimum necessary, and member data in reports.
+- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: who pays whom between providers, health plans and Medicare Advantage, value-based care (paying for results, the idea behind pay-for-performance), and the 2027 changes for health plan clients (added to the site 2026-12-23).
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the range is not posted.
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: you are above the 1 to 3 year bar.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
@@ -108,10 +109,10 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`. Evidence: the posting names no coding or technical skill ([1]); the 4 Client Success Director interviews on Glassdoor show only phone, one on one, panel and background check stages ([10]), and the reports read describe conversations only ([12]) [candidate reports only].
 
 Missing from the site:
-- US health insurance basics: payers, fully insured and self-funded employers, ASO, TPA and PBM, commercial, Medicare Advantage and Medicaid lines, member eligibility files. `health` covers HIPAA and claims, not how plans and employers buy programs.
+- US health insurance basics: `ind-health` now covers the claim from provider to payer, the medical loss ratio of individual, group and Medicare Advantage plans, Medicare Advantage itself and the 2027 Medicaid changes (topics "Healthcare money: who pays whom, and the key numbers" and "Healthcare in 2025 and 2026: what changed, by date"). Still missing: fully insured and self-funded employers, ASO, TPA, what a PBM does (named only in passing), member eligibility files, and how plans and employers buy programs.
 - Digital health programs: the CDC Diabetes Prevention Program, musculoskeletal, behavioral health and weight programs, engagement and outcomes, pay-for-performance contracts. A site search finds no "point solution" or "pay-for-performance" (2026-12-23).
 - Member data in reports to an employer client: what a self-funded employer may see, aggregate views, small groups. `health` covers HIPAA, business associates and de-identification, and small cell suppression appears only as a public data term in [Public sector data](../../site/subject.html?id=gov) `gov`.
-- A client PowerPoint deck (status or business review). A site search finds no "PowerPoint" (2026-12-23).
+- A client PowerPoint deck (status or business review). [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account` covers what a business review deck holds and how to present it; a site search finds no "PowerPoint", so the tool itself is missing (2026-12-23).
 
 ## Gaps and how to answer them (Less important)
 

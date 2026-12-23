@@ -89,7 +89,7 @@ Before any call, AI tools help review applications (Greenhouse Talent Matching, 
 - A strong answer ends with one recommendation and the number behind it, and names the trade-off between conversion and fraud loss. Keep a take-home small and finished rather than large.
 
 ### Panel (More important)
-- Reported: a virtual panel after the take-home (Data Analyst, May 2026); and a December 2024 loop of 1 HR interview, 1 hiring manager interview and 1 take-home, then 4 panel interviews on the same day, perhaps the same loop as the use case above ([12]) [candidate reports only].
+- Reported: a virtual panel after the take-home (Data Analyst, May 2026); and a December 2024 loop of 1 HR interview, 1 hiring manager interview and 1 take-home, then 4 panel interviews on the same day, perhaps the same loop as the use case above [inferred] ([12]) [candidate reports only].
 - Likely questions [inferred from JD]: present a recommendation to a non-technical product partner; how you would work with ML on fraud strategies for new products, markets and user segments ([1]).
 - Follow-up depth: after the December 2024 use case, the panel asked how you would get the data you need; nothing else reported ([12]) [candidate reports only].
 - A strong answer uses one slide, one recommendation and the trade-off in plain words, and names where each number comes from.

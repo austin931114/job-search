@@ -101,6 +101,7 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: experimental rollouts, difference in differences and parallel trends.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: usage and impact metrics, denominators and cohorts.
 - More important: [Public sector data](../../site/subject.html?id=gov) `gov`: government data and its limits.
+- More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: its Recidiviz facts (agency revenue plus philanthropy, the Bureau of Prisons and New York City's jails added in 2026, no AI that classifies people, First Step Act time credits) for "What do you know about our industry?" (added to the site 2026-12-23).
 - More important: [Data quality](../../site/subject.html?id=quality) `quality` and [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: inspecting source data closely; automated tracking workflows; the ETL case.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: funders and government staff.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project` (the reported prompt), [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` (3 to 4 structured interviews), [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`, [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`.
@@ -109,7 +110,7 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - Can skip: none.
 
 Missing from the site:
-- Criminal justice data basics (admissions and releases, parole and probation, revocations, recidivism definitions, early discharge eligibility, sentence time computation).
+- Criminal justice data basics (admissions and releases, parole and probation, revocations, early discharge eligibility, sentence time computation). `ind-gov` notes the First Step Act's time credits (topic "Public sector rules: checks, records, access and security"), and the Industry knowledge guide (`site/interview.html?guide=industry`) has one practice question on defining recidivism.
 - Causal inference for staggered rollouts (event studies, synthetic control); difference in differences and parallel trends are already on the Statistics page.
 - Counterfactual impact estimates with ranges (people home sooner, life years, costs avoided).
 - Time-to-event analysis (return within a follow-up window, people still being followed).

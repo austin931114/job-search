@@ -135,6 +135,7 @@ In order of importance:
 - More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: changing a live system with staged rollouts and a way back is required.
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: the networking will go past what you know, and the posting wants learners.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why Appian" is a reported question, and the recruiter call covers your motivation ([27]).
+- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: "what you know about Appian" is a reported question (date not shown; [17]); it builds a one-minute answer on how the employer earns its money, one number with its date and one change from 2025 or 2026.
 - More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: keeping tenants apart on shared gateways.
 - More important: [VPC: subnets, route tables and gateways](../../site/subject.html?id=vpc) `vpc`: Elastic IPs and ENIs for fixed egress.
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: metrics, logs, alerts and SLOs are a duty.
@@ -150,6 +151,8 @@ In order of importance:
 - Less important: [Inside Linux: signals, open files and tracing](../../site/subject.html?id=linux-inside) `linux-inside`: the posting asks only working knowledge of Linux, and `linux-net` covers its network side; strace and /proc help when you see only one end of a problem [inferred]; no reports either way.
 - Less important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: one cloud role's report asked about GCP or cloud experience (date not shown; [21]); the posting names AWS only.
 - Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: no US report names an online test, but Chennai campus loops start with one ([30]); ask the recruiter which test, if any.
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: one change for that answer: it names Appian among the seat-priced employers that the 2026 seat compression touches. The posting names no pricing or revenue measure.
+- Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: the service also runs in GovCloud ([1]), the AWS Regions built for US government agencies and regulated customers, so some customers are likely public sector [inferred]; the posting names no budget, contract or federal rule.
 
 Missing from the site:
 - Running IPsec yourself on Linux with Libreswan or strongSwan, BGP daemons such as FRR or Bird, and policy-based versus route-based tunnels. Appian Cloud runs LibreSwan, and static VPN uses policy-based tunnels ([5]); the `hybrid` topics on IKE and BGP describe AWS Site-to-Site VPN only.

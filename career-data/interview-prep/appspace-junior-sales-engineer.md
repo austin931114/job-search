@@ -135,6 +135,8 @@ In order of importance:
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: a consultative approach and work with Product and Sales are named.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integrations and solution design are named; keep Appspace and a customer's systems in step.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: moved up 2026-12-23, because an Appspace loop (dated 2026 by one summary, uncertain) asked who the clients are ([11]); know the customer facts in the "why us" bullet above.
+- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the same reported question ([11]); it builds a one-minute answer: who pays whom, one number with its date, one change from 2025 or 2026, and where your work fits.
+- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: a SaaS environment and RFP answers are named ([1]); it names Appspace among the seat-priced employers that the 2026 seat compression touches, and its deal rules cover the SOC 2 report, data processing agreement and security questions a buyer sends before signing.
 - Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: single sign-on is the integration buyers ask about first [inferred from JD]; the posting does not name it.
 - Less important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere, including junior SE loops, since Appspace has no report.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a mock discovery call is a role-play.
@@ -149,7 +151,7 @@ In order of importance:
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the posting names no coding test, and coding questions appear only in Appspace developer reports; no reports either way for this role.
 
 Missing from the site:
-- Workplace experience software: intranet and employee communications, desk and room booking, and visitor management, and how they connect to Microsoft 365 (Teams, Outlook room calendars, Entra sign-in). No page mentions intranets or desk booking; SharePoint appears only in a Power Platform topic.
+- Workplace experience software: intranet and employee communications, desk and room booking, and visitor management, and how they connect to Microsoft 365 (Teams, Outlook room calendars, Entra sign-in). `ind-saas` covers only the business side (seat pricing, with Appspace among the seat-priced employers); no page mentions intranets, desk booking or visitor management, and SharePoint appears only in a Power Platform topic.
 - Digital signage: screen players and kiosks, enrolling a device, scheduling content, and checking that a screen is online. Signage is one of the four products and the posting names devices; the site mentions signage only in two project schedule examples.
 
 ## Gaps and how to answer them (Less important)
