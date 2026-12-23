@@ -5,9 +5,9 @@
 **Report:** [009](../reports/009-honeycomb-2026-12-16.md)
 **Tracker:** #9, score 4.3/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 3 Glassdoor reviews (other roles, read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched: the shared search budget ran out), 1 other candidate report (title line only), 8 employer pages, 9 news and other (4 candidate reports in all, 1 of them from 2025 or 2026; none for this title)
+**Sources:** 3 Glassdoor reviews (other roles, read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (2 searches on 2026-12-23, none found), 1 other candidate report (title line only), 8 employer pages, 9 news and other (4 candidate reports in all, 1 of them from 2025 or 2026; none for this title)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: no candidate has reported this loop (the title was first posted 2026-11-30); Honeycomb's engineering leaders describe their take-home and debrief, and 3 Glassdoor summaries cover other roles.
+**Evidence strength:** Weak: no candidate has reported this loop (the title was first posted 2026-11-30); Honeycomb's engineering leaders describe their take-home and debrief, and 3 Glassdoor summaries cover other roles. Mandarin sources searched 2026-12-23, none found.
 
 ## The 15-minute version (More important)
 

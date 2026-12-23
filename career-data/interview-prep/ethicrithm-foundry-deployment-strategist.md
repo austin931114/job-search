@@ -5,9 +5,9 @@
 **Report:** [098](../reports/098-ethicrithm-2026-12-22.md)
 **Tracker:** #98, score 3.2/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 5 Glassdoor reviews (Palantir and Palantir partner firms, not Ethicrithm; read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (one search for Palantir strategist posts found none; Ethicrithm not searched), 3 other candidate reports (Palantir, not Ethicrithm), 5 employer pages, 6 news and other (0 candidate reports for Ethicrithm; 8 for nearby Palantir and partner roles, 3 of them from 2025 or 2026)
+**Sources:** 5 Glassdoor reviews (Palantir and Palantir partner firms, not Ethicrithm; read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (one search for Palantir strategist posts and 2 for Ethicrithm on 2026-12-23, none found), 3 other candidate reports (Palantir, not Ethicrithm), 5 employer pages, 6 news and other (0 candidate reports for Ethicrithm; 8 for nearby Palantir and partner roles, 3 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech (all inferred; nothing is reported for Ethicrithm)
-**Evidence strength:** Weak: Ethicrithm (21 people, founded 2025) publishes no hiring steps and no candidate has reported its interviews; everything below about rounds comes from Palantir, not Ethicrithm, and is labeled so.
+**Evidence strength:** Weak: Ethicrithm (21 people, founded 2025) publishes no hiring steps and no candidate has reported its interviews; everything below about rounds comes from Palantir, not Ethicrithm, and is labeled so. Mandarin sources searched 2026-12-23, none found.
 
 ## The 15-minute version (More important)
 

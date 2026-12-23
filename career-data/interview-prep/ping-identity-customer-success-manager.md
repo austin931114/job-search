@@ -15,7 +15,7 @@
 ## The 15-minute version (More important)
 
 - What decides it: whether you can be the named technical contact for large identity customers: lead communication in major incidents, read support cases, surveys and renewal behavior for risk, track adoption, and guide hands-on (as of 2026-12-22; [1]). A separate renewals team sends the quotes, so you are judged on early risk and adoption, not on closing renewals (as of 2026-12-23; [3]).
-- The rounds: a recruiter call, the VP or a manager of Customer Success, a principal or senior CSM, and sometimes cross-functional colleagues, over 3 to 4 weeks. In 2024 the VP round had no structured questions and about 45 minutes for the candidate's own questions, so bring five good ones (as of 2024-06-19; [18], [20]) [candidate reports only].
+- The rounds: recruiter, the VP or a manager of Customer Success, a principal or senior CSM, sometimes cross-functional colleagues; 3 to 4 weeks. In 2024 the VP round was mostly the candidate's own questions, about 45 minutes, so bring five good ones (as of 2024-06-19; [18], [20]) [candidate reports only].
 - The one exercise: explain single sign-on, SAML, OpenID Connect and MFA in plain words, then customer identity (CIAM) against workforce identity. A 2023 CSM loop asked "Do you know what CIAM is?", and a 2026 Technical Account Manager loop asked SAML and OIDC fundamentals (as of 2026-06-08; [20], [21]) [candidate reports only].
 - A possible test: 2 of 4 CSM reports had an emailed reasoning test. Only test-prep sellers name the Criteria CCAT (50 questions in 15 minutes); Ping's posting and pages name no test (as of 2026-12-23; [2], [15], [16], [20]) [candidate reports only]. It is timed reasoning, not an algorithm puzzle: practice one 15-minute set.
 - Biggest gap: 4 years in customer success and Salesforce or Gainsight are required, and you have neither (as of 2026-12-22; [1], [27]). Answer: "My customer work is as a consultant and solution engineer, and I built a support classifier that cut processing time 90% at Volvo Cars. I have not owned a CSM book or used Gainsight, so I would learn your health score and CRM first."
@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: about 4 rounds over 3 to 4 weeks. Glassdoor's CSM page averages 25 days over 6 interviews; phone is 32% of named stages, one-on-one 16%, and skills, IQ, panel and personality steps 11% each (as of 2026-12-23; [18]) [candidate reports only].
+Typical: about 4 rounds over 3 to 4 weeks. Glassdoor's CSM page averages 25 days over 6 interviews, and IQ and personality tests are 11% each of the named stages (as of 2026-12-23; [18]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -68,14 +68,14 @@ Every row rests on candidate reports only. The 2024 US candidate was told 2 to 3
 ## Values and the behavioral round (Less important)
 
 - Ping's values, listed without descriptions: Customer Obsessed, Extraordinary Results, Take Ownership, Think Big, Win Together, Respect Individuality (as of 2026-12-23; [4]). The posting repeats Respect Individuality (as of 2026-12-22; [1]).
-- Style: experience-based dialogue (2017) and no structured behavioral questions in the 2024 VP round (as of 2024-06-19; [18], [20]) [candidate reports only]. Nearby 2025 and 2026 loops asked how you manage a diverse workload, and how you win buy-in from upstream teams whose processes break things downstream (as of 2026-05-19; [23], [24]) [candidate reports only].
+- Style: experience-based dialogue (2017); no structured behavioral questions in the 2024 VP round (as of 2024-06-19; [18], [20]). Nearby loops asked how you manage a diverse workload (2025) and how you win buy-in from upstream teams whose processes break things downstream (2026) (as of 2026-05-19; [23], [24]) [candidate reports only].
 - Stories: Customer Obsessed and Extraordinary Results, [Efficiency] Support processing time at Volvo Cars; Take Ownership, [Data Accuracy] Lost rows in the Proptimal extraction pipeline; Think Big, [Agentic] Human-in-the-loop LLM agent at Proptimal; Win Together, [Leadership] Technical lead and product owner at Proptimal; Respect Individuality, work across languages and cultures, including fluent Mandarin.
 - Needed, not in the story bank: an unhappy customer or stakeholder, and a change you led that people you did not manage resisted (the buy-in question).
 
 ## Company facts (Less important; the first three bullets More important)
 
 - (More important) What it sells: identity and access management (sign-in, single sign-on, MFA, customer identity, and identity for AI agents) to large enterprises, including "more than half of the Fortune 100"; headquarters in Denver (as of 2026-12-22; [1]; product map [5]).
-- (More important) The team: the CSM is a named technical resource. Separate open roles cover renewals (a Senior Renewals Account Manager owns the renewal portfolio, sends quotes at least 90 days ahead and logs them in Salesforce), Technical Account Managers, Support Account Managers and support engineers; a Senior CSM with the same duties pays $98,057 to $130,000 plus variable (as of 2026-12-23; [3]). A former employee wrote that new CS leadership brought layoffs and made staff interview for their own jobs (as of 2026-02-19; [26]) [employee reports only].
+- (More important) The team: the CSM is a named technical resource. Separate open roles cover renewals (a renewals account manager owns the renewal portfolio and sends quotes at least 90 days ahead), Technical Account Managers, Support Account Managers and support engineers; a Senior CSM with the same duties pays $98,057 to $130,000 plus variable (as of 2026-12-23; [3]). A former employee wrote that new CS leadership brought layoffs and made staff interview for their own jobs (as of 2026-02-19; [26]) [employee reports only].
 - (More important) Ownership and leaders: founded in 2002 in Denver by Andre Durand and Bryan Field-Elliot; Thoma Bravo took it private in a deal that closed on 2022-10-18 (about $2.8 billion) and combined ForgeRock with Ping on 2023-08-23; about 2,311 employees (as of 2026-12-23; [13]). Older facts, still true: Thoma Bravo still publishes Ping releases (as of 2026-01-07; [12]). Andre Durand is CEO and founder (as of 2026-01-06; [8]).
 - News: bought Keyless, privacy-preserving biometrics (agreed 2025-10-30, live 2026-01-07; [7], [9]); a new Chief Revenue Officer from Slack over sales, marketing, solutions engineering, channels and revenue operations, in a release that does not mention customer success (as of 2026-01-06; [8]); Runtime Identity for AI agents (2026-06-16), a Leader in Gartner's 2026 Magic Quadrant for customer identity (2026-10-30), Identity for AI for consumer agents (2026-12-08) (as of 2026-12-23; [6], [10]).
 - Layoffs: none in Ping's newsroom for 2025 or 2026 (as of 2026-12-23; [6]). Blind threads from 2023 to 2024 put cuts after the buyout and the merger at 10 to 15% (as of 2026-12-23; [17]) [employee reports only]. A 2026 candidate was told of a yearly restructuring (as of 2026-06-08; [21]) [candidate reports only].
@@ -116,7 +116,7 @@ Missing from the site:
 - 4 years in customer success: "My customer-facing years are as a consultant and solution engineer, plus support automation at Volvo Cars. I have not held the CSM title. Here is how I would run a book: tiers, a weekly routine, early risk signals."
 - Salesforce or Gainsight: say plainly you have not used them, explain how a CS tool builds a health score, and tie it to the KPI dashboards you built for Aden.
 - Identity and access management: "I have not run an IAM product. I have built pipelines that pull from OAuth REST APIs and worked on cybersecurity threat data at CrowdStrike." Add that you studied SAML, OIDC and MFA once it is true.
-- Pay: ask where offers land in the range and how large the variable part is; the posting does not say (as of 2026-12-22; [1]).
+- Pay: ask how large the variable part is; the posting does not say (as of 2026-12-22; [1]).
 
 ## Sources (Can skip)
 
