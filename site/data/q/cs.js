@@ -135,7 +135,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions"
     ],
-    "q": "All product usage measures for an account are green. On today's call the champion said they may move half their seats to a competitor at renewal. You log the call and set CSM Sentiment to red. What happens to the overall health score?",
+    "q": "At GitLab, all product usage measures for an account are green. On today's call the champion said they may move half their seats to a competitor at renewal. You log the call and set CSM Sentiment to red. What happens to the overall health score?",
     "o": [
       "It stays green, because usage carries 50% of the weight",
       "It turns yellow, the average of green usage and red sentiment",

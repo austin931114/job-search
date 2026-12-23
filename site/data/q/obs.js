@@ -171,17 +171,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions"
     ],
-    "q": "An admin creates a Field Extraction Rule for `user_id` this morning. An analyst searches last week's logs with `user_id=4412` and gets no results, though the logs contain that user. What is the cause?",
+    "q": "An admin creates an ingest-time Field Extraction Rule for `user_id` this morning. An analyst searches last week's logs with `user_id=4412` and gets no results, though the logs contain that user. What is the cause?",
     "o": [
       "The rule needs 24 hours before it starts extracting",
-      "Field Extraction Rules apply only to data ingested after the rule is created",
+      "Ingest-time rules apply only to data ingested after the rule is created",
       "Field Extraction Rules apply only to metrics, not to logs",
       "The analyst must add `| json auto` before the field can be used"
     ],
     "a": [
       1
     ],
-    "e": "Field Extraction Rules parse fields at ingest time and apply to data moving forward only. For older data, parse the field in the query itself, or use a Scheduled View for historical data.",
+    "e": "An ingest-time rule parses fields while the data comes in, so it applies to data moving forward only. For older data, parse the field in the query itself, or use a Scheduled View for historical data.",
     "w": [
       "There is no waiting period; the rule extracts from the time it is created.",
       "",

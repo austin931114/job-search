@@ -384,7 +384,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions"
     ],
-    "q": "Your POV ended with a technical win and the deal is moving toward a proposal. When and how should the customer meet their Customer Success Manager (CSM)?",
+    "q": "At GitLab, your POV ended with a technical win and the deal is moving toward a proposal. When and how should the customer meet their Customer Success Manager (CSM)?",
     "o": [
       "After the contract is signed, by emailing the CSM the account name",
       "At the first discovery call, so the CSM can run the demos",

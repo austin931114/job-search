@@ -104,19 +104,19 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions"
     ],
-    "q": "An analyst adds two columns in an upstream Prepare recipe and saves it. The nightly scenario then rebuilds the Flow, but a downstream Group recipe's output dataset still has its old columns. What explains this?",
+    "q": "An analyst adds two columns in an upstream Prepare recipe and saves it. The nightly scenario then rebuilds the Flow, but the output dataset of a downstream Sample/Filter recipe still has its old columns. What explains this?",
     "o": [
-      "Group recipes cannot read columns created by a Prepare recipe",
+      "Sample/Filter recipes cannot read columns created by a Prepare recipe",
       "The nightly scenario uses a cached schema from the previous week",
-      "The new columns appear only after the Group output is cleared by hand",
+      "The new columns appear only after the output dataset is cleared by hand",
       "Dataiku does not change dataset schemas during a job run, so the change must be pushed with the Propagate schema tool or by saving the downstream recipe"
     ],
     "a": [
       3
     ],
-    "e": "Schema checks run when you save a recipe or click Run in the recipe editor, not when a scenario or Flow build runs. Dataiku will not silently change an output schema during a job, because other recipes may depend on it. The Propagate schema across Flow tool pushes column changes to every downstream dataset.",
+    "e": "Schema checks run when you save a recipe or click Run in the recipe editor, not when a scenario or Flow build runs. Dataiku will not silently change an output schema during a job, because other recipes may depend on it. The Propagate schema across Flow tool pushes column changes to every downstream dataset. A Group recipe needs one more step: it outputs only its keys and aggregations, so add the new columns there first.",
     "w": [
-      "Group recipes read any column in their input schema; the issue is that the output schema was never updated.",
+      "A Sample/Filter recipe reads any column in its input schema; the issue is that the output schema was never updated.",
       "Scenarios do not keep a weekly schema cache; the stored output schema is simply unchanged.",
       "Clearing data does not change a dataset's schema definition.",
       ""

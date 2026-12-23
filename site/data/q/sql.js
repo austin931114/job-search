@@ -538,7 +538,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "less"
     },
-    "q": "A customer's DBA asks for the plan of a slow `DELETE FROM events WHERE created_at < '2024-01-01'` on production. You want real timings. What should you do?",
+    "q": "A customer's DBA asks for the plan of a slow `DELETE FROM events WHERE created_at < '2024-01-01'` on their production PostgreSQL database. You want real timings. What should you do?",
     "o": [
       "Run `EXPLAIN ANALYZE` as is, since it only estimates and changes nothing",
       "Run `EXPLAIN ANALYZE` twice, since the first run only warms the cache",
