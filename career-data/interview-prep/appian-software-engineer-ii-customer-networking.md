@@ -5,7 +5,7 @@
 **Report:** [154](../reports/154-appian-2026-12-22.md)
 **Tracker:** #154, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-23 in the owner-approved batch 4 of that day
 **Researched:** 2026-12-23
-**Sources:** about 20 Glassdoor reviews (the researcher's count, seen on the Glassdoor pages listed as sources 17 to 22), 0 Blind posts, 0 Reddit threads (1 search), 0 LeetCode Discuss posts (1 search), 2 other candidate reports (Jointaro), 10 employer pages, 9 news and other, including 1 aggregator guide that is not counted as a report (about 22 candidate reports in all, at least 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403, and Jointaro and TechPrep HTTP 429, on 2026-12-23, so no page was read in full.
+**Sources:** about 20 Glassdoor reviews (the researcher's count, seen on the Glassdoor pages listed as sources 17 to 22), 0 Blind posts, 0 Reddit threads (1 search), 0 LeetCode Discuss posts (1 search), 0 1point3acres or other Mandarin posts (not searched), 2 other candidate reports (Jointaro), 10 employer pages, 9 news and other, including 1 aggregator guide that is not counted as a report (about 22 candidate reports in all, at least 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403, and Jointaro and TechPrep HTTP 429, on 2026-12-23, so no page was read in full.
 **Audiences covered:** recruiter-screen, peer-tech, panel-mixed
 **Evidence strength:** Weak: no report exists for Customer Networking or for any Appian cloud team after 2019; the steps come from about 20 Appian software engineer reports, mostly interns and new grads from 2022 to 2026, all read as search summaries.
 
@@ -35,13 +35,16 @@ Typical: 3 to 4 steps over 3 to 8 weeks [inferred from JD and candidate reports]
 ### Recruiter screen (Less important)
 - Reported [candidate reports only]: resume and HR questions, once with one coding question ([18]); why Appian, what you know about Appian, and future goals ([17]).
 - Ask: which language the coding rounds allow, how many rounds there are, whether the final round is in McLean, and whether it includes a networking or design discussion.
+- Follow-up depth: not reported.
 
 ### Online test (Less important)
 - No Appian report names a test platform. An aggregator guide (TechPrep, not a candidate report) says junior and mid-level candidates usually get a remote live coding session, commonly on HackerRank, and that US interns often skip the online test ([24], search summary only; treat as unverified). No reports either way for this team.
+- Follow-up depth: not reported.
 
 ### Technical rounds: live coding (More important)
 - Reported [candidate reports only]: LeetCode-style easy to medium problems, live with an interviewer. Topics named: sliding window, graphs and DFS, heaps, stacks, linked lists, arrays, recursion (one candidate called it medium but tricky), sorting at different time complexities, and collections and hash map questions ([17], [23]). One software engineer was asked how HTTP and HTTPS work ([17]).
 - Reported formats [candidate reports only]: in McLean, a first technical round, then a second round that is technical plus behavioral ([17]); in 2023, one 45-minute medium algorithms round and one 30-minute behavioral round ([17]).
+- Follow-up depth: not reported; the reports name topics and say that explaining your thinking counts, but not how far interviewers pushed ([17], [23]) [candidate reports only].
 - A strong answer shows:
   - The plan before the code, then Python, a test with a small example, and the time cost said out loud.
   - When stuck, what you know, where it ends, and the next thing you would try.
@@ -61,16 +64,19 @@ Typical: 3 to 4 steps over 3 to 8 weeks [inferred from JD and candidate reports]
   - 172.30.0.0/24 and 172.31.0.0/24 are reserved. Customer blocks can be up to /16 (GovCloud /24). For address conflicts the docs suggest DNS-based routing, NAT, new addresses, or AWS PrivateLink or Cloud Secure Link.
   - Outbound traffic to hosts that resolve to private RFC 1918 addresses goes over the VPN. Customers set it up in Self Service VPN in MyAppian, or with a worksheet and a support case; it needs a Foundation, Professional or Signature Success Plan.
   - Dynamic routing uses BGP and needs a customer device that supports route-based VPN. Two Appian gateways sit in separate availability zones, active and passive, and BGP reroutes traffic when one fails (docs version 26.3; [6]).
+- Follow-up depth: not reported; no report exists for this team.
 - A strong answer shows:
   - Each answer tied to your Crossplane XRD and Kubernetes platform work at Volvo Cars ([26]).
   - The learning attitude the posting asks for: what you know, where it ends, and how you would find out.
 
 ### Take-home (Less important)
 - Not reported for any Appian software engineer report seen.
+- Follow-up depth: not reported.
 
 ### Final round ("superday" or onsite) (More important)
 - Reported [candidate reports only]: a "superday" with technical, behavioral and executive sessions ([17]); in McLean in 2025, three 30-minute behavioral sessions and one 45-minute technical session ([23]); one candidate also had a 15-minute talk with an executive ([17], [23]); for senior engineers, an open-ended design question and a final interview with a founder about background and motivation ([17]); in an older senior report, two programming questions on a computer, a design question and a presentation of a past project ([22], older source).
 - Design, if it comes: senior candidates report a simple object design (a deck of cards) and an open-ended design question with no single right answer ([17]) [candidate reports only]. Another Appian posting (lead applied AI engineer) names retries, idempotency and partial failure as design skills (as of 2026-12-22; [8]).
+- Follow-up depth: in the behavioral sessions, one candidate said the interviewers dug deep into each answer ([17]) [candidate reports only]. Not reported for the coding and executive sessions.
 - A strong answer shows: for the leader talk, results, cost and risk in a few sentences; for design, questions first, then a drawing, then a defense of each choice.
 
 ## Values and the behavioral round (More important)

@@ -1147,7 +1147,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Bedrock"
     ],
     "short": "A fully managed AWS service that gives API access to foundation models from Amazon and other AI companies, with no servers or GPUs to manage.",
-    "more": "Apps call the `bedrock-runtime` endpoint with `InvokeModel` or `Converse`. On-demand use is billed per token. Features include Knowledge Bases for RAG, Guardrails for safety filters, and fine-tuning.",
+    "more": "Apps call the `bedrock-runtime` endpoint with `InvokeModel` or `Converse`, or with the OpenAI-compatible Chat Completions and Responses APIs and the Anthropic Messages API. A second endpoint, `bedrock-mantle` (December 2025), has the same OpenAI-compatible APIs and the Messages API, plus server-side tools, background requests, Projects and Workspaces. Guardrails, prompt routing and cross-Region inference work only on `bedrock-runtime`, which AWS recommends for most new apps, and the price per token is the same on both (checked 2026-12-23). On-demand use is billed per token. Features include Knowledge Bases for RAG, Guardrails for safety filters, and fine-tuning.",
     "ex": "A support chatbot sends each customer question to a model on Bedrock with `Converse`, adds passages from a knowledge base, and returns the answer.",
     "vs": "SageMaker AI trains and hosts your own models on instances you choose. Bedrock serves ready-made models through an API and bills by usage.",
     "test": "Bedrock errors tell you what to do: 429 `ThrottlingException`, back off and check quotas; 503, retry or use cross-Region inference; 403 `AccessDeniedException`, fix permissions; 400 `ValidationException`, fix the request.",
@@ -1698,7 +1698,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "first-use subscription"
     ],
     "short": "Whether an AWS account may use a given Bedrock model; in commercial Regions most models are enabled on first use, with no request to submit.",
-    "more": "The first call to a third-party model sold through AWS Marketplace starts a subscription in the background. That needs `aws-marketplace:Subscribe` permission and a valid payment method, and can take up to 15 minutes. Some Anthropic models also need a one-time use case form.",
+    "more": "The first call to a third-party model sold through AWS Marketplace starts a subscription in the background. That needs `aws-marketplace:Subscribe` permission and a valid payment method, and can take up to 15 minutes (as of December 2026). Anthropic models older than Claude Opus 4.7 also need a one-time use case form, except when called through the `bedrock-mantle` endpoint.",
     "ex": "A new account's calls to a third-party model may work for a few minutes, then return `AccessDeniedException`. The caller's role lacks the AWS Marketplace subscribe permissions, so the background subscription failed.",
     "test": "`AccessDeniedException` although IAM allows the call: check for a service control policy (SCP) or permissions boundary that blocks the model, and that the first-use AWS Marketplace subscription succeeded.",
     "see": [

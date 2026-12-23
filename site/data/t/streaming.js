@@ -717,7 +717,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A set of consumers that share a topic's partitions; each partition goes to exactly one consumer in the group.",
     "more": "When a consumer joins, leaves, or misses `max.poll.interval.ms` (5 minutes), the group rebalances and moves partitions. Consumers beyond the partition count get no partitions. Different groups read the same topic independently.",
     "ex": "8 partitions and 12 consumers: 4 consumers sit idle.",
-    "vs": "Kafka share groups can have more consumers than partitions; classic consumer groups cannot use them.",
+    "vs": "Kafka share groups can have more consumers than partitions (as of Kafka 4.4, December 2026); classic consumer groups cannot use them.",
     "test": "Know that partition count caps a group's parallelism.",
     "see": [
       "kafka-partition",
@@ -911,7 +911,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Apache Kafka 4.0 supports only KRaft mode; ZooKeeper mode was removed. Clusters in ZooKeeper mode must migrate to KRaft before upgrading to 4.0.",
     "ex": "A Kafka 4.x cluster runs controllers in KRaft mode with no ZooKeeper ensemble.",
     "vs": "Older guides describe ZooKeeper for cluster metadata; that is pre-4.0.",
-    "test": "Know that current Kafka has no ZooKeeper.",
+    "test": "Know that current Kafka (4.4, as of December 2026) has no ZooKeeper.",
     "see": [
       "kafka-partition",
       "kafka-acks",

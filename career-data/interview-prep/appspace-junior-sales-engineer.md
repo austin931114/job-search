@@ -5,7 +5,7 @@
 **Report:** [038](../reports/038-appspace-2026-12-18.md)
 **Tracker:** #38, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-18 in batch 1, approved by the owner in chat (date from the tracker note; the report has no status line)
 **Researched:** 2026-12-23
-**Sources:** about 9 Glassdoor reviews (database developer, developer, customer success manager and unnamed roles; none for a sales engineer role), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports (Indeed's Malaysia page showed only overall figures, from fewer than 10 interviews), 8 employer pages, 3 news and other (about 9 candidate reports in all, none confirmed from 2025 or 2026; most date from 2014 to 2023). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403 and Indeed HTTP 403 on 2026-12-23, so no page was read in full.
+**Sources:** about 9 Glassdoor reviews (database developer, developer, customer success manager and unnamed roles; none for a sales engineer role), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports (Indeed's Malaysia page showed only overall figures, from fewer than 10 interviews), 8 employer pages, 3 news and other (about 9 candidate reports in all, none confirmed from 2025 or 2026; most date from 2014 to 2023). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403 and Indeed HTTP 403 on 2026-12-23, so no page was read in full.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: the employer publishes its general hiring steps, but no candidate report exists for any sales engineer or pre-sales role at Appspace, and the reports for other roles are old search summaries, mostly from 2014 to 2023.
 
@@ -37,12 +37,14 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
 ### Recruiter screen (More important)
 - What they probe: in one report for another role, the first step was with a Talent Acquisition Specialist and opened with "walk through your background" ([11]) [candidate reports only]. The posting says a pay range may be shared early ([1]), so expect a check that your expectations fit a junior range [inferred from JD].
 - Likely questions [inferred from JD]: why move from engineering into pre-sales, and why at junior level; how much travel you can do (the posting states none).
+- Follow-up depth: not reported.
 - A strong answer shows:
   - A one-minute story: you build the kind of systems customers buy and explain them; solution engineer for a client since October 2024; a support classifier that cut processing time 90% ([15]).
   - Pay: ask for their range first. If they ask for a number, give the same answer you gave on the application form.
 
 ### Online test (Less important)
 - Not reported for any non-developer role at Appspace. A developer in Malaysia had an online technical test with screen sharing ([14]) [candidate reports only]. The careers page says some specialty roles may add a skills assessment ([2]). No reports either way for this role: ask the recruiter.
+- Follow-up depth: not reported.
 
 ### Hiring manager and team interviews (More important)
 - What they probe: the duties in the posting: discovery, technical qualification, demos, solution design, proofs of concept, RFP answers, testing configurations and investigating unexpected behavior, with Sales, Product, Engineering, Support, Customer Success and Implementation (as of 2026-12-18; [1]).
@@ -53,6 +55,7 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
   - How would you answer an RFP security question you are unsure of?
   - A time you learned a product fast and taught it to someone else.
   - An account executive wants to promise a feature that does not exist. How do you handle it?
+- Follow-up depth: not reported.
 - A strong answer shows:
   - A plain explanation first, then one level of detail if they ask.
   - Honesty under pressure: "I don't know yet; I will test it and come back by Thursday."
@@ -60,10 +63,12 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
 
 ### Take-home (Less important)
 - Not reported for any Appspace role seen.
+- Follow-up depth: not reported.
 
 ### Mock demo (More important)
 - What they probe: the careers page names a mock demo as a possible step for specialty roles ([2]). No candidate has confirmed one for sales engineering ([10]).
 - Likely format [inferred from JD]: run discovery on a mock prospect (for example a company with frontline staff and no intranet), then demo only what answers their needs.
+- Follow-up depth: not reported; no candidate has described one.
 - A strong answer shows:
   - Three discovery questions before any screen: the problem, its cost, who decides.
   - A short demo of one thing that solves it, and a proof of concept with an end date and a measure of success.
@@ -71,6 +76,7 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
 
 ### Panel or final round (Less important)
 - Some specialty roles add an in-person "get to know you" lunch ([2]). Reports for other roles end with senior managers and someone in sales ([10]), or with the CTO for a developer ([14]) [candidate reports only].
+- Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
 

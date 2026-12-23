@@ -5,7 +5,7 @@
 **Report:** [110](../reports/110-alarmcom-2026-12-22.md)
 **Tracker:** #110, score 3.8/5, status Applied (as of 2026-12-23); applied 2026-12-22 in the owner-approved no-cap batch 3 of that day
 **Researched:** 2026-12-23
-**Sources:** about 19 Glassdoor reviews seen for Alarm.com (none for this role; 1 Build and Release Engineer report with no content is the nearest), 0 Blind posts (not searched directly), 0 Reddit threads (2 searches), 0 LeetCode Discuss posts, 0 other candidate reports (Indeed showed only overall figures), 6 employer pages, 5 news and other (about 19 candidate reports in all, at least 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403 and Indeed HTTP 403 on 2026-12-23, so no page was read in full.
+**Sources:** about 19 Glassdoor reviews seen for Alarm.com (none for this role; 1 Build and Release Engineer report with no content is the nearest), 0 Blind posts (not searched directly), 0 Reddit threads (2 searches), 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports (Indeed showed only overall figures), 6 employer pages, 5 news and other (about 19 candidate reports in all, at least 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403 and Indeed HTTP 403 on 2026-12-23, so no page was read in full.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no DevOps, build, SRE or platform report with questions exists at Alarm.com; one Build and Release Engineer report (September 2024) shows no content, and the rest are software and device engineer reports from 2019 to 2026, all read as search summaries.
 
@@ -39,15 +39,18 @@ Typical: 3 to 5 steps over 2 to 5 weeks [inferred from JD and candidate reports]
 - Reported: Alarm.com engineering loops start with a phone screen ([12], [13]) [candidate reports only].
 - Ask: is there a HackerRank or scripting test for this team, in which language, how many technical rounds, and is one onsite?
 - If asked why you applied to two Alarm.com jobs: both build on the same Azure and platform work; give one consistent answer in both loops. Pay: give the same number you gave on the form (see the tracker note).
+- Follow-up depth: not reported.
 
 ### Online test (More important)
 - Reported format: HackerRank, timed (90 minutes in one June 2025 software engineer report, rated difficult), language set by role (C++ for a device intern in 2024, basic C questions in a 2019 report) ([10], [13]) [candidate reports only]. No DevOps report confirms a test, and the problems are not recorded here.
 - Practice [inferred from JD]: a log-parsing or file task in Bash and in Python; easy array, string and hash map problems; stacks and queues.
+- Follow-up depth: not reported; reports give only the platform, the time limit and how hard it felt.
 - A strong answer shows: working code first, then a cleaner version, with one sentence on its cost.
 
 ### Hiring manager screen (More important)
 - What they probe [inferred from JD]: a pipeline you built end to end; a production problem you drove to resolution with limited direction; clear writing and talking with engineers outside the DevOps organization (the last two are named in the posting; [1]).
 - Reported across engineering roles: describe a recent project ([13]) [candidate reports only].
+- Follow-up depth: not reported.
 - A strong answer shows: the CI/CD best practices you set and the pull requests you reviewed for the Aden/Hive open-source project, and the Crossplane XRD APIs that gave developer teams self-service infrastructure ([17]).
 
 ### Technical rounds (More important)
@@ -61,6 +64,7 @@ Typical: 3 to 5 steps over 2 to 5 weeks [inferred from JD and candidate reports]
   - Scripting: a short PowerShell or Bash task (parse a log, rotate files, call an API).
   - Windows Server and Linux administration basics, since the posting names both and lists C#.
   - On-call: triage an escalation from an engineering team, write a runbook, run a blameless review.
+- Follow-up depth: not reported; the reports name topics, but not how far interviewers pushed past the first answer.
 - A strong answer shows:
   - Depth where you have it: Terraform infrastructure as code, Kubernetes clusters with Helm-deployed services, Azure architecture, Crossplane, GitHub Actions and Bash ([17]).
   - A calm order of checks for a failed deployment: pipeline logs, kubectl describe and events, then a rollback.
@@ -68,10 +72,12 @@ Typical: 3 to 5 steps over 2 to 5 weeks [inferred from JD and candidate reports]
 
 ### Take-home (Less important)
 - Not reported. The research could not confirm whether the DevOps loop includes one; ask the recruiter.
+- Follow-up depth: not reported.
 
 ### Panel or final round (Less important)
 - Reported [candidate reports only]: online interviews with team members, then an onsite day (software engineer, Tysons, 2024 or 2025; [11]); for an intern, a behavioral then an easy to medium technical interview, 45 minutes each, 3 weeks in all (2024; [10]).
 - Likely questions [inferred from JD]: a production incident you drove to resolution, and a time you helped another team fix their pipeline.
+- Follow-up depth: not reported.
 
 ## Values and the behavioral round (Less important)
 

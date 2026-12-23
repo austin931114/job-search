@@ -5,7 +5,7 @@
 **Report:** [069](../reports/069-alarmcom-2026-12-22.md)
 **Tracker:** #69, score 3.9/5, status Applied (as of 2026-12-23); applied 2026-12-22 in the owner-approved no-cap batch of that day
 **Researched:** 2026-12-23
-**Sources:** about 19 Glassdoor reviews seen for Alarm.com (none for this role or any program, project or IT role; 2 Product Manager reports are the nearest), 0 Blind posts (not searched directly), 0 Reddit threads (2 searches), 0 LeetCode Discuss posts, 0 other candidate reports (Indeed showed only overall figures), 6 employer pages, 5 news and other (about 19 candidate reports in all, at least 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403 and Indeed HTTP 403 on 2026-12-23, so no page was read in full.
+**Sources:** about 19 Glassdoor reviews seen for Alarm.com (none for this role or any program, project or IT role; 2 Product Manager reports are the nearest), 0 Blind posts (not searched directly), 0 Reddit threads (2 searches), 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports (Indeed showed only overall figures), 6 employer pages, 5 news and other (about 19 candidate reports in all, at least 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403 and Indeed HTTP 403 on 2026-12-23, so no page was read in full.
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: no candidate report exists for this job or for any program, project or IT role at Alarm.com; the steps come from two Product Manager reports (2023, and 2025 with no detail) and company-wide summaries, all read as search summaries.
 
@@ -39,12 +39,14 @@ Company-wide stage mix, from Glassdoor's summary of 65 Software Engineer intervi
 ### Recruiter screen (More important)
 - What they probe: in the nearest family (Product Manager), why product management, why Alarm.com and your experience (2023; [11]) [candidate reports only]. Expect the office rule and pay [inferred from JD].
 - Likely questions [inferred from JD]: why move from engineering into program management; why Corporate IT; are you fine with the office 4 days a week.
+- Follow-up depth: not reported.
 - A strong answer shows:
   - A one-minute story: an engineer who built an Azure platform with Terraform, led a 4-engineer team as technical lead and product owner, built KPI dashboards, and cut support processing time 90% with a GPT-based classifier ([17]); now you want to run the programs, not only build the parts.
   - Pay: give the same number you gave on the form (see the tracker note).
 
 ### Online test (Less important)
 - Not reported for any program, project or IT role. HackerRank tests appear only in Alarm.com engineering loops ([10]) [candidate reports only], and the posting names no test ([1]). No reports either way: ask the recruiter.
+- Follow-up depth: not reported; no test is reported for this kind of role.
 
 ### Hiring manager interview (More important)
 - What they probe: the required items in the posting: leading complex cross-functional initiatives, Agile/Scrum, Kanban, OKRs, Jira and Confluence, building reports and metrics yourself, and clear updates on short notice (as of 2026-12-22; [1]).
@@ -54,6 +56,7 @@ Company-wide stage mix, from Glassdoor's summary of 65 Software Engineer intervi
   - How you would set up executive and operational reporting for several Corporate IT projects at once, and which KPIs you would pick for a service desk or a SaaS rollout.
   - Priorities shift mid-quarter: how you decide, and how you tell stakeholders.
   - Agile, Scrum, Kanban and OKRs: when you would use each, and how you run a program review.
+- Follow-up depth: not reported.
 - A strong answer shows:
   - A plan with owners, dates and a critical path, and a status report a director reads in one minute, told through your technical lead and product owner work ([17]).
   - That you build the numbers yourself: KPI dashboards, and your work as a BI engineer ([17]).
@@ -61,6 +64,7 @@ Company-wide stage mix, from Glassdoor's summary of 65 Software Engineer intervi
 
 ### Take-home (Less important)
 - Not reported. No source mentions one for any non-engineering role at Alarm.com.
+- Follow-up depth: not reported.
 
 ### Panel or final round (More important)
 - What they probe: the posting asks for risk assessments and business impact analyses on all medium and large infrastructure initiatives, change control, and process improvement with AI and automation ([1]). A short presentation is possible, since a presentation step is in 11% of company-wide reports ([10]) [candidate reports only].
@@ -69,6 +73,7 @@ Company-wide stage mix, from Glassdoor's summary of 65 Software Engineer intervi
   - Walk through a risk assessment and business impact analysis for an infrastructure change, such as an Azure migration or a corporate network cutover.
   - Change control in an audited company (SOX, SOC 2): what changes in a project plan?
   - An example of AI or automation that removed manual work, and what you would automate first here (UiPath bots, AI tools for status reports).
+- Follow-up depth: not reported.
 - A strong answer shows:
   - A risk list with likelihood, impact, owner and a way back for each cutover, and the business impact in hours of downtime and who is affected.
   - A measured AI result: the classifier that cut support processing time 90% ([17]), told with how you checked its answers.

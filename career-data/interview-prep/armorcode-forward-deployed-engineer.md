@@ -5,7 +5,7 @@
 **Report:** [140](../reports/140-armorcode-2026-12-22.md)
 **Tracker:** #140, score 3.4/5 (Consider; the owner chose to apply), status Applied (as of 2026-12-23); applied 2026-12-23 in the owner-approved batch 4 of that day
 **Researched:** 2026-12-23
-**Sources:** about 6 Glassdoor reviews (customer support engineer, security engineer, engineer, director of customer success; none for this role), 0 Blind posts (no Blind-specific search was run), 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 5 employer pages, 3 news and other (about 6 candidate reports in all, at least 1 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403 on 2026-12-23, so no page was read in full.
+**Sources:** about 6 Glassdoor reviews (customer support engineer, security engineer, engineer, director of customer success; none for this role), 0 Blind posts (no Blind-specific search was run), 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 5 employer pages, 3 news and other (about 6 candidate reports in all, at least 1 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403 on 2026-12-23, so no page was read in full.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no report exists for forward deployed, solutions or sales engineer roles at ArmorCode; about 6 reports for support, security, engineering and customer success roles from 2024 to 2026 were seen only as search summaries.
 
@@ -36,6 +36,7 @@ Typical: 4 to 5 rounds [inferred from JD and candidate reports]. Time: Glassdoor
 ### Recruiter screen (More important)
 - What they probe [inferred from JD]: whether 4 years with strong agent and API work can stand in for the 7+ years the posting asks; travel; pay. The form did not ask for salary ([13]).
 - Reported: candidates came through a recruiter in 2024, and one security engineer said HR explained the whole process clearly ([10]) [candidate reports only].
+- Follow-up depth: not reported.
 - A strong answer shows:
   - The security link in the first lines: the agent builds, the solution engineer client work and the CrowdStrike CVE and threat work, as the evaluation advises ([13]).
   - The years answered straight, the same way as on the form, followed by what you have built.
@@ -43,10 +44,12 @@ Typical: 4 to 5 rounds [inferred from JD and candidate reports]. Time: Glassdoor
 
 ### Online test (Less important)
 - Not reported for any ArmorCode role seen. No reports either way: ask the recruiter.
+- Follow-up depth: not reported.
 
 ### Hiring manager screen (More important)
 - Reported: for a director of customer success in March 2026, an informal call with the hiring manager, then a third-party consultant; the hiring manager rescheduled four times, and the candidate called the experience negative ([8]) [candidate reports only].
 - Likely questions [inferred from JD]: when do you write custom code, and when do you push for configuration or a product change; a customer escalates on a Friday and the Customer Success Manager is out, so walk through the first hour.
+- Follow-up depth: not reported.
 - A strong answer shows: judgment about build versus configure, and a calm, ordered first hour (what you check, who you tell, when you update them).
 
 ### Technical rounds (More important)
@@ -55,6 +58,7 @@ Typical: 4 to 5 rounds [inferred from JD and candidate reports]. Time: Glassdoor
   - Build or design an integration: pull findings from a scanner's REST API (pagination, auth, rate limits), normalize the JSON, remove duplicates, and push tickets to Jira or ServiceNow through webhooks.
   - Design a triage agent on the platform's API: how you check its output, catch made-up answers, and keep customer data out of third-party models.
   - SAST, DAST, SCA, CSPM and ASPM: what each finds and where each runs in a CI/CD pipeline. In short: SAST reads source code without running it; DAST tests a running app from outside; SCA checks open-source packages for known flaws; CSPM checks cloud account settings; ASPM gathers the findings from all of them in one place and ranks them.
+- Follow-up depth: not reported; one support engineer called the questions fair for the posting, but no report says how far the follow-ups went ([9]) [candidate reports only].
 - A strong answer shows:
   - Working Python with retries and paging, tied to a pipeline you built that loads JSON from OAuth REST APIs (Stampin' Up!; [13]).
   - The CrowdStrike database of normalized CVE data as proof you can clean security findings ([13]).
@@ -62,11 +66,13 @@ Typical: 4 to 5 rounds [inferred from JD and candidate reports]. Time: Glassdoor
 
 ### Take-home (More important)
 - Reported: a task came in the last technical round (2024; [11]) [candidate reports only]. Its content is unknown, and the notes would not record it if found.
+- Follow-up depth: not reported; the task's content is unknown.
 - A strong answer shows: something small that works, with a few tests and a short README, and a defense of every choice.
 
 ### Panel or final round (More important)
 - Reported: a round with the CEO in 2024, and a final interview with the CEO in 2026 ([11], [8]) [candidate reports only].
 - Likely [inferred from JD]: a workshop, enablement session or executive readout, since the posting says FDEs run them and present to CISOs ([1]); for example, explain a risk reduction result to a CISO in two minutes.
+- Follow-up depth: not reported.
 - A strong answer shows: results, cost and risk in a few sentences, in the 5H vocabulary below.
 
 ## Values and the behavioral round (More important)

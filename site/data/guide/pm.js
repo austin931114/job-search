@@ -2544,12 +2544,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Oracle Primavera P6 help: Schedule Options, General tab",
         "url": "https://docs.oracle.com/cd/F51303_01/client_help/en_US/general_tab_-_schedule_options_dialog_box.htm",
-        "why": "Retained logic, progress override, actual dates, critical activity settings"
+        "why": "Retained logic, progress override, actual dates, critical activity settings. An older help library, last published January 2023"
       },
       {
-        "title": "Oracle Primavera P6 EPPM help: scheduling options",
-        "url": "https://docs.oracle.com/cd/G18294_01/p6help/en/90519.htm",
-        "why": "The same settings in P6 EPPM"
+        "title": "Oracle Primavera P6 EPPM help, Version 26: scheduling options",
+        "url": "https://docs.oracle.com/cd/G48897_01/p6help/en/90519.htm",
+        "why": "The same settings in P6 EPPM. Version 26 is the current help library in December 2026; 25.12 was the on-premises release of December 2025"
       },
       {
         "title": "GAO Schedule Assessment Guide (GAO-16-89G)",

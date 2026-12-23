@@ -55,7 +55,7 @@ Typical: 5 to 6 stages after the application review; Coinbase says about 60 days
 ### Data modeling and design presentation (More important)
 - Reported: a Manager-level modeling round asked for tables built for speed and for analysts, and also so that LLMs can answer business questions from them, discussed while sharing a screen ([13]) [candidate reports only]. The Senior design round was a prepared slide deck, not a live whiteboard ([12]) [candidate reports only].
 - Likely [inferred from JD]: a star schema for an IT or employee domain (a fact table at a clear grain, conformed dimensions, a slowly changing dimension); dbt model layers and tests; a leadership metric traced back to its source; documenting a data flow nobody wrote down.
-- Follow-up depth: the Manager modeling round discussed trade-offs while you share your screen ([13]), and the Senior design presentation gave about 20 minutes of questions after about 25 minutes of slides ([12]) [candidate reports only]. How deep the questions went is not reported.
+- Follow-up depth: in the Manager modeling round the trade-offs were discussed while the candidate shared a screen ([13]), and the Senior design presentation gave about 20 minutes of questions after about 25 minutes of slides ([12]) [candidate reports only]. How deep the questions went is not reported.
 - A strong answer: report 051's worked example, a fact table at a clear grain with an employee dimension that keeps history (type 2), tied to the Yatta Ops warehouse work without claiming schema names your CV does not show ([2]).
 
 ### Work trial or engineering path (Less important)
