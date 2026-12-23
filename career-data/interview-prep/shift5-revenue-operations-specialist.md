@@ -149,7 +149,7 @@ Missing from the site (site search, 2026-12-23; [22]):
 18. eCFR, 15 CFR 772.1, "Foreign person", https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-15?subtitle=B&chapter=VII&subchapter=C&part=772&section=772.1, read 2026-12-23. other (regulation)
 19. BIS, Deemed Export FAQs, answers A.5 and A.6, https://www.bis.gov/media/documents/deemed-exports-faqs.pdf, published before 2013, read 2026-12-23 (older source, kept because its answer matches the current 772.1 text). other (agency guidance)
 20. eCFR, 32 CFR 117.10, paragraph (k), https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-32?subtitle=A&chapter=I&subchapter=D&part=117&section=117.10, read 2026-12-23. other (regulation)
-21. Study site data: `site/data/interview/revops-topics-1.js` (topics "What you can leave out" and "Growth operations at a government contractor") and `site/data/paths.js` (sheet `bizops`), read 2026-12-23. local file
+21. Study site data: `site/data/interview/revops-topics-1.js` (topics "What to keep short, and what you can leave out" and "Growth operations at a government contractor") and `site/data/paths.js` (sheet `bizops`), read 2026-12-23. local file
 22. Search of the study site's data files (site/data/) for Monday.com, TechnoMile, Usul, Belisar, MIL-STD, sales enablement, contract vehicle and fiscal year, 2026-12-23. local check
 23. Repository note on export rules, research_notes/Employer cards Onebrief to vCluster/export-rules.md, 2026-12-23; it read sources 17 to 20 and found no change to these definitions in 2025 or 2026. local file
 

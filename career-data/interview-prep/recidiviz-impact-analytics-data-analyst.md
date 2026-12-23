@@ -5,7 +5,7 @@
 **Report:** [035](../reports/035-recidiviz-2026-12-18.md)
 **Tracker:** #35, score 3.6/5, status Applied (as of 2026-12-23); applied 2026-12-18 ([13])
 **Researched:** 2026-12-23
-**Sources:** 6 Glassdoor reviews (interview reports, read as search summaries), 0 Blind posts (not searched), 0 Reddit threads (searched; none returned), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched with "面经"), 0 other candidate reports, 7 employer pages, 2 news and other (6 candidate reports in all, 1 of them from 2025 or 2026); plus 2 repository files. Blind and Indeed were not searched.
+**Sources:** 6 Glassdoor reviews (interview reports, read as search summaries), 0 Blind posts (not searched), 0 Reddit threads (searched; none returned), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched with "面经"), 0 other candidate reports, 8 employer pages, 2 news and other (6 candidate reports in all, 1 of them from 2025 or 2026); plus 2 repository files. Blind and Indeed were not searched.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Recidiviz publishes its stages, this job's form names live SQL and pandas coding, and a June 2026 report confirms two live technical rounds; no report covers this exact job or records follow-ups.
 **Process in one line:** a 30-minute people operations call, then a 45-minute technical interview or a take-home with a follow-up (for this job, live SQL and pandas coding), then 3 to 4 video experience interviews; one June 2026 analyst counted seven one-on-one interviews; data analyst hiring averages about 42 days.
@@ -20,7 +20,7 @@
 - Biggest gap and answer: pandas is not on your CV, and forecasting and causal inference are missing (as of 2026-12-18; [2]). Say: "My daily tools are Python, SQL and Spark, and pandas uses the same group, join and reshape steps. For impact, I would compare states that launched with states that had not launched yet, check that their trends matched before launch, and report a range, not one number."
 - Values, by their names: "Assume good intent", "Be a person", "If you find a problem, you fix it", "Creatively unstick yourself" and "Grow from failure" (as of 2026-12-23; [3]). Interviews use structured questions, objective grading, several decision makers and no trick questions (as of 2026-12-23; [3]).
 - Pay is a fixed $97,000, and Recidiviz does not negotiate offers (as of 2026-12-18; [1] [2]). Do not plan a counteroffer.
-- Why Recidiviz: it works with 19 state corrections departments that hold almost 1 in 2 people in US prisons and on supervision, and says it has helped over 250,000 people get home sooner (as of 2026-12-23; [4]); Fast Company named it a 2026 Most Innovative Company, not-for-profit category (as of 2026-03-24; [7]).
+- Why Recidiviz: it works with 19 state corrections departments that hold almost 1 in 2 people in US prisons and on supervision (as of 2026-12-23; [4]), and says its tools have helped more than 350,000 people earn release, early discharge or lighter supervision sooner, up from 250,000 a year earlier (as of 2026-12-17; [14]); Fast Company named it a 2026 Most Innovative Company, not-for-profit category (as of 2026-03-24; [7]).
 
 ## Interview steps, in order (More important)
 
@@ -138,3 +138,4 @@ Missing from the site:
 11. KTTC, from Iowa Capital Dispatch, Iowa's prison system is using AI, https://www.kttc.com/2026/12/14/iowas-prison-system-is-using-ai-try-reduce-recidivism/, 2026-12-14. news
 12. GitHub, Recidiviz `pulse-data`, aggregated_metrics folder, https://github.com/Recidiviz/pulse-data/tree/main/recidiviz/aggregated_metrics, accessed 2026-12-23. employer page
 13. Tracker row #35, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
+14. Recidiviz, "2026, A Year of Milestones", https://www.recidiviz.org/updates/2026-a-year-of-milestones, 2026-12-17. employer page

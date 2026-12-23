@@ -581,28 +581,18 @@ Section 3 still holds the opening question, follow-ups and answers for each gap 
 
 ## 6. Final, after the second pass (2026-12-23)
 
-**What was checked.** The second pass of the coding guide (`site/data/interview/coding-*.js`, now 38 topics and 77 drills, including `coding-topics-5.js`) and the three analyst pandas questions at the end of `site/data/q/python.js` (ana-py-01 to ana-py-03). Every row that section 5 left Shallow was scored again with the same rules, after opening the new topics `coding#service`, `coding#apibuild` and `coding#aitasks`, the new parts of `coding#classes`, `coding#hashmap`, `coding#backtrack`, `coding#bigfile` and `coding#greedy`, and drills p49 to p76. No site file was changed.
+**What was checked.** The second pass of the coding guide (`site/data/interview/coding-*.js`, now 38 topics and 77 drills, including `coding-topics-5.js`) and the three analyst pandas questions at the end of `site/data/q/python.js` (ana-py-01 to ana-py-03). Every row that section 5 left Shallow was scored again with the same rules, after opening the new topics `coding#service`, `coding#apibuild` and `coding#aitasks`, the new parts of `coding#classes`, `coding#hashmap`, `coding#backtrack`, `coding#bigfile` and `coding#greedy`, and drills p49 to p76. A third pass then added one block, titled "Less important: ...", for each of 9 of the 11 rows still Shallow; those rows were scored again against the files as they are now (see "Third pass" below). No site file was changed.
 
-**Final counts (93 scored rows; 7 rows that only describe a format are not scored).** Covered 82, Shallow 11, Missing 0. Section 5: Covered 53, Shallow 40, Missing 0. First pass: Covered 19, Shallow 62, Missing 12.
+**Final counts (93 scored rows; 7 rows that only describe a format are not scored).** Covered 91, Shallow 2, Missing 0. After the second pass: Covered 82, Shallow 11. Section 5: Covered 53, Shallow 40, Missing 0. First pass: Covered 19, Shallow 62, Missing 12.
 
 Tags that still have a row not Covered (a row counts under each of its tags):
 
 | Topic tag | Scored rows | Covered | Shallow |
 |---|---|---|---|
-| ai-assisted-coding | 34 | 28 | 6 |
-| pandas-groupby | 3 | 1 | 2 |
-| python-dicts-strings | 12 | 10 | 2 |
 | algo-graph-bfs | 8 | 7 | 1 |
-| algo-hashmap | 8 | 7 | 1 |
-| algo-heap | 7 | 6 | 1 |
-| new:parser | 2 | 1 | 1 |
-| new:pyspark | 1 | 0 | 1 |
-| new:rag-from-scratch | 1 | 0 | 1 |
-| new:reconcile | 2 | 1 | 1 |
+| ai-assisted-coding | 34 | 33 | 1 |
 | practical-build | 15 | 14 | 1 |
 | python-api-pagination | 6 | 5 | 1 |
-| python-debug-repo | 10 | 9 | 1 |
-| python-oop | 14 | 13 | 1 |
 
 Every other tag is fully Covered.
 
@@ -610,7 +600,7 @@ Every other tag is fully Covered.
 
 | ID | Section 5 | Final | Item |
 |---|---|---|---|
-| PY-001 | Shallow | Shallow | coding#classes |
+| PY-001 | Shallow | Covered | coding#classes (rule text parser), coding#airound |
 | PY-002 | Shallow | Shallow | coding#apibuild, coding#api, coding#stages |
 | PY-011 | Shallow | Covered | coding#p70, coding#p34 |
 | PY-012 | Shallow | Covered | coding#service, coding#p76 |
@@ -619,26 +609,26 @@ Every other tag is fully Covered.
 | PY-027 | Shallow | Covered | coding#backtrack, coding#p53, coding#tree |
 | PY-028 | Shallow | Covered | coding#apibuild, coding#service |
 | PY-029 | Shallow | Covered | coding#apibuild, coding#p65 |
-| PY-034 | Shallow | Shallow | coding#aitasks, coding#reconcile |
-| PY-039 | Shallow | Shallow | coding#heap, dai-llm |
+| PY-034 | Shallow | Covered | coding#reconcile (receipts against charges), coding#aitasks |
+| PY-039 | Shallow | Covered | coding#heap (top 3 and recall at 3), aieng#r-defend (chunks with overlap, BM25 in plain Python) |
 | PY-041 | Shallow | Covered | coding#service, coding#airound, coding#tests |
-| PY-045 | Shallow | Shallow | coding#plain, web#code-cs |
+| PY-045 | Shallow | Covered | coding#hashmap (computer science follow-ups, sorted map, lock order), coding#plain |
 | PY-055 | Shallow | Covered | coding#bigfile, coding#p71 |
-| PY-057 | Shallow | Shallow | ana-py-02, ana-py-03, coding#pandas |
+| PY-057 | Shallow | Covered | coding#pandas (expected value and allocation), ana-py-02, ana-py-03 |
 | PY-059 | Shallow | Covered | coding#hashmap, coding#p63, coding#p61 |
 | PY-060 | Shallow | Covered | coding#classes, coding#p52, coding#plain |
-| PY-063 | Shallow | Shallow | coding#pandas |
+| PY-063 | Shallow | Covered | coding#pandas (the groupby in PySpark) |
 | PY-064 | Shallow | Covered | coding#aitasks, coding#p66, coding#bfs |
 | PY-065 | Shallow | Covered | coding#classes, coding#lru |
 | PY-070 | Shallow | Covered | coding#greedy, coding#p75, coding#p41 |
-| PY-074 | Shallow | Shallow | coding#debugrepo, coding#airound, coding#apibuild |
+| PY-074 | Shallow | Covered | coding#debugrepo (full-stack watch list trace), coding#airound |
 | PY-075 | Shallow | Covered | coding#p56, coding#bfs |
 | PY-076 | Shallow | Covered | coding#p69 |
 | PY-077 | Shallow | Covered | coding#service, coding#heap |
 | PY-078 | Shallow | Covered | coding#aitasks, coding#p72 |
 | PY-079 | Shallow | Shallow | coding#bfs, coding#p40 |
-| PY-081 | Shallow | Shallow | coding#aitasks |
-| PY-083 | Shallow | Shallow | coding#p55 |
+| PY-081 | Shallow | Covered | coding#aitasks (logger class, hand_key) |
+| PY-083 | Shallow | Covered | coding#plain (judging a rollout), coding#p55 |
 | PY-084 | Shallow | Covered | coding#aitasks, coding#p67 |
 | PY-085 | Shallow | Covered | coding#p68, coding#aitasks |
 | PY-086 | Shallow | Covered | coding#p68, coding#aitasks, coding#classes |
@@ -657,22 +647,27 @@ Notes on rows scored Covered with a small piece missing:
 - **PY-075:** the report gives only the topic. The ring distance (p56) and BFS are taught, but the hard parts of the real task are unknown.
 - **PY-076:** reading the changed files from git (`subprocess.run` with `git diff --name-only`) is not shown. The ownership logic is.
 - **PY-089:** command-line subcommands (`argparse`) are not shown. The provider interface and the fakes are.
+- **PY-039:** the chunking and BM25 code are in the AI engineer guide (aieng#r-defend, roles data-ai and analyst); the coding guide's block links to it.
+- **PY-063:** the PySpark code was checked against the docs but not run, as the guide says.
 - **PY-096:** covered by combining the priority scheduler (coding#aitasks), the production checks (coding#service) and working with the tool (coding#airound). There is no worked airport task.
 
-### Rows still not Covered (11)
+### Rows still not Covered (2)
 
-- **PY-001:** rules kept as data and an operator table are taught, but not parsing a rule written as text (tokens, and or or, brackets) into that structure.
-- **PY-002:** reading unfamiliar docs and calling the API are taught, but not drawing the result (plotting the route), which the candidate said took the most time.
-- **PY-034:** record matching on shared keys is taught (union-find, the SQL reconcile on a transaction id). Matching receipts to card transactions with no shared id is not: candidate pairs by amount and a date window, a merchant name score, one-to-one assignment, and a list for a person to review.
-- **PY-039:** retrieval written by hand is not taught: overlapping chunks, a word score (TF-IDF or BM25 from Counters), the top 3 with a heap, and recall checked on a few prompts. Only the heap and the ideas (dai-llm) are on the site.
-- **PY-045:** the array part is covered, but not the computer science follow-ups: deadlocks, process scheduling, stack against heap memory, and a hash map against a sorted map (Java TreeMap). They are still only in the support guide's web#code-cs, partly.
-- **PY-057:** success rates by group (ana-py-02) and the mode with ties (ana-py-03, coding#pandas next2) are now taught. Allocating units under uncertainty is not: an expected value per group in code, then assigning units by it.
-- **PY-063:** the pandas part is covered, but not the same groupby in PySpark (`groupBy(...).agg(F.avg(...))`), which the interviewer asked for. The Spark items on the site are support troubleshooting.
-- **PY-074:** the repo-debugging method is covered, but not tracing a bug through a full-stack app (from the page, through the API, to the store).
-- **PY-079:** the maze with keys and doors is covered (coding#bfs, coding#p40), but not the suffix problem in the same round. The site has no suffix or trie item. The title is senior or above, which the owner skips.
-- **PY-081:** ranking playing cards is covered (coding#aitasks `hand_key`), but not the configurable logger class (levels, where output goes, format) in the same round.
-- **PY-083:** file checksums are covered (coding#p55), but not judging a feature rollout from data in code. Only the analytics guide covers experiments, and not as code.
+- **PY-002:** reading unfamiliar docs and calling the API are taught (coding#apibuild, coding#api), but not drawing the result (plotting the route), which the candidate said took the most time.
+- **PY-079:** the maze with keys and doors is covered (coding#bfs, coding#p40), but not the suffix problem in the same round; the site has no suffix or trie item. The title is senior or above, which the owner skips.
 
-**Reach, noted on the way.** ana-py-01 to ana-py-03 have the topic python and the role analyst, but the analyst role has no python topic, so the quiz offers them only in the wider scopes. They are on the code-data subject page (`site/data/picks.js`).
+### Third pass (9 rows, Shallow to Covered)
+
+- **PY-001:** the rule-text parser in coding#classes tokenizes the text, parses it by recursive descent with `and` binding tighter than `or` and brackets grouping, reports errors with their position, and returns the same rule data the evaluator uses. A new operator is one entry in the table. It was checked against Python's own `and` and `or` on 500 random rules.
+- **PY-034:** coding#reconcile now matches receipts to card charges with no shared id. It pairs on equal amounts within a posting window, scores the merchant name with `SequenceMatcher`, keeps pairs one to one (best first, and says this is greedy), sends weak pairs to a review list, and lists what is left on each side.
+- **PY-039:** coding#heap now returns the top 3 documents per question with `heapq.nlargest` and measures recall at 3. aieng#r-defend has chunking with overlap and BM25 written in plain Python.
+- **PY-045:** coding#hashmap now has the follow-ups: deadlock (its four conditions, and taking locks in one order), process scheduling, stack against heap memory, and HashMap against TreeMap. It adds a tested sorted map with `bisect` and a tested lock-order demo.
+- **PY-057:** coding#pandas now allocates units by expected value: rates with smoothing, a cap per group, and a note on falling returns. ana-py-02 and ana-py-03 cover the rates and the ties.
+- **PY-063:** coding#pandas has the same groupby in PySpark (`groupBy`, `agg`, `count`, `avg`), checked against the docs.
+- **PY-074:** coding#debugrepo now traces a full-stack bug from the page, through the network response and the API, to the store.
+- **PY-081:** coding#aitasks now has a configurable logger class with levels, handlers and a format, next to the card ranking.
+- **PY-083:** coding#plain now judges a rollout from its rows with a two-proportion z test and an error guardrail; coding#p55 has the checksum.
+
+**Reach.** ana-py-01 to ana-py-03 have the topic python and the role analyst. The analyst role now lists python as a Less important topic (`site/roles/analyst.js`), so the quiz offers them in the default scope. They are also on the code-data subject page (`site/data/picks.js`). The point in section 4 that the analyst role has no Python topic no longer holds.
 
 **Wrong or outdated:** nothing found in the second pass. Spot checks matched the source: the ring distance (2 hops from hub 1 to hub 9 of 10), the courier costs ($25 and $165), the poker drill (4 of 43 cards), the reviewer drill (cy, dee and lead) and the task order (fetch, build, docs, test, lint), all worked by hand. The pyarrow batch sizes in p71 were not checked here.

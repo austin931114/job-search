@@ -121,7 +121,7 @@ Missing from the site:
 - Identity fraud types: `ind-fin` now defines synthetic identity fraud and sets it against identity theft (a term card), and names account takeover as the fastest-growing type in FinCEN's December 2026 study; first-party fraud is only named, and how each type looks in an application is still missing ([21]).
 - Insurance fraud types: application and quote fraud, claims fraud, and where an identity check sits in a carrier's process.
 - Fraud case review and labeling: linked identities, velocity on shared phones and addresses, public records, label quality by sampling.
-- Retrostudy metrics: `ind-fin` now has as-of scoring, and capture and false positives at review rates of 1, 3 and 5 percent (a follow-up in "Lending, identity and insurance: how they make money"); precision and recall in the riskiest basis points, outcome labels and account seasoning are still missing ([4]).
+- Retrostudy metrics: `ind-fin` now has as-of scoring, and capture (the same idea as recall) and false positives at review rates of 1, 3 and 5 percent (a follow-up in "Lending, identity and insurance: how they make money"); precision at a cut, cuts as fine as a few basis points, outcome labels and account seasoning are still missing ([4]).
 
 ## Gaps and how to answer them (Less important)
 

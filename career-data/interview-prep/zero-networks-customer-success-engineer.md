@@ -107,7 +107,7 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 Missing from the site:
 - Microsegmentation and zero trust: east-west traffic, lateral movement and the admin protocols it rides (RDP, SMB, WinRM, WMI, RPC, SSH, PsExec), allow lists, learning then enforcement. A site search finds no "microsegmentation" or "PsExec" (2026-12-23).
 - Windows Defender Firewall in depth: profiles, rule order, Group Policy and local rules, the firewall log, PowerShell firewall commands. The site mentions it only in passing (a term, one sentence, an AWS remote desktop case).
-- Active Directory for segmentation: domain controllers and their traffic, service accounts, Kerberos and NTLM. `it-desk` now explains domain controllers, Kerberos tickets and NTLM for sign-in ("User accounts: sign-in problems, password resets and groups"), but not service accounts or the traffic that segmentation rules must allow.
+- Active Directory for segmentation: domain controllers and their traffic, service accounts, Kerberos and NTLM. `it-desk` now explains domain controllers, Kerberos tickets and NTLM for sign-in (the part "Under the domain sign-in: DNS, domain controllers and Kerberos" in "User accounts: sign-in problems, password resets and groups"), but not service accounts or the traffic that segmentation rules must allow.
 - PowerShell for admins: modules, Invoke-RestMethod with a token, CSV in and out, loops over assets. `scripts` uses shell and Python.
 - OT segmentation, and customer success for a security rollout: milestones, break-glass plans, change windows, progress reports. Change windows are now in `it-desk` ("Tickets, priorities and changes"), but for IT desk changes, not a rollout.
 
