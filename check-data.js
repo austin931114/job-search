@@ -4,7 +4,8 @@
 // (or basis 'original' on a scenario written without one), links between items (term see lists, guide links,
 // diagrams, media, role plan links), role tags that point to no profile, importance tags (imp), topics that do not exist, the
 // interview guides (tags, sources, answer length, table width, how many items), the subject map and the study sheets
-// (every item has a subject, picks.js is up to date, a subject page gets every file it needs), data files
+// (every item has a subject, picks.js is up to date, a subject page gets every file it needs), the short plans and the employer
+// cards behind them (every plan fits its time), data files
 // on disk that no list names, that every item of the 7 old tracks is in the shared base (from fields), and the
 // writing rules (no em dash, no en dash, no emoji) in every site file. Exits 1 on any problem.
 'use strict';
@@ -28,9 +29,11 @@ const F = ctx.window.DATA_FILES || {};
 const listed = new Set(['data/files.js']);
 Object.keys(F).forEach((k) => (F[k] || []).forEach((f) => { listed.add(f); run(f); }));
 function walk(dir) { return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)])); }
+// The text of each employer card (data/card/<id>.js) is not listed: a plan page loads the one it needs, by the card's id in
+// data/cards.js. The short plans part below checks those files.
 ['data', 'roles'].forEach((d) => walk(path.join(SITE, d)).filter((f) => f.endsWith('.js')).forEach((f) => {
   const rel = path.relative(SITE, f).split(path.sep).join('/');
-  if (!listed.has(rel)) bad(rel, 'not listed in data/files.js, so no page loads it');
+  if (!listed.has(rel) && !/^data\/card\/[^/]+\.js$/.test(rel)) bad(rel, 'not listed in data/files.js, so no page loads it');
 }));
 const W = ctx.window;
 const Q = W.QUESTIONS || [], S = W.SCEN || [], G = W.GLOSSARY || [], GD = W.GUIDE || [], ROLES = W.ROLES || [];
@@ -354,6 +357,73 @@ PT.jobs.forEach((j) => {
 });
 PT.groups.forEach((g) => g.jobs.forEach((id) => { if (!PT.jobs.some((j) => j.id === id)) bad('job group ' + g.name, 'missing job ' + id); }));
 notes.push('study map: ' + SUBJECTS.length + ' subjects, ' + PT.jobs.length + ' job families, ' + PT.jobs.reduce((a, j) => a + j.rounds.length, 0) + ' study sheets. On no sheet: ' + (SUBJECTS.filter((s) => !onSheet.has(s.id)).map((s) => s.id).join(', ') || 'none'));
+
+// ---------------------------------------------------------------- short plans (data/plans.js, data/cards.js, data/card/, plan.js)
+// The kinds of round name rounds the family has, the rankings name subjects, every employer card has its file and a job family,
+// and every plan (each job family and card, each kind of round, each time left) fits its time: an hour or 4 hours in all, breaks
+// included, and a day at most set.day minutes of study.
+const PL = W.PLANS || {}, CARDS = W.CARDS || [];
+run('plan.js');
+const SP = W.StudyPlan, kindIds = (PL.kinds || []).map((k) => k.id), groupIds = new Set((W.SUBJECTS || []).map((g) => g.id));
+if (kindIds.join(' ') !== 'recruiter test tech final') bad('data/plans.js', 'kinds must be recruiter, test, tech and final, in that order');
+if ((PL.times || []).map((t) => t.id).join(' ') !== '1h 4h 1d 2d') bad('data/plans.js', 'times must be 1h, 4h, 1d and 2d, in that order');
+Object.keys(PL.set || {}).forEach((k) => { if (!(PL.set[k] > 0)) bad('data/plans.js', 'set.' + k + ' must be a number above 0'); });
+const subj = (ids, where) => SP.split(ids).forEach((id) => { if (!subjectIds.has(id)) bad(where, 'no subject ' + id); });
+PT.jobs.forEach((j) => {
+  const r = (PL.rounds || {})[j.id], w = 'data/plans.js rounds ' + j.id;
+  if (!r) return bad(w, 'missing: every job family needs its rounds sorted into the kinds');
+  Object.keys(r).forEach((k) => {
+    if (kindIds.indexOf(k) < 0) bad(w, 'no kind ' + k);
+    SP.split(r[k]).forEach((id) => { if (!j.rounds.some((x) => x.id === id)) bad(w + ' ' + k, 'no round ' + id); });
+  });
+  const named = new Set([].concat(...Object.keys(r).map((k) => SP.split(r[k]))));
+  j.rounds.forEach((x) => { if (!named.has(x.id)) notes.push('short plans: round ' + j.id + ' ' + x.id + ' is in no kind of plan'); });
+});
+Object.keys(PL.rounds || {}).forEach((f) => { if (!PT.jobs.some((j) => j.id === f)) bad('data/plans.js rounds', 'no job family ' + f); });
+Object.keys(PL.rank || {}).forEach((f) => {
+  if (f !== '_any' && !PT.jobs.some((j) => j.id === f)) bad('data/plans.js rank', 'no job family ' + f);
+  Object.keys(PL.rank[f]).forEach((k) => { if (kindIds.indexOf(k) < 0) bad('data/plans.js rank ' + f, 'no kind ' + k); subj(PL.rank[f][k], 'data/plans.js rank ' + f + ' ' + k); });
+});
+Object.keys(PL.groupKinds || {}).forEach((g) => {
+  if (!groupIds.has(g)) bad('data/plans.js groupKinds', 'no subject group ' + g);
+  SP.split(PL.groupKinds[g]).forEach((k) => { if (kindIds.indexOf(k) < 0) bad('data/plans.js groupKinds ' + g, 'no kind ' + k); });
+});
+SP.split(PL.otherKinds).forEach((k) => { if (kindIds.indexOf(k) < 0) bad('data/plans.js otherKinds', 'no kind ' + k); });
+SP.split(PL.storyGroups).forEach((g) => { if (!groupIds.has(g)) bad('data/plans.js storyGroups', 'no subject group ' + g); });
+subj(PL.anyTest, 'data/plans.js anyTest');
+// The employer cards: the list on the start page, and the text of each that a plan page loads.
+uniqueIds(CARDS, 'card');
+const cardDir = path.join(SITE, 'data', 'card'), cardFiles = fs.existsSync(cardDir) ? fs.readdirSync(cardDir).filter((f) => f.endsWith('.js')) : [];
+cardFiles.forEach((f) => { if (!CARDS.some((c) => c.id + '.js' === f)) bad('data/card/' + f, 'no card in data/cards.js names it: run node tools/card-digest.js'); });
+CARDS.forEach((c) => {
+  const w = 'card ' + c.id;
+  ['employer', 'title'].forEach((k) => { if (!isStr(c[k])) bad(w, 'no ' + k); });
+  if (!PT.jobs.some((j) => j.id === c.job)) return bad(w, 'no job family ' + c.job);
+  if (cardFiles.indexOf(c.id + '.js') < 0) return bad(w, 'no file data/card/' + c.id + '.js: run node tools/card-digest.js');
+  run('data/card/' + c.id + '.js');
+  const t = (W.CARD || {})[c.id];
+  if (!t) return bad(w, 'data/card/' + c.id + '.js does not set window.CARD["' + c.id + '"]');
+  if (!(t.short || []).length) bad(w, 'no 15-minute version');
+  if (!((t.steps || {}).rows || []).length) bad(w, 'no interview steps');
+  (t.first || []).forEach((id) => { if (!subjectIds.has(id)) bad(w, 'first names no subject ' + id); });
+  (t.study || []).forEach((e) => (e.ids || []).forEach((id) => { if (!subjectIds.has(id)) bad(w, 'study list names no subject ' + id); }));
+});
+// While the cards are still being reviewed this is a note. The site keeps working with older card files.
+try {
+  const digest = require(path.join(ROOT, 'tools', 'card-digest.js')), old = digest.outOfDate(digest.files(digest.all()));
+  if (old.length) notes.push('short plans: ' + old.length + ' card files are older than their cards (such as ' + old[0] + '): run node tools/card-digest.js');
+} catch (e) { notes.push('short plans: the cards in career-data/interview-prep could not be read (' + e.message + ')'); }
+let nPlans = 0;
+PT.jobs.map((j) => ({ job: j.id, name: j.id })).concat(CARDS.map((c) => ({ card: c.id, name: 'card ' + c.id }))).forEach((o) => kindIds.forEach((k) => (PL.times || []).forEach((t) => {
+  const w = 'plan ' + o.name + ' ' + k + ' ' + t.id, p = SP.build({ card: o.card, job: o.job, kind: k, time: t.id });
+  nPlans++;
+  if (!p) return bad(w, 'cannot be made');
+  if (!p.blocks.some((b) => b.type === 'learn')) bad(w, 'has nothing to learn');
+  if (t.study && p.study + p.breaks > t.study) bad(w, 'takes ' + (p.study + p.breaks) + ' minutes, more than ' + t.study);
+  if (t.days) p.days.forEach((d) => { const m = d.blocks.filter((b) => b.type !== 'break').reduce((a, b) => a + b.minutes, 0); if (m > PL.set.day) bad(w, 'day ' + (d.n || 'morning') + ' has ' + m + ' minutes of study, more than ' + PL.set.day); });
+  if (p.blocks[0].type !== (o.card ? 'card' : 'intro')) bad(w, 'does not start with the ' + (o.card ? 'card' : 'round'));
+})));
+notes.push('short plans: built ' + nPlans + ' plans for ' + PT.jobs.length + ' job families and ' + CARDS.length + ' employer cards');
 
 // serve.js keeps an answer log for each role, so it has to know them all.
 const served = (/const ROLES = \[([^\]]*)\]/.exec(fs.readFileSync(path.join(ROOT, 'serve.js'), 'utf8')) || ['', ''])[1];
