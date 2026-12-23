@@ -19,7 +19,7 @@
 - Terms: MDM (mobile device management) enrolls, configures and updates company devices remotely; Jamf is the usual one for Macs. Okta is the sign-in service; Okta Verify is its app, and FastPass its passwordless sign-in on a managed device. A passkey or a YubiKey (a hardware key) is a FIDO sign-in that resists phishing, push bombing and SIM swaps (as of 2025-07-29; [19], [22]).
 - The one exercise: on Slack, "Lost my phone, locked out of Okta, board deck due in an hour." Verify first with a factor that is left, such as FastPass on the managed Mac or a registered YubiKey (Okta's own support calls this Caller Verify); then a short-lived Temporary Access Code, not a temporary password; then a new phishing-resistant factor and the ticket note (as of 2025-12-10; [20], [21]). Why: attackers pose as employees to get help desks to reset passwords and move MFA (CISA, as of 2025-07-29; [19]).
 - Second drill: "A Mac failed its update and is out of compliance in Jamf." macOS 27 removed the old MDM update commands; updates now run through declarative device management (DDM: the Mac gets the plan and applies it itself), which in Jamf needs macOS 14 or later, plus an escrowed Bootstrap Token on Apple silicon (a token stored with Jamf so updates install without the user's password) (as of 2026-12-23; [25], [26]).
-- Evidence is thin: no IT report exists for Sardine; Glassdoor's 11 interview ratings are very negative overall, mostly about recruiter follow-up ([13] to [15]) [candidate reports only]. Engineer rounds allow AI on a shared screen and change the task halfway (as of 2025-06-11; [7]); ask whether the IT round does too.
+- Evidence is thin: no IT report exists for Sardine; Glassdoor's 11 interview ratings are very negative, mostly about recruiter follow-up ([13] to [15]) [candidate reports only]. Ask whether the IT round, like the engineer one, allows AI on a shared screen (as of 2025-06-11; [7]).
 - Biggest gap: no helpdesk title and no Jamf, Okta or Google Workspace administration in your CV ([3]). Answer: "I have not run a Mac fleet or an Okta tenant. Much of my work is finding faults in Linux, Kubernetes and data pipelines, and my GPT support classifier cut support processing time 90% at Volvo Cars. I have studied enrollment, update plans, factor resets and Temporary Access Codes." Say the last part only once it is true.
 - Why us: Sardine sells fraud, AML and KYC software to FIS, GoDaddy, Intuit and others; after its 2025 Series C, customers doubled and ARR grew 130%, and National Bank of Canada led a $25M extension in May 2026 ([1], [8], [10]). "Our customers audit us closely" ([5]): a careful IT desk is part of the product.
 
@@ -42,7 +42,7 @@ No round count is reported for IT; one guide guesses 4 or 5 rounds over 2 to 4 w
 
 ### Recruiter call (More important)
 - Reported: a pleasant first call that asked about experience with DDoS attacks (role not shown, probably 2026; [14]); a candidate who chased the recruiter and then got an automated rejection the day before the interview ([15]); a recruiting candidate asked only about availability ([13]) [candidate reports only]. Follow-up depth: not reported.
-- Likely [inferred from JD]: "Eastern or Central?"; "Which MDM and identity provider have you supported?"; "Why internal IT after data and AI engineering?" Give the pull toward hands-on support (`hire-fit`) and say plainly that Jamf and Okta administration are new.
+- Likely [inferred from JD]: "Eastern or Central?"; "Which MDM and identity provider have you supported?"; "Why internal IT after data and AI engineering?" (use `hire-fit`).
 
 ### Hiring manager: queue, identity and access (More important)
 Likely questions [inferred from JD], with the follow-ups to expect:
@@ -61,7 +61,7 @@ Likely questions [inferred from JD], with the follow-ups to expect:
 - Jamf Nation hiring threads favor MDM-agnostic troubleshooting cases ([30]). Say each step aloud: symptom, scope, last change, test, fix, confirm, write the guide.
 
 ### AI in support work (More important)
-- The posting: use AI to explore causes, verify it against documentation and tests, keep sensitive employee data out of prompts, and find patterns in anonymized ticket summaries ([1]).
+- The posting: AI to explore causes, checked against docs and tests, with no sensitive employee data in prompts ([1]).
 - Likely [inferred from JD]: "How would you use AI on this ticket?" Follow-ups: what you strip before pasting (names, emails, serial numbers, tokens in screenshots); how you check the answer (vendor docs, a test Mac); how a fix becomes a self-service guide. Your strongest area: the Volvo Cars support classifier, a LangGraph chatbot that answers support requests, and local LLMs for secure inference ([3]).
 
 ### Final talk (Less important)
@@ -96,7 +96,7 @@ Ask the recruiter first whether there is a hands-on round and whether AI tools a
 
 Study sheet for the job family: [IT technician or IT analyst, as at a county](../../site/prepare.html?job=it-gov); second, [Support engineer at a software company](../../site/prepare.html?job=support)
 
-- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Jamf, Okta, Google Workspace); [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk` (ticket order, sign-in failures, the identity check before a reset; Windows, but the logic carries over).
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Jamf, Okta, Google Workspace); [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk` (ticket order and the identity check before a reset; Windows, but the logic carries over).
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`; [Networking in short](../../site/subject.html?id=net-short) `net-short`; [DNS](../../site/subject.html?id=dns) `dns`; [Network commands](../../site/subject.html?id=net-tools) `net-tools`.
 - More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (SSO and SCIM behind app access and offboarding); [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`; [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`.
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`; [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`; [Explain it in plain words](../../site/subject.html?id=explain) `explain`; [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`.
