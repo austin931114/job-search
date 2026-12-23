@@ -15,14 +15,14 @@ Date marks in the Date column:
 ## 1. Which behavioral questions are asked most often, and how many distinct reports each type has
 
 ### Takeaway
-The bank has 121 dated (C) rows from 2024 to 2026, plus 76 undated or unpinned (U) rows and 3 older (O) rows. Among the dated rows, the most reported types are "why this company or this role" (12), "walk me through your most complex or proudest project" (11), a conflict with a coworker or a team (8), a mistake or failure (6) and an obstacle or hard problem you solved (6). The 121 dated rows split into 63 past-behavior questions ("tell me about a time"), 30 questions about the candidate (tell me about yourself, why us, why are you leaving, strengths), 20 "how do you" practice questions asked in behavioral rounds, and 8 hypotheticals (mostly ethics). The target of 120 is met only if the "how do you" and hypothetical questions count; strictly past-behavior plus about-you questions give 93.
+The bank has 121 dated (C) rows from 2024 to 2026, plus 75 undated or unpinned questions (U) and 2 older (O) rows. Among the dated rows, the most reported types are "why this company or this role" (12), "walk me through your most complex or proudest project" (11), a conflict with a coworker or a team (8), a mistake or failure (6) and an obstacle or hard problem you solved (6). The 121 dated rows split into 63 past-behavior questions ("tell me about a time"), 30 questions about the candidate (tell me about yourself, why us, why are you leaving, strengths), 20 "how do you" practice questions asked in behavioral rounds, and 8 hypotheticals (mostly ethics). The target of 120 is met only if the "how do you" and hypothetical questions count; strictly past-behavior plus about-you questions give 93.
 
 ### Cited Findings
 The bank. Source types: "Candidate report (aced.io)" is a candidate's own write-up; "Glassdoor (search snippet)" is a web search summary of a Glassdoor page; "Vendor list" is a prep vendor's list of user-submitted questions, weaker evidence.
 
 | # | Question | Question type | Role title | Employer | Round | Date | Source URL | Source type |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Tell me about a time you had to learn something new for a task or project | Learning fast | Technology Development Program associate | Capital One | Power Day, behavioral | 2025 (C) | https://static.glassdoor.de/Interview/Capital-One-Technology-Development-Program-Associate-Interview-Questions-EI_IE3736.0,11_KO12,52.htm | Glassdoor (search snippet) |
+| 1 | Tell me about a time you had to learn something new for a task or project | Learning fast, growth | Technology Development Program associate | Capital One | Power Day, behavioral | 2025 (C) | https://static.glassdoor.de/Interview/Capital-One-Technology-Development-Program-Associate-Interview-Questions-EI_IE3736.0,11_KO12,52.htm | Glassdoor (search snippet) |
 | 2 | Tell us about a time you had to navigate changing requirements | Adapting to change | Senior full stack engineer | Capital One | Power Day, behavioral | 2025-07 (C) | https://www.glassdoor.co.uk/Interview/Capital-One-Senior-Full-Stack-Engineer-Interview-Questions-EI_IE3736.0,11_KO12,38.htm | Glassdoor (search snippet) |
 | 3 | Show times you went above and beyond for a client | Above and beyond | not stated | Capital One | Power Day, behavioral | not clear (U) | https://www.glassdoor.co.nz/Interview/Capital-One-Interview-E3736-RVW8522203.htm | Glassdoor (search snippet) |
 | 4 | Describe a time you helped a colleague who had gone off track | Teamwork and collaboration | Data analyst | Capital One | Power Day, behavioral | 2025 to 2026; the snippet says most reports on the page are from 2026 (C) | https://static.glassdoor.com.br/Interview/Capital-One-Data-Analyst-Interview-Questions-EI_IE3736.0,11_KO12,24_IP4.htm | Glassdoor (search snippet) |
@@ -132,7 +132,7 @@ The bank. Source types: "Candidate report (aced.io)" is a candidate's own write-
 | 108 | How do you make a tough decision with limited data? | Decision with incomplete data | TPM L5 | Nvidia | Final, three peers | 2025-11 (C) | same as 104 | Candidate report (aced.io) |
 | 109 | If a customer auditing our site saw something wrong with the process, would you tell them? | Ethics (hypothetical) | TPM L5 | Nvidia | Final, three peers | 2025-11 (C) | same as 104 | Candidate report (aced.io) |
 | 110 | What metrics did you track for AI adoption, and how did you show success after bringing AI into your work? | AI use | TPM L5 | Nvidia | Final, three peers | 2025-11 (C) | same as 104 | Candidate report (aced.io) |
-| 111 | Tell me about a program you delivered and the difficulties you faced | Obstacle or hard problem | Program engineer L5 (TPM-style loop) | Anduril (defense contractor) | Phone, skip-level manager | about 2025-10 (C) | https://www.aced.io/experiences/anduril-senior-technical-program-manager-interview-8f2df5 | Candidate report (aced.io) |
+| 111 | Tell me about a program you delivered and the difficulties you faced | Obstacle or hard problem | Program engineer L5 (TPM-style loop) | Anduril, a defense contractor | Phone, skip-level manager | about 2025-10 (C) | https://www.aced.io/experiences/anduril-senior-technical-program-manager-interview-8f2df5 | Candidate report (aced.io) |
 | 112 | How do you manage risk on a program? Give me an example | Risk | Program engineer L5 | Anduril | Phone | about 2025-10 (C) | same as 111 | Candidate report (aced.io) |
 | 113 | Tell me about a technical project you led: your part and the technical details | Technical depth of your own work | Program engineer L5 | Anduril | Phone | about 2025-10 (C) | same as 111 | Candidate report (aced.io) |
 | 114 | When do you decide a new process is needed, and how do you create it? | A change you led, process improvement | Program engineer L5 | Anduril | Phone | about 2025-10 (C) | same as 111 | Candidate report (aced.io) |
@@ -223,7 +223,7 @@ The bank. Source types: "Candidate report (aced.io)" is a candidate's own write-
 | 199 | Tell me about a time you solved a complex problem and how you went about it | Obstacle or hard problem | TPM | Microsoft and Google (both listing pages) | not stated | undated (U) | https://www.aced.io/guides/microsoft-technical-program-manager-interview/experiences | Candidate report (aced.io) |
 | 200 | Tell me about a time you disagreed with someone and how you resolved it | Disagreement with a manager, lead or stakeholder | Entry level TPM | Microsoft | not stated | undated (U) | https://www.aced.io/experiences/microsoft-technical-program-manager-interview-bf0c74 | Candidate report (aced.io) |
 
-Row counts: 121 rows marked (C), 76 marked (U), 3 marked (O). Rows 40 and 168 are probe chains rather than questions and are not counted in any total of questions.
+Row counts: 121 rows marked (C), 77 marked (U), 2 marked (O), 200 in all. Two of the (U) rows, 40 and 168, are probe chains rather than questions, so the bank holds 75 undated questions.
 
 Form of the 121 dated rows (worked out from the wording of each row):
 - Past behavior, "tell me about a time" or "walk me through a program you ran": 63 (rows 1, 2, 4, 5, 14 to 17, 19, 20, 22, 24, 25, 27, 30 to 39, 53 to 55, 58 to 60, 62, 70 to 73, 76, 78, 79, 89, 90, 92, 97 to 100, 102, 107, 110 to 113, 116, 119, 121, 126 to 129, 136, 164, 176 to 178).
@@ -251,7 +251,7 @@ How the round is run, from the same reports:
 - Some questions match an Amazon Leadership Principle without being Amazon questions: "raised the bar" (row 54) is close to Insist on the Highest Standards; "moved fast" (row 76) to Bias for Action; "took ownership of a project you were not responsible for" (row 116) to Ownership; "disagreed with a stakeholder" (rows 60, 183) to Have Backbone; "made your workplace better" (row 35) to Strive to be Earth's Best Employer; "would you tell the auditing customer" (row 109) to Earn Trust; "low performer" (rows 83, 177) to Hire and Develop the Best.
 
 ### Gaps
-- Only 9 of the 121 dated rows come from employers on the owner's own list other than Google, Microsoft, Capital One and Snowflake (Booz Allen 2, Eaton 2, Verizon 1, plus Intel 6 if Intel counts as on the list). For Leidos, M.C. Dean, Holder, Vantage, CoreSite, Alarm.com, Hilton, Micron, MeridianLink, Agilent, TTM, Nebius, Vultr, Accenture and the county governments, no dated question could be pinned down, because Glassdoor's detail pages refused automated reads and the snippets did not tie a question to a review date.
+- Dated rows by employer: Google 27, Apple 17, Nvidia 15, Microsoft 13, Meta 10, Anduril 8, Capital One 7, Netflix 7, Intel 6, Stripe 3, Booz Allen 2, Eaton 2, Snowflake 2, Verizon 1, Palantir 1. From the owner's main list only Google, Microsoft, Capital One, Snowflake, Eaton and Verizon have dated rows. For Leidos, M.C. Dean, Holder, Vantage, CoreSite, Alarm.com, Hilton, Micron, MeridianLink, Agilent, TTM, Nebius, Vultr, Accenture and the county governments, no dated question could be pinned down, because Glassdoor's detail pages refused automated reads and the snippets did not tie a question to a review date.
 - No candidate report from Reddit, YouTube, Medium, Indeed or 1point3acres is in the bank (blocked, not indexed, rate-limited or behind a login).
 
 ## 2. Which follow-up probes interviewers use after an answer
@@ -312,7 +312,7 @@ Probe tally across the 32 candidate chains (an employer's own example, chain 33,
 | Numbers: KPIs, how measured, why that number | 15, 23, 26 |
 | Push with a new constraint or "what if that does not work" | 16, 21, 24 |
 | Another story, or the reverse case | 12, 25, 30 |
-| What was the outcome or resolution | 5, 7, 6 |
+| What was the outcome or resolution | 5, 6, 7 |
 | Your own part or role | 2, 9 |
 | Why (why pivot, why controversial, why change) | 5, 8, 11 |
 | What you learned | 4, 31, 32 |
@@ -353,7 +353,7 @@ Google is the only employer found that publishes both what it scores and how: th
 
 ### Inferences
 - The scoring that is published (Google's four levels, OPM benchmarks, Meta's level-based scope) all reward a specific, complete example at the right scope over polish. That matches what the probes in section 2 test.
-- Capital One's three named competencies (problem solving, influence, results focus) map to rows 90, 102 and 99 types in the bank: a hard problem solved, bringing people along, and a result with numbers.
+- Capital One's three named competencies (problem solving, influence, results focus) map to three types in the bank: a hard problem solved (for example row 90), bringing people along (row 102), and a program result with numbers (row 99).
 
 ### Gaps
 - No official page for Leidos, M.C. Dean, Holder, Vantage, CoreSite, Hilton, Alarm.com, MeridianLink, Agilent, TTM, Nebius, Vultr, Accenture, Salesforce, Databricks, Snowflake or Stripe was read. Meta's own careers pages did not appear in search.
@@ -400,7 +400,7 @@ Most dated rows (95 of 121) come from 24 candidate reports on aced.io, almost al
 | A change you led, process improvement | 5 | 2 | 19, 58, 114, 164, 176 | Google, Microsoft, Anduril, Eaton, Netflix |
 | Teamwork and collaboration | 5 | 1 | 4, 7, 57, 71, 132 | Capital One, Microsoft, Meta, Apple |
 | Difficult stakeholder | 4 | 4 | 24, 33, 61, 70 | Google, Microsoft, Meta |
-| Competing priorities | 4 | 5 | 39, 96, 124, 180 | Google, Nvidia, Apple, Netflix |
+| Competing priorities | 4 | 4 | 39, 96, 124, 180 | Google, Nvidia, Apple, Netflix |
 | Why leaving | 4 | 1 | 56, 130, 165, 175 | Microsoft, Apple, Eaton, Netflix |
 | Strengths, weaknesses, self-assessment | 4 | 0 | 6, 88, 133, 181 | Capital One, Intel, Apple, Netflix |
 | Ethics (hypothetical) | 4 | 0 | 8, 29, 109, 171 | Capital One, Google, Nvidia, Snowflake |
@@ -409,7 +409,7 @@ Most dated rows (95 of 121) come from 24 candidate reports on aced.io, almost al
 | Missed or at-risk deadline | 3 | 0 | 15, 59, 122 | Google, Microsoft, Apple |
 | Adapting to change | 3 | 0 | 2, 37, 128 | Capital One, Google, Apple |
 | Initiative and ownership | 3 | 0 | 36, 38, 116 | Google, Anduril |
-| Decision with incomplete data | 3 | 4 | 20, 108, 117 | Google, Nvidia, Anduril |
+| Decision with incomplete data | 3 | 3 | 20, 108, 117 | Google, Nvidia, Anduril |
 | Risk | 3 | 1 | 32, 74, 112 | Google, Meta, Anduril |
 | Influence without authority | 2 | 5 | 102, 123 | Nvidia, Apple |
 | Ambiguity | 2 | 2 | 103, 106 | Nvidia |
@@ -418,14 +418,14 @@ Most dated rows (95 of 121) come from 24 candidate reports on aced.io, almost al
 | Values and goals | 2 | 0 | 18, 85 | Google, Stripe |
 | Technical depth of your own work | 2 | 0 | 73, 113 | Meta, Anduril |
 | Bad news and escalation | 2 | 0 | 115, 134 | Anduril, Apple |
-| Communicating with stakeholders | 2 | 2 | 101, 127 | Nvidia, Apple |
+| Communicating with stakeholders | 2 | 1 | 101, 127 | Nvidia, Apple |
 | Working under pressure, speed | 1 | 2 | 76 | Meta |
-| Disagreement with a manager, lead or stakeholder | 1 | 5 | 60 | Microsoft |
+| Disagreement with a manager, lead or stakeholder | 1 | 4 | 60 | Microsoft |
 | Giving or receiving feedback | 1 | 1 | 30 | Google |
 | Difficult customer | 1 | 4 | 105 | Nvidia |
 | Conflict among others (hypothetical) | 1 | 0 | 135 | Apple |
-| Supplier negotiation; vendor or supplier failure; budget and schedule | 0 | 2; 4; 2 | 187, 190, 192 | none dated |
-| Total | 121 | 76 (plus 3 older) | | |
+| Supplier negotiation; vendor or supplier failure; budget and schedule | 0 | 2; 3; 2 | 187, 190, 192 | none dated |
+| Total | 121 | 75 (plus 2 older) | | |
 
 Small undated types not shown: difficult conversation (1), results in numbers (1), situational (1).
 
@@ -447,8 +447,8 @@ Small undated types not shown: difficult conversation (1), results in numbers (1
 
 | Source type | Sources read | Dated rows | Undated or older rows |
 |---|---|---|---|
-| Candidate reports on aced.io (former Exponent experiences) | 24 dated reports: Capital One 1, Google 5, Microsoft 5, Meta 2, Stripe 1, Intel 1, Nvidia 2, Anduril 1, Apple 4, Netflix 1, Palantir 1; plus 3 listing pages; Sierra AI and HackerRank read but had no behavioral questions | 95 | 19 |
-| Glassdoor via web search snippets | about 30 search result sets covering Capital One, Google, Microsoft, Meta, Stripe, Intel, Verizon, Leidos, Booz Allen, Deloitte, Micron, Eaton, Snowflake, Databricks, Holder, Vantage, T5, M.C. Dean, Alarm.com, Arlington and Fairfax counties, and role pages for procurement, supply and project roles | 19 | 47 |
+| Candidate reports on aced.io (former Exponent experiences) | 24 dated reports: Capital One 1, Google 5, Microsoft 5, Meta 2, Stripe 1, Intel 1, Nvidia 2, Anduril 1, Apple 4, Netflix 1, Palantir 1; plus 3 listing pages; Sierra AI and HackerRank read but had no behavioral questions | 95 | 19 (incl. one older row) |
+| Glassdoor via web search snippets | about 30 search result sets covering Capital One, Google, Microsoft, Meta, Stripe, Intel, Verizon, Leidos, Booz Allen, Deloitte, Micron, Eaton, Snowflake, Databricks, Holder, Vantage, T5, M.C. Dean, Alarm.com, Arlington and Fairfax counties, and role pages for procurement, supply and project roles | 19 | 50 (incl. one probe chain and one older row) |
 | LeetCode via web search snippets | 3 posts | 2 | 1 |
 | Blind, read directly | 7 pages (5 threads, 1 search page, 1 thread on the same topic that gave no questions) | 0 | 5 (rows 40, 183 to 186) |
 | Vendor lists | Prepfully (dated "2 years ago"), Interview Query, cleverprep, Dataford, plus Indeed, The Interview Guys and Hello Interview for context | 5 | 4 |
@@ -458,7 +458,7 @@ Small undated types not shown: difficult conversation (1), results in numbers (1
 
 ### Inferences
 - The order of the first five types is fairly stable: they lead in both the dated and undated rows, and across most employers. The order below the top ten rests on 1 to 4 reports each and could change with a few more reports.
-- Influence without authority and disagreement with a manager are thin in the dated rows (2 and 1) but common in the undated ones (5 and 5). They are probably asked more often than the dated count shows.
+- Influence without authority and disagreement with a manager are thin in the dated rows (2 and 1) but common in the undated ones (5 and 4). They are probably asked more often than the dated count shows.
 
 ### Gaps
 Limits:

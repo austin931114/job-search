@@ -264,7 +264,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 200 | Quest Analytics | Product Operations Manager | 3.4 | Lever | Prepared |
 | 201 | Roo | Revenue Operations Analyst | 3.5 | Greenhouse | Applied |
 | 202 | Appfire | Customer Success Manager | 3.3 | Greenhouse | Prepared |
-| 203 | RainFocus | Client Care Analyst (Remote) | 3.5 | Lever | Prepared |
+| 203 | RainFocus | Client Care Analyst (Remote) | 3.5 | Lever | Applied |
 | 204 | Merative | Analyst, Technical Support Engineering | 3.5 | Workday (sign-in) | Prepared |
 
 Deadlines: MWAA closes at 11:59 p.m. on 12-25, Alexandria on 12-29, Navy Federal at 12:55 a.m. on 12-30, Vienna on 2027-01-10.

@@ -2,7 +2,7 @@
 
 Researched 2026-12-23 for the card `spreedly-support-engineer.md`. The role: Support Engineer, Technical Support department, Remote USA (not open to people living in New York), pay not posted, posted 2026-12-15, applied 2026-12-22 ([report 056](../../career-data/reports/056-spreedly-2026-12-21.md), [JD summary](../../career-data/jds/056-2026-12-21_spreedly_support-engineer.md)).
 
-Limits of this run: the web search budget shared by all researchers ran out partway through, so Reddit, Indeed and the payments support archetype at Stripe, Adyen, Checkout.com, Braintree and Primer were not searched. Glassdoor (.com.au and .ie) and Comparably returned HTTP 403; PitchBook, support.spreedly.com and the Wayback Machine were rate-limited. Every Glassdoor fact below comes from search result text, not from an opened page.
+Limits of this run: the web search budget shared by all researchers ran out partway through, so Reddit, Indeed, 1point3acres and the payments support archetype at Stripe, Adyen, Checkout.com, Braintree and Primer were not searched. Glassdoor (.com.au and .ie) and Comparably returned HTTP 403; PitchBook, support.spreedly.com and the Wayback Machine were rate-limited. Every Glassdoor fact below comes from search result text, not from an opened page.
 
 ## 1. Interview steps, number of rounds and time to offer
 
@@ -213,13 +213,38 @@ No clearance or citizenship wording. The real risks: payments and SDK depth, a l
 ### Gaps
 - On-call, weekend and holiday coverage; the time zone of the team; how often staff visit Durham; the pay range.
 
+## 9. Reported questions and follow-up depth
+
+### Takeaway
+No question from a Spreedly support interview is on record. From other Spreedly roles, the only question reported in words is "What do you know about Spreedly?" (Account Manager, 2024 and 2025), and the only report on depth is one candidate's complaint about roughly a dozen questions that needed in-depth product knowledge [candidate reports only]. Everything else is round types: behavioral and motivation talks, a manager and engineer hour, a culture-fit talk, a director hour, and take-homes. 1point3acres, Reddit and Indeed could not be searched, so there are no reports either way for the support loop.
+
+### Cited Findings
+- "What do you know about Spreedly?", asked of Account Manager candidates in October 2024 and July 2025 [candidate reports only] (search text only). [Glassdoor interview page](https://www.glassdoor.com.au/Interview/Spreedly-Interview-Questions-E1362343.htm)
+- Depth: one candidate (role and date not shown) called about a dozen questions that needed in-depth product knowledge unreasonable; other reports describe standard background, experience and motivation questions in a mostly conversational interview [candidate reports only] (search text only). [Glassdoor interview page](https://www.glassdoor.com.au/Interview/Spreedly-Interview-Questions-E1362343.htm)
+- Round contents without question wording: an hour with a manager and an engineer, a culture-fit interview, and a final hour with a director and another engineer (April 2025, Senior Quality Engineer); four interviewers back to back (2023) [candidate reports only] (search text only). [Glassdoor interview page](https://www.glassdoor.com.au/Interview/Spreedly-Interview-Questions-E1362343.htm)
+- Data Analyst, 2023: a behavioral interview, then a second one "more technical but mostly behavioral", then a promised take-home [candidate reports only] (as of 2023-07-30). [Blind thread](https://www.teamblind.com/post/interview-with-company-called-spreedly-any-insights-1p2bbqe5)
+- Employer-side material: the older careers page text (an introductory call, a work sample, interviews, then reference and background checks) and the older engineering work sample brief described in section 1 (graded blind against a fixed checklist). Neither lists questions. No current Spreedly interview prep page was found (as of 2026-12-23). [Spreedly careers page](https://www.spreedly.com/jobs)
+- How follow-ups run in support interviews elsewhere (archetype, not Spreedly): "Deeper each time" until the candidate reaches the end (3 of 15 accounts, plus three AWS sources); "Something is taken away", where the interviewer rules out the check you named (one Microsoft account, 2022) (as of 2026-12-22). [Research note 29](../../research/29-support-interview-experiences-2026-12-22.md)
+
+### Inferences
+- Expect the product questions to go past the pitch: what the vault does for PCI scope, why a merchant uses more than one gateway, what Composer 2.0 adds, and how the Checkout SDKs differ from the iFrame (section 3).
+- Example follow-up chains [inferred from JD]:
+  - "A top-tier merchant says authorizations started failing on one gateway this morning", then "Where do you look first?" (the transaction transcript and the mapped error code), then "The transcript shows a timeout. Whose side is it?", then "The gateway says it never got the request. What now?", then "What do you tell the merchant while engineering looks?".
+  - "The card form works in test but not in production", then "What do you check in the browser?" (console, network tab, the environment key), then "No error in the console. What next?" (the page's content security policy, the iFrame origin, the SDK version).
+  - "A customer was charged twice", then "How would you prove it from the logs?", then "Why would a retry cause this?" (idempotency), then "What would you change so it cannot happen again?".
+- Recheck of topics marked not tested or skippable (2026-12-23): `net-short`, `tcp`, `dns`, `sql`, `reconcile`, `credit`, `pm-people` and `code-puzzle` moved from Can skip, or from unlisted, to Less important (section 7). The statements that no online test or timed algorithm test exists now read "appears in no report found; no reports either way for support" (sections 1 and 8).
+
+### Gaps
+- Any question wording or follow-up depth from a Spreedly support round.
+- 1point3acres ("Spreedly 面经", "Spreedly 面试"), Reddit, Indeed and LeetCode Discuss: not searched, because the shared search budget was used up.
+
 ## Coverage
 
 - **Candidate reports counted: 8, of which 2 are from 2025 or 2026, and 0 are for the Support Engineer role.**
   - Glassdoor: about 6, all from search result text (no page opened; HTTP 403): 2025: 2 (April 2025 Senior Quality Engineer; July 2025 Durham, likely Account Manager); 2024: 1 (October 2024 Account Manager); 2023: 2 (four interviewers back to back; "strung along for weeks"); undated: 1 (a dozen in-depth product questions). Some may overlap.
   - Blind: 2, both 2023 (Data Analyst with a promised take-home; one thread with no process detail).
-  - Reddit: 0 (not searched, budget). Indeed: 0 (not searched, budget). LeetCode Discuss: 0. Comparably: page blocked, 0.
-  - Employer's own process descriptions (not counted as candidate reports): the older careers page text (search text, date unknown) and the employer-written work sample brief (last active 2022-05-20).
+  - Reddit: 0 (not searched, budget). Indeed: 0 (not searched, budget). LeetCode Discuss: 0. 1point3acres: 0 (not searched, budget). Comparably: page blocked, 0.
+  - Employer's own process descriptions (not counted as candidate reports): the older careers page text (search text, date unknown) and the employer-written work sample brief (last active 2022-05-20; link withheld because it sits on a personal account and may still be in use).
 - **Employer pages used:** 7 (careers page, security page, developer docs, the record growth, Paysafe, Spring 2026 and standalone vault releases). **News:** 2 opened (CFO Dive 2026-10-21, PR Newswire 2024-03-05), plus search text from PYMNTS and Built In Montreal. **Reference docs:** 2 (Stripe docs on holds and on declines).
 - **Where intel is sparse:** the whole Support Engineer loop; the support work sample; whether any live technical round exists; on-call and hours; pay; funding and headcount; who leads support. Jobicy's "sample interview questions" are generated by Jobicy from the JD, not by Spreedly; do not use them.
 - **Disagreements:**
@@ -230,3 +255,4 @@ No clearance or citizenship wording. The real risks: payments and SDK depth, a l
   - Work mode: "Remote, USA" (Jobicy, Rippling) against "In office - WFH flexibility" (Wellfound), and the careers page's "hybrid work environment".
   - The study site says nothing about Spreedly, so there is no direct disagreement with it; its Payment networks subject is analyst-level and does not serve this role.
 - **Missing site topics:** payments orchestration and gateway routing; card tokenization and vaults; PCI DSS scope for support; 3DS2 and SCA; the transaction lifecycle in support terms (authorize, capture, purchase, void, refund, verify); decline codes and gateway error mapping; network tokens and account updater; payment SDK debugging in the browser and on mobile; reading a Ruby on Rails stack trace; reading a gateway transcript.
+- **Recheck (2026-12-23):** every topic once marked Can skip was rechecked under the rule that a missing report is not evidence; eight moved to Less important (section 7), and section 9 records the reported questions and the little that is known about follow-up depth. The link to the work sample brief was removed from sections 1 and 8.

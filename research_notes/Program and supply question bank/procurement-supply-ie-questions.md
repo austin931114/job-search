@@ -320,7 +320,7 @@ Behavioral themes in the same reports (for the behavioral researcher, counted lo
 
 ### Inferences
 - Compared with the earlier topic check (which found 0 reports for Incoterms, three-way match, EOQ, OEE and others), this pass found candidate-submitted but undated items for Incoterms (4), TCO (2), EOQ (1) and OEE or takt (4, two from 2021). Three-way match, Little's Law, time study and fab dispatching still have no candidate report at any date. That supports keeping those as Less important or Can skip unless a posting names them.
-- Safety stock is the most repeated technical term across dated and undated candidate items (7 items), which supports More important for planner, buyer and analyst roles.
+- Safety stock is the most repeated technical term across dated and undated candidate items (6 items: Q24, Q32, Q34, U25, U26, U27), which supports More important for planner, buyer and analyst roles.
 
 ### Gaps
 - Counts are small. One report can carry several questions; the rollup counts reports, not questions.
