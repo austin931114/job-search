@@ -226,7 +226,7 @@ Role codes here: Ctrl for project controls, scheduler, planner and cost roles; P
 | C09 | Your P6 workflow and how you work with field teams | P6 use | Ctrl | pm-p6 (A monthly update, step by step) | Covered | Field coordination (look-ahead with superintendents) is thin |
 | C10 | P6, past construction work and controls questions | P6 use | Ctrl | pm-p6; pm-changes | Covered | |
 | C11 | How familiar you are with P6 and whether you can make it work | P6 use | Ctrl | pm-p6 (Say it in 60 seconds; If the interview has a practical test) | Covered | |
-| C12 | Have you had P6 training | P6 use | Ctrl | pm-p6 (Certification is not covered) | Shallow | No note on training routes or how to answer "no formal training" |
+| C12 | Have you had P6 training | P6 use | Ctrl | pm-p6 (Say it in 60 seconds) | Shallow | No note on training routes or how to answer "no formal training" |
 | C13 | Experience with Primavera P6 | P6 use | Ctrl | pm-p6 (Say it in 60 seconds) | Covered | |
 | C14 | Schedules and Primavera knowledge | P6 use | Ctrl | pm-p6 | Covered | |
 | C15 | Engineering, procurement and construction (EPC) sequencing in P6 | P6 use | Ctrl | pm-dcbuild (What drives the schedule); dcc-c08 | Shallow | Data center long-lead logic exists; no EPC phase logic (engineering deliverables feed procurement, then construction) |

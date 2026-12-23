@@ -199,13 +199,16 @@
   ]);
 
   // ---------------------------------------------------------------- monitoring and incidents
-  add('mlt', null, [
+  add('mlt', [
+    { q: "How can a monitoring system tell a missing metric from a late one?", a: "Late means the number comes, but after the check has run. Cloud metrics often arrive minutes late. Missing means it doesn't come at all, because the agent, the network or the app is down. In Prometheus, a series that a scrape stops returning is marked stale, and a query looks back at most 5 minutes by default for the newest point. In Datadog, an evaluation delay makes a monitor wait for late data, 15 minutes being the advice for some cloud metrics, and the no-data setting decides what a missing series means: notify, count it as zero, or stay OK. [[p-basics dd-mon]]" }
+  ], [
     "`rate` is the one for alerts. `irate` looks only at the last two points, so it's for graphs of fast changes. [[p-func]]",
     "Prometheus fetches the numbers from your app over HTTP. It isn't meant for exact counts, such as billing. [[p-over]]"
   ]);
   add('slo', [
     { q: "SLO or SLA?", a: "Ask what happens if you miss it. If there's a price to pay, such as money back, it's an SLA. [[s-slo]]" },
-    { q: "Product wants to release, but the budget is gone.", a: "I show the number and the rule we agreed on. Urgent fixes go out, and new features wait. If they want an exception, somebody with that right decides it openly. [[w-budget]]" }
+    { q: "Product wants to release, but the budget is gone.", a: "I show the number and the rule we agreed on. Urgent fixes go out, and new features wait. If they want an exception, somebody with that right decides it openly. [[w-budget]]" },
+    { q: "How would you actually put that SLO in place?", a: "Start with one service and a few SLIs, measured where it costs the least work. The load balancer's numbers are often already there, and closer to the user than the app's own logs. Calculate the last four weeks, set a starting target a little below that, and get product, the developers and the people on call to agree, together with what happens when the budget is gone. Then publish it, add a dashboard and burn-rate alerts, and compare it with outages and support tickets after a month. [[w-slo]]" }
   ], [
     "99.99% leaves about 13 minutes in three months. So the person on call has to react within minutes, and the way back has to be quick. 99.999% leaves about 80 seconds, and at that point the system may have to repair itself. [[s-oncall w-oncall]]"
   ]);

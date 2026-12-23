@@ -690,7 +690,7 @@ ANSWER   Question + who is asking --> Search by keyword and meaning,
                        Log, feedback, weekly test set
 ```
 
-- **Why search at all?** A small set of documents can go straight into the prompt. In 2024 Anthropic drew that line at about 200,000 tokens ([Anthropic][ctx-retrieval]). On a current model that is about 220 pages of 500 words. Most Claude models now accept 1 million ([Claude docs][claude-ctx]), so ask how big the set is before you design a search.
+- **Why search at all?** A small set of documents can go straight into the prompt. In 2024 Anthropic drew that line at about 200,000 tokens ([Anthropic][ctx-retrieval]). On a current model that is about 220 pages of 500 words. Most Claude models now accept 1 million ([Claude docs][claude-ctx]), so ask how big the set is before you design a search. Corrected 2026-12-23: all four models in Anthropic's current lineup accept 1 million tokens, while some older models still on sale, such as Opus 4.5, take 200,000 ([models overview][claude-models]).
 - **Why two kinds of search?** Search by meaning finds "time off" when the user types "vacation". Keyword search finds exact codes and part numbers, which meaning search can miss ([Anthropic][ctx-retrieval]).
 - **Permissions.** Apply them inside the search, not after the answer. Every passage needs its own copy of the document's permissions ([Azure AI Search][az-doclevel]).
 - **Evaluation.** Test retrieval first, then the answer. Microsoft lists groundedness, completeness, utilization, relevance and correctness as measures for the answer ([Microsoft][az-rag-eval]).
