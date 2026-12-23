@@ -101,7 +101,7 @@ No survey counts how often each screening question is asked, so the tags are a j
 - No reliable 2025 or 2026 data on how many days an experienced hire gets to decide on an offer.
 - No Taiwanese or Chinese firm publishes its full US interview process; the guide uses postings, news and a few candidate descriptions.
 - The newest study of thank-you notes is from 2017.
-- The Mandarin term pairs come from Chinese Wikipedia's shared list of IT terms, a few company pages and one mainland news report. Taiwan's official term databases (NAER, the Ministry of Education's lists and termonline) were not queried (review of 2026-12-23: termonline is mainland China's database, run by its national terms committee; Taiwan's is NAER's 樂詞網), and no source documents Taiwanese or Chinese firms in the US asking about age or marriage. Interview lengths at TSMC, Lenovo and TikTok come from candidates' own reports.
+- The Mandarin term pairs come from Chinese Wikipedia's shared list of IT terms, a few company pages and one mainland news report. Taiwan's official term databases (NAER, the Ministry of Education's lists and termonline) were not queried (review of 2026-12-23: termonline is mainland China's database, run by its national terms committee; Taiwan's is NAER's 樂詞網. The review checked the table against NAER and the Ministry of Education dictionary, and in part against termonline, and fixed two wrong pairs), and no source documents Taiwanese or Chinese firms in the US asking about age or marriage. Interview lengths at TSMC, Lenovo and TikTok come from candidates' own reports.
 - The research ran out of web searches near the end, so some pages were seen only in search results. Those are marked in the research notes and are not used as the only source for any fact on the site, except the FTC's September 2025 non-compete notice, whose title is marked "not opened". (Review of 2026-12-23: this was not quite true. The screen length, the follow-up timing, Carta's vesting figures and "no Virginia limit on invention clauses" also rested on search results alone. Each is now labeled in the guide, and the FTC notice was opened.)
 
 ## Older sources, used for facts that have not changed
@@ -271,9 +271,9 @@ Each source below is cited by the guide. The research notes list about 300 more,
 - Leon Consulting, a recruiting firm: the right to represent, scam or legit? (November 29, 2026). https://leonstaff.com/blogs/right-to-represent-agreement-scam-or-legit/
 - Leon Consulting, a recruiting firm: can two recruiters submit you for the same job? (December 3, 2026). https://leonstaff.com/blogs/can-two-recruiters-submit-you-same-job/
 - Central News Agency (Taiwan): Taiwanese firms' US hiring fair, in Chinese (October 27, 2025). https://www.cna.com.tw/news/afe/202510270013.aspx
-- World Journal: Taiwanese firms in the US and employment suits, in Chinese (December 21, 2025). https://www.worldjournal.com/wj/story/122693/9216846
+- World Journal: a tax and insurance seminar on why US staff sue Taiwanese firms, in Chinese (December 21, 2025). https://www.worldjournal.com/wj/story/122693/9216846
 - Howington v. TSMC: the complaint, allegations only (filed August 22, 2024). https://storage.courtlistener.com/recap/gov.uscourts.cand.435057/gov.uscourts.cand.435057.1.0.pdf
-- Focus Taiwan: TSMC affirms its equal hiring policy (December 16, 2026). https://focustaiwan.tw/society/202612160004
+- Focus Taiwan: a TSMC Arizona spokesperson on its hiring policy, about a gender discrimination suit (December 16, 2026). https://focustaiwan.tw/society/202612160004
 - ACTFL: official ACTFL tests and who issues the ratings. https://www.actfl.org/use-of-actfl-proficiency-guidelines-and-issuing-of-official-actfl-tests
 - Chinese Wikipedia: the shared list of IT terms, Taiwan and mainland (living page). https://zh.wikipedia.org/wiki/Module:CGroup/IT
-- Guangming Daily: the Chinese name for an AI token is set as 词元, in Chinese (March 26, 2026). https://m.gmw.cn/2026-03/26/content_38671137.htm
+- Guangming Daily: 词元 released for trial use as the Chinese name for an AI token, in Chinese (March 26, 2026). https://m.gmw.cn/2026-03/26/content_38671137.htm

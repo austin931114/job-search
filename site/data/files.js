@@ -260,7 +260,8 @@ window.DATA_FILES = {
     "data/q/chains-web.js",
     "data/q/chains-base.js",
     "data/q/chains-data.js",
-    "data/q/oatests.js"
+    "data/q/oatests.js",
+    "data/q/gaps-markets.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
@@ -380,7 +381,8 @@ window.DATA_FILES = {
     "data/t/industry-gov.js",
     "data/t/industry-sec.js",
     "data/t/industry-ad.js",
-    "data/t/industry-build.js"
+    "data/t/industry-build.js",
+    "data/t/gaps-markets.js"
   ],
   "guide": [
     "data/guide/support.js",
@@ -402,7 +404,8 @@ window.DATA_FILES = {
     "data/guide/support-chains-base.js",
     "data/guide/support-chains-data.js",
     "data/guide/posting-skills.js",
-    "data/guide/changes.js"
+    "data/guide/changes.js",
+    "data/guide/gaps-markets.js"
   ],
   "diagrams": [
     "data/diagrams.js"

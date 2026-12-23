@@ -244,7 +244,7 @@
           ["optimize; access permissions", "最佳化 zuìjiāhuà or 優化 yōuhuà; 存取權限 cúnqǔ quánxiàn", "优化 yōuhuà; 访问权限 fǎngwèn quánxiàn", "優化 is common in Taiwan too. 访问权限 is mainland only: in Taiwan 訪問 means a visit"],
           ["stakeholder", "利害關係人 lìhài guānxìrén", "利益相关者 lìyì xiāngguānzhě", "Program and supply chain roles"],
           ["data center; rack", "資料中心 zīliào zhōngxīn; 機櫃 jīguì", "数据中心 shùjù zhōngxīn; 机柜 jīguì", "Data center roles. 数据中心 is mainland only; 機櫃 is the same word in both (formally a cabinet; Taiwan's term database gives 架 for a rack)"],
-          ["UPS; cooling", "不斷電系統 bùduàndiàn xìtǒng; 冷卻 lěngquè or 散熱 sànrè", "不间断电源 bùjiànduàn diànyuán; 冷却 lěngquè or 散热 sànrè", "Data center roles. 散熱 means heat removal in both places; 制冷 zhìlěng is refrigeration, such as chillers"],
+          ["UPS; cooling", "不斷電系統 bùduàndiàn xìtǒng; 冷卻 lěngquè or 散熱 sànrè", "不间断电源 bùjiànduàn diànyuán; 冷却 lěngquè or 散热 sànrè", "Data center roles. 散熱 means heat removal in both places. Mainland data center vendors often say 制冷 zhìlěng, which strictly means refrigeration, for cooling systems"],
           ["Same word in both: machine learning, RAG, fine-tuning, root cause analysis, lead time, procurement, milestone", "機器學習, 檢索增強生成, 微調, 根本原因分析, 前置時間, 採購, 里程碑", "机器学习, 检索增强生成, 微调, 根本原因分析, 前置时间, 采购, 里程碑", "Only the script changes, and one tone: 微 is wéi in Taiwan, wēi on the mainland"]
         ]
       },

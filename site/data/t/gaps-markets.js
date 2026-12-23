@@ -1,0 +1,1618 @@
+// Term cards for the employers' markets, one topic per primer of data/guide/gaps-markets.js (mkt-<employer>). Only terms that
+// had no card on the site on 2026-12-23. Fields: id, term, full, topic, topics, roles, imp, match (aliases), short, ex, vs, test,
+// see, from. Their source is the primer of their topic; research/53-gaps-markets-2026-12-23.md.
+window.GLOSSARY = (window.GLOSSARY || []).concat([
+  {
+    "id": "alternative-data",
+    "term": "Alternative data",
+    "topic": "mkt-yipitdata",
+    "topics": [
+      "mkt-yipitdata"
+    ],
+    "roles": [
+      "solutions",
+      "analyst"
+    ],
+    "imp": {
+      "solutions": "more",
+      "analyst": "more"
+    },
+    "match": [
+      "alternative data"
+    ],
+    "short": "Information from outside a company's own filings and press releases, such as card transactions, receipts, web traffic or app use, used to judge how its business is doing.",
+    "ex": "Investment managers spent about $2.8 billion on alternative data in 2025, up 17% (Neudata estimate, 2026-02).",
+    "vs": "Traditional data is what the company publishes, such as quarterly results; alternative data is gathered from outside and arrives sooner, but covers only part of the business.",
+    "test": "Name the signal and the buyer in one line: receipt data that tells a fund how a retailer's quarter is going before it reports.",
+    "see": [
+      "consumer-panel",
+      "mnpi"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:alternative-data"
+    ]
+  },
+  {
+    "id": "consumer-panel",
+    "term": "Consumer panel",
+    "topic": "mkt-yipitdata",
+    "topics": [
+      "mkt-yipitdata"
+    ],
+    "roles": [
+      "solutions",
+      "analyst"
+    ],
+    "imp": {
+      "solutions": "more",
+      "analyst": "more"
+    },
+    "match": [
+      "consumer panel",
+      "receipt panels"
+    ],
+    "short": "A steady group of consumers whose purchases a data vendor can see, through card data or the receipts they share, used to estimate what everyone buys.",
+    "ex": "YipitData listed a card panel of 10M+, an in-store receipt panel of 8M+ and an email receipt panel of 3M+ monthly active users (read 2026-12-23).",
+    "vs": "A survey asks people what they bought; a panel records what they actually bought, but only for the people in it.",
+    "test": "Ask three things of any panel: how many active members it has, what share of the company's sales it sees, and who is missing from it.",
+    "see": [
+      "backtest"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:consumer-panel"
+    ]
+  },
+  {
+    "id": "backtest",
+    "term": "Backtest",
+    "topic": "mkt-yipitdata",
+    "topics": [
+      "mkt-yipitdata"
+    ],
+    "roles": [
+      "solutions",
+      "analyst"
+    ],
+    "imp": {
+      "solutions": "more",
+      "analyst": "more"
+    },
+    "match": [
+      "backtest",
+      "backtests"
+    ],
+    "short": "A check of how well past estimates matched what later happened, such as a panel's revenue estimates against each quarter's reported revenue.",
+    "ex": "YipitData says its analyst-built estimates are calibrated against reported results and that it explains any miss (company site, read 2026-12-23).",
+    "vs": "A forecast looks ahead; a backtest replays the past. Use only the data that existed on each past date (point-in-time data), or the backtest flatters the method.",
+    "test": "Report the error for each quarter, its direction, and whether the estimate beat the average of analysts' published forecasts.",
+    "see": [
+      "consumer-panel"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:backtest"
+    ]
+  },
+  {
+    "id": "mnpi",
+    "term": "MNPI",
+    "full": "Material non-public information",
+    "topic": "mkt-yipitdata",
+    "topics": [
+      "mkt-yipitdata"
+    ],
+    "roles": [
+      "solutions",
+      "analyst"
+    ],
+    "imp": {
+      "solutions": "more",
+      "analyst": "more"
+    },
+    "match": [
+      "MNPI",
+      "material non-public information"
+    ],
+    "short": "A fact about a company that a reasonable investor would find important and that is not public. Trading on it in breach of a duty is insider trading.",
+    "ex": "YipitData's investor contract (updated June 2026) warrants that its products do not contain MNPI as US securities laws define it.",
+    "vs": "Alternative data is not MNPI by default: SEC staff wrote that it does not necessarily contain MNPI (2022-04-26). It becomes a risk when it was obtained by breaking a promise of confidence, as in the App Annie case (2021-09-14).",
+    "test": "If asked, say how the data is sourced (consent, aggregation, de-identification) and that each fund's compliance team checks it.",
+    "see": [
+      "alternative-data"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:mnpi"
+    ]
+  },
+  {
+    "id": "dram",
+    "term": "DRAM",
+    "full": "dynamic random-access memory",
+    "topic": "mkt-micron",
+    "topics": [
+      "mkt-micron"
+    ],
+    "roles": [
+      "data-ai",
+      "dc-capacity"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "dc-capacity": "more"
+    },
+    "match": [
+      "DRAM"
+    ],
+    "short": "The main working memory of computers, phones and cars: fast, but it loses its data when the power goes off.",
+    "ex": "DRAM was about 76% of Micron's revenue in fiscal 2026, to September 3, 2026: $100.7 billion of $133.2 billion.",
+    "vs": "NAND flash keeps data without power and costs less per bit; HBM is DRAM stacked in a tower next to an AI chip.",
+    "test": "Ask which memory holds a running program's data (DRAM, or HBM beside an AI chip) and which stores the files (NAND).",
+    "see": [
+      "hbm",
+      "nand-flash",
+      "dimm"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:dram"
+    ]
+  },
+  {
+    "id": "nand-flash",
+    "term": "NAND flash",
+    "topic": "mkt-micron",
+    "topics": [
+      "mkt-micron"
+    ],
+    "roles": [
+      "data-ai",
+      "dc-capacity"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "dc-capacity": "more"
+    },
+    "match": [
+      "NAND flash",
+      "NAND"
+    ],
+    "short": "Memory that keeps data without power; it fills SSDs, phones and memory cards.",
+    "ex": "NAND was $31.8 billion, about 24% of Micron's revenue, in fiscal 2026; Micron's G9 NAND stacks 276 layers of cells (2026-12-17).",
+    "vs": "DRAM is faster but forgets without power. An SSD is a product built from NAND plus a controller and firmware.",
+    "test": "When someone says storage, check whether they mean NAND chips or the SSDs made from them.",
+    "see": [
+      "dram",
+      "drive"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:nand-flash"
+    ]
+  },
+  {
+    "id": "contract-price",
+    "term": "contract price and spot price",
+    "topic": "mkt-micron",
+    "topics": [
+      "mkt-micron"
+    ],
+    "roles": [
+      "data-ai",
+      "dc-capacity"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "dc-capacity": "more"
+    },
+    "match": [
+      "contract price",
+      "contract prices",
+      "spot price",
+      "spot prices"
+    ],
+    "short": "A contract price is agreed between a memory maker and a big buyer for a period; a spot price is the daily price for small lots traded by distributors and brokers.",
+    "ex": "In November 2026, TrendForce said weak spot demand had opened a gap of more than 20% between NAND spot and contract prices (analyst report, 2026-11-18).",
+    "vs": "A take-or-pay agreement fixes volumes for years, usually with a floor and a ceiling price; a contract price may be reset every month or quarter.",
+    "test": "If spot prices fall, ask how much of the maker's volume is on contracts before you say its prices fell.",
+    "see": [
+      "take-or-pay"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:contract-price"
+    ]
+  },
+  {
+    "id": "bit-shipments",
+    "term": "bit shipments",
+    "topic": "mkt-micron",
+    "topics": [
+      "mkt-micron"
+    ],
+    "roles": [
+      "data-ai",
+      "dc-capacity"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "dc-capacity": "more"
+    },
+    "match": [
+      "bit shipments",
+      "bit growth"
+    ],
+    "short": "How much memory capacity a maker sold, counted in bits rather than chips; revenue is bit shipments times the average price per bit.",
+    "ex": "In fiscal 2026, to September 3, 2026, Micron's DRAM and NAND bit shipments grew in the mid-20s percent, while DRAM prices rose about 180% and NAND about 200% (10-K).",
+    "vs": "Unit shipments count devices such as phones or servers; bit shipments count the memory inside them, which grows as each device holds more.",
+    "test": "Split any change in memory revenue into bits and price before you explain it.",
+    "see": [
+      "dram",
+      "nand-flash"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:bit-shipments"
+    ]
+  },
+  {
+    "id": "revenue-share",
+    "term": "revenue share",
+    "full": "revenue share (publisher split)",
+    "topic": "mkt-freestar",
+    "topics": [
+      "mkt-freestar"
+    ],
+    "roles": [
+      "support",
+      "analyst"
+    ],
+    "imp": {
+      "support": "more",
+      "analyst": "more"
+    },
+    "match": [
+      "revenue share"
+    ],
+    "short": "The split of ad revenue between a publisher and the partner that sells its ad space, usually quoted as the publisher's percentage.",
+    "ex": "For sites launched after January 1, 2026, Mediavine pays 75% to the publisher under $100,000 of yearly earnings and up to 90% at $500,000 or more.",
+    "vs": "A fee or take rate is what a middleman keeps; a revenue share is usually quoted as what the publisher keeps.",
+    "test": "Compare two partners on take-home page RPM (the share times the page RPM each delivers), not on the share alone.",
+    "see": [
+      "ecpm"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:revenue-share"
+    ]
+  },
+  {
+    "id": "net-payment-terms",
+    "term": "Net 65",
+    "full": "net payment terms (Net 30, Net 60, Net 65)",
+    "topic": "mkt-freestar",
+    "topics": [
+      "mkt-freestar"
+    ],
+    "roles": [
+      "support",
+      "analyst"
+    ],
+    "imp": {
+      "support": "more",
+      "analyst": "more"
+    },
+    "match": [
+      "Net 65"
+    ],
+    "short": "Payment a set number of days after the end of the month in which the money was earned.",
+    "ex": "Mediavine pays on Net 65: January earnings are processed on the first business day of April (help center, read 2026-12-23).",
+    "vs": "The publisher's terms with its monetization partner are separate from the buyers' terms with that partner, so money arrives and leaves on different dates.",
+    "test": "When a publisher asks where a month's money is, check each buyer's terms and what has already been paid before you promise a date.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:net-payment-terms"
+    ]
+  },
+  {
+    "id": "finalized-revenue",
+    "term": "finalized revenue",
+    "full": "estimated and finalized revenue",
+    "topic": "mkt-freestar",
+    "topics": [
+      "mkt-freestar"
+    ],
+    "roles": [
+      "support",
+      "analyst"
+    ],
+    "imp": {
+      "support": "more",
+      "analyst": "more"
+    },
+    "match": [
+      "estimated revenue",
+      "finalized revenue"
+    ],
+    "short": "Daily ad revenue figures are estimates; each buyer fixes the final number after the month ends, once invalid traffic and other changes are taken out.",
+    "ex": "Google Ad Manager does not finalize estimated earnings until the end of the month, when it adjusts for invalid clicks or impressions and posts the final amount to the payments tab (read 2026-12-23).",
+    "vs": "A reporting discrepancy is a gap between two systems' counts; the gap between estimated and finalized revenue is one buyer revising its own number.",
+    "test": "Reconcile payouts against finalized amounts, and be ready to explain to a publisher why the dashboard total and the payment differ.",
+    "see": [
+      "reporting-discrepancy"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:finalized-revenue"
+    ]
+  },
+  {
+    "id": "invalid-traffic",
+    "term": "invalid traffic",
+    "full": "invalid traffic (IVT)",
+    "topic": "mkt-freestar",
+    "topics": [
+      "mkt-freestar"
+    ],
+    "roles": [
+      "support",
+      "analyst"
+    ],
+    "imp": {
+      "support": "more",
+      "analyst": "more"
+    },
+    "match": [
+      "invalid traffic"
+    ],
+    "short": "Clicks and impressions from bots and other activity that no advertiser should pay for; ad platforms take it out and refund the advertiser.",
+    "ex": "Google Ad Manager adjusts its estimated earnings for invalid clicks or impressions at month end and refunds the affected advertisers (read 2026-12-23).",
+    "vs": "A reporting discrepancy is two systems counting differently; invalid traffic is activity a system may count but that no one should be paid for.",
+    "test": "When a publisher's final revenue is lower than the daily figures, check the invalid traffic adjustment for that month before you look for a data error.",
+    "see": [
+      "reporting-discrepancy"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:invalid-traffic"
+    ]
+  },
+  {
+    "id": "reciprocal-exchange",
+    "term": "reciprocal exchange",
+    "full": "reciprocal insurance exchange",
+    "topic": "mkt-kin",
+    "topics": [
+      "mkt-kin"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "match": [
+      "reciprocal exchange"
+    ],
+    "short": "An insurer owned by its policyholders, who agree to insure one another; a separate company, the attorney-in-fact, runs it for a fee.",
+    "ex": "Kin Interinsurance Nexus Exchange, an Arizona reciprocal, names a Kin subsidiary as its attorney-in-fact in its subscriber's agreement of June 2025.",
+    "vs": "A stock insurer is owned by shareholders, who keep its profit; a mutual is owned by its policyholders but run by its own board and staff, not by a separate paid manager.",
+    "test": "Ask whether a number belongs to the exchange (premium, claims, surplus) or to Kin (fees, sales costs) before you put them in one chart.",
+    "see": [
+      "combined-ratio"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:reciprocal-exchange"
+    ]
+  },
+  {
+    "id": "attorney-in-fact",
+    "term": "attorney-in-fact",
+    "full": "attorney-in-fact (AIF) of a reciprocal exchange",
+    "topic": "mkt-kin",
+    "topics": [
+      "mkt-kin"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "match": [
+      "attorney-in-fact"
+    ],
+    "short": "The company that runs a reciprocal exchange under a power of attorney from each policyholder: it sells, underwrites, pays claims and buys reinsurance, and is paid a fee.",
+    "ex": "In the June 2025 agreement for Kin's Arizona exchange, the fee is capped at 17% of gross earned premium for sales and underwriting plus 5% for claims.",
+    "vs": "An insurance broker sells policies for a commission; the attorney-in-fact also manages the insurer itself.",
+    "test": "When premium grows, the fee grows with it; when a hurricane hits, the claims fall on the exchange, not on the attorney-in-fact.",
+    "see": [
+      "reciprocal-exchange"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:attorney-in-fact"
+    ]
+  },
+  {
+    "id": "premium-in-force",
+    "term": "premium in force",
+    "full": "premium in force (in-force premium)",
+    "topic": "mkt-kin",
+    "topics": [
+      "mkt-kin"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "match": [
+      "premium in force"
+    ],
+    "short": "The yearly premium of every active policy on a given day: a snapshot of the size of the book, not money received in a period.",
+    "ex": "Kin's exchanges had $740.5 million of premium in force at September 30, 2026, up 22% in a year.",
+    "vs": "Written premium counts policies sold or renewed during a period; premium in force counts everything active on one day, like ARR in software.",
+    "test": "Premium in force rises with new sales and price increases and falls with cancellations and non-renewals, so split a change into those parts before you explain it.",
+    "see": [
+      "arr"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:premium-in-force"
+    ]
+  },
+  {
+    "id": "bind-rate",
+    "term": "bind rate",
+    "full": "bind rate (quote-to-bind rate)",
+    "topic": "mkt-kin",
+    "topics": [
+      "mkt-kin"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "match": [
+      "bind rate"
+    ],
+    "short": "The share of insurance quotes that become bound policies, meaning the insurer has confirmed cover, within a set window.",
+    "ex": "Example: 4,000 quotes in March 2026 and 480 bound policies by April 30, 2026 give a 12% bind rate.",
+    "vs": "Quote rate counts shoppers who get a price; bind rate counts quotes that turn into policies; renewal rate counts policies kept a year later.",
+    "test": "Fix the window and the base (all quotes, or only finished ones) before you compare channels or read an A/B test.",
+    "see": [
+      "stage-conversion",
+      "funnel-conversion"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:bind-rate"
+    ]
+  },
+  {
+    "id": "sae-level-4",
+    "term": "Level 4",
+    "full": "SAE Level 4, high driving automation",
+    "topic": "mkt-torc",
+    "topics": [
+      "mkt-torc"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "Level 4",
+      "SAE Level 4"
+    ],
+    "short": "On the SAE J3016 scale, a vehicle that does all the driving inside a defined area and conditions, with no person needed as backup.",
+    "ex": "Daimler Truck aims for market entry in the US in 2027 with SAE Level 4 trucks running hub to hub (page read 2026-12-23).",
+    "vs": "Level 3 drives itself but needs a person ready to take over; Level 5 would drive anywhere, in any conditions, and none is sold today.",
+    "test": "If the cab can be empty, it is Level 4. Ask what its operating area is: which roads, weather and hours.",
+    "see": [
+      "operational-design-domain",
+      "safety-case"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:sae-level-4"
+    ]
+  },
+  {
+    "id": "operational-design-domain",
+    "term": "operational design domain",
+    "topic": "mkt-torc",
+    "topics": [
+      "mkt-torc"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "operational design domain",
+      "operating area"
+    ],
+    "short": "The roads, weather, speeds and times of day a self-driving system is built and tested to handle.",
+    "ex": "Torc's first trucks are meant only for highways and interstates on routes over 250 miles (Torc FAQ, read 2026-12-23).",
+    "vs": "A lane is one route a carrier runs; the domain is every condition the system may drive in, and a new lane may fall outside it.",
+    "test": "Before you promise a customer a lane, check that the whole route and its weather sit inside the domain.",
+    "see": [
+      "sae-level-4"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:operational-design-domain"
+    ]
+  },
+  {
+    "id": "safety-case",
+    "term": "safety case",
+    "topic": "mkt-torc",
+    "topics": [
+      "mkt-torc"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "safety case"
+    ],
+    "short": "A structured argument, backed by test evidence, that a self-driving system is safe enough to run without a driver in its operating area.",
+    "ex": "Aurora began driverless deliveries between Dallas and Houston after closing its safety case (2025-05-01); Kodiak completed its highway safety case before its first driverless IKEA run on 2026-12-05.",
+    "vs": "A safety report is what a company publishes for the public; the safety case is the full argument and evidence behind the decision to remove the driver.",
+    "test": "Ask what evidence closed the case and who reviewed it, for example an independent assessor.",
+    "see": [
+      "sae-level-4"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:safety-case"
+    ]
+  },
+  {
+    "id": "driver-as-a-service",
+    "term": "driver as a service",
+    "full": "DaaS",
+    "topic": "mkt-torc",
+    "topics": [
+      "mkt-torc"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "driver as a service",
+      "Driver as a Service",
+      "DaaS"
+    ],
+    "short": "A model where the carrier owns or leases the truck and pays the self-driving developer for the driving software, often per mile.",
+    "ex": "DTL Transport agreed on 2026-10-28 to own and operate 75 trucks with the Kodiak Driver and pay Kodiak a per-mile fee.",
+    "vs": "In transport as a service, the developer runs the trucks itself and sells the haul; Aurora uses both models (2026-09-23).",
+    "test": "Ask who owns the truck, who holds the operating authority, and how the fee is counted: per mile, per truck or per load.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:driver-as-a-service"
+    ]
+  },
+  {
+    "id": "order-book",
+    "term": "Order book",
+    "topic": "mkt-databento",
+    "topics": [
+      "mkt-databento"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "order book",
+      "order books"
+    ],
+    "short": "The live list of one instrument's resting buy orders (bids) and sell orders (asks), sorted by price.",
+    "ex": "Databento's MBO schema lets you rebuild the whole book, while MBP-10 shows only its top ten price levels (schemas page, read 2026-12-23).",
+    "vs": "The book shows orders still waiting; trades are orders that matched. A trade does not rest in the book.",
+    "test": "Say what the best bid, the best offer, the spread and the depth are for one product, then which schema shows each.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:order-book"
+    ]
+  },
+  {
+    "id": "market-by-order",
+    "term": "MBO (market by order)",
+    "full": "Market by order",
+    "topic": "mkt-databento",
+    "topics": [
+      "mkt-databento"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "MBO",
+      "market by order"
+    ],
+    "short": "Order book data with every order event, order by order, at every price level (L3).",
+    "ex": "Databento's MBO records carry actions such as add, cancel, modify, trade and fill, each tied to an order ID (docs, read 2026-12-23).",
+    "vs": "Market by price (MBP) adds orders up by price: MBP-10 for the top ten levels (L2), MBP-1 for the best bid and offer (L1). MBO is the largest and most detailed.",
+    "test": "Which schema suits a customer who needs only daily prices? OHLCV bars, not MBO.",
+    "see": [
+      "order-book"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:market-by-order"
+    ]
+  },
+  {
+    "id": "non-display-use",
+    "term": "Non-display use",
+    "topic": "mkt-databento",
+    "topics": [
+      "mkt-databento"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "non-display use",
+      "non-display"
+    ],
+    "short": "Market data used by machines without a person viewing it, such as algorithmic trading or internal analytics; exchanges license and charge it separately.",
+    "ex": "Databento's 2026 fee table lists NYSE Trades at $4,500 a month per firm for non-display use (live data guide, read 2026-12-23).",
+    "vs": "Display use is data shown to a person on a screen; redistribution is passing data to people outside the firm. Each has its own fee.",
+    "test": "Ask how the data will be used before saying which license a customer needs; some venues do not treat API use as non-display by default.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:non-display-use"
+    ]
+  },
+  {
+    "id": "symbology",
+    "term": "Symbology",
+    "topic": "mkt-databento",
+    "topics": [
+      "mkt-databento"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "symbology",
+      "instrument ID",
+      "instrument IDs"
+    ],
+    "short": "How instruments are named, and the mapping between names such as ESH7 and numeric instrument IDs.",
+    "ex": "Databento's continuous symbol ES.c.0 mapped to instrument ID 206299 until 2023-03-19, then to 95414 after the March contract rolled (symbology docs).",
+    "vs": "A raw symbol is the exchange's own name; an instrument ID is a number unique only within a day; a continuous symbol follows a rule, such as the front month, across contracts.",
+    "test": "When a symbol returns nothing, check the date: futures expire, and a symbol can name different instruments on different dates.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:symbology"
+    ]
+  },
+  {
+    "id": "ngc2",
+    "term": "NGC2",
+    "full": "Next Generation Command and Control",
+    "topic": "mkt-onebrief",
+    "topics": [
+      "mkt-onebrief"
+    ],
+    "roles": [
+      "bi-ae",
+      "analyst"
+    ],
+    "imp": {
+      "bi-ae": "more",
+      "analyst": "more"
+    },
+    "match": [
+      "NGC2",
+      "Next Generation Command and Control"
+    ],
+    "short": "The Army's effort to give commanders one shared data layer and a set of apps, bought commercially and added over time, in place of separate command post systems.",
+    "ex": "On 2026-10-07 the Army made first-year app awards worth about $93.6 million to nine companies, Onebrief among them, for I Corps.",
+    "vs": "Not one program of record won by one firm: Anduril, Palantir, Raft and Striveworks provide the data layer and core AI, and app makers compete on top.",
+    "test": "Say which layer a company sits in (data, apps, transport) and which unit gets it next.",
+    "see": [
+      "other-transaction",
+      "commercial-solutions-opening"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:ngc2"
+    ]
+  },
+  {
+    "id": "other-transaction",
+    "term": "Other Transaction",
+    "full": "Other Transaction agreement (OTA)",
+    "topic": "mkt-onebrief",
+    "topics": [
+      "mkt-onebrief"
+    ],
+    "roles": [
+      "bi-ae",
+      "analyst"
+    ],
+    "imp": {
+      "bi-ae": "more",
+      "analyst": "more"
+    },
+    "match": [
+      "Other Transaction",
+      "Other Transactions",
+      "OTA"
+    ],
+    "short": "A defense agreement for prototypes that sits outside the normal federal buying rules, under 10 U.S.C. 4022; a successful prototype can lead to production without a new competition.",
+    "ex": "The Army's NGC2 prototype for the 4th Infantry Division went to Anduril's team as a $99.6 million Other Transaction over 11 months (2025-07-18).",
+    "vs": "A Commercial Solutions Opening is the open call that finds the product; an Other Transaction is one kind of agreement that can follow.",
+    "test": "When a press release says OTA, ask whether it is a prototype or a production agreement, and how much is funded.",
+    "see": [
+      "commercial-solutions-opening"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:other-transaction"
+    ]
+  },
+  {
+    "id": "commercial-solutions-opening",
+    "term": "Commercial Solutions Opening",
+    "full": "Commercial Solutions Opening (CSO)",
+    "topic": "mkt-onebrief",
+    "topics": [
+      "mkt-onebrief"
+    ],
+    "roles": [
+      "bi-ae",
+      "analyst"
+    ],
+    "imp": {
+      "bi-ae": "more",
+      "analyst": "more"
+    },
+    "match": [
+      "Commercial Solutions Opening",
+      "Commercial Solutions Openings",
+      "CSO"
+    ],
+    "short": "An open call, under 10 U.S.C. 3458, in which the defense department invites commercial products and judges proposals as they arrive.",
+    "ex": "The Army keeps evaluating and awarding NGC2 apps through its NGC2 Commercial Solutions Opening (2026-10-07).",
+    "vs": "A normal request for proposals fixes the requirement and one deadline; a Commercial Solutions Opening describes a problem and stays open.",
+    "test": "Name it when asked how a startup wins defense work without a long competition, and cite the 2025-03-06 memo that made it a default for software.",
+    "see": [
+      "other-transaction",
+      "ngc2"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:commercial-solutions-opening"
+    ]
+  },
+  {
+    "id": "siprnet",
+    "term": "SIPR",
+    "full": "SIPRNet, the Secret Internet Protocol Router Network",
+    "topic": "mkt-onebrief",
+    "topics": [
+      "mkt-onebrief"
+    ],
+    "roles": [
+      "bi-ae",
+      "analyst"
+    ],
+    "imp": {
+      "bi-ae": "more",
+      "analyst": "more"
+    },
+    "match": [
+      "SIPR",
+      "SIPRNet"
+    ],
+    "short": "The defense network for information classified up to Secret, kept apart from the internet.",
+    "ex": "Air Combat Command's Onebrief license order of 2024-12-16 covered NIPR, CUI, SIPR and JWICS (federal records).",
+    "vs": "NIPR carries unclassified defense work and JWICS carries Top Secret intelligence; software must be approved on each network separately.",
+    "test": "When a contract names networks, ask which ones the license covers and how usage there is counted.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:siprnet"
+    ]
+  },
+  {
+    "id": "lidar",
+    "term": "Lidar",
+    "full": "Light detection and ranging",
+    "topic": "mkt-woolpert",
+    "topics": [
+      "mkt-woolpert"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    },
+    "match": [
+      "lidar",
+      "LiDAR"
+    ],
+    "short": "Laser pulses, usually fired from an aircraft, that measure the ground and everything on it as a 3D point cloud.",
+    "ex": "USGS's 3D Elevation Program reported its first national baseline of high-resolution elevation data, built mostly from lidar, as of 2026-09-30.",
+    "vs": "Photogrammetry measures from overlapping photos; lidar measures distance directly and can reach the ground under trees. Bathymetric lidar uses green light to map shallow seafloor; sonar maps deeper water from vessels.",
+    "test": "Before comparing two lidar datasets, ask their quality level: USGS QL2 means at least 2 points per square meter and 10 cm vertical accuracy.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:lidar"
+    ]
+  },
+  {
+    "id": "map-layer",
+    "term": "Map layer",
+    "topic": "mkt-woolpert",
+    "topics": [
+      "mkt-woolpert"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    },
+    "match": [
+      "map layer"
+    ],
+    "short": "One dataset of one kind of feature, such as parcels, roads, flood zones or aerial photos, stacked with others on a GIS map.",
+    "ex": "Woolpert's NOAA shoreline work, under a contract awarded 2025-06-19, feeds a national digital shoreline covering about 95,000 miles of US coast: one layer that charts and boundaries build on.",
+    "vs": "A layer is like a table with a shape or a picture in each row; a basemap is the background layer, such as streets or imagery, that the others sit on.",
+    "test": "When two layers do not line up, check their coordinate systems before you doubt the data.",
+    "see": [
+      "lidar"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:map-layer"
+    ]
+  },
+  {
+    "id": "qualifications-based-selection",
+    "term": "Qualifications-based selection (QBS)",
+    "full": "Qualifications-based selection under the Brooks Act",
+    "topic": "mkt-woolpert",
+    "topics": [
+      "mkt-woolpert"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    },
+    "match": [
+      "qualifications-based selection",
+      "QBS",
+      "Brooks Act"
+    ],
+    "short": "The federal way to hire architects, engineers, surveyors and mappers: rank firms on qualifications first, then negotiate a fair fee with the top firm.",
+    "ex": "FAR subpart 36.6, as of FAC 2026-01 (effective 2026-03-13), has an evaluation board hold talks with at least three of the most highly qualified firms and list them in order.",
+    "vs": "In a price competition the lowest acceptable offer can win; under QBS the fee is negotiated only after the ranking, with the top firm first.",
+    "test": "Asked how Woolpert wins federal work, say: qualifications and past work on the SF 330 form, then a negotiated fee, then task orders under an IDIQ contract.",
+    "see": [
+      "idiq"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:qualifications-based-selection"
+    ]
+  },
+  {
+    "id": "net-multiplier",
+    "term": "Net multiplier",
+    "topic": "mkt-woolpert",
+    "topics": [
+      "mkt-woolpert"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    },
+    "match": [
+      "net multiplier"
+    ],
+    "short": "At a design firm, net revenue divided by the direct labor cost behind it: how many dollars of fees each dollar of project salary brings in.",
+    "ex": "A project with $300,000 of net revenue and $100,000 of project salaries has a net multiplier of 3.0 (made-up numbers; firms publish no common target).",
+    "vs": "Utilization measures time (billable hours over hours worked); the net multiplier measures price (fees over labor cost). Profit needs both after overhead.",
+    "test": "When a project's margin drops, check both: were the hours billable, and did fees per labor dollar fall from overruns or write-offs?",
+    "see": [
+      "utilization"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:net-multiplier"
+    ]
+  },
+  {
+    "id": "ptasp",
+    "term": "PTASP",
+    "full": "Public Transportation Agency Safety Plan",
+    "topic": "mkt-solen",
+    "topics": [
+      "mkt-solen"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "PTASP",
+      "Public Transportation Agency Safety Plan",
+      "Agency Safety Plan"
+    ],
+    "short": "The safety plan a US transit agency with FTA urban money must keep, run as a Safety Management System and review every year (49 CFR Part 673).",
+    "ex": "FTA's April 2024 update, in force since May 13, 2024, added safety committees and risk reduction programs for large agencies, with no fixed deadline.",
+    "vs": "The National Transit Database is where an agency reports its safety events; the PTASP is its own plan for managing safety risk, and its targets use that data.",
+    "test": "Ask whether a customer is a large urbanized area provider. If so, its safety committee approves the plan before the board does.",
+    "see": [
+      "safety-management-system",
+      "ntd"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:ptasp"
+    ]
+  },
+  {
+    "id": "safety-management-system",
+    "term": "Safety Management System",
+    "full": "Safety Management System (SMS)",
+    "topic": "mkt-solen",
+    "topics": [
+      "mkt-solen"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "Safety Management System",
+      "Safety Management Systems"
+    ],
+    "short": "An agency-wide way to manage safety risk, in four parts: safety policy, safety risk management, safety assurance and safety promotion.",
+    "ex": "Under 49 CFR Part 673, as it stands in December 2026, an agency must keep the documents of its SMS and the results of its processes for at least 3 years.",
+    "vs": "The PTASP is the document; the SMS is the way of working that the plan describes and the records prove.",
+    "test": "Name the four parts and one record for each: a signed safety policy, a hazard log, an event investigation, a training record.",
+    "see": [
+      "ptasp"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:safety-management-system"
+    ]
+  },
+  {
+    "id": "ntd",
+    "term": "National Transit Database",
+    "full": "National Transit Database (NTD)",
+    "topic": "mkt-solen",
+    "topics": [
+      "mkt-solen"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "National Transit Database",
+      "NTD"
+    ],
+    "short": "FTA's national database of transit agencies' money, service, assets and safety events, reported by the agencies themselves.",
+    "ex": "FTA estimated 2,914 respondents a year (notice of March 26, 2026); a major safety event is due within 30 days (bulletin of September 25, 2025).",
+    "vs": "The NTD is where agencies report; the PTASP is each agency's own safety plan.",
+    "test": "If an agency's monthly safety summary does not match its event log, reconcile them before the month-end due date.",
+    "see": [
+      "ptasp"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:ntd"
+    ]
+  },
+  {
+    "id": "safety-sensitive-function",
+    "term": "Safety-sensitive function",
+    "topic": "mkt-solen",
+    "topics": [
+      "mkt-solen"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "safety-sensitive"
+    ],
+    "short": "Under FTA's drug and alcohol rule: driving or dispatching a revenue vehicle, maintaining one, driving a nonrevenue vehicle that needs a commercial license, or carrying a firearm for security. These employees are in the testing pool.",
+    "ex": "For 2027, FTA requires random drug tests for at least 50% of these employees (notice scheduled for December 21, 2026).",
+    "vs": "A safety-sensitive employee is tested under federal rules (49 CFR Part 655); other staff fall only under the agency's own policy.",
+    "test": "For any test record question, first ask: is this person in a safety-sensitive job, and which test was it (pre-employment, random, post-accident, reasonable suspicion, return to duty or follow-up)?",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:safety-sensitive-function"
+    ]
+  },
+  {
+    "id": "secondary-screening",
+    "term": "Secondary screening",
+    "topic": "mkt-evolv",
+    "topics": [
+      "mkt-evolv"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "secondary screening",
+      "secondary screeners",
+      "secondary search",
+      "secondary searches"
+    ],
+    "short": "The closer second check, by hand wand, pat-down or bag search, for a person or bag that set off an alert.",
+    "ex": "On an Evolv alert, the tablet's Red Box shows where on the body to search, so the screener checks that spot (10-K for 2025).",
+    "vs": "Primary screening is the walk-through every visitor gets; secondary screening happens only after an alert, so its staffing grows with the alert rate.",
+    "test": "In a staffing answer: secondary searches per hour = people per hour x alert rate, then times the minutes per search.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:secondary-screening"
+    ]
+  },
+  {
+    "id": "alert-rate",
+    "term": "Alert rate",
+    "topic": "mkt-evolv",
+    "topics": [
+      "mkt-evolv"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "alert rate",
+      "alert rates"
+    ],
+    "short": "The share of people or bags that set off an alert, real threats and harmless items together.",
+    "ex": "One Evolv school ran at about 5% at level D on Gen1 hardware in 2024 (Evolv brief).",
+    "vs": "A false alarm rate counts only the alerts with no threat; the alert rate counts all alerts, so on its own it says nothing about detection.",
+    "test": "Give every alert rate with its setting, period and gate, and compare like with like.",
+    "see": [
+      "confusion-matrix"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:alert-rate"
+    ]
+  },
+  {
+    "id": "safety-act-designation",
+    "term": "SAFETY Act Designation",
+    "full": "Support Anti-terrorism by Fostering Effective Technologies Act Designation",
+    "topic": "mkt-evolv",
+    "topics": [
+      "mkt-evolv"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "SAFETY Act Designation",
+      "SAFETY Act"
+    ],
+    "short": "A DHS status that limits a seller's liability for claims after an act of terrorism, up to insurance that DHS sets.",
+    "ex": "Evolv says Express and eXpedite both hold it (release of 2026-12-10).",
+    "vs": "Certification is the higher tier and adds the government contractor defense; neither tier promises that a product finds every threat.",
+    "test": "Never call a designated product DHS certified or DHS approved.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:safety-act-designation"
+    ]
+  },
+  {
+    "id": "competent-reliable-evidence",
+    "term": "Competent and reliable evidence",
+    "topic": "mkt-evolv",
+    "topics": [
+      "mkt-evolv"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "competent and reliable evidence"
+    ],
+    "short": "The FTC order's standard of proof: tests or studies by qualified people, run objectively, with methods the field accepts as accurate.",
+    "ex": "Since 2024-12-05, Evolv may claim a false alarm rate or a speed only if it holds such evidence when it makes the claim.",
+    "vs": "A customer quote or one venue's results show one experience; they do not prove a general claim.",
+    "test": "Before repeating a performance number, ask: is it this venue's own measured data, or an approved claim with evidence behind it?",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:competent-reliable-evidence"
+    ]
+  },
+  {
+    "id": "relief-work",
+    "term": "Relief work",
+    "full": "relief and locum shifts",
+    "topic": "mkt-roo",
+    "topics": [
+      "mkt-roo"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "match": [
+      "relief shifts",
+      "relief shift",
+      "relief work",
+      "locum"
+    ],
+    "short": "Short-term cover at an animal hospital by a vet or technician who is not on its staff; Canada and the UK call it locum work.",
+    "ex": "Roo began offering locum shifts around Toronto on 2026-09-10.",
+    "vs": "A permanent hire joins the staff. Relief-to-Hire turns relief into a hire, and Roo then charges a placement fee.",
+    "test": "Say who employs the person: on Roo, relief professionals work as independent contractors; at IndeVets, vets are salaried employees.",
+    "see": [
+      "placement-fee",
+      "fill-rate"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:relief-work"
+    ]
+  },
+  {
+    "id": "placement-fee",
+    "term": "Placement fee",
+    "topic": "mkt-roo",
+    "topics": [
+      "mkt-roo"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "match": [
+      "placement fee",
+      "placement fees"
+    ],
+    "short": "A one-time fee that an employer pays the firm that found the person it hired.",
+    "ex": "Roo charges hospitals 20% of a vet's first-year base salary, up to $40,000, and $1,000 to $4,000 for a technician by tier (policy read 2026-12-23).",
+    "vs": "A retainer is paid up front whether or not anyone is hired; a placement fee is due only after a hire.",
+    "test": "Ask when it is earned (offer accepted or first day) and which team gets the credit when relief shifts and outreach both led to the hire.",
+    "see": [
+      "relief-work",
+      "bill-rate"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:placement-fee"
+    ]
+  },
+  {
+    "id": "take-rate",
+    "term": "Take rate",
+    "topic": "mkt-roo",
+    "topics": [
+      "mkt-roo"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "match": [
+      "take rate",
+      "take rates"
+    ],
+    "short": "The share of what the buyer pays that the marketplace keeps as its fee.",
+    "ex": "An invented example: a hospital pays $1,000 for a shift and the vet receives $820, so the take rate is 18%. Roo shows hospitals a price that includes its service fee but does not publish the fee (read 2026-12-23).",
+    "vs": "A staffing agency's markup is its margin over the worker's pay rate; take rate is the same gap measured as a share of what the buyer pays.",
+    "test": "Ask which base it uses: the hospital's price or the professional's pay. The same fee gives two different percentages.",
+    "see": [
+      "bill-rate",
+      "fill-rate"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:take-rate"
+    ]
+  },
+  {
+    "id": "marketplace-liquidity",
+    "term": "Marketplace liquidity",
+    "topic": "mkt-roo",
+    "topics": [
+      "mkt-roo"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "match": [
+      "liquidity",
+      "marketplace liquidity"
+    ],
+    "short": "How fast each side of a marketplace finds a match in one place and time: a posted shift finds a taker, and a professional finds a shift.",
+    "ex": "Roo's Analytics Center (2026-07-22) lets a hospital group compare fill rates and coverage gaps by location, a view of liquidity city by city.",
+    "vs": "Fill rate is one measure on the hospital side; liquidity also covers how fast a match happens and the professional's side.",
+    "test": "Ask for it by city and type of shift, never as one national number.",
+    "see": [
+      "fill-rate"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:marketplace-liquidity"
+    ]
+  },
+  {
+    "id": "lead-retrieval",
+    "term": "Lead retrieval",
+    "topic": "mkt-rainfocus",
+    "topics": [
+      "mkt-rainfocus"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "lead retrieval",
+      "lead scanner",
+      "lead scanners"
+    ],
+    "short": "Scanning attendees' badges at a booth or session to capture them as sales leads, often with notes, for the exhibitor's follow-up.",
+    "ex": "RainFocus's exhibitor portal sells lead scanners, and its Leads Portal shows exhibitors their leads (product pages, read December 23, 2026).",
+    "vs": "Lead retrieval captures the lead at the event; lead scoring ranks leads afterward in the sales and marketing systems.",
+    "test": "When scans go missing, ask which device and app version, whether it worked offline, and when it last synced.",
+    "see": [
+      "lead-scoring"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:lead-retrieval"
+    ]
+  },
+  {
+    "id": "attendee-type",
+    "term": "Attendee type",
+    "topic": "mkt-rainfocus",
+    "topics": [
+      "mkt-rainfocus"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "attendee type",
+      "attendee types",
+      "registration path",
+      "registration paths"
+    ],
+    "short": "A class of registrant, such as customer, partner, employee or press, with its own prices, questions and access. Its registration path is the steps that class sees.",
+    "ex": "A client quoted on RainFocus's registration page (read December 23, 2026) runs one event with \"different packages, pricing, and attendee types\".",
+    "vs": "A package is what someone buys, such as a full pass; the attendee type is who they are, which decides the packages they see.",
+    "test": "If one group sees the wrong price, check its attendee type and the rules on its registration path before blaming payments.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:attendee-type"
+    ]
+  },
+  {
+    "id": "session-catalog",
+    "term": "Session catalog",
+    "topic": "mkt-rainfocus",
+    "topics": [
+      "mkt-rainfocus"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "session catalog",
+      "session catalogs"
+    ],
+    "short": "The searchable list of an event's sessions, where attendees browse, save and book seats, often with capacity limits and waitlists.",
+    "ex": "RainFocus gave a first look at the session catalog for its own INSIGHT 2027 conference on November 18, 2026.",
+    "vs": "The agenda is one attendee's own schedule; the catalog is the full list everyone books from.",
+    "test": "When a session shows full but has seats, check its capacity rules, the waitlist setting and when the catalog was last published.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:session-catalog"
+    ]
+  },
+  {
+    "id": "first-party-event",
+    "term": "First-party event",
+    "topic": "mkt-rainfocus",
+    "topics": [
+      "mkt-rainfocus"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "first-party event",
+      "first-party events"
+    ],
+    "short": "An event a company hosts itself for its customers and prospects, such as a user conference, roadshow or field marketing event.",
+    "ex": "Gartner's 2026 Magic Quadrant for event marketing and management platforms (March 26, 2026) covers tools for first-party hosted events.",
+    "vs": "At a trade show a show organizer sells booths to many exhibitors; at a first-party event the host owns the attendee data and the sales follow-up.",
+    "test": "Ask whose event it is. If the client hosts it, its sales team expects every lead in its systems soon after the show.",
+    "see": [
+      "lead-retrieval"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:first-party-event"
+    ]
+  },
+  {
+    "id": "goods-to-person",
+    "term": "Goods-to-person (GTP)",
+    "topic": "mkt-sereact",
+    "topics": [
+      "mkt-sereact"
+    ],
+    "roles": [
+      "solutions",
+      "dc-capacity"
+    ],
+    "imp": {
+      "solutions": "more",
+      "dc-capacity": "more"
+    },
+    "match": [
+      "goods-to-person",
+      "goods-to-person port"
+    ],
+    "short": "A storage system that brings bins of items to a fixed workstation, a port, so the picker, a person or a robot, does not walk the aisles.",
+    "ex": "AutoStore's robots dig bins out of a dense grid and deliver them to ports; AutoStore had about 2,050 systems in 68+ countries (2026-11-05).",
+    "vs": "Person-to-goods picking sends people walking to shelves; goods-to-person moves the goods instead.",
+    "test": "If a robot station at a port is slow, first ask how many bins per hour the port presents.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:goods-to-person"
+    ]
+  },
+  {
+    "id": "robotics-as-a-service",
+    "term": "Robotics-as-a-Service (RaaS)",
+    "topic": "mkt-sereact",
+    "topics": [
+      "mkt-sereact"
+    ],
+    "roles": [
+      "solutions",
+      "dc-capacity"
+    ],
+    "imp": {
+      "solutions": "more",
+      "dc-capacity": "more"
+    },
+    "match": [
+      "Robotics-as-a-Service",
+      "RaaS"
+    ],
+    "short": "Paying a recurring fee for working robots, with hardware, software, updates and support included, instead of buying them.",
+    "ex": "IFR says RaaS is already the dominant model for logistics robots in the US (2026-09-30); Sereact says many of its customers buy it as a service.",
+    "vs": "A lease only finances equipment that the customer runs; under RaaS the vendor stays responsible for performance and support.",
+    "test": "Ask what renews: under RaaS the whole fee; after a purchase, only the software and service contract.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:robotics-as-a-service"
+    ]
+  },
+  {
+    "id": "first-grasp-success",
+    "term": "First-grasp success",
+    "topic": "mkt-sereact",
+    "topics": [
+      "mkt-sereact"
+    ],
+    "roles": [
+      "solutions",
+      "dc-capacity"
+    ],
+    "imp": {
+      "solutions": "more",
+      "dc-capacity": "more"
+    },
+    "match": [
+      "first-grasp success",
+      "first-attempt success"
+    ],
+    "short": "The share of picks where the robot lifts the right item on its first try.",
+    "ex": "Sereact claimed over 99% first-grasp success in June 2026; its site also shows 98% first-attempt pick success (read 2026-12-23).",
+    "vs": "Overall pick success also counts picks that work after a retry, so it is the higher number.",
+    "test": "Agree which one the contract uses, on which items and over which period.",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:first-grasp-success"
+    ]
+  },
+  {
+    "id": "intervention-rate",
+    "term": "Intervention rate",
+    "topic": "mkt-sereact",
+    "topics": [
+      "mkt-sereact"
+    ],
+    "roles": [
+      "solutions",
+      "dc-capacity"
+    ],
+    "imp": {
+      "solutions": "more",
+      "dc-capacity": "more"
+    },
+    "match": [
+      "intervention rate",
+      "remote help rate",
+      "interventions"
+    ],
+    "short": "How often a person must help a robot cell, on site or remotely, counted per 1,000 picks or per hour.",
+    "ex": "Sereact says about 1 pick in 53,000 needs remote human help (April and June 2026).",
+    "vs": "An on-site intervention stops the cell until someone walks over; remote help by a teleoperator can clear a pick in seconds, so count them apart.",
+    "test": "Always give the unit: per pick, per order or per hour.",
+    "see": [
+      "uptime"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:intervention-rate"
+    ]
+  },
+  {
+    "id": "closing-checklist",
+    "term": "Closing checklist",
+    "topic": "mkt-imanage",
+    "topics": [
+      "mkt-imanage"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "closing checklist",
+      "closing checklists"
+    ],
+    "short": "A deal team's master list: every document, who drafts and signs it, every condition precedent, and the status of each.",
+    "ex": "Closing Folders' AI importer builds the checklist from the deal documents and fills in the responsible parties (iManage brief, 2026).",
+    "vs": "The closing book is the end product, the final signed documents; the checklist is the live plan that gets the deal there.",
+    "test": "Name the usual columns: item, responsible party, status, timing and comments.",
+    "see": [
+      "conditions-precedent"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:closing-checklist"
+    ]
+  },
+  {
+    "id": "conditions-precedent",
+    "term": "Conditions precedent",
+    "topic": "mkt-imanage",
+    "topics": [
+      "mkt-imanage"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "conditions precedent",
+      "condition precedent"
+    ],
+    "short": "What must happen, or be waived, before the parties to a deal must close.",
+    "ex": "Board and shareholder approvals, consents from other parties and regulatory approvals (closing checklist guide, 2026-08-06).",
+    "vs": "Signing is when the parties sign the agreement; closing is when the deal takes effect, after the conditions precedent are met or waived.",
+    "test": "Name two conditions precedent for an acquisition and who would clear each one.",
+    "see": [
+      "closing-checklist"
+    ],
+    "from": [
+      "gaps-markets-2026-12-23:conditions-precedent"
+    ]
+  },
+  {
+    "id": "ethical-wall",
+    "term": "Ethical wall",
+    "full": "Ethical wall, also called an information barrier or a screen",
+    "topic": "mkt-imanage",
+    "topics": [
+      "mkt-imanage"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "ethical wall",
+      "ethical walls",
+      "information barrier",
+      "information barriers"
+    ],
+    "short": "A block that keeps a lawyer or team out of a matter's files when a conflict of interest would otherwise bar the firm.",
+    "ex": "A lawyer joins from the firm on the other side of a live deal, and the new firm screens the lawyer from that matter (Rule 1.10, North Carolina State Bar article, 2021).",
+    "vs": "Need-to-know security limits a matter to its own team; an ethical wall shuts out named people who have a conflict.",
+    "test": "Say which iManage product sets walls (Security Policy Manager) and which competitor sells them (Intapp Walls).",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:ethical-wall"
+    ]
+  },
+  {
+    "id": "am-law-100",
+    "term": "Am Law 100",
+    "topic": "mkt-imanage",
+    "topics": [
+      "mkt-imanage"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "match": [
+      "Am Law 100"
+    ],
+    "short": "The 100 US law firms with the most revenue, ranked each year by The American Lawyer.",
+    "ex": "iManage says 79% of the Am Law 100 use it (2026-05-20); 62 firms on the 2026 list had revenue of $1 billion or more in 2025 (press report, ABA Journal, 2026-04-15).",
+    "vs": "The Global 100 ranks the world's largest firms; the Am Law 200 adds the next 100 US firms.",
+    "test": "Use it to size a claim: \"79 of the 100 largest US law firms use iManage.\"",
+    "see": [],
+    "from": [
+      "gaps-markets-2026-12-23:am-law-100"
+    ]
+  }
+]);

@@ -12,9 +12,11 @@
 //          answered right 3 times in a row. A question right the first time comes back once, 4 hours later. In the
 //          last 3 hours before the interview, every question missed in those 48 hours comes back once more.
 //          The end-of-session repeat of a miss counts here, because it comes some minutes later and is real recall.
-// The numbers are design choices taken from research, not fitted to this learner. research/54-learning-skills-
-// 2026-12-23.md gives the sources: tests with feedback beat rereading, relearning until 3 right recalls, and a gap
-// between sessions of roughly a tenth to a fifth of the time left before the test.
+// The numbers are design choices, not fitted to this learner; research/54-learning-skills-2026-12-23.md gives the
+// sources. Tests with feedback beat rereading. Practise to 3 right recalls (Rawson and Dunlosky 2011). Spaced beats
+// massed at every delay studied, and the best gap grows with the delay: about 20 to 40 percent of a 1-week delay
+// (Cepeda and others 2008), which would be 5 to 10 hours for a test tomorrow, an extrapolation. So the steps inside a
+// day are learning steps, and a review at the end of the day and on the morning of the interview is the spaced one.
 //
 // In a page: <script src="learn/review.js"></script>, then
 //   Prep.answers(function (log) {

@@ -375,5 +375,61 @@ window.TOPIC_LIST = [
   {
     "id": "industry",
     "name": "Industry knowledge"
+  },
+  {
+    "id": "mkt-yipitdata",
+    "name": "Employer market: YipitData"
+  },
+  {
+    "id": "mkt-micron",
+    "name": "Employer market: Micron"
+  },
+  {
+    "id": "mkt-freestar",
+    "name": "Employer market: Freestar"
+  },
+  {
+    "id": "mkt-kin",
+    "name": "Employer market: Kin Insurance"
+  },
+  {
+    "id": "mkt-torc",
+    "name": "Employer market: Torc Robotics"
+  },
+  {
+    "id": "mkt-databento",
+    "name": "Employer market: Databento"
+  },
+  {
+    "id": "mkt-onebrief",
+    "name": "Employer market: Onebrief"
+  },
+  {
+    "id": "mkt-woolpert",
+    "name": "Employer market: Woolpert"
+  },
+  {
+    "id": "mkt-solen",
+    "name": "Employer market: Solen (Trackit)"
+  },
+  {
+    "id": "mkt-evolv",
+    "name": "Employer market: Evolv"
+  },
+  {
+    "id": "mkt-roo",
+    "name": "Employer market: Roo"
+  },
+  {
+    "id": "mkt-rainfocus",
+    "name": "Employer market: RainFocus"
+  },
+  {
+    "id": "mkt-sereact",
+    "name": "Employer market: Sereact"
+  },
+  {
+    "id": "mkt-imanage",
+    "name": "Employer market: iManage"
   }
 ];
