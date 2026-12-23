@@ -2,7 +2,7 @@
 
 Card: `career-data/interview-prep/salesforce-forward-deployed-engineer.md`. Notes: `research_notes/Employer cards Onebrief to vCluster/salesforce.md`, `research_notes/Employer cards Onebrief to vCluster/salesforce-followup.md`.
 Tracker match: row 17 matches the live posting read through Workday's job feed on 2026-12-23: same title (Mid/Senior Level), requisition JR349466, open (can apply, end date 2027-03-31), Office - Flexible, 35 US locations including Virginia - Remote, Virginia - Herndon and Virginia - Mclean, base $88,970 to $287,910 ($97,860 to $316,750 in the DC metro), travel about 25%, applied 2026-12-17, status Applied. No tracker mistakes found.
-Counts: 43 facts checked, 2 wrong, 2 fixed, 7 could not be re-read.
+Counts: 44 facts checked, 3 wrong, 3 fixed, 7 could not be re-read.
 Evidence strength: Medium to Medium: Salesforce's own 2026 pages set the shape. The Glassdoor FDE pages were seen on 2026-12-23 (7 reviews from 2025-10-21 to 2026-12-16) before the coordinator's fetch rule; under that rule only the reviews that search summaries also show count as checked, and the rest, with the Blind threads, are marked not re-read: blocked. No report gives the test's length or a full follow-up chain.
 
 | # | Claim (short) | Source | Verdict | Fix |
@@ -50,6 +50,7 @@ Evidence strength: Medium to Medium: Salesforce's own 2026 pages set the shape. 
 | 41 | Nearby AI Engineer loops (agent system question; a take-home of similar mix) | [17] [18] Taro | not re-read: blocked (HTTP 429) | labeled in Sources |
 | 42 | Nearby platform roles were asked governor limit questions in 2025 | [19] [20] Glassdoor search summaries | not re-read | kept, labeled |
 | 43 | Dreamforce October 2025: Agentforce 360, Data Cloud renamed Data 360, Agent Script | [24] (HTTP 403) [25] search summary | not re-read: blocked | kept as search summaries |
+| 44 | Travel about 25% is "your limit" (coordinator check) | `career-data/modes/_profile.md`, read 2026-12-23 | wrong | the owner's limit is about 30%; report 017 used the older 25% limit. Now "inside your 30% limit" in the card, and the same in `salesforce.md` |
 
 New facts added from the Glassdoor page as seen on 2026-12-23 before the fetch rule ([13]; all marked not re-read: blocked in the card): the August 2026 four-part HackerRank test (format and topics only); a December 2026 on-site final with a demo and a project; two 2026 reports in which the final interviewer wanted prior Salesforce experience, one with rejection feedback on shipped work and formal leadership; a 2025 offer that started one level down with no room to negotiate; written guidance from Salesforce on how to use AI and how not to (2025-10-21), which corrects the notes' "no AI rule".
 
