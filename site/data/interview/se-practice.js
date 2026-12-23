@@ -18,7 +18,7 @@
       level: "easy",
       imp: "more",
       q: "Which round do managers of solutions engineers use most, after the interview with themselves?",
-      a: "An interview with another senior manager (89%), then a panel (82%) and a demo exercise (81%). [[survey]]"
+      a: "An interview with another senior leader (about 89%), then a panel (82%) and a demo exercise (81%). The survey asked 103 managers, mostly in late 2022. [[survey]]"
     },
     {
       level: "easy",
@@ -54,7 +54,7 @@
       level: "easy",
       imp: "more",
       q: "The customer asks for something that your product cannot do. What is the first word of your answer?",
-      a: "\"No\", or \"Not today\". Then ask what they need it for. A long introduction sounds like hiding."
+      a: "\"No.\" Then ask what they need it for. A long introduction sounds like hiding, and \"not today\" sounds like a promise."
     },
     {
       level: "easy",
@@ -79,6 +79,12 @@
       imp: "more",
       q: "What are the two halves of a good \"I don't know\"?",
       a: "What you do know or expect, and how and when you will find out the rest."
+    },
+    {
+      level: "easy",
+      imp: "more",
+      q: "The last talk is with the founder, for 30 minutes. What two things do you bring?",
+      a: "One opinion about the product, from an hour of using it. And one question that only a founder can answer, such as which customers they turn down. 34 of 54 jobs that print their steps have a talk like this. [[tally]]"
     },
     {
       level: "easy",
@@ -156,13 +162,19 @@
       level: "medium",
       imp: "less",
       q: "A competitor comes up in the call. Which three sentences do you never say?",
-      a: "\"They're terrible at that.\" \"I don't know them.\" \"We do everything they do.\" The first makes you small, the second makes you look unprepared, and the third invites a list."
+      a: "\"They're terrible at that.\" \"Nobody uses them.\" \"We do everything they do.\" Somebody in the room may have chosen them, and the customer can check the other two. A good line is: \"They're a solid choice for some teams. What do you like about them?\" If you don't know the product, say so, and ask what it does well."
     },
     {
       level: "medium",
       imp: "less",
       q: "Palantir says that its interview process is personal to each candidate. What does that change in how you prepare?",
       a: "You can't copy somebody else's list of rounds. Its page says that the number and the format depend on your skills and the role. [[pal_hired]] So prepare the skills (a vague problem, code, learning, stories), and ask the recruiter which rounds you will get."
+    },
+    {
+      level: "medium",
+      imp: "less",
+      q: "A startup invites you to a trial day. What do you ask before you say yes?",
+      a: "What you will work on, with whom, and how they will judge it. If it is paid, if you may use AI tools, and who owns what you build. 8 of the 25 forward deployed jobs that print their steps have a trial. [[tally]]"
     },
     {
       level: "medium",
@@ -174,7 +186,7 @@
       level: "medium",
       imp: "more",
       q: "Your friend's advice is: \"Learn 100 algorithm puzzles for a solutions engineer job.\" Is that a good plan?",
-      a: "No. Live coding is in 1 of 25 solutions architect reports. In the forward deployed ones it is 13 of 44, and 4 of those had a puzzle. [[tally]] Ask what the coding round is. If it is a puzzle, learn the few common patterns. If not, clean messy data."
+      a: "No. First ask what the coding round is. Of 22 solutions jobs that print their steps, 3 name live code or SQL, and Databricks is one of them. [[tally dbx_post]] In candidate reports it is in 14 of 45 forward deployed ones, and 4 of those had a puzzle. [[tally]] If the round is a puzzle test, learn the few common patterns. If not, clean messy data."
     },
     {
       level: "medium",
@@ -186,13 +198,13 @@
       level: "medium",
       imp: "less",
       q: "How much of a \"hiring manager\" hour should you talk?",
-      a: "About half, in short parts. Answer in two or three minutes, then let them ask. If you hear yourself for five minutes, stop and say, \"Shall I go on, or is there something else that you'd like to know?\""
+      a: "About half to two thirds, in short parts. Answer in two or three minutes, then let them ask. If you hear yourself for five minutes, stop and say, \"Shall I go on, or is there something else that you'd like to know?\""
     },
     {
       level: "hard",
       imp: "more",
       q: "A museum says: \"We're full on Sundays and empty on Tuesdays.\" Name the person, the number, and a first version for two weeks.",
-      a: "Person: the one who plans staff and opening hours. Number: visitors on Tuesdays, or the share of Sunday visitors who turn back at the door. First version: ask 200 Sunday visitors one question at the door, \"Could you have come on a weekday, and what would it take?\" It needs no software, and it tells you if a price, the hours or schools are the way in."
+      a: "Person: the one who plans staff and opening hours. Number: visitors on Tuesdays. First version: for two weeks, everybody in the Sunday line gets a ticket for Tuesday at half price, and we count how many come. We also ask one question: \"Could you come on a weekday, and what would it take?\" It needs no software. It tells you if the price, the hours or schools are the way in."
     },
     {
       level: "hard",
@@ -216,13 +228,19 @@
       level: "hard",
       imp: "more",
       q: "Two weeks before the end of the quarter, the account executive wants you to say that a feature is \"nearly ready\". It is not. What do you say to them?",
-      a: "\"I can't say that. If they buy because of it, we lose them in spring, and we both lose the renewal. I can say what works today, and offer a way around it. If they still need the feature, let's put the true date in writing and let them choose.\" Offer help with the deal in the same breath."
+      a: "\"I can't say that. If they buy because of it, we lose them in spring, and we both lose the renewal. I can show what works today, and a way around the gap. I'll ask the product manager today what we may say about the feature, and we tell the customer exactly that.\" Offer help with the deal at the same time."
     },
     {
       level: "hard",
       imp: "more",
       q: "A job that runs every night suddenly takes three hours and not twenty minutes. The customer is on the phone. Give your first four questions.",
-      a: "\"Since when, exactly?\" \"What changed that day: data, code or settings?\" \"Is one step slow, or all of them?\" \"What do you need by when this morning?\" The last one decides if you first find a way around it, and only then the cause."
+      a: "\"What do you need by when this morning?\" \"Since when, exactly?\" \"What changed that day: data, code or settings?\" \"Is one step slow, or all of them?\" The first one decides if you find a way around it before you look for the cause."
+    },
+    {
+      level: "hard",
+      imp: "more",
+      q: "A radio station keeps 40 years of recordings on disks in its cellar. The house will be sold in eight months. They ask you for \"the cloud\". Which five questions come before any drawing?",
+      a: "How much is it, and how much comes in each month? Who needs which recordings, how often, and how fast? Which ones exist only once? Who holds the rights, and may a copy leave the country? What do you pay today, and who looks after it later? Then plan backwards from the date, and move a small part first."
     },
     {
       level: "hard",
@@ -240,13 +258,13 @@
       level: "hard",
       imp: "less",
       q: "You read on a prep site that \"40% of people pass this round\". How much is that worth?",
-      a: "Nothing, unless it says where the number comes from. No employer publishes one, and a site that checked such claims found no source. [[fde_decomp]] For facts about a process, trust the employer's page first, then several candidate reports, then guides that name their sources. [[aced_fde fdeprep]]"
+      a: "Nothing, unless it says where the number comes from. Most employers publish none, and a site that looked for the source of this one found nothing. [[fde_decomp]] PostHog is an exception. For one customer success job, 479 first calls led to 187 technical interviews and 12 offers. [[posthog_csm]] For facts about a process, trust the employer's page first, then several candidate reports, then guides that name their sources. [[aced_fde fdeprep]]"
     },
     {
       level: "hard",
       imp: "less",
       q: "You must show the value of your product in five minutes, before the demo itself. What is the structure?",
-      a: "The problem in their words, what it costs them, what changes with the product, and one proof from a similar customer. Then the question, \"Is this the right problem?\" A pre-sales community suggests three to five minutes for this part, and then a demo of 15 to 20. [[psc_best]]"
+      a: "The problem in their words, what it costs them, what changes with the product, and one proof from a similar customer. Then the question, \"Is this the right problem?\" One pre-sales manager asks for this in the first interview, in three to five minutes, and for a demo of 15 to 20 minutes in the second. [[psc_best]]"
     },
     {
       level: "hard",
@@ -258,13 +276,13 @@
       level: "hard",
       imp: "more",
       q: "After your take-home, they say: \"We'd have done it differently.\" What do you say?",
-      a: "\"I'd like to hear how.\" Then listen for what their way is better at. Say what you saw the same way, and what you didn't know. If you still prefer yours for this case, give one reason and the price of it. They are testing how it feels to work with you on a Tuesday."
+      a: "\"I'd like to hear how.\" Then listen for what their way is better at. Say what you saw the same way, and what you didn't know. If you still prefer yours for this case, give one reason and the price of it. They are testing how it feels to work with you on a normal day."
     },
     {
       level: "hard",
       imp: "more",
       q: "You have done data and AI work, and no pre-sales. Write the two sentences that you say before they ask.",
-      a: "For example: \"I haven't carried a sales target or run a deal. What I have done is [the closest thing: showing work to users, choosing a tool with a team, running a test], and since [month] I've given [number] practice demos to people who said no.\" The gap, the proof, and what you're doing about it."
+      a: "For example: \"I haven't carried a sales target or run a deal. What I have done is [the closest thing: showing work to users, choosing a tool with a team, running a test], and since [month] I've given [number] practice demos to people who played a hard customer.\" The gap, the proof, and what you're doing about it."
     }
   ];
 })();

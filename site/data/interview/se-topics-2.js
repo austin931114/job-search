@@ -10,19 +10,19 @@
       title: "The technical talk without code",
       what: "For about an hour, a future colleague asks how systems work. You explain, compare and find faults out loud. Nobody writes code, and clear explaining counts as much as knowing.",
       table: {
-        head: ["Area", "In SE postings", "Be able to say"],
+        head: ["Area", "In SE postings", "Employers, of 32", "Be able to say"],
         rows: [
-          ["AI models and agents", "78%", "When a model helps, how it gets the customer's data, how you check its answers"],
-          ["Python", "66%", "What a short script does, line by line"],
-          ["A big cloud", "51%", "Network, storage, access, and what costs money"],
-          ["SQL", "41%", "Joins and grouping, and why a total can be wrong"],
-          ["Kubernetes", "23%", "What it does, and when a customer does not need it"],
-          ["Finding faults", "22%", "The order in which you check things"]
+          ["Python", "66%", "24", "What a short script does, line by line"],
+          ["AI models and agents", "49%", "26", "When a model helps, how it gets the customer's data, how you check its answers"],
+          ["A big cloud", "41%", "19", "Network, storage, access, and what costs money"],
+          ["SQL", "41%", "9", "Joins and grouping, and why a total can be wrong"],
+          ["Kubernetes", "23%", "16", "What it does, and when a customer does not need it"],
+          ["Finding faults", "22%", "16", "The order in which you check things"]
         ]
       },
       more: [
-        "**Where the numbers come from.** They are shares of the solutions engineer postings in our count of 826. [[tally]]",
-        "**Why this tag.** 46 of the 76 reports have a technical interview. [[tally]] GitLab's covers its field, AI and explaining at different levels. [[gl_peer]] Databricks lists data storage, pipelines, growth, cloud and working with customers. [[dbx_pdf]]"
+        "**Where the numbers come from.** Each one is a percentage of 552 solutions engineer postings. Sentences in which a company only describes itself are left out. Almost half of the postings are from Databricks, MongoDB and Snowflake, so look at the number of employers, too. SQL, for example, is named by only 9 of them. [[tally]]",
+        "**Why this tag.** 46 of the 76 reports have a round called technical interview. In at least 13 of them people wrote code, so ask which kind yours is. [[tally]] GitLab's has three parts: its field and AI, its values, and working from home. [[gl_peer]] Databricks' guide from 2025 lists storing data, pipelines, making systems larger and ready for real use, the cloud, and working with customers. [[dbx_pdf]]"
       ],
       breaks: [
         "Naming tools without saying what they are for.",
@@ -52,13 +52,18 @@
       what: "You get 30 to 60 minutes for something practical: read a file, call an API, clean and join records, count something. It is common for forward deployed engineers. For solutions engineers it depends on the company, so ask.",
       ex: {
         label: "A typical small task: the latest city for each customer",
-        code: "rows = [\n    {\"id\": \"7\", \"city\": \"Reston\", \"seen\": \"2026-11-03\"},\n    {\"id\": \"7 \", \"city\": \"Herndon\", \"seen\": \"2026-12-01\"},\n    {\"id\": \"\", \"city\": \"Vienna\", \"seen\": \"2026-12-02\"},\n]\n\ndef latest_by_customer(rows):\n    latest, bad = {}, []\n    for row in rows:\n        key = row[\"id\"].strip()\n        if not key:\n            bad.append(row)\n        elif key not in latest or row[\"seen\"] > latest[key][\"seen\"]:\n            latest[key] = row\n    return latest, bad\n\nlatest, bad = latest_by_customer(rows)\nprint(latest[\"7\"][\"city\"], len(bad))   # Herndon 1",
-        note: "The space after the second 7 is the trap. The row without an id goes into a list of its own, so it does not vanish without a word. Dates written like this sort correctly as text."
+        code: "rows = [\n    {\"id\": \"7\", \"city\": \"Reston\", \"seen\": \"2026-11-03\"},\n    {\"id\": \"7 \", \"city\": \"Herndon\", \"seen\": \"2026-12-01\"},\n    {\"id\": \"\", \"city\": \"Vienna\", \"seen\": \"2026-12-02\"},\n]\n\ndef latest_by_customer(rows):\n    latest, bad = {}, []\n    for row in rows:\n        value = row.get(\"id\")\n        key = \"\" if value is None else str(value).strip()\n        if not key or not row.get(\"seen\"):\n            bad.append(row)\n        elif key not in latest or row[\"seen\"] > latest[key][\"seen\"]:\n            latest[key] = row\n    return latest, bad\n\nlatest, bad = latest_by_customer(rows)\nprint(latest[\"7\"][\"city\"], len(bad))   # Herndon 1",
+        note: "The space after the second 7 is the trap. A row without an id or a date goes into a list of its own, so it does not vanish without a word. `get` and `str` are there for the rows that an interviewer tries next: no id at all, or an id that is a number. Dates written like this sort correctly as text."
       },
-      more: ["**Why this tag.** 13 of 44 forward deployed reports have live or timed coding, and only 1 of 25 for solutions architects. [[tally]] Databricks prints a coding step for both solutions engineers and solutions architects. [[dbx_post dbx_pdf]] One person with a forward deployed offer there called the coding round practical, and not an absurd puzzle. [[c_dbx]] Other loops do use puzzles. The next topic is about those."],
+      more: [
+        "**Why this tag.** At least 14 of 45 forward deployed reports have live or timed coding. None of the 24 for solutions architects does, but do not count on that: Databricks prints live coding for solutions engineers and architects. [[tally dbx_post]] One person with a forward deployed offer there called the coding round practical, and not an absurd puzzle. [[c_dbx]] Other loops do use puzzles. The next topic is about those.",
+        "**Tasks that grow.** At Anthropic and OpenAI, prep guides describe one task in several steps, and each step adds something new. [[ac_anth ac_openai]] So write small functions with clear names, and keep the old tests running.",
+        "**Which language.** Python is in 79% of forward deployed postings. TypeScript, JavaScript or React is in 51%, so be able to read and fix a small web page as well. [[tally]] For Stripe, a prep guide tells you to review how these behave in the browser. [[ac_stripe]] At ClickHouse it is SQL, live and without AI tools. [[clickhouse]]"
+      ],
       breaks: [
         "Typing before asking. A Cresta candidate was finished in 30 minutes with working code, and was turned down because the task called for questions and a comparison of options first. [[cresta]]",
         "Code that works only for clean rows.",
+        "Practicing only the demo. A Cresta recruiter says that solutions engineers often fail here, because demos do not need much code. [[cresta]]",
         "Silence. Nobody can score what you do not say.",
         "A clever half-finished solution. Get a simple one running first."
       ],
@@ -101,7 +106,7 @@
         ]
       },
       more: [
-        "**Why this tag.** 13 forward deployed reports have code, and 4 of them describe a puzzle. It was easy at OpenAI, medium at Cresta and hard at Scale AI. At Palantir it was the first technical screen. [[tally c_openai c_cresta c_scale c_palinf]] The person at Cresta did not get through, and says that more practice was needed. A list of sources by fdeprep has a medium one at Google in July 2026. [[fdeprep]] For solutions engineers and architects we found almost none.",
+        "**Why this tag.** 14 forward deployed reports have code, and 4 of them describe a puzzle. It was easy at OpenAI, medium at Cresta and hard at Scale AI. At Palantir it was the first technical screen. [[tally c_openai c_cresta c_scale c_palinf]] The person at Cresta did not get through, and says that more practice was needed. A page that collects reports has one person with two hard ones at Databricks. [[fastprep]] A list of sources by fdeprep has a medium one at Google in July 2026. [[fdeprep]] For solutions engineers and architects we found almost none.",
         "**How much is enough.** Two or three problems for each row of this table, and each one again a few days later from an empty page. That is about 20 problems, not 300."
       ],
       breaks: [
@@ -139,28 +144,28 @@
       title: "Coding with an AI assistant",
       what: "Some employers now let you use an AI coding tool in the interview, or even expect it. Then they watch how you split the work, check the result and explain it.",
       table: {
-        head: ["Employer", "The printed rule"],
+        head: ["The rule", "Who"],
         rows: [
-          ["Google", "Not allowed in interviews [[google]]"],
-          ["Anthropic", "Not in live interviews, unless they say so [[anth_ai]]"],
-          ["Datadog", "Not live, except in AI coding interviews that they announce [[dd_ai]]"],
-          ["OpenAI", "Depends on the interview. Their preparation notes say which [[openai]]"],
-          ["Sierra", "Tools of your choice in its build interview [[sierra]]"],
-          ["WorkOS, Algolia", "Welcome, if you can explain every choice [[workos algolia]]"]
+          ["Not in live interviews and not at home", "Anthropic, unless it says otherwise [[anth_ai]]. Snowflake, also not in the answers on its form [[snow_ai]]"],
+          ["Not in interviews", "Google [[google]]. Two prep guides say the same about Amazon and Palantir [[ac_aws ac_pal]]"],
+          ["Not live, unless the interview is announced as AI coding", "Datadog [[dd_ai]]"],
+          ["It depends on the round", "OpenAI's notes say which [[openai]]. Stripe allows them in the last coding round, says a prep guide [[ac_stripe]]"],
+          ["Expected, and judged", "Provectus, when you plan a solution for 90 minutes [[provectus]]"],
+          ["Welcome", "WorkOS [[workos]]. Sierra, for software engineers [[sierra]]. Algolia, if you understand every setting [[algolia]]. Clicks Health, if you say how you used them [[clicks]]"]
         ]
       },
-      more: ["**Why this tag.** In 3 of the 76 reports the use of AI tools was judged directly. [[tally]] Published exercises go further. Several allow AI or expect it, and some ask for a record of how you used it. [[cassi matic coframe polar]]"],
+      more: ["**Why this tag.** Three of the 76 reports mention AI tools, and in one of them the use was judged. [[tally c_stripe]] Published exercises go further. Several allow AI or expect it, and some ask for a record of how you used it. [[cassi matic coframe polar]]"],
       breaks: [
         "Keeping code that you cannot explain.",
         "One huge request for the whole program.",
         "Not running it before saying that it works.",
-        "Using a tool where it is not allowed. At Datadog, hidden use can end the application. [[dd_ai]]"
+        "Using a tool where it is not allowed. At Datadog, hidden use can end the application. [[dd_ai]] Snowflake holds one coding interview in person, also to check that the work is your own. [[snow_ai]]"
       ],
       checks: [
         "Practice one hour with the tool and one hour without it, on the same kind of task.",
         "Say your plan first. Then ask the tool for one piece at a time.",
         "Read every change out loud: what it does, what you do not trust, and how you will test it.",
-        "Keep a list of what the tool got wrong. Matic asks for exactly that in its published exercise. [[matic]]"
+        "Keep a list of what the tool got wrong. Matic's published exercise asks for at least one case where you had to correct it. [[matic]]"
       ],
       next: [
         { q: "\"How much of this did the tool write?\"", a: "Say it honestly. Then explain any line that they point at." },
@@ -181,7 +186,7 @@
       group: "tech",
       imp: "more",
       title: "The take-home project",
-      what: "You build something small in your own time, from two hours to about a week, and then defend it in a call. The call is where most of the judging happens.",
+      what: "You build something small, or write a plan, in your own time. Often it is one and a half to six hours of work. Then you defend it in a call, and that call is where most of the judging happens.",
       table: {
         head: ["Share of your time", "What to do"],
         rows: [
@@ -193,7 +198,8 @@
       },
       more: [
         "**This split comes from an open guide** for forward deployed interviews. [[dg_fde]]",
-        "**Why this tag.** 19 of the 76 reports have a take-home: 12 forward deployed, 4 customer success and 3 solutions architect. [[tally]] Published exercises run from 90 minutes to about four to six hours. [[cassi ethyca kong]] OpenAI's can take about a week. [[ac_openai c_openai]]"
+        "**Why this tag.** 19 of the 76 reports have a take-home: 12 forward deployed, 4 customer success and 3 solutions architect. Of the 54 jobs that print their steps, 14 name work at home. [[tally]] Published exercises run from 90 minutes to about four to six hours. [[cassi ethyca kong]] ClickHouse says three to four hours, and gives you three working days. [[clickhouse]] OpenAI gives about a week to hand it in, but a prep guide says that the building may take only a few hours. [[ac_openai]]",
+        "**Some ask you to build nothing.** Ethyca wants you to find faults in a product that you do not know, and to say what to do about them. [[ethyca]] Clicks Health wants written instructions for an AI agent, and the places where you expect it to fail. [[clicks]] Terminal gives 72 hours for a case, and then you present it. [[terminal]]"
       ],
       breaks: [
         "Too much building, too little explaining.",
@@ -202,10 +208,11 @@
         "Spending three times the hours they asked for, and not saying so."
       ],
       checks: [
+        "Read the rule on AI tools before you start. Anthropic and Snowflake want take-homes done without them. [[anth_ai snow_ai]]",
         "Ask how long they expect it to take. Stop there, and write down what you would do next.",
         "Start the readme with four lines: what it does, how to run it, what you chose, what you left out.",
         "Ask a friend to run it with nothing but the readme.",
-        "Read some exercises that employers have published, to see the form and what they grade: Diagrid, Cassi, Matic, Polar, Ethyca. [[diagrid cassi matic polar ethyca]] If a page asks you not to do the task before your interview, respect that. WorkOS's does. [[workos]]"
+        "Read some exercises that employers have published, to see the form: Polar, Ethyca, Diagrid, Cassi, Matic. The last three also print what they grade. [[polar ethyca diagrid cassi matic]] If a page asks you not to do the task before your interview, respect that. WorkOS's does. [[workos]]"
       ],
       next: [
         { q: "\"Why did you build it this way?\"", a: "The user, the option you turned down, and the reason. In that order." },
@@ -218,7 +225,7 @@
       own: "Copy the order, not the story: the question, what you chose and why, the number, how it works, the option you turned down, what is missing, the time it took.",
       s: "dg_fde diagrid",
       deep: [
-        "Diagrid prints what it grades: use of its framework, business value, clarity, code, and thinking about real use. It gives extra credit for showing failure and recovery, and for trade-offs. [[diagrid]]",
+        "Diagrid prints what it grades: good use of an agent framework that you choose, business value, clarity, code, and thinking about real use. It gives extra credit for showing failure and recovery, and for trade-offs. [[diagrid]]",
         "Polar gives messy data about who a person is, expects heavy use of AI, and says that the work is worth something only if the business can trust it and use it. [[polar]]",
         "Coframe gives two hours, and wants the code and a recorded video. [[coframe]]",
         "In one OpenAI report, much of the grading seemed to be about explaining decisions and tying them to what the customer needs. [[c_openai]]"
@@ -240,7 +247,7 @@
           ["5. Check the rest", "\"The case works now. Do the old ones still work?\""]
         ]
       },
-      more: ["**Why this tag.** It is in 7 of 44 forward deployed reports and in none of the 25 for solutions architects. [[tally]] Palantir is the best known example. It says that its people spend far more time on existing code than on new code. [[pal_exist]] The five steps follow an open guide. [[dg_fde]]"],
+      more: ["**Why this tag.** It is in at least 6 of 45 forward deployed reports, and in none of the 24 for solutions architects. [[tally]] Palantir is the best known example. It says that its people spend far more time on existing code than on new code. [[pal_exist]] The five steps follow an open guide. [[dg_fde]]"],
       breaks: [
         "Reading everything from the first line to the last.",
         "Changing three things at once.",
@@ -281,7 +288,7 @@
           ["38 to 45", "Say what you left out, the risk that worries you, and the first two weeks"]
         ]
       },
-      more: ["**This plan is ours, for 45 minutes.**", "**Why this tag.** 12 of the 76 reports have a design round, split evenly between solutions architects and forward deployed engineers. [[tally]] Databricks prints a design and architecture interview for solutions engineers. [[dbx_post]]"],
+      more: ["**This plan is ours, for 45 minutes.**", "**Why this tag.** 10 of the 76 reports have a design round, half of them for solutions architects. 10 of the 54 jobs that print their steps name one. [[tally]] Databricks prints a design and architecture interview for solutions engineers. [[dbx_post]]"],
       breaks: [
         "A list of services. A former AWS hiring manager turned such answers down even when they were correct, because they showed no decision. [[exaws]]",
         "No numbers at all: users, records per day, seconds, dollars.",
@@ -304,7 +311,7 @@
       s: "exaws agents evals",
       deep: [
         "Two people who used to hire at AWS disagree on breadth. One says that you need solid knowledge in every main area for the phone round. [[raj]] The other says that depth in what you have really used beats a wide list. [[exaws]] Two sentences on each area and two areas in depth cover both.",
-        "One guide describes Amazon's design round as a live conversation, often without a diagram, with requirements that keep rising. [[ac_aws]]"
+        "A prep guide describes Amazon's design round in the same way, as a talk without a diagram, but it rests on the same report. [[ac_aws]] So ask, and practice both."
       ]
     },
     {
@@ -318,6 +325,7 @@
         rows: [
           ["Work style", "Which of two statements fits you. 10 to 20 minutes", "AWS [[aws_hire]]"],
           ["Work situations", "Decisions with a chart, a customer or a queue of tasks. 20 to 60 minutes", "AWS [[aws_hire]]"],
+          ["Cloud knowledge", "Short cases on computing, networks, storage and security. Harder than the Associate exam, easier than the Professional one", "AWS [[raj ac_aws]]"],
           ["Timed code", "Algorithm tasks, sometimes with SQL or an API call", "Scale AI, Palantir [[c_scale ac_pal]]"]
         ]
       },
@@ -356,7 +364,9 @@
           ["Watch real use", "Read 20 conversations a week. Add the bad ones to the cases"]
         ]
       },
-      more: ["**Why this tag.** Evals are named in 23% of forward deployed postings, by 12 employers, and in 11% of solutions engineer ones. [[tally]] Nine of the 76 reports have questions on running AI for real, such as agents, evals or the choice of a model. [[tally]]"],
+      more: [
+        "**How far 30 cases carry you.** They give a first, rough number. If you need to know whether one answer in twenty is wrong, use a few hundred.",
+        "**Why this tag.** Evals are named in 23% of forward deployed postings, by 12 employers. In solutions engineer postings it is 11%, and most of those are at Anthropic and OpenAI. [[tally]] Nine of the 76 reports have questions on running AI for real, such as agents, evals or the choice of a model. [[tally]]"],
       breaks: [
         "\"We tried it, and it looked good.\"",
         "Only easy cases, and none where the right answer is \"I don't know\".",
@@ -399,12 +409,13 @@
         ]
       },
       more: [
-        "**The same round has other names:** case, open-ended problem, scoping. Practice sites call it decomposition.",
-        "**Why this tag.** 10 of 44 forward deployed reports have it, and 1 of 25 for solutions architects. [[tally]] Palantir publishes a page about open-ended questions. [[pal_open]] People who had it at Databricks and Palantir call it the most important or the most distinctive round. [[c_dbx c_palds]] For a pure solutions engineer job you can leave it for later."
+        "**The same round has other names.** Palantir calls it decomposition, in the timeline on its page for students and new graduates. [[fde_decomp]] Others say case, open-ended problem or scoping.",
+        "**What small companies print.** Provectus: 90 minutes to look at one part of a business, say what you would build, and how you would measure it. [[provectus]] Zymbly: two hours on a real problem, while they play the users. [[zymbly]] Turing Labs: 75 minutes, half for finding the problem and half for building. [[turing]]",
+        "**Why this tag.** 11 of 45 forward deployed reports have a vague problem or a case, and 14 of the 25 forward deployed jobs that print their steps have one. [[tally]] Palantir publishes a page about open-ended questions. [[pal_open]] People who had it at Databricks and Palantir call it the most important or the most distinctive round. [[c_dbx c_palds]] For a pure solutions engineer job you can leave it for later."
       ],
       breaks: [
         "Starting with technology.",
-        "Treating it like a consulting case. A strategist with a Palantir offer calls that exactly the wrong mindset. [[c_palds]]",
+        "Taking it for the wrong kind. At Palantir, treating it like a consulting case is exactly the wrong mindset, says someone with an offer there. [[c_palds]] At ServiceNow one person did get consulting questions. [[aced_fde]] So ask which kind it is.",
         "Trying to solve everything.",
         "Treating the interviewer as an examiner. They are the customer, and they know things that you need."
       ],
@@ -425,6 +436,7 @@
       deep: [
         "Palantir's page asks you to lay out the alternatives and their trade-offs, but to stay pragmatic enough to arrive at a concrete approach. It says to deliver a working idea first and to expand it afterwards. [[pal_open]]",
         "An open guide says that such rounds grade five things: a clear breakdown, care for a named user, thinking about data, a first version that can be built in weeks, and changing the plan when a limit changes. [[dg_fde]]",
+        "It can end in code. Be ready to write a table layout, a query or a short function when they ask. [[fde_decomp]]",
         "Some prep sites print a pass rate for this round. One site that checks its claims found no source for it. [[fde_decomp]] Do not let the number scare you."
       ]
     },
@@ -443,7 +455,7 @@
           ["Do we know how it works?", "No: try it for one day first, before promising it"]
         ]
       },
-      more: ["**Why this tag.** Stripe has a round where you choose what a team can deliver in two weeks. [[ac_stripe]] Setting the scope or priorities is named in 63% of forward deployed postings and 42% of solutions engineer ones. [[tally]] As its own round it is rare. As a question it is common."],
+      more: ["**Why this tag.** A prep guide describes a round at Stripe for forward deployed engineers, where you get a list of requests and choose what a team can deliver in two weeks. [[ac_stripe]] Scoping the work, or breaking a problem down, is named in 48% of forward deployed postings and 18% of solutions engineer ones. [[tally]] As its own round it is rare. As a question it is common."],
       breaks: [
         "Saying yes to everything, a bit of each.",
         "Cutting the tests and the access rules first.",
@@ -479,7 +491,7 @@
           ["What I check next", "\"Is there any other sign during the week?\""]
         ]
       },
-      more: ["**Why this tag.** Follow-ups or a change in the middle are in 6 of the 76 reports. [[tally]] An exercise for Kong, public in a personal GitHub account, warns that the requirements may shift partway through, as in real projects. [[kong]]"],
+      more: ["**Why this tag.** Three of the 76 reports show a change in the middle, and others mention follow-up questions. [[tally]] An exercise for Kong, public in a personal GitHub account, warns that the requirements may shift partway through, as in real projects. [[kong]]"],
       breaks: [
         "Defending the old plan.",
         "Starting again from zero.",
@@ -502,7 +514,7 @@
       group: "fde",
       imp: "less",
       title: "Learning something new in front of them",
-      what: "You get a tool, a document or a small language that you have never seen, and then tasks that use it. The point is how fast and how carefully you learn. Often the tool is invented, so nobody can prepare for it.",
+      what: "You get a tool, a document or a small language that you have never seen, and then tasks that use it. The point is how fast and how carefully you learn. It may be a real library, one of the company's own products, or an invented language that works like SQL. Then you change or extend something with it, step by step.",
       table: {
         head: ["Minutes", "What you do"],
         rows: [
@@ -512,7 +524,7 @@
           ["8 to 10", "Say your plan, and ask one precise question"]
         ]
       },
-      more: ["**Why this tag.** It is known mostly from Palantir. One infrastructure candidate had it next to a vague problem and a debugging round. [[c_palinf]] For its strategists, a prep site describes an invented query language. [[pf_pal]] The first ten minutes above follow an open guide. [[dg_fde]]"],
+      more: ["**Why this tag.** It is known mostly from Palantir. One infrastructure candidate had it next to a vague problem and a debugging round. [[c_palinf]] For its strategists, a prep site describes an invented query language, and says that you should be quick in normal SQL first. [[pf_pal]] The first ten minutes above follow an open guide. [[dg_fde]]"],
       breaks: [
         "Typing after one minute of reading.",
         "Pretending to know it.",
@@ -532,24 +544,66 @@
       s: "dg_fde"
     },
     {
+      id: "trial",
+      group: "fde",
+      imp: "less",
+      title: "The trial day",
+      what: "Some startups want to work with you before they decide. It can be half a day, a full day or two days, in their office or at a customer. You get a real task, or one that is close to it. It is often paid.",
+      table: {
+        head: ["When", "What you do", "What you say"],
+        rows: [
+          ["First half hour", "Find the user and the goal. Ask what is already there", "\"Who will use this tomorrow, and for what?\""],
+          ["Until noon", "The smallest version that runs from start to end", "\"It is ugly, but it works. Is this the right direction?\""],
+          ["After lunch", "One improvement that they or the user asked for", "\"I have time for one of these two. Which one helps more?\""],
+          ["Last hour", "Show it, and write down how to run it", "\"This works, this does not, and I would do this next.\""]
+        ]
+      },
+      more: [
+        "**This plan is ours, for one day.**",
+        "**Why this tag.** 8 of the 25 forward deployed jobs that print their steps have a trial, and 1 of 22 solutions jobs. All of them are small companies. [[tally]] Zymbly's is paid and takes place at a customer, where you speak to the users. [[zymbly]] Arini's is two days on one project. [[arini]] The Prompting Company pays for a short real task. [[prompting]] PostHog has a paid day for customer success jobs. [[posthog]]"
+      ],
+      breaks: [
+        "Working in silence all day, and showing everything at five o'clock.",
+        "Starting three things and finishing none.",
+        "Asking nobody, so as not to disturb. They want to see how you work with them.",
+        "Forgetting that you are choosing as well. You see their real day, so look at it."
+      ],
+      checks: [
+        "Ask before you say yes: how long is it, is it paid, who will I work with, may I use AI tools, and who owns what I build?",
+        "If you have a job, read your contract first. Some do not allow paid work for others.",
+        "Practice one full day at home: a small tool for a friend, from the first question to the last demo.",
+        "Bring a working setup: your editor, a small project that you can copy from, and a way to show your screen.",
+        "Write down three things that you want to find out about them, such as how they talk about a customer who is not in the room."
+      ],
+      next: [
+        { q: "They ask for a week without pay.", a: "\"I'd love to show you how I work. Could we do one day, or a paid week?\" A serious company has an answer to that." },
+        { q: "You are stuck at two o'clock.", a: "Say so. \"I've lost an hour on the login. Can somebody show me, or shall I use a test user and go on?\"" }
+      ],
+      q: "It is nine o'clock on your trial day. They give you a customer's messy export and say, \"Help them with this.\" What do you do first?",
+      a: "I don't open the file yet. I ask two questions. \"Who sent this, and what are they trying to do this week?\" And, \"What would make you say at five o'clock that it was a good day?\" Say a customer wants to see which orders arrive late, and the export has 12 columns that nobody explained. Now I look at the file for 15 minutes. How many rows, which dates, what is empty, what comes twice? I write down three things that I don't understand, and I ask them all at once, so I don't disturb you ten times. By eleven I want something ugly that runs: read the file, clean two columns, print the late orders. I show it to you right away, and to the customer if I may. \"Is this list right? Which of these would you have known already?\" The answer decides my afternoon. I fix the one thing that matters most to them, and I leave the rest on a list. At four I stop building. I write down how to run it, what it gets wrong, and what I'd do next week. Then I show it, and I ask what you would have done differently.",
+      basis: "know",
+      s: "tally zymbly arini prompting posthog"
+    },
+    {
       id: "sa",
       group: "similar",
       imp: "more",
       title: "Solutions architect",
-      what: "This is the closest relative. At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At the big clouds it means more design and more breadth, and fewer product demos.",
+      what: "This is the closest relative. At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At the big clouds it is a pre-sales job as well, with more design and more breadth.",
       table: {
-        head: ["In 25 reports", "How often"],
+        head: ["In 24 reports", "At least"],
         rows: [
-          ["An online test", "11, and 7 of these at Amazon or AWS"],
-          ["A design round", "6"],
+          ["An online test", "10, and 7 of these at Amazon or AWS"],
           ["Behavioral as a real part", "6"],
-          ["Live coding", "1"],
-          ["A prepared talk or demo", "1"]
+          ["A design round", "5"],
+          ["A take-home", "3"],
+          ["A prepared talk or demo", "1"],
+          ["Live coding", "0, but Databricks prints it"]
         ]
       },
       more: [
-        "**Read the numbers with care.** Ten of the 25 reports are from Amazon or AWS, so they describe those two best. [[tally aced_sa]]",
-        "**Why this tag.** Many postings with this title are solutions engineer jobs. GitLab's solutions architect panel is a discovery and a demo. [[gl_panel]] Databricks' own guide for the job lists recruiter, hiring manager, technical screen, coding assignment, panel, presentation and references. [[dbx_pdf]]"
+        "**Read the numbers with care.** Ten of the 24 reports are from Amazon or AWS, so they describe those two best. The text of the later rounds was hidden, so talks and designs are counted too low. [[tally aced_sa]]",
+        "**Why this tag.** Many postings with this title are solutions engineer jobs. GitLab's solutions architect panel is a discovery and a demo. [[gl_panel]] Databricks prints its steps in many postings for this job: recruiter, hiring manager, a design and architecture interview, live coding, a presentation where you build, demo and pitch, and a reference check. [[tally]] Its older guide from April 2025 still says coding assignment. [[dbx_pdf]]"
       ],
       breaks: [
         "Studying two hundred services and none in depth. [[exaws]]",
@@ -557,13 +611,13 @@
         "Showing a design to executives as if they were engineers."
       ],
       checks: [
-        "Read the posting for the words demo, quota and customer. They tell you if it is a solutions engineer job.",
-        "For AWS, expect a test, a phone round that goes wide, and four to six interviews at the end. Some teams add a presentation. [[ac_aws raj]]",
+        "Read the posting for the words demo, prospects and account executive. They tell you if it is a solutions engineer job.",
+        "For AWS, expect a test, a phone round that goes wide, and four to six interviews at the end. Many teams also ask for a presentation or a written work sample. Build it around the customer's problem, not around the services. [[ac_aws raj]]",
         "For Google, practice drawing on camera while you talk. One person with an offer wished they had. Another found the topics of the Professional Cloud Architect exam useful. [[aced_sa]]"
       ],
       next: [
         { q: "\"Which AWS service would you use?\"", a: "Name one, the reason, and the one that you would not use here." },
-        { q: "\"Do you have the certificate?\"", a: "Yes or no. If no, say what you have built instead. A certificate is no proof of either." }
+        { q: "\"Do you have the certificate?\"", a: "Yes or no. If no, say what you have built instead. A certificate shows that you studied. It does not show that you can build." }
       ],
       q: "They ask about a cloud service that you have never used. What do you say?",
       a: "\"I haven't used that one in a project. Let me tell you what I'd expect, and then how I'd check.\" Then I reason from something I know. \"From the name and from what you've said, it's a managed queue. So I'd expect that messages are kept until a worker confirms them, and that a message can arrive twice. If that's right, my worker has to handle repeats, and I'd keep a list of ids that are already done.\" Then I say where I'm unsure. \"What I don't know is how long it keeps a message, and what it costs at your size. I'd look up both before I put it in front of a customer.\" That takes less than a minute. It's honest, and it still shows how I think. What I try not to do is hide it. The next question goes one level deeper, and then the interviewer stops believing the things that I do know.",
@@ -584,14 +638,17 @@
         head: ["Employer", "What is printed or reported"],
         rows: [
           ["AWS", "An assessment, a one-hour technical screen and four to five final interviews, without coding [[pf_aws]]"],
-          ["MongoDB (2021)", "A role-play with a future colleague after a preparation call, then a list of made-up accounts to put in order [[mongo_cs]]"],
-          ["PostHog", "A short pitch and scenario questions, then a paid full day of real tasks [[posthog]]"]
+          ["MongoDB (2021), specialist", "A role-play with a future colleague after a preparation call, then a list of made-up accounts to put in order [[mongo_cs]]"],
+          ["MongoDB (2021), manager", "A talk of about 20 minutes on a case that they send you, then a first meeting with a made-up new customer [[mongo_cs]]"],
+          ["PostHog, customer success", "A short pitch and scenario questions, then a paid day of tasks like those in the job, with a demo [[posthog]]"],
+          ["PostHog, technical account manager", "You demo your current product for 15 to 20 minutes to somebody who plays a customer, then a paid day [[posthog]]"],
+          ["ClickHouse, technical account manager", "Work at home, four to five hours. Then you write and tune SQL live, without AI tools [[tally]]"]
         ]
       },
-      more: ["**Why this tag.** Only 7 of the 76 reports are for customer success jobs. [[tally]] But the questions overlap with the rest of this page, and a career in support or data work fits well here."],
+      more: ["**Why this tag.** Only 7 of the 76 reports are for customer success jobs. [[tally]] But the questions overlap with the rest of this page, and a career in support or data work fits well here. One title can mean two jobs: a customer success manager at Amazon works with the companies whose products Amazon.com sells, not with AWS customers. [[amz_csm]]"],
       breaks: [
         "Talking only about friendly calls. PostHog says that the question is whether the customer set it up and uses it. [[posthog_csm]]",
-        "\"I'd raise a ticket.\" [[posthog_csm]]",
+        "Saying \"I'll raise a ticket\" when something breaks. PostHog wants you to look into it yourself first. [[posthog_csm]]",
         "Treating all customers as equally urgent."
       ],
       checks: [
@@ -628,7 +685,7 @@
           ["Going live", "What do you do if it fails on the first morning?"]
         ]
       },
-      more: ["**Why this tag.** We found few reports for these jobs, so the evidence is thin. An exercise for Kong, public in a personal GitHub account, is the best picture: a kickoff call with a played customer, a written recap within a day, a build with a surprise in it, and a call to show the result. [[kong]] MeridianLink says that its video interview may include an exercise for the job. [[meridian]]"],
+      more: ["**Why this tag.** We found few reports for these jobs, so the evidence is thin. An exercise for Kong, public in a personal GitHub account, is the best picture: a kickoff call with a played customer, a written recap within a day, a build with a surprise in it, and a call to show the result. [[kong]] MeridianLink says that its video interview may include an exercise for the job. [[meridian]] Agave prints a mock onboarding call of 30 minutes, with a team member as the customer. [[agave]]"],
       breaks: [
         "Starting with the software and not with the customer's day.",
         "No plan for wrong or missing data.",
@@ -661,14 +718,15 @@
           ["Palantir", "A talk about motivation, a vague problem, a new query language or a data case [[pf_pal]]"],
           ["Sierra", "Values, a take-home that you present, a talk about designing an agent, the hiring manager [[ac_sierra]]"],
           ["Cursor", "Teach a large group with a live demo, then defend the result of a pilot to executives. No coding [[ac_cursor]]"],
-          ["OpenAI", "Fast questions on product and project decisions, then a presentation [[c_oaids]]"]
+          ["OpenAI", "Fast questions on product and project decisions, then a presentation [[c_oaids]]"],
+          ["Mistral, printed", "45 minutes on business sense, AI in depth, then a customer meeting to play and a use case to scope [[mistral]]"]
         ]
       },
       more: ["**Why this tag.** The job is newer and rarer, and what we know rests on candidate reports and prep sites. The rounds are the ones you already know from this page: a vague problem, a talk and a customer."],
       breaks: [
         "Talking about the technology to people who asked about money.",
         "A result with no \"before\". Nobody can tell what changed.",
-        "Being vague about why you want this job. A Palantir strategist says that they can tell at once if you did not prepare. [[c_palds]]"
+        "Being vague about why you want this job. One person with an offer for this job at Palantir warns that they can tell at once if you did not prepare. [[c_palds]]"
       ],
       checks: [
         "Prepare one example of a pilot result with before, after, cost, and what else could explain it.",
@@ -700,7 +758,7 @@
           ["Tell me about the last deal or project that went badly.", "A real one, and what changed", "\"We can't think of one\""]
         ]
       },
-      more: ["**Why this tag.** It is in every round. A Cresta recruiter sees it come up in the feedback again and again when someone asked nothing. [[cresta]] The first three questions come from a staffing firm's list. [[kore1]] The middle value of four comes from a worldwide benchmark. [[psc_metric]]"],
+      more: ["**Why this tag.** It is in every round. A Cresta recruiter sees it come up in the feedback again and again when someone asked nothing. [[cresta]] The first three questions come from a staffing firm's list. [[kore1]] The number four is from a 2023 article by the head of a software company, who gives no source. [[psc_metric]] At Sourcegraph it was three. [[sourcegraph]]"],
       breaks: [
         "\"No, you've answered everything.\"",
         "Asking the final panel what the job is. A solutions architect candidate at VMware did that in 2023. In the feedback call it was named as one of two reasons for the no. [[hn_vmware]] Ask the recruiter and the manager, early.",
@@ -726,14 +784,15 @@
       group: "end",
       imp: "less",
       title: "Pay",
-      what: "Many solutions engineer jobs pay a base and a variable part. The two together are called **on-target earnings** (OTE). You get the full amount only if the target is met, so ask how often that happens. Forward deployed jobs are often paid like engineering jobs, with a base and shares.",
+      what: "Many solutions engineer jobs pay a base and a variable part. The two together are called **on-target earnings** (OTE). You get the full amount only if the target is met, so ask how often that happens. Forward deployed jobs are often paid like engineering jobs, with a base and company stock.",
       table: {
         head: ["Example", "What was printed"],
         rows: [
           ["Usual split for solutions engineers", "70/30, 75/25 or 80/20 [[psc_pay]]"],
           ["Fivetran, customer solutions architect", "80% base and 20% variable [[fivetran]]"],
-          ["Backblaze, solutions engineer", "$99,000 to $108,000 base, plus variable pay and shares [[backblaze]]"],
-          ["Sales engineers in the US, June 2026", "Middle values: $145,000 base, $203,000 in total. About 60% reach the target [[quota]]"],
+          ["Backblaze, solutions engineer", "$99,000 to $108,000 base, plus variable pay and company stock [[backblaze]]"],
+          ["Sales engineers in the US, official count, May 2025", "Half earn more and half less than $124,900 [[kore1]]"],
+          ["Sales engineers in the US, a pay site, June 2026", "Half earn more and half less than $145,000 base, and $203,000 if the target is met. About 60% meet it [[quota]]"],
           ["Cresta, forward deployed", "$185,000 to $235,000 base [[cresta]]"]
         ]
       },
@@ -801,12 +860,12 @@
       table: {
         head: ["Leave out", "Because"],
         rows: [
-          ["Saying MEDDPICC letter by letter", "Only 2 of 32 employers of solutions engineers name it, MongoDB and Cognition [[tally]]. Backblaze lists it as a plus [[backblaze]]. For the others, know what it is for"],
+          ["Saying MEDDPICC letter by letter", "Only 2 of the 32 employers in our count name it [[tally]]. Backblaze is not in that count, and lists it as a plus [[backblaze]]. For the others, know what it is for"],
           ["Hard algorithm puzzles", "Solutions engineers can leave them out. For forward deployed jobs, learn the eight patterns in \"When the coding round is a puzzle\", and stop there. Scale AI is harder [[c_scale]]"],
           ["Brain teasers", "AWS says that it avoids them [[aws_hire]]"],
           ["Learning 200 cloud services", "A former AWS hiring manager calls it wasted effort [[exaws]]"],
-          ["A plan for your first 90 days", "It is in none of the 76 reports [[tally]]"],
-          ["Personality and thinking tests", "Each was used by just under 20% of managers [[survey]], and you cannot study for them"]
+          ["A plan for your first 90 days", "None of the 54 jobs that print their steps asks for one, and no report that we could read names it [[tally]]"],
+          ["Personality and thinking tests", "Each was used by just under 20% of managers [[survey]]. AWS is an exception, see Online tests"]
         ]
       },
       breaks: ["Spending the last evening on these, because they feel like studying. Speaking out loud feels worse, and helps more."],

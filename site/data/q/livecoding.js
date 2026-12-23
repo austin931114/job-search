@@ -17,8 +17,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "\"Write a function that merges two customer lists.\" You have 40 minutes and a shared editor. What comes first?",
     "o": [
-      "Type the function at once, and ask when something is unclear",
-      "Ask what makes two customers the same and which list wins when they differ. Then write one tiny example with the result",
+      "Type the function at once, because time is short, and ask when something is unclear on the way",
+      "Ask when two customers are the same and which list wins. Then write one tiny example",
       "Ask which design pattern and which naming style they would like to see in the solution",
       "Write tests for empty lists, wrong types and very long names, and only then ask about the task"
     ],
@@ -57,7 +57,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "All 250 records, in three calls",
       "300 records, because the code reads the last page twice",
       "200 records, because the last page is thrown away",
-      "Nothing, because the loop never ends"
+      "Nothing, because the loop never ends and keeps on asking for pages"
     ],
     "a": [
       2
@@ -106,7 +106,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Fairfax has the same date as Vienna, and `>` does not replace a row on a tie.",
       "A dictionary keeps the order in which its keys came in. Id 7 came first."
     ],
-    "s": "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict",
+    "s": "https://docs.python.org/3/builtins/stdtypes.html#typesmapping",
     "from": [
       "se-fde:lc-03"
     ]
@@ -243,14 +243,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "x": "Store A: 100 orders, 10 dollars on average\nStore B:  10 orders, 50 dollars on average\n\nfrom statistics import fmean\nprint(fmean([10, 50]))     # 30.0",
     "o": [
       "30, because it is the average of the two stores",
-      "About 45, because the orders in store B are larger",
+      "About 45, because the orders in store B are five times as large",
       "About 13.64, because store A has ten times as many orders",
       "Nobody can know it without a full list of all 110 orders and amounts"
     ],
     "a": [
       2
     ],
-    "e": "All orders together are 100 x 10 + 10 x 50 = 1,500 dollars for 110 orders, so 13.64 dollars. An average of averages is right only when the groups have the same size. `fmean` can take weights: `fmean([10, 50], weights=[100, 10])`. When a customer shows you a report, this is a good first thing to check.",
+    "e": "All orders together are 100 x 10 + 10 x 50 = 1,500 dollars for 110 orders, so 13.64 dollars. An average of averages is safe only when the groups have the same size. `fmean` can take weights: `fmean([10, 50], weights=[100, 10])`. When a customer shows you a report, this is a good first thing to check.",
     "w": [
       "This counts ten orders as much as a hundred.",
       "Store B has fewer orders, so it should count less and not more.",
@@ -278,10 +278,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "You get a project with 2,000 lines that you have never seen. One of its 60 tests fails, and you have 45 minutes. What do you do first?",
     "o": [
-      "Read all files from top to bottom, so that you understand the whole project",
-      "Run only the failing test, read the last line of the message, and open the function that it names",
-      "Write the failing function again in your own style, because that is faster than reading it",
-      "Change small things near the error, one after the other, until the test passes"
+      "Read all files from top to bottom, so that you understand the whole project before you touch anything",
+      "Run only that test, read its message from the bottom, and open the function where it stopped",
+      "Write the failing function again in your own style, because that is faster than reading old code",
+      "Change small things near the error, one after the other, until the test passes and nothing else fails"
     ],
     "a": [
       1
@@ -317,7 +317,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Line 19 of `load.py` has a mistake",
       "The column `amount` is missing in the file that the customer sent",
-      "The total became too large for Python",
+      "The total became too large for Python, because the file has so many rows",
       "One amount has a comma in it, and `float` can't read it"
     ],
     "a": [
@@ -398,12 +398,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Read the code, explain its main steps out loud, and try a case that should be hard for it",
       "Hand it in. The example passes, and the time is short",
       "Ask the assistant if the code is right, let it repair what it finds, and hand it in when it says yes",
-      "Delete it, and write everything yourself to show that you can"
+      "Delete it, and write everything yourself, to show that you can do it without the help of a tool"
     ],
     "a": [
       0
     ],
-    "e": "When the tool is allowed, they watch how you steer it and how you check it. At Sierra, for example, people build for two hours with the AI tools of their choice. Then the interviewers go through the code with them, and ask how they used AI along the way. So you must be able to explain every line, and to change it.",
+    "e": "When the tool is allowed, they watch how you steer it and how you check it. At Sierra, for example, people build for two hours with the AI tools of their choice. Then the interviewers go through the code with them, and ask how they used AI along the way. So know the main parts and why they are built like that, and be ready to change one of them.",
     "w": [
       "",
       "One example proves little. The next question may be about line 30.",
@@ -433,13 +433,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Write it again in the fast way, because slow code makes a bad impression, and hope that it works in time",
       "Add a comment to every line, so that it is easy to read",
-      "Leave it as it is. Test one odd case, and say in two sentences how you would make it faster",
-      "Stop here, and ask the interviewer how you did"
+      "Test one odd case first. Then say how you would make it faster, and do it only if it is a small step",
+      "Stop here, because the result is right, and use the ten minutes to ask the interviewer how you did so far"
     ],
     "a": [
       2
     ],
-    "e": "Working code that you understand is worth more than fast code that is half finished. Name the limit yourself: \"This compares every pair. For a million rows I'd use a dictionary.\" Palantir's advice for open problems fits here too: deliver a working idea first, and expand it afterwards.",
+    "e": "Working code that you understand is worth more than fast code that is half finished. Name the limit yourself: \"This compares every pair. For a million rows I'd use a dictionary.\" If the faster way is only a few lines, change it now, and run your test again. Palantir's advice for open problems fits here too: deliver a working idea first, and expand it afterwards.",
     "w": [
       "If it isn't finished, you have nothing that works.",
       "Comments on every line help nobody. Good names do more.",
@@ -545,7 +545,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Compare each number with all the later ones, and stop at the first match",
       "Sort the list, and then compare each number with the one next to it",
       "Go through once, and ask for each number if it's already in a set",
-      "Count every number, and take the one with the highest count"
+      "Count every number in the list, and take the one with the highest count"
     ],
     "a": [
       2
@@ -576,7 +576,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions": "less",
       "devops": "less"
     },
-    "q": "You want to join overlapping bookings into blocks, with one pass over the list. How do you sort them first?",
+    "q": "You want to join overlapping bookings into blocks. You go through the list once, from the first to the last, and compare each booking only with the newest block. How do you sort them first?",
     "x": "bookings = [(10, 11), (12, 13), (9, 17)]   # start, end\n# wanted: [(9, 17)]",
     "o": [
       "By the start",
@@ -616,7 +616,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "You have 200,000 rows. Assume that your program does 20 million simple steps in a second. Which plan is finished in about a second?",
     "o": [
       "Compare each row with every other row, but only once for each pair",
-      "For each row, look through a list of 10,000 customers",
+      "For each of the rows, look through a list of 10,000 customers",
       "For each row, sort all the rows again and take the first one",
       "Sort the rows once, and then go through them one time"
     ],
@@ -651,10 +651,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An import worked in version 1 of a program and fails in version 1,000. Some version in between broke it, and it has failed ever since. One test takes 3 minutes. How long do you need at most, if you plan it well?",
     "o": [
-      "About 5 hours, with a test of every tenth version",
-      "About 30 minutes, by testing the one in the middle each time",
+      "About 5 hours, with a test of every tenth version from the start",
+      "About 30 minutes, by testing in the middle each time",
       "About 25 hours, because on average you test half of them",
-      "About 3 hours, with 60 versions picked by chance"
+      "About 3 hours, with 60 versions picked by chance from all of them"
     ],
     "a": [
       1

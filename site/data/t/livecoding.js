@@ -250,7 +250,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sliding window",
       "sliding windows"
     ],
-    "short": "A stretch of a sorted list that moves forward: new items come in on the right, old ones fall out on the left.",
+    "short": "A stretch of a list that moves forward: new items come in on the right, old ones fall out on the left. For times, sort the list first.",
     "more": "Use it for \"the busiest hour\", \"the longest run\" or \"more than 3 calls in any 10 seconds\". Each item goes in once and out once, so the work grows with the list, not with its square.",
     "ex": "The busiest 60 minutes of a day: for each sale, drop the sales on the left that are 60 minutes old or older, and count what is left.",
     "vs": "Whole clock hours are fixed boxes. A rush from 9:40 to 10:20 is cut into two boxes, and neither looks busy.",

@@ -2,113 +2,151 @@
 
 What employers, hiring managers and candidates say about these interviews and about the jobs next to them: solutions architect, technical account manager, implementation and deployment strategist. How each round works, what it is judged on, why people were turned down, and how others prepared.
 
-An earlier note, [12](12-solutions-engineer-hiring.md), covers eight employers. This one adds candidate reports, the hiring side, and a count of job postings. Design rounds are in [note 20](20-light-system-design-2026-12-22.md).
+An earlier note, [12](12-solutions-engineer-hiring.md), covers eight employers. This one adds candidate reports, the steps that employers print, the hiring side, and a count of job postings. Design rounds are in [note 20](20-light-system-design-2026-12-22.md).
 
 ## The short version
 
-- **Two jobs, two kinds of loop.** A solutions engineer plays a customer meeting and gives a demo. A forward deployed engineer gets a vague problem and real code. Both are asked about their past, about customers, and about why they want this job.
-- **The round that you act out carries a lot of weight for solutions engineers.** In a survey of 103 managers who hire for pre-sales, 81% used a demo and 82% a panel. [Survey][survey]
+- **Two jobs, two kinds of interview.** Of 22 solutions jobs that print their steps, 15 have a demo or a presentation. Of 25 forward deployed jobs, 14 have a case or a vague problem. Both are asked about their past, about customers, and about why they want this job.
+- **Somebody senior is part of most of them.** 34 of the 54 jobs that print their steps name a founder, an executive or another senior leader. That talk is easy to forget when you prepare.
+- **The round that you act out carries a lot of weight for solutions engineers.** In a survey of 103 managers who hire for pre-sales, about 81% used a demo and 82% a panel. [Survey][survey]
 - **Motivation comes before hard skills, but the technical part stays a bar.** The same managers gave motivation 9.3 out of 10 and hard skills 6.1. [Ramp][ramp] says that drive is its best predictor, and that some people with mixed coding interviews became excellent.
-- **Coding is mostly practical, but not always.** 13 of 44 forward deployed reports have live code or debugging. 4 of those 13 describe a classic algorithm problem, from easy to hard.
-- **The most common reason for a no is a missing experience** that the job needed: 7 of the 16 rejected people who gave a clear reason. Stories without a point or a number were second, with 5.
-- **Rules on AI tools differ from company to company and from round to round.** Ask before each round.
+- **Coding is mostly practical, but not always.** At least 14 of 45 forward deployed reports have live code or debugging. 4 of those 14 describe a classic algorithm problem, from easy to hard. For solutions jobs it is rare, with one large exception: [Databricks][dbx_post] prints live coding.
+- **The most common reason for a no is a missing experience** that the job needed: 7 of the 17 rejected people who say why. Stories without a point or a number were second, with 5.
+- **Small companies like a trial day.** 8 of the 25 forward deployed jobs have one.
+- **Rules on AI tools differ from company to company and from round to round.** Ask before each round, and before a take-home.
 - **On the site:** the [interview guide](../site/interview.html) with `?guide=se`, and the role `solutions`, with quiz, terms, cases and small programs.
 
 ## How this was researched
 
 1. **Two research runs with checkers.** The first covered the rounds, discovery, demos, proofs of concept, objections and the difference between the two jobs. The second looked for experiences and similar roles: 107 agents opened 24 pages and took 120 statements from them. Three agents tried to prove each of the 25 most important ones wrong, and all 25 held. Those 25 come from six sources on the hiring side. The run did not check any candidate's account, so the counts below are my own reading.
-2. **76 candidate reports, read in full.** All are from [Aced][aced] (formerly Exponent), for 31 employers: 25 for solutions architects, 44 for forward deployed engineers and deployment strategists, 7 for customer success. 45 are from 2026 and 16 from about 2025. 34 people were turned down and 14 had an offer. One row per report, with what I marked: [reports.tsv](../research_notes/se-fde-interviews-2026-12-22/reports.tsv).
-3. **826 job postings, counted by topic.** 552 for solutions engineers and architects at 32 employers, 274 for forward deployed engineers at 26 employers, read from public job boards between December 15 and 22, 2026. One row per posting: [postings.tsv](../research_notes/se-fde-interviews-2026-12-22/postings.tsv), with the [search patterns](../research_notes/se-fde-interviews-2026-12-22/patterns.json). [count.py](../research_notes/se-fde-interviews-2026-12-22/count.py) makes the numbers in this note from both tables.
-4. **What employers print themselves.** Interview guides, handbooks and postings of 19 employers. Also nine exercises that are public on GitHub, eight of them in the employer's own account.
-5. **The hiring side.** The survey, talks and articles by hiring managers and recruiters, two scorecards, and a staffing firm's guide.
-6. **People who describe their own way in.** Among them a software engineer who became a Datadog sales engineer, an engineering manager who moved to solutions, a site reliability engineer in pre-sales, and a solutions architect whom VMware turned down.
+2. **54 jobs whose employers print the interview steps**, at 49 employers: 22 for solutions engineers and architects, 25 forward deployed, 7 for customer success. Found in postings on public job boards, on the job pages of Y Combinator companies, and in two handbooks. One row per job, with the steps in short and the link: [steps.tsv](../research_notes/se-fde-interviews-2026-12-22/steps.tsv). Most are small companies. Databricks counts as one job here, although 73 of its postings print the steps.
+3. **76 candidate reports.** All are from [Aced][aced] (formerly Exponent), for 31 employers: 24 for solutions architects, 45 for forward deployed engineers and deployment strategists, 7 for customer success. 45 are from 2026 and 16 from about 2025. 36 people were turned down and 21 had an offer. One row per report, with what I marked: [reports.tsv](../research_notes/se-fde-interviews-2026-12-22/reports.tsv).
+4. **826 job postings, counted by topic.** 552 for solutions engineers and architects at 32 employers, 274 for forward deployed engineers at 26 employers, read from public job boards between December 15 and 22, 2026. One row per posting: [postings.tsv](../research_notes/se-fde-interviews-2026-12-22/postings.tsv), with the [search patterns](../research_notes/se-fde-interviews-2026-12-22/patterns.json). Sentences in which a company only describes itself were left out before counting: those without "you" that it repeats in most of its postings. [count.py](../research_notes/se-fde-interviews-2026-12-22/count.py) makes the numbers in this note from the three tables.
+5. **What employers say in guides and handbooks.** Also nine exercises that are public on GitHub, eight of them in the employer's own account.
+6. **The hiring side.** The survey, talks and articles by hiring managers and recruiters, two scorecards, and a staffing firm's guide.
+7. **People who describe their own way in.** Among them a software engineer who became a Datadog sales engineer, an engineering manager who moved to solutions, a site reliability engineer in pre-sales, and a solutions architect whom VMware turned down.
+8. **A check of everything that was written.** Four reviewers without a part in the writing compared the guide, the quiz, the cards, the role-plays and the cases with the sources, and ran the code. What they found is at the end.
 
-**How far to trust the numbers.** The reports come from one site, and people write down what they remember. Ten of the 25 solutions architect reports are about Amazon, which tests in its own way, so demos look rarer there than they are. The survey is mostly from late 2022, in English, and the author sells hiring services. Posting counts show what employers write, not what they ask.
+**How far to trust the numbers.** On the pages of the 76 reports, a visitor can read a short summary and the first round. The text of the later rounds is for paying members. So every number about what came up is the least that happened, and rounds that come late, such as demos, are counted too low. Ten of the 24 solutions architect reports are about Amazon or AWS, which test in their own way. The survey is mostly from late 2022, in English, and the author sells hiring services. Its chart prints no numbers, so the shares are read from the bars. Posting counts show what employers write, not what they ask. Almost half of the solutions postings come from Databricks, MongoDB and Snowflake.
 
 **Left alone.** Glassdoor, Blind, Reddit, Medium, LinkedIn, Levels.fyi, RepVue, PracHub and a few others don't allow automated reading. What they hold is not in this note, except where another source quotes it. No leaked questions were looked for or used. The practice questions on the site are new.
 
+## What employers print, counted in 54 jobs
+
+| What the steps name | All 54 | Solutions, 22 | Forward deployed, 25 | Customer success, 7 |
+|---|---|---|---|---|
+| A founder, an executive or another senior leader | 34 | 10 | 18 | 6 |
+| A demo or a presentation | 26 | 15 | 6 | 5 |
+| A case, or an exercise close to the job | 24 | 6 | 14 | 4 |
+| Work at home | 14 | 6 | 6 | 2 |
+| Reference check | 14 | 6 | 5 | 3 |
+| System or solution design | 10 | 6 | 4 | 0 |
+| Values or culture as a round of its own | 10 | 6 | 3 | 1 |
+| A trial: half a day or more with the team | 10 | 1 | 8 | 1 |
+| Live coding or SQL | 9 | 3 | 5 | 1 |
+| Acting with a customer | 9 | 4 | 4 | 1 |
+| Own past work as a round of its own | 6 | 4 | 2 | 0 |
+
+A step counts only when the text names it. Many employers write just "technical interview", so these are lower limits as well.
+
 ## What comes up, counted in 76 reports
 
-| What | All 76 | Solutions architect, 25 | Forward deployed, 44 | Customer success, 7 |
+| What | All 76 | Solutions architect, 24 | Forward deployed, 45 | Customer success, 7 |
 |---|---|---|---|---|
-| Online assessment | 19 | 11 (7 at Amazon) | 6 | 2 |
+| Behavioral questions, values or motivation as a real part | 21 | 6 | 13 | 2 |
+| Online assessment | 19 | 10 (7 at Amazon or AWS) | 7 | 2 |
 | Take-home project | 19 | 3 | 12 | 4 |
-| Behavioral questions or values as a real part | 18 | 6 | 11 | 1 |
-| Live or timed coding, SQL or debugging | 14 | 1 | 13 | 0 |
-| A prepared talk, a demo, or defending own work | 13 | 1 | 8 | 4 |
-| An open problem to break down | 12 | 1 | 10 | 1 |
-| System design or AI design | 12 | 6 | 6 | 0 |
-| A deep look at their own past work | 10 | 2 | 8 | 0 |
+| A prepared talk, a demo, or defending own work | 14 | 1 | 8 | 5 |
+| Live or timed coding, SQL or debugging | 14 | 0 | 14 | 0 |
+| An open problem to break down, or a case | 12 | 0 | 11 | 1 |
+| Their own past work as a clear part | 11 | 2 | 8 | 1 |
+| System design or AI design | 10 | 5 | 5 | 0 |
 | AI in production: agents, evals, model choice | 9 | 3 | 6 | 0 |
-| Work in code that somebody else wrote | 7 | 0 | 7 | 0 |
-| Follow-ups, or a change halfway | 6 | 2 | 4 | 0 |
-| "Why this company or this job?", pressed hard | 5 | 1 | 4 | 0 |
-| Acting with a customer | 4 | 1 | 3 | 0 |
+| "Why this company or this job?", pressed hard | 6 | 1 | 5 | 0 |
+| Work in code that somebody else wrote | 6 | 0 | 6 | 0 |
+| Acting with a customer | 4 | 0 | 4 | 0 |
+| A classic algorithm problem | 4 | 0 | 4 | 0 |
+| A change halfway | 3 | 2 | 1 | 0 |
+| AI coding tools are mentioned | 3 | 0 | 3 | 0 |
 
-A report counts only when the writer says it, so all of these are lower limits. 59 reports name the length of the whole process: the middle value is 21 days, the shortest a week, the longest two months. [Databricks][dbx_prep] itself writes two to three months.
+The online assessments and take-homes come from the names of the rounds, which are all visible, so these two rows are complete. 59 reports name the length of the whole process: the middle value is 21 days, the shortest a week, the longest two months. [Databricks][dbx_prep] itself writes two to three months, but some of its postings in Japan say two to three weeks.
 
 ## What the postings name
 
-| Topic | Solutions engineer, 552 | Forward deployed, 274 |
-|---|---|---|
-| LLMs or agents | 78% | 75% |
-| Python | 66% | 79% |
-| Proof of concept or pilot | 60% | 19% |
-| Giving demos | 59% | 20% |
-| Discovery | 59% | 19% |
-| AWS, Azure or Google Cloud | 51% | 31% |
-| Setting the scope or priorities | 42% | 63% |
-| Business value, return on investment, total cost | 42% | 15% |
-| SQL | 41% | 17% |
-| Working at the customer's place | 11% | 50% |
-| TypeScript, JavaScript or React | 9% | 51% |
-| Writing production code | 7% | 29% |
-| Evals | 11% | 23% |
-| Travel | 42% | 77% |
-| Clearance or US citizenship | 3% | 25% |
-| MEDDIC or MEDDPICC | 11% (2 employers) | 0% |
-| Objections | 14% | 0% |
-| Requests for proposal | 2% | 1% |
-| BANT | 0% | 0% |
+| Topic | Solutions engineer, 552 | Employers, of 32 | Forward deployed, 274 | Employers, of 26 |
+|---|---|---|---|---|
+| Python | 66% | 24 | 79% | 21 |
+| Proof of concept or pilot | 60% | 28 | 19% | 10 |
+| Giving demos | 59% | 29 | 20% | 8 |
+| Discovery | 59% | 26 | 19% | 10 |
+| AI models, retrieval or agents | 49% | 26 | 57% | 23 |
+| Travel | 42% | 16 | 77% | 15 |
+| Business value, return on investment, total cost | 42% | 19 | 15% | 7 |
+| AWS, Azure or Google Cloud | 41% | 19 | 30% | 14 |
+| SQL | 41% | 9 | 17% | 5 |
+| Account executives | 31% | 22 | 3% | 3 |
+| Competitors or competitive deals | 24% | 11 | 2% | 1 |
+| Kubernetes | 23% | 16 | 14% | 12 |
+| Debugging or troubleshooting | 22% | 16 | 18% | 13 |
+| Scoping work, or breaking a problem down | 18% | 16 | 48% | 15 |
+| Ambiguity | 17% | 18 | 41% | 18 |
+| Objections | 14% | 8 | 0% | 0 |
+| Evals or model evaluation | 11% | 7 | 23% | 12 |
+| Working at, or inside, the customer | 11% | 7 | 50% | 14 |
+| MEDDIC or MEDDPICC | 11% | 2 | 0% | 0 |
+| TypeScript, JavaScript or React | 9% | 10 | 51% | 15 |
+| Writing production code | 7% | 7 | 29% | 13 |
+| Clearance or US citizenship | 3% | 8 | 25% | 7 |
 
-So sales methods letter by letter are not worth much time. All 31 Databricks solutions engineer postings in the United States that print their rounds have a live coding step.
+Requests for proposal are in 2% and 1%, and BANT is in none. So sales methods letter by letter are not worth much time. Look at the number of employers next to each share: SQL stands on nine employers, and more than half of the postings that name competitors are from Databricks.
 
-## What employers print about their rounds
+## What single employers say about their rounds
 
 | Employer | Rounds and what they look at |
 |---|---|
-| [GitLab][gl_loop], solutions architect | Recruiter 30 min, hiring manager 60, technical peer 60, then a [90-minute panel][gl_panel]: 10 to 15 of discovery, 20 to 30 of demo, 15 to 20 of discussion. The page lists what is graded |
-| [Databricks][dbx_post], solutions engineer | The process "may include" these: recruiter, hiring manager, design and architecture, live coding, a round to build, show and pitch, reference check |
+| [GitLab][gl_loop], solutions architect | Recruiter 30 min, hiring manager 60, technical peer 60, then a [panel][gl_panel]: 10 to 15 minutes of start and discovery, 20 to 30 of demo, 15 to 20 of discussion. The page lists what is graded. One page says 60 minutes for the panel, another 90 |
+| [Databricks][dbx_post], solutions engineer and architect | The process "may include" these: recruiter, hiring manager, design and architecture, live coding, a round to build, demo and pitch, reference check. Eleven postings in Japan say "vibe coding" in place of live coding. An [older guide][dbx_pdf] from April 2025 names a coding assignment |
+| [Sourcegraph][sourcegraph], solutions engineer | A live demo with discovery in 20 to 30 minutes, from notes of the sales team. The handbook lists what it measures |
 | [Elastic][elastic] | Recruiter 30, department 45 to 90, panel 45 to 90 with a role-play and a demo, a technical assessment for some |
 | [PostHog][posthog], technical account manager | 25 to 30 minutes of questions, then a demo role-play of 15 to 20, later a paid day of work |
-| [Fivetran][fivetran], solutions architect | A mock demo as the last step |
+| [Deepgram][deepgram], solutions engineer | A practical task with discovery and design, a live demo, and the architecture of a technical win from your past |
+| [GrowthBook][growthbook], solutions engineer | A demo of any technical product. No algorithm puzzles |
+| [Fivetran][fivetran], a job after the sale | A mock demo as the last step |
 | [Backblaze][backblaze] | Four talks. In one of them you walk through a proof of concept |
 | [AWS][aws_hire] | Online assessment for some roles, phone interviews, then a loop with questions on the Leadership Principles |
+| [ClickHouse][clickhouse], forward deployed | A take-home of three to four hours, then you explain it and write SQL live, without AI tools |
+| [Provectus][provectus], forward deployed | 90 minutes on one part of a business: what you would build, and how you would measure it. AI tools are expected |
+| [Zymbly][zymbly], [Turing Labs][turing], forward deployed | A real problem while they play the users, two hours. And a small made-up case, 75 minutes, half for finding the problem and half for building |
+| [Mistral][mistral], deployment strategist | Business sense, AI in depth, then a panel with work prepared at home, or a customer meeting to play |
 | [OpenAI][openai] | Four to six hours of final interviews with four to six people. Rounds differ from team to team |
 | [Palantir][pal_hired], forward deployed | Its pages name what it looks at: [open questions][pal_open], [existing systems][pal_exist], [good code][pal_code]. Its advice for open questions is a working idea first |
-| [Sierra][sierra], engineering | Plan, two hours of building with any AI tool, then a review |
+| [Sierra][sierra], software engineering | Plan, two hours of building with any AI tool, then a review |
 
-Of all these, only PostHog publishes numbers. For its technical customer success job, [4,345 people applied in two quarters and 1,702 more were contacted][posthog_csm]. There were 479 first calls, 187 technical interviews, 83 talks about motivation, 41 paid days and 12 offers.
+Hardly any of them publishes numbers. PostHog does. For its technical customer success job, [4,345 people applied in two quarters and 1,702 more were contacted][posthog_csm]. There were 479 first calls, 187 technical interviews, 83 talks about motivation, 41 paid days and 12 offers.
 
 ## What the hiring side says
 
-- **The survey of 103 pre-sales managers** ([PDF][survey]). Used most: the hiring manager's interview 95%, a senior leader 89%, a panel 82%, a demo 81%, peers 79%. Informal calls to people who know the candidate 67%, formal references 60%, a business case 52%, a separate discovery exercise 42%. In the job, they rated work with account teams highest (9.15), next to demos (9.11). Then objections (8.55), discovery (8.44) and solution design (8.22). The author advises employers to give a demo brief that is light on detail on purpose, and to offer a call before it, to see who asks.
+- **The survey of 103 pre-sales managers** ([PDF][survey]). Used most: the hiring manager's interview 95%, a senior leader 89%, a panel 82%, a demo 81%, peers 79%. Informal calls to people who know the candidate 67%, formal references 60%, a business case 52%, a separate discovery exercise 42%. How much each one counts is another question. Rated as a strong sign: the hiring manager's interview by 53%, the panel by 41%, the demo by 38%, the senior leader by only 17%. In the job, they rated work with account teams highest (9.15), next to demos (9.11). Then objections (8.55), discovery (8.44) and solution design (8.22). The author advises employers to give a demo brief that is light on detail on purpose, and to offer a call before it, to see who asks.
 - **A practice run is a test too.** At [Eightfold][pslc], people who had interviewed flawlessly often failed the presentation, so it began to offer a practice run. Saying no to it counts against you. Taking hard feedback well counts for you. A [scorecard][scorecard] from 2026 also calls coachability the best single predictor.
 - **[Ramp][ramp]** looks at four things for forward deployed engineers: drive, engineering basics, empathy for customers, and communication. Work with customers is not required. Teaching, or work for an internal platform team, counts as a sign too. 7 of its 16 forward deployed engineers have founded a company.
+- **[Baseten][baseten]** looks for people who choose this job on purpose, over another technical one.
 - **A former head of forward deployed recruiting at Palantir** ([First Round][firstround], February 2026) looked for independent thinking and grit. Someone "set in their ways" was a red flag, and so were more than ten years at one of the biggest tech companies.
-- **A recruiter at Cresta** ([November 2026][cresta]) tells of a candidate with working code after 30 minutes who was turned down, because the task called for questions and a comparison of options first.
+- **A recruiter at Cresta** ([November 2026][cresta]) tells of a candidate with working code after 30 minutes who was turned down, because the task called for questions and a comparison of options first. The same recruiter says that solutions engineers often fail the technical round, because demos don't need much code.
+- **An article on [Salesforce's blog][sf_what]** (May 2024) describes the usual last round for sales engineers: 30 to 45 minutes with slides and a demo, and the sales leader plays the customer. It speaks about the job in general, not only about Salesforce.
 - **A staffing firm** ([KORE1][kore1]) tells employers to break the demo on purpose, and to ask for a written answer to a customer who wants a 90-day trial without a goal.
+- **Loops are getting shorter in some places.** A [newsletter for engineers][pragmatic] heard in May 2026 that Google had gone from four to six forward deployed interviews over several weeks to as few as two in two days.
 - **References.** 67% of the managers in the survey call people whom the candidate did not name. An account executive you worked with is a good person to have on your side.
 
 ## Why people were turned down
 
-34 of the 76 reports end with a no, and 16 of those give a clear reason.
+36 of the 76 reports end with a no. 17 of those say why, or what went badly.
 
-| Reason they give | Reports |
+| In the writer's words | Reports |
 |---|---|
 | A specific experience was missing, such as pre-sales work, one cloud, or hands-on Linux | 7 |
 | Stories without numbers, too long, or beside the point | 5 |
 | Not enough code, or not in time | 4 |
+| The place, or the visa | 1 |
 
 Outside the reports, a [VMware candidate][hn_vmware] was told that the business side of the answer was thin, and that a question about the limits of the job had come across badly.
 
@@ -139,51 +177,71 @@ No source says how many hours of preparation are enough. Treat every number abou
 | Employer | Rule |
 |---|---|
 | [Google][google] | Not allowed during interviews |
-| [Anthropic][anth_ai] | Not in live interviews, unless they say so |
+| [Anthropic][anth_ai] | Not in live interviews and not in take-homes, unless they say so |
+| [Snowflake][snow_ai] | Not live, not in take-homes, and not for the answers on its application form |
+| Amazon, Palantir | Not allowed, say two prep guides ([Amazon][ac_aws], [Palantir][ac_pal]). I found no page by the employers themselves that settles it |
 | [Datadog][dd_ai] | Not live, except in AI coding interviews that they announce. For a take-home, research and structure are fine. Hidden use can end the application |
 | [OpenAI][openai] | Depends on the interview |
-| [Sierra][sierra] | Any tool in the building round |
+| [Stripe][ac_stripe], forward deployed | Allowed in the last coding round, says a prep guide |
+| [Sierra][sierra], software engineering | Any tool in the building round |
+| [Provectus][provectus] | Expected in the 90-minute case |
+| [Clicks Health][clicks] | Any tool for the case at home, if you say how you used it |
 | [Elastic][elastic] | Fine for polishing, not for thinking |
-| [PostHog][posthog_csm] | Allowed on the paid day. Leaning on it too much is noticed |
+| [PostHog][posthog] | Allowed on the paid day for customer success. They test how you use it, and whether you overuse it |
 
 You may also be interviewed by an AI. In a [survey by Greenhouse][gh_ai], which sells such tools, 63% of the job seekers in the United States had already met one, and 70% of those said that it had not been clearly announced.
 
 ## Similar jobs
 
-- **Solutions architect.** More design, less demo. Amazon adds an online assessment and many questions on its Leadership Principles. A [former hiring manager there][exaws] says that a list of services without the customer's reasons fails.
-- **Technical account manager and customer success.** Numbers about the accounts you looked after (Cursor), a presentation made from customer data (PagerDuty), and questions about how you keep customers and measure success (eBay, IBM).
-- **Implementation.** Few accounts of these interviews exist. The postings name kickoff, data mapping, training and going live, so the cases on the site practice those.
-- **Deployment strategist.** It differs a lot between companies: a vague problem at Palantir, live SQL at Scale AI, prompt chaining and AI design at Distyl, a presentation and a live agent design at Sierra.
+- **Solutions architect.** At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At the big clouds it is pre-sales too, with more design. Amazon adds an online assessment and many questions on its Leadership Principles, and many teams there ask for a presentation or a written sample. [One former architect][raj] says to build it around the customer's problem. A [former hiring manager there][exaws] says that a list of services without the customer's reasons fails.
+- **Technical account manager and customer success.** Numbers about the accounts you looked after (Cursor), a presentation made from customer data (PagerDuty), and questions about how you keep customers and measure success (eBay, IBM). ClickHouse adds live SQL. A customer success manager at [Amazon][amz_csm] looks after the companies that sell through Amazon.com, not after AWS customers.
+- **Implementation.** Few accounts of these interviews exist. The postings name kickoff, data mapping, training and going live, so the cases on the site practice those. [Agave][agave] prints a mock onboarding call.
+- **Deployment strategist.** It differs a lot between companies: a vague problem at Palantir, live SQL at Scale AI, prompt chaining and AI design at Distyl, a presentation and a live agent design at Sierra, a customer meeting to play at [Mistral][mistral].
 
 ## Pay, as far as it is known
 
-According to one [hiring guide][quota] that quotes RepVue, the middle base pay of sales engineers in the United States was $145,000 in June 2026, $203,000 with the variable part, and about 60% reached their target. This includes senior people. Ask for the split, and for how many people reached the target last year.
+The Bureau of Labor Statistics counts all sales engineers in the United States. Half of them earned less than $124,900 in May 2025, [quoted here][kore1]. A [hiring guide][quota] that quotes RepVue has $145,000 as the middle base pay in June 2026, and $203,000 if the target is met. About 60% meet it. Both include senior people. Ask for the split, and for how many people reached the target last year.
 
 ## What stays unknown
 
-- No employer publishes how much each round counts, or how many people pass it. Numbers such as "a 40% pass rate" on prep sites have no source.
+- How much each round counts, and how many people pass it. Only PostHog prints how many people reached each step, and for one job. Numbers such as "a 40% pass rate" on prep sites have no source.
+- What happens in the later rounds of the 76 reports.
 - MongoDB's rounds for solutions architects, a mock demo at Snowflake, and the content of the Databricks round "build, demo, pitch" are not confirmed by anything I could open.
-- Whether employers want a plan for the first 90 days. None of the 76 reports mentions one.
+- Whether employers want a plan for the first 90 days. None of the 54 jobs asks for one, and no report that I could read names it.
 - How these interviews differ for people who apply without pre-sales experience. The accounts of people who changed over suggest that a customer who used the product, or a former user, starts with an advantage.
 
-## What the second look corrected
+## What the later looks corrected
 
-- "The demo decides most often" was too strong. In the survey, managers trust their own interview most, then the panel, then the demo.
-- "Coding is practical, not puzzles" was too strong. See the count above. The site now has eight patterns and eleven small programs for the other case.
-- Python, SQL and API questions that the site already had are now shared with this role, so they aren't written twice.
+- **"The demo decides most often" was too strong.** In the survey, managers trust their own interview most, then the panel, then the demo.
+- **"Coding is practical, not puzzles" was too strong.** See the count above. The site has eight patterns and eleven small programs for the other case.
+- **My own count of the reports had errors.** 13 results were missing, so there are 36 rejections and 21 offers, not 34 and 14. One forward deployed report from ElevenLabs was sorted as a solutions architect because of its web address. Live coding is therefore in 14 of 45 and in none of 24.
+- **The reason for low numbers was wrong.** I had written that people forget rounds. The real reason is that the later rounds can't be read without a membership.
+- **Some posting shares counted a company's praise of itself.** "AI models and agents" fell from 78% to 49% in solutions postings when those sentences were left out.
+- **Half of a rule on AI was missing.** Anthropic's covers take-homes, too.
+- **12 practice items and some printed code were wrong or did not add up.** For example, a rule that stopped none of the wasted trips it was made for, a promise to be in two calls at once, and a loop that waited once more after its last try. They are corrected, and the code was run again.
+- **In the quizzes, the length of an option gave the right answer away.** The options are balanced now.
 
 [survey]: https://www.brightdynamics.co.uk/wp-content/uploads/2023/05/Bright-Dynamics-global-PreSales-hiring-survey.pdf
 [ramp]: https://builders.ramp.com/post/forward-deployed-engineering
+[dbx_post]: https://databricks.com/company/careers/open-positions/job?gh_jid=8918561002
 [aced]: https://www.aced.io/experiences
 [dbx_prep]: https://www.databricks.com/company/careers/interview-prep
 [gl_loop]: https://gitlab-com.gitlab.io/customer-success/solutions-architecture/sa-candidate-experience/
 [gl_panel]: https://gitlab-com.gitlab.io/customer-success/solutions-architecture/sa-candidate-experience/panel_instructions/
-[dbx_post]: https://databricks.com/company/careers/open-positions/job?gh_jid=8918561002
+[dbx_pdf]: https://www.databricks.com/sites/default/files/2025-04/field-engineering-careers-site-interview-prep-april-2025-002.pdf
+[sourcegraph]: https://app.notion.com/p/sourcegraph/Technical-Success-interview-process-902069565e1147b89ac98054179eb676
 [elastic]: https://www.elastic.co/careers/how-we-hire
 [posthog]: https://posthog.com/handbook/people/hiring-process/sales-cs-hiring
+[deepgram]: https://jobs.ashbyhq.com/Deepgram/d28f0a61-4a59-4817-b101-3457077b01b7
+[growthbook]: https://www.ycombinator.com/companies/growthbook/jobs/cu5k8va-founding-solutions-engineer
 [fivetran]: https://www.fivetran.com/careers/job?gh_jid=7796439003
 [backblaze]: https://job-boards.greenhouse.io/backblaze/jobs/5456407008
 [aws_hire]: https://aws.amazon.com/careers/how-we-hire/
+[clickhouse]: https://jobs.ashbyhq.com/clickhouse/c3a55a5b-479c-409c-b5c5-8e0eec6b25f2
+[provectus]: https://jobs.lever.co/provectus/5c0f91d1-9a44-49db-a3a8-248bb0522074
+[zymbly]: https://www.ycombinator.com/companies/zymbly/jobs/ueWPYCh-forward-deployed-engineer
+[turing]: https://www.ycombinator.com/companies/turing-labs-inc/jobs/TrS7dJW-forward-deployed-engineer
+[mistral]: https://jobs.ashbyhq.com/mistral.ai/196d6d6c-94fc-4bea-af95-0f410da90ff7
 [openai]: https://openai.com/interview-guide/
 [pal_hired]: https://www.palantir.com/careers/getting-hired/
 [pal_open]: https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/
@@ -193,16 +251,27 @@ According to one [hiring guide][quota] that quotes RepVue, the middle base pay o
 [posthog_csm]: https://posthog.com/blog/hiring-technical-csms
 [pslc]: https://www.presalescollective.com/content/2022-pslc-symposium-hiring-101-102-disrupting-the-pipeline-how-to-source-and-retain-amazing-candidates
 [scorecard]: https://leadingpresales.com/blog/presales-hiring-scorecard
+[baseten]: https://www.baseten.co/blog/forward-deployed-engineering/
 [firstround]: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
 [cresta]: https://richcareers.substack.com/p/an-engineer-passed-the-technical
+[sf_what]: https://www.salesforce.com/blog/sales/what-is-a-sales-engineer/
 [kore1]: https://www.kore1.com/sales-engineer-interview-questions/
+[pragmatic]: https://newsletter.pragmaticengineer.com/p/the-pulse-forward-deployed-engineering-887
 [hn_vmware]: https://news.ycombinator.com/item?id=36164477
 [amir]: https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience
 [oscar]: https://oscarg.ws/posts/transitioning-from-software-to-sales-engineering.md
 [c_dbx]: https://www.aced.io/experiences/databricks-forward-deployed-engineer-interview-51f23a
 [google]: https://www.google.com/about/careers/applications/how-we-hire/
 [anth_ai]: https://www.anthropic.com/candidate-ai-guidance
+[snow_ai]: https://careers.snowflake.com/us/en/blogarticle/ai-cheat-sheet-how-and-when-to-use-ai-in-your-snowflake-interview
+[ac_aws]: https://www.aced.io/guides/amazon-solutions-architect-interview
+[ac_pal]: https://www.aced.io/guides/palantir-forward-deployed-engineer-interview
 [dd_ai]: https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/
+[ac_stripe]: https://www.aced.io/guides/stripe-forward-deployed-engineer-interview
+[clicks]: https://www.ycombinator.com/companies/clicks-health/jobs/YsqWAXA-forward-deployed-strategist
 [gh_ai]: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
+[raj]: https://sabootcamp.kit.com/posts/the-aws-interview-process-changed-in-2026-here-is-what-nobody-is-telling-you
 [exaws]: https://dev.to/djinn/i-hired-aws-sas-for-5-years-now-that-ive-left-i-can-tell-you-the-truth-138o
+[amz_csm]: https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/customer-success-manager
+[agave]: https://www.ycombinator.com/companies/agave/jobs/CU8TDs5-customer-solutions-engineer
 [quota]: https://www.quotacrushersagency.com/post/sales-engineer-hiring-guide/

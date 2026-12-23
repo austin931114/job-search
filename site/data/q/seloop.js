@@ -47,17 +47,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "more"
     },
-    "q": "GitLab publishes the plan for its 90 minute panel for solutions architects. You play the solutions architect, and the panel plays a customer. What should you expect?",
+    "q": "GitLab publishes the plan for its panel with solutions architects. You play the solutions architect, and the panel plays a customer. What should you expect?",
     "o": [
-      "A demo of about 75 minutes with some questions at the end, because the panel wants to see the product",
+      "One long demo that fills nearly all of the time, because the panel wants to see the product",
       "10 to 15 minutes of discovery, 20 to 30 minutes of demo, and then a discussion",
-      "A slide talk about your career, without any product",
-      "A written test about the product, and then a short demo"
+      "A talk with slides about your career and your best projects, without showing any product",
+      "A written test about the product first, and then a short demo for the same panel"
     ],
     "a": [
       1
     ],
-    "e": "The page gives 10 to 15 minutes to discovery, 20 to 30 to the demo, and 15 to 20 to the discussion. So the demo takes a third of the time at most. The grades also cover discovery, value, and how you deal with the customer. Practice all three parts, and build a demo that still works when it has to be short.",
+    "e": "The page gives 10 to 15 minutes to the start and the discovery, 20 to 30 to the demo, and 15 to 20 to the discussion. So about half of the time is not demo. The grades also cover discovery, value, and how you deal with the customer. Practice all three parts. One GitLab page says 60 minutes for the panel and another one says 90, so ask the recruiter.",
     "w": [
       "A long demo leaves no room for the other graded parts: discovery, and how you deal with the customer.",
       "",
@@ -261,9 +261,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "One minute into a task, you see a solution that would work. An interviewer is watching. What do you do with the next three minutes?",
     "o": [
-      "Say the problem back, ask two questions that matter, and name a second way that you don't take",
+      "Say the problem back, ask two questions that matter, and compare two ways out loud",
       "Start to type at once, so that you finish early and have time left for questions at the end of the hour",
-      "Explain your solution in full detail, before you ask anything or name another way",
+      "Explain your solution in full detail first, before you ask anything or name another way",
       "Ask every question that comes to your mind, until the interviewer tells you to begin"
     ],
     "a": [
@@ -293,19 +293,19 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "more"
     },
-    "q": "Next week you have two interviews: a solutions engineer job at one company, and a forward deployed job at another. You have time for one long practice session for each. Which plan fits what candidates report?",
+    "q": "Next week you have two interviews: a solutions engineer job at one company, and a forward deployed job at another. You have time for one long practice session for each. Which plan fits best?",
     "o": [
       "The same coding practice for both, because both are engineering jobs",
       "The same product demo for both, because both jobs work with customers",
-      "Solutions engineer: practical code, then algorithms. Forward deployed: a mock customer, then a product demo for a panel",
-      "Solutions engineer: a mock customer, then a demo or a design. Forward deployed: a vague problem, then practical code"
+      "Solutions engineer: practical code first, then algorithms. Forward deployed: a mock customer, then a product demo for a panel",
+      "Solutions engineer: a demo that starts with questions to the customer. Forward deployed: a vague problem, then practical code"
     ],
     "a": [
       3
     ],
-    "e": "In our count of 76 candidate reports, live coding or debugging is in 13 of 44 forward deployed reports, and in 1 of 25 solutions architect ones. A vague problem to break down is in 10 of 44, and in 1 of 25. In a survey of 103 pre-sales managers, mostly from late 2022, 81% used a demo. Ask the recruiter anyway, because single companies differ.",
+    "e": "22 solutions jobs in our count print their steps. 15 have a demo or a presentation. Of 25 forward deployed ones, 14 have a case, and in 45 candidate reports for these jobs, 14 have live code or debugging. Companies differ. Databricks prints a coding round for solutions jobs as well, so ask the recruiter.",
     "w": [
-      "Coding is rare in the solutions architect reports.",
+      "Of 22 solutions jobs whose employers print their steps, only 3 name live code or SQL.",
       "A demo helps in both, but it leaves the typical forward deployed rounds without practice.",
       "This is the wrong way round.",
       ""
@@ -327,17 +327,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "less"
     },
-    "q": "Your last interview was on Tuesday. It is Friday, and you have heard nothing. The company's page says that it tries to answer within 48 hours, and that you may write after a week. What do you do?",
+    "q": "Your last interview was on Tuesday. It is Friday, and you have heard nothing. The company's page says that it tries to answer within 48 hours, but that it can take longer. What do you do?",
     "o": [
       "Write to every interviewer today, and ask each of them how it went for you",
-      "Wait until Tuesday, and then send the recruiter two friendly lines",
-      "Say that you have another offer, so that they hurry",
+      "Wait until Tuesday, and then send the recruiter two friendly lines that ask when you may expect news",
+      "Say that you have another offer and need an answer by Monday, so that they hurry",
       "Take it as a no, and forget about this company"
     ],
     "a": [
       1
     ],
-    "e": "Databricks' page says exactly this. It aims for feedback within 48 hours, the timing can vary, and after a week you should contact the recruiter. If another company really gives you a deadline, tell the recruiter at once, with the true date.",
+    "e": "Databricks' page says this about its own process, and asks people to contact the recruiter if they have heard nothing after a week. So give it the week, and then ask once. If another company really gives you a deadline, tell the recruiter at once, with the true date.",
     "w": [
       "Interviewers usually can't say anything, and you put them in a difficult position.",
       "",
@@ -363,10 +363,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "The company asks for references. Your manager does not know that you are looking for a new job. What do you offer?",
     "o": [
-      "Your manager anyway, because nobody else knows your work as well",
-      "No names, and a promise that your work speaks for itself",
-      "A former manager, a colleague from another team and someone from the customer side, and a request to leave your present company out for now",
-      "Two good friends who will say nice things about you"
+      "Your manager anyway, because nobody else knows your work as well, and honesty pays off",
+      "No names, and a short explanation that your present manager must not hear about it",
+      "A former manager and a former customer, and ask them not to call your company yet",
+      "Two colleagues from your present team, because they know your work best, and ask them to keep it quiet"
     ],
     "a": [
       2
@@ -374,9 +374,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "References are common. In a survey of 103 pre-sales managers, 60% took formal ones, and 67% asked around among people they knew. So ask your three people early, send them the posting, and remind them of two things that you did together. Expect also that somebody asks a former colleague without telling you.",
     "w": [
       "It may cost you the job that you have. Companies hear this reason often, and accept it.",
-      "This raises a question that was not there before.",
+      "The reason is fine, but the answer stops there. Offer people who can talk now.",
       "",
-      "People who never saw you work can't answer the questions that matter."
+      "Word gets around, and your manager may hear it."
     ],
     "s": "https://www.brightdynamics.co.uk/wp-content/uploads/2023/05/Bright-Dynamics-global-PreSales-hiring-survey.pdf",
     "from": [
@@ -405,7 +405,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Some companies mix both in one hour. Palantir tells people to expect questions about how they carried things out, motivated others and made judgments, and about where they failed. So keep your stories ready in the technical rounds as well.",
+    "e": "Questions like this can come in any round. Palantir tells people to expect questions about how they carried things out, motivated others and made judgments, and about where they failed. So keep your stories ready in the technical rounds as well.",
     "w": [
       "",
       "They write down what you say here. It counts.",
@@ -481,7 +481,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "This divides the setup by the price. You need what is left after the price: $1,000.",
       "A setup is paid back over time. Compare it with what is left each month."
     ],
-    "s": "https://www.brightdynamics.co.uk/wp-content/uploads/2023/05/Bright-Dynamics-global-PreSales-hiring-survey.pdf",
+    "s": "https://openstax.org/books/principles-finance/pages/16-1-payback-period-method",
     "from": [
       "se-fde:sel-14"
     ]

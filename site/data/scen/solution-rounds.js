@@ -28,7 +28,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Says what is left out, what could go wrong, and how to test that first.",
       "Closes with person, first version, biggest risk and next step."
     ],
-    "model": "SAY IT BACK\n\"You buy medicine that nobody needs in time, and you pay twice: for the medicine, and for getting rid of it. How much is it in a month?\" (I take: 90,000 dollars, all pharmacies together.)\n\nMY SIX QUESTIONS\n1. Which products make up most of it? (I take: 40 expensive ones that need a fridge.)\n2. Who decides what each pharmacy orders? (One person in each pharmacy, by experience.)\n3. When does somebody notice that a box is about to expire? (At the count, once every three months.)\n4. Does the computer know the date on each box? (Yes, for the expensive ones.)\n5. May a pharmacy give a box to another one? (Yes, within the chain, with a form.)\n6. What happened the last time you tried to fix this? (A new order system. The staff did not trust its numbers.)\n\nPERSON AND NUMBER\nThe person who orders in one pharmacy. The number: dollars thrown away per month, for the 40 products, in ten pharmacies.\n\nTODAY\nOrder, shelf, sale, count, bin. The loss begins at the order. But the quickest win is between the shelf and the bin: for weeks, nobody knows that a box is in danger.\n\nFIRST VERSION, TWO WEEKS\nEvery Monday, each of ten pharmacies gets a list: the boxes from the 40 products that expire within 60 days, and which other pharmacy sold this product last month. One phone call and one form, and the box moves. No new system.\n\nLEFT OUT\nBetter order amounts. That is the larger win, but it needs the staff to trust our numbers. The list builds that trust.\n\nBIGGEST RISK\nThe dates in the computer are wrong. So on the first day we check 50 boxes by hand in two pharmacies.\n\nHOW I WOULD KNOW\nTen pharmacies get the list, and ten similar ones don't. After two months we compare the dollars in the bin.\n\nCLOSE\n\"For the people who order, we make boxes visible that are about to expire, starting with 40 products and ten pharmacies. The risk is wrong dates, so we check 50 boxes first. If that works, we go on to the orders themselves.\"",
+    "model": "SAY IT BACK\n\"You buy medicine that nobody needs in time, and you pay twice: for the medicine, and for getting rid of it. How much is it in a month?\" (I take: 90,000 dollars, all pharmacies together.)\n\nMY SIX QUESTIONS\n1. Which products make up most of it? (I take: 40 expensive ones that need a fridge.)\n2. Who decides what each pharmacy orders? (One person in each pharmacy, by experience.)\n3. When does somebody notice that a box is about to expire? (At the count, once every three months.)\n4. Does the computer know the date on each box? (Yes, for the expensive ones.)\n5. May a box go to another pharmacy, or back to the supplier? (Yes, within the chain, with a form. The supplier takes nothing back.)\n6. What happened the last time you tried to fix this? (A new order system. The staff did not trust its numbers.)\n\nPERSON AND NUMBER\nThe person who orders in one pharmacy. The number: dollars thrown away per month, for the 40 products, in ten pharmacies.\n\nTODAY\nOrder, shelf, sale, count, bin. The loss begins at the order. But the quickest win is between the shelf and the bin: for weeks, nobody knows that a box is in danger.\n\nFIRST VERSION, TWO WEEKS\nEvery Monday, each of ten pharmacies gets a list: the boxes from the 40 products that expire within 60 days, and which of the other nine sold this product last month. One phone call and one form, and the box moves. These products need a fridge. So a box moves only in a cool box, and the pharmacist signs at both ends. No new system.\n\nLEFT OUT\nBetter order amounts. That is the larger win, but it needs the staff to trust our numbers. The list builds that trust.\n\nBIGGEST RISK\nThe dates in the computer are wrong. So on the first day we check 50 boxes by hand in two pharmacies.\n\nHOW I WOULD KNOW\nTen pharmacies get the list, and ten similar ones don't. Boxes move only among the first ten, so that the others stay a fair comparison. After two months we compare the dollars in the bin.\n\nCLOSE\n\"For the people who order, we make boxes visible that are about to expire, starting with 40 products and ten pharmacies. The risk is wrong dates, so we check 50 boxes first. If that works, we go on to the orders themselves.\"",
     "src": "https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/",
     "from": [
       "se-fde:sef-d01"
@@ -61,7 +61,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Names a side effect to watch, such as good customers who give up because of the questions.",
       "Closes with person, first version, biggest risk and next step."
     ],
-    "model": "SAY IT BACK\n\"Somebody drives to a house, and it was clear from the start that nothing can come of it. What does one visit cost you?\" (I take: 180 dollars, and 300 visits a month.)\n\nFIRST QUESTIONS\nWhat are the reasons? I ask for the last 30 wasted visits, and we sort them together. I take: 12 roofs are too old or in the shade, 9 people only rent the house, 6 were not at home, 3 other reasons.\n\nPERSON AND NUMBER\nThe person in the office who books the visits. The number: wasted visits per 100. Today it is 50.\n\nTODAY\nA form on the website, a call to find a time, the visit, the offer. The form asks for a name and a phone number, and nothing else. So the weak step is the booking: nobody asks the two questions that would sort out two thirds of the wasted trips.\n\nFIRST VERSION, TWO WEEKS\nThe office asks three things on the phone: Do you own the house? How old is the roof? Can you send a photo of it today? If two answers are bad, there is no visit but a friendly message. We do this by hand, with a sheet, for one region.\n\nTHE NEW FACT\nThe visitors are paid for each visit. What stays: the person, the number, the three questions. What changes: I can't count on the visitors to tell us about bad visits, because they would earn less. So the check has to sit in the office, before the booking. And I'd raise it with the owner: \"As long as a wasted visit pays the same as a good one, nobody out there will help us to avoid it.\" That is their decision, not mine.\n\nBIGGEST RISK\nThe questions also scare away good customers. So I count both: wasted visits, and how many people stop during the call.\n\nCLOSE\n\"For the office, we ask three questions before each booking, in one region, for two weeks. The risk is losing good customers, so we count them too. If wasted visits fall from 50 to 30 in 100, we put the questions on the website.\"",
+    "model": "SAY IT BACK\n\"Somebody drives to a house, and it was clear from the start that nothing can come of it. What does one visit cost you?\" (I take: 180 dollars, and 300 visits a month.) \"Then the wasted half costs you 27,000 dollars a month.\"\n\nFIRST QUESTIONS\nWhat are the reasons? I ask for the last 30 wasted visits, and we sort them together. I take: 12 roofs are too old or in the shade, 9 people only rent the house, 6 were not at home, 3 other reasons.\n\nPERSON AND NUMBER\nThe person in the office who books the visits. The number: wasted visits per 100. Today it is 50.\n\nTODAY\nA form on the website, a call to find a time, the visit, the quote. The form asks for a name and a phone number, and nothing else. So the weak step is the booking: nobody asks the two questions that would sort out two thirds of the wasted trips.\n\nFIRST VERSION, TWO WEEKS\nThe office asks three things on the phone: Do you own the house? How old is the roof? Can you send a photo of it today? If they rent the house, if the roof is too old, or if the photo shows a lot of shade, we don't go. We send a friendly message instead. If only the photo is missing, we still go. Everybody with a date gets a message the day before: \"We come tomorrow at ten. Is that still all right?\" We do this by hand, with a sheet, for one region.\n\nTHE NEW FACT\nThe visitors are paid for each visit. What stays: the person, the number, the three questions. What changes: I can't count on the visitors to tell us about bad visits, because they would earn less. And if they wrote down the reasons, I can't rely on them, so I call ten of these customers myself. So the check has to sit in the office, before the booking. And I'd raise it with the owner: \"As long as a wasted visit pays the same as a good one, nobody out there will help us to avoid it.\" That is their decision, not mine.\n\nBIGGEST RISK\nThe questions also scare away good customers. So I count both: wasted visits, and how many people stop during the call.\n\nCLOSE\n\"For the office, we ask three questions before each booking, in one region, for two weeks. The risk is losing good customers, so we count them too. If wasted visits fall from 50 to 30 in 100, we put the questions on the website.\"",
     "src": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
     "from": [
       "se-fde:sef-d02"
@@ -93,7 +93,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Thinks about fairness, and about parents who don't read messages.",
       "Closes with person, first version, biggest risk and next step."
     ],
-    "model": "SAY IT BACK\n\"You have places that nobody uses, and parents who wait for them. So the two don't meet. Is that the problem?\"\n\nFIRST QUESTIONS\nHow many places does a class have, and how many children are in the water? Nobody knows. So I count first: one week, two pools, every class. I take: 10 places, 9 booked, 6 children there.\nWhat happens when a child doesn't come? Nothing.\nHow old is the list? Some names are two years old.\n\nPERSON AND NUMBER\nThe person who fills the classes. The number: empty places per class. Today it is 4 of 10.\n\nTODAY\nA parent signs up, waits, gets a letter with a place, and the course runs for ten weeks. After week two, some children stop coming. Their places stay empty for eight weeks. That is the weak step. The list is the second one: letters go to families who no longer need a place.\n\nFIRST VERSION, TWO WEEKS\nTwo things, both by hand. One: a message to everyone on the list of two pools, \"Do you still want a place? Answer yes or no.\" Two: when a child is missing twice, somebody calls. If the family has stopped, the place goes to the next child on the list, also in the middle of the course.\n\nLEFT OUT\nA booking system, new teachers, new pools.\n\nBIGGEST RISK\nTeachers may not want new children in week four. I'd ask two of them on the first day, and start with the classes where it matters least.\n\nFAIRNESS\nSome parents don't read text messages. So nobody leaves the list because of silence. After two messages, somebody calls.\n\nCLOSE\n\"For the person who fills the classes, we clean the list and give away places that are empty for two weeks, in two pools. The risk is the teachers, so I talk to two of them first. In a month we count the empty places again.\"",
+    "model": "SAY IT BACK\n\"You have places that nobody uses, and parents who wait for them. So the two don't meet. Is that the problem?\"\n\nFIRST QUESTIONS\nWhen do you walk through the building? (At ten in the morning.) Then no class may be planned at that hour, so I look only at class times.\nHow many places does a class have, and how many children are in the water? Nobody knows. So I count first: one week, two pools, every class. I take: 10 places, 9 booked, 6 children there.\nWhat happens when a child doesn't come? Nothing.\nHow old is the list? Some names are two years old.\n\nPERSON AND NUMBER\nThe person who fills the classes. The number: empty places per class. Today it is 4 of 10.\n\nTODAY\nA parent signs up, waits, gets a letter with a place, and the course runs for ten weeks. After week two, some children stop coming. Their places stay empty for eight weeks. That is the weak step. The list is the second one: letters go to families who no longer need a place.\n\nFIRST VERSION, TWO WEEKS\nTwo things, both by hand. One: a message to everyone on the list of two pools, \"Do you still want a place? Answer yes or no.\" Two: when a child is missing twice, somebody calls. If the family has stopped, the place goes to the next child on the list, also in the middle of the course.\n\nLEFT OUT\nA booking system, new teachers, new pools.\n\nBIGGEST RISK\nTeachers may not want new children in week four. I'd ask two of them on the first day, and start with the classes where it matters least.\n\nFAIRNESS\nSome parents don't read text messages. So nobody leaves the list because of silence. After two messages, somebody calls.\n\nCLOSE\n\"For the person who fills the classes, we clean the list and give away places that are empty for two weeks, in two pools. The risk is the teachers, so I talk to two of them first. In a month we count the empty places again.\"",
     "src": "https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/",
     "from": [
       "se-fde:sef-d03"
@@ -120,6 +120,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Asks how many calls there are, what share is about parts, and what a wrong part costs.",
       "Looks at real calls or messages before choosing a solution.",
       "Finds the hard step: knowing which part it is, not sending it.",
+      "Asks why the parts are missing in the first place, and who could stop that.",
       "The first version leaves the decision to a person, and saves that person time.",
       "Separates the work: a model reads the message or photo, and plain code checks the stock, the price and the limits.",
       "Says when a person takes over, for example with safety problems, several parts, or doubt.",
@@ -127,10 +128,79 @@ window.SCEN = (window.SCEN || []).concat([
       "Thinks of misuse, such as someone who orders 50 free hinges.",
       "Closes with person, first version, biggest risk and next step."
     ],
-    "model": "SAY IT BACK\n\"People call because something small is missing or broken. You'd like them to get it without a call. How many calls is that?\" (I take: 260 a day, and 170 of them are about parts. One call takes seven minutes.)\n\nLOOK FIRST\nI listen to 30 calls. I take: finding out which part it is takes five of the seven minutes. \"The small round one on the left.\" Sending it takes one minute. So the hard step is naming the part.\n\nPERSON AND NUMBER\nThe person at the service phone. The number: minutes per parts call. A second number that must not get worse: wrong parts sent, today 6 in 100.\n\nFIRST VERSION, TWO WEEKS\nA page where people enter the product number and send a photo. The model suggests up to three parts, each with a picture from the assembly plan. A person at the service desk confirms one of them with a click. We start with the ten products that cause the most calls.\n\nWHO DOES WHAT\nThe model: reads the message and the photo, and suggests parts from the list of this product only.\nPlain code: checks that the part belongs to the product, that it is in stock, and the limit of parts per order.\nA person: confirms, and takes everything else.\n\nWHEN A PERSON TAKES OVER\nAnything about safety, such as a broken bed or a child's chair. More than three parts. No good suggestion. An angry customer.\n\nTEST\n100 real cases from last month, with the part that was sent in the end. 20 of them are odd: a dark photo, the wrong product number, two parts at once. The bar, agreed with the customer: the right part is among the three suggestions in 90 of 100 cases, and every safety case goes to a person. I show them every miss.\n\nLATER\nIf the first suggestion is confirmed in 98 of 100 cases for some products, those can go out without a click, up to 5 dollars.\n\nBIGGEST RISK\nThe parts lists are old. So I check 20 products against the warehouse on the first day.\n\nCLOSE\n\"For the people at the phone, we cut the five minutes that it takes to name the part, for ten products first. A person still confirms. The risk is old parts lists, so we check those first. After two weeks we compare the minutes per call and the wrong parts.\"",
+    "model": "SAY IT BACK\n\"People call because something small is missing or broken. You'd like them to get it without a call. How many calls is that?\" (I take: 260 a day, and 170 of them are about parts. One call takes seven minutes.) \"And what does a wrong part cost you?\" (I take: 14 dollars to send the right one, and often a second call.)\n\nLOOK FIRST\nI listen to 30 calls. I take: finding out which part it is takes five of the seven minutes. \"The small round one on the left.\" Sending it takes one minute. So the hard step is naming the part.\n\nPERSON AND NUMBER\nThe person at the service phone. The number: staff minutes per request for a part, by phone or by page. Today it is seven. A second number that must not get worse: wrong parts sent, today 6 in 100.\n\nFIRST VERSION, TWO WEEKS\nA page where people enter the product number and send a photo. The model suggests up to three parts, each with a picture from the assembly plan. A person at the service desk confirms one of them with a click. We start with the ten products that cause the most calls.\n\nWHO DOES WHAT\nThe model: reads the message and the photo, and suggests parts from the list of this product only.\nPlain code: checks that the part belongs to the product, that it is in stock, what it costs, and the limit of parts per order.\nA person: confirms, and takes everything else.\n\nWHEN A PERSON TAKES OVER\nAnything about safety, such as a broken bed or a child's chair. More than three parts. No good suggestion. An angry customer.\n\nTEST\nIn the first week the phone team asks callers for a photo, and writes down which part solved the problem. That gives us 100 real cases. I add 20 odd ones: a dark photo, a wrong product number, two parts at once. The bar, agreed with the customer: the right part is among the three suggestions in 90 of 100 cases, and every safety case goes to a person. I show them every miss.\n\nLATER\nIf the first suggestion is confirmed in 98 of 100 cases for some products, those can go out without a click, up to 5 dollars.\n\nLEFT OUT\nWhy the parts are missing at all. I give the list of the ten products to the people who pack the boxes. That may bring more than any agent.\n\nBIGGEST RISK\nThe parts lists are old. So I check 20 products against the warehouse on the first day.\n\nCLOSE\n\"For the people at the phone, we cut the five minutes that it takes to name the part, for ten products first. A person still confirms. The risk is old parts lists, so we check those first. After two weeks we compare the staff minutes per request and the wrong parts.\"",
     "src": "https://www.anthropic.com/research/building-effective-agents",
     "from": [
       "se-fde:sef-d04"
+    ]
+  },
+  {
+    "id": "sef-d05",
+    "type": "design",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "decomp"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "The radio archive in the cellar",
+    "area": "A design with a date and a budget",
+    "scenario": "A radio station keeps 40 years of recordings on disks in its cellar. The house is sold, and it has to be empty in eight months. The station says: \"Move us to the cloud. We can spend 3,000 dollars a month.\"\n\nTake 45 minutes. Ask first, then draw. Say what you move and in which order, what it costs each month, what could go wrong, and what you do in the first two weeks. Check your plan against the date and the budget with the numbers below. All numbers are made up.",
+    "exhibit": "Recordings              600 TB, and 20 TB more each year\n  used every week        30 TB\n  used a few times       90 TB\n  hardly ever used      480 TB\nInternet line           1 Gbit/s, half of it is free\nTeam                    2 people in IT\n\nPrice for 1 TB          keep, per month    read it back    wait\nFast storage                  $23               $0         none\nSlow storage                   $4              $30         none\nDeep archive                   $1              $20         12 hours",
+    "minutes": 45,
+    "checks": [
+      "Asks what has to work on the day after the move, and which recordings exist only once.",
+      "Works out how long the copy takes over the line, and compares it with the eight months.",
+      "Works out the cost of the simple plan, sees that it is over the budget, and changes the plan.",
+      "Divides the recordings by how often they are used, and says what somebody waits for the rare ones.",
+      "Moves something small first, with real users.",
+      "Keeps every old disk until the number of files and their checksums match.",
+      "Names what is more than storage: search, who may see what, a backup, and who looks after it.",
+      "Has a second way if the line is too slow, such as sending disks.",
+      "Closes with the date, the cost, the biggest risk and the next step."
+    ],
+    "model": "ASK FIRST\n1. What must work on the day after you move out? (I take: people must find and hear everything from the last two years, at once.)\n2. Who needs the old recordings, and how fast? (Journalists, a few times a week. Tomorrow is fine.)\n3. Which recordings exist only once? (All of them. There is no second copy.)\n4. Who holds the rights, and may a copy leave the country? (The station holds them. The copy has to stay in the country.)\n5. How do people find a recording today? (With a list on an old computer. One person knows it well.)\n6. What do you pay today? (4,100 dollars a month, with the rent for the cellar.)\n\nTHE DATE\n600 TB over half of a 1 Gbit line: that is 0.5 billion bits a second. 600 TB are 4,800,000 billion bits, so it takes 9.6 million seconds. That is 111 days, if the line never stops. In real life I plan with about 160 days, more than five of the eight months. So it fits, but only if we start in the first month. We can't lose a second try.\n\nTHE COST\nEverything in fast storage: 600 x 23 = 13,800 dollars a month. Far too much.\nDivided by use: 30 x 23 = 690, 90 x 4 = 360, 480 x 1 = 480. Together 1,530 dollars a month. That leaves about 1,400 for search, a second copy of the most important part, and reading back. If the journalists read 5 TB a month from the deep archive, that is another 100 dollars.\n\nTHE PLAN\nFirst the 30 TB that people use every week. That takes about six days, and real users can try it in the first month. Then the 90 TB, about 17 days. Then the 480 TB. They take the longest, about 90 days, and nobody misses them in the meantime. Each disk is copied, the files are counted, and the checksums are compared. Only then may the disk leave the cellar.\nNew recordings go to fast storage, and move on by themselves after six months.\nThe old list moves too, with one search page for all three places. It says how long you'll wait.\n\nTHE FIRST TWO WEEKS\nCopy 1 TB from the oldest disks and 1 TB from the newest. That tells us the true speed, and how many old disks can't be read any more.\n\nBIGGEST RISK\nOld disks that fail while we read them, and there is no second copy. So the oldest disks go first within each group. The second risk is the line. If the test is slower than planned, we send the 480 TB on disks by courier.\n\nLEFT OUT\nTurning speech into text, and a page for the public. Both are good ideas for later.\n\nCLOSE\n\"You'll be out in time if we start this month. It costs about 1,500 dollars a month for the recordings, half of your budget, because old ones take a night to come back. The biggest risk is old disks, so we test two of them this week. May I sit down with the person who knows the list on Thursday?\"",
+    "src": "https://docs.cloud.google.com/architecture/migration-to-google-cloud-transferring-your-large-datasets",
+    "from": [
+      "se-fde:sef-d05"
+    ]
+  },
+  {
+    "id": "sef-d06",
+    "type": "design",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "decomp",
+      "cs"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "title": "Eight wishes and two weeks",
+    "area": "A list that is too long",
+    "scenario": "You lead a project at a company with 35 bicycle shops. The customer sends a list with eight wishes and writes: \"We need all of this in two weeks.\" Your team has two people. After meetings, each of them has eight days for this work.\n\nTake 30 minutes. Say what you do, in which order, who does it, and what you don't do. Then say it to the customer in one minute.",
+    "exhibit": "    Wish                                         Days   Who asks     What you know\nA   Repair orders vanish when two people edit      3    shops        12 times last month\nB   New logo on the start page                     2    marketing    trade fair on day 12\nC   Export of all sales for the tax adviser        2    finance      due on day 9\nD   Forecast of spare parts with AI               10    the owner    \"very important\"\nE   Log in with the company account                4    IT           a rule from next quarter\nF   Text message when a bicycle is ready           3    shops        300 calls a day about this\nG   Dark mode                                      1    one shop     nothing else\nH   Connect the new card reader                    4    finance      the reader isn't here yet",
+    "minutes": 30,
+    "checks": [
+      "Adds up the days before choosing, and compares them with what the team has.",
+      "Keeps some days free for surprises.",
+      "Puts the lost data first, and the fixed dates next.",
+      "Asks the owner what the forecast is for, and doesn't put it first or last without asking.",
+      "Sees that one wish can't start yet, and says who can change that.",
+      "Says no or not now in plain words, with a reason.",
+      "Names what moves first if something takes longer.",
+      "Everybody who asked gets an answer, also those who have to wait.",
+      "The minute for the customer has no letters and no list of days."
+    ],
+    "model": "FIRST THE SUM\nThe list has 29 days. Two people with eight days each have 16. So about half of it fits, and I want two days free for surprises. That leaves 14.\n\nMY RULE\nFirst what does harm every day. Then what has a date that we can't move. Then what helps the most people for each day of work.\n\nWHAT WE DO\nA, 3 days. Orders vanish, and customers wait for bicycles that nobody knows about. This comes first.\nC, 2 days. The tax adviser needs it on day 9.\nF, 3 days. 300 calls a day in 35 shops. Nothing else on the list saves so much time.\nB, 2 days. Small, and the fair doesn't move.\nE, 4 days. The rule starts next quarter, so it is the first one to move if something takes longer.\nTogether 14 days.\n\nWHO, AND WHEN\nPerson one: A on days 1 to 3, then E on days 4 to 7.\nPerson two: C on days 1 and 2, then F on days 3 to 5, then B on days 6 and 7.\nBoth have one day left. C is ready long before day 9, and B before the fair.\n\nWHAT WE DON'T DO NOW\nD needs 10 days and has no question behind it yet. I call the owner before the plan goes out: \"What would you do differently if you had the forecast?\" If the answer is about parts that are often missing, a weekly list from the sales data may do for now, and that is a small job for the next two weeks.\nH can't start, because the reader isn't here. I ask finance for the date, and we plan it for the week after that.\nG helps one shop. I write to them and say no for now.\n\nBIGGEST RISK\nA is harder than it looks, because faults like this are hard to repeat. So if we can't make it happen on purpose by the end of day 1, person two helps, and E waits.\n\nONE MINUTE FOR THE CUSTOMER\n\"Your list is about twice as long as two weeks. So here's what I suggest. First we stop the repair orders from vanishing. In the same week, your tax adviser gets the export, a week before it's due. Then customers get a text message when their bicycle is ready, because your shops take 300 calls a day about that. The new logo is there before the fair, and we start on the login. The card reader waits until you have it. I'd like to talk about the forecast with the owner this week, before we build anything. Is there something on the list that would hurt you more than I think?\"",
+    "src": "https://www.gov.uk/service-manual/agile-delivery/deciding-on-priorities",
+    "from": [
+      "se-fde:sef-d06"
     ]
   },
   {
@@ -146,10 +216,10 @@ window.SCEN = (window.SCEN || []).concat([
     "imp": {
       "solutions": "more"
     },
-    "title": "Every new customer is created twice",
+    "title": "Some new customers are created twice",
     "area": "Connecting two systems",
     "scenario": "A customer's shop sends your service a message for each new customer. Since the new address check went live, some customers appear twice. Your colleague suspects the shop. You have the log of both sides.",
-    "exhibit": "shop:     10:00:00  sent    ev_501  Lopez Tools\nshop:     10:00:10  no answer after 10 s, will send again\nshop:     10:01:10  sent    ev_501  Lopez Tools\n\nyour app: 10:00:00  received ev_501\nyour app: 10:00:01  address check started\nyour app: 10:00:12  customer created, answered 200\nyour app: 10:01:10  received ev_501\nyour app: 10:01:22  customer created, answered 200",
+    "exhibit": "shop:     10:00:00  sent    ev_501  Lopez Tools\nshop:     10:00:10  no answer after 10 s, will send again\nshop:     10:01:10  sent    ev_501  Lopez Tools\nshop:     10:01:12  got 200\n\nyour app: 10:00:00  received ev_501\nyour app: 10:00:01  address check started\nyour app: 10:00:12  customer created, answered 200\nyour app: 10:01:10  received ev_501\nyour app: 10:01:12  customer created, answered 200",
     "options": [
       {
         "t": "The shop has a fault, because it sends the same message twice. Ask them to send each message only once, and to wait for your answer before the next one.",
@@ -160,8 +230,8 @@ window.SCEN = (window.SCEN || []).concat([
         "why": "Wrong. The log shows them one after the other, more than a minute apart. Nothing ran at the same time."
       },
       {
-        "t": "Your app answers too late, and it doesn't notice repeats. Answer at once, check later, and skip an ID that was handled before.",
-        "why": "Right. The answer came after 12 seconds, and the shop waits 10. Both changes are needed: a fast answer makes repeats rare, and remembering `ev_501` makes them harmless."
+        "t": "Your app answers too late, and it doesn't notice repeats. Save the message, answer at once, check later, and skip an ID that was handled before.",
+        "why": "Right. The first answer came after 12 seconds, and the shop waits 10. A fast answer makes repeats rare. Remembering `ev_501` makes them harmless. Do both."
       },
       {
         "t": "The address check is too slow. Take it out, or move it to a faster server, and the double customers will be gone.",
@@ -197,7 +267,7 @@ window.SCEN = (window.SCEN || []).concat([
       },
       {
         "t": "The script also cuts inside the quotation marks. Read the file with Python's `csv` module.",
-        "why": "Right. `split(\",\")` finds four pieces in row 4410. The `csv` module knows the rules for quotation marks and gives `['4410', 'Baker, Tom', 'Reston']`."
+        "why": "Right. `split(\",\")` finds four pieces in row 4410. The `csv` module knows the rules for quotation marks and gives `['4410', 'Baker, Tom', 'Reston']`. The first 4,409 customers are saved already, so check before the next run that they don't come in twice."
       },
       {
         "t": "Put a `try` around the line and go on with the next row when there is an error, so that one bad row doesn't stop the import.",
@@ -241,7 +311,7 @@ window.SCEN = (window.SCEN || []).concat([
       },
       {
         "t": "The network was slow last night. Run the job again now, and the missing orders will come through.",
-        "why": "Wrong. The same 307 orders would fail again, and nobody would hear about it again."
+        "why": "Wrong. The code hides the reason, so you're guessing. A second run may also save the other 3,693 orders twice. Find out first why these 307 failed."
       },
       {
         "t": "4,000 is not the real number of orders. The counter starts in the wrong place, so nothing is missing at all.",
@@ -281,7 +351,7 @@ window.SCEN = (window.SCEN || []).concat([
       },
       {
         "t": "The model is too small to tell the two years apart. A larger one, with more room for documents, would have known that the 2026 price is the valid one.",
-        "why": "Wrong. The model repeated exactly what was in the document that it received. A larger one would do the same."
+        "why": "Wrong. Both lists reach the model, and nothing says which one is valid. A larger model may guess better, but it is still a guess."
       },
       {
         "t": "Tell the model in its instructions to always give the correct price, and to check it twice before it answers.",
@@ -335,7 +405,7 @@ window.SCEN = (window.SCEN || []).concat([
       },
       {
         "t": "Describe a first version for this one step.",
-        "why": "It comes at about half time. It rests on everything before it."
+        "why": "It comes after about half of the time. It rests on everything before it."
       }
     ],
     "e": "Say it back, person, number, steps, weak step, first version. If you name the first version earlier, you solve your own idea of the problem. If you name it much later, no time is left to test it.",
@@ -419,7 +489,7 @@ window.SCEN = (window.SCEN || []).concat([
       },
       {
         "label": "Gives the result with its number",
-        "re": "212( of |/| out of )214"
+        "re": "212( of | out of | ?/ ?)(the )?214"
       },
       {
         "label": "Says what happens to the two bookings without a room",
@@ -439,7 +509,7 @@ window.SCEN = (window.SCEN || []).concat([
       },
       {
         "label": "Says how you used AI, and that you checked it",
-        "re": "(AI|assistant).{0,200}(check|review|test|read)"
+        "re": "\\b(AI|assistant)\\b[\\s\\S]{0,200}\\b(checked|reviewed|verified|went through|I (also |then )?read)\\b|\\b(checked|reviewed|verified)\\b[\\s\\S]{0,120}\\b(AI|assistant)\\b"
       },
       {
         "label": "Length between 100 and 240 words",
@@ -452,8 +522,8 @@ window.SCEN = (window.SCEN || []).concat([
     "rubric": [
       "Could the reviewer run it after reading three lines?",
       "Is the limit easy to find, or is it hidden at the end of a long sentence?",
-      "Does every choice have a reason in the same sentence?",
-      "Would the hotel's manager understand the first two sentences?"
+      "Does every choice have its reason right next to it?",
+      "Would the hotel's manager understand the first sentence?"
     ],
     "model": "What it does: it reads the hotel's booking list and the cleaning plan, and writes one list of rooms for each cleaner.\n\nRun it: `python plan.py`. It needs only Python, and it uses the sample files in this folder.\n\nResult: 212 of 214 bookings are matched to a room. Two bookings have no room number. The script does not guess. It puts them in `open_questions.csv`, so that a person can look at them.\n\nWhat I chose: plain rules to divide the rooms, and not a solver. The hotel has nine cleaners, and the head of cleaning should be able to read the rules and change them.\n\nWhat I left out: a user page. A list on paper is enough for the first week.\n\nWhat it can't do: if a guest leaves later than planned, the script doesn't notice. This is what I'd do next, together with the front desk.\n\nTime: five hours. The task said four. The last hour went into the tests.\n\nAI: I used an assistant for the file reading and for a first draft of the tests. I read both line by line, and I changed two tests that would have passed with a wrong result.",
     "src": "https://github.com/Matic-Tribe-AB/matic-take-home-assignment",
@@ -483,11 +553,11 @@ window.SCEN = (window.SCEN || []).concat([
       },
       {
         "label": "Says what they get, with the time",
-        "re": "(6:00|6 ?am|6 a\\.m\\.|six)"
+        "re": "6:00|\\b6 ?am\\b|6 a\\.m\\.|\\bsix\\b|\\b6 in the morning|\\b(at|by) 6\\b"
       },
       {
         "label": "Limits it to one warehouse",
-        "re": "(one|first|main|your)( [a-z]+)? warehouse"
+        "re": "(one|1|single|first|your)( [a-z]+)? warehouse"
       },
       {
         "label": "Names what is left out",
@@ -507,7 +577,7 @@ window.SCEN = (window.SCEN || []).concat([
       },
       {
         "label": "Asks them to correct you",
-        "re": "(correct|wrong|miss(ed|ing)?|let me know)"
+        "re": "(please|let me know|tell me|did i).{0,60}(correct|wrong|miss)|correct me"
       },
       {
         "label": "Length between 100 and 220 words",
@@ -523,7 +593,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Does each task have one name and one day?",
       "Is the open question a real question, and not a hint?"
     ],
-    "model": "Subject: What we agreed today, and what changed\n\nHi Priya, hi Omar,\n\nThank you for the meeting. Here is what I took from it. Please correct me if something is wrong.\n\nWhat changed: the order system can send one file a night, so a live screen isn't possible today. Priya told us that she doesn't need one. She needs to know which orders are late before the trucks are loaded.\n\nWhat you'll get: a list of late orders by email, every working day at 6:00, for your main warehouse.\n\nNot included for now: the live screen, and the other two warehouses. We'll talk about them once the list has been useful for two weeks.\n\nWho does what:\n- Omar sends me a sample file by Thursday.\n- I show you both the first list next Tuesday at 10:00.\n\nOne open question: when an address is wrong, who can fix it, and where? Priya, could you name a person before Tuesday?\n\nBest regards,",
+    "model": "Subject: What we agreed today, and what changed\n\nHi Priya, hi Omar,\n\nThank you for the meeting. Here is what I took from it. Please correct me if something is wrong.\n\nWhat changed: the order system can send one file a night, so a live screen isn't possible today. Priya told us that she doesn't need one. She needs to know which orders are late before the trucks are loaded.\n\nWhat you'll get: a list of late orders by email, every working day at 6:00, for one warehouse. Priya, which one shall we start with?\n\nNot included for now: the live screen, and the other two warehouses.\n\nWho does what:\n- Omar sends me a sample file by Thursday.\n- I show you both the first list next Tuesday at 10:00.\n\nOne open question: when an address is wrong, who can fix it, and where? Priya, could you name a person before Tuesday?\n\nBest regards,",
     "src": "https://github.com/alexscottan/kong-ps-exercise",
     "from": [
       "se-fde:sef-w02"
@@ -563,7 +633,7 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "best": 0,
     "worst": 1,
-    "src": "https://www.kore1.com/sales-engineer-interview-questions/",
+    "src": "https://gitlab-com.gitlab.io/customer-success/solutions-architecture/sa-candidate-experience/panel_instructions/",
     "from": [
       "se-fde:sef-j01"
     ]
@@ -588,8 +658,8 @@ window.SCEN = (window.SCEN || []).concat([
         "why": "Least effective. You are now solving the smaller part of the problem, and you know it."
       },
       {
-        "t": "Say: \"Then repairs are the small part. I'll move to late returns.\" Keep the person and the number.",
-        "why": "Best. You use the new fact, you keep what still holds, and you show that you can let go of an idea."
+        "t": "Say: \"Then repairs are the small part. I'll move to late returns.\" Keep the goal, and check if the number still fits.",
+        "why": "Best. You use the new fact and keep what still holds. The goal is the same: more tools ready to rent. Say in one sentence if the person and the number still fit, because returns may be somebody else's work."
       },
       {
         "t": "Apologize for the lost time, and ask if you should start again.",
@@ -709,7 +779,7 @@ window.SCEN = (window.SCEN || []).concat([
       },
       {
         "t": "Ask the people who decide today: start the days on Monday, and keep nights on the old way until both tests pass.",
-        "why": "Best. The date stands for 90% of the work, the risk is named, and the people who answer for it decide. Give the two tests a name and a date, and get the yes in writing."
+        "why": "Best. The date stands for 90% of the work, the risk is named, and the people who answer for it decide. It works only if both ways can run side by side, and somebody hands over the open jobs at each change of shift. So ask that first. Give the two tests a name and a date, and get the yes in writing."
       },
       {
         "t": "Ask your engineers to work through the weekend on the two open tests, and decide on Sunday evening if you start.",
@@ -743,7 +813,7 @@ window.SCEN = (window.SCEN || []).concat([
     "options": [
       {
         "t": "Yes. 98% have arrived, and the rest can be typed in by hand next week.",
-        "why": "The missing 214 customers owe $33,250. For some of them, the first letter from the new system would be wrong."
+        "why": "214 customers would get no invoice. The totals differ by $33,250, and nobody has checked yet if that is exactly what these 214 owe."
       },
       {
         "t": "Not tonight. Ask the customer what to do with the two groups, then repeat the trial until both totals match.",
@@ -960,9 +1030,9 @@ window.SCEN = (window.SCEN || []).concat([
         "re": "> ?1|>= ?2"
       }
     ],
-    "model": "from collections import defaultdict\n\ndef repeats(people):\n    groups = defaultdict(list)\n    for id, phone in people:\n        digits = \"\".join(c for c in phone if c.isdigit())[-10:]\n        if len(digits) == 10:\n            groups[digits].append(id)\n    return [ids for ids in groups.values() if len(ids) > 1]",
+    "model": "from collections import defaultdict\n\ndef repeats(people):\n    groups = defaultdict(list)\n    for id, phone in people:\n        digits = \"\".join(c for c in phone if c.isdigit())\n        if len(digits) == 11 and digits[0] == \"1\":\n            digits = digits[1:]\n        if len(digits) == 10:\n            groups[digits].append(id)\n    return [ids for ids in groups.values() if len(ids) > 1]",
     "result": "people = [(1, \"(703) 555-0142\"), (2, \"571-555-0110\"), (3, \"+1 703 555 0142\"), (4, \"\"), (5, \"7035550142\"), (6, \"n/a\")]\nrepeats(people)              ->  [[1, 3, 5]]\nrepeats([(1, \"\"), (2, \"\")])  ->  []",
-    "e": "The pattern is \"a clean key\": things that belong together get the same key. The trap is the empty number. Without the check for ten digits, every patient without a phone would end up in one large group, as if they were one person. In a family, two real people can share a number, so the result is a list to look at, not to merge blindly.",
+    "e": "The pattern is \"a clean key\": things that belong together get the same key. The trap is the empty number. Without the check for ten digits, every patient without a phone would end up in one large group, as if they were one person. Taking the last ten digits looks shorter, but then 207-946-0958 and the British number +44 20 7946 0958 become one patient. In a family, two real people can share a number, so the result is a list to look at, not to merge blindly.",
     "rubric": [
       "Did you say aloud what you do with rows that have no number?",
       "Did you ask who decides if two rows really are one person?"
@@ -1210,7 +1280,7 @@ window.SCEN = (window.SCEN || []).concat([
     "level": "Medium",
     "title": "Old system, new system",
     "scenario": "After a move to a new system, you get two files with customer ids, both sorted, each larger than the memory of your computer. Write a Python function `compare(old, new)` that reads both only once and gives back `(\"missing\", id)` for ids that are only in the old one, and `(\"extra\", id)` for ids that are only in the new one, in order.",
-    "exhibit": "compare([1, 2, 4, 7], [2, 3, 4])  ->  [(\"missing\", 1), (\"extra\", 3), (\"missing\", 7)]\ncompare([], [5])                  ->  [(\"extra\", 5)]\ncompare([1, 2], [1, 2])           ->  []",
+    "exhibit": "list(compare([1, 2, 4, 7], [2, 3, 4]))  ->  [(\"missing\", 1), (\"extra\", 3), (\"missing\", 7)]\nlist(compare([], [5]))                  ->  [(\"extra\", 5)]\nlist(compare([1, 2], [1, 2]))           ->  []",
     "hint": "Look at the first id of each file. The smaller one can't come up in the other file any more.",
     "checks": [
       {
@@ -1235,7 +1305,7 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "model": "def compare(old, new):\n    old, new = iter(old), iter(new)\n    a, b = next(old, None), next(new, None)\n    while a is not None or b is not None:\n        if b is None or (a is not None and a < b):\n            yield \"missing\", a\n            a = next(old, None)\n        elif a is None or b < a:\n            yield \"extra\", b\n            b = next(new, None)\n        else:\n            a, b = next(old, None), next(new, None)",
-    "result": "compare([1, 2, 4, 7], [2, 3, 4])  ->  [(\"missing\", 1), (\"extra\", 3), (\"missing\", 7)]\ncompare([], [5])                  ->  [(\"extra\", 5)]\ncompare([1, 2], [1, 2])           ->  []",
+    "result": "list(compare([1, 2, 4, 7], [2, 3, 4]))  ->  [(\"missing\", 1), (\"extra\", 3), (\"missing\", 7)]\nlist(compare([], [5]))                  ->  [(\"extra\", 5)]\nlist(compare([1, 2], [1, 2]))           ->  []",
     "e": "The pattern is \"two positions in two sorted lists\". It needs memory for two ids only. If the files fit into memory, two sets and a minus sign do the same in one line, and you should say that first. Numbers sorted as text are a trap: as text, \"10\" comes before \"9\". Both files have to be sorted in the same way.",
     "rubric": [
       "Did you say that a set is the simpler answer for small files?",
@@ -1342,9 +1412,9 @@ window.SCEN = (window.SCEN || []).concat([
         "re": "\\{ ?stopped ?\\}|\\[ ?stopped ?\\]|(!=|==) ?stopped|discard\\(|remove\\("
       }
     ],
-    "model": "from collections import deque\n\ndef affected(uses, stopped):\n    used_by = {}\n    for system, needs in uses.items():\n        for need in needs:\n            used_by.setdefault(need, []).append(system)\n    hit, seen, queue = [], {stopped}, deque([stopped])\n    while queue:\n        for system in sorted(used_by.get(queue.popleft(), [])):\n            if system not in seen:\n                seen.add(system)\n                hit.append(system)\n                queue.append(system)\n    return hit",
+    "model": "def affected(uses, stopped):\n    used_by = {}\n    for system, needs in uses.items():\n        for need in needs:\n            used_by.setdefault(need, []).append(system)\n    hit, seen, level = [], {stopped}, [stopped]\n    while level:\n        level = sorted({s for name in level for s in used_by.get(name, [])} - seen)\n        seen.update(level)\n        hit += level\n    return hit",
     "result": "uses = {\"shop\": [\"prices\", \"login\"], \"app\": [\"shop\"], \"prices\": [\"db\"], \"login\": [\"db\"], \"report\": [\"db\", \"shop\"], \"wiki\": []}\naffected(uses, \"db\")                     ->  [\"login\", \"prices\", \"report\", \"shop\", \"app\"]\naffected(uses, \"wiki\")                   ->  []\naffected({\"a\": [\"b\"], \"b\": [\"a\"]}, \"a\")  ->  [\"b\"]",
-    "e": "The pattern is a walk through a graph, level by level (breadth-first search). The queue gives the nearest ones first. The set of visited systems is what makes it end: in the last example, two systems need each other. A small honest limit: the list is only as good as the customer's own notes, so compare it with the network traffic before anybody pulls a plug.",
+    "e": "The pattern is a walk through a graph, level by level (breadth-first search). Going level by level gives the nearest ones first, and sorting each whole level keeps A to Z. The set of visited systems is what makes it end: in the last example, two systems need each other. A small honest limit: the list is only as good as the customer's own notes, so compare it with the network traffic before anybody pulls a plug.",
     "rubric": [
       "Did you test two systems that need each other?",
       "Did you say how you'd find out that the list is complete?"
@@ -1371,7 +1441,7 @@ window.SCEN = (window.SCEN || []).concat([
     "area": "Python",
     "level": "Harder",
     "title": "In which order can the tables be loaded?",
-    "scenario": "Some tables need others to be there first, because their rows point to them. Write a Python function `load_order(needs)`. `needs` tells for each table which tables must be loaded before it. It returns the tables in an order that works, A to Z where there is a choice. If no order works, it raises a `ValueError` that names the tables that are left.",
+    "scenario": "Some tables need others to be there first, because their rows point to them. Write a Python function `load_order(needs)`. `needs` tells for each table which tables must be loaded before it. It returns the tables in an order that works. All tables that are ready at the same time are loaded together, A to Z. If no order works, it raises a `ValueError` that names the tables that are left.",
     "exhibit": "load_order({\"orders\": [\"customers\", \"shops\"], \"lines\": [\"orders\", \"items\"], \"customers\": [], \"shops\": [], \"items\": []})  ->  [\"customers\", \"items\", \"shops\", \"orders\", \"lines\"]\nload_order({})                                                                                                           ->  []",
     "hint": "Load what needs nothing. Cross it off for the others. Repeat, until nothing is left or nothing moves.",
     "checks": [

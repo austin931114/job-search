@@ -3,24 +3,25 @@
   var G = window.INTERVIEW.se;
 
   G.ideas = [
-    { imp: "more", t: "Ask before you show", d: "In a demo, a case or a design question, start with a question. A recruiter tells of one candidate whose code worked after 30 minutes. The answer was still no, because the task asked for questions first and this person went straight to the code. [[cresta]]" },
-    { imp: "more", t: "Rehearse the round you act out", d: "In a survey of 103 pre-sales managers, 81% used a demo exercise. One wrote that it drives the decision more than anything else, and that many people shine in the interview and then do badly in the demo. [[survey]] Eightfold saw the same. [[pslc]] So speak out loud more than you read." },
-    { imp: "more", t: "Two jobs, one family", d: "A solutions engineer helps win the customer's technical yes before the sale. A forward deployed engineer builds with the customer, mostly after it. Both are asked about customers. The forward deployed loop adds real coding and a vague problem to break down. [[tally firstround]]" },
-    { imp: "more", t: "Get the rounds in writing", d: "Rounds differ between teams at the same company. OpenAI says so on its own page. [[openai]] After the recruiter call, ask for each round's length, who is in it, what to prepare, and whether AI tools are allowed." },
-    { imp: "more", t: "Put the answer first", d: "Say the recommendation or the result in the first sentence. Then give the reason. Then stop, and let them ask for detail." },
-    { imp: "more", t: "Bring a number", d: "AWS asks for metrics or data in answers. [[aws_hire]] Give each story one number that changed, and say how it was measured. If nobody measured it, say what you would measure now." },
-    { imp: "more", t: "Raise your gap yourself", d: "In 34 of 76 candidate reports the answer was no, and 16 of those gave a clear reason. The most common one, 7 of 16, was a specific experience they did not have, such as pre-sales work or hands-on Linux. [[tally]] Find your gap in the posting. Name it early, with the closest thing you have done." },
-    { imp: "more", t: "\"I don't know\" has a second half", d: "Say what you know. Say what you think, and how sure you are. Then say who you will ask and when they will hear back. Bluffing is worse than a gap, above all about security. [[kore1]]" },
-    { imp: "more", t: "Show that you can take advice", d: "If they offer a practice run before the panel, take it. Eightfold saw it as a warning sign when people said no, and as a good sign when people took hard feedback well. [[pslc]] One hiring scorecard calls this the best single predictor of a good hire. [[scorecard]]" },
-    { imp: "more", t: "Say \"I\" for what you did", d: "An interviewer can only credit you with what you did yourself. Say \"I\" for your decisions and \"we\" for the team's. Before each interview, write down three decisions that were yours." },
-    { imp: "more", t: "Make it smaller, out loud", d: "Palantir's own advice is to deliver a working idea first and expand it afterwards. [[pal_open]] Say what the first version leaves out, and why that is safe." },
-    { imp: "more", t: "The customer is several people", d: "One person uses it, one pays, and one can say no. They want different things. Name each of them, and answer each in their own terms. One hiring guide gives its demo panel three parts to play: a technical evaluator, the person with the budget, and a skeptic. [[quota]]" },
-    { imp: "more", t: "Prepare three different \"why\" answers", d: "Why this kind of job, why this company, and why customers instead of a product team. They are three questions, so one answer does not cover them. Candidates at Stripe and Palantir say this was pressed hard. [[c_stripe ac_pal]]" },
-    { imp: "more", t: "Behavioral questions are everywhere", d: "A former AWS architect describes a loop where three of five rounds are behavioral. [[raj]] At Palantir they sit inside the technical rounds. [[ac_pal]] Have six real stories ready before the first call." },
-    { imp: "more", t: "A pilot needs an end", d: "Keep it to two to four weeks. Agree three or four written tests for success, one named person who judges them, and a date for the decision. [[kore1]] Without those it is a free trial that never ends." },
-    { imp: "more", t: "Rules on AI tools differ", d: "Google allows no AI tools in interviews. [[google]] Anthropic allows none in live interviews unless it says so. [[anth_ai]] Datadog bans them live, but runs AI coding interviews for some roles. [[dd_ai]] Sierra expects you to use them in its build round. [[sierra]] Ask every time." },
-    { imp: "less", t: "Working beats clever", d: "In a coding round or a take-home, get the simplest version running first. Then improve one thing at a time, so there is always something to show." },
-    { imp: "less", t: "Ask what the pay rests on", d: "Many solutions engineer jobs split pay into a base and a variable part. Ask for the split, what the variable part is tied to, and how many people reached it last year. [[psc_pay]]" }
+    { imp: "more", t: "Ask before you show", d: "Start a demo, a case or a design with a question. One candidate had working code after 30 minutes and still got a no, because the task called for questions first. [[cresta]]" },
+    { imp: "more", t: "Rehearse the round you act out", d: "About 81% of 103 pre-sales managers used a demo exercise. [[survey]] At Eightfold, people who had interviewed flawlessly often failed it. [[pslc]] So speak out loud more than you read." },
+    { imp: "more", t: "Two jobs, one family", d: "A solutions engineer wins the customer's technical yes before the sale. A forward deployed engineer builds with the customer, mostly after it, so those interviews often add code and a vague problem. [[tally firstround]]" },
+    { imp: "more", t: "Get the rounds in writing", d: "Rounds differ between teams at one company, as OpenAI says itself. [[openai]] Ask for the length, the people, what to prepare, and the rule on AI tools." },
+    { imp: "more", t: "Put the answer first", d: "Say the recommendation or the result in the first sentence. Then the reason. Then stop, and let them ask." },
+    { imp: "more", t: "Bring a number", d: "AWS asks for metrics or data in answers. [[aws_hire]] Give each story one number, and say how it was measured." },
+    { imp: "more", t: "Raise your gap yourself", d: "When people say why they got a no, a missing experience comes first: 7 of 17. [[tally]] Find your gap in the posting. Name it early, with the closest thing you have done." },
+    { imp: "more", t: "\"I don't know\" has a second half", d: "What you know, what you think and how sure you are, who you will ask, and when they will hear back. Bluffing is worse than a gap. [[kore1]]" },
+    { imp: "more", t: "Show that you can take advice", d: "Take every practice run they offer. At Eightfold, saying no is a warning sign. [[pslc]] One hiring scorecard calls this the best single predictor of a good hire. [[scorecard]]" },
+    { imp: "more", t: "Say \"I\" for what you did", d: "They can only credit you with what you did yourself. Before each interview, write down three decisions that were yours." },
+    { imp: "more", t: "Make it smaller, out loud", d: "Palantir's advice is a working idea first, and more afterwards. [[pal_open]] Say what the first version leaves out, and why that is safe." },
+    { imp: "more", t: "The customer is several people", d: "One uses it, one pays, and one can say no. Some demo panels play these parts. [[quota]] Answer each in their own terms." },
+    { imp: "more", t: "Prepare three different \"why\" answers", d: "Why this kind of job, why this company, and why customers. One answer does not cover all three. Stripe and Palantir press hard on it. [[c_stripe aced_fde]]" },
+    { imp: "more", t: "Behavioral questions are everywhere", d: "A former AWS architect counts three of five rounds as behavioral. [[raj]] At Palantir they sit inside the technical rounds. [[ac_pal]] Have six real stories ready." },
+    { imp: "more", t: "A pilot needs an end", d: "Two to four weeks, three or four written tests, one named judge, and a date for the decision. [[kore1]] Without them it is a free trial that never ends." },
+    { imp: "more", t: "Rules on AI tools differ", d: "Google allows none. [[google]] Anthropic and Snowflake allow none live or at home, unless they say so. [[anth_ai snow_ai]] Sierra wants its software engineers to use them. [[sierra]] Ask every time." },
+    { imp: "more", t: "Somebody senior will want to meet you", d: "34 of 54 jobs that print their steps have a talk with a founder or a leader. [[tally]] Bring one opinion about their product and one good question." },
+    { imp: "less", t: "Working beats clever", d: "In code or a take-home, get the simplest version running first. Then improve one thing at a time." },
+    { imp: "less", t: "Ask what the pay rests on", d: "Ask for the split between base and variable pay, what the variable part is tied to, and how many people reached it last year. [[psc_pay]]" }
   ];
 
   G.patternLines = [
@@ -30,23 +31,24 @@
   ];
 
   G.symptoms = [
-    { imp: "more", see: "\"Tell me about yourself.\"", check: "Can you be brief, and aim it at this job?", do: "Take 90 seconds. What you do, one result with a number, and why this job is next." },
-    { imp: "more", see: "\"Why us?\"", check: "Do you know the product, and will you stay?", do: "Name one thing you tried in the product, and one customer it helps." },
-    { imp: "more", see: "\"Demo anything you like.\"", check: "How you run a meeting. PostHog says it cares about how you deal with the customer, not what you demo.", s: "posthog", do: "Pick a product you know well. A day or two before, send the panel a made-up company and a role for each of them." },
-    { imp: "more", see: "\"We already use a competitor.\"", check: "Do you stay curious, or do you attack?", do: "Ask what works, what does not, and why they took this meeting." },
-    { imp: "more", see: "\"Can it do this?\"", check: "Are you honest, and do you look for the need behind the question?", do: "Say yes, no or partly first. Then ask what they need it for." },
-    { imp: "more", see: "\"How would you cut the wait at a clinic?\"", check: "Can you break a vague problem into parts?", do: "Ask which wait they mean, who feels it, and how it is measured today." },
-    { imp: "more", see: "\"How would you design this?\"", check: "Can you make decisions and explain what they cost? A list of products is not a design.", s: "exaws", do: "Ask about size, deadline, budget, and what they have today." },
-    { imp: "more", see: "\"What was your part in that?\"", check: "Did you do the work?", do: "Name one decision that was yours, and the option you turned down." },
-    { imp: "more", see: "\"What would you do differently?\"", check: "Do you learn from your own work?", do: "Name one real choice, what it cost, and what you do now instead." },
-    { imp: "more", see: "\"You have never done this job.\"", check: "Do you know your own gap?", do: "Agree. Name the closest thing you have done. Say what you are doing about the rest." },
-    { imp: "more", see: "\"What questions do you have for us?\"", check: "Are you already thinking about the work?", do: "Ask about the last deal or project that went badly, and why." },
-    { imp: "less", see: "\"Now suppose the data is wrong.\"", check: "Can you change the plan without starting again?", do: "Say what still holds, what changes, and what you would check first." },
-    { imp: "less", see: "\"Are you sure?\"", check: "Do you defend, give in, or check?", do: "Say how sure you are, and how you would test it in a minute." },
+    { imp: "more", see: "\"Tell me about yourself.\"", check: "Can you be brief, and aim it at this job?", do: "90 seconds: what you do, one result, why this job." },
+    { imp: "more", see: "\"Why us?\"", check: "Do you know the product, and will you stay?", do: "One thing you tried, and one customer it helps." },
+    { imp: "more", see: "\"Demo anything you like.\"", check: "How you deal with a customer. PostHog says that it does not care what you demo.", s: "posthog", do: "Pick a product you know well. Send the panel a made-up company, and a role for each person." },
+    { imp: "more", see: "\"We already use a competitor.\"", check: "Do you stay curious, or do you attack?", do: "Ask what works, what doesn't, and why they came." },
+    { imp: "more", see: "\"Can it do this?\"", check: "Are you honest? Do you look for the need behind it?", do: "Yes, no or partly first. Then ask what it is for." },
+    { imp: "more", see: "\"How would you cut the wait at a clinic?\"", check: "Can you break a vague problem into parts?", do: "Ask which wait, who feels it, how it is measured." },
+    { imp: "more", see: "\"How would you design this?\"", check: "Can you choose, and say what it costs? A list of products is not a design.", s: "exaws", do: "Ask about size, deadline, budget, and what they have today." },
+    { imp: "more", see: "\"What was your part in that?\"", check: "Did you do the work?", do: "One decision of yours, and the option you dropped." },
+    { imp: "more", see: "\"What would you do differently?\"", check: "Do you learn from your own work?", do: "One choice, what it cost, and what you do now." },
+    { imp: "more", see: "\"You have never done this job.\"", check: "Do you know your own gap?", do: "Agree. Name the closest thing you have done." },
+    { imp: "more", see: "\"What questions do you have for us?\"", check: "Are you already thinking about the work?", do: "Ask which deal or project went badly, and why." },
+    { imp: "less", see: "\"Now suppose the data is wrong.\"", check: "Can you change the plan without starting again?", do: "Say what still holds, and what you'd check first." },
+    { imp: "less", see: "\"Are you sure?\"", check: "Do you defend, give in, or check?", do: "Say how sure you are, and how you would test it." },
+    { imp: "less", see: "\"Didn't your last release fix that?\"", check: "Do you bluff about something you never heard of?", s: "kore1", do: "Say that you don't know it, and when you'll have checked." },
     { imp: "less", see: "Silence after your answer.", check: "Often nothing. Sometimes, whether you fill the gap with noise.", do: "Stop. Then ask, \"Does that answer it?\"" },
-    { imp: "less", see: "\"Just give me a price.\"", check: "Do you know what is yours to answer? Price usually belongs to the account executive.", s: "quotain", do: "Say who gives the price and when. Ask what they are comparing it with." },
-    { imp: "less", see: "\"Walk me through this code.\"", check: "How you read, not how fast.", do: "Say what goes in and what comes out before you read the middle." },
-    { imp: "less", see: "\"What pay do you expect?\"", check: "Do you fit their range?", do: "Ask for the range first, and for the split between base and variable pay." }
+    { imp: "less", see: "\"Just give me a price.\"", check: "Whose question is it? Usually the account executive's.", s: "quotain", do: "Say who gives the price and when. Ask what they are comparing it with." },
+    { imp: "less", see: "\"Walk me through this code.\"", check: "How you read, not how fast.", do: "Say what goes in and out first, then the middle." },
+    { imp: "less", see: "\"What pay do you expect?\"", check: "Do you fit their range?", do: "Ask for the range, and for the split of base and variable pay." }
   ];
 
   G.method = {
@@ -78,6 +80,6 @@
       "\"I haven't used that. Here is how I would find out today.\"",
       "\"Is that the part that matters to you, or should I look somewhere else?\""
     ],
-    tip: "Record one practice round. Count how long you talk before your first question. In a customer round, ask one within the first minute. A staffing firm that trains interviewers looks for exactly that. [[kore1]]"
+    tip: "Record one practice round. Count how long you talk before your first question. In a customer round, ask one within the first minute. A staffing firm that tells companies how to interview looks for exactly that. [[kore1]]"
   };
 })();

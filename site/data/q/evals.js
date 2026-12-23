@@ -15,8 +15,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A team wants to test its new support assistant. It plans to write 500 test cases first, and that will take two months. What do you suggest?",
     "o": [
-      "Do it as planned. With fewer than 500 cases, the result means nothing, and nobody will believe it",
-      "Start this week with 20 to 50 real cases that went wrong, and add more as you go",
+      "Do it as planned. With fewer than 500 cases, the result means nothing, and nobody in the company will believe it",
+      "Start this week with 20 to 50 real questions, first the ones that went wrong, and add more as you go",
       "Leave the tests out, and let the first customers report what is wrong",
       "Let a model invent 500 cases tonight, and start with those tomorrow"
     ],
@@ -28,7 +28,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A small set can't show small differences. But early on, the differences are large.",
       "",
       "Then customers find the mistakes, and nobody knows if a fix broke something else.",
-      "Invented cases are too tidy. They miss the odd things that real people write."
+      "Invented cases alone miss the odd things that real people write. Start with real ones. A model can write variants of them later, and a person checks those."
     ],
     "s": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
     "from": [
@@ -85,8 +85,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "It had no calls that the assistant should have handled alone",
       "It had only 60 calls, and for a result like this it needed at least 600",
-      "58 of 60 was too low, and they should have waited for 60",
-      "Real customers are harder to understand than test calls"
+      "58 of 60 was too low, and they should have waited until all 60 were right",
+      "Real customers are harder to understand than the calls in a test"
     ],
     "a": [
       0
@@ -151,10 +151,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A second model grades the answers of your assistant, and says that 95% are good. Customers complain every day. What do you do first?",
     "o": [
-      "Take a larger model as the judge, because it makes fewer mistakes",
+      "Take a larger model as the judge, because a larger one makes fewer mistakes",
       "Let two people who know the work grade 50 of the same answers, and compare",
       "Raise the goal from 95% to 99%, so that the team works harder",
-      "Trust the number, because a few customers always complain"
+      "Trust the number, because a few customers always complain, whatever a company does"
     ],
     "a": [
       1
@@ -186,7 +186,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "On a test with 60 questions, the old version gets 50 right and the new one gets 52. The team wants to announce the improvement. What do you say?",
     "o": [
       "\"Two more right answers are an improvement. Let's announce it today, and test again later.\"",
-      "\"Let's run the new version again, until it gets more than 52.\"",
+      "\"Let's run the new version a few more times, until it gets clearly more than 52 of the questions right.\"",
       "\"Two more could be luck. Let's read the questions where they differ, and add more.\"",
       "\"A test with 60 questions can never show a difference.\""
     ],
@@ -219,15 +219,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "You keep 80 cases that have always worked. After a change, 77 of them pass. New questions get better answers than before. What do you do now?",
     "o": [
-      "Read the three that broke, and decide, before you release the change",
+      "Run the three again, read the ones that still fail, and decide before you release the change",
       "Release it, because 96% is a very good result for an assistant like this one",
-      "Take the three cases out of the set, because they are old",
+      "Take the three cases out of the set, because they are old and the new answers are better",
       "Release it on Friday evening, when only a few people use it"
     ],
     "a": [
       0
     ],
-    "e": "This is a regression set. It asks one question: does everything that worked still work? So it should stay close to 100%, and three new failures mean that something broke. Perhaps it is harmless. But somebody has to read the three and decide.",
+    "e": "This is a regression set. It asks one question: does everything that worked still work? So it should stay close to 100%. Run the three a few times more, because one miss can be chance. If they keep failing, something broke. Perhaps it is harmless. But somebody has to read them and decide.",
     "w": [
       "",
       "For hard, new questions it would be. For cases that always worked, it is a warning.",
@@ -252,22 +252,22 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions": "more"
     },
     "q": "An assistant passes a question on to a person when it is not sure enough. The customer says: \"At most 2% of the answers that it gives alone may be wrong. Within that, it should answer as many as possible.\" Which setting do you suggest?",
-    "x": "Passes on     Answers alone     Wrong\nif below      (of 1,000)        among those\n\n0.5           800               40\n0.7           600               12\n0.9           300                3",
+    "x": "Passes on     Answers alone     Wrong\nif below      (of 1,000)        among those\n\n0.5           800               40\n0.7           600                5\n0.9           300                1",
     "o": [
-      "0.5, because it answers the most questions",
-      "0.7, because 12 of 600 is 2%, and it still answers 600",
+      "0.5, because it answers the most questions alone, and that is what they asked for",
+      "0.7, because 5 of 600 is less than 1%, and it still answers 600",
       "0.9, because it makes the fewest mistakes, and that is what the customer wants",
       "None of them, because all three are above 2%"
     ],
     "a": [
       1
     ],
-    "e": "0.5 has 40 wrong of 800, and that is 5%. 0.7 has 12 of 600, exactly 2%. 0.9 has 1%, but then people must answer 700 questions. The numbers come from one test, so check them with new questions before you promise 2%. Also ask what a wrong answer costs. The limit should come from there.",
+    "e": "0.5 has 40 wrong of 800, and that is 5%. 0.7 has 5 of 600. The true rate is then probably between 0.4% and 1.9%, so it keeps the limit with a little room. With 12 wrong of 600 you would be exactly at 2%, and the true rate could be 3.5%. 0.9 makes fewer mistakes, but then people must answer 700 questions. Also ask what a wrong answer costs. The limit should come from there.",
     "w": [
       "40 of 800 is 5%, more than twice the limit.",
       "",
       "It keeps the limit, but it answers only half as many as 0.7.",
-      "0.7 is at 2%, and 0.9 is at 1%."
+      "0.7 and 0.9 are both below 1%."
     ],
     "s": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
     "from": [
@@ -288,10 +288,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "One of your 40 test cases fails with every version, whatever you change. What do you check first?",
     "o": [
-      "If a larger and more expensive model can solve it",
+      "If a larger and more expensive model can solve it, and what that would cost",
       "If you can take it out without anybody noticing",
-      "If the instructions for the assistant are long enough",
-      "If the case itself is right: the question, the expected answer, and what the assistant wrote"
+      "If the instructions for the assistant are long and detailed enough",
+      "If the case itself is right: the question, the expected answer, and the check that compares them"
     ],
     "a": [
       3
@@ -356,15 +356,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "The new version gets 2 more of 100 questions right. Each answer costs three times as much, and takes 9 seconds and not 3. What do you do?",
     "o": [
-      "Take it, because more right answers are always better",
-      "Put all three numbers side by side, and ask the customer what matters for this task",
+      "Take it, because two more right answers are worth any price, and nobody minds six seconds more",
+      "Test with more questions. Then show all three numbers, and ask the customer what matters",
       "Keep the old one, because cheaper and faster is always better",
-      "Take it, and talk about the price with the customer when the first bill has arrived"
+      "Take it, and talk about the price with the customer as soon as the first bill has arrived"
     ],
     "a": [
       1
     ],
-    "e": "Right answers, time and cost belong in one table. For a legal question, two more right answers may be worth it. On the phone, nine seconds of silence are too long. If only some questions need the better version, send only those there. Anthropic's guide lists speed and cost per task next to the error rate, as things that a fixed set of test cases can track.",
+    "e": "First, 2 more of 100 can be luck. Test with more questions before anybody pays three times as much. If the gain is real, right answers, time and cost belong in one table. For a legal question, two more right answers of 100 may be worth it. On the phone, nine seconds of silence are too long. If only some questions need the better version, send only those there. Anthropic's guide lists speed and cost per task next to the error rate, as things that a fixed set of test cases can track.",
     "w": [
       "Not if the customer hangs up before the answer comes.",
       "",

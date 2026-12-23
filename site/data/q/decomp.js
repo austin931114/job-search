@@ -15,7 +15,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A ski resort says: \"The lines at our lifts are too long. Fix it.\" What is the best first answer?",
     "o": [
-      "\"I'd put a camera at every lift, and a screen in the valley that shows the waiting times.\"",
+      "\"I'd put a camera at every lift, and a large screen in the valley that shows the waiting times.\"",
       "\"How many lifts, guests, employees and computer systems do you have, and what is the budget?\"",
       "\"So guests wait too long. Is it all day, or only at some hours? And what does it cost you?\"",
       "\"Please send me all the data that you have. I'll look for patterns, and then I'll come back to you.\""
@@ -49,10 +49,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A chain of hardware stores says: \"We need a chatbot on our website.\" How do you start?",
     "o": [
-      "\"What can't your customers do on the website today? Do they want to know, for example, if a part is in the store?\"",
+      "\"What can't your customers do on the website today? What do they ask you on the phone?\"",
       "\"Which chatbots do you like on other websites? Then I know what style you have in mind.\"",
       "\"Should it run on your own servers or in the cloud? That decides nearly everything else.\"",
-      "\"No problem. We can have a first chatbot on your website within two weeks.\""
+      "\"No problem. We can have a first chatbot on your website within two weeks, and improve it later.\""
     ],
     "a": [
       0
@@ -84,9 +84,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "For the ski resort with the long lines, you plan a first version for two weeks. Which number tells you best if it worked?",
     "o": [
       "How satisfied the guests say they are in the big survey at the end of the season",
-      "Minutes in line at the three busiest lifts, on Saturdays from 10 to 12",
+      "Minutes in line at the three busiest lifts, on Saturdays from 10 to 12, counted in the same way",
       "How many guests opened the page with the waiting times",
-      "What the resort earned this winter, compared with last winter"
+      "What the resort earned this winter, compared with the same weeks of last winter"
     ],
     "a": [
       1
@@ -116,11 +116,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions": "more"
     },
     "q": "A tool rental company says: \"Our broken tools take too long to come back.\" You drew the steps together with them. Where do you look first?",
-    "x": "A drill on its way back to the shelf\n\nStep                  Work      Waiting before it\nReturn desk            5 min    none\nCheck by a mechanic   15 min    2 days\nOrder a spare part    10 min    1 day\nRepair                40 min    6 days\nCleaning              10 min    half a day",
+    "x": "A drill on its way back to the shelf\n\nStep                  Work      Waiting before it\nReturn desk            5 min    none\nCheck by a mechanic   15 min    2 days\nOrder a spare part    10 min    1 day\nRepair                40 min    6 days, until the part comes\nCleaning              10 min    half a day",
     "o": [
       "At the repair itself, because it is the longest piece of work in the whole process",
-      "At the check, because it comes early and holds up the rest",
-      "At all five steps a little, so that everybody gets some help",
+      "At the check, because it comes early and holds up everything that follows",
+      "At all five steps a little, so that everybody gets some help and nobody feels left out",
       "At the six days before the repair, when the drill waits for its part"
     ],
     "a": [
@@ -154,8 +154,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "A chatbot that answers every guest in all nine languages, day and night, without any waiting time",
       "Each new message is sorted by language, topic and urgency, and goes to the right person",
-      "A dashboard that shows the average answer time of each hotel, updated every hour",
-      "A new app for guests, with a chat window and a list of common questions"
+      "A dashboard that shows the average answer time of each hotel, updated every hour of the day",
+      "A new app for guests, with a chat window, a list of common questions and a map of the hotel"
     ],
     "a": [
       1
@@ -187,8 +187,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Halfway through your answer about the ski resort, the interviewer adds: \"By the way, the counters at the lifts send their data only once a day.\" What do you do?",
     "o": [
       "Say that nobody can solve this exercise with data that comes once a day",
-      "Go on with your plan, and mention the problem at the end",
-      "Say what stays, what no longer works, and what you would do now",
+      "Go on with your plan, and mention the problem at the end as something to solve later",
+      "Say what stays, what no longer works, and what you would do now with numbers from the day before",
       "Start again from the beginning, with a new plan"
     ],
     "a": [
@@ -228,7 +228,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "You need a number from before, or nobody will believe the number from after. One Saturday by hand is cheap, and it shows if the problem is as big as they say. GitLab asks for the same before a proof of value: a baseline, a target, and where the evidence comes from.",
+    "e": "You need a number from before, or nobody will believe the number from after. One Saturday by hand is cheap, and it shows if the problem is as big as they say. If it is, count at all three lifts on two or three Saturdays, because snow and holidays change the lines too. GitLab asks for the same before a proof of value: a baseline, a target, and where the evidence comes from.",
     "w": [
       "",
       "Missing data is normal. The problem is still there.",
@@ -358,14 +358,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "After your two weeks at the ski resort, the lines are 20% shorter. It also snowed less than before. How could you have known if your change was the reason?",
     "o": [
       "By asking the guests if they liked the new system",
-      "By waiting until the end of the season, to have more numbers",
-      "By changing only three lifts, and comparing them with three similar ones in the same weeks",
+      "By waiting until the end of the season, so that you have many more days to compare with each other",
+      "By counting before and after, also at three lifts in another valley that stay the same",
       "By comparing your two weeks with the same two weeks of last year, lift by lift and hour by hour"
     ],
     "a": [
       2
     ],
-    "e": "A simple before and after can't rule out that something else caused the change. If a similar group stays as it was, you see what would have happened anyway. The UK government's guide calls this a controlled before-and-after study.",
+    "e": "A simple before and after can't rule out that something else caused the change. If a similar group stays as it was, you see what would have happened anyway. The UK government's guide calls this a controlled before-and-after study. The other lifts must be far enough away. If your sign sends guests from lift A to lift B, the line at B changes because of you, and B is no longer a fair comparison.",
     "w": [
       "They can like it, and still wait as long as before.",
       "More numbers with the same problem. The weather stays mixed in.",
@@ -425,17 +425,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Two minutes are left in the round about the ski resort. What do you say last?",
     "o": [
-      "\"There are many more things that one could do here, such as cameras, prices and a new lift.\"",
-      "\"I'd need a lot more information before I could say anything definite about this.\"",
-      "\"That was all from my side. How did I do, and what would have been the right answer?\"",
-      "\"For guests at the three full lifts, we cut the Saturday wait. We start with counting and one sign. The biggest risk is that nobody follows the sign, so we test that first.\""
+      "\"There are many more things that one could do here, such as cameras, other prices, a new lift or an app.\"",
+      "\"I'd need a lot more information from them before I could say anything definite about this problem.\"",
+      "\"That was all from my side. How did I do, and what would have been the right answer to this problem?\"",
+      "\"For guests at three lifts: count first, then one sign. Nobody may follow it, so we test that.\""
     ],
     "a": [
       3
     ],
-    "e": "They write their notes right after this minute. One sentence each for the user, the first version, the biggest risk and the next step. It also shows that you can sum up a messy hour for a customer.",
+    "e": "This is the last thing that they hear from you. Name the user, the first version, the biggest risk and the next step, in two or three sentences. It also shows that you can sum up a messy hour for a customer.",
     "w": [
-      "It opens everything again. The last thing they remember is that you had no plan.",
+      "It opens everything again, and it sounds as if you had no plan.",
       "You had 45 minutes, and this sounds as if nothing had come out of them.",
       "They won't tell you, and you gave away your summary.",
       ""
@@ -460,10 +460,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A customer has three problems, and an hour of work costs 40 dollars. Which problem costs the most in a year?",
     "x": "A   400 cases a month,  5 minutes of work each\nB    30 cases a month,  4 hours of work each\nC     2 cases a year,   50,000 dollars of damage each",
     "o": [
-      "A, because it happens most often",
-      "B, because each case takes half a day",
-      "C, because each case is so expensive",
-      "All three cost about the same"
+      "A, because 400 cases a month are far more than the other two have",
+      "B, because 120 hours of work a month add up to more than the rest",
+      "C, because 2 cases a year cost more than A or B does",
+      "All three cost about the same, if you add everything up"
     ],
     "a": [
       2
@@ -475,7 +475,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "They are 16,000, 57,600 and 100,000 dollars a year."
     ],
-    "s": "https://www.gov.uk/service-manual/agile-delivery/deciding-on-priorities",
+    "s": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
     "from": [
       "se-fde:dec-14"
     ]

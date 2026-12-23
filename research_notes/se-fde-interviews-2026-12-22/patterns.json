@@ -1,27 +1,86 @@
 {
- "counted after cleaning": {
-  "Give demos": "\\bdemos?\\b|\\bdemoing\\b|\\bdemonstrations?\\b",
-  "Present or whiteboard": "\\bpresentations?\\b|\\bpresenting\\b|\\bpresent (to|complex|technical)\\b|whiteboard",
-  "Run discovery": "\\bdiscovery\\b",
-  "Proof of concept, proof of value or pilot": "\\bproofs?[- ]of[- ](concepts?|values?)\\b|\\bPOCs?\\b|\\bPOVs?\\b|\\bpilots?\\b",
-  "Objection handling": "\\bobjections?\\b",
-  "Technical win, close or validation": "technical (wins?|close|validation)\\b",
-  "MEDDIC or MEDDPICC": "\\bMEDD\\w+",
-  "BANT": "\\bBANT\\b",
-  "Python": "\\bpython\\b",
-  "SQL": "\\bSQL\\b",
-  "AWS, Azure or Google Cloud": "\\bAWS\\b|\\bAzure\\b|\\bGCP\\b|google cloud",
-  "LLMs, RAG or agents": "\\bLLMs?\\b|\\bRAG\\b|\\bagentic\\b|\\bagents?\\b|gen(erative)? ?ai",
-  "Evals": "\\bevals?\\b|evaluation (framework|harness|pipeline|system|suite|method|strateg)|model evaluation",
-  "Write or ship production code": "production[- ](grade |ready |quality |level )?(code|software)\\b|\\b(ship|ships|shipping|shipped|write|writes|writing) (?:[\\w/-]+,? ){0,4}code\\b",
-  "Scope work or break problems down": "\\bscoping\\b|\\bscoped\\b|\\bscope (and|out|the|a|an|new|projects?|solutions?|engagements?|use cases?|work|technical|requirements|customer|build|pilots?|potential|complex)\\b|decompos|\\bbreak(ing)? (?:[\\w/-]+,? ){0,4}down\\b",
-  "Ambiguity": "ambigu",
-  "Embed with, or work at, the customer": "\\bembed(ded|ding|s)?\\b[^.\\n]{0,70}\\b(customers?|clients?|partners?|users?)\\b|\\b(customer|client)('s|s')? (sites?|locations?|offices?|premises)|on-?site (with|at)\\b[^.\\n]{0,40}(customer|client|partner)",
-  "Travel": "\\btravel\\b",
-  "Clearance or US citizenship": "security clearance|\\bclearance\\b|TS/SCI|U\\.?S\\.? citizen",
-  "TypeScript, JavaScript or React": "typescript|javascript|\\breact\\b"
- },
- "counted on the full text": {
+ "note": "Sentences that an employer repeats in at least 60% of its postings, and that only describe the company, are left out before counting. Bullets and sentences with \"you\" always count.",
+ "patterns": {
+  "Give demos": {
+   "pattern": "\\bdemos?\\b|\\bdemoing\\b|\\bdemonstrations?\\b",
+   "ignore case": true
+  },
+  "Present or whiteboard": {
+   "pattern": "\\bpresentations?\\b|\\bpresenting\\b|\\bpresent (to|complex|technical)\\b|whiteboard",
+   "ignore case": true
+  },
+  "Run discovery": {
+   "pattern": "\\bdiscovery\\b",
+   "ignore case": true
+  },
+  "Proof of concept, proof of value or pilot": {
+   "pattern": "\\bproofs?[- ]of[- ](concepts?|values?)\\b|\\bPOCs?\\b|\\bPOVs?\\b|\\bpilots?\\b",
+   "ignore case": true
+  },
+  "Objection handling": {
+   "pattern": "\\bobjections?\\b",
+   "ignore case": true
+  },
+  "Technical win, close or validation": {
+   "pattern": "technical (wins?|close|validation)\\b",
+   "ignore case": true
+  },
+  "MEDDIC or MEDDPICC": {
+   "pattern": "\\bMEDD\\w+",
+   "ignore case": true
+  },
+  "BANT": {
+   "pattern": "\\bBANT\\b",
+   "ignore case": true
+  },
+  "Python": {
+   "pattern": "\\bpython\\b",
+   "ignore case": true
+  },
+  "SQL": {
+   "pattern": "\\bSQL\\b",
+   "ignore case": true
+  },
+  "AWS, Azure or Google Cloud": {
+   "pattern": "\\bAWS\\b|\\bAzure\\b|\\bGCP\\b|google cloud",
+   "ignore case": true
+  },
+  "LLMs, RAG or agents": {
+   "pattern": "\\bLLMs?\\b|\\bRAG\\b|\\bagentic\\b|\\bagents?\\b|gen(erative)? ?ai",
+   "ignore case": true
+  },
+  "Evals": {
+   "pattern": "\\bevals?\\b|evaluation (framework|harness|pipeline|system|suite|method|strateg)|model evaluation",
+   "ignore case": true
+  },
+  "Write or ship production code": {
+   "pattern": "production[- ](grade |ready |quality |level )?(code|software)\\b|\\b(ship|ships|shipping|shipped|write|writes|writing) (?:[\\w/-]+,? ){0,4}code\\b",
+   "ignore case": true
+  },
+  "Scope work or break problems down": {
+   "pattern": "\\bscoping\\b|\\bscoped\\b|\\bscope (and|out|the|a|an|new|projects?|solutions?|engagements?|use cases?|work|technical|requirements|customer|build|pilots?|potential|complex)\\b|decompos|\\bbreak(ing)? (?:[\\w/-]+,? ){0,4}down\\b",
+   "ignore case": true
+  },
+  "Ambiguity": {
+   "pattern": "ambigu",
+   "ignore case": true
+  },
+  "Embed with, or work at, the customer": {
+   "pattern": "\\bembed(ded|ding|s)?\\b[^.\\n]{0,70}\\b(customers?|clients?|partners?|users?)\\b|\\b(customer|client)('s|s')? (sites?|locations?|offices?|premises)|on-?site (with|at)\\b[^.\\n]{0,40}(customer|client|partner)",
+   "ignore case": true
+  },
+  "Travel": {
+   "pattern": "\\btravel\\b",
+   "ignore case": true
+  },
+  "Clearance or US citizenship": {
+   "pattern": "security clearance|\\bclearance\\b|TS/SCI|U\\.?S\\.? citizen",
+   "ignore case": true
+  },
+  "TypeScript, JavaScript or React": {
+   "pattern": "typescript|javascript|\\breact\\b",
+   "ignore case": true
+  },
   "RFP or RFI": {
    "pattern": "\\bRFPs?\\b|\\bRFIs?\\b|requests? for proposals?",
    "ignore case": false
@@ -31,11 +90,7 @@
    "ignore case": true
   },
   "works with account executives": {
-   "pattern": "account executives?|\\bAEs?\\b",
-   "ignore case": false
-  },
-  "competitors in the deal": {
-   "pattern": "competitive (landscape|positioning|scenarios?|evaluations?|deals?|intelligence|analysis|situations?|differentiat\\w+|technical|offerings?|bake)|against (the )?compet\\w+|\\bcompetitors?\\b",
+   "pattern": "account executives?\\b|(?-i:\\bAEs?\\b)",
    "ignore case": true
   },
   "whiteboard": {
@@ -90,16 +145,40 @@
    "pattern": "\\bdocumentation\\b|runbooks?|playbooks?|reusable",
    "ignore case": true
   },
-  "scope or prioritize": {
-   "pattern": "\\bscop(e|ing)\\b|prioriti[sz]\\w+",
+  "competitors or competitive deals": {
+   "pattern": "competitive (landscape|positioning|scenarios?|evaluations?|deals?|intelligence|analysis|situations?|differentiat\\w+|technical|offerings?|bake)|against (the )?compet\\w+|\\bcompetitors?\\b",
+   "ignore case": true
+  },
+  "the word competitor": {
+   "pattern": "\\bcompetitors?\\b",
    "ignore case": true
   },
   "business value, ROI, total cost or similar words": {
    "pattern": "business case|\\bROI\\b|return on investment|\\bTCO\\b|total cost of ownership|quantif(y|ied|ying) (the )?(value|impact|business)|value (assessment|engineering|realization)|business value",
    "ignore case": true
   },
-  "business case": {
+  "the words business case": {
    "pattern": "business case",
+   "ignore case": true
+  },
+  "production": {
+   "pattern": "\\bproduction\\b",
+   "ignore case": true
+  },
+  "the word code": {
+   "pattern": "\\bcod(e|ing)\\b",
+   "ignore case": true
+  },
+  "prototype": {
+   "pattern": "prototyp\\w+",
+   "ignore case": true
+  },
+  "prospects": {
+   "pattern": "\\bprospects?\\b",
+   "ignore case": true
+  },
+  "on-site": {
+   "pattern": "\\bon-?site\\b",
    "ignore case": true
   }
  }

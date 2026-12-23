@@ -38,7 +38,7 @@
           id: "sq-s3",
           imp: "more",
           q: "Tell me about something that went wrong because of you.",
-          a: "I [the mistake, in plain words], and it cost [who] [what it cost]. It was during [the project], and I was the one who had to [your task]. I had assumed that [the wrong assumption], and I didn't check it, because [the honest reason, such as the date or because it had always been so]. We noticed when [how it came out]. The first thing I did was to tell [who], on the same day, before I had the full answer. I said what was wrong, who was affected, and when they'd hear from me again. Then I [the repair], and [how long it took]. After that I changed one thing for good: [the check, the test or the habit]. It has already caught [something] since then. Looking back, the mistake itself was small. What would have made it big is waiting two days to say it.",
+          a: "I [the mistake, in plain words], and it cost [who] [what it cost]. It was during [the project], and I was the one who had to [your task]. I had assumed that [the wrong assumption], and I didn't check it, because [the honest reason, such as the date or because it had always been so]. We noticed when [how it came out]. The first thing I did was to tell [who], on the same day, before I had the full answer. I said what was wrong, who was affected, and when they'd hear from me again. Then I [the repair], and [how long it took]. After that I changed one thing for good: [the check, the test or the habit]. It has already caught [something] since then. Telling them the same day kept the damage small. Two days later, it would have been a different story.",
           basis: "frame",
           own: "Choose a real mistake with a cost. \"I worked too hard\" ends the conversation. Keep the repair shorter than the lesson.",
           s: "scorecard ashby"
@@ -87,6 +87,15 @@
           basis: "frame",
           own: "Say what you did not know. If you were sure all along, it is a different story.",
           s: "aws_hire"
+        },
+        {
+          id: "sq-s9",
+          imp: "more",
+          q: "Tell me about a customer, a deal or a project that you lost.",
+          a: "We lost [the customer, the project or the vote], and I think I know the moment it happened. It was [the moment]. [Who] had to decide between us and [the other option]. On paper we looked good, because [the test, the demo or the numbers] had gone well. But in [which meeting], [who] asked [the question], and I answered [how you answered]. I took it for a detail. For them it was [what it really meant]. Some days later they told us that they'd go with [the other option], because [their reason, in their words]. I called [who] and asked what we could have done differently. They said [the honest answer]. My part in it was [your part]. The part that nobody could change was [such as the price, or a new boss]. Since then I ask one question early: \"Who could still say no, and why?\" In [the next case], that question showed me [what it showed], and [how that one ended]. I'd rather hear a no in the first week than in the eighth.",
+          basis: "frame",
+          own: "Databricks asks for deals that you won and lost. If you never sold anything, use a tool that your team did not choose, a project that was stopped, or a proposal that lost. Say it in the first sentence.",
+          s: "dbx_pdf quota kore1"
         }
       ]
     },
@@ -132,7 +141,7 @@
           id: "sq-v4",
           imp: "more",
           q: "A bank says: \"We get 5,000 customer emails a day. Do something with AI.\"",
-          a: "\"Let me ask what hurts first. Is it the cost, the time until customers get an answer, or wrong answers?\" Say it's time: two days until a reply. My person is the team lead who sorts the emails every morning, and my number is hours until the first useful reply. Next I ask to see a hundred real emails, with the names removed, and I sort them by hand with that lead. I'd expect that a few kinds make up most of it. Say a third are \"Where is my card?\" Now I look at the path of one such email. If it waits a day only to be sorted, then sorting is the weak step, not writing. So the first version reads each email, puts it into one of six groups, and gives the clear ones to the right team at once. No email is answered by a machine yet. A person checks 200 of them, and we need at least 95 out of 100 in the right group. Complaints and anything about fraud always go to a person. Only then comes step two, a draft reply for the card question that a person sends. I'd leave out answering without a person until we have a month of numbers.",
+          a: "\"Let me ask what hurts first. Is it the cost, the time until customers get an answer, or wrong answers?\" Say it's time: two days until a reply. My person is the lead of the team that sorts the emails, and my number is hours until the first useful reply. Next I ask to see a hundred real emails, with the names removed, and I sort them by hand with that lead. I'd expect that a few kinds make up most of it. Say a third are \"Where is my card?\" Now I look at the path of one such email. If it waits a day only to be sorted, then sorting is the weak step, not writing. So the first version reads each email, puts it into one of six groups, and gives the clear ones to the right team at once. No email is answered by a machine yet. A person checks 200 of them, and we need at least 95 out of 100 in the right group. Complaints and anything about fraud always go to a person. Only then comes step two, a draft reply for the card question that a person sends. I'd leave out answering without a person until we have a month of numbers.",
           basis: "sample",
           s: "agents evals"
         },
@@ -140,7 +149,7 @@
           id: "sq-v5",
           imp: "more",
           q: "A food company says: \"Our trucks reach the supermarkets late.\"",
-          a: "\"Late compared with what? And what happens at the supermarket when a truck is late?\" I ask the second one because it tells me what late costs. Say the store has a two-hour window, and after that the truck has to come back the next day. So my number is missed windows per week, not minutes. My person is the dispatcher, who plans at five in the morning. Then I follow one late truck through its day: loading, leaving, driving, waiting at the store. I ask for times at each point for one week. Trucks usually have GPS, so driving is known, but loading often isn't. Suppose we find that a third of them leave 40 minutes late, because the frozen goods come last. Then a better route planner wouldn't help at all. The first version is a screen for the loading area. It lists the trucks by the tightest window, so the right one is loaded first. A shared list on a tablet would do for two weeks. If missed windows fall, we build it properly. If they don't, I was wrong about the cause, and we've lost two weeks and not a year. What I leave out is live traffic, until I know that the road is the problem.",
+          a: "\"Late compared with what? And what happens at the supermarket when a truck is late?\" I ask the second one because it tells me what late costs. Say the store has a two-hour window, and after that the truck has to come back the next day. So my number is missed windows per week, not minutes. My person is the dispatcher, who plans at five in the morning. Then I follow one late truck through its day: loading, leaving, driving, waiting at the store. I ask for times at each point for one week. Trucks usually have GPS, so driving is known, but loading often isn't. Suppose we find that a third of them leave 40 minutes late, because the frozen goods come last. Then a better route planner wouldn't help at all. The first version is a screen for the loading area. It lists the trucks by the tightest window, and the frozen goods for the first trucks are brought first. A shared list on a tablet would do for two weeks. If missed windows fall, we build it properly. If they don't, I was wrong about the cause, and we've lost two weeks and not a year. What I leave out is live traffic, until I know that the road is the problem.",
           basis: "sample",
           s: "dg_fde pal_open"
         },
@@ -259,7 +268,7 @@
           id: "sq-w8",
           imp: "more",
           q: "The AI gives a wrong answer in front of the customer's boss.",
-          a: "\"That answer is wrong. Good that we see it here.\" I say it before they do. If I go on as if nothing had happened, they'll wonder what else I'm hiding. Then I show where it came from. \"It took the price from the 2024 list. Here's the page that it used.\" That's why I always show the source next to the answer. Now I use it. \"This will happen again. So the question isn't whether it makes mistakes. It's how often, which kind, and what catches them.\" Then I say what we do about it. We have a set of real questions with known answers, and we know the number before anything goes live. For prices, the answer comes from the table, not from the model. And a person looks at anything above a certain amount. Then I ask the boss, \"For which of your questions would one mistake in fifty be fine, and for which would it not?\" That's a better talk than the one I had planned. After the meeting I add this question to the set, and I tell them so.",
+          a: "\"That answer is wrong. Good that we see it here.\" I say it before they do. If I go on as if nothing had happened, they'll wonder what else I'm hiding. Then I show where it came from. \"It took the price from the 2024 list. Here's the page that it used.\" That's why I always show the source next to the answer. Now I use it. \"This will happen again. So the question isn't whether it makes mistakes. It's how often, which kind, and what catches them.\" Then I say what we do about it. We have a set of real questions with known answers, and we know the number before anything goes live. This price came from an old document, and that's the fault. I'd change it so that prices come only from your current price table. And a person looks at anything above a certain amount. Then I ask the boss, \"For which of your questions would one mistake in fifty be fine, and for which would it not?\" That's a better talk than the one I had planned. After the meeting I add this question to the set, and I tell them so.",
           basis: "sample",
           s: "evals"
         },
@@ -275,9 +284,25 @@
           id: "sq-w10",
           imp: "less",
           q: "Your own engineers say that the feature your customer needs will take six months.",
-          a: "First I find out if the customer needs the feature or the result. I go back and ask, \"What would you do with it on the first day?\" Quite often there's another way today. It may be uglier, but it works. If there is, I show it, and I say that it's a way around. If there isn't, I tell them the truth, within a day. \"It isn't there today. Our team thinks about six months, and I won't promise you a date. Here's what you can do until then, and here's what you can't.\" Inside my company, I make the case with facts and not with volume. \"Three customers asked for this in the last quarter. This is what each one tried to do, and this is what they do instead.\" That helps the product team more than \"It's urgent.\" Then I accept their answer, because they see all the requests and I see mine. What I never do is tell the customer that it's \"on the roadmap\", when all I know is that somebody has written it down. They plan their year around that sentence.",
+          a: "First I find out if the customer needs the feature or the result. I go back and ask, \"What would you do with it on the first day?\" Quite often there's another way today. It may be uglier, but it works. If there is, I show it, and I say that it's a way around. If there isn't, I tell them the truth, within a day. \"It isn't there today, and I can't give you a date. I'll ask our product team what I may tell you in writing. Here's what you can do until then, and here's what you can't.\" Inside my company, I make the case with facts and not with volume. \"Three customers asked for this in the last quarter. This is what each one tried to do, and this is what they do instead.\" That helps the product team more than \"It's urgent.\" Then I accept their answer, because they see all the requests and I see mine. What I never do is tell the customer that it's \"on the roadmap\", when all I know is that somebody has written it down. They plan their year around that sentence.",
           basis: "sample",
           s: "backblaze tally"
+        },
+        {
+          id: "sq-w11",
+          imp: "more",
+          q: "\"We heard that you lost customer data last summer. Is that true?\" You have never heard of it.",
+          a: "\"I haven't heard of that, so I can't tell you yes or no right now. And I won't guess about something like this. What exactly did you hear, and where?\" I write it down word for word, so that they can see it. Then I say what I'll do. \"I'll ask our security team today. You'll have an answer in writing by noon tomorrow, even if it's one that we don't like.\" I don't say, \"That can't be true.\" If it is true, I've just told a customer something false. If it isn't, it still sounds like a reflex. What I can do now is ask about the worry behind it. \"If it had happened, what would you want to know from us?\" Usually it's how we found out, how fast we told people, and what we changed. I write that down too, because it makes the answer better. Then I go on, since there are others in the room. After the call I tell my account executive before I do anything else. If a story like this is going around, other customers will ask as well. And the next day, before noon, the answer goes to everybody who heard the question, not only to the person who asked.",
+          basis: "sample",
+          s: "kore1 psc_sec"
+        },
+        {
+          id: "sq-w12",
+          imp: "more",
+          q: "The customer's lawyer joins and asks: \"Who can read what our people type into your AI assistant?\"",
+          a: "\"I'll answer in plain words, and I'll say where I need to check.\" Then I follow the text on its way. \"Your people type a question. It goes to our servers, and from there to the company whose model we use. Our support staff can open a conversation only when you ask for help, and each time is written to a log. That other company keeps the text for a limited time, and our contract with it says that it can't train a model on your text.\" I only say this if I've read it, and I say which part is in the contract and which part is only how we work today. For a lawyer that's the whole difference. \"What I can't tell you now is in which countries the backup copies are. You'll have that by Thursday.\" Then I ask one question back. \"Is there anything that must never go in there, such as health data or names of clients?\" If there is, we should stop it before it leaves their network, and not with a rule that people forget. I don't use the word \"secure\" as an answer. Before the next call I send the list of companies that handle their data, and the draft of the data agreement.",
+          basis: "sample",
+          s: "kore1 psc_sec"
         }
       ]
     }

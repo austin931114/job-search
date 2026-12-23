@@ -100,7 +100,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The step that holds up everything else.",
     "more": "A change anywhere else hardly helps, because the cases still pile up in front of this step. After you fix it, another step becomes the slowest one, so measure again.",
-    "ex": "Five people pack boxes, and one person prints all the labels.",
+    "ex": "Five people pack 100 boxes an hour. The one printer makes 40 labels an hour, so boxes without a label pile up.",
     "vs": "The longest step is not always the bottleneck. Look for the place where work piles up.",
     "test": "Draw the steps, and point to the pile.",
     "see": [
@@ -218,7 +218,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "A similar group where nothing changes, so that you can see what would have happened anyway.",
     "more": "A simple before and after can't tell your change from the weather, the season or a holiday. Even two similar shops that wait for a month are better than nothing.",
-    "ex": "Three lifts get new signs, and three similar lifts don't. You compare the same two weeks.",
+    "ex": "Three lifts get new signs. Three similar lifts in another valley don't. You count at all six, before and after.",
     "vs": "A before and after compares two times. A comparison group compares two places at the same time.",
     "test": "When you name a number, add how you would know that your change moved it.",
     "see": [
