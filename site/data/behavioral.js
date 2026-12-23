@@ -2965,6 +2965,161 @@ window.BEHAVIORAL = {
  ],
  "prompts": [
   {
+   "id": "all-b01",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "dc-tech",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "behavioral-coverage:6.1"
+   ],
+   "cluster": "career-change",
+   "q": "You were laid off, and now you are applying for a different kind of job. Tell me about that.",
+   "theme": "A layoff and a new kind of job",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** A prepared answer of about 45 seconds, not a long story. Say five short things, in this order. 1. What happened: 'My role was cut in a layoff in [month and year].' 2. What you did since: 'Since then I have [studied, finished, built] [what].' 3. Why this kind of job: 'In my last jobs the part I liked most was [part], and that is most of this job.' 4. Proof: 'For example, [one result from past work that this job needs].' 5. Why here: 'That is why I applied for this role at [employer].' Then stop and let them ask. If the gap is a few months, one sentence on it is enough. If it is longer, say what you did in it, such as study, projects or family. Write the steps as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "One sentence on what happened. Say it was not about your performance only if that is true.",
+    "One sentence on what you did since: a course, a certificate, a project.",
+    "Why this kind of job, tied to work you have already done.",
+    "One past result that this job needs.",
+    "It ends on this role and this employer, not on the layoff."
+   ],
+   "avoid": [
+    "Blaming the old employer or the people there.",
+    "Apologizing, or a long story about the layoff.",
+    "Saying you would take any job.",
+    "Calling the new field a backup plan."
+   ],
+   "model": [
+    "What happened, in one sentence: 'My role was cut in a layoff in [month and year].'",
+    "What you did since: 'Since then I have [studied, finished, built] [what].'",
+    "Why this kind of job: 'In my last jobs the part I liked most was [part], and that is most of this job.'",
+    "Proof: 'For example, [one result from past work that this job needs].'",
+    "Why here: 'That is why I applied for this role at [employer].' Then stop and let them ask."
+   ],
+   "why": "**More important.** About 45 seconds: what happened, what you did since, why this kind of job, one past result as proof, and why this employer. If the gap is longer than a few months, say what you did in it."
+  },
+  {
+   "id": "all-b02",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "dc-tech",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "behavioral-coverage:6.2"
+   ],
+   "cluster": "intro",
+   "q": "Tell me about yourself.",
+   "theme": "Tell me about yourself",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** Our frame, not an employer's rule. Say it in 60 to 90 seconds, in three parts. Now: what you do and what you are best at, in one sentence. Before: two jobs or projects that led here, each with one result. Next: why this job, in one sentence. Do not retell the whole resume. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "Now: what you do and what you are best at, in one sentence.",
+    "Before: two jobs or projects that led here, each with one result.",
+    "Next: why this job, in one sentence.",
+    "It takes 60 to 90 seconds."
+   ],
+   "avoid": [
+    "Retelling the whole resume, job by job.",
+    "Stopping before you say why you want this job."
+   ],
+   "model": [
+    "Now: what you do and what you are best at, in one sentence.",
+    "Before: the first job or project that led here, with one result.",
+    "Before: the second job or project, with one result.",
+    "Next: why this job, in one sentence. Then stop."
+   ],
+   "why": "**More important.** Our frame, not an employer's rule: now, before, next, in 60 to 90 seconds."
+  },
+  {
+   "id": "all-b03",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "dc-tech",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "behavioral-coverage:6.3"
+   ],
+   "cluster": "weakness",
+   "q": "What is a weakness you are working on?",
+   "theme": "A weakness you are working on",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** Our advice, not an employer's rule. Answer in about a minute. Name a real weakness and one moment when it showed. Then say what you do about it every week, and one sign that it is getting better. A mistake of your own can show where the weakness came from. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "A real weakness that matters a little for this job but is not its main skill.",
+    "What you do about it, every week.",
+    "One sign that it is getting better."
+   ],
+   "avoid": [
+    "A strength in disguise, such as working too hard.",
+    "A weakness in the main skill of the job.",
+    "No plan to fix it."
+   ],
+   "model": [
+    "The weakness, in one sentence, and one moment when it showed.",
+    "Why it matters a little in this job, though it is not the main skill.",
+    "What you do about it, every week.",
+    "One sign that it is getting better."
+   ],
+   "why": "**More important.** Our advice, not an employer's rule. Pick a real weakness that is not the main skill of the job, and show what you do about it."
+  },
+  {
+   "id": "all-b04",
+   "roles": [
+    "analyst",
+    "bi-ae",
+    "data-ai",
+    "dc-capacity",
+    "devops",
+    "pm",
+    "solutions",
+    "support"
+   ],
+   "from": [
+    "behavioral-coverage:6.4"
+   ],
+   "cluster": "why",
+   "q": "Why do you want to work here, in this job?",
+   "theme": "Why this employer",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** Answer in three sentences. 1. One thing this employer does that you care about, in its own words from its site. 2. One part of the posting that matches your work, with a result. 3. What you want to learn or build there. The employer picker on this page shows each employer's values in its own words. Write each sentence as a short note in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "look": [
+    "One thing this employer does that you care about, in its own words from its site.",
+    "One part of the posting that matches your work, with a result.",
+    "What you want to learn or build there."
+   ],
+   "avoid": [
+    "Praise that would fit any employer."
+   ],
+   "why": "**More important.** Three sentences: what this employer does that you care about, in its own words; one part of the posting that matches your work, with a result; and what you want to learn or build there."
+  },
+  {
    "id": "pm-s01",
    "roles": [
     "pm",
@@ -5432,6 +5587,80 @@ window.BEHAVIORAL = {
    ]
   },
   {
+   "id": "dcc-b23",
+   "roles": [
+    "dc-capacity"
+   ],
+   "from": [
+    "supply-family-coverage:13"
+   ],
+   "cluster": "vendor",
+   "q": "Tell me about a time a supplier or carrier let you down, such as a late or wrong delivery. What did you do, then and afterwards?",
+   "theme": "Ownership and follow-through",
+   "themeKey": "own",
+   "emp": [],
+   "values": [],
+   "tip": "**More important** for buyer, purchasing and supplier management roles. **Less important** for the others. A cloud provider, a data vendor or a contractor counts as a supplier.",
+   "look": [
+    "What was late or wrong, and what it put at risk: cost, schedule or a customer",
+    "How you found out, and how fast",
+    "What you did first to limit the damage, such as another source, a faster shipment or a new plan",
+    "Who you told, and when",
+    "What you changed with the supplier afterwards, such as a scorecard, a contract term or a second source"
+   ],
+   "avoid": [
+    "Blaming the supplier without saying what you did about it."
+   ]
+  },
+  {
+   "id": "dcc-b24",
+   "roles": [
+    "dc-capacity"
+   ],
+   "from": [
+    "supply-family-coverage:13"
+   ],
+   "cluster": "shifts",
+   "q": "Some weeks this job needs overtime, weekend work or on-call duty. Tell me about a time your work needed that, and how you handled it.",
+   "theme": "Schedule and on-call",
+   "emp": [],
+   "values": [],
+   "tip": "**Less important** for most roles in this family. **More important** for plant and fab roles, and when the posting names on-call or weekend work.",
+   "look": [
+    "You say plainly which hours and days you can work",
+    "One real example, such as an on-call week, a release at night or a deadline weekend",
+    "How you planned for it, such as handover notes, rest and a backup person",
+    "What you would do if you could not make a shift"
+   ],
+   "avoid": [
+    "Agreeing to every shift now and asking for exceptions later."
+   ]
+  },
+  {
+   "id": "dcc-b25",
+   "roles": [
+    "dc-capacity"
+   ],
+   "from": [
+    "supply-family-coverage:13"
+   ],
+   "cluster": "why",
+   "q": "Why this industry? What do you know about it, and what experience do you have in it?",
+   "theme": "Why this industry",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** If you have not worked in this industry, say so in one sentence. Then name the closest work you have done and what carries over, such as data, planning or reports that people used to decide.",
+   "look": [
+    "One real reason this industry interests you, tied to work you have done",
+    "A few facts about the industry and this employer's place in it, in your own words",
+    "Your experience in it, said honestly, or the closest work you have done"
+   ],
+   "avoid": [
+    "Claiming experience in the industry that you do not have.",
+    "Facts you could not explain in a follow-up question."
+   ]
+  },
+  {
    "id": "dct-b01",
    "roles": [
     "dc-tech"
@@ -6200,6 +6429,34 @@ window.BEHAVIORAL = {
    "avoid": [
     "\"I told you so.\"",
     "Helping only halfway after you lost the argument."
+   ]
+  },
+  {
+   "id": "sup-b17",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "behavioral-coverage:6.7"
+   ],
+   "cluster": "difficult-customer",
+   "q": "Tell me about a time a customer was angry about something you did not cause. What did you do first, and what did you do after the problem was fixed?",
+   "theme": "An angry customer",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-customer",
+    "amzn-trust"
+   ],
+   "tip": "**Less important.** It adds to the shared prompt about a frustrated customer: what you did first, and what you did after the fix.",
+   "look": [
+    "You listened before you explained.",
+    "You said what you knew, what you did not know yet, and when they would hear from you.",
+    "You fixed the cause, or made sure someone did."
+   ],
+   "avoid": [
+    "Blaming another team in front of the customer."
    ]
   },
   {

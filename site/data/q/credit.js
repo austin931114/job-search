@@ -31,7 +31,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.freddiemac.com/fmac-resources/research/pdf/general_user_guide_july_2026.pdf",
     "from": [
       "analyst-prep:cr-01"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "cr-02",
@@ -62,7 +65,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.freddiemac.com/fmac-resources/research/pdf/general_user_guide_july_2026.pdf",
     "from": [
       "analyst-prep:cr-02"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "cr-03",
@@ -93,7 +99,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.freddiemac.com/fmac-resources/research/pdf/general_user_guide_july_2026.pdf",
     "from": [
       "analyst-prep:cr-03"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "cr-04",
@@ -124,7 +133,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.freddiemac.com/fmac-resources/research/pdf/general_user_guide_july_2026.pdf",
     "from": [
       "analyst-prep:cr-04"
-    ]
+    ],
+    "imp": {
+      "analyst": "skip"
+    }
   },
   {
     "id": "cr-05",
@@ -155,7 +167,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://capitalmarkets.freddiemac.com/crt/docs/pdfs/single-family-crt-handbook.pdf",
     "from": [
       "analyst-prep:cr-05"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "cr-06",
@@ -186,7 +201,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.bis.org/committees/bcbs/basel-framework/standard/cre/35/inforce/2023-01-01/published/2020-03-27",
     "from": [
       "analyst-prep:cr-06"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "cr-07",
@@ -217,7 +235,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://capitalmarkets.freddiemac.com/crt/docs/pdfs/single-family-crt-handbook.pdf",
     "from": [
       "analyst-prep:cr-07"
-    ]
+    ],
+    "imp": {
+      "analyst": "skip"
+    }
   },
   {
     "id": "cr-08",
@@ -248,7 +269,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://capitalmarkets.freddiemac.com/crt/docs/pdfs/single-family-crt-handbook.pdf",
     "from": [
       "analyst-prep:cr-08"
-    ]
+    ],
+    "imp": {
+      "analyst": "skip"
+    }
   },
   {
     "id": "cr-09",
@@ -279,7 +303,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://capitalmarkets.freddiemac.com/crt/docs/pdfs/single-family-crt-handbook.pdf",
     "from": [
       "analyst-prep:cr-09"
-    ]
+    ],
+    "imp": {
+      "analyst": "skip"
+    }
   },
   {
     "id": "cr-10",
@@ -310,7 +337,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.fhfa.gov/advisory-bulletin/ab-2013-07",
     "from": [
       "analyst-prep:cr-10"
-    ]
+    ],
+    "imp": {
+      "analyst": "skip"
+    }
   },
   {
     "id": "cr-11",
@@ -341,7 +371,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.fhfa.gov/advisory-bulletin/ab-2013-07",
     "from": [
       "analyst-prep:cr-11"
-    ]
+    ],
+    "imp": {
+      "analyst": "skip"
+    }
   },
   {
     "id": "cr-12",
@@ -372,7 +405,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://fhfa.gov/regulation/federal-register/final-rule/enterprise-regulatory-capital-framework-final-rule",
     "from": [
       "analyst-prep:cr-12"
-    ]
+    ],
+    "imp": {
+      "analyst": "skip"
+    }
   },
   {
     "id": "cr-13",
@@ -403,7 +439,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.freddiemac.com/fmac-resources/research/pdf/general_user_guide_july_2026.pdf",
     "from": [
       "analyst-prep:cr-13"
-    ]
+    ],
+    "imp": {
+      "analyst": "skip"
+    }
   },
   {
     "id": "cr-14",
@@ -434,7 +473,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://storage.fasb.org/FASB_in_Focus_Credit_Losses_(6-16).pdf",
     "from": [
       "analyst-prep:cr-14"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "cr-15",
@@ -455,7 +497,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "The conforming loan limit is the largest loan Fannie Mae and Freddie Mac may acquire. FHFA announced on 2026-11-24 that the 2027 one-unit baseline is $855,400, up $22,650 from $832,750 in 2026. High-cost areas have higher limits.",
+    "e": "The conforming loan limit is the largest loan Fannie Mae and Freddie Mac may acquire. FHFA announced on 2026-11-24 that the 2027 one-unit baseline is $855,400, up $22,650 from $832,750 in 2026 (checked 2026-12-23; FHFA sets a new limit each November). High-cost areas have higher limits.",
     "w": [
       "$900,000 is above the $855,400 baseline.",
       "The limit applies to purchases and refinances alike.",
