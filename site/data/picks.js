@@ -178,7 +178,7 @@ window.PICKS = {
   "pm-sysdesign": {"more":19,"less":0,"cases":0,"q":"","ex":"","term":"","files":"guide/pm-rounds"},
   "pm-forecast": {"more":19,"less":0,"cases":0,"q":"cost-17 cost-18 cost-19 cost-20 cost-21 cost-22 cost-23","ex":"pm-c01","term":"","files":"guide/pm-rounds"},
   "pm-commissioning": {"more":15,"less":0,"cases":0,"q":"dc-15 dc-16 dc-17 dc-18","ex":"","term":"","files":"guide/pm-rounds"},
-  "pm-techbasics": {"more":10,"less":0,"cases":0,"q":"","ex":"","term":"","files":"guide/pm-rounds"},
+  "pm-techbasics": {"more":11,"less":0,"cases":0,"q":"","ex":"","term":"","files":"guide/pm-rounds"},
   "program-sense": {"more":9,"less":0,"cases":0,"q":"","ex":"","term":"","files":"guide/pm-rounds"},
   "pm-implement": {"more":13,"less":0,"cases":0,"q":"","ex":"","term":"","files":"guide/pm-rounds"},
   "pm-capital": {"more":11,"less":0,"cases":0,"q":"","ex":"","term":"","files":"guide/pm-rounds"},

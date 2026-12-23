@@ -1087,7 +1087,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Who gets these questions",
         "tier": "less",
-        "p": "Three dated reports in four rows: a Google device-side senior TPM was asked the impedance formula, then power, then how to debug a circuit board; a Google data team TPM was asked about master data management and to write stored procedures, plus a palindrome check; and a Meta list asks how to keep data governance rules from slipping. Undated Microsoft and Capital One items add cloud service models and threat modeling. Learn the block for your team's area. The coding part is in the subject Algorithm puzzles and small functions."
+        "p": "Three dated reports in four rows: a Google device-side senior TPM was asked the impedance formula, then power, then how to debug a circuit board; a Google data team TPM was asked about master data management and to write stored procedures, plus a palindrome check; and a Meta list asks how to keep data governance rules from slipping. Undated Microsoft and Capital One items add cloud service models and threat modeling. Learn the block for your team's area. A palindrome check is worked below; more coding practice is in the subject Algorithm puzzles and small functions."
       },
       {
         "h": "Ohm's law, power and impedance",
@@ -1146,6 +1146,14 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Why use one**: several steps that must run together, close to the data, with one permission to run it instead of access to the tables.",
           "**Why not**: logic in the database is harder to test and to version, so many teams keep it small."
         ]
+      },
+      {
+        "h": "A palindrome check",
+        "tier": "less",
+        "code": "def is_palindrome(s):\n    t = [c.lower() for c in s if c.isalnum()]   # keep letters and digits only\n    i, j = 0, len(t) - 1\n    while i < j:\n        if t[i] != t[j]:\n            return False\n        i += 1\n        j -= 1\n    return True\n\nis_palindrome('Never odd or even')   # True\nis_palindrome('Program')             # False"
+      },
+      {
+        "p": "Ask first whether case, spaces and punctuation count. Then two pointers walk in from both ends and stop at the first mismatch: one pass, so the time grows in step with the length of the text. Say that out loud, then test it on an empty string and on one letter, which both return True."
       },
       {
         "h": "IaaS, PaaS and SaaS",
