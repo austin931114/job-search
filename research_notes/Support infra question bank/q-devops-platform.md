@@ -70,7 +70,21 @@ Blocked or empty:
 
 ## 6. Process facts
 
-(to fill)
+Working notes, gathered so far (each line names its source):
+- Capital One, published process: optional automated skills assessment, recruiter phone screen, an hour-long online test for some roles, a 30-minute hiring manager pre-screen, then a virtual Power Day with one or two job fit interviews, behavioral "tell me about a time" interviews and case interviews (mini-case about 30 minutes). Video on throughout. The page does not describe technical rounds. Source: Capital One careers, "What to expect during your Capital One interview" (no date on page; copyright 2026).
+- Capital One, Senior DevOps Engineer, McLean VA, 2025-06 (Taro): Power Day of a case study, a behavioral interview and two technical interviews. The candidate found the case study hardest because nothing specific could be prepared.
+- Capital One, Senior DevOps Engineer, US, 2025-01 (Taro): Power Day of back-to-back interviews with a one-hour break: coding tech round, behavioral, second technical, use case round, final architecture round. Coding was two cloud-related questions.
+- Capital One, DevOps Engineer, Plano TX, 2021-12 (Taro, older): recruiter, a video-proctored coding assessment (4 problems, 1 hour), then a 4-hour Power Day (technical with a senior DevOps engineer, technical with a senior manager, behavioral, case).
+- Verizon, Network DevOps Engineer, Ashburn VA, 2025-03 (Taro): three self-paced medium coding tasks online, then a Zoom panel with three engineers, then an in-person round (candidate withdrew).
+- NASA (or a contractor; the post says government), DevOps Engineer, 2025-02 (Taro): two rounds about a month apart; candidate called it easy.
+- Veeva Systems, DevOps Engineer, 2025-08 (Taro): recruiter screen, then a timed technical test on CodinGame that an entry-level candidate found very hard for the time given.
+- Meta, DevOps Engineer, 2025-06 (Taro): recruiter chat, technical screen, full loop.
+- TikTok USDS (Taro files it under Apple by mistake; the text names TikTok and USDS), SRE/DevOps Engineer, 2025-11: recruiter screen, one or two technical rounds on infrastructure automation, Linux, networking, observability and reliability scenarios, a panel or manager round on incident management, then a values round.
+- Leidos, DevOps engineer (Glassdoor snippet): a 30-minute first round and a 60-minute second round, technical questions but no live coding.
+- Navy Federal Credit Union (Glassdoor snippet, Pensacola FL, date not shown in snippet): about four weeks; recruiter screen, hiring manager, then a team panel.
+- Booz Allen, cloud engineer (Glassdoor snippet, date not shown): recruiter phone screen on cloud concepts and resume, a STAR video interview with a senior leader, one technical interview with a senior or staff cloud engineer.
+
+(more to add)
 
 ## 7. Sources
 

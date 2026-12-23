@@ -10,7 +10,7 @@ Research limits: no candidate report for this employer was found, so the process
 RFA is Richard Fleischman & Associates, a New York managed IT and security services provider (MSP) for financial firms, owned since August 2025 by Titan, an AI holding company backed by General Catalyst. Do not confuse it with "RFA Engineering", an unrelated Iowa company whose reviews dominate Glassdoor searches.
 
 ### Cited Findings
-- RFA's site footer reads "© 1989 to 2026 Richard Fleischman & Associates" (dash replaced here) and the careers page links the same Lever board as the posting, `jobs.lever.co/rfa-2` (as of 2026-12-23; [RFA careers](https://www.rfa.com/careers), [Lever board](https://jobs.lever.co/rfa-2)).
+- RFA's site footer reads "© 1989 to 2026 Richard Fleischman & Associates" (dash replaced here), and its careers page lists the same openings as the Lever board `jobs.lever.co/rfa-2`, including "Automation Engineer" in the "Automation" category, Remote, United States (as of 2026-12-23; [RFA careers](https://www.rfa.com/careers), [Lever board](https://jobs.lever.co/rfa-2)).
 - An August 2026 release calls RFA a managed services provider for financial services, "founded in 1989 as Richard Fleischman & Associates" (2026-08-04; [PR Newswire](https://www.prnewswire.com/nl/persberichten/rfa-unveils-its-next-chapter-the-first-ai-native-msp-redefining-it-services-for-financial-institutions-302842193.html)).
 - Glassdoor reviews titled "RFA Engineering" mention Des Moines and Urbandale, Iowa, and a C++ coding challenge on TestDome; they belong to a different company (search snippet, 2026-12-23; [Glassdoor](https://www.glassdoor.com/Interview/RFA-Engineering-Interview-E278951-RVW99436538.htm)).
 
