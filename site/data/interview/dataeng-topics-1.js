@@ -378,9 +378,9 @@
         { q: "A fact arrives before its customer row. What do you load?", a: "Insert a placeholder customer row with the natural key and unknown attributes, give the fact that surrogate key, and load the fact on time. When the real row arrives, overwrite the placeholder in place, because it was never a real version. [[kb_late]]" },
         { q: "Why not leave the fact's key empty?", a: "An empty key drops the fact from inner joins, so totals fall and nobody notices. A placeholder keeps totals right and shows up as unknown in reports." },
         { q: "Which columns are type 2?", a: "Only those where the business wants the value at the time, here the address and Prime status. Others, such as a corrected spelling, can be overwritten. [[kb_type2]]" },
-        { q: "How would dbt do it?", a: "A snapshot with the timestamp or check strategy runs the same two steps. The topic Snapshots covers its columns and deletes." }
+        { q: "How would dbt do it?", a: "A snapshot with the timestamp or check strategy runs the same two steps, and a full refresh does not wipe its history. The topic Snapshots covers its columns and deletes. [[dbt_snap]]" }
       ],
-      s: "kb_type2 kb_late sf_distinct b_dd_amzn b_lc_amzn b_gd_amzn_model b_dd_abnb",
+      s: "kb_type2 kb_late sf_distinct dbt_snap b_dd_amzn b_lc_amzn b_gd_amzn_model b_dd_abnb",
       terms: ["scd-type-2", "surrogate-key", "natural-key", "late-arriving-fact"],
       see: "bi#t-scd bi#t-snapshots" },
 
