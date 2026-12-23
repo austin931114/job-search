@@ -39,8 +39,9 @@ config/profile.yml under `dealbreakers`.
    - Fully remote US jobs are fine.
 2. **No US citizenship requirement, no security clearance, no clearance eligibility, no polygraph, no public trust position.** The candidate is a US green card holder (Taiwan citizen) and cannot hold a US clearance or public trust position. This includes Microsoft CTJ-Poly roles.
 3. **No senior, staff, principal, or director roles, and no role with base pay mostly above $150,000** (a sign the level is too high).
-4. **No new Amazon or AWS postings** while the Amazon Support Engineer II assessment is open, unless the owner says otherwise (also in data/blacklist.md).
-5. **No low-pay remote-hands, cabling-only, field service, or licensed electrical trade jobs.**
+4. **No low-pay remote-hands, cabling-only, field service, or licensed electrical trade jobs.**
+
+Amazon and AWS postings are allowed again (owner, 2026-12-22: "i can also apply to other amazon job now"). The rule against them, hard limit 4 until then, is lifted. The cap of 2 applications per employer in 30 days in `_custom.md` still applies to Amazon unless the owner says yes to more.
 
 ## Flags (consider and still apply; say the flag in the report)
 

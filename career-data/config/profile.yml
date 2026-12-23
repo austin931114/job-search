@@ -395,7 +395,7 @@ dealbreakers:
   - "On-site or hybrid work location outside Northern Virginia (Loudoun, Fairfax, Prince William and Arlington counties and the cities inside them). Washington DC and anywhere in Maryland are a hard no. Fully remote in the US is fine."
   - "US citizenship required, or a security clearance, clearance eligibility, polygraph, or public trust position required (including Microsoft CTJ-Poly roles). The candidate is a green card holder and cannot hold a clearance."
   - "Senior, staff, principal, or director level, or base pay mostly above $150,000."
-  - "Any new Amazon or AWS posting while the Amazon Support Engineer II assessment is open, unless the owner says otherwise."
+  # The Amazon and AWS rule was lifted by the owner on 2026-12-22.
   - "Low-pay remote-hands, cabling-only, field service, or licensed electrical trade work."
   - "Travel above about 30%."
 
