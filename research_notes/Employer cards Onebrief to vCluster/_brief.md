@@ -96,6 +96,13 @@ Marked Applied after this work started (added 2026-12-23; same name range in the
 | 201 | Roo | Revenue Operations Analyst | 3.5 | roo-revenue-operations-analyst.md |
 | 203 | RainFocus | Client Care Analyst (Remote) | 3.5 | rainfocus-client-care-analyst.md |
 
+Found in a second tracker check (2026-12-23, both applied 2026-12-23 in batch 5):
+
+| Tracker # | Employer | Role | Score | Card file |
+|---|---|---|---|---|
+| 168 | Sardine | IT Helpdesk Technician | 3.0 | sardine-it-helpdesk-technician.md |
+| 179 | Penn Foster Group | Client Success Manager, Veterinary Vertical | 3.1 | penn-foster-group-client-success-manager-veterinary.md |
+
 ## What the research must find, per employer and role
 
 1. The interview steps in order: recruiter screen, online test and its platform, technical rounds, take-home, panel, final round. The typical number of rounds and the time from application to offer.

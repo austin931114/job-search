@@ -17,7 +17,7 @@ Why the study site missed many of the questions in Amazon's online assessment an
 
 - **On the morning of the recruiter call, not one of the 47 Deployment questions was Covered** (0 Covered, 7 Shallow, 40 Missing), and only 12 of 42 Web and Mobile questions. The Deployment guide was written that afternoon.
 - **What was still missing this morning was depth.** No follow-up on the site went more than one level, and the 23 Deployment study guide sections had no follow-up questions at all. Reports from 2024 and 2025 say the interviewer keeps going "until you cannot answer" and asks for the exact setting name or SQL behind any claim.
-- **This audit added follow-up chains:** an opening question, a spoken answer of about 60 seconds, then 2 or 3 follow-ups that go deeper, each with a short answer. In all: 29 study guide sections with 103 chains and 261 follow-ups, and 67 quiz questions. Afterwards 196 of the 204 rows were Covered. Every Deployment, Web and Mobile, Data, Databases and AI and ML row is now Covered. The 8 rows left are Linux, Windows and networking items, and 5 of them are tagged Can skip.
+- **This audit added follow-up chains:** an opening question, a spoken answer of 60 to 90 seconds, then 2 or 3 follow-ups that go deeper, each with a short answer. In all: 29 study guide sections with 103 chains and 260 follow-ups, and 67 quiz questions. Afterwards 196 of the 204 rows were Covered. Every Deployment, Web and Mobile, Data, Databases and AI and ML row is now Covered. The 8 rows left are Linux, Windows and networking items, and 5 of them are tagged Can skip.
 - **Study these 15 topics first:** see [The 15 topics to study first](#the-15-topics-to-study-first).
 
 ## Why the earlier research missed the questions
@@ -66,21 +66,21 @@ The Linux and Windows rows belong to the topics of the support and infrastructur
 
 ## What was added
 
-29 study guide sections with 103 follow-up chains and 261 follow-ups, and 67 quiz questions. Each chain is one opening question, a spoken answer of about 60 seconds, then 2 or 3 follow-ups that go one level deeper each time, with the setting, command or metric by name where there is one. Each chain ends with its sources. Where the site already explained a point, the chain links to that text by its title instead of repeating it.
+29 study guide sections with 103 follow-up chains and 260 follow-ups, and 67 quiz questions. Each chain is one opening question, a spoken answer of 60 to 90 seconds, then 2 or 3 follow-ups that go one level deeper each time, with the setting, command or metric by name where there is one. Each chain ends with its sources. Where the site already explained a point, the chain links to that text by its title instead of repeating it.
 
 | File | Sections | Chains | Follow-ups | Quiz questions | Area |
 |---|---|---|---|---|---|
-| `site/data/guide/support-chains-deploy.js` and `site/data/q/chains-deploy.js` | 11 | 38 | 97 | 18 (chd-01 to chd-18) | Deployment: release strategies, configuration management, automatic fixes, Terraform, CloudFormation (two sections), CodeBuild and CodeDeploy, ECS, EKS, Docker, Kubernetes |
+| `site/data/guide/support-chains-deploy.js` and `site/data/q/chains-deploy.js` | 11 | 38 | 96 | 18 (chd-01 to chd-18) | Deployment: release strategies, configuration management, automatic fixes, Terraform, CloudFormation (two sections), CodeBuild and CodeDeploy, ECS, EKS, Docker, Kubernetes |
 | `site/data/guide/support-chains-web.js` and `site/data/q/chains-web.js` | 9 | 33 | 77 | 20 (chw-01 to chw-20) | Web and Mobile: Lambda, API Gateway, an API call that fails, queues and events, DynamoDB, permissions in an app, sign-in and tokens, web basics, code asked out loud |
 | `site/data/guide/support-chains-base.js` and `site/data/q/chains-base.js` | 4 | 17 | 46 | 17 (chb-01 to chb-17) | Shared basics on AWS: VPC routing and firewalls, VPN and hybrid DNS, a web request on AWS stop by stop, an EC2 instance that cannot be reached |
 | `site/data/guide/support-chains-data.js` and `site/data/q/chains-data.js` | 5 | 15 | 41 | 12 (chdata-01 to chdata-12) | The data profiles: Hadoop and MapReduce, Spark APIs and Kafka, warehouses and lake tables, DELETE and keys, SageMaker endpoints |
-| **All** | **29** | **103** | **261** | **67** | |
+| **All** | **29** | **103** | **260** | **67** | |
 
 Where they show:
 
-- **On the subject pages.** Each section is in the `deeper` list of its subject in `site/data/subjects.js`, for example `terraform`, `cfn`, `pipeline`, `lambda`, `api-fault`, `vpc` and `boot`. The quiz questions are picked by each subject's patterns, or by its `q` list.
+- **On the subject pages.** Each section is in the `deeper` list of its subject in `site/data/subjects.js`, for example `terraform`, `cfn`, `pipeline`, `lambda`, `api-fault`, `vpc` and `boot`, and carries `drill: true`. For the support role (the Cloud support and Software support study sheets), a section with at least one More important chain is shown open, in its own part "Say it out loud: follow-up chains" after Read, and its minutes count as study time on the sheets. Less important and Can skip chains stay optional there, and "Only More important" hides them. Other roles see the sections closed under "More, if there is time", as before. The quiz questions are picked by each subject's patterns, or by its `q` list.
 - **In the study guide for the support role.** Each section is placed under its topic in `site/roles/support.js`, so it follows the main section of that topic.
-- **Tags.** Every chain and quiz question has an importance tag. Of the 103 chains, 73 are More important, 29 Less important and 1 Can skip. Deployment has 35 of 38 More important and Web and Mobile 25 of 33, because the next round is in one of those two areas. The data chains are mostly Less important (12 of 15), because those profiles were already tested in the assessment.
+- **Tags.** Every chain and quiz question has an importance tag. Of the 103 chains, 75 are More important, 27 Less important and 1 Can skip. Deployment has 35 of 38 More important and Web and Mobile 26 of 33, because the next round is in one of those two areas. The data chains are mostly Less important (12 of 15), because those profiles were already tested in the assessment.
 - **Recent facts.** The chains use facts checked against AWS and HashiCorp in December 2026. Among them: `use_lockfile` replaces DynamoDB locking for the Terraform S3 backend. EKS access entries now sit next to the older `aws-auth` ConfigMap. Regional and private REST APIs can ask for an integration timeout above 29 seconds.
 
 How each chain was checked, and which bank rows it answers, is in the four writer notes: [writer_deploy.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_deploy.md), [writer_web.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_web.md), [writer_base.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_base.md) and [writer_data.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_data.md).

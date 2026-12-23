@@ -6,15 +6,15 @@
 
   G.topics = (G.topics || []).concat([
     { id: "ab-design", group: "ab", imp: "more", title: "Designing an A/B test: effect size, sample and length",
-      why: "Test design is the second biggest tag in the bank: 17 rows by our count (ST-034 to ST-050), 7 of them at Meta, with Chime, Capital One, Google, Intuit, DoorDash, Uber, Anthropic and Home Depot. Statistics or experiments appear in 5 of the 13 analyst postings the owner saved (our count). Google asks how to evaluate ads ranking (ST-042), at awareness level for an analyst. The first answer is in Experiments and basic statistics in the BI guide; the follow-ups here are the ones it leaves out. [[gd-meta aced-meta pc-chime pc-cap-ab]]",
-      what: "A test design is a chain: the goal, the hypothesis, one primary metric, guardrails, the unit of randomization, the smallest effect worth finding, the sample size and the length. Each follow-up questions one link of it.",
+      why: "Test design is the second biggest tag in the bank: 17 rows by our count (ST-034 to ST-050), 7 of them at Meta, with Chime, Capital One, Google, Intuit, DoorDash, Uber, Anthropic and Home Depot. Statistics or experiments appear in 5 of the 13 analyst postings the owner saved (our count). Google asks how to evaluate ads ranking (ST-042), at awareness level for an analyst, and a Meta onsite asked for power and the minimum detectable effect by name (ST-037). The first answer is in Experiments and basic statistics in the BI guide; the follow-ups here are the ones it leaves out. [[gd-meta aced-meta pc-chime pc-cap-ab]]",
+      what: "A test design is a chain: the goal, the hypothesis, one primary metric, guardrails, the unit of randomization, the minimum detectable effect (the smallest effect the test is built to find), the sample size and the length. Each follow-up questions one link of it.",
       more: [
         { title: "The chain, for a progress bar in onboarding", head: ["Link", "Say", "Why"], rows: [
           ["Goal and hypothesis", "\"A progress bar makes more new users finish setup\"", "It names the change and the direction"],
           ["Primary metric", "Share of new users who finish setup within 7 days", "One number, decided before the test"],
           ["Guardrails", "Support tickets, and time to finish", "Harm you will not accept"],
           ["Unit", "The user, at sign-up", "A user should see one version only"],
-          ["Smallest effect worth finding", "+1 point on a 10% base", "The lift that pays for the work"],
+          ["Minimum detectable effect (MDE)", "+1 point on a 10% base", "The lift that pays for the work"],
           ["Size and length", "14,400 users per group, two full weeks", "Worked out below"]
         ] },
         "**Sample size.** Per group, n is about 16 x variance / effect squared, for a two-sided 5% test with 80% power. For a rate p, the variance is p(1 - p). [[miller]] The 16 is 2 x (1.96 + 0.84) squared, which is 15.7, from the two-sample formula with z values for 95% confidence and 80% power. [[psu-size]]",
@@ -23,6 +23,12 @@
           "4,000 new users a day, split in two, is 2,000 per group a day, so 7.2 days. Run 14 days, two full weeks, so every weekday counts twice.",
           "Base 2%, find a 10% relative lift (0.2 points): 16 x 0.02 x 0.98 / 0.002^2 = 78,400 per group.",
           "Half the effect needs four times the users, because the effect is squared."
+        ] },
+        { title: "The minimum detectable effect (tested in python3)", items: [
+          "**What it is.** The minimum detectable effect (MDE) is the smallest true effect the test will detect as often as its power says, usually 80% of the time. [[em-mde]] Set it to the smallest effect worth finding, and the sample size follows from it.",
+          "**Turned around.** From the users you have: MDE is about the square root of 16 x variance / n. On a 10% base with 10,000 users per group, that is about 1.2 points; with 40,000 per group, 0.6 points. Four times the users halves the MDE.",
+          "**Power below the MDE.** With 14,400 per group the MDE is 1 point. If the true lift is only half a point, the test finds it about 29% of the time, not 80%. So a flat result means \"probably smaller than about 1 point\", not \"no effect\".",
+          "**Absolute or relative.** 1 point on a 10% base (10% to 11%) is a 10% relative lift. Say which one you mean, because they differ on every other base. [[em-mde]]"
         ] },
         { title: "Evaluating a ranking model, such as ads ranking (awareness level)", items: [
           "**Offline first.** On held-out logs, check how well the model's predicted click chances rank what users later clicked. AUC is the chance that a random clicked ad is ranked above a random unclicked one. [[google-auc]] Also check that predicted and actual click rates match.",
@@ -40,20 +46,20 @@
       checks: [
         "Say the chain from memory, in order, in under a minute.",
         "Do the sample size rule for a 5% and a 20% base rate.",
-        "Have one sentence for the smallest effect worth finding: the lift that pays for building and keeping the feature."
+        "Have one sentence for the minimum detectable effect: the smallest effect the test will catch 80% of the time, set to the lift that pays for building and keeping the feature."
       ],
       q: "Walk me through how you would design an A/B test for a progress bar in our onboarding flow.",
-      a: "I would start with the goal: more new users finish setup, because those users stay longer. My hypothesis is that a progress bar raises the share of new users who finish setup within seven days, so that is my one primary metric. As guardrails I would watch support tickets and the time it takes to finish, so we do not win by confusing people. I would randomize users at sign-up, and include only users who reach the first step, because everyone else cannot see the change. Then the size. Say 10% finish today, and the smallest lift worth building is one point. The rule of thumb is 16 times the variance over the effect squared, which is about 14,400 users per group. With 4,000 new users a day, that is a bit over a week, so I would run two full weeks. Before reading the result, I would check that the two groups came out the size we planned.",
+      a: "I would start with the goal: more new users finish setup, because those users stay longer. My hypothesis is that a progress bar raises the share of new users who finish setup within seven days, so that is my one primary metric. As guardrails I would watch support tickets and the time it takes to finish, so we do not win by confusing people. I would randomize users at sign-up, and include only users who reach the first step, because everyone else cannot see the change. Then the size. Say 10% finish today, and the smallest lift worth building is one point, so that is my minimum detectable effect. The rule of thumb is 16 times the variance over the effect squared, which is about 14,400 users per group. With 4,000 new users a day, that is a bit over a week, so I would run two full weeks. Before reading the result, I would check that the two groups came out the size we planned.",
       basis: "know",
       next: [
-        { q: "How do you choose the smallest effect worth finding?", a: "From the business: the lift that pays for building and keeping the feature. If that needs more users than we have, I say so and suggest a bolder version, a longer test or a metric that moves more." },
+        { q: "How do you choose the minimum detectable effect?", a: "From the business: the lift that pays for building and keeping the feature. Power is the chance of catching an effect that big, usually 80%, and the two together set the sample size. If that needs more users than we have, I say so and suggest a bolder version, a longer test or a metric that moves more." },
         { q: "The base rate is 2% and the PM wants to find a 10% relative lift. How many users?", a: "That is 0.2 points: 16 x 0.02 x 0.98 / 0.002^2 = 78,400 per group (tested). Rare outcomes need large tests." },
         { q: "Why two full weeks instead of 7.2 days?", a: "People behave differently on different days of the week, so every weekday should count the same number of times. It also gives returning users time to come back." },
         { q: "Who should be in the test?", a: "Only users who could see the change, such as new sign-ups who reach step 1. Users who never reach it add noise and no effect, so the test needs more people." }
       ],
       terms: ["power", "oec", "guardrail-metric", "triggered-filtering"],
       see: "bi#t-stats aieng#t-e-offline",
-      s: "miller psu-size gd-meta aced-meta pc-chime pc-cap-ab" },
+      s: "miller em-mde psu-size gd-meta aced-meta pc-chime pc-cap-ab" },
 
     { id: "ab-pitfalls", group: "ab", imp: "more", title: "What goes wrong in A/B tests: peeking, many metrics, novelty and a bad split",
       why: "Rows ST-051 (a search change: size it, then peeking, mixed metrics and novelty, at Google), ST-053 (defend your own test, at Kikoff), ST-054 (a soft launch muddied by marketing, at Chime) and ST-055 (design a test that avoids the usual mistakes, at OpenAI). Our count: 5 rows tagged, and these mistakes come up as follow-ups in many of the 17 design rows. [[pc-search pc-kikoff4 pc-chime aced-st2]]",

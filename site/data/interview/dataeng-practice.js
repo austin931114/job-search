@@ -31,6 +31,10 @@
       a: "Reschedule. It frees the worker slot between checks, while poke mode holds it the whole time. [[af_sensors]]" },
     { level: "easy", imp: "more", q: "Name dbt's four generic data tests.",
       a: "`unique`, `not_null`, `accepted_values` and `relationships`. [[dbt_tests]]" },
+    { level: "easy", imp: "less", q: "In one sentence, when would you still pick Hadoop MapReduce over Spark?",
+      a: "When working Hive or MapReduce jobs already run and a rewrite would cost more than it saves. For new batch work Spark is the usual choice, and it can run on the same YARN cluster. [[spark_overview]]" },
+    { level: "easy", imp: "less", q: "In Azure Data Factory, what are a pipeline, an activity and a linked service?",
+      a: "A pipeline is a group of activities that does one unit of work. An activity is one step, such as a Copy activity. A linked service holds the connection to a data store or a compute service. [[adf_intro]]" },
 
     { level: "medium", imp: "more", q: "Trips joined to the trip_rider table add up to $167, but the trips total $137. What happened?",
       a: "One $30 trip was shared by two riders, so it has two bridge rows and counted twice. Multiply each fare by the rider's share to get $137 again (tested)." },
@@ -66,6 +70,12 @@
       a: "600,000,000 divided by 86,400 is about 7,000 a second on average. Plan for peaks several times that." },
     { level: "medium", imp: "more", q: "In a take-home pipeline, where should the database code live, and why?",
       a: "Only in the load step, in one transaction. The transform functions take rows in and give rows out, so their tests need no database and run fast." },
+    { level: "medium", imp: "more", q: "Your PySpark job reads JSON without a schema. Name two reasons to declare one.",
+      a: "Without a schema, Spark reads the input once just to work out the types, and the types can change when the data does. A declared schema also lets bad lines keep their text in a corrupt record column. [[spark_readjson]] [[spark_json]]" },
+    { level: "medium", imp: "less", q: "A document pipeline stores the extractor's version as text, such as 'v9' and 'v10'. What goes wrong?",
+      a: "Text sorts letter by letter, so 'v10' comes before 'v9', and a query for results older than version 10 picks the wrong documents (tested in SQLite). Store the version as a number." },
+    { level: "medium", imp: "less", q: "Riders cancel more when the pickup estimate is long. How would you test a better estimate?",
+      a: "Split by city and hour, not by rider, because riders in one city share the same drivers. Pick a success number, such as cancellations per request, and a guardrail, such as driver earnings per hour." },
 
     { level: "hard", imp: "more", q: "You learn three weeks late that a customer moved on October 15. What changes in the type 2 dimension and the facts?",
       a: "End the old row on October 15, insert a row for the new city valid from October 15 to the next change, with a new key, and re-point the facts in that range. In our test, Herndon went from 65 to 40 and Reston from 110 to 135 (tested). [[kb_late]]" },
@@ -97,5 +107,9 @@
       a: "On replay, the workflow runs again from its history and can make a different decision. Workflow code must be deterministic, so outside calls belong in activities, whose results are recorded. [[tmp_wf]]" },
     { level: "hard", imp: "more", q: "A volume check compares today with yesterday. Why is that weak, and what is better?",
       a: "Many pipelines have a weekly pattern, so every Monday looks like a drop. Compare with the same weekday over the last four weeks. In our test, leaving the weekday out pulled the usual count from 1,010 down to 868 (tested)." }
+    { level: "hard", imp: "more", q: "A star in Snowflake loads every 5 minutes. The root task checks only the customer stream. What breaks?",
+      a: "When no customer changed, the root task skips its run, and a skipped root stops the whole graph, so new sales wait. Test both streams with OR in the root's WHEN. [[sf_graphs]] [[sf_createtask]]" },
+    { level: "hard", imp: "more", q: "A sale arrived before its customer and got a placeholder. The customer's row arrives. Why must the dimension load fill the placeholder in place?",
+      a: "Otherwise the type 2 steps see a change from Unknown, close the placeholder and open a new version, and the early sale keeps pointing at Unknown. In our test, without that step 60 dollars stayed under Unknown; with it, it moved to Fairfax (tested)." },
   ];
 })();

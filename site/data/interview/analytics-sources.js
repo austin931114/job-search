@@ -65,6 +65,7 @@ window.INTERVIEW = window.INTERVIEW || {};
 
       // Research papers and methods pages
       "asa-p": { g: RES, t: "American Statistical Association: statement on p-values (March 7, 2016)", u: "https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf" },
+      "em-mde": { g: RES, t: "Evan Miller: sample size calculator, with the minimum detectable effect and power defined", u: "https://www.evanmiller.org/ab-testing/sample-size.html" },
       miller: { g: RES, t: "Evan Miller: How not to run an A/B test (peeking, and a sample size rule of thumb)", u: "https://www.evanmiller.org/how-not-to-run-an-ab-test.html" },
       "ms-srm": { g: RES, t: "Microsoft Research: diagnosing sample ratio mismatch in A/B testing", u: "https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/" },
       novelty: { g: RES, t: "Novelty and primacy: a long-term estimator for online experiments (arXiv 2102.12893)", u: "https://arxiv.org/abs/2102.12893" },
@@ -85,6 +86,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       "aa-dor": { g: AGILE, t: "Agile Alliance glossary: Definition of Ready", u: "https://www.agilealliance.org/glossary/definition-of-ready/" },
       "jira-levels": { g: AGILE, t: "Atlassian: configure the work type hierarchy in Jira (epic, story, subtask, and levels above)", u: "https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/" },
       "jira-types": { g: AGILE, t: "Atlassian: what are work types in Jira (epic, story, task, bug, subtask)", u: "https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-types/" },
+      "cfpb-dispute": { g: FIN, t: "CFPB: how do I dispute an error on my credit report? (the 30-day investigation)", u: "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/" },
       "jira-wf": { g: AGILE, t: "Atlassian: understand workflows in Jira (statuses and one-way transitions)", u: "https://support.atlassian.com/jira-cloud-administration/docs/work-with-issue-workflows/" },
       "wiki-elicit": { g: AGILE, t: "Wikipedia: requirements elicitation (interviews, workshops, user observation and other practices)", u: "https://en.wikipedia.org/wiki/Requirements_elicitation" },
       "safe-pi": { g: AGILE, t: "SAFe (Scaled Agile Framework): PI Planning", u: "https://framework.scaledagile.com/pi-planning" },
