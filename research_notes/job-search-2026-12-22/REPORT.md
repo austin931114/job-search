@@ -322,3 +322,10 @@ Ranked by recommendation (owner asked for that order). The scores are quick fit 
 | 10 | 10610540 | Systems Automation Engineer, Data Center Operations (Herndon) | 3.0 | Asks for 2+ years of Linux administration and 24/7 work, which the CV lacks |
 
 Not shortlisted: Support Engineer II and III (the same pipeline as the application already in progress), the "AMZ" numbered postings (Business Intel Engineer II, Business Analyst III, Sales Operations II; these read as labor-certification ads for a named worker), and the Jr. Software Development Engineer program (students only). Amazon does not post pay for Virginia.
+
+### 10.1 Amazon batch result
+
+Before applying, the owner's A to Z dashboard was checked. It showed 9 active applications (all from 2026-12-14), 2 drafts and 62 archived. Four shortlisted jobs were already applied to: Forward Deployed Engineer 10603466, Delivery Consultant AI/ML 10434525 and Data Engineer 10610625 (archived, no longer under consideration), and Systems Automation Engineer 10610540 (active). Their full postings put three more over the pay rule in Virginia: Delivery Consultant Data 10579918 ($131,300-$177,600), Data Scientist II 10631566 and 10610055 ($136,000-$184,000). The Associate Delivery Consultant in Herndon the owner asked about (10599437) requires US citizenship.
+
+- 118 Associate Delivery Consultant, AI/ML (10495910), Arlington, $98,200-$160,000, score 4.2: **submitted**. New answers from the owner: data warehousing Yes; AWS implementation Yes; government employee "NEVER" (the UC Berkeley Haas work was as a contractor). Saved profile answers kept (relocate Yes, demographics, acknowledgement).
+- 122 System Development Engineer I, CIAT (10634707), Herndon, $99,100-$160,000, score 3.9, and 126 Technical Program Manager, Availability Product (10630493), Herndon, $95,300-$160,000, travel up to 25%, score 3.6: ready but **blocked**. Amazon allows at most 10 active applications, and the owner now has 10. Applying needs the owner to withdraw some.

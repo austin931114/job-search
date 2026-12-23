@@ -4,7 +4,6 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 
 ## Pending
 
-- [ ] https://www.amazon.jobs/en/jobs/10495910 | Amazon | Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery | Arlington; entry level; Python, cloud implementation; quick fit 4.0, rank 3 of 10 (added 2026-12-22 after the owner allowed Amazon again)
 - [ ] https://www.amazon.jobs/en/jobs/10634707 | Amazon | System Development Engineer I, Central Infrastructure Analytics Team (CIAT) | Herndon or Seattle; 1+ yr; Redshift data lake, Python, CI/CD; best level fit; quick fit 3.8, rank 5 of 10 (added 2026-12-22 after the owner allowed Amazon again)
 - [ ] https://www.amazon.jobs/en/jobs/10630493 | Amazon | Technical Program Manager, AWS Availability Product Team | Herndon; program management with engineering teams; quick fit 3.2, rank 9 of 10 (added 2026-12-22 after the owner allowed Amazon again)
 - [ ] https://freddiemac.wd5.myworkdayjobs.com/en-US/External/job/McLean-VA/Software-Engineering-Professional_JR17779 | Freddie Mac | Software Engineering Professional (JR17779) | McLean, VA (borderline), workplace not stated | posted: 2026-12-09 | yrs: 2-4 | note: $109,000-$163,000 plus incentive; deploys ML credit models as APIs; strong Java, Spring Boot and Hibernate required and not in cv.md; triage MARGINAL about 3.2; src: browser check 2026-12-17 (scanner blocked by HTTP 429)
@@ -194,6 +193,7 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 
 ## Processed
 
+- [x] #118 | https://www.amazon.jobs/en/jobs/10495910 | Amazon Web Services | Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery (10495910) | 4.2/5 | PDF ✅
 - [x] #116 | https://wildix.bamboohr.com/careers/378 | Wildix | Sales Engineer - USA | 3.3/5 | SKIP (full read 3.3, telecom pre-sales gap)
 - [x] #-- | https://www.amazon.jobs/en/jobs/10579918 | Amazon | Delivery Consultant - Data, Professional Services, AWS Industries | SKIP (Virginia pay $131,300-$177,600, mostly above $150K)
 - [x] #-- | https://www.amazon.jobs/en/jobs/10631566 | Amazon | Data Scientist II (Talent Acquisition science) | SKIP (Arlington pay $136,000-$184,000, mostly above $150K)
