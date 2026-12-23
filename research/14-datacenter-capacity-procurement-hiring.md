@@ -99,6 +99,28 @@ Each line gives the fact and its primary source. Full links are in the sources l
 - XLOOKUP, VLOOKUP defaults, SUMIFS, PivotTables, FORECAST.ETS, IFERROR [vendor: Microsoft Support].
 - Joins, WHERE versus HAVING, window functions, COALESCE [vendor: PostgreSQL documentation].
 
+## Update 2026-12-23: four job families and new topics
+
+A second check of this family ran on 2026-12-23. Its notes are in `research_notes/Program and behavioral prep check/`: `supply-family-coverage.md` (what interviews ask, by role type), `procurement-supply-facts.md` and `dc-capacity-facts.md` (each fact on the pages checked against a primary source), and `employer-hiring-facts.md` (employer pages read again). Every change it made to the site is listed in `applied-dc.md` in the same folder.
+
+- **Four job families.** The study map (`site/data/paths.js`) now splits this family into Procurement and buying (`procure`), Logistics and supply planning (`logistics`), Industrial engineering (`ie`) and Data center capacity (`dc-capacity`). All four use the role `dc-capacity`. Their interviews differ: buyers get negotiation and supplier questions, logistics analysts an Excel test or a data case, industrial engineers bottlenecks and lean, and capacity analysts the capacity stack.
+- **What candidate reports add** [candidate report]. About 60 reports and report summaries from 2013 to 2026 were found, most for similar titles at other employers. The report sites refused automated reads, so all were read as search snippets and none is linked here.
+  - An Excel test or hands-on Excel task: about 11 reports, mostly for analyst and buyer titles (medium). It is the most reported technical item. No employer publishes one.
+  - A data case or a presentation: about 8 reports (medium overall, weak for any one role).
+  - Negotiation: 1 report, plus one report site's statement that a difficult negotiation is the most common question for buyers (medium).
+  - MRP, the bill of materials and the shortage report: 4 reports, all for buyers at manufacturers (weak).
+  - For engineers: bottlenecks and capacity planning in 2 reports, lean and process improvement in 3, SPC in 1 (weak).
+  - Formats: a recorded video first round in 3 reports at Bechtel, and an online assessment in 2 reports at Micron (weak). No employer page names a video round, so the site does not tell users to expect one.
+  - No report names Incoterms, FOB under the UCC, the three-way match, EOQ, bid leveling, liquidated damages, contract types, OFCI, freight class, PUE, redundancy, Uptime tiers, ASHRAE ranges or OEE. These topics stay on the site, but most are now tagged Less important or Can skip for most of the four families.
+- **Employer pages read on 2026-12-23** [employer].
+  - Agilent: a recruiter phone call, then at least one interview in person or by video; behavioral interviewing that asks for the situation, your tasks, your actions and the business results. https://careers.agilent.com/faqs/
+  - Micron, for students and new graduates: behavioral questions and, depending on the role, technical assessments; interviews are often virtual; technical questions focus on coursework and problem solving. https://www.micron.com/about/careers/university-recruiting
+  - Nebius: a Logistics Planning Specialist posting at $30 to $40 an hour (updated 2026-12-21) and the logistics project manager posting are live, with no stages. https://careers.nebius.com/job?gh_jid=5032878101
+  - M.C. Dean: its job board was offline on 2026-12-23, so its procurement agent posting is described from a saved copy and not linked. https://www.mcdean.com/temporary-icims-outage/
+  - Microsoft, Google and CoreSite: as in Hiring stages above.
+- **New study guide sections** in `site/data/guide/dc-capacity.js`, each with its own sources: Negotiating with suppliers (`dcc-negotiate`), Construction bids and subcontracts (`dcc-bids`), Supplier controls in regulated buying (`dcc-qmsr`), MRP, shortages and expediting (`dcc-mrp`), Freight cost analysis (`dcc-freight`), Delivery and capacity forecasts (`dcc-forecast`), and Industrial engineering: bottlenecks, dispatching, lean and SPC (`dcc-ie`). With them the role has 93 questions, 132 terms and 14 guide sections.
+- **Facts corrected** in this note on 2026-12-23: the Microsoft posting and hiring stages, the values table, the power, NEC, PUE and demurrage lines, and the Aligned values link. The sources read that day are marked in the list below.
+
 ## What the research could not answer
 
 1. Whether any target employer gives an Excel test, a case study, or a written exercise. None publishes one, and no primary source was found.

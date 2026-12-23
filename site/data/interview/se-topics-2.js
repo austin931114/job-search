@@ -584,7 +584,7 @@
       terms: ["clarifying-question", "first-version"],
       see: "support#t-r-trial",
       what: "Some startups want to work with you before they decide. It can be half a day, a full day or two days, in their office or at a customer. You get a real task, or one that is close to it. 4 of the 10 postings with a trial say that it is paid. If yours does not say, ask.",
-      why: "8 of the 25 forward deployed jobs that print their steps have a trial, and 1 of 22 solutions jobs. All of them are small companies. [[tally]] None of the 10 named forward deployed employers, which are larger, has one. [[tally_fde]] GTM engineer loops use it more: 3 of the 8 that print their steps have a work trial. HUD's lasts 5 days, Weave's 3 to 5 paid days, and Folsom AI's 1 to 3 paid days in person. [[tally_se hud weave folsom]] Among 24 implementation employers, 2 have a paid day or a day of shadowing the team. [[tally_fde]] So it stays Less important. If the posting prints a trial, treat it as More important.",
+      why: "8 of the 25 forward deployed jobs that print their steps have a trial, and 1 of 22 solutions jobs. All of them are small companies. [[tally]] None of the 10 named forward deployed employers, which are larger, has one. [[tally_fde]] GTM engineer loops use it more: 3 of the 8 that print their steps have a work trial. HUD's lasts 5 days, Weave's 3 to 5 paid days, and Reason's (listed before as Folsom AI) 1 to 3 paid days in person. [[tally_se hud weave folsom]] Among 24 implementation employers, 2 have a paid day or a day of shadowing the team. [[tally_fde]] So it stays Less important. If the posting prints a trial, treat it as More important.",
       table: {
         head: ["When", "What you do", "What you say"],
         rows: [

@@ -120,7 +120,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       ashby_spec: { g: OWN, t: "Ashby: implementation specialist posting with a mock customer call (a copy on a job board)", u: "https://www.purpose.jobs/discover/companies/ashby/jobs/99296594-mid-market-implementation-specialist-americas" },
       hud: { g: OWN, t: "HUD: GTM engineer posting that prints its steps", u: "https://www.ycombinator.com/companies/hud/jobs/S4iMOoe-gtm-engineer" },
       weave: { g: OWN, t: "Weave: founding GTM engineer posting that prints its steps", u: "https://www.ycombinator.com/companies/weave-3/jobs/Cvp3fnW-founding-gtm-engineer" },
-      folsom: { g: OWN, t: "Folsom AI: GTM engineer posting that prints its steps", u: "https://www.ycombinator.com/companies/folsom-ai/jobs/Sd6rTgj-gtm-engineer" },
+      folsom: { g: OWN, t: "Reason, listed before as Folsom AI: GTM engineer posting that prints its steps", u: "https://www.ycombinator.com/companies/reason/jobs/Sd6rTgj-gtm-engineer" },
       // Exercises that employers publish. This guide describes their format and grading, not their questions.
       algolia: { g: TASK, t: "Algolia: solutions engineer assignment and next steps", u: "https://github.com/algolia/solutions-hiring-assignment" },
       workos: { g: TASK, t: "WorkOS: solutions engineer live interview", u: "https://github.com/workos/se-live-interview" },

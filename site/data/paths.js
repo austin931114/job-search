@@ -378,7 +378,7 @@ window.PATHS = {
       about: 'You find suppliers, compare their bids, agree the terms, and see that each order arrives as agreed.',
       sure: 'From five buying postings, and from about 60 candidate reports and report summaries across this family, most for similar titles at other employers: an Excel test or hands-on Excel task in about 11 reports (medium); a negotiation in 1 report and in one report site\'s list of common buyer questions (medium); MRP and the shortage report in 4 reports for buyers at manufacturers (weak); the bid cycle in three postings for construction buying, with few reports (weak). Microsoft and Agilent publish their stages. (Research note 14; supply family check, 2026-12-23)',
       rounds: [
-        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'] },
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'], less: [['tests', 'Three candidate reports at Bechtel describe a recorded video round first. No employer page says so, so ask.']] },
         { id: 'tech', name: 'Interviews with the buying team', short: 'Team interviews', time: 'up to an hour each',
           what: 'Microsoft names two to four talks of up to an hour. Agilent names a recruiter call, then at least one interview with behavioral questions. Expect the buying cycle, a supplier that let you down, and a negotiation.',
           more: ['vendors', ['negotiate', 'One large report site lists a difficult negotiation as the most common buyer question.'], ['bids', 'First, if the job buys for construction projects.']],

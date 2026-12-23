@@ -42,7 +42,7 @@ Each of these stays Less important and got a `why`:
 - **`learning`, Learning something new in front of them.** It is a round mainly at Palantir (1 of 10 FDE employers). GTM engineer hiring measures it too: Clay's hiring guide, and a Clay posting that expects your skill with Clay to grow during the interviews.
 - **`teach`, Teach me something in three minutes.** No SE loop has it as a round of its own (0 of 20), but it comes up as a question. Move it up for enablement jobs, where it is in 4 of 12 sources.
 - **`evals`, Testing an AI feature.** The old facts, plus 0 of 20 SE loops. The text says to skip it for SE jobs unless the employer sells AI.
-- **`trial`, The trial day.** 3 of 8 GTM engineer loops have a work trial: HUD 5 days, Weave 3 to 5 paid days, Folsom AI 1 to 3 paid days in person. None of the 10 named FDE employers has one. 2 of 24 implementation employers have a paid day or a day of shadowing.
+- **`trial`, The trial day.** 3 of 8 GTM engineer loops have a work trial: HUD 5 days, Weave 3 to 5 paid days, Reason (listed before as Folsom AI) 1 to 3 paid days in person. None of the 10 named FDE employers has one. 2 of 24 implementation employers have a paid day or a day of shadowing.
 
 Other text added:
 - **`screen`, The technical talk without code** (stays More important).
@@ -103,7 +103,7 @@ Every one is cited at least once.
 - `dbx_partner`: Databricks senior partner solutions architect posting.
 - `ashby_impl`: Ashby implementation consultant posting, a copy on a job board.
 - `ashby_spec`: Ashby implementation specialist posting, a copy on a job board.
-- `hud`, `weave`, `folsom`: GTM engineer postings on the Y Combinator job board that print their steps.
+- `hud`, `weave`, `folsom` (the employer now posts as Reason): GTM engineer postings on the Y Combinator job board that print their steps.
 
 **Hiring side (HIRE):**
 - `clay_hire`: Clay, how to hire a GTM engineer (April 2026).

@@ -1198,7 +1198,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "A fair A/B test splits cases at random, keeps the old version as the control, decides the measure before looking, and uses cases the prompt was not written on.",
+    "e": "Kin's posting asks for A/B tests of prompts with clean test and control environments. A fair test also splits new cases at random, keeps the old version as the control, decides the measure before looking, and uses cases the prompt was not written on.",
     "w": [
       "Notes used to write the prompt make it look better than it is.",
       "",
@@ -1297,12 +1297,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "In Shipley's method, decision gates decide whether a pursuit goes on, and color team reviews such as Red are more tactical: they improve the bid.",
+    "e": "In Shipley's method, decision gates decide whether a pursuit goes on to its next phase, while color team reviews such as Red strengthen the proposal between the gates and are often more tactical than strategic.",
     "w": [
       "",
       "They have different jobs: one improves the bid, the other decides whether to go on.",
       "Green reviews the price. A gate makes a decision and does not check the writing.",
-      "Gates sit before the bid, between the stages of a pursuit."
+      "A gate decides whether to move a pursuit to its next phase, so it comes during the pursuit, not after the award."
     ],
     "s": "https://www.shipleywins.com/blogs/color-team-reviews",
     "from": [
@@ -1324,17 +1324,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Where do you find contract opportunities that federal agencies have posted?",
     "o": [
       "SAM.gov",
-      "FPDS",
+      "FPDS award data",
       "The company's CRM",
       "USAspending.gov"
     ],
     "a": [
       0
     ],
-    "e": "Agencies post contract opportunities on SAM.gov. FPDS records awards and changes to them, and USAspending.gov shows spending, including contracts and grants.",
+    "e": "Agencies post contract opportunities on SAM.gov. FPDS records awards and changes to them; FPDS.gov now sends you to SAM.gov, where that award data lives. USAspending.gov shows spending, including contracts and grants.",
     "w": [
       "",
-      "FPDS holds the record of awards that were made, not the open opportunities.",
+      "FPDS holds the record of awards already made, not open opportunities. Its data is now in SAM.gov, and FPDS.gov sends you there.",
       "The CRM holds the company's own pursuits, which often start from SAM.gov.",
       "USAspending.gov shows money already awarded and spent."
     ],
@@ -1370,7 +1370,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "3% is ten times the limit.",
-      "10% would send almost every message to spam.",
+      "10% is more than 30 times the limit.",
       "Google publishes a limit for every sender."
     ],
     "s": "https://support.google.com/a/answer/81126",
@@ -1401,10 +1401,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "In 8 printed GTM engineer loops, 7 have a take-home, a timed task or a work trial, 6 include a founder, and none has a mock discovery call or a product demo.",
+    "e": "In 8 printed GTM engineer loops, 7 have a take-home, a timed task or a work trial, 6 include a founder or CEO, and none has a mock discovery call or a product demo.",
     "w": [
-      "7 of 8 printed loops have a take-home, a timed task or a trial.",
-      "6 of 8 include a founder or a senior leader.",
+      "4 of 8 printed loops have a take-home or a timed task, and 3 more have a work trial.",
+      "6 of 8 include a founder or CEO, and a seventh a VP.",
       "",
       "3 of 8 have a work trial of one to five days."
     ],
