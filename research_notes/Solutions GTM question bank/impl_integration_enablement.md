@@ -111,8 +111,8 @@ Researched 2026-12-23. One row per reported question or task. Questions are para
 
 **What the counted table holds:**
 - **75 questions or tasks.**
-  - 57 have a month or year printed on the page, in the snippet, or in the posting.
-  - 18 are dated only approximately, from the review number (IM-8, IM-45 to IM-47, IM-51 to IM-59, IM-68, IM-71, IM-72).
+  - 61 have a month or year printed on the page, in the snippet, or in the posting. IM-61 and IM-66 are live employer pages read on 2026-12-23 that print no date.
+  - 14 are dated only approximately, from the review number: IM-8, IM-45 to IM-47, IM-52 to IM-58, IM-68, IM-71 and IM-72.
 - **32 employers:**
   - Adyen, Seismic, impact.com, Blend, Built Technologies, Airbnb, Stripe, Tennr, Epic Systems, Govini
   - Toast, Rippling, Panaseer, Heidi Health, InsideTrack, Tealium, Simpro, Userpilot, ServiceTitan
@@ -182,31 +182,37 @@ These counts are rows in the counted table (N = 75). They are not true rates. Gl
 
 | Topic | Rows | IDs |
 |---|---|---|
-| case study (incl. take-home cases) | 9 | IM-13, 20, 26, 39, 45, 47, 50, 65 and IM-29 counted under design below |
-| why this job or company | 8 | IM-4, 28, 33, 42, 60, 75 and parts of IM-12, IM-33 |
-| API and REST | 7 | IM-5, 6, 9, 14, 16, 74; IM-58 under data formats |
-| practical coding | 6 | IM-8, 11, 18, 43, 49; Epic's coding part of IM-38 |
-| presenting past work | 6 | IM-12, 24, 27, 51, 69; IM-36 partly |
-| SQL | 5 | IM-7, 15, 48, 71; IM-57 reads a query |
-| system or solution design | 5 | IM-19, 29, 31, 36; IM-20 partly |
+| case study (incl. take-home cases and demos) | 8 | IM-13, 20, 26, 39, 45, 47, 50, 65 |
+| why this job or company | 6 | IM-4, 28, 33, 42, 60, 75 |
+| API and REST | 6 | IM-5, 6, 9, 14, 16, 74 |
+| practical coding | 5 | IM-8, 11, 18, 43, 49 |
+| presenting past work | 5 | IM-12, 24, 27, 51, 69 |
 | teaching or training | 5 | IM-23, 52, 70, 72, 73 |
-| algorithm coding | 4 | IM-30, 32, 35; IM-38 partly |
+| SQL | 4 | IM-7, 15, 48, 71 (IM-57 also reads a query) |
 | behavioral: ownership | 4 | IM-17, 21, 37, 44 |
-| auth, OAuth and SSO | 2 | IM-2, 10 |
-| Excel | 2 | IM-56, 57 |
+| system or solution design | 4 | IM-19, 29, 31, 36 |
+| algorithm coding | 3 | IM-30, 32, 35 |
 | explain a concept simply | 3 | IM-61, 63, 67 |
-| requirements gathering (mock calls) | 2 | IM-62, 66 |
-| behavioral: customer; customer escalation | 3 | IM-3, 41, 46 |
+| auth, OAuth and SSO | 2 | IM-2, 10 |
+| behavioral: customer | 2 | IM-3, 41 |
 | scope and project delivery | 2 | IM-25, 54 |
 | low-code and automation tools | 2 | IM-34, 59 |
 | behavioral: ambiguity and prioritizing | 2 | IM-55, 68 |
+| Excel | 2 | IM-56, 57 |
+| requirements gathering (mock customer calls) | 2 | IM-62, 66 |
 | webhooks and events | 1 | IM-1 |
-| data formats and file transfer | 1 | IM-58 |
-| go-live and change management | 1 | IM-64 |
 | behavioral: conflict | 1 | IM-22 |
 | behavioral: failure or mistake | 1 | IM-40 |
-| aptitude test; SaaS business metrics | 1 each | IM-38; IM-53 |
-| retries and idempotency, data mapping and migration, integration troubleshooting, AI, LLM and RAG, AI agents, networking, cloud basics, security and compliance | 0 | none in the counted table |
+| customer escalation | 1 | IM-46 |
+| data formats and file transfer | 1 | IM-58 |
+| go-live and change management | 1 | IM-64 |
+| aptitude test (new label) | 1 | IM-38 |
+| SaaS business metrics (new label) | 1 | IM-53 |
+| retries and idempotency, data mapping and migration, data modeling and warehouses, integration troubleshooting, AI, LLM and RAG, AI agents, networking and DNS, cloud basics, security and compliance, your questions for them | 0 | none in the counted table |
+
+**By source type, counted table:** Glassdoor 42 rows (all from snippets), Jointaro 21 (one of them also on Glassdoor), Naukri Code 360 5, employer job postings 5, employer careers page 1, Reddit 1.
+
+**By role family, counted table (approximate):** integration engineer titles 36 rows (Adyen is counted as implementation), implementation engineer, analyst, specialist or consultant titles 28, onboarding titles 5, enablement and training titles 6.
 
 **Signals worth acting on:**
 - **Integration engineers are asked API basics, by name.**

@@ -266,7 +266,95 @@ No 2024 to 2026 questions were found for Microsoft, LinkedIn, Uber, Netflix (onl
 
 ## 5. Depth notes: follow-up chains for the most frequent tags
 
-DEPTH_PLACEHOLDER
+The eight most frequent tags are code-algo, code-script, linux-internals, design, ts-method and linux-proc, then a tie at 6 rows between scale, beh-story, linux-disk, incident and obs. Incident and obs were picked from the tie because the task asks about SLO, monitoring and incident questions. Networking is split over several tags, so it gets its own note at the end.
+
+### 5.1 code-algo (18 rows): how deep and how hard
+
+- Level: mostly LeetCode easy and medium (Goat Latin, Valid Palindrome, two pointers, BFS or DFS, string compression). Hard problems appear too: a Battleship variant in a Meta PE phone screen (SRE-31, the candidate called it harder than anything practiced) and a medium-to-hard round in the Apple iCloud loop ([RW-APL2](https://reliabilitywhisperer.substack.com/p/05-2025apple-icloud-sre-interview)).
+- Deepest chain, Google SRE, 2026-05 ([LC-G1](https://leetcode.com/discuss/post/8301757/)): wildcard pattern match (SRE-03), then generate all matching strings (SRE-04), then time and space complexity, then 50 or more wildcards (SRE-05), then parallelize it and handle it at scale (SRE-06). Four follow-ups; the last two turn an algorithm question into a distributed design question, and that is where the candidate said they lost ground.
+- Bloomberg ([RW-BBG](https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview)): brute force, then optimize, then a Python internals follow-up (list versus dict, collections, .pyc files). The algorithm leads into language knowledge (SRE-68, SRE-69).
+- Complexity is expected even when the interviewer moves on. One Meta intern had to ask for time to give it (SRE-41).
+- The Google mid-level loop in [LC-G1](https://leetcode.com/discuss/post/8301757/) was two algorithm rounds plus Googleyness, with no Linux round. The Aced Google report on the systems engineering track ([ACED-G1](https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4)) instead had coding and scripting, troubleshooting and Linux rounds. Track choice changes how much LeetCode appears.
+
+### 5.2 code-script (16 rows): practical scripting
+
+- Meta PE coding is mostly file and text processing: dinosaur CSV files (SRE-25, SRE-36), top N words in a file (SRE-40), words shared across files (SRE-32), top stories above a cutoff (SRE-50). The onsite file parsing task had many follow-ups that optimize and extend the solution (SRE-28).
+- Chain, Meta PE intern ([LC-M3](https://leetcode.com/discuss/post/6380204/meta-production-engineer-intern-london-d-irhs/)): top N words, then how N and the file name are passed (command line arguments), then a missing file, error handling, fewer unique words than N, then sort versus heap, then complexity. The clarifying questions were welcomed and counted as part of the answer.
+- Google (vendor, [PF-G](https://prepfully.com/interview-guides/google-site-reliability-engineer.md)): parse a file and return a value, then empty file, then input too big for memory, then lines that fail to parse (SRE-13).
+- Elsewhere: Etsy log parsing in bash and Python (SRE-78); Cisco ThousandEyes grep clone with built-in modules only (SRE-82); quant firms mix log parsing and financial data processing (SRE-99).
+- Media.net chain ([LC-MN](https://leetcode.com/discuss/post/8436269/medianet-sre-interview-experience-bangal-sap1/)): TCP key-value server (SRE-88), then a proxy (SRE-89), then a load balancer over several backends (SRE-90), then defend the code and compare balancing algorithms (SRE-91), then consistent hashing and CAP (SRE-92). Five steps, from sockets to distributed systems.
+- Prep advice from a Meta E4 candidate: practice file input and output in your own language ([RW-META](https://reliabilitywhisperer.substack.com/p/2025meta-e4-production-engineer-interview)). A vendor says Meta PE coding runs in CoderPad with code execution off ([PF-M](https://prepfully.com/interview-guides/meta-production-engineer.md)).
+
+### 5.3 linux-internals (11 rows): how far down the stack
+
+- Apple hiring manager screen, 2024 ([BL-APL](https://www.teamblind.com/post/apple-sre-interview-experience-offer-uwt0l2vp)): how ls -l works (SRE-56), then file descriptors and inodes (SRE-57), then fork, exec, opendir and stat (SRE-58), then IPC, virtual address space and memory isolation (SRE-59). Five steps inside a screen that also had coding and behavioral parts.
+- Apple onsite: SSH broken but console works (SRE-60), then /proc, memory management and how the shell interprets a command (SRE-61).
+- Google, systems track ([ACED-G1](https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4)): one URL typed in a browser, followed from DNS through system calls, interrupts and sockets, with each layer challenged (SRE-10). The candidate said the Linux questions went very deep across the stack.
+- Meta PE: an OS round on memory management, process and thread management and the VFS, then troubleshooting (SRE-39); a Linux round on memory, processes, file systems, security and networking (SRE-29); a socket system call (listen) in an intern systems round (SRE-43).
+- Meta's own prep text, as quoted by a candidate on Blind in 2024-01 ([BL-META](https://www.teamblind.com/post/meta-production-engineer-interview-vomvzbxg)), lists: reasoning about memory, I/O and CPU use; how deep you can go into Linux internals; signals and the command line; distributed systems such as CAP and containers; and being clear where your knowledge ends.
+- Depth reached in reports: kernel level (system calls, interrupts, VFS, virtual memory). The OOM killer appears only indirectly (exit code 137, SRE-23, vendor). Load average appears in a vendor list (SRE-16) and an undated Glassdoor item (SRE-O05).
+
+### 5.4 design (10 rows)
+
+- Infrastructure flavored prompts dominate: upgrade the kernel on thousands of machines across data centers with a CI/CD pipeline (Meta E5, SRE-37); a GitHub clone with focus on load balancing and observability (Apple, SRE-64); the platform for an existing app covering database, logging, metrics and deployment (Etsy, SRE-79); metrics ingestion and alerting (Datadog, SRE-94).
+- Recorded follow-ups are few: Datadog asked how to tell a missing metric from a late one (SRE-95). A vendor lists likely follow-ups for Meta fleet prompts: track the version per server, roll back a bad release, and what changes across many regions ([PF-M](https://prepfully.com/interview-guides/meta-production-engineer.md), not labeled as reported, so not in the table).
+- Google NALSD: the published method ([SRE Workbook ch. 12](https://sre.google/workbook/non-abstract-design/)) asks in turn: is it possible, can we do better, is it feasible at scale, is it resilient, can we do better. Its example sets SLO-style targets (99.9% of queries under 1 second, 99.9% of data under 5 minutes old) and expects concrete machine counts. Reported prompts (vendor): real-time sentiment analysis, ad bidding, a multiplayer game (SRE-24). A 2024 blog said its NALSD round ran 60 minutes and the interviewer steered toward a preferred approach (snippet only, page now gone).
+- Most reports give the prompt but not the follow-ups. Expect 1 to 2 recorded follow-ups per design round.
+
+### 5.5 ts-method (10 rows): troubleshooting scenarios
+
+- Meta PE screen: a website is down and the interviewer changes details as you go; root cause a full disk (SRE-27). Another Meta screen: CPU, disk and I/O numbers are given, so what else do you gather (SRE-33). This tests knowing sources beyond the usual metrics.
+- Meta network PE: a server fails, and after the candidate's checks the interviewer says it is a TCP problem; how do you fix it (SRE-48). The candidate could not answer.
+- Bloomberg chain: site down after a deployment on an unfamiliar system (SRE-71), then is it down for everyone or only you, how to tell stakeholders, what alerting exists, who to bring in (SRE-72). The follow-ups are about incident handling, not commands.
+- Google (vendor): errors after a deployment, then root cause, then short-term and long-term fixes (SRE-19); a cron job that failed silently (SRE-20); df and du disagree (SRE-21); a process in D state (SRE-22); exit code 137 (SRE-23).
+- Apple: SSH broken with console access, run as a choose-your-path exercise where the interviewer reports what each command shows (SRE-60).
+- Live shells: Cisco ThousandEyes (CrashLoopBackOff, SRE-85) and Cisco Meraki (SRE-87). The Aced Google report says its troubleshooting round ran like a simulated incident.
+- Depth: 2 to 4 steps, with the facts changed midway in at least two reports. Scoring seems to reward a method and clear reasoning more than the final answer.
+
+### 5.6 linux-proc (8 rows): processes and signals
+
+- Signals chain (vendor, Meta PE basics, SRE-53): a program hangs, so how do you stop it, then what kill -9 means, then what other signals exist, then how to protect a process from a killing signal without changing its code. Four steps.
+- Google (vendor): interrupts and signal handlers, then the signal mask (SRE-14); finding and cleaning up zombies (SRE-17); a process in D state (SRE-22); what happens to tmux when SSH drops (SRE-18).
+- Apple: fork and the exec family (SRE-58). Meta: process and thread management (SRE-39).
+- Process states and signal handling are the recurring core; fork and exec come up in the deeper screens.
+
+### 5.7 incident (6 rows) and sre-slo (1 row)
+
+- Cisco ThousandEyes had a whole round on SRE practice: service readiness checks, troubleshooting method, incident management, change management (SRE-83), and SLIs and SLOs with how to implement them (SRE-84). Exact prompts are not given.
+- Datadog's on-call round walked through a real past incident from its own systems and asked for each decision point, in the style of a postmortem review (SRE-96).
+- Apple iCloud's hiring manager asked about incident management experience (SRE-66). Bloomberg's follow-ups covered stakeholder updates and escalation (SRE-72). Google (vendor) asked for short-term and long-term fixes after a bad deployment (SRE-19).
+- Error budgets were not named in any 2024 to 2026 report found. SLO ownership appears only in a low-confidence Netflix post (SRE-O11).
+- Depth: shallow in the reports, usually the prompt only. This is a gap in the evidence, not proof the topic is untested.
+
+### 5.8 obs (6 rows): monitoring and alerting
+
+- Appears mostly inside design rounds: observability focus in the Apple GitHub design (SRE-64), metrics and monitoring in the Etsy platform design (SRE-79), metrics ingestion and alerting at Datadog (SRE-94), then missing versus late metrics (SRE-95).
+- In troubleshooting: what to gather beyond standard metrics (Meta, SRE-33) and what alerting exists (Bloomberg, SRE-72).
+- Depth: one recorded follow-up at most.
+
+### 5.9 Networking family (16 rows across net-* tags)
+
+- Deepest chain seen, Meta network PE new grad ([LC-M4](https://leetcode.com/discuss/post/6583407/meta-network-production-engineer-new-gra-6v64/)): two routers on one switch (SRE-44), then subnets and ARP in depth (SRE-45), then the path of a ping there and back (SRE-46), then redo it with IPv6 (SRE-47), then a server fault that turns out to be TCP (SRE-48), then how a switch handles poor packet quality (SRE-49). Six steps.
+- Apple: TCP, TLS, HTTP and DNS in depth, framed as the path of a request to icloud.com (SRE-62). Google: a URL followed down to interrupts and sockets (SRE-10).
+- Screens stay higher: Bloomberg asked TCP versus UDP and DNS basics only (SRE-70).
+- TIME_WAIT appears only in an undated Glassdoor item (SRE-O04). The Prepfully Google page lists TIME_WAIT, QUIC and SYN with no SYN-ACK, but does not label them as reported, so they are not in the table.
+
+### 5.10 Answers to the key questions
+
+**Takeaway.** SRE and production engineer loops in 2024 to 2026 follow one pattern: a recruiter call; a screen that pairs coding with Linux or troubleshooting; then an onsite with coding, a Linux or OS round, a troubleshooting or networking round, an infrastructure design round and a behavioral round. Linux and networking follow-ups go 4 to 6 levels deep, down to system calls, interrupts, ARP and TCP. Troubleshooting runs 2 to 4 steps, with facts that change midway.
+
+Inferences (mine, from the rows above):
+- For a candidate strong in Python and weak in LeetCode, the Meta PE coding style and the mid-size firm style (log parsing, grep clone, CSV joins, a socket server) are a better fit than the Google software engineering track, which in the 2026 report was two algorithm rounds. If Google offers the choice, the systems engineering track with the Linux option swaps one algorithm-heavy round for Linux depth ([ACED-G1](https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4)).
+- Even practical coding rounds ask for complexity and for edge cases (missing file, empty file, huge file, bad lines). Practice saying them out loud.
+- SQL appears in quant and fintech SRE loops (SRE-98) and Python internals in Bloomberg's (SRE-69). Both play to the candidate's strengths.
+- Reliability operations (SLO, alerting, incidents) show up as whole rounds at some mid-size firms (ThousandEyes, Datadog) and as follow-ups elsewhere. Reports rarely record the exact wording, so study material should give the follow-up chains itself.
+
+Gaps:
+- No 2024 to 2026 reports were found for Microsoft, LinkedIn, Uber, Netflix, Cloudflare, Verisign, Akamai, Capital One or banks other than Bloomberg and Citadel. The search budget ran out, and Glassdoor was closed.
+- Google rows are 72% vendor sourced (18 of 25). Only one Google candidate report (LeetCode, with a commenter doubting it) gives full coding prompts.
+- No report gives exact error budget, SLO calculation or alert design questions with follow-ups.
+- Several Meta candidates signed NDAs for the onsite, so onsite prompts are known as topics only.
+- No Google page on SRE interviews was found; sre.google/careers says nothing about the process.
 
 ## 6. Process facts (rounds, length, format) with sources
 
