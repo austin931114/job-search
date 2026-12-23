@@ -1,6 +1,6 @@
 # 44. Support and infrastructure question bank: the site now answers 446 of 481 reported questions at the depth asked, up from 229, 2026-12-23
 
-481 interview questions reported from 2024 to 2026 were each matched to the study site and scored. They cover 5 role groups: technical support engineers at software vendors other than Amazon, technical account managers (TAM), DevOps and platform engineers, site reliability engineers (SRE), and IT analysts and technicians. **Before today's fill the site had 229 Covered, 190 Shallow and 62 Missing. After it, the counts are 446 Covered, 21 Shallow and 14 Missing** ([counts][counts]). The most asked topic is **troubleshooting a broken system out loud, in 65 rows**, and all of them but 1 are now Covered. Most of the 35 rows still open fall into 2 kinds: a question about one employer's own product (Salesforce Apex, Workday, Epic, Oracle CX sales), or harder coding (writing a proxy and a load balancer, or LeetCode medium to hard puzzles). Amazon is covered in [research/43][r43] and is not repeated here.
+481 interview questions reported from 2024 to 2026 were each matched to the study site and scored. They cover 5 role groups: technical support engineers at software vendors other than Amazon, technical account managers (TAM), DevOps and platform engineers, site reliability engineers (SRE), and IT analysts and technicians. **Before today's fill the site had 229 Covered, 190 Shallow and 62 Missing. After it, the counts are 446 Covered, 21 Shallow and 14 Missing** ([counts][counts]). The most asked topic is **troubleshooting a broken system out loud, in 65 rows**, and all of them but 1 are now Covered. Of the 35 rows still open, the 2 largest groups are questions about a single employer's own product (11 rows: Salesforce Apex, Workday, Epic, Oracle CX sales and others) and harder or live coding (6 rows: writing a proxy and a load balancer, LeetCode medium to hard puzzles, timed tests). Amazon is covered in [research/43][r43] and is not repeated here.
 
 **To study, you don't need this note. Open [the start page](../site/index.html)** and choose the job and the round. The ranked lists are in [Study these first](#8-study-these-first).
 
@@ -18,7 +18,7 @@ Site items are written `guide#topic`. For example, `support#r-method` is the top
 
 ## 2. Question counts
 
-**481 rows, all scored.** Each row is one reported question, paraphrased, with its source, date, role and round. The rows sit in 8 collection files, listed in [Sources](#10-sources). Rows by role group: **TSE 177, SRE 116, DevOps and platform 93, TAM 48, IT 47.**
+**481 rows, all scored.** Each row is a reported question, paraphrased, with its source, date, role and round. The rows sit in 8 collection files, listed in [Sources](#10-sources). Rows by role group: **TSE 177, SRE 116, DevOps and platform 93, TAM 48, IT 47.**
 
 Rows by source type and role group ([counts][counts]):
 
@@ -95,7 +95,7 @@ By source type:
 
 ## 4. The 15 most asked topics
 
-A row can count under more than one topic, so the row counts below add up to more than 481. The order is the ranked topic table in [02-counts.md][counts]. **Status** follows one rule: a topic is Covered only when every row, or all but 1, is Covered after the fill.
+A row can count under several topics, so the row counts below add up to more than 481. The order is the ranked topic table in [02-counts.md][counts]. **Status** follows a simple rule: a topic is Covered only when every row, or all but 1, is Covered after the fill.
 
 | # | Topic | Rows | Main role groups | Before C/S/M | After C/S/M | Status |
 |---|---|---|---|---|---|---|
@@ -146,7 +146,7 @@ A row can count under more than one topic, so the row counts below add up to mor
 - **Where, for what is Covered:**
   - `devops#ddagent` (Datadog: the Agent, its keys and checks, and a broken integration), `devops#newrelic`, `devops#splunk`.
   - `db#redis`, `db#mongo`, `devops#azvm`, `linux#sc-gitlab`.
-- **Follow-ups:** the Redis final round went AOF, then high availability, then clustering, then why one data type suits a case better, pushing deeper each time (TSED-44 to TSED-47). Datadog goes hands-on: install the Agent from the docs, then fix a broken integration ([Glassdoor Datadog TSE][dd-gd]).
+- **Follow-ups:** the Redis final round went AOF, then high availability, then clustering, then why a given data type suits a case better, pushing deeper each time (TSED-44 to TSED-47). Datadog goes hands-on: install the Agent from the docs, then fix a broken integration ([Glassdoor Datadog TSE][dd-gd]).
 
 **6. Practical scripts.** Not Covered: 32 Covered, 1 Shallow, 2 Missing. In SRE-89 and SRE-90, the candidate had to put a transparent proxy in front of a server, then write a load balancer over several backends (Media.net). The site explains proxies and load balancers (`network#proxy`, `network#lb47`) but has no code for writing one. TSEA-34 is the GitLab live bug-fix, whose tasks are not public.
 - **Where:** `devops#sre-files` (File tasks that grow), `devops#sre-bigdata` (Too big for one machine), `devops#script`, and 3 cards in the guide section `sup-scripts`: "The same in Python", "Check a service, restart it, then schedule it", "Automate a cloud task with Python". Practice: tasks 1 to 7 in `labs/support/coding_tasks.py`.
@@ -292,7 +292,7 @@ Some tags were left alone on purpose. `network#switch` and `network#arp` stay Le
 | Role group | Employer | What the process is | What it changes | Source |
 |---|---|---|---|---|
 | TSE | GitLab | A written assessment with customer scenarios, then a 90-minute live round: you SSH from your own terminal into a broken GitLab server and fix break-fix and bug-fix scenarios while handling a customer. Failing it ends the process before the behavioral panel | Practice service status, logs, disk, memory and permissions on a real Linux box, out loud (`linux#sc-gitlab`) | [GitLab support engineer][gl-se] |
-| TSE | Datadog | A HackerRank test of 90 to 100 minutes (SQL, Bash, installing the Agent on a VM from the docs), then pair troubleshooting of a broken Agent integration (PostgreSQL in one case), and a live role play with the docs allowed | Install the Agent once and break an integration on purpose (`devops#ddagent`) | [Glassdoor Datadog TSE][dd-gd], [Datadog candidate experience][dd-cx] |
+| TSE | Datadog | A HackerRank test of 90 to 100 minutes (SQL, Bash, installing the Agent on a VM from the docs), then pair troubleshooting of a broken Agent integration (PostgreSQL in 1 case), and a live role play with the docs allowed | Install the Agent once and break an integration on purpose (`devops#ddagent`) | [Glassdoor Datadog TSE][dd-gd], [Datadog candidate experience][dd-cx] |
 | TSE | Microsoft | Its tips page asks for STAR answers with a final Reflection step, STAR(R). Its technical page describes a short 45-minute round and asks for code that runs | End every story with what you do differently now (`support#y-reflect`) | [Microsoft interview tips][ms-tips], [Microsoft technical interviewing][ms-tech] |
 | TSE | Google | The L4 technical solutions engineer loop in 2026 had 2 qualifying rounds: coding plus Linux system design, and networking plus troubleshooting | Easy coding with the complexity said out loud, and the URL chain (`network#open`) | [LeetCode report][g-tse] |
 | TSE | Supabase, Snowflake | Supabase screened SQL and row level security, and told the candidate that limited SQL would make the next screen hard (TSEA-18, TSEA-19). Snowflake support used medium to hard SQL on HackerRank (TSED-16, TSED-20) | At database vendors, SQL is a gate: `db#joins`, `db#window`, `db#plans` | [q-tsea][q-tsea], [q-tsed][q-tsed] |
@@ -300,7 +300,7 @@ Some tags were left alone on purpose. `network#switch` and `network#arp` stay Le
 | TAM | MongoDB | A use case "as if you had inherited the account", a mock onboarding with a prep call, and mock accounts to prioritize | `support#a-churn`, `support#a-book`, `support#a-plan` | [MongoDB customer success interview][mdb-cs], [MongoDB customer success roles][mdb-cs2] |
 | TAM | GitLab, Google | GitLab CSM: a written questionnaire, then a 60-minute panel with a live demo. Google TAM: a case or presentation with the prompt sent ahead (vendor) | Ask for the prompt early and build the deck to it | [GitLab CSM][gl-csm], [Prepfully Google TAM][pf-gtam] |
 | TAM | Any (mock QBR) | A practitioner guide puts the mock business review at about 20 minutes to present and 10 for questions, with panelists who interrupt on purpose | Practice being challenged mid-slide (`support#a-review`) | [Mock QBR guide][qbr] |
-| DevOps | Capital One | A timed online test for some roles, a 30-minute hiring manager pre-screen, then a virtual Power Day. 2025 Power Days had 2 technical rounds, a behavioral round and a case or use case round; one also had an architecture round. Candidates found the case hardest to prepare | Prepare a cloud design you can defend, not only tool answers | [Capital One interview page][c1], [Taro McLean 2025-06][taro-c1a], [Taro 2025-01][taro-c1b] |
+| DevOps | Capital One | An optional skills assessment, a recruiter screen, an hour-long online test for some roles, a 30-minute hiring manager pre-screen, then a virtual Power Day. 2025 Power Days had 2 technical rounds, a behavioral round and a case or use case round; 1 of them also had an architecture round. Candidates found the case hardest to prepare | Prepare a cloud design you can defend, not only tool answers | [Capital One interview page][c1], [Taro McLean 2025-06][taro-c1a], [Taro 2025-01][taro-c1b] |
 | DevOps | Veeam | 6 steps, among them a 15 to 30 minute multiple-choice check on Bash, PowerShell, Terraform and git, and a 60-minute session building a small tool in JavaScript, Python or Go, scored on design, code quality, reliability, testing and communication | Practical tool building, with tests (`labs/support/coding_tasks.py`) | [Veeam platform engineer guide][veeam] |
 | DevOps | GitLab, NVIDIA, Verizon | GitLab Infrastructure: a 90-minute technical interview, sometimes with about an hour of prep. NVIDIA platform: 5 rounds, nearly every question followed by "why this design, what if it fails, how would you scale it". Verizon in Ashburn: an online test of 3 self-paced medium coding tasks before the panel | Expect scale and failure follow-ups on every design answer; do not skip coding | [GitLab infrastructure interview][gl-infra], [NVIDIA report][lc-nv], [Taro Verizon][taro-vz] |
 | SRE | Google | 2 tracks. A 2026 software engineering track loop had 2 algorithm rounds plus Googleyness and no Linux round. The systems engineering track had coding and scripting, troubleshooting and Linux rounds. Design rounds follow the NALSD method | Ask which track; the systems track swaps algorithm depth for Linux depth | [LeetCode Dublin 2026][lc-gdub], [Aced report][aced-g], [SRE Workbook][nalsd], [Prepfully Google SRE][pf-gsre] |
@@ -409,8 +409,8 @@ Source types ([counts][counts]):
 | Prep vendor | 113 | Prepfully, MeetAssist, hackajob, techinterview.org, Dataford and similar; often undated or with relative dates | 108/3/2 |
 | Blog | 60 | Candidate blogs, among them Reliability Whisperer (SRE) and 2 DevOps blogs that name no employer | 56/3/1 |
 | Other | 54 | AmbitionBox, Taro, Levels.fyi, forum posts | 47/5/2 |
-| LeetCode Discuss | 36 | First-hand SRE and production engineer reports | 31/3/2 |
-| Medium | 29 | Candidate posts, mostly DevOps from India | 28/1/0 |
+| LeetCode Discuss | 36 | First-hand SRE, production engineer and platform engineer reports | 31/3/2 |
+| Medium | 29 | Candidate posts: 18 DevOps rows, many from interviews in India, and 11 TSE rows | 28/1/0 |
 | 1point3acres | 15 | Chinese-language forum, dates estimated from thread numbers | 15/0/0 |
 | Blind | 12 | Anonymous employee forum | 12/0/0 |
 | Employer page | 4 | Rows taken straight from an employer's own process page | 3/1/0 |

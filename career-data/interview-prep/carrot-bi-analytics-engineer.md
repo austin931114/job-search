@@ -106,14 +106,14 @@ In order of importance:
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: data quality and documentation are part of the job.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the 60-minute performance task.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: results explained to non-technical partners.
-- Less important: [dbt](../../site/subject.html?id=dbt) `dbt`: nice to have, and named in the posting.
+- More important: [dbt](../../site/subject.html?id=dbt) `dbt`: named twice in the posting, as daily tooling and as a nice-to-have.
+- More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: two of the four BI tools the posting lists; Tableau is in your CV.
+- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the posting's ad hoc analyses of business questions, such as why a number moved.
+- More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: claims data, claims that arrive late, HIPAA and Safe Harbor de-identification; healthcare data is a nice-to-have in the posting.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Looker, DOMO or Power BI, which you have not used, with a short part on DOMO.
+- More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: another tool the posting lists; which BI tool Carrot uses is not stated.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: two teams with two numbers.
-- Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: two of the BI tools the posting lists.
-- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Looker, DOMO or Power BI, which you have not used, with a short part on DOMO.
-- Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: another listed tool; go deeper only if Carrot uses it.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: timed tasks and the rules on AI at other employers.
-- Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: an ad hoc request about a number that moved.
-- Less important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: claims data, claims that arrive late, HIPAA and Safe Harbor de-identification; healthcare data is a nice-to-have in the posting.
 - Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: its small cell terms fit reports that employers see.
 - Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is in Carrot's data engineering postings.
 

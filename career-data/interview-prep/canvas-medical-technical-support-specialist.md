@@ -108,16 +108,16 @@ In order of importance:
 - More important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: compare a FHIR call that works with one that fails.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: read-only queries that confirm the data state.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: stack traces, and Django or React code read with a co-pilot.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: co-pilot assisted stack tracing, listed under technical expertise in the posting, and asking for the rules first.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: escalations and knowledge base articles.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer "have you used Sentry or Elastic?" honestly; the posting asks for familiarity with both.
+- More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: ranking 10 to 20 open issues by urgency, and updates on urgent clinical tickets.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: clinicians need answers without jargon.
+- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: developer questions on the FHIR API and the SDK, and GraphQL errors that come back inside a 200 answer.
+- More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SSO setup, account unlocks and permission changes, all duties in the posting.
+- More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a clinician who cannot work; the posting asks for empathy with people who cannot afford downtime.
+- More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: healthcare questions past what you know; the posting asks you to say you do not know yet, then find out.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual support rounds, since Canvas publishes none.
-- Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SSO setup, account unlocks and permissions.
-- Less important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: updates on urgent clinical tickets.
-- Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a clinician who cannot work.
-- Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: developer questions on the FHIR API and the SDK, and GraphQL errors that come back inside a 200 answer.
-- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer "have you used Sentry or Elastic?" honestly.
-- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: co-pilot tracing, and asking for the rules first.
-- Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: healthcare questions past what you know.
 
 Missing from the site:
 - C-CDA documents, the clinical summaries that EHRs exchange: the posting requires FHIR, HL7 or CCDA; `health` now covers FHIR and HL7 v2, but no subject covers C-CDA.

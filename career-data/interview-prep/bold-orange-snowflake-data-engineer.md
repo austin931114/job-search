@@ -112,6 +112,7 @@ In order of importance:
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: chunking, embeddings and retrieval, the required GenAI build.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: retrieval quality evaluation is a named duty.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: ELT that reruns safely and loads that arrive late.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: strong Python is required.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: the posting asks you to integrate Salesforce, Adobe and HubSpot, APIs, files and streams.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: data quality is required, with test strategy, data validation and UAT support.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: DevOps and CI/CD practices are required.
@@ -123,6 +124,7 @@ In order of importance:
 - More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: user stories, estimates, task breakdowns and Agile or Kanban work are named.
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: consulting, agency or project-based delivery is required, with estimates and recommendations to clients.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the posting names Salesforce and HubSpot as sources, where duplicate customer records are the usual problem.
+- More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: Java or Scala is a plus; it covers Java, not Scala.
 - Less important: [Git](../../site/subject.html?id=git) `git`: the posting names code review and CI/CD, but not Git itself.
 
 Missing from the site:

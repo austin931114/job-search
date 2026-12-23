@@ -129,6 +129,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       az_rrf: { g: DOC, t: "Azure AI Search: hybrid search scoring with reciprocal rank fusion", u: "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking" },
       ragas: { g: DOC, t: "Ragas: the faithfulness metric", u: "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/" },
       hf_gen: { g: DOC, t: "Hugging Face Transformers: generation strategies (greedy, sampling, beam search)", u: "https://huggingface.co/docs/transformers/generation_strategies" },
+      hf_quant: { g: DOC, t: "Hugging Face Transformers: quantization overview", u: "https://huggingface.co/docs/transformers/main/en/quantization/overview" },
       py_asyncio: { g: DOC, t: "Python documentation: coroutines and tasks (timeouts and cancellation)", u: "https://docs.python.org/3/library/asyncio-task.html" },
       py_heapq: { g: DOC, t: "Python documentation: heapq", u: "https://docs.python.org/3/library/heapq.html" },
       copilot_studio: { g: DOC, t: "Microsoft Copilot Studio overview (low-code agents)", u: "https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio" },

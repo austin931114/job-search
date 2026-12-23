@@ -118,16 +118,16 @@ In order of importance:
 - More important: [Processes, users and permissions](../../site/subject.html?id=process) `process`: non-root users and "Permission denied" in minimal images.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a container and an image, for two audiences.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: write-ups of new issues and knowledge base articles.
+- More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: updates that keep customers informed and SLAs met, and ranking your own queue.
+- More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: the after-hours, weekend and holiday on-call rotation.
+- More important: [ECS, ECR and EKS](../../site/subject.html?id=ecs-eks) `ecs-eks`: EKS is a plus, and premium images are now in ECR Public.
+- More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD and GitHub, and scanner terms such as SBOM.
+- More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: named in the requirements.
+- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: bugs and feature requests passed on to Engineering with evidence.
+- More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`: Linux is a requirement; read its logs when a container will not start.
+- More important: [Git](../../site/subject.html?id=git) `git`: GitHub is named in the posting.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about EKS, a vulnerability scanner or a knowledge base tool you have not used.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual rounds, since Chainguard publishes none.
-- Less important: [ECS, ECR and EKS](../../site/subject.html?id=ecs-eks) `ecs-eks`: EKS is a plus, and premium images are now in ECR Public.
-- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about EKS, a vulnerability scanner or a knowledge base tool you have not used.
-- Less important: [Terraform](../../site/subject.html?id=terraform) `terraform`: named in the requirements.
-- Less important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD and GitHub, and scanner terms such as SBOM.
-- Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: on-call shifts.
-- Less important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: keeping customers and SLAs informed.
-- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: bugs and feature requests passed on to Engineering with evidence.
-- Less important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`: Linux logs when a container will not start.
-- Less important: [Git](../../site/subject.html?id=git) `git`: GitHub is named in the posting.
 
 Missing from the site:
 - Package management and dynamic linking in minimal images: glibc versus musl, a binary that will not start because a shared library is missing, and the -dev variants that add a shell and a package manager. The Senior TSE posting names package management and dynamic linking ([10]); no subject covers them.

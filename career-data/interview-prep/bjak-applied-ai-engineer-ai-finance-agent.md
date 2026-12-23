@@ -97,6 +97,7 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 
 In order of importance:
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: the first step is a timed test, and fast finishers go first.
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the first step may be a practical task instead of a test.
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: heaps and graphs came up in AI test reports; it covers heaps and breadth-first search.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the posting asks for Python and backend work, and comfort with messy real-world data.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents for claims, renewals and payments, with dangerous steps behind code and a person.

@@ -121,7 +121,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Since December 2025, an S3 object can be up to 50 TB, up from 5 TB. They must be uploaded with multipart upload (parts of 5 MiB to 5 GiB, up to 10,000 parts), and one GET still returns at most 5 TB (as of December 2026).",
+          "Since December 2025, an S3 object can be up to 50 TB, up from 5 TB. Such an object must be uploaded with multipart upload (parts of 5 MiB to 5 GiB, up to 10,000 parts), and one GET still returns at most 5 TB (as of December 2026).",
           "Node.js 20 has been out of support since April 30, 2026. The supported lines are 22 (to April 30, 2027), 24 (to April 30, 2028) and 26 (to April 30, 2029) (as of December 2026), so a build that pins Node 20 needs a move.",
           "The new Amplify (November 2026) is explained in \"Amplify hosting and build settings\" and \"The Amplify backend\"."
         ],
@@ -271,7 +271,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "Recycle Bin can hold deleted volumes (November 2025), and EBS added instant volume copies (October 2025).",
-          "Adaptive Volumes (gp3a and io2a, November 2026) bill only for the storage used."
+          "Adaptive Volumes (gp3a and io2a, November 2026) bill for the storage actually used."
         ],
         "tier": "less"
       },
@@ -432,7 +432,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "summary": [
       "Since March 15, 2026, public certificates last at most 200 days, and from March 15, 2027 at most 100 days.",
       "Let's Encrypt ended OCSP and its expiry emails in 2025.",
-      "Most browser traffic now uses a post-quantum key exchange, which makes the first TLS message larger."
+      "Most human HTTPS traffic to Cloudflare now uses a post-quantum key exchange, which makes the first TLS message larger."
     ],
     "blocks": [
       {
@@ -448,14 +448,14 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "Public certificates are becoming server-only: Let's Encrypt dropped client authentication in February 2026, and Chrome requires server-only certificates issued from March 15, 2027. Mutual TLS, where the client also shows a certificate, then needs a private CA.",
-          "ACM has ACME endpoints since June 2026, so standard ACME clients can get certificates from it, and its email validation is deprecated during 2027.",
+          "ACM has had ACME endpoints since June 2026, so standard ACME clients can get certificates from it, and its email validation is deprecated during 2027.",
           "Since January 2026, Let's Encrypt offers 6-day certificates, also for IP addresses."
         ],
         "tier": "less"
       },
       {
         "h": "Older material still says",
-        "trap": "Check OCSP, or wait for the CA's expiry email. Let's Encrypt has neither since 2025, so expiry is caught by your own monitoring."
+        "trap": "Check OCSP, or wait for the CA's expiry email. Let's Encrypt has offered neither since 2025, so expiry is caught by your own monitoring."
       }
     ],
     "check": [
@@ -531,7 +531,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "summary": [
       "Amazon Linux 2 support ended on June 30, 2026; Amazon Linux 2023 is supported until June 2029.",
       "Ubuntu 26.04 LTS (April 2026) changed sudo, the core commands, time sync and the journal default.",
-      "Ask for cat /etc/os-release before you quote a default."
+      "Ask for `cat /etc/os-release` before you quote a default."
     ],
     "blocks": [
       {
@@ -546,7 +546,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "systemd 258 (September 2025) removed cgroup v1, and systemd 260 (March 2026) removed SysV init scripts; Ubuntu 26.04 is the last Ubuntu that runs them. An old service that starts from /etc/init.d needs a unit file on newer systems.",
+          "systemd 258 (September 2025) removed cgroup v1, and systemd 260 (March 2026) removed SysV init scripts; Ubuntu 26.04 is the last Ubuntu that runs them. An old service that starts from `/etc/init.d` needs a unit file on newer systems.",
           "Debian 13 (August 2025) keeps /tmp in RAM and cleans old files from /tmp and /var/tmp on new installs, so a file left there may be gone after a reboot."
         ],
         "tier": "less"
@@ -559,7 +559,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A customer says their logs vanish after every reboot. What do you ask first?",
-        "a": "Which distribution and version, with cat /etc/os-release. On systemd 259 and later, as on Ubuntu 26.04, the journal stays on disk by default. On Amazon Linux 2023 (systemd 252) it stays only if /var/log/journal exists."
+        "a": "Which distribution and version, with `cat /etc/os-release`. On systemd 259 and later, as on Ubuntu 26.04, the journal stays on disk by default. On Amazon Linux 2023 (systemd 252) it stays only if `/var/log/journal` exists."
       }
     ],
     "sources": [
@@ -583,7 +583,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "summary": [
       "Docker Hub allows 100 pulls per 6 hours without login and 200 with a free account.",
       "Docker Engine 29 (November 2025) uses the containerd image store on new installs.",
-      "Use docker compose; the old docker-compose v1 is retired."
+      "Use `docker compose`; the old `docker-compose` v1 is retired."
     ],
     "blocks": [
       {
@@ -730,7 +730,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "A popular action, tj-actions/changed-files, was compromised in March 2025 (CVE-2025-30066). It is the standard reason to pin each action to a full commit SHA instead of a tag, and since August 2025 admins can require that by policy.",
           "The block on `pull_request_target` in public repositories (December 2026) is in \"Secrets in a pipeline, and OIDC\"; since v7 (June 2026, backported in July 2026), `actions/checkout` also refuses a fork's code under that trigger.",
-          "For repositories created, renamed or transferred after July 15, 2026, the OIDC `sub` claim includes IDs. An AWS trust policy written for the old repo:owner/name pattern then stops matching, and the deploy fails with AccessDenied."
+          "For repositories created, renamed or transferred after July 15, 2026, the OIDC `sub` claim includes IDs. An AWS trust policy written for the old `repo:owner/name` pattern then stops matching, and the deploy fails with AccessDenied."
         ],
         "tier": "more"
       },
@@ -770,8 +770,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "when": "About 3 minutes",
     "summary": [
       "IBM has owned HashiCorp since February 2025; Terraform is still under the BUSL 1.1 license, and OpenTofu is the open-source fork.",
-      "State locking in S3 with use_lockfile replaces DynamoDB.",
-      "Commit .terraform.lock.hcl, so providers are checked against known hashes."
+      "State locking in S3 with `use_lockfile` replaces DynamoDB.",
+      "Commit `.terraform.lock.hcl`, so providers are checked against known hashes."
     ],
     "blocks": [
       {
@@ -825,7 +825,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "OpenTelemetry, the open standard for traces, metrics and logs, has all three signals stable, and profiles are in public alpha since 2026. Name it as the default for new instrumentation.",
+          "OpenTelemetry, the open standard for traces, metrics and logs, has all three signals stable, and profiles have been in public alpha since 2026. Name it as the default for new instrumentation.",
           "Promtail, the old log shipper for Loki, reached end of life in March 2026, and Grafana Alloy replaces it."
         ],
         "tier": "more"
@@ -920,7 +920,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "New accounts get $100 in credits at sign-up and up to $100 more, on a free plan with select services, and a free-plan account closes after 6 months or when the credits run out unless it moves to a paid plan (as of December 2026). A billing case about a closed new account often starts here.",
-          "AWS keeps two public lists: services in maintenance take no new customers (for example Cloud9, CloudSearch and Kendra), and services in sunset have an end date (for example WorkMail on March 31, 2027) (as of December 2026). The list mixes announcement and closing dates, so open the service's own page before you quote a date."
+          "AWS keeps two public lists: services in maintenance take no new customers (for example Cloud9, CloudSearch and Kendra), and services in sunset have an end date (for example WorkMail on March 31, 2027) (as of December 2026). The maintenance page mixes announcement and closing dates, so open the service's own page before you quote a date."
         ],
         "tier": "more"
       },
@@ -958,7 +958,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "MFA for command-line and API changes, new AI names, AKS upgrades, and retired exams.",
     "when": "About 3 minutes",
     "summary": [
-      "Since October 2025, Azure CLI, PowerShell, IaC tools and the REST API need MFA to create, change or delete.",
+      "Since October 2025, Azure CLI, PowerShell, infrastructure-as-code (IaC) tools and the REST API need MFA to create, change or delete.",
       "From June 1, 2027, AKS upgrades clusters left on an unsupported version."
     ],
     "blocks": [
@@ -1123,7 +1123,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "After a move to Spark 4, a job that ran for years fails on a cast. Why?",
-        "a": "Spark 4.0 turned ANSI mode on by default, so a bad cast or an overflow stops the job instead of giving null. Fix the data or use try_cast, and turn ANSI mode off only as a short-term step."
+        "a": "Spark 4.0 turned ANSI mode on by default, so a bad cast or an overflow stops the job instead of giving null. Fix the data or use `try_cast`, and turn ANSI mode off only as a short-term step."
       }
     ],
     "sources": [
@@ -1146,14 +1146,14 @@ window.GUIDE = (window.GUIDE || []).concat([
     "when": "About 3 minutes",
     "summary": [
       "dbt v2.0 (September 2026) is the former Fusion engine, now just called dbt.",
-      "pip install dbt-core still installs v1.",
+      "dbt Core v1 is still supported, and 1.13 is to be its last minor release with meaningful new features.",
       "Fivetran and dbt Labs completed their merger on June 1, 2026."
     ],
     "blocks": [
       {
         "h": "Most likely to come up",
         "ul": [
-          "The release of dbt v2.0 (September 2026), and what `pip install dbt` installs, are in \"dbt and analytics engineering\". Since September 2026 dbt Labs calls the full v2 just dbt and the Apache 2.0 build dbt OSS, so say which one you used.",
+          "dbt v2.0 (September 2026), its names (dbt, and dbt OSS for the Apache 2.0 build) and what each pip package installs are in \"dbt and analytics engineering\"; in an interview, say which one you used.",
           "The Python line, dbt Core v1, is still supported, and dbt Labs says 1.13 will be its last minor release with meaningful new features (as of December 2026).",
           "Fivetran and dbt Labs completed their merger on June 1, 2026, and Fivetran also bought Tobiko Data, the maker of SQLMesh and SQLGlot, in September 2025."
         ],
@@ -1289,7 +1289,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Premium per capacity (P1 to P5) retires at each customer's renewal, with P1 mapping to F64 (as of December 2026). On Fabric capacity, free viewers need F64 or larger; on F2 to F32 every viewer still needs Pro or PPU.",
+          "Premium per capacity (P1 to P5) retires at each customer's renewal, with P1 mapping to F64 (as of December 2026). On Fabric capacity, free viewers need F64 or larger; on F2 to F32 every viewer still needs Pro or PPU (Premium Per User).",
           "Copilot in Power BI needs a paid capacity of F2 or larger, or P1, where it used to need F64 (as of December 2026). Standalone Copilot and Copilot in apps retire by the end of January 2027, and Q&A goes away in February 2027, per Microsoft's page.",
           "Direct Lake now has two kinds: Direct Lake on OneLake (generally available in March 2026) reads several Fabric sources and does not fall back to DirectQuery, while Direct Lake on SQL falls back to DirectQuery for SQL views or SQL-based security.",
           "PL-300's skills list of April 20, 2026 adds Copilot tasks, visual calculations, calculation groups and the choice between Direct Lake, DirectQuery and Import; its weights are in \"Power BI: data models and DAX\"."
@@ -1299,7 +1299,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "TMDL view (September 2025), visual calculations (May 2026) and DAX user-defined functions (June 2026) became generally available; PBIP is in \"Power BI service, Power Query and Excel\"."
+          "TMDL view (the model as editable text, September 2025), visual calculations (May 2026) and DAX user-defined functions (June 2026) became generally available; PBIP is in \"Power BI service, Power Query and Excel\"."
         ],
         "tier": "less"
       },
@@ -1427,7 +1427,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "Long context is normal now, so retrieval is a choice about cost, speed and permissions.",
     "when": "About 3 minutes",
     "summary": [
-      "Windows of 1M tokens are normal at Anthropic, OpenAI and Google.",
+      "Context windows of 1M tokens are normal at Anthropic, OpenAI and Google.",
       "Retrieval still wins for very large collections, document-level permissions and citations.",
       "Hybrid search plus reranking is still the standard advice."
     ],
@@ -1436,7 +1436,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "1M-token context windows are normal at Anthropic, OpenAI and Google (as of December 2026), as \"An assistant over a customer's documents (RAG)\" notes. So whether to build retrieval is now a question of cost, speed and who may see what: retrieval still wins for collections far larger than 1M tokens, for document-level permissions and for citing sources.",
-          "Hybrid search (keyword plus vector, merged with Reciprocal Rank Fusion) followed by reranking is still the standard, as \"LLM applications: RAG, agents, and evaluation\" explains; Amazon S3 Vectors now does full-text (BM25) and hybrid search in the same index."
+          "Hybrid search (keyword plus vector, merged with Reciprocal Rank Fusion) followed by reranking is still the standard, as \"LLM applications: RAG, agents, and evaluation\" explains; Amazon S3 Vectors now does full-text search (BM25, a keyword ranking) and hybrid search in the same index."
         ],
         "tier": "more"
       },
@@ -1444,7 +1444,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "Google's gemini-embedding-2, which also embeds images, has been generally available since April 2026, and text-embedding-004 was shut down on January 14, 2026; OpenAI's embedding models did not change.",
-          "pgvector 1.0.0 (December 2026) turns on iterative index scans for HNSW by default and drops Postgres 13 and 14.",
+          "pgvector 1.0.0 (December 2026) turns on iterative index scans for HNSW indexes (the usual graph index for vectors) by default and drops Postgres 13 and 14.",
           "The Azure AI Search docs now read Foundry IQ (Azure AI Search); its agentic retrieval plans several subqueries and merges them, and document-level permission filtering is generally available in REST API version 2026-10-01."
         ],
         "tier": "less"
@@ -1482,7 +1482,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "MCP (Model Context Protocol, the standard way for an AI app to call tools and read data) had four versions: 2025-03-26 (Streamable HTTP and OAuth), 2025-06-18 (structured tool output, and elicitation, where the server asks the user for input), 2025-11-25 (URL elicitation, and tasks for long calls) and 2026-07-28. The current one is stateless: no initialize handshake, no sessions, and a client asks a server what it offers with server/discover.",
+          "MCP (Model Context Protocol, the standard way for an AI app to call tools and read data) had four versions: 2025-03-26 (Streamable HTTP and OAuth), 2025-06-18 (structured tool output, and elicitation, where the server asks the user for input), 2025-11-25 (URL elicitation, and tasks for long calls) and 2026-07-28. The current one is stateless: no `initialize` handshake, no sessions, and a client asks a server what it offers with `server/discover`.",
           "MCP 2026-07-28 deprecated roots, sampling and logging under a new 12-month policy, so they can be removed in the first version on or after July 28, 2027.",
           "MCP, goose and AGENTS.md moved to the Linux Foundation's new Agentic AI Foundation on December 9, 2025, with AWS, Anthropic, Google, Microsoft and OpenAI among its platinum members.",
           "OpenAI shut down the Assistants API on August 26, 2026 and Agent Builder on November 30, 2026; new agent code on OpenAI uses the Responses API with Conversations."
@@ -1501,7 +1501,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "What changed for an MCP server in the 2026-07-28 version?",
-        "a": "It keeps no session. There is no initialize handshake and no Mcp-Session-Id; each request carries its protocol version and the client's capabilities, and a client finds out what the server offers with server/discover. So the server can sit behind a normal load balancer without sticky sessions."
+        "a": "It keeps no session. There is no `initialize` handshake and no `Mcp-Session-Id`; each request carries its protocol version and the client's capabilities, and a client finds out what the server offers with `server/discover`. So the server can sit behind a normal load balancer without sticky sessions."
       }
     ],
     "sources": [
@@ -1588,7 +1588,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "The tokenizer that came with Claude Opus 4.7 (April 2026) turns the same text into about 30 percent more tokens, so a cost estimate made on an older model comes out low.",
-          "Claude API version 2026-10-21 removes temperature, top_p and top_k, and several newer Claude models reject a prefilled reply, so use structured outputs to get JSON."
+          "Claude API version 2026-10-21 removes `temperature`, `top_p` and `top_k`, and several newer Claude models reject a prefilled reply, so use structured outputs to get JSON."
         ],
         "tier": "less"
       }
@@ -1664,7 +1664,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "summary": [
       "Since October 2025, Bedrock models are enabled on the first call.",
       "Bedrock has two endpoints: bedrock-runtime, with Guardrails, and bedrock-mantle.",
-      "A request reserves its input plus max_tokens against the token quota."
+      "A request reserves its input plus `max_tokens` against the token quota."
     ],
     "blocks": [
       {
@@ -1686,8 +1686,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "check": [
       {
-        "q": "A customer gets ThrottlingException on Bedrock, but their dashboards show low token use. What do you look at?",
-        "a": "Their max_tokens. Bedrock reserves the input plus max_tokens when a request starts, and Claude output can count several times by the model's burndown rate. Lowering max_tokens to what the answers really need often ends the throttling; if not, request a quota increase."
+        "q": "A customer gets `ThrottlingException` on Bedrock, but their dashboards show low token use. What do you look at?",
+        "a": "Their `max_tokens`. Bedrock reserves the input plus `max_tokens` when a request starts, and Claude output can count several times by the model's burndown rate. Lowering `max_tokens` to what the answers really need often ends the throttling; if not, request a quota increase."
       }
     ],
     "sources": [

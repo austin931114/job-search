@@ -122,21 +122,21 @@ In order of importance:
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: taking over an existing codebase safely.
 - More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: staged rollouts with customer sign-off.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: JavaScript, TypeScript and React basics, a must-have; your CV has React but no TypeScript project.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Django and Celery, which you have not used; Django is a must-have.
+- More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD is a must-have: GitHub Actions and preview builds.
+- More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: basic Kubernetes is a must-have, and releases go out with Helm; one of your strengths.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: production incidents, and on-call from day 60.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: PAR and ERP integrations that must agree.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: requirements from hospital supply-chain and IT teams.
-- Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Helm-based releases; the posting asks for basic Kubernetes, one of your strengths.
-- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Django and Celery, which you have not used.
+- More important: [After the incident](../../site/subject.html?id=postmortem) `postmortem`: the incident notes the posting asks for.
+- More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: daily rollups on Celery schedules that can run twice without harm.
+- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: customer-requested features, and feedback turned into shipped changes.
+- More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: tenants, HIPAA and SOC 2.
+- More important: [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`: reorder points, the nearest idea to PAR levels and replenishment.
+- More important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure Container Registry, AKS, and a dedicated Microsoft cloud.
+- More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA awareness, a nice-to-have; the product processes no patient data.
 - Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how FDE loops run elsewhere, since Chooch publishes none.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: ERP counts against Chooch's counts.
-- Less important: [After the incident](../../site/subject.html?id=postmortem) `postmortem`: the incident notes the posting asks for.
-- Less important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: GitHub Actions and preview builds.
-- Less important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: tenants, HIPAA and SOC 2.
-- Less important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA awareness, a nice-to-have; the product processes no patient data.
-- Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: daily rollups that can run twice without harm.
-- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: customer-requested features, and feedback turned into shipped changes.
-- Less important: [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`: reorder points, the nearest idea to PAR levels.
-- Less important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure Container Registry and a dedicated Microsoft cloud.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a talk with the CEO of a small company.
 
 Missing from the site:

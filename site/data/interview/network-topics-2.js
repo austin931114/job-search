@@ -453,7 +453,7 @@
       what: "These three codes usually mean that the load balancer itself wrote the error page, because something behind it went wrong. The app can send them too, so first check who wrote it, and then read the number.",
       breaks: [
         "**502**: the target refused the connection, closed it too early, sent a broken answer, or the TLS handshake failed.",
-        "**503**: the target group has no registered targets, or none in use. Targets that are registered but all unhealthy do not give a 503: the ALB fails open and sends requests to all of them anyway, so you see slow pages, 502 or 504 instead. [[alb-target-group-health-checks]]",
+        "**503**: the target group has no registered targets, or none in use. Targets that are registered but all unhealthy do not give a 503: the ALB fails open and sends requests to all of them anyway. [[alb-target-group-health-checks]]",
         "**504**: no connection within 10 seconds, or no answer within the idle timeout (60 seconds by default). Or a network ACL blocks the replies."
       ],
       checks: [
@@ -464,7 +464,7 @@
       q: "Users get a 504 from the load balancer. What do you do?",
       a: "A 504 means that the load balancer waited and got nothing. There are two cases. It could not connect to the target, or it connected and the app was too slow. I tell them apart by time. If the error comes after about 10 seconds, it is the connection. If it comes after about 60 seconds, the app is slow. The access log shows the same. For the connection, I check the target's security group, the network ACL and the port. For a slow app, I look at the response time and then at what the app waits for. Often that is the database or another service. I do not start by raising the timeout. That only makes users wait longer. It helps only if the work is really long, and then a background job is better. I learned the path from load balancer to database step by step. A 504 tells me to start at the load balancer and walk inwards.",
       basis: "know",
-      s: "alb-load-balancer-cloudwatch-logs alb-load-balancer-troubleshooting alb-load-balancer-cloudwatch-metrics alb-load-balancer-access-logs alb-application-load-balancers"
+      s: "alb-load-balancer-cloudwatch-logs alb-load-balancer-troubleshooting alb-load-balancer-cloudwatch-metrics alb-load-balancer-access-logs alb-application-load-balancers alb-target-group-health-checks"
     },
     {
       id: "cf",

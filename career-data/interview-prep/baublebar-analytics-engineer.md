@@ -122,6 +122,8 @@ In order of importance:
 - More important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: what these rounds usually ask, since BaubleBar prints no steps.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: its topic on files and SFTP covers nightly file feeds, which the posting lists as helpful.
 - More important: [Payment networks](../../site/subject.html?id=payments) `payments`: read its deeper part, Ecommerce basics (an order from cart to refund, conversion rate, average order value); the posting lists e-commerce data and Shopify as helpful.
+- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: APIs are on the posting's helpful list.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and semi-structured data are on the posting's helpful list.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: for business partners who ask why a number changed.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: only if the recruiter names a take-home.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the report reads the seat as a little junior for you; have a true reason this seat fits.

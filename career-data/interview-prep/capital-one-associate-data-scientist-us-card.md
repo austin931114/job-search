@@ -117,13 +117,13 @@ In order of importance:
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the reported code review round.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: find out which test applies, then practice that kind.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a model's flaw explained to a business partner.
+- More important: [SQL](../../site/subject.html?id=sql) `sql`: named in the posting's stack; SQL-style merges in the test, and harder SQL in older reports.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Databricks is in the posting's stack: how to answer "have you used Databricks?" and tie it to your Spark work.
+- More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: PySpark is in the posting's stack; no reports either way.
 - Less important: [Walk me through your project](../../site/subject.html?id=project) `project`: the data challenge deep dive and one full model story.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: job fit stories.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: "why Associate?" and "why data science, after engineering titles?", both likely questions in the report.
 - Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: who earns what on a card payment, for the network move.
-- Less important: [SQL](../../site/subject.html?id=sql) `sql`: SQL-style merges, and the harder SQL in older reports.
-- Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: PySpark is in the posting.
-- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer "have you used Databricks?" and tie it to your Spark work.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the Data Science Challenge, if it is assigned.
 - Less important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: Capital One's analyst process, the nearest family on the site.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: older reports mention easy puzzle-style coding; the data science test reported in 2025 and 2026 is pandas.
