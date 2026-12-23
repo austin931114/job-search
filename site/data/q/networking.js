@@ -13,7 +13,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "more"
+      "devops": "more",
+      "support": "more"
     },
     "q": "A user types a hostname into a browser. No cache holds the answer. In what order does a recursive resolver query DNS servers?",
     "o": [
@@ -48,7 +49,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "support": "less"
     },
     "q": "`www.example.com` points to a dualstack Application Load Balancer, which has both IPv4 and IPv6 addresses. `dig A www.example.com` returns addresses, but `dig AAAA www.example.com` returns none. The hosted zone has one alias A record for the name. What is missing?",
     "o": [
@@ -83,7 +85,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "support": "less"
     },
     "q": "A customer wants `example.com`, the zone apex, to point to their Application Load Balancer. Route 53 rejects the CNAME record they try to create there. What should they create instead?",
     "o": [
@@ -118,7 +121,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "more"
+      "devops": "more",
+      "support": "more"
     },
     "q": "A customer changed an A record 10 minutes ago. Some users still reach the old IP address. The record TTL is 3600. What is the most likely cause?",
     "o": [
@@ -153,7 +157,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "support": "less"
     },
     "q": "A customer moved DNS for `example.com` to Route 53 by creating a hosted zone with records for their new server. A week later every user still reaches the old server, and `dig NS example.com` lists the old DNS provider's name servers. What is the fix?",
     "o": [
@@ -188,7 +193,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "more",
+      "support": "more"
     },
     "q": "What is the correct order of the TCP three-way handshake?",
     "o": [
@@ -223,7 +229,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "support": "more"
     },
     "q": "Which statement about TCP and UDP is correct?",
     "o": [

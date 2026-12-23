@@ -2032,7 +2032,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Between two zones, AWS normally limits one single connection to 5 Gbps. An app that needs more opens several connections at the same time. ENA Express, an option of some instance types, can raise the limit to 25 Gbps. `iperf3` is a clean test, because no disk and no app are part of it.",
+    "e": "Between two zones, AWS normally limits one single connection to 5 Gbps. An app that needs more opens several connections at the same time. ENA Express, an option of some instance types that must be turned on at both ends, can raise the limit to 25 Gbps inside one Region. `iperf3` is a clean test, because no disk and no app are part of it.",
     "w": [
       "",
       "About 5 Gbps is the normal limit of one connection, so nothing here points to a fault. With lost packets, one connection would usually stay far below it.",
