@@ -278,7 +278,7 @@
         "**OLTP and OLAP**: systems built for many small writes, and for big reads."
       ],
       next: [
-        { q: "What is Delta Lake?", a: "An open storage layer on Parquet files that adds transactions and schema enforcement, so a failed write does not leave half a table, and data of the wrong shape is refused. [[dbx_lh]]" },
+        { q: "What is Delta Lake?", a: "An open storage layer on Parquet files that adds transactions and schema enforcement, so a failed write does not leave half a table, and data of the wrong shape is refused. Each change is a commit in a transaction log kept with the files, and each commit makes a new table version, which is what lets you read an older version (time travel). It is the default table format on Databricks. The part Delta Lake on Databricks, in the study guide Cloud data platforms, has the commands for history, MERGE, OPTIMIZE and VACUUM. [[dbx_lh dbx_delta]]" },
         { q: "Why keep bronze at all?", a: "To rebuild silver and gold when a rule was wrong, without asking the source again. It is also the record of what really arrived." },
         { q: "Where do the data quality checks go?", a: "Between bronze and silver for types, keys and allowed values. Between silver and gold for totals that must match." },
         { q: "How do you partition these tables?", a: "The topic Partitioning, clustering and bucketing past 1 TB has the rules. In short: under 1 TB do not partition, and on Databricks prefer liquid clustering. [[dbx_part]]" }

@@ -99,8 +99,8 @@ When a posting says "AWS, Azure or GCP", the evidence says interviewers mostly t
 | Question | Usual follow-ups | Sources found | Strength | Tag |
 |---|---|---|---|---|
 | Have you used Google Cloud? How would you do this on GCP? | Which service would you use for X? | 2 forum threads show concept-level questions | Weak | More important |
-| How is Google Cloud organized compared with AWS accounts? | How does IAM inheritance work? | 1 prep guide, read through a search summary ([CloudWebSchool](https://cloudwebschool.com/docs/career/interview-prep/gcp-interview-questions/)) | Weak | More important |
-| How do service accounts differ from AWS IAM roles? Keys or Workload Identity? | Which service account types exist? | 2 prep guides ([CloudWebSchool](https://cloudwebschool.com/docs/career/interview-prep/gcp-interview-questions/); [javainuse](https://www.javainuse.com/interview/gcp-iam)) | Weak | More important |
+| How is Google Cloud organized compared with AWS accounts? | How does IAM inheritance work? | 1 prep guide, read through a search summary; its site no longer loads ([CloudWebSchool](https://cloudwebschool.com/docs/career/interview-prep/gcp-interview-questions/)) | Weak | More important |
+| How do service accounts differ from AWS IAM roles? Keys or Workload Identity? | Which service account types exist? | 2 prep guides ([CloudWebSchool](https://cloudwebschool.com/docs/career/interview-prep/gcp-interview-questions/), whose site no longer loads; [javainuse](https://www.javainuse.com/interview/gcp-iam)) | Weak | More important |
 | The VPC is global here. What does that change? | Peering, Private Service Connect, Interconnect | 1 prep guide | Weak | More important |
 | Shared VPC or VPC peering? | none | 1 prep guide | Weak | Less important |
 | When would you choose Cloud Run over GKE? Design for cost and reliability | none | 1 prep guide ([igotanoffer](https://igotanoffer.com/en/advice/google-cloud-interview-questions)) | Weak | Less important |

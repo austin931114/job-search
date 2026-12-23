@@ -170,7 +170,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:airflow-timetable"
     ],
     "imp": {
-      "data-ai": "skip"
+      "data-ai": "less"
     }
   },
   {
@@ -474,7 +474,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:airflow-deadline-alert"
     ],
     "imp": {
-      "data-ai": "skip"
+      "data-ai": "less"
     }
   },
   {

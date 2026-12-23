@@ -1362,7 +1362,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Snowflake is ending sign-in with a password alone, account by account from August to October 2026 (the dates may be extended). People then need multi-factor authentication (MFA) or single sign-on (SSO), and service users, the accounts that tools sign in with, can't use a password at all: tools sign in with a key pair, OAuth, a programmatic access token or workload identity federation. So a nightly load that fails at sign-in may still be using a password.",
+          "Snowflake is ending sign-in with a password alone, account by account from August to October 2026 (the dates may be extended). People then need multi-factor authentication (MFA) or single sign-on (SSO), and service users, the accounts that tools use, can't use a password at all: they sign in with a key pair, OAuth, a programmatic access token or workload identity federation. So a nightly load that fails at sign-in may still be using a password.",
           "Delta Live Tables is now called Lakeflow pipelines, and old code still runs. The new Python API is `from pyspark import pipelines as dp`, with `@dp.table` for streaming tables and `@dp.materialized_view` for materialized views; it matches Apache Spark Declarative Pipelines, which Lakeflow pipelines build on.",
           "The Iceberg v3 spec is complete: deletion vectors (deleted rows kept as a bitmap instead of extra delete files), row lineage, a variant type for semi-structured data and nanosecond timestamps. Version 4 is still being designed."
         ],

@@ -817,7 +817,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "plagiarism detection"
   ],
   "short": "A comparison of your code with other candidates' answers, to flag work that looks copied.",
-  "more": "HackerRank runs one by default, with an optional AI plagiarism model claimed at 85% precision. Codility compares against more than 12 million assessments, not for SQL, and rates the risk none, low, moderate or high. HackerRank warns that its detector may flag a legitimate fast coder, and every vendor says a person makes the decision.",
+  "more": "HackerRank runs one by default, with an optional AI plagiarism model claimed at 85% precision. Codility compares against more than 12 million assessments, not for SQL, and rates the risk none, low, moderate or high. A HackerRank marketing article grants that its detector may flag a legitimate fast coder, and these vendors say a person makes the decision.",
   "ex": "Two candidates paste the same answer from a forum. Their code matches, and the check flags both for a person to review.",
   "vs": "Proctoring watches how you work during the test. A similarity check compares the finished code afterwards.",
   "test": "Does Codility's similarity check cover SQL answers?",
@@ -866,7 +866,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "testing accommodation"
   ],
   "short": "A written request for a change to a test, such as extra time, because of a disability.",
-  "more": "Send it in writing before the test starts: HireVue's request button appears before the interview, and asking after you start is a common mistake. Virginia law gives a disability accommodation right with a timely, good faith interactive process, and federal Justice Department guidance names online games and personality tests. If you would need AI as an accessibility aid, Salesforce and Twilio ask you to request an accommodation rather than use it unannounced.",
+  "more": "Send it in writing before the test starts, since asking after you start is a common mistake. In HireVue's example notice, sent before the interview, a button relaxes the time limits for a qualified disability, and other requests go to the employer, which decides. Virginia's law requires reasonable accommodation, with an interactive process (a back-and-forth to agree on a change) for employees who ask; for a test while you apply, the federal Americans with Disabilities Act (ADA) is the clearer right, and Justice Department guidance on it names online interactive games and personality assessments. If you would need AI as an accessibility aid, Salesforce and Twilio ask you to request an accommodation rather than use it unannounced.",
   "ex": "PI's cognitive test runs 12 minutes, or 18 or 24 with approved extra time.",
   "vs": "An AI opt-out asks for people to score you instead of software. An accommodation request changes the test itself, such as its time limit.",
   "test": "Did you send the request in writing before you clicked Start?",
@@ -902,6 +902,54 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   },
   "from": [
    "oa-2026-12-23:accommodation-request"
+  ]
+ },
+ {
+  "id": "skills-assessment",
+  "term": "Skills assessment",
+  "topic": "oatests",
+  "match": [
+   "skills assessment",
+   "skills assessments"
+  ],
+  "short": "A test of tasks from the job itself, usually taken online, that can mix multiple choice, written answers, recorded video or audio, spreadsheet tasks and code, scored against answers the employer set.",
+  "more": "Vervoe is one vendor. The employer picks the question types, sets the timers and the scoring criteria, and makes the decision. Vervoe's AI grades only the content, and for video and audio it reads the transcript, not your face, tone or accent. Lumen, for one, uses a Vervoe assessment for some roles and scores it against answers its own leaders and experts define.",
+  "ex": "A support assessment that asks you to reply to a customer email in writing, answer one question on video, and fix a formula in a spreadsheet.",
+  "vs": "A cognitive aptitude test asks general reasoning puzzles with one right answer. A skills assessment gives you tasks from the job, scored against answers the employer set.",
+  "test": "Before you start, do you know which question types it holds, how long each timer runs, and when the deadline is?",
+  "see": [
+   "online-assessment",
+   "work-sample",
+   "take-home",
+   "cognitive-aptitude-test"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "more",
+   "dc-tech": "more",
+   "devops": "more",
+   "bi-ae": "more"
+  },
+  "from": [
+   "oa-2026-12-23:skills-assessment"
   ]
  }
 ]);

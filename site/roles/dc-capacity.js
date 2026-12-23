@@ -90,7 +90,10 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 50,
       "why": "An Excel test or hands-on Excel task is the most reported technical item for these roles, in about 11 candidate reports, most of them at other employers.",
-      "guide": "dcc-analysis"
+      "guide": "dcc-analysis",
+      "guides": [
+        "dcc-ch-excel"
+      ]
     },
     {
       "id": "capacity",

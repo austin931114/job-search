@@ -52,7 +52,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "Google's set of Chrome tools that was meant to replace third-party cookies for ads, such as Topics and Protected Audience. Google decided in April 2025 to keep third-party cookies, and on October 17, 2025 it said it would retire most of the tools.",
     "ex": "Because Chrome kept third-party cookies, ad requests still carry cookie IDs, and each user's privacy choices travel as GPP or TCF consent strings.",
     "vs": "Not a Salesforce sandbox, which is a copy of an org used for testing.",
-    "test": "Say what happened to it: Chrome kept cookies (April 2025), and in October 2025 Google said it would retire most of the replacement tools, which Chrome is now phasing out.",
+    "test": "Say what happened to it: Chrome kept cookies (April 2025), and in October 2025 Google said it would retire most of the replacement tools. By December 2026 its Privacy Sandbox site said the Chrome versions had been removed and the Android ones were scheduled for removal.",
     "see": ["third-party-cookie", "sandbox"], "from": ["industry-2026-12-23:privacy-sandbox"] },
   { "id": "ad-fill-rate", "term": "fill rate (ads and staffing)", "topic": "industry", "topics": ["industry"], "local": true,
     "roles": ["support", "devops", "pm", "analyst", "solutions", "data-ai", "dc-capacity", "dc-tech", "bi-ae"],
