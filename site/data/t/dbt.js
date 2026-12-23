@@ -460,6 +460,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "data test",
       "data tests",
+      "dbt tests",
       "generic test",
       "singular test"
     ],
@@ -493,6 +494,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Unit test",
     "full": "",
     "topic": "dbt",
+    "local": true,
     "match": [
       "unit test",
       "unit tests",
@@ -509,7 +511,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dq-severity"
     ],
     "topics": [
-      "dbt"
+      "dbt",
+      "birounds"
     ],
     "roles": [
       "data-ai",
