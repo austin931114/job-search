@@ -487,6 +487,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "Only users on the newest phones fail to reach a customer's old on-premises server over HTTPS. What could it be?",
         "a": "The post-quantum key exchange. New clients send a larger first TLS message, and some old servers or network devices can't read it. Capture the handshake to confirm, then update the server or the device in the path."
+      },
+      {
+        "q": "A customer's Let's Encrypt certificate expired, and nobody got a warning email. Why, and what do you set up?",
+        "a": "Let's Encrypt stopped its expiry emails on June 4, 2025. Renew automatically, at about two thirds of the lifetime or as the ACME client's renewal information (ARI) suggests, and alarm on the expiry date yourself, for example on ACM's DaysToExpiry metric if the certificate is in ACM."
       }
     ],
     "sources": [
