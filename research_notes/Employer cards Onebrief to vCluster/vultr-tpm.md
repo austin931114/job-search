@@ -1,6 +1,6 @@
 # Vultr, Technical Program Manager, Data Center Architecture: research notes for the interview card
 
-- **Tracker:** #26, score 3.5/5, status Applied (applied 2026-12-18 in batch 1, per `career-data/data/applications.md` row 26). The application answered the pay question; keep the recruiter answer consistent with `career-data/application-drafts/026-vultr-2026-12-18.md`.
+- **Tracker:** #26, score 3.5/5, status Applied (applied 2026-12-18 in batch 1, per `career-data/data/applications.md` row 26). The form asked for compensation expectations in free text. The draft (`career-data/application-drafts/026-vultr-2026-12-18.md`, line 3 and question 9) records the rule used but not the exact figure sent, so check it before the recruiter call and keep the answer consistent.
 - **Report:** `career-data/reports/026-vultr-2026-12-18.md`. **Legitimacy:** High Confidence (report 026, section G).
 - **Posting:** https://jobs.ashbyhq.com/Vultr/d1b05cb1-b44e-4995-baa5-347a2f236ba5 (department Infrastructure Operations, team Infrastructure Program Management, "Remote - United States", published 2026-11-11, pay "$120,000- 140,000"). Still listed, with the same pay, in Vultr's public Ashby feed on 2026-12-23 ([Vultr Ashby feed](https://api.ashbyhq.com/posting-api/job-board/Vultr?includeCompensation=true)). JD file: `career-data/jds/026-2026-12-18_vultr_technical-program-manager-dc-architecture.md`.
 - **Title note:** the title says Technical Program Manager, but the body says "Vultr is seeking a Program Manager, Data Center Architecture" (Ashby feed, 2026-12-23). Ask which level the seat is.
@@ -112,18 +112,20 @@ Vultr names three values: passion, collaboration and education. No rubric is pub
 ## 6. Company facts, news 2025 to 2026 (short version)
 
 ### Takeaway
-A privately held cloud and GPU provider founded by David Aninowsky, valued at $3.5 billion in its December 2024 round, with a $329 million credit facility in June 2025 and a large data center hiring push in late 2026.
+A privately held cloud and GPU provider founded by David Aninowsky, valued at $3.5 billion in its December 2024 round, with about $329 million of credit in June 2025, a planned AMD GPU cluster in Ohio announced in December 2025, and a large data center hiring push in late 2026.
 
 ### Cited Findings
 - 33 cloud data center locations; hundreds of thousands of active customers in 185 countries; Cloud Compute, Cloud GPU, Bare Metal and Cloud Storage; the $3.5 billion valuation (December 2024); founded by David Aninowsky and self-funded for over a decade; "the world's largest privately-held cloud infrastructure company" (a company claim) (as of 2026-12-23; [Ashby feed](https://api.ashbyhq.com/posting-api/job-board/Vultr?includeCompensation=true)).
 - The December 2024 round was reported at $333 million, led by LuminArx and AMD Ventures; $329 million in credit financing in June 2025 (via report 026, citing [DCD](https://www.datacenterdynamics.com/en/news/vultr-completes-333m-financing-with-luminarx-and-amd-ventures-values-company-at-35bn) and [Business Wire](https://www.businesswire.com/news/home/20250623608954/en/Vultr-Secures-329-Million-in-Credit-Financing-to-Expand-Global-AI-Infrastructure-and-Cloud-Computing-Platform/); not re-read, 403 on 2026-12-23).
 - December 2026 blog posts: a Slack app for Vultr Support, IAM upgrades, a US AI exports program through AMD and NVIDIA technology consortia, VX1 CPU-optimized instances, new storage options (read 2026-12-23; [Vultr blog](https://blogs.vultr.com/)).
+- Secondary, via the repo's industry note (`research_notes/Industry knowledge for interviews/cloud-datacenter.md`, lines 134, 135, 728 and 863 to 869; [Wikipedia, Vultr](https://en.wikipedia.org/wiki/Vultr), citing Reuters, Bloomberg, CNBC, the WSJ and Techzine; not re-read): founded in 2014, based in West Palm Beach, Florida; on December 2, 2025 Vultr said it plans to spend more than $1 billion on a 50 MW cluster of AMD chips in Ohio; an order of AMD "Helios" racks from HPE was reported at $1.2 billion (Techzine, dated October 1, 2026).
 
 ### Inferences
 - Many open site roles plus acquisition and commercial diligence roles suggest a steady flow of new builds, which is the demand this TPM manages.
+- A 50 MW AMD cluster and rack-scale Helios systems are the kind of build whose power, cooling and network designs this team would queue. Be ready to talk about what a fixed power envelope means for a design schedule.
 
 ### Gaps
-- No 2025 or 2026 news on layoffs, leadership or named customers found.
+- No 2025 or 2026 news on layoffs, leadership or named customers found. The AMD facts rest on one secondary source.
 
 ## 7. Five questions to ask
 
@@ -200,7 +202,7 @@ The data center architecture gap is the main risk. Level ambiguity and several V
 ## Coverage
 
 - **Candidate reports counted (1):** Glassdoor 1 (January 2026, role not named, a snippet via an earlier repo note). Blind 0, Reddit 0, LeetCode Discuss 0, Indeed 0: no searches were possible after the session's web search budget ran out. 1point3acres 0: not searched. **From 2025 or 2026: 1.**
-- **Employer pages (4):** the posting and nearby postings (Ashby feed), the careers page (via the repo note), the blog. **News (2, not re-read):** DCD and Business Wire, via report 026.
+- **Employer pages (4):** the posting and nearby postings (Ashby feed), the careers page (via the repo note), the blog. **News (3, not re-read):** DCD and Business Wire, via report 026; Wikipedia (secondary), via the repo's industry note.
 - **Where intel is sparse:** everything about the loop and its questions. The archetype rests on the posting, six nearby Vultr postings and the site's program and data center guides. Next searches when budget allows: "Vultr 面经", "Vultr technical program manager interview", "data center architecture program manager interview", Blind "Vultr TPM".
 - **Disagreement with the study site:** none found; the site does not mention Vultr. The tracker and report agree with the live posting on pay ($120,000 to $140,000).
 - **Missing site topics:** the data center design process, GPU cluster design inputs, GPU cluster BOMs, Smartsheet and Jira Plans, intake for a pooled specialist team.

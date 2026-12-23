@@ -5,7 +5,7 @@
 **Report:** [110](../reports/110-alarmcom-2026-12-22.md)
 **Tracker:** #110, score 3.8/5, status Applied (as of 2026-12-23); applied 2026-12-22 in the owner-approved no-cap batch 3 of that day
 **Researched:** 2026-12-23
-**Sources:** about 19 Glassdoor reviews seen for Alarm.com (none for this role; 1 Build and Release Engineer report with no content is the nearest), 0 Blind posts (not searched directly), 0 Reddit threads (2 searches), 0 LeetCode Discuss posts, 0 other candidate reports (Indeed showed only overall figures), 7 employer pages, 4 news and other (about 19 candidate reports in all, at least 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403 and Indeed HTTP 403 on 2026-12-23, so no page was read in full.
+**Sources:** about 19 Glassdoor reviews seen for Alarm.com (none for this role; 1 Build and Release Engineer report with no content is the nearest), 0 Blind posts (not searched directly), 0 Reddit threads (2 searches), 0 LeetCode Discuss posts, 0 other candidate reports (Indeed showed only overall figures), 6 employer pages, 5 news and other (about 19 candidate reports in all, at least 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403 and Indeed HTTP 403 on 2026-12-23, so no page was read in full.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no DevOps, build, SRE or platform report with questions exists at Alarm.com; one Build and Release Engineer report (September 2024) shows no content, and the rest are software and device engineer reports from 2019 to 2026, all read as search summaries.
 

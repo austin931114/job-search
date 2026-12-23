@@ -109,19 +109,21 @@ Vultr's careers page names three values: passion, collaboration and education. N
 ## 6. Company facts, news 2025 to 2026
 
 ### Takeaway
-Vultr is a privately held cloud and GPU infrastructure provider founded by David Aninowsky. It raised equity at a $3.5 billion valuation in December 2024 and took a $329 million credit facility in June 2025, and in late 2026 it was hiring across many US data center sites.
+Vultr is a privately held cloud and GPU infrastructure provider founded by David Aninowsky. It raised equity at a $3.5 billion valuation in December 2024, took about $329 million of credit in June 2025, announced a large AMD GPU cluster in Ohio in December 2025, and in late 2026 was hiring across many US data center sites.
 
 ### Cited Findings
 - From Vultr's postings: 33 cloud data center locations; "hundreds of thousands of active customers across 185 countries"; Cloud Compute, Cloud GPU, Bare Metal and Cloud Storage; "In December 2024 Vultr announced an equity financing at a $3.5 billion valuation."; "Founded by David Aninowsky and self-funded for over a decade, Vultr has grown to become the world's largest privately-held cloud infrastructure company." (a company claim) (as of 2026-12-23; [Vultr Ashby feed](https://api.ashbyhq.com/posting-api/job-board/Vultr?includeCompensation=true)).
 - Funding: the December 2024 round was reported at $333 million, led by LuminArx and AMD Ventures; a $329 million credit financing followed in June 2025 "to expand global AI infrastructure" (via report 026, citing [DCD](https://www.datacenterdynamics.com/en/news/vultr-completes-333m-financing-with-luminarx-and-amd-ventures-values-company-at-35bn) and [Business Wire](https://www.businesswire.com/news/home/20250623608954/en/Vultr-Secures-329-Million-in-Credit-Financing-to-Expand-Global-AI-Infrastructure-and-Cloud-Computing-Platform/); both returned 403 on 2026-12-23, not re-read). Report 026 also mentions a 33rd region in Milan in 2026, without a link.
+- From a secondary source read on 2026-12-23 by the repo's industry note (`research_notes/Industry knowledge for interviews/cloud-datacenter.md`, lines 134, 135, 728 and 863 to 869; [Wikipedia, Vultr](https://en.wikipedia.org/wiki/Vultr), citing Reuters, Bloomberg, CNBC, the WSJ and Techzine): founded in 2014, based in West Palm Beach, Florida; the June 2025 credit came from Bank of America, Citi and Goldman Sachs; on December 2, 2025 Vultr said it plans to spend more than $1 billion on a 50 MW cluster of AMD chips in Ohio; and an order of AMD "Helios" racks from HPE was reported at $1.2 billion (Techzine, dated October 1, 2026). Not re-read for this note.
 - Vultr's blog, December 2026: a Vultr app for Slack that gives access to Vultr Support (Dec 9); Vultr IAM upgrades and a listing in the Okta Integration Network (Dec 9); support for a US AI exports program through AMD and NVIDIA technology consortia (Dec 9); VX1 CPU-optimized instances and new Block Storage and File System options (Dec 10); a sovereign cloud report and Gartner's infrastructure conference (Dec 17) (read 2026-12-23; [Vultr blog](https://blogs.vultr.com/)).
 - Hiring: 73 listed jobs on 2026-12-23, including data center technician and site manager roles in Springfield (OH), Lithia Springs (GA), Kansas City (MO), Eagan (MN), Piscataway (NJ), Royse City (TX), Wise (VA), Pryor (OK) and East Wenatchee (WA), a construction lead in Pecos (TX), and operations roles in Chennai, India (same feed).
 
 ### Inferences
 - The Slack app for support fits this job's "sit in their channels" model; a natural thing to ask about.
+- The AMD cluster and the Helios order mean AMD Instinct hardware may be a large share of the fleet, so the posting's "NVIDIA and AMD" is not a formality. Vultr was hiring data center technicians in Springfield, Ohio on 2026-12-23; whether that is the AMD cluster site is not confirmed.
 
 ### Gaps
-- No 2025 or 2026 news on layoffs, leadership changes, new GPU models or named customers was found; the newsroom was blocked and no search budget was left.
+- No 2025 or 2026 news on layoffs, leadership changes or named customers was found; the newsroom was blocked and no search budget was left. The AMD facts above rest on one secondary source.
 
 ## 7. Five questions to ask
 
@@ -175,6 +177,8 @@ Can skip, with evidence:
 
 Not on the study list: cloud design, AI agents and RAG, SQL and BI topics. They are outside the posting, with no reports either way.
 
+The repo's industry note defines XID errors, ECC errors and link flaps in one line each (not checked against NVIDIA documentation) and gives GPU hour and allocation math (`research_notes/Industry knowledge for interviews/cloud-datacenter.md`, lines 276 and 335 to 344). It is a start, not a study topic.
+
 Not on the site yet: GPU server operations (nvidia-smi and rocm-smi output, DCGM health checks and diagnostics, XID error codes, ECC errors on GPUs, NVLink and PCIe faults, drivers and firmware); GPU fabrics (InfiniBand, RDMA, RoCE, link flaps and how to localize them); Slurm basics (drain a node, read a job's state); bare metal provisioning (PXE, BMC and Redfish workflows); NVIDIA HGX/DGX versus AMD Instinct platforms; an RMA flow with a hardware vendor.
 
 ### Gaps
@@ -203,7 +207,7 @@ The skill gap on GPU, BMC and fabrics is the main risk, then the shift pattern. 
 ## Coverage
 
 - **Candidate reports counted (1):** Glassdoor 1 (January 2026, role not named, via an earlier repo note; a search snippet, not a full page). Blind 0, Reddit 0, LeetCode Discuss 0, Indeed 0: no searches were possible, because this session's web search budget ran out before Vultr. 1point3acres 0: not searched. An earlier repo question bank also found no question-level report for Vultr FDE (`research_notes/Solutions GTM question bank/fde_strategist.md`, line 176). **From 2025 or 2026: 1.**
-- **Employer pages (4):** the posting and nearby Production Fleet postings (Ashby feed), the careers page (via the repo note), the blog. **News (2, not re-read):** DCD and Business Wire, via report 026.
+- **Employer pages (4):** the posting and nearby Production Fleet postings (Ashby feed), the careers page (via the repo note), the blog. **News (3, not re-read):** DCD and Business Wire, via report 026; Wikipedia (secondary, citing Reuters, Bloomberg, CNBC, the WSJ and Techzine), via the repo's industry note.
 - **Where intel is sparse:** everything about the loop, the questions and the follow-ups. Next searches when budget allows: "Vultr 面经", "Vultr 面试", "Vultr interview GPU", "Vultr forward deployed engineer interview", Blind "Vultr", Glassdoor Vultr interview pages.
 - **Disagreement with the study site:** the site's `rounds-fde` guide assumes software FDE loops (coding, vague problems, take-homes). This Vultr job is 24/7 infrastructure support, so `rounds-support` fits better. The site does not mention Vultr anywhere. The pay in report 100, the JD file and tracker row 100 ($135,000 to $160,000) is out of date; the posting now says $135,000 to $150,000.
 - **Missing site topics:** GPU server operations, GPU fabrics, Slurm, bare metal provisioning, GPU platforms, the RMA flow.

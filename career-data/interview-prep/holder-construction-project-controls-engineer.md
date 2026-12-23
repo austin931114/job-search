@@ -59,6 +59,7 @@ Typical: 2 steps after the application (a short recruiter or HR phone screen, th
 
 ### Checks after the offer (Less important)
 - Drug test and background screening are a condition of employment, and Holder does not sponsor visas (as of 2026-12-23; [1]).
+- Follow-up depth: not reported; these are checks, not interviews.
 
 ## Values and the behavioral round (More important)
 

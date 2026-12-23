@@ -5,7 +5,7 @@
 **Report:** [069](../reports/069-alarmcom-2026-12-22.md)
 **Tracker:** #69, score 3.9/5, status Applied (as of 2026-12-23); applied 2026-12-22 in the owner-approved no-cap batch of that day
 **Researched:** 2026-12-23
-**Sources:** about 19 Glassdoor reviews seen for Alarm.com (none for this role or any program, project or IT role; 2 Product Manager reports are the nearest), 0 Blind posts (not searched directly), 0 Reddit threads (2 searches), 0 LeetCode Discuss posts, 0 other candidate reports (Indeed showed only overall figures), 6 employer pages, 4 news and other (about 19 candidate reports in all, at least 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403 and Indeed HTTP 403 on 2026-12-23, so no page was read in full.
+**Sources:** about 19 Glassdoor reviews seen for Alarm.com (none for this role or any program, project or IT role; 2 Product Manager reports are the nearest), 0 Blind posts (not searched directly), 0 Reddit threads (2 searches), 0 LeetCode Discuss posts, 0 other candidate reports (Indeed showed only overall figures), 6 employer pages, 5 news and other (about 19 candidate reports in all, at least 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403 and Indeed HTTP 403 on 2026-12-23, so no page was read in full.
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: no candidate report exists for this job or for any program, project or IT role at Alarm.com; the steps come from two Product Manager reports (2023, and 2025 with no detail) and company-wide summaries, all read as search summaries.
 

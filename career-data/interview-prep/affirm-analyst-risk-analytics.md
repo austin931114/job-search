@@ -25,11 +25,11 @@ Typical: about 4 to 5 stages after the application; the time to offer is not rep
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter or HR screen | Call; length not reported | Recruiter or HR | Background and fit | [12] [candidate reports only] |
+| 1 | Recruiter or HR screen | Call; length not reported | Recruiter or HR | not reported; likely background and fit [inferred from JD] | [12] [candidate reports only] |
 | 2 | Hiring manager | Interview with SQL questions; length not reported | The hiring manager; here likely Trust and Safety analytics | SQL; for this team, a fraud or identity scenario | [12] [candidate reports only]; scenario [inferred from JD] |
 | 3 | SQL or technical round | About LeetCode-medium SQL; one Credit Risk Analyst wrote SQL on a whiteboard; no report names a platform (HackerRank, CodeSignal, Karat or other) | not reported | SQL; Python likely too | [12] [candidate reports only]; Python [inferred from JD] |
-| 4 | Case and take-home | A growth analytics or risk case; take-homes of 24 or 48 hours with SQL plus data analysis, one followed by presenting the findings one to one | not reported | Metric sense, analysis, a clear recommendation | [12] [candidate reports only] |
-| 5 | Virtual panel | Virtual, after the take-home (Data Analyst, May 2026); length not reported | Partners named in the posting: ML, Product, Engineering, data engineering | Collaboration, often the take-home | [12] [candidate reports only]; who [inferred from JD] |
+| 4 | Case and take-home | A growth analytics or risk case; take-homes of 24 or 48 hours with SQL plus data analysis, one followed by presenting the findings one to one | not reported | Metric sense and analysis; a clear recommendation [inferred from JD] | [12] [candidate reports only] |
+| 5 | Virtual panel | Virtual, after the take-home (Data Analyst, May 2026); length not reported | Partners named in the posting: ML, Product, Engineering, data engineering | Collaboration; possibly a take-home presentation [inferred from JD] | [12] [candidate reports only]; who [inferred from JD] |
 
 Before any call, AI tools help review applications (Greenhouse Talent Matching, and for some roles Gem AI Application Review), and humans make every hiring decision. Genuine recruiting email comes only from affirm.com or us.greenhouse-mail.io (read 2026-12-23; [3]).
 
