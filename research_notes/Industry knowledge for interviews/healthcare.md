@@ -226,7 +226,7 @@ Counted in the saved postings on 2026-12-23 (number of postings out of 10):
     - Status December 2026: No delay listed (CMS page modified October 8, 2026) [S87]. ONC and CMS started 10 to 12 week industry testing sprints on November 12, 2026 to prepare for the 2027 requirements [S89].
 20. **CMS Health Tech Ecosystem pledge.** Tag: Less important (no posting names it; good current-events line).
     - What: A voluntary CMS effort launched at a White House event on July 30, 2025; more than 60 companies pledged results in early 2026, including networks, health systems, EHR makers and app companies such as Amazon, Anthropic, Apple, Google and OpenAI; goals include "kill the clipboard" digital check-in and conversational AI assistants [S90].
-    - Status December 2026: Early adopters reached general availability in July 2026; the framework requires FHIR, US Core, USCDI v3, strong identity proofing (the federal IAL2 and AAL2 levels) and HITRUST or an equivalent [S92][S91].
+    - Status December 2026: Early adopters reached general availability in July 2026; the framework requires FHIR, US Core, USCDI v3, strong identity proofing and sign-in (the NIST levels IAL2 and AAL2, meaning a checked identity and multi-factor login) and HITRUST or an equivalent [S92][S91].
 21. **The 2025 insurer pledge on prior authorization.** Tag: Less important (a voluntary pledge reported by trade press, not a rule; no posting names it).
     - Status December 2026: AHIP reports 72% of requests were electronic in the first half of 2026 and about two-thirds of those approved in real time, with a target of 80% real-time by 2027; insurers had cut 11% of prior authorizations by April 2026 [S95].
 
@@ -259,6 +259,8 @@ Counted in the saved postings on 2026-12-23 (number of postings out of 10):
 ### Gaps
 - Not verified: the exact list and number of state AI-in-prior-authorization laws (California's SB 1120 could not be opened); the date and full commitments of the 2025 insurer prior authorization pledge; release dates of USCDI v4, v5 and v6; any Part 2 enforcement action in 2026; any information blocking penalty; whether the March 31, 2026 prior authorization metrics were posted on time; the Section 1557 algorithm rule's current status.
 - Conflict: HHS's information blocking crackdown release is dated September 3, 2025 on one ONC page and September 4, 2025 in the November 2026 Privacy Rule; the enforcement alert is dated September 4, 2025 [S74][S56][S75].
+- Conflict: a HIPAA Journal FAQ gives "July 2026" for the final Security Rule, while the federal agenda says July 2027 [S60][S59]. The agenda is the government's own plan, so these notes use July 2027.
+- Not verified: the HHS press release for the November 2026 Privacy Rule (the page refused automated reading), and whether the planned rule on access request deadlines (RIN 0945-AA28, listed for November 2026) was published.
 
 ---
 
@@ -279,8 +281,8 @@ Counted in the saved postings on 2026-12-23 (number of postings out of 10):
 
 **4.2 UnitedHealth Group in 2026.** Tag: More important for Optum and RVO Health; Less important for the rest.
 - January 27, 2026: 2026 outlook of more than $439 billion revenue and more than $17.75 adjusted EPS; expected Medicare Advantage membership to fall by 1.15 to 1.2 million [S110].
-- April 21, July 16 and October 13, 2026: quarterly results with outlooks raised each time, to at least $20.50 adjusted EPS by October; Q3 medical care ratio 88.4%; 48.3 million medical members and 7.605 million Medicare Advantage members on September 30, 2026 [S111][S112][S113].
-- December 14 or 15, 2026: a federal judge in California dismissed the DOJ's long-running Medicare Advantage overbilling case against UnitedHealth (filed by a whistleblower in 2011, joined by DOJ in 2017, alleging about 2 million unsupported diagnosis codes and $2.1 billion of overpayments), calling the evidence "speculative and insufficient" [S116]. The article did not say whether DOJ will appeal, and the status of the separate criminal and civil investigations was not verified [S116][S114].
+- April 21, July 16 and October 13, 2026: quarterly results, with the adjusted EPS outlook raised each time: above $18.25 in April, $19.50 to $20.00 in July, and at least $20.50 in October; Q3 medical care ratio 88.4%; 48.3 million medical members and 7.605 million Medicare Advantage members on September 30, 2026 [S111][S112][S113].
+- Reported December 15, 2026: a federal judge in California dismissed the DOJ's long-running Medicare Advantage overbilling case against UnitedHealth (filed by a whistleblower in 2011, joined by DOJ in 2017, alleging about 2 million unsupported diagnosis codes and $2.1 billion of overpayments), calling the evidence "speculative and insufficient" [S116]. The article did not say whether DOJ will appeal, and the status of the separate criminal and civil investigations was not verified [S116][S114].
 - December 16, 2026: investor day; 2027 outlook of at least $23.50 adjusted EPS; Optum Rx becomes a standalone division; $3.6 billion of AI spending across 2026 and 2027; expects to lose up to 1.5 million commercial, 685,000 Medicaid and 250,000 Medicare Advantage members in 2027 [S115].
 - December 17, 2026: CMS fined UnitedHealth $2 million for charging Medicare Advantage members after they hit their out-of-pocket maximum in 2023 [S35].
 
@@ -298,7 +300,7 @@ Counted in the saved postings on 2026-12-23 (number of postings out of 10):
 
 **4.5 Star Ratings.** Tag: Less important.
 - October 2025: 2026 Star Ratings; about 40% of MA drug plan contracts had 4+ stars, covering about 64% of enrollees [S120].
-- October 8, 2026: 2027 Star Ratings; 37% of contracts (188 of 508) at 4+ stars, covering about 71% of enrollees; health outcome survey measures were weighted more heavily [S121]. As of December 21, 2026, two insurers had sued over their 2027 ratings (headline) [S136].
+- October 8, 2026: 2027 Star Ratings; 37% of contracts (188 of 508) at 4+ stars, covering about 71% of enrollees; the two Health Outcomes Survey measures were weighted more heavily (weight 3 instead of 1) [S121].
 
 **4.6 The July 4, 2025 budget law and Medicaid.** Tag: More important (the largest coverage change; touches Optum, Inovalon, Machinify, Clipboard's nursing home customers, and every provider customer).
 - July 4, 2025: signed as Public Law 119-21 [S143]; CMS now calls it the "Working Families Tax Cut" law [S124].
@@ -309,7 +311,7 @@ Counted in the saved postings on 2026-12-23 (number of postings out of 10):
 - December 11, 2026: half of state Medicaid programs expect budget deficits in 2027 (KFF, headline) [S136].
 
 **4.7 Enhanced ACA subsidies.** Tag: More important (payers with marketplace plans, including UnitedHealthcare).
-- The extra premium tax credits ended with 2025; KFF estimated in September 2025 that subsidized enrollees' average yearly premium payment would rise 114%, from $888 to $1,904 [S132? see S133].
+- The extra premium tax credits ended with 2025; KFF estimated in September 2025 that subsidized enrollees' average yearly premium payment would rise 114%, from $888 to $1,904 [S133].
 - October 1 to November 12, 2025: a 43-day government shutdown over the subsidies ended without extending them [S129].
 - December 11, 2025: two Senate bills (one to extend the credits) failed 51 to 48 [S130]. January 8, 2026: the House passed a three-year extension 230 to 196 (via a discharge petition) [S132]; the Senate never voted on it in 2026 [S131].
 - 2026 sign-ups: 23,130,860 plan selections, down from 24,319,713 for 2025 [S134]. Individual market enrollment fell from 25.2 million (September 2025) to 20 million (September 2026), per KFF data cited by Healthcare Dive [S135].
@@ -324,17 +326,14 @@ Counted in the saved postings on 2026-12-23 (number of postings out of 10):
 **4.9 Congress, December 2026.** Tag: Less important (new, not yet law when last checked).
 - The House passed the Health Care Extenders and Improvement Act on December 14, 2026 and the Senate on December 20, 2026; it requires Medicare Advantage plans to accept prior authorizations electronically and report more denial data, codifies price transparency rules, offsets a 2.3% Medicare physician pay cut for a year, and bans "spread pricing" by pharmacy benefit managers in Medicaid managed care; it went to the President, and the signing was not reported as of December 21, 2026 [S104].
 
-**4.10 Payer AI and claim-denial lawsuits.** Tag: Less important (AI roles at Optum; the status could not be verified).
-- naviHealth's nH Predict tool, owned by UnitedHealth, "has faced controversy and lawsuits" over alleged automatic denials [Wikipedia summary, S122 is about Change; the UnitedHealth article was opened but is not cited for status]. Status of Estate of Lokken v. UnitedHealth Group, Barrows v. Humana and Kisting-Leung v. Cigna: not verified.
-
-**4.11 Deals and IPOs.** Tag: Less important (More important for Machinify, whose owner is New Mountain Capital).
+**4.10 Deals and IPOs.** Tag: Less important (More important for Machinify, whose owner is New Mountain Capital).
 - 2025: US digital health venture funding $14.2 billion in 482 deals, up 35% [S137]. Hinge Health went public (NYSE: HNGE) at about $3 billion, under half its 2021 private value; Omada Health, HeartFlow, Carlsmed and Profusa also listed [S137][S144]. Oura raised $900 million at an $11 billion value in October 2025 [S137]. Medline went public in December 2025, raising more than $6.26 billion (secondary source) [S140]. New Mountain Capital formed Thoreau, a reported $30 billion holding company of five portfolio companies, and did the Smarter Technologies and Machinify deals [S137]; Machinify closed its $670 million purchase of Performant on October 21, 2025 [S16].
 - 2026: Thoreau agreed to take control of Ensemble Health in a $12 billion deal (June 2026) [S138]; digital health funding reached $11.1 billion in 358 deals through Q3 with no digital health IPOs [S139]; Cotiviti renamed itself Structure Health on December 10, 2026, and Oura closed a $625 million purchase of Counsel Health on December 14, 2026 [S141].
 
-**4.12 Layoffs at payers.** Tag: Can skip (could not be verified).
+**4.11 Layoffs at payers.** Tag: Can skip (could not be verified).
 - The only verified item: UnitedHealth's Q4 2025 charge of $746 million for real estate and workforce reductions [S110]. Head counts and other insurers' cuts: not verified.
 
-**4.13 Costs.** Tag: Less important (good context lines).
+**4.12 Costs.** Tag: Less important (good context lines).
 - December 16, 2026: CMS reported 2025 national health spending of $5.7 trillion, 18.5% of GDP [S30][S31].
 - October 22, 2026: KFF's employer survey, family premium $28,303, up 5% [S28] (2025: $26,993, up 6% [S29]).
 - December 18, 2026: large employers expect 9.5% cost growth in 2027 before plan changes [S27].

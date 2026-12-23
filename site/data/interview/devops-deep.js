@@ -76,7 +76,8 @@
   ]);
   add('config', [
     { q: "How do you keep secrets out of Git?", a: "The value lives in a vault, and Git holds only a reference to it. [[k-secgood]]" },
-    { q: "Someone committed a Secret file. What's first?", a: "Replace the password. Old copies of the repository still have it, whatever we delete now. [[g-remove k-secret]]" }
+    { q: "Someone committed a Secret file. What's first?", a: "Replace the password. Old copies of the repository still have it, whatever we delete now. [[g-remove k-secret]]" },
+    { q: "How does a Pod log in to Vault?", a: "With its service account token. The Pod sends the token and a role name to Vault, Vault asks the Kubernetes TokenReview API whether the token is valid, and the role, tied to that service account and namespace, decides which policies apply. Vault answers with its own short-lived token. So no Vault password is stored in the Pod. [[vault-k8s]]" }
   ], [
     "One ConfigMap or Secret holds up to 1 MiB. [[k-cm k-secret]]",
     "A mounted file updates within about a minute, plus a delay for the cache. [[k-cm k-kubelet]]",
@@ -104,7 +105,10 @@
   ]);
   add('crash', [
     { q: "The image has no shell. How do you look inside?", a: "`kubectl debug -it POD --image=busybox:1.28 --target=CONTAINER` puts a helper container next to it. [[k-dbgrun]]" },
-    { q: "It says `Init:CrashLoopBackOff`.", a: "A container that has to finish before the app starts is failing. `kubectl logs POD -c NAME` shows why. [[k-dbginit]]" }
+    { q: "It says `Init:CrashLoopBackOff`.", a: "A container that has to finish before the app starts is failing. `kubectl logs POD -c NAME` shows why. [[k-dbginit]]" },
+    { q: "`kubectl logs --previous` is empty too. Now what?", a: "Then the app died before it wrote anything, or it writes its log somewhere else. I read Last State in `kubectl describe pod`, with the exit code and the reason, and the events under it. Then the termination message: Kubernetes reads it from `/dev/termination-log`, and with `terminationMessagePolicy: FallbackToLogsOnError` it uses the last lines of the log when that file is empty. If that's empty too, I make a copy of the Pod with a shell in place of the app, `kubectl debug POD -it --copy-to=POD-debug --container=APP -- sh`, and run the start command by hand. [[k-termmsg k-dbgrun]]" },
+    { q: "The events say the liveness probe failed, but the app's log looks fine.", a: "Then the kubelet may be restarting a healthy app. A probe waits 1 second by default before it counts as failed, so an app that answers slowly under load, or starts slowly, gets killed again and again. I'd compare the probe's numbers with how long the app really needs, raise `timeoutSeconds`, add a startup probe for a slow start, and keep the liveness check to the process itself, not to the database behind it. [[k-cfgprobe k-probes]]" },
+    { q: "The exit code is 137, but the reason isn't OOMKilled.", a: "137 is 128 plus 9, so the process got SIGKILL from somewhere else. Often it's the kubelet: after a failed liveness probe it sends SIGTERM, waits the grace period, then kills. It can also be a node shutting down, or a person. The events say which. [[k-life bash-exit]]" }
   ], [
     "The waiting time starts small again once the container has run for 10 minutes without a problem. [[k-life]]",
     "Exit 139 is 128 + 11. The program touched memory that isn't its own (a segmentation fault). [[bash-exit]]"

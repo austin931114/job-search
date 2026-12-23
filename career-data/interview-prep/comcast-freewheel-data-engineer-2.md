@@ -36,7 +36,7 @@ Typical: two to four or more rounds after the online test, sometimes with system
 
 ### Online test (More important)
 - Reported: SQL plus one or two algorithm problems; FreeWheel software engineer reports put them at LeetCode easy to medium ([15]) [candidate reports only]. Report 005 calls this the biggest hiring risk for you ([2]).
-- Ask the recruiter what the assessment covers and on which platform before you start (report 005; [2]). Report 005 (2026-12-15) linked an algorithm-only software engineer loop to one of your hard limits; since 2026-12-17 your profile treats a likely coding test as a flag, not a stop.
+- Ask the recruiter what the assessment covers and on which platform before you start (report 005; [2]). Report 005 (2026-12-15) said an algorithm loop for a software engineer role would hit one of your hard limits; since 2026-12-17 your profile treats a likely coding test as a flag, not a stop (../modes/_profile.md, Flags).
 - A strong answer: clean SQL with window functions, then readable Python on arrays, strings and hash maps. Say your approach before you code.
 
 ### SQL and Python rounds (More important)

@@ -630,3 +630,27 @@ These hold the same facts but were not checked row by row. They may need the sam
   - 3 Salesforce PDFs (Spring '20 duplicate management, REST API v68.0, Object Reference v68.0).
   - JobTestPrep's and GoSkills' commission exercises; the Brevo listing.
   - The public GitHub copies of both count notes, which are identical to the local ones.
+
+## 4. Comparison with the earlier verdicts
+
+I read these only after the verdicts above were written: `revops_guide_verification.md`, `fixes_applied_revops_guide.md` and `revops_facts_and_salesops_check.md` in `research_notes/Solutions and GTM prep verification/`. Where they overlap, I also read `revops_pipeline_crm_check.md` and `revops_growth_and_terms_check.md` in this folder.
+
+Where we agree: the counts (R-1, R-24's 7 of 8, R-32), Clipboard's and Kin's steps (R-2, R-7), the AI duties in the three postings (R-19's facts), the Google limits and bulk rules (R-34), GTME Pulse (R-36), FPP, Bridge and LeanData. The earlier fixes behind the current text of R-9, R-20, R-25, R-26, R-28, R-29 and R-35 were real improvements.
+
+Where I disagree:
+
+1. Idea 6, win rate (R-65 Correct; I-8 Partly right). The earlier fact bank (PM-1) itself says Salesforce divides by total qualified opportunities, but idea 6 still cites Salesforce for won divided by won plus lost. The sibling check `revops_pipeline_crm_check.md` (V-09) independently finds the same problem in the winrate topic.
+2. Idea 7, coverage (R-64 Correct; I-11 and I-13 Partly right). PM-2 itself says HubSpot divides by the target for the period and gives no 3x rule, but the idea still cites HubSpot for both the remaining-target version and the famous 3x. The sibling V-17 independently finds the same in the coverage topic.
+3. Founders (R-24 Correct; I-25 and GL-7b Wrong). lemlist's own company page shows that the CEO in its loop is not its founder, so a founder is in 5 of 8 loops. The earlier fix to the question so-43 already says founder or CEO; idea 16 and the gtmloop why do not yet.
+4. Live build row (R-27 Correct; GL-5 Partly right). The earlier row checked Bluejay only. The note's own table describes Reason's live step as a launch sprint and Secfix's as live coding.
+5. Opus list (R-12 Correct; KD-7 Partly right). Two planted items, C-107 and C-106, are missing.
+6. The changed fact (R-15 Correct; WT-6 Partly right) and labels written after the output (R-21 Correct; AI-5 Partly right). Both are paraphrased more loosely than the page.
+7. Leidos panels (R-6 Cannot verify, R-96 Correct; LP-10, I-31 and M-4 Partly right). This needs no Glassdoor page: the note's own L1 to L4 show a panel in 3 of 4, so its 4 of 4 is an internal error.
+8. Idea 18 (R-96 Correct; I-29 and I-30 Partly right). The tag less goes against the note's More important and the capture topic's more, and leidos_job backs only the gate reviews.
+9. Idea 19 (R-58 Correct; I-33 Partly right). The two sources are general Excel practice pages, not tests for commission analysts.
+10. "In our sample" (R-19 Correct; I-18, AI-1 and AI-3 Partly right). The earlier rows do not discuss which set of three postings the words point to.
+11. Spam rate (R-35 Partly right, fixed to delivered to the inbox; GM-3 still Partly right). The base is engaged recipients' inboxes, and DKIM-authenticated mail only. The sibling terms check (C-20) rates the card version Correct.
+12. Clay (R-29 Partly right, fixed by adding [[gtmcount]]; GL-9 still Partly right). "The rounds apply" is still an inference stated as a fact.
+13. Loop table (R-1 and R-2 Correct; LP-4 and LP-5 Partly right). The Hiring manager row gives a length in the How often column, and the note's 4 of 21 is a panel or onsite.
+14. Links. The earlier note listed the gmail_rules redirect as harmless. I mark it Outdated, with an optional address fix, because the page moved permanently (L-23). The FPP redirect (L-20) is not in the earlier note.
+15. The loop model answer's "Yes, three" (LP-14) has no row in the earlier files.

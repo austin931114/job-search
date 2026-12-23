@@ -43,7 +43,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "A pipeline proves who it is with a short-lived token, and gets access for a short time, on AWS one hour by default. No key is stored.",
     "more": "AWS compares the subject in the token with the role's trust policy: which repository, which branch or environment.",
-    "ex": "repo:acme/shop:ref:refs/heads/main",
+    "ex": "repo:acme/shop:ref:refs/heads/main for an older repository. A repository created, renamed or transferred after July 15, 2026 has IDs in it: repo:acme@123456/shop@456789:ref:refs/heads/main.",
     "vs": "A stored key works for anyone who finds it, until somebody deletes it. A token runs out by itself.",
     "test": "Not authorized to perform sts:AssumeRoleWithWebIdentity: compare the subject, letter by letter. A renamed repository now has ID numbers in it.",
     "see": [
