@@ -5,7 +5,7 @@
 **Report:** [110](../reports/110-alarmcom-2026-12-22.md)
 **Tracker:** #110, score 3.8/5, status Applied (as of 2026-12-23); applied 2026-12-22 in the owner-approved no-cap batch 3 of that day
 **Researched:** 2026-12-23
-**Sources:** 10 Glassdoor reviews (of about 19 seen for Alarm.com) plus the Glassdoor summary page, 0 Blind posts (not searched directly), 0 Reddit threads (2 searches), 0 LeetCode Discuss posts, 1 other candidate report page (Indeed's summary), 6 employer pages, 4 news and other (11 candidate report sources in all, 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor and Indeed blocked full reading on 2026-12-23.
+**Sources:** about 10 Glassdoor reviews (of about 19 seen for Alarm.com) plus the Glassdoor summary page, 0 Blind posts (not searched directly), 0 Reddit threads (2 searches), 0 LeetCode Discuss posts, 1 other candidate report page (Indeed's summary), 6 employer pages, 4 news and other (about 11 candidate report sources in all, 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor and Indeed blocked full reading on 2026-12-23.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no DevOps, build, SRE or platform report with questions exists at Alarm.com; one Build and Release Engineer report (September 2024) shows no content, and the rest are software and device engineer reports from 2019 to 2026, all read as search summaries.
 

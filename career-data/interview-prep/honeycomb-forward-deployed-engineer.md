@@ -47,7 +47,7 @@ Typical: 4 to 6 steps; about 4 weeks in one New York report (date not shown; [5]
 No reports either way on how deep this goes; the posting names all three (as of 2026-12-23; [1]).
 - Tracing: a trace follows one request; its spans are the steps, each with attributes. OpenTelemetry is the standard SDK and wire format. The posting asks FDEs to own semantic conventions (shared attribute names) and governance (as of 2026-12-23; [1]).
 - SLOs: an SLO is a target share of good events, for example 99.9% over 30 days; the error budget is the 0.1% allowed to fail; burn rate is how fast it is spent. Google's workbook pages at a burn rate of 14.4 over 1 hour (checked over 5 minutes) and 6 over 6 hours (checked over 30 minutes), and opens a ticket at 1 over 3 days (as of 2026-12-23; [10]).
-- Sampling: head sampling decides at the start (simple, but cannot keep every error); tail sampling decides after the trace ends (keeps errors and slow traces, but needs state and memory) (as of 2026-12-23; [9]). Refinery is Honeycomb's tail-sampling proxy: dynamic sampling by a key (for example 1 in 1,000 successful traces, 1 in 10 client errors, every server error), rules such as "keep all errors", throughput limits, and sampling by trace ID (as of 2026-12-23; [11]).
+- Sampling: head sampling decides at the start (simple, but cannot keep every error); tail sampling decides after the trace ends (keeps errors and slow traces, but needs state and memory) (as of 2026-12-23; [9]). Refinery is Honeycomb's tail-sampling proxy: dynamic sampling by a key (for example 1 in 1,000 successful traces, 1 in 10 client errors, every server error), rules such as keeping every error trace, throughput limits, and sampling by trace ID (as of 2026-12-23; [11]).
 - Likely questions: how would you instrument a service and set an SLO for checkout; when would you use tail sampling (report 009) [inferred from JD].
 - Follow-up depth: not reported.
 
@@ -105,9 +105,8 @@ In order of importance:
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the pull request review screen and older code in the exercise.
 - More important: [After the incident](../../site/subject.html?id=postmortem) `postmortem`: post-incident review, named in the posting.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: agreeing the outcome and success criteria with each customer.
-- More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s` and [Terraform](../../site/subject.html?id=terraform) `terraform`: named in the requirements; no reports either way.
+- More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`, [Terraform](../../site/subject.html?id=terraform) `terraform` and [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: Kubernetes, Terraform, Helm and CI/CD are named in the requirements; no reports either way.
 - Less important: [Walk me through your project](../../site/subject.html?id=project) `project`: the hiring manager talk.
-- Less important: [Pipelines](../../site/subject.html?id=pipeline) `pipeline`: CI/CD is named in the requirements; no reports either way.
 - Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: working sessions with customer managers.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 

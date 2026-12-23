@@ -13,7 +13,7 @@
 **Closing date:** not stated. Posted 2026-12-22; still listed on 2026-12-23.
 **PDF:** output/170-solera-health-csm-cv-yong-nan-chang-2026-12-23.pdf
 **Batch ID:** 170
-**Status:** Evaluated 2026-12-23; not submitted yet.
+**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Greenhouse; healthcare No; startup Yes; salary $100,000 to $125,000; EEO left blank (owner approved)
 
 **Consider.** A remote support role inside Solera Health's client success team: you would help Client Success Directors run new-client implementations, keep the CRM current, prepare client reports and pull data for client requests. The years bar is low (1 to 3) and your reporting, Excel and data analysis fit. It is not technical, health tech is preferred, PowerPoint is not in your CV, and pay is not posted; with a 1 to 3 year bar it may sit under your floor.
 
