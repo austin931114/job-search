@@ -301,7 +301,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "imp": {
    "support": "less",
-   "data-ai": "less"
+   "data-ai": "more"
   },
   "q": "An AI agent looks up orders for customers. How do you make sure that it never shows one customer another one's orders?",
   "o": [

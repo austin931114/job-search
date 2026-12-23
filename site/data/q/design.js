@@ -1797,7 +1797,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "design"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai",
+      "bi-ae",
+      "analyst"
     ],
     "q": "You hand in a take-home. Which README helps you most?",
     "o": [
@@ -1821,7 +1824,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-design:q53"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more",
+      "bi-ae": "more",
+      "analyst": "more"
     }
   }
 ]);

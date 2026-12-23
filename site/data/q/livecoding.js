@@ -9,11 +9,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "more"
+      "devops": "more",
+      "data-ai": "more"
     },
     "q": "\"Write a function that merges two customer lists.\" You have 40 minutes and a shared editor. What comes first?",
     "o": [
@@ -45,11 +47,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "less"
+      "devops": "less",
+      "data-ai": "less"
     },
     "q": "The service has 250 records, and sends up to 100 per page. What does `fetch_all` return?",
     "x": "def fetch_all(get):\n    rows, page = [], 1\n    while True:\n        data = get(page)\n        if len(data) < 100:\n            break\n        rows.extend(data)\n        page += 1\n    return rows",
@@ -82,11 +86,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "more"
+      "devops": "more",
+      "data-ai": "less"
     },
     "q": "You get this function in a file that you have never seen. What does the last line print?",
     "x": "def pick(rows, key=\"id\"):\n    best = {}\n    for r in rows:\n        k = r[key]\n        if k not in best or r[\"at\"] > best[k][\"at\"]:\n            best[k] = r\n    return list(best.values())\n\nrows = [\n    {\"id\": 7, \"at\": \"2026-12-01\", \"city\": \"Reston\"},\n    {\"id\": 9, \"at\": \"2026-12-02\", \"city\": \"Vienna\"},\n    {\"id\": 7, \"at\": \"2026-12-03\", \"city\": \"Herndon\"},\n    {\"id\": 9, \"at\": \"2026-12-02\", \"city\": \"Fairfax\"},\n]\nprint([r[\"city\"] for r in pick(rows)])",
@@ -119,11 +125,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "less",
-      "devops": "less"
+      "devops": "less",
+      "data-ai": "less"
     },
     "q": "The goal is to drop the zeros. What does this code print?",
     "x": "sizes = [5, 0, 0, 7]\nfor s in sizes:\n    if s == 0:\n        sizes.remove(s)\nprint(sizes)",
@@ -157,11 +165,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     },
     "q": "These four addresses belong to two people. What does the last line print, and how do you fix it?",
     "x": "emails = [\"ana@shop.example\", \"Ana@shop.example\",\n          \"ana@shop.example \", \"li@shop.example\"]\nprint(len(set(emails)))",
@@ -195,11 +205,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "imp": {
       "solutions": "less",
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     },
     "q": "An invoice tool compares totals like this, and some correct invoices are refused. What does the line print, and what do you use for money?",
     "x": "print(0.10 + 0.20 == 0.30)",
@@ -233,11 +245,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     },
     "q": "The customer asks for the average order in both stores together. The code says 30. What is the right answer?",
     "x": "Store A: 100 orders, 10 dollars on average\nStore B:  10 orders, 50 dollars on average\n\nfrom statistics import fmean\nprint(fmean([10, 50]))     # 30.0",
@@ -270,11 +284,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "more"
+      "devops": "more",
+      "data-ai": "more"
     },
     "q": "You get a project with 2,000 lines that you have never seen. One of its 60 tests fails, and you have 45 minutes. What do you do first?",
     "o": [
@@ -306,11 +322,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "less"
+      "devops": "less",
+      "data-ai": "less"
     },
     "q": "A customer's import stops with this message. What happened?",
     "x": "Traceback (most recent call last):\n  File \"load.py\", line 19, in <module>\n    main()\n  File \"load.py\", line 15, in main\n    total += to_cents(row)\n             ^^^^^^^^^^^^^\n  File \"load.py\", line 9, in to_cents\n    return round(float(row[\"amount\"]) * 100)\n                 ^^^^^^^^^^^^^^^^^^^^\nValueError: could not convert string to float: '1,200.50'",
@@ -345,12 +363,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions",
       "devops",
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
       "devops": "more",
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     },
     "q": "This function returns the hour with the most orders. Which two inputs are the most useful tests? Choose two.",
     "x": "from collections import Counter\n\ndef busiest(hours):\n    return Counter(hours).most_common(1)[0][0]",

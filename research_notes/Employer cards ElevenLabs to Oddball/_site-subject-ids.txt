@@ -1,0 +1,193 @@
+talk | The interview itself
+recruiter | The recruiter call
+why | Why this job, and why them?
+project | Walk me through your project
+stories | Stories: mistakes, conflict, bad news
+leader | The talk with a founder or a senior leader
+limit | When the questions go deeper than you know
+tech-talk | The technical talk without code
+ai-tools | AI tools, in the interview and at work
+takehome | Take-home work and trial days
+tests | Online tests
+questions | Your questions to them
+offer | Pay, references and the offer
+practice | How to practice, and why people get a no
+rounds-support | Support interviews, round by round
+rounds-devops | DevOps and platform interviews, round by round
+rounds-solutions | Solutions engineer interviews, round by round
+rounds-fde | Forward deployed interviews, round by round
+rounds-similar | Architect, partner, account manager, implementation, integration, delivery and enablement interviews
+rounds-data | Analytics and BI interviews, round by round
+rounds-pm | Program manager interviews, employer by employer
+rounds-analyst | Analyst interviews, employer by employer
+rounds-ai | AI and software engineer interviews, and the rules on AI tools
+rounds-revops | Sales, revenue and growth operations interviews, round by round
+rounds-dc | Data center interviews
+rounds-it | County IT interviews: the application, the panel and the checks
+customer | Working with customers
+roleplay | The interviewer plays the customer
+reply | First reply, updates and handover
+writing | Written answers and ticket exercises
+angry | Angry customers, and saying no
+explain | Explain it in plain words
+discovery | Discovery: what does the customer need?
+demo | The mock demo
+objections | Objections, competitors and salespeople
+pilot | Proof of concept, business case and questionnaires
+onboarding | Onboarding and customer success
+vague | Break down a vague problem
+products | Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric
+trouble | Troubleshooting and incidents
+patterns | It stops halfway, fails sometimes, or works only here
+method | How to search for a fault, out loud
+incident | Lead an incident
+postmortem | After the incident
+risk | Talk to leaders about risk and cost
+ready | Find risks before they hurt
+survive | Zones, Regions and disaster recovery
+net | Networking
+net-short | Networking in short
+open | What happens when you open a website
+ip | Layers, IP addresses and subnet math
+tcp | TCP, UDP and ports
+dns | DNS
+dns-aws | DNS on AWS: Route 53 and private names
+tls | TLS and certificates
+http | HTTP: methods, headers and status codes
+lb | Load balancers, health checks, 502, 503 and 504
+vpc | VPC: subnets, route tables and gateways
+firewalls | Security groups, network ACLs and flow logs
+endpoints | Reach AWS services without the internet
+hybrid | Connected networks: peering, VPN, Direct Connect
+cdn | CloudFront and caching
+net-run | The network behind Lambda, containers and releases
+net-tools | Network commands
+linux | Linux and operating systems
+linux-short | Linux in short
+boot | Boot, services and user data
+process | Processes, users and permissions
+disk | Disks, mounts and full disks
+load | CPU, memory and load
+linux-net | Networking on a Linux server
+linux-logs | Logs and scheduled jobs
+linux-in | Get into an instance
+os | Operating system basics
+it-desk | Windows accounts, PCs and the IT service desk
+it-analyst | Application analyst work: reports, audits, testing and records requests
+web | Web, APIs and sign-in
+browser | The browser: cookies, CORS and developer tools
+api | APIs: pages, limits, retries and webhooks
+api-fault | An API call fails, or is slow
+apigw | API Gateway
+signin | Sign-in: OAuth, OpenID Connect, SAML and tokens
+websec | Attacks, encryption and hashing
+mobile | Mobile apps
+hosting | S3, Amplify and email from an app
+aws | AWS and cloud building blocks
+aws-core | AWS core services
+lambda | Lambda
+messages | Queues, events and workflows
+dynamo | DynamoDB and caches
+iam | Permissions: IAM, credentials and secrets
+watch | CloudWatch, X-Ray and CloudTrail
+compute | Auto Scaling, AMIs and Elastic Beanstalk
+aws-news | What changed at AWS lately
+azure | Azure operations
+ship | Deployment, containers and pipelines
+deploy | Deployment: the quick review and three core questions
+release | Release strategies and rollback
+deploy-cases | Deployment cases and practice questions
+docker | Docker
+k8s | Kubernetes: how it works
+k8s-bad | Kubernetes: the four bad states
+ecs-eks | ECS, ECR and EKS
+pipeline | Pipelines: build, test, release
+git | Git
+terraform | Terraform
+cfn | CloudFormation and CDK
+monitoring | Monitoring, targets and alerts
+why-that | Why did you build it that way?
+db | SQL and databases
+sql | SQL
+db-slow | Slow queries, plans and indexes
+db-locks | Locks and transactions
+db-connect | Connections: refused, timed out, too many
+db-copies | Replicas, failover and backups
+db-change | Moves, upgrades and table changes
+db-choose | How a database works, and which kind to choose
+db-server | The server under the database
+data | Data and analytics
+reconcile | When two numbers disagree
+model | Data modeling
+metrics | Metric definitions and SaaS numbers
+dbt | dbt
+quality | Data quality
+pipes | Data pipelines: load, schedule, repair
+stream | Spark, Kafka and Hadoop
+warehouse | Warehouses: speed and cost
+powerbi | Power BI
+looker | Tableau and Looker
+dash | Improve a dashboard
+excel | Excel
+stats | Statistics and experiments
+bizcase | Business cases: why did this number move?
+ai | AI systems
+rag | Assistants over documents (RAG)
+agents | Agents that act, and their limits
+aieval | Does the AI work? Test sets and graders
+aicost | Which model, how fast, how much
+ml | Machine learning basics
+aidata | Data for AI tools, and AI-written SQL
+code | Coding
+code-data | Practical code on messy data
+code-puzzle | Algorithm puzzles and small functions
+code-read | Read and repair code you did not write
+scripts | Log files and small scripts
+design | System and solution design
+design-how | How to answer a design question
+design-defend | Pushback, changes and proof
+design-connect | Connect two systems
+design-blocks | Queues, retries, limits and caches
+design-access | Many customers, sign-in and the security review
+design-cloud | A web app that stays up
+design-live | From a demo to real use
+pm | Projects and programs
+plan | Scope, schedule and critical path
+pm-risk | Risk, issues and change control
+pm-people | Stakeholders and status reports
+pm-budget | Budget and earned value
+pm-agile | Agile, Scrum and requirements
+vendors | Vendors, contracts and buying
+p6 | Primavera P6 schedules
+changes | Change orders and cost reports
+delay | Delays and recovery schedules
+capex | Capex, opex and budget tracking
+procore | Procore administration
+dc | Data centers and hardware
+dc-basics | Data center and colocation basics
+dc-build | Data center construction and commissioning
+dc-power | Power and cooling
+dc-capacity | Capacity planning
+dc-supply | Lead times, stock and freight
+hw | Server hardware, drives and RAID
+hw-diag | Find a hardware fault
+hw-safety | Safety, racks and cabling
+fab | Semiconductor fab basics
+buying | Buying, logistics and industrial engineering
+negotiate | Negotiating with suppliers
+bids | Construction bids and subcontracts
+qmsr | Supplier controls in regulated buying
+mrp | MRP, shortages and expediting
+freight | Freight cost analysis
+dc-forecast | Delivery and capacity forecasts
+ie | Industrial engineering: bottlenecks, dispatching, lean and SPC
+biz | Business knowledge
+salesops | Pipeline and forecast numbers
+crm-data | CRM data: duplicates, clean records and safe bulk changes
+routing | Territories, lead routing and sales capacity
+ops-case | The sales operations case
+gtm-build | GTM engineering: enrichment, scoring and outbound
+growth-ops | Growth operations at a government contractor
+payments | Payment networks
+credit | Credit and fraud risk
+gov | Public sector data

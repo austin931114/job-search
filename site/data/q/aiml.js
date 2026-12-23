@@ -586,10 +586,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "skip"
     },
     "q": "A customer says a SageMaker training job shows `Failed` and asks why. Which check comes first?",
     "o": [
@@ -620,10 +622,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     },
     "q": "A ticket summarizer built on Amazon Bedrock words its summary of the same ticket differently on every run. The team wants more consistent output. Which change helps most?",
     "o": [
@@ -654,10 +658,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     },
     "q": "A user asks a support assistant \"I forgot my login.\" The knowledge base returns a passage titled \"Resetting your password,\" though the two texts share no words. What makes this match possible?",
     "o": [
@@ -688,10 +694,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "skip"
     },
     "q": "A bank's assistant on Amazon Bedrock must never give investment advice or show account numbers. Both rules are in the system prompt, but testers still talk the model into breaking them. What is the more reliable control?",
     "o": [
@@ -722,10 +730,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     },
     "q": "An email filter moves the messages it flags as spam to a folder that nobody checks. Losing a real customer email is far worse than letting some spam through. Which metric should the team favor?",
     "o": [
@@ -756,10 +766,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     },
     "q": "A team wants to predict how many support tickets will arrive next week, from the counts of past weeks. Which kind of problem is this, and how is it measured?",
     "o": [
@@ -790,10 +802,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "skip"
     },
     "q": "Calls to a model on Amazon Bedrock fail now and then with HTTP 503 `ServiceUnavailableException`. The account is well under its quotas for that model. Which response fits best?",
     "o": [
@@ -824,10 +838,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "skip"
     },
     "q": "A role's IAM policy allows `bedrock:InvokeModel` on all models. Calls to one third-party model still return `AccessDeniedException`, while other models work. What should you check next?",
     "o": [

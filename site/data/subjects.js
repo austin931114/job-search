@@ -313,7 +313,7 @@ window.SUBJECTS = [
     { id: 'code-data', name: 'Practical code on messy data', can: 'Read a messy file, join and count it, and talk while you work.',
       read: 'se#coding web#code-python bi#code', deeper: 'sol-code dai-py', links: [['Scripts to write, with tested answers', 'scenarios.html?types=script&scope=all']], rest: 'livecoding python' },
     { id: 'code-puzzle', name: 'Algorithm puzzles and small functions', can: 'Get from a slow idea to a better one out loud, with a few patterns.',
-      read: 'devops#coding se#algo web#code-write web#code-cs', topics: 'livecoding python', find: 'algorithm|two pointers|sliding window|hash (map|table)|\\bgraph\\b|breadth|binary search|O\\(|big[- ]O|puzzle|recurs' },
+      read: 'devops#coding se#algo web#code-write web#code-cs', topics: 'livecoding python', find: 'algorithm|two pointers|sliding window|hash (map|table)|\\bgraph\\b|breadth|binary search|O\\(|big[- ]O|puzzle|recurs|\\bheaps?\\b|heapq|top k\\b' },
     { id: 'code-read', name: 'Read and repair code you did not write', can: 'Read an error from the right end, and find the bug in twenty lines.',
       read: 'web#code-read se#unfamiliar', topics: 'livecoding python web scripts', find: 'traceback|stack trace|exception|\\bbug\\b|KeyError|TypeError|ValueError|did not write|unfamiliar|what does this (code|function)|breakpoint|debug' },
     { id: 'scripts', name: 'Log files and small scripts', can: 'Count errors in a log with one line of shell, and write a script that fails safely.',
