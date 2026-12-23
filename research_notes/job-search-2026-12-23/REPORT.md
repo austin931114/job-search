@@ -234,7 +234,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 169 | Sereact | Customer Success Manager - North America | 3.3 | Ashby | Applied |
 | 170 | Solera Health | Client Success Manager | 3.2 | Greenhouse | Applied |
 | 171 | Cambium Learning Group | Lifecycle Customer Success Manager | 3.2 | Workday (sign-in) | Prepared |
-| 172 | Maven Clinic | Client Success Operations Manager | 3.1 | Greenhouse | Prepared |
+| 172 | Maven Clinic | Client Success Operations Manager | 3.1 | Greenhouse | Applied |
 | 173 | Infinitive | Data Engineer (Temporal & Apache Kafka) | 3.2 | JazzHR | Prepared |
 | 174 | Cordance | Customer Support Specialist | 3.1 | Greenhouse | Prepared |
 | 175 | Shift5 | Revenue Operations Specialist | 3.1 | Greenhouse | Prepared |
