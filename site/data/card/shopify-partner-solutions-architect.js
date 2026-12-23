@@ -19,16 +19,17 @@ window.CARD["shopify-partner-solutions-architect"] = {
   "design-connect"
  ],
  "short": [
-  "Who the job serves: not agencies. It onboards \"high-value cross-border commerce partners\" (Merchant of Record and duties or landed-cost providers) and tax partners (calculation, filing and remittance, compliance and fiscalization). You act \"as a trusted advisor during their build\" and keep them on \"an established timeline\" to adoption and activation (as of 2026-12-17).",
-  "What decides it: no one has reported this title's loop. The labeled stand-in is Shopify's Solutions Engineer loop (2022 to 2024): recruiter, Life Story, hiring manager, then a case or a demo for a mock business, with questions such as \"How do you handle conversations around platform limitations?\" [candidate reports only]. Expect your form answer on \"the most complex Cross Border or Tax project you've supported\" to come back (as of 2026-12-17).",
+  "Who the job serves: not agencies; it onboards high-value cross-border commerce partners (Merchant of Record and duties or landed-cost providers) and tax partners (calculation, filing and remittance, compliance and fiscalization). You advise them during their build rather than build it, and keep them on a set timeline to adoption and activation (as of 2026-12-23).",
+  "What decides it: no report covers this title; the labeled stand-in is Shopify's Solutions Engineer loop (2022 to 2024): recruiter, Life Story, hiring manager, then a case or a demo for a mock business, with questions on how you handle platform limitations [candidate reports only]. Expect your form answer on \"the most complex Cross Border or Tax project you've supported\" to come back (as of 2026-12-17).",
   "The online assessment: 2025 and 2026 reports describe a cognitive test, often with a personality test, sometimes before any human conversation; one report names the vendor Criteria Corp [candidate reports only]. Practice one timed cognitive test (short verbal, number and logic items) before it arrives.",
   "The one exercise to practice: a one-page walk-through of an international order with a Merchant of Record (the company that sells to the shopper and owns the tax duty): duty-inclusive prices, checkout, an edited or refunded order, and who remits the tax. Shopify's Fall '26 Edition added duty-inclusive prices in Managed Markets and has Shopify Tax calculate, collect and remit US sales tax for new merchants (as of 2026-10-28).",
-  "Biggest gap and the answer: no cross-border or tax project. Say so, give the closest real integration work, such as guiding outside contributors on the Aden/Hive open-source project ([Community] in the story bank), then show what you have learned about the domain since applying [inferred from JD].",
-  "Best \"why us\" fact: Q3 2026 revenue rose 32% to $3,742 million (as of 2026-11-03), and Shopify's candidate guide says \"Reflexive AI usage is now a baseline expectation at Shopify.\" (read 2026-12-23). Bring one concrete AI-at-work example.",
-  "The NDA: Shopify's application includes a required candidate NDA (as of 2026-12-17). Keep anything you learn in Shopify's interviews out of this public repository."
+  "Biggest gap and the answer: no cross-border or tax project. Say so, give the closest real integration work, such as guiding outside contributors on the Aden/Hive open-source project ([Community]), then show what you have learned about the domain since applying [inferred from JD].",
+  "Best \"why us\" fact: Q3 2026 revenue rose 32% to $3,742 million (as of 2026-11-03), and the CEO's memo in Shopify's candidate guide says \"Reflexive AI usage is now a baseline expectation at Shopify.\" (read 2026-12-23). Bring one concrete AI-at-work example.",
+  "The NDA: a required checkbox on the application form accepts Shopify's Candidates Non-Disclosure Agreement, so it applies from the application on (as of 2026-12-23). It covers what Shopify shares during hiring (products, plans, unreleased software) and \"the existence of on-going discussions between us\"; notes are allowed only as needed for the application; Ontario law governs, and it warns against trading Shopify shares on non-public information (read 2026-12-23). Keep interview content, and how far these talks get, out of this public repository.",
+  "Limits: \"Remote - Americas\"; no pay posted (Mastery-based pay, with Flex Comp mixing cash, RSUs and options); no years or level stated, and report 024 reads the scope as mid to senior, so if the band sits mostly above $150,000, that is your Hard Limit 4; travel up to 20%, possibly international; no closing date shown, still open on 2026-12-23."
  ],
  "steps": {
-  "lead": "Typical: 4 to 6 steps. Time to offer: single reviews report about 2 to 4 weeks; one prep site says 3 to 4 months from application to decision (search summary, read 2026-12-23) [candidate reports only for the reviews].",
+  "lead": "Typical: 4 to 6 steps. Time to offer: single reviews report about 2 to 4 weeks [candidate reports only]; a prep site says several weeks, with some reports of 3 to 4 months (read 2026-12-23).",
   "head": [
    "Step",
    "Format, length, platform",
@@ -38,7 +39,7 @@ window.CARD["shopify-partner-solutions-architect"] = {
   "rows": [
    [
     "Read the culture guide",
-    "\"Are you ready?\" asks you to read it before booking the Life Story, and to opt out if the culture does not suit you",
+    "Read it before booking the Life Story; opt out if the culture does not suit you",
     "None",
     "Fit, by self-selection"
    ],
@@ -56,7 +57,7 @@ window.CARD["shopify-partner-solutions-architect"] = {
    ],
    [
     "Life Story",
-    "About 1 hour (2022 article, older), 60 to 75 minutes (a search excerpt of the careers FAQ) or 30 minutes (a 2026 report)",
+    "1 hour (2022 article, older) or 30 minutes (a 2026 report)",
     "Recruiter or HR",
     "The themes of your career: problems solved, challenges, decisions, lessons"
    ],
@@ -68,7 +69,7 @@ window.CARD["shopify-partner-solutions-architect"] = {
    ],
    [
     "Craft interviews",
-    "\"Depending on the role\": deep dives on past projects, a design critique, exploring a dataset using SQL, or solving a problem with an interviewer",
+    "Depending on the role: deep dives on past projects, a design critique, exploring a dataset using SQL, or solving a problem with an interviewer",
     "Interviewers",
     "Craft skill"
    ],
@@ -116,7 +117,7 @@ window.CARD["shopify-partner-solutions-architect"] = {
    "ids": [
     "sql"
    ],
-   "why": "\"exploring a dataset using SQL\"."
+   "why": "the SQL dataset option."
   },
   {
    "tier": "more",
@@ -149,14 +150,14 @@ window.CARD["shopify-partner-solutions-architect"] = {
     "ai-tools",
     "vague"
    ],
-   "why": "\"You build with AI\" and \"solving a problem with an interviewer\"."
+   "why": "AI at work, and solving a problem with an interviewer."
   },
   {
    "tier": "more",
    "ids": [
-    "ind-saas"
+    "hire-pay"
    ],
-   "why": "it names Shopify among go-to-market software, and gives the 2026 software selloff and how seat, usage and outcome prices work; it has nothing on merchants, payments or cross-border selling (added to the site 2026-12-23)."
+   "why": "no pay posted and the level unknown."
   },
   {
    "tier": "less",
@@ -178,9 +179,11 @@ window.CARD["shopify-partner-solutions-architect"] = {
     "signin",
     "design-access",
     "design-how",
-    "code-read"
+    "code-read",
+    "oa-ai",
+    "ind-saas"
    ],
-   "why": "(Liquid or JavaScript is a nice-to-have)."
+   "why": "(names Shopify, but not merchants or cross-border selling)."
   },
   {
    "tier": "less",
@@ -188,7 +191,6 @@ window.CARD["shopify-partner-solutions-architect"] = {
     "freight",
     "recruiter",
     "questions",
-    "hire-pay",
     "offer"
    ],
    "why": "(Mastery level and Flex Comp)."
@@ -196,9 +198,9 @@ window.CARD["shopify-partner-solutions-architect"] = {
  ],
  "missing": [
   "Ecommerce and Shopify platform basics: the Admin GraphQL API, apps and app extensions, checkout extensibility, Shopify Functions, webhooks and Markets.",
-  "Cross-border commerce: Merchant of Record, duties and landed cost, DDP versus DDU, Managed Markets with Global-e. The core of the job.",
+  "Cross-border commerce, the core of the job: Merchant of Record, duties and landed cost, DDP versus DDU, Managed Markets with Global-e.",
   "Sales tax and VAT basics: nexus (when a seller must collect a state's tax), calculation, filing and remittance, fiscalization.",
   "Agentic commerce: the Universal Commerce Protocol, the Catalog API, Checkout MCP and Agentic Storefronts.",
-  "The Shopify partner program: how partners are paid and listed. Where the site and the record differ: the site's AI-rounds table says Shopify runs coding rounds in your own editor with your own AI tools; that rests on secondary sources and covers engineering roles only. Report 024 says The Logic and BetaKit both reported at least 53 cuts; BetaKit says Shopify gave no number, so the figure is The Logic's alone."
+  "The Shopify partner program: how partners are paid and listed. Where the site and the record differ: the site's AI-rounds table says Shopify's coding rounds allow your own editor and AI tools; that rests on secondary sources about engineering roles. Report 024 credits BetaKit with The Logic's 53 cuts."
  ]
 };

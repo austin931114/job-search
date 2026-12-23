@@ -11,7 +11,7 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
  "score": "3.2",
  "status": "Applied",
  "job": "implementation",
- "line": "likely a recruiter or HR screen, the hiring manager, one or two team interviews, sometimes a department head; about 3 to 5 short video rounds over 3 to 5 weeks (company average 24 days), though the one detailed customer success report, from 2024, took 5 rounds and 6 months.",
+ "line": "likely a recruiter or HR screen, the hiring manager, one or two team interviews, sometimes a department head; about 3 to 5 short video rounds over 3 to 5 weeks (company average 24 days).",
  "risk": "the job needs Pacific hours and you work on Eastern time, so the screen may end early unless you offer a fixed window of Pacific hours.",
  "first": [
   "onboarding",
@@ -21,7 +21,7 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
  "short": [
   "\"West Coast\" means hours, not a location. The job is remote in the United States; the posting wants someone in Pacific time or able to cover some Pacific hours, with location flexible; pay is $90,000 to $125,000; and it asks for travel to company events, offices and customers 4 to 5 times a year (as of 2026-12-23). Offer a fixed window, for example 11:00 to 19:30 Eastern (8:00 to 16:30 Pacific) on set days.",
   "What decides it: training legal professionals and growing their use of Closing Folders: journey maps, rollout and training plans, webinars and demos \"from C Suite to IT administrators\", and account plans that raise adoption and find expansion for Sales (as of 2026-12-22).",
-  "Evidence is thin: the one detailed iManage customer success report, a Customer Success Engineer in Chicago in October 2024, was told 3 rounds, got 5, waited 6 months and got no offer; it was asked what you do when you cannot answer a customer's question on the spot (review dated 2025-03-23) [candidate reports only]. Support roles in 2026 describe a recruiter screen, the hiring manager, then a team or panel round judged on scenarios and culture fit (as of 2026-11-09) [candidate reports only].",
+  "Evidence is thin: no iManage customer success manager interview is reported (as of 2026-12-23), and the one Customer Success Engineer report took 180 days (as of 2026-12-23) [candidate reports only]. Support roles in 2026 describe a recruiter screen, the hiring manager, then a team or panel round judged on scenarios and culture fit (as of 2026-11-09) [candidate reports only].",
   "The one exercise: a 10-minute training on one feature, the AI checklist importer, for associates and paralegals, then how you would change it for a managing partner and for IT. Add a 90-day plan for one practice group: who you train first, the number you track (active deals a month), and what you do at day 30 if it has not moved [inferred from JD].",
   "Biggest gap: no customer success title, training delivery or expansion selling in your CV. Answer: \"I have not held a customer success title. I have worked directly with clients as a consultant and solution engineer, and built legal-document AI: a patent drafting tool, and a patent classifier taken from 62% to 71% accuracy.\"",
   "Values: \"Respect for people\", \"Customers matter most\", \"Hunger for learning\", \"Taking ownership\", \"Courage and commitment\"; iManage's recruiter says to expect questions on conflict, feedback, risk and mistakes (as of 2026-12-23). Bring one true story per value, each with a number.",
@@ -69,7 +69,6 @@ window.CARD["imanage-customer-success-manager-closing-folders"] = {
   ],
   "notes": [
    "iManage's one Customer Success Engineer report listed phone, skills test, one on one, presentation and panel stages (as of 2026-12-23) [candidate reports only], and 5 of 7 customer success jobs elsewhere that print their steps include a demo or a presentation.",
-   "A 2026 IT Business Systems Analyst had a recruiter phone screen, the hiring manager, a team member, then a full day in the office with 5 people back to back, and a rejection after about 2 weeks of silence, 60 days in all (interviewed June 2026, review dated 2026-10-27) [candidate reports only].",
    "This application counts toward iManage's limit of two in any 30 days, and the form showed an AI Talent Matching notice (as of 2026-12-22)."
   ]
  },

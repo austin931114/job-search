@@ -38,7 +38,7 @@ window.CARD["solera-health-client-success-manager"] = {
   "rows": [
    [
     "Recruiter screen",
-    "Phone; 30 minutes for a Senior Product Manager (October 2025)",
+    "Phone; 30 minutes in one undated snippet",
     "Recruiter or HR",
     "Pay, remote work, start date"
    ],
@@ -182,7 +182,7 @@ window.CARD["solera-health-client-success-manager"] = {
     "code-puzzle",
     "code-data"
    ],
-   "why": ". Evidence: the posting names no coding or technical skill; the 4 Client Success Director interviews on Glassdoor show only phone, one on one, panel and background check stages, the reports read describe conversations only, and a 2025 Senior Product Manager loop had no technical assessment [candidate reports only]."
+   "why": ". Evidence: the posting names no coding or technical skill; the 4 Client Success Director interviews on Glassdoor show only phone, one on one, panel and background check stages, and the reports read describe conversations only [candidate reports only]."
   }
  ],
  "missing": [

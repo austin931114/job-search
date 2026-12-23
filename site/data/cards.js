@@ -8,6 +8,7 @@ window.CARDS = [
   {"id":"affirm-client-success-support-specialist-ii","employer":"Affirm","title":"Client Success Support Specialist II","job":"implementation","tracker":147,"score":"3.5","status":"Applied"},
   {"id":"alarmcom-devops-engineer","employer":"Alarm.com","title":"DevOps Engineer (JR106244)","job":"devops","tracker":110,"score":"3.8","status":"Applied"},
   {"id":"alarmcom-program-manager-corporate-it","employer":"Alarm.com","title":"Program Manager, Corporate IT","job":"pm","tracker":69,"score":"3.9","status":"Applied"},
+  {"id":"amazon-web-services-associate-delivery-consultant-ai-ml","employer":"Amazon Web Services","title":"Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery","job":"implementation","tracker":118,"score":"4.2","status":"Applied"},
   {"id":"american-forests-data-systems-administrator","employer":"American Forests","title":"Data Systems Administrator (1199)","job":"data-eng","tracker":88,"score":"3.8","status":"Applied"},
   {"id":"appfire-customer-success-manager","employer":"Appfire","title":"Customer Success Manager","job":"implementation","tracker":202,"score":"3.3","status":"Applied"},
   {"id":"appian-software-engineer-ii-customer-networking","employer":"Appian","title":"Software Engineer II - Customer Networking","job":"swe","tracker":154,"score":"3.7","status":"Applied"},
