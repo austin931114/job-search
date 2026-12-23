@@ -391,7 +391,7 @@ window.SUBJECTS = [
     { id: 'pm-agile', name: 'Agile, Scrum and requirements', can: 'Say who does what in Scrum, and write a requirement that can be tested.',
       read: 'pm-delivery', deeper: 'ana-ba', all: 'delivery ba', ex: 'pm-j04 pm-m06' },
     { id: 'vendors', name: 'Vendors, contracts and buying', can: 'Tell an RFI from an RFP and an RFQ, and compare offers with a scorecard.',
-      read: 'pm-vendors dcc-proc', all: 'vendors procurement', ex: 'pm-j01 dcc-c06 dcc-j02 dcc-m01 dcc-m04 dcc-r01 dcc-w01 dcc-w03' },
+      read: 'pm-vendors dcc-proc', all: 'vendors procurement', ex: 'pm-j01 dcc-c06 dcc-j02 dcc-m01 dcc-m04 dcc-m06 dcc-r01 dcc-w01 dcc-w03' },
     { id: 'p6', name: 'Primavera P6 schedules', can: 'Build a small P6 schedule, update it on a data date, and check it for open ends and high float.',
       read: 'pm-p6', q: 'plan-13 plan-14' },
     { id: 'changes', name: 'Change orders and cost reports', can: 'Take a change from an RFI to a signed change order, and read a cost report line by line.',
@@ -428,7 +428,7 @@ window.SUBJECTS = [
     { id: 'dc-capacity', name: 'Capacity planning', can: 'Say when a hall runs out, and whether space or power ends first.',
       read: 'dcc-capacity', deeper: 'psk-cmms', all: 'capacity', ex: 'pm-m03 dcc-c03 dcc-j01 dcc-j03 dcc-m03 dcc-w02' },
     { id: 'dc-supply', name: 'Lead times, stock and freight', can: 'Work out a reorder point, and say who carries the risk under FOB.',
-      read: 'dcc-supply', all: 'supply', ex: 'dcc-c05 dcc-c07 dcc-c08 dcc-m02 dcc-m05 dcc-r02' },
+      read: 'dcc-supply', all: 'supply', ex: 'dcc-c05 dcc-c07 dcc-c08 dcc-c09 dcc-m02 dcc-m05 dcc-r02' },
     { id: 'hw', name: 'Server hardware, drives and RAID', can: 'Name the parts, which ones can be changed while it runs, and what RAID 5 survives.',
       read: 'dct-hw dct-stor', all: 'hardware storage', ex: 'dct-m03 dct-m05 dct-r01 dct-r02 dct-r03' },
     { id: 'hw-diag', name: 'Find a hardware fault', can: 'Change one part at a time, and write down what you saw before you touched it.',
@@ -441,7 +441,7 @@ window.SUBJECTS = [
 
   { id: 'buying', name: 'Buying, logistics and industrial engineering', list: [
     { id: 'negotiate', name: 'Negotiating with suppliers', can: 'Name your target, your walk-away point and your alternative before the talk, and trade instead of giving in.',
-      read: 'dcc-negotiate', q: 'pr-14 pr-15' },
+      read: 'dcc-negotiate', q: 'pr-14 pr-15 pr-23 pr-24' },
     { id: 'bids', name: 'Construction bids and subcontracts', can: 'Run a bid from the requisition to the award, and level the bids before you compare them.',
       read: 'dcc-bids', q: 'pr-16 pr-17 pr-04 pr-06' },
     { id: 'qmsr', name: 'Supplier controls in regulated buying', can: 'Say why a change of supplier is a quality decision in a regulated company, and what FDA can now inspect.',
