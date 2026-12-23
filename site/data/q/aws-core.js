@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A web server in a public subnet is flooded with requests from one address, `203.0.113.7`. The customer wants to block that address and keep the site open to everyone else. What should they do?",
     "o": [
       "Add a deny rule for `203.0.113.7/32` to the instance's security group",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A custom network ACL allows inbound TCP 443 from 0.0.0.0/0. Clients still cannot load the site. The security group is correct. What is missing?",
     "o": [
       "An outbound rule that allows TCP 443 to 0.0.0.0/0",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A team creates a /28 subnet and plans to launch 12 EC2 instances in it, each with one network interface. What happens?",
     "o": [
       "All 12 launch, because a /28 has 16 addresses",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A new EC2 web server has a public IPv4 address, and its security group allows HTTPS from 0.0.0.0/0. Browsers time out. The subnet's route table has only the `local` route. What fixes it?",
     "o": [
       "Add a route for 0.0.0.0/0 to the VPC's internet gateway",
@@ -135,6 +147,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An EC2 instance in a private subnet must download patches from the internet. It must not accept inbound connections from the internet. What do you add?",
     "o": [
       "A route from the private subnet to the internet gateway",
@@ -166,6 +181,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "VPC A is peered with VPC B, and VPC B is peered with VPC C. Can instances in A reach C through B?",
     "o": [
       "Yes, because the route tables in B can forward traffic between A and C over both connections",
@@ -197,6 +215,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A web server on EC2 should answer HTTPS on port 443. From the office, `curl` to its public address waits and then fails with \"Connection timed out\". From another instance in the same subnet, `curl` to its private address fails at once with \"Connection refused\". What do these results show?",
     "o": [
       "Two problems: nothing listens on port 443, and something on the office's path, such as the security group, drops its packets",
@@ -228,6 +249,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An IAM user has an identity policy that allows `s3:GetObject` on a bucket. The bucket policy has an explicit Deny for that user. What is the result?",
     "o": [
       "Allowed, because in the same account an allow in either policy is enough",
@@ -259,6 +283,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A new IAM role for a batch job gets `AccessDenied` on `s3:PutObject` to a bucket in the same account. The message ends \"because no identity-based policy allows the s3:PutObject action\". What fixes it?",
     "o": [
       "Allow `s3:PutObject` on the bucket's objects in the role's permissions policy",
@@ -290,6 +317,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A customer gets 403 Access Denied on `GetObject`. The bucket policy and the IAM policy both allow it. The object is encrypted with a customer managed KMS key. What should you check next?",
     "o": [
       "Whether the caller has `kms:Decrypt` on that key",
@@ -321,6 +351,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An EC2 instance fails the system status check. The instance status check passes. What does this point to, and what is the usual fix for an EBS-backed instance?",
     "o": [
       "A problem in the guest operating system. Reboot the instance or fix its configuration",
@@ -352,6 +385,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A customer stopped and started an EC2 instance to move it off a failing host. Afterwards, the files in `/data` are gone, but the root EBS volume is intact. What happened, and how could they have kept the files?",
     "o": [
       "`/data` was on an instance store volume, which is erased on stop. Keep such data on EBS, or copy it to S3 before stopping",
@@ -383,6 +419,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A database server on EC2 uses one 100 GiB gp2 volume. It is fast each morning but slow every afternoon, with high I/O wait. In the slow period the volume's IOPS stay flat near 300, and its `BurstBalance` metric is 0. What is happening, and what is a fix?",
     "o": [
       "The volume has spent its burst credits. Change its type to gp3",
@@ -414,6 +453,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An Application Load Balancer returns HTTP 503 to every request. Which cause fits best?",
     "o": [
       "The target group has no registered targets, or all of them are in the `unused` state",
@@ -445,6 +487,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An Application Load Balancer returns HTTP 504 for one slow API call. The default settings are in place. What is the likely cause?",
     "o": [
       "The target did not respond within the 60-second idle timeout",
@@ -476,6 +521,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An Application Load Balancer with the default 60-second idle timeout sits in front of a Node.js app. Users get a few random HTTP 502 errors each hour, mostly after quiet periods. The app's keep-alive timeout is 5 seconds. What is the likely cause and fix?",
     "o": [
       "The app closes idle connections too early. Raise its keep-alive timeout above 60 seconds",
@@ -507,6 +555,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A team moved their app from port 80 to port 8080 and updated the target group. Now every target is unhealthy with reason `Target.Timeout`, yet `curl localhost:8080` on each instance works. What is the likely cause?",
     "o": [
       "The instances' security group does not allow port 8080",
@@ -538,6 +589,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A customer deleted 200 objects from an S3 bucket by mistake. Versioning was never enabled. They say S3 is designed for 99.999999999% durability, so AWS must be able to bring the objects back. What do you tell them?",
     "o": [
       "Without a backup the objects are gone. Durability covers hardware failure, not your own deletes",
@@ -569,6 +623,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A team uploads a new `index.html` to the S3 bucket behind their CloudFront distribution. A direct S3 request returns the new file, but `curl` through CloudFront still returns the old one. What explains this, and what is the fix?",
     "o": [
       "CloudFront serves its cached copy until it expires. Create an invalidation for `/index.html`",
@@ -600,6 +657,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "CloudFront returns HTTP 502 for a custom origin. Which cause is common?",
     "o": [
       "CloudFront cannot complete the TLS handshake with the origin",
@@ -631,6 +691,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A Lambda function transcodes uploaded videos. Some videos need about 2 hours of processing even with the most memory, and the function's timeout is already at its maximum. What should the customer do?",
     "o": [
       "Run the transcoding as an Amazon ECS task or an AWS Batch job",
@@ -662,6 +725,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A Lambda function attached to a VPC times out when it calls a public API. The same code works outside the VPC. What is the likely cause?",
     "o": [
       "The function is attached to private subnets rather than public subnets",
@@ -693,6 +759,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "Overnight, an inbound rule disappeared from a production security group. The customer wants to know who removed it and when. Where do you look first?",
     "o": [
       "CloudTrail event history, filtered for `RevokeSecurityGroupIngress`",
@@ -724,6 +793,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "Under the AWS shared responsibility model, which task belongs to the customer for an EC2 instance?",
     "o": [
       "Physical security of the data center",
@@ -755,6 +827,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "RTO is 4 hours and RPO is 15 minutes. What does the RPO mean?",
     "o": [
       "The service must be back within 15 minutes of the failure",
@@ -786,6 +861,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A retailer's site must keep taking orders right after its primary Region fails, even if at reduced capacity at first. The company cannot pay to run a full second copy of production all the time. Which disaster recovery strategy fits?",
     "o": [
       "Warm standby",
@@ -817,6 +895,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An API client receives throttling errors from an AWS service. What is the recommended client behavior?",
     "o": [
       "Retry at once in a tight loop until the call succeeds",

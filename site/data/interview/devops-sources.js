@@ -1,5 +1,7 @@
 // Containers and pipelines interview guide, part 1: the title, and every source it cites. Each page here was opened and checked on 2026-12-22,
 // except the Glassdoor, Taro, Blind and PracHub pages. They block automated reading, so they were read through search results.
+// The pages added in the 2026-12-23 check (the group "Azure and Windows", and k-releases, k-patchrel, k-v138, k-kubeadmup,
+// d-buildkit, d-rn23, a-cfnexpress, a-cfnfailopt, a-eksupdate) were opened on 2026-12-23.
 // Load this file before the other devops-*.js files. In the texts, [[key]] points to one of these sources, and g names its group.
 window.INTERVIEW = window.INTERVIEW || {};
 window.INTERVIEW.devops = {
@@ -25,6 +27,7 @@ window.INTERVIEW.devops = {
     "Jenkins",
     "Terraform and Ansible",
     "AWS",
+    "Azure and Windows",
     "Running services: SRE books, PagerDuty, Atlassian and DORA",
     "Prometheus and OpenTelemetry",
     "Employers on their own interviews",
@@ -307,6 +310,26 @@ window.INTERVIEW.devops = {
     "aws-cd": { t: "What is continuous delivery?", g: "AWS", u: "https://aws.amazon.com/devops/continuous-delivery/" },
     "aws-ci": { t: "What is continuous integration?", g: "AWS", u: "https://aws.amazon.com/devops/continuous-integration/" },
     "ct-hist": { t: "Working with CloudTrail event history", g: "AWS", u: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html" },
+    "a-cfnexpress": { t: "Deploy CloudFormation stacks faster with express mode", g: "AWS", u: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-express-mode.html" },
+    "a-cfnfailopt": { t: "Choose how to handle failures when provisioning resources", g: "AWS", u: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.html" },
+    "a-eksupdate": { t: "Update existing cluster to new Kubernetes version", g: "AWS", u: "https://docs.aws.amazon.com/eks/latest/userguide/update-cluster.html" },
+    "az-aksver": { t: "Supported Kubernetes versions in AKS", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions" },
+    "az-akspools": { t: "Use system node pools in AKS", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/aks/use-system-pools" },
+    "az-acr": { t: "Integrate Azure Container Registry with AKS", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/aks/cluster-container-registry-integration" },
+    "az-wid": { t: "Use Microsoft Entra Workload ID on AKS", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview" },
+    "az-nginx": { t: "AKS blog: update on Ingress NGINX", g: "Azure and Windows", u: "https://blog.aks.azure.com/2025/11/13/ingress-nginx-update" },
+    "az-pipe": { t: "Key Azure Pipelines concepts", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/devops/pipelines/get-started/key-pipelines-concepts" },
+    "az-armconn": { t: "Use an Azure Resource Manager service connection", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/connect-to-azure" },
+    "az-bicep": { t: "What is Bicep?", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview" },
+    "az-k8smon": { t: "Kubernetes monitoring in Azure Monitor", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/azure-monitor/containers/kubernetes-monitoring-overview" },
+    "ps-getsvc": { t: "Get-Service", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service" },
+    "ps-winevent": { t: "Get-WinEvent", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent" },
+    "ps-tnc": { t: "Test-NetConnection", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection" },
+    "ps-nettcp": { t: "Get-NetTCPConnection", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection" },
+    "ps-pipe": { t: "about_Pipelines", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pipelines" },
+    "ps-auto": { t: "about_Automatic_Variables", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables" },
+    "ps-exec": { t: "about_Execution_Policies", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies" },
+    "win-ssh": { t: "OpenSSH for Windows overview", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview" },
     "sre-atl": { t: "Atlassian: incident communication", g: "Running services: SRE books, PagerDuty, Atlassian and DORA", u: "https://www.atlassian.com/incident-management/incident-communication" },
     "dora": { t: "DORA: the software delivery metrics", g: "Running services: SRE books, PagerDuty, Atlassian and DORA", u: "https://dora.dev/guides/dora-metrics/" },
     "pd-during": { t: "PagerDuty: during an incident", g: "Running services: SRE books, PagerDuty, Atlassian and DORA", u: "https://docs.pagerduty.com/ops-guides/incident-response-guide/during-an-incident" },

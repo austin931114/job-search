@@ -83,7 +83,7 @@
     "**To see the slowing down,** compare `container_cpu_cfs_throttled_periods_total` with `container_cpu_cfs_periods_total`. [[cadvisor]]"
   ]);
   add('pull', null, [
-    "With `:latest` or no tag, Kubernetes asks the registry at every start. With any other tag, it uses the copy that's on the node. Since version 1.35, it also checks for a private image that this Pod's login may pull it, and pulls again if the login has changed. [[k-images]]",
+    "With `:latest` or no tag, Kubernetes asks the registry at every start. With any other tag, it uses the copy that's on the node. Since version 1.35, for a private image, the node also checks that this Pod's own login has pulled that image before. If the Pod brings a login the node hasn't used for it, such as a new pull secret, the node asks the registry again. So a bad login can fail even when the image is already on the node. [[k-images]]",
     "Once you've fixed the cause, delete the Pod if you don't want to wait for the next try. [[k-images]]"
   ]);
   add('crash', [
@@ -96,6 +96,20 @@
   add('oomk', null, [
     "On current clusters (cgroup v2), all processes in the container are killed together. [[k-kubelet k-cgroups]]",
     "The kernel acts when memory gets tight, so a container can be over its limit for a moment before it's killed. [[k-res]]"
+  ]);
+  add('ingress', null, [
+    "**Is Ingress NGINX still running?** `kubectl get pods --all-namespaces --selector app.kubernetes.io/name=ingress-nginx` finds it. It keeps working, but it gets no fixes after March 2026. [[k-ingretire]]",
+    "**On AKS,** Microsoft's managed NGINX in the application routing add-on got only critical security patches, and only through November 2026. Microsoft points to the Gateway API, the Istio add-on, or Application Gateway for Containers. [[az-nginx]]"
+  ]);
+  add('scale', [
+    { q: "The cloud bill for the cluster doubled. Where do you look?", a: "At what we reserve, before what we use. Nodes are bought for requests, so a request that's three times too high costs three nodes even when they sit idle. I'd compare requests with real use, and let the vertical autoscaler recommend numbers in its Off mode, where it changes nothing. Then I'd look for test clusters that run all night, and for the node autoscaler's lower limit. [[k-res k-vpa]]" }
+  ]);
+  add('drain', [
+    { q: "How often does a cluster need an upgrade?", a: "At least once a year. A minor version gets patches for about 14 months, and a new one comes out about every four months. 1.38 came out on December 16, 2026. [[k-releases k-patchrel k-v138 az-aksver]]" },
+    { q: "Can you go from 1.35 straight to 1.37?", a: "Not for the control plane. You go one minor version at a time, the control plane first and then the nodes. A kubelet may be up to three minor versions older than the API server, never newer. [[k-kubeadmup k-version a-eksupdate]]" }
+  ], [
+    "**EKS** can roll a control plane back to the previous minor version within 7 days. Plan as if you can't, and test on another cluster first. [[a-eksupdate]]",
+    "**AKS** supports three minor versions at a time and about 12 months for each. From June 1, 2027, it upgrades clusters left on an unsupported version by itself, outside your maintenance window, and that upgrade can override a disruption budget. [[az-aksver]]"
   ]);
 
   // ---------------------------------------------------------------- Helm and pipelines
@@ -152,7 +166,8 @@
     { q: "Can CloudFormation keep the finished part?", a: "Yes, you can choose to keep what was created successfully. It isn't available for updates that replace something. [[a-fail]]" }
   ], [
     "`DeletionPolicy: Snapshot` takes a snapshot and then deletes the database. To keep the database itself, use `Retain`. [[a-del]]",
-    "**A database that has to be replaced.** CloudFormation makes the new one first and deletes the old one only after the update has worked. Terraform destroys the old one first, unless you tell it not to. [[a-status2 a-rdsdb t-life]]"
+    "**A database that has to be replaced.** CloudFormation makes the new one first and deletes the old one only after the update has worked. Terraform destroys the old one first, unless you tell it not to. [[a-status2 a-rdsdb t-life]]",
+    "**Express mode** (added in 2026) ends a stack operation as soon as the settings are applied, without waiting until the resources are ready, and it turns rollback off by default. AWS meant it for development. For production, use the default mode. [[a-cfnexpress a-cfnfailopt]]"
   ]);
 
   // ---------------------------------------------------------------- monitoring and incidents

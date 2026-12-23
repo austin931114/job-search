@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A customer wants extra capacity on a long-running EMR cluster for a nightly peak, using cheaper Spot Instances, without risking HDFS data when Spot capacity is reclaimed. Where should the Spot Instances go?",
     "o": [
       "Add them as task nodes",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "Why is it risky to remove core nodes from a running EMR cluster, compared with task nodes?",
     "o": [
       "Core nodes hold HDFS data that can be lost, and task nodes hold none",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "What is the difference between HDFS and EMRFS on an EMR cluster?",
     "o": [
       "HDFS uses the cluster's own disks. EMRFS uses Amazon S3",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A Spark job on EMR fails with \"Container killed by YARN for exceeding memory limits\". Which change usually helps?",
     "o": [
       "Raise executor memory or memory overhead",
@@ -135,6 +147,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A Spark job on Amazon EMR fails, and the logs show \"Container killed on request. Exit code is 137\" for several executors. What is the likely cause?",
     "o": [
       "The executors ran out of memory, and their containers were killed",
@@ -166,6 +181,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A notebook cell with `filter` and `map` on 1 TB of data finishes in a second, but the next cell, `count()`, runs for ten minutes. Which difference between a Spark transformation and an action explains this?",
     "o": [
       "Transformations are lazy and build a plan. Actions run it",
@@ -197,6 +215,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "What is the role of the Spark driver?",
     "o": [
       "It stores the HDFS blocks that the tasks read",
@@ -230,6 +251,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support",
       "data-ai"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A job must reduce 2,000 partitions to 100 before writing, with the least extra work. Which call fits?",
     "o": [
       "`repartition(100)`, which skips the shuffle and keeps sizes even",
@@ -262,6 +286,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "Which Spark operation causes a shuffle?",
     "o": [
       "`filter` that drops most of the rows",
@@ -293,6 +320,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An EMR cluster with three core nodes keeps intermediate tables in HDFS. One core node fails, and some HDFS files now report missing blocks. Why was data lost?",
     "o": [
       "With fewer than four core nodes, EMR keeps one copy of each HDFS block by default",
@@ -324,6 +354,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "In HDFS, what does the NameNode store?",
     "o": [
       "The data blocks of the files, on its local disks",
@@ -355,6 +388,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "What does YARN do in a Hadoop cluster?",
     "o": [
       "Stores the metadata of the Hive tables",
@@ -386,6 +422,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "In Hive, what is the difference between partitioning and bucketing?",
     "o": [
       "Partitioning makes a directory per value. Bucketing hashes rows into files",
@@ -417,6 +456,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An EMR step failed. Where do you look first for the reason?",
     "o": [
       "The step's `stderr` and `stdout` logs, in the console or S3",
@@ -448,6 +490,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "An EMR cluster terminated without anyone asking. Which causes are common? (Select 2)",
     "o": [
       "Auto-termination after the last step or an idle period",
@@ -480,6 +525,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "Spark code calls `df.collect()` on a 200 GB DataFrame and the application fails. Why?",
     "o": [
       "`collect` pulls every row into the driver's memory",
