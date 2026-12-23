@@ -129,7 +129,7 @@ These may still help the mapping, but they do not count toward the 2024 to 2026 
 
 ## Frequency signals
 
-**Google Cloud Customer Engineer** (most dated reports of any employer here; 11 rows, 2024 to 2026):
+**Google Cloud Customer Engineer** (most dated reports of any employer here; 12 rows, PD-14 to PD-25, 2024 to 2026):
 - Design questions appear in 4 of the dated reports: social media app (PD-15), e-commerce at scale (PD-21), an architecture you designed before (PD-24), and feedback asking for more architectural depth in the presentation (PD-25).
 - Customer handling appears in 4: hardest customer (PD-14), growing an account (PD-17), cloud and migration requests (PD-18), a stubborn client (PD-23).
 - A presentation round is named in 3: Mar 2025 (PD-16), Sep 2025 and May 2026 (both relayed from Reddit by [PracHub](https://prachub.com/resources/google-customer-engineer-interview-rrk-scenarios-and-the-technical-presentation)). The Sep 2025 report lists the rounds as RRK, general cognitive ability, leadership and a sales presentation.
