@@ -11,21 +11,21 @@
 
 ## The 15-minute version (More important)
 
-- The loop: recruiter, a 60-minute CodeSignal test, live Python in a shared Google Doc, a customer case drawn on Excalidraw, then the CTO or a founder (as of 2026-11; [3] [4]). The order rests on one guide and one detailed report.
+- The loop: recruiter, a 60-minute CodeSignal test, live Python in a shared Google Doc, a customer case drawn on Excalidraw, then the CTO or a founder (as of 2026-11; [3] [4]). The order rests on one guide and one detailed report. One prep site names CoderPad or Codility for the test instead, and says partial scores have not been enough to pass (as of 2026-06; [5]) [candidate reports only, unnamed quotes], so ask the recruiter which platform it is.
 - What decides it: the live coding and the case. Practice one Python task where a tree of objects passes a setting down and changes arrive over time, and one 45-minute customer case that starts with questions, not a design (as of 2025; [4]) [candidate reports only, 1 of 1 detailed].
 - Biggest gap: no voice or audio work in the CV (report 079). Honest answer: say so, then show the closest work (the multi-agent support chatbot at Volvo Cars, the tool-calling agent at Proptimal) and what carries over: tools, guardrails, evaluation [inferred from JD].
-- Location risk: in the one detailed report, a verbal yes fell through because the team wanted the person in San Francisco (as of 2025; [4]) [candidate reports only]. The posting is remote US with a preference for New York or San Francisco (as of 2026-12-23; [1]). Ask early.
+- Location risk: in the one detailed report, a verbal yes fell through because the team wanted the person in San Francisco; the writer was based in the UK, and the company also cited immigration risk (as of 2025; [4]) [candidate reports only]. The posting is remote US with a preference for New York or San Francisco (as of 2026-12-23; [1]). Ask early.
 - Why ElevenLabs: enterprise is 55% of revenue and its agents handle more than 15 million conversations a week, so forward deployed work is where the company grows (as of 2026-09; [10]).
 
 ## Interview steps, in order (More important)
 
-Typical: 5 rounds after the application; about 4 to 5 weeks from application to offer, about 2 weeks with a referral, some loops about 6 weeks (as of 2026-11; [3]); prep-site quotes say 3 to 6 weeks, with some slow gaps between rounds (as of 2026-06; [5]). On Glassdoor, a Madrid referral took 2 weeks, and two 2026 reviews were negative, one calling the process unprofessional (as of 2026-04; [6]) [candidate reports only, 3 of 3]. The order of steps rests on one prep guide and one detailed candidate report.
+Typical: 5 rounds after the application; about 4 to 5 weeks from application to offer, about 2 weeks with a referral, some loops about 6 weeks (as of 2026-11; [3]); prep-site quotes say 3 to 6 weeks, with some slow gaps between rounds (as of 2026-06; [5]). On Glassdoor, a Madrid referral took 2 weeks (as of 2025-10), and two 2026 reviews were negative, one calling the process unprofessional (as of 2026-01 to 2026-04; [6]) [candidate reports only, 3 of 3, read as search summaries]. The order of steps rests on one prep guide and one detailed candidate report.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 0 | AI recruiter agent (may come first) | A voice agent that answers questions about the process before the first human call | ElevenLabs' own agent | Nothing scored; ask it about the steps | [7] employer page |
-| 1 | Recruiter screen | About 30 minutes, video | Recruiter | Background, projects, motivation, autonomy; your own part in team work | [3] guide; [4] candidate report |
-| 2 | Online test | CodeSignal, 60 minutes, timed, a small set of medium tasks with runnable tests (one prep site: 60 to 90 minutes, 3 Python tasks) | None | Fluency, correctness, clarity, use of time | [3]; [4]; [5] |
+| 1 | Recruiter screen | About 30 minutes, call | Recruiter | Background, projects, motivation, autonomy; your own part in team work | [3] guide; [4] candidate report |
+| 2 | Online test | CodeSignal, 60 minutes, timed, a small set of medium tasks with runnable tests; the 2025 report called it CodeSignal-style; one prep site: CoderPad or Codility, 60 to 90 minutes, 3 Python tasks | None | Fluency, correctness, clarity, use of time | [3]; [4]; [5] |
 | 3 | Live coding | About 60 minutes, shared Google Doc, Python | Engineer | A task with several rules that interact; short behavioral start | [3]; [4]; [5] |
 | 4 | Customer case study | About 60 minutes, mostly talk, diagram on Excalidraw | Engineer or FDE playing the customer | Discovery, a practical solution, technical judgment, product trade-offs | [3]; [4] |
 | 5 | CTO or founder round | About 45 minutes | CTO, a founder or a senior technical leader | Past projects, depth, fit | [3]; [4]; [5] |

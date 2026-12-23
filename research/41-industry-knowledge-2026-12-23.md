@@ -74,7 +74,7 @@ These are the Quick review ideas of each industry on the site, word for word wit
 
 **B2B SaaS**
 
-- **Pricing is moving from seats to actions and outcomes** (More important). Salesforce charges 10 cents per agent action and $2 per conversation beside its seats, Zendesk $1.50 to $2.00 per automated resolution and Intercom 99 cents per outcome. On the fear of fewer seats, the S&P Software & Services Index lost 25% between January 12 and February 23, 2026.
+- **Pricing is moving from seats to actions and outcomes** (More important). Salesforce charges 10 cents per agent action and $2 per conversation beside its seats, Zendesk $1.50 to $2.00 per automated resolution and Intercom 99 cents per outcome. On the fear of fewer seats, the S&P 500 Software & Services index lost 25% between January 12 and February 23, 2026.
 - **Retention is the number to know, and growth slowed** (More important). Median net revenue retention was 109% for public software on December 18, 2026 and 101% for private B2B companies on 2024 data, with gross retention of 88% to 91%. Public companies expect 13% growth; private ones grew 22% in 2025.
 - **AI lowers gross margins and brings new laws** (More important). Fast-growing AI products keep about 60% of revenue as gross margin, and the fastest about 25%, against a 76% median for public software. The EU AI Act's transparency duty applies from August 2, 2026, while its stand-alone high-risk rules were moved to December 2, 2027.
 
@@ -400,7 +400,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `hc_aihosp` | [Healthcare Dive: Most hospitals use AI for billing, sparking questions about healthcare costs (KFF), December 15, 2026](https://www.healthcaredive.com/news/most-hospitals-use-ai-for-billing-sparking-questions-about-healthcare-cost/877371/) | December 15, 2026 |
 | `hc_extenders` | [Healthcare Dive: Senate passes healthcare package in Congress' final hours, December 21, 2026](https://www.healthcaredive.com/news/senate-passes-healthcare-package-congress-final-hours/886393/) | December 21, 2026 |
 
-### B2B SaaS (32 sources)
+### B2B SaaS (71 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/saas-devtools.md` gives what each source supports.
 
@@ -410,7 +410,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `saas_intercom` | [Intercom: Pricing, no date shown, read December 23, 2026](https://www.intercom.com/pricing) | December 23, 2026 |
 | `saas_zendesk` | [Zendesk: Pricing, page modified December 14, 2026](https://www.zendesk.com/pricing/) | December 14, 2026 |
 | `saas_twilio` | [Twilio: SMS Pricing in United States, current as of November 2026](https://www.twilio.com/en-us/sms/pricing/us) | November 2026 |
-| `saas_circleci` | [CircleCI: Pricing, no date shown, read December 23, 2026](https://circleci.com/pricing/) | December 23, 2026 |
+| `saas_circleci` | [CircleCI: Pricing, last updated December 22, 2026](https://circleci.com/pricing/) | December 22, 2026 |
 | `saas_honeycomb` | [Honeycomb: Pricing, no date shown, read December 23, 2026](https://www.honeycomb.io/pricing) | December 23, 2026 |
 | `saas_eleven` | [ElevenLabs: Pricing, no date shown, read December 23, 2026](https://elevenlabs.io/pricing) | December 23, 2026 |
 | `saas_sfq3` | [Salesforce: Salesforce Delivers Record Third Quarter Fiscal 2027 Results, December 2, 2026](https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/) | December 2, 2026 |
@@ -427,15 +427,19 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `saas_finops` | [Linux Foundation: State of FinOps Survey, AI Value and Skills Top Priorities as FinOps Matures, February 19, 2026](https://www.linuxfoundation.org/press/state-of-finops-survey-ai-value-and-skills-top-priorities-as-finops-matures-across-technology-value-98-manage-ai-90-saas-64-licensing-48-data-center-1) | February 19, 2026 |
 | `saas_dora` | [Google Cloud Blog: Announcing the 2025 DORA Report, September 23, 2025](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report) | September 23, 2025 |
 | `saas_so` | [Stack Overflow: 2025 Developer Survey, AI section, 2025](https://survey.stackoverflow.co/2025/ai) | 2025 |
-| `saas_batch` | [The Batch (DeepLearning.AI): Claude Cowork plugins trigger a SaaS stock selloff, but partnerships lead to slight rebound, 2026, after February 24 (exact date not shown)](https://www.deeplearning.ai/the-batch/claude-cowork-plugins-trigger-a-saas-stock-selloff-but-partnerships-lead-to-slight-rebound) | 2026 |
+| `saas_batch` | [The Batch (DeepLearning.AI): Claude Cowork plugins trigger a SaaS stock selloff, but partnerships lead to slight rebound, February 27, 2026](https://www.deeplearning.ai/the-batch/claude-cowork-plugins-trigger-a-saas-stock-selloff-but-partnerships-lead-to-slight-rebound) | February 27, 2026 |
 | `saas_gibson` | [Gibson Dunn: EU AI Act Omnibus Agreement, Postponed High-Risk Deadlines and Other Key Changes, May 27, 2026](https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/) | May 27, 2026 |
 | `saas_ap` | [Arnold & Porter: Colorado Narrows Its AI Law, but the FTC Says That's Not Enough, July 23, 2026](https://www.arnoldporter.com/en/perspectives/advisories/2026/07/colorado-narrows-its-ai-law-but-the-ftc-says-thats-not-enough) | July 23, 2026 |
 | `saas_pragmatic` | [The Pragmatic Engineer: What are Forward Deployed Engineers, and why are they so in demand?, August 12, 2025, with a 2026 update](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers) | 2026 |
 | `saas_aicpa` | [AICPA and CIMA: AICPA proposes update of SOC 2 Trust Services Criteria, October 28, 2026](https://www.aicpa-cima.com/news/article/aicpa-proposes-update-of-soc-2-r-trust-services-criteria-to-enhance-the-relevance-usability-and-value-of-cpas-reports) | October 28, 2026 |
 | `saas_fedramp` | [FedRAMP: Choosing a Certification Path, no date shown, read December 23, 2026](https://fedramp.gov/2026/providers/start/path/) | December 23, 2026 |
 | `saas_fedramp2` | [FedRAMP: FedRAMP certification paths are heating up, July 30, 2026](https://www.fedramp.gov/2026-07-30-fedramp-certification-paths-are-heating-up/) | July 30, 2026 |
-| `saas_dataact` | [European Commission: Data Act, no date shown, read December 23, 2026](https://digital-strategy.ec.europa.eu/en/policies/data-act) | December 23, 2026 |
-| `saas_council` | [Council of the EU: Artificial intelligence, Council gives final green light to simplify and streamline rules, June 29, 2026 (seen only in a search summary)](https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/) | June 29, 2026 |
+| `saas_dataact` | [European Commission: Data Act, last updated November 27, 2026](https://digital-strategy.ec.europa.eu/en/policies/data-act) | November 27, 2026 |
+| `saas_eurlex` | [EUR-Lex: Regulation (EU) 2026/1744 of 8 July 2026, the Digital Omnibus on AI, Official Journal of July 24, 2026](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/xhtml) | July 24, 2026 |
+| `saas_gdpr` | [EUR-Lex: Regulation (EU) 2016/679, the GDPR, Article 28 (Processor)](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng) | April 27, 2016 |
+| `saas_aicpasoc` | [AICPA and CIMA: Maintaining high standards for SOC engagements (video page), December 6, 2023](https://www.aicpa-cima.com/professional-insights/video/maintaining-high-standards-for-soc-engagements) | December 6, 2023 |
+| `saas_cosb` | [Colorado General Assembly: SB26-189, Automated Decision-Making Technology, governor signed May 14, 2026](https://leg.colorado.gov/bills/SB26-189) | May 14, 2026 |
+| `saas_fedramp3` | [FedRAMP: FedRAMP Certification, rules reference, changelog to December 3, 2026](https://www.fedramp.gov/2026/reference/fedramp-certification/) | December 3, 2026 |
 | `saas_focus` | [FinOps Foundation: Introducing FOCUS 1.5, December 10, 2026](https://www.finops.org/insights/introducing-focus-1-5/) | December 10, 2026 |
 | `saas_mcp` | [Model Context Protocol blog: The 2026-07-28 Specification, July 28, 2026](https://blog.modelcontextprotocol.io/posts/2026-07-28/) | July 28, 2026 |
 

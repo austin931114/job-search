@@ -27,27 +27,27 @@
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter or HR screen | Phone or video; short in 2026 | Recruiter | Fit, why consulting, pay, hybrid days | PM 2020 [16]; consultant program 2026 [20] |
-| 2 | Written exercise (possible) | A writing prompt or take-home before the next interview; not reported for a PM | Nobody | Written communication | Consultant program 2019 to 2026 [16], [19], [20]; analyst [21] |
-| 3 | Hiring manager or team managers | Video or in person; an analyst loop had two 30-minute interviews | Team managers (not reported for a PM) | Project skills, fit | Coordinator 2021 [17]; consultant program 2023 [20]; analyst [21] |
+| 2 | Written exercise or take-home (possible) | A writing prompt or take-home before the next interview; in 2026 a SOC intern wrote a findings report for a nontechnical client and a developer had a 4-hour build; not reported for a PM | Nobody | Written communication | Consultant program 2019 to 2026 [16], [19], [20]; internship and developer 2026 [20]; analyst 2022 [21], [29] |
+| 3 | Hiring manager or team managers | Video or in person; an analyst loop had two 30-minute interviews (2022) | Team managers (not reported for a PM) | Project skills, fit | Coordinator 2021 [17]; consultant program 2023 [20]; analyst 2022 [21], [29] |
 | 4 | Director or team round | A final round with a practice director (2024), or with the team (2021) | A director, or the team | Judgment, values, security basics | Consultant program 2024 [19]; coordinator 2021 [17] |
 | 5 | Background check (likely) | 1 of 4 PM stage entries on Glassdoor; the sister coordinator posting asks for a clean credit report | Not applicable | Background, credit | Glassdoor PM page [16]; postings [2] |
 
-Typical: 3 to 4 rounds over 3 to 4 weeks; Glassdoor averages 28 days for the PM title and 21 for the company (as of 2026-12-23; [16]) [candidate reports only]. The steps are inferred from PM and coordinator reports (2020, 2021) and consultant program reports (2023 to 2026).
+Typical: 3 to 4 rounds over 3 to 4 weeks; Glassdoor averages 28 days for the PM title and 21 for the company (as of 2026-12-23; [16]) [candidate reports only]. The steps are inferred from PM and coordinator reports (2020, 2021), consultant program reports (2023 to 2026) and 2026 internship and developer reports ([20]).
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
 - Reported (1 report, PM, 2020): why do you want to work for a management consulting firm; follow-ups: not reported (as of 2020-10-20; [16]) [candidate reports only]. Older source, the only PM report.
-- Reported (consultant program, 2023 and 2024): why Tevora; what values you want at work; follow-ups: not reported (as of 2024-06-23; [19], [20]) [candidate reports only]. Another screen (role and year not shown) drew on the job description and the resume ([21]).
+- Reported (consultant program, 2023 and 2024; round not stated): why Tevora; what values you want at work; how you keep up with cybersecurity news; follow-ups: not reported (as of 2024-06-23; [19], [20]) [candidate reports only]. Another screen (role and year not shown) drew on the job description and the resume ([21]).
 - Your angle: why security consulting now, the Fairfax days you can do, and a pay number inside the posted range (as of 2026-12-22; [1]; `hire-pay`). Ask the CMMC question here, before the panel.
 
 ### Written exercise, if given (Less important)
-- Reported (consultant program 2019 to 2026, and an analyst loop): a writing prompt or take-home; content not reported (as of 2026-12-08; [16], [20], [21]) [candidate reports only]. For a PM: no reports either way.
-- Prepare [inferred]: a one-page status email for a client executive.
+- Reported (consultant program 2019 to 2026, a 2026 SOC internship, and a 2022 analyst loop): a writing prompt or take-home; the SOC intern had to find security issues and explain findings and recommendations in a report for a nontechnical client; other content not reported (as of 2026-12-11; [16], [20], [21], [29]) [candidate reports only]. For a PM: no reports either way.
+- Prepare [inferred]: a one-page status email for a client executive, and a short findings summary in plain words.
 
 ### Hiring manager or team managers (More important)
 - Reported (1 report, Project Coordinator, 2021): tell me about your leadership style; follow-ups: not reported (as of 2021-01-08; [17]) [candidate reports only]. Older source, kept because the coordinator sits in the same PMO.
-- Reported (1 report, Information Security Analyst, year not shown): what mistakes have you made, and what did you learn; follow-ups: not reported (as of 2026-12-23; [21]) [candidate reports only].
+- Reported (Information Security Analyst, review dated 2022-08-16, round not stated; a 2015 analyst report asked the same): what mistakes have you made, and what did you learn; follow-ups: not reported (as of 2022-08-16; [21], [29]) [candidate reports only].
 - Likely [inferred from JD]: How do you track several engagements at once? A C-level client wants a deliverable a week early: what do you do? A project slipped: how did you recover it? A salesperson promised more than the statement of work: what now? How strong are you in MS Project and Excel? What do you know about PCI DSS or SOC 2?
 - One level deeper: your actual weekly routine and tool; for the mistake, what slipped, what you did that week, what you changed.
 

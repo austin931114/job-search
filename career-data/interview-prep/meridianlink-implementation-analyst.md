@@ -159,7 +159,7 @@ Missing from the site:
 12. Cornell Legal Information Institute, 12 CFR 1002.9, notifications under Regulation B, https://www.law.cornell.edu/cfr/text/12/1002.9, read 2026-12-23. news and other
 13. MeridianLink (Ashby), "Senior Integration Support Engineering Specialist", https://jobs.ashbyhq.com/meridianlink/9335a528-4525-42d5-a18d-c22d8f00bf9c, and the TazWorks version, https://jobs.ashbyhq.com/meridianlink/be443aee-91f8-4f7f-af8d-975e15f4b319, read 2026-12-23. employer page
 14. MeridianLink, "Leadership", https://www.meridianlink.com/leadership/, read 2026-12-23. employer page
-15. Business Wire, "MeridianLink Appoints Raj Patel as Chief Technology Officer", https://www.businesswire.com/news/home/20260106807710/en/MeridianLink-Appoints-Raj-Patel-as-Chief-Technology-Officer, 2026-01-06, seen in search results only, 2026-12-23. news
+15. Business Wire, MeridianLink release naming a new Chief Technology Officer, https://www.businesswire.com/news/home/20260106807710/en/ (release number only; the full address carries the officer's name), 2026-01-06, seen in search results only, 2026-12-23. news
 16. MeridianLink, release on the new Chief Revenue Officer and Chief Transformation Officer (PDF), https://www.meridianlink.com/wp-content/uploads/2026/07/CRO-Transformation-Draft-Press-Release-06152026.pdf, 2026-07-01, read 2026-12-23. news
 17. MeridianLink, Form 8-K on the January 2024 reduction in staff (SEC), https://www.sec.gov/Archives/edgar/data/0001834494/000183449424000012/mlnk-20240108.htm, 2024-01-08, read 2026-12-23. news
 18. Glassdoor, MeridianLink employee review (2026), https://www.glassdoor.com.au/Reviews/Employee-Review-MeridianLink-E374501-RVW102320443.htm, read as a search summary 2026-12-23. news and other

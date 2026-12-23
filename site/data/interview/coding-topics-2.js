@@ -154,7 +154,7 @@
           head: ["Step", "Clause", "What it means for bugs"],
           rows: [
             ["1", "`FROM` and joins", "Row counts change here: fan-out or lost rows"],
-            ["2", "`WHERE`", "Filters rows; cannot use aggregates or `SELECT` aliases"],
+            ["2", "`WHERE`", "Filters rows; cannot use aggregates, and in PostgreSQL and MySQL not the `SELECT` aliases"],
             ["3", "`GROUP BY`, `HAVING`", "One row per group; `HAVING` can use aggregates"],
             ["4", "`SELECT`", "Aliases are made here; window functions run here"],
             ["5", "`ORDER BY`, `LIMIT`", "Can use the `SELECT` aliases"]
@@ -173,7 +173,7 @@
             "INSERT INTO daily (user_id, event_day, amount)       -- name the columns",
             "SELECT user_id, event_day, amount FROM src WHERE user_id IS NOT NULL;   -- works"
           ].join("\n"),
-          note: "Without a column list, the target is all the table's columns in their declared order, and values are matched left to right. Columns left out get their defaults. [[pg-insert]]" },
+          note: "Without a column list, the target is all the table's columns in their declared order, and values are matched left to right. In PostgreSQL, columns left out at the end get their defaults. [[pg-insert]] SQLite 3.54 and DuckDB 2.0.1 instead rejected a `SELECT` with fewer columns than the table (tested), so name the columns." },
         [
           "**Hive inserts.** The dynamic partition columns must come last in the `SELECT`, in the same order as in `PARTITION()`. From Hive 3.0.0 you may leave out the `PARTITION()` clause, and Hive builds the partition spec itself; the partition columns still come last. `INSERT OVERWRITE` replaces the partition, `INSERT INTO` appends, so a rerun with `INTO` doubles the data. In strict mode, at least one partition column must be static. [[hive-dml]]",
           "**Hive reads.** Hive prunes partitions (skips the ones it does not need) when the condition on the partition column is in the `WHERE` clause, or in the `ON` clause of a join. [[hive-select]] A filter on the event time alone reads every partition. `EXPLAIN DEPENDENCY` lists the partitions a query will read, so run it before and after the fix. [[hive-explain]] PostgreSQL behaved the same way in the table above, and its manual says the planner skips a partition only when it can prove the partition holds no rows that meet the `WHERE` clause. [[pg-partition]]",
@@ -183,7 +183,7 @@
       breaks: [
         "**\"Columns match by name.\"** They match by position. When the types agree, a swap runs with no error: SQLite put 30 in `store_id` and 1 in `qty` (tested).",
         "**Fixing everything at once.** Fix one fault, rerun, compare.",
-        "**Using a `SELECT` alias in `WHERE`.** `WHERE` runs before `SELECT`.",
+        "**Using a `SELECT` alias in `WHERE`.** `WHERE` runs before `SELECT`, so PostgreSQL 16 rejected it (tested), and so does MySQL. [[pg-select]] [[mysql-alias]] SQLite 3.54 and DuckDB 2.0.1 accepted it (tested), so a query that ran on your laptop can fail in the round.",
         "**Filtering a partitioned table on the event time only, or wrapping the partition column in a function.** The query is right but reads every partition. Filter on the partition column itself."
       ],
       checks: [

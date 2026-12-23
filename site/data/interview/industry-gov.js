@@ -259,15 +259,15 @@
 
   G.practice.push(
     { level: "easy", imp: "more", q: "Public sector: A federal customer says that new work must wait until spring. Why spring?",
-      a: "Most agencies run on a continuing resolution, H.R. 1520, signed December 12, 2026, which funds them at about last year's level through March 19, 2027. New programs usually wait for full-year bills. [[gov_crfb27]]" },
+      a: "Most agencies run on a continuing resolution, H.R. 1520, signed December 12, 2026, which funds them at about last year's level through March 19, 2027. New programs usually wait for full-year bills. [[gov_crfb27 gov_hr1520 gov_crs_cr]]" },
     { level: "easy", imp: "more", q: "Public sector: A Fairfax grant report covers \"FY2027\". Which months is that, and why might a federal funder count differently?",
       a: "July 1, 2026 to June 30, 2027. The federal FY2027 began on October 1, 2026, so the two years overlap but don't match. Say which year each number uses. [[gov_ffx gov_crfb27]]" },
     { level: "medium", imp: "more", q: "Public sector: Leidos booked $5.5 billion on $4.63 billion of revenue in Q3 2026. What is the book-to-bill, and what do you ask next?",
       a: "5.5 / 4.63 = 1.19, about 1.2. It signed more work than it delivered, so backlog grew. Next, ask how much of the new work is funded, and whether any award is under protest. [[gov_leidos]]" },
     { level: "medium", imp: "more", q: "Public sector: In Fairfax, one cent of the real estate rate raises about $35.15 million. A supervisor proposes a cut of 2 cents. How much revenue is that?",
       a: "2 x $35.15 million = about $70.3 million a year, before any change in home values. FY2027 General Fund spending is $5.97 billion, so that is about 1.2% of it. [[gov_ffx]]" },
-    { level: "medium", imp: "more", q: "Public sector: Loudoun's FY2026 proposal shows $794.8 million of data center computer equipment tax in a $3.003 billion General Fund. What share is that, and how do you say it?",
-      a: "794.8 / 3,003 = 26.5%. Say the base and what it leaves out: this is the General Fund, before data center real estate taxes, so a share on another base will differ. [[gov_ldnrev]]" },
+    { level: "medium", imp: "more", q: "Public sector: Loudoun's FY2027 adopted budget shows $879.1 million of data center computer equipment tax in a $3.218 billion General Fund. What share is that, and how do you say it?",
+      a: "879.1 / 3,218 = 27.3%. Say the base and what it leaves out: this is the General Fund and the computer equipment tax alone. Add the $417.7 million of real property tax on data centers and it is about 40%, so a share on another base will differ. [[gov_ldn27]]" },
     { level: "medium", imp: "less", q: "Public sector: A resident asks the county for a spreadsheet under Virginia's Freedom of Information Act on a Monday. What is your clock, and what are the options?",
       a: "5 working days, so by the next Monday if there is no holiday. Send it, withhold parts and cite the code section, say that it doesn't exist, or take 7 more working days with a stated reason. The county may charge its actual cost, must offer a cost estimate, and may ask for a deposit above $200. [[gov_foia]]" },
     { level: "hard", imp: "less", q: "Public sector: How would you define recidivism for an impact study at Recidiviz?",

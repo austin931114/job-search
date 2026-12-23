@@ -54,7 +54,7 @@ Typical: 5 to 6 interviews over 4 weeks (a 2023 referral; [7]); 4 weeks also in 
   - Memory: a leaf is near its memory limit; which tables live in memory (rowstore); how you see what uses it; what you tell the customer meanwhile.
   - Host: one node is slow; CPU is fine, so disk I/O with iostat, then throughput with iperf3; you cannot log in, so what you ask the customer for.
   - Pipeline: a Kafka or S3 pipeline stopped loading; find the failing batch and its error.
-- Timed algorithm test: none reported for support through 2023; no reports either way since; engineering loops have data structures rounds ([10]).
+- Timed algorithm test: none reported for support (2017 to 2023), none either way since; engineering loops have data structures rounds ([10]).
 
 ### Customer role play (More important)
 - Reported as a customer simulation in 2017 and 2018 (an install on a setup that breaks the standards) and as a role play inside the technical rounds in 2020 ([6], [28]) [candidate reports only]. Also asked in 2017: when do you escalate to engineering ([6]). Follow-up depth: not reported.
@@ -77,7 +77,7 @@ Typical: 5 to 6 interviews over 4 weeks (a 2023 referral; [7]); 4 weeks also in 
 - (More important) Ownership and leaders: a growth buyout led by Vector Capital, announced 2025-09-10 and closed on 2025-10-16; Raj Verma, CEO since September 2020 (co-CEO from July 2019), stayed; a new CFO, CHRO and General Counsel were named 2025-12-17, in a post that says SingleStore is building an enterprise AI platform (as of 2025-12-17; [12] to [15], [27]).
 - Launches: AI and ML Functions, Zero Copy Attach and Aura Analyst (as of 2025-10-01; [16]); version 9.0 generally available, with vector and full-text search changes (as of 2025-10-15; [18]); the Helios Fall 2026 release and Self-Managed version 10 (9.1 renamed), with a view of the largest memory users and Kafka Connect pipelines with Amazon Kinesis (as of 2026-10-27; [29]). The press page lists no 2026 release (as of 2026-12-23; [17]).
 - The team: the Support Engineering Team, frontline experts on critical customer issues, working with development, query performance engineering, product management and infrastructure SREs; Greenhouse department "Technical Support", Remote-US, requisition COG00072 (as of 2026-12-23; [1]). A second Support Engineer requisition in India, COG00073, was open on 2026-12-16 ([3]) but is no longer on the job board (as of 2026-12-23; [26]).
-- Stability: TrueUp's last recorded layoff is September 2022; its staff counts differ by page, about 320 or 600 (search summary, as of 2026-12-23; [24]). Glassdoor 3.9 from 461 reviews, Indeed 1.9 from 56 (as of 2026-12-16; [3]). MemSQL became SingleStore on 2020-10-27 (search summary; [25]).
+- Stability: TrueUp's last recorded layoff is September 2022; its staff counts differ by page, about 320 or 600 (search summary, as of 2026-12-23; [24]). MemSQL became SingleStore on 2020-10-27 (search summary; [25]).
 
 ## Five questions to ask (More important)
 
@@ -85,7 +85,7 @@ Typical: 5 to 6 interviews over 4 weeks (a 2023 referral; [7]); 4 weeks also in 
 2. The hours are 9 to 6 Pacific. How does the US team split coverage with other regions, and is an earlier start possible on Eastern time? [1], [5] [inferred from JD]
 3. Cloud is more than a third of ARR. What share of tickets comes from Helios versus Self-Managed, and how many customers run the Kubernetes Operator? [11], [23]
 4. When does a ticket go to query performance engineering or the infrastructure SREs, and what must a bug report hold before they accept it? [1] [inferred from JD]
-5. Since AI and ML Functions, Zero Copy Attach and Aura Analyst shipped, what new tickets has the team seen, and how does a new engineer learn internals such as memory allocation in the first 90 days? [1], [16]
+5. Since version 10 and the AI features shipped, what new tickets has the team seen, and how does a new engineer learn internals such as memory allocation in the first 90 days? [1], [16], [29]
 
 ## Site topics to study for this job (More important)
 
@@ -108,7 +108,7 @@ In order of importance:
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
 Missing from the site:
-- Distributed SQL internals: a cluster has one master aggregator, child aggregators that take client queries, and leaves that hold partitions; each distributed table has one shard key, and a key with skew slows queries; small reference tables are copied to every node so joins stay local (as of 2026-12-23; [19], [20]). The site's only shard key text is for MongoDB ("MongoDB: replica sets, indexes and Atlas", `db-products`).
+- Distributed SQL internals: a cluster has one master aggregator, child aggregators that take client queries, and leaves that hold partitions; each distributed table has one shard key, and a key with skew slows queries; small reference tables are copied to every node so joins stay local (as of 2026-12-23; [19], [20]). The site's only shard key text is MongoDB's (`db-products`).
 - Rowstore versus columnstore: columnstore (Universal Storage) on disk is the default since 7.3; rowstore lives in memory ([21]).
 - Reading a distributed plan (EXPLAIN and PROFILE) and data movement between leaves: the site's database plans are single-node; only Spark's plans (`stream`) show rows moving between machines.
 - Database memory and allocators: in-memory tables, memory limits, a leaf out of memory; version 10 adds a view of the largest memory users ([29]).

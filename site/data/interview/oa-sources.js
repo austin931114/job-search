@@ -264,7 +264,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       // Video and AI interviewers
       hv_faq: { g: VEND, t: "HireVue: candidate FAQ", u: "https://www.hirevue.com/candidates/faq" },
       hv_explain: { g: VEND, t: "HireVue: AI explainability statement (2025, PDF)", u: "https://www.hirevue.com/wp-content/uploads/2025/10/HV_2025_AI-Explainability-Statement.pdf" },
-      hv_retake: { g: VEND, t: "HireVue help: retaking an interview", u: "https://hirevuesupport.zendesk.com/hc/en-us/articles/360028139712-Retake-an-Interview" },
       hv_prep: { g: VEND, t: "HireVue blog: how to prepare for your HireVue assessment", u: "https://www.hirevue.com/blog/candidates/how-to-prepare-for-your-hirevue-assessment" },
       hv_games: { g: VEND, t: "HireVue: game-based assessments", u: "https://www.hirevue.com/platform/game-based-assessments" },
       hv_games_blog: { g: VEND, t: "HireVue blog: what game-based assessments are (2023-03-09)", u: "https://hirevue.com/blog/what-are-game-based-assessments" },

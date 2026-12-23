@@ -4391,17 +4391,17 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Follow-up chain: a tight interface in a data hall",
-        "tier": "more",
+        "tier": "less",
         "ol": [
           "**They ask:** Tell me about a tight MEP interface in a data hall that you resolved before install. **You say:** Name the spot and the systems, such as busway and chilled water pipe over the same aisle, how the clash was found, the fix, and the days it saved compared with fixing it after install.",
           "**Then:** Which systems conflicted, and did the field match the model? **You say:** Be exact: the elevation, the clearances, and what the field measurements showed against the BIM model. If they differed, say which one you trusted and why.",
-          "**Then:** Who approved the fix, and what records back it up? **You say:** The designer of record answered the RFI, the trade resubmitted its shop drawing, and any cost went through a change event. I can name each record by number."
+          "**Then:** Who approved the fix, and what records back it up? **You say:** By role and record: the designer of record answers the RFI, the trade resubmits its shop drawing, and any cost goes through a change event. Name only the records you can point to."
         ]
       },
       {
         "h": "Owner-furnished equipment, from receipt to warranty",
         "tier": "less",
-        "p": "Under OFCI, owner furnished and contractor installed, the owner buys long-lead gear such as switchgear, generators and UPS systems, and the contractor installs it. Each handoff needs a named owner in the contract, agreed in writing before the gear ships: who witnesses the factory test, who books the delivery, who receives it and inspects it for damage, who stores and protects it on site, who sets and connects it, who brings the vendor's technician for startup, and when the warranty starts. The start of the warranty is a common dispute, because months can pass between delivery and use. The contract terms for equipment buys, such as OFCI, change orders and back charges, are in Procurement and sourcing."
+        "p": "Under OFCI, owner furnished and contractor installed, the owner buys long-lead gear such as switchgear, generators and UPS systems, and the contractor installs it. Each handoff needs a named owner in the contract, agreed in writing before the gear ships: who witnesses the factory test, who books the delivery, who receives it and inspects it for damage, who stores and protects it on site, who sets and connects it, who brings the vendor's technician for startup, and when the warranty starts. Settle the warranty start in writing, because months can pass between delivery and use. The contract terms for equipment buys, such as OFCI, change orders and back charges, are in Procurement and sourcing."
       },
       {
         "h": "Checking a design and judging materials",

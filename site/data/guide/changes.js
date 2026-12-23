@@ -1533,15 +1533,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "The COPILOT() worksheet function was only a preview and was removed on September 14, 2026; Copilot now works from its pane, so don't say you use the function.",
-          "XLOOKUP is in Microsoft 365, Excel 2021 and Excel 2024, not in Excel 2016 or 2019. GROUPBY, PIVOTBY, the REGEX functions and TRIMRANGE are Microsoft 365 only, so say which version you used.",
-          "Python in Excel is generally available for business and enterprise users on Windows, the web and Mac (as of December 2026); Family, Personal and Education users have it only in preview, and there is none on iPad or phones."
+          "XLOOKUP is in Microsoft 365, Excel 2021 and Excel 2024, not in Excel 2016 or 2019. GROUPBY, PIVOTBY, the REGEX functions and TRIMRANGE are Microsoft 365 only, so say which version you used."
         ],
         "tier": "more"
       },
       {
         "h": "Good to know",
         "ul": [
+          "The removal of the COPILOT() function (September 14, 2026), GROUPBY and PIVOTBY, and who has Python in Excel are explained in \"Excel\".",
           "PivotTable Auto Refresh is still for Insiders only, as \"Excel\" notes, so most PivotTables still need Refresh.",
           "VBScript is deprecated in Windows. Windows 11 24H2 still turns it on by default, but Microsoft's timeline says it will be off by default around 2027 and removed later. VBA macros that run a .vbs file or use VBScript's regular expressions will then fail; VBA itself is not being removed."
         ],
@@ -1737,7 +1736,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Anthropic's lineup is Fable 5.2 ($8 in and $40 out per million tokens), Opus 5.6 ($4 and $20), Sonnet 5.6 ($2 and $10) and Haiku 5.5 ($0.10 and $0.50 for prompts up to 100,000 tokens, more past that) (as of December 2026).",
+          "Anthropic's current models, from the most capable to the cheapest, are Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5 (as of December 2026). Input runs from $8 down to $0.10 per million tokens, so sending simple work to a small model saves far more than any change to the prompt; test the small model on your own cases first.",
           "OpenAI's older models are being shut down: o1, o3-mini, o4-mini and GPT-4 on October 23, 2026, o3 and the first GPT-5 on December 11, 2026, and GPT-4o and GPT-4.1 are scheduled for January 14, 2027 (as of December 2026). Names and prices change every few months, so in an interview name the trade-off (a bigger model costs more per token and answers more slowly) and say you would check the provider's current page and rerun your test set before you switch.",
           "Prompt caching changed (as of December 2026): Claude's automatic caching (February 2026) needs only one top-level `cache_control` field; OpenAI's GPT-5.6 and later keep the cache 30 minutes, or 12 hours on the Responses API, and now charge 1.25 or 2.5 times input to write it; Gemini 4 caches by itself, with reads at 5 percent of input, and Google's pricing page says writes will cost 1.25 times input from January 12, 2027.",
           "Batches are still about half price at all three providers, OpenAI's Batch API and Google's Batch API included, and \"Which model, how fast, how much\" shows when a batch fits; a Claude batch holds up to 100,000 requests or 256 MB, and an OpenAI batch up to 50,000 requests or 200 MB (as of December 2026)."
