@@ -566,4 +566,52 @@ Tags added and tags changed are kept apart. A tag is added when the item, round 
 
 Edits that are not counted as tags: the study times, who lines and one name on roles/analyst.js (stats 35 to 45 minutes, excel 20 to 30, credit 50 to 60 and renamed "Credit and fraud risk", ba 25 to 35, govdata 20 to 30; who lines for case, credit, payments, salesops, ba and govdata); reasons added in paths.js without a change of value (data-analyst credit; analytics-eng aidata; data-eng warehouse; bizops case pm-agile; ai-eng ml, aidata, code-puzzle, agents and design-blocks; swe code-puzzle and ai-tools); the new sure lines of five study sheets; the data analyst test round renamed "SQL, Excel or data test"; the ai-eng match pattern for "people engineer"; and the swe take-home text "Rare at this level: 1 of 30 reports". The business operations sheet keeps salesops More important on purpose, because it also covers sales and revenue operations titles; the analyst coverage note had proposed Less.
 
+## Ease of study
+
+Counted in the four study guide files on 2026-12-23 with a read-only script.
+
+| Guide file | Sections | Sections with "In one minute" | Tagged parts (More, Less, Can skip) | "Say it in 60 seconds" answers | Key terms lines | More important parts missing either |
+|---|---|---|---|---|---|---|
+| site/data/guide/analyst.js | 12 | 12 | 37 (16, 15, 6) | 16 | 16 | none |
+| site/data/guide/bi-ae.js | 8 | 8 (the section summary, shown as "In one minute") | 30 (15, 14, 1) | 17 | 17 | none |
+| site/data/guide/data-ai.js | 9 | 9 | 60 (28, 28, 4) | 28 | 28 | none |
+| site/data/guide/ai-rounds.js | 1 | 1 | 6 (5, 1, 0) | 5 | 6 | none |
+| All four | 30 | 30 | 133 (64, 58, 11) | 66 | 67 | none |
+
+- **Every More important part has both.** All 64 More important parts have a "Say it in 60 seconds" answer and a Key terms line, and every one of the 30 sections opens with an "In one minute" box. In guide/bi-ae.js, the sections ae-saas and ae-look each also have one 60-second answer, although all their parts are Less important (they keep the tiers of the BI interview guide, with the reason to move them up). In guide/ai-rounds.js, the Less important part How sure these counts are has a Key terms line and no 60-second answer.
+- **Untagged blocks.** The "Check yourself" quizzes at the end of 10 analyst sections carry no tag, nor do the advice blocks "Some homework is broken on purpose" and "Weak answers" (ae-rec, ae-dash) and "How to say it" (ae-aid) in guide/bi-ae.js. They are practice and advice inside tagged sections, not study parts.
+- **Length of the spoken answers.** 124 to 141 words in guide/analyst.js, 118 to 144 in guide/bi-ae.js, and 81 to 123 in guide/ai-rounds.js, as the logs record; the data and AI log gives no word counts. Answers about the owner's own work are marked as made-up examples to replace with a real story.
+- **Long or unclear texts rewritten, as the change logs record.**
+  - guide/analyst.js: every content heading has a tier and an Evidence line; ana-excel was split into three parts; ana-hiring was rewritten around The common core, Employer by employer (each with its source, read date and how sure), and Rules that differ by employer; the Quiz me counts were updated.
+  - guide/bi-ae.js: each "In one minute" became a one-sheet of five or six labeled lines; each "Why this comes up" paragraph became an Evidence line (14 in all); LookML, DAX, MetricFlow, Unity Catalog, bullet chart and derived table are now explained where they appear; "A rate, with numbers" was folded into What you may add up.
+  - guide/data-ai.js: the "In one minute" lists are shorter, terms are explained where they first appear, long paragraphs are split, each Common trap sits in the part it belongs to, and the quiz buttons no longer show question counts, which went stale as items were added.
+  - guide/ai-rounds.js: every heading has a tier and an Evidence line that says how sure the count is.
+- **Two problems remain** (see [Still open](#still-open)): in guide/bi-ae.js the Evidence and Key terms lines look like body text, because site/sections.js has no small or muted style for data blocks; and the analyst log counts 36 tagged parts (14 Less important) where the file now has 37 (15 Less important). The More important count, 16, is the same in both.
+
+## Study these 10 topics first
+
+All ten are More important in the rounds named. The counts come from the three coverage notes.
+
+1. [SQL](../site/subject.html?id=sql). More important in every test and SQL round. SQL is in 8 of 8 saved analytics and data engineer postings and 43 of 46 analytics postings, live SQL comes first in 6 of 11 data engineer and 11 of 26 analytics engineer reports, and every analyst process except the public sector and Hilton has a SQL round or test.
+2. [Practical code on messy data](../site/subject.html?id=code-data). More important in the test and coding rounds of the analyst, data engineer and AI engineer sheets. Python is in 7 of 8 postings and 6 of 11 data engineer reports, Recidiviz runs live pandas, and practical coding is in 10 of 30 AI engineer and 17 of 30 software engineer II reports.
+3. [Walk me through your project](../site/subject.html?id=project). More important in the project rounds of the analytics engineer and AI engineer sheets. It is the most common AI engineer round (17 of 30 reports), and vCluster prints a 45-minute deep dive.
+4. [Business cases: why did this number move?](../site/subject.html?id=bizcase). More important in the case rounds. Cases are 2 of 4 Power Day rounds in 4 Capital One accounts and appear in 4 of 9 Affirm accounts; a case or KPI round is in 6 of 26 analytics engineer reports.
+5. [Data modeling](../site/subject.html?id=model). More important in the analytics engineer SQL and tools rounds and the data engineer technical round. Modeling words are in 8 of 8 saved postings, modeling is in 7 of 26 analytics engineer reports, and Amazon data engineer accounts call it the main filter (Low).
+6. [When two numbers disagree](../site/subject.html?id=reconcile). More important in the analytics engineer SQL, case and take-home rounds and the data engineer SQL and Python round. Reconciling is named in 13 of 46 analytics postings and in the Woolpert and Elliott Davis postings, and one Coinbase data engineer SQL round was a reconciliation (Low).
+7. [Statistics and experiments](../site/subject.html?id=stats). More important in the data analyst technical and case rounds. Basic inference is 2 of 14 tasks in the assessment framework that Capital One candidates describe, statistics is named in 38% of 2,585 data analyst ads, and A/B tests are in the RVO Health, Affirm and Recidiviz postings.
+8. [Agents that act, and their limits](../site/subject.html?id=agents). More important in the AI engineer technical, design and take-home rounds. Agents come up in 14 of 30 AI engineer reports, 9 of 13 AI design rounds and 8 of 11 target postings.
+9. [Does the AI work? Test sets and graders](../site/subject.html?id=aieval). More important in the AI engineer project, technical, design and take-home rounds. Evals come up in 6 of 30 reports and 6 of 11 postings, and the Navy Federal and Twilio postings ask for evaluation datasets and harnesses.
+10. [Assistants over documents (RAG)](../site/subject.html?id=rag). More important in the AI engineer technical and design rounds. RAG comes up in 7 of 30 reports and 8 of 11 postings.
+
+Runners-up:
+
+- [Online tests](../site/subject.html?id=tests): More important in every test round; an online test is in 13 of 30 software engineer II, 6 of 30 AI engineer and 3 of 11 data engineer reports, 5 Capital One accounts and 3 of 26 analytics engineer reports.
+- [Take-home work and trial days](../site/subject.html?id=takehome): More important in the take-home rounds; 6 of 30 AI engineer reports (5 of 8 at AI startups), Capital One's data challenge (5 or more accounts) and Affirm (4 of 9), but 1 of 30 software engineer II reports.
+- [Read and repair code you did not write](../site/subject.html?id=code-read): More important in the coding rounds of the data engineer, AI engineer and software engineer sheets; 6 of 8 postings name debugging, and debugging existing code is in 9 of 30 software engineer II and 4 of 30 AI engineer reports.
+- [Metric definitions and SaaS numbers](../site/subject.html?id=metrics): More important in the analyst and analytics engineer case rounds; Recidiviz, Onebrief and Hilton name metrics, and ratios and breakdowns are 19 of 30 counted SQL questions.
+- [dbt](../site/subject.html?id=dbt): More important in the analytics engineer tools round and the data engineer technical round when the posting names it; dbt is in 6 of 8 saved postings and 16 of 21 analytics engineer postings.
+- [Algorithm puzzles and small functions](../site/subject.html?id=code-puzzle): for software engineer II jobs only, where it is More important in the test and coding rounds (puzzles in 14 of 30 reports, at medium level, never hard alone); Less important elsewhere (8 of 30 AI engineer reports, 3 of them at big tech).
+
+Which ten to pick depends on the round: the study sheets on [the start page](../site/index.html) give the order for each round.
+
 <!-- NEXT -->

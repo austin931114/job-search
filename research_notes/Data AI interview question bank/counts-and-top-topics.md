@@ -58,32 +58,32 @@ Prep vendor page that says it was asked: 338, Candidate report read directly: 19
 
 A row counts once for a topic even if it has two of its tags. Format-only tags (round formats, behavioral, government panels) are left out.
 
-| Rank | Topic | Rows | Covered | Shallow | Missing | Not scored | Tags |
-|---|---|---|---|---|---|---|---|
-| 1 | Business and profit cases | 44 | 33 | 0 | 0 | 11 | business-case-profit, new:biz-case, guesstimate, new:case-unspecified, new:weighted-average-mix |
-| 2 | AI-assisted coding rounds (coding with an AI tool, then explaining and checking its code) | 39 | 36 | 1 | 0 | 2 | ai-assisted-coding, new:ai-assisted-coding |
-| 3 | Power BI, Tableau and dashboards | 35 | 29 | 2 | 0 | 4 | bi-powerbi-model, bi-powerbi-dax, bi-tableau, bi-dashboard-design, new:powerbi-perf, new:powerbi-service, new:bi-tools-general, bi-chart-critique |
-| 4 | SQL joins, NULLs, fan-out and dedup | 33 | 32 | 0 | 0 | 1 | sql-joins, sql-nulls, sql-fanout, sql-dedup-latest, new:sql-semi-join, new:sql-set-logic |
-| 5 | Metrics: define, diagnose a drop, product cases | 33 | 29 | 0 | 0 | 4 | metrics-define, metrics-diagnose-drop, new:metrics, product-case, new:product-sense |
-| 6 | Practical builds (small service, API client, in-memory store, parser) | 30 | 28 | 1 | 0 | 1 | practical-build, python-api-pagination, new:async-api-coding, new:asyncio, new:in-memory-store, new:parser, new:api-reliability, new:async-jobs, new:http-retries, new:live-build |
-| 7 | Agent design and agent failures | 28 | 26 | 0 | 0 | 2 | agent-design, agent-failure, agent-tools-mcp, agent-memory, new:human-in-loop |
-| 8 | SQL totals by group (GROUP BY, HAVING, ratios, share of total) | 27 | 27 | 0 | 0 | 0 | sql-aggregation-having, new:sql-share-of-total, sql-pivot |
-| 9 | RAG design, chunking and debugging | 27 | 26 | 1 | 0 | 0 | rag-design, rag-chunking, rag-debug, new:rag-from-scratch, llm-finetune-vs-rag |
-| 10 | Data pipeline and system design (batch, streaming, backfills, monitoring) | 27 | 26 | 0 | 0 | 1 | de-system-design, de-pipeline-design, de-idempotency-backfill, de-late-data, de-monitoring, de-orchestration-airflow, de-incremental-cdc, de-kafka-streaming, de-file-formats, de-cloud-aws, new:pyspark |
-| 11 | LLM system design, cost and latency | 27 | 21 | 5 | 0 | 1 | llm-system-design, llm-cost-latency |
-| 12 | Statistics: probability, regression, distributions | 26 | 24 | 0 | 0 | 2 | stats-probability-bayes, stats-regression, stats-clt-distributions, stats-pvalue, stats-ci, new:stats, outliers |
-| 13 | A/B test design and pitfalls | 26 | 26 | 0 | 0 | 0 | ab-design, ab-pitfalls, new:ab-testing, stats-errors-power, network effects |
-| 14 | LLM evals, judges, hallucination and guardrails | 26 | 25 | 0 | 0 | 1 | llm-evals, llm-judge, llm-hallucination, llm-guardrails-safety, llm-monitoring |
-| 15 | Algorithms: graphs, heaps, two pointers, recursion | 24 | 23 | 1 | 0 | 0 | algo-graph-bfs, algo-heap, algo-two-pointers-window, new:greedy, new:algo-backtracking, new:algo-binary-search, new:algo-bits, new:algo-recursion, new:algo-tree, new:recursion-vs-stack |
-| 16 | Stakeholders and numbers that disagree | 24 | 23 | 0 | 0 | 1 | stakeholder-pushback, stakeholder-explain, bi-numbers-disagree, analysis-framing |
-| 17 | Data models for a product (star schema, grain, SCD) | 23 | 23 | 0 | 0 | 0 | de-modeling-product, de-modeling-star, de-grain, de-scd, new:sql-scd-history |
-| 18 | SQL dates, rolling windows, gaps and islands, retention | 22 | 22 | 0 | 0 | 0 | sql-dates-rolling, sql-gaps-islands, sql-retention-cohort, new:sql-date-spine, sql-funnel |
-| 19 | Requirements, user stories and Agile | 21 | 21 | 0 | 0 | 0 | ba-user-stories, ba-requirements, ba-process-mapping, agile-jira |
-| 20 | LLM basics (attention, tokens, sampling, fine-tuning) | 20 | 15 | 4 | 0 | 1 | llm-attention, llm-basics, llm-prompting, new:lora, new:rlhf-alignment |
-| 21 | Python dicts, strings and data structures | 19 | 19 | 0 | 0 | 0 | python-dicts-strings, algo-hashmap |
-| 22 | SQL window functions (ranking, LAG, running totals) | 18 | 18 | 0 | 0 | 0 | sql-window-rank, sql-window-lag |
-| 23 | Python classes and object design | 15 | 14 | 0 | 0 | 1 | python-oop |
-| 24 | Data engineering take-homes and tools (dbt, warehouse against lake) | 14 | 12 | 0 | 0 | 2 | de-takehome, de-dbt, de-warehouse-vs-lake |
-| 25 | Debugging an existing repo | 13 | 13 | 0 | 0 | 0 | python-debug-repo, new:sql-debug |
-| 26 | Excel | 13 | 10 | 1 | 0 | 2 | excel |
-| 27 | AI product sense and AI at work | 12 | 11 | 0 | 0 | 1 | ai-product-sense, ai-ba-usecase, ai-enablement-rollout, new:when-not-llm |
+| Rank | Topic | Rows | Covered before | Covered | Shallow | Missing | Not scored | Tags |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Business and profit cases | 44 | 6 | 33 | 0 | 0 | 11 | business-case-profit, new:biz-case, guesstimate, new:case-unspecified, new:weighted-average-mix |
+| 2 | AI-assisted coding rounds (coding with an AI tool, then explaining and checking its code) | 39 | 10 | 36 | 1 | 0 | 2 | ai-assisted-coding, new:ai-assisted-coding |
+| 3 | Power BI, Tableau and dashboards | 35 | 13 | 29 | 2 | 0 | 4 | bi-powerbi-model, bi-powerbi-dax, bi-tableau, bi-dashboard-design, new:powerbi-perf, new:powerbi-service, new:bi-tools-general, bi-chart-critique |
+| 4 | SQL joins, NULLs, fan-out and dedup | 33 | 23 | 32 | 0 | 0 | 1 | sql-joins, sql-nulls, sql-fanout, sql-dedup-latest, new:sql-semi-join, new:sql-set-logic |
+| 5 | Metrics: define, diagnose a drop, product cases | 33 | 15 | 29 | 0 | 0 | 4 | metrics-define, metrics-diagnose-drop, new:metrics, product-case, new:product-sense |
+| 6 | Practical builds (small service, API client, in-memory store, parser) | 30 | 9 | 28 | 1 | 0 | 1 | practical-build, python-api-pagination, new:async-api-coding, new:asyncio, new:in-memory-store, new:parser, new:api-reliability, new:async-jobs, new:http-retries, new:live-build |
+| 7 | Agent design and agent failures | 28 | 16 | 26 | 0 | 0 | 2 | agent-design, agent-failure, agent-tools-mcp, agent-memory, new:human-in-loop |
+| 8 | SQL totals by group (GROUP BY, HAVING, ratios, share of total) | 27 | 20 | 27 | 0 | 0 | 0 | sql-aggregation-having, new:sql-share-of-total, sql-pivot |
+| 9 | RAG design, chunking and debugging | 27 | 16 | 26 | 1 | 0 | 0 | rag-design, rag-chunking, rag-debug, new:rag-from-scratch, llm-finetune-vs-rag |
+| 10 | Data pipeline and system design (batch, streaming, backfills, monitoring) | 27 | 10 | 26 | 0 | 0 | 1 | de-system-design, de-pipeline-design, de-idempotency-backfill, de-late-data, de-monitoring, de-orchestration-airflow, de-incremental-cdc, de-kafka-streaming, de-file-formats, de-cloud-aws, new:pyspark |
+| 11 | LLM system design, cost and latency | 27 | 6 | 21 | 5 | 0 | 1 | llm-system-design, llm-cost-latency |
+| 12 | Statistics: probability, regression, distributions | 26 | 4 | 24 | 0 | 0 | 2 | stats-probability-bayes, stats-regression, stats-clt-distributions, stats-pvalue, stats-ci, new:stats, outliers |
+| 13 | A/B test design and pitfalls | 26 | 9 | 26 | 0 | 0 | 0 | ab-design, ab-pitfalls, new:ab-testing, stats-errors-power, network effects |
+| 14 | LLM evals, judges, hallucination and guardrails | 26 | 14 | 25 | 0 | 0 | 1 | llm-evals, llm-judge, llm-hallucination, llm-guardrails-safety, llm-monitoring |
+| 15 | Algorithms: graphs, heaps, two pointers, recursion | 24 | 2 | 23 | 1 | 0 | 0 | algo-graph-bfs, algo-heap, algo-two-pointers-window, new:greedy, new:algo-backtracking, new:algo-binary-search, new:algo-bits, new:algo-recursion, new:algo-tree, new:recursion-vs-stack |
+| 16 | Stakeholders and numbers that disagree | 24 | 13 | 23 | 0 | 0 | 1 | stakeholder-pushback, stakeholder-explain, bi-numbers-disagree, analysis-framing |
+| 17 | Data models for a product (star schema, grain, SCD) | 23 | 5 | 23 | 0 | 0 | 0 | de-modeling-product, de-modeling-star, de-grain, de-scd, new:sql-scd-history |
+| 18 | SQL dates, rolling windows, gaps and islands, retention | 22 | 12 | 22 | 0 | 0 | 0 | sql-dates-rolling, sql-gaps-islands, sql-retention-cohort, new:sql-date-spine, sql-funnel |
+| 19 | Requirements, user stories and Agile | 21 | 7 | 21 | 0 | 0 | 0 | ba-user-stories, ba-requirements, ba-process-mapping, agile-jira |
+| 20 | LLM basics (attention, tokens, sampling, fine-tuning) | 20 | 2 | 15 | 4 | 0 | 1 | llm-attention, llm-basics, llm-prompting, new:lora, new:rlhf-alignment |
+| 21 | Python dicts, strings and data structures | 19 | 5 | 19 | 0 | 0 | 0 | python-dicts-strings, algo-hashmap |
+| 22 | SQL window functions (ranking, LAG, running totals) | 18 | 12 | 18 | 0 | 0 | 0 | sql-window-rank, sql-window-lag |
+| 23 | Python classes and object design | 15 | 0 | 14 | 0 | 0 | 1 | python-oop |
+| 24 | Data engineering take-homes and tools (dbt, warehouse against lake) | 14 | 3 | 12 | 0 | 0 | 2 | de-takehome, de-dbt, de-warehouse-vs-lake |
+| 25 | Debugging an existing repo | 13 | 4 | 13 | 0 | 0 | 0 | python-debug-repo, new:sql-debug |
+| 26 | Excel | 13 | 2 | 10 | 1 | 0 | 2 | excel |
+| 27 | AI product sense and AI at work | 12 | 4 | 11 | 0 | 0 | 1 | ai-product-sense, ai-ba-usecase, ai-enablement-rollout, new:when-not-llm |
