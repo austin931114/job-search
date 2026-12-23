@@ -151,7 +151,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "During the Sprint no changes are made that would endanger the Sprint Goal, but scope may be clarified and renegotiated with the Product Owner as more is learned. Only the Product Owner can cancel a Sprint, and only when the Sprint Goal becomes obsolete.",
+    "e": "During the Sprint no changes are made that would endanger the Sprint Goal, but scope may be clarified and renegotiated with the Product Owner as more is learned. A Sprint may be cancelled if its Sprint Goal becomes obsolete, and only the Product Owner has the authority to cancel it.",
     "w": [
       "Sprints are fixed-length events of one month or less. Extending one breaks the cadence.",
       "Scope can be clarified and renegotiated during the Sprint as the Developers learn more.",

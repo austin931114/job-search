@@ -216,7 +216,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "General form: `EAC = AC + (BAC - EV) / index`. With CPI as the index this equals `BAC / CPI`. ETC = EAC - AC and VAC = BAC - EAC.",
     "ex": "BAC $800,000, CPI 0.8: EAC $1,000,000, ETC $600,000, VAC -$200,000.",
     "vs": "BAC is the original budget. EAC is the current forecast.",
-    "test": "Give a range, not one number: cumulative CPI tends to be a best case, and CPI x SPI gives a higher EAC.",
+    "test": "Give a range, not one number: cumulative CPI tends to be a best case, and CPI x SPI gives a higher EAC when the project is behind schedule.",
     "see": [
       "cpi",
       "spi"
@@ -242,7 +242,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "Budget held back for unplanned in-scope work, outside the performance measurement baseline.",
     "more": "When allocated it becomes part of the baseline for that work. It cannot be used to offset existing cost variances. Organizations define contingency and management reserve differently, so ask which definitions apply.",
     "ex": "A $600,000 reserve funds an unexpected extra test campaign that is within scope.",
-    "vs": "In GAO usage, contingency is held at or above the government program office for unknown unknowns; in the DOJ guide, contingency reserve is the department-held reserve.",
+    "vs": "In PMI usage, a contingency reserve sits inside the cost or schedule baseline for identified risks, and management reserve sits outside it for unforeseen work within scope. GAO uses the labels the other way: management reserve for known unknowns, and contingency for unknown unknowns, held at or above the government program office. In the DOJ guide, contingency reserve is the department-held reserve.",
     "test": "Can you use reserve to clear an overrun before a review? No, that hides real performance.",
     "see": [
       "pmb",
@@ -464,6 +464,60 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "Cycle stock is the stock used between orders.",
         "test": "More safety stock costs money to hold; less raises stockout risk."
       }
+    ]
+  },
+  {
+    "id": "capex",
+    "term": "Capex and opex",
+    "full": "Capital expenditure (capex) and operating expense (opex)",
+    "topic": "cost",
+    "match": [
+      "capex",
+      "opex",
+      "capital expenditure",
+      "operating expense"
+    ],
+    "short": "Capex buys or builds an asset that lasts more than a year; opex is the cost of running the business in the current period.",
+    "more": "Capex is recorded as an asset and depreciated over its useful life; opex is an expense when it is incurred. Edge cases, such as software and cloud costs, follow company policy, which the accounting team sets.",
+    "ex": "Servers for a new hall are capex. Their yearly support contract and the hall's power bill are opex.",
+    "vs": "A repair that only keeps an asset working is generally an expense, not capex, under IRS Publication 946.",
+    "test": "Expect to tag budget lines as capital or operating, and to say who decides an edge case: the accounting team.",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "from": [
+      "pm-controls-2026-12-23:capex"
+    ]
+  },
+  {
+    "id": "change-event",
+    "term": "Change event",
+    "topic": "cost",
+    "match": [
+      "change event",
+      "potential change order",
+      "PCO"
+    ],
+    "short": "A record of something that may change the cost or time of a construction job, logged before it is priced.",
+    "more": "In Procore a change event can be created from an RFI. Once priced, a change that is not approved yet is a potential change order (PCO). Only a signed change order amends the contract and lets you bill the work.",
+    "ex": "The owner asks for 40 more outlets: log a change event today, add the subcontractor's price next week, and bill after the change order is signed.",
+    "vs": "A change order is the signed, approved change. A change event is only the first record that a change may come.",
+    "test": "Say that you log the event at once, so the exposure shows in the forecast before the price is known.",
+    "see": [
+      "change-order",
+      "eac"
+    ],
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "from": [
+      "pm-controls-2026-12-23:change-event"
     ]
   }
 ]);

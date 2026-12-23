@@ -377,5 +377,195 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "pm-prep:plan-12"
     ]
+  },
+  {
+    "id": "plan-13",
+    "t": "planning",
+    "topics": [
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "In the March update, the activity \"Pull cable, Hall 2\" has an actual start, but its finish-to-start predecessor \"Install cable tray\" is only 60% done. The scheduler wants the rest of the cable work to wait until the tray is finished. Which P6 scheduling setting does that?",
+    "o": [
+      "Retained logic",
+      "Progress override",
+      "Actual dates",
+      "A start-no-earlier-than constraint on the cable activity"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Retained logic keeps the network logic for out-of-sequence work: the remaining duration of the started activity is not scheduled until its predecessors finish. Progress override ignores the open logic and lets the remaining work go on. Whichever one the project uses, record it, so every update is computed the same way.",
+    "w": [
+      "",
+      "Progress override does the opposite: it ignores the unfinished predecessor and lets the rest of the cable work go on.",
+      "The actual dates setting schedules with the actual dates entered. It does not hold the remaining work for the predecessor.",
+      "A date typed onto the activity hides the logic problem and fixes a date by hand. The logic should drive the date."
+    ],
+    "s": "https://docs.oracle.com/cd/F51303_01/client_help/en_US/general_tab_-_schedule_options_dialog_box.htm",
+    "from": [
+      "pm-controls-2026-12-23:plan-13"
+    ]
+  },
+  {
+    "id": "plan-14",
+    "t": "planning",
+    "topics": [
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A contractor's schedule passes most checks, but 30% of its unfinished activities show more than 44 working days of total float. What should you look for first?",
+    "o": [
+      "A project far ahead of plan, so the float is real and nothing needs fixing",
+      "Missing successor links",
+      "Too many finish-to-start links between the activities in the network",
+      "A data date that was set two weeks into the future by mistake"
+    ],
+    "a": [
+      1
+    ],
+    "e": "High float, over 44 working days in the DCMA checks, usually means an activity has no real successor, so a slip on it would not push anything. Look for open ends and missing links first. A failed check is a reason to look, not proof that the schedule is wrong.",
+    "w": [
+      "Float that large on a third of the work is far more often a logic gap than a real cushion. Check the links before you trust it.",
+      "",
+      "Finish-to-start is the preferred link type. The DCMA checks want at least 90% of links to be finish to start.",
+      "A wrong data date shows up as invalid dates, such as actual dates after the data date. It is not the usual cause of high float."
+    ],
+    "s": "https://help.deltek.com/Product/Acumen/8.11/GA/DCMA%2014%20Point%20Assessment%20Metric%20Descriptions.html",
+    "from": [
+      "pm-controls-2026-12-23:plan-14"
+    ]
+  },
+  {
+    "id": "plan-15",
+    "t": "planning",
+    "topics": [
+      "planning",
+      "risk"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "The switchgear supplier says delivery will be 6 weeks late. The project manager asks how much the finish will move. What do you do first?",
+    "o": [
+      "Push the switchgear activity out 6 weeks in the live schedule and send the new finish",
+      "Model it as a fragnet in a copy of the latest update and compare the finish",
+      "Add 6 weeks to the forecast finish, because any delay moves the finish by the same amount",
+      "Wait for the next monthly update and report the impact then"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A time impact analysis adds the modeled delay, a fragnet, to a copy of the latest updated schedule, then compares the finish date and the critical path before and after. The live schedule keeps only facts. The finish may move by less than 6 weeks if the switchgear path has float.",
+    "w": [
+      "Changing the live schedule mixes a forecast into the status, and nobody can tell which dates are facts.",
+      "",
+      "The finish moves by the full 6 weeks only if the switchgear is on the critical path with no float. The analysis tells you.",
+      "Waiting loses weeks you could use for recovery, and may miss the contract's notice period."
+    ],
+    "s": "https://www.mpug.com/articles/time-impact-analysis-extra-work-effect-finish-date/",
+    "from": [
+      "pm-controls-2026-12-23:plan-15"
+    ]
+  },
+  {
+    "id": "plan-16",
+    "t": "planning",
+    "topics": [
+      "planning",
+      "risk"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "In a copy of the schedule, you model the switchgear arriving 6 weeks late. The project finish moves 4 weeks. What is the most likely reason?",
+    "o": [
+      "The switchgear path had about 2 weeks of total float",
+      "The copy was scheduled with the wrong calendar for every activity",
+      "A delay always moves the finish by its full length, so the copy must be wrong",
+      "The fragnet should have been removed before scheduling the copy"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Total float is how long an activity can slip before the project finish moves. A 6-week delay on a path with about 2 weeks of float moves the finish about 4 weeks. Read the new critical path: the delayed chain may now drive the finish.",
+    "w": [
+      "",
+      "A wrong calendar would distort many dates, not explain a clean 2-week gap. Float is the simpler cause.",
+      "Only a delay on an activity with no float moves the finish by its full length.",
+      "The fragnet is the delay. Without it, the copy would show no impact at all."
+    ],
+    "s": "https://www.gao.gov/assets/gao-16-89g.pdf",
+    "from": [
+      "pm-controls-2026-12-23:plan-16"
+    ]
+  },
+  {
+    "id": "plan-17",
+    "t": "planning",
+    "topics": [
+      "planning",
+      "datacenter"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "On a data center build, which commissioning level runs the whole facility together and simulates failures such as a utility outage?",
+    "o": [
+      "Level 1, the factory witness test",
+      "Level 3, startup and pre-functional checks",
+      "Level 5, the integrated systems test",
+      "Level 4, the functional performance test of each system"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Level 5, the integrated systems test (IST), runs all the systems together and simulates failures. Level 4 tests each system on its own. Level names vary by client and are not Uptime Tiers, so read the job's commissioning plan.",
+    "w": [
+      "Level 1 happens at the factory, before the equipment ships, and tests one piece of equipment.",
+      "Level 3 starts up each system and runs pre-functional checks. It does not test the site as a whole.",
+      "",
+      "Level 4 tests each system on its own against its design. Level 5 tests them together."
+    ],
+    "s": "https://peterjwicks.substack.com/p/data-center-commissioning",
+    "from": [
+      "pm-controls-2026-12-23:plan-17"
+    ]
+  },
+  {
+    "id": "plan-18",
+    "t": "planning",
+    "topics": [
+      "planning",
+      "datacenter"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "The switchgear for Hall 1 was set in place on Friday, and the schedule shows its Level 4 functional test starting on Monday. What is the main gap in this plan?",
+    "o": [
+      "Nothing, because equipment that is installed and energized is ready to test",
+      "The functional test should come before the equipment is set in place",
+      "Startup checks, test gear and test staff are not scheduled",
+      "The Level 4 test can be skipped because the factory witness test passed"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Installed does not mean ready to test. Installation checks, energization, startup and pre-functional checks, test equipment such as load banks, and the people who run and witness the test are all work. Each needs its place in the schedule before Level 4 can start.",
+    "w": [
+      "Nothing in the plan energizes or starts up the switchgear, and the test needs equipment and people too.",
+      "A functional test checks the installed system, so it comes after setting and startup, not before.",
+      "",
+      "The factory test covers the equipment before it ships. Site tests are still needed after installation."
+    ],
+    "s": "https://peterjwicks.substack.com/p/data-center-commissioning",
+    "from": [
+      "pm-controls-2026-12-23:plan-18"
+    ]
   }
 ]);

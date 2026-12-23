@@ -222,7 +222,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "It is timeboxed to 4 hours for a one-month Sprint and is usually shorter for shorter Sprints. It is a working session, and the Scrum Guide says it should never be considered a gate to releasing value.",
     "ex": "The team demos the new provisioning API to site ops, who ask for bulk import; the Product Owner adds it to the Product Backlog.",
     "vs": "The Sprint Retrospective inspects how the team worked. The Sprint Review inspects what it built.",
-    "test": "Know the four events, their timeboxes and the difference between Review and Retrospective.",
+    "test": "Know the Sprint and the four events inside it, their timeboxes, and the difference between Review and Retrospective.",
     "see": [
       "definition-of-done",
       "milestone-gate"

@@ -171,7 +171,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Finish-to-start: the successor cannot start until the predecessor finishes. Start-to-start and finish-to-finish model overlap. Start-to-finish is rare and discouraged.",
     "ex": "Testing cabling has an FF link from installing cabling (last test after last cable) plus an SS link so its start is driven too.",
     "vs": "A dependency can be internal (within your schedule) or external (from another team or vendor schedule).",
-    "test": "Most links in a detailed schedule should be finish-to-start. Too many SS and FF links can make a schedule look shorter than it is.",
+    "test": "Most links in a detailed schedule should be finish-to-start. Too many SS and FF links make the critical path hard to trace and often leave dangling logic, so a slip may not push later work.",
     "see": [
       "lag",
       "critical-path"
@@ -221,7 +221,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "critical paths"
     ],
     "short": "The longest path through the schedule network, which sets the earliest possible finish date.",
-    "more": "The forward pass adds durations to get early dates; the backward pass subtracts from the finish to get late dates. Activities with zero total float are on the critical path.",
+    "more": "The forward pass adds durations to get early dates; the backward pass subtracts from the finish to get late dates. In a schedule with no date constraints, critical path activities have zero total float. GAO counts any activity with zero or negative total float as critical, because an imposed finish date can give the whole path negative float.",
     "ex": "Paths of 15, 14 and 13 days: the 15-day path is critical, and any delay on it moves the finish day for day.",
     "vs": "The path with the most activities or the biggest single task is not necessarily critical. Add up each path.",
     "test": "Expect a small network to solve by hand. Show the forward and backward pass and name the path with zero float.",
@@ -329,9 +329,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "leveling"
     ],
     "short": "Moving activity dates or assignments so resource demand fits what is available.",
-    "more": "It smooths peaks in demand for a person or crew. If a moved activity runs out of float, the finish date moves.",
+    "more": "It removes peaks in demand for a person or crew. If a moved activity runs out of float, the finish date moves.",
     "ex": "One crew cannot do two tasks at once, so the task with 1 day of float waits 1 day and the finish holds.",
-    "vs": "Crashing adds resources. Leveling works within the resources you have.",
+    "vs": "PMI calls moves that stay within float resource smoothing: the finish date and the critical path do not change. Leveling may move the finish date and change the critical path. Crashing adds resources instead.",
     "test": "Which task do you delay? The one with enough float to absorb the shift.",
     "see": [
       "total-float"
@@ -443,8 +443,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "three-point"
     ],
     "short": "An estimate built from optimistic, most likely and pessimistic values.",
-    "more": "The PERT expected value is `(O + 4M + P) / 6`. A long pessimistic tail pulls the expected value above the most likely one.",
-    "ex": "O = 4, M = 6, P = 14 days gives (4 + 24 + 14) / 6 = 7 days.",
+    "more": "The PERT expected value is `(O + 4M + P) / 6`, and its standard deviation is about `(P - O) / 6`. A long pessimistic tail pulls the expected value above the most likely one.",
+    "ex": "O = 4, M = 6, P = 14 days gives (4 + 24 + 14) / 6 = 7 days, with a standard deviation of (14 - 4) / 6, about 1.7 days.",
     "vs": "The simple average (O + M + P) / 3 gives all three values equal weight.",
     "test": "Expect to compute it by hand and to explain why it differs from the most likely value.",
     "see": [
@@ -544,6 +544,88 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "pm-prep:raci"
+    ]
+  },
+  {
+    "id": "data-date",
+    "term": "Data date",
+    "topic": "planning",
+    "match": [
+      "data date"
+    ],
+    "short": "The cut-off date of a schedule update: work before it is actual, work after it is forecast.",
+    "more": "PMI defines it as the point in time when project status is recorded. In P6 you move the data date at each update and then schedule, so the remaining work starts on or after it.",
+    "ex": "An update with a data date of March 31: activities finished by then get actual dates, and the rest is scheduled from March 31 on.",
+    "vs": "The baseline is the approved plan you compare against. The data date is the date this update describes.",
+    "test": "An actual date after the data date is an invalid date. Expect to explain the data date in any P6 interview.",
+    "see": [
+      "baseline",
+      "retained-logic"
+    ],
+    "topics": [
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "from": [
+      "pm-controls-2026-12-23:data-date"
+    ]
+  },
+  {
+    "id": "retained-logic",
+    "term": "Retained logic and progress override",
+    "topic": "planning",
+    "match": [
+      "retained logic",
+      "progress override",
+      "out-of-sequence progress"
+    ],
+    "short": "Two P6 settings for an activity that started before its logic allows: keep the logic, or ignore it.",
+    "more": "With retained logic, the remaining work of a started activity waits until its predecessors finish. With progress override, P6 ignores the open logic and lets the remaining work go on. A third setting, actual dates, schedules with the actual dates entered.",
+    "ex": "Cable pulling started while the tray was 60% done. Retained logic holds the rest of the pulling until the tray is finished; progress override lets it go on.",
+    "vs": "Fixing the logic changes the links for good. These settings only decide how P6 treats out-of-sequence work each time it schedules.",
+    "test": "Know both settings by name, say which one your project used, and why you record it.",
+    "see": [
+      "data-date",
+      "logic-link"
+    ],
+    "topics": [
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "from": [
+      "pm-controls-2026-12-23:retained-logic"
+    ]
+  },
+  {
+    "id": "time-impact-analysis",
+    "term": "Time impact analysis",
+    "full": "Time impact analysis (TIA)",
+    "topic": "planning",
+    "match": [
+      "time impact analysis",
+      "fragnet"
+    ],
+    "short": "A forward-looking method that adds a modeled delay to the latest schedule and measures how far the finish moves.",
+    "more": "The delay is modeled as a fragnet, a small set of new or changed activities and links, inserted into a copy of the latest update. AACE International describes the method in its Recommended Practice 52R-06, which calls itself a guideline.",
+    "ex": "A 6-week switchgear delay is modeled as a fragnet. In the copy the finish moves 4 weeks, because the path had 2 weeks of float.",
+    "vs": "A recovery schedule plans how to win the time back. A time impact analysis only measures the impact.",
+    "test": "Say that you model the delay in a copy, never in the live schedule, and give the impact in working days.",
+    "see": [
+      "critical-path",
+      "total-float"
+    ],
+    "topics": [
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "from": [
+      "pm-controls-2026-12-23:time-impact-analysis"
     ]
   }
 ]);

@@ -396,14 +396,16 @@ window.GUIDE = (window.GUIDE || []).concat([
     "from": "bi-ae:ae-how",
     "sub": "Six people describe what they did before their interviews. Read them as examples, not as proof.",
     "summary": [
-      "Three of the six put SQL practice first, two of them under time pressure.",
-      "The same three gave experiments, metrics or business cases their own practice time.",
-      "Two others say the weak spot was how they answered, not how much they knew. One rebuilt the weak answers, and one practiced explaining out loud.",
-      "Five of the six report an offer. None of them can show that their way of studying caused it."
+      "**What they did:** three of the six put SQL practice first, two of them under time pressure. The same three gave experiments, metrics or business cases their own practice time.",
+      "**Where it went wrong:** two others say the weak spot was how they answered, not how much they knew. One rebuilt the weak answers, and one practiced explaining out loud.",
+      "**Timed coding:** put most of your timed practice into SQL, add easy Python without pandas, and leave hard algorithm problems alone unless a recruiter tells you to expect them.",
+      "**Ask the recruiter** what the round is, whether it is SQL, Python or both, which tool you will use, and what the rule on AI is.",
+      "**Read these as examples:** five of the six report an offer, but none of them can show that their way of studying caused it."
     ],
     "blocks": [
       {
         "h": "What six people did",
+        "tier": "less",
         "table": {
           "head": [
             "Who",
@@ -446,6 +448,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "If timed coding is your weak spot",
+        "tier": "more",
+        "p": "**Evidence:** Amazon's online assessment for BI engineers has two SQL parts, and candidates report timed or live SQL at Instacart, Netflix, Coinbase and Capital One (candidate reports only). Monzo, GitLab, Amazon and incident.io describe no algorithm round."
+      },
+      {
         "ul": [
           "Most of your timed practice goes into SQL. Five easy or medium questions in 40 minutes is a good set (our advice).",
           "Practice easy Python without pandas: dictionaries, loops, grouping, messy rows.",
@@ -453,6 +459,13 @@ window.GUIDE = (window.GUIDE || []).concat([
           "If you freeze under a clock, practice with a clock, out loud.",
           "Ask the recruiter: \"Is there a live coding round, and is it SQL, Python or both?\" It is a normal question."
         ]
+      },
+      {
+        "h": "Say it in 60 seconds",
+        "tip": "**The recruiter asks: do you have any questions about the technical round?** Yes, a few, so that I prepare for the right thing. Is there a live coding round, and is it SQL, Python or both? How long is it, and is it one long problem or several short ones? Which tool will I use: a shared document, a notebook, or an editor that runs the query, so that I can see results? May I look things up in the documentation, and what is your rule on AI assistants? Which database is it, for example PostgreSQL or Snowflake, because a few functions differ? And is there a take-home? If so, about how long should it take, and how is it graded? Thank you, that helps me practice the right way."
+      },
+      {
+        "p": "**Key terms:** **live coding round** (you write code while the interviewer watches), **timed test** (an online test with a clock), **pandas** (a Python library for tables; some tests do not allow it, so practice plain Python too), **algorithm problem** (a puzzle about data structures and speed, like those on LeetCode)."
       },
       {
         "tip": "After each real round, write down where your answer got weak, on the same day. Fix that before the next one."
@@ -519,19 +532,19 @@ window.GUIDE = (window.GUIDE || []).concat([
     "from": "bi-ae:ae-rec",
     "sub": "Two reports should match, and they do not. Find out why, with an amount on every cause.",
     "summary": [
-      "Do not guess the cause. Ask what each number means first.",
-      "Compare the two lists row by row, not only the totals.",
-      "Put an amount on each cause, and stop when they add up to the gap.",
-      "Small gaps can hide two big causes that cancel.",
-      "Say which number to use now, what is still open, and when you will write again."
+      "**Ask first, do not guess:** what does each number include, which date and time zone does it use, when was it pulled, and which system has the company agreed to trust?",
+      "**Compare rows, not totals:** total each side to one row per ID, then join with a full outer join. You get three lists: only in yours, only in theirs, and in both with different amounts.",
+      "**Read the pattern:** a steady share each month suggests a different definition, gaps at the edges of the month a different date, and a higher total with repeated IDs a join that repeats rows.",
+      "**Put an amount on each cause,** and stop when they add up to the gap. A small gap can hide two big causes that cancel.",
+      "**Report it as a bridge** from one number to the other. Say which number to use now, what is still open, and when you will write again."
     ],
     "blocks": [
       {
-        "h": "Why this comes up",
-        "p": "13 of 46 US job postings we read name reconciling numbers or discrepancies. A recruiting firm built its 2026 interview guides for BI analysts and Tableau developers around this one exercise (a blog, so take it as one firm's view)."
+        "h": "Four questions before you look",
+        "tier": "more",
+        "p": "**Evidence:** 13 of 46 US job postings we read name reconciling numbers or discrepancies (our count). A recruiting firm built its 2026 interview guides for BI analysts and Tableau developers around this one exercise (a blog, so take it as one firm's view)."
       },
       {
-        "h": "Four questions before you look",
         "ol": [
           "What does each number include: refunds, tax, discounts, test accounts?",
           "Which date does each one use, and in which time zone?",
@@ -540,7 +553,15 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "h": "Say it in 60 seconds",
+        "tip": "**Finance says November revenue is $25,000. Your dashboard says $26,000. What do you do?** I do not guess, and I do not assume that mine is right. First I find out what each number means. Does each one include refunds, tax and discounts, and does each leave out test accounts? Which date does each use, the order date or the payment date, and in which time zone? When was each one pulled? And which system have we agreed to trust for revenue? Then I compare the two lists of orders, not only the totals: one row per order on each side, matched by order ID. That gives me the orders only in mine, the orders only in theirs, and the orders in both with different amounts. I put an amount on each cause, and I stop when the causes add up to the $1,000 gap. Then I tell finance which number to use, and why."
+      },
+      {
+        "p": "**Key terms:** **reconcile** (make two numbers agree, or explain every difference between them), **definition** (the rule for what a number counts and what it leaves out), **source of truth** (the system that the company has agreed to trust for a number), **time zone** (a sale at 9 p.m. in New York is already on the next day in UTC, the time zone that many databases store)."
+      },
+      {
         "h": "Causes, and how each one looks",
+        "tier": "more",
         "table": {
           "head": [
             "Cause",
@@ -592,18 +613,41 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "h": "Say it in 60 seconds",
+        "tip": "**Your total is higher than the source system's. What could cause that, and how do you test it?** Higher usually means extra rows or a wider definition. The most common cause in SQL is a join that repeats rows: an order joined to a table with several rows per order is counted once for each of them. I test that by counting rows before and after each join, and by looking for order IDs that appear twice. Next, a wider definition: maybe I include tax, test accounts or canceled orders, and they do not. I rebuild my number with their rule and see whether the gap closes. Then the dates: if the extra orders all come from the first or last days of the month, we use different dates or time zones. Last, timing: if the gap shrinks when both are run now, one of them was pulled earlier."
+      },
+      {
+        "p": "**Key terms:** **fan-out** (a join that repeats rows, because several rows of one table match one row of the other), **grain** (what one row stands for), **test account** (a fake customer used for testing, which real numbers should leave out), **manual entry** (an amount typed into the books by hand, often with no order ID)."
+      },
+      {
         "h": "The query that does most of the work",
+        "tier": "more",
         "code": "with dash as (\n    select s.session_id, sum(f.amount) as dash_amount\n    from sessions s\n    join session_fees f on f.session_id = s.session_id\n    where s.started_on >= '2026-11-01' and s.started_on < '2026-12-01'\n    group by s.session_id\n),\nledger as (\n    select session_id, sum(amount) as ledger_amount\n    from ledger_entries\n    where posted_on >= '2026-11-01' and posted_on < '2026-12-01'\n    group by session_id\n)\nselect coalesce(d.session_id, l.session_id) as session_id,\n       d.dash_amount,\n       l.ledger_amount,\n       coalesce(d.dash_amount, 0) - coalesce(l.ledger_amount, 0) as gap\nfrom dash d\nfull outer join ledger l on l.session_id = d.session_id\nwhere coalesce(d.dash_amount, 0) <> coalesce(l.ledger_amount, 0)\norder by 1;"
       },
       {
         "p": "Total each side to one row per ID first. Otherwise the comparison itself repeats rows. The result is three lists: only in yours, only in theirs, and in both with different amounts. Each list usually has one cause."
       },
       {
+        "h": "Say it in 60 seconds",
+        "tip": "**How do you find, in SQL, which sessions explain the gap?** I bring each side to one row per session first. One CTE totals the dashboard's fees per session for November, and another totals the ledger entries per session. If I joined the raw rows instead, the comparison itself would repeat rows. Then I join the two with a full outer join, so that sessions on only one side are kept, with NULL on the other side. COALESCE turns that NULL into zero, and I keep only the rows where the two amounts differ. The result falls into three lists: only on the dashboard, only in the ledger, and on both with different amounts. Each list usually has one cause, so I read a few rows from each, name the cause, and total its amount."
+      },
+      {
+        "p": "**Key terms:** **CTE** (a named query in a `WITH` clause, used as one step of a longer query), **FULL OUTER JOIN** (keeps the rows of both tables, with NULL where one side has no match), **COALESCE** (returns the first of its values that is not NULL), **ledger entry** (one amount that finance has booked)."
+      },
+      {
         "h": "Show it as a bridge",
+        "tier": "more",
         "code": "Dashboard, November                       $26\nTake out a refund it missed      -6       $20\nAdd an October charge, paid Nov  +5       $25\nFinance, November                         $25"
       },
       {
         "p": "This gap is only $1, but it is made of $6 one way and $5 the other. Next month they may not cancel."
+      },
+      {
+        "h": "Say it in 60 seconds",
+        "tip": "**The meeting is in an hour, and you have not found every cause. What do you say?** I show what I know as a bridge, and I am clear about what I do not know yet. Something like this: the dashboard says $26 for November, and finance says $25. Two causes explain it. The dashboard missed a $6 refund, which takes it down to $20. And finance counts a $5 October charge that was paid in November, which brings it to $25. So the gap is only $1, but it is made of two bigger causes that happen to cancel, and next month they may not. For today's decision, use finance's number, because it is the one we have agreed to trust. What is still open is why the refund never reached the dashboard. I will have that by Thursday, and I will add a check so that it cannot happen quietly again."
+      },
+      {
+        "p": "**Key terms:** **bridge** (a list of steps from one number to the other, with an amount on each step), **offsetting causes** (two causes that push in opposite directions, so the gap looks smaller than the problem), **refund** (money paid back to a customer, which lowers revenue)."
       },
       {
         "h": "Weak answers",
@@ -660,19 +704,19 @@ window.GUIDE = (window.GUIDE || []).concat([
     "from": "bi-ae:ae-met",
     "sub": "Agree on what a number means, write it once, and let every tool use that one definition.",
     "summary": [
-      "A full definition says what counts, what is left out, which date, how it can be split, and who owns it.",
-      "A semantic layer keeps metrics and joins in one place. The tool is the easy part. Agreeing on the rules is the hard part.",
-      "For a rate, add up the top and the bottom first, and divide last.",
-      "Counts of different people and rates cannot be added up. Month-end balances can be added across stations, but not across months.",
-      "When two teams need two versions, give them two names."
+      "**A full definition** gives the plain meaning, the formula, what counts and what is left out, which date, how the number can be split, who owns it, and its known limits.",
+      "**Adding up:** fees, kWh and orders add up over everything. A balance at the end of a day adds up across stations, but not across days. Rates, shares and counts of different people do not add up at all.",
+      "**For a rate,** add up the top and the bottom first, and divide last. An average of the stations' rates is wrong when they sell different amounts.",
+      "**A semantic layer** keeps metrics and joins in one place, which every tool reads. The tool is the easy part. Agreeing on the rules is the hard part.",
+      "**When two teams need two versions,** give them two names. Test a definition on awkward cases before you build it."
     ],
     "blocks": [
       {
-        "h": "Why this comes up",
-        "p": "22 of 46 US postings we read ask for metric definitions, semantic models or a semantic layer, and 14 of the 25 BI ones do. Amazon lists \"visualization, metrics and reporting\" as a technical area."
+        "h": "What a full definition covers",
+        "tier": "more",
+        "p": "**Evidence:** 22 of 46 US postings we read ask for metric definitions, semantic models or a semantic layer, and 14 of the 25 BI ones do (our count). Amazon lists \"visualization, metrics and reporting\" as a technical area of its BI engineer interviews."
       },
       {
-        "h": "What a full definition covers",
         "table": {
           "head": [
             "Part",
@@ -715,7 +759,15 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "h": "Say it in 60 seconds",
+        "tip": "**How do you define a metric so that everyone uses it the same way?** I write the definition down before I build anything, and I get its owner to agree. Take revenue per kWh. The plain meaning: the average price a driver pays for a unit of energy. The formula: total fees divided by total kWh. What counts: energy, idle and session fees, before refunds. What is left out: test sessions. Which date: the start of the session, in the station's local time. How it can be split: by station, city, plan and month. Who owns it: finance, because they decide with it, while the data team owns the code. And its known limits: sessions with zero kWh add fees but no energy. Then I test it on awkward cases, such as a refund in the next month, and I write it once, in the semantic layer, so that every tool uses the same formula."
+      },
+      {
+        "p": "**Key terms:** **metric** (a number that the business tracks, with one agreed formula), **semantic layer** (one place that stores metrics, joins and their rules, which every tool reads instead of keeping its own copy), **metric owner** (the team that decides with the number and agrees to its rules), **dimension** (a field that you split a number by, such as station or month)."
+      },
+      {
         "h": "What you may add up",
+        "tier": "more",
         "table": {
           "head": [
             "Kind of number",
@@ -747,11 +799,21 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
-        "h": "A rate, with numbers",
-        "p": "Three stations earn $0.53, $0.43 and $0.40 per kWh. The average of these is $0.45. The real rate is $53 / 110 kWh = $0.48, because the stations do not sell the same amount."
+        "p": "**A rate, with numbers.** Three stations earn $0.53, $0.43 and $0.40 per kWh. The average of these is $0.45. The real rate is $53 / 110 kWh = $0.48, because the stations do not sell the same amount."
+      },
+      {
+        "h": "Say it in 60 seconds",
+        "tip": "**Why can't you average the stations' rates to get the company's rate?** Because the stations do not sell the same amount, and a plain average gives a small station the same weight as a big one. Say three stations earn $0.53, $0.43 and $0.40 per kWh. Their average is $0.45. But together they earned $53 on 110 kWh, so the real rate is $0.48. The rule for any rate, share or average: add up the top and the bottom first, and divide last. Two other kinds of numbers do not add up either. A balance at the end of a day, such as open tickets, adds up across stations but not across days, so for a month you take the last day. And counts of different people do not add up across groups, because one customer can be in two groups, so you count again from the detail rows."
+      },
+      {
+        "p": "**Key terms:** **additive** (a number that you can add up over every dimension, such as fees), **semi-additive** (one that you can add up over some dimensions but not over time, such as a balance), **non-additive** (one that you can never add up, such as a rate or a count of distinct customers), **weighted average** (an average in which each part counts by its size, which is what total over total gives you)."
       },
       {
         "h": "Where each tool keeps it",
+        "tier": "less",
+        "p": "**Evidence:** writing a tool's metric code comes up less than defining the metric well, unless the posting names the tool. The dbt exam guide does not mention dbt's Semantic Layer or metrics (we searched its text)."
+      },
+      {
         "table": {
           "head": [
             "Tool",
@@ -760,15 +822,15 @@ window.GUIDE = (window.GUIDE || []).concat([
           "rows": [
             [
               "Looker",
-              "A measure in a LookML view"
+              "A measure in a LookML view (LookML is Looker's modeling language)"
             ],
             [
               "Power BI",
-              "A DAX measure in the semantic model"
+              "A measure written in DAX, Power BI's formula language, in the semantic model"
             ],
             [
               "dbt",
-              "YAML next to the model, run by MetricFlow"
+              "YAML next to the model. MetricFlow, the engine behind dbt's Semantic Layer, writes the SQL"
             ],
             [
               "Snowflake",
@@ -776,7 +838,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             ],
             [
               "Databricks",
-              "A metric view in Unity Catalog"
+              "A metric view, registered in Unity Catalog, Databricks' catalog of tables and permissions"
             ]
           ]
         }
@@ -855,19 +917,20 @@ window.GUIDE = (window.GUIDE || []).concat([
     "from": "bi-ae:ae-dash",
     "sub": "Purpose first, then the number, then the message, then the design. Colors come last.",
     "summary": [
-      "Ask who uses it, what they decide with it, and how often.",
-      "Check that the main number is right, defined and dated before you talk about design.",
-      "The answer belongs at the top left, with something to compare it with.",
-      "Name the two or three changes that help the decision most, not twenty small ones.",
-      "Be ready to talk about a dashboard you built."
+      "**Go in this order:** purpose, trust, message, context, chart, color, access, speed. Colors come last.",
+      "**Purpose and trust first:** ask who uses it, what they decide with it, and how often. Check that the main number is right, defined and dated before you talk about design.",
+      "**The answer belongs at the top left,** with something to compare it with: a target, the change and the trend.",
+      "**Name the two or three changes** that help the decision most, not twenty small ones.",
+      "**Rules worth knowing:** lines for change over time, sorted bars to compare categories, no 3D charts, text contrast of at least 4.5 to 1, and never color as the only sign.",
+      "**Your own dashboard:** say why and for whom you built it, your design choices, what people can filter, where the data comes from, and what changed for its users."
     ],
     "blocks": [
       {
-        "h": "Why this comes up",
-        "p": "22 of the 25 BI postings we read name dashboards. Amazon's prep video tells BI engineers to be ready to talk about one they built. We found only a few reports of the exact exercise \"critique this dashboard\", so prepare both."
+        "h": "The order to go in (our advice)",
+        "tier": "more",
+        "p": "**Evidence:** 22 of the 25 BI postings we read name dashboards, and 11 of the 21 analytics engineer postings do (our count). We found only a few reports of the exact exercise, critiquing a dashboard, so prepare both it and a dashboard of your own."
       },
       {
-        "h": "The order to go in (our advice)",
         "table": {
           "head": [
             "Look at",
@@ -928,10 +991,18 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "h": "Say it in 60 seconds",
+        "tip": "**Here is one of our dashboards. What would you change?** Before I change anything: who uses it, what do they decide with it, and how often? Say it is the weekly operations review, which decides where to send a technician. Then trust: the main number has no definition and no refresh time, so I would add both, and check one total against the source. Then the message: the top left, where people look first, holds the logo and the filters. I would put the key number there, stations out of service, with last week and the target next to it, so that people can see whether it is good or bad. The pie chart with twelve slices would become sorted bars. And it shows status only in red and green, so I would add labels for people who cannot tell them apart. Those changes matter most. Colors and fonts can wait."
+      },
+      {
+        "p": "**Key terms:** **KPI** (key performance indicator: the main number that a team watches), **refresh time** (when the data was last loaded), **context** (what tells you whether a number is good or bad: a target, the change and the trend), **color vision deficiency** (trouble telling some colors apart, most often red and green)."
+      },
+      {
         "h": "Numbers and rules from official guidance",
+        "tier": "less",
         "ul": [
           "Line for change over time, bars to compare categories.",
-          "Bullet chart for progress against a goal.",
+          "A bullet chart (one bar, with a mark for the goal) for progress against a goal.",
           "Symbols of different size for totals on a map, colored areas for rates.",
           "No 3D charts. Fewer than 8 slices in a pie, if you use one at all.",
           "Two or three views on a Tableau dashboard. One screen without scrolling in Power BI, if you can.",
@@ -940,6 +1011,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Five things to say about a dashboard you built",
+        "tier": "more",
+        "p": "**Evidence:** Amazon's prep video tells BI engineers to be ready to talk about a dashboard they built. One published BI analyst exercise ends with a panel that asks how you present data to people who are not technical."
+      },
+      {
         "ol": [
           "Why you built it, and for whom.",
           "Which design choices you made.",
@@ -947,6 +1022,13 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Where the data comes from.",
           "What changed for the people who use it."
         ]
+      },
+      {
+        "h": "Say it in 60 seconds",
+        "tip": "**Tell me about a dashboard you built.** (A made-up example: tell your own.) I built a weekly dashboard for the operations managers of about forty charging stations, because every Monday they pulled numbers from three spreadsheets. The decision was where to send a technician. So the top left shows the stations out of service, against last week and the target, and below it a sorted bar chart of failed sessions by station. I kept it to one screen, with the details on a second page. Managers can filter by region and click a station to see its sessions. The data comes from the session logs through our dbt models, with tests on the keys and a check of the totals against the billing system. Afterward, the Monday meeting went from an hour to twenty minutes, and nobody used the spreadsheets again."
+      },
+      {
+        "p": "**Key terms:** **filter** (a control that limits the data shown, such as one region), **drill-down** (clicking a part of a chart to see the rows behind it), **adoption** (whether people really use the dashboard, and how often)."
       },
       {
         "h": "Weak answers",
@@ -1018,18 +1100,19 @@ window.GUIDE = (window.GUIDE || []).concat([
     "from": "bi-ae:ae-saas",
     "sub": "Recurring revenue, retention, and why finance's number differs from yours.",
     "summary": [
-      "Recurring revenue is a level, like a bank balance. Never add up twelve months of it.",
-      "Five movements explain the change: new, returning, expansion, contraction and churn. If you bill in several currencies, add a line for exchange rates.",
-      "Gross retention shows what you kept. Net retention adds upgrades. New customers are in neither.",
-      "Bookings, billings, cash and revenue can all be right in the same month and still differ."
+      "**Recurring revenue is a level,** like a bank balance. Never add up twelve months of it. A yearly plan of $1,200 is $100 in each month.",
+      "**Five movements explain the change** from one month to the next: new, returning, expansion, contraction and churn. If you bill in several currencies, add a line for exchange rates.",
+      "**Gross retention** shows what you kept from the customers you already had. **Net retention** adds their upgrades. New customers are in neither.",
+      "**Bookings** (signed), **billings** (invoiced), **cash** (collected) and **revenue** (earned) can all be right in the same month and still differ.",
+      "**Ask before you build:** do late payers count, do discounts and usage count, when does a cancellation count, and is a returning customer new?"
     ],
     "blocks": [
       {
-        "h": "Why this comes up",
-        "p": "Six of 46 postings we read name subscription or customer-value metrics, and 11 name finance teams or financial data. Learn this first if the company sells subscriptions, or if the job sits with finance."
+        "h": "One month, worked out",
+        "tier": "less",
+        "p": "**Evidence:** six of 46 postings we read name subscription or customer-value metrics, and 11 name finance teams or financial data (our count). Move this section to More important if the company sells subscriptions, or if the job sits with finance."
       },
       {
-        "h": "One month, worked out",
         "table": {
           "head": [
             "Line",
@@ -1071,7 +1154,15 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "h": "Say it in 60 seconds",
+        "tip": "**Recurring revenue grew 5% last month. Is the business healthy?** Maybe, but the total alone cannot tell me. I would split the change into its movements. Say we started the month at $100,000. New customers added $8,000, and upgrades added $5,000. Downgrades took away $2,000, and customers who left took $6,000. We ended at $105,000, which is the 5%. Now look only at the customers we already had. Gross retention, what we kept before upgrades, is 92%. Net retention, with upgrades, is 97%. So existing customers shrank by 3%, and new sales are hiding it. That is what I would want leadership to hear. Next I would look at who left, and whether it is one plan or one kind of customer, because new sales cannot cover a leak like that for long."
+      },
+      {
+        "p": "**Key terms:** **MRR** (monthly recurring revenue: what subscriptions bring in each month), **churn** (recurring revenue lost from customers who leave), **expansion** and **contraction** (customers you already had paying more or less), **gross retention** (the share of last month's recurring revenue that you kept, after downgrades and churn but without upgrades), **net retention** (the same share with upgrades added)."
+      },
+      {
         "h": "How to build it",
+        "tier": "less",
         "ol": [
           "One row per customer and month, with that customer's recurring revenue.",
           "A yearly plan is divided by 12. Taxes and one-time fees stay out.",
@@ -1081,6 +1172,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Four words that people mix up",
+        "tier": "less",
         "table": {
           "head": [
             "Word",
@@ -1113,6 +1205,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Ask before you build",
+        "tier": "less",
         "ul": [
           "Do late payers count as active? Stripe counts them until the subscription is canceled or marked unpaid.",
           "Do discounts lower recurring revenue? Does usage count?",

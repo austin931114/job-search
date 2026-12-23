@@ -490,5 +490,35 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "se-fde:coachability"
     ]
+  },
+  {
+    "id": "partner-solutions-architect",
+    "term": "Partner solutions architect",
+    "full": "",
+    "topic": "seloop",
+    "match": [
+      "partner solutions architect",
+      "partner solutions architects",
+      "partner architect",
+      "partner architects"
+    ],
+    "short": "A technical advisor who works with partner companies, such as consulting firms and software makers that build on the product, more than with buyers.",
+    "more": "You help the partner's engineers build on the product, and help the partner sell what it builds to its own customers. A partner manager owns the business side of the relationship.",
+    "ex": "A consulting firm wants to offer moves to your database. You review its first design, run a workshop for its engineers, and join its first call with a customer.",
+    "vs": "A solutions engineer helps one buyer decide. A partner solutions architect helps a partner build and sell, for many buyers.",
+    "test": "Say in one sentence who your customer is in this job: the partner's engineers and sellers, not the buyer.",
+    "see": [
+      "solutions-engineer",
+      "solutions-architect"
+    ],
+    "topics": [
+      "seloop"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "se-fde:partner-solutions-architect"
+    ]
   }
 ]);

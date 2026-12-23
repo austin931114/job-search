@@ -682,7 +682,7 @@
       terms: ["workshop"],
       see: "support#t-r-learn",
       what: "You explain one technical idea to someone who does not know it. It is short, but it shows the daily work: finding the right level, and noticing when the other person is lost.",
-      why: "As a round of its own it is rare: none of the 20 solutions engineer loops that print their steps has one. [[tally_se]] As a question it does come up. One hiring guide has it as a standard question and calls it a small version of the whole job. [[quota]] GitLab says it may ask you to explain technical ideas at different levels. [[gl_peer]] Sauna has it in the first call for forward deployed engineers. [[sauna]] Move it up for enablement jobs, where a teaching session is in 4 of 12 sources. See Product enablement engineer. [[tally_fde]]",
+      why: "As a round of its own it is rare: none of the 20 solutions engineer loops that print their steps has one. [[tally_se]] As a question it does come up. One hiring guide has it as a standard question and calls it a small version of the whole job. [[quota]] GitLab says it may ask you to explain technical ideas at different levels. [[gl_peer]] Sauna has it in the first call for forward deployed engineers. [[sauna]] Move it up for enablement jobs, where a teaching session is in 4 of 12 sources. [[tally_fde]] See Product enablement engineer.",
       table: {
         head: ["Listener", "What a database index is"],
         rows: [

@@ -71,7 +71,7 @@ window.ROLES.push({
     },
     {
       "id": "credit",
-      "name": "Mortgage credit risk",
+      "name": "Credit and fraud risk",
       "tier": "less",
       "minutes": 60,
       "guide": "ana-credit",

@@ -317,5 +317,191 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "pm-prep:cost-10"
     ]
+  },
+  {
+    "id": "cost-11",
+    "t": "cost",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "During a site walk, the owner's representative asks the electrical foreman to add 40 floor outlets. Nobody has priced the work yet. What should project controls do first?",
+    "o": [
+      "Wait for the subcontractor's price before recording anything",
+      "Log a change event now, so the exposure shows",
+      "Bill the owner for the outlets in this month's pay application",
+      "Add the cost of the outlets to the original budget of the electrical cost code"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Log the potential change at once, before it is priced, so the exposure shows in the forecast. Then get the price, check it against the contract and for time, submit it to the owner, and bill only after a change order is signed.",
+    "w": [
+      "Until it is logged, nobody sees the exposure, and the forecast is too low. The price can be added later.",
+      "",
+      "Extra work is billed only after a signed change order. Billing it now would be overbilling.",
+      "The original budget does not change. A signed change order is added as an approved change, which gives the revised budget."
+    ],
+    "s": "https://support.procore.com/products/online/user-guide/project-level/rfi",
+    "from": [
+      "pm-controls-2026-12-23:cost-11"
+    ]
+  },
+  {
+    "id": "cost-12",
+    "t": "cost",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A cost code has a revised budget of $800,000. Actual cost to date is $520,000, and the crew estimates the remaining work at $360,000. What are the estimate at completion (EAC) and the variance?",
+    "o": [
+      "EAC $880,000, variance -$80,000",
+      "EAC $800,000, variance $0",
+      "EAC $520,000, variance +$280,000",
+      "EAC $360,000, variance +$440,000"
+    ],
+    "a": [
+      0
+    ],
+    "e": "EAC = actual cost to date + cost to complete = 520,000 + 360,000 = $880,000. Variance = revised budget - EAC = 800,000 - 880,000 = -$80,000, an overrun. The budget left over, $280,000, is not the cost to complete.",
+    "w": [
+      "",
+      "This assumes the job finishes on budget. The crew's estimate says the remaining work costs more than the budget left over.",
+      "This uses the actual cost alone and leaves out the work still to do.",
+      "The cost to complete covers only the remaining work, not the whole job."
+    ],
+    "s": "https://www.gao.gov/assets/gao-20-195g.pdf",
+    "from": [
+      "pm-controls-2026-12-23:cost-12"
+    ]
+  },
+  {
+    "id": "cost-13",
+    "t": "cost",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "Which of these costs in an office move program is most likely a capital expenditure?",
+    "o": [
+      "The monthly rent for the new floor",
+      "The fit-out of the new floor",
+      "A yearly subscription for the meeting room booking software",
+      "Repairing a broken door closer in the old office"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A fit-out builds something that lasts more than a year, so it is usually recorded as an asset and depreciated. Rent and subscriptions are operating expenses of the period, and a repair that only keeps an asset working is generally an expense right away. The accounting team's policy decides the edge cases.",
+    "w": [
+      "Rent is the cost of using the space in the current period, so it is an operating expense.",
+      "",
+      "A yearly subscription is a cost of the current period. Software has edge cases, so ask the accounting team.",
+      "A repair that only keeps an asset working is generally deducted at once under IRS Publication 946."
+    ],
+    "s": "https://www.irs.gov/publications/p946",
+    "from": [
+      "pm-controls-2026-12-23:cost-13"
+    ]
+  },
+  {
+    "id": "cost-14",
+    "t": "cost",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A contractor finished $45,000 of cabling in June, and its invoice will arrive in July. At the June close, what should June's actual cost show for this work?",
+    "o": [
+      "Nothing until the invoice arrives in July",
+      "$45,000, recorded as an accrual",
+      "$22,500 now and $22,500 in July",
+      "$45,000 in July only, when the invoice is paid"
+    ],
+    "a": [
+      1
+    ],
+    "e": "An accrual records a cost when the work is done, even if the invoice comes later, so June's report shows the real cost of June's work.",
+    "w": [
+      "Waiting for the invoice makes June's actual cost $45,000 too low.",
+      "",
+      "All of the work was done in June, so all of its cost belongs to June. Splitting it has no basis.",
+      "The month of the cost follows the work done, not the date of payment."
+    ],
+    "s": "https://en.wikipedia.org/wiki/Accrual",
+    "from": [
+      "pm-controls-2026-12-23:cost-14"
+    ]
+  },
+  {
+    "id": "cost-15",
+    "t": "cost",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A subcontractor's project manager needs to work on RFIs but must not see the budget. What is the best way to set this up in Procore?",
+    "o": [
+      "Give them Admin on the project, so they can reach every tool they might need",
+      "A permissions template with Standard on RFIs and None on the budget",
+      "Make them a company-level administrator and ask them not to open the budget",
+      "Give them Read Only on all tools and do their RFI work for them"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Procore sets access per tool through permissions templates, with the levels None, Read Only, Standard and Admin. Give the least access the work needs: Standard on RFIs and None on the budget. Build it as a template for that role, so everyone in the role gets the same access.",
+    "w": [
+      "Admin on the project opens every tool, including the budget. Procore advises giving only the access the work needs.",
+      "",
+      "A company administrator has Admin on all company tools. Asking someone not to look is not access control.",
+      "Read Only on every tool still shows them the budget, and doing their RFI work moves it to you."
+    ],
+    "s": "https://support.procore.com/faq/what-are-permissions-in-procore-and-how-do-they-work",
+    "from": [
+      "pm-controls-2026-12-23:cost-15"
+    ]
+  },
+  {
+    "id": "cost-16",
+    "t": "cost",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A superintendent has Standard access to the Directory tool and now needs to add new users to the project directory. Nothing else should change. What do you do?",
+    "o": [
+      "Give them Admin on the Directory tool",
+      "Add a granular permission for that one action",
+      "Make them a company-level Procore administrator",
+      "Add the users yourself every time they ask"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A granular permission adds one action to a Read Only or Standard user without making that person an admin. Procore advises giving only the access the work needs. If others in the same role need it too, add it to their template.",
+    "w": [
+      "Admin on the tool gives far more than the one action, which breaks the least access rule.",
+      "",
+      "A company administrator has Admin on all company tools, far more than the task needs.",
+      "This works, but it makes you a bottleneck, and the permission system is built for this case."
+    ],
+    "s": "https://support.procore.com/faq/what-are-permissions-in-procore-and-how-do-they-work",
+    "from": [
+      "pm-controls-2026-12-23:cost-16"
+    ]
   }
 ]);

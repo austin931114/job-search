@@ -814,6 +814,233 @@
       s: "ac_cursor ac_sierra"
     },
     {
+      id: "junior",
+      group: "similar",
+      imp: "less",
+      title: "Associate or junior solutions engineer",
+      terms: ["mock-demo", "coachability", "recruiter-screen", "panel-interview"],
+      see: "support#t-r-learn support#t-g-fail",
+      what: "An entry-level job on a solutions engineering team. In Talkdesk's associate posting, you support the team and work with account executives on discovery, demos and technical documents. [[talkdesk_job]] The loop is lighter on technical depth, but the demo to a panel stays.",
+      why: "None of the 5 junior employers whose postings we read prints its steps. Reports exist for 2 employers, Talkdesk and Salesforce. Both had a recruiter, a hiring manager, and a demo or case for a panel, with a current solutions engineer to help you prepare. Neither had a coding or design round. [[tally_se]] Talkdesk's own page gives the general order for many roles: a recruiter, the manager and the team, then a challenge or a panel. [[talkdesk]] The evidence is thin, and part of the Salesforce reports is from 2017 and 2018, so it stays Less important. The rounds are those of a solutions engineer loop, only lighter.",
+      table: {
+        head: ["Step", "What reports show", "Employers, of 2"],
+        rows: [
+          ["Recruiter call", "Why you want the job, and whether you know what it is", "2"],
+          ["Hiring manager", "About an hour on your background", "2"],
+          ["Demo or case for a panel", "Set up the product and demo it for a made-up customer's problems, or present a case with a demo", "2"],
+          ["Help before the panel", "A current solutions engineer helps you prepare, sometimes with a dry run and feedback", "2"],
+          ["Coding or design", "None reported", "0"]
+        ]
+      },
+      more: [
+        "**What is lighter, and what is not.** No report has a coding or design round, and more of the questions are about why you want the job and how fast you learn. [[tally_se]] The demo is not lighter. It is the main round, so practice it as in The mock demo.",
+        "**Use the help they offer.** Take every prep call, show a draft early, and change it after the feedback. A published scorecard calls coachability the best single sign of later success. [[scorecard]] Asking for the dry run, and using it, is part of the test.",
+        "**It can take long.** Reports put Talkdesk's process at four weeks to more than two months. [[tally_se]]"
+      ],
+      breaks: [
+        "Treating the dry run as a formality. How you use the feedback is part of what they judge.",
+        "A demo of every feature, instead of the two or three problems of the made-up customer.",
+        "Not knowing what the job is. Be able to say what a solutions engineer does in a week, and how that differs from the account executive's work.",
+        "Claiming depth that you do not have. At this level they expect you to learn, so say what you learned and how."
+      ],
+      checks: [
+        "Learn the product before the panel. If they give you a test account or a case, use it every day that week.",
+        "Practice a 20-minute demo built on three problems of a made-up customer, with questions at the start and a next step at the end.",
+        "Prepare one story about learning something fast for a deadline, and one about feedback that changed your work.",
+        "If nobody offers a dry run, ask for one."
+      ],
+      next: [
+        { q: "\"You have no sales experience.\"", a: "Agree, and give the nearest thing: a time you explained a tool to its users, or ran a session for a team. Then say how you are learning the sales side." },
+        { q: "\"What did you change after the dry run?\"", a: "Name one change and why. \"My opening was a list of features. I changed it to the customer's three problems.\"" }
+      ],
+      q: "You have used the product for one week, and the panel knows it far better than you. How do you run the demo?",
+      a: "\"Before I show anything, may I check what I understood about your team?\" Then I say the three problems from the case back to them, and I ask which one costs them most. That takes two minutes, and it tells me where to start. I don't try to show everything. I've used the product for a week, so I chose the three parts that fit their problems, and I practiced those until I could do them without thinking. For each one I say the problem first, then show it, then say what changes for them. \"Today your agents type every call note by hand. Here the note is written for them, and they only check it.\" If someone asks about a part that I haven't learned yet, I say so. \"I haven't used that yet. I'll find out and send it to you today.\" At the end I ask what they'd want to see next time, and who else should see it. Then I stop on time. In my dry run, the solutions engineer who helped me said that my opening was too long, so I cut it to one minute.",
+      basis: "sample",
+      s: "tally_se talkdesk scorecard"
+    },
+    {
+      id: "partner",
+      group: "similar",
+      imp: "less",
+      title: "Partner solutions architect",
+      terms: ["partner-solutions-architect", "interview-loop", "star-method"],
+      see: "design#t-apidesign design#t-clouds support#t-y-stories",
+      what: "You work with partner companies, such as consulting firms and software makers that build on the product, more than with buyers. You advise their engineers on how to build, and help them sell it. At AWS, partner teams own the strategy, recruiting, development and growth of partners. [[aws_psa]] Shopify's partner architect advises tax and cross-border partners during their builds, without necessarily doing the build, and keeps them on a timeline to adoption. [[shopify_psa]]",
+      why: "Only 2 of the 24 partner employers in our pull print their steps: Databricks, in 1 of its 4 partner postings, and Glean. Shopify prints them on its own posting. None of these sources, and no report, has a mock discovery call or a demo to a buyer. [[tally_se]] The split at AWS rests on one reply from 2022. [[c_awspsa]] So it stays Less important. When you apply for this title, treat it as More important.",
+      table: {
+        head: ["Employer", "What is printed or reported"],
+        rows: [
+          ["Databricks, senior partner architect, printed", "Recruiter, hiring manager, design and architecture, live coding, a presentation, then references. The posting adds a platform build during the interviews [[dbx_partner]]"],
+          ["Shopify, printed", "A Life Story talk about the themes of your career, an online assessment, then a craft assessment. The craft interviews may include technical deep dives, a design critique, exploring data with SQL, and solving a problem together [[shopify_psa]]"],
+          ["AWS, reported", "Mostly the Leadership Principles, with one design round. One reply in a 2022 thread put it at about 80% behavioral and 20% technical [[c_awspsa]]"],
+          ["Glean, printed", "A short exercise or talk about AI, as in all 12 of its solutions postings [[glean tally_se]]"]
+        ]
+      },
+      more: [
+        "**Our advice: two things replace the buyer demo.** One deep story about advising another company's engineers on an integration that you did not own, and one architecture that you can draw and defend. [[tally_se]]",
+        "**The technical bar does not drop.** Databricks keeps design and live coding for its partner architects. [[dbx_partner]] Shopify may ask you to explore a dataset with SQL. [[shopify_psa]]",
+        "**Half of the job is selling with the partner.** A former AWS partner architect in the same thread says that success depends on explaining technical ideas, on working with a partner manager toward goals for what the partner uses and what it sells on, and on building the relationship. [[c_awspsa]]",
+        "**At AWS, the Leadership Principles carry most of the loop.** Delivery consultant says how they are asked, and Behavioral questions says how to build the stories."
+      ],
+      breaks: [
+        "Running a buyer demo. The partner already knows the product. They want to know how to build on it, and how to sell it.",
+        "Stories where you did all the work yourself. Here other companies' engineers do the building, so show how you advised them and cleared the way.",
+        "Dropping the technical depth because the job sounds like relationships. Databricks still has you design and code. [[dbx_partner]]",
+        "At AWS, too few stories. Expect most of the loop to be about the Leadership Principles. [[c_awspsa]]"
+      ],
+      checks: [
+        "Draw one architecture of something that you built or advised on, with two choices that you made and one that you turned down.",
+        "Prepare one story about getting another team or company to adopt something by a date.",
+        "For Shopify, prepare the Life Story: the main decisions of your career, what each one taught you, and why this job comes next. [[shopify_psa]]",
+        "Read the employer's partner program page, so that you know which kinds of partner the job serves."
+      ],
+      next: [
+        { q: "\"The partner's engineers want to build it their own way.\"", a: "Ask what their way solves for them. If it works and is safe, let them. If it will break at scale, show them the case where it breaks, with numbers." },
+        { q: "\"How do you measure success with a partner?\"", a: "By what they build and sell: integrations that go live, customers who use them, and deals that the partner brings in." }
+      ],
+      q: "A partner has built an integration with our product, but none of their customers use it. What do you do?",
+      a: "First I find out where it stops. I ask the partner's team to show me the integration the way a customer would see it, from the setup to the first result. Often the build works, but the setup takes an engineer a whole day, so their salespeople never offer it. Then I look at their side of the deal. Does their sales team know when to bring it up, and what to say? Do they have a reason to sell it? I agree on one goal with them and with our partner manager, such as three customers using it by the end of the quarter. My part is technical: a shorter setup, a guide that their support team can follow, and one practice call with their best salesperson. Their part is to name the first three customers. After a month we look at it together. If nothing has moved, I ask them plainly whether this integration matters to them, because my time may help more with another partner.",
+      basis: "sample",
+      s: "tally_se dbx_partner shopify_psa"
+    },
+    {
+      id: "integration",
+      group: "similar",
+      imp: "more",
+      title: "Integration engineer",
+      terms: ["rest-api", "oauth-2", "webhook", "rate-limit", "pagination", "take-home"],
+      see: "design#t-webhooks design#t-idempotency web#t-web-oauth web#t-sdk-retry",
+      what: "You connect the product to the customer's other systems through their APIs. You read the documentation, build the connection, handle errors and limits, and explain it. Most of these interviews ask you to build one.",
+      why: "5 of the 7 integration employers with reports had a build against an API, at home or live: Blend, Heidi Health, Stripe, InsideTrack and Unqork. Four more reports without an employer's name describe the same. [[tally_fde]] All of this comes from short excerpts of reviews, and the title is not confirmed at three of the employers.",
+      table: {
+        head: ["Step", "What reports show", "Employers, of 7"],
+        rows: [
+          ["A build against an API, at home or live", "A take-home integration challenge after a screen. A small API in Python from given endpoints. A case shown with a working demo on the employer's own API. One take-home needed more than 16 hours of training first", "5"],
+          ["Recruiter or first screen", "A phone call", "3"],
+          ["A presentation or demo of what you built", "Show it, then take questions", "2"],
+          ["API basics, sign-in and access", "Questions on how an API checks who is calling and what they may do", "1"],
+          ["An online test", "A step to weed people out", "1"],
+          ["SQL, Excel, a mock call or a trial day", "None reported", "0"]
+        ]
+      },
+      more: [
+        "**What the job adds.** Postings and prep pages name rate limits, written messages to the client and troubleshooting, but no report with an employer's name tests them yet. One take-home without a name was mostly emails to a client. [[tally_fde]] Learn them for the job, after the build.",
+        "**Feedback is rare.** Four integration candidates got no offer and no reason. [[tally_fde]] Silence says little about your work.",
+        "**Health care jobs** may use HL7, a standard for health care messages, as one take-home did. [[tally_fde]] Learn it only if the posting names it."
+      ],
+      breaks: [
+        "Coding before reading how the API signs you in, splits results into pages, and limits requests.",
+        "Code that works for the first page and the first try only.",
+        "No count or log of what failed, so nobody can tell what was skipped.",
+        "A demo that shows the code but not the result for the customer."
+      ],
+      checks: [
+        "Build one small integration at home: read from a public API with a key, page through the results, retry after a 429, and write the rows to a file. Time it.",
+        "Be able to say how an API checks who is calling: an API key, a bearer token, OAuth 2.0.",
+        "Practice a 10-minute walkthrough of your build: what it does, one choice that you made, and what you would add with another day.",
+        "Write the short message that you would send the customer when their side returns errors."
+      ],
+      next: [
+        { q: "\"The API allows 100 requests a minute, and you need 50,000 records.\"", a: "Ask for the largest page size first. Then spread the calls over time, read the limit headers, and wait as long as a 429 says before you try again." },
+        { q: "\"What if the same webhook arrives twice?\"", a: "Keep the event's id, and skip one that you have already handled. Then twice has the same effect as once." }
+      ],
+      q: "You get the documentation of an API that you have never used, and two hours to load its orders into our system. How do you go about it?",
+      a: "I spend the first fifteen minutes reading, not typing. I look for four things: how I sign in, how the results are split into pages, what the limits are, and what an error looks like. Then I make one call by hand, with a tool like curl, and look at one real order. The field names in the documentation and in the data are not always the same. Next I write the smallest version: one page of orders, mapped to our fields, and saved. I run it and count. Then I add the pages, and I stop when the API says that there are no more. After that come the errors. If I get a 429, I wait as long as the API asks and try again. If a single order is broken, I write it to a list of failures and go on, so that one bad row doesn't stop the whole load. At the end I compare three counts: how many orders the API reported, how many I saved, and how many failed, each with its reason. In the last ten minutes I write down how to run it, and what I'd add next, such as loading only the new orders.",
+      basis: "know",
+      s: "tally_fde"
+    },
+    {
+      id: "delivery",
+      group: "similar",
+      imp: "more",
+      title: "Delivery consultant",
+      terms: ["professional-services", "statement-of-work", "star-method", "bar-raiser", "interview-loop", "work-style-assessment"],
+      see: "support#t-y-stories design#t-clouds design#t-basics",
+      what: "You deliver paid projects for customers, such as migrations, builds and training, under a statement of work. At AWS the team is called Professional Services, or ProServe, and its interviews follow Amazon's steps. At software companies the job is close to implementation.",
+      why: "Of 9 ProServe reports with a link, 7 had Leadership Principle questions, 6 a phone screen that mixed cloud basics with the principles, 4 a loop of 4 or 5 interviews, and 4 some coding. Only 2 of the 9 are from 2024 to 2026. [[tally_fde]] AWS itself prints the assessments, the phone interview and the loop, and tells every candidate to prepare stories for the principles. [[aws_hire]] At software companies, 3 of 4 similar delivery jobs have a case study that you present. [[tally_fde]]",
+      table: {
+        head: ["Step at AWS", "What it is", "How common"],
+        rows: [
+          ["Online assessments", "A work style test of 10 to 20 minutes and a work sample of 20 to 60 minutes [[aws_hire]]", "Printed by AWS, and in 2 of 9 reports"],
+          ["Phone screen", "About an hour that mixes cloud basics and your own tools with the Leadership Principles", "6 of 9 reports"],
+          ["The loop", "4 or 5 interviews of about an hour, 5 to 7 hours in all, with a bar raiser from outside the team [[aws_hire]]", "4 of 9 reports"],
+          ["Leadership Principles", "True stories in STAR form, with follow-up questions on the details", "7 of 9 reports"],
+          ["Some coding", "One medium problem, or an online coding exam. 3 of the 9 say that there was no LeetCode", "4 of 9 reports"]
+        ]
+      },
+      more: [
+        "**The principles.** Amazon lists 16 Leadership Principles. [[amz_lp]] Its page on the loop says that each interviewer looks at different aspects of you. [[amz_loop]] AWS recruiters say that the principles are judged at every role and level. They advise one story for each principle, with data, and name rambling and reading from notes as mistakes. [[aws_rec]] Behavioral questions says how to build the stories.",
+        "**What no report has.** None of the 9 names SageMaker or Bedrock as a topic, although machine learning postings in ProServe ask for hands-on skill with them. None has the 10-minute presentation that one prep site claims. [[tally_fde aws_proml]] So learn the services for the job, and tell your own project in depth for the interview.",
+        "**Feedback is rare.** Recruiters often say that Amazon gives none. The one stated reason in these reports, from 2021, was stories with too little data to decide. [[tally_fde]]",
+        "**At software companies.** A case study that you present is the usual round: 60 minutes at one employer, and a take-home case about a made-up client at another. [[tally_fde]] Practice it as in Implementation and onboarding."
+      ],
+      breaks: [
+        "Stories without numbers. The one stated reason for a no in these reports was too little data. [[tally_fde]]",
+        "Rambling, or reading from notes. AWS recruiters name both. [[aws_rec]]",
+        "One thin story stretched over several principles. The follow-up questions dig into the details.",
+        "Listing services that you have not used. Depth on your own tools and projects carries the phone screen."
+      ],
+      checks: [
+        "Write one true story for each principle in STAR form, with a number in the result. Include failures, as AWS asks. [[aws_hire]]",
+        "Practice the phone screen: explain compute, storage, networks and access on AWS in plain words, then walk through one project of your own.",
+        "Do the work styles drill on this site, and one timed work sample.",
+        "Tell one machine learning or AI project from start to end: the data, the model or service, how you checked it, and what it cost."
+      ],
+      next: [
+        { q: "\"Tell me what you did, not the team.\"", a: "Say \"I\", name your own decision, and then the number that it moved." },
+        { q: "\"What would you do differently?\"", a: "Name one real thing, and what you changed in your next project because of it." }
+      ],
+      q: "Halfway through a fixed-price project, the customer asks for a feature that is not in the statement of work. What do you do?",
+      a: "I don't say no on the call, and I don't say yes. First I make sure that I understand it. \"What would this let your team do?\" Sometimes it's already possible with what we're building, and a short demo settles it. If it's new work, I check it against the statement of work, which says what we deliver and how it's accepted. Then I write down what it would take: the days, what it would push back, and the risk to the go-live date. I take that to my project manager the same day, because a change to scope and price is agreed with the customer, not by me alone. Then we give the customer two honest choices. We add it as a change to the contract, with more days or a new date. Or we finish what we agreed, go live on time, and plan the feature as the next phase. I say which one I'd pick, and why. Often the customer chooses the second, once they see the date. What I never do is build it quietly. Unplanned work is how fixed-price projects end late, and then nobody trusts the next estimate.",
+      basis: "sample",
+      s: "aws_hire aws_rec tally_fde"
+    },
+    {
+      id: "enablement",
+      group: "similar",
+      imp: "more",
+      title: "Product enablement engineer",
+      terms: ["workshop", "demo-environment", "workflow-or-agent", "ai-agent"],
+      see: "design#t-agents support#t-r-learn devops#t-ai",
+      what: "You teach sales and support teams how the product works, and build what helps them learn it: training, demos, quizzes and small tools. One posting for this title includes building quizzes and practical exercises to check that salespeople are ready. [[ovh]] AI enablement titles add building AI or low-code flows for other teams.",
+      why: "We found no report for the two enablement postings that we looked at. In 12 reports and sources for similar enablement jobs, a teaching session is in 4, and building an AI or low-code flow and then explaining it is in 4. [[tally_fde]] Nearly all of these are short excerpts of reviews, so the counts are rough. These interviews look more like teaching and small builds than like forward deployed rounds.",
+      table: {
+        head: ["What they ask you to do", "Sources, of 12", "What it looks like"],
+        rows: [
+          ["Teach", "4", "A short teaching session or training presentation, such as 15 minutes on a topic that you choose"],
+          ["Build, then explain", "4", "A simple AI flow in a low-code tool such as Make or n8n, an AI sales agent built at home, or a talk about a prompt sent ahead"],
+          ["Plan the training", "2", "How you would measure training, grow it, or design a workshop"],
+          ["A technical test", "1", "An online SQL test"],
+          ["Walk through your own build", "1", "The talk starts from your code, and from how you used AI in it"]
+        ]
+      },
+      more: [
+        "**Keep the teaching topic small.** After one 15-minute session, the advice was to choose a narrow topic. [[tally_fde]] For explaining one idea at three levels, see Teach me something in three minutes.",
+        "**Low-code** means building by connecting ready-made blocks, with little code. Make, n8n and Zapier are examples. A first flow might read a form, ask a model to sort it, and send it to the right team.",
+        "**Copilot Studio.** One AI enablement posting names Microsoft's Copilot Studio, and governing how it is used. No report tests it, so learn it only if your posting names it. [[tally_fde]]"
+      ],
+      breaks: [
+        "A teaching session that tries to cover the whole product in 15 minutes.",
+        "Slides with no exercise. They want to see that the learners can do something at the end.",
+        "A build that works on your machine, but that you cannot explain step by step.",
+        "No answer to \"How would you know that the training worked?\""
+      ],
+      checks: [
+        "Prepare a 15-minute session on one small task in a product that you know: one goal, one demo, one short exercise, and one question at the end to check that it worked.",
+        "Build one small AI flow in a low-code tool, such as a form that a model sorts and sends on. Explain each step, and where it can go wrong.",
+        "Have an answer on measuring training: what the learners can do afterwards, and a number from their work, such as fewer questions to support.",
+        "Write five quiz questions for salespeople about one feature, with the wrong answers that they really give."
+      ],
+      next: [
+        { q: "\"The salespeople don't come to your training.\"", a: "Ask their manager what they struggle with this month. Teach exactly that in 15 minutes, inside a meeting that they already have." },
+        { q: "\"The product changes every month. How do you keep the training current?\"", a: "Keep each piece short and tied to one feature, with an owner and a date to check it. Then a change replaces one piece, not the whole course." }
+      ],
+      q: "Teach us something in 15 minutes. What would you choose, and how would you run it?",
+      a: "I'd choose one small task that the listeners will do this week, not the whole product. Say it's how to set up a rule that sends urgent tickets to the right team. I'd start with why it matters, in one minute: \"Last month urgent tickets waited two hours on average, because nobody saw them.\" Then I'd show it once, slowly, and say each click out loud. Then they do it themselves in a test account, while I watch and help. That's the main part, about eight minutes. Next I'd show the one mistake that people make most, and how to spot it. At the end I'd ask one question that shows whether it worked: \"A ticket from your biggest customer comes in at night. Where does it go?\" If two people get it wrong, I know what to fix in the next session. I'd also leave a one-page sheet with the steps, because nobody remembers clicks a day later. Fifteen minutes is short, so I'd practice it twice with a timer, and cut whatever didn't fit.",
+      basis: "sample",
+      s: "tally_fde"
+    },
+    {
       id: "ask",
       group: "end",
       imp: "more",
