@@ -13,6 +13,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "when": "40 minutes, out loud",
     "tag": "<span class=\"tag src-amazon\">Verified</span>",
     "sources": 25,
+    "drill": true,
     "html": `
       <div class="card">
         <div class="callout">
@@ -29,7 +30,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">How to use a chain: say the 60-second answer out loud. Then read each follow-up question, answer it out loud, and only then open it. Each follow-up goes one step deeper, the way an interviewer keeps asking. These chains cover only what is special to AWS. For the general parts of the path, see <a href="interview.html?guide=network#t-open">What happens when you open a website</a>, <a href="interview.html?guide=network#t-handshake">The TCP handshake</a> and <a href="interview.html?guide=network#t-tcpudp">TCP and UDP</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">Route tables and the longest prefix <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> Routing sits under every case where something can't be reached. Only 1 of the counted Amazon support interview reports names the VPC, but the reports are short summaries, and a low count does not show that a topic is untested.</p>
         <div class="callout">
@@ -65,7 +66,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/vpc/latest/userguide/route-tables-priority.html" target="_blank" rel="noopener">AWS, route priority</a>, <a href="https://docs.aws.amazon.com/vpc/latest/userguide/RouteTables.html" target="_blank" rel="noopener">AWS, route table concepts</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Route.html" target="_blank" rel="noopener">AWS, the Route fields Origin and State</a>, <a href="https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-route-priority.html" target="_blank" rel="noopener">AWS, VPN route priority</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">Security groups against network ACLs <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> 1 counted report asks about stateful and stateless firewalls, and none names security groups against network ACLs. But every reachability case on AWS passes these two filters, so a question about a timeout leads to them.</p>
         <div class="callout">
@@ -97,7 +98,7 @@ Recv-Q  Send-Q  Local Address:Port  Peer Address:Port
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html" target="_blank" rel="noopener">AWS, security group connection tracking</a>, <a href="https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html" target="_blank" rel="noopener">AWS, network ACL rules and ephemeral ports</a>, <a href="https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html" target="_blank" rel="noopener">AWS, flow log record examples</a>, <a href="https://docs.kernel.org/networking/ip-sysctl.html" target="_blank" rel="noopener">Linux kernel, ip_local_port_range</a>, <a href="https://man7.org/linux/man-pages/man8/ss.8.html" target="_blank" rel="noopener">ss(8)</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">A private subnet can't download patches <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> 1 counted report asks about NAT, and a 2025 guide to the first technical round asks why an instance in a private subnet can reach the internet at all. This chain is the AWS form of that question.</p>
         <div class="callout">
@@ -129,7 +130,7 @@ $ ping -c 2 -s 10000 example.com   # no replies through a NAT gateway</pre>
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-troubleshooting.html" target="_blank" rel="noopener">AWS, NAT gateway troubleshooting</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html" target="_blank" rel="noopener">AWS, security group rules for ping</a>, <a href="https://man7.org/linux/man-pages/man8/traceroute.8.html" target="_blank" rel="noopener">traceroute(8)</a>, <a href="https://man7.org/linux/man-pages/man8/ping.8.html" target="_blank" rel="noopener">ping(8)</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">Internet gateway and public addresses <span class="tier tier-less">Less important</span></h3>
         <p class="small muted"><b>Less important.</b> No counted report asks it in this form, and <a href="interview.html?guide=network#t-igw">Internet gateway</a> covers the basics. It is still the first check of two often asked cases, the URL path (7 reports) and SSH failure (3 reports).</p>
         <div class="callout">
@@ -156,7 +157,7 @@ $ tracepath -n example.com | tail -1
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-instance-addressing.html" target="_blank" rel="noopener">AWS, public IPv4 addresses</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-reboot.html" target="_blank" rel="noopener">AWS, what a reboot keeps</a>, <a href="https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html" target="_blank" rel="noopener">AWS, internet gateways and NAT</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html" target="_blank" rel="noopener">AWS, network MTU and path MTU discovery</a>, <a href="https://www.rfc-editor.org/rfc/rfc2923.html" target="_blank" rel="noopener">RFC 2923, path MTU black holes</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">VPC endpoints, and the bucket policy that locks everyone out <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>Less important.</b> No counted report names VPC endpoints. They come up in the deployment area whenever private instances use S3, and AWS warns about the lock-out in this chain.</p>
         <div class="callout">
@@ -205,6 +206,7 @@ pl-0abc1234   vpce-0abc123</pre>
     "when": "35 minutes, out loud",
     "tag": "<span class=\"tag src-amazon\">Verified</span>",
     "sources": 16,
+    "drill": true,
     "html": `
       <div class="card">
         <div class="callout">
@@ -220,7 +222,7 @@ pl-0abc1234   vpce-0abc123</pre>
         <p class="small muted">Say the 60-second answer out loud first. Then answer each follow-up out loud before you open it. For DNS in general, see <a href="interview.html?guide=network#t-dns">DNS: from a name to an address</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">A VPN that is up but carries nothing <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> Only 1 counted report names VPN and BGP. The reports are short summaries, so that does not show the topic is untested, and every question about connecting an office ends at this case.</p>
         <div class="callout">
@@ -252,7 +254,7 @@ pl-0abc1234   vpce-0abc123</pre>
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/vpn/latest/s2svpn/monitoring-cloudwatch-vpn.html" target="_blank" rel="noopener">AWS, VPN metrics</a>, <a href="https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-route-priority.html" target="_blank" rel="noopener">AWS, VPN route priority and tunnels</a>, <a href="https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-static-dynamic.html" target="_blank" rel="noopener">AWS, static and dynamic routing</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_VgwTelemetry.html" target="_blank" rel="noopener">AWS, VgwTelemetry</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">MTU and MSS across a VPN <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> 3 counted reports name MTU and MSS. The case below, where small packets pass and large ones don't, is how a size problem looks to a customer.</p>
         <div class="callout">
@@ -284,7 +286,7 @@ IP 192.168.10.20.51022 &gt; 10.0.1.25.443: Flags [S], seq 1849932, win 64240, op
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/vpn/latest/s2svpn/cgw-best-practice.html" target="_blank" rel="noopener">AWS, customer gateway best practices and the MTU table</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html" target="_blank" rel="noopener">AWS, network MTU</a>, <a href="https://www.rfc-editor.org/rfc/rfc2923.html" target="_blank" rel="noopener">RFC 2923</a>, <a href="https://www.rfc-editor.org/rfc/rfc9293.html" target="_blank" rel="noopener">RFC 9293, TCP and the MSS option</a>, <a href="https://www.rfc-editor.org/rfc/rfc3948.html" target="_blank" rel="noopener">RFC 3948, IPsec in UDP</a>, <a href="https://man7.org/linux/man-pages/man8/ping.8.html" target="_blank" rel="noopener">ping(8)</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">Transit Gateway route tables <span class="tier tier-less">Less important</span></h3>
         <p class="small muted"><b>Less important.</b> No counted report names Transit Gateway. Customers with many VPCs connect them this way, so know where a route can be missing.</p>
         <div class="callout">
@@ -324,7 +326,7 @@ $ aws ec2 describe-subnets --subnet-ids subnet-0abc subnet-0def subnet-0ghi \\
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html" target="_blank" rel="noopener">AWS, how transit gateways work</a>, <a href="https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html" target="_blank" rel="noopener">AWS, transit gateway route tables</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">DNS between the office and the VPC <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> DNS is the most counted topic, with 10 reports. A name that works in the VPC but not in the office is the hybrid form of it.</p>
         <div class="callout">
@@ -363,6 +365,7 @@ office-dns$ dig +tcp @10.0.1.100 db.internal.example.com</pre>
     "when": "30 minutes, out loud",
     "tag": "<span class=\"tag src-amazon\">Verified</span>",
     "sources": 15,
+    "drill": true,
     "html": `
       <div class="card">
         <div class="callout">
@@ -379,7 +382,7 @@ office-dns$ dig +tcp @10.0.1.100 db.internal.example.com</pre>
         <p class="small muted">Say the 60-second answer out loud first. Then answer each follow-up out loud before you open it.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">The URL walk-through on AWS <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> 7 counted reports ask what happens when you type a URL. On AWS, expect to name the service at each step and how its failure looks.</p>
         <div class="callout">
@@ -407,7 +410,7 @@ i-0abc111   unused   Target.NotInUse</pre>
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html" target="_blank" rel="noopener">AWS, ALB troubleshooting</a>, <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html" target="_blank" rel="noopener">AWS, target group health checks</a>, <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/http-502-bad-gateway.html" target="_blank" rel="noopener">AWS, CloudFront 502</a>, <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/http-504-gateway-timeout.html" target="_blank" rel="noopener">AWS, CloudFront 504</a>, <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl manual, --resolve</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">Route 53: the name doesn't resolve <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> DNS is the most counted topic, with 10 reports. An AWS support engineer's public tips also name a DNS mistake that the customer blames on the app.</p>
         <div class="callout">
@@ -441,7 +444,7 @@ www.example.com.    287    IN    A    203.0.113.20</pre>
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-domain-unavailable.html" target="_blank" rel="noopener">AWS, my domain is unavailable on the internet</a>, <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html" target="_blank" rel="noopener">AWS, private hosted zone considerations</a>, <a href="https://bind9.readthedocs.io/en/latest/manpages.html" target="_blank" rel="noopener">BIND, dig and +trace</a>, <a href="https://easoncao.com/aws-cloud-support-engineer-interview-tips-and-required-skills/" target="_blank" rel="noopener">an AWS Cloud Support Engineer's interview tips</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">"Ping says the server is down" <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> An AWS Cloud Support Engineer's public interview tips name this exact move, ping to test port 80, as the wrong one. The follow-ups there ask why you chose the tool, what its result means, and what you do next (<a href="https://easoncao.com/aws-cloud-support-engineer-interview-tips-and-required-skills/" target="_blank" rel="noopener">tips</a>).</p>
         <div class="callout">
@@ -487,6 +490,7 @@ fl-0abc123   ALL   cloud-watch-logs</pre>
     "when": "40 minutes, out loud",
     "tag": "<span class=\"tag src-amazon\">Verified</span>",
     "sources": 19,
+    "drill": true,
     "html": `
       <div class="card">
         <div class="callout">
@@ -504,7 +508,7 @@ fl-0abc123   ALL   cloud-watch-logs</pre>
         <p class="small muted">Say the 60-second answer out loud first. Then answer each follow-up out loud before you open it.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">Unreachable after a reboot <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> 5 counted reports ask about the Linux boot process and 3 about SSH failures. On EC2 the two meet in this case.</p>
         <div class="callout">
@@ -530,7 +534,7 @@ $ aws ec2 get-console-screenshot --instance-id i-0abc --query ImageData --output
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshoot-unreachable-instance.html" target="_blank" rel="noopener">AWS, troubleshoot an unreachable instance</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console-prerequisites.html" target="_blank" rel="noopener">AWS, serial console prerequisites</a>, <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html" target="_blank" rel="noopener">AWS, instances built on Nitro</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">Repair the root volume from a helper instance <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> It answers the last follow-up of the boot and SSH cases (5 and 3 counted reports): what if no way in works at all?</p>
         <div class="callout">
@@ -569,7 +573,7 @@ $ aws ec2 attach-volume --volume-id vol-0abc --instance-id i-0abc --device /dev/
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html" target="_blank" rel="noopener">AWS, the steps with a temporary instance</a>, <a href="https://man7.org/linux/man-pages/man5/xfs.5.html" target="_blank" rel="noopener">xfs(5), nouuid</a>, <a href="https://docs.aws.amazon.com/systems-manager-automation-runbooks/latest/userguide/automation-awssupport-executeec2rescue.html" target="_blank" rel="noopener">AWS, AWSSupport-ExecuteEC2Rescue</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">Unreachable after a change <span class="tier tier-less">Less important</span></h3>
         <p class="small muted"><b>Less important.</b> No counted report asks it in this form. But "what changed?" opens every support case, and each change below breaks an instance in its own way.</p>
         <div class="callout">
@@ -603,7 +607,7 @@ $ grep -v '^#' /etc/fstab
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events-cli.html" target="_blank" rel="noopener">AWS, CloudTrail lookup-events</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html" target="_blank" rel="noopener">AWS, user data</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/resize-limitations.html" target="_blank" rel="noopener">AWS, compatibility for changing the instance type</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-instance-addressing.html" target="_blank" rel="noopener">AWS, public IPv4 addresses</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">The system status check failed <span class="tier tier-less">Less important</span></h3>
         <p class="small muted"><b>Less important.</b> <a href="interview.html?guide=linux#t-checks">EC2 status checks: system or instance</a> covers the base. Know these follow-ups, because the wrong move here loses data.</p>
         <div class="callout">
@@ -628,7 +632,7 @@ impaired   ok</pre>
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html" target="_blank" rel="noopener">AWS, automatic instance recovery</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-reboot.html" target="_blank" rel="noopener">AWS, reboot</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-instance-addressing.html" target="_blank" rel="noopener">AWS, public IPv4 addresses</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">Remote Desktop to a Windows instance fails <span class="tier tier-less">Less important</span></h3>
         <p class="small muted"><b>Less important.</b> The question bank has 2 sources for it, an older report and a compiled list. The reports are short summaries, so a low count does not show that a topic is untested, and Windows instances come up in every support area.</p>
         <div class="callout">

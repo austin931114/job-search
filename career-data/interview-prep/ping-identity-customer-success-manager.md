@@ -99,6 +99,7 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: a week across many accounts, a renewal at risk, a mock business review.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the posting's first duty.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: a reasoning test in 2 of 4 CSM reports.
+- More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: pace and practice items for a timed reasoning test like the one in those reports (added to the site 2026-12-23).
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: identity terms for business stakeholders.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce or Gainsight is required; the page has a Gainsight card.
 - More important: [Your questions to them](../../site/subject.html?id=questions) `questions`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: most reported.
@@ -109,7 +110,6 @@ Missing from the site:
 - Ping's product map and the ForgeRock history: which product a customer runs shapes every adoption talk.
 - Customer identity (CIAM) against workforce identity, in plain words: asked in a 2023 CSM loop.
 - Identity for AI agents (agent identities, acting for a person, allow, confirm or deny): Ping's 2026 focus.
-- A timed reasoning test practice set: the Online tests page lists the kinds of test but has no practice set.
 
 ## Gaps and how to answer them (Less important)
 

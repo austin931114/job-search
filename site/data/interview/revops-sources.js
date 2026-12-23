@@ -147,7 +147,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       gtmsearch_ai: { g: PREP, t: "GTM Engineer Search, a recruiter: AI policy for GTM engineer interviews (August 2026)", u: "https://gtmengineersearch.com/gtm-engineer-interview-ai-policy/" },
       gtmepulse: { g: PREP, t: "GTME Pulse, a career site: GTM engineer interview questions (March 2026)", u: "https://gtmepulse.com/insights/interview-questions-2026/" },
       qb4_nora: { g: PREP, t: "Nora, a prep vendor: Clay GTM engineer interview guide (July 2026)", u: "https://interview.norahq.com/interview-guides/clay-gtm-engineer-interview-guide-2026" },
-      qb4_hs_community: { g: PREP, t: "HubSpot Community: a RevOps lead on how they hire, with a dashboard task in a sandbox (June 2024)", u: "https://community.hubspot.com/t/how-do-you-hire-new-revenue-operations-team-members/51714" },
+      qb4_hs_community: { g: PREP, t: "HubSpot Community: people who hire for RevOps teams describe their process, one with a dashboard task in a sandbox (posts 2022 to 2024; that one June 2024)", u: "https://community.hubspot.com/t/how-do-you-hire-new-revenue-operations-team-members/51714" },
       qb4_prepfully: { g: PREP, t: "Prepfully, a prep site: solutions architect questions, one on Salesforce governor limits (August 2026)", u: "https://prepfully.com/interview-questions/r/solutions-architect" },
       varicent: { g: PREP, t: "Varicent, a seller of sales pay software: sales compensation terms", u: "https://www.varicent.com/blog/sales-comp-terms" }
     }

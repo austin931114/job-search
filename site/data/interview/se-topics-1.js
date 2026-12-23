@@ -88,7 +88,7 @@
         "**Not every loop has code.** Clicks Health prints that no coding is needed. [[clicks]] Cognition's has no classic coding round, says a prep guide. [[ac_cog]] At ClickHouse you write and tune SQL live, without AI tools. [[clickhouse]]",
         "**Why this tag.** It is the plan for everything else you practice. Exercises that employers publish show the same mix of code and customer. [[cassi coframe ethyca]]",
         "**What two teams look for.** Baseten asks for the same technical bar as for its other engineers, and also for interest in customers. Experience with them is not needed. [[baseten]] Ramp names four things: drive, engineering basics, understanding customers, and clear speech. It calls drive the best sign of all. Coding, debugging and design are a bar to pass, not a contest. Some of its best people were only \"okay\" in the coding rounds. Work with customers is not required. Having taught others, or having supported other teams in your company, also counts. [[ramp]]",
-        "**The question that comes back most.** Why forward deployed work, and not a regular software engineer job, is asked in 8 Palantir reports in our question bank, from October 2024 to March 2026, sometimes with a check that you know how the two differ. [[qb1_tally qb1_pal_fde1]] One London report from February 2026 adds why the job suits you, and which skills you bring to it. [[qb1_pal_fde2]] So prepare a contrast with a product engineer, not only with a solutions engineer. This topic's follow-up questions start with that contrast."
+        "**The question that comes back most.** Why forward deployed work, and not a regular software engineer job, is asked in 8 Palantir reports in our question bank, from October 2024 to March 2026, sometimes with a check that you know how the two differ. [[qb1_tally qb1_pal_fde1]] One London report from February 2026 adds why the job suits you, and which skills you bring to it. [[qb1_pal_fde2]] So prepare a contrast with a product engineer, not only with a solutions engineer. What they ask next, in this topic, starts with that contrast."
       ],
       breaks: [
         "They practice puzzles and forget the customer. One person with a Databricks offer called the vague problem the most important round. The people, the scope and the number to move came before any architecture. [[c_dbx]]",
@@ -155,6 +155,7 @@
         "Prepare three questions: the rounds, why the job is open, and what the first months look like."
       ],
       next: [
+        { q: "\"Tell me about your cloud experience.\"", a: "Name the cloud and the services that you used most, what you built on them, and one number. Say plainly what you have not used. If they run another cloud, name the matching service, such as Amazon S3 and Google Cloud Storage for files." },
         { q: "What pay do you expect?", a: "\"What range is set for this job, and how is it split between base and variable pay?\" If they need a number from you, give a range where both ends are fine for you." },
         { q: "Are you talking to other companies?", a: "Yes or no, and any deadline. You do not have to give names." },
         { q: "How much of your work was with customers?", a: "Give an honest share. Count users inside your own company, and say so. A Stripe candidate was asked for this share on the first call. [[c_stripe]]" },
@@ -205,6 +206,7 @@
       ],
       next: [
         { q: "What was the hardest part?", a: "Name one decision where both options had a real price. Technical trouble alone is a weaker answer." },
+        { q: "And \"Were you ever really stuck on it? What did you do?\"", a: "Say what you tried first and why it failed, the moment that you changed course, and who you asked. End with what you do earlier now, such as asking after an hour instead of after a day." },
         { q: "How did you know that it worked?", a: "Say what you measured, for how long, and who looked at it." },
         { q: "Why are you looking for a new job?", a: "One true sentence, then turn to this job: \"I'm looking for more work with customers, and that is what this team does all day.\"" },
         { q: "\"Six months in, what is most likely to go wrong for you here?\"", a: "One real risk tied to your gap, such as knowing the product less well than the customers' own engineers do. Then the early sign that you would watch for, and what you would do in the first month to prevent it." },
@@ -361,7 +363,7 @@
         "**Why this tag.** 34 of the 54 jobs that print their steps name a founder, an executive or another senior leader: 10 of 22 solutions jobs, 18 of 25 forward deployed ones and 6 of 7 in customer success. In 23 of them it is one of the last steps. In the others it is the first call or a round in the middle, so prepare it early. [[tally]] In the survey, about 89% of pre-sales managers used a senior manager besides the hiring manager. About 17% call that a strong sign, and another 56% a good one. Together that is as much as for the demo. [[survey]]",
         "**Salespeople count, too.** One hiring guide wants the account executive you would work with in the room for 40 minutes. [[kore1]] The survey's author says that their yes helps a lot. [[psc_inside]] Grafana Labs adds a talk with somebody from another team for sales and senior jobs. [[grafana]]",
         "**The table is our own reading.** No employer prints it.",
-        "**Questions about what you want.** Palantir's screens have asked which problem you would choose to solve, and what you would build with unlimited resources. [[qb1_pal_ds1 qb1_pal_ds2]] One intern's behavioral screen ended on what they want in their career and what they would like to create one day. [[qb1_pal_goal]] Palantir's own page says that its onsite interviews ask what you are passionate about. [[pal_hired]] OpenAI asked one solutions architect candidate whether they were used to working with executives. [[qb1_oai_exec]] Short answers to all of these are in this topic's follow-up questions."
+        "**Questions about what you want.** Palantir's screens have asked which problem you would choose to solve, and what you would build with unlimited resources. [[qb1_pal_ds1 qb1_pal_ds2]] One intern's behavioral screen ended on what they want in their career and what they would like to create one day. [[qb1_pal_goal]] Palantir's own page says that its onsite interviews ask what you are passionate about. [[pal_hired]] OpenAI asked one solutions architect candidate whether they were used to working with executives. [[qb1_oai_exec]] Short answers to all of these are under What they ask next, in this topic."
       ],
       breaks: [
         "Treating it as a formality, because the technical rounds are done.",
@@ -599,6 +601,7 @@
         { q: "The time is nearly up. How do you close the meeting?", a: "Say in one sentence what you heard. Name one next step, with a date and a person. Then ask, \"Is there anything that could stop this?\"" },
         { q: "\"Which competitor worries you?\"", a: "Name one. Say what it does well, and for whom you would choose it." },
         { q: "\"Is your product better than theirs?\"", a: "\"For this job yes, because of this. For that other job, I'd pick theirs.\" An honest limit makes the rest believable." },
+        { q: "And for a database: \"Why yours, and not Hadoop?\"", a: "Ask what they want to do first. Hadoop's file system is built for batch work on very large files, with high throughput rather than fast answers. [[qb1_hdfs]] An app database answers many small reads and writes quickly. Say which job yours does best, and where Hadoop still fits. MongoDB has asked this. [[qb1_mongo]]" },
         { q: "They repeat the same objection.", a: "\"It sounds as if I haven't answered it. What am I missing?\"" },
         { q: "And then: \"Let me think about it.\"", a: "Ask what they will think about, and what would make it a yes. Then offer one small next step with a date, such as a call with a customer who had the same worry." },
         { q: "And \"Tell me about an objection that you could not answer.\"", a: "A real one: what they said, what you asked, the proof that you tried, and how it ended, even if it ended in a no. Then what you would do earlier next time. The practice prompts have one on this." }
@@ -775,6 +778,7 @@
       next: [
         { q: "\"I still don't get it.\"", a: "Change the example. Do not repeat the same words more slowly." },
         { q: "\"Now explain it to an engineer.\"", a: "Add the limit and the cost, and drop the picture." },
+        { q: "In a coding round: \"Explain your approach to someone who does not code.\"", a: "Start with what the code does for a person, then the steps in plain words, like a recipe. Name one choice and its price in everyday terms, such as \"faster, but it keeps more in memory\". Check with a question." },
         { q: "\"AI and machine learning: are they the same thing?\"", a: "No. AI is the broad goal: software that does tasks we link with thinking. Machine learning is the main way to get there today: instead of writing the rules, you let a program learn them from examples. Deep learning is machine learning with large neural networks." },
         { q: "And \"So what is generative AI?\"", a: "Machine learning that makes new content, such as text, images or code, instead of picking a label. A spam filter answers yes or no. A language model writes the next word, again and again, from patterns in a huge amount of text." },
         { q: "And \"Explain an AI agent to our office manager.\"", a: "An assistant that does not only answer, but takes steps. It reads the request, picks a tool such as the calendar, checks the result, and goes on until the task is done. Like a new hire with a checklist, it needs limits on what it may touch." },

@@ -112,7 +112,7 @@ Study sheet for the job family: [Business, sales or revenue operations](../../si
 - Can skip: none. No report shows that a Roo round leaves any of these out.
 
 Missing from the site (site search, 2026-12-23; [16]):
-- Holdout groups: the word appears nowhere. The A/B test term covers a control group and deciding the measure in advance, but not a holdout fixed before launch for a fee test, or randomizing by hospital to avoid spillover.
+- Holdout groups: the site mentions a holdout only in passing (as of 2026-12-23). The A/B test term covers a control group and deciding the measure in advance, but not a holdout fixed before launch for a fee test, or randomizing by hospital to avoid spillover.
 - Cohorts too young to read: the "Cohort retention" term says to compare cohorts at the same age; nothing covers a funnel with a long time to convert, marking young cohorts, or a time-to-placement curve.
 - Two-sided marketplaces and placement funnels: matching, mutual interest, placement fees, and attribution across business units that share a placement. Only the fill rate term and one question mention a staffing marketplace.
 - HubSpot deal pipeline setup: required properties per stage, and one deal associated with two records. The `worktools` HubSpot card has the words, not the setup.

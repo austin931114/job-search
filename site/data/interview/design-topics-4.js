@@ -45,7 +45,7 @@
         { q: "Why not serverless?", a: "It fits well when the load comes and goes and each piece of work is short. Here I would look at the start-up time and at the number of database connections." },
         { q: "What do you leave out for 200 users?", a: "The second region, the cache and the separate services. I keep the backup, the standby if an hour of downtime hurts, and an alert." },
         { q: "Traffic doubled, and so did the bill. Is that normal?", a: "Only if the cost per user stayed flat, so I check that first. Then I look for what grows faster than the users: servers sized for the peak all day, logs nobody reads, data copied between zones, and model calls that could come from a cache." },
-        { q: "Which of those can you fix this week without risk?", a: "Scaling servers down at night, shorter log retention, and a budget alert. Longer commitments for a lower price come after a month of steady use, when you know what you really need." }
+        { q: "Which of those can you fix this week without risk?", a: "Scaling down at night, servers sized from a month of real use, shorter log retention, and old files moved to a cheaper storage class. Jobs that can restart run on machines that may be taken back for a lower price. A commitment for the steady base comes later, and the budget alert and the cost per customer stay." }
       ],
       q: "Draw a web app that stays up when something fails.",
       a: "I start with a user and follow one request. The browser gets pictures and static pages from a CDN, which is close to the user. Everything else goes to a load balancer. Behind it run at least two copies of the app, in two zones, so that one can fail and most users notice nothing. The app keeps nothing in its own memory. Sessions and data go to a managed database, which has a standby in the second zone. Files go to object storage. Slow work, such as sending emails, goes on a queue, so the user does not wait. If one server fails, the load balancer stops sending to it. If the database fails, the standby takes over, usually in a minute or two, and the app connects again. I watch errors, response time and the queue. For 200 users I would make this much smaller, so I would first ask about the numbers, and about what an hour of downtime costs.",
@@ -105,8 +105,8 @@
       next: [
         { q: "Which cloud would you choose for us?", a: "The one your team already runs, unless something is missing there. Your people, your contracts and your security rules are worth more than small differences." },
         { q: "Should we use two clouds, to be safe?", a: "Rarely. You pay in skills and in data that moves between them. First I would use two zones, and a tested backup in a second region." },
-        { q: "A data platform says that it runs in your cloud account. What runs where?", a: "Usually two parts. The control plane, with the web app and the vendor's backend services, runs in the vendor's account. The machines that read your data run in your account, or in the vendor's for serverless, and the data stays in your own storage. I ask which part can see the data [[qb3_dbxarch]]." },
-        { q: "Pick one Microsoft service and say how you would use it.", a: "Microsoft Fabric, for a customer with data in many places. One storage layer, OneLake, sits under all of it, with pipelines that have many connectors, Spark, a warehouse and Power BI on top. Shortcuts read data in S3 without copying it. I would show one report built end to end [[qb3_fabric]]." }
+        { q: "A data platform says that it runs in your cloud account. What runs where?", a: "Usually two parts. The control plane, with the web app and the vendor's backend services, runs in the vendor's account. The machines that read your data run in your account, or in the vendor's for serverless, and the data stays in your own storage [[qb3_dbxarch]]. I ask which part can see the data, and whether the two talk over a private link instead of the internet [[privatelink]]." },
+        { q: "Pick one Microsoft service and say how you would use it.", a: "Microsoft Fabric, for a customer with data in many places. One storage layer, OneLake, sits under all of it, with pipelines that have many connectors, Spark, a warehouse and Power BI on top. Shortcuts read data in S3 without copying it [[qb3_fabric]]. I would show one report built end to end, and size the capacity and its cost from a month of their use." }
       ],
       q: "We are on a cloud that you have not used much. Is that a problem?",
       a: "Less than it looks, if I am careful. The boxes in this design are the same everywhere: something that spreads the requests, containers for the app, a queue for slow work, a SQL database for the orders and a store for files. So I draw it with those words first, and then I write your product names under them. What I know well is one cloud, where I have run systems like this. What I do not know by heart on yours is the limits: how long a message can wait, how large it can be, and how a worker keeps it while it is busy. I would look those up today, because two of them can change the design. I would also ask your team two things: which of these services do you already run, and is there one that you had trouble with? I would not suggest a move to another cloud. Your people know this one, and that is worth more than any small difference between the products.",
@@ -207,7 +207,7 @@
       next: [
         { q: "How do you replace it piece by piece?", a: "I put a small layer in front of it. It sends one kind of request to the new system and the rest to the old one. When a piece works, the next one moves. That works only if we can change the old system, and both need the same data while they run together." },
         { q: "What do you compare?", a: "Counts, sums for each month, and some records field by field. Then the team does one normal day in the new system." },
-        { q: "Forty applications must leave the data center this year. Which go first?", a: "A few small ones that we understand well and that few others call, often moved as they are. They teach us the network, the access and the monitoring at low risk. The big, linked ones go later. First comes a map of which application calls which [[aws_7r]]." }
+        { q: "Forty applications must leave the data center this year. Which go first?", a: "First the ground that every application needs: the accounts, the network link to the data center, sign-in and logging. Then a map of which application calls which. The first wave is a few small, well-known applications that few others call, often moved as they are [[aws_7r]]. The big, linked ones go in later waves." }
       ],
       q: "We want to replace our old system. How would you do it?",
       a: "First I would ask what hurts today, and which date is fixed. Then I look at the data early, because old data is always worse than people think. I load a sample in the first week and count what does not fit. For the switch itself I would not move everything in one night, if we can avoid it. Closed orders hardly change, so I copy them in the weeks before. New and changed ones follow every few minutes. Then I run both systems side by side and compare: the number of orders, the sum for each month, and fifty orders by hand. We rehearse the real weekend twice. On the day itself, one named person decides go or no-go, from a list we agreed on before. And I always know the way back: until when can we return to the old system, and what would we lose? After the switch, people can only read in the old system. A job copies new orders and changes into it for two weeks, so that we can still go back.",
@@ -280,7 +280,7 @@
       group: "cloud",
       imp: "less",
       title: "A data pipeline: one row, three layers, tests, late data",
-      why: "Data pipelines or data architecture are in 5 of our 56 reports and exercises [[accounts a_labelbox]]. SQL or data modeling is in 20% of the 269 postings, and in 39% of those for implementation roles [[postings]]. On Blind, a commenter with a Databricks tag says that its design round asks about data engineering as well [[b_dbx]]. At a data company, such as Databricks, Snowflake or Labelbox, treat this topic as more important.",
+      why: "Data pipelines or data architecture are in 5 of our 56 reports and exercises [[accounts a_labelbox]]. SQL or data modeling is in 20% of the 269 postings, and in 39% of those for implementation roles [[postings]]. On Blind, a commenter with a Databricks tag says that its design round asks about data engineering as well [[b_dbx]]. In the question bank of 2026-12-23, a Snowflake sales engineer was asked how to get data into Snowflake, seen only in a search summary [[qb3_snow_se]], and Databricks' prep guide for field engineers asks about pipelines for analytics and for machine learning [[qb3_dbx_prep]]. The machine learning half is in A machine learning system: features, training, serving and drift. At a data company, such as Databricks, Snowflake or Labelbox, treat this topic as more important.",
       what: "Say what one row means. Keep the raw data, clean it in a second step, and build the tables people ask for in a third. Test each load, and make it safe to run again.",
       terms: ["fact-grain", "medallion-architecture", "pipe-idempotency", "airflow-backfill", "join-fan-out"],
       table: {
@@ -313,7 +313,10 @@
       next: [
         { q: "It is 100 times bigger now. What changes?", a: "5 million rows a day is still fine for one warehouse. I load only what is new and split the big table by day. I look at other tools when the nightly run no longer fits in the night." },
         { q: "How do you know that the numbers are right?", a: "I compare with something I did not build: the card company's own total, per store and day. For complete days, a difference above half a percent holds back that store. The others go on, and the report says so. For the last three days I only show it, because some machines are still offline." },
-        { q: "How would you model it?", a: "One table with payments, small tables for store, machine and day. New questions then need a new query, not a new load." }
+        { q: "How would you model it?", a: "One table with payments, small tables for store, machine and day. New questions then need a new query, not a new load." },
+        { q: "The customer drops files into cloud storage every hour. How do they get into Snowflake?", a: "Four ways in. COPY INTO loads a batch of files with a warehouse you run. Snowpipe loads files as they arrive, without a warehouse of yours, usually within minutes. Snowpipe Streaming writes rows with no files at all. Or a partner tool such as Fivetran does the loading [[qb3_snowload fivetran]]." },
+        { q: "When would you pick each?", a: "Hourly files: Snowpipe, or one COPY INTO each hour if they want to steer the cost. Rows that must show up within seconds: Snowpipe Streaming. Data from many apps: a partner tool. If the data already sits in another Snowflake account, it can be shared, with nothing copied [[qb3_snowshare]]." },
+        { q: "The load ran, and nothing came in. Why?", a: "Often the files were loaded before. Snowflake keeps 64 days of load history for each table and does not load the same file twice [[qb3_snowmeta]]. Or the stage points at the wrong folder. The support case The load runs and loads nothing (Snowflake) walks through the checks." }
       ],
       q: "Design a pipeline for our daily sales report.",
       a: "I start at the end: who reads it, when, and what do they do with it? Say the store managers look at seven in the morning. So a nightly run is enough. Next I ask what one row is. I would take one payment, because everything else can be added up from it. Then three layers. The first keeps the data exactly as it came, so I can always start again. The second cleans it: one row for each payment ID, no test entries. The third has the tables people ask for, such as sales by store and day. Between them I run tests: the ID is unique, the store exists, and for complete days the card payments match the card company's file. If a test fails for one store, its old number stays, the report says so, and someone gets a message. Some machines send their data days later, so each night I build again every day that got new rows. And because each run replaces whole days, I can start it twice without doubling anything.",
@@ -326,8 +329,9 @@
         "**Fill in the past.** Give the job a date as its input. Then 90 old days are 90 runs of the same code.",
         "**Two dates for each row.** When it happened and when it arrived. Without the second one you can't explain why Tuesday's number changed on Friday."
       ],
-      s: "kimball medallion dbt_tests airflow",
-      own: "a pipeline you built: one row, the layers, and the test that caught something."
+      s: "kimball medallion dbt_tests airflow qb3_snowload",
+      own: "a pipeline you built: one row, the layers, and the test that caught something.",
+      see: "design#t-mlsystem dataeng#t-lakehouse"
     },
     {
       id: "debug",
@@ -370,7 +374,9 @@
       next: [
         { q: "What would you watch in this system?", a: "How long it takes, how much comes in, how many errors, and how full it is. Here also: the age of the oldest message, dead letters, and orders per store against last week." },
         { q: "The average is fine, but customers complain.", a: "Then I look at the slowest one percent, and I split it by customer. An average hides one customer who has a bad day." },
-        { q: "How do you follow one request?", a: "It gets an ID at the front door. Every part writes that ID in its log and passes it on." }
+        { q: "How do you follow one request?", a: "It gets an ID at the front door. Every part writes that ID in its log and passes it on." },
+        { q: "One service does not pass the ID on. Now?", a: "The trail stops there, so I join on what I have: the time, the customer and the order number. Then I fix that service first, because the next fault will cross it too." },
+        { q: "You found the step that failed. How do you confirm the cause?", a: "I make it fail again on purpose, with the same input on a test copy, and then show that the fix makes it pass. A cause I can't reproduce is still a guess, and I say so." }
       ],
       q: "A customer says that some orders are missing. Walk me through it.",
       a: "I ask three things first. Is it all orders or some? Since when? And can you give me one order number? Say it is one store, since Tuesday afternoon. That already tells me that no shared part is down. Then I follow that one order through the system. Did it arrive? Yes, the receiver answered with 200. Is it still waiting in the queue? No. Is it in the database? No. So it was lost between those two. I look at the messages that failed, and there it is, with 411 others: the currency field is empty. On Tuesday the store started to sell gift cards. Now I do two things. I repair it today: I ask the store which currency is right, accept these orders, run them again, count them, and tell the store. And I ask why nobody noticed for three days. So I add an alert on the first failed message, and a nightly comparison of orders per store. That second part is the one I would show to my own team.",
@@ -393,7 +399,7 @@
       group: "cloud",
       imp: "more",
       title: "From a demo to real use: what is still missing?",
-      why: "Four of our 16 employer exercises ask what real use would need or what you would improve, and in four more the candidate's own text has a part about it [[accounts]]. Diagrid grades \"Future production considerations (scalability, resiliency, security, etc.)\" [[diagrid]].",
+      why: "Four of our 16 employer exercises ask what real use would need or what you would improve, and in four more the candidate's own text has a part about it [[accounts]]. Diagrid grades \"Future production considerations (scalability, resiliency, security, etc.)\" [[diagrid]]. A prep site's guide to the Google forward deployed interview lists how you would plug a foundation model into a customer's production pipeline [[qb3_aced_gfde]].",
       what: "After an exercise they ask what it would need before real people use it. Have a fixed list in your head: rights, keys, repeats, tests, an alarm, limits, a way back, the next customer. Then name the two or three that matter most here.",
       terms: ["secrets-manager", "eval-set", "rate-limit", "on-call"],
       table: {
@@ -431,7 +437,10 @@
       next: [
         { q: "You have two weeks before the pilot. What do you do first?", a: "The approval by a vet and the dose limits, because a mistake there can hurt an animal. Then the test set. The nicer page waits." },
         { q: "How do you know when it is good enough?", a: "We write it down before we start: 78 of 80 old notes right, and the other two never wrong in the animal, the medicine or the dose. Then two weeks in which the vets change less than one plan in ten." },
-        { q: "What would you do with one more day?", a: "I would run the 80 old notes. I showed you 12 that work, and I want to see the ones that do not." }
+        { q: "What would you do with one more day?", a: "I would run the 80 old notes. I showed you 12 that work, and I want to see the ones that do not." },
+        { q: "Their nightly pipeline already runs. Where does the model step go?", a: "As its own step after cleaning and before anyone uses the results, writing to a new column. The old outputs stay. I run it beside the current step, compare a sample, then switch it on for one team, with a setting to switch it off. It gets its own share of the model's rate limit, so it can't block live users." },
+        { q: "Some model answers come back empty or in the wrong shape. What happens to the run?", a: "Each answer is checked against a schema. A bad one is tried once more, then written to a side table for review, and the run goes on. The run fails only if the share of bad answers passes a limit we agreed on." },
+        { q: "The model provider is down at 2 a.m. Then?", a: "The step waits and retries for a while, then marks those rows as not scored, and the rest of the pipeline finishes. The morning report says how many rows have no score, and a later run fills them in." }
       ],
       q: "This is a demo. What would it need before we can use it for real?",
       a: "I start with what can hurt most. Here that is a wrong dose. So before anything else, a vet signs in and approves each plan, and the highest dose for each animal is a fixed rule in the code, not an instruction to the model. Second, I need proof that it works. You have old notes with plans that your vets wrote. I would take eighty of them, run them, and count what is wrong. Third, what happens when it fails. If the service is down in the morning, the vet on duty gets a message, and confirms yesterday's plan or writes today's by hand. Without that yes, no keeper uses an old plan. Then the normal things for real use: sign-in for all keepers with your own accounts, the key in a safe place and not on my laptop, and a daily limit on what it may cost. What I would not do yet is a second region or a nicer page. My estimate is about two weeks of work for the first three, and I would start with one building of the zoo.",
@@ -482,6 +491,8 @@
       ],
       next: [
         { q: "What stops the launch?", a: "Two or three things we wrote down before: a wrong payment, a leak, or an error rate above the old one. Everything else goes on a list." },
+        { q: "On day two the error rate is above the old one. What happens?", a: "We do what we wrote down before: stop the rollout where it is, look at the errors, and roll back if we can't explain them within the hour we agreed on. Nobody has to argue about it on the day." },
+        { q: "How do you go back, if you must?", a: "The way we tested before the launch: the old path stays ready, a setting sends traffic back to it, and records written in the new system meanwhile are copied back or replayed. A way back that nobody tried is only a hope." },
         { q: "The customer wants everyone on day one.", a: "I ask what the date is for. Then I offer the date for one part: the biggest site on that day, the rest two weeks later." },
         { q: "What is in the handover?", a: "What it does, who to call, the five common problems with the steps, how to switch it off, and how to see that it works." }
       ],
@@ -534,7 +545,9 @@
       ],
       next: [
         { q: "A big customer pays for a special feature.", a: "I ask if two others would use it. If yes, it goes into the product. If not, it becomes a hook outside, with its own price and owner." },
-        { q: "How do you add customer 20 quickly?", a: "A checklist, a test with their own sample file, and a report of the fields that did not match. The goal is that a colleague can do it without me." }
+        { q: "How do you add customer 20 quickly?", a: "A checklist, a test with their own sample file, and a report of the fields that did not match. The goal is that a colleague can do it without me." },
+        { q: "Customer 20 has a field you have never seen. Code or setting?", a: "A setting, if the product already knows that kind of field and only the name or the place differs. Code, if it needs new behavior. Then I ask whether others will need it too, before it goes into the product." },
+        { q: "Ten customers later, the settings are a mess. What now?", a: "I look for settings that every customer sets the same way and make them the default, and for settings nobody uses and remove them. Each setting that stays gets an owner and a test." }
       ],
       q: "How would this work for the next ten customers?",
       a: "For the first one I would build it simply, but I would keep everything that belongs to that customer in one place: the field names, the rules, the addresses. With the second and third, I list what is really different. Usually most of it is names and numbers. Those become settings, with a default and a check. If a customer needs one extra step, I give them a fixed place where it can be added, and the core stays the same. If the whole process is different, I say so. Then it is another product, not a setting. What I avoid is a copy of the code for each customer, because then every fix has to be made ten times. I would also keep one sample file from each customer and test all of them before every release. The number I watch is how many days a new customer takes. If it goes from fifteen to three, the work was worth it.",
@@ -590,6 +603,8 @@
       next: [
         { q: "What would you do with one more week?", a: "The thing that worries me most, not the thing that is most fun. Here: rights for each user, because without them only one team can use it." },
         { q: "Why did you not use X?", a: "X is better when you have many teams. Here there is one, and X needs someone to run it. If a second team joins, I would look at it again." },
+        { q: "A second team joins next month. Do you switch to X now?", a: "Not before they arrive. I make the switch easy: keep the part that X would replace behind one interface, and write down what would tell us it is time. If the second team is certain and the date is fixed, I start the move a few weeks before." },
+        { q: "What would the move cost?", a: "I count it in days: setting up X, moving the data, running both side by side for a week, and training. Then I compare that with what one more team on the simple version would cost us." },
         { q: "What is the weakest part?", a: "The test. I had only thirty questions. I would ask your team for a hundred real ones before more people use it." }
       ],
       q: "Walk us through what you built.",
@@ -645,6 +660,8 @@
       next: [
         { q: "An AI tool wrote this part. How do you know that it is right?", a: "I read it until I could explain each line. Then I ran the cases where I know the answer, and the one that must fail. The tool is fast. The responsibility is mine." },
         { q: "What would you automate first?", a: "The forbidden case. It is the one that nobody tries by hand again after a change, and the one that hurts most." },
+        { q: "What would that test look like?", a: "Two test customers. Customer A asks for a record of customer B, and must get \"not found\", in the API and in an export. It runs on every change, so it fails before a release, not after." },
+        { q: "The tests pass, and you still worry. Why?", a: "Because tests check only what I thought of. So I also watch real use for a week: errors, slow requests and the cases people correct by hand. What I find there becomes the next test." },
         { q: "How does the customer check it?", a: "With their own ten cases, and results they wrote down before. If those pass, they believe it." }
       ],
       q: "How do you know that it works?",
@@ -698,7 +715,9 @@
       ],
       next: [
         { q: "Why did you not use a standard tool?", a: "We looked at two. The first could not read the old format, and the second cost more than the time it saved. Today I would check again." },
-        { q: "What would you do differently?", a: "I would talk to the people who type the data in before I write the import. I learned about the renamed columns in week three. I could have asked in week one." }
+        { q: "What would you do differently?", a: "I would talk to the people who type the data in before I write the import. I learned about the renamed columns in week three. I could have asked in week one." },
+        { q: "What did you change after the renamed columns?", a: "The import now checks the file's columns against what it expects before it loads a single row, and stops with a clear message when they differ. A renamed column became a two-minute fix instead of a bad morning." },
+        { q: "How did you know the numbers were right after that?", a: "I compared the totals with the source system every day for two weeks, by count and by sum. When they matched, the users stopped checking by hand, and that was the real sign." }
       ],
       q: "Tell me about a system you built.",
       a: "A food bank had eleven pickup sites, and each one kept its stock in its own sheet. Twice a week the truck left with the wrong boxes. I built an import that reads the eleven sheets each night, checks them, and puts them in one table. A colleague made the list for the driver from it. The main choice was to keep the sheets. A proper app would have been cleaner, but the volunteers change every week, and they all know how to use a sheet. What broke? In the third week, one site renamed a column, and for two days its stock looked like zero. Since then, the import stops for that one site and sends me a message. Wrong boxes went from twice a week to about once a month. If I did it again, I would agree on the column names with the sites first. Would you like to see the checks, or how we changed the driver's list?",

@@ -8647,6 +8647,42 @@ window.BEHAVIORAL = {
      "a": "What they said, or would say, in one sentence, and what has changed since."
     }
    ]
+  },
+  {
+   "id": "sef-p14",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "question-bank-2026-12-23:FD-94"
+   ],
+   "cluster": "influence",
+   "q": "Tell me about a time when you got people who did not report to you to put real effort into something.",
+   "theme": "Getting others to care",
+   "emp": [],
+   "values": [],
+   "look": [
+    "Why they had no reason to help at first",
+    "What you did to make it worth it for them: their own goal, credit, or less work",
+    "What they did, and what came out of it",
+    "What you would do differently, or earlier"
+   ],
+   "avoid": [
+    "Getting your way through their manager, and calling it motivation.",
+    "A story in which you did all the work in the end."
+   ],
+   "why": "**Less important.** Palantir's own page on getting hired lists how you motivated others among the things its onsite interviews ask about, next to failures and what you are passionate about. One source, but it is the employer's own.",
+   "src": "https://www.palantir.com/careers/getting-hired/",
+   "follow": [
+    {
+     "q": "Who did not come along, and why?",
+     "a": "Name one person or team, their reason in fair words, and what you did about it."
+    },
+    {
+     "q": "And what do you care about enough to work on in your own time?",
+     "a": "One thing, with proof that you spend time on it, and why it fits this job."
+    }
+   ]
   }
  ],
  "choices": [

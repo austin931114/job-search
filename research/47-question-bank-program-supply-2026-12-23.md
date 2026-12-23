@@ -1,0 +1,377 @@
+# 47. Program, supply chain and behavioral question bank: the site now answers 295 of 335 dated role questions, up from 166, 2026-12-23
+
+Reported interview questions from 2024 to 2026 were each matched to the study site and scored, for the program, project and supply chain job family: project manager, implementation project manager, program manager, TPM, project controls engineer, scheduler, Procore administrator, procurement buyer and agent, site procurement manager, supply chain specialist, logistics analyst, logistics planning specialist, industrial engineer and data center capacity roles. A separate bank did the same for behavioral rounds at employers other than Amazon. Four fills then changed the site, and each re-scored the rows it addressed.
+
+**Role questions (dated): 166 Covered, 137 Shallow, 32 Missing before; 295 Covered, 31 Shallow, 9 Missing after.** **Behavioral questions (dated, non-Amazon): 78, 38 and 5 before; 100, 18 and 3 after.** The most asked role topic is TPM system design (20 dated rows). The most asked behavioral type is "why this company or role" (12). The owner still needs 13 kinds of real story, listed in [Stories still needed](#73-what-needs-the-owner).
+
+**To study, you don't need this note. Open [the start page](../site/index.html)** and choose the job and the round. The full report is [reports/Program and supply question bank.md](<../reports/Program and supply question bank.md>).
+
+How the scores work ([coverage-pm-controls][cov-pm], [coverage-behavioral][cov-beh]):
+- **Covered**: the site answers the question at the depth asked, meaning the opening question plus the follow-ups the reports show.
+- **Shallow**: the topic is on the site, but not the follow-ups or not at the depth asked.
+- **Missing**: nothing on the site answers it.
+- **Behavioral rows** were scored against the prompts in `site/data/behavioral.js`. Interviewers' follow-ups fall into four kinds: what you did yourself, the result, the lesson, and how others saw it. Covered needs a prompt that prepares at least 3 of the 4.
+
+**What this changes from [research/38](38-program-behavioral-verification-2026-12-23.md).** Note 38 checked facts and worked from the top down. This note counts what interviews asked, row by row, and changes the picture in 3 ways:
+1. **The order is different.** Note 38 put timed Excel tests first. Here they have 6 dated rows (about 9 more undated). TPM system design (20), cost forecasts (12), change control (12) and delay recovery (10) lead. Supply chain cases out loud, which note 38 did not list, have 9 dated rows, 8 of them from candidates.
+2. **Two items note 38 left unbuilt now exist:** the `program-sense` subject, and safety stock when lead time varies too (exercise dcc-c09). The `sdlc` subject and landed cost are still not built. Commissioning, capital projects and implementation also have their own sections now.
+3. **The story gap is larger.** Note 38 asked for 6 stories. The behavioral bank shows 13 kinds of story are needed.
+
+## 1. Question counts
+
+### 1.1 Role questions, dated 2024 to 2026
+
+**335 dated rows in 4 banks.** Q66 and Q67 in the procurement bank are omitted rows and are not counted anywhere.
+
+Rows by role group and source type ([pm-tpm][q-pm], [controls-dc][q-ctrl], [pm-implementation][q-impl], [procurement-supply-ie][q-sup]):
+
+| Role group | Candidate report | Candidate report on a vendor site | Vendor list | Recruiter or hiring guide | Other | Total |
+|---|---|---|---|---|---|---|
+| TPM | 7 | 28 | 54 | 0 | 1 | 90 |
+| Program and project manager | 12 | 0 | 28 | 10 | 0 | 50 |
+| Implementation | 12 | 0 | 13 | 0 | 0 | 25 |
+| Capital projects, owner side | 5 | 0 | 10 | 8 | 0 | 23 |
+| Project controls and scheduler | 14 | 0 | 0 | 10 | 0 | 24 |
+| Procore administrator | 1 | 0 | 0 | 0 | 0 | 1 |
+| Data center (construction, facilities, capacity) | 9 | 0 | 0 | 20 | 0 | 29 |
+| Site procurement manager | 6 | 0 | 0 | 0 | 0 | 6 |
+| Buyer and procurement agent | 9 | 0 | 9 | 0 | 0 | 18 |
+| Supply chain specialist and planner | 43 | 0 | 0 | 0 | 0 | 43 |
+| Logistics analyst and planner | 3 | 0 | 11 | 0 | 0 | 14 |
+| Industrial engineer | 12 | 0 | 0 | 0 | 0 | 12 |
+| **Total** | **133** | **28** | **125** | **48** | **1** | **335** |
+
+- **Employer pages: 0 rows.** Employer pages were read for how the rounds run, not counted as questions.
+- **"Candidate report on a vendor site"** means candidate experiences posted on aced.io (formerly Exponent). "Other" is one practitioner blog.
+- **By bank:** pm-tpm 106 (3 of them Amazon; 6 dated only as "2 years ago"), controls-dc 54 (24 candidate rows and 30 recruiter-guide rows), pm-implementation 82, procurement-supply-ie 93.
+
+### 1.2 Role questions, undated or older
+
+These were scored but are kept apart:
+
+| Bank | Undated rows | Older rows |
+|---|---|---|
+| pm-tpm | 65 (undated or older; not split in the bank) | in the 65 |
+| controls-dc | 81 (74 candidate rows, 7 vendor rows from a scheduling vendor) | 16 |
+| pm-implementation | 73 (50 candidate, 4 mixed, 17 vendor, 2 weak) | in the 73 |
+| procurement-supply-ie | 57 (56 candidate, 1 vendor; undated, older or with dates that conflict) | in the 57 |
+| **Total** | **276** | **16** |
+
+### 1.3 Behavioral questions, non-Amazon
+
+**121 dated rows**, plus 75 rows of unclear date (2 more are follow-up chains and are not scored), plus 2 older rows ([behavioral-questions][q-beh]).
+
+| Source type | Dated rows |
+|---|---|
+| Candidate report, aced.io (24 reports) | 95 |
+| Candidate report, Glassdoor search snippet | 19 |
+| Candidate report, LeetCode search snippet | 2 |
+| Vendor list | 5 |
+| Recruiter or hiring guide | 0 |
+| Employer page | 0 |
+| **Total** | **121** |
+
+- **By kind:** 63 past-behavior questions, 30 about-you questions, 20 "how do you" questions, 8 hypotheticals.
+- **By role:** 54 TPM and program engineer, 33 program, project and engineering program manager, 11 engineering manager, 10 data science and analyst, 5 engineer, 4 operations manager, 2 sales engineer, 1 product manager, 1 sourcing analyst.
+- **By employer:** Google 27, Apple 17, Nvidia 15, Microsoft 13, Meta 10, Anduril 8, Capital One 7, Netflix 7, Intel 6, Stripe 3, Booz Allen 2, Eaton 2, Snowflake 2, Verizon 1, Palantir 1.
+- **In the role banks** there are 52 more dated non-Amazon behavioral rows, scored apart by the behavioral check: 21 in pm-tpm that the bank did not already hold, 6 in controls-dc and 25 in procurement-supply-ie ([coverage-behavioral][cov-beh] section 4a).
+
+### 1.4 Targets
+
+| Target | Count | Met? | On what basis |
+|---|---|---|---|
+| 200 role questions | 335 dated | **Yes, only counting vendor lists and guides** | 161 dated rows are from candidates (133 direct, 28 on aced.io). Without the 125 vendor rows and 48 guide rows the count is 161, short of 200 |
+| 100 behavioral questions | 121 dated | **Yes** | 116 without the vendor rows. Counting only past-behavior and about-you questions, the count is 93. With the 52 dated role-bank rows, it is 173 |
+
+## 2. Covered, Shallow and Missing, before and after
+
+**How "after" was computed.** Each row starts from its score in the coverage note. Then the re-score tables in `applied-pm-rounds.md`, `applied-supply.md` (both passes), `applied-pm.md` and `applied-behavioral.md` (second pass) replace that score for the rows they list. A row that no log lists keeps its before score. Behavioral rows inside the role banks keep their score unless `applied-behavioral.md` re-scored them.
+
+**Where two logs disagree, the later or more specific one wins.** Two rows differed:
+- **R02** (a data center build question): `applied-supply.md` left it Shallow and `applied-pm.md` scored it Covered. The `applied-pm.md` score stands, because that pass came later, took the rows the supply pass left open, and owns the section that answers it (`pm-dcbuild`).
+- **Q17** (adapting to a changed task): `applied-supply.md` left it Shallow and the behavioral second pass scored it Covered. The behavioral score stands, because that pass read the supply log's open rows and owns the behavioral page.
+
+13 more rows were re-scored in two logs with the same result: 84, 97, R11, R19, R24, P72, P80, Q3, Q53, Q62, Q78, Q83, U19. One small mismatch: `applied-pm-rounds.md` gives row 6's old score as Shallow, but the coverage note has it Covered. It ends Covered either way.
+
+C/S/M below means Covered, Shallow, Missing.
+
+### 2.1 By bank
+
+| Bank | Dated rows | Before C/S/M | After C/S/M | Undated rows | Undated before | Undated after |
+|---|---|---|---|---|---|---|
+| pm-tpm | 106 | 61 / 39 / 6 | 95 / 7 / 4 | 65 | 42 / 17 / 6 | 54 / 10 / 1 |
+| controls-dc | 54 | 29 / 20 / 5 | 53 / 0 / 1 | 81 | 51 / 28 / 2 | 77 / 3 / 1 |
+| pm-implementation | 82 | 39 / 36 / 7 | 65 / 14 / 3 | 73 | 41 / 26 / 6 | 43 / 25 / 5 |
+| procurement-supply-ie | 93 | 37 / 42 / 14 | 82 / 10 / 1 | 57 | 22 / 25 / 10 | 44 / 10 / 3 |
+| **All role banks** | **335** | **166 / 137 / 32** | **295 / 31 / 9** | **276** | **156 / 96 / 24** | **218 / 48 / 10** |
+| Behavioral | 121 | 78 / 38 / 5 | 100 / 18 / 3 | 75 | 65 / 9 / 1 | not re-scored |
+
+- **Older controls rows (16):** 13 / 2 / 1 before, 15 / 0 / 1 after.
+- **Share Covered, dated role rows:** 50% before, 88% after. pm-tpm 58% to 90%; controls-dc 54% to 98%; pm-implementation 48% to 79%; procurement-supply-ie 40% to 88%.
+- **Rows moved up, dated:** 129 in all. pm-tpm 34 (32 from Shallow, 2 from Missing); controls-dc 24; pm-implementation 26 (22 and 4); procurement-supply-ie 45 (32 and 13).
+- **Behavioral "after".** `applied-behavioral.md` re-scored question types, not rows: its ten most frequent types are all now Covered. That verdict was applied to each of the 66 rows of those types (44 / 20 / 2 before, 66 / 0 / 0 after). The other 55 rows keep their scores (34 / 18 / 3). New prompts for strengths, ethics and AI use answer 12 of those 55, but they were not re-scored, so the true count is likely higher.
+
+### 2.2 By source type, dated role rows
+
+| Source type | Rows | Before C/S/M | After C/S/M |
+|---|---|---|---|
+| Candidate report | 133 | 70 / 49 / 14 | 121 / 7 / 5 |
+| Candidate report on a vendor site | 28 | 17 / 9 / 2 | 27 / 0 / 1 |
+| Vendor list | 125 | 63 / 51 / 11 | 103 / 19 / 3 |
+| Recruiter or hiring guide | 48 | 16 / 27 / 5 | 43 / 5 / 0 |
+| Other | 1 | 0 / 1 / 0 | 1 / 0 / 0 |
+
+Candidate rows are now the best covered: 148 of 161 (92%), against 103 of 125 vendor rows (82%).
+
+### 2.3 By role group, dated role rows
+
+| Role group | Rows | Before C/S/M | After C/S/M |
+|---|---|---|---|
+| TPM | 90 | 51 / 33 / 6 | 80 / 6 / 4 |
+| Program and project manager | 50 | 25 / 23 / 2 | 44 / 5 / 1 |
+| Implementation | 25 | 15 / 8 / 2 | 18 / 5 / 2 |
+| Capital projects, owner side | 23 | 9 / 11 / 3 | 18 / 5 / 0 |
+| Project controls and scheduler | 24 | 14 / 10 / 0 | 24 / 0 / 0 |
+| Procore administrator | 1 | 1 / 0 / 0 | 1 / 0 / 0 |
+| Data center | 29 | 14 / 10 / 5 | 28 / 0 / 1 |
+| Site procurement manager | 6 | 4 / 2 / 0 | 6 / 0 / 0 |
+| Buyer and procurement agent | 18 | 8 / 4 / 6 | 16 / 1 / 1 |
+| Supply chain specialist and planner | 43 | 18 / 21 / 4 | 41 / 2 / 0 |
+| Logistics analyst and planner | 14 | 2 / 9 / 3 | 8 / 6 / 0 |
+| Industrial engineer | 12 | 5 / 6 / 1 | 11 / 1 / 0 |
+
+Logistics is the weakest group: 6 of its 14 rows are still Shallow, all on freight analysis.
+
+## 3. The 15 most asked topics
+
+Dated rows across the 4 role banks. Behavioral and screening rows are left out here (88 of them) and counted in section 4. "Candidate" is how many of the rows are candidate reports.
+
+| Rank | Topic | Dated rows | Candidate | Before C/S/M | After C/S/M | Site item that answers it now |
+|---|---|---|---|---|---|---|
+| 1 | TPM system design | 20 | 5 | 4 / 15 / 1 | 16 / 4 / 0 | Section `pm-sysdesign` (subject `pm-sysdesign`), with the design guide |
+| 2 | Budgets, cost forecasts, cash flow, billing | 12 | 2 | 3 / 9 / 0 | 12 / 0 / 0 | `pm-forecast` (subject `pm-forecast`); the `pm-cost` block on when the money changes; exercise pm-c01 |
+| 3 | Scope change, change orders, change control | 12 | 0 | 9 / 3 / 0 | 11 / 1 / 0 | `pm-risk` "Change control"; `pm-changes` "Reviewing a change order" (subject `changes`) |
+| 4 | Delay, slip and recovery | 10 | 0 | 7 / 3 / 0 | 10 / 0 / 0 | `pm-delay` (subject `delay`) |
+| 5 | Supply chain cases out loud | 9 | 8 | 0 / 7 / 2 | 9 / 0 / 0 | `dcc-case` (subject `sc-case`) |
+| 6 | Stakeholders, clients and influence | 9 | 4 | 7 / 2 / 0 | 9 / 0 / 0 | `pm-stakeholders` (subject `pm-people`); `pm-hiring` "Case and panel rounds" |
+| 7 | Capital projects, owner side | 8 | 2 | 1 / 4 / 3 | 6 / 2 / 0 | `pm-capital` (subject `pm-capital`) |
+| 8 | Go-live, testing, cutover and launch | 8 | 1 | 3 / 5 / 0 | 8 / 0 / 0 | `pm-implement` (subject `pm-implement`); `design#golive`, `design#migrate` |
+| 9 | Commissioning and turnover | 8 | 0 | 0 / 4 / 4 | 8 / 0 / 0 | `pm-commissioning` (subject `pm-commissioning`) |
+| 10 | Freight and logistics analysis | 8 | 0 | 1 / 7 / 0 | 1 / 7 / 0 | `dcc-freight` (subject `freight`), not deepened |
+| 11 | Critical path, float, baselines, schedule health | 7 | 5 | 7 / 0 / 0 | 7 / 0 / 0 | `pm-planning` (subject `plan`); `pm-p6` |
+| 12 | Data center power, cooling and capacity | 7 | 4 | 4 / 3 / 0 | 7 / 0 / 0 | `dcc-power` "What each part does when the utility fails"; `dcc-cooling` refrigeration block; `pm-dcbuild` (subjects `dc-power`, `dc-build`) |
+| 13 | P6 and scheduling tools | 7 | 2 | 1 / 6 / 0 | 6 / 1 / 0 | `pm-p6` (subject `p6`) |
+| 14 | Delivery methods and life cycle | 7 | 2 | 2 / 5 / 0 | 7 / 0 / 0 | `pm-delivery` (subject `pm-agile`) |
+| 15 | Status reports and bad news | 7 | 1 | 5 / 2 / 0 | 7 / 0 / 0 | `pm-stakeholders`; exercise pm-w01 (subject `pm-people`) |
+
+Next in line (dated rows): building a schedule and estimating 7, MRP and planning KPIs 6, Excel, SQL and tests 6, technical basics for TPM 6, discovery and onboarding 6, risk and compliance 6, procurement basics 6, implementation configuration 6, your buying in numbers 5, demand forecasting 5, safety stock 4, prioritization 4, earned value 3, industrial engineering 3, program sense 3.
+
+**Undated rows change some counts.** Counting them would add about 9 rows to P6, 7 to earned value (4 of them from a scheduling vendor), about 9 to Excel and tests, and 6 practical tests (a mock schedule or a timed task). All of those undated rows are now Covered but one practical test.
+
+**Report counts in the banks' own roll-ups** (distinct reports, all dates): TPM system design 19; in controls-dc, behavioral 13, cost forecasts 11, P6 10, earned value 8, data center electrical 7, practical tests 7; in pm-implementation, scope 7, schedule 7, budget 6, configuration 6; in procurement-supply-ie (dated candidate reports), cases 7, schedule and availability 5, Excel 4, capacity and bottlenecks 2 once the omitted row is removed, safety stock 2 (3 more undated).
+
+## 4. The 10 most asked behavioral question types
+
+Dated, non-Amazon rows. Story labels are the theme tags in `career-data/interview-prep/story-bank.md`. Every type is Covered after the work ([applied-behavioral][app-beh]).
+
+| Rank | Question type | Rows | Before C/S/M | After | Prompt that answers it | Story that fits, or story still needed |
+|---|---|---|---|---|---|---|
+| 1 | Why this company or role | 12 | 7 / 5 / 0 | Covered | all-b04 (3 follow-ups); all-b05 for "why this kind of job" | A prepared answer; proof from [Leadership] or [Capacity]. Still worth finding: a real moment when planning or coordinating was the part liked best |
+| 2 | Complex or proudest project, end to end | 11 | 8 / 3 / 0 | Covered | all-b06 (all 9 roles) | [Leadership], with figures from other stories; add scope, risk, measures, a trade-off and one change |
+| 3 | Conflict with a coworker or team | 8 | 5 / 3 / 0 | Covered | all-b07; pm-s13 for senior leaders | None fits. Needed story 1 |
+| 4 | Mistake or failure | 6 | 5 / 1 / 0 | Covered | pm-s09, and the same follow-ups on dcc-b04, ana-b02, p03, cc-02, dct-b02, sef-p05 | [Data Accuracy] only if the cause was the owner's own; otherwise needed story 3 |
+| 5 | Obstacle or hard problem | 6 | 6 / 0 / 0 | Covered | dcc-b16 (now also pm); ae-p05 | [Data Accuracy]; add the first wrong idea about the cause |
+| 6 | Leading people | 5 | 0 / 3 / 2 | Covered | all-b08; pm-s15, pm-s16 | [Leadership] with a real coaching moment; otherwise needed story 8 |
+| 7 | A change you led | 5 | 4 / 1 / 0 | Covered | pm-s08; dcc-b21 | [Automation] or [Efficiency]; add how people adopted it. Resistance needs story 9 |
+| 8 | Teamwork and collaboration | 5 | 3 / 2 / 0 | Covered | all-b09 | [Community] |
+| 9 | Difficult stakeholder | 4 | 4 / 0 / 0 (Shallow for a pm reader) | Covered | p05 (now pm and dc-capacity, 3 follow-ups); dcc-b14 | None fits. Needed story 5 |
+| 10 | Competing priorities | 4 | 2 / 2 / 0 | Covered | all-b10; dcc-b15 (now pm) | None fits. Needed story 6 |
+
+Also at 4 dated rows each: why leaving (4 / 0 / 0, all-b01), strengths and self-assessment (0 / 4 / 0; new all-b11, pm-s18 and pm-s19, not re-scored), ethics hypotheticals (1 / 2 / 1; new all-b12, not re-scored) and AI use (2 / 2 / 0; new all-b13, not re-scored).
+
+**Reach before the work.** Scores use the best prompt anywhere on the site, but a prompt reaches only its roles. A reader on the program manager sheet had no prompt for 26 of the 121 dated rows ([coverage-behavioral][cov-beh] section 4a). The fill tagged 17 prompts and the Amazon employer for more roles, and the second pass added roles to sef-p07 and pm-s15.
+
+## 5. What was added to the site
+
+### 5.1 Totals
+
+| Item | Count | One line |
+|---|---|---|
+| New guide sections | 9 | 7 in the new `site/data/guide/pm-rounds.js`, 2 in `dc-capacity.js` |
+| New subjects | 9 | `pm-sysdesign`, `pm-forecast`, `pm-commissioning`, `pm-techbasics`, `program-sense`, `pm-implement`, `pm-capital`, `sc-case`, `demand` |
+| Subjects changed | 9 | `p6`, `changes`, `delay`, `dc-build` (quiz lists); `ie`, `negotiate`, `mrp`, `dc-supply`, `vendors` (quiz items or exercises) |
+| Existing sections deepened | 24 | 14 in `pm.js` (most in `pm-p6`, `pm-dcbuild`, `pm-planning`, `pm-delivery`), 10 in `dc-capacity.js`; `dcc-forecast` also got a link |
+| Follow-up chains | 70 | 28 in `pm.js`, 17 in `pm-rounds.js`, 25 in `dc-capacity.js`. Each is the opening question, then the follow-ups in the order reports give them |
+| Quiz items | 71 | 23 for the program guide, 11 for the rounds, 37 for supply and capacity |
+| Exercises | 5 | pm-c01 (a cost sheet), dcc-c09, dcc-c10, dcc-c11 (calculations), dcc-m06 (a choice exercise with an exhibit) |
+| Behavioral prompts | 21 | all-b05 to all-b15 (shared), pm-s13 to pm-s21, dcc-b26 |
+| Prompts with follow-ups | 45 | the 21 new and 24 existing ones. The file had none before |
+| Study sheet placements | 19 | 11 for the rounds, 4 for the program guide, 4 for supply |
+
+### 5.2 By file
+
+| File | What was added |
+|---|---|
+| `site/data/guide/pm.js` ([applied-pm][app-pm]) | 42 headed blocks (15 More important, 27 Less important), 28 chains (27 More, 1 Less), 15 added paragraphs, 9 check questions, 2 key terms (look-ahead, PPC), 4 tag changes, 45 sources and 4 source notes updated. A hands-on P6 practice block with expected results (no labs file). The file grew from 186,290 to 293,788 bytes |
+| `site/data/guide/pm-rounds.js` ([applied-pm-rounds][app-rounds]) | New file, registered in `files.js`. 7 sections, orders 16 to 22: `pm-sysdesign` (TPM system design), `pm-forecast` (cost forecasting), `pm-commissioning` (commissioning and turnover), `pm-techbasics` (technical basics for TPM), `pm-sense` (plan a program from a vague brief), `pm-implement` (implementation and go-live), `pm-capital` (capital projects, owner side). 17 chains; 82 blocks tagged More, 21 Less |
+| `site/data/guide/dc-capacity.js` ([applied-supply][app-sup]) | 2 sections: `dcc-case` (supply chain cases out loud) and `dcc-demand` (demand forecasting and S&OP). 10 deepened: `dcc-ie`, `dcc-analysis`, `dcc-supply`, `dcc-mrp`, `dcc-negotiate`, `dcc-interview`, `dcc-proc`, `dcc-power`, `dcc-cooling`, `dcc-capacity`. 55 tagged blocks with 25 chains, as the log counts them. The second request added a buyer ethics block (Less) in `dcc-proc`, and Amazon loop blocks and a chain (More) with an Amazon row in `dcc-interview`. The file now has 16 sections |
+| `site/data/q/*.js` | Program: planning 9, risk 3, stakeholders 3, delivery 5, vendors 3. Rounds: cost 7, data center 4. Supply: procurement 5, supply 15, capacity 3, power 3, cooling 3, fab and industrial engineering 8 (21 More, 16 Less). In the rounds and supply items, every wrong option has a reason and no right option is the longest |
+| `site/data/behavioral.js` ([applied-behavioral][app-beh]) | 5 clusters (conflict, leading a team, strengths, ethics, AI use). 21 new prompts (12 More, 9 Less), each with a tip, what to look for, what to avoid, a model answer, why it is asked, and follow-ups. 24 existing prompts got follow-ups. The file holds 162 prompts (136 before; 5 came from another session); 53 reach pm and 49 reach dc-capacity |
+| The `follow` field and its display | A prompt may now carry `follow`, a list of follow-up questions from the reports. `site/behavioral.html` draws it with `followList(p)` as a closed "Follow-ups to expect (n)" list in three places: the answer builder, the draft view and the review after a timed run. The reader opens it when ready for the next questions |
+| `site/data/paths.js` (study sheets) | Rounds: `pm-forecast` More on the controls technical round; `pm-sysdesign` and `program-sense` More on the pm technical round for TPM jobs; `pm-commissioning` Less on the controls, pm and dc-capacity technical rounds; `pm-techbasics` and `pm-forecast` Less on the pm technical round; `pm-implement` Less on the pm skills round and the implementation technical round; `pm-capital` Less on the pm skills round. Program guide: `changes` and `onboarding` Less on the pm skills round, `p6` and `delay` Less on the pm technical round. Supply: `sc-case` Less on the procure and ie technical rounds; `demand` and `sc-case` More on the logistics technical round |
+| `site/roles/dc-capacity.js` | `dcc-demand` and `dcc-case` placed in the supply topic after `dcc-forecast`, with Demand and Cases links on the supply step |
+| `career-data/interview-prep/story-bank.md` | A new section, "Stories still needed (2026-12-23)": the 13 kinds of real event in [7.3](#73-what-needs-the-owner). It sits before the stories so the story provenance check still passes. No story was drafted |
+
+### 5.3 Checks the logs report
+
+Each fill ran `node tools/subject-picks.js`, `node check-data.js` and `node tests/serve-test.js` (42 passed, 0 failed every time). `check-data.js` reported problems each time, all in files other sessions were still writing, none in this work. The program and rounds passes opened their pages in a browser with a scratch answer log, and the supply pass checked its sections at tablet width (768 px). No console errors were reported. `behavioral.js` has no en dash or em dash.
+
+## 6. Tag changes by frequency, and the rule for Can skip
+
+**4 existing blocks moved from Less important to More important**, all in `pm.js` and all by frequency: "Checking a schedule's health" (`pm-p6`), "Measuring EV honestly" (`pm-cost`), "Cash flow, billing and retainage" (`pm-changes`), and "Measure the impact: a time impact analysis" (`pm-delay`).
+
+Tags on new items:
+
+| Where | More important | Less important | Can skip |
+|---|---|---|---|
+| `pm.js` blocks and chains | 42 | 28 | 0 |
+| `pm-rounds.js` blocks and chains | 82 | 21 | 0 |
+| `dc-capacity.js`, first pass | 46 | 7 | 0 |
+| `dc-capacity.js`, second request | Amazon loop blocks | buyer ethics | 0 |
+| Supply quiz items | 21 | 16 | 0 |
+| Behavioral prompts | 12 | 9 | 0 |
+
+**The rule the gap lists followed** (the notes apply it case by case; they do not state it in one place):
+- **More important:** several dated reports, or a follow-up chain that recurs. Examples: TPM system design (16 reports), cost forecasting (11 reports).
+- **Less important:** 1 or 2 dated reports, vendor lists only with a saved posting that names the topic, or a topic that matters first for one kind of job. Example: "First, if the job is a data center build program."
+- **Can skip:** no dated candidate report, at most one undated or vendor item, no saved posting naming it, or not needed by this owner. Examples: English level for a fluent speaker (Q12); Little's Law with WIP caps and simulation; exchange rate risk; whether to sell or hold excess stock; switching programs and deciding alone (vendor rows only, G17).
+
+**No new item was tagged Can skip.** The Can skip topics were left unbuilt. One exception was raised a step: the gap list suggested Can skip for Bernoulli under a raised floor, but a candidate report asked it, so the supply pass added it as Less important. The Can skip tags set in note 38 are unchanged.
+
+## 7. Open items
+
+### 7.1 Dated rows still Shallow or Missing (40)
+
+| Bank | Row | Topic | Score | Why still open |
+|---|---|---|---|---|
+| pm-tpm | 5, 26, 27, 81 | Design prompts: a classifier pipeline, an ad exchange, live streaming, an app store | Shallow | The design frame applies, but none of the four has a worked example |
+| pm-tpm | 80 | Break-even case whose inputs change mid-case | Shallow | No practice in redoing the numbers aloud when an input changes |
+| pm-tpm | 54 | Re-planning after launch, team morale | Shallow | Not addressed |
+| pm-tpm | 15, 30 | Product sense | Missing | Less important, Google and Meta TPM only. Not built; the new program sense section is a different round |
+| pm-tpm | 103, 59 | Behavioral: management, deciding alone | Shallow, Missing | Kept their scores. pm-s15 and a pm-s05 follow-up now target them; not re-scored |
+| pm-tpm | 40 | Behavioral: switching programs | Missing | Can skip, vendor only; the prompt was not written |
+| controls-dc | C82 | Behavioral: leading people | Missing | Kept its score. pm-s15 now targets it; not re-scored |
+| pm-implementation | P12, P21, P34, P13, P41, P42 | Behavioral | Shallow (3), Missing (3) | Kept their scores. pm-s18, pm-s17, pm-s21 and pm-s19 now target them; not re-scored |
+| pm-implementation | P40, P75, P80 | Behavioral | Shallow | No prompt was written |
+| pm-implementation | P35 | Smartsheet and Jira in practice | Shallow | No tool practice |
+| pm-implementation | P48, P49, P50, P55 | XML; Workday integration tools; HR and payroll setup with a parallel payroll run; fit-gap analysis | Shallow | Vendor lists. Not built |
+| pm-implementation | P64 | A practice case | Shallow | Not built |
+| pm-implementation | P81, P82 | Reading a contract for risk; notice to cure and backcharges | Shallow | Recruiting firm probes. Not built |
+| procurement-supply-ie | Q85, Q86, Q87, Q89, Q90, Q95 | Freight: late deliveries, matching invoices, comparing carrier quotes, routing guides, expediting, 3PL renewal | Shallow | Vendor lists. `dcc-freight` was not deepened |
+| procurement-supply-ie | Q81 | Landed cost across three quotes | Shallow | No sourced worked example |
+| procurement-supply-ie | Q23 | Supply chain automation | Shallow | Warehouse and planning system automation not mentioned |
+| procurement-supply-ie | Q56 | SQL on orders, shipments and stock | Shallow | SQL practice exists, but none on supply data |
+| procurement-supply-ie | Q69 | Manufacturing processes | Shallow | Fab basics at outline level only |
+| procurement-supply-ie | Q12 | English level | Missing | Can skip for a fluent speaker |
+
+Grouped: **13 behavioral rows** (9 of them now targeted by prompts that await a re-score), **12 vendor-list rows** on freight, landed cost, project tools and HR system work, **8 TPM rows** on design, product sense, a business case and re-planning after launch, and **7 single items**.
+
+### 7.2 Undated rows still open, worth knowing
+
+- U51: a critical shipment held in customs or damaged. No freight claim or customs hold steps.
+- U10: FOB and CIF from the seller's side. Left because no ICC page with the rule text was opened and checked.
+- U01, U02, U11, U15, U18: TPM design prompts without a worked example.
+- C51 (a 1.5-hour mock test), C57, R36 (Shallow) and C83 (Missing, behavioral; pm-s15 now targets it).
+
+### 7.3 What needs the owner
+
+**Stories still needed, in the story bank's order.** Each is a real event that only the owner can supply. None was drafted.
+1. A conflict with a coworker or another team, and how it ended.
+2. A disagreement with a manager or lead: said with evidence, then supported. Best of all, one the owner lost. This is also the weakest Leadership Principle in the owner's practice runs (Have Backbone; Disagree and Commit).
+3. A mistake of the owner's own that affected other people: what it cost, and what changed.
+4. A date or commitment about to be missed: when people were told, and what was offered.
+5. A stakeholder or customer who was unhappy or hard to work with.
+6. Several projects or requests competing, and how one was chosen.
+7. Acting under pressure before all the facts were in: an incident, a launch or a deadline.
+8. A person on the team who was stuck or behind, and what the owner did.
+9. People the owner did not manage who resisted a change or doubted the owner's expertise.
+10. A goal or requirement that changed halfway: what was kept and what was thrown away.
+11. Hard feedback given, and feedback received that the owner disagreed with at first.
+12. For procurement and supply roles: a negotiation, and a vendor or service that let the owner down.
+13. For the data center technician role: a time the owner followed a procedure or stopped work for safety.
+
+**Existing stories to deepen first:**
+- [Data Accuracy]: how the cause was found, and the first wrong idea about it.
+- [Efficiency]: how the real need was learned, and how the result was measured.
+- [Leadership]: a situation, a result and one coaching moment.
+
+**Facts to have ready:** measures of performance in the last role, real scale in the owner's own units, and a plain statement on revenue ownership or government contract work.
+
+### 7.4 Evidence limits
+
+- **Sites that refused reads:** Glassdoor (every mirror), Indeed, AmbitionBox, NodeFlair, Medium, Fishbowl, 1point3acres, startup.jobs, Wall Street Oasis and LeetCode returned 403. Dataford, CleverPrep, Jointaro and Interview Query returned 429. The search tool refuses reddit.com. No browser workaround was used.
+- **Snippet-only rows.** Glassdoor rows are paraphrases of search snippets, so they seldom show follow-ups. Prepfully gives relative dates and pools entries.
+- **Vendor-heavy banks.** pm-tpm: 60 of 106 dated rows are vendor lists. pm-implementation: 63 of 82 are vendor lists or guides. controls-dc has only 24 dated candidate rows. In procurement-supply-ie, 30 dates are "likely", not pinned.
+- **One site behind most behavioral rows.** 95 of the 121 dated behavioral rows come from aced.io, mostly big technology TPM loops. Only 1 row is from a sourcing role.
+- **Employers with no report found:** Alarm.com, Tevora, Hilton capital projects, Vultr, Eaton (program roles), MeridianLink, Fieldguide, ECRS, Keeper Security, TTM (buyer), Agilent (buyer), M.C. Dean (procurement agent), Microsoft (site procurement manager), MWAA, Nebius (logistics planning), Leidos, General Dynamics and Lockheed Martin (procurement), TSMC Arizona and Samsung Austin (industrial engineer), Expeditors, Holder, Vantage, CoreSite (behavioral), and county governments.
+- **Depth evidence.** The depth standard rests on 31 saved postings. They cluster (5 from M.C. Dean, 3 from Verizon), and no ISM primary document on buyer skills was read.
+- **The fact and arithmetic review of the new content is in progress.** `review-new-content.md` was not in the notes folder when this note was written, so nothing here reflects it.
+
+### 7.5 For other sessions
+
+- A practice file in `labs/` for P6. The hands-on block in `pm-p6` stands in for now.
+- Employer values for Meta, Apple, Nvidia, Netflix, Stripe, Intel and Anduril. Their values pages must be read first.
+- A sourced study item on prioritization techniques.
+- A write exercise for a short fit essay (`pm-w05`). It needs a subject.
+- Energized work permit details in `dct-safe` (the safety half of C92).
+- The CIF seller side (U10), checked against ICC text.
+- Freight deepening (gap 32): late-delivery splits, invoice matching, quote comparison, routing guides, expediting, 3PL terms. Also landed cost, SQL on supply data and supply chain automation.
+- Implementation tools: XML, Workday integration tools, HR and payroll setup, fit-gap analysis. Capital projects: contract risk review, notice to cure, backcharges.
+- Product sense for Google and Meta TPM jobs. The four open design prompts.
+- Prompts still unwritten: switching programs (Can skip), a WBS story prompt, and prompts for P40, P75, P80 and R36.
+- A re-score of the behavioral rows that new prompts now target: 103, 59, C82, C83, P12, P13, P21, P34, P41, P42. Also the strengths, ethics and AI use rows in the behavioral bank.
+- pm-s01 is unchanged; all-b06 now carries the project walkthrough for every role.
+- From note 38: in 54 data center and capacity quiz items the right option is still the longest one. That was not addressed here.
+
+### 7.6 Time estimates not updated
+
+`site/roles/dc-capacity.js` now lists `dcc-demand` and `dcc-case` in its supply topic, but that topic still says 55 minutes. The family totals still say about 4 hours 35 minutes for the More important path and 3 hours 30 minutes for the Less important path. Both need a new estimate.
+
+## 8. Where the evidence is
+
+All in `research_notes/Program and supply question bank/`:
+
+| File | What it holds |
+|---|---|
+| [pm-tpm-questions.md][q-pm] | Program manager and TPM questions, with follow-up chains |
+| [controls-dc-questions.md][q-ctrl] | Project controls, scheduler, Procore and data center questions |
+| [pm-implementation-questions.md][q-impl] | Project manager, implementation and capital projects questions |
+| [procurement-supply-ie-questions.md][q-sup] | Procurement, supply chain, logistics and industrial engineering questions. Q66 and Q67 are omitted rows |
+| [behavioral-questions.md][q-beh] | Non-Amazon behavioral questions and probe chains |
+| [depth-standards-and-postings.md][depth] | Depth levels 1 to 5 and the 31 saved postings behind them |
+| [00-site-inventory-before.md][inv] | The site's sections, quiz items, terms, exercises and prompts before the work |
+| [coverage-pm-controls.md][cov-pm] | Before scores for pm-tpm and controls-dc, with gap lists |
+| [coverage-pm-implementation.md][cov-impl] | Before scores for pm-implementation, with gap lists |
+| [coverage-supply.md][cov-sup] | Before scores for procurement-supply-ie, with gap lists |
+| [coverage-behavioral.md][cov-beh] | Before scores for behavioral rows, the type ranking and the story map |
+| [applied-pm.md][app-pm] | Change log and re-scores for `pm.js` |
+| [applied-pm-rounds.md][app-rounds] | Change log and re-scores for `pm-rounds.js` |
+| [applied-supply.md][app-sup] | Change log and re-scores for `dc-capacity.js`, with the second request |
+| [applied-behavioral.md][app-beh] | Change log, type verdicts and re-scores for `behavioral.js`, with the second pass |
+| `review-new-content.md` | The fact and arithmetic review. In progress, not yet in the folder |
+
+[q-pm]: <../research_notes/Program and supply question bank/pm-tpm-questions.md>
+[q-ctrl]: <../research_notes/Program and supply question bank/controls-dc-questions.md>
+[q-impl]: <../research_notes/Program and supply question bank/pm-implementation-questions.md>
+[q-sup]: <../research_notes/Program and supply question bank/procurement-supply-ie-questions.md>
+[q-beh]: <../research_notes/Program and supply question bank/behavioral-questions.md>
+[depth]: <../research_notes/Program and supply question bank/depth-standards-and-postings.md>
+[inv]: <../research_notes/Program and supply question bank/00-site-inventory-before.md>
+[cov-pm]: <../research_notes/Program and supply question bank/coverage-pm-controls.md>
+[cov-impl]: <../research_notes/Program and supply question bank/coverage-pm-implementation.md>
+[cov-sup]: <../research_notes/Program and supply question bank/coverage-supply.md>
+[cov-beh]: <../research_notes/Program and supply question bank/coverage-behavioral.md>
+[app-pm]: <../research_notes/Program and supply question bank/applied-pm.md>
+[app-rounds]: <../research_notes/Program and supply question bank/applied-pm-rounds.md>
+[app-sup]: <../research_notes/Program and supply question bank/applied-supply.md>
+[app-beh]: <../research_notes/Program and supply question bank/applied-behavioral.md>

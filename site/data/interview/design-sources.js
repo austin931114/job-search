@@ -313,6 +313,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb3_lakehouse: { g: ARC, t: "Databricks: what a data lakehouse is", u: "https://docs.databricks.com/aws/en/lakehouse/" },
       qb3_pyclass: { g: ARC, t: "Python tutorial: classes", u: "https://docs.python.org/3/tutorial/classes.html" },
       qb3_snowload: { g: ARC, t: "Snowflake: overview of data loading", u: "https://docs.snowflake.com/en/user-guide/data-load-overview" },
+      qb3_snowmeta: { g: ARC, t: "Snowflake: load history, and why a file is not loaded twice", u: "https://docs.snowflake.com/en/user-guide/data-load-considerations-load" },
+      qb3_snowshare: { g: ARC, t: "Snowflake: Secure Data Sharing", u: "https://docs.snowflake.com/en/user-guide/data-sharing-intro" },
       qb3_dbxarch: { g: ARC, t: "Databricks: high-level architecture, and what runs in your account", u: "https://docs.databricks.com/aws/en/getting-started/overview" },
       qb3_fabric: { g: ARC, t: "Microsoft Fabric: overview", u: "https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview" },
       qb3_helm: { g: ARC, t: "Helm: the helm upgrade command", u: "https://helm.sh/docs/helm/helm_upgrade/" }

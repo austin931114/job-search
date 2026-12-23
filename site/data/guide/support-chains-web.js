@@ -14,6 +14,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     when: "About 30 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
     sources: 22,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -30,7 +31,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">How these interviews go deeper: the follow-ups stay on one thread. A definition first, then a failure, then the layer below it, then the exact setting, command or number. If you name a setting from your own work, expect to be asked its exact name.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>A function fails on some calls only <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -55,7 +56,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html" target="_blank" rel="noopener">Lambda logs and Logs Insights queries</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html" target="_blank" rel="noopener">execution environment and init</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-invocation.html" target="_blank" rel="noopener">invocation troubleshooting</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html" target="_blank" rel="noopener">memory and CPU</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>The exact name of the concurrency setting <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -79,7 +80,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html" target="_blank" rel="noopener">reserved concurrency</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html" target="_blank" rel="noopener">provisioned concurrency</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html" target="_blank" rel="noopener">SQS maximum concurrency</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html" target="_blank" rel="noopener">Lambda metrics</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>One bad SQS message makes good ones repeat <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -97,7 +98,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html" target="_blank" rel="noopener">SQS error handling and partial batch responses</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html" target="_blank" rel="noopener">SQS trigger settings</a>, <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html" target="_blank" rel="noopener">FIFO delivery logic</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html" target="_blank" rel="noopener">SQS trigger scaling</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>One bad record blocks a stream <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -118,7 +119,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/lambda/latest/dg/services-dynamodb-errors.html" target="_blank" rel="noopener">DynamoDB stream errors</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/services-ddb-batchfailurereporting.html" target="_blank" rel="noopener">DynamoDB stream partial batch responses</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.html" target="_blank" rel="noopener">Kinesis on-failure destinations</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/services-kinesis-batchfailurereporting.html" target="_blank" rel="noopener">Kinesis partial batch responses</a>, <a href="https://docs.aws.amazon.com/lambda/latest/api/API_CreateEventSourceMapping.html" target="_blank" rel="noopener">CreateEventSourceMapping</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>Events from S3 are lost without an error <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -140,7 +141,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-configuring.html" target="_blank" rel="noopener">async error handling</a>, <a href="https://docs.aws.amazon.com/lambda/latest/api/API_PutFunctionEventInvokeConfig.html" target="_blank" rel="noopener">PutFunctionEventInvokeConfig</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html" target="_blank" rel="noopener">destinations and dead-letter queues</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html" target="_blank" rel="noopener">Lambda metrics</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>Cold starts: what are your options? <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -175,6 +176,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     when: "About 20 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
     sources: 15,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -189,7 +191,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small"><b>Read first:</b> <a href="interview.html?guide=web&amp;role=support#t-apigw-integrations">Integrations and the 502</a>, <a href="interview.html?guide=web&amp;role=support#t-apigw-timeout">The 29-second limit and the 504</a>, <a href="interview.html?guide=web&amp;role=support#t-apigw-auth">Who may call: authorizers and API keys</a>, <a href="interview.html?guide=web&amp;role=support#t-apigw-throttle">Throttling and usage plans</a>, <a href="interview.html?guide=web&amp;role=support#t-apigw-cors">Setting up CORS in API Gateway</a>, <a href="guide.html#sup-dep-lambda">Lambda and API Gateway deployments</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>502, 504 or 500: what each one tells you <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -214,7 +216,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-execution-service-limits-table.html" target="_blank" rel="noopener">REST API quotas</a>, <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-quotas.html" target="_blank" rel="noopener">HTTP API quotas</a>, <a href="https://repost.aws/knowledge-center/malformed-502-api-gateway" target="_blank" rel="noopener">malformed 502 (AWS Knowledge Center)</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway-errors.html" target="_blank" rel="noopener">Lambda errors through API Gateway</a>, <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-variables-for-access-logging.html" target="_blank" rel="noopener">access log variables</a>, <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.html" target="_blank" rel="noopener">gateway response types</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>403 Missing Authentication Token with no authentication <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -231,7 +233,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.html" target="_blank" rel="noopener">gateway response types</a>, <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-variables-for-access-logging.html" target="_blank" rel="noopener">access log variables</a>, <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-api-create.html" target="_blank" rel="noopener">private APIs</a>, <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-routes.html" target="_blank" rel="noopener">HTTP API routes</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>429 at peak hours <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -248,7 +250,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html" target="_blank" rel="noopener">API Gateway quotas</a>, <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.html" target="_blank" rel="noopener">gateway response types</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway-errors.html" target="_blank" rel="noopener">Lambda errors through API Gateway</a>, <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html" target="_blank" rel="noopener">usage plans and API keys</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>A CORS error in the browser, but Postman works <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -277,6 +279,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     when: "About 25 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
     sources: 15,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -292,7 +295,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small"><b>Read first:</b> <a href="interview.html?guide=web&amp;role=support#t-api-compare">One call works, another fails: compare them</a>, <a href="interview.html?guide=web&amp;role=support#t-web-200">The API says success, but nothing happened</a>, <a href="interview.html?guide=web&amp;role=support#t-api-slow">A slow API: find where the time goes</a>, <a href="interview.html?guide=web&amp;role=support#t-alb">Load balancer errors: 502, 503 and 504</a>, <a href="interview.html?guide=web&amp;role=support#t-sdk-retry">SDK retries, backoff and jitter</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>It works from the laptop and fails from the server <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -310,7 +313,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-variables-for-access-logging.html" target="_blank" rel="noopener">access log variables</a>, <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl manual</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>200, but no resource, while your own test works <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -330,7 +333,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/handle-errors-in-lambda-integration.html" target="_blank" rel="noopener">Lambda errors in a non-proxy integration</a>, <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html" target="_blank" rel="noopener">DynamoDB read consistency</a>, <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html#ConsistencyModel" target="_blank" rel="noopener">S3 consistency</a>, <a href="https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html" target="_blank" rel="noopener">GetCallerIdentity</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>A slow API: where do the seconds go? <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -355,7 +358,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl manual (-w variables)</a>, <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-variables-for-access-logging.html" target="_blank" rel="noopener">access log variables</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html" target="_blank" rel="noopener">Lambda and X-Ray</a>, <a href="https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-view.html" target="_blank" rel="noopener">Logs Insights queries</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>Random 502s behind a load balancer <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -372,7 +375,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html" target="_blank" rel="noopener">ALB troubleshooting</a>, <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html" target="_blank" rel="noopener">ALB access logs</a>, <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html" target="_blank" rel="noopener">ALB attributes (idle timeout)</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3>S3 answers 503 Slow Down <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -404,6 +407,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     when: "About 20 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
     sources: 21,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -418,7 +422,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small"><b>Read first:</b> <a href="interview.html?guide=web&amp;role=support#t-sqs">SQS: queues between parts of an app</a>, <a href="interview.html?guide=web&amp;role=support#t-sns">SNS: one message, many receivers</a>, <a href="interview.html?guide=web&amp;role=support#t-events">EventBridge, and choosing between SNS, SQS and Step Functions</a>, <a href="interview.html?guide=web&amp;role=support#t-sfn">Step Functions: one process, many steps</a>. The Lambda side of an SQS trigger is in the chain <b>One bad SQS message makes good ones repeat</b> in <a href="guide.html#sup-ch-lambda">Follow-up chains: Lambda</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>Customers charged twice <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -435,7 +439,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html" target="_blank" rel="noopener">SQS trigger settings</a>, <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html" target="_blank" rel="noopener">visibility timeout</a>, <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html" target="_blank" rel="noopener">FIFO exactly-once processing</a>, <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/using-messagededuplicationid-property.html" target="_blank" rel="noopener">deduplication ID</a>, <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html" target="_blank" rel="noopener">condition expressions</a>, <a href="https://docs.aws.amazon.com/powertools/python/latest/utilities/idempotency/" target="_blank" rel="noopener">Powertools idempotency</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>Messages pile up in a dead-letter queue <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -455,7 +459,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html" target="_blank" rel="noopener">dead-letter queues</a>, <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html" target="_blank" rel="noopener">redrive</a>, <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_StartMessageMoveTask.html" target="_blank" rel="noopener">StartMessageMoveTask</a>, <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-understanding-logic.html" target="_blank" rel="noopener">FIFO delivery logic</a>, <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html" target="_blank" rel="noopener">SQS metrics</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3>A message or event that never arrives <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -473,7 +477,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/sns/latest/dg/subscribe-sqs-queue-to-sns-topic.html" target="_blank" rel="noopener">SNS to SQS</a>, <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-key-management.html" target="_blank" rel="noopener">SQS encryption keys</a>, <a href="https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering-scope.html" target="_blank" rel="noopener">filter policy scope</a>, <a href="https://docs.aws.amazon.com/sns/latest/dg/sns-monitoring-using-cloudwatch.html" target="_blank" rel="noopener">SNS metrics</a>, <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-troubleshooting.html" target="_blank" rel="noopener">EventBridge troubleshooting</a>, <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-monitoring.html" target="_blank" rel="noopener">EventBridge metrics</a>, <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventBridge.html" target="_blank" rel="noopener">S3 and EventBridge</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3>A Step Functions execution failed <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -502,6 +506,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     when: "About 10 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
     sources: 11,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -516,7 +521,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small"><b>Read first:</b> <a href="interview.html?guide=web&amp;role=support#t-ddb-keys">DynamoDB keys</a>, <a href="interview.html?guide=web&amp;role=support#t-ddb-throttle">DynamoDB throttling and hot keys</a>, <a href="interview.html?guide=web&amp;role=support#t-code-sql">SQL or NoSQL, and what a transaction is</a>. Streams and a record that blocks them are in the chain <b>One bad record blocks a stream</b> in <a href="guide.html#sup-ch-lambda">Follow-up chains: Lambda</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>Throttling with capacity left <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -533,7 +538,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TroubleshootingThrottling.html" target="_blank" rel="noopener">throttling troubleshooting</a>, <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html" target="_blank" rel="noopener">DynamoDB errors</a>, <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/contributorinsights_HowItWorks.html" target="_blank" rel="noopener">Contributor Insights</a>, <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html" target="_blank" rel="noopener">on-demand mode</a>, <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html" target="_blank" rel="noopener">partition key design</a>, <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/gsi-throttling.html" target="_blank" rel="noopener">GSI throttling</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3>A write refused on purpose <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -564,6 +569,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
     when: "About 15 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
     sources: 8,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -578,7 +584,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
         <p class="small"><b>Read first:</b> <a href="interview.html?guide=web&amp;role=support#t-iam">AccessDenied in an app (IAM)</a>, <a href="interview.html?guide=web&amp;role=support#t-sdk-creds">SDK credentials and Region</a>, <a href="guide.html#sup-dep-iam">IAM, CloudTrail and CloudWatch in deployments</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>AccessDenied when the app writes to S3 <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -596,7 +602,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html" target="_blank" rel="noopener">troubleshoot AccessDenied</a>, <a href="https://docs.aws.amazon.com/STS/latest/APIReference/API_DecodeAuthorizationMessage.html" target="_blank" rel="noopener">DecodeAuthorizationMessage</a>, <a href="https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html" target="_blank" rel="noopener">GetCallerIdentity</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>The SDK picked the wrong credentials <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -613,7 +619,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/boto3/latest/guide/credentials.html" target="_blank" rel="noopener">boto3 credentials</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-security-credentials.html" target="_blank" rel="noopener">instance role credentials</a>, <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html" target="_blank" rel="noopener">DynamoDB errors</a>, <a href="https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html" target="_blank" rel="noopener">GetCallerIdentity</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>Reading a bucket in another account <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -642,6 +648,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
     when: "About 10 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
     sources: 7,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -655,7 +662,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
         <p class="small"><b>Read first:</b> <a href="interview.html?guide=web&amp;role=support#t-cog-pools">User pools and identity pools</a>, <a href="interview.html?guide=web&amp;role=support#t-cog-tokens">The three tokens</a>, <a href="interview.html?guide=web&amp;role=support#t-cog-login">The login page and common sign-in errors</a>, <a href="interview.html?guide=web&amp;role=support#t-web-jwt">Tokens and JWT</a>, <a href="guide.html#sup-auth">Sign-in and access: API keys, OAuth, OpenID Connect, SAML and SCIM</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>401 after a while, and sometimes 403 <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -672,7 +679,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
         <p class="small muted">Sources: <a href="https://www.rfc-editor.org/rfc/rfc9110#section-15.5.2" target="_blank" rel="noopener">RFC 9110 (401 and 403)</a>, <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-access-token.html" target="_blank" rel="noopener">Cognito access token</a>, <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-id-token.html" target="_blank" rel="noopener">Cognito ID token</a>, <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-refresh-token.html" target="_blank" rel="noopener">Cognito refresh token</a>, <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/token-revocation.html" target="_blank" rel="noopener">token revocation</a>, <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/supported-gateway-response-types.html" target="_blank" rel="noopener">gateway response types</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3>User pools and identity pools <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -701,6 +708,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
     when: "About 15 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
     sources: 8,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -715,7 +723,7 @@ CancellationReasons: [ {Code: None}, {Code: ConditionalCheckFailed}, {Code: None
         <p class="small"><b>Read first:</b> <a href="interview.html?guide=web&amp;role=support#t-web-open">What happens when you open a website</a>, <a href="interview.html?guide=web&amp;role=support#t-web-methods">HTTP methods and safe retries</a>, <a href="interview.html?guide=web&amp;role=support#t-web-rest">REST, and how SOAP differs</a>, <a href="interview.html?guide=web&amp;role=support#t-web-cookies">Cookies and sessions</a>, <a href="guide.html#sup-web-path">On the way: certificates, DNS, CDNs, proxies and load balancers</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>Type a URL and press Enter, then HTTPS <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -737,7 +745,7 @@ curl -v https://www.example.com/</pre>
         <p class="small muted">Sources: <a href="https://www.rfc-editor.org/rfc/rfc8446#section-1" target="_blank" rel="noopener">RFC 8446 (TLS 1.3)</a>, <a href="https://www.rfc-editor.org/rfc/rfc6066#section-3" target="_blank" rel="noopener">RFC 6066 (SNI)</a>, <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html" target="_blank" rel="noopener">CloudFront certificate requirements</a>, <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl manual</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>What makes an API RESTful <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -754,7 +762,7 @@ curl -v https://www.example.com/</pre>
         <p class="small muted">Sources: <a href="https://www.rfc-editor.org/rfc/rfc9110#section-9.2" target="_blank" rel="noopener">RFC 9110, section 9.2 (method properties)</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3>Cookies, sessions and random logouts <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -783,6 +791,7 @@ curl -v https://www.example.com/</pre>
     when: "About 15 minutes, out loud",
     tag: '<span class="tag src-amazon">Verified</span>',
     sources: 19,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -797,7 +806,7 @@ curl -v https://www.example.com/</pre>
         <p class="small"><b>Read first:</b> <a href="interview.html?guide=web&amp;role=support#t-code-python">Python basics that come up</a>, <a href="interview.html?guide=web&amp;role=support#t-code-git">Undo a change in Git without hurting anyone</a>, <a href="interview.html?guide=web&amp;role=support#t-code-cs">Computer science in five minutes</a>, <a href="subject.html?id=git">Git</a>, <a href="subject.html?id=process">Processes, users and permissions</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>Undo a bad commit on a shared branch <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -816,7 +825,7 @@ git restore --staged app.py  # unstage it, keep the changes</pre>
         <p class="small muted">Sources: <a href="https://git-scm.com/docs/git-revert" target="_blank" rel="noopener">git revert</a>, <a href="https://git-scm.com/docs/git-reset" target="_blank" rel="noopener">git reset</a>, <a href="https://git-scm.com/docs/git-reflog" target="_blank" rel="noopener">git reflog</a>, <a href="https://git-scm.com/docs/git-restore" target="_blank" rel="noopener">git restore</a>, <a href="https://git-scm.com/docs/git-push" target="_blank" rel="noopener">git push</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>chmod 777 as a fix <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -834,7 +843,7 @@ git restore --staged app.py  # unstage it, keep the changes</pre>
         <p class="small muted">Sources: <a href="https://man7.org/linux/man-pages/man1/chmod.1.html" target="_blank" rel="noopener">chmod manual</a>, <a href="https://man7.org/linux/man-pages/man1/namei.1.html" target="_blank" rel="noopener">namei manual</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3>A memory leak in a long-running service <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -866,7 +875,7 @@ for stat in after.compare_to(before, "lineno")[:10]:
         <p class="small muted">Sources: <a href="https://docs.python.org/3/reference/compound_stmts.html#function-definitions" target="_blank" rel="noopener">function definitions (default values)</a>, <a href="https://docs.python.org/3/library/tracemalloc.html" target="_blank" rel="noopener">tracemalloc</a>, <a href="https://docs.python.org/3/library/gc.html" target="_blank" rel="noopener">gc</a>, <a href="https://docs.python.org/3/glossary.html#term-immutable" target="_blank" rel="noopener">glossary: immutable</a>, <a href="https://docs.python.org/3/glossary.html#term-generator" target="_blank" rel="noopener">glossary: generator</a>, <a href="https://docs.python.org/3/tutorial/inputoutput.html#methods-of-file-objects" target="_blank" rel="noopener">reading files line by line</a>.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3>Processes, threads and the GIL <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>

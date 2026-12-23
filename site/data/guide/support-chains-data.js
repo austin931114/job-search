@@ -13,6 +13,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     when: 'About 25 minutes, out loud',
     tag: '<span class="tag src-advice">Documented</span>',
     sources: 14,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -28,7 +29,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small"><b>Read first:</b> the subject <a href="subject.html?id=stream">Spark, Kafka and Hadoop</a>, and in it the texts <a href="guide.html#sup-hadoop">Hadoop, YARN, Hive and HBase</a> (HDFS, YARN and Hive) and <a href="guide.html#sup-spark">Spark: how a job runs and why it fails</a> (stages, shuffles, skew and memory). This text does not explain those again. It adds the deeper levels.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="skip">
         <h3 style="margin-top:0">What is big data? <span class="tier tier-skip">Can skip</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -45,7 +46,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://aws.amazon.com/what-is/big-data/" target="_blank" rel="noopener">AWS: What is big data?</a>, <a href="https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html" target="_blank" rel="noopener">HDFS Architecture</a></p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">Walk me through a MapReduce job <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -62,7 +63,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html" target="_blank" rel="noopener">MapReduce Tutorial</a>, <a href="https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/mapred-default.xml" target="_blank" rel="noopener">mapred-default.xml</a>, <a href="https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapredCommands.html" target="_blank" rel="noopener">MapReduce commands</a></p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">MapReduce 1 against MapReduce 2 (YARN) <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -82,7 +83,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://hadoop.apache.org/docs/r1.2.1/mapred_tutorial.html" target="_blank" rel="noopener">Hadoop 1.2.1 MapReduce Tutorial</a>, <a href="https://hadoop.apache.org/docs/r1.2.1/cluster_setup.html" target="_blank" rel="noopener">Hadoop 1.2.1 Cluster Setup</a>, <a href="https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html" target="_blank" rel="noopener">Apache Hadoop YARN</a>, <a href="https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduce_Compatibility_Hadoop1_Hadoop2.html" target="_blank" rel="noopener">MapReduce compatibility, Hadoop 1 and 2</a>, <a href="https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/CapacityScheduler.html" target="_blank" rel="noopener">Capacity Scheduler</a>, <a href="https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapredCommands.html" target="_blank" rel="noopener">MapReduce commands</a>, <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-web-interfaces.html" target="_blank" rel="noopener">EMR: web interfaces</a></p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">Data locality and the shuffle <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -99,7 +100,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html" target="_blank" rel="noopener">HDFS Architecture</a>, <a href="https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/CapacityScheduler.html" target="_blank" rel="noopener">Capacity Scheduler</a>, <a href="https://spark.apache.org/docs/latest/tuning.html" target="_blank" rel="noopener">Spark: Tuning (data locality)</a>, <a href="https://spark.apache.org/docs/latest/configuration.html" target="_blank" rel="noopener">Spark configuration</a>, <a href="https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/mapred-default.xml" target="_blank" rel="noopener">mapred-default.xml</a>, <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-file-systems.html" target="_blank" rel="noopener">EMR: file systems</a></p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">A MapReduce job is slow, or one reducer has run for hours <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -131,6 +132,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     when: 'About 20 minutes, out loud',
     tag: '<span class="tag src-advice">Documented</span>',
     sources: 14,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -146,7 +148,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small"><b>Read first:</b> the subject <a href="subject.html?id=stream">Spark, Kafka and Hadoop</a>, and in it <a href="guide.html#sup-spark">Spark: how a job runs and why it fails</a> (one line on the three APIs) and <a href="guide.html#dai-strm">Batch and streaming: Spark, Kafka, and Flink</a> (acks, min.insync.replicas, idempotence and consumer groups). This text does not explain those again.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">RDD, DataFrame and Dataset <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -166,7 +168,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://spark.apache.org/docs/latest/sql-programming-guide.html" target="_blank" rel="noopener">Spark SQL guide</a>, <a href="https://spark.apache.org/docs/latest/sql-getting-started.html" target="_blank" rel="noopener">Spark SQL: getting started</a>, <a href="https://spark.apache.org/docs/latest/tuning.html" target="_blank" rel="noopener">Spark: Tuning</a>, <a href="https://spark.apache.org/docs/latest/quick-start.html" target="_blank" rel="noopener">Spark quick start</a>, <a href="https://spark.apache.org/docs/latest/spark-connect-overview.html" target="_blank" rel="noopener">Spark Connect overview</a></p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">Kafka's architecture, and a broker that fails <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -186,7 +188,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://kafka.apache.org/44/design/design/" target="_blank" rel="noopener">Kafka design: replication</a>, <a href="https://docs.aws.amazon.com/msk/latest/developerguide/metrics-details.html" target="_blank" rel="noopener">MSK: metrics</a>, <a href="https://docs.aws.amazon.com/msk/latest/developerguide/bestpractices.html" target="_blank" rel="noopener">MSK: best practices for Standard brokers</a></p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">ZooKeeper against KRaft, and split brain <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -218,6 +220,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     when: 'About 25 minutes, out loud',
     tag: '<span class="tag src-advice">Documented</span>',
     sources: 15,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -233,7 +236,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small"><b>Read first:</b> the subject <a href="subject.html?id=warehouse">Warehouses: speed and cost</a>, and in it <a href="guide.html#sup-an">Analytics</a> (Redshift, Athena, Glue and Kinesis). For the kinds of database, read <a href="interview.html?guide=db#t-dbtypes">Which kind of database, and why</a> on the subject <a href="subject.html?id=db-choose">How a database works, and which kind to choose</a>. This text does not explain those again.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">A data warehouse against a database <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -253,7 +256,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/redshift/latest/dg/c_columnar_storage_disk_mem_mgmnt.html" target="_blank" rel="noopener">Redshift: columnar storage</a>, <a href="https://docs.aws.amazon.com/redshift/latest/dg/t_Defining_constraints.html" target="_blank" rel="noopener">Redshift: table constraints</a>, <a href="https://docs.aws.amazon.com/redshift/latest/dg/t_Updating_tables_with_DML_commands.html" target="_blank" rel="noopener">Redshift: updating tables</a>, <a href="https://docs.aws.amazon.com/redshift/latest/dg/t_Reclaiming_storage_space202.html" target="_blank" rel="noopener">Redshift: vacuuming tables</a>, <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/zero-etl.html" target="_blank" rel="noopener">Aurora zero-ETL integrations</a></p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">Copy on write against merge on read <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -273,7 +276,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://hudi.apache.org/docs/table_types" target="_blank" rel="noopener">Hudi: table types</a>, <a href="https://hudi.apache.org/docs/compaction" target="_blank" rel="noopener">Hudi: compaction</a>, <a href="https://docs.aws.amazon.com/athena/latest/ug/querying-hudi.html" target="_blank" rel="noopener">Athena: querying Hudi</a>, <a href="https://docs.aws.amazon.com/athena/latest/ug/querying-hudi-merge-on-read-create-table-examples.html" target="_blank" rel="noopener">Athena: Hudi merge-on-read examples</a>, <a href="https://iceberg.apache.org/docs/latest/configuration/" target="_blank" rel="noopener">Iceberg: configuration</a></p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">Lake Formation blocks a query that IAM allows <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> The AWS data engineer exam guide lists managing permissions through Lake Formation (task 4.2.4), and it is a common cause of Athena failures.</p>
         <div class="callout">
@@ -306,6 +309,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     when: 'About 15 minutes, out loud',
     tag: '<span class="tag src-advice">Documented</span>',
     sources: 8,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -320,7 +324,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small"><b>Read first:</b> the subject <a href="subject.html?id=db-choose">How a database works, and which kind to choose</a>, and in it <a href="interview.html?guide=db#t-keys">Keys, rules and normalization</a> (normalization, and why a foreign key needs an index in PostgreSQL). For locks, read <a href="interview.html?guide=db#t-blocking">Blocking: one session holds up the others</a> and <a href="interview.html?guide=db#t-vacuum">Vacuum, bloat and transactions that never end</a> on the subject <a href="subject.html?id=db-locks">Locks and transactions</a>. This text does not explain those again.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">DELETE against TRUNCATE <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -340,7 +344,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://www.postgresql.org/docs/current/sql-truncate.html" target="_blank" rel="noopener">PostgreSQL: TRUNCATE</a>, <a href="https://www.postgresql.org/docs/current/explicit-locking.html" target="_blank" rel="noopener">PostgreSQL: explicit locking</a>, <a href="https://www.postgresql.org/docs/current/routine-vacuuming.html" target="_blank" rel="noopener">PostgreSQL: routine vacuuming</a>, <a href="https://www.postgresql.org/docs/current/runtime-config-client.html" target="_blank" rel="noopener">PostgreSQL: client settings (lock_timeout)</a>, <a href="https://dev.mysql.com/doc/refman/8.4/en/truncate-table.html" target="_blank" rel="noopener">MySQL 8.4: TRUNCATE TABLE</a></p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">Primary, unique and foreign keys <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -372,6 +376,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     when: 'About 15 minutes, out loud',
     tag: '<span class="tag src-advice">Documented</span>',
     sources: 7,
+    drill: true,
     html: `
       <div class="card">
         <div class="callout">
@@ -387,7 +392,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small"><b>Read first:</b> the subject <a href="subject.html?id=ml">Machine learning basics</a>, and in it <a href="guide.html#sup-ml">AI and machine learning</a>, which explains the one-level answer: the /ping health check and where the endpoint's logs are. This text adds the deeper levels.</p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="more">
         <h3 style="margin-top:0">A SageMaker endpoint fails to start <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>More important.</b> The container contract and endpoint failures sit in the AI and machine learning area, and the questions in that profile go deep.</p>
         <div class="callout">
@@ -408,7 +413,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <p class="small muted">Sources: <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/your-algorithms-inference-code.html" target="_blank" rel="noopener">SageMaker: custom inference code for hosting</a>, <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html" target="_blank" rel="noopener">SageMaker API: ProductionVariant</a>, <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeEndpoint.html" target="_blank" rel="noopener">SageMaker API: DescribeEndpoint</a>, <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateModel.html" target="_blank" rel="noopener">SageMaker API: CreateModel</a></p>
       </div>
 
-      <div class="card">
+      <div class="card" data-imp="less">
         <h3 style="margin-top:0">The endpoint is InService, but calls fail or are slow <span class="tier tier-less">Less important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>

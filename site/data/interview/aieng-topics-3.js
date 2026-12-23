@@ -126,6 +126,50 @@
       s: "c_compact a_ctx c_ctx sierra_ai"
     },
     {
+      id: "d-live", group: "design", imp: "more",
+      title: "Changing a small web app live: a streaming endpoint, cancelling on disconnect, and job states",
+      why: "Elicit's own hiring post describes a 60-minute coding round in which the interviewer plays product manager and the candidate changes a small web app: add metadata to an endpoint, turn a synchronous REST endpoint into a streaming one, cancel async work when the user closes the tab, and choose a data structure for pending, active and completed work (AI-114) [[elicit]]. Only 1 row in our count, but tagged More important: the employer published it, the same post says its technical rounds check async programming and defensive coding most, and the same parts sit under every streaming chat feature.",
+      what: "Four small changes, each testing one skill: an API change that keeps old clients working, a streamed response, stopping work that nobody waits for any more, and a job record with explicit states and allowed moves.",
+      terms: ["long-running-operation", "latency-and-throughput"],
+      see: "design#t-apidesign",
+      table: { head: ["Change", "What to do", "Watch out for"], rows: [
+        ["Add metadata to an endpoint", "Add fields instead of renaming them, and give each a type: an ISO 8601 time as a string, token counts as integers, a fixed list of values for a status", "Breaking a front end that reads the old field names"],
+        ["Make it stream", "Return `text/event-stream`, send each piece as a `data:` line as soon as it arrives, and end with a done event [[mdn_sse]]", "A proxy that holds the stream back: see the topic Streamed answers behind a proxy and a load balancer"],
+        ["Cancel when the user leaves", "Watch the connection next to the stream, and when it closes, cancel the task that runs the model call", "A model call that keeps running, and billing, after the tab is closed"],
+        ["Job states", "queued, running, done, failed, cancelled, with a table of the moves allowed between them", "A late cancel that overwrites done, or a job finished twice"]
+      ] },
+      ex: {
+        label: "A streaming endpoint that stops the model call when the user leaves, with job states (Python standard library only, tested with python3 -I)",
+        code: "import asyncio, json\n\nMOVES = {\"queued\": {\"running\", \"cancelled\"},              # which state may follow which\n         \"running\": {\"done\", \"failed\", \"cancelled\"},\n         \"done\": set(), \"failed\": set(), \"cancelled\": set()}\njobs, made = {}, {}                                       # job id -> state, job id -> words made\n\ndef move(job, state):\n    if state not in MOVES[jobs[job]]:\n        raise ValueError(f\"{job}: {jobs[job]} to {state} is not allowed\")\n    jobs[job] = state\n\nasync def fake_model(job):                                # stands in for a streaming model call\n    for word in \"Refunds take 5 to 7 business days.\".split():\n        await asyncio.sleep(0.05)\n        made[job] = made.get(job, 0) + 1\n        yield word\n\nasync def answer(job, writer):\n    move(job, \"running\")\n    async for word in fake_model(job):\n        writer.write(f\"data: {json.dumps({'job': job, 'text': word})}\\n\\n\".encode())\n        await writer.drain()\n    writer.write(b\"event: done\\ndata: {}\\n\\n\")\n    await writer.drain()\n    move(job, \"done\")\n\nasync def handle(reader, writer):                         # one request, one event stream\n    await reader.readuntil(b\"\\r\\n\\r\\n\")\n    job = f\"job-{len(jobs) + 1}\"\n    jobs[job] = \"queued\"\n    writer.write(b\"HTTP/1.1 200 OK\\r\\nContent-Type: text/event-stream\\r\\n\"\n                 b\"Cache-Control: no-cache\\r\\n\\r\\n\")\n    work = asyncio.create_task(answer(job, writer))\n    gone = asyncio.create_task(reader.read(1))            # gives b\"\" when the client hangs up\n    await asyncio.wait({work, gone}, return_when=asyncio.FIRST_COMPLETED)\n    if not work.done():                                   # the user left first\n        work.cancel()                                     # stops the model call at its next await\n        await asyncio.gather(work, return_exceptions=True)\n        move(job, \"cancelled\")\n    elif work.exception():\n        move(job, \"failed\")\n    gone.cancel()\n    writer.close()\n\nasync def user(port, leave_after=None):                   # a browser tab, in miniature\n    reader, writer = await asyncio.open_connection(\"127.0.0.1\", port)\n    writer.write(b\"GET /ask HTTP/1.1\\r\\nHost: localhost\\r\\n\\r\\n\")\n    await reader.readuntil(b\"\\r\\n\\r\\n\")\n    words = []\n    while leave_after is None or len(words) < leave_after:\n        line = await reader.readline()\n        if line in (b\"\", b\"event: done\\n\"):\n            break\n        if line.startswith(b\"data: \"):\n            words.append(json.loads(line[6:])[\"text\"])\n    writer.close()\n    return words\n\nasync def main():\n    server = await asyncio.start_server(handle, \"127.0.0.1\", 0)\n    port = server.sockets[0].getsockname()[1]\n    print(await user(port, leave_after=2))                # ['Refunds', 'take']\n    print(await user(port))                               # all 7 words\n    await asyncio.sleep(0.3)\n    print(jobs)                                           # {'job-1': 'cancelled', 'job-2': 'done'}\n    print(made[\"job-1\"] < 7, made[\"job-2\"])               # True 7\n    try:\n        move(\"job-2\", \"running\")\n    except ValueError as e:\n        print(e)                                          # job-2: done to running is not allowed\n    server.close()\n\nasyncio.run(main())",
+        note: "The fake model writes one word every 50 ms. The first user leaves after two words, so the job ends cancelled and the model stops early. The second user reads to the end. asyncio's own server stands in for a web framework, so nothing has to be installed."
+      },
+      more: [
+        "Expect new requests in the middle of the round, since the interviewer plays product manager [[elicit]]. Say what you will change, keep the old behavior working, and run the tests after each step.",
+        "FastAPI 0.135.0 and later stream server-sent events from a path function that yields items, with `response_class=EventSourceResponse`. It sends a keep-alive comment every 15 seconds and the `X-Accel-Buffering: no` header on its own [[fa_sse]]. For work that runs beside the stream, Starlette's docs suggest `await request.is_disconnected()` [[st_req]]. (Checked against the docs, not run.)",
+        "Python's docs: `Task.cancel()` only asks a task to stop. The task gets a `CancelledError` at its next `await`, and code that catches it should re-raise it once its clean-up is done [[py_asyncio]]."
+      ],
+      breaks: [
+        "Streaming to the browser while the model call runs on after the tab is closed, so you pay for tokens nobody reads.",
+        "Catching `CancelledError` and carrying on, so the task never stops [[py_asyncio]].",
+        "Job states as free strings with no checks, so a late cancel overwrites done.",
+        "Renaming a field that the front end already reads."
+      ],
+      checks: [
+        "Test with a client that leaves after two events: the job must end cancelled and the model must stop early, as in the example.",
+        "Test a full run, which must end done, and a move that is not allowed, which must raise an error.",
+        "Run the stream through the real proxy with `curl -N` before you call it done."
+      ],
+      q: "The interviewer, acting as product manager, says: this endpoint waits 15 seconds, then returns the whole answer. Make it stream, and stop the work when the user closes the tab.",
+      a: "First I would ask two things: does anything else call this endpoint, and should a closed tab really stop the work, or should the answer be saved for later? Then I would change it in small steps and run the tests after each one.\n\nStep one is the stream. The endpoint returns text/event-stream and sends each piece of the model's answer as a data line the moment it arrives, then a done event. If there is a proxy in front, I check that it does not buffer the response.\n\nStep two is cancellation. Next to the stream, I watch the connection. When the client hangs up, I cancel the task that runs the model call, so it stops at its next await and we stop paying for tokens nobody will read. The clean-up goes in a finally block.\n\nStep three is job states. Each request gets a job record with an explicit state, queued, running, done, failed or cancelled, and a table of the moves allowed between them. A cancel that arrives after done is then an error, not a silent overwrite.",
+      basis: "know",
+      next: [
+        { q: "How does the server notice that the user left?", a: "The connection closes, so a read on it returns nothing, or the next write fails. In the example, a second task waits on a read and wins the race when the client hangs up. In Starlette and FastAPI you can also ask `await request.is_disconnected()` [[st_req]]." },
+        { q: "Why a table of allowed moves instead of a plain status string?", a: "A bug then shows up as an error at the moment it happens, such as a job moved from done back to running. The table also documents the states, and the same check can guard the database update." },
+        { q: "Now the product manager wants the answer to keep going after the tab closes, so users can come back to it. What changes?", a: "The work moves to a background job that saves its text as it goes. The stream only reads that saved text, so closing the tab no longer cancels anything, and a cancel button sends an explicit cancel. A reopened tab fetches what is saved and streams the rest." }
+      ],
+      s: "elicit fa_sse st_req py_asyncio mdn_sse"
+    },
+    {
       id: "d-docs", group: "design", imp: "less",
       title: "Document Q and A at scale, with large uploads",
       why: "Asked as a file uploader for large multimodal uploads (credited to xAI), a pipeline for mixed document types (credited to Databricks), an asynchronous generation service at OpenAI, and the RAG design tagged Harvey (AI-101, AI-097, AI-060, AI-084) [[aced_ai]] [[openai_app]] [[ph_harvey]]. Tagged Less important: 4 rows, each with a different twist.",
@@ -236,6 +280,50 @@
         { q: "What would you alert on at night?", a: "Only health numbers that block users: errors, rate limits and latency past the limit. Quality and cost changes go into a daily report." }
       ],
       s: "a_evals sierra_ml epam"
+    },
+    {
+      id: "d-recsys", group: "design", imp: "less",
+      title: "A recommendation system that uses AI: candidates, ranking, and how to test it",
+      why: "Asked once, at Point72, as an AI system design round: design a scalable recommendation system that uses AI. The candidate wrote afterwards that they should have covered how to evaluate it and the scaling trade-offs (AI-032) [[point72]]. Tagged Less important: 1 row in our count. If it comes up, those two parts are the ones to cover.",
+      what: "Large recommenders work in stages. Candidate generation cuts a huge catalog to a few hundred items, a scoring model ranks those, and re-ranking applies rules such as variety and freshness [[g_recs]]. AI comes in through embeddings of users and items, the ranking model, and sometimes an LLM that cleans up item text or explains a pick.",
+      terms: ["embedding", "hnsw", "recall-at-k", "ab-test", "data-leakage"],
+      table: { head: ["Stage", "What it does", "How you check it"], rows: [
+        ["Candidate generation", "Cuts millions of items to a few hundred, fast: nearest neighbors on embeddings, plus simple sources such as bestsellers", "Recall at k: are the items the user later bought among the candidates?"],
+        ["Scoring", "A more precise model ranks the candidates and picks about 10 to show [[g_recs]]", "NDCG at k on a later week of data"],
+        ["Re-ranking", "Rules: remove hidden and out-of-stock items, add variety and fresh items [[g_recs]]", "Variety, and how much of the catalog ever gets shown"],
+        ["Online", "Real users see the new version", "An A/B test on purchases or revenue, with guardrails"]
+      ] },
+      ex: {
+        label: "NDCG at 3 for one shown list (tested with python3 -I)",
+        code: "import math\n\ndef dcg(gains):                                   # position 1 counts in full, later ones less\n    return sum(g / math.log2(i + 2) for i, g in enumerate(gains))\n\ndef ndcg_at_k(shown, relevance, k):\n    gains = [relevance.get(item, 0) for item in shown[:k]]\n    ideal = sorted(relevance.values(), reverse=True)[:k]\n    return dcg(gains) / dcg(ideal)\n\nrelevance = {\"kettle\": 3, \"mug\": 2, \"teapot\": 1}  # 3 = bought, 2 = added to cart, 1 = clicked\nprint(round(ndcg_at_k([\"kettle\", \"lamp\", \"mug\"], relevance, 3), 3))     # 0.84: 4.0 of a best 4.762\nprint(round(ndcg_at_k([\"kettle\", \"mug\", \"teapot\"], relevance, 3), 3))   # 1.0",
+        note: "Made-up relevance: 3 for bought, 2 for added to the cart, 1 for clicked. The shown list put a lamp the user ignored in second place, so it scores 4.0 out of a best 4.762, an NDCG of 0.84."
+      },
+      more: [
+        "Content-based filtering recommends items like the ones the user liked. Collaborative filtering uses people who behave alike. Both put users and items in one embedding space [[g_recs_cand]].",
+        "YouTube's 2016 paper is the classic example of the split: a deep candidate generation model, then a separate deep ranking model [[yt_recs]].",
+        "NDCG adds up the relevance of the shown items with a discount that grows with the position, then divides by the score of a perfect order, so it runs from 0 to 1 [[sk_ndcg]].",
+        "Split by time for offline tests: train on past weeks, test on the week after. A random split lets the model learn from the future, which is a kind of data leakage."
+      ],
+      breaks: [
+        "Scoring the whole catalog with the heavy model on every page view.",
+        "Testing on a random split, so the model has already seen the future.",
+        "Optimizing clicks alone, which rewards eye-catching items over ones people buy.",
+        "No plan for new products and new users."
+      ],
+      checks: [
+        "Recall at k for the candidates and NDCG at k for the ranking, on the week after the training data.",
+        "A p95 latency budget for each stage, measured under load.",
+        "An A/B test with guardrails, such as returns and complaints."
+      ],
+      q: "Design a scalable recommendation system that uses AI, for an online store with 5 million products.",
+      a: "I would build it in stages, because no model can score 5 million products on every page view.\n\nThe first stage finds a few hundred candidates fast. I would embed every product from its title, description and images, so that even a product added today has a vector, and embed each user from what they viewed and bought. An approximate nearest neighbor index returns the closest products, and simple sources add more, such as bestsellers in the category and items often bought together.\n\nThe second stage ranks those candidates with a model that predicts a purchase from features of the user, the product and the moment, such as price and time of day. The third stage applies rules: nothing the user hid, nothing out of stock, and some variety.\n\nTo test it offline, I train on past weeks and test on the week after, with recall at 100 for the candidates and NDCG at 10 for the ranking. Online, an A/B test on revenue per visitor, with returns as a guardrail. To scale, embeddings are computed in batch, candidates are cached per user, and each stage has a latency budget.",
+      basis: "know",
+      next: [
+        { q: "How do you handle a brand-new user or product?", a: "That is the cold-start problem: a collaborative model has no vector for an item it never saw in training [[g_recs_cf]]. New products get a vector from their text and images. New users start with popular items in the category they came in through, and get personal results after a few clicks." },
+        { q: "Where would an LLM help, and where not?", a: "It helps to clean up product text before embedding, to explain a pick, or to read a free-text request such as a gift for a 10-year-old. It is too slow and costly to score millions of products per page view, so the ranking model stays an ordinary ML model." },
+        { q: "What would you watch after launch?", a: "The online metric and its guardrails, the latency of each stage, the share of the catalog that ever gets shown, and how the model does on items added since the last training run." }
+      ],
+      s: "g_recs g_recs_cand g_recs_cf yt_recs sk_ndcg point72"
     },
     // ------------------------------------------------------------ LLM basics
     {

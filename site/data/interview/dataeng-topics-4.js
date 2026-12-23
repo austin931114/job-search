@@ -1,13 +1,14 @@
 // Data engineer interviews, part 6: data system design rounds and data take-homes.
 // Design: the answer, active users with mergeable counts, raw clickstream to dashboards, two years of 600 million events
-// a day, a config-driven ingestion platform, and trending top N by window. Take-homes: what they ask and the layout,
-// loading CSV or nested JSON, and the review call. SQL was run in SQLite and Python with python3 -I, on made-up data.
+// a day, a config-driven ingestion platform, trending top N by window, and documents end to end. Take-homes: what they
+// ask and the layout, loading CSV, nested JSON in PySpark, and the review call. PySpark and Java were not available, so
+// the PySpark code is checked against the docs, not run. SQL was run in SQLite and Python with python3 -I, on made-up data.
 // No take-home text is copied and no candidate's solution is linked.
 (function () {
   var G = window.INTERVIEW.dataeng;
   G.topics = (G.topics || []).concat([
     { id: "answer", group: "design", imp: "more", title: "The data system design answer, step by step",
-      why: "Open design prompts are common in our count: an AWS pipeline that keeps up as volume grows, with a throughput estimate expected, at Amazon L7 (DE-018); ETL for very large volumes (DE-019); 600 million events a day at Uber (DE-023); a config-driven platform at DoorDash (DE-044); active users at Stripe (DE-047); streaming transactions into Snowflake with Airflow (DE-053); raw events to dashboards at Meta (DE-065); a document pipeline at Databricks (DE-008); and a near real time star schema at Meta (DE-068). Amazon's own prep page lists several ways to ingest, process and store data, and distributed storage and compute (DE-040). [[b_dd_amzn]] [[b_dd_uber]] [[b_dd_dash]] [[b_dd_stripe]] [[b_gd_adecco]] [[b_ph_meta]] [[b_aced_list]] [[amazon_de]]",
+      why: "Open design prompts are common in our count: an AWS pipeline that keeps up as volume grows, with a throughput estimate expected, at Amazon L7 (DE-018); ETL for very large volumes (DE-019); 600 million events a day at Uber (DE-023); a config-driven platform at DoorDash (DE-044); active users at Stripe (DE-047); streaming transactions into Snowflake with Airflow (DE-053); and raw events to dashboards at Meta (DE-065). Amazon's own prep page lists several ways to ingest, process and store data, and distributed storage and compute (DE-040). [[b_dd_amzn]] [[b_dd_uber]] [[b_dd_dash]] [[b_dd_stripe]] [[b_gd_adecco]] [[b_ph_meta]] [[amazon_de]]",
       what: "Ask who uses the data and how fresh it must be, do the numbers, then draw the flow: ingest, land raw, process, serve. Make every step safe to rerun, and end with how you know it works and what changes at ten times the size.",
       q: "Design a pipeline on AWS that keeps up as the data volume grows.",
       a: "I would start by asking who uses the data and how fresh it must be, because that decides batch or streaming. Say analysts need yesterday's data by 7 AM, and one team needs a few numbers within minutes. Then the numbers. If sources send 50 million events a day at about 1 KB each, that is 50 GB a day and about 600 events a second on average, so I plan for peaks of several times that. Two years is about 36 TB before compression. Then the flow. Events go to a stream, such as Kinesis or Kafka, which absorbs peaks and lets several consumers read. A consumer writes them to S3 as raw files, partitioned by date: the bronze layer. A Spark or Glue job cleans and dedupes them into Parquet tables, the silver layer, and builds the tables analysts query in the warehouse, the gold layer. The few numbers needed within minutes come from a small streaming job on the same stream. Each batch step overwrites its date partition, so reruns are safe. Last, I say how I know it works, with freshness and volume checks and an owner for each alert, and what I would change at ten times the volume.",
@@ -41,9 +42,9 @@
         { q: "Volume grows ten times. What breaks first?", a: "Usually the batch window: the nightly job no longer finishes by morning. Make the heavy steps incremental, partition by date, and add compute only to the slow steps." },
         { q: "Batch or streaming?", a: "Batch, unless someone acts on the data within minutes. Streaming costs more to build, test and rerun. The topic Batch or streaming: do you really need real time? has the test." },
         { q: "How do you handle a bad day of data?", a: "Fix the rule, then rerun from bronze for the dates it touched. Each step overwrites its partitions, so the rerun leaves no duplicates." },
-        { q: "Design a pipeline that processes documents end to end.", a: "Land each file with an id and a hash, extract text and fields in a separate step, store the results keyed by that id, and send failures to a review queue. Reprocess by id when the extractor improves." }
+        { q: "The data is documents, not events. What changes?", a: "Each file lands once with a content hash, a metadata table tracks each document's status and extractor version, and failures that will never pass go to a person, not to retries. The topic Documents end to end: parsing, OCR and reruns has the table and the sizing." }
       ],
-      s: "amazon_de b_dd_amzn b_dd_uber b_dd_dash b_dd_stripe b_gd_adecco b_ph_meta b_aced_list",
+      s: "amazon_de b_dd_amzn b_dd_uber b_dd_dash b_dd_stripe b_gd_adecco b_ph_meta",
       terms: ["medallion-architecture", "pipe-idempotency"],
       see: "design#t-structure design#t-numbers design#t-batch" },
 
@@ -229,6 +230,54 @@
       s: "spark_ss b_dd_uber b_aced_meta2",
       terms: ["stream-watermark", "sliding-window", "structured-streaming", "spark-salting"] },
 
+    { id: "docs", group: "design", imp: "less", title: "Documents end to end: parsing, OCR and reruns",
+      why: "One report in our count: design a pipeline that processes documents end to end, at Databricks (DE-008). It is Less important for the count, but the same steps sit under every document search or AI assistant project. [[b_aced_list]]",
+      what: "Land each file once with a content hash, keep one row per document in a metadata table, extract in its own step, sort failures into ones worth a retry and ones for a person, and store results with the extractor's version, so a better extractor reruns only what it changes.",
+      q: "Design a pipeline that processes documents end to end.",
+      a: "I would first ask what the documents are, how many arrive a day, and what the output feeds, such as search, a table of extracted fields, or an AI assistant. Then the flow. Each file lands once in object storage, and a metadata table gets one row for it, with an id, a content hash, the source, the page count and a status. The hash means a file sent twice is processed once. Extraction is its own step, run by workers that take documents from a queue. A page with a text layer is read directly, and a scanned page goes to OCR, which reads text from an image. Every result is stored by document and page, with the extractor's version and a confidence score. Failures come in two kinds. A timeout or a busy service is retried after a wait. A password-protected or broken file fails every time, so it goes straight to a review queue with the reason, and so do pages with low confidence. Because results carry the extractor's version, a better extractor reruns only the documents it would change. Last, I size it: documents a day, times pages, times seconds per page, gives the number of workers.",
+      basis: "frame",
+      more: [
+        { title: "The metadata table and what to rerun (tested in SQLite)", code: "create table document (\n  doc_id        integer primary key,\n  sha256        text not null unique,   -- the same bytes are processed once\n  source_uri    text not null,\n  page_count    integer,\n  status        text not null,          -- landed, extracted, failed, review\n  extractor_ver integer,                -- a number, so 10 sorts after 9\n  attempts      integer not null default 0,\n  error         text\n);\n\n-- the same file sent again: nothing new\ninsert into document (sha256, source_uri, status)\nvalues ('aa', 's3://in/a-copy.pdf', 'landed')\non conflict(sha256) do nothing;\n\n-- the documents extractor version 3 should work on\nselect doc_id, status from document\nwhere status = 'landed'\n   or (status = 'extracted' and extractor_ver < 3)\n   or (status = 'failed' and attempts < 3)\norder by doc_id;\n\n-- after 3 failed tries, a person looks\nupdate document set status = 'review'\nwhere status = 'failed' and attempts >= 3;", note: "Six made-up documents: one landed, one done by version 2, one by version 3, one failed once on a timeout, one failed three times, and one password protected. The copy of the first file added no row. Version 3 picked documents 1, 2 and 4, and the update sent document 5 to review beside document 6 (tested). Stored as text, 'v10' sorts before 'v9', which is why the version is a number (tested)." },
+        { title: "Failures, and where each one goes", head: ["Failure", "Kind", "Goes to"], rows: [
+          ["Timeout, or the OCR service is busy", "Passes on a later try", "Retry after a wait, up to 3 times"],
+          ["Password protected, or a broken file", "Fails every time", "Review queue at once, with the reason"],
+          ["A scan with no text layer", "Not a failure", "OCR instead of direct reading"],
+          ["Handwriting, a rotated page, low confidence", "Reads, but may be wrong", "Review queue, with the page number"]
+        ] },
+        { title: "Size it out loud (made-up numbers)", head: ["Input", "Math", "Result"], rows: [
+          ["20,000 documents a day, 6 pages each", "20,000 x 6", "120,000 pages a day"],
+          ["30% scanned, 2 seconds per OCR page", "36,000 x 2 s", "72,000 s"],
+          ["The rest read directly, 0.1 second per page", "84,000 x 0.1 s", "8,400 s"],
+          ["Most arrive in an 8 hour business day", "80,400 s is about 22 worker hours, / 8", "3 workers, 6 for peaks"]
+        ] },
+        "Measure the seconds per page on a sample of your own documents before you trust any of these numbers. A backfill changes the math: a million old documents at the same mix is about 1,100 worker hours, so 50 workers take about a day.",
+        { title: "One example of an OCR service: Amazon Textract", items: [
+          "Synchronous calls handle single-page documents in near real time. Larger, multipage documents go through asynchronous calls, which start a job and return the results later. [[tx_how]]",
+          "Each line and word comes back with a confidence score, and each word is marked as printed or handwriting, which is what a rule for the review queue can use. [[tx_lines]]"
+        ] }
+      ],
+      breaks: [
+        "Retrying a password-protected file forever, so it ties up a worker and floods the alerts.",
+        "No content hash, so a file sent twice is processed and paid for twice.",
+        "Overwriting results with no extractor version, so nobody can tell which documents a better extractor would change.",
+        "Sending every page to OCR, including pages that already carry their text, which is slower and can add errors."
+      ],
+      checks: [
+        "**OCR** (optical character recognition): reading text from an image of a page.",
+        "**Text layer**: the text stored inside a digital PDF, readable without OCR.",
+        "**Content hash**: a fingerprint of a file's bytes, such as SHA-256. The same bytes always give the same hash.",
+        "**Review queue**: where documents wait for a person, with the reason they stopped."
+      ],
+      next: [
+        { q: "How many workers do you need?", a: "Measure seconds per page on a sample, apart for OCR pages and text pages. With 20,000 documents a day, 6 pages each, 30% scanned, 2 seconds per OCR page and 0.1 second per text page, that is about 22 worker hours a day, so about 3 workers over an 8 hour day and 6 for peaks." },
+        { q: "The same file arrives twice, then a corrected copy.", a: "The first repeat has the same hash, so log the arrival and skip the work. The corrected copy has a new hash, so it is a new document. Link it to the earlier one by the source's own id, such as the invoice number, and mark the old one replaced." },
+        { q: "The extractor improves. What do you rerun?", a: "Only documents whose results came from an older version, and first a sample of them, with old and new output side by side. Keep both versions until the new one is checked, then point the current view at it, so a bad release can be undone." },
+        { q: "How do you know the extraction is good?", a: "Track the share of pages sent to review and the average confidence by source each day, and alert on a jump. Check a small sample by hand each week, and add rules the fields must pass, such as line items that add up to the invoice total." }
+      ],
+      s: "tx_how tx_lines b_aced_list",
+      terms: ["pipe-idempotency"],
+      see: "aieng#t-d-docs aieng#t-r-fresh" },
+
     { id: "thlayout", group: "takehome", imp: "more", title: "A data take-home: what they ask and how to lay it out",
       why: "Our count has six data take-homes: CSV files into a database at Hinge Health (DE-059), a PySpark pipeline and then a review call at Uplight (DE-060), a project judged like real work with code, documentation, unit tests and formatting at Datadog (DE-061), a 48 hour pipeline called not scalable at Machina Labs (DE-062), about a week with a 3 page requirements document at Torqata (DE-063), and nested JSON in PySpark at Databricks (DE-034). [[b_gd_hinge]] [[b_gd_uplight]] [[b_gd_datadog]] [[b_gd_machina]] [[b_gd_torqata]] [[b_dd_dbx]]",
       what: "Most data take-homes ask you to read files, clean them, load them into a database or tables, and answer questions on the result. They are graded like real work: a clear layout, tests, lint and formatting, and a README that says how to run it and what you assumed.",
@@ -265,9 +314,9 @@
       terms: ["pytest-fixture"],
       see: "bi#t-takehome se#t-takehome" },
 
-    { id: "thload", group: "takehome", imp: "more", title: "Take-home code: CSV or nested JSON into a database",
-      why: "Hinge Health: read data from CSV files, process it and store it in a database (DE-059). Databricks: read nested JSON with PySpark, flatten it and answer analysis questions (DE-034). [[b_gd_hinge]] [[b_dd_dbx]]",
-      what: "Read with a real parser, check each row, keep the rejects with a reason, load in one transaction with placeholders, and upsert so a rerun changes nothing. For nested JSON, flatten arrays with an outer explode, so records with an empty array are not lost.",
+    { id: "thload", group: "takehome", imp: "more", title: "Take-home code: CSV into a database, nested JSON in PySpark",
+      why: "Hinge Health: read data from CSV files, process it and store it in a database (DE-059). Databricks: read nested JSON with PySpark, flatten it and answer analysis questions (DE-034). Uplight: a simple PySpark pipeline, then a call to present it and change it live (DE-060); the topic The review call, and \"it would not scale\" covers the call. [[b_gd_hinge]] [[b_dd_dbx]] [[b_gd_uplight]]",
+      what: "Read with a real parser, check each row, keep the rejects with a reason, load in one transaction with placeholders, and upsert so a rerun changes nothing. For nested JSON in PySpark, declare the schema, pick nested fields by path, flatten arrays with an outer explode so records with an empty array are not lost, and write Parquet partitioned by date.",
       q: "Show how you would load a CSV file of orders into a database safely.",
       a: "I read the file with csv.DictReader, so quoted commas and the header are handled for me, and I number the lines from 2, because line 1 is the header. Each row goes through a parse function that returns either a clean row or a reason, such as a missing order id or an amount that is not a number. Clean rows and rejects are kept apart. Then I load in one transaction: in Python's sqlite3, a with block on the connection commits if everything works and rolls back if anything fails. The insert uses placeholders, never string formatting, so a value with a quote in it cannot break the SQL. It is an upsert on the order id, so when the file has the same order twice, the later row wins, and a rerun changes nothing. Rejects go to their own table with the file name, line number, reason and the raw row, and I delete that file's old rejects first, so a rerun does not double them either. In my test, two runs both gave three good rows and two rejects, and the orders table held two orders worth 36 dollars and 50 cents.",
       basis: "sample",
@@ -283,26 +332,31 @@
         { title: "Nested JSON: keep the orders that have no items (tested in plain Python)", items: [
           "Three orders: one with 2 items, one with an empty list, one with no list. Flattening like `explode` gave 2 rows, both from the first order. Flattening like `explode_outer` gave 4 rows and kept all 3 orders, with empty item columns for the other two (tested).",
           "In PySpark, `explode_outer` returns null instead of dropping the row when the array or map is null or empty. [[spark_explode]]"
-        ] }
+        ] },
+        { title: "The nested JSON in PySpark (checked against the docs, not run)", code: "from pyspark.sql import functions as F\n\n# A declared schema: no extra pass over the files to guess types, the same\n# types every run, and a column that keeps the lines Spark cannot parse.\nSCHEMA = \"\"\"\n  order_id BIGINT,\n  ordered_at TIMESTAMP,\n  customer STRUCT<id: STRING, state: STRING>,\n  items ARRAY<STRUCT<sku: STRING, qty: INT, price: DOUBLE>>,\n  _corrupt_record STRING\n\"\"\"\n\ndef read_orders(spark, path):\n    # JSON Lines, one order per line. cache() so the bad lines can be\n    # queried by the corrupt record column.\n    return spark.read.json(path, schema=SCHEMA, mode=\"PERMISSIVE\").cache()\n\ndef flatten(orders):\n    good = orders.where(F.col(\"_corrupt_record\").isNull())\n    return (good\n        .select(\"order_id\",\n                F.to_date(\"ordered_at\").alias(\"order_date\"),\n                F.col(\"customer.id\").alias(\"customer_id\"),\n                F.col(\"customer.state\").alias(\"state\"),\n                F.explode_outer(\"items\").alias(\"item\"))  # keeps orders with no items\n        .select(\"order_id\", \"order_date\", \"customer_id\", \"state\",\n                F.col(\"item.sku\").alias(\"sku\"),\n                F.col(\"item.qty\").alias(\"qty\"),\n                (F.col(\"item.qty\") * F.col(\"item.price\")).alias(\"line_amount\")))\n\ndef run(spark, src, dst, rejects_dst):\n    orders = read_orders(spark, src)\n    good = orders.where(F.col(\"_corrupt_record\").isNull())\n    flat = flatten(orders)\n    # no order may be lost in the flatten\n    if (flat.select(\"order_id\").distinct().count()\n            != good.select(\"order_id\").distinct().count()):\n        raise ValueError(\"orders were lost in the flatten\")\n    (flat.write.mode(\"overwrite\")\n        .option(\"partitionOverwriteMode\", \"dynamic\")  # only the dates in this batch\n        .partitionBy(\"order_date\")\n        .parquet(dst))\n    (orders.where(F.col(\"_corrupt_record\").isNotNull())\n        .select(\"_corrupt_record\")\n        .write.mode(\"overwrite\").parquet(rejects_dst))", note: "Given a schema, the reader skips the extra pass it makes over the input to work out the types. [[spark_readjson]] The schema can be a DDL string, with STRUCT and ARRAY types written as shown. [[spark_types]] In PERMISSIVE mode, the default, a line that cannot be parsed keeps its text in `_corrupt_record`, if the schema has that column. [[spark_json]] Spark refuses a query on raw JSON that uses only that column, so the reader caches first. [[spark_migr]] A dot in a column name reaches into a struct, the short form of `getField`. [[spark_getfield]] Dynamic overwrite replaces only the dates this batch writes. The default, static, first deletes every partition that matches, which for a plain overwrite is every date. [[spark_conf]] [[spark_partby]]" },
+        { title: "A test with a local SparkSession (checked against the docs, not run)", code: "# test_orders.py, run with pytest\nimport pytest\nfrom pyspark.sql import SparkSession\nfrom pyspark.testing.utils import assertDataFrameEqual\nfrom orders import read_orders, flatten\n\n@pytest.fixture(scope=\"session\")\ndef spark():\n    s = SparkSession.builder.master(\"local[1]\").appName(\"tests\").getOrCreate()\n    yield s\n    s.stop()\n\ndef test_flatten_keeps_orders_without_items(spark, tmp_path):\n    src = tmp_path / \"orders.json\"\n    src.write_text(\n        '{\"order_id\": 1, \"ordered_at\": \"2026-11-02T10:00:00\", '\n        '\"customer\": {\"id\": \"C1\", \"state\": \"VA\"}, '\n        '\"items\": [{\"sku\": \"A\", \"qty\": 2, \"price\": 5.0}, '\n        '{\"sku\": \"B\", \"qty\": 1, \"price\": 3.5}]}\\n'\n        '{\"order_id\": 2, \"ordered_at\": \"2026-11-02T11:00:00\", '\n        '\"customer\": {\"id\": \"C2\", \"state\": \"MD\"}, \"items\": []}\\n'\n        '{\"order_id\": 3, \"ordered_at\": \"2026-11-03T09:00:00\", '\n        '\"customer\": {\"id\": \"C1\", \"state\": \"VA\"}}\\n'\n        'not json\\n')\n    orders = read_orders(spark, str(src))\n    got = flatten(orders).select(\"order_id\", \"sku\", \"line_amount\")\n    expected = spark.createDataFrame(\n        [(1, \"A\", 10.0), (1, \"B\", 3.5), (2, None, None), (3, None, None)],\n        \"order_id BIGINT, sku STRING, line_amount DOUBLE\")\n    assertDataFrameEqual(got, expected)  # row order is ignored by default\n    assert orders.where(\"_corrupt_record is not null\").count() == 1", note: "Spark's testing guide builds the session in a pytest fixture and compares DataFrames with `assertDataFrameEqual`, which ignores row order unless `checkRowOrder` is set. [[spark_testing]] [[spark_assert]] `master(\"local[1]\")` runs Spark locally with one core. [[spark_master]] The expected rows were worked by hand: order 1 gives 2 x 5.0 = 10.0 and 1 x 3.5 = 3.5, orders 2 and 3 keep one row each with empty item columns, and the bad line is the one reject. pyspark and Java were not available here, so neither file was run." }
       ],
       breaks: [
         "Splitting lines on commas by hand, which breaks on a quoted comma.",
         "Building SQL with f-strings, which breaks on a quote and invites SQL injection.",
         "Committing row by row, so a failure leaves half a file loaded.",
-        "`explode` on an array that can be empty, which drops whole records without a word."
+        "`explode` on an array that can be empty, which drops whole records without a word.",
+        "Rejecting a row without keeping its raw text, so nobody can see what came in or replay it after a fix."
       ],
       checks: [
         "**Placeholder**: a `?` in the SQL that the driver fills with a value safely.",
         "**Transaction**: a group of writes that all happen or none do.",
-        "**explode and explode_outer**: one row per array element. The outer one keeps rows whose array is empty or null."
+        "**explode and explode_outer**: one row per array element. The outer one keeps rows whose array is empty or null.",
+        "**Declared schema**: the column names and types you give the reader, instead of letting it guess.",
+        "**Partitioned write**: one folder per value of a column, such as `order_date=2026-11-02`, so a reader or a rerun touches only the dates it needs."
       ],
       next: [
         { q: "The file is 50 GB. What changes?", a: "Stream it in chunks instead of reading it all, load each chunk in its own transaction, and record the last line done, or use the database's bulk loader. Past one machine, the same steps run in Spark." },
-        { q: "How do you test it?", a: "Unit tests for the parse function, one per rule. A load test that uses pytest's `tmp_path` for a temporary database file, and runs twice to prove a rerun changes nothing. [[pytest_tmp]]" },
-        { q: "Why keep the raw row in rejects?", a: "So someone can see exactly what came in, fix the source or the rule, and replay it without the original file." },
+        { q: "Now do the nested JSON part in PySpark.", a: "Read it with a declared schema, so the types are fixed and bad lines land in a corrupt record column. Pick nested fields by path, such as `customer.id`, flatten the items with `explode_outer`, and write Parquet partitioned by order date, overwriting only the dates in the batch. Before writing, check that the distinct orders after the flatten match the distinct orders before it. [[spark_readjson]] [[spark_explode]]" },
+        { q: "How do you test it?", a: "Unit tests for the parse function, one per rule, and a load test that uses pytest's `tmp_path` and runs twice to prove a rerun changes nothing. For the PySpark part, a fixture starts one local SparkSession for the whole test run, and each test builds a few rows and compares the result with `assertDataFrameEqual`. [[pytest_tmp]] [[spark_testing]]" },
         { q: "Which analysis questions would you expect on the flat output?", a: "Totals by a nested field, such as revenue by product, and counts of records with no children, which is why the outer flatten matters." }
       ],
-      s: "py_sqlite sqlite_upsert spark_explode pytest_tmp b_gd_hinge b_dd_dbx",
+      s: "py_sqlite sqlite_upsert spark_explode spark_readjson spark_json spark_types spark_migr spark_getfield spark_conf spark_partby spark_testing spark_assert spark_master pytest_tmp b_gd_hinge b_dd_dbx b_gd_uplight",
       terms: ["py-csv-dictreader", "upsert", "pytest-fixture", "pipe-idempotency"] },
 
     { id: "threview", group: "takehome", imp: "more", title: "The review call, and \"it would not scale\"",

@@ -57,7 +57,7 @@
       s: "cap-ba pc-cap-stat aced-cap-ba" },
 
     { id: "c-cannibal", group: "cases", imp: "more", title: "New products that take old sales, and discounts on thin margins",
-      why: "Rows ST-098 and ST-099 (a plant-based burger, go or no-go) and ST-101 (how many new customers a 30% discount needs) are Capital One data scientist cases, and the same discount math sits inside the voucher cases. Our count: 3 rows directly, and 3 more that need it. [[pc-cap-ab pc-cap-stat]]",
+      why: "Rows ST-098 and ST-099 (a plant-based burger, go or no-go; ST-099 also asks whether to sell both burgers or one, and what price keeps a target margin) and ST-101 (how many new customers a 30% discount needs) are Capital One data scientist cases, and the same discount math sits inside the voucher cases. Our count: 3 rows directly, and 3 more that need it. [[pc-cap-ab pc-cap-stat]]",
       what: "A new product's profit is its own margin minus the margin lost on the sales it takes from your other products (cannibalization). A discount needs the old margin divided by the new margin times the volume, just to stay even.",
       more: [
         { title: "The burger case (worked out)", head: ["Line", "Math", "Per month"], rows: [
@@ -104,7 +104,7 @@
       s: "pc-cap-ab pc-cap-stat" },
 
     { id: "c-return", group: "cases", imp: "more", title: "A required return, payback and NPV",
-      why: "Rows ST-102, ST-103 and ST-104 ask the output a power plant needs to earn a 10% return, at Capital One in data scientist and business analyst rounds, and ST-017 asks the expected return and NPV of two projects. Our count: 4 rows, all Capital One. [[pc-cap-ab pc-cap-stat pc-cap-ba]]",
+      why: "Rows ST-102, ST-103 and ST-104 ask the output a power plant needs to earn a 10% return, at Capital One in data scientist and business analyst rounds, and ST-017 asks the expected return and NPV of two projects. ST-104 also asks how to decide when a government is the buyer. Our count: 4 rows, all Capital One. [[pc-cap-ab pc-cap-stat pc-cap-ba]]",
       what: "A required return is a yearly amount the investment must earn: the return on the money and the money itself, spread over its life. The capital recovery factor turns the cost into that yearly amount. NPV, net present value, compares options whose cash comes in different years.",
       more: [
         { title: "The plant (tested in python3)", head: ["Way to count", "Yearly amount needed", "Output at $40 a MWh"], rows: [
@@ -268,7 +268,7 @@
       s: "pc-cap-ab pc-cap-stat" },
 
     { id: "c-income", group: "cases", imp: "less", title: "Reading an income statement",
-      why: "Row ST-107 (how does a theme park make money, asked of a data science manager) and ST-105 (estimate revenue, costs and profit for a new park). Our count: 2 rows, both at Capital One. Less important on its own, but every profit case uses its lines. [[aced-cap-ds pc-cap-ab]]",
+      why: "Row ST-107 (how does a theme park make money, asked of a data science manager, with season pass holders against single visitors) and ST-105 (estimate revenue, costs and profit for a new park). Our count: 2 rows, both at Capital One. Less important on its own, but every profit case uses its lines. [[aced-cap-ds pc-cap-ab]]",
       what: "An income statement runs from the top line to the bottom line: revenue, minus cost of sales, gives gross profit; minus operating expenses, gives operating profit; minus interest and income tax, gives net income. [[sec-fs]]",
       more: [
         { title: "A made-up theme park, one year (worked out)", head: ["Line", "How it is built", "$ millions"], rows: [

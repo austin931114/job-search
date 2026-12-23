@@ -43,7 +43,7 @@
       next: [
         { q: "\"What if there were a hundred times more data?\"", a: "Say what breaks first. Often it is the memory of one machine, or one query that reads a whole table." },
         { q: "\"Which one would you choose?\"", a: "Choose. Then say what would change your mind." },
-        { q: "\"Have you called a model provider's API? What did your code do around that call?\"", a: "Name the guard rails, not only the prompt. A timeout on every call. A retry on 429 (too many requests) and on 5xx server errors, with a wait that grows each time. The answer checked against a schema, the fields and types it must have, before it is used. The key in a secret store. Tokens and cost written to the log for each call. [[qb2_oai_be qb2_rfc429 qb2_backoff]]" },
+        { q: "\"Have you called a model provider's API? What did your code do around that call?\"", a: "Name the guard rails, not only the prompt. A timeout on every call. A retry on 429 (too many requests) and on 5xx server errors, with a wait that grows each time. The answer checked against a schema, the fields and types that it must have. The key in a secret store. Tokens and cost logged for each call. [[qb2_oai_be qb2_rfc429 qb2_backoff]]" },
         { q: "\"The answer does not match your schema. What happens then?\"", a: "The code rejects it and asks once more, with the error in the prompt. If it fails again, the record goes to a list for a person, and the job goes on. Count those records: a rising count means that the prompt, the data or the model has changed." },
         { q: "\"How do you know that a new prompt did not make it worse?\"", a: "Keep a small test set: real inputs, each with the answer you expect. Run the old and the new prompt on it, and compare the score and the cost. The new one goes live only if it is not worse on either. The topic Testing an AI feature goes further. [[evals]]" }
       ],
@@ -147,9 +147,9 @@
         { q: "\"Can you make it faster?\"", a: "Say what your code does again and again: \"For each order I search the whole list.\" Then say what would remember it." },
         { q: "\"What does it cost?\"", a: "Give time and memory in words: \"One pass over the orders, and one entry for each customer in memory.\"" },
         { q: "\"What if there are a hundred million rows?\"", a: "Ask if they fit into memory. If not, read them in order and keep only a little, or let a database sort them first." },
-        { q: "\"Group these words: the ones that use the same letters go together.\"", a: "Give each word a key that is the same for all words with the same letters: its letters in sorted order, or a count of each of the 26 letters. Put the words in a dictionary of lists under that key. Sorting costs n times k log k for n words of length k. Counting costs n times k. [[qb2_tennr qb2_tennr2]]" },
+        { q: "\"Group these words: the ones that use the same letters go together.\"", a: "Give each word a key that all words with the same letters share: its letters in sorted order, or a count of each of the 26 letters. Keep a dictionary of lists under that key. For n words of length k, sorting costs n times k log k, and counting costs n times k. [[qb2_tennr qb2_tennr2]]" },
         { q: "\"Are there other ways? Which one would you pick?\"", a: "In one report this came before the code was finished, so have two ready. Comparing every pair of words works, but it costs n times n comparisons. Sorting each word is short to write and fine for short words. The 26 counts, kept as a tuple so that they can be a key, win for long words. Pick one, and say why. [[qb2_tennr2]]" },
-        { q: "\"This one is hard, and the timer says 70 minutes.\"", a: "Five minutes on small examples. Then the slow version that passes them, and keep those tests. Then name the family: a shortest path where steps cost different amounts, dynamic programming over a grid or a text, or a heap over intervals. In a test that hidden cases decide, a slow answer that passes some of them is worth more than a fast one that does not run. [[c_scale qb2_pal_hr]]" }
+        { q: "\"This one is hard, and the timer says 70 minutes.\"", a: "Five minutes on small examples. Then the slow version that passes them, and keep those tests. Then name the family: a shortest path where steps cost different amounts, dynamic programming over a grid or a text, or a heap over intervals. When hidden tests decide, a slow answer that passes some beats a fast one that does not run. [[c_scale qb2_pal_hr]]" }
       ],
       q: "You get a problem that you have never seen. Talk me through your first minutes.",
       a: "First I say it back in my own words, and I make a tiny example, maybe four rows. I solve it by hand and write down the result that I expect. That shows me very early if I've misunderstood something. Then I ask one or two questions. Can the list be empty? Can two entries be equal, and what should happen then? After that I say the slow solution out loud, even if it's ugly. \"I could compare each booking with every other one. For ten thousand bookings, that's fifty million comparisons.\" Then I look for what it does again and again. Often one of a few old friends helps: remember things in a dictionary, sort first, or keep a window that only moves forward. I say which one I try, and why. Then I write it, and I go through my tiny example line by line before I say that it's done. If I find nothing better in about ten minutes, I write the slow version. A slow answer that works is worth more than a fast one that's half there, and I can still say where I'd go on.",
@@ -1124,6 +1124,61 @@
       a: "I'd choose one small task that the listeners will do this week, not the whole product. Say it's how to set up a rule that sends urgent tickets to the right team. I'd start with why it matters, in one minute: \"Last month urgent tickets waited two hours on average, because nobody saw them.\" Then I'd show it once, slowly, and say each click out loud. Then they do it themselves in a test account, while I watch and help. That's the main part, about eight minutes. Next I'd show the one mistake that people make most, and how to spot it. At the end I'd ask one question that shows whether it worked: \"A ticket from your biggest customer comes in at night. Where does it go?\" If two people get it wrong, I know what to fix in the next session. I'd also leave a one-page sheet with the steps, because nobody remembers clicks a day later. Fifteen minutes is short, so I'd practice it twice with a timer, and cut whatever didn't fit.",
       basis: "sample",
       s: "tally_fde"
+    },
+    {
+      id: "sfdc",
+      group: "similar",
+      imp: "less",
+      title: "Salesforce platform basics for consultants and forward deployed engineers",
+      terms: ["soql", "unit-test", "webhook", "rest-api", "ai-agent"],
+      see: "design#t-crm design#t-apidesign design#t-agents",
+      what: "Salesforce runs on its own platform: records, its own programming language called Apex, automation, a sharing model that decides who sees what, and events for other systems. Consultant and architect interviews at Salesforce and its partner firms ask how these work and where they break. Forward deployed interviews add its AI agent product, Agentforce.",
+      why: "Less important in general. More important if you apply to a Salesforce partner firm, a Salesforce consultant job or an Agentforce job. In the question bank of 2026-12-23 (research note 45), 12 of 417 rows ask about the Salesforce platform or its AI work: 7 for technical consultants and architects, 4 for forward deployed engineers, and 1 on a prep site's list. [[qb2_bank qb2_sf_tc qb2_sf_ta qb2_pf_sa]] Most of them rest on search summaries of Glassdoor reviews, so read them as topics, not as a script. [[qb2_sf_fde]]",
+      table: {
+        head: ["Part", "What it is", "What they ask"],
+        rows: [
+          ["Apex triggers", "Code that runs before or after records are saved. A trigger runs on up to 200 records at a time [[qb2_sf_bulk]]", "Why queries and saves must sit outside loops"],
+          ["Governor limits", "Limits for each transaction, such as 100 queries in normal code and 200 in async code, and 150 statements that save data [[qb2_sf_bulk]]", "Which limit you hit most, and how you stayed under it"],
+          ["Test classes", "To deploy, tests must cover at least 75% of the Apex code, all of them must pass, and every trigger needs some coverage [[qb2_sf_test]]", "How you test a trigger with 200 records"],
+          ["Async Apex", "Future methods for calls to outside services, batch Apex for large jobs, queueable Apex for jobs that follow each other, and scheduled Apex for a set time [[qb2_sf_async]]", "Which one for a nightly clean-up of a million records"],
+          ["The sharing model", "Org-wide defaults set the most restrictive access. The role hierarchy opens records to the managers above. Sharing rules and manual sharing only add access [[qb2_sf_share]]", "Why a user cannot see a record"],
+          ["Platform Events and Change Data Capture", "Change Data Capture sends record changes in a fixed shape. A platform event carries a message whose fields you define. Both keep events for 72 hours, for replay [[qb2_sf_events qb2_sf_pe]]", "Which one, for which case"],
+          ["MuleSoft", "Three layers of APIs: system APIs reach the core systems, process APIs combine them, and experience APIs shape the data for one app [[qb2_sf_mule]]", "Build an API that is ready for production"],
+          ["Agentforce", "Agents built from subagents, which were called topics before. A subagent holds instructions and actions, and an action can be a flow, a prompt template or Apex [[qb2_sf_agent]]", "Design an agent for a service team"]
+        ]
+      },
+      more: [
+        "**Where the AI calls go.** Salesforce's Models API lets Apex code and REST calls use models from Amazon Bedrock, Azure OpenAI, OpenAI and Vertex AI, or the customer's own model with their own account and keys, which Salesforce calls bring your own LLM. Every call goes through the Einstein Trust Layer. [[qb2_sf_models]] The Trust Layer adds secure data retrieval, grounding in the customer's own data, masking of private data, zero data retention at the model provider, checks for toxic language, and an audit trail. For now, masking is turned off for agents. [[qb2_sf_trust]]",
+        "**The forward deployed questions.** In one search summary, a Salesforce forward deployed engineer was asked about a client who insists on another LLM, and about LangChain. [[qb2_sf_fde]] On Blind, a candidate says that the first round was about their own AI work and its problems. [[qb2_sf_blind]] A London AI engineer walked through an AI agent system that they had built. [[qb2_sf_ai]] For LangChain itself, read Agent frameworks: LangChain, LangGraph and LlamaIndex, in the posting skills study guide."
+      ],
+      breaks: [
+        "A query or a save inside a loop. With 200 records in one trigger run, it reaches the limit at once. [[qb2_sf_bulk]]",
+        "Tests that only reach the coverage number. Insert 200 records, and check the result on each one.",
+        "Opening the org-wide default to fix one person's access. A sharing rule adds access for one group and keeps the rest closed. [[qb2_sf_share]]",
+        "Offering to rebuild the agent in another framework before asking what the customer's data rules and the Trust Layer already do."
+      ],
+      checks: [
+        "Do the free Trailhead units behind this topic: bulk triggers, Apex tests, asynchronous Apex, data security, platform events and the Models API.",
+        "Explain out loud, in two minutes each: the batch of 200 records, the two limits that you hit most, and how you stay under them.",
+        "Prepare one example for Platform Events and one for Change Data Capture, and say why each fits.",
+        "For an Agentforce job, build one agent in a Trailhead practice org: one subagent, two actions and its instructions."
+      ],
+      next: [
+        { q: "\"Which governor limit do you hit most, and how do you stay under it?\"", a: "The query limit, 100 per transaction in normal code. It comes from a query inside a loop. I collect the record ids first, run one query for all of them, and keep the results in a map. The same for saves: one update for the whole list. [[qb2_sf_bulk]]" },
+        { q: "\"And when it is a million records every night?\"", a: "Then not in a trigger. Batch Apex splits the job into chunks, and each chunk gets its own limits. Async code also has higher limits, such as 200 queries instead of 100. [[qb2_sf_async qb2_sf_bulk]]" },
+        { q: "\"Platform Events or Change Data Capture?\"", a: "Change Data Capture when another system needs to know that a record changed: Salesforce sends the change, and you only subscribe. A platform event when you decide what the message says, such as an order that has shipped, with your own fields. Both keep events for 72 hours, so a subscriber can catch up on what it missed. [[qb2_sf_events qb2_sf_pe]]" },
+        { q: "\"The client insists on a different LLM from the one in our plan.\"", a: "Ask why: price, a contract, or data that must stay with them. Salesforce can call models from several providers, or the client's own model with their own keys, and every call still goes through the Trust Layer. So the question becomes which model passes their test set. [[qb2_sf_models qb2_sf_fde]]" },
+        { q: "\"Why not build it with LangChain instead?\"", a: "It can fit outside Salesforce, for a flow that the platform cannot express. Inside it, the agent already has the records, the sharing rules and the Trust Layer, and rebuilding those is the real cost. Say which you would choose for their case, and why. [[qb2_sf_fde qb2_sf_trust]]" },
+        { q: "\"What is an Agentforce agent made of?\"", a: "Subagents, which the product called topics before. Each one has instructions, which say when and how to act, and actions, which can be a flow, a prompt template or Apex code. [[qb2_sf_agent]]" }
+      ],
+      q: "A trigger works in testing, and fails when the customer loads 5,000 records. What happened, and what do you do?",
+      a: "My first guess is a governor limit. Salesforce runs a trigger on up to 200 records at a time, so a load of 5,000 calls it 25 times, and each run has its own limits, such as 100 queries and 150 saves in normal code. A test with one record never shows that. So I look for a query or a save inside a loop. Say the trigger looks up each contact's account with its own query. With 200 contacts, that is 200 queries, and it fails at the 101st. The fix is to bulkify it, as Salesforce calls it. I collect all the account ids first, run one query for all of them, keep the accounts in a map, and save the whole list with one update. Then I change the test. It inserts 200 records and checks the result on each one, not only that no error came. If the customer needs to update a million records every night, I move that work out of the trigger into batch Apex, which splits it into chunks with their own limits. Last, I tell the customer which records failed in their load, so that they can load them again.",
+      basis: "know",
+      s: "qb2_sf_bulk qb2_sf_test qb2_sf_async",
+      deep: [
+        "Salesforce's own words for the two event types: Change Data Capture publishes changes to records, created, updated, deleted or undeleted, with a payload that Salesforce defines. Platform events carry a payload that you define, and Salesforce recommends the Pub/Sub API to subscribe from outside. [[qb2_sf_events]]",
+        "A platform event is defined like a custom object, and its messages cannot be changed or deleted once sent. [[qb2_sf_pe]]"
+      ]
     },
     {
       id: "ask",
