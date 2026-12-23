@@ -277,7 +277,7 @@ These came from the search tool's summary of Glassdoor or Blind result pages. Th
 | Linux | 5 |
 
 ### Inferences
-- Networking would rank even higher if the undated rows counted: 11 of the 25 rows in table 3b are networking, and 15 of the 44 older rows are.
+- Networking would rank even higher if the undated rows counted: 8 of the 25 rows in table 3b carry a networking tag, and 14 of the 44 older rows do.
 - Microsoft rows lean on Windows, Active Directory, Exchange and Azure IaaS, which fits product-aligned CSS teams. Google rows lean on Linux, networking and coding or debugging.
 
 ## 5. Depth notes (follow-up chains), 8 most frequent tags

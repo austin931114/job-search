@@ -150,4 +150,199 @@ How to read the table:
 | ST-127 | A data analysis task sent before the panel interview (topic not given; the panel never discussed it) | None | Not stated (county government role) | Before the panel | Fairfax County, Virginia | https://www.glassdoor.ca/Interview/Fairfax-County-Virginia-Interview-Questions-E253855.htm | 2025 | search extract | new:gov-exercise |
 | ST-128 | A case study tied to the job, given by the hiring manager (content not given) | Also: how would you rank five projects | Data Analyst | Hiring manager round | Prosper (consumer lending) | https://www.aced.io/experiences/prosper-data-analyst-interview-40279d | 2026-08 (interview) | candidate report read directly (aced.io) | new:case-unspecified |
 
-<!-- SUMMARY -->
+### Inferences
+
+- The bank can test a study site question by question, but read it with its weight in mind. 85 of 128 rows are vendor claims (64 PracHub, 21 aced.io question pages), and 48 rows are Capital One, most of them PracHub's data scientist pages. Capital One's case style therefore shapes the counts more than any other employer does.
+- Rows marked "Not stated" for role (23) come from aced.io's statistics and experimentation bank, which tags a company but not a role. They show which concepts get asked, not at what level.
+
+### Gaps
+
+Seen but not counted, because no date, no employer or role, or a date before 2024 was shown:
+
+- Capital One, Glassdoor search extracts with no visible date: an ATM break-even problem (Plano); a break-even on an insurance offer (McLean, where the reviewer said most cases they heard of were break-even); a credit card case finding break-even from credit limit and APR; statistician reports naming p-value, confidence intervals, missing values, multicollinearity, and cause and effect (some 2013 to 2016). [Glassdoor example page](https://www.glassdoor.co.in/Interview/Capital-One-Interview-E3736-RVW93588794.htm)
+- Affirm: "which three metrics show a company's financial health" (date not shown in the extract). [Glassdoor](https://www.glassdoor.com/Interview/Affirm-Interview-E823564-RVW92265702.htm). A 2024 Affirm analyst thread on 1point3acres hides its questions behind a login. [1point3acres](https://www.1point3acres.com/interview/thread/1074304)
+- PracHub difference in differences items for Amazon (gift card policy, onsite) and TikTok (notification feature without randomization, technical screen): no date in the extract. [PracHub search results page](https://prachub.com/concepts/difference-in-differences-and-quasi-experiments)
+- aced.io items with no company logo: chance a coin is fair after 10 heads; when an A/B test is the wrong tool; sample size for a set power; t-test assumptions; R-squared, multicollinearity and t-test versus F-test; adjusting p-value cutoffs for several engagement metrics; faster tests with small samples; one-click checkout on one payment method; detecting outliers; normalization versus standardization. [aced.io page 2](https://www.aced.io/questions?type=statistics-and-experimentation&page=2). Also "what is A/B testing" (Meta, 3 years ago, before 2024).
+- A dev.to list of "top 20 Capital One analytics questions" (April 26, 2026) gives no role, round or date per question, so it counts as a generic list. [dev.to](https://dev.to/feng_zhang_cedb4581bee881/top-20-capital-one-analytics-interview-questions-2026-1hj9)
+- PracHub's cross-company data analyst list shows "Dec 3, 2026" on every card, which looks like a date added. Only the two rows that name a company (ST-079, ST-089) were kept. [PracHub](https://prachub.com/positions/data-analyst/categories/analytics-and-experimentation)
+- Reddit was refused by the fetch tool and searches returned no Reddit threads. Blind threads found were mostly people asking for help (for example a Feb 7, 2025 Capital One Senior Data Analyst Power Day thread with no questions in it). [Blind](https://www.teamblind.com/post/capital-one-power-day-senior-data-analyst-tfhixyvg)
+
+## Which statistics questions come up most
+
+### Takeaway
+
+The statistics that are actually reported are applied, not textbook. The largest group is reading and critiquing a regression or classification model in plain words (8 rows, almost all Capital One's statistics role play), then expected value and probability problems (6), then describing a skewed distribution or explaining standard deviation (5). Plain definitions (p-value, choosing a test, confidence intervals, error types) add up to 8 rows together. No dated, company-tagged report was found for the central limit theorem, a t-test versus chi-square choice by name, sample ratio mismatch, multiple testing, or correlation versus causation.
+
+### Cited Findings
+
+- Capital One's data science loop includes a statistics role play where the candidate reads model output and explains it to a non-specialist. One May 2026 account: critique a regression or tree model of airline delays; follow-ups on coding time of day as categories, logistic regression for a probability, and multicollinearity (ST-021). [aced.io](https://www.aced.io/experiences/capital-one-data-scientist-interview-0056f8)
+- PracHub lists the same airline delay case in July, August and October 2025, an A/B regression table to explain to a business partner (May 2026, intern), and a logistic regression default model for a new card segment (August 2025, onsite role play) (ST-020, ST-022 to ST-025). [PracHub Capital One statistics](https://prachub.com/companies/capital-one/positions/data-scientist/categories/statistics-and-math)
+- p-value questions are short definitions or a launch call: define a p-value (ST-001); explain a p-value and power (Kikoff, December 2026, ST-002); p = 0.10 against 0.05, launch or not, with a demand for a firm answer (ST-003). [aced.io](https://www.aced.io/questions?type=statistics-and-experimentation); [PracHub Kikoff](https://prachub.com/interview-experiences/kikoff-data-scientist-interview-experience-sql-pandas-and-a-two-region-email-campaign); [PracHub](https://prachub.com/interview-experiences/data-scientist-interview-experience-wrestling-with-product-case-questions-on-subscription-metrics-and-p-values)
+- Confidence intervals: one Capital One data analyst item asks for 95% intervals on two conversion rates (October 2025; may be from the online test, so topic only) (ST-006). [PracHub](https://prachub.com/companies/capital-one/positions/data-analyst)
+- Type I versus Type II: asked as "which is worse in this product case" at Meta (ST-007). [Glassdoor search extract](https://www.glassdoor.com/Interview/Meta-Interview-E40772-RVW95061171.htm)
+- Distributions: describe daily searches per user (Google) or daily minutes on Facebook (Meta), and when to use the median over the mean (McKinsey) (ST-011 to ST-013). [aced.io](https://www.aced.io/questions?type=statistics-and-experimentation&page=2)
+- Government: two separate 2024 Census Bureau Mathematical Statistician reports were asked to explain standard deviation to a newcomer, and one was asked which SAS procedure makes a frequency table (ST-008 to ST-010). [Glassdoor search extract](https://www.glassdoor.co.uk/Interview/US-Census-Bureau-Interview-E33473-RVW88159206.htm)
+- Probability: expected cost of a coupon (Lyft), expectation and variance of clicks under two models (Kikoff), project NPV and a die re-roll strategy (Capital One, February 2026), and a probability case with charts for a Senior Data Analyst (Capital One McLean, July 2026) (ST-015 to ST-019). [Glassdoor search extract](https://static.glassdoor.es/Interview/Capital-One-Senior-Data-Analyst-Interview-Questions-EI_IE3736.0,11_KO12,31_IP4.htm)
+- Regression concepts outside Capital One: smallest p-value or largest coefficient for feature importance (Google, November 2026), and correlated inputs (OpenAI) (ST-026, ST-027). [PracHub](https://prachub.com/positions/data-scientist/categories/statistics-and-math)
+
+### Inferences
+
+- For analyst roles, the statistics that matter most is explaining output to a non-statistician: what a coefficient, p-value or R-squared means, what is wrong with how a model codes its inputs, and why correlated inputs are a problem.
+- Expected value is the probability skill that recurs, often hidden inside a business case (ST-111: the break-even success probability of renewing a show).
+
+### Gaps
+
+- The central limit theorem, chi-square tests, sample ratio mismatch and multiple testing appear in prep material and in undated or untagged items, but no dated, company-tagged report was found. Under the owner's rule that a lack of reports is not proof a topic is untested, these should not be marked Can skip on this evidence alone.
+
+## Which A/B test questions come up
+
+### Takeaway
+
+Design questions dominate (17 rows, 19 with secondary tags). The reported follow-up chain is steady: unit of randomization, primary and guardrail metrics, then power or minimum detectable effect, then a twist (an uneven split, stratification, who is exposed). Pitfalls (5), readouts (4) and quasi-experiments (4) show up mostly for data scientist titles, with the Google screen in ST-051 packing peeking, conflicting metrics and novelty into one question.
+
+### Cited Findings
+
+- Meta, product analytics, 2025: propose North Star, guardrail and secondary metrics, then design a test to improve Messenger video calls, with follow-ups (ST-036). [Glassdoor search extract](https://static.glassdoor.de/Interview/Meta-Interview-E40772-RVW95219147.htm). Another Meta extract lists hypothesis, primary and guardrail metrics, power and minimum detectable effect, exposure and the unit of randomization (ST-037). [Glassdoor search extract](https://www.glassdoor.com/Interview/Meta-Interview-E40772-RVW95061171.htm)
+- Meta L5, August 2025: test a new ad model; unit, core and monitoring metrics, randomization assumptions, user experience metrics, what if 50/50 does not fit; then recommend with no experiment at all (ST-039, ST-059). [PracHub](https://prachub.com/interview-experiences/meta-senior-data-scientist-interview-experience-45-minute-sql-and-a-b-test-screen-for-l5-product-analytics)
+- Meta staff product analyst, June 2025: how to decide X beats Y; follow-ups on the objective, why this method, and stratified sampling (ST-035). [aced.io](https://www.aced.io/experiences/meta-facebook-staff-data-analyst-interview-181203)
+- Google data scientist technical screen, posted August 2026: size a search recommendation test, then peeking, a guardrail moving against the main metric, and novelty (ST-051). [PracHub](https://prachub.com/interview-questions/a-b-testing-a-search-recommendation-change-power-peeking-mixed-metrics-novelty)
+- Network effects: a Meta item on cluster designs and the design effect (March 2026) and a Meta item on testing non-friend content (ST-041, ST-052). [PracHub](https://prachub.com/interview-questions/design-experiments-under-network-interference)
+- Readout with a twist: a Kikoff email test that wins overall but loses in one region (Simpson's paradox), then launch or not, then why randomization gave different regional mixes (ST-056). [PracHub](https://prachub.com/interview-experiences/kikoff-data-scientist-interview-experience-sql-pandas-and-a-two-region-email-campaign)
+- Defend your own test: Kikoff asked which test the candidate used and why, and what usually goes wrong (ST-053). [PracHub](https://prachub.com/interview-experiences/kikoff-data-scientist-interview-experience-four-rounds-on-feedback-experiments-and-credit-disputes). Home Depot asked a data analyst to describe a test they designed, and the candidate says the interviewers probed deeper (ST-034). [aced.io](https://www.aced.io/experiences/home-depot-data-analyst-interview-ef653f)
+- When you cannot randomize: a Headway senior data scientist screen on a difference in differences notebook, with follow-ups on parallel trends, other changes at the same time, the computation, inference and return on cost (ST-060). [PracHub](https://prachub.com/interview-experiences/headway-senior-data-scientist-interview-experience-technical-screen-on-a-diff-in-diff-notebook)
+- Fintech and banks: Capital One asks for test designs inside cases (a card offer with a new APR disclosure, a fundraising email with guardrails, a paid fast pass) (ST-047, ST-048, ST-106), and Chime asks several design and readout items (ST-049, ST-050, ST-054, ST-057, ST-058, ST-073). [PracHub Chime](https://prachub.com/companies/chime/positions/data-scientist)
+
+### Inferences
+
+- An analyst should be ready to say the unit, the main metric, two or three guardrails and a rough sample size without being asked, because every reported design question moved there next.
+- "My own past test" questions (ST-034, ST-053) mean the owner needs one real or practice experiment story they can defend layer by layer.
+
+### Gaps
+
+- No dated, company-tagged report asked directly about sample ratio mismatch or a correction for multiple tests. PracHub has an SRM resource dated September 2026, but it is prep material, not a claimed question. [PracHub SRM resource](https://prachub.com/resources/sample-ratio-mismatch-interview-questions-diagnose-assignment-logging-and-filtering-errors)
+
+## Which metric and case questions come up, and what follows
+
+### Takeaway
+
+Business and profit cases are the single largest group (29 rows), almost all Capital One, and nearly all are break-even, return or profit arithmetic ending in a go or no-go. Card portfolio cases (4, 5 with secondary tags) are the credit version. Metric definition (10) and product cases (10) come mostly from Meta and fintech data scientist loops. "Metric dropped, why" questions are fewer than expected (5) and two of them are locked titles. Churn and lifetime value appear as retention questions (4 with secondary tags); no dated report asked for a lifetime value calculation by name. Guesstimates are rare: only amusement park revenue (2 with secondary tags).
+
+### Cited Findings
+
+- Capital One's own page gives a break-even units question as its example, says to expect a good deal of math, and asks candidates to think aloud and keep track of numbers (ST-090). [Capital One](https://www.capitalonecareers.com/en/cracking-the-business-analyst-interview-students-101-cdev)
+- Capital One case families in 2025 and 2026 (ST-095 to ST-118): restaurant daily deals (3 reports), a vegan burger launch (2), a renewable or power plant return (3), an amusement park (3), streaming show renew or sell (2), a donor gala, a loyalty card, partnerships, ride sharing and a grocery delivery startup. Follow-ups seen: incremental profit, break-even, sensitivity, risks to break-even, and sometimes a test design. [PracHub Capital One data scientist cases](https://prachub.com/companies/capital-one/positions/data-scientist/categories/analytics-and-experimentation); [PracHub Capital One business analyst](https://prachub.com/companies/capital-one/positions/business-analyst)
+- Capital One candidate accounts: a "maximum profit" problem read aloud with many numbers (business analyst, June 2026, ST-091); colored curtains and wheat harvesting cases on a Plano Power Day (May 2026, ST-092, ST-093); a probability case then a weighted average case with graphs (Senior Data Analyst, McLean, July 2026, ST-019, ST-094). [aced.io](https://www.aced.io/experiences/capital-one-business-analyst-interview-5b94e9); [Glassdoor search extract](https://www.glassdoor.com/Interview/Capital-One-Interview-E3736-RVW103968843.htm)
+- Card cases: yearly profit of a large portfolio, break-even across two segments, a 1% rewards card's break-even spend, and the segment for a cashback launch (ST-121 to ST-124). [PracHub](https://prachub.com/companies/capital-one/positions/data-scientist/categories/statistics-and-math)
+- Metric definition chains: Meta email engagement, then which metrics, where in the data, then write the query (ST-063); Meta group video calls, then launch metrics with North Star, success and guardrails, then the maximum group size, then defend a drop in calls per user (ST-067, ST-040, ST-074). [aced.io](https://www.aced.io/experiences/meta-facebook-staff-data-analyst-interview-181203); [Blind](https://www.teamblind.com/post/need-meta-interview-feedback-after-a-rejection-xqy5lkvo)
+- Affirm data analyst: five metrics for a new in-app feature (December 2025) and the one metric that best shows the company's success (July 2025) (ST-066, ST-069). [Glassdoor search extract](https://www.glassdoor.ca/Interview/Affirm-Interview-E823564-RVW96649544.htm)
+- Fintech product cases: Kikoff's credit dispute feature and dispute banner (ST-071, ST-087). [PracHub](https://prachub.com/interview-experiences/kikoff-data-scientist-interview-experience-four-rounds-on-feedback-experiments-and-credit-disputes)
+- Metric drops: DoorDash successful orders in Los Angeles (locked) and browse-to-order conversion week over week; an Intuit funnel scorecard with uneven traffic (ST-075 to ST-077). [PracHub product analyst](https://prachub.com/positions/product-analyst/categories/analytics-and-experimentation)
+- Retention: Google data analyst phone screen "how do you measure retention" (January 2026), and Chime items on early retention signals and channel value (ST-068, ST-125, ST-126). [aced.io](https://www.aced.io/experiences/google-data-analyst-interview-559812)
+
+### Inferences
+
+- For Capital One, practice break-even and profit arithmetic out loud with numbers given verbally, then a go or no-go with risks. This is the most reported question type in the whole bank, across data analyst, senior data analyst, business analyst and data scientist titles.
+- For product analyst titles, the chain to rehearse is: clarify the scope, pick a North Star, add success and guardrail metrics, say how they appear in the data, then defend a trade-off.
+
+### Gaps
+
+- No dated report gave a fraud or risk cutoff case for an analyst (approval rate against fraud loss). Affirm's posting describes that work, but no question-level report was found.
+- No dated report asked to compute customer lifetime value, and no "estimate the market for X" guesstimate was found outside the amusement park case.
+
+## How deep they go by role
+
+### Takeaway
+
+Data analyst questions stop at definitions, one-level metric questions and case arithmetic. Product analyst questions go two or three follow-ups deep on metrics and test design. Data scientist questions go furthest: power, peeking, novelty, network effects, difference in differences, Simpson's paradox and regression diagnostics. Government statistician interviews ask for plain-language explanations and software knowledge, within a structured panel.
+
+### Cited Findings
+
+- Data analyst (12 rows, plus 2 senior): retention measurement and an ads ranking evaluation framework at Google, entry level (ST-068, ST-042); a past A/B test at Home Depot with deeper probing (ST-034); confidence intervals and cases at Capital One (ST-006, ST-092, ST-093, ST-111); metric choice at Affirm (ST-066). The Google candidate also advised preparing for foundational ML knowledge and product cases. [aced.io Google](https://www.aced.io/experiences/google-data-analyst-interview-559812)
+- Senior data analyst (2 rows, Capital One McLean): a probability case and a weighted average case, both with charts (ST-019, ST-094). [Glassdoor search extract](https://static.glassdoor.es/Interview/Capital-One-Senior-Data-Analyst-Interview-Questions-EI_IE3736.0,11_KO12,31_IP4.htm)
+- Product analyst (14 rows): product growth and feature cases at Meta, metric drops at DoorDash, onboarding tests and funnels at Intuit, and cases at Capital One and Home Depot. At staff level (IC6) the Meta loop added stratified sampling and target setting (ST-035, ST-080). [PracHub Meta product analyst](https://prachub.com/companies/meta/positions/product-analyst)
+- Business analyst (9 rows, all Capital One): profit and break-even arithmetic; Senior+ reports add an A/B test with guardrails and a propensity model (ST-033, ST-048). [PracHub](https://prachub.com/companies/capital-one/positions/business-analyst)
+- Data scientist (63 rows): the deeper experiment and causal items (ST-051, ST-052, ST-056, ST-060), regression role plays (ST-020 to ST-025), and Capital One's calculus items (ST-029). [PracHub Capital One](https://prachub.com/companies/capital-one/positions/data-scientist/categories/statistics-and-math)
+- Government (3 Census rows and 1 Fairfax row): explain standard deviation, name a SAS procedure, and a data task sent before a Fairfax panel that the panel never discussed (ST-008 to ST-010, ST-127). [Glassdoor Fairfax search extract](https://www.glassdoor.ca/Interview/Fairfax-County-Virginia-Interview-Questions-E253855.htm). Navy Federal: one 2025 extract mentions properties of models such as ARIMA and random forest (ST-032). [Glassdoor search extract](https://www.glassdoor.ca/Interview/Navy-Federal-Credit-Union-Interview-E7281-RVW91337743.htm)
+
+### Inferences
+
+- For the owner's analyst targets, the depth to prepare is: explain the statistics in plain words, run case arithmetic out loud, and carry one metric or test question through two or three follow-ups. Power math, network effects and difference in differences are worth knowing in outline and in depth only for data scientist titles or for employers whose postings name experiments (the earlier coverage note names RVO, Affirm and Recidiviz).
+
+### Gaps
+
+- No question-level report from 2024 to 2026 was found for business intelligence analyst, technology product analyst (Navy Federal), statistical and data specialist (Fairfax), associate data scientist, or data scientist II in client analysis. The role depth above is borrowed from neighbouring titles.
+
+## Counts and follow-up chains
+
+### Takeaway
+
+128 rows: 85 vendor claims, 25 candidate reports read directly, 17 search extracts, 1 official page. 56 are dated 2025, 46 dated 2026, 3 dated 2024, and 23 fall in ranges that span two years. Capital One (48) and Meta (24) together make up more than half.
+
+### Cited Findings
+
+All counts are computed from the table above (first topic tag only, unless the second column says otherwise).
+
+**By topic tag**
+
+| Tag | Rows (first tag) | Rows including second tags |
+|---|---|---|
+| business-case-profit | 29 | 30 |
+| ab-design | 17 | 19 |
+| metrics-define | 10 | 10 |
+| product-case | 10 | 10 |
+| stats-regression | 8 | 8 |
+| stats-probability-bayes | 6 | 7 |
+| stats-clt-distributions | 5 | 5 |
+| ab-pitfalls | 5 | 5 |
+| metrics-diagnose-drop | 5 | 5 |
+| ab-readout | 4 | 4 |
+| ab-quasi | 4 | 4 |
+| case-credit-risk | 4 | 5 |
+| stats-pvalue | 3 | 3 |
+| stats-tests-choice | 3 | 4 |
+| ml-basics-analyst | 3 | 3 |
+| case-churn-ltv | 3 | 4 |
+| stats-ci | 1 | 1 |
+| stats-errors-power | 1 | 1 |
+| guesstimate | 1 | 2 |
+| new:stat-software | 1 | 1 |
+| new:stats-in-sql | 1 | 1 |
+| new:math-calculus | 1 | 1 |
+| new:weighted-average-mix | 1 | 1 |
+| new:gov-exercise | 1 | 1 |
+| new:case-unspecified | 1 | 1 |
+
+**By source type**: prep vendor, claims asked 85 (PracHub 64, aced.io question pages 21); candidate report read directly 25 (aced.io experiences 11, PracHub interview experiences 11, Blind 3); search extract 17 (Glassdoor); official 1 (Capital One).
+
+**By role as reported**: Data Scientist 63 (of them 11 are Meta Data Scientist, Product Analytics, 2 are Capital One manager or intern); Product Analyst 14 (4 of them Meta Product Experience Analyst, staff); Data Analyst 12; Senior Data Analyst 2; Business Analyst 9; Mathematical Statistician 3; Analyst (Affirm) 1; analyst role unclear 1 (Navy Federal); not stated 23 (aced.io question bank, Fairfax).
+
+**By round**: not stated 79; technical or phone screen 12; onsite final loop 11; Power Day or Capital One case round 6; other case rounds 4; statistics role play 4; government interview or pre-panel exercise 4; technical interview 3; online test or take-home, topic only 2; final round 1; hiring manager 1; interview of unstated type 1.
+
+**By year (source date)**: 2024: 3; 2024 or 2025 (relative date): 11; 2025: 56; 2025 or 2026 (relative date or estimated from review number): 12; 2026: 46.
+
+**By employer**: Capital One 48; Meta 24 (plus 1 tagged Facebook); Chime 9; Kikoff 6; Google 6; OpenAI 4; US Census Bureau 3; DoorDash 3; Amazon 2; Home Depot 2; Intuit 2; Anthropic 2; Affirm 2; not named 2; 1 each for Microsoft, McKinsey, Accenture (with Deloitte and Goldman Sachs), Lyft, Navy Federal, Uber, Headway, Pinterest, Robinhood, TikTok, Fairfax County and Prosper.
+
+**The 10 most frequent topics, with the follow-up chain observed and the depth by role**
+
+1. **business-case-profit (29).** Opening: compute the profit or break-even of a deal (units, customers, donors, energy output) (ST-090, ST-096, ST-101, ST-115). Then: how sensitive is the answer to price or adoption (ST-099); what could stop it breaking even and which levers help (ST-109); go or no-go, sometimes with a test of the idea (ST-106). Depth: the same arithmetic for business analyst, data analyst and data scientist at Capital One; Senior+ business analyst reports add a test and a model (ST-048, ST-033). [PracHub Capital One](https://prachub.com/companies/capital-one/positions/data-scientist/categories/analytics-and-experimentation)
+2. **ab-design (17).** Opening: design a test for feature X (ST-036, ST-039). Then: unit of randomization, main and guardrail metrics, power or minimum detectable effect (ST-037); then a twist such as an uneven split, stratified sampling, or who to include (ST-039, ST-035, ST-038). Depth: data analysts are asked to describe a test they ran (ST-034) or a framework (ST-042); product analysts and data scientists get the full chain. [PracHub Meta L5](https://prachub.com/interview-experiences/meta-senior-data-scientist-interview-experience-45-minute-sql-and-a-b-test-screen-for-l5-product-analytics)
+3. **metrics-define (10).** Opening: how would you measure engagement or success for X (ST-063, ST-065, ST-066). Then: which metrics matter most and why; how they appear in the data and the query; North Star versus success versus guardrails (ST-067); defend a trade-off when one metric falls (ST-074). Depth: similar for data analyst (Affirm, Google) and product analyst (Meta), with SQL attached at Meta. [Blind](https://www.teamblind.com/post/need-meta-interview-feedback-after-a-rejection-xqy5lkvo)
+4. **product-case (10).** Opening: should we build or launch X (ST-081, ST-086, ST-087). Then: is it a feature, the app or one screen; what is the goal (ST-080, ST-088); metrics, a target and guardrails; often a test. Depth: product analyst and data scientist; one data analyst row (ST-089). [aced.io Meta](https://www.aced.io/experiences/meta-facebook-staff-data-analyst-interview-181203)
+5. **stats-regression (8).** Opening: read or critique a model's output for a non-statistician (ST-020, ST-021). Then: which inputs are coded wrongly (categories versus linear); which model gives a probability (logistic); what correlated inputs do (multicollinearity) (ST-021); for credit, default probability for a new segment (ST-025). Depth: data scientist titles at Capital One; one Google item on p-value versus coefficient size (ST-026). [aced.io Capital One](https://www.aced.io/experiences/capital-one-data-scientist-interview-0056f8)
+6. **stats-probability-bayes (6).** Opening: an expected value (coupon cost, project payoff, clicks) (ST-015 to ST-017). Then: the variance (ST-016) or the best strategy (ST-018); at Capital One a probability case leads into a weighted average case (ST-019, ST-094). Depth: senior data analyst and data scientist; Bayes' theorem as a definition only (ST-014). [PracHub Kikoff](https://prachub.com/interview-experiences/kikoff-data-scientist-interview-experience-sql-pandas-and-a-two-region-email-campaign)
+7. **ab-pitfalls (5).** Opening: size the test (ST-051). Then: can you stop early when it looks good (peeking); the main metric and a guardrail disagree; is the early lift novelty (ST-051); users affect each other, so cluster (ST-052); what goes wrong in setup (ST-053). Depth: data scientist only. [PracHub Google](https://prachub.com/interview-questions/a-b-testing-a-search-recommendation-change-power-peeking-mixed-metrics-novelty)
+8. **metrics-diagnose-drop (5).** Opening: metric X fell (orders in one city, conversion week over week) (ST-075, ST-076). Then: break it into funnel steps and segments; find the step; in one Meta screen, argue that the drop is acceptable using a better metric (ST-074). Depth: product analyst; follow-ups beyond the breakdown were rarely written down. [PracHub product analyst](https://prachub.com/positions/product-analyst/categories/analytics-and-experimentation)
+9. **stats-clt-distributions (5).** Opening: what shape does daily usage have (ST-011, ST-012). Then: which summary to report, median or mean (ST-013). Government version: explain standard deviation in plain words (ST-008, ST-009). Depth: definition level everywhere. [aced.io](https://www.aced.io/questions?type=statistics-and-experimentation&page=2)
+10. **case-credit-risk (4, 5 with second tags).** Opening: yearly profit of a card portfolio (ST-121). Then: break-even across segments or for a rewards card (ST-122, ST-123); which segment gets a cashback launch (ST-124); default probability for a new segment by logistic regression (ST-025). Depth: data scientist titles at Capital One in these reports; the card case also reached data analyst candidates in older undated extracts (see Gaps in the first section). [PracHub Capital One](https://prachub.com/companies/capital-one/positions/data-scientist/categories/statistics-and-math)
+
+Close behind: ab-readout and ab-quasi (4 each). Taken together, the basic inference rows (stats-pvalue 3, stats-tests-choice 3, stats-ci 1, stats-errors-power 1) come to 8, the same as stats-regression.
+
+### Inferences
+
+- If the study site is checked against this bank, the heaviest weight belongs on break-even and profit cases done aloud, the A/B design chain, metric definition with guardrails, and explaining model output in plain words. Those four make up 64 of 128 rows.
+
+### Gaps
+
+- Round is unknown for 79 rows, because vendor question lists rarely record it. The round counts describe only the 49 rows that state one.
+- Relative dates on aced.io were turned into ranges by counting back from 2026-12-23. They are the dates a question was added, so the interview may be earlier.
+- Glassdoor dates for the Meta rows marked "estimated" come from review numbers (one review with a similar number is dated February 2025), not from a visible date.

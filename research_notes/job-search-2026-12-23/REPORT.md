@@ -225,7 +225,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 160 | Infinitive | Consultant, Data Engineer | 4.0 | JazzHR | Prepared |
 | 161 | Databento | Technical Support Engineer (L1) | 4.0 | Greenhouse | Applied |
 | 162 | Keeper Security | Technical Implementation Specialist | 3.6 | Greenhouse | Prepared |
-| 163 | Hologram | Solutions Engineer I | 3.8 | Greenhouse | Prepared |
+| 163 | Hologram | Solutions Engineer I | 3.8 | Greenhouse | Applied |
 | 164 | Navy Federal Credit Union | Business Transform Analyst I | 3.8 | Oracle (sign-in) | Prepared |
 | 165 | Equinix | Senior Associate Engineer, Product Software | 3.6 | Workday (sign-in) | Prepared |
 | 166 | Testlio | Data Quality Analyst, Measurement Operations (contract) | 3.3 | Greenhouse | Prepared |

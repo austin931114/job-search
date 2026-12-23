@@ -62,7 +62,8 @@ Method, tags and table format: `00-method.md` in this folder. ID prefix DEV-. Ev
 
 ### What a reader should know about the evidence
 - About half the rows come from Indian candidates at global employers (IBM, PwC, Siemens, JPMorgan, Wells Fargo, Palo Alto Networks). The questions carry over, but the round format may differ in the US.
-- Three Medium rows sources (S3, S4, S5) come from one author who sells an interview cheat sheet. They read as first-hand, but they are also marketing.
+- The Medium sources S3, S4, S5, S28 and S29 come from one author who sells an interview cheat sheet. S3 to S5 read as first-hand reports, but they are also marketing. S29 says outright that it retells someone else's interview, so it is not counted.
+- 29 of the 93 rows (31 percent) come from two blog posts whose authors do not name the employers (S1, S2). Both read as early-career interviews. They give the clearest follow-up chains, but they weigh heavily in the tag counts below.
 - Glassdoor snippets for Northern Virginia employers (Capital One, Booz Allen, Leidos, Navy Federal, Freddie Mac) are thin: often one question per review, many dated before 2024.
 - A search summary once dated a Capital One report "2025" when the Taro page it came from says December 2021 (see O-01). Snippet dates were kept only when the snippet itself stated a date.
 
@@ -187,7 +188,51 @@ Method, tags and table format: `00-method.md` in this folder. ID prefix DEV-. Ev
 
 ## 4. Counts (main table, DEV-01 to DEV-93)
 
-COUNTS_PLACEHOLDER
+Counted with a script over the table rows. 93 rows, all dated 2024 to 2026: 76 from candidates or employers' own reports, 17 from vendors (18 percent, under the one-third limit).
+
+By source type: blog 29, medium 18, glassdoor 17, vendor 17, other (Taro, jointaro.com) 8, leetcode 4. Reddit, Blind, YouTube and employer pages: 0 rows. Employer pages gave process facts only (section 6).
+
+By year: 2024: 4, 2025: 66, 2026: 23.
+
+By round: technical 76, recruiter 4, behavioral 4, coding 3, hiring manager 2, phone screen 2, hands-on 1, assessment 1. Most reports do not split their technical questions by round, so "technical" also covers phone screens and onsite rounds.
+
+By employer:
+- Not named (two candidate blogs, S1 and S2): 29
+- Vendor or prep site, no employer: 14
+- Siemens 9; PwC 5; IBM 4; NVIDIA 4
+- Capital One 3 candidate rows, plus 2 rows from a vendor guide about Capital One
+- Optum (health) 2; Meta 2; Palo Alto Networks 2
+- 1 each: Leidos, Booz Allen Hamilton, GEICO, JPMorgan Chase, Wells Fargo, dunnhumby, HelloFresh, Capgemini, CoreWeave, TikTok USDS, Verizon, Veeva Systems, NASA, Walmart, Svitla Systems, Oracle; plus 1 vendor-guide row about Fannie Mae
+- Northern Virginia and DC area employers in the main table: Capital One (McLean), Booz Allen (Washington DC), Leidos (Reston), Verizon (Ashburn), GEICO (Chevy Chase MD): 7 candidate rows. Banks and credit unions: Capital One, JPMorgan Chase, Wells Fargo: 5 candidate rows. Health tech: Optum: 2. Government: NASA 1, plus the contractors Leidos and Booz Allen.
+
+By topic tag (a row can carry several tags):
+
+| Tag | Rows |
+|---|---|
+| k8s | 33 |
+| docker | 15 |
+| cloud-aws | 13 |
+| cicd | 12 |
+| iac | 11 |
+| ts-method | 10 |
+| beh-resume | 9 |
+| code-script | 9 |
+| design | 6 |
+| net-routing-nat | 5 |
+| net-lb | 5 |
+| security | 5 |
+| code-algo | 5 |
+| linux-perf | 4 |
+| net-dns | 4 |
+| scale | 4 |
+| beh-why | 4 |
+| beh-story | 3 |
+| git | 3 |
+| obs | 3 |
+| linux-cmd, net-ip-subnet, net-vpn-firewall, linux-proc, linux-logs, config-mgmt | 2 each |
+| cloud-azure, linux-disk, auth, sre-slo, api, net-http, other:disaster-recovery, other:dotnet, other:weakness | 1 each |
+
+Tags with no rows: cloud-gcp, cloud-cost (only in the older table), db-sql, db-trouble, incident, sre-slo beyond the RPO and RTO row, ai. Incident handling turns up only in process descriptions (TikTok USDS panel on incident management; GitLab lists on-call in what it screens for), not as a reported question.
 
 ## 5. Depth notes
 
