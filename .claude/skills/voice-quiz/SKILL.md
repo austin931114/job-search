@@ -61,7 +61,9 @@ the options is the part that makes it stick, and it is how an interviewer asks, 
    moving on. A confident error is the one most worth fixing, and putting it in their own words fixes it best.
 7. Run `quiz.mjs next`. It records the answer and prints the next question.
 
-Every five questions, or when asked, run `quiz.mjs status` and give the score in one sentence.
+Every five questions, or when asked, run `quiz.mjs status` and give the score in one sentence. If it says fewer
+than half are right, offer to go through the subject first and come back to the questions: feedback fixes a wrong
+idea well, but it does little where there is no idea yet.
 
 ## Spoken answers (talk)
 
@@ -72,11 +74,19 @@ answers out loud, follow-ups or "what an interviewer would ask", run
 the follow-ups an interviewer asks next.
 
 1. Ask the question and let them answer out loud in full. Do not help while they speak.
-2. Run `quiz.mjs model`. Compare their answer with the key points: say first what they had, then the one or two
-   points that mattered most and were missing. Quote a missing point in plain words, short enough to repeat.
-3. Run `quiz.mjs rate got`, `rate partly` or `rate missed`. Partly or missed comes back at the end, to say again.
-   Ask them to say the missing point once more right away; saying it is what makes it stay.
-4. Run `quiz.mjs next`, and at the end `quiz.mjs end`, which lists what to say again later that day.
+2. Ask them to rate it first: got it, partly, or missed. Judging their own answer before hearing yours shows them
+   where they feel surer than they are.
+3. Run `quiz.mjs model`. Compare their answer with the key points on four things: is it accurate, does it say why,
+   does it apply to the case asked, and does it tell this apart from the thing it is most often confused with. Say
+   first what they had, then the one or two points that mattered most and were missing, in plain words short enough
+   to repeat. If their rating was higher than yours, say so plainly.
+4. Run `quiz.mjs rate got` (all four, nothing wrong), `rate partly` or `rate missed` (anything wrong, or one point
+   or none). Partly or missed comes back at the end, to say again. Ask them to say the missing point once more right
+   away; saying it is what makes it stay.
+5. If the guide has no follow-up left for this topic and there is time, ask one follow-up of your own aimed at the
+   weakest part of the answer: scale, cost, what fails, which metric and threshold, rollback, a simpler way, or the
+   tradeoff. Interviewers push on the weak spot; one push is enough.
+6. Run `quiz.mjs next`, and at the end `quiz.mjs end`, which lists what to say again later that day.
 
 Spoken answers are not written to the answer log yet, because serve.js has no kind for them. Say so if they ask.
 

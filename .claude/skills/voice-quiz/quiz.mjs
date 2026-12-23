@@ -421,6 +421,11 @@ async function status() {
   if (s.kind === 'talk') { const f = s.results.filter((r) => !r.again); console.log(f.length + ' spoken, ' + f.filter((r) => r.rated === 'got').length + ' fully, ' + Math.max(0, s.queue.length - s.idx) + ' still to ask.'); return; }
   const c = score(s);
   console.log('Quiz: ' + s.label + '. ' + c.n + ' answered, ' + c.right + ' right without guessing, ' + Math.max(0, s.queue.length - s.idx) + ' still to ask.' + (s.staged ? ' One answer waits to be recorded.' : ''));
+  // Feedback corrects a wrong idea, but it does little where there is no idea yet (Hattie and Timperley 2007).
+  if (c.n >= 6 && c.right * 2 < c.n) {
+    const subs = s.queue.map((x) => x.subject).filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 3);
+    console.log('Fewer than half right: offer to go through the subject first, then come back.' + (subs.length ? ' Subject pages: ' + subs.map((x) => pageLinks(s.server || SERVER, 'subject.html?id=' + x)[0]).join(' ') : ''));
+  }
 }
 async function end() {
   const s = load(); if (!s) { console.log('No quiz is running.'); return; }

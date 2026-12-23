@@ -145,7 +145,7 @@ These gaps appear on two or more cards after the industry pass of 2026-12-23. Ea
 
 A second check of all 43 cards, their research notes and this index, done the same day. The record, card by card, with the owner flags and what was left open, is `research_notes/Employer cards Onebrief to vCluster review/findings.md`; each card also has its own review file in that folder.
 
-- Facts: 1,271 checked, 136 wrong or partly wrong, 137 fixed. 270 rest on pages that could not be re-read, mostly Glassdoor and Blind, which may not be read by script; the cards label them. No card's evidence rating changed: 12 Medium, 31 Weak.
+- Facts: 1,275 checked, 139 wrong or partly wrong, 140 fixed. 270 rest on pages that could not be re-read, mostly Glassdoor and Blind, which may not be read by script; the cards label them. No card's evidence rating changed: 12 Medium, 31 Weak.
 - Main corrections:
   - The owner's own citizenship, residency or clearance status was removed or made neutral in 7 cards, 20 notes, `_brief.md` and `export-rules.md`; the owner's form answers were removed from 14 notes and one card; and the names of staff below the CEO from the notes for 12 employers.
   - Sereact: no travel share is stated for this job. The figures of about 50% come from Sereact's Europe-based customer jobs.
@@ -156,6 +156,8 @@ A second check of all 43 cards, their research notes and this index, done the sa
   - Telnyx: licensed as a carrier in more than 30 countries, not 39.
   - Optum: the posting has closed, and the card now leads with that.
   - Salesforce: travel of about 25% is inside the 30% limit.
+  - UserGems: the CSM finds upsell, and the Account Manager, Expansion closes it; the card had the CSM owning upsell.
+  - Recidiviz: the follow-up interview goes with a take-home, and the live coding comes after the intro call.
 - Reports: 011 (SingleStore: ARR up 23%, not 34%; the Vector Capital purchase closed on 2025-10-16) and 056 (Spreedly: High Confidence, since the posting was live) were corrected.
-- This index: 28 of its 43 table rows and the Verisign study line were changed to match their cards' headers again, and 18 lines of the list of missing topics were updated.
+- This index: 29 of its 43 table rows and the Verisign study line were changed to match their cards' headers again, and 18 lines of the list of missing topics were updated.
 - Tracker: 43 Applied rows in this range, each with a card. Six tracker notes differ from the live postings (listed in the findings file); no tracker field was changed.
