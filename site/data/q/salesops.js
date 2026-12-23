@@ -351,7 +351,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Ten is not allowed in one merge.",
       "There is a limit."
     ],
-    "s": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/langCon_apex_dml_examples_merge.htm",
+    "s": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/langcon-apex-dml-examples-merge.html",
     "from": [
       "sales-ops-takehome:so-11"
     ]
