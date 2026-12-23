@@ -38,14 +38,14 @@ Typical: not published for this role, and timing not reported (as of 2026-12-23;
 
 ### Recruiter screen (More important)
 - What they probe: the Singapore posting says its recruiter screen covers experience, motivation and logistics (2026-12-02; [2]) [employer page, nearby role].
-- Reported [candidate reports only]: background and experience, and interest in the role (revenue operations analyst, interviewed January 2026, review dated 2026-04-30; [11]); describe a previous project (other roles; [11] [13]). The January 2026 candidate said the interviewer joined late and the call felt like a formality; no offer ([11]).
+- Reported [candidate reports only]: background and experience, and interest in the role (revenue operations analyst, interviewed January 2026, review dated 2026-04-30; [11]); describe a previous project (other roles, 2021 to 2026 or undated; [11] [13]). The January 2026 candidate said the interviewer joined late and the call felt like a formality; no offer ([11]).
 - Follow-up depth: not reported.
 - Ask: the steps and their order, whether the walk-through is live on screen, whether there is a take-home, and the timeline. The four 2026 follow-up reports: ghosted after the hiring manager call, a templated rejection after 10 days, a recruiter unsure of the policy for the candidate's country, and a recruiter who did not respond; older undated reports praise feedback within 48 hours ([12]) [candidate reports only].
 - A strong answer shows: a one-minute introduction that ends on agents with human approval and dashboards; a true reason for wanting People work; the same facts you gave on the form.
 
 ### Hiring manager (More important)
 - Not reported for this role. Nearby: the Singapore process has a hiring manager talk on technical depth and customer impact ([2]); sales loops met a sales manager, and customer success loops the Head of CS ([13]) [candidate reports only].
-- Reported at Deepgram in other roles: how you deal with difficult stakeholders, and your approach to a technical problem ([11] [13]) [candidate reports only].
+- Reported at Deepgram in other roles: how you deal with difficult stakeholders, and your approach to a technical problem (2021 to 2026 or undated; [11] [13]) [candidate reports only].
 - Likely questions [inferred from JD]: which People process you would automate first and why; how you would measure time saved and the employee experience; human-in-the-loop controls, escalation paths and permissions for sensitive workflows; working with Engineering and IT on security and on turning a prototype into a production tool; documenting so others can maintain it ([1]).
 - Follow-up depth: not reported.
 - A strong answer shows: one workflow broken into its users, a first version, a measure and its risks; the exact step where a person approves; who owns it after launch.

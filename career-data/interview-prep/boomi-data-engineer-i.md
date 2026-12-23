@@ -50,7 +50,7 @@ Typical: not published (as of 2026-12-23; [1] [3]); time to offer not reported. 
 - A strong answer shows: exact output, edge cases checked (NULLs, duplicates, ties), and a submit after each working improvement (`oa-code`).
 
 ### Technical interview: SQL, pipelines and the named tools (More important)
-- Reported: OLAP versus OLTP (2023; [9]); join types (engineering; [10]) [candidate reports only].
+- Reported: OLAP versus OLTP (2023; [9]); join types (engineering; [10]); and, for a role and round not shown, how familiar you are with APIs, with examples (2025; [20]) [candidate reports only]. Answer with your level in one sentence, two APIs you built clients for, and where your experience ends.
 - Likely questions [inferred from JD]: an incremental load design; safe reruns; dbt tests and sources; Snowflake warehouse sizing and credits; Airflow retries and backfills; how you found the root cause of a data quality bug; CI/CD for data code; a Terraform change to AWS ([1]).
 - A closed Sr. Data Engineer posting for Boomi's IT Data Management team named Boomi, Boomi Data Hub and MDM, Snowflake, dbt, Airflow, Rivery, Python, SQL, AWS, Azure, Tableau and Power BI ([8]). It is probably the same IT data group [inferred], so Boomi's master data product (Data Hub) may come up.
 - Follow-up depth: the 2023 candidate struggled because they lacked pure ETL experience ([9]) [candidate reports only]; expect questions on each named tool.
@@ -60,7 +60,7 @@ Typical: not published (as of 2026-12-23; [1] [3]); time to offer not reported. 
   - A load that can run twice without harm, and a check that the total is right.
 
 ### Team or hiring manager interview (More important)
-- Reported [candidate reports only]: a group interview with 2 team members (Senior Advisor, BI); pre-written questions about the candidate's own experiences rather than right or wrong answers, and a question on handling conflict (Sr Data Engineer, May 2024); a complex data integration project you worked on ([9]).
+- Reported [candidate reports only]: a group interview with 2 team members (Senior Advisor, BI); pre-written questions about the candidate's own experiences rather than right or wrong answers, and a question on handling conflict (Sr Data Engineer, May 2024); a complex data integration project you worked on (2023 or 2024; [9]).
 - Likely [inferred from JD]: how you would triage requests from other departments; explaining a data issue to a business user; how you use AI tools for development, documentation and analysis ([1]).
 - Follow-up depth: not reported.
 - A strong answer shows: one integration project told end to end with a number; a root-cause fix; plain words for a non-technical partner.
@@ -185,5 +185,6 @@ Missing from the site (checked 2026-12-23 with greps of site/data/subjects.js, t
 17. Tracker, ../data/applications.md, row 159 (Notes column), read 2026-12-23. local file
 18. Online assessment notes, ../../research_notes/Online assessments and screening tests/employers-a-to-e.md (the Boomi row), 2026-12-23. local file
 19. Research notes, ../../research_notes/Employer interview cards Acquia to ELLKAY/group-7-deepgram-boomi-databento-cordance-appfire.md, section 2, the search log and the method notes, 2026-12-23. local file
+20. Glassdoor, one Boomi interview review (2025, role not shown; one of the reviews counted in [10]), https://www.glassdoor.ie/Interview/Boomi-Interview-E2977934-RVW99802544.htm, read as a search summary by the site's solutions engineer research (site/data/interview/se-sources.js, entry qb2_boomi), 2026-12-23. candidate report
 
 Mandarin sources: one search on 2026-12-23 (search 15, Boomi data engineer with Chinese terms for interview write-ups and 1point3acres) found 0 interview posts; Zhihu and Xiaohongshu were not searched by name for Boomi ([19]). None found is a fact about this search, not proof that no post exists.

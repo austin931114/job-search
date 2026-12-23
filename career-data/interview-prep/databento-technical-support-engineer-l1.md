@@ -69,6 +69,7 @@ Typical: 3 to 4 rounds of 30 to 60 minutes each, usually on Zoom or Google Meet,
 ### References and offer (More important)
 - Two professional references, usually former managers, near the offer; titles may change at the offer to match experience ([3]). Line up two former managers early [inferred].
 - The posted base range is wide, $65,000 to $150,000, and an L1 offer may land in the lower half ([1] [13]). See the pay line under Gaps.
+- Follow-up depth: not reported; the FAQ does not say what the reference calls ask ([3]).
 
 ## Values and the behavioral round (More important)
 
