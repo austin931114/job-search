@@ -96,7 +96,7 @@ No survey counts how often each screening question is asked, so the tags are a j
 - No survey measures how often each screening question is asked, or the best length of an introduction. The often-quoted "93% of hiring managers ask it" has no primary source.
 - No public data on how many contractors work on W2, 1099 or corp-to-corp, or on how often contract-to-hire jobs convert in 2025 or 2026.
 - The lengths of a right to represent (30 to 90 days), the private conversion fees (15% to 25%) and the advice on duplicate submissions rest on one recruiting firm's blog posts from November and December 2026. The guide names them as one firm's view.
-- Whether Virginia's 2026 pay transparency and salary history law covers staffing agencies was not confirmed.
+- Whether Virginia's 2026 pay transparency and salary history law covers staffing agencies was not confirmed. (Review of 2026-12-23: the law does not name agencies, but an agency that hires you onto its own W2 payroll fits Title 40.1's definition of employer, and the state labor department's fact sheet of 2026-11-16 says a recruiter's posting for an employer must show the range. New York and New Jersey name employment agencies in their laws; Illinois and California make the third party that posts the job include the range.)
 - The enacted text of HB 238 (misclassification damages counted as wages, July 1, 2026) could not be read; the guide cites a law firm summary.
 - No reliable 2025 or 2026 data on how many days an experienced hire gets to decide on an offer.
 - No Taiwanese or Chinese firm publishes its full US interview process; the guide uses postings, news and a few candidate descriptions.
@@ -152,7 +152,7 @@ Each source below is cited by the guide. The research notes list about 300 more,
 - FTC: employer background checks and your rights (August 2025). https://consumer.ftc.gov/articles/employer-background-checks-and-your-rights
 - FTC: it drops its appeals on the non-compete rule (September 5, 2025; seen in search results, not opened). https://ftc.gov/news-events/news/press-releases/2025/09/federal-trade-commission-files-accede-vacatur-non-compete-clause-rule
 - FTC: how to spot a job scam (September 24, 2025). https://consumer.ftc.gov/consumer-alerts/2025/09/how-spot-job-scam
-- FBI IC3: North Korean IT workers using stolen identities (January 23, 2025). https://www.ic3.gov/PSA/2025/PSA250123
+- FBI IC3: North Korean IT workers conducting data extortion, and face-swapping in video interviews (January 23, 2025). https://www.ic3.gov/PSA/2025/PSA250123
 - IRS: independent contractor or employee? (updated December 9, 2026). https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee
 - IRS Topic 554: self-employment tax (updated November 9, 2026). https://www.irs.gov/taxtopics/tc554
 - IRS Topic 759: federal unemployment tax (updated November 9, 2026). https://www.irs.gov/taxtopics/tc759

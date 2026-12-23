@@ -207,7 +207,7 @@ window.PICKS = {
   "bids": {"more":5,"less":0,"cases":0,"q":"pr-04 pr-06 pr-16 pr-17","ex":"","term":"","files":"guide/dc-capacity","plan":"s"},
   "qmsr": {"more":4,"less":0,"cases":0,"q":"pr-18 pr-19","ex":"","term":"","files":"guide/dc-capacity","plan":"s"},
   "mrp": {"more":12,"less":0,"cases":0,"q":"su-14 su-15 su-31 su-32","ex":"","term":"","files":"guide/dc-capacity","plan":"s"},
-  "freight": {"more":33,"less":0,"cases":0,"q":"su-09 su-10 su-16 su-17 su-35 su-36 su-37 su-38 su-39 su-40 su-41 su-42 su-43 su-44 su-45 su-46","ex":"","term":"","files":"guide/dc-capacity","plan":"s"},
+  "freight": {"more":36,"less":0,"cases":0,"q":"su-09 su-10 su-16 su-17 su-35 su-36 su-37 su-38 su-39 su-40 su-41 su-42 su-43 su-44 su-45 su-46","ex":"","term":"","files":"guide/dc-capacity","plan":"s"},
   "dc-forecast": {"more":5,"less":0,"cases":0,"q":"su-18 su-19","ex":"","term":"","files":"guide/dc-capacity","plan":"s"},
   "ie": {"more":24,"less":0,"cases":0,"q":"fab-03 fab-04 fab-05 fab-06 fab-09 fab-10 fab-11 fab-12 fab-13 fab-14 fab-15 fab-16 fab-17 fab-18 fab-19","ex":"dcc-c10","term":"","files":"guide/dc-capacity","plan":"s"},
   "sc-case": {"more":17,"less":0,"cases":0,"q":"su-29 su-30 su-34","ex":"","term":"","files":"guide/dc-capacity","plan":"s"},
