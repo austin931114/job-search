@@ -627,6 +627,11 @@
         "`curl -v https://www.example.com/path`",
         "CloudWatch: `HTTPCode_ELB_5XX_Count` is made by the load balancer, `HTTPCode_Target_5XX_Count` by the app."
       ],
+      next: [
+        { q: "HTTP is called stateless. What does that mean?", a: "Each request stands on its own, and the server does not have to remember the one before. So anything that must last, such as a sign-in or a cart, travels with every request: in a cookie or in a token in the `Authorization` header. [[rfc-9110 rfc-6265]]" },
+        { q: "What changed with HTTP/2 and HTTP/3?", a: "HTTP/1.1 sends one answer after another on a connection, so browsers open several connections at once. HTTP/2 sends many requests side by side over one TCP connection, as binary frames. But one lost packet then stalls all of them, because TCP repairs the stream in order. HTTP/3 runs over QUIC on UDP, which repairs each stream on its own, and its setup needs fewer round trips. [[rfc-9112 rfc-9113 rfc-9114]]" },
+        { q: "What do 301, 302 and 304 mean?", a: "A 301 says that the page has moved for good, and browsers and caches may remember that. A 302 says that it is somewhere else for now, so the client should keep using the old address. A 304 is not a move: the client asked \"has it changed?\", and the server says no, use your saved copy. [[rfc-9110]]" }
+      ],
       q: "What is the difference between a 401 and a 403? And between a 502 and a 504?",
       a: "A 401 means that the server does not know who I am. The sign-in is missing or wrong. A 403 means that it understood me and still says no. So for a 401 I check the token, and for a 403 I check the permissions. A 502 and a 504 come from a middleman, such as a load balancer. With a 502, the server behind it gave a broken answer or hung up. With a 504, no answer came in time. So for a 502 I look for a crash or a wrong port. For a 504 I first check if the load balancer can reach the server at all, and then if the app is slow. All four tell me one more thing: the network up to the machine that answered works. At Volvo Cars I helped users with sign-in and network problems. To separate these two is exactly what the codes help with.",
       basis: "work",
@@ -662,6 +667,10 @@
       checks: [
         "`curl -v -X POST -H \"Content-Type: application/json\" -d '{\"item\": 5}' https://api.example.com/orders`. Lines with `>` are headers that you sent. Lines with `<` are headers that came back.",
         "Browser: developer tools, Network. Compare the failed request with one that works."
+      ],
+      next: [
+        { q: "Which headers in the answer help you most?", a: "`Content-Type` says what the body is, so an HTML error page instead of JSON tells you that a middleman answered. `Retry-After`, with a 429 or a 503, says how long to wait. A request ID, such as `x-amz-request-id` at AWS, lets support find this one call in their logs. [[rfc-9110 rfc-6585 s3-get-request-ids]]" },
+        { q: "Can you put an API key in the query string, after the question mark?", a: "Avoid it. The address is often written into logs by servers, proxies and browsers, and shown on screens, so a key there leaks easily. Send it in a header, such as `Authorization`, which most logs leave out. [[rfc-9110]]" }
       ],
       q: "An API call fails. You see the request and the answer. What do you read, and in which order?",
       a: "I read from the top. The first line has the method and the path. Is it the right method, and is the path spelled correctly? Then the headers. Host says which site I want. Authorization says who I am. Content-Type says what kind of data I send. Many failed calls have a small mistake here: no token, an old token, or JSON in the body and another type in the header. Then the body, after the empty line. Is it valid JSON, and is every needed field there? The answer has the same form. Its status code tells me where to look. 4xx means that something in my request is wrong. 5xx means that the server side failed. The body of the answer often names the exact reason, so I always read it. I also save the request ID, if there is one. AWS puts it into its answers, and support can find this one call with it. At Volvo Cars I helped users with sign-in problems. There I would read one header first: does the request say who I am?",

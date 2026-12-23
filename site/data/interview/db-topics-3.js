@@ -253,7 +253,7 @@
         "The Performance Advisor, on M10 clusters and larger, suggests indexes from the slow queries it sees. [[mg_pa]]",
         "Drivers can notice a lost primary and retry certain writes once, so many apps see a pause during an election, not an error. [[mg_elec]]"
       ],
-      terms: ["mongodb-replica-set", "mongodb-shard-key", "shard"],
+      terms: ["mongodb-replica-set", "mongodb-shard-key"],
       q: "A customer on MongoDB Atlas says their queries got slow. Where do you start?",
       a: "First the facts: which query, since when, and did anything change, such as a deploy, much more data, or a dropped index. In Atlas I'd open the Query Profiler or the Performance Advisor, which show the slow operations and suggest indexes. Then I take the slowest query and run explain with execution stats. The two numbers I compare are documents examined and documents returned. If it reads four million documents to return fifty, it's a collection scan or a poor index. For a compound index the order of fields matters: fields tested for equality first, then the sort field, then the range. Before I suggest a new index, I remember that every index slows writes down a little and needs memory, so I look for an existing one that only needs another field. If the plans look fine, I check the cluster itself: CPU, memory, disk, and whether an election happened, because nothing is written until there is a new primary. I'd send the customer the query, the plan and the change I propose, with the reason.",
       basis: "know", s: "mg_pa mg_plan mg_esr mg_elec" },

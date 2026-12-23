@@ -950,22 +950,23 @@ Three things changed the industry in 2025 and 2026:
 
 ## 5. A 60-second spoken answer to "What do you know about our industry?"
 
-Spoken answer, WORDCOUNT words, about one minute at a normal speaking pace. Sources are in sections 2 to 4.
+Spoken answer, 157 words, about one minute at a normal speaking pace. Sources are in sections 2 to 4.
 
-> Here is how I see the industry. Demand for computing has shifted from cloud growth to AI, and the hardest limits now are power and memory, not land. In Northern Virginia, where I live, Loudoun County's data centers draw at least 3 gigawatts, and since March 2025 new ones need a vote of the county board. PJM, the regional grid operator, cleared its last four capacity auctions at the price cap, and the latest came up about 16 gigawatts short of its reliability target. Spending is enormous: Amazon expects about 220 billion dollars of capital spending in 2026, Microsoft about 170 billion. That money flows to campus builders, colocation providers, GPU clouds, fiber networks and memory makers. Memory is the other tight link: Micron's quarterly revenue more than quadrupled in a year, and its HBM is sold out for 2027. So the work that matters is forecasting capacity, buying long-lead equipment early, and billing and supporting customers well. That is where my data and AI skills fit.
+> Here is how I see the industry. AI now drives demand for computing, and the hardest limits are power and memory, not land. In Loudoun County, where I live, data centers draw at least 3 gigawatts, and since March 2025 new ones need a county board vote. PJM, the regional grid operator, cleared four capacity auctions in a row at the price cap, and the latest fell about 16 gigawatts short of its target. Spending is enormous: Amazon expects about 220 billion dollars of capital spending in 2026, Microsoft about 170 billion. That money flows to campus builders, colocation providers, GPU clouds, fiber networks and memory makers. Memory is the other tight link: Micron's quarterly revenue more than quadrupled in a year, and its HBM is sold out for 2027. So the work that matters is forecasting capacity, buying long-lead equipment early, and billing and supporting customers well. That is where my data and AI skills fit.
 
-To tailor it, put the employer's sentence below in place of the sentence that starts "That money flows". The tailored answer runs a little longer, about TAILORED words; to keep it near one minute, drop the first sentence.
+To tailor it, put the employer's sentence below in place of the sentence that starts "That money flows". The tailored answer stays between 164 and 171 words.
 
 One sentence per employer, to put in place of "That money flows ...":
-- **CoreSite:** "At CoreSite, the reason customers stay is interconnection, the cross connects and cloud on-ramps inside the building, and American Tower's data center revenue grew 17% in the third quarter of 2026."
+- **CoreSite:** "At CoreSite, customers stay for interconnection, the cross connects and cloud on-ramps inside the building, and data center revenue grew 17% in the third quarter of 2026."
 - **Vantage:** "At Vantage, campuses of hundreds of megawatts are leased to hyperscalers, so accurate meter data and monthly power bills are the core of the customer relationship."
 - **Vultr:** "At Vultr, customers rent GPUs by the hour or by contract, so catching a failing GPU node within minutes is what keeps a strategic customer."
-- **Nebius:** "At Nebius, a contract like the 17.4 billion dollar Microsoft deal depends on getting hardware from Taiwan to the right site in the right week, so the logistics plan is part of the revenue."
-- **OVHcloud:** "At OVHcloud, designing its own servers and running its own data centers and fiber network is how it competes on price and performance, and in 2026 it adjusted its prices for rising memory and storage costs."
-- **Lumen:** "At Lumen, after the sale of its consumer fiber business to AT&T, growth comes from high-capacity fiber routes for cloud and AI companies, with more than 13.5 billion dollars of those deals signed."
-- **Backblaze:** "At Backblaze, storage at 6.95 dollars per terabyte per month with free egress up to three times what you store is the selling point, and B2 revenue grew 47% in the third quarter of 2026."
-- **Micron:** "At Micron, memory has become a bottleneck for AI, and the Manassas fab is moving to 1-alpha DRAM for car, defense and industrial customers, so throughput and cycle time there matter."
-- **Legrand:** "At Legrand, data center sales grew close to 40% in the first nine months of 2026, so getting power pods, generator systems and other data center gear to customers on time is the job."
+- **Nebius:** "At Nebius, a deal like the 17.4 billion dollar Microsoft contract depends on getting hardware from Taiwan to the right site in the right week."
+- **OVHcloud:** "At OVHcloud, owning the whole chain, from server design to data centers and fiber, keeps prices competitive, and in 2026 it adjusted prices for rising memory and storage costs."
+- **Lumen:** "At Lumen, since it sold its consumer fiber business to AT&T, growth comes from fiber routes for cloud and AI companies, with over 13.5 billion dollars of deals signed."
+- **Backblaze:** "At Backblaze, storage costs 6.95 dollars per terabyte per month with free downloads up to three times the data stored, and B2 revenue grew 47% in the third quarter."
+- **Micron (Industrial Engineer, Manassas):** "At Micron, the Manassas fab is moving to 1-alpha DRAM for car, defense and industrial customers, so throughput and cycle time there matter."
+- **Micron (AI Product Engineer):** "At Micron, record demand makes every engineering and planning decision worth more, so AI tools that teams actually adopt pay off quickly."
+- **Legrand:** "At Legrand, data center sales grew close to 40% in the first nine months of 2026, so getting orders to data center customers on time is the job."
 - **Microsoft:** "At Microsoft, about 170 billion dollars of capital spending in 2026 means every campus, including Dulles and Manassas, needs materials bought and delivered on the construction schedule."
 - **AWS:** "At AWS, revenue grew 39% in the third quarter of 2026 to 46 billion dollars, so support and delivery teams are scaling with customers' AI workloads."
 

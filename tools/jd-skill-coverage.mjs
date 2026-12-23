@@ -28,7 +28,7 @@ const SKILLS = [
   ['SQL', /\bSQL\b/, 'sql'],
   ['Java', /\bJava\b(?!Script)/, 'langs'],
   ['JavaScript or TypeScript', /JavaScript|TypeScript|\bJS\b/, 'langs browser'],
-  ['Go (Golang)', /\bGolang\b|\bGo\b(?=\s*[,/)]|\s+(or|and)\s+[A-Z]|\s+(language|programming))/, 'langs'],
+  ['Go (Golang)', /\bGolang\b|\bGo\b(?=\s*[,/)]|\s+(or|and)\s+[A-Z]|\s+(language|programming))/, 'langs', /\bGolang\b|goroutine|\bGo\b(?=:|\s*[,/)]|\s+(or|and)\s+[A-Z]|\s+(language|programming|code|runtime))/],
   ['C# or .NET', /C#|\.NET\b/, 'langs'],
   ['C or C++', /\bC\+\+|\bC\/C\+\+|\bC(?=\s*,\s*(C\+\+|Python|Java))/, 'langs'],
   ['Scala', /\bScala\b/, 'langs'],

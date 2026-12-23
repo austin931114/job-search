@@ -317,7 +317,8 @@ window.DATA_FILES = {
     "data/t/looker.js",
     "data/t/aidata.js",
     "data/t/design.js",
-    "data/t/hiring.js"
+    "data/t/hiring.js",
+    "data/t/posting-skills.js"
   ],
   "guide": [
     "data/guide/support.js",

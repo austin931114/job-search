@@ -291,6 +291,8 @@ Replacement:
 Does nothing until a duplicate rule or a duplicate job uses it [[th_dupes sf_duprules]]
 ```
 
+Duplicate jobs exist only in Performance and Unlimited Editions (Salesforce Help, Find Duplicates Across Your Org Using Duplicate Jobs in Lightning Experience, opened 2026-12-23). That page is not a source of the guide, so the replacement leaves the editions out.
+
 ### RC-8 (V-48, Partly right): topics-2, dupes.table, row "Salesforce merge", column "Limit to know"
 
 Needs the source added in RC-10.
@@ -535,7 +537,17 @@ SQL is named in 2 of 3 postings: a strong plus at Clipboard, and basic SQL is on
 
 ## 3. Counts
 
-COUNTS_PLACEHOLDER
+- Rows checked: 160. That is 115 claim rows (V-01 to V-115) and 45 link rows (L-01 to L-45).
+- Rows per verdict: Correct 138, Partly right 20, Wrong 0, Outdated 0, Cannot verify 2.
+- Fixes needed: 23 fix blocks (RC-1 to RC-23) for the 22 rows that are not Correct. L-09 shares RC-20 with V-102. RC-6 and RC-10 add the two source lines that RC-5 and RC-8 need.
+- Links checked: 45. That is the 43 sources the 13 topics cite, plus the 2 pages proposed as new sources.
+- Links that failed: 1, g_rippling (Glassdoor, HTTP 403). Not failures, but worth knowing:
+  - curl got HTTP 403 from developer.salesforce.com (8 pages) and from bls.gov, and timed out on otexts.com. All of them opened in a browser or with a web fetch tool.
+  - fpp redirects to a new address.
+  - sf_terr showed a not-found page once, and then the full article on two later loads.
+- Numbers recomputed: 36 checks plus one binomial check, none off.
+- SQL: the example query and the table's 4 query ideas ran in SQLite 3.51.3 and returned what the text says.
+- Site rules after all 23 fixes: I applied every fix to copies of the two files and reloaded them. All 45 keys cited by the 13 topics resolve, the answers still run 139 to 165 words, every table keeps at most 3 columns with equal rows, and there is no [[key]] in a table head and no dash.
 
 ## Notes outside the fixes
 
@@ -557,5 +569,26 @@ A corrected fact can stand in several places. These lines carry the same wording
 - leandata and revhero are in the DOCS group, though both are vendors. Their titles say so, and the speed claim in routing.more.2 is labeled as a vendor's. Moving them to PREP is optional.
 - fpp's URL now redirects to https://otexts.com/fpp3/toolbox.html#sec-accuracy. The old URL still works.
 - The Salesforce win rate page and the velocity page both describe the win rate as won over all qualified opportunities. Interviewers who learned it from Salesforce material may count that way, which RC-1 now mentions.
+- On the forecasting names: a third-party Salesforce news site (Salesforce Ben, on the Spring '25 release) reports that Collaborative Forecasting was renamed Pipeline Forecasting in Spring '25. Salesforce Help now titles the feature Salesforce Forecasting and still uses Pipeline Forecasts on some pages. That is why RC-5 names all three. I did not find Salesforce's own release note for the rename.
 
-COMPARISON_PLACEHOLDER
+## Comparison with the earlier verdict files (read after the sections above were written)
+
+I read `revops_guide_verification.md`, `fixes_applied_revops_guide.md` and Part 2 of `revops_facts_and_salesops_check.md`, all in `research_notes/Solutions and GTM prep verification/`. The earlier check covered an older version of the text. Most of its findings on these 13 topics have since been fixed, and I found them fixed: R-63, R-70, R-73, R-74, R-76, R-77, R-81 (in part), R-84, R-87, R-89, R-91 and R-94.
+
+Where I disagree with an earlier verdict:
+
+- R-65 marked the win rate definition Correct on sf_winrate. The Salesforce page divides won deals by all qualified opportunities in a period, so I have it Partly right (V-09, RC-1).
+- R-66 marked coverage as open pipeline divided by the target minus closed Correct on hs_coverage. HubSpot divides by the whole target for the period (V-17, V-19). The earlier fact bank's PM-2 itself gives both versions, which is what RC-2 restores.
+- R-75 marked two claims Correct that I have Partly right:
+  - "A matching rule does nothing without a duplicate rule": Help says a duplicate job can also use one (V-46). Fact bank DH-7 and G-60 mention duplicate jobs too.
+  - "The main record's values win, even blank ones": that is true in Apex, but on the merge screen you choose the values (V-48). The earlier fix G-22 for `site/data/q/salesops.js` already says so.
+- R-79 marked the validation rule claims Correct. Fact bank DH-12 gives the example "CloseDate < DATEVALUE(CreatedDate)" under the Trailhead source, but the Trailhead unit has no such example, and the rule would block deals entered after they were won (V-60, V-63).
+- R-86 marked the territory claims Correct. Two parts are only Partly right:
+  - The CA, OR or WA rule appears in fact bank TQ-2 as that file's own example, listed under the Trailhead unit, which has no such rule (V-84).
+  - "Formerly Enterprise Territory Management" is on Trailhead, not on the cited Help page (V-83, L-36).
+- R-90 and fact bank LR-4 tie the formula weight divided by the sum of weights to RevenueHero. The page has no such formula; the arithmetic is right (V-95).
+- R-93 marked "required at Kin" Correct. Kin lists basic SQL with the option to pick it up quickly, so I have it Partly right (V-109).
+- R-85 marked over-assignment Correct, but the text it checked had no "as a cushion". The current text adds that purpose, and Forrester warns against over-assignment instead (V-79).
+- Fact bank FM-10 says the pages it read never use the name Collaborative Forecasts. Salesforce Help's Salesforce Forecasting overview does (L-44), so RC-5 and RC-6 can cite a primary source for the old name.
+
+Where I agree: R-92 (the Rippling line is Cannot verify) and R-88 (the routing order). On R-88: I first marked the "or its parent" cell Partly right. Then I re-read LeanData's paragraph on lead-to-account matching, which says good matching handles subsidiaries, and changed V-91 to Correct.

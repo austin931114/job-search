@@ -40,9 +40,9 @@
             [
               "DirectQuery",
               "Very large or near-live data",
-              "Depends on the source's speed. A query can return at most 1 million rows, and the service stops a query after 4 minutes [[pbi-dq]]"
+              "Depends on the source's speed. As of December 2026, a query can return at most 1 million rows, though Premium and Fabric capacities can raise that limit. The service stops a query after 4 minutes [[pbi-dq]]"
             ],
-            ["Direct Lake", "Large tables in Microsoft Fabric", "Needs Fabric capacity [[pbi-lake]]"]
+            ["Direct Lake", "Large tables in Microsoft Fabric", "Needs Fabric capacity, or an older Premium (P) capacity until Microsoft retires it, as of December 2026 [[pbi-lake pbi-pmig]]"]
           ] },
         "DAX was not run for this guide. The formulas are checked against Microsoft's documentation."
       ],

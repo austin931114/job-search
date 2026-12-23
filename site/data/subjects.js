@@ -349,7 +349,7 @@ window.SUBJECTS = [
     { id: 'code-read', name: 'Read and repair code you did not write', can: 'Read an error from the right end, and find the bug in twenty lines.',
       read: 'web#code-read se#unfamiliar psk-review', topics: 'livecoding python web scripts', find: 'traceback|stack trace|exception|\\bbug\\b|KeyError|TypeError|ValueError|did not write|unfamiliar|what does this (code|function)|breakpoint|debug' },
     { id: 'langs', name: 'Languages in the posting that you do not use yet', can: 'Answer "do you know Java?" honestly, and explain the main ideas of Java, JavaScript and Go in plain words.',
-      read: 'psk-langs' },
+      read: 'psk-langs', term: 'goroutine' },
     { id: 'scripts', name: 'Log files and small scripts', can: 'Count errors in a log with one line of shell, and write a script that fails safely.',
       read: 'web#code-logs linux#textlogs devops#script linux#script support#t-count', deeper: 'sup-scripts', cases: 'devops#sc-gap devops#sc-diff devops#sc-merge devops#sc-order', rest: 'scripts' }
   ] },
@@ -457,7 +457,7 @@ window.SUBJECTS = [
     { id: 'credit', name: 'Credit and fraud risk', can: 'Explain delinquency, default and loss, read a table by year of origin, and say what a score cutoff trades away.',
       read: 'ana-credit', all: 'credit' },
     { id: 'health', name: 'Healthcare data and privacy rules', can: 'Say what HIPAA covers, what you do when patient data turns up in a ticket or a log, and what HL7 and FHIR are.',
-      read: 'psk-health' },
+      read: 'psk-health', all: 'health' },
     { id: 'adtech', name: 'Ad tech: the auction, the impression and two counts that disagree', can: 'Say how one ad gets shown, work out fill rate and eCPM, and find why two impression counts differ.',
       read: 'psk-adtech' },
     { id: 'gov', name: 'Public sector data', can: 'Say which rules apply to personal data, and where a denominator comes from.',

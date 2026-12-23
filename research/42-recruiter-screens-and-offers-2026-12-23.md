@@ -1,0 +1,276 @@
+# 42. Recruiter screens, staffing agencies, pay and offers (2026-12-23)
+
+This note says what the first calls and the final steps of a hiring process test or ask, as of December 2026, what was added to the site for them, and which sources back it. It covers the recruiter and hiring manager screens, the 60-second introduction, the hard questions (the layoff and the time since, a change of job family, less pay, "overqualified", freelance work, work authorization and citizenship), staffing agency calls, pay, offers and the checks after them, what to do after each round, and interviews in Mandarin.
+
+Where the evidence is:
+
+- Six research notes in `research_notes/Recruiter screens and offers/`: `screens-questions-followup.md`, `hard-questions-work-authorization.md`, `staffing-agencies.md`, `pay-law-and-market.md`, `offers-checks-i9.md` and `mandarin-bilingual.md`. Each finding there carries its source, its date, and a tag for how often it comes up and how strong the evidence is.
+- The full report built from those notes: `reports/Recruiter screens and offers.md`.
+- The site: the interview guide `site/interview.html?guide=hire` (files `site/data/interview/hire-*.js`), its term cards `site/data/t/hiring.js`, the subjects in the group "First calls, agencies and offers" in `site/data/subjects.js`, and the job family "First calls and final steps, for any job" in `site/data/paths.js`.
+- The owner's own answers (an introduction for each job family, the hard questions with real dates, pay numbers and a script for the staffing agency call) are kept outside the repository, in the owner's reports folder. Nothing in this note or on the site holds them.
+
+## Counts
+
+| | Count | Notes |
+|---|---|---|
+| Topics in the guide | 33 | 23 More important, 10 Less important, each with a model answer to say out loud |
+| Quick review ideas | 22 | 15 More important, 6 Less important, 1 Can skip |
+| Practice questions | 45 | 16 easy, 20 medium, 9 hard; 31 More important, 13 Less important, 1 Can skip |
+| Term cards | 20 | W2, 1099, corp-to-corp, contract-to-hire, right to represent, duplicate submission, VMS, bill rate, US person, Form I-9, E-Verify, contingent and exploding offers, sign-on clawback, vesting cliff, strike price, adverse action, pay transparency, salary history ban, knockout question |
+| Sources | 144 | 57 laws and government guidance, 8 government data, 23 employer and agency pages, 13 law firm summaries, 20 surveys, 23 guides and news. Each was opened on 2026-12-23 unless its entry below says otherwise |
+| Subjects | 12 new, 2 changed | The new group "First calls, agencies and offers"; the subjects "The recruiter call" and "Your questions to them" now read the new topics first |
+| Study sheets | 7 new, 3 changed | The job family `calls`, and the shared recruiter, hiring manager and final round sheets |
+
+## What changed in the shared files
+
+- `site/data/subjects.js`: the subject `recruiter` reads `hire#screen hire#aiscreen se#recruiter`, and `questions` reads `hire#ask se#ask support#g-ask`. A new group `hire` holds 12 subjects: `hire-intro`, `hire-manager`, `hire-leaving`, `hire-fit`, `hire-auth`, `hire-agency`, `hire-rtr`, `hire-pay`, `hire-offer`, `hire-checks`, `hire-follow` and `hire-mandarin`. Every one of the 20 term cards belongs to one of them.
+- `site/data/paths.js`: the shared recruiter sheet now has, as More important, "Tell me about yourself", "Why you left", "Work authorization" and "The pay question"; the hiring manager sheet starts with "The hiring manager screen"; the final round sheet lists the offer, the checks and the follow-up as Less important. Since every job family uses these sheets, all 22 earlier families now show them. A new group "Any job: first calls, agencies and offers" holds the family `calls`, with seven sheets: the recruiter screen, the hiring manager, a staffing agency call, the offer and the negotiation, the checks and Form I-9, after any round, and a Mandarin check.
+- `site/data/files.js`: the seven guide files and the term cards. `site/data/picks.js` was rebuilt with `node tools/subject-picks.js`.
+- `site/data/topics.js` did not change. The term cards use the existing quiz topic `hiring` ("Hiring process").
+
+## How the tags were set
+
+No survey counts how often each screening question is asked, so the tags are a judgment from the sources. More important means that most first calls or most offers include it, or that a wrong answer ends the process. Less important means that it comes up for some jobs or some candidates. Can skip means that it rarely changes an outcome.
+
+| Topic | Tag | Why |
+|---|---|---|
+| The recruiter screen | More | About 35% of candidates pass it in Ashby's data from 54 million applications |
+| When the first interviewer is an AI | More | 52% of employers in Greenhouse's 2026 survey use AI interviewers; most candidates are not told in advance |
+| Tell me about yourself | More | Opens nearly every first call, in every career guide read |
+| The hiring manager screen | More | The second step at every employer that publishes its process (Capital One, Amazon, Booz Allen) |
+| Why did you leave, and what since | More | 63% of hiring managers say a gap needs an explanation; 1.2 million announced job cuts in 2025 |
+| Why this kind of job | More | Asked whenever the resume shows another job family; 74% of hiring decision makers fear a step-down hire will leave |
+| Less pay | More | 82% of hiring managers stopped replying to someone whose expectations were above the budget |
+| Overqualified | More | 74% fear the person will leave, 75% that they will lose motivation |
+| Freelance work | More | Any resume line of contract work draws it, and background checks verify it with documents |
+| Work authorization | More | On almost every application and many first calls; a wrong click is a knockout |
+| Are you a US citizen? | More | Common in Northern Virginia, where many jobs need a clearance |
+| Personal questions they shouldn't ask | Less | Not common, but useful to recognize |
+| The first call with a staffing agency | More | The usual route into contract work in Northern Virginia |
+| W2, 1099 and corp-to-corp | More | Asked on every agency call |
+| The hourly rate, and turning it into a salary | More | Asked on every agency call, and the rate is hard to change after submission |
+| Contract-to-hire | Less | Only for contract-to-hire jobs; no current conversion data |
+| The right to represent, and duplicate submissions | More | Every agency submission needs one; a duplicate can end the candidacy |
+| What personal data to share, and when | More | Every agency call; 24,688 employment scam complaints to the FBI in 2025 |
+| "What are you expecting?" | More | Almost every recruiter screen |
+| Virginia's pay rules | More | In force July 1, 2026, for every Virginia posting |
+| Market pay | Less | Useful only when no range is posted |
+| Negotiating the offer | More | Every offer; only 30.4% of new hires negotiated, and 90.2% of those got something |
+| From the verbal offer to the start date | More | Every offer |
+| Background checks and references | More | Most offers are contingent on them |
+| Comparing offers | Less | Only with two offers at once |
+| Startup stock options | Less | Only at private companies |
+| Form I-9 and E-Verify | Less | Every new hire, but it rarely needs preparation |
+| Non-compete and invention clauses | Less | In some offer letters |
+| Questions to ask | More | Every round ends with it; having none was a top mistake for 25% of hiring managers |
+| Thank-you notes and follow-up | More | After every round; it costs minutes |
+| Taiwanese and Chinese firms | Less | Only for those employers |
+| The Mandarin check | Less | Only for bilingual roles |
+| Mandarin terms | Less | Only for interviews in Mandarin |
+
+## The ten answers to practice out loud first
+
+1. Tell me about yourself, in the version for the job family of the next interview.
+2. Why did you leave, and what have you done since?
+3. What are you expecting for pay?
+4. The two work authorization questions.
+5. Are you a US citizen? (and the clearance question behind it)
+6. Why this kind of job, after AI engineering?
+7. Tell me about your freelance work.
+8. The staffing agency's "What rate are you looking for?", with W2 and corp-to-corp numbers worked out.
+9. "This pays less than your last job" and "You seem overqualified".
+10. The questions you ask at the end, and the negotiation call when an offer comes.
+
+## Facts that were checked and corrected
+
+- Virginia's pay range and salary history law is Code section 40.1-28.7:12, from 2026 chapters 996 and 1063 (SB 215 and HB 636), signed April 22, 2026, in force July 1, 2026, with a cure period of 15 business days. Bills named HB 1895 and SB 1122 could not be confirmed; only the 2025 bill SB 1132 was found. Section 2.2-2901.1 says nothing about salary history.
+- The rule that protects a former employer who gives a reference is Code section 8.01-46.1, not 8.01-46.
+- Section 19.2-389.3 was repealed on July 1, 2026. The Clean Slate rule in section 19.2-392.15 (sealed records need not be disclosed) has been in force since the same day.
+- DC's pay transparency rule started on June 30, 2024.
+- Apex Systems' parent ASGN renamed itself Everforth in April 2026; it is based in Glen Allen, Virginia. TEKsystems' headquarters in Hanover, Maryland was not confirmed: its parent, Allegis Group, is private and files nothing with the SEC. Kelly Services agreed to buy Motion Recruitment in May 2024.
+- The Labor Department's final rule of November 19, 2026 rescinds the 2024 independent contractor rule, in force January 22, 2027.
+
+## Gaps
+
+- No survey measures how often each screening question is asked, or the best length of an introduction. The often-quoted "93% of hiring managers ask it" has no primary source.
+- No public data on how many contractors work on W2, 1099 or corp-to-corp, or on how often contract-to-hire jobs convert in 2025 or 2026.
+- The lengths of a right to represent (30 to 90 days), the private conversion fees (15% to 25%) and the advice on duplicate submissions rest on one recruiting firm's blog posts from November and December 2026. The guide names them as one firm's view.
+- Whether Virginia's 2026 pay transparency and salary history law covers staffing agencies was not confirmed.
+- The enacted text of HB 238 (misclassification damages counted as wages, July 1, 2026) could not be read; the guide cites a law firm summary.
+- No reliable 2025 or 2026 data on how many days an experienced hire gets to decide on an offer.
+- No Taiwanese or Chinese firm publishes its full US interview process; the guide uses postings, news and a few candidate descriptions.
+- The newest study of thank-you notes is from 2017.
+- The research ran out of web searches near the end, so some pages were seen only in search results. Those are marked in the research notes and are not used as the only source for any fact on the site, except the FTC's September 2025 non-compete notice, whose title is marked "not opened".
+
+## Older sources, used for facts that have not changed
+
+- Patrick McKenzie on salary negotiation (2012) and Agan, Cowgill and Gee on salary history bans (2020): the reasoning behind asking for the range first.
+- Robert Half on thank-you notes (2017) and SHRM on phone screens (2016): the newest sources on those points.
+- The Justice Department's letter on the two screening questions (2022) and the EEOC's national origin guidance (2016): both are still the agencies' positions.
+- E-Verify's photo matching page (2018), 5 CFR 7.3 (1976), the Labor Department's computer worker fact sheet (2024) and JPMorgan Chase's onboarding guide (2023): rules or processes that have not changed.
+
+## Sources
+
+Each source below is cited by the guide. The research notes list about 300 more, with what each one says.
+
+### Laws, regulations and government guidance
+
+- Code of Virginia 40.1-28.7:12: pay ranges in postings, no salary history (in force July 1, 2026). https://law.lis.virginia.gov/vacode/title40.1/chapter3/section40.1-28.7:12/
+- Code of Virginia 2.2-3905: the Virginia Human Rights Act, and the national security exception for citizenship. https://law.lis.virginia.gov/vacode/title2.2/chapter39/section2.2-3905/
+- Code of Virginia 40.1-28.7:8: non-competes banned for low-wage employees. https://law.lis.virginia.gov/vacode/title40.1/chapter3/section40.1-28.7:8/
+- Code of Virginia 8.01-46.1: what a former employer may say about you. https://law.lis.virginia.gov/vacode/title8.01/chapter3/section8.01-46.1/
+- Code of Virginia 19.2-392.15: sealed records need not be disclosed (rule in force July 1, 2026). https://law.lis.virginia.gov/vacode/title19.2/chapter23.2/section19.2-392.15/
+- Code of Virginia 40.1-28.7:7: a worker paid for work is presumed an employee. https://law.lis.virginia.gov/vacode/title40.1/chapter3/section40.1-28.7:7/
+- Code of Virginia 40.1-29: how often wages must be paid. https://law.lis.virginia.gov/vacode/title40.1/chapter3/section40.1-29/
+- 8 U.S.C. 1324b: citizenship status and national origin discrimination (Cornell LII). https://www.law.cornell.edu/uscode/text/8/1324b
+- 32 CFR 117.10: security clearances and non-citizens (Cornell LII). https://www.law.cornell.edu/cfr/text/32/117.10
+- 5 CFR 7.3: citizenship for the federal competitive service (rule from 1976, unchanged). https://www.law.cornell.edu/cfr/text/5/7.3
+- 22 CFR 120.62: who is a US person under ITAR (Cornell LII). https://www.law.cornell.edu/cfr/text/22/120.62
+- 15 CFR 772.1: who is a US person under the EAR (Cornell LII). https://www.law.cornell.edu/cfr/text/15/772.1
+- 15 U.S.C. 1681b: background checks need your written permission (Cornell LII). https://www.law.cornell.edu/uscode/text/15/1681b
+- 15 U.S.C. 1681c: the seven-year limit, and the $75,000 exception (Cornell LII). https://www.law.cornell.edu/uscode/text/15/1681c
+- 26 U.S.C. 422: incentive stock options (Cornell LII). https://www.law.cornell.edu/uscode/text/26/422
+- 26 CFR 1.409A-1: how a private company values its stock (Cornell LII). https://www.law.cornell.edu/cfr/text/26/1.409A-1
+- Justice Department, IER: letter on the two screening questions it calls appropriate (September 2022, still its position). https://www.justice.gov/media/1248166/dl
+- Justice Department, IER: citizenship status discrimination, for employers (April 2024). https://www.justice.gov/crt/page/file/1080256/download
+- Justice Department, IER: export control rules and hiring (March 2024). https://www.justice.gov/crt/media/1287536/dl
+- EEOC: pre-employment questions about citizenship. https://www.eeoc.gov/pre-employment-inquiries-and-citizenship
+- EEOC: prohibited employment policies and practices. https://www.eeoc.gov/prohibited-employment-policiespractices
+- EEOC: questions about marital status and children. https://www.eeoc.gov/pre-employment-inquiries-and-marital-status-or-number-children
+- EEOC: guidance on national origin discrimination, including language rules (November 2016, still in force). https://www.eeoc.gov/laws/guidance/eeoc-enforcement-guidance-national-origin-discrimination
+- Justice Department: settlement over job ads that discouraged US workers (April 7, 2026). https://www.justice.gov/opa/pr/civil-rights-division-obtains-settlement-company-discouraged-us-workers-applying-jobs
+- EEOC: lawsuit over an "ONLY H-1B" recruiting email (September 30, 2026). https://www.eeoc.gov/newsroom/eeoc-sues-sibitalent-h-1b-visa-based-national-origin-discrimination
+- USCIS Handbook for Employers M-274, 7.1: lawful permanent residents. https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/70-evidence-of-employment-authorization-for-certain-categories/71-lawful-permanent-residents-lpr
+- USCIS: Form I-9, the current edition (page updated June 3, 2026). https://www.uscis.gov/i-9
+- USCIS I-9 Central: completing Section 1 (updated September 11, 2026). https://www.uscis.gov/i-9-central/complete-correct-form-i-9/completing-section-1-employee-information-and-attestation
+- USCIS I-9 Central: completing Section 2 (updated September 18, 2026). https://www.uscis.gov/i-9-central/complete-correct-form-i-9/completing-section-2-employer-review-and-verification
+- USCIS I-9 Central: remote examination of documents (updated September 26, 2025). https://www.uscis.gov/i-9-central/remote-examination-of-documents
+- E-Verify: how the verification process works. https://www.e-verify.gov/node/758
+- E-Verify: photo matching (page from 2018, rule unchanged). https://e-verify.gov/employers/verification-process/photo-matching
+- FTC: employer background checks and your rights (August 2025). https://consumer.ftc.gov/articles/employer-background-checks-and-your-rights
+- FTC: it drops its appeals on the non-compete rule (September 5, 2025; seen in search results, not opened). https://ftc.gov/news-events/news/press-releases/2025/09/federal-trade-commission-files-accede-vacatur-non-compete-clause-rule
+- FTC: how to spot a job scam (September 24, 2025). https://consumer.ftc.gov/consumer-alerts/2025/09/how-spot-job-scam
+- FBI IC3: North Korean IT workers using stolen identities (January 23, 2025). https://www.ic3.gov/PSA/2025/PSA250123
+- IRS: independent contractor or employee? (updated December 9, 2026). https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee
+- IRS Topic 554: self-employment tax (updated November 9, 2026). https://www.irs.gov/taxtopics/tc554
+- IRS Topic 759: federal unemployment tax (updated November 9, 2026). https://www.irs.gov/taxtopics/tc759
+- IRS: estimated taxes (updated November 23, 2026). https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes
+- IRS: single member limited liability companies (updated July 27, 2026). https://www.irs.gov/businesses/small-businesses-self-employed/single-member-limited-liability-companies
+- IRS: instructions for Forms 1099-MISC and 1099-NEC (December 2026). https://www.irs.gov/instructions/i1099mec
+- IRS Topic 427: stock options (reviewed September 24, 2026). https://www.irs.gov/taxtopics/tc427
+- IRS Publication 15 (2027): withholding on bonuses, and the 2027 Social Security wage base. https://www.irs.gov/publications/p15
+- IRS: the 401(k) limit rises to $25,500 for 2027 (November 12, 2026). https://irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500
+- Labor Department Fact Sheet 17E: overtime and computer workers (August 2024). https://www.dol.gov/agencies/whd/fact-sheets/17e-overtime-computer
+- Commerce Department, BIS: deemed exports FAQ (July 2025). https://www.bis.gov/media/documents/deemed-exports-faqs.pdf
+- Justice Department: Data Security Program FAQ (September 24, 2025). https://www.justice.gov/nsd/media/1415006/dl
+- Maryland Department of Labor: wage range transparency FAQ. https://labor.maryland.gov/labor/wages/esswagerangefaq.shtml
+- DC Attorney General: advisory on wage transparency (July 23, 2025). https://oag.dc.gov/release/attorney-general-schwalb-issues-business-advisory
+- New York Department of Labor: pay transparency. https://dol.ny.gov/pay-transparency
+- Virginia Department of Labor and Industry: the average weekly wage for 2026. https://doli.virginia.gov/?p=23825188
+- Virginia IT Agency: staff augmentation user guide, with the right to represent form (August 2024). https://www.vita.virginia.gov/media/vitavirginiagov/supply-chain/pdf/VA-SA-Users-Guide.pdf
+- Virginia IT Agency: rate card for contract VA-210625-CAI (in force June 26, 2026). https://www.vita.virginia.gov/media/vitavirginiagov/supply-chain/pdf/RATE-CARD-FOR-EXHIBIT-B-VA-210625-CAI.pdf
+- Virginia IT Agency: contractor conversion fees, contract VA-210625-CAI (in force June 26, 2026). https://vita.cobblestonesystems.com/public/ViewFile.aspx?fid=23710&cid=1989
+- New York City: automated employment decision tools (Local Law 144). https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page
+- Interagency Language Roundtable: the ILR speaking levels. https://www.govtilr.org/Skills/ILRscale2.htm
+
+### Government data
+
+- BLS: 28% of unemployed people looking 27 weeks or more, November 2026 (December 10, 2026). https://www.bls.gov/opub/ted/2026/number-of-people-unemployed-for-less-than-5-weeks-declined-by-253000-in-november-2026.htm
+- BLS: job openings and labor turnover, October 2026 (December 1, 2026). https://www.bls.gov/news.release/jolts.nr0.htm
+- BLS: occupational employment and wages, May 2025 (May 15, 2026). https://www.bls.gov/news.release/archives/ocwage_05152026.htm
+- BLS: employer costs for employee compensation, September 2026 (December 16, 2026). https://www.bls.gov/news.release/ecec.nr0.htm
+- BLS: employer costs by occupation and industry, table 4 (December 16, 2026). https://www.bls.gov/news.release/ecec.t04.htm
+- FBI IC3: 2025 annual report, employment scams (April 2026). https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf
+- Fairfax County: FY 2027 pay plan S. https://www.fairfaxcounty.gov/hr/sites/hr/files/Assets/documents/HR/CompensationPlans/FY2027/splan.pdf
+- Fairfax County HR: frequently asked questions, on where new hires start in a range. https://www.fairfaxcounty.gov/hr/frequently-asked-questions-faqs
+
+### Employers' and agencies' own pages and postings
+
+- Capital One: what to expect during your interview. https://www.capitalonecareers.com/what-to-expect-during-your-capital-one-interview-students-101
+- Amazon: how the interview process works, phone screens and loops (February 19, 2025). https://www.aboutamazon.com/news/workplace/amazon-interview-process-phone-screens-loops
+- Booz Allen: our application and hiring process. https://www.boozallen.com/careers/candidate-resources/our-application-and-hiring-process.html
+- AWS documentation: how an AI interviewer's scoring works. https://docs.aws.amazon.com/talent/latest/userguide/how-scoring-works.html
+- HireVue: its AI interviewer. https://www.hirevue.com/solutions/ai-interviewer
+- Amazon: Support Engineer II, AWS Support Engineering, with its pay range (read December 23, 2026). https://www.amazon.jobs/en/jobs/10624392/support-engineer-ii-aws-support-engineering
+- Amazon: data center technician, Louisa, Virginia (posted December 18, 2026). https://www.amazon.jobs/en/jobs/10633558/data-center-technician
+- Amazon: Tech Infra Program Manager II (posted December 23, 2026). https://www.amazon.jobs/en/jobs/10636592/tech-infra-program-manager-ii
+- Capital One: Senior Data Analyst, McLean (posted December 15, 2026). https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Senior-Data-Analyst---Emerging-Payments---AirKey_R1005307-2
+- Capital One: Data Engineer 4, McLean (posted December 8, 2026). https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Data-Engineer-4_R1007260-1
+- Capital One: Associate Project Manager, McLean. https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Associate-Project-Manager--Regulatory-Affairs_R1004762-2
+- Snowflake: implementation engineer, remote (posted December 11, 2026). https://jobs.ashbyhq.com/snowflake/7e7eb6a8-fc30-46dd-b9d7-c881447b04c9
+- TSMC Arizona: 2026 Corporate Planning Engineer, Mandarin a plus (posted December 19, 2026). https://ro.careers.tsmc.com/job/Phoenix-2026-Corporate-Planning-Engineer-AZ-85083/1331901566/
+- Foxconn Industrial Internet: remote software engineer, Mandarin preferred (posted September 29, 2026, on a job board). https://bilingualjobs.io/jobs/software-engineer-foxconn-industrial-internet-a47bb2cec3b53864
+- TikTok: announcement of the TikTok USDS Joint Venture (January 23, 2026). https://newsroom.tiktok.com/announcement-from-the-new-tiktok-usds-joint-venture-llc?lang=en
+- Insight Global: for consultants, benefits and pay. https://insightglobal.com/consultants/
+- Kforce: quarterly report for the third quarter of 2026 (SEC filing). https://www.sec.gov/Archives/edgar/data/0000930420/000093042026000074/kfrc-20260930.htm
+- Kforce: fraud alert for job seekers. https://www.kforce.com/fraud-alert/
+- JPMorgan Chase: contingent worker onboarding form guide (December 2023). https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/documents/candidate-form-submission-user-guide.pdf
+- Workday documentation: how duplicate agency candidates are found. https://doc.workday.com/admin-guide/en-us/human-capital-management/recruiting/recruiting-agencies/urs1517229547442.html
+- Beeline documentation: candidate and worker duplicate check. https://docs.bpe.beeline.com/beeline-professional/sourcing/candidate-duplicate-check.html
+- HireRight: how self-employment is verified. https://support.hireright.com/en-US/articles/self-employment
+- Swedish Police Authority: criminal record extracts for use abroad (reviewed April 8, 2026). https://polisen.se/en/services-and-permits/police-record-extracts/extracts-to-be-used-abroad/
+
+### Law firm summaries
+
+- McGuireWoods: new Virginia law requires pay ranges, bans salary history requests (May 5, 2026). https://www.mcguirewoods.com/client-resources/alerts/2026/5/new-virginia-law-requires-employers-post-wage-ranges-prohibits-requesting-salary-history/
+- Crowell and Moring: Virginia's 2026 employment laws (May 4, 2026). https://www.crowell.com/en/insights/client-alerts/virginia-goes-to-work-how-the-commonwealths-sweeping-new-employment-protections-impact-employers
+- Epstein Becker Green: Virginia pay transparency takes effect July 1, 2026 (June 9, 2026). https://www.ebglaw.com/workforce-bulletin/virginia-pay-transparency-requirements-take-effect-july-1-2026
+- Williams Mullen: Virginia mandates pay transparency and bans pay history questions (June 8, 2026). https://www.williamsmullen.com/insights/news/legal-news/virginia-mandates-pay-transparency-and-bans-pay-history-inquiries-starting
+- Cooley: new state pay transparency laws (July 6, 2026). https://www.cooley.com/news/insight/2026/2026-07-06-show-me-the-money-or-the-wage-range-new-state-pay-transparency-laws
+- Hogan Lovells: Virginia's 2026 employment law overhaul (June 26, 2026). https://www.hlc.com/en/publications/virginias-2026-employment-law-overhaul-what-employers-need-to-know
+- Morgan Lewis: Virginia further limits non-competes (June 23, 2026). https://www.morganlewis.com/pubs/2026/06/virginia-further-limits-noncompete-covenants-while-court-addresses-nonsolicitation-covenants
+- Morgan Lewis: Virginia's Clean Slate law and background checks (June 30, 2026). https://www.morganlewis.com/pubs/2026/06/virginias-clean-slate-law-expands-requirements-for-employers-performing-criminal-background-checks
+- Proskauer: new California and New York limits on stay-or-pay terms (January 12, 2026). https://www.proskauer.com/blog/new-ca-and-ny-laws-target-stay-or-pay-arrangements
+- Foley and Lardner: more Form I-9 errors now fined without a chance to fix (September 8, 2026). https://www.foley.com/insights/publications/2026/09/dhs-expands-e-verify-status-change-report-and-substantive-i-9-violations/
+- DLA Piper: the $100,000 payment on new H-1B petitions (September 23, 2025). https://www.dlapiper.com/en-us/insights/publications/2025/09/white-house-proclamation-introduces-100000-h-1b-visa-fee
+- Mayer Brown: California's rules on AI in hiring, in force October 1, 2025 (August 2025). https://www.mayerbrown.com/en/insights/publications/2025/08/california-adopts-new-employment-ai-regulations-effective-october-1-2025
+- Proskauer: Colorado's AI law gets a major rewrite (May 26, 2026). https://www.proskauer.com/blog/colorados-ai-law-gets-major-rewrite-what-now-for-employers
+
+### Surveys and research
+
+- Ashby: recruiting benchmarks from 54 million applications (Talent Trends report). https://www.ashbyhq.com/talent-trends-report/reports/recruiting-operations-benchmarks-talent-trends?view=full
+- Resume Genius: 2026 hiring trends, a survey of 1,500 US hiring managers (July 30, 2026). https://resumegenius.com/blog/job-hunting/hiring-trends-report-2026
+- CPA Practice Advisor, on the same Resume Genius survey: AI-written applications are now the second red flag (August 13, 2026). https://www.cpapracticeadvisor.com/2026/08/13/ai-written-applications-are-now-the-2-red-flag-in-hiring/188492/
+- Resume Genius: human impact of layoffs, a survey of 1,000 laid-off workers (September 4, 2026). https://resumegenius.com/blog/career-advice/human-impact-layoffs-report
+- Resume Genius: 2026 hiring insights, on how big a counteroffer hiring managers accept (January 29, 2026). https://resumegenius.com/blog/job-hunting/hiring-insights-report
+- Express Employment Professionals and Harris Poll: employers and overqualified candidates (October 8, 2025). https://www.expresspros.com/newsroom/news-releases/news-releases/2025/10/70-percent-of-employers-say-theyll-hire-overqualified-candidates-but-theres-a-catch
+- ZipRecruiter: survey of new hires, fourth quarter of 2025. https://www.ziprecruiter-research.org/new-hires-survey-2025-q4
+- Challenger, Gray and Christmas: 2025 year-end job cuts report (January 8, 2026). https://www.challengergray.com/blog/2025-year-end-challenger-report-highest-q4-layoffs-since-2008-lowest-ytd-hiring-since-2010/
+- Challenger, Gray and Christmas: job cuts, November 2026 (December 3, 2026). https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/
+- IZA Discussion Paper 18927: how recruiters judge career breaks (September 2026). https://docs.iza.org/dp18927.pdf
+- Greenhouse: nine in ten employers think they turned away real candidates (November 19, 2026). https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications
+- Greenhouse: an AI trust crisis in hiring (November 19, 2025). https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair
+- Greenhouse: time to hire benchmark (December 10, 2026). https://www.greenhouse.com/blog/time-to-hire-benchmark
+- CompTIA: tech jobs report for November 2026 (early December 2026). https://www.comptia.org/en/about-us/news/press-releases/Technology-workforce-grows-outside-the-tech-sector-as-hiring-activity-runs-well-ahead-of-last-year-CompTIA-analysis-finds/
+- Indeed Hiring Lab: the labor market is tilting toward seniority (July 23, 2026). https://hiringlab.indeed.com/?p=20778
+- Indeed Hiring Lab: signing bonuses in a cooling labor market (February 26, 2026). https://hiringlab.indeed.com/2026/02/26/healthcare-hiring-keeps-signing-bonuses-alive-in-a-cooling-labor-market/
+- KFF: 2026 employer health benefits survey (October 22, 2026). https://www.kff.org/private-insurance/workers-now-pay-7471-on-average-annually-for-family-health-coverage-up-9-or-621-from-2025-benchmark-employer-health-benefits-survey-finds/
+- CPA Practice Advisor, on a Zety survey: 37% say employers called people they never listed (October 6, 2026). https://www.cpapracticeadvisor.com/?p=191103
+- Agan, Cowgill and Gee: do workers comply with salary history bans? (AEA Papers and Proceedings, May 2020). https://www.aeaweb.org/articles?id=10.1257/pandp.20201123
+- Robert Half: thank-you notes can tip the scale (November 2017; older, the advice has not changed). https://press.roberthalf.com/2017-11-20-Thank-You-Notes-Can-Tip-Scale-in-Job-Candidates-Favor-Yet-Few-Write-Them
+
+### Career guides, references, news and vendors
+
+- Penn Career Services: how to answer "Tell me about yourself" (April 2, 2026). https://careerservices.upenn.edu/blog/2026/04/02/how-to-answer-tell-me-about-yourself/
+- WGU Career and Professional Development: how to talk about a layoff (January 24, 2026). https://careers.wgu.edu/blog/2026/01/24/how-to-talk-about-a-layoff-in-job-applications-and-interviews/
+- Boston University Center for Career Development: concerns about a career change (February 3, 2025). https://careers.bu.edu/blog/2025/02/03/how-to-address-concerns-about-a-career-change-during-an-interview/
+- Resume Worded: listing freelance work on your resume, a 2026 guide. https://resumeworded.com/blog/freelance-work-on-resume-post
+- Indeed Career Guide: "What are your salary expectations?" (updated July 30, 2026). https://www.indeed.com/career-advice/interviewing/interview-question-what-are-your-salary-expectations
+- Patrick McKenzie: salary negotiation (January 2012; older, the classic advice). https://www.kalzumeus.com/2012/01/23/salary-negotiation/
+- SHRM: how recruiters run phone screens (2016; older, the method has not changed). https://www.shrm.org/ResourcesAndTools/hr-topics/talent-acquisition/Pages/Tips-for-Recruiters-How-to-Conduct-Effective-Phone-Screens.aspx
+- CNBC: the 10 biggest interview mistakes, according to hiring managers (August 29, 2024). https://nbcnewyork.com/news/business/money-report/the-10-biggest-interview-mistakes-according-to-hiring-managers-you-wont-get-that-same-level-of-grace-anymore/5747248
+- HR Dive, on a Gartner survey: candidates and AI interviews (January 20, 2026). https://www.hrdive.com/news/human-touch-vs-ai-new-hiring-landscape/809677/
+- HR Dive: job seekers walk away from AI interviews (May 6, 2026). https://www.hrdive.com/news/job-seekers-walk-away-from-AI-interviews/819443/
+- HR Dive: job seekers say they are still being ghosted (October 23, 2026). https://www.hrdive.com/news/job-seekers-say-theyre-still-being-ghosted-even-as-theyre-trying-harder/833774/
+- Route Fifty: Virginia's governor and AI rules (December 11, 2026). https://www.route-fifty.com/artificial-intelligence/2026/12/virginia-governor-seeks-power-restrict-dangerous-ai-models-emergencies/417728/
+- ClearanceJobs: asking about citizenship for national security positions (July 31, 2025). https://news.clearancejobs.com/2025/07/31/can-you-ask-about-citizenship-for-national-security-positions/
+- Leon Consulting, a recruiting firm: contract-to-hire conversion pay (December 9, 2026). https://leonstaff.com/blogs/contract-to-hire-conversion-salary/
+- Leon Consulting, a recruiting firm: the right to represent, scam or legit? (November 29, 2026). https://leonstaff.com/blogs/right-to-represent-agreement-scam-or-legit/
+- Leon Consulting, a recruiting firm: can two recruiters submit you for the same job? (December 3, 2026). https://leonstaff.com/blogs/can-two-recruiters-submit-you-same-job/
+- Central News Agency (Taiwan): Taiwanese firms' US hiring fair, in Chinese (October 27, 2025). https://www.cna.com.tw/news/afe/202510270013.aspx
+- World Journal: Taiwanese firms in the US and employment suits, in Chinese (December 21, 2025). https://www.worldjournal.com/wj/story/122693/9216846
+- Howington v. TSMC: the complaint, allegations only (filed August 22, 2024). https://storage.courtlistener.com/recap/gov.uscourts.cand.435057/gov.uscourts.cand.435057.1.0.pdf
+- Focus Taiwan: TSMC affirms its equal hiring policy (December 16, 2026). https://focustaiwan.tw/society/202612160004
+- ACTFL: official ACTFL tests and who issues the ratings. https://www.actfl.org/use-of-actfl-proficiency-guidelines-and-issuing-of-official-actfl-tests
+- Chinese Wikipedia: the shared list of IT terms, Taiwan and mainland (living page). https://zh.wikipedia.org/wiki/Module:CGroup/IT
+- Guangming Daily: the Chinese name for an AI token is set as 词元, in Chinese (March 26, 2026). https://m.gmw.cn/2026-03/26/content_38671137.htm
