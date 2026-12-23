@@ -1,5 +1,11 @@
 # Online assessments and screening tests: employers P to Z, plus Ethicrithm (39 employers)
 
+## Corrections from the review of 2026-12-23
+
+These notes are a dated log and stay as written. Where a line below disagrees with this bullet, the bullet is right.
+
+- **Sovos and Criteria: likely, not certain, for US jobs.** The notes said Sovos names Criteria Corp. as its assessment vendor (the opening count, the Sovos row and the "Employer names a test vendor" list). The privacy notice names Criteria in its section on moving data out of the EEA (European Economic Area). That section still cites the Privacy Shield, an EU to US data transfer framework that a court struck down in 2020. Sovos calls its step "regionally specific", so Criteria for US jobs is likely, not certain. Source: Sovos's Hirebridge posting and the privacy notice on its application page (© Sovos 2026, no date), https://recruit.hirebridge.com/v3/Jobs/JobDetails.aspx?cid=6875&jid=613322&locvalue=1170, read in the review on 2026-12-23.
+
 ## 1. What each employer's own pages, vendor evidence and candidate reports say
 
 ### Takeaway

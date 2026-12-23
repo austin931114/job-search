@@ -61,8 +61,6 @@ Base pay is part of a total compensation package that may include equity rewards
 USA base pay range (CA, WA, NY, NJ, CT) per year: $100,000 - $120,000
 USA base pay range (all other U.S. states) per year: $89,000 - $109,000
 
-Please note that visa sponsorship is not available for this position.
-
 #LI-Remote
 
 Remote-first with flexibility built in

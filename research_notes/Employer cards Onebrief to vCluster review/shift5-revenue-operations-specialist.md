@@ -2,7 +2,7 @@
 
 Card: `career-data/interview-prep/shift5-revenue-operations-specialist.md`. Notes: `research_notes/Employer cards Onebrief to vCluster/shift5.md`.
 Tracker match: row #175 (Revenue Operations Specialist, score 3.1, Applied 2026-12-23) matches the live posting, Greenhouse job 6261970004, read 2026-12-23 through Greenhouse's public board API: still open, Rosslyn, VA or Remote, $90,000 to $120,000 base plus a bonus program and equity, posted 2026-11-16.
-Counts: 34 facts checked, 3 wrong, 3 fixed, 6 could not be re-read.
+Counts: 35 facts checked, 3 wrong, 3 fixed, 7 could not be re-read.
 Evidence strength: Weak to Weak: Glassdoor has 10 Shift5 reports (3 from 2025 or 2026), not about 8, but none is for sales or revenue operations, only 4 could be re-checked through search summaries, and Shift5 publishes no process.
 
 Method note: Glassdoor pages were first read directly on 2026-12-23. After the coordinator's rule of the same day, no Glassdoor page was read again; facts were kept as checked only where a search summary supports them, and the rest carry "not re-read". The web search budget ran out after the rule change, so some reviews could not be checked that way.
@@ -43,6 +43,7 @@ Method note: Glassdoor pages were first read directly on 2026-12-23. After the c
 | 32 | Study first subjects exist with these names | `site/data/subjects.js` | right | none |
 | 33 | Legitimacy High Confidence | report 175, section G | right | none |
 | 34 | Tracker #175, 3.1, Applied 2026-12-23 | [3] | right | none |
+| 35 | Notes: the Field Engineer report (CEO final, 2024) cited to review RVW48641028 | [15] | not re-read: blocked | the first read found that ID is a 2021 software engineer review and the Field Engineer report is RVW89521940; the notes now cite that ID (search results list both IDs but do not tie them to roles) |
 
 Public repository fixes: removed the clearance bullet that stated the owner's status and its law sources (17 to 20, 23); replaced the recruiter line "give the clearance answer from the 15-minute version" with a neutral check that links `hire-auth`; removed the line in `shift5.md` that stated the owner's status, and the export-control finding tied to it; removed the Flask test item (topics only); cut quotes to one per source in the card and notes. No staff below the CEO and founders are named, and no owner form answers remain. Report 175 (off-limits to reviewers) still contains one of the owner's form answers; left for the owner.
 Study list fixes: `ind-gov`, `hire-auth` and `takehome` moved to More important; `oa-code-other` added as Less important with "no reports either way for this role"; the site-conflict note moved into the `looker` line; the checker finds every subject id and sheet id.

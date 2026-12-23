@@ -2,9 +2,10 @@
 // Written 2026-12-23 from research/48-job-posting-skill-coverage-2026-12-23.md (the measurement) and the notes in
 // research_notes/Posting skill gaps interview questions/ (what interviews ask). tools/jd-skill-coverage.mjs rebuilds the measurement.
 // Tags weigh how many of the 170 saved postings name the skill and what interviews were found to ask. More important: named in about
-// 20 or more postings and asked in interviews, or a behavioral question that sources list for customer success, implementation and
-// solutions rounds. Less important: the rest; the evidence line says when it becomes More important, such as when the posting names
-// the tool. Nothing is Can skip: no source showed that a round leaves these topics out, and that is the only reason the owner allows.
+// 20 or more postings and asked in interviews, or a behavioral question that several sources list, such as feedback to the product
+// team or a disagreement in a code review. Less important: the rest; the evidence line says when it becomes More important, such as
+// when the posting names the tool. Nothing is Can skip: no source showed that a round leaves these topics out, and that, or memorized
+// trivia, is the only reason the owner allows. Second review, 2026-12-23: research_notes/Posting skills second review/findings.md.
 window.GUIDE = (window.GUIDE || []).concat([
  {
   "id": "psk-docs",

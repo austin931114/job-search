@@ -170,7 +170,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       hr_jul26: { g: VEND, t: "HackerRank blog: rebuilding developer hiring for the agentic era (July 2026)", u: "https://www.hackerrank.com/blog/how-hackerrank-is-rebuilding-developer-hiring-for-the-agentic-era/" },
       hr_ai: { g: VEND, t: "HackerRank: its AI features", u: HRS + "9416207922-hackerrank%27s-ai-features" },
       hr_plag: { g: VEND, t: "HackerRank: AI plagiarism detection", u: HRK + "7287334157-ai-plagiarism-detection" },
-      hr_detect: { g: VEND, t: "HackerRank: can Proctor Mode detect ChatGPT?", u: "https://www.hackerrank.com/writing/can-proctor-mode-detect-chatgpt-hackerrank-2025-ai-plagiarism-engine" },
+      hr_detect: { g: VEND, t: "HackerRank marketing article, unsigned and undated: can Proctor Mode detect ChatGPT?", u: "https://www.hackerrank.com/writing/can-proctor-mode-detect-chatgpt-hackerrank-2025-ai-plagiarism-engine" },
       hr_de_role: { g: VEND, t: "HackerRank roles directory: Data Engineer", u: "https://www.hackerrank.com/roles-directory/data-engineer/" },
       hr_da_role: { g: VEND, t: "HackerRank roles directory: Data Analyst (Python)", u: "https://www.hackerrank.com/roles-directory/data-analyst-python/" },
       hr_sqladv: { g: VEND, t: "HackerRank skills directory: SQL (Advanced)", u: "https://www.hackerrank.com/skills-directory/sql_advanced" },
@@ -286,7 +286,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       sparkhire_req: { g: VEND, t: "Spark Hire changelog: AI Video Review factors marked required or not (2026-04-13)", u: "https://sparkhire.canny.io/changelog/align-ai-video-review-factors-with-job-requirements" },
       sparkhire_eng: { g: VEND, t: "Spark Hire changelog: the English proficiency factor (2026-03-20)", u: "https://sparkhire.canny.io/changelog/english-proficiency-update-in-ai-video-review" },
       willo_faq: { g: VEND, t: "Willo: FAQs", u: "https://www.willo.video/faqs" },
-      willo_int: { g: VEND, t: "Willo: Willo Intelligence and Real Talk", u: "https://www.willo.video/intelligence" },
+      willo_int: { g: VEND, t: "Willo: Willo Intelligence, its AI features", u: "https://www.willo.video/intelligence" },
       alex_faq: { g: VEND, t: "Alex: candidate FAQ", u: "https://www.alex.com/candidate-faq" },
       alex_llms: { g: VEND, t: "Alex: product overview (text file)", u: "https://www.alex.com/llms.txt" },
       mercor: { g: VEND, t: "Mercor: the AI interview", u: "https://talent.docs.mercor.com/support/ai-interview" },
@@ -295,7 +295,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       // Research and surveys
       hausknecht: { g: DATA, t: "Hausknecht and others (2007): retest effects on cognitive tests, a meta-analysis", u: PUB + "17371085/" },
       hogan2007: { g: DATA, t: "Hogan, Barrett and Hogan (2007): personality faking on a retest by real applicants", u: PUB + "17845085/" },
-      landers2011: { g: DATA, t: "Landers, Sackett and Tuzinski (2011): faking that spread after a coaching rumor", u: PUB + "20718510/" },
+      landers2011: { g: DATA, t: "Landers, Sackett and Tuzinski (2011): more extreme answers among internal applicants after a coaching rumor", u: PUB + "20718510/" },
       liff: { g: DATA, t: "Liff and others: psychometric properties of HireVue's automated competency scores (PDF)", u: "https://www.fisherphillips.com/a/web/5pa7UFPYmcygooLJEwwDgW/88Pn9s/psychometric-properties-of-automated-video-interview-competency-assessments.pdf" },
       greenhouse26: { g: DATA, t: "Greenhouse: 2026 candidate AI interview report", u: "https://www.greenhouse.com/blog/2026-candidate-ai-interview-report" },
       karat_trends: { g: DATA, t: "Karat: engineering interview trends 2026", u: "https://karat.com/engineering-interview-trends-2026/" },
@@ -344,7 +344,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       fortune_gs: { g: PREP, t: "Fortune: Goldman Sachs bans AI in its HireVue interviews (2025-06-11)", u: "https://fortune.com/2025/06/11/goldman-sachs-students-ai-chatgpt-interviews-amazon-anthropic/" },
       entrepreneur: { g: PREP, t: "Entrepreneur: Google and McKinsey bring back in-person interviews", u: "https://www.entrepreneur.com/business-news/google-mckinsey-reintroduce-in-person-interviews-due-to-ai/496041" },
       heise: { g: PREP, t: "heise: Cisco adds in-person interviews", u: "https://heise.de/-10530833" },
-      cappfinity: { g: PREP, t: "PR Newswire: Cappfinity's leadership platform for existing leaders (2026)", u: "https://www.prnewswire.com/apac/news-releases/cappfinity-announces-launch-of-new-leadership-contribution-platform-302824236.html" }
+      cappfinity: { g: PREP, t: "PR Newswire: Cappfinity's platform for assessing and developing leaders (2026-07-14)", u: "https://www.prnewswire.com/apac/news-releases/cappfinity-announces-launch-of-new-leadership-contribution-platform-302824236.html" }
     }
   };
 })();

@@ -26,7 +26,7 @@
       more: [
         "**The bottom of your range is what they hear.** Give a range only if you would accept its bottom. [[indeed_salary]]",
         "**Never naming a number first is the classic advice.** It comes from a well-known 2012 essay. [[kalzumeus]] In 2026, with a range in most postings, the practical move is to anchor on the employer's own range instead.",
-        "**Declining to share pay history is normal.** In a 2020 survey of job seekers, 17% never disclosed their pay and 58% followed salary history bans, so saying no rarely stands out. [[agan]]",
+        "**You can decline, but most people answer when asked.** In a 2020 pilot survey of US workers, 25% said they would volunteer their past pay even if not asked, 58% would give it only if asked, and 17% would never give it. The authors warn that staying silent can be read as hiding a low number, so if you decline, offer your target range instead. [[agan]] In Virginia the question itself is barred: \"Virginia's pay rules: posted ranges and no salary history\" has the law.",
         "**Pin down the level.** A wide range covers several levels, so ask which level the role is and where people at that level usually start. \"Market pay for your job families\" shows how wide the ranges run.",
         "**County jobs start low in the range.** At Fairfax County, new hires normally start at the minimum, can be offered up to the midpoint, and need extra approvals above it. [[fairfax_faq]]",
         "**Contract roles are priced by the hour.** \"The hourly rate, and turning it into a salary\" shows how to compare a rate with a salary."

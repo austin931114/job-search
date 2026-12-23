@@ -6,7 +6,7 @@
 **Score:** 4.2/5
 **Decision:** Apply
 **Legitimacy:** High Confidence
-**Work Auth:** ✅ Green card holder: unrestricted authorization, no sponsorship now or later (posting says nothing about sponsorship)
+**Work Auth:** ✅ Passes (the posting says nothing about sponsorship)
 **URL:** https://jobs.ashbyhq.com/canvas-medical/4e43e06d-0c63-41da-8a17-9d4a14df78ce
 **Job number:** 4e43e06d-0c63-41da-8a17-9d4a14df78ce (Ashby)
 **Location:** Fully remote, United States (company based in San Francisco)

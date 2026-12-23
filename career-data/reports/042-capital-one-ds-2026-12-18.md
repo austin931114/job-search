@@ -36,7 +36,7 @@
 | Profile caps and overrides | Hard limits checked, none hit: McLean is on your borderline list (allowed, flagged); no citizenship, clearance or public trust wording; title is Associate, not Senior; top of pay $133,100 is below $150,000; not Amazon; not technician work; no travel stated. Flags applied under the 2026-12-18 rules: borderline commute, likely coding test. |
 | Culture screen | **caution.** Your `culture_screen.require` item is a practical interview process. Anonymous reports describe Capital One's data science Power Day as a case on an ML business problem, a stats role play, a hiring manager round and a technical code round (one report: "a technical code review"; another: "coding from scratch") ([Glassdoor](https://www.glassdoor.com/Interview/Capital-One-Interview-E3736-RVW92637009.htm), [Exponent](https://www.tryexponent.com/blog/capital-one-interview-process)). The case parts are practical; the coding part is the risk. |
 
-**Work-authorization check:** ➖ Not needed. The role is in the United States, which is in your `authorized_in`, and `needs_sponsorship` is false. The JD says: "At this time, Capital One will not sponsor a new applicant for employment authorization, or offer any immigration related support for this position". That refusal does not affect you as a green card holder. No citizenship, clearance or public trust wording.
+**Work-authorization check:** No citizenship, clearance or public trust wording.
 
 **Triage note re-judged:** the triage note scored this 3.7 under the old rules. Under today's rules nothing in it is a hard limit: McLean is borderline (flag), and a coding exercise is a flag, not a skip.
 
@@ -46,7 +46,6 @@ Pass 1 (Requirement, JD signal, Importance) was written from the JD alone before
 
 | Requirement | Importance | Match | JD signal | Evidence / gap |
 |---|---|---|---|---|
-| Work authorization without sponsorship | critical (stated) | ✅ Strong | "Capital One will not sponsor a new applicant for employment authorization, or offer any immigration related support for this position" | US lawful permanent resident (config/profile.yml); no sponsorship needed now or later |
 | Bachelor's degree in a quantitative field | critical (stated) | ✅ Strong | "A Bachelor's Degree in a quantitative field (Data Science, Analytics, Statistics, Physics, Economics, Engineering, Operations Research, Mathematics, Computer Science, or a related quantitative field)" | B.S. Statistics (Data Science), Brigham Young University, GPA 3.99; also M.Eng. Industrial Engineering & Operations Research, UC Berkeley, GPA 4.00 |
 | Build ML models through all phases: design, training, evaluation, validation, implementation | critical (structural) | ✅ Strong | Role Description bullet 3; the title | "Raised patent classification accuracy from 62% to 71% with Transformer classifiers and summarization"; "Trained a semantic segmentation model for cancer detection (91% accuracy) and deployed it as an API on AWS"; "Cut customer support processing time by 90% with a GPT-based text classification system"; Llama-based threat classifier at CrowdStrike |
 | Python, SQL or Databricks, PySpark | high (structural) | ⚠️ Partial | Role Description bullet 2: "Python, SQL or Databricks, PySpark and more" | Python and SQL throughout; "Built Spark ETL pipelines that load JSON from OAuth REST APIs into Azure Synapse Analytics"; Spark platform on Azure. cv.md does not name PySpark or Databricks. |
@@ -97,7 +96,7 @@ Pass 1 (Requirement, JD signal, Importance) was written from the JD alone before
 - **Variable or conditional cash:** "eligible to earn performance based incentive compensation, which may include cash bonus(es) and/or long term incentives (LTI)". No target stated.
 - **Expected stable cash:** base only; treat the bonus as upside.
 - **Non-cash benefits:** "health, financial and other benefits", not itemized.
-- **Fit with your targets:** the whole range is above your $100,000 target; your form answer ($110,000 to $130,000) sits inside it; the top is far below $150,000, so no over-level signal.
+- **Fit with your targets:** the whole range is above your $100,000 target; the top is far below $150,000, so no over-level signal.
 - **Demand:** your scan on 2026-12-16 saw dozens of Capital One data science postings at every level (Senior Associate, Principal Associate, Manager and above in US Card, Applied AI, Credit Risk and others). This is the only Associate-level one seen so far, so it may draw many applicants.
 - **Comp score:** 4.5/5 (posted base above your target and at the market figure found).
 

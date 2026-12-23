@@ -70,7 +70,7 @@
         rows: [
           ["1. A take-home or work task", "Clipboard has invited you [[clip_job]]. Hologram, BJAK, Capital One, Shopify, Kin, vCluster, Talkdesk and OVHcloud print one, and Carrot a 60-minute performance task [[carrot_job]]. Honeycomb's VP of Engineering describes a coding challenge with a time window [[honeycomb_yeka]]. Your employer cards describe a task or a case at more than 20 others [[cards]]", "A task of 1 to 2 hours with a README, tests and a note on AI use, then a walkthrough with a small live change. Where an invitation gives its own window or walkthrough, the invitation wins"],
           ["2. HackerRank coding and SQL", "Twilio names it, and an Exiger recruiting posting lists it [[twilio_res exiger_job]]. Salesforce's engineering roadmap has a timed HackerRank take-home [[sf_roadmap]]. Alarm.com and Yugabyte by report, Comcast in older reports, and Affirm and Micron by prep sites [[cards]]", "SQL with exact output (joins, window functions, CTEs) at 15 to 30 minutes a question, and easy or medium Python with edge cases"],
-          ["3. A CodeSignal test", "Capital One names it for AI and machine learning engineers [[c1_aiml]], and data science candidates report it [[c1_ds_report]]. Coinbase named it in 2024 [[cb_blog]], but since March 2026 its engineering test is an AI-assisted coding test on a platform it doesn't name [[cb_blog_ai]]. ElevenLabs by one prep guide [[eleven_aced]]", "For Capital One: pandas, feature engineering and a classifier judged by precision and recall, in 90 minutes. For others: the first two GCA tasks, done cleanly"],
+          ["3. A CodeSignal test", "Capital One names it for AI and machine learning engineers [[c1_aiml]], and data science candidates report it [[c1_ds_report]]. Coinbase named it in 2024 [[cb_blog]], but since March 2026 its engineering test is an AI-assisted coding test on a platform it doesn't name [[cb_blog_ai]]. ElevenLabs by one prep guide [[eleven_aced]]", "For Capital One: pandas, feature engineering and a classifier judged by precision and recall, in 90 minutes. For others: GCA practice sets, reading all four tasks first and finishing two cleanly"],
           ["4. A recorded video, mostly HireVue", "UnitedHealth Group describes it [[uhg_video]]. Hilton in 4 of 9 analyst reports, 3 of them naming HireVue [[hilton_gd hilton_gd2]]. Sovos lists a video step [[sovos_job]]", "Eight true stories of 90 seconds to 2 minutes, each tied to a must-have in the posting"],
           ["5. A speed reasoning test, 12 to 15 minutes for the reasoning part", "Sovos names Criteria [[sovos_privacy]], and an April 2026 applicant describes about 30 minutes with a personality part [[sovos_gd]]. Keeper in one 2025 report [[keeper_gd]]. In 2024 Coinbase described a test of about 30 minutes on cognitive ability and culture fit, vendor not named [[cb_blog]]. Shopify candidates report a cognitive test, and test-prep sellers name the CCAT for Ping Identity [[cards]]", "Timed mixed sets at about 18 seconds an item, verbal items first, and a guess on every blank"]
         ]
@@ -364,14 +364,14 @@
       imp: "less",
       title: "What CodeSignal changed in 2025 and 2026",
       terms: ["suspicion-score", "proctoring"],
-      what: "CodeSignal changed more in these two years than any other vendor: tests with an AI assistant, tighter proctoring, and new rules on sharing a score. If an invitation names one of these features, read this first. CodeSignal's monthly update pages refuse automated reading, so the rows from January, July, October and November 2026 rest on search summaries of them: check the live page if a row decides what you do.",
+      what: "CodeSignal changed more in these two years than any other vendor: tests with an AI assistant, tighter proctoring, and new rules on sharing a score. If an invitation names one of these features, read this first. CodeSignal's monthly update pages refuse automated reading, so the rows from January, July, October, November and December 2026 rest on search summaries of them: check the live page if a row decides what you do.",
       table: {
         head: ["When", "What changed"],
         rows: [
           ["May 2025", "Tests with its AI assistant Cosmo, as a full co-pilot or as lighter guided support [[cs_ai2025]]"],
           ["January 2026", "A rejected proctored result expires at once [[cs_jan26]]. The catalog now has a Kubernetes Administration Assessment, a RAG Assessment and an Agentic RAG Pipelines test [[cs_catalog]]"],
           ["April 2026", "Employers can have Cosmo build a test from a job description [[cs_apr26]]"],
-          ["July 2026", "A score can be shared again only into a test with the same AI setting [[cs_jul26]]"],
+          ["July 2026", "Prep sites say that a score can now be shared again only into a test with the same AI setting. CodeSignal's own notes on it couldn't be read to confirm this [[cs_jul26]]"],
           ["September 2026", "Newly written conversation questions for its AI interviewers come one at a time. The retirement of Python 2 has started [[cs_sep26]]"],
           ["October 2026", "Text pasted from Cosmo's chat is no longer flagged. The practice area gets the same question types as the real test [[cs_oct26]]. A new LLM Prompt Evaluation Assessment: 3 tasks in 1 hour [[cs_catalog]]"],
           ["November 2026", "A minimum proctoring rule, languages limited per question, and up to 10 custom practice questions [[cs_nov26]]"],
@@ -385,18 +385,18 @@
       ],
       breaks: [
         "Using a 2024 guide that doesn't know about AI settings.",
-        "Trying to reshare a score into a test with a different AI setting.",
+        "Counting on an old score being shared into a test with a different AI setting.",
         "Coding in Python 2 syntax."
       ],
       checks: [
         "Ask which AI setting the test uses: none, guided support, or a full co-pilot.",
-        "In an AI-assisted test, use the assistant's own chat. Pasting from it is not flagged, pasting from elsewhere is.",
-        "Check whether a recent certified score with the same AI setting can be shared instead of a new attempt.",
+        "In an AI-assisted test, use the assistant's own chat and paste from nothing else.",
+        "Ask whether a recent certified score can be shared instead of a new attempt, and whether the AI setting has to match [[cs_hub]].",
         "Use the practice area, which now has the same question types as the real test.",
         "Write Python 3 only."
       ],
       q: "The invitation says that the test is AI-assisted with Cosmo. What does that change about how you work?",
-      a: "It changes the tools, not the standard. I may use Cosmo as the test allows, and CodeSignal's October 2026 notes say that text pasted from Cosmo's own chat is no longer flagged, but pasting from any other tool still is, so I keep other AI apps closed. I still read the task myself first and decide the approach, because the employer sees how I worked, not only the result. I ask Cosmo for small, checkable pieces, such as a parsing step or a syntax reminder, and I test every piece before I submit it. If its code is wrong, I fix it and I know why. I also note that a score from this test can be shared later only into another test with the same AI setting, so it doesn't replace a score from a test without AI.",
+      a: "It changes the tools, not the standard. I may use Cosmo as the test allows. Search summaries of CodeSignal's October 2026 notes say that text pasted from Cosmo's own chat is no longer flagged, while pasting from any other tool still is, so I keep other AI apps closed. I still read the task myself first and decide the approach, because the employer sees how I worked, not only the result. I ask Cosmo for small, checkable pieces, such as a parsing step or a syntax reminder, and I test every piece before I submit it. If its code is wrong, I fix it and I know why. Before I start, I also ask whether a score from this test could later stand in for a test without AI, since prep sites say a shared score must match the AI setting.",
       basis: "know",
       s: "cs_oct26 cs_jul26 cs_ai2025"
     },

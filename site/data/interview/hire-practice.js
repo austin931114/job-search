@@ -19,7 +19,7 @@
     { level: "easy", imp: "more", q: "What does corp-to-corp (C2C) mean?",
       a: "Your own company, an LLC or a corporation, signs the contract with the agency. You pay both halves of Social Security and Medicare, and your own insurance, and you have no unemployment coverage." },
     { level: "easy", imp: "more", q: "What is a right to represent (RTR)?",
-      a: "Your written permission for one agency to submit you to one named client for one named job, usually for 30 to 90 days." },
+      a: "Your written permission for one agency to submit you to one named client for one named job. Recruiting firms describe 30 to 90 days, or until the job closes, as the usual length." },
     { level: "easy", imp: "more", q: "Which personal data does a staffing agency need before an offer?",
       a: "Your resume with city and state, your contact details, the two work authorization answers, your rate, your start date and your interview times. Not your SSN, your full date of birth, ID copies or bank details." },
     { level: "easy", imp: "more", q: "When do you send a thank-you note, and what goes in it?",

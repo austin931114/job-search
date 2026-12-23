@@ -38,7 +38,7 @@
       ["SHL Verify", "67 to 108 seconds", "Doing the examples first [[shl_advice shl_ded shl_vin]]"],
       ["CodeSignal GCA", "About 17 minutes a task", "Submitting each improvement [[cs_gca_rules]]"],
       ["HackerRank SQL", "15, 30, or 45 to 60 minutes by level", "Exact output: the columns, the order when asked, and the rounding [[hr_sqltime hr_db]]"],
-      ["HireVue", "90 seconds to 2 minutes an answer", "Full answers in STAR order [[hv_explain]]"],
+      ["HireVue", "90 seconds to 2 minutes an answer", "Full answers in STAR order [[liff]]"],
       ["A take-home", "The time the employer states", "A README, tests and a note on AI use [[clip_job]]"]
     ] },
     phrases: [

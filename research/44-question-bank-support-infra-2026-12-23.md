@@ -302,7 +302,7 @@ New items were tagged by the same rule when they were written:
   - IT guide blocks: blue screens, Outlook and Exchange, phishing, and remote help.
 - **Less important:**
   - `azvm`, `splunk`, `redis`, `mongo` and `cap`, each with a `why` line; `redis` and `mongo` are More important if the employer makes that database.
-  - `sre-wildcard` and `sre-fleet`, which come from 1 report each, and `sre-kv`, which comes from 2 (one of them asks only for the `listen` call).
+  - `sre-wildcard`, which comes from 1 report (4 rows of one Google interview); `sre-fleet`, from 1 report (a Meta loop), which an IBM question on deploying also touches; and `sre-kv`, from the Media.net chain of 3 rows, which 2 more reports touch (the `listen` call at Meta, load balancing in an Apple design round).
   - `sre-shortener`, which no row asks for. It stays as a warm-up.
   - The Teams and Power Platform block.
   - The `it-pc` block "A Mac that is slow" and the breach steps in `sup-websec`, 1 vendor row each. For an IT desk that supports Macs, treat the Mac block as More important.

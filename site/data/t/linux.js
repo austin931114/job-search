@@ -1732,6 +1732,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Shell special parameters",
     "full": "$?, $$, $#, $0",
     "topic": "linux",
+    "local": true,
     "match": [
       "$$",
       "$#",
@@ -1747,7 +1748,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pid"
     ],
     "topics": [
-      "linux"
+      "linux",
+      "scripts"
     ],
     "roles": [
       "support",

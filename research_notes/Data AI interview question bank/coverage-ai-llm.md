@@ -426,7 +426,7 @@ Checked and correct (do not change them):
 
 This part scores the file again after two interview guides were added to the site later on 2026-12-23. It was done at about 14:10 from the inventory of 14:01. No site file was changed.
 
-- **`aieng`**, the AI engineer interview guide (`site/data/interview/aieng-*.js`), tagged `data-ai` and `analyst`. It has 37 topics in six groups: agents, RAG, evals, design, basics and product. Each topic has an opening question, a model answer, and 2 to 4 follow-ups with answers, plus notes, a table or tested code. There are also 50 drills in `aieng-practice.js`. Below, `aieng#a-loop` is a topic and `aieng` p42 is a drill.
+- **`aieng`**, the AI engineer interview guide (`site/data/interview/aieng-*.js`), tagged `data-ai` and `analyst`. It has 37 topics in six groups: agents, RAG, evals, design, basics and product. Each topic has an opening question, a model answer, and 2 to 4 follow-ups with answers, plus notes, a table or tested code. There are also 50 drills in `aieng-practice.js` (52 after the second pass). Below, `aieng#a-loop` is a topic and `aieng` p44 is a drill, numbered as the page numbers it today (see the note in part 6).
 - **`coding`** (`site/data/interview/coding-*.js`), tagged `analyst`, `bi-ae` and `data-ai`. The parts that matter here are its practical group (`coding#stages`, `coding#debugrepo`, `coding#review`, `coding#airound`, `coding#tests`) and drill p34.
 
 How it was done:
@@ -443,53 +443,53 @@ How it was done:
 | AI-010 | llm-monitoring | Shallow | Covered | `aieng#d-monitor` (the dashboard question itself: health, quality, cost and safety rows, traces, night alerts) | Nothing named |
 | AI-012 | ai-takehome | Shallow | Covered | `aieng#a-loop`, `aieng#d-store`, `aieng#a-state` | Nothing named |
 | AI-013 | agent-design | Shallow | Covered | `aieng#a-state` (a checkpoint per step in PostgreSQL, runs and steps tables in SQL, an append-only audit log), `aieng#a-design`, `aieng#a-frame` (production checkpointer) | Nothing named |
-| AI-016 | llm-system-design | Shallow | Covered | `aieng#d-stream` (the question itself), `aieng#d-lb` (proxy and load balancer), `aieng#d-store` (save each message when it happens), `aieng` p43, p44 | Nothing named |
+| AI-016 | llm-system-design | Shallow | Covered | `aieng#d-stream` (the question itself), `aieng#d-lb` (proxy and load balancer), `aieng#d-store` (save each message when it happens), `aieng` p45, p46 | Nothing named |
 | AI-019 | llm-system-design | Shallow | Covered | `aieng#r-design` (version 1 and at scale, index split by tenant or business unit), `aieng#a-state`, `aieng#r-access` | Nothing named: the review of 2026-12-23 added replicas, partitions and a model change to `aieng#r-design` |
 | AI-020 | llm-embeddings | Shallow | Covered | `aieng#r-explain` (follow-up: inverted index against a nearest-neighbor index), `aieng#b-embed` (HNSW) | Nothing named |
 | AI-025 | llm-embeddings | Shallow | Covered | `aieng#b-embed` (the receipts and card transactions question itself: filters, cosine, a threshold set on labeled pairs, how to measure it) | No runnable notebook code |
 | AI-033 | new:frameworks | Shallow | Covered | `aieng#a-frame` (plain loop, LangGraph, LlamaIndex and MCP, each with when to pick it) | Nothing named |
-| AI-034 | agent-tools-mcp | Shallow | Covered | `aieng#a-frame` (where MCP fits, what it does not replace, server trust and scopes), `aieng` p19 | Nothing named |
+| AI-034 | agent-tools-mcp | Shallow | Covered | `aieng#a-frame` (where MCP fits, what it does not replace, server trust and scopes), `aieng` p20 | Nothing named |
 | AI-035 | llm-attention | Shallow | Covered | `aieng#b-transformer`, `aieng#b-choose`, `aieng#b-lab` (LoRA) | The steps of a fine-tuning run (data split, overfitting check) |
 | AI-047 | ai-product-sense | Shallow | Covered | `aieng#ps-nollm` (the question itself: a bake-off on real requests, rules plus an LLM, safety of text-to-SQL) | Nothing named |
-| AI-048 | ai-takehome | Shallow | Covered | `aieng#a-loop`, `aieng` p42 (an eval for a booking agent), `aieng#a-fail` (controls before an action), `coding#review` | No worked step that repeats the details back before booking; nothing on the demo |
+| AI-048 | ai-takehome | Shallow | Covered | `aieng#a-loop`, `aieng` p44 (an eval for a booking agent), `aieng#a-fail` (controls before an action), `coding#review` | No worked step that repeats the details back before booking; nothing on the demo |
 | AI-049 | agent-design | Shallow | Covered | `aieng#a-loop`, `aieng#a-design`, `aieng#e-halluc` (follow-up on healthcare: narrow scope, citations, a clinician in the loop), `psk-health` | No worked hospital example |
-| AI-050 | llm-prompting | Shallow | Covered | `aieng#ps-prompt` (structure, a skeleton, testing on labeled cases), `aieng` p15 | Nothing named |
+| AI-050 | llm-prompting | Shallow | Covered | `aieng#ps-prompt` (structure, a skeleton, testing on labeled cases), `aieng` p16 | Nothing named |
 | AI-059 | llm-system-design | Shallow | Covered | `aieng#d-stream`, `aieng#d-lb`, `aieng#d-store` | Nothing named |
-| AI-065 | llm-cost-latency | Shallow | Covered | `aieng#d-cost` (the question itself; checks run beside retrieval, tested timing), `aieng` p31, p43 | Nothing named |
+| AI-065 | llm-cost-latency | Shallow | Covered | `aieng#d-cost` (the question itself; checks run beside retrieval, tested timing), `aieng` p32, p45 | Nothing named |
 | AI-066 | agent-design | Shallow | Covered | `aieng#a-frame` (the question itself), `aieng#a-define` (ReAct), `aieng#a-state`, `aieng#a-design` (routing with a small model) | Nothing named |
-| AI-067 | rag-retrieval-rerank | Shallow | Covered | `aieng#r-defend` (the question and all three follow-ups: what vector-only search missed, chunk sizes tested on labeled questions, MTEB then your own set, RRF), `aieng` p23 | Nothing named |
+| AI-067 | rag-retrieval-rerank | Shallow | Covered | `aieng#r-defend` (the question and all three follow-ups: what vector-only search missed, chunk sizes tested on labeled questions, MTEB then your own set, RRF), `aieng` p24 | Nothing named |
 | AI-077 | rag-design | Shallow | Covered | `aieng#r-design` (the question itself: version 1, then sync per source, partitions, a cache, a smaller model), `aieng#r-access` | Nothing named: the review of 2026-12-23 added replicas to `aieng#r-design` |
 | AI-080 | rag-design | Shallow | Covered | `aieng#d-monitor`, `aieng#e-online`, `aieng#e-offline`, `aieng#r-debug` | Nothing named |
 | AI-097 | rag-chunking | Shallow | Covered | `aieng#r-design` (a parser per file type, OCR, page numbers, a dead-letter queue), `aieng#r-fresh` (versions, near-duplicates), `aieng#d-docs` | Nothing named |
 | AI-101 | llm-system-design | Shallow | Covered | `aieng#d-docs` (the question itself: signed multipart upload, a job id, page limits, harmful files) | Nothing named |
-| AI-103 | ai-product-sense | Shallow | Covered | `aieng#ps-metrics`, `aieng` p49 | Nothing named |
+| AI-103 | ai-product-sense | Shallow | Covered | `aieng#ps-metrics`, `aieng` p52 | Nothing named |
 | AI-108 | llm-basics | Shallow | Covered | `aieng#b-sampling` (follow-up on creative output, and the prompt as the main lever) | Nothing named |
 | AI-109 | llm-finetune-vs-rag | Shallow | Covered | `aieng#b-choose` (follow-ups on synthetic data and on proving a fine-tune), `aieng#e-offline` | When synthetic data helps is one phrase |
 | AI-110 | llm-evals | Shallow | Covered | `aieng#ps-metrics` (follow-up on efficiency per successful task), `aieng#d-cost`, `aieng#e-offline` | GPU use on your own servers. The review of 2026-12-23 added time to first token, time between tokens and tokens per second to `aieng#d-cost` |
 | AI-112 | ai-product-sense | Shallow | Covered | `aieng#ps-metrics` (the question itself) | Nothing named |
-| AI-116 | ai-takehome | Shallow | Covered | `aieng#a-loop` (follow-up: add evals), `aieng#e-offline`, `aieng` p42 | Nothing named |
+| AI-116 | ai-takehome | Shallow | Covered | `aieng#a-loop` (follow-up: add evals), `aieng#e-offline`, `aieng` p44 | Nothing named |
 | AI-117 | agent-design | Shallow | Covered | `aieng#a-design` (a prompt and output format per step, routing, checks in code), `aieng#a-fail`, `aieng#ps-prompt` | Nothing named |
 | AI-024 | llm-attention | Missing | Covered | `aieng#b-transformer` (the question itself) | No plain definition of a neural network |
-| AI-046 | llm-attention | Missing | Covered | `aieng#b-transformer` (the formula, why divide by sqrt(d_k), heads, the mask, tested code), `aieng` p35, p46, `aieng#a-define` | Position encoding (one sentence on RoPE in `aieng#b-lab`), residual connections and layer norm |
+| AI-046 | llm-attention | Missing | Covered | `aieng#b-transformer` (the formula, why divide by sqrt(d_k), heads, the mask, tested code), `aieng` p36, p49, `aieng#a-define` | Position encoding (one sentence on RoPE in `aieng#b-lab`), residual connections and layer norm |
 | AI-064 | llm-attention | Missing | Covered | `aieng#b-transformer` (self-attention in plain Python with a causal mask, tested) | Nothing named |
 | AI-075 | llm-attention | Missing | Covered | `aieng#b-transformer` (the question itself, and a table of RNN, LSTM and transformer) | Nothing named |
-| AI-111 | llm-evals | Missing | Covered | `aieng#ps-govern` (the resume screener question itself, the four-fifths rule, New York City Local Law 144), `aieng` p38 | How the screener scores a resume against the job |
+| AI-111 | llm-evals | Missing | Covered | `aieng#ps-govern` (the resume screener question itself, the four-fifths rule, New York City Local Law 144), `aieng` p40 | How the screener scores a resume against the job |
 | AI-045 | ai-product-sense | Missing | Shallow | `aieng#ps-metrics` (follow-up on a vision for AI: keep it concrete) | A short view of where AI is going, tied to the employer |
 | AI-055 | llm-evals | Missing | Shallow | `aieng#e-offline` (follow-up on benchmarks), MTEB in `aieng#r-defend`, MT-Bench in `aieng#e-judge` | No general LLM benchmark is named, and nothing on test questions leaking into training data |
 | AI-087 | llm-basics | Missing | Shallow | `aieng#b-sampling` (greedy and beam search in words) | No code, and no beam width, summed log probabilities or length normalization |
 | AI-094 | llm-finetune-vs-rag | Missing | Shallow | `aieng#b-choose` (when fine-tuning pays, and OpenAI's shutdown of self-serve fine-tuning) | No product strategy |
-| AI-096 | llm-system-design | Missing | Shallow | `aieng#d-stream`, `aieng#d-store`, `aieng#b-sampling`, `aieng` p43 | The parts of a playground: settings per model, saved prompts, side by side runs, keys |
-| AI-104 | ai-product-sense | Missing | Shallow | `aieng` p32 (the engineering skills that slow, unreliable model calls need), `coding#airound` | No short, ranked answer |
+| AI-096 | llm-system-design | Missing | Shallow | `aieng#d-stream`, `aieng#d-store`, `aieng#b-sampling`, `aieng` p45 | The parts of a playground: settings per model, saved prompts, side by side runs, keys |
+| AI-104 | ai-product-sense | Missing | Shallow | `aieng` p33 (the engineering skills that slow, unreliable model calls need), `coding#airound` | No short, ranked answer |
 | AI-041 | new:rlhf-alignment | Missing (lab only) | Covered (lab only) | `aieng#b-lab` (RLHF, DPO and GRPO in a table and a model answer) | PPO is not named, nor reward hacking |
-| AI-054 | llm-attention | Missing (lab only) | Covered (lab only) | `aieng#b-transformer`, `aieng` p35, p46 | Nothing named |
+| AI-054 | llm-attention | Missing (lab only) | Covered (lab only) | `aieng#b-transformer`, `aieng` p36, p49 | Nothing named |
 | AI-057 | new:rlhf-alignment | Missing (lab only) | Covered (lab only) | `aieng#b-lab` (the question itself) | Nothing named |
 | AI-058 | ml-basics | Missing (lab only) | Covered (lab only) | `aieng#b-embed` (follow-up: one-nearest-neighbor with vectors as a linear layer), `coding` p34 (nearest point in NumPy, no loop, tested) | Nothing named |
-| AI-086 | llm-attention | Missing (lab only) | Covered (lab only) | `aieng#b-transformer` (code; follow-up on cheaper attention), `aieng` p46, `aieng#b-kv` | FlashAttention is not named |
+| AI-086 | llm-attention | Missing (lab only) | Covered (lab only) | `aieng#b-transformer` (code; follow-up on cheaper attention), `aieng` p49, `aieng#b-kv` | FlashAttention is not named |
 | AI-051 | llm-finetune-vs-rag | Missing (lab only) | Shallow (lab only) | `aieng#b-lab` (the formula and the count of trained numbers), `aieng#b-choose` | Why a low rank works, B starting at zero, merging B A into W, a worked count |
-| AI-052 | llm-cost-latency | Missing (lab only) | Shallow (lab only) | `aieng#b-lab`, `aieng` p47 (memory at 16 and 4 bits) | Why fewer bytes make each token faster, and how a weight maps to an integer |
+| AI-052 | llm-cost-latency | Missing (lab only) | Shallow (lab only) | `aieng#b-lab`, `aieng` p50 (memory at 16 and 4 bits) | Why fewer bytes make each token faster, and how a weight maps to an integer |
 | AI-053 | llm-cost-latency | Missing (lab only) | Shallow (lab only) | `aieng#b-kv` (speculative decoding in words), `aieng#b-tokens` | The acceptance rule and what sets the speedup |
 | AI-056 | llm-attention | Missing (lab only) | Shallow (lab only) | `aieng#b-lab` (RoPE in one sentence) | How the rotation works, and why it gives relative distance |
-| AI-085 | llm-attention | Missing (lab only) | Shallow (lab only) | `aieng#b-transformer` (code), `aieng` p46 | No variant written and its cost worked out |
+| AI-085 | llm-attention | Missing (lab only) | Shallow (lab only) | `aieng#b-transformer` (code), `aieng` p49 | No variant written and its cost worked out |
 | AI-088 | llm-attention | Missing (lab only) | Shallow (lab only) | `aieng#b-kv` (in words), `aieng#b-transformer` (code) | No list of typical transformer bugs, no code that adds a cache |
 | AI-089 | llm-cost-latency | Missing (lab only) | Shallow (lab only) | `aieng#d-cost` (follow-up on batching for one GPU, two sentences) | No code: a queue, a size and a wait limit, a result per caller |
 | AI-090 | llm-system-design | Missing (lab only) | Shallow (lab only) | `aieng#d-cost`, `aieng#b-kv` (paged attention), `aieng#d-docs` (batch API) | No API shape, no continuous batching |
@@ -624,7 +624,7 @@ By topic tag, ordered by the Shallow and Missing rows left after:
     - Already there: the follow-up in `aieng#ps-metrics` says how to answer a vision question (concrete, modest, with proof).
     - Left: a sample answer.
       - For AI-045: models are moving from answering to doing work inside tools, under human control. Then tie that to the employer's product.
-      - For AI-104: name three skills. Evals, designing agents and tools with their limits, and cost and speed control. `aieng` p32 gives a fourth, the distributed systems habits that slow, unreliable calls need.
+      - For AI-104: name three skills. Evals, designing agents and tools with their limits, and cost and speed control. `aieng` p33 gives a fourth, the distributed systems habits that slow, unreliable calls need.
     - Answers: part 3.3. Where: `aieng#ps-metrics`. Subject: `aieval`. *Less important.*
 14. **AI-094, a strategy for a fine-tuning product (Shallow).**
     - Left: the product side.
@@ -678,9 +678,9 @@ The new guides name models, prices, context windows, limits and dates. Each clai
    - The docs say the spend-cap 429 never carries `retry-after`, but also that not every 429 carries it.
    - The reliable test is `error.details.error_code`: `enforced_spend_limit_reached` for the spend cap.
    - The docs also describe ramp limits. A sharp rise in traffic to one model can return a 429 (`ramp_limit_exceeded`) even under the rate limit. The docs say to move heavy traffic between models gradually.
-   - That matters for a fallback that sends all traffic to a second model at once (`aieng#d-stream`, `aieng` p43).
+   - That matters for a fallback that sends all traffic to a second model at once (`aieng#d-stream`, `aieng` p45).
    - Source: https://platform.claude.com/docs/en/api/rate-limits.
-2. **`aieng#d-stream` (notes) and `aieng` p44, continuing a broken stream.**
+2. **`aieng#d-stream` (notes) and `aieng` p46, continuing a broken stream.**
    - The strategy for Claude 4.6 and later is right: a user message that holds the partial text and asks the model to continue.
    - The docs add three things.
      - A stream with structured outputs or strict tools should be thrown away and sent again, not continued.
@@ -695,12 +695,12 @@ Checked and correct (do not change them):
   - 1 million tokens is about 555,000 words on the tokenizer introduced with Opus 4.7, and about 750,000 words on older models.
   - Source: https://platform.claude.com/docs/en/models/overview.
 - **Pages per request (`aieng#d-docs`).** Up to 600 PDF pages or images per request, and 100 when the request's context window is under 1 million tokens. Sources: https://platform.claude.com/docs/en/build-with-claude/pdf-support and https://platform.claude.com/docs/en/build-with-claude/vision.
-- **Prices (`aieng#d-cost`, `aieng` p29).**
+- **Prices (`aieng#d-cost`, `aieng` p30).**
   - Sonnet 5.6 costs $2 input and $10 output per million tokens. A cache hit costs $0.10 (5%), and a 5-minute cache write $2.50 (1.25 times).
   - Haiku 5.5 costs $0.10 and $0.50 for prompts up to 100,000 tokens.
   - Batch requests cost half.
   - Sources: the models overview above and https://platform.claude.com/docs/en/build-with-claude/prompt-caching.
-- **Rate limits (`aieng#d-stream`, `aieng#d-cost`, `aieng` p43).**
+- **Rate limits (`aieng#d-stream`, `aieng#d-cost`, `aieng` p45).**
   - Limits are per model class, in requests, input tokens and output tokens per minute.
   - They use a token bucket that refills all the time.
   - Cache reads do not count toward the input token limit.
@@ -714,13 +714,13 @@ Checked and correct (do not change them):
   - Its guide says outputs can change when you switch model snapshots.
   - Sources: https://developers.openai.com/api/docs/deprecations and https://developers.openai.com/api/docs/guides/model-optimization.
 - **MCP 2026-07-28 (`aieng#a-frame`).** Every request carries its protocol version and capabilities in `_meta`, and roots, sampling and logging are deprecated. Source: https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture.
-- **Sampling (`aieng#b-sampling`, `aieng` p10).** These match the rules in part 4, item 1.
+- **Sampling (`aieng#b-sampling`, `aieng` p11).** These match the rules in part 4, item 1.
   - On version 2026-10-21, no temperature, top_p or top_k is accepted.
   - On 2023-06-01, Claude 4.7 and later accept only temperature 1 and top_p 0.99.
   - Sending both returns an error.
 - **Arithmetic.** All of these check out:
   - The cached bill in `aieng#d-cost`: $850.00 against $284.32 a day. The same example's first token time: 1,300 ms against 1,050 ms.
-  - The drills: p29 ($1,200 against $60), p23 (D1 0.0325, D3 0.0323), p7 (42% and 98%), p35 (0.88), p38 (0.67).
+  - The drills: p30 ($1,200 against $60), p24 (D1 0.0325, D3 0.0323), p8 (42% and 98%), p36 (0.88), p40 (0.67).
   - Kappa in `aieng#e-judge` (0.53) and the z test in `aieng#e-online` (2.31, p = 0.021).
   - The return on investment in `aieng#ps-rollout` ($180,000 of licenses, $900,000 or $300,000 saved) and `aieng#ps-intake` ($120,000).
 
@@ -732,9 +732,9 @@ What the second pass added:
 
 - Two new topics, `aieng#d-live` (a streaming endpoint, cancelling on disconnect, and job states) and `aieng#d-recsys` (recommender design).
 - New follow-ups, notes or code in ten topics: `aieng#r-defend`, `aieng#r-fresh`, `aieng#e-offline`, `aieng#d-stream`, `aieng#d-docs`, `aieng#b-sampling`, `aieng#b-choose`, `aieng#ps-metrics`, `aieng#ps-prompt` and `aieng#a-secure`.
-- Two new drills, p37 (one product for several customers) and p47 (a speech-to-text take-home).
+- Two new drills, p38 (one product for several customers) and p48 (a speech-to-text take-home).
 
-The drill numbers in part 5 are the old ones. From p37 on they moved: old p37 to p45 are now p38 to p46, and old p46 to p49 are now p48 to p51. For example, the booking eval cited as p42 in part 5 is now p43.
+Drill numbers in this file are the numbers the page shows, counted from 1. The review of 2026-12-23 rewrote them that way in parts 5 and 6, which first counted from 0, and part 5 before the two new drills. For example, the booking eval is p44.
 
 ### 6.1 Counts
 
@@ -758,14 +758,14 @@ AI-022 and AI-044 are still not scored, because they record a round with no ques
 | AI-018 | Shallow | Covered | `aieng#r-defend`: BM25 in plain Python, each document scored by its best chunk, the top 3 with a tie rule (tested) | Nothing named |
 | AI-062 | Shallow | Covered | `aieng#ps-prompt`: the "don't explain, just write it" follow-up, and reading for spelling and matching keys | Nothing named |
 | AI-032 | Missing | Covered | `aieng#d-recsys`: the stages, offline tests split by time, recall at k and NDCG (tested), an A/B test, cold start, where an LLM helps | Nothing named |
-| AI-015 | Missing | Covered | `aieng` p47: chunks and a sliding window, partial and final text, a buffer per speaker, diarization, what makes it slow, and the hosted options | No code |
+| AI-015 | Missing | Covered | `aieng` p48: chunks and a sliding window, partial and final text, a buffer per speaker, diarization, what makes it slow, and the hosted options | No code |
 | AI-069 | Shallow | Covered | `aieng#r-fresh`: the follow-up on an ML prediction against a retrieved record (a rule set in advance, structured fields, a person for conflicts) | Nothing named |
 | AI-095 | Shallow | Covered | `aieng#a-secure`: the follow-up on consumer safety (minors, self-harm, limits per account, reports, red-teaming, wrong refusals) | Nothing named |
 | AI-060 | Shallow | Covered | `aieng#d-docs`: the follow-up on video generation on GPUs (a queue with priorities, quotas, cost in GPU seconds, checkpoints, retries under one job id, signed links) | Nothing named |
 | AI-096 | Shallow | Covered | `aieng#d-stream`: the follow-up on a model playground, on top of the streaming design | Nothing named |
 | AI-087 | Shallow | Covered | `aieng#b-sampling`: greedy and beam search in code, with summed log probabilities and division by length (tested) | Nothing named |
 | AI-055 | Shallow | Covered | `aieng#e-offline`: MMLU, GPQA, SWE-bench and HumanEval with what each measures, leaked test questions and crowded top scores | Nothing named |
-| AI-017 | Shallow | Covered | `aieng` p37: shared against custom, settings versioned per customer, pinned releases that move after the customer's test set passes, and when a customer gets its own deployment | Nothing named |
+| AI-017 | Shallow | Covered | `aieng` p38: shared against custom, settings versioned per customer, pinned releases that move after the customer's test set passes, and when a customer gets its own deployment | Nothing named |
 | AI-045 | Shallow | Covered | `aieng#ps-metrics`: the follow-up on a vision for AI, tied to the employer's product | Nothing named |
 | AI-104 | Shallow | Covered | `aieng#ps-metrics`: the follow-up on the skills that matter next, with a reason for each | Nothing named |
 | AI-094 | Shallow | Covered | `aieng#b-choose`: the follow-up on a strategy for a fine-tuning product, starting from OpenAI's shutdown of self-serve fine-tuning | Nothing named |
@@ -775,7 +775,7 @@ AI-022 and AI-044 are still not scored, because they record a round with no ques
 The second pass did not change `aieng#b-lab`, `aieng#b-kv`, `aieng#d-cost` or `aieng#b-transformer`, so these rows stand as in part 5. They matter only for applications to a model lab or an LLM core team. Part 5.3 has a short answer for each.
 
 - **AI-051, LoRA from first principles.** `aieng#b-lab` gives the formula and the count of trained numbers. Not yet: why a low rank is enough, B starting at zero, merging B A into W, and a worked count.
-- **AI-052, quantization with the math.** `aieng#b-lab` and p49 give the memory at 16 and 4 bits. Not yet: why fewer bytes make each token faster, and how a weight maps to an integer with a scale.
+- **AI-052, quantization with the math.** `aieng#b-lab` and p50 give the memory at 16 and 4 bits. Not yet: why fewer bytes make each token faster, and how a weight maps to an integer with a scale.
 - **AI-053, speculative decoding with the theory.** `aieng#b-kv` explains it in words only. Not yet: the acceptance rule, and what sets the speedup.
 - **AI-056, RoPE.** `aieng#b-lab` gives one sentence. Not yet: how the rotation of each pair of dimensions works, and why that gives relative distance.
 - **AI-085, a custom attention mechanism.** `aieng#b-transformer` has standard attention in code and its n squared cost. Not yet: a variant, such as a sliding window, written and its cost worked out.
@@ -789,7 +789,7 @@ The second pass did not change `aieng#b-lab`, `aieng#b-kv`, `aieng#d-cost` or `a
 - **The new facts match their sources (read on 2026-12-23).**
   - **Spend and ramp limits.** The `aieng#d-stream` rows on `enforced_spend_limit_reached` and `ramp_limit_exceeded`, and the rule to raise traffic by at most one step a minute, match https://platform.claude.com/docs/en/api/rate-limits.
   - **The resend rule.** Resending a stream that used structured outputs or strict tools, and not continuing it, matches https://platform.claude.com/docs/en/build-with-claude/streaming.
-  - **OpenAI speech-to-text (p47).**
+  - **OpenAI speech-to-text (p48).**
     - Realtime transcription sends text pieces as speech arrives, and a final transcript for each committed turn.
     - It gives no speaker labels.
     - `whisper-1` shuts down on 2027-02-26.

@@ -237,7 +237,7 @@
           ["Practice copies of HireVue's games", "HireVue says they can't be tried in advance. Read the directions instead [[hv_games_blog]]"],
           ["HireVue at Amazon in the US, and Amazon's software engineer test", "Amazon limits HireVue to some roles in Europe, the Middle East and Africa, and ties the software engineer test to software engineer roles [[amazon_faq]]"],
           ["Leidos's Vervoe interview", "Reported only for Australian graduates [[leidos_au]]. US financial analyst reports describe a group case, and one from March 2026 an Excel question, but no online test [[leidos_us cards]]. Lumen's Vervoe test is a different matter: see the topic \"Vervoe: a skills test that mixes video, writing and code\""],
-          ["Cappfinity's 2026 platform", "Built for developing existing leaders. The release doesn't mention hiring [[cappfinity]]"]
+          ["Cappfinity's 2026 platform", "Built for assessing and developing an organization's leaders. The release doesn't mention hiring [[cappfinity]]"]
         ]
       },
       why: "Tagged Can skip only where a source shows that a test doesn't reach you or doesn't cover the topic.",

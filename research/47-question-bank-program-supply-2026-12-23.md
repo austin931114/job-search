@@ -1,8 +1,8 @@
-# 47. Program, supply chain and behavioral question bank: the site now answers 306 of 335 dated role questions, up from 166, 2026-12-23
+# 47. Program, supply chain and behavioral question bank: the site now answers 316 of 335 dated role questions, up from 166, 2026-12-23
 
 Reported interview questions from 2024 to 2026 were each matched to the study site and scored, for the program, project and supply chain job family: project manager, implementation project manager, program manager, TPM, project controls engineer, scheduler, Procore administrator, procurement buyer and agent, site procurement manager, supply chain specialist, logistics analyst, logistics planning specialist, industrial engineer and data center capacity roles. A separate bank did the same for behavioral rounds at employers other than Amazon. Four fills then changed the site, and each re-scored the rows it addressed. Two of them later ran more passes: four more TPM design prompts, and freight cost analysis.
 
-**Role questions (dated): 166 Covered, 137 Shallow, 32 Missing before; 306 Covered, 20 Shallow, 9 Missing after.** **Behavioral questions (dated, non-Amazon): 78, 38 and 5 before; 100, 18 and 3 after.** The most asked role topic is TPM system design (20 dated rows). The most asked behavioral type is "why this company or role" (12). The owner still needs 13 kinds of real story, listed in [Stories still needed](#73-what-needs-the-owner).
+**Role questions (dated): 166 Covered, 137 Shallow, 32 Missing before; 306 Covered, 20 Shallow, 9 Missing after the fills; 316, 15 and 4 after the review the same day ([section 9](#9-review-2026-12-23)).** **Behavioral questions (dated, non-Amazon): 78, 38 and 5 before; 100, 18 and 3 after the fills; 109, 10 and 2 after the review.** The most asked role topic is TPM system design (20 dated rows). The most asked behavioral type is "why this company or role" (12). The owner still needs 13 kinds of real story, listed in [Stories still needed](#73-what-needs-the-owner).
 
 **To study, you don't need this note. Open [the start page](../site/index.html)** and choose the job and the round. The full report is [reports/Program and supply question bank.md](<../reports/Program and supply question bank.md>).
 
@@ -107,11 +107,12 @@ C/S/M below means Covered, Shallow, Missing.
 | **All role banks** | **335** | **166 / 137 / 32** | **306 / 20 / 9** | **276** | **156 / 96 / 24** | **218 / 48 / 10** |
 | Behavioral | 121 | 78 / 38 / 5 | 100 / 18 / 3 | 75 | 65 / 9 / 1 | not re-scored |
 
+- **After the review ([section 9](#9-review-2026-12-23)):** dated pm-tpm 103 / 0 / 3, controls-dc 54 / 0 / 0, pm-implementation 70 / 12 / 0, procurement-supply-ie 89 / 3 / 1; all role banks 316 / 15 / 4, 94% Covered (pm-tpm 97%, controls-dc 100%, pm-implementation 85%, procurement-supply-ie 96%). Undated 221 / 46 / 9. Behavioral 109 / 10 / 2. All dated rows together 425 / 25 / 6. The table above and the other figures in this section, 2.2 and 2.3 are the fills' figures.
 - **Older controls rows (16):** 13 / 2 / 1 before, 15 / 0 / 1 after.
 - **Share Covered, dated role rows:** 50% before, 91% after. pm-tpm 58% to 93%; controls-dc 54% to 98%; pm-implementation 48% to 79%; procurement-supply-ie 40% to 96%.
 - **Rows moved up, dated:** 140 in all. pm-tpm 38 (36 from Shallow, 2 from Missing); controls-dc 24 (20 and 4); pm-implementation 26 (22 and 4); procurement-supply-ie 52 (39 and 13).
 - **All dated rows, role and behavioral together (456):** 244 / 175 / 37 before, 406 / 38 / 12 after.
-- **Behavioral "after".** `applied-behavioral.md` re-scored question types, not rows: its ten most frequent types are all now Covered. That verdict was applied to each of the 66 rows of those types (44 / 20 / 2 before, 66 / 0 / 0 after). The other 55 rows keep their scores (34 / 18 / 3). New prompts for strengths, ethics and AI use answer 12 of those 55, but they were not re-scored, so the true count is likely higher.
+- **Behavioral "after".** `applied-behavioral.md` re-scored question types, not rows: its ten most frequent types are all now Covered. That verdict was applied to each of the 66 rows of those types (44 / 20 / 2 before, 66 / 0 / 0 after). The other 55 rows keep their scores (34 / 18 / 3). New prompts for strengths, ethics and AI use answer 12 of those 55, but they were not re-scored, so the true count is likely higher. The review re-scored those 12, and all are now Covered (section 9).
 
 ### 2.2 By source type, dated role rows
 
@@ -123,7 +124,7 @@ C/S/M below means Covered, Shallow, Missing.
 | Recruiter or hiring guide | 48 | 16 / 27 / 5 | 43 / 5 / 0 |
 | Other | 1 | 0 / 1 / 0 | 1 / 0 / 0 |
 
-Candidate and vendor rows are now covered about equally: 148 of 161 candidate rows (92%) and 114 of 125 vendor rows (91%). Before the freight and design passes, vendor rows trailed at 82%.
+Candidate and vendor rows are now covered about equally: 148 of 161 candidate rows (92%) and 114 of 125 vendor rows (91%), and after the review 153 of 161 (95%) and 118 of 125 (94%). Before the freight and design passes, vendor rows trailed at 82%.
 
 ### 2.3 By role group, dated role rows
 
@@ -189,7 +190,7 @@ Dated, non-Amazon rows. Story labels are the theme tags in `career-data/intervie
 | 9 | Difficult stakeholder | 4 | 4 / 0 / 0 (Shallow for a pm reader) | Covered | p05 (now pm and dc-capacity, 3 follow-ups); dcc-b14 | None fits. Needed story 5 |
 | 10 | Competing priorities | 4 | 2 / 2 / 0 | Covered | all-b10; dcc-b15 (now pm) | None fits. Needed story 6 |
 
-Also at 4 dated rows each: why leaving (4 / 0 / 0, all-b01), strengths and self-assessment (0 / 4 / 0; new all-b11, pm-s18 and pm-s19, not re-scored), ethics hypotheticals (1 / 2 / 1; new all-b12, not re-scored) and AI use (2 / 2 / 0; new all-b13, not re-scored).
+Also at 4 dated rows each: why leaving (4 / 0 / 0, all-b01), strengths and self-assessment (0 / 4 / 0; new all-b11, pm-s18 and pm-s19), ethics hypotheticals (1 / 2 / 1; new all-b12) and AI use (2 / 2 / 0; new all-b13). The review re-scored these three types: each is now 4 / 0 / 0 (section 9).
 
 **Reach before the work.** Scores use the best prompt anywhere on the site, but a prompt reaches only its roles. A reader on the program manager sheet had no prompt for 26 of the 121 dated rows ([coverage-behavioral][cov-beh] section 4a). The fill tagged 17 prompts and the Amazon employer for more roles, and the second pass added roles to sef-p07 and pm-s15.
 
@@ -236,8 +237,8 @@ Each fill ran `node tools/subject-picks.js`, `node check-data.js` and `node test
 - **Fixed by the review: 12 items.** The Risk Management Framework steps (Prepare was missing; Rev. 2 has seven steps). Who must give an informal change order (the contracting officer). Two texts that disagreed on correcting overbilling. The order of commissioning tests, in two places. Closed-transition transfer switch wording, in three places (it needs both sources live, so it applies on the return to utility). One z value. The arithmetic of one quiz option (fab-13). Which employers publish how they interview. The source of a question named in the pm-s15 tip.
 - **Fixed after the review by the coordinating session: 4 items.** The `pm-forecast` EAC example, its chain and its "Say it in 60 seconds" answer compared a bottom-up figure that included pending change work with earned value forecasts that left it out; all three now compare the same scope, and the answer explains or raises a bottom-up number below the CPI forecast. A worked example in `pm-changes` (an older block, not added today) now shows the CPI that gives its result.
 - **Fixed from another session's fact review: 2 facts, in 6 places.** First, GAO swaps only the known and unknown labels for management reserve and contingency: its management reserve also sits outside the baseline and is for known unknowns within the contract, while its contingency is government money for unknown unknowns (GAO-20-195G). Corrected in the `pm-cost` reserves line and check answer, and in the `pm-forecast` contingency note. Second, scheduling software, not GAO, marks activities with zero or negative total float as critical; GAO warns that with date constraints they can outnumber the activities that drive the finish, and prefers the longest path (GAO-16-89G, Best Practice 6). Corrected in the `pm-p6` critical path paragraph, the critical path term card in `site/data/t/planning.js`, research/38 and the construction note in `research_notes/Industry knowledge for interviews/`.
-- **Listed, not changed: 6 items.** A Microsoft Project default that its source page does not state; claims from a GitLab page that could not be read; a judgment call on an OSHA example; Microsoft Purview data governance, which Microsoft is retiring (maintenance mode until 12 November 2027) and which `pm-techbasics` still names; "invoice" where the FAR clause says "voucher"; and one quiz item's source that was not opened.
-- **Not reviewed:** the later design prompts and the freight pass came after the review; their logs say each number was recomputed and each source opened.
+- **Listed, not changed: 6 items.** A Microsoft Project default that its source page does not state; claims from a GitLab page that could not be read; a judgment call on an OSHA example; Microsoft Purview data governance, which Microsoft is retiring (maintenance mode until 12 November 2027) and which `pm-techbasics` still names; "invoice" where the FAR clause says "voucher"; and one quiz item's source that was not opened. The review of 2026-12-23 settled all six (section 9): Microsoft's "Critical fields" page states the 0-day default; the GitLab page was read and one line corrected; the OSHA points were checked against the standards and an interpretation letter, and corrected; the Purview notice was read (updated 8 December 2026) and the text stands; "voucher" now follows FAR 52.232-5; and pr-22 now cites the ISM ethics guide.
+- **Not reviewed:** the later design prompts and the freight pass came after the review; their logs say each number was recomputed and each source opened. The review of 2026-12-23 (section 9) checked both.
 - **Its checks:** `subject-picks.js` wrote 216 subjects; `check-data.js` reported 60 problems, none in the reviewed files; `serve-test.js` passed 42 of 42.
 
 ## 6. Tag changes by frequency, and the rule for Can skip
@@ -257,22 +258,24 @@ Tags on new items:
 | Supply quiz items | 29 | 20 | 0 |
 | Behavioral prompts | 12 | 9 | 0 |
 
+These are the fills' tags. The review changed 21 tags where the evidence did not fit (rows marked Tag wrong in its [findings](<../research_notes/Program and supply question bank review/findings.md>)); after it, the freight pass's new items are 15 More important (8 blocks, 7 chains) and 4 Less important.
+
 **The rule the gap lists followed** (the notes apply it case by case; they do not state it in one place):
 - **More important:** several dated reports, or a follow-up chain that recurs. Examples: TPM system design (16 reports), cost forecasting (11 reports).
 - **Less important:** 1 or 2 dated reports, vendor lists only with a saved posting that names the topic, or a topic that matters first for one kind of job. Examples: "First, if the job is a data center build program"; design prompts 6 to 9, each reported once.
-- **Tags by role inside one section:** freight comes only from vendor lists, but logistics analyst postings center on it, so `dcc-freight` says More important for logistics analysts and planners and Less important for the other roles in the family.
+- **Tags by role inside one section:** freight comes only from vendor lists, but logistics analyst postings center on it, so `dcc-freight` says More important for logistics analysts and Less important for the other roles in the family. (The fill also named planners; the review moved them to Less important and points them to the late delivery and mode blocks, which hold what the planning posting asks for: root causes of late arrivals, and lead times by lane and mode.)
 - **Can skip:** no dated candidate report, at most one undated or vendor item, no saved posting naming it, or not needed by this owner. Examples: English level for a fluent speaker (Q12); Little's Law with WIP caps and simulation; exchange rate risk; whether to sell or hold excess stock; switching programs and deciding alone (vendor rows only, G17).
 
 **No new item was tagged Can skip.** The Can skip topics were left unbuilt. One exception was raised a step: the gap list suggested Can skip for Bernoulli under a raised floor, but a candidate report asked it, so the supply pass added it as Less important. The Can skip tags set in note 38 are unchanged.
 
 ## 7. Open items
 
-### 7.1 Dated rows still Shallow or Missing (29)
+### 7.1 Dated rows still Shallow or Missing (19 after the review)
+
+The fills left 29. The review of 2026-12-23 (section 9) closed 10 of them: rows 80 and 54 with new Less important blocks in `pm-sense` (a break-even case redone aloud when an input changes, and keeping pace and morale after a launch), and rows 103, 59, C82, P13, P21, P34, P41 and P42, re-scored against the prompts that now target them. None of the 19 left comes from an employer in the tracker (`career-data/data/applications.md`, checked 2026-12-23).
 
 | Bank | Row | Topic | Score | Why still open |
 |---|---|---|---|---|
-| pm-tpm | 80 | Break-even case whose inputs change mid-case | Shallow | No practice in redoing the numbers aloud when an input changes |
-| pm-tpm | 54 | Re-planning after launch, team morale | Shallow | Not addressed |
 | pm-tpm | 15, 30 | Product sense | Missing | Less important, Google and Meta TPM only. Not built; the new program sense section is a different round |
 | pm-tpm | 103, 59 | Behavioral: management, deciding alone | Shallow, Missing | Kept their scores. pm-s15 and a pm-s05 follow-up now target them; not re-scored |
 | pm-tpm | 40 | Behavioral: switching programs | Missing | Can skip, vendor only; the prompt was not written |

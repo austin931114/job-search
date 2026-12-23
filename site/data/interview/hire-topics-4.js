@@ -24,7 +24,7 @@
       },
       more: [
         "**Ask back before you agree to anything.** Who is the client, and what is the requisition number? W2 or C2C, and which benefits come with W2? How long is the contract, and is it contract-to-hire? Are you a direct vendor to the client, or a sub-vendor? How are hours over 40 paid? What are the interview steps and dates?",
-        "**The big Northern Virginia firms work mostly on W2.** Insight Global, TEKsystems, Robert Half, Apex Systems, Randstad Digital, Kforce and others place IT contractors as their own W2 employees, often with weekly pay and benefits after a waiting period. Insight Global, for example, starts benefits on day 31 of an assignment and the 401(k) on day 89. [[insight_consult]] Few firms publish details, so ask each recruiter when medical starts and what it costs.",
+        "**The big IT staffing firms mostly employ their contractors on W2.** Insight Global, Robert Half, Everforth (the parent of Apex Systems) and Kforce say so on their own pages or in their annual reports. [[insight_consult rh_10k efor_10k kforce_10k]] Few publish pay days or benefit waiting periods. Insight Global pays on the Friday after the week you report your hours, starts benefits on day 31 of an assignment and the 401(k) on day 89. [[insight_consult]] So ask each recruiter when you are paid, when medical starts and what it costs. Everforth said on December 22, 2026 that it will stop using its old brand names, so Apex recruiters may soon call themselves Everforth. [[efor_brand]]",
         "**Federal-focused firms often need citizens, and often a clearance.** For anyone without a clearance, commercial contract roles in Reston, Herndon and Tysons are the main route. \"Are you a US citizen? Clearances and Northern Virginia\" covers the rest.",
         "**Check that the recruiter is real.** Compare the email domain with the agency's official site, and be wary of a move to WhatsApp or Telegram. \"What personal data to share, and when\" lists the warning signs."
       ],
@@ -46,7 +46,7 @@
       a: "Yes, this is a good time. I'm a [your title] with [years] years of experience in [the three skills this role names first]. Most recently I [one result, with its number]. I'm open to contract work, including contract-to-hire, for roles like [the kind of role], and I can start [your start date]. [Your two work authorization answers, in one sentence.] Before we talk about rate, could you tell me who the client is, the requisition number, whether it's W2 or corp-to-corp, how long the contract runs, and how many days a week are onsite in Reston? Then I can tell you whether it fits, and give you my rate for that setup.",
       basis: "frame",
       own: "Your own rate for the Reston contract is worked out outside this public site.",
-      s: "vita_sa beeline_dup ier_letter insight_consult"
+      s: "vita_sa beeline_dup ier_letter insight_consult rh_10k efor_10k kforce_10k efor_brand"
     },
     {
       id: "contracts",
@@ -109,7 +109,7 @@
       },
       more: [
         "**Don't count vacation twice.** The factors already include paid leave, because BLS counts paid time off as a benefit. Use either the factor or a reduced count of about 1,920 paid hours, not both.",
-        "**What the agency keeps.** IT staffing firms keep about 25% to 27% of the bill rate as gross margin after payroll costs. Kforce, for example, reported an average bill rate of about $91 an hour and a 26.7% margin in the third quarter of 2026, which implies a markup of roughly 50% to 57% on the worker's pay. [[kforce_10q]]",
+        "**What the agency keeps.** Kforce, a large IT staffing firm, reported that its technology contractors billed about $91 an hour in the third quarter of 2026, and that it kept 26.7% of that revenue after pay, payroll taxes and some benefits. [[kforce_10q]] If those costs are 10% to 15% of pay, the markup on the worker's pay is roughly 50% to 57%. That is an estimate from one firm's figures, not a number Kforce gives.",
         "**Public rate caps.** Virginia's state IT contract publishes maximum bill rates by role and region. In Northern Virginia the cap for a level 2 AI engineer is $123.16 an hour, and for a level 2 data scientist $114.18. After a 40% to 60% markup, that leaves roughly $71 to $88 an hour of W2 pay, and actual bill rates are often below the caps. [[vita_rate]]",
         "**Say the rate as a range tied to the tax type.** \"For this role I'm looking at $88 to $95 an hour on W2, depending on benefits and paid time off. What range does the client have?\" Then confirm the rate in writing before you confirm the right to represent, because the submitted rate is hard to raise later.",
         "**Don't give your current salary.** Your target rate is what matters. Virginia bars employers from seeking pay history; whether that binds staffing agencies has not been confirmed. \"Virginia's pay rules: posted ranges and no salary history\" has the law."
@@ -138,7 +138,7 @@
       imp: "less",
       title: "Contract-to-hire: the conversion",
       terms: ["contract-to-hire"],
-      what: "In contract-to-hire, you start as the agency's contractor, and the client may later hire you as its own employee. The client then owes the agency a conversion fee that usually shrinks to zero after a set period. Virginia's state IT contract sets the fee at 20% of first-year salary in the first 30 days, falling in steps to 0% after 180 days. [[vita_conv]] A recruiting firm's 2026 guide puts typical private fees at 15% to 25% of first-year salary, waived after about 1,000 to 1,040 billed hours, with six-month contracts and 90-day extensions common. [[leon_c2h]] No current data shows how often contractors actually convert.",
+      what: "In contract-to-hire, you start as the agency's contractor, and the client may later hire you as its own employee. The client then owes the agency a conversion fee that usually shrinks to zero after a set period. Virginia's state IT contract sets the fee at 20% of first-year salary in the first 30 days, falling in steps to 0% after 180 days. [[vita_conv]] Published agency terms are similar: Insight Global's pricing for an Iowa state contract starts at 23% and reaches zero at 960 billed hours, and KORE1's October 2026 terms start at 20% and end after 1,040 hours. [[ig_iowa kore1_terms]] Arizona's state program ends the fee after 640 hours, and some agencies charge none. [[az_conv]] One recruiting firm's 2026 guide adds that six-month contracts are a common pattern; no second source confirms that. [[leon_c2h]] No current data shows how often contractors actually convert.",
       table: {
         head: ["Ask", "Why"],
         rows: [
@@ -167,7 +167,7 @@
       q: "\"This one is contract-to-hire. Any questions about that?\"",
       a: "Yes, a few, because it changes how I think about the rate. How long is the contract period before the client decides, and is that written into the agreement? Is there a conversion fee, and when does it end? If they convert me, what salary band and benefits does the full-time job have, and is the level set now or at conversion? What happens if they decide not to convert: an extension, the end, or a move to another client? And while I'm on the contract, when do medical and the 401(k) start? With those answers I can compare the hourly rate with the full-time offer on the same basis.",
       basis: "sample",
-      s: "vita_conv leon_c2h insight_consult"
+      s: "vita_conv ig_iowa kore1_terms az_conv leon_c2h insight_consult"
     },
     {
       id: "rtr",
@@ -175,13 +175,13 @@
       imp: "more",
       title: "The right to represent, and duplicate submissions",
       terms: ["right-to-represent", "duplicate-submission"],
-      what: "A right to represent (RTR) is your written permission for one agency to submit you to one named client for one named job. A good one names the end client, the job title or requisition number, the rate and tax type, and an end date. Virginia's state IT program asks suppliers to upload one with each candidate. [[vita_sa]] One recruiting firm says that an RTR for one position usually lasts 30 to 90 days, and calls a broad RTR that covers many roles for 6 to 12 months the risky kind. [[leon_rtr]] If two agencies submit you to the same job, client systems often catch it by matching your name with your email, phone or other details, and many clients then reject you rather than settle a fee dispute. [[workday_dup beeline_dup leon_dup]]",
+      what: "A right to represent (RTR) is your written permission for one agency to submit you to one named client for one named job. A good one names the end client, the job title or requisition number, the rate and tax type, and an end date. Virginia's state IT program asks suppliers to upload one with each candidate. [[vita_sa]] Public program forms, such as Michigan's, ask only for the job's posting number and your yes, and an email reply is enough [[mi_rtr]], so the client, the rate and the end date are there only if you ask for them. One recruiting firm says that an RTR for one position usually lasts 30 to 90 days, and calls a broad RTR that covers many roles for 6 to 12 months the risky kind. [[leon_rtr]] If two agencies submit you to the same job, client systems often catch it by matching your name with your email, phone or other details [[workday_dup beeline_dup]], and, by one recruiting firm's account, many clients then reject you rather than settle a fee dispute. [[leon_dup]]",
       table: {
         head: ["Before you reply \"I confirm\"", "Why"],
         rows: [
           ["The client name and the requisition number are filled in", "You can't avoid a duplicate you can't see"],
           ["The rate and tax type match what you agreed", "The rate in the RTR is usually the rate submitted"],
-          ["There is an end date", "30 to 90 days for one job is normal"],
+          ["There is an end date", "Recruiting firms describe 30 to 90 days, or until the job closes"],
           ["It covers one job, not all roles at the client", "A broad RTR blocks you for months"],
           ["Nothing sensitive is requested with it", "An RTR needs no SSN, ID or bank details"]
         ]
@@ -189,7 +189,7 @@
       more: [
         "**A typical RTR email.** \"I give the agency the exclusive right to submit my resume to the client named here, for this position and requisition, at this rate on W2. This covers only this position for 30 days, or until it is filled or closed. I have not applied to this position directly or through another agency.\" You reply that you confirm, or you sign a form.",
         "**Exclusivity limits one job only.** You can still work with other agencies on other jobs and other clients.",
-        "**Who owns you when two agencies submit.** Usually the first complete, timestamped submission backed by an RTR, but each client's contract and system decide. [[leon_dup]] If you applied to the employer directly, tell every agency before they submit you."
+        "**Who owns you when two agencies submit.** By one recruiting firm's account, usually the first complete, timestamped submission backed by an RTR, but each client's contract and system decide. [[leon_dup]] If you applied to the employer directly, tell every agency before they submit you."
       ],
       breaks: [
         "Confirming an RTR with the client left blank.",
@@ -207,14 +207,14 @@
       q: "A recruiter sends an RTR email for a role at \"a leading company in Reston\", with no requisition number. What do you reply?",
       a: "Thanks for sending this, and I'm interested in the role. Before I confirm, could you add three things to the email? First, the client's name and the requisition number, so I can make sure no one else has submitted me to the same job. Second, the rate we discussed, $90 an hour on W2, so the submission matches what we agreed. Third, an end date: 30 days for this one position works for me. Once those are in, I'll reply with my confirmation right away. And once I know the client, I'll also tell you if I've ever applied there directly, so we avoid a duplicate.",
       basis: "sample",
-      s: "vita_sa leon_rtr workday_dup beeline_dup leon_dup"
+      s: "vita_sa mi_rtr leon_rtr workday_dup beeline_dup leon_dup"
     },
     {
       id: "pii",
       group: "agency",
       imp: "more",
       title: "What personal data to share, and when",
-      what: "Before an offer, a real agency needs your resume, contact details, a yes or no on work authorization and sponsorship, your rate, your availability and interview times. Some client systems also want a partial identifier for duplicate checks. Your full Social Security number, full date of birth, ID copies and bank details belong to onboarding, after you accept an offer, through the agency's secure portal. JPMorgan Chase's process for contractors, for example, collects the full date of birth and Social Security number only after the offer is accepted. [[jpmc]] Job scams are large and growing: the FBI logged 24,688 employment scam complaints with $362.9 million in losses in 2025, up from 20,044 and $264.2 million in 2024. [[ic3_2025]]",
+      what: "Before an offer, a real agency needs your resume, contact details, a yes or no on work authorization and sponsorship, your rate, your availability and interview times. Some client systems also want a partial identifier for duplicate checks. Your full Social Security number, full date of birth, ID copies and bank details belong to onboarding, after you accept an offer, through the agency's secure portal. JPMorgan Chase's onboarding form for contractors, for example, asks for the full date of birth and Social Security number, and the agency files it after the offer is accepted. [[jpmc]] Job scams are large and growing: the FBI logged 24,688 employment scam complaints with $362.9 million in losses in 2025, up from 20,044 and $264.2 million in 2024. [[ic3_2025]]",
       table: {
         head: ["Step", "Share", "Don't share yet"],
         rows: [
@@ -226,7 +226,7 @@
         ]
       },
       more: [
-        "**Red flags of a fake recruiter.** An email domain that isn't the agency's, or a lookalike; a move to WhatsApp, Telegram or text; an offer without a real interview; any fee, equipment purchase or check to deposit; a request for an SSN, bank data or ID copies before an offer; a recruiter who can't describe the role; pressure to act today. [[ftc_scam kforce_fraud]]",
+        "**Red flags of a fake recruiter.** An email domain that isn't the agency's, or a lookalike; a move to WhatsApp, Telegram or text; an offer without a real interview; any fee, equipment purchase or check to deposit; a request for your SSN, bank data or ID copies by email, text or chat, or before an offer anywhere but the agency's own secure portal; a recruiter who can't describe the role; pressure to act today. [[ftc_scam kforce_fraud]]",
         "**Why clients check faces now.** The FBI has warned about North Korean IT workers using stolen identities to get remote jobs, so camera-on interviews and identity checks are increasingly normal. [[ic3_nk]]",
         "**A copy of your green card, passport or other ID before an offer.** An agency should not ask for one. Say: \"I'm authorized to work in the US. I'll complete Form I-9 with my choice of documents after I accept an offer.\" [[ier_letter]] A request to email or text an image of your ID before an offer is a warning sign twice over: it is not how Form I-9 works, and it is what scammers ask for."
       ],

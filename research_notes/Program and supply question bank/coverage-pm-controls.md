@@ -502,7 +502,7 @@ Ordered by the number of counted reports or rows that ask the topic and score Sh
 - Where:
   - New prompts in `behavioral.js`: `pm-s13` (your leadership or management style), `pm-s14` (a teammate who underperformed or hurt morale), `pm-s15` (people who resisted a change, or doubted your expertise).
   - A new block in pm-stakeholders, after "Influence without authority and team conflict": one person, not a team (underperformance, morale, resistance, trust).
-- Follow-up chain: only one report gives an order. C83 asks your favorite and least favorite kinds of project, then your management style. Inferred, not reported: what you said to the person first; when you brought in their manager; what changed afterward.
+- Follow-up chain: no report gives an order. C83 asks your favorite and least favorite kinds of project and your management style together, in one snippet that shows no order (corrected by the review of 2026-12-23). Inferred, not reported: what you said to the person first; when you brought in their manager; what changed afterward.
 
 ### G5. P6 in the tool, and controls tools (More important for scheduler and controls jobs)
 - Reports: 6 candidate (C12, C19, C40, C41, C42, C43) and 1 recruiter row (R30). 7 Shallow.

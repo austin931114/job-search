@@ -2,7 +2,7 @@
 
 Card: `career-data/interview-prep/quest-analytics-product-operations-manager.md`. Notes: `research_notes/Employer cards Onebrief to vCluster/quest-analytics.md`.
 Tracker match: row #200 (Product Operations Manager, score 3.4, Applied 2026-12-23) matches the live posting, Lever job 2e79439f-d92b-4977-aaad-76c1844df445, read 2026-12-23: still open, workplace type Remote with Overland Park, KS as the Lever location, created 2026-12-11, no pay posted; the application form, read the same day, requires in-person attendance in Overland Park for interviews, orientation and quarterly meetings.
-Counts: 32 facts checked, 2 wrong, 2 fixed, 8 could not be re-read.
+Counts: 34 facts checked, 4 wrong, 4 fixed, 8 could not be re-read.
 Evidence strength: Medium to Medium: the posting prints the six steps, which carries the rating; Glassdoor has 18 Quest reports (4 from 2025 or 2026), not 5, but none could be re-read through a search summary, and the only product-team loop is from 2020.
 
 Method note: Glassdoor pages were first read directly on 2026-12-23. After the coordinator's rule of the same day, no Glassdoor page was read again, and the web search budget ran out before any Quest review could be re-checked through a search summary. Every Quest Glassdoor fact in the card and notes now carries "not re-read". The eCFR text was read through the official eCFR API, not a blocked page.
@@ -41,6 +41,8 @@ Method note: Glassdoor pages were first read directly on 2026-12-23. After the c
 | 30 | No report describes a values rubric | [16] | not re-read: blocked | none |
 | 31 | Legitimacy High Confidence | report 200, section G | right | none |
 | 32 | Tracker #200, 3.4, Applied 2026-12-23 | [3] | right | none |
+| 33 | Notes: a posting quote on operational discipline "without unnecessary complexity" | [1] | wrong | the posting speaks of structure without needless processes or bureaucracy; the notes now paraphrase it |
+| 34 | Notes: WSJF, MoSCoW and NPV are missing from the site | [19] [20], checked 2026-12-23 | partly wrong | only RICE is missing; the notes now say where the other three are, as the card already did |
 
 Public repository fixes: the application row and `quest-analytics.md` no longer spell out which statuses the form accepts; both now say only that the form asks about work authorization; the salary figure the form took is referred to "check the tracker note"; the CPO is not named; quotes cut to one per source in the card and notes. Report 200 (off-limits to reviewers) still contains owner form answers, including a salary figure; left for the owner.
 Study list fixes: added `hire-pay` as More important (pay not posted, the form took a figure), linked by its title in the 15-minute version; the notes' study list gained `ind-health`, `hire-pay` and `ai-biz` to match the card; the checker finds every subject id and sheet id.
