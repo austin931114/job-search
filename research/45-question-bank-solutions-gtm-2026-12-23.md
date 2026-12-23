@@ -442,6 +442,7 @@ A review on the same day tried to prove this note's site changes wrong. Its [fin
   - SE-42 (Wi-Fi 7) stays Missing.
 - **Where the follow-ups show.** 90 of the 91 topics with new follow-ups were already in a subject's Read; the design round (`se#t-design`) is now in the Read of "Solutions engineer interviews, round by round".
   - The More important new parts of "APIs and integrations" and "SQL and scripting" sat only under "More, if there is time". Three follow-up chain sections for the solutions role now carry them, and the study sheets count them: "Follow-up chains: API keys and directory sign-in", "Follow-up chains: webhooks" and "Follow-up chains: date windows in SQL".
+- **Follow-up check.** Later the same day the review checked 52 more claims, all against live sources: the last edits of the session "Verify solutions, sales, and GTM prep" (the customer success cards and Vultr's forward deployed engineer job, which is a 24/7 shift job) and 20 of the second review's site fixes drawn at random. 18 of the 20 fixes were right as applied. The 7 claims that were partly right or outdated are fixed, among them the Shopify partner architect card, a pipeline coverage definition left in the analyst guide, and Kin's card, which still said SQL was required.
 
 ## Sources
 

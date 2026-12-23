@@ -26,6 +26,8 @@ So 71 claims were wrong, outdated or partly right, and all 71 are fixed. The 5 g
 
 Coverage: of 30 rows re-scored (15 Covered from the start, 15 turned Covered by the fixes), 28 hold as Covered. SE-17 and FD-49 were Shallow on a strict reading and got one follow-up each (checker G). FD-65, React build practice, was the last Shallow row: it is Covered now by the exercise "A chat page in React: send, wait, then stream the answer" (L-26). SE-42, Wi-Fi 7 for a wireless seller, stays Missing, as the brief allowed.
 
+A follow-up check later on 2026-12-23 checked 52 more claims: the last edits of the session "Verify solutions, sales, and GTM prep" (the customer success cards and Vultr's forward deployed engineer job) and 20 of the second review's site fixes drawn at random. 45 were Correct, 6 partly right and 1 outdated, and all 7 are fixed; 18 of the 20 sampled fixes were right as applied. See "Follow-up check of 2026-12-23" below.
+
 ## Lead reviewer rows
 
 | # | Claim | File:line | Source | Verdict | Fix |
