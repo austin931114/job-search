@@ -159,7 +159,7 @@
 
     { id: "window", group: "sql", imp: "more", title: "Window functions",
       what: "They calculate over a group of rows but keep every row. Use them for \"the latest per customer\" and \"compared with the row before\". [[pg_win]]",
-      why: "More important since 2026-12-23. Support candidates at two vendors reported window function questions, and the timed SQL screens that support and data support roles report usually include ranking or \"latest per group\" tasks.",
+      why: "More important since 2026-12-23: two reported support interview rounds asked about window functions, one of them with `rank` and `dense_rank`, and SQL is the most reported database subject for support roles, with 17 reported questions from 2024 to 2026.",
       ex: { label: "The newest order of each customer (tested)",
         code: "select customer_id, id, amount\nfrom (\n  select o.*, row_number() over\n    (partition by customer_id\n     order by created_at desc) as rn\n  from orders o\n) t\nwhere rn = 1;",
         note: "You can't write `where row_number() ... = 1` directly, because window functions run after `WHERE`. That's why there is an outer query. [[pg_win]]" },
@@ -240,7 +240,7 @@
 
     { id: "mongo", group: "engines", imp: "less", title: "MongoDB: replica sets, indexes and Atlas",
       what: "MongoDB stores documents. A replica set is one primary and its copies, which elect a new primary if it fails. Indexes and `explain` work much as in a relational database. Sharding splits a collection over several replica sets by a shard key. Atlas is MongoDB's cloud service, which runs all of this for you. [[mg_elec mg_plan mg_shard]]",
-      why: "Less important unless the employer makes MongoDB: the two reported questions, on Atlas and on indexes, came from MongoDB itself.",
+      why: "Less important unless the employer makes MongoDB: the reported questions on Atlas and on indexes came from interviews at MongoDB itself.",
       table: { head: ["Problem", "Where to look", "What it usually is"],
         rows: [
           ["The app can't connect to Atlas", "The project's IP access list [[mg_atlasip]]", "The app's address isn't on it. Atlas accepts connections only from addresses or CIDR ranges on the list"],

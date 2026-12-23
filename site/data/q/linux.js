@@ -2025,5 +2025,147 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "linux-interview:lin-67"
     ]
+  },
+  // Added 2026-12-23: Linux internals that SRE and production engineer screens ask.
+  {
+    "id": "lin-68", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "more", "devops": "more" },
+    "q": "A developer says their program handles every signal cleanly. Which two signals can no program catch, block or ignore?",
+    "o": ["SIGKILL and SIGSTOP", "SIGTERM and SIGINT", "SIGHUP and SIGQUIT", "SIGSEGV and SIGCHLD"],
+    "a": [0],
+    "e": "SIGKILL ends the process and SIGSTOP pauses it, and the kernel does both without asking the program. That is why `kill -9` works when `kill` does not, and why the program can't clean up after it.",
+    "w": ["", "Both can be caught. SIGTERM is the polite stop that services should handle.", "Both can be caught or ignored. `nohup` ignores SIGHUP.", "Both can be caught. Crash reporters catch SIGSEGV, and many daemons ignore SIGCHLD."],
+    "s": "https://man7.org/linux/man-pages/man7/signal.7.html",
+    "from": ["linux-bank-2026-12-23:lin-68"]
+  },
+  {
+    "id": "lin-69", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "more" },
+    "q": "A process blocks SIGTERM for two seconds while it writes a record. A SIGTERM arrives during that time. What happens?",
+    "o": ["The signal waits as pending and arrives when the process unblocks it", "The signal is lost", "The kernel sends SIGKILL instead", "The process ends at once anyway"],
+    "a": [0],
+    "e": "Blocking delays a signal, it does not throw it away. An ignored signal is the one that is thrown away. Each thread keeps its own set of blocked signals, its signal mask.",
+    "w": ["", "That is what happens to an ignored signal, not a blocked one.", "The kernel never swaps one signal for another.", "A blocked signal is not delivered until it is unblocked."],
+    "s": "https://man7.org/linux/man-pages/man7/signal.7.html",
+    "from": ["linux-bank-2026-12-23:lin-69"]
+  },
+  {
+    "id": "lin-70", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "more", "devops": "more" },
+    "q": "Why does a job started with `nohup ./job.sh &` keep running after the SSH session ends?",
+    "o": ["nohup starts it with SIGHUP ignored, and an ignored signal stays ignored after exec", "nohup moves the job into a tmux session", "nohup makes PID 1 its parent at once", "nohup protects it from SIGKILL"],
+    "a": [0],
+    "e": "When the SSH session ends, the shell sends SIGHUP to its jobs. nohup sets SIGHUP to ignored and then runs the command, and exec keeps ignored signals ignored. Output goes to `nohup.out` if it would go to the terminal.",
+    "w": ["", "nohup has nothing to do with tmux. tmux keeps a whole session alive in its own server process.", "The parent stays the same until the shell ends.", "Nothing protects a process from SIGKILL."],
+    "s": "https://man7.org/linux/man-pages/man1/nohup.1.html",
+    "from": ["linux-bank-2026-12-23:lin-70"]
+  },
+  {
+    "id": "lin-71", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "more" },
+    "q": "A program opens a log file, then calls fork. Parent and child both write to the file. What happens to the position in the file?",
+    "o": ["They share one position, so each write lands after the last one from either process", "Each has its own position, so they overwrite each other", "fork closes the file in the child", "The child can only read the file"],
+    "a": [0],
+    "e": "The child's descriptors point to the same open file description as the parent's, and that is where the position lives. Two processes that call `open` on their own get separate positions instead.",
+    "w": ["", "That happens when two processes open the file separately, without O_APPEND.", "fork keeps all open descriptors in the child.", "The child gets the same mode as the parent."],
+    "s": "https://man7.org/linux/man-pages/man2/fork.2.html",
+    "from": ["linux-bank-2026-12-23:lin-71"]
+  },
+  {
+    "id": "lin-72", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "more" },
+    "q": "A start script ends with `exec python3 app.py`. After that line, what is still the same as in the script?",
+    "o": ["The PID, and the open file descriptors that are not marked close-on-exec", "The memory and the code of the shell", "The signal handlers that the script set with trap", "Nothing: a new process with a new PID starts"],
+    "a": [0],
+    "e": "exec replaces the program in the same process. The PID stays, so a supervisor still sees the same process, and open descriptors such as stdout stay. Handlers are reset to the default, because their code is gone; ignored signals stay ignored.",
+    "w": ["", "Code, data and stack are replaced by the new program.", "Caught signals go back to their default action after exec.", "That is what fork does. exec keeps the PID."],
+    "s": "https://man7.org/linux/man-pages/man2/execve.2.html",
+    "from": ["linux-bank-2026-12-23:lin-72"]
+  },
+  {
+    "id": "lin-73", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "more", "devops": "more" },
+    "q": "A folder has no `.log` files. A bash script with default settings runs `rm *.log`. What does `rm` receive?",
+    "o": ["The text `*.log` itself, so it says that this file does not exist", "No arguments at all", "Every file in the folder", "Nothing, because bash stops the script with an error first"],
+    "a": [0],
+    "e": "The shell, not `rm`, expands the star. When nothing matches and the option `nullglob` is off, bash leaves the word as it is. So scripts should check that files exist, or set `nullglob`.",
+    "w": ["", "That happens only with `shopt -s nullglob`.", "`*.log` matches only names that end in `.log`.", "Bash runs the command. Only the option `failglob` turns this into an error."],
+    "s": "https://man7.org/linux/man-pages/man1/bash.1.html",
+    "from": ["linux-bank-2026-12-23:lin-73"]
+  },
+  {
+    "id": "lin-74", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "more" },
+    "q": "This is a later line of `vmstat 1` on a slow server with 4 CPUs. What is the best next step?",
+    "x": " r  b   swpd   free   buff  cache   si   so    bi    bo    in     cs us sy id wa st\n12  0      0 912340  20432 5210340  0    0    10    40  9100  98000  9 61 30  0  0",
+    "o": ["Find which process switches the most, with `pidstat -w 1`", "Add swap, because memory is short", "Check the disk with `iostat`, because I/O is the problem", "Do nothing, because 30 percent idle is fine"],
+    "a": [0],
+    "e": "The CPUs spend 61 percent in the kernel (`sy`) and only 9 percent on programs (`us`), with 98,000 context switches a second and 12 runnable tasks. Many threads are waking each other or making tiny system calls. `pidstat -w` finds the process, and `strace -c -p PID` shows its calls.",
+    "w": ["", "`si` and `so` are 0, and `swpd` is 0, so there is no swapping.", "`b` is 0, `wa` is 0 and `bi` and `bo` are small, so the disk is not the problem.", "A queue of 12 on 4 CPUs, mostly kernel time, is not fine."],
+    "s": "https://man7.org/linux/man-pages/man8/vmstat.8.html",
+    "from": ["linux-bank-2026-12-23:lin-74"]
+  },
+  {
+    "id": "lin-75", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "more", "devops": "more" },
+    "q": "During an incident you run `vmstat 5`. The first line shows `wa` 1, and the next lines show `wa` 45. Which numbers describe the server now?",
+    "o": ["The later lines. The first line is an average since the boot", "The first line. The later lines are estimates", "Neither. vmstat mixes the two", "The first line, because it covers more time"],
+    "a": [0],
+    "e": "vmstat's first report averages everything since the last boot. Each later line covers only the 5 seconds before it. iostat does the same, and `iostat -y` leaves the first report out.",
+    "w": ["", "The later lines are measured, not estimated.", "Each line is its own interval.", "An average over days hides what is happening now."],
+    "s": "https://man7.org/linux/man-pages/man8/vmstat.8.html",
+    "from": ["linux-bank-2026-12-23:lin-75"]
+  },
+  {
+    "id": "lin-76", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "more", "devops": "more" },
+    "q": "After a deploy, one server still answers with the old version. `ls -l /proc/4120/exe` ends with `(deleted)`. What does that mean?",
+    "o": ["The process still runs the old program file, which was removed or replaced on disk", "The process has ended and is a zombie", "The new program file is damaged", "The process can no longer reach its working folder"],
+    "a": [0],
+    "e": "The kernel adds `(deleted)` when the file a process started from is gone. The old code is still in memory, so the process keeps running it until it is restarted.",
+    "w": ["", "A zombie runs no code at all. This process is answering requests.", "The link points to the old file, so it says nothing about the new one.", "That would be the link `/proc/PID/cwd`, not `exe`."],
+    "s": "https://man7.org/linux/man-pages/man5/proc_pid_exe.5.html",
+    "from": ["linux-bank-2026-12-23:lin-76"]
+  },
+  {
+    "id": "lin-77", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "more" },
+    "q": "A daemon starts many children and never calls `wait`, yet it leaves no zombies. What is the most likely reason?",
+    "o": ["It set SIGCHLD to be ignored, so the kernel removes ended children at once", "Its children all end with SIGKILL", "cron removes zombies every minute", "The kernel removes zombies after 60 seconds"],
+    "a": [0],
+    "e": "A zombie waits for its parent to read its exit status. If the parent sets SIGCHLD to SIG_IGN, or uses the flag SA_NOCLDWAIT, the kernel does not keep ended children. Otherwise they stay as zombies until the parent waits or ends.",
+    "w": ["", "How a child ends does not matter. Every ended child waits for its parent.", "cron can't remove zombies. Only the parent, or a new parent, can.", "The kernel keeps zombies until they are collected."],
+    "s": "https://man7.org/linux/man-pages/man2/wait.2.html",
+    "from": ["linux-bank-2026-12-23:lin-77"]
+  },
+  {
+    "id": "lin-78", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "less" },
+    "q": "A volume group is full. You want to shrink a logical volume that holds an XFS file system, to free space for another one. What is the honest answer?",
+    "o": ["XFS can grow but in practice not shrink. Copy the data to a new, smaller volume instead", "`lvreduce -r` shrinks it while it is mounted", "`resize2fs` shrinks it", "Unmount it, and `xfs_growfs` shrinks it"],
+    "a": [0],
+    "e": "xfs_growfs grows a mounted XFS file system, and shrinking is only implemented in a very limited form. ext4 can shrink, but only when it is not mounted, with `resize2fs` or `lvreduce -r`.",
+    "w": ["", "lvreduce can't shrink XFS, and without a smaller file system it would cut off data.", "resize2fs is for ext2, ext3 and ext4.", "xfs_growfs needs the file system mounted, and it grows it."],
+    "s": "https://man7.org/linux/man-pages/man8/xfs_growfs.8.html",
+    "from": ["linux-bank-2026-12-23:lin-78"]
+  },
+  {
+    "id": "lin-79", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "less" },
+    "q": "An instance boots with UEFI Secure Boot switched on. What does the firmware do with a boot loader that is not signed with a trusted key?",
+    "o": ["It refuses to run it", "It runs it and writes a warning", "It asks for the root password", "It starts it in rescue mode"],
+    "a": [0],
+    "e": "Secure Boot runs only boot software signed with keys stored in the firmware. That stops changed or unknown code in the boot chain. On EC2 it needs the boot mode `uefi`.",
+    "w": ["", "Warning and going on would defeat the purpose.", "The firmware knows nothing about Linux passwords.", "Rescue mode is a systemd target, long after the firmware."],
+    "s": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/uefi-secure-boot.html",
+    "from": ["linux-bank-2026-12-23:lin-79"]
+  },
+  {
+    "id": "lin-80", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "less" },
+    "q": "A database vendor asks you to set `vm.swappiness=1`. What does that do?",
+    "o": ["The kernel strongly prefers dropping file cache to swapping out program memory", "It turns swap off", "It limits swap to 1 percent of the disk", "It makes the kernel swap once a second"],
+    "a": [0],
+    "e": "Swappiness, from 0 to 200, says how costly swapping is compared with dropping file cache. The default is 60. A low value keeps the database's memory in RAM, but swap is still there as a last reserve.",
+    "w": ["", "Swap stays on. `swapoff` turns it off.", "It is a weight, not a size.", "It is a weight, not a timer."],
+    "s": "https://docs.kernel.org/admin-guide/sysctl/vm.html",
+    "from": ["linux-bank-2026-12-23:lin-80"]
+  },
+  {
+    "id": "lin-81", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "more", "devops": "more" },
+    "q": "In a big folder, `ls` is instant, but `ls -l` takes 30 seconds. `ls -n` is instant too. What is slow?",
+    "o": ["Turning user and group numbers into names, for example in a directory service such as LDAP", "Reading the folder entries", "The disk", "The terminal"],
+    "a": [0],
+    "e": "`ls -l` asks for the owner of each file as a number and then looks the name up. `ls -n` prints the numbers and skips the lookup. If it is fast, the user and group lookups are slow, often a network directory.",
+    "w": ["", "Plain `ls` reads the same entries and is fast.", "`ls -n` reads the same details from the disk and is fast.", "All three print to the same terminal."],
+    "s": "https://man7.org/linux/man-pages/man3/getpwnam.3.html",
+    "from": ["linux-bank-2026-12-23:lin-81"]
   }
 ]);

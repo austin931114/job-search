@@ -1315,7 +1315,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cosine similarity"
     ],
     "short": "A list of numbers, called a vector, that represents the meaning of a piece of text or an image, so that similar meanings get nearby vectors.",
-    "more": "An embedding model, such as Amazon Titan Text Embeddings, turns each chunk of text into a vector of fixed length, for example 1,024 numbers. The distance between two vectors measures how close their meanings are.",
+    "more": "An embedding model, such as Amazon Titan Text Embeddings, turns each chunk of text into a vector of fixed length, for example 1,024 numbers (Titan's default as of December 2026). The distance between two vectors measures how close their meanings are.",
     "ex": "A question about a forgotten password and an article titled Cannot sign in share no words, but their vectors are close, so semantic search finds the article.",
     "vs": "An embedding describes one input; it is not a copy of the model weights. A token is a piece of text; an embedding is a vector for meaning.",
     "test": "Embeddings power semantic search and RAG: documents and the query are embedded with the same model and compared by vector distance.",
@@ -1349,7 +1349,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "from": "data-ai-prep:embedding",
         "term": "Embedding",
         "short": "A vector of floating-point numbers that represents text so that related texts are close together.",
-        "more": "Small distance means high relatedness. Embeddings power search, clustering, recommendations, and classification. OpenAI recommends cosine similarity; its embeddings have unit length, so a dot product gives the same value, and cosine similarity and Euclidean distance rank matches in the same order. text-embedding-3-small returns 1,536 dimensions by default.",
+        "more": "Small distance means high relatedness. Embeddings power search, clustering, recommendations, and classification. OpenAI recommends cosine similarity; its embeddings have unit length, so a dot product gives the same value, and cosine similarity and Euclidean distance rank matches in the same order. text-embedding-3-small returns 1,536 dimensions by default (as of December 2026).",
         "ex": "The chunk 'Late payment fee is $25' and the question 'How much if I pay late?' get nearby vectors even though they share few words.",
         "vs": "Keyword (BM25) matching: needs the same terms. Embeddings match meaning.",
         "test": "Say that a high cosine score is not the probability that a chunk is relevant, so retrieval still needs evaluation."
@@ -1367,7 +1367,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "vector index"
     ],
     "short": "A data store that holds embeddings and quickly finds the ones nearest to a query vector, which is how RAG finds relevant passages.",
-    "more": "It keeps each vector with its source text and metadata. Amazon Bedrock Knowledge Bases can use Amazon OpenSearch Serverless, Amazon S3 Vectors, Aurora PostgreSQL and others as the vector store.",
+    "more": "It keeps each vector with its source text and metadata. As of December 2026, Amazon Bedrock Knowledge Bases can use Amazon OpenSearch Serverless, Amazon S3 Vectors, Aurora PostgreSQL and others as the vector store.",
     "ex": "A knowledge base holds 50,000 policy chunks as vectors. A question is embedded, and the vector store returns the five closest chunks in milliseconds.",
     "vs": "A relational database finds rows by exact values or ranges. A vector database finds items by similarity of meaning.",
     "test": "A vector database stores and searches embeddings for RAG. It is not a safety feature or a training service; Guardrails and SageMaker AI do those jobs.",
