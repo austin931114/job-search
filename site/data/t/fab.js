@@ -390,7 +390,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "control charts"
     ],
     "short": "Lines on a control chart, usually 3 standard deviations from the mean, that show whether a process is stable.",
-    "more": "They come from the process data. A point beyond 3 sigma signals a possible special cause; with that rule alone, a stable process gives a false alarm about once in 371 points.",
+    "more": "They come from the process data. A point beyond 3 sigma signals a possible special cause; with that rule alone, a stable process gives a false alarm about once in 370 points.",
     "ex": "Film thickness is inside its specification but beyond the upper control limit: look for what changed.",
     "vs": "Specification limits come from the customer and say whether the product works; control limits say whether the process changed.",
     "test": "Never widen the control limits to hide a point.",

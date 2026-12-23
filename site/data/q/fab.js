@@ -346,7 +346,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Control limits come from the process and show whether it is stable; specification limits come from the customer. A point beyond 3 sigma signals a possible special cause, so follow the reaction plan and look for what changed. With that rule alone, a stable process gives a false alarm about once in 371 points.",
+    "e": "Control limits come from the process and show whether it is stable; specification limits come from the customer. A point beyond 3 sigma signals a possible special cause, so follow the reaction plan and look for what changed. With that rule alone, a stable process gives a false alarm about once in 370 points.",
     "w": [
       "Specification limits say whether the part works. Control limits say whether the process changed, and this point says it may have.",
       "",
@@ -584,7 +584,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "A type 1 error is a false alarm: a signal when the process is stable. With the 3-sigma rule alone, it happens about once in 371 points. A type 2 error is the opposite: a real shift that no point reveals.",
+    "e": "A type 1 error is a false alarm: a signal when the process is stable. With the 3-sigma rule alone, it happens about once in 370 points. A type 2 error is the opposite: a real shift that no point reveals.",
     "w": [
       "A type 2 error is a missed shift, no signal when something did change.",
       "",
