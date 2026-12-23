@@ -137,7 +137,19 @@ The rule, from the owner: Can skip is only for memorized trivia, such as menu pa
 
 ## Site checks
 
-(Filled in below after the tests.)
+The site was served with `ANSWERS_FILE=<a scratch file outside the repository> node serve.js 8436`. No answer was written during the tests, so the owner's log was not touched.
+
+| # | Check | Result |
+|---|---|---|
+| X1 | Console errors on the 15 subject pages that hold the 16 sections (ai-tools, worktools, writing, advise, os, gcp, agents, ml, code-read, langs, design-connect, dc-capacity, payments, health, adtech), read in a tab of their own so that errors during loading count too | None |
+| X2 | Every same-site link and #anchor on those pages (2,119 links) | 5 broken anchors, none from this material: `it-accounts`, `it-pc` and `it-hire` on os, `sol-code` and `sup-ml` on ml. They point to other guides' sections that `guide.html` does not draw for the role the test tab had stored (data-ai), which is how the site treats any link to a section outside the current role |
+| X3 | Where the new sections sit | All 16 are under Read on their subject pages; none is only under "More, if there is time" |
+| X4 | "Only More important" | With the filter on, no Less important item from the new sections stays visible on any of the 15 pages. Before this check, six follow-up items carried an inline Less important label that the filter cannot see, and one of them ("Does it really make you faster?") showed under a More important topic; all six now carry `data-imp="less"`. Inline labels that still show belong to other guides: two follow-ups in `sup-aitools`, three in `sup-osbasics`, and the "Can skip" hint on the learning cards of `sup-ml`, `ana-pay` and `dcc-capacity` |
+| X5 | 19 study sheets that list these subjects: data-eng sqlpy and tech, ai-eng code and tech, devops tools, solutions tech, implementation customer and tech, data-analyst case, support customer, recruiter and test, fde case and enable, data-sci stats, swe code, dc-capacity case, gtm founder, pm tech | No console errors and no broken links. The implementation customer sheet lists Consulting, scope, and feedback to the product team under More important, with the corrected counts |
+| X6 | The new term cards | IMPORTRANGE and ARRAYFORMULA show on the Excel subject, Apps Script on the scripts subject |
+| X7 | `node tools/subject-picks.js` | 225 subjects, 1,385 places |
+| X8 | `node check-data.js` | 122 problems, all of one kind: employer cards in `site/data/card/` that another session has not yet listed in `site/data/files.js`. None is in this material |
+| X9 | `node tests/serve-test.js` | 42 passed, 0 failed |
 
 ## Left open, and for the owner
 
@@ -147,6 +159,9 @@ In other sessions' files, not changed here:
 
 - The old name Vertex AI with no mention of the 2026 rename: `site/data/guide/solutions.js:175`, `site/data/t/dsml.js`, `site/data/q/dsml.js`, `research/40-recent-changes-2025-2026-2026-12-23.md` (lines 166, 196, 222) and `reports/Tech changes 2025 and 2026.md:33`.
 - `site/data/interview/industry-ad.js:191` says the Google ad tech remedies apply "worldwide"; the court's proposed final judgment (2 October 2026) needs a closer read before that word is kept.
+- Inline Less important labels that "Only More important" cannot hide, in `site/data/guide/support-interviews.js` (`sup-aitools`, `sup-osbasics`); the fix is the one used here, `data-imp="less"` on the item (X4).
+- Links from a subject page to a section outside the current role land on a guide page that does not draw it (X2).
+- 122 employer cards in `site/data/card/` are not yet listed in `site/data/files.js` (X8).
 - Overlapping topics that could be merged: How you check AI-written code (psk-aicode) and Reviewing AI-written code (psk-review); psk-frameworks and `site/data/interview/aieng-topics-1.js`; psk-review and `site/data/interview/coding-topics-4.js`.
 
 For the owner to decide:

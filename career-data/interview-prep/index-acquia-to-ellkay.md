@@ -1,6 +1,6 @@
 # Interview cards, Acquia to ELLKAY: index
 
-As of 2026-12-23. This set has one card for each job you applied to at an employer whose name falls between Acquia and ELLKAY: 37 cards for 32 employers. Names are sorted in case-sensitive order, so ElevenLabs sorts after ELLKAY and its card is in the ElevenLabs to Oddball set.
+As of 2026-12-23. This set has one card for each job you applied to at an employer whose name falls between Acquia and ELLKAY: 38 cards for 33 employers. Names are sorted in case-sensitive order, so ElevenLabs sorts after ELLKAY and its card is in the ElevenLabs to Oddball set.
 
 The cards are sorted by the tracker's score, highest first. Read a card's "The 15-minute version" first, which takes about 15 minutes, then the section for the round that comes next.
 
@@ -10,6 +10,7 @@ The cards are sorted by the tracker's score, highest first. Read a card's "The 1
 |---|---|---|---|---|---|---|
 | 4.4 | Carrot | Business Intelligence Analytics Engineer | [carrot-bi-analytics-engineer.md](carrot-bi-analytics-engineer.md) | Medium | [analytics-eng](../../site/prepare.html?job=analytics-eng) | 55 |
 | 4.3 | Backblaze | Solutions Engineer | [backblaze-solutions-engineer.md](backblaze-solutions-engineer.md) | Medium | [solutions](../../site/prepare.html?job=solutions) | 8 |
+| 4.2 | Amazon Web Services | Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery | [amazon-web-services-associate-delivery-consultant-ai-ml.md](amazon-web-services-associate-delivery-consultant-ai-ml.md) | Medium to Weak | [implementation](../../site/prepare.html?job=implementation) | 118 |
 | 4.2 | Canvas Medical | Technical Support Specialist | [canvas-medical-technical-support-specialist.md](canvas-medical-technical-support-specialist.md) | Weak | [support](../../site/prepare.html?job=support) | 101 |
 | 4.2 | CircleCI | Support Engineer | [circleci-support-engineer.md](circleci-support-engineer.md) | Weak | [support](../../site/prepare.html?job=support) | 22 |
 | 4.2 | CoreSite | Data Center Capacity Analyst | [coresite-data-center-capacity-analyst.md](coresite-data-center-capacity-analyst.md) | Medium | [dc-capacity](../../site/prepare.html?job=dc-capacity) | 1 |
@@ -46,7 +47,7 @@ The cards are sorted by the tracker's score, highest first. Read a card's "The 1
 | 3.3 | Appfire | Customer Success Manager | [appfire-customer-success-manager.md](appfire-customer-success-manager.md) | Medium | [implementation](../../site/prepare.html?job=implementation) | 202 |
 | 3.1 | Cordance | Customer Support Specialist | [cordance-customer-support-specialist.md](cordance-customer-support-specialist.md) | Weak | [support](../../site/prepare.html?job=support) | 174 |
 
-Evidence is the card's own rating of how much it rests on: 12 Medium, 1 Medium to Weak and 24 Weak, and none Strong. The review of 2026-12-23 moved Capital One from Strong to Medium, because none of the reports read in full is for US Card or the associate level, and Boomi from Weak to Medium to Weak, because Boomi publishes its steps in a 2023 blog post. Each card's header gives the reason in one sentence. On a Weak card the steps come mostly from the employer's pages, the posting and reports for nearby roles, so ask the recruiter which rounds come next.
+Evidence is the card's own rating of how much it rests on: 12 Medium, 2 Medium to Weak and 24 Weak, and none Strong. The review of 2026-12-23 moved Capital One from Strong to Medium, because none of the reports read in full is for US Card or the associate level, and Boomi from Weak to Medium to Weak, because Boomi publishes its steps in a 2023 blog post. The Amazon Web Services card, added after the review, is Medium to Weak: Amazon publishes its steps, round lengths and decision times, but the four AWS Professional Services reports read in full are mostly from 2020 to 2022, and none is for this AI/ML title. Each card's header gives the reason in one sentence. On a Weak card the steps come mostly from the employer's pages, the posting and reports for nearby roles, so ask the recruiter which rounds come next.
 
 ## For every recruiter screen (More important)
 
@@ -74,7 +75,7 @@ These subjects apply to every card, so most cards don't repeat them:
 ## Jobs in this range without a card (Less important)
 
 - Prepared by other sessions, as the brief for this set says: Amazon Web Services (rows 117 and 118; row 117 is at the interview stage in the tracker) and Clipboard (row 58, at the assessment stage).
-  - Corrected on 2026-12-23 (review): only row 117 (Support Engineer II) has that preparation, in the site's support role and in `private/`. Row 118, Amazon Web Services' Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery (job 10495910, Arlington, applied 2026-12-22), has no card in this set or any other, so it still needs one.
+  - Corrected on 2026-12-23 (review): only row 117 (Support Engineer II) has that preparation, in the site's support role and in `private/`. Row 118, Amazon Web Services' Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery (job 10495910, Arlington, applied 2026-12-22), has no card in this set or any other, so it still needed one. Added on 2026-12-23, after the review: row 118 now has a card in this set, [amazon-web-services-associate-delivery-consultant-ai-ml.md](amazon-web-services-associate-delivery-consultant-ai-ml.md), from the research note `group-8-amazon-web-services.md`. It uses public sources only, and links to the site's support guides for the AWS technical part.
 - Not applied, so no card: every other row in this range is Evaluated or SKIP in the tracker. That includes Capital One (rows 15 and 194) and Coinbase Software Engineer (VM Platform) (row 43).
 
 ## Site topics missing for more than one employer (Less important)
@@ -139,7 +140,7 @@ These are the biggest corrections made on 2026-12-23. Each card marks its own ch
 ## How the cards were made (Can skip)
 
 - Six researchers each covered 4 to 6 employers and saved notes in `research_notes/Employer interview cards Acquia to ELLKAY/`. Six writers turned the notes into cards, using `_card-template.md` in that folder, which has the same layout as the ElevenLabs to Oddball set.
-- A second pass the same day searched each employer again for the questions candidates report, how deep the follow-ups went, Mandarin sources and the employer's own pages on how it hires (the `pass-2-*.md` notes), and the writers updated their cards from it. A seventh researcher covered the six jobs applied to on 2026-12-23 (`group-7-*.md`), and two more writers made those cards.
+- A second pass the same day searched each employer again for the questions candidates report, how deep the follow-ups went, Mandarin sources and the employer's own pages on how it hires (the `pass-2-*.md` notes), and the writers updated their cards from it. A seventh researcher covered the six jobs applied to on 2026-12-23 (`group-7-*.md`), and two more writers made those cards. After the review, an eighth note (`group-8-amazon-web-services.md`) and one more card covered tracker row 118, Amazon Web Services, which no set had.
 - Role titles and scores come from `career-data/data/applications.md` (rows with status Applied, Assessment or Interview).
 - Subject ids were checked against `site/data/subjects.js` as of 2026-12-23 (225 subjects), after it gained the online test subjects (`oa-*`) and the industry subjects (`ind-*`).
 - Every card was checked for: no em or en dashes, valid subject and study sheet ids, no subject listed twice, every More important subject before every Less important one, all header fields and sections, and a length under 240 lines (after the review of 2026-12-23 the cards run 157 to 230).
@@ -155,4 +156,4 @@ The same day, 13 reviewers checked every card against the sources it cites, and 
   3. Dataiku's "competency-based hiring" reply was not found again; Alarm.com's "May 2024 phone screen" was a March 2024 intern technical interview; Appspace's two-manager final is a 2022 report for another role.
   4. Databento's applicant FAQ is current (last changed 2026-06-05), not a 2023 source, and says take-homes were dropped; Canvas Medical's healthcare items are not required; Adaption had five blog posts from October to December 2026.
   5. Cordance has probably 3 Glassdoor reports, not 4, and its McCreadie Group purchase was in 2022, not October 2026; Affirm has about 17 Mandarin items, not 12.
-- Not settled: Glassdoor, Comparably and 1point3acres still refused reads, and the shared web search budget ran out partway, so many candidate-report claims stay dated search summaries, flagged as such. Tracker row 118 has no card.
+- Not settled: Glassdoor, Comparably and 1point3acres still refused reads, and the shared web search budget ran out partway, so many candidate-report claims stay dated search summaries, flagged as such. Tracker row 118 had no card; its card was added after the review (see the last bullet).
