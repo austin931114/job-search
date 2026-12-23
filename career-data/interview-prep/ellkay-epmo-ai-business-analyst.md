@@ -69,7 +69,7 @@ Typical: 2 or 3 rounds; about 2 weeks in one 2021 report, and about 4 weeks for 
 - Prepare [inferred from JD]: results, cost and risk in a few sentences, and one recommendation you made to senior leaders and what changed [1].
 
 ### Written or online test (Less important)
-- Not reported for this role, and no written or online test is reported at ELLKAY. A Data Migration Engineer (Dec 2021) had a technical round with technical query questions after a first round on work history ([16] [candidate reports only; old; different role]). Corrected on 2026-12-23 (review): an earlier change here called that round a technical written test; the search summaries describe an interview round with query questions. The posting names no test [1], so the tag stays Less important. Ask the recruiter whether a test or exercise comes before the case.
+- Not reported for this role, and none of the ELLKAY reports found describes a written or online test. A Data Migration Engineer (Dec 2021) had a technical round with technical query questions after a first round on work history ([16] [candidate reports only; old; different role]). Corrected on 2026-12-23 (review): an earlier change here called that round a technical written test; the search summaries describe an interview round with query questions. The posting names no test [1], so the tag stays Less important. Ask the recruiter whether a test or exercise comes before the case.
 - Follow-up depth: not reported; the content of the 2021 query questions is not shown [16].
 
 ## Values and the behavioral round (More important)
