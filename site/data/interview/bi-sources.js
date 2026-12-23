@@ -303,6 +303,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       "dbt-sf-merge": { g: DOC, t: "dbt docs, Snowflake strategies: Snowflake configurations: merge behavior and insert_overwrite", u: "https://docs.getdbt.com/reference/resource-configs/snowflake-merge-behavior" },
       "dbt-spark": { g: DOC, t: "dbt docs, Spark strategies: Apache Spark configurations: incremental models", u: "https://docs.getdbt.com/reference/resource-configs/spark-configs" },
       "rs-sum": { g: DOC, t: "Amazon Redshift, SUM window: SUM window function", u: "https://docs.aws.amazon.com/redshift/latest/dg/r_WF_SUM.html" },
+      "rs-qualify": { g: DOC, t: "Amazon Redshift, QUALIFY: QUALIFY clause", u: "https://docs.aws.amazon.com/redshift/latest/dg/r_QUALIFY_clause.html" },
       "lk-relhow": { g: DOC, t: "Looker, getting relationships right: How to use the relationship parameter correctly", u: "https://docs.cloud.google.com/looker/docs/best-practices/how-to-use-the-relationship-parameter-correctly" },
       "pbi-calccol": { g: DOC, t: "Microsoft, calculated columns: Create calculated columns in Power BI Desktop", u: "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-calculated-columns" },
       "tab-refresh": { g: DOC, t: "Tableau, refresh extracts: Refresh extracts: subrange refresh for incremental extracts", u: "https://help.tableau.com/current/pro/desktop/en-us/extracting_refresh.htm" },
