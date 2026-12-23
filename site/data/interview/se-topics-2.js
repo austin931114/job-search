@@ -377,7 +377,7 @@
       imp: "more",
       title: "Online tests",
       terms: ["edge-case", "big-o"],
-      see: "web#t-code-cs",
+      see: "web#t-code-cs oa#t-likely oa#t-hackerrank oa#t-ccat oa#t-amazon",
       what: "This is a test that you take alone, before or after the first call. It can be a personality test, work situations, multiple choice about the cloud, or timed code. Most of the ones we found are at a few employers.",
       why: "19 of the 76 reports have one, and 8 of those are at Amazon or AWS. [[tally]] For forward deployed jobs, 3 of 10 named employers use a timed coding test: ElevenLabs, Palantir and Salesforce. [[tally_fde]] None of the 20 solutions engineer loops that print their steps has one. But Veeva requires a personality test in every one of its presales consultant postings that print their steps, 19 of its 32 on 2026-12-23. [[tally_se veeva]] The question bank of 2026-12-23 (research note 45) has 12 of 417 rows on these tests, at AWS, Shopify, ElevenLabs, Palantir, Scale AI, Epic, Ramp and Govini. [[qb2_bank]] Where one is required, it comes before every interview and can end the process. So it is More important: ask the recruiter early whether your job has one, and which kind.",
       table: {
@@ -394,6 +394,9 @@
           ["A take-home exam", "Two coding questions, one question to answer in writing, and theory questions with choices", "Salesforce, for AI engineers, one report [[qb2_sf_exam]]"]
         ]
       },
+      more: [
+        "**Each test in more depth.** The guide Online tests and screens takes the platforms one at a time. Start with The five tests most likely to reach you. For timed code, read HackerRank: credit per hidden test case, and CodeSignal: the general coding test and the data tests. For a speed test, read Criteria CCAT and its shorter forms. For AWS, read Amazon's work style survey and work simulation."
+      ],
       breaks: [
         "Starting it in the evening, tired, because it looked short.",
         "Answering as you think they want. The questions repeat in other words, and the answers then do not fit together.",

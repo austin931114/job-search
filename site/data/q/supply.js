@@ -1157,5 +1157,413 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "supply-gaps-2026-12-23:su-34"
     ]
+  },
+  {
+    "id": "su-35",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A full trailer of packaged goods moves every week from Los Angeles to Chicago, and it can arrive a day later than a truck would. Which mode is most likely to cut cost?",
+    "o": [
+      "Intermodal rail with a truck at each end",
+      "Air freight on a regular weekly schedule",
+      "LTL, split into several smaller shipments",
+      "Parcel, with the goods packed in boxes"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Intermodal moves the container or trailer by rail for the long haul, with drayage at each end. It suits long, dense lanes such as Los Angeles to Chicago, is generally not competitive under about 500 miles, and takes about a day longer than a truck.",
+    "w": [
+      "",
+      "Air costs far more and is for freight where waiting costs more than the freight.",
+      "Splitting a full trailer into LTL shipments adds handling and costs more per pound.",
+      "A trailer's worth of goods in parcels would cost far more and take more handling."
+    ],
+    "s": "https://freightwaves.com/news/what-is-rail-intermodal",
+    "from": [
+      "supply-gaps-2026-12-23:su-35"
+    ]
+  },
+  {
+    "id": "su-36",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A pallet is 48 × 40 × 48 inches and weighs 700 pounds. On the 2025 density scale, what is its freight class?",
+    "o": [
+      "Class 85",
+      "Class 92.5",
+      "Class 70",
+      "Class 100"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Cubic feet = 48 × 40 × 48 ÷ 1,728 = 53.3. Density = 700 ÷ 53.3 = 13.1 pounds per cubic foot, which falls in 12 to under 15: class 85.",
+    "w": [
+      "",
+      "Class 92.5 is for 10 to under 12 pounds per cubic foot; this pallet is 13.1.",
+      "Class 70 needs 15 to under 22.5 pounds per cubic foot.",
+      "Class 100 is for 8 to under 10 pounds per cubic foot."
+    ],
+    "s": "https://www.odfl.com/us/en/resources/freight-knowledge/odfl-blog/nmfc-class-changes.html",
+    "from": [
+      "supply-gaps-2026-12-23:su-36"
+    ]
+  },
+  {
+    "id": "su-37",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "The base linehaul is $1,000, your discount is 60%, and the carrier applies a 30% fuel surcharge to the net linehaul after the discount. What do you pay before accessorials?",
+    "o": [
+      "$520",
+      "$700",
+      "$430",
+      "$1,300"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Net linehaul = $1,000 × (1 − 0.60) = $400. Fuel = 30% × $400 = $120. Total $520. Check which amount your carrier's tariff applies the surcharge to.",
+    "w": [
+      "",
+      "That puts the 30% on the $1,000 before the discount: $400 + $300.",
+      "That adds only 30 dollars, not 30% of the net linehaul.",
+      "That ignores the discount and adds fuel to the full $1,000."
+    ],
+    "s": "https://www.oakh.com/page/fuelsurchargesched",
+    "from": [
+      "supply-gaps-2026-12-23:su-37"
+    ]
+  },
+  {
+    "id": "su-38",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "One carrier quotes per pound with a minimum charge; another quotes per pallet with fuel included. How do you find which is cheaper for you?",
+    "o": [
+      "Pick the quote with the lower minimum charge",
+      "Re-rate a sample of your own shipments with each",
+      "Compare the per-pound and per-pallet prices directly",
+      "Pick the carrier with the larger discount"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Quotes of different shapes can only be compared on your own freight. Re-rate a sample of real shipments on the lane with each quote, including minimums, fuel and the accessorials you use, and compare the totals.",
+    "w": [
+      "The minimum matters only for small shipments; it does not show the total.",
+      "",
+      "The units differ, so the numbers cannot be compared without your weights and pallet counts.",
+      "Discounts come off different base rates, so a larger discount can still cost more."
+    ],
+    "s": "https://www.oakh.com/page/fuelsurchargesched",
+    "from": [
+      "supply-gaps-2026-12-23:su-38"
+    ]
+  },
+  {
+    "id": "su-39",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "An overseas part costs $40.00. Freight is $4.00 a unit, duty is 5% of the product price, and broker fees are $0.40 a unit. What is the landed cost per unit?",
+    "o": [
+      "$44.00",
+      "$46.40",
+      "$46.60",
+      "$42.40"
+    ],
+    "a": [
+      1
+    ],
+    "e": "$40.00 + $4.00 freight + $2.00 duty (5% of $40) + $0.40 fees = $46.40. Call it estimated, because tariffs and fees can change.",
+    "w": [
+      "That leaves out the duty and the fees.",
+      "",
+      "That charges duty on price plus freight, 5% of $44. Here duty is on the product price, as in the US.",
+      "That leaves out the freight."
+    ],
+    "s": "https://www.trade.gov/determine-total-export-price",
+    "from": [
+      "supply-gaps-2026-12-23:su-39"
+    ]
+  },
+  {
+    "id": "su-40",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "An order was ready to ship on time and was picked up on time, but took 4 days on a lane with a 2-day transit standard. Where do you look first?",
+    "o": [
+      "The carrier's transit time on that lane",
+      "The warehouse's picking and packing time",
+      "The order entry time in customer service",
+      "The pickup appointment time at the dock"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Split the time into parts: ready on time and picked up on time clear the warehouse and the pickup. Four days in transit against a 2-day standard points to the carrier's transit on that lane.",
+    "w": [
+      "",
+      "The order was ready on time, so the warehouse did its part.",
+      "Order entry comes before ready to ship, which was on time.",
+      "Pickup was on time, so the appointment was met."
+    ],
+    "s": "https://help.sap.com/doc/sap-business-network-x12-qm214-4010-inbound/cloud/en-US/SAP%20Business%20Network%20X12%20QM214%204010%20Inbound.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:su-40"
+    ]
+  },
+  {
+    "id": "su-41",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Shipment records show PRO \"123-456-789\"; the carrier invoice shows \"123456789\". What is the best first step to match them?",
+    "o": [
+      "Match on the invoice amount instead",
+      "Clean both keys to one format, then match",
+      "Match only rows where the text is identical",
+      "Ask the carrier to send a new invoice file"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Store keys as text and remove spaces and dashes on both sides, then match on the PRO number, then the bill of lading, then date, lane and weight. Count matched and unmatched rows on both sides.",
+    "w": [
+      "Amounts are what you are checking; they cannot be the key.",
+      "",
+      "Exact text matching would miss this pair and many like it.",
+      "The data already holds the match; cleaning the keys is faster than waiting."
+    ],
+    "s": "https://help.sap.com/doc/sap-business-network-x12-qm214-4010-inbound/cloud/en-US/SAP%20Business%20Network%20X12%20QM214%204010%20Inbound.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:su-41"
+    ]
+  },
+  {
+    "id": "su-42",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Carrier A charges $1,000 a load and accepts 95% of tenders. Carrier B charges $950 and accepts 70%. Rejected loads go to spot at $1,400. With spot as the only backup, which primary costs less per load?",
+    "o": [
+      "B, at $950 a load",
+      "A, at about $1,020 a load",
+      "B, at about $1,085 a load",
+      "They cost the same"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A: 0.95 × $1,000 + 0.05 × $1,400 = $1,020. B: 0.70 × $950 + 0.30 × $1,400 = $1,085. The cheaper rate loses once rejections go to spot.",
+    "w": [
+      "$950 ignores the 30% of loads that B rejects and that go to spot at $1,400.",
+      "",
+      "$1,085 is B's expected cost, which is higher than A's.",
+      "The expected costs differ by $65 a load."
+    ],
+    "s": "https://rxo.com/resources/shipper/freight-routing-guide/",
+    "from": [
+      "supply-gaps-2026-12-23:su-42"
+    ]
+  },
+  {
+    "id": "su-43",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "A part arrives by ocean on day 20; the line runs out on day 12. A stopped line costs $25,000 a day. Air for the whole order costs $8,000 more. What is the best move?",
+    "o": [
+      "Wait for the ship, since air costs $8,000",
+      "Fly enough to cover the 8-day gap",
+      "Fly the whole order by air at once",
+      "Stop the line and wait for the ship"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The gap is 8 days, worth $200,000 of stopped line, far more than the premium. Cheapest is to fly only the quantity that covers the gap and leave the rest on the ship.",
+    "w": [
+      "$8,000 is small against $200,000 of lost production.",
+      "",
+      "Flying everything works but costs more than flying only what covers the gap.",
+      "A stopped line costs $25,000 a day, far more than expediting."
+    ],
+    "s": "https://www.mty.ascm.org/s/CPIM-8-ECM.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:su-43"
+    ]
+  },
+  {
+    "id": "su-44",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "Your 3PL's storage agreement caps its liability at $0.50 a pound. You will store servers worth about $200 a pound. What should you do?",
+    "o": [
+      "Nothing, since a warehouse must pay full value",
+      "Ask for a higher limit in writing, or insure",
+      "Rely on the carrier's liability for the stored goods",
+      "Store the servers without telling the 3PL their value"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A warehouse may cap its liability in the receipt or storage agreement (UCC 7-204). On a written request it can raise the limit, usually at a higher rate; otherwise insure the gap.",
+    "w": [
+      "A warehouse may limit its liability by agreement, so full value is not owed.",
+      "",
+      "Carrier liability covers goods in transit, not goods in storage.",
+      "Hiding the value leaves the cap in place and the risk with you."
+    ],
+    "s": "https://www.law.cornell.edu/ucc/7/7-204",
+    "from": [
+      "supply-gaps-2026-12-23:su-44"
+    ]
+  },
+  {
+    "id": "su-45",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "Under US law, what is the shortest period a motor carrier may allow for filing a loss or damage claim?",
+    "o": [
+      "120 days",
+      "9 months",
+      "2 years",
+      "6 months"
+    ],
+    "a": [
+      1
+    ],
+    "e": "49 U.S.C. 14706 bars carriers from allowing less than 9 months to file a claim, and less than 2 years to sue after a claim is disallowed. Note damage on the delivery receipt and file in writing.",
+    "w": [
+      "Carriers may not set a period that short.",
+      "",
+      "Two years is the minimum period for a lawsuit after the claim is disallowed, not for the claim.",
+      "Carriers may not set a period that short."
+    ],
+    "s": "https://www.law.cornell.edu/uscode/text/49/14706",
+    "from": [
+      "supply-gaps-2026-12-23:su-45"
+    ]
+  },
+  {
+    "id": "su-46",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "Total freight spend fell 8% this year. What best shows whether your changes saved money?",
+    "o": [
+      "The 8% fall in total freight spend this year",
+      "Cost per cwt on the same lanes, fuel apart",
+      "The number of carriers you now use on each lane",
+      "The share of loads that now move as truckload"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Total spend moves with volume and fuel prices. Cost per hundredweight on the same lanes before and after, with the fuel surcharge apart, isolates what your changes did.",
+    "w": [
+      "A fall in volume or diesel prices can cut total spend with no saving at all.",
+      "",
+      "Fewer carriers can be cheaper or dearer; the count is not a cost.",
+      "More truckload may save money, but the share alone does not show it."
+    ],
+    "s": "https://www.eia.gov/ask/faq.php?id=2&t=9",
+    "from": [
+      "supply-gaps-2026-12-23:su-46"
+    ]
   }
 ]);

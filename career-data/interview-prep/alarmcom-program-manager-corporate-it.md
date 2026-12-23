@@ -124,27 +124,31 @@ In order of importance:
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: risk assessments on every medium and large initiative; it also covers the RAID log.
 - More important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: executive communications, and sound decisions without the full picture, are named duties.
 - More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: scope and accurate project plans with business and technical experts.
+- More important: [Program sense: plan from a vague brief](../../site/subject.html?id=program-sense) `program-sense`: the posting asks you to plan initiatives, work with ambiguity and adjust when priorities shift; its hardware build stages are for device teams, not Corporate IT.
+- More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: implementing and completing Azure, Atlassian, UiPath and Salesforce projects is the first duty; test plans, go or no-go, rollback, and hypercare for the service desk.
 - More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: Agile, Scrum and Kanban are required; Kanban is covered here.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: you must build the KPIs, not only read them.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: executive and operational reports that you build yourself are a named duty.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Jira and Confluence are required and UiPath is named, and none is in your CV; it explains Jira issues, workflows, JQL, filters and boards, and how to answer about a tool you have not used.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a project walk-through is reported across Alarm.com roles.
-- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a behavioral loop with no coding.
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a behavioral loop with no coding, and one 2024 Alarm.com loop ended with a director's behavioral round ([19]).
 - More important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure IT infrastructure projects are the first duty named.
-- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: using AI and automation to cut manual work is a duty, and AI tools for documentation, reporting and automation are preferred.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: using AI and automation to cut manual work is a duty, AI tools for documentation, reporting and automation are preferred, and a recent Alarm.com phone screen asked how you use AI ([18]).
+- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: choosing which manual work to automate first, measuring the rollout, and the reviews a risky use needs in an audited company.
 - More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk`: Corporate IT runs the service desk, and ITSM and change control are preferred; it has the ITIL and change board terms.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the move from engineering into program management is the biggest gap; no reports either way on how hard they probe it.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: one 2023 Product Manager report asked "why Alarm.com"; the "why us" bullet above gives the company part.
+- Less important: [Technical basics for TPM interviews](../../site/subject.html?id=pm-techbasics) `pm-techbasics`: only its IaaS, PaaS and SaaS part fits the posting's cloud item, and `azure` covers Azure itself; the circuit, master data and stored procedure parts are for other teams; no reports either way.
 - Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how other employers run this loop, since Alarm.com has no report.
 - Less important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: Corporate IT runs many SaaS tools, but the posting does not name buying or contracts.
 - Less important: [Primavera P6 schedules](../../site/subject.html?id=p6) `p6`: a construction scheduling tool that the posting does not name (it names Jira and Confluence); no reports either way.
 
 Missing from the site:
-- OKRs (objectives and key results): writing them and tying a team's work to them. Required by the posting; no page on the site mentions OKRs.
+- OKRs (objectives and key results): writing them and tying a team's work to them. Required by the posting; `program-sense` turns a brief into goals and metrics, but no page on the site mentions OKRs.
 - Jira across a whole program: epics, links between issues in different projects to track dependencies, and one status view for several projects; and Confluence pages for plans and decisions. Required by the posting; `worktools` explains issues, workflows, JQL, filters and boards, and Confluence only as a support wiki.
-- UiPath RPA itself: what a software robot can automate, where bots break, and how to pick a first process. Named in the posting; `worktools` gives the way to answer about a tool you have not used, but no page covers RPA.
+- UiPath RPA itself: what a software robot can automate, where bots break, and how to pick a first process. Named in the posting; `ai-biz` ranks AI use cases by value and risk, and `worktools` gives the way to answer about a tool you have not used, but no page mentions RPA.
 - SOX IT general controls: change approval, separation of duties and access reviews in a public company, and how a SOC 2 or ISO 27001 audit changes a project plan. SOC 2 appears only as a security review question in `design-access`.
-- A business impact analysis for an infrastructure change: who depends on the system, the cost of an hour down, the outage window, RTO and RPO. `survive` explains RTO and RPO for AWS, but no page walks through a BIA.
+- A business impact analysis for an infrastructure change: who depends on the system, the cost of an hour down, the outage window, RTO and RPO. `survive` explains RTO and RPO for AWS, and `pm-implement` covers go or no-go criteria, a rehearsed cutover and a tested rollback, but no page walks through a BIA.
 - Corporate IT KPIs: service desk SLA attainment, first contact resolution, ticket backlog age, and SaaS license use as a cost measure. `metrics` teaches metric definitions with sales and SaaS revenue examples, and license use appears only as a customer health signal in the customer success pages.
 
 ## Gaps and how to answer them (Less important)
