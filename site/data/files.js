@@ -214,6 +214,7 @@ window.DATA_FILES = {
     "data/scen/devops.js",
     "data/scen/bi-ae.js",
     "data/scen/solution-design.js",
+    "data/scen/pandas.js",
     "data/scen/code.js"
   ],
   "terms": [

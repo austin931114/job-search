@@ -18,7 +18,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "more",
       "devops": "less",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     },
     "q": "A screen asks you to remove duplicate customer ids and keep the first-seen order. What does this code print, and what is its time complexity for n ids?",
     "x": "ids = [3, 1, 3, 2, 1]\nseen = set()\nout = []\nfor i in ids:\n    if i not in seen:\n        seen.add(i)\n        out.append(i)\nprint(out)",
@@ -59,7 +60,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "less",
       "devops": "less",
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     },
     "q": "You need the first event type that occurs exactly once in a log. What does this print?",
     "x": "from collections import Counter\nevents = [\"b\", \"a\", \"c\", \"a\", \"b\", \"d\"]\ncounts = Counter(events)\nprint(next((e for e in events if counts[e] == 1), None))",
@@ -97,7 +99,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "devops": "less",
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     },
     "q": "A helper collects tags for each record. A reviewer says the second call returns the wrong list. What do the two calls print?",
     "x": "def add_tag(tag, tags=[]):\n    tags.append(tag)\n    return tags\n\nprint(add_tag(\"a\"))\nprint(add_tag(\"b\"))",
@@ -133,7 +136,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "data-ai": "skip"
     },
     "q": "A loop builds one callback per storage backend. What does the last line print?",
     "x": "handlers = []\nfor name in [\"s3\", \"gcs\", \"adls\"]:\n    handlers.append(lambda: name.upper())\nprint([h() for h in handlers])",
@@ -171,7 +175,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "devops": "less",
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     },
     "q": "Before an enrichment step, a job keeps a backup of its rows. After the step, the backup has changed too. What does this print, and why?",
     "x": "rows = [{\"id\": 1, \"tags\": [\"new\"]}]\nbackup = rows.copy()\nrows[0][\"tags\"].append(\"vip\")\nprint(backup[0][\"tags\"])",
@@ -212,7 +217,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "less",
       "devops": "less",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     },
     "q": "A candidate uses `itertools.groupby` to count rows per region, the way SQL `GROUP BY` would. What does this print?",
     "x": "from itertools import groupby\nregions = [\"east\", \"west\", \"east\", \"east\"]\nprint([(k, len(list(g))) for k, g in groupby(regions)])",
@@ -253,7 +259,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "less",
       "devops": "less",
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     },
     "q": "A report computes a total and a row count from the same parsed values. What does it print?",
     "x": "amounts = (float(x) for x in [\"10\", \"20\", \"30\"])\ntotal = sum(amounts)\nn = len(list(amounts))\nprint(total, n)",
@@ -294,7 +301,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "more",
       "devops": "less",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     },
     "q": "A script reads orders with `csv.DictReader` and picks the largest order. What does it print?",
     "x": "import csv, io\ndata = \"order_id,amount\\nA1,9\\nA2,10\\nA3,7\\n\"\nrows = list(csv.DictReader(io.StringIO(data)))\ntop = max(rows, key=lambda r: r[\"amount\"])\nprint(top[\"order_id\"], type(rows[0][\"amount\"]).__name__)",
@@ -335,7 +343,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "less",
       "devops": "less",
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     },
     "q": "A job caches a dict to JSON and reloads it on the next run. What happens on the last line?",
     "x": "import json\ncache = {101: \"paid\", 102: \"open\"}\nrestored = json.loads(json.dumps(cache))\nprint(restored[101])",
@@ -373,7 +382,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "devops": "less",
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     },
     "q": "A filter keeps events after a cutoff date. The event time comes from an API in UTC. What happens?",
     "x": "from datetime import datetime, timezone\ncutoff = datetime(2026, 12, 1)\nevent = datetime.now(timezone.utc)\nprint(cutoff == event)\nprint(event > cutoff)",
@@ -414,7 +424,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "more",
       "devops": "less",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     },
     "q": "A parser handles bad JSON lines. What do the two calls print, in order?",
     "x": "import json\ndef parse(raw):\n    try:\n        rec = json.loads(raw)\n    except json.JSONDecodeError:\n        print(\"bad\")\n        return None\n    else:\n        print(\"ok\")\n        return rec\n    finally:\n        print(\"done\")\n\nparse('{\"id\": 1}')\nparse('{id: 1}')",
@@ -448,6 +459,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai"
     ],
+    "imp": {
+      "data-ai": "less"
+    },
     "q": "A pure function `normalize(raw, country)` has no I/O, so it is tested with stacked parametrize decorators. How many tests does pytest run?",
     "x": "@pytest.mark.parametrize(\"raw\", [\" ca\", \"CA \", \"Ca\"])\n@pytest.mark.parametrize(\"country\", [\"US\", \"us\"])\ndef test_normalize(raw, country):\n    assert normalize(raw, country) == (\"CA\", \"US\")",
     "o": [
@@ -485,7 +499,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "solutions": "more",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     },
     "q": "`orders` has 1,000 rows. After `orders.merge(customers, on=\"customer_id\", how=\"left\")` the result has 1,040 rows. `customers` should hold one row per customer. Which change makes the job fail instead of silently adding rows?",
     "o": [
@@ -518,6 +533,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai"
     ],
+    "imp": {
+      "data-ai": "less"
+    },
     "q": "On pandas 3, a script sets refunds to 0 where they are missing. Afterward `df` still shows `NaN`, and pandas emits a `ChainedAssignmentError` warning. Which line fixes it?",
     "x": "mask = df[\"refund\"].isna()\ndf[\"refund\"][mask] = 0",
     "o": [
