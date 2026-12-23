@@ -30,6 +30,7 @@ window.SCEN = (window.SCEN || []).concat([
       "data-ai-prep:des-s01"
     ],
     "imp": {
+      "data-ai": "more",
       "bi-ae": "more"
     }
   },
@@ -62,6 +63,7 @@ window.SCEN = (window.SCEN || []).concat([
       "data-ai-prep:des-s02"
     ],
     "imp": {
+      "data-ai": "more",
       "bi-ae": "less"
     }
   },
@@ -91,7 +93,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html",
     "from": [
       "data-ai-prep:des-s03"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "dai-des-s04",
@@ -124,6 +129,7 @@ window.SCEN = (window.SCEN || []).concat([
       "data-ai-prep:des-s04"
     ],
     "imp": {
+      "data-ai": "more",
       "bi-ae": "less",
       "solutions": "less"
     }
@@ -136,6 +142,7 @@ window.SCEN = (window.SCEN || []).concat([
       "solutions"
     ],
     "imp": {
+      "data-ai": "more",
       "solutions": "less"
     },
     "topics": [

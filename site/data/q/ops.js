@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai"
     ],
+    "imp": {
+      "data-ai": "less"
+    },
     "q": "You hold the Contributor role on resource group rg-data. A teammate needs to read blobs in a storage account in that group. When you try to add a role assignment for the teammate, the request fails with an authorization error. What is the cause, and what is the fix?",
     "o": [
       "The storage account firewall blocks your request. Add your client IP address to the firewall.",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai"
     ],
+    "imp": {
+      "data-ai": "less"
+    },
     "q": "You are Owner on subscription sub-analytics. A Bicep deployment of a storage account to West Europe fails. The error names a policy assignment of the built-in definition Allowed Locations, assigned at the parent management group, that allows only East US and East US 2. What resolves it?",
     "o": [
       "Get the Owner role at the management group so your permissions override the policy.",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai"
     ],
+    "imp": {
+      "data-ai": "less"
+    },
     "q": "A nightly ingestion workload runs on several virtual machines that are replaced often. The code reads a storage account key from a config file, and a manual key rotation last month broke the job. You want no stored credentials and permissions that stay the same when machines are replaced. What do you choose?",
     "o": [
       "A user-assigned managed identity attached to the machines, granted an Azure RBAC data role on the storage account.",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai"
     ],
+    "imp": {
+      "data-ai": "less"
+    },
     "q": "Clients in the app subnet 10.0.1.0/24 cannot open new connections to SQL Server on port 1433 in the database subnet. The database subnet has the network security group shown. What is the cause?",
     "x": "NSG nsg-sql, inbound rules, applied to the database subnet\nPriority  Name              Source          Port  Action\n150       DenySqlAll        Any             1433  Deny\n200       AllowSqlFromApp   10.0.1.0/24     1433  Allow\n65000     AllowVNetInBound  VirtualNetwork  Any   Allow\n65500     DenyAllInBound    Any             Any   Deny",
     "o": [
@@ -136,6 +148,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai"
     ],
+    "imp": {
+      "data-ai": "less"
+    },
     "q": "A Python job on a VM in subnet snet-batch gets HTTP 403 when it reads blobs from storage account stlakeprod. The VM's managed identity already has Storage Blob Data Reader on the account. What fixes it?",
     "x": "Storage account stlakeprod, Networking\nPublic network access: Enabled from selected virtual networks and IP addresses\nVirtual network rules: vnet-data/snet-etl\nIP network rules:      203.0.113.10 (office)",
     "o": [
@@ -168,6 +183,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai"
     ],
+    "imp": {
+      "data-ai": "less"
+    },
     "q": "A customer requires that on-premises analysts reach a storage account through their site-to-site VPN using a private IP address. Security also wants the account's public endpoint closed. What do you deploy?",
     "o": [
       "A private endpoint for the blob subresource, DNS that resolves the account name to the endpoint's private IP, and the public endpoint restricted.",
@@ -199,6 +217,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai"
     ],
+    "imp": {
+      "data-ai": "less"
+    },
     "q": "Security wants an alert whenever someone without permission tries to delete key vault kv-prod. You create an activity log alert on the key vault delete operation. A test user with only Reader tries the delete and gets an authorization error. Two hours later the Alerts page shows no fired alert. Why?",
     "o": [
       "Activity log entries take up to 24 hours to arrive, so the alert has not been evaluated yet.",
@@ -230,6 +251,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai"
     ],
+    "imp": {
+      "data-ai": "less"
+    },
     "q": "At 02:10 the on-call engineer gets a report that VM vm-etl-02 is unreachable. Service Health shows no active issue in the region. Resource Health for the VM shows Unavailable and says the cause is a non-platform event. What is the most likely explanation?",
     "o": [
       "An Azure outage is affecting the region, and Service Health has not updated yet.",
@@ -261,6 +285,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai"
     ],
+    "imp": {
+      "data-ai": "less"
+    },
     "q": "A dev subscription has a monthly budget of $2,000 with one alert at 100% of actual cost, sent by email. A forgotten GPU cluster drove spending to $3,400 before anyone acted. The team believed Azure would stop resources at the budget. What do you tell them and change?",
     "o": [
       "Budgets only notify and never stop resources. Add lower and forecasted thresholds, and an action group to run automation.",
@@ -292,6 +319,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai"
     ],
+    "imp": {
+      "data-ai": "less"
+    },
     "q": "Ten minutes after your team deploys a new version of an ingestion API, the error rate jumps from 0.5% to 18% and customers report failures. The on-call engineer wants to prove the root cause in the logs before acting. Following the Azure Well-Architected incident guidance, what should happen first?",
     "o": [
       "Keep investigating until the root cause is proven, so the fix is right the first time.",

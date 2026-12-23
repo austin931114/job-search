@@ -35,7 +35,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
     "from": [
       "data-ai-prep:dbg-s01"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "dai-dbg-s02",
@@ -75,6 +78,7 @@ window.SCEN = (window.SCEN || []).concat([
       "data-ai-prep:dbg-s02"
     ],
     "imp": {
+      "data-ai": "more",
       "bi-ae": "less"
     }
   },
@@ -113,7 +117,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
     "from": [
       "data-ai-prep:dbg-s03"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "dai-dbg-s04",
@@ -150,7 +157,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://kafka.apache.org/41/configuration/consumer-configs/",
     "from": [
       "data-ai-prep:dbg-s04"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "dai-dbg-s05",
@@ -160,6 +170,7 @@ window.SCEN = (window.SCEN || []).concat([
       "solutions"
     ],
     "imp": {
+      "data-ai": "more",
       "solutions": "less"
     },
     "topics": [
@@ -229,6 +240,9 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota",
     "from": [
       "data-ai-prep:dbg-s06"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   }
 ]);
