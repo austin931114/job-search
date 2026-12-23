@@ -523,7 +523,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "ae-rec",
     "title": "When two numbers disagree",
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "topics": [
       "reconcile"

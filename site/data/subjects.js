@@ -351,7 +351,7 @@ window.SUBJECTS = [
 
   { id: 'code', name: 'Coding', list: [
     { id: 'code-data', name: 'Practical code on messy data', can: 'Read a messy file, join and count it, and talk while you work.',
-      read: 'se#coding web#code-python bi#code coding#plain coding#etl coding#bigfile coding#api coding#pandas coding#classes coding#stages', deeper: 'sol-code dai-py sup-ch-code', links: [['Scripts to write, with tested answers', 'scenarios.html?types=script&scope=all']], rest: 'livecoding python' },
+      read: 'se#coding web#code-python bi#code coding#plain coding#etl coding#bigfile coding#api coding#pandas coding#classes coding#stages', deeper: 'sol-code dai-py sup-ch-code', links: [['Scripts to write, with checked answers', 'scenarios.html?types=script&scope=all']], rest: 'livecoding python' },
     { id: 'code-puzzle', name: 'Algorithm puzzles and small functions', can: 'Get from a slow idea to a better one out loud, with a few patterns.',
       read: 'devops#coding se#algo web#code-write web#code-cs devops#sre-patterns devops#sre-wildcard coding#hashmap coding#twoptr coding#window coding#intervals coding#heap coding#bfs coding#backtrack coding#tree coding#greedy coding#lru coding#ratelimit', term: 'lru-cache', topics: 'livecoding python', find: 'algorithm|two pointers|sliding window|hash (map|table)|\\bgraph\\b|breadth|binary search|O\\(|big[- ]O|puzzle|recurs|\\bheaps?\\b|heapq|top k\\b' },
     { id: 'code-read', name: 'Read and repair code you did not write', can: 'Read an error from the right end, and find the bug in twenty lines.',

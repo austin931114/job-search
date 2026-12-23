@@ -14,8 +14,8 @@
 
 ## The 15-minute version (More important)
 
-- "West Coast" means hours, not a location. The posting calls this a remote role on a global team, flexible on location, for someone in Pacific time or able to cover some Pacific hours (as of 2026-12-22; [1]). You answered No to the form's Pacific question ([3]). Offer a fixed window, for example 11:00 to 19:30 Eastern (8:00 to 16:30 Pacific) on set days.
-- What decides it: training legal professionals and growing their use of Closing Folders. The duties are client journey maps, rollout and training plans, webinars and demos for everyone "from C Suite to IT administrators", and account plans that raise adoption and find expansion for Sales (as of 2026-12-22; [1]).
+- "West Coast" means hours, not a location. The posting wants someone in Pacific time or able to cover some Pacific hours, with location flexible (as of 2026-12-22; [1]). You answered No to the form's Pacific question ([3]). Offer a fixed window, for example 11:00 to 19:30 Eastern (8:00 to 16:30 Pacific) on set days.
+- What decides it: training legal professionals and growing their use of Closing Folders: journey maps, rollout and training plans, webinars and demos "from C Suite to IT administrators", and account plans that raise adoption and find expansion for Sales (as of 2026-12-22; [1]).
 - Evidence is thin: no iManage customer success interview is reported (as of 2026-12-23; [7]); other customer-facing roles in 2025 and 2026 describe a recruiter screen, the hiring manager, then a team or panel round judged on scenarios and culture fit ([6]) [candidate reports only].
 - The one exercise: a 10-minute training on one feature, the AI checklist importer, for associates and paralegals, then how you would change it for a managing partner and for IT. Add a 90-day plan for one practice group: who you train first, the number you track (active deals a month), and what you do at day 30 if it has not moved [inferred from JD].
 - Biggest gap: no customer success title, training delivery or expansion selling in your CV ([3]). Answer: "I have not held a customer success title. I have worked directly with clients as a consultant and solution engineer, and built legal-document AI: a patent drafting tool, and a patent classifier taken from 62% to 71% accuracy."
@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 interviews; stages: phone 29%, one on one 21%, group panel 12%, skills test 11%, presentation 9% (as of 2026-12-15; [6]). A 2026 support hire took 4 weeks, and slow or missing updates are a repeated complaint ([6], [7], [9]) [candidate reports only].
+Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 interviews; stages: phone 29%, one on one 21%, group panel 12%, skills test 11%, presentation 9% (as of 2026-12-15; [6]). A 2026 support hire took 4 weeks, and slow or missing updates are a repeated complaint ([6], [7], [9]); Comparably's snippet says 2 rounds on average and a reply in 1 to 2 weeks ([12]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -35,7 +35,6 @@ Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 in
 | 5 | Presentation or training sample (possible) | No reports either way for this job | Not reported | Training and demo skill | [6], [8], [22] |
 
 - iManage's one Customer Success Engineer report listed phone, skills test, one on one, presentation and panel stages (as of 2026-12-23; [8]) [candidate reports only], and 5 of 7 customer success jobs elsewhere that print their steps include a presentation ([22]). Prepare a training sample.
-- An earlier repository note credits four 30-minute rounds to an intern's review; they rest only on a search snippet ([23], [11]).
 - This application counts toward iManage's limit of two in any 30 days, and the form showed an AI Talent Matching notice (as of 2026-12-22; [1], [3]).
 
 ## What each round tests, and how to prepare (More important)
@@ -47,7 +46,7 @@ Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 in
 - Your angle: one minute on client work, executive presentations and the legal-document AI.
 
 ### Hiring manager (More important)
-- What they probe [inferred from JD]: a client relationship you built, raising adoption at a law firm, handing expansion to Sales. The team's late-2025 manager posting named adoption, retention, renewal, satisfaction and expansion, with account plans and quarterly business reviews that show return on investment (as of 2025-12-23; [21]).
+- What they probe [inferred from JD]: a client relationship you built, raising adoption at a law firm, handing expansion to Sales. The team's 2025 manager posting named adoption, retention, renewal and expansion, with account plans and business reviews that show return on investment (as of 2025-12-23; [21]).
 - Reported: none for customer success; a 2026 support hire met the hiring manager right after the recruiter screen (as of 2026-11-09; [6]) [candidate reports only].
 - Likely questions [inferred from JD]:
   - "How would you roll out Closing Folders to a new practice group?" Likely follow-ups: only paralegals use it and the partners never log in; how you prove value to the firm's innovation or knowledge management lead.
@@ -56,15 +55,10 @@ Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 in
 - Follow-up depth: not reported. Prepare the second step of each answer: the number you track, and your move if it has not changed in 30 days.
 - Stories: [Reporting] KPI dashboards for Aden; [Leadership] Technical lead and product owner at Proptimal.
 
-### Team or panel interview (More important)
-- Reported (1 report, 2026, Technical Support Engineer): a panel with pairs of engineers, scenario questions, culture fit and problem solving valued over set answers; questions and follow-ups not listed (as of 2026-11-09; [6]) [candidate reports only].
-- Likely scenarios [inferred from JD]: a practice group with low use; an unhappy partner; a training that went badly; "What do you know about how a deal closes?" (a checklist of conditions, signature pages from each party, then a closing book).
-- Follow-up depth: not reported.
-
-### Department head, and a possible training sample (More important)
-- Reported: one December 2025 snippet (role not shown) ends four 30-minute rounds with the head of the department ([11]) [candidate reports only].
-- Training sample: no reports either way; the job is built on training ([1]), so prepare the 10-minute training and a one-slide account plan [inferred from JD].
-- The recruiter says interviewers value thoughtful questions and answers tied to customer outcomes (as of 2026-12-23; [5]).
+### Team or panel, department head, and a possible training sample (More important)
+- Reported (1 report, 2026, Technical Support Engineer): a panel with pairs of engineers, scenario questions, culture fit and problem solving valued over set answers; questions and follow-ups not listed (as of 2026-11-09; [6]) [candidate reports only]. One December 2025 snippet (role not shown) ends four 30-minute rounds with the head of the department ([11]) [candidate reports only].
+- Likely scenarios [inferred from JD]: a practice group with low use; an unhappy partner; a training that went badly; "What do you know about how a deal closes?" (a checklist of conditions, signature pages from each party, then a closing book). Follow-up depth: not reported.
+- Training sample: no reports either way; the job is built on training ([1]), so prepare the 10-minute training and a one-slide account plan [inferred from JD]. Interviewers value thoughtful questions and answers tied to customer outcomes (as of 2026-12-23; [5]).
 
 ## Values and the behavioral round (More important)
 
@@ -79,11 +73,11 @@ Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 in
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: management and protection of documents, emails and knowledge for 4,000+ customers and one million users in 70+ countries, mainly law firms, financial institutions and global companies; headquarters Chicago (as of 2026-12-22; [1]). Used by 83% of the Global 100 law firms and 79% of the Am Law 100; 340 new customers in 2025 (as of 2026-03-10; [13]); 78% of customers on its cloud by May 2026 (as of 2026-05-22; [14]).
+- (More important) What it sells: management and protection of documents, emails and knowledge for 4,000+ customers and one million users in 70+ countries, mainly law firms, financial institutions and global companies; headquarters Chicago (as of 2026-12-22; [1]). Used by 83% of the Global 100 law firms and 79% of the Am Law 100; 340 new customers in 2025 (as of 2026-03-10; [13]).
 - (More important) Closing Folders: bought 2020-08-24 (older source, history only; [18]). It runs shared closing checklists, recognizes signature pages and routes each to the right party, works with DocuSign, OneSpan and wet-ink signing, builds closing books and syncs versions with iManage Work, for M&A, finance and commercial real estate deals, with live support 22 hours a day (as of 2026-12-23; [19]). The 2026 AI brief adds the checklist importer and AI signature detection and claims 16,000 transactions a month (vendor claim; 2026-06-25; [20]).
-- (More important) The team: Closing Folders has its own Customer Success team; its manager posting (Chicago, hybrid) listed adoption, retention, renewal, satisfaction and expansion, work with Product, Marketing, Sales and Support, and travel to Chicago and Toronto (as of 2025-12-23; [21]). The product's testimonials come from Canadian firms such as McCarthy Tétrault, which reports 90% adoption among its deal lawyers (as of 2026-12-23; [19]).
+- (More important) The team: Closing Folders has its own Customer Success team; its manager posting (Chicago, hybrid) named work with Product, Marketing, Sales and Support, and travel to Chicago and Toronto (as of 2025-12-23; [21]). The product's testimonials come from Canadian firms such as McCarthy Tétrault, which reports 90% adoption among its deal lawyers (as of 2026-12-23; [19]).
 - 2026 news, all AI: Ask iManage and an MCP server linking content to Harvey, Legora and Microsoft Copilot (as of 2026-03-10; [13]); a "Context Fabric" for AI agents (as of 2026-05-22; [14]); a next-generation platform generally available from October 2026, with more than 4,500 customer organizations (as of 2026-08-27; [15]). Neither article mentions Closing Folders ([14], [15]).
-- Ownership: Bain Capital Tech Opportunities took a minority stake on 2023-04-11 (older source, still true because no later change was found; [16], [17]). Co-founder Neil Araujo is CEO (as of 2026-05-22; [14]). No 2025 or 2026 layoffs were found in one search ([24]).
+- Ownership: Bain Capital Tech Opportunities took a minority stake on 2023-04-11 (older source; no later change found; [16], [17]). Co-founder Neil Araujo is CEO (as of 2026-05-22; [14]). No 2025 or 2026 layoffs were found in one search ([23]).
 
 ## Five questions to ask (More important)
 
@@ -97,7 +91,7 @@ Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 in
 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: rollout, adoption, health scores and renewals, the core of the job.
+- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: rollout, adoption, health scores, renewals.
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: webinars and demos are named duties; presentations are 9% of iManage stages.
 - More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: a mock business review, and an account that may not renew.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: one feature told to a partner, a paralegal and IT.
@@ -107,7 +101,7 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: a partner who prefers the old way; expansion with Sales.
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no customer success title.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`, [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`, [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`, [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`, [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`, [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`.
+- Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`, [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`, [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`, [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`, [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`.
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`. Evidence: the posting asks for no technical skill beyond a passion for technology ([1]); Glassdoor's summary says iManage's non-engineering rounds focus on scenarios, experience and fit ([7]); even a 2025 engineering intern reported no coding problem ([10]) [candidate reports only].
 
 Missing from the site:
@@ -118,11 +112,11 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- Customer success or adoption role (required; partial, [3]): "My consulting and solution engineering work is close to it: I learn the goal, remove what blocks it, and show the result in numbers."
+- Customer success or adoption role (required; partial, [3]): "In consulting and solution engineering I learned the goal, removed what blocked it, and showed the result in numbers."
 - Training from C-suite to IT (required; partial): "I present to executives. For training I start with one workflow and one champion per group, and check usage a week later."
 - Expansion for Sales (core duty; missing): "I have not sold. I would find expansion in usage data and hand it to the account executive with the evidence."
 - Law firm work, JD or paralegal (preferred; partial): your legal-document AI is real; do not call it law firm work.
-- Pacific hours (required; partial): offer the fixed window; promise only what you will keep.
+- Pacific hours (required; partial): offer the fixed window you will keep.
 
 ## Sources (Can skip)
 
@@ -140,17 +134,16 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/imanage.md (res
 10. Glassdoor review, Backend Software Engineer Intern, 2025-11-07, https://www.glassdoor.com/Interview/iManage-Interview-E1311409-RVW101149822.htm. candidate report
 11. Glassdoor (Canada), iManage interviews, search snippet of a December 2025 four-round report, https://www.glassdoor.ca/Interview/iManage-Interview-Questions-E1311409.htm. candidate report
 12. Comparably, iManage interviews, https://www.comparably.com/companies/imanage/interviews, snippet only (HTTP 403). news and other
-13. iManage news, "iManage reports strong global growth as organizations anchor AI investments in a trusted knowledge foundation", https://imanage.com/resources/resource-center/news/imanage-reports-strong-global-growth-as-organizations-anchor-ai-investments-in-a-trusted-knowledge-foundation/, 2026-03-10. employer page
-14. LawSites, "iManage touts AI momentum and a Context Fabric as it unveils platform overhaul at ConnectLive 2026", https://www.lawnext.com/2026/05/imanage-touts-ai-momentum-and-a-context-fabric-as-it-unveils-platform-overhaul-at-connectlive-2026.html, 2026-05-22. news
-15. LawSites, "iManage announces general availability of its next-generation platform", https://www.lawnext.com/2026/08/imanage-announces-general-availability-of-its-next-generation-platform-enabling-organizations-to-scale-ai-reliably.html, 2026-08-27. news
-16. Bain Capital, "iManage announces strategic growth investment from Bain Capital Tech Opportunities", https://www.baincapital.com/news/imanage-announces-strategic-growth-investment-bain-capital-tech-opportunities, 2023-04-11 (older). news and other
-17. Legal IT Insider, "iManage receives substantial minority investment from Bain Capital Tech Opportunities", https://legaltechnology.com/breaking-news-imanage-receives-substantial-minority-investment-from-bain-capital-tech-opportunities/, 2023-04-11 (older). news
-18. iManage, "iManage acquires Closing Folders, leader in legal transaction management", https://imanage.com/news-pr/imanage-acquires-closing-folders-leader-in-legal-transaction-management/, 2020-08-24 (older, history only). employer page
+13. iManage news, 2025 growth results, https://imanage.com/resources/resource-center/news/imanage-reports-strong-global-growth-as-organizations-anchor-ai-investments-in-a-trusted-knowledge-foundation/, 2026-03-10. employer page
+14. LawSites, on ConnectLive 2026 and the Context Fabric, https://www.lawnext.com/2026/05/imanage-touts-ai-momentum-and-a-context-fabric-as-it-unveils-platform-overhaul-at-connectlive-2026.html, 2026-05-22. news
+15. LawSites, next-generation platform generally available, https://www.lawnext.com/2026/08/imanage-announces-general-availability-of-its-next-generation-platform-enabling-organizations-to-scale-ai-reliably.html, 2026-08-27. news
+16. Bain Capital, growth investment in iManage, https://www.baincapital.com/news/imanage-announces-strategic-growth-investment-bain-capital-tech-opportunities, 2023-04-11 (older). news and other
+17. Legal IT Insider, Bain Capital minority investment in iManage, https://legaltechnology.com/breaking-news-imanage-receives-substantial-minority-investment-from-bain-capital-tech-opportunities/, 2023-04-11 (older). news
+18. iManage, acquisition of Closing Folders, https://imanage.com/news-pr/imanage-acquires-closing-folders-leader-in-legal-transaction-management/, 2020-08-24 (older, history only). employer page
 19. iManage, Closing Folders product page, https://imanage.com/products/closing-folders/, footer 2026. employer page
 20. iManage, Closing Folders AI solutions brief (PDF), https://imanage.com/media/nbvhjunz/26_cf_solutionsbrief_ai.pdf, 2026-06-25. employer page
 21. Built In, "Manager, Customer Success, Closing Folders" (Chicago, hybrid; removed 2025-12-23), https://builtin.com/job/manger-customer-success-closing-folders/7709869. news and other
 22. Repository file: site/data/paths.js, study sheet "Implementation, technical account and customer success" (from research notes 31, 33 and 36).
-23. Repository file: research_notes/Online assessments and screening tests/employers-f-to-o.md, line 29.
-24. Repository file: research_notes/Employer cards Onebrief to vCluster/imanage.md (the searches run and what they did not find).
+23. Repository file: research_notes/Employer cards Onebrief to vCluster/imanage.md (the searches run and what they did not find).
 
 Reports from 2025 or 2026: three 2026 reviews on [6] (support, intern, and a project manager describing a 2022 interview), [10] and [11]. Two snippets (a 2022 Senior CSM review, an undated CSM talk) are counted, not used.
