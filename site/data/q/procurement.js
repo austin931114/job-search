@@ -1,5 +1,5 @@
 // Quiz questions, primary topic Procurement and sourcing. Original practice questions written from the source in s.
-// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// Fields: id, t (primary topic), topics, roles, imp (more, less or skip per role), q, x (exhibit), o (options), a (right option indexes), e (explanation),
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
@@ -13,6 +13,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-capacity",
       "pm"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "You want to learn which suppliers can deliver 2.5 MVA transformers in the next 12 months and at roughly what price, but you are not ready to buy. What do you send?",
     "o": [
       "A purchase order",
@@ -45,12 +48,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "Which statement about an RFP is correct?",
     "o": [
-      "It is a binding order once the supplier replies",
-      "It communicates requirements to prospective suppliers and asks them to submit proposals",
-      "It is used only when there is a single possible supplier",
-      "It is sent after the contract is signed"
+      "It becomes a binding order as soon as a supplier sends its reply",
+      "It sends the requirements to suppliers and asks for their proposals",
+      "It is used only when a single supplier can do the work at all",
+      "It is sent after the contract is signed, to confirm the final scope"
     ],
     "a": [
       1
@@ -76,12 +82,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "A supplier sends a quotation in answer to your RFQ. Under the FAR, what is the quotation?",
     "o": [
-      "A binding offer you can accept to form a contract",
-      "Not an offer: it cannot be accepted to form a binding contract",
-      "A purchase order",
-      "A guarantee of the lead time"
+      "A binding offer that you can accept to form a contract at once",
+      "Not an offer: it cannot be accepted to form a contract",
+      "A purchase order sent by the supplier to the buyer",
+      "A guarantee of the price and the lead time it states"
     ],
     "a": [
       1
@@ -91,7 +100,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Under the FAR the quotation is information; the order is the offer.",
       "",
       "The buyer issues the purchase order, not the supplier.",
-      "A quoted lead time is an estimate until it is written into an accepted order."
+      "A quotation is information, not an offer, so its price and lead time bind no one until they are written into an accepted order."
     ],
     "s": "https://www.acquisition.gov/far/13.004",
     "from": [
@@ -107,12 +116,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "Three bids for chillers arrive: one includes freight and startup, one excludes freight, and one quotes a different compressor. What is the first step before ranking them on price?",
     "o": [
-      "Pick the lowest number",
-      "Ask each supplier for its best and final offer",
-      "Level the bids: adjust each to the same scope, so freight, startup, and the equipment specification are counted the same way",
-      "Disqualify the two that differ"
+      "Pick the lowest total, since every bid answers the same request",
+      "Ask each supplier for its best and final offer before comparing",
+      "Level the bids to the same scope and specification",
+      "Disqualify the two bids that do not match the request exactly"
     ],
     "a": [
       2
@@ -138,12 +150,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "Under the FAR, when is a liquidated damages clause appropriate?",
     "o": [
-      "Whenever the buyer wants to punish late delivery",
-      "When on-time delivery is so important that late delivery will cause damage, and the amount is hard to estimate or prove",
-      "Only for services, never for equipment",
-      "When the supplier offers a discount"
+      "Whenever the buyer wants a penalty that will push the supplier to deliver on time",
+      "When late delivery would cause damage that is hard to estimate or prove",
+      "Only for service contracts, never for equipment or construction",
+      "When the supplier offers a discount in return for a later delivery date"
     ],
     "a": [
       1
@@ -169,6 +184,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A contractor asks to move a switchboard to the other side of a room after the contract is signed, at extra cost. What document formally approves the change in scope and price?",
     "o": [
       "A new RFI",
@@ -179,7 +197,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "A change order is a written order that changes the work under an existing contract, usually with its effect on price and schedule. The FAR defines it as a written order signed by the contracting officer. The Microsoft Site Procurement Manager and Vantage postings both name change orders as part of the job.",
+    "e": "A change order is a written order that changes the work under an existing contract, usually with its effect on price and schedule. The FAR defines it as a written order signed by the contracting officer alone. The price agreed for the change is then recorded in a bilateral modification that both sides sign. The Microsoft Site Procurement Manager and Vantage postings both name change orders as part of the job.",
     "w": [
       "An RFI asks for information; it does not change a contract.",
       "",
@@ -200,6 +218,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "Before paying a supplier invoice, accounts payable compares the purchase order, the receiving record, and the invoice. What is this control called?",
     "o": [
       "Bid leveling",
@@ -231,6 +252,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "In the owner-furnished, contractor-installed (OFCI) model, who buys the generators and who installs them?",
     "o": [
       "The contractor buys and installs",
@@ -262,12 +286,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "Why do data center owners often buy switchgear, generators, and transformers themselves (OFCI) instead of through the general contractor?",
     "o": [
-      "It is required by law",
-      "To order long-lead equipment early, standardize it across sites, and gain volume leverage",
-      "Contractors are not allowed to buy electrical equipment",
-      "It removes all delivery risk from the owner"
+      "Because the law requires owners to buy the main electrical gear",
+      "To order long-lead gear early, standardize it and buy in volume",
+      "Because general contractors are not allowed to buy electrical equipment",
+      "Because buying it directly removes all delivery risk from the owner"
     ],
     "a": [
       1
@@ -295,10 +322,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Under the FAR, what is a sole source acquisition?",
     "o": [
-      "Buying from the lowest-priced bidder",
-      "A contract entered into after soliciting and negotiating with only one source",
-      "A framework agreement with three suppliers",
-      "Buying from a supplier in the same state"
+      "A contract awarded to the lowest-priced bidder after open competition",
+      "A contract made after soliciting and negotiating with only one source",
+      "A framework agreement that names three approved suppliers for one part",
+      "A contract given to a supplier located in the same state as the site"
     ],
     "a": [
       1
@@ -324,12 +351,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A goods contract says \"FOB shipping point\" under the US Uniform Commercial Code. Who bears the risk while the goods are in the carrier's truck?",
     "o": [
-      "The seller, until the goods arrive",
-      "The buyer: the seller's risk and expense end when the goods are put into the carrier's possession",
-      "The carrier, always",
-      "Neither; risk is split 50/50"
+      "The seller, until the goods arrive at the buyer's receiving dock",
+      "The buyer, once the goods are in the carrier's possession",
+      "The carrier, always, because it has the goods in its possession",
+      "Neither party alone: the risk is split 50/50 between buyer and seller"
     ],
     "a": [
       1
@@ -355,12 +385,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A supplier scorecard is being designed for electrical equipment vendors. Which set of measures is most useful?",
     "o": [
-      "Logo quality, website design, and office location",
-      "On-time delivery against the acknowledged date, quality defects at receipt and commissioning, price versus market, responsiveness, and safety record",
-      "Number of sales calls made to you",
-      "Price only"
+      "Logo quality, website design, office location and the size of the sales team",
+      "On-time delivery to the confirmed date, defects, price, service and safety",
+      "The number of sales calls, product demos and site visits the vendor makes",
+      "Unit price only, compared with the average of the other bids received"
     ],
     "a": [
       1
@@ -386,17 +419,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "You compare two UPS systems over 10 years. A costs $400,000 and is 97% efficient; B costs $360,000 and is 95% efficient. Both carry 1,000 kW of IT load. Which statement is correct about the total cost of ownership?",
     "o": [
-      "B is cheaper because its price is $40,000 lower",
-      "Losses differ by about 22 kW (1,000 ÷ 0.95 minus 1,000 ÷ 0.97). At $0.08 per kWh that is about $15,000 a year, so A costs less over 10 years even before cooling the extra heat",
-      "Efficiency does not affect cost",
-      "They cost the same"
+      "B, because its purchase price is $40,000 lower than A's",
+      "A, because its lower losses save more than $40,000 over 10 years",
+      "Neither, because efficiency does not change the cost of running a UPS",
+      "They cost about the same, because the price gap offsets the energy gap"
     ],
     "a": [
       1
     ],
-    "e": "Input power is load ÷ efficiency: 1,031 kW for A and 1,053 kW for B, a difference of about 22 kW. 22 kW × 8,760 hours × $0.08 = about $15,400 a year, or about $154,000 over 10 years, which outweighs the $40,000 price gap. The lost power also becomes heat the cooling must remove. TCO adds purchase, installation, energy, maintenance, and end of life.",
+    "e": "Input power is load ÷ efficiency: 1,031 kW for A and 1,053 kW for B, a difference of about 21.7 kW. 21.7 kW × 8,760 hours × $0.08 = about $15,200 a year, or about $152,000 over 10 years, which outweighs the $40,000 price gap. The lost power also becomes heat the cooling must remove. TCO adds purchase, installation, energy, maintenance, and end of life. Compare efficiency at the load you expect, because UPS efficiency falls at light load.",
     "w": [
       "Purchase price is only one part of TCO.",
       "",
@@ -406,6 +442,210 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.energy.gov/femp/purchasing-energy-efficient-uninterruptible-power-supplies",
     "from": [
       "datacenter-ops-prep:pr-13"
+    ]
+  },
+  {
+    "id": "pr-14",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "You need 500 cable tray brackets. Your usual supplier asks $55 each. A second qualified supplier has quoted $52 each, with the same lead time and terms. In the talk with your usual supplier, what should set your walk-away point?",
+    "o": [
+      "The $55 asking price, since it is the opening number",
+      "The $52 quote from the second source, your BATNA",
+      "The price you paid last year, adjusted for inflation",
+      "Halfway between the two, at $53.50, to split the difference"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Your BATNA, your best alternative to a negotiated agreement, is the measure for judging any offer. Here it is the second source at $52 with the same lead time and terms, so you should not pay more than that, apart from any cost of switching. Harvard's Program on Negotiation calls the walk-away point that follows from it the reservation price.",
+    "w": [
+      "An opening ask is the other side's anchor. It tells you nothing about the deal you could get elsewhere.",
+      "",
+      "Past prices are useful facts, but the walk-away point comes from the best real alternative you have now.",
+      "Splitting the difference is a tactic, not a limit. You would pay more than an offer you already hold."
+    ],
+    "s": "https://www.pon.harvard.edu/tag/batna",
+    "from": [
+      "supply-2026-12-23:pr-14"
+    ]
+  },
+  {
+    "id": "pr-15",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A supplier will not lower its price for transformers, and your project needs a shorter lead time. Which move trades instead of conceding?",
+    "o": [
+      "Accept the price now, then ask for a faster lead time in a later call",
+      "Offer a two-year volume commitment for a fixed, shorter lead time",
+      "Tell the supplier you will drop it unless it lowers the price today",
+      "Split the difference on price and leave the lead time as it stands"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Trading means giving something only when you get something back. A longer commitment has value to the supplier, so ask for what the project needs in return, a shorter lead time, and fix it in writing. Terms other than price, such as lead time and the length of the agreement, can be part of the zone of possible agreement.",
+    "w": [
+      "Giving in first leaves you nothing to trade when you ask for the lead time.",
+      "",
+      "A threat with no real alternative behind it can end the talk, and it does not get you the lead time.",
+      "Splitting the difference concedes on price and still does not fix the lead time the project needs."
+    ],
+    "s": "https://www.pon.harvard.edu/tag/batna",
+    "from": [
+      "supply-2026-12-23:pr-15"
+    ]
+  },
+  {
+    "id": "pr-16",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "During bidding for a switchgear package, one bidder asks whether the scope includes startup and testing. What should the buyer do with the answer?",
+    "o": [
+      "Answer that bidder by phone, since only it asked",
+      "Send it to every bidder as a written addendum",
+      "Wait until award and settle it with the winning bidder",
+      "Ask the bidder to state its own view in its bid"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Every bidder must price the same scope. An addendum is a written change or answer sent to all bidders before bids are due, so the answer to one bidder's question goes to everyone. An engineering and construction firm's supply chain posting names bid packages with questions and addenda as a duty.",
+    "w": [
+      "The other bidders would price a different scope, and the bids could no longer be compared fairly.",
+      "",
+      "Leaving the scope open until award invites a change order and makes the bids hard to compare.",
+      "Each bidder would then assume a different scope, so the bids would not be level."
+    ],
+    "s": "https://jobs.bechtel.com/us/en/job/302202/Supply-Chain-Specialist",
+    "from": [
+      "supply-2026-12-23:pr-16"
+    ]
+  },
+  {
+    "id": "pr-17",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Bid A is $1,200,000 and excludes the crane and the permits. Bid B is $1,320,000 and includes both. The crane will cost $60,000 and the permits $25,000. After leveling, which bid is lower, and by how much?",
+    "o": [
+      "A, by $120,000, the gap between the quoted prices",
+      "A, by $35,000, after adding the crane and permits",
+      "B, by $35,000, once A's missing items are added",
+      "Neither: they are equal once both bids are leveled"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Level the bids to the same scope before comparing them. A: $1,200,000 + $60,000 + $25,000 = $1,285,000. B: $1,320,000. A is lower by $35,000, not by the $120,000 the quoted prices suggest. A commercial bid tabulation shows this side by side.",
+    "w": [
+      "That compares bids with different scopes. Add the excluded crane and permits to A first.",
+      "",
+      "Leveled, A is $1,285,000 and B is $1,320,000, so A is still lower.",
+      "Leveled, they differ by $35,000."
+    ],
+    "s": "https://jobs.bechtel.com/us/en/job/302202/Supply-Chain-Specialist",
+    "from": [
+      "supply-2026-12-23:pr-17"
+    ]
+  },
+  {
+    "id": "pr-18",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "Which statement about FDA's Quality Management System Regulation (QMSR) for medical devices is correct?",
+    "o": [
+      "It has applied since February 2, 2026, and builds in ISO 13485:2016",
+      "It requires every device maker to hold an ISO 13485 certificate",
+      "It replaces purchasing controls with a certificate from each supplier",
+      "It takes effect in 2030, together with the next ISO 13485 edition"
+    ],
+    "a": [
+      0
+    ],
+    "e": "FDA's QMSR has applied since February 2, 2026, and it incorporates the international standard ISO 13485:2016 by reference. FDA neither requires nor issues ISO 13485 certificates, and a certificate does not exempt a maker from FDA inspection. Outsourcing and Purchasing is one of the six areas FDA uses to group its requirements.",
+    "w": [
+      "",
+      "FDA neither requires nor issues ISO 13485 certificates.",
+      "Purchasing controls remain: Outsourcing and Purchasing is one of the six areas FDA uses to group the QMSR's requirements.",
+      "It has applied since February 2, 2026, and it incorporates the 2016 edition by reference."
+    ],
+    "s": "https://www.fda.gov/medical-devices/quality-management-system-regulation-qmsr/quality-management-system-regulation-frequently-asked-questions",
+    "from": [
+      "supply-2026-12-23:pr-18"
+    ]
+  },
+  {
+    "id": "pr-19",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "A medical device maker audits its key suppliers every year. What changed for those audit records when the QMSR took effect?",
+    "o": [
+      "They must now be sent to FDA after each audit",
+      "FDA inspectors may now review them during an inspection",
+      "They no longer need to be kept once a supplier is certified",
+      "Nothing changed, since FDA still skips supplier audit records"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Under the old Quality System Regulation, FDA did not review a maker's supplier audit records during inspections. Under the QMSR, it intends to review them. Keep supplier audit records complete and ready to show.",
+    "w": [
+      "Nothing requires sending them to FDA after each audit. The change is that inspectors may now review them.",
+      "",
+      "A certificate exempts no one, and the records are now open to FDA review.",
+      "Before the QMSR, FDA did not review these records at inspection. Under the QMSR it intends to."
+    ],
+    "s": "https://www.fda.gov/medical-devices/quality-management-system-regulation-qmsr/quality-management-system-regulation-frequently-asked-questions",
+    "from": [
+      "supply-2026-12-23:pr-19"
     ]
   }
 ]);

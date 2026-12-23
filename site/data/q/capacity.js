@@ -1,5 +1,5 @@
 // Quiz questions, primary topic Capacity planning and colocation terms. Original practice questions written from the source in s.
-// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// Fields: id, t (primary topic), topics, roles, imp (more, less or skip per role), q, x (exhibit), o (options), a (right option indexes), e (explanation),
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A data hall has 280 kW of free UPS power and 80 empty cabinet positions, but its cooling is 94% loaded. What is the free power and space called?",
     "o": [
       "Spare capacity",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "Customers have installed servers with a nameplate total of 400 kW in a room, but the meters show a peak draw of 260 kW. Why can the other 140 kW not simply be sold to a new customer?",
     "o": [
       "It can. Only the metered draw counts",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A capacity plan keeps 15% of a room's power unused at all times. According to Schneider Electric's white paper on capacity management, how is that usually described?",
     "o": [
       "A typical safety margin. 10% to 20% is common, and 30% or more appears where change control is weak",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "At what level does Schneider Electric's capacity management paper say power and cooling capacity should be measured and budgeted?",
     "o": [
       "At the level of the whole site",
@@ -135,6 +147,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "CoreSite describes colocation pricing as built from four main elements. Which list is it?",
     "o": [
       "Space, power, connectivity, and services",
@@ -166,6 +181,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A customer has a flat-rate power plan for 50 kW committed. What happens to its bill if it draws only 30 kW this month, and if it draws 55 kW next month?",
     "o": [
       "It pays for 30 kW, then for 55 kW",
@@ -197,6 +215,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "What is a cross connect in a colocation data center?",
     "o": [
       "A cable between two of the customer's own servers in one rack",
@@ -207,14 +228,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "A cross connect links a customer to another network or company inside the facility. Operators usually charge a one-time installation fee and a monthly fee for each. Many interconnection-focused operators earn a meaningful share of revenue from them.",
+    "e": "A cross connect links a customer to another network or company inside the facility. Operators usually charge a one-time installation fee and a monthly fee for each. At Equinix, interconnection was 19% of recurring revenue in 2024.",
     "w": [
       "Cabling inside the customer's own rack is the customer's business; it is not a cross connect.",
       "",
       "Busway carries power, not network connections.",
       "That is a static or automatic transfer switch, which is power equipment."
     ],
-    "s": "https://www.coresite.com/blog/colocation-pricing-how-it-works-and-why-connectivity-matters",
+    "s": "https://investor.equinix.com/sec-filings/all-sec-filings/content/0001628280-25-005122/eqix-123124xpr.htm",
     "from": [
       "datacenter-ops-prep:cp-07"
     ]
@@ -228,6 +249,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A customer takes 2 MW of wholesale colocation at $150 per kW per month. What is the monthly recurring charge for the power capacity?",
     "o": [
       "$30,000",
@@ -259,6 +283,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "Compared with retail colocation, wholesale colocation usually has which features?",
     "o": [
       "Smaller deployments, shorter leases, and a higher price per kW",
@@ -290,6 +317,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "In a triple net (NNN) data center lease, who pays the property taxes, insurance, maintenance, and utilities?",
     "o": [
       "The landlord, out of the base rent",
@@ -321,6 +351,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A 2N hall has 2,000 kW of installed UPS capacity. Customers have contracted 850 kW and the meters show 600 kW at peak. How much more power can be sold without breaking the redundancy?",
     "o": [
       "1,400 kW",
@@ -352,6 +385,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "skip"
+    },
     "q": "CBRE reported that colocation vacancy in Northern Virginia fell to 0.24% in H1 2026, and that all capacity delivering in 2026 was already committed. For a capacity analyst, what is the main planning effect?",
     "o": [
       "Customers can be served from spare space in any building next month",

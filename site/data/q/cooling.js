@@ -1,5 +1,5 @@
 // Quiz questions, primary topic Cooling and efficiency. Original practice questions written from the source in s.
-// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// Fields: id, t (primary topic), topics, roles, imp (more, less or skip per role), q, x (exhibit), o (options), a (right option indexes), e (explanation),
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
@@ -13,6 +13,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-capacity",
       "dc-tech"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "What inlet air temperature range does ASHRAE TC 9.9 recommend for IT equipment in classes A1 to A4?",
     "o": [
       "15 to 32 °C",
@@ -45,6 +48,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "skip"
+    },
     "q": "An operator wants to run a hall at 30 °C inlet because the A2 class allows up to 35 °C. What does ASHRAE say the allowable range means?",
     "o": [
       "It is the range the facility should be designed to",
@@ -76,6 +82,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "skip"
+    },
     "q": "A zone holds high-density air-cooled servers that their maker assigns to ASHRAE class H1. How does its recommended range compare with class A1 to A4?",
     "o": [
       "The same, 18 to 27 °C",
@@ -107,6 +116,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "skip"
+    },
     "q": "ASHRAE names liquid cooling classes W17, W27, W32, W40, W45, and W+. What does the number stand for?",
     "o": [
       "The maximum kW per rack",
@@ -138,6 +150,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "What is an economizer in a data center?",
     "o": [
       "A cheaper brand of chiller",
@@ -169,6 +184,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "In a hot aisle and cold aisle layout, what is the cold aisle?",
     "o": [
       "The aisle between the backs of two rows of racks",
@@ -200,6 +218,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "An operator reports a PUE of 1.12, measured at 02:00 on the coldest night of January. Why is this not a fair PUE figure?",
     "o": [
       "PUE must be measured in kVA, not kW",
@@ -210,7 +231,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "The Green Grid's PUE paper bases PUE on energy measured over a full year, and says that if a full year cannot be monitored, use a period of at least one month with typical loading. ISO/IEC 30134-2 standardizes the same metric. Cooling load changes with the weather, so a single instant on a cold night flatters the result. When a figure looks very low, ask for the period and the measurement points.",
+    "e": "The Green Grid's PUE paper bases PUE on energy measured over a full year, and says that if a full year cannot be monitored, use a period of at least one month with typical loading. ISO/IEC 30134-2, revised in 2026, standardizes the same metric. Cooling load changes with the weather, so a single instant on a cold night flatters the result. When a figure looks very low, ask for the period and the measurement points.",
     "w": [
       "PUE uses energy in kWh, or power in kW for an instant reading. kVA is not part of it.",
       "",
@@ -231,6 +252,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "Why does raising the supply air temperature from 20 °C to 24 °C usually lower a site's cooling energy?",
     "o": [
       "Servers draw less power when they are warmer",
@@ -262,6 +286,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A hall adds racks with direct-to-chip liquid cooling. How should the capacity plan treat the room air cooling for these racks?",
     "o": [
       "Ignore it: liquid takes all the heat",
@@ -293,6 +320,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "A procurement list for a new hall includes 24 CRAH units and four chillers. What is the difference between a CRAH and a CRAC?",
     "o": [
       "None; the names are interchangeable",
@@ -324,6 +354,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "A hall has hot spots even though its cooling units are only 70% loaded. Hot exhaust is curling over the racks into the cold aisle. Which change is usually the first fix?",
     "o": [
       "Buy more cooling units",

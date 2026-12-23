@@ -14,6 +14,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-capacity",
       "bi-ae"
     ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "less",
+      "dc-capacity": "more"
+    },
     "q": "A formula `=VLOOKUP(A2, Products!A:C, 3)` returns a price for product IDs that do not exist in the list. Why?",
     "o": [
       "The column number points to the wrong field of the list",
@@ -35,11 +40,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "analyst-prep:ex-01",
       "datacenter-ops-prep:an-03"
-    ],
-    "imp": {
-      "analyst": "more",
-      "bi-ae": "less"
-    }
+    ]
   },
   {
     "id": "ex-02",

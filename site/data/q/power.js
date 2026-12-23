@@ -95,7 +95,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "The National Electrical Code treats a load that runs for 3 hours or more as continuous, and a standard breaker may carry only 80% of its rating for such a load. Data center IT load runs around the clock, so planners use the 80% figure as the usable limit of every branch circuit. The IAEI source explains it from the 2014 NEC: the breaker must be rated at least the noncontinuous load plus 125% of the continuous load, which is the same as loading it to 80%. The 2026 NEC changed how continuous loads enter load calculations, so name the code edition when you quote the rule.",
+    "e": "The NEC treats a load that runs 3 hours or more as continuous, and a standard breaker must be rated at least the noncontinuous load plus 125% of the continuous load (NFPA 70 section 210.20(A)), which is the same as loading it to 80%. Data center IT load runs around the clock, so planners use 80% as the usable limit of every branch circuit. The 2026 NEC dropped the 125% from load calculations (120.5(E)) but not from breaker sizing, so name the code edition when you quote the rule.",
     "w": [
       "A rack PDU distributes power and loses very little. The 80% figure is a code limit on the breaker, not a loss.",
       "",
@@ -135,7 +135,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "N would be exactly three modules, with nothing spare.",
       "",
       "2N needs two complete, separate systems that can each carry the whole load: six modules on two buses, not four on one.",
-      "2N+1 needs two full systems plus a spare: at least seven modules."
+      "2N+1, also written 2(N+1), needs two separate systems that each have a spare: eight modules on two buses here, not four on one."
     ],
     "s": "https://www.se.com/us/en/download/document/SPD_SADE-5TPL8X_EN/",
     "from": [
@@ -234,7 +234,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "e": "Tier III is \"Concurrently Maintainable\": it adds a second delivery path for power and cooling to Tier II's redundant components, so every component and path can be shut down for planned work while IT keeps running.",
     "w": [
-      "Tier I already requires an engine generator.",
+      "Tier I already requires on-site power production, usually an engine generator.",
       "Redundant capacity components are the Tier II requirement.",
       "",
       "Surviving any single unplanned failure without IT impact is Fault Tolerance, the Tier IV requirement."
@@ -371,7 +371,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Two full power systems help only if the server can draw from both. A dual-corded server with one cord on each side keeps running when either side fails. A single-corded device needs a static or rack-mounted transfer switch to get the same protection.",
+    "e": "Two full power systems help only if the server can draw from both. A dual-corded server with one cord on each side keeps running when either side fails. A single-corded device needs a transfer switch to get similar protection. Uptime Institute asks for a point-of-use switch at the rack, and warns that a static transfer switch feeding single-corded loads will likely fail its Tier III and Tier IV criteria.",
     "w": [
       "CPU utilization changes how much power a server draws, not whether it is protected by both sides.",
       "",

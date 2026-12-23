@@ -1,5 +1,5 @@
 // Quiz questions, primary topic Vendors, contracts and procurement. Original practice questions written from the source in s.
-// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// Fields: id, t (primary topic), topics, roles, imp (more, less or skip per role), q, x (exhibit), o (options), a (right option indexes), e (explanation),
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
@@ -52,7 +52,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "A firm fixed price contract puts maximum risk and full responsibility for all costs, and the resulting profit or loss, on the contractor. It suits work whose risk is minimal or can be predicted, as with a fully drawn scope.",
+    "e": "A firm fixed price contract puts maximum risk and full responsibility for all costs, and the resulting profit or loss, on the contractor. It suits work whose risk is minimal or can be predicted, as with a fully drawn scope. The FAR overhaul text that agencies adopted in 2026 also makes fixed price the default contract type.",
     "w": [
       "Cost reimbursable pays the vendor's allowable incurred costs, so overruns land on the buyer.",
       "Time and materials pays hours at fixed rates plus materials at cost, so more hours means a higher bill for the buyer.",
@@ -75,9 +75,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A cooling vendor must troubleshoot intermittent alarms whose cause is unknown, so nobody can estimate the hours. You choose time and materials (T&M). Which control should the contract and your plan include?",
     "o": [
-      "A ceiling price the vendor exceeds at its own risk, plus your own review of the hours and methods used",
-      "A fixed lump sum for the whole job paid at the start",
-      "A clause that the vendor keeps any savings below the estimate",
+      "A ceiling price, plus your own review of the hours and methods",
+      "A fixed lump sum for the whole job, paid in full at the start",
+      "A clause that lets the vendor keep any savings below the estimate",
       "No controls, since T&M already rewards the vendor for working fast"
     ],
     "a": [
@@ -167,17 +167,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "You built a quarterly scorecard for your fit-out vendor that rates quality, schedule, cost control and management on a five-level scale. The vendor scored Marginal on schedule. Procurement will use the scorecard for the renewal decision next month. What should you do before it goes to procurement?",
     "o": [
       "Send it straight to procurement, since a scorecard is an internal document",
-      "Drop the schedule score to keep the relationship friendly",
-      "Share it with the vendor and give a set period to comment or add facts, then attach the response",
-      "Replace the ratings with a single overall pass or fail"
+      "Drop the schedule score so that the relationship stays friendly",
+      "Share it with the vendor, allow time to comment, and attach the reply",
+      "Replace the ratings with one overall pass or fail before sending it"
     ],
     "a": [
       2
     ],
-    "e": "Federal past performance evaluations rate factors such as quality, schedule, cost control and management, and give the contractor a set period (14 calendar days) to comment before the record is used. The same practice makes a commercial scorecard fairer and catches factual errors.",
+    "e": "Federal past performance evaluations rate factors such as quality, schedule, cost control and management, and give the contractor a set period (up to 14 calendar days) to comment before the record is used. The same practice makes a commercial scorecard fairer and catches factual errors.",
     "w": [
       "Using a rating for a renewal decision without letting the vendor respond risks acting on an error and damages trust.",
       "Hiding a real schedule problem makes the scorecard useless for the decision it exists to support.",
@@ -198,12 +201,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "The electrical contractor submitted shop drawings for an overhead busway. Your engineer approved them. During install you find the busway rating is lower than the specification. The submittal did not call out the change. Who is responsible for the error?",
     "o": [
-      "Your company, because your engineer approved the drawings",
+      "Your company, because your engineer reviewed and approved the drawings",
       "Nobody, because an approved submittal replaces the specification",
-      "The busway manufacturer, because it made the part",
-      "The contractor, because approval does not relieve it of errors unless it described the deviation in writing"
+      "The busway manufacturer, because it designed and made the part",
+      "The contractor, because it did not describe the change in writing"
     ],
     "a": [
       3
@@ -229,17 +235,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
-    "q": "Under a contract that uses the federal construction changes clause, a site lead verbally asked the contractor to add extra cable tray. The contractor did the work over several weeks and sent written notice that it treats the request as a change 45 days after it started. What happens to costs from the first weeks?",
+    "imp": {
+      "pm": "less"
+    },
+    "q": "Under a contract that uses the federal construction changes clause, the contracting officer verbally told the contractor to add extra cable tray. The contractor did the work over several weeks and sent written notice that it treats the request as a change 45 days after it started. What happens to costs from the first weeks?",
     "o": [
-      "All costs are paid because the site lead asked for the work",
-      "Costs incurred more than 20 days before the written notice are not allowed",
+      "All costs are paid because the contracting officer asked for the work",
+      "Costs from more than 20 days before the notice are not allowed",
       "No costs are paid, because only written change orders count",
       "The contractor gets the costs plus a penalty payment for the delay"
     ],
     "a": [
       1
     ],
-    "e": "An informal order can count as a change only if the contractor gives written notice saying it treats the order as a change. Adjustments do not cover costs incurred more than 20 days before that notice. The lesson for a PM: route every scope change through a written change order right away.",
+    "e": "An informal order can count as a change only if the contractor gives written notice saying it treats the order as a change. Adjustments do not cover costs incurred more than 20 days before that notice. The lesson for a PM: route every scope change through a written change order right away. The clause covers only orders from the contracting officer, so direction from a site lead without that authority does not count as a change under it.",
     "w": [
       "A verbal request alone does not trigger payment. The written notice rule limits recovery.",
       "",

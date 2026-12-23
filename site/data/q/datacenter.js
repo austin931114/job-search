@@ -1,5 +1,5 @@
 // Quiz questions, primary topic Data center and colocation basics. Original practice questions written from the source in s.
-// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// Fields: id, t (primary topic), topics, roles, imp (more, less or skip per role), q, x (exhibit), o (options), a (right option indexes), e (explanation),
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
@@ -45,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "pm",
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A UPS nameplate says 100 kVA with an output power factor of 0.8. The planned IT load is 90 kW. Can this UPS carry it?",
     "o": [
       "Yes, because 90 is less than 100",
@@ -265,6 +268,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "pm",
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "Over one year a facility used 8,760 MWh in total. Meters at the PDU outputs show the IT equipment used 6,000 MWh. What are its PUE and DCiE?",
     "o": [
       "PUE 0.68, DCiE 146%",

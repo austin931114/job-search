@@ -40,7 +40,7 @@ window.PATHS = {
     { name: 'Support and operations', jobs: ['aws-support', 'support', 'devops', 'dc-tech'] },
     { name: 'Customers and solutions', jobs: ['solutions', 'fde', 'implementation', 'gtm'] },
     { name: 'Data, AI and software', jobs: ['analytics-eng', 'data-analyst', 'data-eng', 'data-sci', 'ai-eng', 'swe'] },
-    { name: 'Business and projects', jobs: ['bizops', 'pm', 'dc-capacity'] }
+    { name: 'Business and projects', jobs: ['bizops', 'controls', 'pm', 'dc-capacity'] }
   ],
 
   jobs: [
@@ -328,16 +328,34 @@ window.PATHS = {
         { id: 'final', kind: 'final' }
       ] },
 
+    { id: 'controls', name: 'Project controls and scheduling', short: 'Project controls', role: 'pm',
+      match: 'project controls|scheduler|planning engineer|cost engineer|estimator|procore|primavera|\\bp6\\b',
+      also: ['Project Controls Engineer', 'Project Scheduler', 'Scheduler', 'Procore Administrator'],
+      about: 'You keep the schedule, the costs and the records of a construction or engineering job up to date, and show early where they are heading.',
+      sure: 'From candidate reports: P6 experience in 5, earned value in 5, critical path and float in 4 (medium). Updates, baselines, delays, change orders and Procore rest on 0 to 2 reports, postings and practitioner guides (weak). P6 practical tests come only from a recruiter guide, a blog and test vendors (weak). (Research note 38)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why'] },
+        { id: 'tech', name: 'Technical interview: schedule and cost', short: 'Technical', time: '45 to 60 minutes',
+          what: 'Expect questions on your P6 work, critical path and float, how you update a schedule, and earned value. For a Procore job, expect permissions and project setup instead.',
+          more: [['p6', 'P6 experience is in 5 candidate reports.'], ['plan', 'Critical path and float are in 4 reports.'], ['pm-budget', 'Earned value is in 5 reports.'], 'changes', ['procore', 'First, if the job is Procore administrator.']],
+          less: ['delay', 'pm-risk', 'capex', 'excel', ['dc-build', 'First, if the contractor builds data centers.']], skip: ['pm-agile', 'fab'] },
+        { id: 'test', name: 'Practical test: P6 or Excel', short: 'Practical test', time: 'often 90 to 120 minutes',
+          what: 'Some employers set a timed task: build and update a small P6 schedule, or work through an Excel file. No candidate report of one was found; this comes from a recruiter guide and from test vendors. Ask the recruiter which tool and how long.',
+          more: ['p6', 'excel'], less: ['delay', 'changes', 'tests'] },
+        { id: 'manager', kind: 'manager', more: ['stories', 'pm-people'] },
+        { id: 'final', kind: 'final' }
+      ] },
+
     { id: 'pm', name: 'Program or project manager', short: 'Program manager', role: 'pm',
-      match: 'program (manager|coordinator|associate|support|and operations|analyst)|project (manager|controls|engineer|lead|coordinator|scheduler|operation)|\\btpm\\b|\\bpmo\\b|epmo|scrum|scheduler|delivery manager|estimator|cost engineer|planner|operations? lead|product (analyst|manager|owner)|capital projects|construction|planning engineer|procore',
-      also: ['Technical Program Manager', 'Project Manager', 'Project Controls Engineer', 'Scheduler'],
+      match: 'program (manager|coordinator|associate|support|and operations|analyst)|project (manager|engineer|lead|coordinator|operation|planner)|\\btpm\\b|\\bpmo\\b|epmo|scrum|delivery manager|operations? lead|product (analyst|manager|owner)|capital projects|construction',
+      also: ['Technical Program Manager', 'Project Manager', 'Program Manager', 'IT Project Manager'],
       about: 'You bring work of many people to an end date, and say early when it will not hold.',
-      sure: 'From the pages of eight employers. Amazon and Google publish the most. No reports were read. (Research note 10)',
+      sure: 'From the hiring pages of Amazon, Google, Verizon and Eaton, and from candidate reports: behavioral questions in more than 25 (strong); methods, the life cycle or program against project in 6, and a project that slipped in 6 (medium); Leadership Principles in 5 at Amazon (strong, with Amazon\'s own pages). Most knowledge topics rest on 0 to 2 reports and on postings (weak). (Research notes 10 and 38)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-pm'] },
-        { id: 'skills', name: 'Phone or panel interview', time: 'up to 60 minutes', what: 'At Amazon the phone interview takes 60 minutes: about half on the Leadership Principles, and half on the job. Amazon and Google ask every candidate the same questions, and score the answers against a list that was written before.', more: ['plan', 'pm-risk', 'pm-people', 'stories'], less: ['pm-budget', 'pm-agile', 'vendors', 'incident'] },
-        { id: 'tech', name: 'Technical part', what: 'Amazon asks technical program managers at least one design question. The data center jobs at Google ask for racks, space, power and cooling.', more: ['dc-basics', 'design-how'], less: ['dc-power', 'dc-capacity', 'design-defend', 'fab', 'survive'] },
-        { id: 'write', name: 'Writing task', time: 'at home, or a part of a round', what: 'Amazon sends technical program managers a writing task two days before the final round.', more: ['pm-people', 'risk', 'stories'], less: ['writing', 'pm-risk'] },
+        { id: 'skills', name: 'Phone or panel interview', time: 'up to 60 minutes', what: 'At Amazon the phone interview for program managers takes 60 minutes: about half on the Leadership Principles, and half on the job. Google says it asks every candidate for a job the same questions and scores the answers on the same rubric. At Amazon, each interviewer in the loop is given different skills to judge, based on the Leadership Principles.', more: ['plan', 'pm-risk', 'pm-people', 'stories'], less: ['pm-budget', 'pm-agile', 'vendors', 'incident', 'excel', ['capex', 'First, if the job is about budgets or capital projects.']] },
+        { id: 'tech', name: 'Technical part', what: 'Amazon asks technical program managers at least one design question. The data center jobs at Google ask for racks, space, power and cooling.', more: ['dc-basics', 'design-how'], less: ['dc-power', 'dc-capacity', 'design-defend', 'survive', ['dc-build', 'First, if the job is a data center build program.']], skip: ['fab'] },
+        { id: 'write', name: 'Writing task', time: 'at home, or a part of a round', what: 'Amazon puts a writing task 2 days before the interview loop, for program managers and technical program managers alike. Its examples: your most innovative project, or a time you made things simpler for customers. Interviewers may ask about it in the loop.', more: ['pm-people', 'risk', 'stories'], less: ['writing', 'pm-risk'] },
         { id: 'final', kind: 'final', less: ['pm-people'] }
       ] },
 

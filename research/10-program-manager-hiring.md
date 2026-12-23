@@ -4,12 +4,14 @@ This note backs the practice track in `pm-prep/`. It covers eight employers with
 
 No real interview or assessment questions were searched for or recorded. Candidate reports were not opened; where a prep site is mentioned, it is marked as a report.
 
+Corrected 2026-12-23, after a second reading of the employer pages and of PMI's Lexicon (`research_notes/Program and behavioral prep check/employer-hiring-facts.md` and `pm-method-facts.md`): Amazon's writing assessment and five-interview loop apply to program managers as well as TPMs, and Amazon does not say every candidate gets the same questions; Eaton publishes five hiring steps and names six traits on a US page; Verizon's Be BOLD Standard is defined in its postings; PMI's reserve definitions are now cited.
+
 ## Summary
 
-- Amazon and Google publish the most. Both use structured interviews: the same questions for each candidate, scored against a rubric written in advance. Both ask for real examples in the STAR form.
-- Amazon program manager phone screens run 60 minutes, about half Leadership Principles and half functional. Amazon TPMs also get a writing assessment 2 days before a loop of five 55-minute interviews, with at least one system design question.
+- Amazon and Google publish the most. Google says it uses structured interviews: the same questions and rubrics for each candidate for a role. Amazon says each loop interviewer is assigned competencies based on the Leadership Principles, and does not say every candidate gets the same questions. Both ask for real examples in the STAR form.
+- Amazon program manager phone screens run 60 minutes, about half Leadership Principles and half functional. Program managers and TPMs both get a writing assessment 2 days before a loop of five 55-minute interviews; TPM loops add at least one system design question.
 - Google's TPM postings in Reston require data center or colocation knowledge (rack, space, power, cooling) as a minimum qualification. That makes data center basics the largest gap to close for this owner.
-- GitLab and Twilio publish full stage lists. Verizon publishes a general one and says its interviews are structured, with behavioral, situational and knowledge questions. Micron, DataBank and Eaton publish no experienced-hire stage list.
+- GitLab and Twilio publish full stage lists. Verizon publishes a general one and says its interviews are structured, with behavioral, situational and knowledge questions. Eaton publishes five steps (application, application review, phone interview, formal interview, final selection and feedback). Micron and DataBank publish no experienced-hire stage list.
 - Two values frameworks changed recently: GitLab replaced CREDIT with three operating principles in 2026 (corrected 2026-12-16: the page was added 2026-06-10 and the old values page removed 2026-10-30; November 2 is only its last edit), and Micron added Speed as a sixth value. Google's current hiring pages no longer name the four attributes (general cognitive ability, role-related knowledge, leadership, "Googleyness") that prep sites still describe.
 - The knowledge an interviewer can probe is set by the postings and by PMI's exam outlines: scope, schedule and critical path, risk and change control, stakeholders and status, vendors and contracts, budget and earned value, agile and hybrid delivery. The practice track orders its topics by how many target postings name each one.
 
@@ -47,7 +49,7 @@ Sources:
 
 Tier 1:
 - TPM: application, a 60-minute technical phone screen with a senior leader (a second screen is possible), a writing assessment sent 2 days before the loop, a loop of five 55-minute interviews, and an outcome within 5 business days. At least one system design question (distributed systems, caching, load balancing, sharding). Competencies: program management, stakeholder and partner management, technical depth.
-- Program manager: a 60-minute phone screen, half Leadership Principles and half functional. Loop competencies: program management, stakeholder management, and a writing exercise. Influence without authority is named.
+- Program manager: the same steps as the TPM: application; a 60-minute phone screen with a senior leader, half Leadership Principles and half functional (a second screen is possible); a writing assessment 2 days before the loop; a loop of five 55-minute interviews; an outcome within 5 business days. Loop competencies: program management, stakeholder management, and a writing exercise. Influence without authority is named.
 - Behavioral questions: 2 or 3 per interviewer, mapped to the Leadership Principles. Amazon asks for "I" not "we", and for metrics. STAR is recommended, not required. No brain teasers.
 
 Tier 2:
@@ -113,13 +115,13 @@ Tier 2:
 - Open, posted 2026-12-10. Five locations including Ashburn VA; hybrid, at least 3 days a week in office. Pay $78,000 to $150,000.
 - Required: 4 or more years of relevant experience, vendor management, supply planning and material and asset allocation, reading Engineering Work Orders and outside-plant (OSP) network applications, Google Workspace.
 - Sister postings R-1104794 (budget and reporting) and R-1104795 (contract administration, quality and compliance) use the same template.
-- Each posting opens with a "Be BOLD Standard" line. No Verizon page defines it.
+- Each posting opens with a "Be BOLD Standard" line. The posting line itself defines it: act with agility on real customer problems, practice thoughtful candor, and own impactful, ethical outcomes rather than activity. No other Verizon page read explains it.
 - Values: Trust, Care, Excellence. The old credo page returns 404.
 - Hiring: explore, apply, assessments for some roles, interviews by phone, video or in person, a pre-employment checklist. Structured behavioral interviews with the same questions for each candidate: behavioral, situational and knowledge.
 
 Sources:
 - https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Basking-Ridge-New-Jersey/Program-Manager--AI-Connect-Control-Tower_R-1104797-1
-- https://www.verizon.com/about/our-company/our-culture
+- https://www.verizon.com/about/our-company/who-we-are/our-culture
 - https://mycareer.verizon.com/life-at-verizon/how-we-hire/
 - https://mycareer.verizon.com/life-at-verizon/how-we-hire/interviewing/
 
@@ -140,19 +142,21 @@ Sources:
 Tier 2:
 - Open. Remote, Northeast region, with Manassas VA among preferred locations. Pay $97,000 to $143,000. 3 or more years in project coordination, field service administration, construction or data center support.
 - Work: project administration for multi-tenant data center and hyperscale customers, weekly revenue and completion forecasts, reconciliation against SAP, purchase orders and invoices, comparing statements of work with SAP purchasing records, vendor invoice review, material risks. Tools: SAP, Procore, CxAlloy, Salesforce, Microsoft 365.
-- Hiring: the posting says roles may require video and in-person interviews. Eaton's interview tips page says interviews ask for real examples in the STAR form.
-- Values: no US page lists named values. A UK Eaton page names six leadership attributes: ethical, passionate, accountable, efficient, transparent, always learning.
+- Hiring: the posting says roles may require video and in-person interviews. Eaton's interview tips page says interviews ask for real examples in the STAR form. Eaton's hiring process page lists five steps: submit application, application review, phone interview, formal interview, final selection and feedback. Its FAQ says background checks or drug screens are typical where the law allows, and its scam warning says a real offer always follows an application on its career site and face-to-face or Microsoft Teams video interviews.
+- Values: Eaton's US supply chain page says its leaders and employees work daily to be ethical, passionate, accountable, efficient, transparent and always learning. Its Life at Eaton page calls learning one of its leadership attributes.
 
 Sources:
 - https://eaton.eightfold.ai/careers/job/687239741004
 - https://www.eaton.com/us/en-us/company/careers/hiring-process/interview-tips.html
-- https://www.eaton.com/gb/en-gb/company/sustainability/supply-chain-management.html
+- https://www.eaton.com/us/en-us/company/sustainability/supply-chain-management.html
+- https://www.eaton.com/us/en-us/company/careers/hiring-process.html
+- https://www.eaton.com/us/en-us/company/careers/life-at-eaton.html
 
 ## Knowledge sources behind the quiz (tier 3)
 
 These set the scope and facts of the practice questions. Each question links to the page it rests on.
 
-- PMI PMP Examination Content Outline, July 2026: People 33%, Process 41%, Business Environment 26%; about 40% predictive and 60% agile or hybrid; 180 questions in 240 minutes. Risk register and the risk-to-issue transition appear under Business Environment.
+- PMI PMP Examination Content Outline, July 2026: People 33%, Process 41%, Business Environment 26%; about 40% predictive and 60% agile or hybrid; 180 questions in 240 minutes (10 of them unscored pretest items, two 10-minute breaks, new case-study and graphic-based items; the updated exam launched on 9 July 2026). Risk register and the risk-to-issue transition appear under Business Environment.
 - PMI CAPM Examination Content Outline: fundamentals 36%, predictive 17% (including critical path, schedule and cost variance, WBS), agile 20%, business analysis 27%; 150 questions in 3 hours.
 - Scrum Guide 2020: three accountabilities, 10 or fewer people, sprint up to one month, planning up to 8 hours, daily scrum 15 minutes, review up to 4 hours, retrospective up to 3 hours.
 - Uptime Institute Tier Standard: Tier I N; Tier II N+1 on one path; Tier III N+1 with one active and one alternate path, concurrently maintainable; Tier IV fault tolerant with two active paths. A site rates at its lowest subsystem. No downtime percentages since 2009.
@@ -166,10 +170,10 @@ These set the scope and facts of the practice questions. Each question links to 
 
 - Micron's experienced-hire interview stages, and Micron's own one-line definitions of its values.
 - DataBank's hiring process.
-- Eaton's named corporate values and a stage-by-stage hiring page.
-- The meaning of Verizon's "Be BOLD Standard" and "V Team principles", and the length of its structured interviews (a Verizon PDF was seen in search results but not opened).
+- Eaton's named corporate values. (Its stage list was found on 2026-12-23; see the Eaton section.)
+- The meaning of Verizon's "V Team principles" (the Be BOLD Standard is defined in the posting itself), and the length of its structured interviews (a Verizon PDF was seen in search results but not opened).
 - Whether GitLab's Professional Services Program Manager hiring includes an assessment.
 - Any official Google page specific to TPM interviews.
 - Any employer's scoring rubric for program manager answers. The practice scenarios follow PMI and US government guidance, not an employer's rubric.
-- PMI's learning library returned 403 to automated reads, so PMI's own definitions (for example contingency versus management reserve, expected monetary value) are not cited. The quiz uses GAO's reserve rules and leaves expected monetary value out.
-- Tier 3 facts were read once. The verify step that would have had three independent readers was cut short by a rate limit.
+- PMI's own web pages return 403 to automated reads. On 2026-12-23 PMI's definitions were read in the PMI Lexicon of Project Management Terms, Version 4.0 (2024), from a copy hosted by Colorado College. PMI puts the contingency reserve inside the baseline for identified risks with planned responses and management reserve outside it for unforeseen in-scope work, the reverse of GAO's known-unknown labels. Version 5.0 of the Lexicon (January 2026) needs a PMI sign-in and was not read. The quiz uses GAO's reserve rules and leaves expected monetary value out.
+- Tier 3 facts were read once. The verify step that would have had three independent readers was cut short by a rate limit. On 2026-12-23 a second check read the PMP outline, the CAPM outline and the Scrum Guide again.

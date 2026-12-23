@@ -33,7 +33,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "less",
-      "data-ai": "less"
+      "data-ai": "more"
     }
   },
   {
@@ -98,7 +98,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "less",
-      "data-ai": "less"
+      "data-ai": "more"
     }
   },
   {
@@ -133,7 +133,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "less",
-      "data-ai": "less"
+      "data-ai": "more"
     }
   },
   {

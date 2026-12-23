@@ -1,5 +1,5 @@
 // Quiz questions, primary topic Lead times, inventory, and logistics. Original practice questions written from the source in s.
-// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// Fields: id, t (primary topic), topics, roles, imp (more, less or skip per role), q, x (exhibit), o (options), a (right option indexes), e (explanation),
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
@@ -11,19 +11,22 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "A 2026 industry primer lists typical lead times for data center equipment. Which order, longest first, matches it?",
     "o": [
-      "Generators, switchgear, transformers",
+      "Generators (70 to 100 weeks), switchgear (52 to 70), transformers (40 to 52)",
       "Transformers (70 to 100 weeks), switchgear (52 to 70), generators (40 to 52)",
-      "All three are under 12 weeks",
-      "Switchgear, generators, transformers"
+      "All three in under 12 weeks, so long-lead planning is not needed",
+      "Switchgear (70 to 100 weeks), generators (52 to 70), transformers (40 to 52)"
     ],
     "a": [
       1
     ],
     "e": "The CRE Finance Council data center primer lists transformers at 70 to 100 weeks, switchgear at 52 to 70 weeks, generators at 40 to 52 weeks, and advanced cooling at 35 to 40 weeks. The primer gives no source for these ranges, and lead times change with the market, so quote them with their date.",
     "w": [
-      "Generators are the shortest of the three in the primer.",
+      "Generators are the shortest of the three in the primer, and transformers the longest.",
       "",
       "All three take most of a year or more.",
       "Transformers are listed as the longest."
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A hall must be energized in week 96. Switchgear takes 60 weeks from order to delivery, then 10 weeks of installation and 6 weeks of commissioning. What is the latest week to place the order?",
     "o": [
       "Week 36",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "Spare rack PDUs are used at 6 a day on average; the supplier's lead time is 10 days; you keep 20 units of safety stock. What is the reorder point?",
     "o": [
       "60",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "Annual demand is 250,000 units, each order costs $150 to place, and holding one unit for a year costs $12. What is the economic order quantity?",
     "o": [
       "1,250",
@@ -135,17 +147,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "How many rules are in Incoterms 2020, and how are they split?",
     "o": [
-      "13: all for sea transport",
-      "11: seven for any mode of transport and four for sea and inland waterway",
-      "11: all for any mode",
-      "9: five for road and four for air"
+      "13: all of them written for sea and inland waterway transport",
+      "11: seven for any mode and four for sea and inland waterway",
+      "11: all of them for any mode of transport, including sea",
+      "9: five for road transport and four for air transport only"
     ],
     "a": [
       1
     ],
-    "e": "Incoterms 2020 has 11 rules issued by the International Chamber of Commerce. Seven work for any mode: EXW, FCA, CPT, CIP, DAP, DPU, DDP. Four are for sea and inland waterway: FAS, FOB, CFR, CIF. DPU replaced the old DAT rule and requires the seller to unload.",
+    "e": "Incoterms 2020 has 11 rules issued by the International Chamber of Commerce. Seven work for any mode: EXW, FCA, CPT, CIP, DAP, DPU, DDP. Four are for sea and inland waterway: FAS, FOB, CFR, CIF. DPU replaced the old DAT rule and requires the seller to unload. Incoterms 2020 is still the current edition. In 2026 the ICC began the revision that will lead to Incoterms 2030, so always name the edition in a contract.",
     "w": [
       "Incoterms 2020 has 11 rules, and they cover all modes, not only sea.",
       "",
@@ -166,12 +181,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A contract uses DAP Ashburn (Incoterms 2020). What does the Incoterm not decide?",
     "o": [
-      "Where the seller delivers",
-      "Who bears risk in transit",
-      "When ownership (title) passes and how the buyer pays",
-      "Who arranges the main carriage"
+      "Where the seller delivers the goods to the buyer",
+      "Who bears the risk of loss or damage while in transit",
+      "When title passes and how the buyer pays",
+      "Who arranges and pays for the main carriage"
     ],
     "a": [
       2
@@ -181,7 +199,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "DAP names the place of delivery.",
       "Risk passing is the core of every Incoterm.",
       "",
-      "Under DAP the seller arranges carriage to the named place."
+      "Under DAP the seller arranges and pays for carriage to the named place."
     ],
     "s": "https://www.trade.gov/know-your-incoterms",
     "from": [
@@ -197,6 +215,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "Under Incoterms 2020, which rule puts the most obligation on the seller, including import clearance and duties?",
     "o": [
       "EXW",
@@ -228,6 +249,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "Which four characteristics set an item's NMFC freight class?",
     "o": [
       "Price, color, brand, and origin",
@@ -238,7 +262,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "NMFTA assigns each commodity a freight class from 50 to 500 based on four transportation characteristics: density, handling, stowability, and liability. Lower classes are usually dense, easy-to-handle freight and cost less per pound. Misclassified freight can be reclassified and rebilled.",
+    "e": "NMFTA assigns each commodity a freight class from 50 to 500 based on four transportation characteristics: density, handling, stowability, and liability. Lower classes are usually dense, easy-to-handle freight and cost less per pound. Misclassified freight can be reclassified and rebilled. On July 19, 2025, NMFC Docket 2025-1 moved about 2,000 items to density-based classes on a new 13-step density scale, so check the current NMFC item before you quote a class.",
     "w": [
       "None of these are classification factors.",
       "",
@@ -259,12 +283,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "You ship 3 pallets of spare parts to a site. Which mode fits best, and why?",
     "o": [
-      "Full truckload, because it is always cheaper",
-      "Less-than-truckload (LTL): several shippers share the trailer, and 1 to 6 pallets is the usual LTL range",
-      "Ocean freight",
-      "Parcel, because pallets ship as parcels"
+      "Full truckload, because a whole trailer is always cheaper per pallet",
+      "LTL, because 1 to 6 pallets usually ship less than truckload",
+      "Ocean freight, because it has the lowest cost per pound",
+      "Parcel, because pallets can ship as parcels at parcel rates"
     ],
     "a": [
       1
@@ -290,6 +317,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A freight invoice includes liftgate, inside delivery, and residential delivery fees above the line-haul rate. What are these charges called?",
     "o": [
       "Accessorial charges",
@@ -321,17 +351,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "An imported container of busway sits at the port terminal past its free time, and the trucker then keeps the empty container for extra days. Which charges apply, per the Federal Maritime Commission?",
     "o": [
-      "Detention at the terminal, then demurrage for the container",
-      "Demurrage for time on the marine terminal, then detention for extended use of the container",
-      "Only freight class surcharges",
-      "Neither; free time never ends"
+      "Detention for time on the marine terminal, then demurrage for the container",
+      "Demurrage at the terminal, then detention for keeping the container",
+      "Only freight class surcharges for the extra days at the port",
+      "Neither, because free time at a terminal never runs out"
     ],
     "a": [
       1
     ],
-    "e": "The FMC says demurrage accrues when a container exceeds free time on a marine terminal, and detention is charged for extended use of intermodal equipment. Its 2020 rule defines them by the asset that is the source of the charge, land or container.",
+    "e": "The FMC says demurrage accrues when a container exceeds free time on a marine terminal, and detention is charged for extended use of intermodal equipment. Its 2020 interpretive rule treats the two terms together: any charges, including per diem, for the use of marine terminal space (land) or shipping containers, not including freight charges.",
     "w": [
       "The two are reversed.",
       "",
@@ -352,12 +385,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "A US import of switchgear must be classified for duty. Which statement about the codes is correct?",
     "o": [
-      "Every country uses the same 10-digit code",
-      "The first 6 digits follow the international Harmonized System; the US adds digits to reach a 10-digit number",
-      "The code is chosen by the carrier",
-      "Codes apply only to exports"
+      "Every country uses the same 10-digit code for the same product",
+      "The first 6 digits are international; the US adds 4 more",
+      "The carrier chooses the code when it books the shipment",
+      "The codes apply only to exports, not to imports into the US"
     ],
     "a": [
       1
@@ -383,6 +419,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "Which document is a carrier's receipt for freight and must list the shipper, consignee, origin, destination, and a description of the goods?",
     "o": [
       "Purchase order",
@@ -393,7 +432,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Federal rules require every for-hire motor carrier to issue a receipt or bill of lading for property it accepts, showing the consignor, consignee, origin, destination, number of packages, and a description of the freight. Check it against the PO at receipt and note damage before signing.",
+    "e": "Federal rules require every for-hire, non-exempt motor carrier to issue a receipt or bill of lading for property tendered to it in interstate or foreign commerce, showing the consignor, consignee, origin, destination, number of packages, and a description of the freight. Check it against the PO at receipt and note damage before signing.",
     "w": [
       "The buyer issues the PO to the supplier, not the carrier.",
       "",
@@ -403,6 +442,210 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-373/subpart-A/section-373.101",
     "from": [
       "datacenter-ops-prep:su-13"
+    ]
+  },
+  {
+    "id": "su-14",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "A board uses 2 connectors. The plan builds 150 boards in week 6. You have 60 connectors on hand that nothing else needs, and an order of 40 is due in week 5. The supplier's lead time is 2 weeks. What does MRP plan?",
+    "o": [
+      "200 connectors, with the order released in week 6",
+      "200 connectors, with the order released in week 4",
+      "240 connectors, with the order released in week 4",
+      "300 connectors, with the order released in week 4"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Gross requirement: 150 boards × 2 = 300 connectors. Net requirement: 300 − 60 on hand − 40 scheduled receipt = 200. Offset by the 2-week lead time, the planned order of 200 is released in week 4, to arrive in week 6.",
+    "w": [
+      "Week 6 is when the parts are needed. The order must go out one lead time earlier, in week 4.",
+      "",
+      "240 subtracts only the 60 on hand. The 40 already due in week 5 is a scheduled receipt and counts too.",
+      "300 is the gross requirement. MRP subtracts the stock on hand and the scheduled receipt first."
+    ],
+    "s": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/4eec617bb52d64f4ea1bed6d9905bc00_MIT2_854F16_MatrialRequire.pdf",
+    "from": [
+      "supply-2026-12-23:su-14"
+    ]
+  },
+  {
+    "id": "su-15",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "In an MRP record, what is a scheduled receipt?",
+    "o": [
+      "An order that MRP suggests but that no one has placed yet",
+      "An order already placed with a supplier and due to arrive",
+      "The stock counted on the shelf at the start of the planning week",
+      "The date the production line will use the part"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A scheduled receipt is an open order, already released to a supplier or the shop, with a due date. MRP subtracts it, with the projected stock on hand, from the gross requirement to get the net requirement. A planned order is the system's suggestion, and becomes a scheduled receipt once it is released.",
+    "w": [
+      "That is a planned order. It becomes a scheduled receipt only once it is released as a real order.",
+      "",
+      "That is the stock on hand. A scheduled receipt has not arrived yet.",
+      "That is the need date of the gross requirement."
+    ],
+    "s": "https://en.wikiversity.org/wiki/Materials_Requirements_Planning",
+    "from": [
+      "supply-2026-12-23:su-15"
+    ]
+  },
+  {
+    "id": "su-16",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Each week you send three LTL shipments on one lane, at about $450 each. A truckload on the same lane costs $1,000 and could carry all three if the first two wait a day or two. What is the trade-off?",
+    "o": [
+      "$1,350 a week saved, since the LTL shipments would stop",
+      "$350 a week saved, but the first two loads arrive later",
+      "No saving, because a truckload always costs more than LTL",
+      "$350 a week saved, with delivery times exactly as before"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Three LTL shipments cost 3 × $450 = $1,350 a week. One truckload costs $1,000, so consolidation saves $350 a week, about $18,000 a year over 52 weeks. The price is service: the first two shipments wait for the third. Give each saving a dollar figure and a service risk.",
+    "w": [
+      "The truckload still costs $1,000, so the saving is $1,350 − $1,000 = $350 a week.",
+      "",
+      "Per shipment it does, but here one truckload replaces three LTL shipments that cost $1,350.",
+      "The first two shipments wait for the third, so they arrive later. That is the cost of the saving."
+    ],
+    "s": "https://nmfta.org/ltl-vs-full-truckload-shipping-whats-the-difference/",
+    "from": [
+      "supply-2026-12-23:su-16"
+    ]
+  },
+  {
+    "id": "su-17",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A lane's primary carrier in your routing guide now accepts only 70% of the loads you tender to it. What usually happens to the other 30%, and what should you do?",
+    "o": [
+      "They still ship on the primary carrier, at the same rate as before",
+      "They go to backups or the spot market, so rebid the lane",
+      "They are cancelled, so cut the volume you plan to ship",
+      "Nothing changes, since 70% is above the usual standard"
+    ],
+    "a": [
+      1
+    ],
+    "e": "When the primary carrier rejects a tender, the load goes to the next carrier in the routing guide and, if none accepts, to the spot market, usually at a higher price. A low primary acceptance rate is a sign to rebid the lane or change the primary carrier. One large broker calls 90% primary acceptance the industry standard.",
+    "w": [
+      "A rejected tender is not carried by that carrier. The load must find another truck.",
+      "",
+      "The loads still need to move. They go down the routing guide, usually at a higher cost.",
+      "One large broker calls 90% the industry standard for primary acceptance, so 70% is low."
+    ],
+    "s": "https://rxo.com/resources/shipper/freight-routing-guide/",
+    "from": [
+      "supply-2026-12-23:su-17"
+    ]
+  },
+  {
+    "id": "su-18",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "In your rolling delivery forecast, a rack order is on the vendor's books, but the vendor has not yet confirmed a ship date. How do you classify the gap?",
+    "o": [
+      "A shortage with no supply",
+      "A late ETA",
+      "A missing confirmation",
+      "A quantity mismatch"
+    ],
+    "a": [
+      2
+    ],
+    "e": "The four kinds of supply gap in a logistics planning posting are no supply, late ETA, quantity mismatch and missing confirmation. An order the vendor has not confirmed is a missing confirmation: ask the vendor's logistics team for a ship date, and escalate it if it is overdue.",
+    "w": [
+      "There is supply: the order exists. What is missing is the vendor's confirmed date.",
+      "There is no ETA yet that could be late. The ship date has not been confirmed.",
+      "",
+      "Nothing says the quantity differs from the demand."
+    ],
+    "s": "https://careers.nebius.com/job?gh_jid=5032878101",
+    "from": [
+      "supply-2026-12-23:su-18"
+    ]
+  },
+  {
+    "id": "su-19",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Each week you compare last week's delivery forecast with what arrived. What is the main purpose of the comparison?",
+    "o": [
+      "To score the forecast, so the number can go in a monthly report",
+      "To find which vendor to blame for each late delivery",
+      "To record the cause of each miss and fix the ones that repeat",
+      "To replace the forecast with the actual arrivals each week"
+    ],
+    "a": [
+      2
+    ],
+    "e": "A logistics planning posting asks the planner to compare the forecast with actual arrivals and record the root causes. Causes that repeat, such as customs holds, late vendor ship dates or wrong quantities, point to the fix: earlier customs papers, an earlier confirmation, or a check of the order quantity.",
+    "w": [
+      "A score alone does not improve the next forecast. The causes of the misses do.",
+      "The aim is to fix the process, and many causes are not the vendor's, such as customs holds or wrong quantities.",
+      "",
+      "Actual arrivals tell you about the past. The forecast is still needed for the weeks ahead."
+    ],
+    "s": "https://careers.nebius.com/job?gh_jid=5032878101",
+    "from": [
+      "supply-2026-12-23:su-19"
     ]
   }
 ]);

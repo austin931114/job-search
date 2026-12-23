@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "A sheet lists cabinets in column A and their contracted kW in column C. In another sheet you need the contracted kW for cabinet \"DC2-C07\", and you want a clear message if it is missing. Which formula fits?",
     "o": [
       "=SUM(C:C)",
@@ -45,6 +48,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst",
       "bi-ae"
     ],
+    "imp": {
+      "bi-ae": "less",
+      "dc-capacity": "more"
+    },
     "q": "You need the total contracted kW for site \"IAD2\" where status is \"Active\". Site is in column B, status in D, kW in E. Which formula is correct?",
     "o": [
       "=SUMIFS(E:E, B:B, \"IAD2\", D:D, \"Active\")",
@@ -66,10 +73,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "datacenter-ops-prep:an-02",
       "analyst-prep:ex-03"
-    ],
-    "imp": {
-      "bi-ae": "less"
-    }
+    ]
   },
   {
     "id": "dcc-an-04",
@@ -80,6 +84,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "q": "You have 10,000 rows of freight invoices with carrier, month, and cost. You want total cost by carrier and month in a few minutes, with the option to drill down. What is the best tool in Excel?",
     "o": [
       "A PivotTable",
@@ -111,6 +118,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "Monthly drawn power has risen steadily for 18 months. Which Excel function projects next quarter's values from that trend, with the seasonality detected automatically?",
     "o": [
       "FORECAST.ETS",
@@ -144,6 +154,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-capacity",
       "support"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "A cabinet list has 500 rows; the circuit list has 900 rows keyed by cabinet ID. You want every cabinet, including those with no circuits yet. Which SQL join do you use?",
     "o": [
       "`cabinets INNER JOIN circuits`",
@@ -176,6 +189,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "You want each cabinet's kW next to its site's total kW, on every row, without collapsing rows. Which SQL feature does that?",
     "o": [
       "GROUP BY site",
@@ -207,6 +223,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "q": "A formula =A2/B2 shows #DIV/0! for cabinets with no contracted kW. You want a blank instead, without hiding other errors from a wrong range. What is the most careful fix?",
     "o": [
       "=IFERROR(A2/B2, \"\")",

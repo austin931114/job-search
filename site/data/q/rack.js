@@ -12,7 +12,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-tech"
     ],
     "imp": {
-      "dc-tech": "more"
+      "dc-tech": "less"
     },
     "q": "How tall is one rack unit (1U) in a standard 19-inch rack?",
     "o": [

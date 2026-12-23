@@ -46,7 +46,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-tech"
     ],
     "imp": {
-      "dc-tech": "more"
+      "dc-tech": "less"
     },
     "q": "What is a latent ESD defect?",
     "o": [

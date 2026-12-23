@@ -1,5 +1,5 @@
 // Quiz questions, primary topic Semiconductor fab basics. Original practice questions written from the source in s.
-// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// Fields: id, t (primary topic), topics, roles, imp (more, less or skip per role), q, x (exhibit), o (options), a (right option indexes), e (explanation),
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
@@ -71,7 +71,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "fab"
     ],
     "roles": [
-      "pm"
+      "pm",
+      "dc-capacity"
     ],
     "q": "A new etch recipe for your product is qualified on only one tool in a group of four identical etchers. That tool will start a 36-hour preventive maintenance tomorrow. What is the main risk for your product?",
     "o": [
@@ -102,7 +103,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "fab"
     ],
     "roles": [
-      "pm"
+      "pm",
+      "dc-capacity"
     ],
     "q": "At one lithography operation, the theoretical cycle time per lot (load, process and unload, no waiting) is 2 hours. Lots actually spend 20 hours at that operation from arrival to completion. What is the x-factor, and what does it mean?",
     "o": [
@@ -133,7 +135,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "fab"
     ],
     "roles": [
-      "pm"
+      "pm",
+      "dc-capacity"
     ],
     "q": "A single-path operation runs at 90% utilization and has a theoretical time of 2 hours per lot. A queueing model gives these x-factors at 90% utilization. If you qualify a second tool and load stays at 90% per tool, about how long will a lot spend at this operation?",
     "x": "Qualified tools   X-factor at 90% utilization\n1                 10.00\n2                  5.29\n3                  3.75",
@@ -165,7 +168,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "fab"
     ],
     "roles": [
-      "pm"
+      "pm",
+      "dc-capacity"
     ],
     "q": "One week (168 hours) of SEMI E10 state data for a deposition tool is below. Using total uptime = (productive + standby + engineering) / total time, what is the tool's uptime?",
     "x": "State                 Hours\nProductive            110\nStandby                20\nEngineering             8\nScheduled downtime     18\nUnscheduled downtime   12\nTotal                 168",
@@ -250,6 +254,108 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.inficon.com/en/news/the-impact-of-tool-qualification-on-cycle-time",
     "from": [
       "pm-prep:fab-08"
+    ]
+  },
+  {
+    "id": "fab-09",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A tool group must do 600 hours of processing a week. Each tool is available 168 hours minus 20 hours of planned maintenance and 13 hours of unplanned downtime and setups. You plan for 80% utilization. How many tools do you need?",
+    "o": [
+      "4 tools",
+      "5 tools",
+      "6 tools",
+      "8 tools"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Available time per tool: 168 − 20 − 13 = 135 hours. At 80% utilization, each tool gives 135 × 0.8 = 108 hours. 600 ÷ 108 = 5.6, rounded up to 6 tools. Planning below 100% leaves room for the queue time that grows as a tool gets close to fully busy.",
+    "w": [
+      "4 tools give only 540 available hours, less than the 600 hours of work.",
+      "5 tools is the count at 100% utilization (600 ÷ 135 = 4.4, rounded up). They would be about 89% busy, above the 80% plan.",
+      "",
+      "8 comes from dividing 600 by 80 hours. Each tool is available 135 hours, and 80% of that is 108."
+    ],
+    "s": "https://www.inficon.com/en/news/the-three-fundamental-drivers-of-fab-cycle-time",
+    "from": [
+      "supply-2026-12-23:fab-09"
+    ]
+  },
+  {
+    "id": "fab-10",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Two lots wait at a tool. Lot A is due in 20 hours and still needs about 25 hours to finish. Lot B is due in 30 hours and still needs about 15 hours. Using critical ratio, which lot runs first?",
+    "o": [
+      "Lot A, because its ratio of 0.8 is below 1",
+      "Lot B, because its ratio of 2.0 is higher",
+      "Lot B, because it needs less time to finish",
+      "Either one, since both lots are due within 30 hours"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Critical ratio = time left until the due date ÷ time still needed. Lot A: 20 ÷ 25 = 0.8, so it will be late at its current pace. Lot B: 30 ÷ 15 = 2.0, so it has slack. The lowest ratio runs first, so Lot A goes next.",
+    "w": [
+      "",
+      "A higher ratio means more slack. Critical ratio runs the lowest ratio first.",
+      "That is a shortest processing time rule, not critical ratio.",
+      "Critical ratio separates them: A is at 0.8, behind schedule, and B at 2.0, ahead of it."
+    ],
+    "s": "https://arxiv.org/pdf/2505.11135",
+    "from": [
+      "supply-2026-12-23:fab-10"
+    ]
+  },
+  {
+    "id": "fab-11",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "On a control chart for film thickness, one point falls beyond the upper 3-sigma control limit, but the part is still inside its specification limits. What should the engineer do?",
+    "o": [
+      "Nothing, since the part is still inside the specification",
+      "Look for a special cause, even though the part is in spec",
+      "Widen the control limits so that the point falls inside them",
+      "Scrap the part, because it failed the control chart"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Control limits come from the process and show whether it is stable; specification limits come from the customer. A point beyond 3 sigma signals a possible special cause, so follow the reaction plan and look for what changed. With that rule alone, a stable process gives a false alarm about once in 371 points.",
+    "w": [
+      "Specification limits say whether the part works. Control limits say whether the process changed, and this point says it may have.",
+      "",
+      "Control limits come from the process data. Moving them to hide a signal defeats the chart.",
+      "The part meets its specification. The chart signals a possible process change, not a bad part."
+    ],
+    "s": "https://itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
+    "from": [
+      "supply-2026-12-23:fab-11"
     ]
   }
 ]);

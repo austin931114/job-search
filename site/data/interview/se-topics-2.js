@@ -730,7 +730,7 @@
         ]
       },
       more: [
-        "**Our count, by title.** Reports for 8 analyst employers and for 24 employers of implementation engineers, consultants and specialists. The title changes the interview more than the company does. [[tally_fde]]",
+        "**Our count, by title.** Reports for 8 analyst employers and for 24 employers of implementation engineers, consultants and specialists. The title changes what the interview tests. [[tally_fde]]",
         { head: ["What the interview has", "Analysts, of 8", "Engineers and consultants, of 24"], rows: [
           ["SQL, as a test or a task", "6", "2"],
           ["Excel, as a test", "4", "0"],
@@ -790,7 +790,7 @@
         ]
       },
       more: [
-        "**Foundry is Palantir's data platform.** Palantir's own title is deployment strategist. [[pal_ds_pay]] \"Foundry deployment strategist\" is a title used by its partner firms, not by Palantir. [[tally_fde unit8]] Unit8's posting for the United States asked for deep hands-on skill in Foundry and in AIP, Palantir's AI platform. [[unit8]]",
+        "**Foundry is Palantir's data platform.** Palantir's own postings say deployment strategist. [[pal_ds_pay]] \"Foundry deployment strategist\" is a title that some of its partner firms use. [[tally_fde]] Unit8's posting for the United States asked for skill with Foundry and with AIP, Palantir's AI platform. [[unit8]]",
         "**Pay.** Palantir's own postings in Chicago pay deployment strategists $110,000 to $170,000 a year, and forward deployed software engineers $135,000 to $200,000. Both may add restricted stock. [[pal_ds_pay pal_fdse_pay]] Unit8's posting paid $130,000 to $180,000 before it was removed in October 2026. [[unit8]]"
       ],
       breaks: [
@@ -802,7 +802,7 @@
         "Prepare one example of a pilot result with before, after, cost, and what else could explain it.",
         "Teach something to a group of three or more people, and ask them what was unclear.",
         "Write one page for an executive: the result, the decision that you want, the risk.",
-        "For Palantir or a partner firm, be ready to build a small thing in Foundry and to show it in a short recorded video. Partner firms test the hands-on work that their client projects need. [[tally_fde]]"
+        "For Palantir, be ready to build a small demo in Foundry over about a week, and to show it in a short recorded video. Partner firms seem to test what their client work needs, Foundry work and code, so have a small Foundry project to show them. [[tally_fde]]"
       ],
       next: [
         { q: "\"How do you get people to use it?\"", a: "Start with one team that wants it. Let them show it to the others." },
@@ -826,7 +826,7 @@
         head: ["Step", "What reports show", "Employers, of 2"],
         rows: [
           ["Recruiter call", "Why you want the job, and whether you know what it is", "2"],
-          ["Hiring manager", "About an hour on your background", "2"],
+          ["Hiring manager", "Your background and resume. About an hour at Salesforce", "2"],
           ["Demo or case for a panel", "Set up the product and demo it for a made-up customer's problems, or present a case with a demo", "2"],
           ["Help before the panel", "A current solutions engineer helps you prepare, sometimes with a dry run and feedback", "2"],
           ["Coding or design", "None reported", "0"]
@@ -866,7 +866,7 @@
       terms: ["partner-solutions-architect", "interview-loop", "star-method"],
       see: "design#t-apidesign design#t-clouds support#t-y-stories",
       what: "You work with partner companies, such as consulting firms and software makers that build on the product, more than with buyers. You advise their engineers on how to build, and help them sell it. At AWS, partner teams own the strategy, recruiting, development and growth of partners. [[aws_psa]] Shopify's partner architect advises tax and cross-border partners during their builds, without necessarily doing the build, and keeps them on a timeline to adoption. [[shopify_psa]]",
-      why: "Only 2 of the 24 partner employers in our pull print their steps: Databricks, in 1 of its 4 partner postings, and Glean. Shopify prints them on its own posting. None of these sources, and no report, has a mock discovery call or a demo to a buyer. [[tally_se]] The split at AWS rests on one reply from 2022. [[c_awspsa]] So it stays Less important. When you apply for this title, treat it as More important.",
+      why: "Only 2 of the 24 partner employers in our pull of job boards print their steps: Databricks, in 1 of its 4 partner postings, and Glean, which prints one step. Shopify, outside that pull, prints its steps on its own site. None of these partner sources has a mock discovery call or a demo to a buyer. [[tally_se]] The split at AWS rests on one reply from 2022. [[c_awspsa]] So it stays Less important. When you apply for this title, treat it as More important.",
       table: {
         head: ["Employer", "What is printed or reported"],
         rows: [
@@ -970,8 +970,8 @@
       },
       more: [
         "**The principles.** Amazon lists 16 Leadership Principles. [[amz_lp]] Its page on the loop says that each interviewer looks at different aspects of you. [[amz_loop]] AWS recruiters say that the principles are judged at every role and level. They advise one story for each principle, with data, and name rambling and reading from notes as mistakes. [[aws_rec]] Behavioral questions says how to build the stories.",
-        "**What no report has.** None of the 9 names SageMaker or Bedrock as a topic, although machine learning postings in ProServe ask for hands-on skill with them. None has the 10-minute presentation that one prep site claims. [[tally_fde aws_proml]] So learn the services for the job, and tell your own project in depth for the interview.",
-        "**Feedback is rare.** Recruiters often say that Amazon gives none. The one stated reason in these reports, from 2021, was stories with too little data to decide. [[tally_fde]]",
+        "**What no report has.** None of the 9 names SageMaker or Bedrock as a topic, although machine learning postings in ProServe prefer hands-on skill with them. None has the 10-minute presentation that one prep site claims. [[tally_fde aws_proml]] So learn the services for the job, and tell your own project in depth for the interview.",
+        "**Feedback is rare.** In at least 2 reports, the recruiter said that Amazon gives no feedback. The one stated reason in these reports, from 2021, was stories with too little data to decide. [[tally_fde]]",
         "**At software companies.** A case study that you present is the usual round: 60 minutes at one employer, and a take-home case about a made-up client at another. [[tally_fde]] Practice it as in Implementation and onboarding."
       ],
       breaks: [
@@ -983,7 +983,7 @@
       checks: [
         "Write one true story for each principle in STAR form, with a number in the result. Include failures, as AWS asks. [[aws_hire]]",
         "Practice the phone screen: explain compute, storage, networks and access on AWS in plain words, then walk through one project of your own.",
-        "Do the work styles drill on this site, and one timed work sample.",
+        "Do the Work styles drill (Amazon), and one timed work sample.",
         "Tell one machine learning or AI project from start to end: the data, the model or service, how you checked it, and what it cost."
       ],
       next: [
@@ -1015,7 +1015,7 @@
         ]
       },
       more: [
-        "**Keep the teaching topic small.** After one 15-minute session, the advice was to choose a narrow topic. [[tally_fde]] For explaining one idea at three levels, see Teach me something in three minutes.",
+        "**Keep the teaching topic small.** In one report of a 15-minute session on a topic that you choose, the advice was to keep the topic small. [[tally_fde]] For explaining one idea at three levels, see Teach me something in three minutes.",
         "**Low-code** means building by connecting ready-made blocks, with little code. Make, n8n and Zapier are examples. A first flow might read a form, ask a model to sort it, and send it to the right team.",
         "**Copilot Studio.** One AI enablement posting names Microsoft's Copilot Studio, and governing how it is used. No report tests it, so learn it only if your posting names it. [[tally_fde]]"
       ],
@@ -1167,7 +1167,7 @@
           ["Brain teasers", "AWS says that it avoids them [[aws_hire]]"],
           ["Learning 200 cloud services", "A former AWS hiring manager calls it wasted effort [[exaws]]"],
           ["A plan for your first 90 days", "None of the 54 jobs that print their steps asks for one, and no report that we could read names it [[tally]]"],
-          ["Studying for personality and thinking tests in general", "Each was used by just under 20% of managers [[survey]]. But when an employer requires one, it is not optional. Veeva requires a personality test [[veeva]], Shopify starts with an online assessment [[shopify_psa]], and AWS has a work style test [[aws_hire]]. Google's customer engineer loop has a general cognitive ability interview [[iga_gce]]. See Online tests"]
+          ["Studying for personality and thinking tests in general", "Each was used by just under 20% of managers [[survey]]. But when an employer requires one, it is not optional. Veeva requires a personality test [[veeva]], Shopify has an online assessment that its posting does not describe [[shopify_psa]], and AWS has a work style test [[aws_hire]]. Google's customer engineer loop has a general cognitive ability interview [[iga_gce]]. See Online tests"]
         ]
       },
       breaks: ["Spending the last evening on these, because they feel like studying. Speaking out loud feels worse, and helps more."],

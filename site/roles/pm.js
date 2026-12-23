@@ -4,11 +4,43 @@ window.ROLES = window.ROLES || [];
 window.ROLES.push({
   "id": "pm",
   "order": 2,
-  "blurb": "Google TPM I and II (colocation infrastructure), Micron, GitLab, Twilio, Verizon, DataBank, Eaton, Amazon infrastructure program manager.",
+  "blurb": "Program manager, technical program manager (TPM), IT and implementation project manager, project controls engineer, scheduler and capital projects jobs.",
   "name": "Program and project manager",
   "short": "Program manager",
   "testWord": "interview",
   "stages": [
+    {
+      "name": "Amazon: program manager and technical program manager roles",
+      "roles": "For example Technical Infrastructure Program Manager I (data center power utilization).",
+      "stages": [
+        {
+          "name": "Phone screen, 60 minutes",
+          "basis": "official",
+          "what": "For program managers and TPMs: with a senior leader, and a second screen is possible. For program managers, about half Leadership Principles and half functional; for TPMs, behavioral, situational and technical."
+        },
+        {
+          "name": "Writing assessment",
+          "basis": "official",
+          "what": "For program managers and TPMs, 2 days before the loop. The recruiter sends it while setting up the loop."
+        },
+        {
+          "name": "Interview loop",
+          "basis": "official",
+          "what": "Program managers and TPMs: five 55-minute interviews. TPM loops include at least one system design question. Each interviewer asks 2 or 3 Leadership Principle questions."
+        },
+        {
+          "name": "Outcome",
+          "basis": "official",
+          "what": "Within 5 business days, for program managers and TPMs."
+        }
+      ],
+      "focus": "Behavioral stories mapped to the Leadership Principles, with \"I\" and numbers. The status report written answer. Data center basics for infrastructure roles.",
+      "sources": [
+        "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/technical-program-manager",
+        "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/program-manager",
+        "https://atoz.amazon/en-us/discover/leadership-principles"
+      ]
+    },
     {
       "name": "Google: Technical Program Manager I and II, Colocation Infrastructure (Reston)",
       "roles": "TPM I: 1 year of program management plus data center or colocation experience (rack, space, power, cooling). TPM II: 2 years; statements of work, drawing sets, vendor proposals and submittals.",
@@ -53,35 +85,59 @@ window.ROLES.push({
       ]
     },
     {
-      "name": "Amazon: program manager and technical program manager roles",
-      "roles": "For example Technical Infrastructure Program Manager I (data center power utilization).",
+      "name": "Verizon: Program Manager, AI Connect Control Tower (R-1104797)",
+      "roles": "Vendor management, supply planning and material allocation, Engineering Work Orders and outside-plant network applications, Google Workspace. Ashburn among 5 sites. $78,000 to $150,000.",
       "stages": [
         {
-          "name": "Phone screen, 60 minutes",
-          "basis": "official",
-          "what": "For program managers, about half Leadership Principles and half functional. For TPMs, with a senior leader, and a second screen is possible."
+          "name": "Application",
+          "basis": "official"
         },
         {
-          "name": "Writing assessment",
-          "basis": "official",
-          "what": "For TPMs, sent 2 days before the loop."
+          "name": "Assessments, some roles",
+          "basis": "official"
         },
         {
-          "name": "Interview loop",
+          "name": "Structured interviews",
           "basis": "official",
-          "what": "TPM: five 55-minute interviews, with at least one system design question. Each interviewer asks 2 or 3 Leadership Principle questions."
+          "what": "Phone, video or in person. The same questions for every candidate: behavioral, situational and knowledge."
         },
         {
-          "name": "Outcome",
-          "basis": "official",
-          "what": "Within 5 business days for TPMs."
+          "name": "Pre-employment checklist and onboarding",
+          "basis": "official"
         }
       ],
-      "focus": "Behavioral stories mapped to the Leadership Principles, with \"I\" and numbers. The status report written answer. Data center basics for infrastructure roles.",
+      "focus": "Vendors and contracts, risk and change control, budget and KPIs. Read up on outside-plant work orders at a basic level.",
       "sources": [
-        "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/technical-program-manager",
-        "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/program-manager",
-        "https://atoz.amazon/en-us/discover/leadership-principles"
+        "https://mycareer.verizon.com/life-at-verizon/how-we-hire/",
+        "https://mycareer.verizon.com/life-at-verizon/how-we-hire/interviewing/",
+        "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Basking-Ridge-New-Jersey/Program-Manager--AI-Connect-Control-Tower_R-1104797-1"
+      ]
+    },
+    {
+      "name": "Eaton: Area Projects Operations Lead (75675)",
+      "roles": "Project administration for data center (MTDC and hyperscale) projects: revenue forecasts, SAP purchase records against SOWs, vendor invoices, material risks. Tools: SAP, Procore, CxAlloy. $97,000 to $143,000.",
+      "stages": [
+        {
+          "name": "Published steps",
+          "basis": "official",
+          "what": "Submit application, application review, phone interview, formal interview, final selection and feedback."
+        },
+        {
+          "name": "Video and in-person interviews",
+          "basis": "official",
+          "what": "The posting says roles \"may require\" both."
+        },
+        {
+          "name": "STAR behavioral questions",
+          "basis": "official",
+          "what": "From Eaton's interview tips page."
+        }
+      ],
+      "focus": "Vendors and procurement (SOW, purchase orders, invoices), cost and forecasting, data center power basics.",
+      "sources": [
+        "https://www.eaton.com/us/en-us/company/careers/hiring-process/interview-tips.html",
+        "https://eaton.eightfold.ai/careers/job/687239741004",
+        "https://www.eaton.com/us/en-us/company/careers/hiring-process.html"
       ]
     },
     {
@@ -104,7 +160,7 @@ window.ROLES.push({
           "what": "No Micron page found."
         }
       ],
-      "focus": "Fab basics, KPIs and dashboards (your SQL and Power BI work counts here), scope, schedule and cost control, supplier management.",
+      "focus": "Can skip unless you apply here; this card comes from an earlier search. Fab basics, KPIs and dashboards (your SQL and Power BI work counts here), scope, schedule and cost control, supplier management.",
       "sources": [
         "https://careers.micron.com/careers/job/44973445",
         "https://www.micron.com/about/careers/university-recruiting",
@@ -149,7 +205,7 @@ window.ROLES.push({
           "basis": "official"
         }
       ],
-      "focus": "Cost and KPIs, agile and hybrid delivery, stakeholders and written status. GitLab works mostly in writing.",
+      "focus": "Can skip unless you apply here; this card comes from an earlier search. Cost and KPIs, agile and hybrid delivery, stakeholders and written status. GitLab works mostly in writing.",
       "sources": [
         "https://handbook.gitlab.com/handbook/hiring/candidate-faq/",
         "https://handbook.gitlab.com/job-families/sales/professional-services-program-manager/",
@@ -187,40 +243,11 @@ window.ROLES.push({
           "what": "Twilio says AI helps screening, but people make every hiring decision."
         }
       ],
-      "focus": "Stakeholders and communication, process improvement stories, KPIs and SLAs. Map stories to the five Twilio Magic values.",
+      "focus": "Can skip unless you apply here; this card comes from an earlier search. Stakeholders and communication, process improvement stories, KPIs and SLAs. Map stories to the five Twilio Magic values.",
       "sources": [
         "https://www.twilio.com/en-us/careers/candidate-resources",
         "https://job-boards.greenhouse.io/twilio/jobs/8370335",
         "https://www.twilio.com/en-us/company/values"
-      ]
-    },
-    {
-      "name": "Verizon: Program Manager, AI Connect Control Tower (R-1104797)",
-      "roles": "Vendor management, supply planning and material allocation, Engineering Work Orders and outside-plant network applications, Google Workspace. Ashburn among 5 sites. $78,000 to $150,000.",
-      "stages": [
-        {
-          "name": "Application",
-          "basis": "official"
-        },
-        {
-          "name": "Assessments, some roles",
-          "basis": "official"
-        },
-        {
-          "name": "Structured interviews",
-          "basis": "official",
-          "what": "Phone, video or in person. The same questions for every candidate: behavioral, situational and knowledge."
-        },
-        {
-          "name": "Pre-employment checklist and onboarding",
-          "basis": "official"
-        }
-      ],
-      "focus": "Vendors and contracts, risk and change control, budget and KPIs. Read up on outside-plant work orders at a basic level.",
-      "sources": [
-        "https://mycareer.verizon.com/life-at-verizon/how-we-hire/",
-        "https://mycareer.verizon.com/life-at-verizon/how-we-hire/interviewing/",
-        "https://verizon.wd12.myworkdayjobs.com/verizon-careers/job/Basking-Ridge-New-Jersey/Program-Manager--AI-Connect-Control-Tower_R-1104797-1"
       ]
     },
     {
@@ -233,36 +260,10 @@ window.ROLES.push({
           "what": "No DataBank page on its hiring process was found."
         }
       ],
-      "focus": "Stakeholders and status, risk, delivery planning, colocation basics.",
+      "focus": "Can skip unless you apply here; this card comes from an earlier search. Stakeholders and status, risk, delivery planning, colocation basics.",
       "sources": [
         "https://apply.jobappnetwork.com/clients/14459/posting/11105790/en",
         "https://www.databank.com/about/culture/"
-      ]
-    },
-    {
-      "name": "Eaton: Area Projects Operations Lead (75675)",
-      "roles": "Project administration for data center (MTDC and hyperscale) projects: revenue forecasts, SAP purchase records against SOWs, vendor invoices, material risks. Tools: SAP, Procore, CxAlloy. $97,000 to $143,000.",
-      "stages": [
-        {
-          "name": "Video and in-person interviews",
-          "basis": "official",
-          "what": "The posting says roles \"may require\" both."
-        },
-        {
-          "name": "STAR behavioral questions",
-          "basis": "official",
-          "what": "From Eaton's interview tips page."
-        },
-        {
-          "name": "Stage list",
-          "basis": "unknown",
-          "what": "No Eaton stage-by-stage page found."
-        }
-      ],
-      "focus": "Vendors and procurement (SOW, purchase orders, invoices), cost and forecasting, data center power basics.",
-      "sources": [
-        "https://www.eaton.com/us/en-us/company/careers/hiring-process/interview-tips.html",
-        "https://eaton.eightfold.ai/careers/job/687239741004"
       ]
     }
   ],
@@ -277,7 +278,7 @@ window.ROLES.push({
     "DataBank": "No DataBank page describes its interviews. Prepare stories for its four cultural cornerstones."
   },
   "title": "Program and project manager",
-  "lead": "Practice for interviews for program manager, technical program manager and project manager roles: Google TPM I and II (colocation infrastructure), Micron, GitLab, Twilio, Verizon, DataBank, Eaton, and Amazon infrastructure program manager roles. All questions and scenarios are original. None are an employer's.",
+  "lead": "Practice for program manager, technical program manager (TPM), IT and implementation project manager, project controls engineer, scheduler and capital projects interviews. All questions and scenarios are original. None are an employer's.",
   "tiers": {
     "more": "More important",
     "less": "Less important",
@@ -291,15 +292,32 @@ window.ROLES.push({
       "name": "Scope, schedule and critical path",
       "tier": "more",
       "minutes": 30,
-      "why": "Every posting asks for it. Google's TPM postings ask for \"project plans that identify resource needs and critical path\", and GitLab's job family lists scope, schedule, WBS and RACI. PMI's associate exam expects critical path at calculation level.",
-      "guide": "pm-planning"
+      "why": "Every program and project job asks for it. Google's TPM postings ask for \"project plans that identify resource needs and critical path\", and 4 candidate reports from controls and planning interviews ask about critical path and float.",
+      "guide": "pm-planning",
+      "guides": [
+        "pm-p6",
+        "pm-delay"
+      ]
+    },
+    {
+      "id": "cost",
+      "name": "Budget, earned value and KPIs",
+      "tier": "more",
+      "minutes": 30,
+      "why": "Earned value comes up in 5 candidate reports from project controls interviews, and budgets and forecasts in 3. Postings for capital projects, corporate IT and budget-heavy program jobs ask for capex, opex and budget tracking, and construction controls jobs for change orders and cost reports.",
+      "guide": "pm-cost",
+      "guides": [
+        "pm-changes",
+        "pm-capex",
+        "pm-procore"
+      ]
     },
     {
       "id": "risk",
       "name": "Risk, issues and change control",
       "tier": "more",
       "minutes": 25,
-      "why": "Google's TPM description starts with \"identify risks\". Amazon names obstacle identification and escalation handling. PMI's 2026 PMP outline names the risk register and when a risk becomes an issue.",
+      "why": "Google's TPM description starts with \"identify risks\", and Amazon names obstacle identification and escalation handling. Six candidate reports ask about a project that slipped, which you answer with your risk log and escalations.",
       "guide": "pm-risk"
     },
     {
@@ -307,47 +325,42 @@ window.ROLES.push({
       "name": "Stakeholders, communication and status reporting",
       "tier": "more",
       "minutes": 25,
-      "why": "Amazon lists stakeholder management and influence without authority as named competencies, and gives a writing assessment. Google asks TPMs to explain analyses to executives.",
+      "why": "Amazon lists stakeholder management and influence without authority as competencies, and gives a writing assessment. Behavioral questions come up in every program interview (more than 25 candidate reports), often about conflict, bad news or a demanding customer.",
       "guide": "pm-stakeholders"
-    },
-    {
-      "id": "datacenter",
-      "name": "Data center and colocation basics",
-      "tier": "more",
-      "minutes": 35,
-      "why": "A minimum qualification for both Google TPM roles in Reston: \"rack, space, power and cooling\". Also the core of Amazon's infrastructure program manager roles and of Eaton and DataBank. This is your largest knowledge gap, so it gets the most time.",
-      "guide": "pm-datacenter"
     },
     {
       "id": "vendors",
       "name": "Vendors, contracts and procurement",
       "tier": "less",
       "minutes": 25,
-      "why": "Google TPM II reviews vendor proposals, costs and submittals and drafts statements of work. Verizon's posting names vendor management and supply planning. PMI's outline covers contract types and vendor performance.",
+      "why": "Postings for telecom, data center build and capital projects jobs name vendor management, statements of work and contracts, and Google TPM II reviews vendor proposals and submittals. Only 1 candidate report names it.",
       "guide": "pm-vendors"
-    },
-    {
-      "id": "cost",
-      "name": "Budget, earned value and KPIs",
-      "tier": "less",
-      "minutes": 25,
-      "why": "GitLab publishes KPIs for this role (utilization, revenue, forecast accuracy within 5%). Micron's role is built on readiness KPIs and Power BI. Earned value is on PMI's associate outline at calculation level, but no posting names it.",
-      "guide": "pm-cost"
     },
     {
       "id": "delivery",
       "name": "Agile, Scrum and hybrid delivery",
       "tier": "less",
       "minutes": 25,
-      "why": "GitLab asks for a delivery method that mixes agile and traditional practice. About 60% of PMP exam items are agile or hybrid. Infrastructure builds are mostly predictive, so it matters less for Google and Amazon.",
+      "why": "Six candidate reports ask about methods, the project life cycle or program against project, mostly in IT jobs. Scrum detail matters only when the posting asks for Scrum; infrastructure and construction work is mostly predictive.",
       "guide": "pm-delivery"
+    },
+    {
+      "id": "datacenter",
+      "name": "Data center and colocation basics",
+      "tier": "less",
+      "minutes": 35,
+      "why": "More important for data center TPM and infrastructure jobs: Google's Reston TPM postings ask for \"rack, space, power and cooling\". Other program jobs rarely ask; the 2 candidate reports seen are both from data center TPM interviews.",
+      "guide": "pm-datacenter",
+      "guides": [
+        "pm-dcbuild"
+      ]
     },
     {
       "id": "fab",
       "name": "Semiconductor fab basics",
-      "tier": "less",
+      "tier": "skip",
       "minutes": 20,
-      "why": "Only for Micron in Manassas: new product and tool readiness KPIs. Learn the vocabulary (tool qualification, cycle time, yield) so you can follow the hiring manager.",
+      "why": "Can skip unless the job is a fab program, such as Micron's in Manassas. No candidate report from the other job types asks about it.",
       "guide": "pm-fab"
     }
   ],
@@ -362,14 +375,14 @@ window.ROLES.push({
     "ba"
   ],
   "planTitle": "Study plan",
-  "planIntro": "Work down the list and stop when you run out of time. For each topic: skim its terms (about 5 minutes), take its quiz from memory first, then read the guide only for what you missed. Times assume about a minute per question. Before a specific interview, read that employer's card below and re-order your time to its study focus.",
+  "planIntro": "Work down the list and stop when you run out of time. For each topic: skim its terms (about 5 minutes), take its quiz from memory first, then read the guide only for what you missed. Times assume about a minute per question. Before a specific interview, use its study sheet above (Program and project manager, or Project controls and scheduling) and read that employer's card below, if it has one.",
   "plan": [
     {
       "key": "hiring",
       "tier": "more",
       "minutes": 10,
       "name": "Read how these employers hire",
-      "why": "Know the stages and the scoring before you study: Amazon gives a writing assessment and five 55-minute interviews; Google scores every answer on a shared rubric.",
+      "why": "Know the stages and the scoring before you study. Amazon gives program managers and TPMs a writing assessment 2 days before a loop of five 55-minute interviews; Google scores every answer on a shared rubric. Read the card of the employer you will meet.",
       "links": [
         [
           "Read",
@@ -386,7 +399,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 30,
       "name": "Scope, schedule and critical path",
-      "why": "Every posting asks for it. Google's TPM postings ask for \"project plans that identify resource needs and critical path\", and GitLab's job family lists scope, schedule, WBS and RACI. PMI's associate exam expects critical path at calculation level.",
+      "why": "Every program and project job asks for it. Google's TPM postings ask for \"project plans that identify resource needs and critical path\", and 4 candidate reports from controls and planning interviews ask about critical path and float.",
       "links": [
         [
           "Terms",
@@ -406,11 +419,35 @@ window.ROLES.push({
       ]
     },
     {
+      "key": "cost",
+      "tier": "more",
+      "minutes": 30,
+      "name": "Budget, earned value and KPIs",
+      "why": "Earned value comes up in 5 candidate reports from project controls interviews, and budgets and forecasts in 3. Postings for capital projects, corporate IT and budget-heavy program jobs ask for capex, opex and budget tracking, and construction controls jobs for change orders and cost reports.",
+      "links": [
+        [
+          "Terms",
+          "terms.html?topic=cost&brief=1"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=cost&count=all&start=1"
+        ],
+        [
+          "Guide",
+          "guide.html#pm-cost"
+        ]
+      ],
+      "topics": [
+        "cost"
+      ]
+    },
+    {
       "key": "risk",
       "tier": "more",
       "minutes": 25,
       "name": "Risk, issues and change control",
-      "why": "Google's TPM description starts with \"identify risks\". Amazon names obstacle identification and escalation handling. PMI's 2026 PMP outline names the risk register and when a risk becomes an issue.",
+      "why": "Google's TPM description starts with \"identify risks\", and Amazon names obstacle identification and escalation handling. Six candidate reports ask about a project that slipped, which you answer with your risk log and escalations.",
       "links": [
         [
           "Terms",
@@ -434,7 +471,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 25,
       "name": "Stakeholders, communication and status reporting",
-      "why": "Amazon lists stakeholder management and influence without authority as named competencies, and gives a writing assessment. Google asks TPMs to explain analyses to executives.",
+      "why": "Amazon lists stakeholder management and influence without authority as competencies, and gives a writing assessment. Behavioral questions come up in every program interview (more than 25 candidate reports), often about conflict, bad news or a demanding customer.",
       "links": [
         [
           "Terms",
@@ -454,35 +491,11 @@ window.ROLES.push({
       ]
     },
     {
-      "key": "datacenter",
-      "tier": "more",
-      "minutes": 35,
-      "name": "Data center and colocation basics",
-      "why": "A minimum qualification for both Google TPM roles in Reston: \"rack, space, power and cooling\". Also the core of Amazon's infrastructure program manager roles and of Eaton and DataBank. This is your largest knowledge gap, so it gets the most time.",
-      "links": [
-        [
-          "Terms",
-          "terms.html?topic=datacenter&brief=1"
-        ],
-        [
-          "Quiz",
-          "quiz.html?topics=datacenter&count=all&start=1"
-        ],
-        [
-          "Guide",
-          "guide.html#pm-datacenter"
-        ]
-      ],
-      "topics": [
-        "datacenter"
-      ]
-    },
-    {
       "key": "stories",
       "tier": "more",
       "minutes": 60,
       "name": "Behavioral stories",
-      "why": "Half of an Amazon program manager phone screen is behavioral, and every employer here asks \"Tell me about a time\". Write 6 to 8 true stories from your own work, with a number in each result.",
+      "why": "Behavioral questions come up in every program, project and controls interview (more than 25 candidate reports), and half of an Amazon program manager phone screen is behavioral. Write 6 to 8 true stories from your own work, with a number in each result.",
       "links": [
         [
           "Story builder",
@@ -528,11 +541,76 @@ window.ROLES.push({
       "missed": true
     },
     {
+      "key": "controls",
+      "tier": "less",
+      "minutes": 60,
+      "name": "Project controls: P6, change orders, delays, capex, Procore, data center builds",
+      "why": "More important if the job is project controls, scheduling, capital projects, Procore administration or a data center build; then use the Project controls and scheduling study sheet. Otherwise read only the section the posting names.",
+      "links": [
+        [
+          "P6",
+          "guide.html#pm-p6"
+        ],
+        [
+          "Change orders",
+          "guide.html#pm-changes"
+        ],
+        [
+          "Delays",
+          "guide.html#pm-delay"
+        ],
+        [
+          "Capex",
+          "guide.html#pm-capex"
+        ],
+        [
+          "Procore",
+          "guide.html#pm-procore"
+        ],
+        [
+          "Data center builds",
+          "guide.html#pm-dcbuild"
+        ],
+        [
+          "Quiz",
+          "quiz.html?subjects=p6,changes,delay,capex,procore,dc-build&count=12&start=1"
+        ],
+        [
+          "Study sheet",
+          "prepare.html?job=controls"
+        ]
+      ]
+    },
+    {
+      "key": "datacenter",
+      "tier": "less",
+      "minutes": 35,
+      "name": "Data center and colocation basics",
+      "why": "More important for data center TPM and infrastructure jobs: Google's Reston TPM postings ask for \"rack, space, power and cooling\". Other program jobs rarely ask; the 2 candidate reports seen are both from data center TPM interviews.",
+      "links": [
+        [
+          "Terms",
+          "terms.html?topic=datacenter&brief=1"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=datacenter&count=all&start=1"
+        ],
+        [
+          "Guide",
+          "guide.html#pm-datacenter"
+        ]
+      ],
+      "topics": [
+        "datacenter"
+      ]
+    },
+    {
       "key": "vendors",
       "tier": "less",
       "minutes": 25,
       "name": "Vendors, contracts and procurement",
-      "why": "Google TPM II reviews vendor proposals, costs and submittals and drafts statements of work. Verizon's posting names vendor management and supply planning. PMI's outline covers contract types and vendor performance.",
+      "why": "Postings for telecom, data center build and capital projects jobs name vendor management, statements of work and contracts, and Google TPM II reviews vendor proposals and submittals. Only 1 candidate report names it.",
       "links": [
         [
           "Terms",
@@ -552,35 +630,11 @@ window.ROLES.push({
       ]
     },
     {
-      "key": "cost",
-      "tier": "less",
-      "minutes": 25,
-      "name": "Budget, earned value and KPIs",
-      "why": "GitLab publishes KPIs for this role (utilization, revenue, forecast accuracy within 5%). Micron's role is built on readiness KPIs and Power BI. Earned value is on PMI's associate outline at calculation level, but no posting names it.",
-      "links": [
-        [
-          "Terms",
-          "terms.html?topic=cost&brief=1"
-        ],
-        [
-          "Quiz",
-          "quiz.html?topics=cost&count=all&start=1"
-        ],
-        [
-          "Guide",
-          "guide.html#pm-cost"
-        ]
-      ],
-      "topics": [
-        "cost"
-      ]
-    },
-    {
       "key": "delivery",
       "tier": "less",
       "minutes": 25,
       "name": "Agile, Scrum and hybrid delivery",
-      "why": "GitLab asks for a delivery method that mixes agile and traditional practice. About 60% of PMP exam items are agile or hybrid. Infrastructure builds are mostly predictive, so it matters less for Google and Amazon.",
+      "why": "Six candidate reports ask about methods, the project life cycle or program against project, mostly in IT jobs. Scrum detail matters only when the posting asks for Scrum; infrastructure and construction work is mostly predictive.",
       "links": [
         [
           "Terms",
@@ -597,30 +651,6 @@ window.ROLES.push({
       ],
       "topics": [
         "delivery"
-      ]
-    },
-    {
-      "key": "fab",
-      "tier": "less",
-      "minutes": 20,
-      "name": "Semiconductor fab basics",
-      "why": "Only for Micron in Manassas: new product and tool readiness KPIs. Learn the vocabulary (tool qualification, cycle time, yield) so you can follow the hiring manager.",
-      "links": [
-        [
-          "Terms",
-          "terms.html?topic=fab&brief=1"
-        ],
-        [
-          "Quiz",
-          "quiz.html?topics=fab&count=all&start=1"
-        ],
-        [
-          "Guide",
-          "guide.html#pm-fab"
-        ]
-      ],
-      "topics": [
-        "fab"
       ]
     },
     {
@@ -655,7 +685,7 @@ window.ROLES.push({
     }
   ],
   "checklistTitle": "Interview-day checklist",
-  "checklist": "<ul class=\"checks\"><li><label><input type=\"checkbox\"> <span>Read the posting again and list its 3 to 5 must-have skills. Pick one story or one example for each.</span></label></li><li><label><input type=\"checkbox\"> <span>Read the employer card above and that employer's values on the behavioral page.</span></label></li><li><label><input type=\"checkbox\"> <span>For Google and Amazon infrastructure roles, re-read the data center guide section and redo its quiz misses.</span></label></li><li><label><input type=\"checkbox\"> <span>Prepare a 2-minute walk-through of one project you led: goal, your role, plan, one problem, a measured result.</span></label></li><li><label><input type=\"checkbox\"> <span>Prepare 2 or 3 questions for the interviewer about how the team plans, reports status and makes decisions.</span></label></li><li><label><input type=\"checkbox\"> <span>Say \"I\" for what you did. Give numbers. If you do not know an answer, say so and say how you would find out.</span></label></li><li><label><input type=\"checkbox\"> <span>Close chat and AI tools during any real assessment or interview. The work must be yours alone.</span></label></li></ul>",
+  "checklist": "<ul class=\"checks\"><li><label><input type=\"checkbox\"> <span>Read the posting again and list its 3 to 5 must-have skills. Pick one story or one example for each.</span></label></li><li><label><input type=\"checkbox\"> <span>Read the employer card above and that employer's values on the behavioral page.</span></label></li><li><label><input type=\"checkbox\"> <span>For data center and infrastructure roles at Google, Amazon or a data center builder, re-read Data center and colocation basics and redo its quiz misses.</span></label></li><li><label><input type=\"checkbox\"> <span>For scheduler and project controls roles, walk through one monthly P6 update and one cost report out loud, from memory.</span></label></li><li><label><input type=\"checkbox\"> <span>Prepare a 2-minute walk-through of one project you led: goal, your role, plan, one problem, a measured result.</span></label></li><li><label><input type=\"checkbox\"> <span>Prepare 2 or 3 questions for the interviewer about how the team plans, reports status and makes decisions.</span></label></li><li><label><input type=\"checkbox\"> <span>Say \"I\" for what you did. Give numbers. If you do not know an answer, say so and say how you would find out.</span></label></li><li><label><input type=\"checkbox\"> <span>Close chat and AI tools during any real assessment or interview. The work must be yours alone.</span></label></li></ul>",
   "scenarioTitle": "Scenarios",
   "scenarioLead": "Original program scenarios: judgment calls, reading a schedule, a risk register or a capacity report, ordering steps, and written status reports and replies. They are not any employer's interview content.",
   "scenarioTypes": {
@@ -677,5 +707,12 @@ window.ROLES.push({
     "dir": "pm-prep",
     "key": "pmPrep.v1",
     "prefix": "pm"
-  }
+  },
+  "skip": [
+    "<b>Semiconductor fab basics</b>, unless the job is a fab program, such as Micron's in Manassas.",
+    "<b>Scrum timeboxes in minutes and PERT math</b>, unless the posting asks for Scrum, or a scheduler job asks for three-point estimates.",
+    "<b>Utilization, queueing and supply planning math</b> in Budget, earned value and KPIs, unless the job runs a supply or control tower program.",
+    "<b>The SLA credits worked example</b> in Vendors, contracts and procurement, unless the job manages service contracts.",
+    "<b>The Micron, GitLab, Twilio and DataBank cards</b>, unless you apply there. They come from an earlier search."
+  ]
 });

@@ -1277,18 +1277,20 @@ window.GUIDE = (window.GUIDE || []).concat([
     "from": "bi-ae:ae-look",
     "sub": "Describe the data once in code. Looker writes the SQL.",
     "summary": [
-      "A view lists the fields of one table. An Explore says which views may be joined, and how.",
-      "Two settings protect your totals: the primary key of each view, and the `relationship` of each join.",
-      "The default relationship is many to one. On a one-to-many join, that default is wrong.",
-      "Row filters belong to one Explore. Another Explore on the same table shows everything."
+      "**A view** lists the fields of one table: dimensions to group by, and measures to add up. **An Explore** says which views may be joined, and how.",
+      "**Two settings protect your totals:** the primary key of each view, and the `relationship` of each join. The default relationship is many to one, so on a one-to-many join you must change it.",
+      "**With both set, symmetric aggregates** count each row once, even when a join repeats it. Test each new join: a measure alone, then with a field from the joined view. The total must not change.",
+      "**Caching:** results are kept for one hour by default. A datagroup ties the cache to your data load.",
+      "**Row filters belong to one Explore.** Another Explore on the same table shows everything.",
+      "**A slow Explore:** read the SQL that Looker wrote, add a default date filter, remove unused joins, tie the cache to the load, and only then add a summary table."
     ],
     "blocks": [
       {
-        "h": "Why this comes up",
-        "p": "Looker is in 15 of 46 postings we read, and LookML in 3. We found almost no candidate reports about LookML questions, so this rests on the documentation. Learn it when the posting names it."
+        "h": "The smallest useful example",
+        "tier": "less",
+        "p": "**Evidence:** Looker is in 15 of 46 postings we read, and LookML in 3 (our count). We found almost no candidate reports about LookML questions, so this rests on the documentation. Move it up when the posting names Looker or LookML."
       },
       {
-        "h": "The smallest useful example",
         "code": "view: sessions {\n  sql_table_name: analytics.fct_sessions ;;\n  dimension: session_id {\n    primary_key: yes\n    type: number\n    sql: ${TABLE}.session_id ;;\n  }\n  measure: energy_kwh {\n    type: sum\n    sql: ${TABLE}.kwh ;;\n  }\n}\n\nexplore: sessions {\n  join: session_fees {\n    type: left_outer\n    relationship: one_to_many\n    sql_on: ${sessions.session_id} = ${session_fees.session_id} ;;\n  }\n}"
       },
       {
@@ -1297,12 +1299,21 @@ window.GUIDE = (window.GUIDE || []).concat([
           "A ratio is a measure of `type: number` that divides two other measures.",
           "Symmetric aggregates: with both keys and the right relationship, Looker counts each row once, even when the join repeats it.",
           "Results are cached for one hour by default. A datagroup ties the cache to your data load.",
-          "A derived table is saved in the database only if you add a rule for it.",
-          "Aggregate awareness sends a question to the smallest summary table that can answer it."
+          "A derived table, a table that Looker builds from a query of yours, is saved in the database only if you add a rule for it.",
+          "Aggregate awareness sends a question to the smallest summary table that can answer it.",
+          "A row filter set with `access_filter` belongs to one Explore. Another Explore on the same table shows every row."
         ]
       },
       {
+        "h": "Say it in 60 seconds",
+        "tip": "**Energy goes from 110 to 150 kWh when you add a fee field. Why, and how do you fix it?** The join repeats sessions. A session can have several fee rows, so when I add a field from the fees view, Looker joins the two tables, and each session's kWh is counted once for every fee row. That is how 110 becomes 150. Looker can prevent this with symmetric aggregates, which count each row once even when a join repeats it, but only if it knows the shape of the join. So I check two settings. Each view needs a primary key: `session_id` in sessions, and a fee ID in the fees view. And the join needs `relationship: one_to_many`, because the default, many to one, is wrong here. Then I test it: I run the energy measure alone, then with a fee field. The total has to stay at 110."
+      },
+      {
+        "p": "**Key terms:** **LookML** (Looker's language for describing tables, joins and calculations), **view** (the LookML for one table), **Explore** (a starting point for questions: one view, and the views it may join), **dimension** (a field you group or filter by), **measure** (a field that adds up, such as a sum or a count), **symmetric aggregates** (Looker's way of counting each row once when a join repeats rows)."
+      },
+      {
         "h": "A slow Explore: from cheap to costly",
+        "tier": "less",
         "ol": [
           "Read the SQL that Looker wrote, and run it in the warehouse.",
           "Add a default date filter.",
@@ -1390,18 +1401,19 @@ window.GUIDE = (window.GUIDE || []).concat([
     "from": "bi-ae:ae-aid",
     "sub": "If a new analyst would misread your tables, an AI tool will too. Check its answers the way you check a person's.",
     "summary": [
-      "AI tools read table names, descriptions and metrics. Where these are missing, they guess.",
-      "AI-written SQL usually fails quietly: the query runs, and the number is wrong.",
-      "One row means one thing, metrics are defined once, and test questions have known answers.",
-      "Say how you use AI and how you check it. Do not hide it."
+      "**AI tools read your table names, descriptions and metrics.** Where these are missing, they guess. If a new analyst would misread a table, so will the tool.",
+      "**AI-written SQL usually fails quietly:** the query runs, and the number is wrong.",
+      "**Six checks:** what one row is before and after each join, one total against the raw table, the last day and the time zone, total over total for a rate, what a filter left out, and rows with no match or an empty value.",
+      "**Getting tables ready:** a small star of 5 to 10 tables, descriptions with units, each metric defined once, one kind of row per table, approved example queries, and about ten test questions with known answers.",
+      "**Say how you use AI and how you check it.** Do not hide it."
     ],
     "blocks": [
       {
-        "h": "Why this comes up",
-        "p": "Seven of 21 analytics engineer postings we read want data that AI tools can query. None of the 25 BI ones do. Ten of all 46 want people who use AI tools in the work. Three hiring managers on one coach's blog warn against hiding it."
+        "h": "Six checks for a query that AI wrote (our advice)",
+        "tier": "more",
+        "p": "**Evidence:** seven of 21 analytics engineer postings we read want data that AI tools can query, and none of the 25 BI ones do. Ten of all 46 want people who use AI tools in the work (our count). Three hiring managers on one coach's blog warn against hiding it. Most of the six checks also find the causes in When two numbers disagree, which is More important for every title."
       },
       {
-        "h": "Six checks for a query that AI wrote (our advice)",
         "ol": [
           "What is one row, before and after each join?",
           "Does one total match the raw table?",
@@ -1412,7 +1424,15 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "h": "Say it in 60 seconds",
+        "tip": "**The assistant wrote this query, and it runs. How do you decide whether to trust the number?** A query that runs is valid SQL, not a right number, so I check it the way I would check a new colleague's query. First the grain: what is one row before and after each join? If a join repeats rows, every total after it is too high. Then one total against the raw table, or against a number I trust. Then the dates: is the last day of the period in, and in which time zone? For a rate: is it total over total, or an average of averages? What did a filter leave out without saying so? And what happens to rows with no match or with an empty value: does an inner join drop them? If a result is exactly double, I look for repeated rows first. Only then do I share the number."
+      },
+      {
+        "p": "**Key terms:** **grain** (what one row stands for), **text-to-SQL** (a tool that writes SQL from a question in plain words), **mixed grain** (one table that holds two kinds of rows, such as daily and monthly totals, so that a sum counts the same sales twice), **semantic layer** (one place that stores metrics and joins, which the tool can use instead of writing its own SQL)."
+      },
+      {
         "h": "Getting tables ready",
+        "tier": "less",
         "table": {
           "head": [
             "Do this",
@@ -1448,10 +1468,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "A total that was exactly double",
+        "tier": "less",
         "p": "In Snowflake's own example, one table held daily and monthly rows for the same sales. Two of the assistant's totals came out exactly 2.00 times too high, and \"nothing in the answers signals a problem\". It answered 1 of 4 test questions right, and then 0 of 4. With a column that names the level, written rules and approved queries, it got 4 of 4 twice."
       },
       {
         "h": "One published test",
+        "tier": "skip",
         "p": "dbt Labs asked 11 questions 20 times each. On well-modeled tables, SQL written by two AI models was right 90.0% and 84.1% of the time. Through a semantic layer it was 98.2% and 100%. When the semantic layer cannot answer, you get an error. When AI-written SQL fails, you get a wrong number that looks right. dbt Labs sells a semantic layer, so read this with that in mind."
       },
       {
