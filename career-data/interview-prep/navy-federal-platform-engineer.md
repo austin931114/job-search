@@ -117,6 +117,9 @@ In order of importance:
 - Less important: [Git](../../site/subject.html?id=git) `git`: GitOps is named; know branches and pull requests.
 - Less important: [CPU, memory and load](../../site/subject.html?id=load) `load`, [A web app that stays up](../../site/subject.html?id=design-cloud) `design-cloud`, [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive`, [ECS, ECR and EKS](../../site/subject.html?id=ecs-eks) `ecs-eks`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way at Navy Federal.
+- Less important: [Infrastructure design for SRE rounds](../../site/subject.html?id=design-infra) `design-infra`: rolling a change across a fleet in waves, as for an AKS upgrade across many clusters.
+- Less important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: how a member-owned credit union earns money, with a sentence for Navy Federal; for "why us".
+- Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the start waits on a check of employment, education, criminal and credit history.
 - Can skip: none.
 
 Missing from the site: Azure DevOps pipelines and Bicep (two passing mentions each), because the posting names both; Dynatrace (no mention); AKS node pool upgrades in depth (three mentions).

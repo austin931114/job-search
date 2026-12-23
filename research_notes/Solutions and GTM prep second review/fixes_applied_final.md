@@ -6,7 +6,7 @@ Applied on 2026-12-23, in the order the task gave: `gtm_postings_recount.md` (RX
 
 **Links.** The only web pages opened were the six links that these fixes add or change. All six answered HTTP 200 on 2026-12-23: the two GitHub links to `gtm_postings_recount.md` and `enablement_roles_check.md` (both files are committed); Patreon's posting (the page names "AI Enablement Manager"); Conagra Brands' posting (the page names "Senior Automation Enablement Engineer"); Microsoft Learn's page on security and governance in Copilot Studio; and https://otexts.com/fpp3/toolbox.html#sec-accuracy (the page has the section id sec-accuracy).
 
-**Files changed.** `site/data/interview/revops-sources.js`, `revops-topics-1.js`, `se-sources.js`, `se-review.js`, `se-topics-1.js` and `se-topics-2.js`; `site/data/paths.js` (families gtm, fde and solutions only); `site/data/q/discovery.js` (line 179 only); `site/data/q/salesops.js` (so-07 and so-10). Step 7's `node tools/subject-picks.js` rewrote `site/data/picks.js`, as AGENTS.md asks.
+**Files changed.** `site/data/interview/revops-sources.js`, `revops-topics-1.js`, `se-sources.js`, `se-review.js`, `se-topics-1.js` and `se-topics-2.js`; `site/data/paths.js` (families gtm, fde and solutions only); `site/data/q/discovery.js` (line 179 only); `site/data/q/salesops.js` (so-07 and so-10); and, in the follow-up at the end, `site/data/q/seloop.js` (sel-11) and `site/data/t/seloop.js` (three cards). Step 7's `node tools/subject-picks.js` rewrote `site/data/picks.js`, as AGENTS.md asks.
 
 ## 1. Results
 
@@ -59,7 +59,7 @@ Places are given by topic and field, because other sessions kept adding lines to
 | Step 6 | q/salesops.js, so-07, s | sweep | "https://otexts.com/fpp3/accuracy.html" is now "https://otexts.com/fpp3/toolbox.html#sec-accuracy", the address the revops guide's source fpp already uses. The link opens. |
 | Step 6 | q/salesops.js, so-10, e | sweep | "related records move to the main (master) record, and its values win, even blank ones." is now "related records move to the main (master) record, and in Apex its values win, even blank ones." The rest ("In code, copy the phone...; on the merge screen, pick the value to keep.") is unchanged. G-22 had found the text correct; the two added words only make the first sentence say what the second already implies, as the guide's dupes table does. |
 
-**Step 5, how the places were chosen.** The se guide cites the survey (key `survey`) in 19 places. Two already give a year (late 2022), and so does the source's title. The other 17 state the survey's figures or findings with no year in the item, and each item can be read alone: subject pages show topics in another order, and the source's title shows only in the list at the end of the page or in a hover tooltip, which an iPad does not show. So all 17 got "published in 2023", each with the smallest insertion that still reads well. The same survey is also cited without a year outside se-*.js, in `q/seloop.js` (sel-07, q; sel-11, e) and `t/seloop.js` (cards mock-demo, short; back-channel-reference, more). These were not changed, because step 5 covers paths.js and the se guide only, and the sweep list has no survey phrase. They are listed here for whoever wants the year there too.
+**Step 5, how the places were chosen.** The se guide cites the survey (key `survey`) in 19 places. Two already give a year (late 2022), and so does the source's title. The other 17 state the survey's figures or findings with no year in the item, and each item can be read alone: subject pages show topics in another order, and the source's title shows only in the list at the end of the page or in a hover tooltip, which an iPad does not show. So all 17 got "published in 2023", each with the smallest insertion that still reads well. The same survey is also cited outside se-*.js, in `q/seloop.js` and `t/seloop.js`. Four of those places gave no date, and at the coordinator's request they got "published in 2023" too: see the section "Follow-up: survey date in the quiz and cards" at the end. Question sel-07 was left as it is, because its explanation already says that most answers in the survey are from late 2022.
 
 **Step 3, seen outside its scope.** `se-topics-1.js`, topic teach ("Teach me something in three minutes"), a next answer added by the question bank session: "Simpro and one training job asked for 10 and for 15 minutes. [[qb1_simpro qb1_training]]". It already says that the 15 minutes is one training job, with its source, so nothing there states it as what employers do. Not changed.
 
@@ -124,3 +124,23 @@ My own checks on the two guides after the edits: every [[key]] resolves (0 missi
 - Sweep phrases: 21 searched; 2 places fixed (phrases 16 and 21); the other matches were fine, for the reasons in section 2; one near match is flagged (phrase 7); four old links left alone in other sessions' files (phrase 16).
 - Checks: 4 of 5 pass; check-data.js fails with 3 problems, all from other sessions' work.
 - Links opened: 6, all HTTP 200.
+
+## Follow-up: survey date in the quiz and cards
+
+Asked by the coordinator after the report, so that the quiz and the term cards match the se guide. Four places cited the Bright Dynamics survey with no date, and each got "published in 2023", with the smallest insertion. Each file was read again right before the edit, by the same node script as above: it wrote only when the old text occurred exactly once. In `t/seloop.js` the words "In a survey of 103 pre-sales managers," occur twice, so the old texts below carry enough of the sentence to occur once. Question sel-07 was left as it is, because its explanation already says that most answers in the survey are from late 2022.
+
+| File and place | Old text | New text | Result |
+|---|---|---|---|
+| q/seloop.js, question sel-11, e | In a survey of 103 pre-sales managers, 60% took formal ones | In a survey of 103 pre-sales managers, published in 2023, 60% took formal ones | applied |
+| t/seloop.js, card account-executive, more | Pre-sales managers in a survey rated work in account teams | Pre-sales managers in a survey published in 2023 rated work in account teams | applied |
+| t/seloop.js, card mock-demo, short | In a survey of 103 pre-sales managers, about 81% used one. | In a survey of 103 pre-sales managers, published in 2023, about 81% used one. | applied |
+| t/seloop.js, card back-channel-reference, more | In a survey of 103 pre-sales managers, about 67% did this, | In a survey of 103 pre-sales managers, published in 2023, about 67% did this, | applied |
+
+Checks, run from the repository root after the four edits:
+
+- Both files load with node's vm module in a context of `{ window: {} }`: `q/seloop.js` defines QUESTIONS and `t/seloop.js` defines GLOSSARY.
+- `node check-data.js`: pass (exit 0), "No problems found." By then the other sessions had cleared all three problems of the step 7 run. Output: `/private/tmp/claude-501/s/096910243036/scratchpad/final/followup-check-data.txt`.
+- `node tests/serve-test.js`: pass (exit 0), "42 passed, 0 failed". Output: `/private/tmp/claude-501/s/096910243036/scratchpad/final/followup-serve-test.txt`.
+- `node tools/subject-picks.js --check`, which only reads: "site/data/picks.js is up to date."
+
+Counts for the follow-up: 4 applied, 0 already done, 0 adapted, 0 held.

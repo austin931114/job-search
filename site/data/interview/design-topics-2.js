@@ -576,8 +576,8 @@
         "**Compare honestly.** Set your way next to the others: an open port, a VPN, a relay, a private connection. For each: who can reach it, who runs it, what breaks.",
         "**Keep one product.** One build, one template, settings per customer. The day a customer's version differs in code, you own two products.",
         "**Why accounts, not only VPCs.** An account is a hard line around permissions, costs and service quotas. AWS suggests separate accounts for production and the rest, so that a problem or a wrong setting in one stays there, and a test can't use up production's quota [[qb6_accts]].",
-        "**Plan the ranges with a tool.** AWS advises planning every range up front, by environment, Region or business unit, and preventing overlaps on purpose. Amazon VPC IP Address Manager (IPAM) can hand out ranges to new VPCs by such rules, across accounts and Regions [[qb6_ipplan]].",
-        "**One template, three environments.** CloudFormation's own advice: reuse one template for development, test and production, and change only what parameters, mappings and conditions allow, such as a cheaper instance type in development [[qb6_cfn]]."
+        "**Plan the ranges with a tool.** AWS advises planning every range up front, the same way for each environment and Region, and preventing overlaps on purpose. Amazon VPC IP Address Manager (IPAM) can hand out ranges to VPCs across accounts and Regions [[qb6_ipplan]].",
+        "**One template, three environments.** CloudFormation's own advice: reuse one template for development, test and production, and let parameters, mappings and conditions set what differs, such as a cheaper instance type in development [[qb6_cfn]]."
       ],
       s: "privatelink iam_third",
       own: "a network rule that changed one of your designs.",
