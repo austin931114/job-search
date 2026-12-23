@@ -143,6 +143,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       "sf-arith": { g: DOC, t: "Snowflake documentation: Arithmetic operators (the scale of a division)", u: "https://docs.snowflake.com/en/sql-reference/operators-arithmetic" },
       "bq-ops": { g: DOC, t: "BigQuery documentation: Operators (INT64 divided by INT64 is FLOAT64)", u: "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/operators" },
       "duck-merge": { g: DOC, t: "DuckDB documentation: MERGE INTO (a target row matched twice)", u: "https://duckdb.org/docs/stable/sql/statements/merge_into" },
+      "spark-select": { g: DOC, t: "Spark SQL documentation: SELECT, with QUALIFY (in the 4.2.0 manual, not in 4.1.0)", u: "https://spark.apache.org/docs/latest/sql-ref-syntax-qry-select.html" },
       // Official documentation: Python and its libraries
       "py-coll": { g: DOC, t: "Python documentation: collections (Counter, deque, defaultdict, OrderedDict)", u: "https://docs.python.org/3/library/collections.html" },
       "py-heapq": { g: DOC, t: "Python documentation: heapq", u: "https://docs.python.org/3/library/heapq.html" },

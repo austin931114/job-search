@@ -1543,7 +1543,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    2
   ],
-  "e": "All 80 Loudoun County postings that were open when checked say that applications that say \"see resume\" are not considered, and Fairfax, Arlington, Alexandria and Prince William say the same in other words. HR checks the minimum qualifications from the form, usually within 3 days of closing, so the form itself has to prove them. Write full duties for every job, with tools, dates and hours a week, even where the resume repeats them.",
+  "e": "Every Loudoun County posting open in December 2026 says that applications that say \"see resume\" are not considered, and Fairfax, Arlington, Alexandria and Prince William say the same in other words. HR checks the minimum qualifications from the form, usually within 3 days of closing, so the form itself has to prove them. Write full duties for every job, with tools, dates and hours a week, even where the resume repeats them.",
   "w": [
    "The form is what gets screened. An application that says \"see resume\" is not considered.",
    "There is no partial credit here. The application is not considered at all.",
@@ -1593,7 +1593,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Fairfax counts 2,080 hours (40 hours a week for 52 weeks) as one year, prorates part-time work, and ignores hours over 40 a week. 24 months at 20 hours a week is 2,080 hours, so 1 year. 12 months at 50 hours a week counts as 12 months at 40, so 1 year. Total: 2 years. Put dates and hours a week on every job, since Fairfax needs them to give credit.",
+  "e": "Fairfax counts 2,080 hours (40 hours a week for 52 weeks) as one year, prorates part-time work, and ignores hours over 40 a week. 24 months at 20 hours a week is 2,080 hours, so 1 year. 12 months at 50 hours a week counts as 12 months at 40, so 1 year. Total: 2 years. Fairfax's application tips call employment dates critical for credit, so put dates and hours a week on every job.",
   "w": [
    "",
    "This counts the 10 hours a week over 40, which Fairfax ignores.",

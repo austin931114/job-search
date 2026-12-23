@@ -326,7 +326,7 @@
       terms: ["upsert", "snowflake-nondeterministic-merge", "scd-type-2", "window-function", "sql-qualify"],
       see: "bi#t-incremental bi#t-scd",
       deep: [
-        "**`QUALIFY` in a warehouse.** Snowflake, BigQuery and DuckDB filter on a window result directly: `QUALIFY ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY opened_at DESC, loan_id DESC) = 1` returned loans 2, 4 and 5 in DuckDB 2.0.1, and PostgreSQL 16 and SQLite rejected it (tested). [[sf-qualify]] Use the subquery when you do not know the engine.",
+        "**`QUALIFY` in a warehouse.** Snowflake, BigQuery, DuckDB and Spark SQL from 4.2 filter on a window result directly: `QUALIFY ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY opened_at DESC, loan_id DESC) = 1` returned loans 2, 4 and 5 in DuckDB 2.0.1, and PostgreSQL 16 and SQLite rejected it (tested). [[sf-qualify]] [[spark-select]] Use the subquery when you do not know the engine.",
         "**Two rows that MERGE would change.** PostgreSQL's manual says a later attempt to change a row already changed by the same MERGE causes an error, and that you should make the join give at most one candidate row per target row. [[pg-merge]]",
         "**Insert and delete in one statement.** A MERGE can also delete with `WHEN MATCHED AND ... THEN DELETE`, which is how a cumulative table can drop closed accounts in the same pass. [[pg-merge]]"
       ] },

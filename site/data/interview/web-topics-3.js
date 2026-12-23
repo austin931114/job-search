@@ -623,7 +623,7 @@
         { q: "What was announced lately that matters for web apps?",
           a: "The new Amplify, at the end of November: hosting, a Postgres database and sign-in in one service. Existing Amplify apps go on as before. [[nw_amp]]" },
         { q: "A customer still validates certificates by email. What do you tell them?",
-          a: "Switch to DNS soon. ACM stops issuing certificates that way on March 31, 2027, and stops renewing them on September 30, 2027. [[nw_acm]]" },
+          a: "Switch to DNS soon. AWS plans to stop issuing ACM certificates that way on March 31, 2027, and to stop renewing them on September 30, 2027. [[nw_acm]]" },
         { q: "The interviewer says 15 minutes, and you know it's 30. What do you do?",
           a: "I'd stay friendly and give the date: \"It was 15 until November 2026. The documentation says 30 now.\" Then I'd go on with the question." }
       ] },
