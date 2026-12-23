@@ -307,7 +307,7 @@ In 2025 the federal government shrank and stopped for 43 days; in 2026 it reopen
 
 ## 5. Two 60-second spoken answers to "What do you know about our industry?"
 
-### 5.1 For a county government (Fairfax or Loudoun) [151 words]
+### 5.1 For a county government (Fairfax or Loudoun) [154 words]
 "Counties like yours run on a July 1 fiscal year, and most of the money is local. In Fairfax, real estate taxes are about 65 percent of General Fund revenue, so the budget follows home values, and the board adopts it each spring. In Loudoun, data centers pay a large share of the taxes, which is why the board is rewriting its data center rules. The last two years were hard on this region. The 43-day federal shutdown in 2025 and about 12,400 lost federal jobs in Northern Virginia slowed the local economy, and federal changes to SNAP and Medicaid add work for human services staff. So budgets are careful, and every program has to show results. That is where data work matters: clear performance measures, grant reports that hold up, dashboards that meet the new accessibility rule, and records requests answered on time. I want to help you show what each dollar achieves."
 
 Swap-in sentences:
@@ -315,7 +315,7 @@ Swap-in sentences:
 - **Loudoun (Data Analyst, Mental Health, Substance Abuse and Developmental Services):** "Loudoun's board paused votes on new data center applications in November 2026, and since data centers carry so much of the tax base, programs like behavioral health need outcome data that shows which services work."
 - **Loudoun (IT Technician, Parks, Recreation and Community Services):** "For Parks and Recreation, good IT means the registration and payment systems work at every front desk, with each ticket tracked and the tip sheets kept current, because residents feel any outage at once."
 
-### 5.2 For a company or nonprofit that sells to government [158 words]
+### 5.2 For a company or nonprofit that sells to government [152 words]
 "Selling to government means your money arrives on the customer's calendar. Federal agencies start their year on October 1, and right now they are running on a continuing resolution through March 19, 2027, after a record 43-day shutdown in 2025. That slows new awards, so companies watch bookings, backlog and book-to-bill closely; Leidos reported a book-to-bill of 1.2 last quarter. The buyers have changed too. DOGE cut contracts and staff in 2025, the FAR rewrite makes fixed price the default, and GSA's OneGov deals put AI tools from many vendors at one low price. Security is the price of entry: FedRAMP moves to its new 20x rules in January, and defense work adds CMMC, though its third-party phase is paused. States and counties buy on a July 1 year and often pay nonprofits through contracts and grants. What wins now is proof: measured outcomes, clean data and software that people actually use."
 
 Swap-in sentences:

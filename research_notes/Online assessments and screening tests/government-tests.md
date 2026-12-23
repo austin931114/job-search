@@ -18,7 +18,7 @@ Two owner rules apply to everything below. (1) A posting that names no test is r
 ## 1. Which applicant system each employer uses in 2026, and how the application is screened
 
 ### Takeaway
-Fairfax, Loudoun, Prince William and Alexandria all take applications on NEOGOV's GovernmentJobs.com; Arlington now runs its own Oracle Cloud HCM candidate site; Virginia state agencies use jobs.virginia.gov (the Recruitment Management System, PageUp underneath), with some agencies on their own systems. Every one of them screens first against the minimum qualifications using the application form plus scored or checked supplemental questions, refuses "see resume" answers, and then sends a short list (Fairfax "referred list" of about 10 to 15, Loudoun "eligible list") to a hiring manager who runs panel interviews.
+Fairfax, Loudoun, Prince William and Alexandria all take applications on NEOGOV's GovernmentJobs.com; Arlington now runs its own Oracle Cloud HCM candidate site; Virginia state agencies use jobs.virginia.gov (the Recruitment Management System, PageUp underneath), with some agencies on their own systems. All five local employers screen first against the minimum qualifications using the application form plus scored or checked supplemental questions, and none accepts a resume in place of the form ("see resume" answers are refused); then a short list (Fairfax "referred list" of about 10 to 15, Loudoun "eligible list") goes to a hiring manager who runs panel interviews. Virginia agencies screen applications or resumes against the minimum qualifications and relevant experience, and must interview before any classified hire.
 
 ### Cited Findings
 
