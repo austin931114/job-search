@@ -201,7 +201,7 @@ The full list is in [site-changes][changes]. Four new interview guides:
 | aieng, "Applied AI engineering" | [guide=aieng](../site/interview.html?guide=aieng) | 39 | 52 | 138 | data-ai, analyst | agents, rag, evals, design, basics, product |
 | **Total** | | **152** | **256** | **518** | | |
 
-- **Every topic** has an opening question, a spoken model answer of 75 to 225 words, and a chain of 2 to 4 follow-ups with short answers.
+- **Every topic** has an opening question, a spoken model answer of 75 to 225 words, and a chain of 2 to 5 follow-ups with short answers (2 to 4 as first built; the reviews of 2026-12-23 took two topics to 5).
 - **What was run.**
   - Every SQL answer was run in SQLite or PostgreSQL 16.
   - Every Python answer was run in Python 3.14.2.
@@ -212,6 +212,7 @@ The full list is in [site-changes][changes]. Four new interview guides:
   - coding: `history`, `reconcile`, `service`, `apibuild` and `aitasks`.
   - dataeng: `docs`.
   - aieng: `d-live` and `d-recsys`.
+- **Sources added in the review of 2026-12-23:** dataeng gained 3, the Kafka 4.0 and 4.2 release announcements and Snowflake's page on version 4 of its Kafka connector, so it lists 136 (133 as first built).
 
 Items added to shared files:
 
