@@ -79,9 +79,9 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
   - A short demo of one thing that solves it, and a proof of concept with an end date and a measure of success.
   - A calm recovery when something breaks: say what happened, switch to a backup, and move on.
 
-### Panel or final round (Less important)
+### Panel or final round (More important)
 - Some specialty roles add an in-person "get to know you" lunch ([2]). Reports for other roles end with senior managers and someone in sales ([10]), or with the CTO for a developer ([14]) [candidate reports only].
-- Added 2026-12-23: a customer success final round was a 30-minute video interview with two hiring managers from two different customer success teams (date not shown; [10]) [candidate reports only]. That fits the Google Meet step on the careers page ([2]) and is covered by the hiring manager round above, so this round stays Less important.
+- Added 2026-12-23: a customer success final round was a 30-minute video interview with two hiring managers from two different customer success teams (date not shown; [10]) [candidate reports only]. That fits the Google Meet step on the careers page ([2]). Prepare for it with the hiring manager round above. It is More important because every reported loop ends with a final round of this kind.
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
