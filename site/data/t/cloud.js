@@ -25,11 +25,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cloud"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:snowflake-virtual-warehouse"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "snowflake-multi-cluster-warehouse",
@@ -82,11 +86,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cloud"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:snowflake-micro-partition"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "snowflake-clustering-key",
@@ -112,11 +120,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cloud"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:snowflake-clustering-key"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "snowflake-time-travel",
@@ -198,11 +210,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cloud"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:snowflake-result-cache"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "snowflake-stream",
@@ -540,11 +556,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cloud"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:medallion-architecture"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "unity-catalog",
@@ -740,11 +760,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cloud"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:microsoft-fabric"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "bigquery-partitioned-table",
@@ -769,11 +793,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cloud"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:bigquery-partitioned-table"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "bigquery-clustered-table",
@@ -798,10 +826,76 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cloud"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:bigquery-clustered-table"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "query-profile",
+    "term": "Query profile",
+    "full": "",
+    "topic": "cloud",
+    "match": [
+      "query profile",
+      "query plan"
+    ],
+    "local": true,
+    "short": "The page that shows what a query did, step by step: rows read, time, and memory.",
+    "more": "Look for four things: nearly every partition read, far more rows after a join, data written to disk, and a removal of repeats nobody needed.",
+    "ex": "The scan reads 1,460 of 1,460 partitions, so the date filter is not being used.",
+    "vs": "The query text says what you asked. The profile says what the database did.",
+    "test": "Compare a fast run with a slow one.",
+    "see": [
+      "snowflake-micro-partition",
+      "explain"
+    ],
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-query-profile"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "cost-dry-run",
+    "term": "Dry run (cost)",
+    "full": "",
+    "topic": "cloud",
+    "match": [
+      "dry run"
+    ],
+    "local": true,
+    "short": "Asking BigQuery how much data a query would read, without running it.",
+    "more": "You can also set a limit on what a query may bill.",
+    "ex": "\"This query will process 34 GB when run.\"",
+    "vs": "`LIMIT 100` does not cut the cost of a table that is not clustered.",
+    "test": "Say that you check the size before you run a query on a large table.",
+    "see": [
+      "bigquery-partitioned-table"
+    ],
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-cost-dry-run"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   }
 ]);

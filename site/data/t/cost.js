@@ -308,14 +308,20 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "mape"
     ],
     "topics": [
-      "cost"
+      "cost",
+      "metrics",
+      "dashboards"
     ],
     "roles": [
-      "pm"
+      "pm",
+      "bi-ae"
     ],
     "from": [
       "pm-prep:kpi"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "leading-indicator",

@@ -285,10 +285,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "cs-10",
     "t": "cs",
     "topics": [
-      "cs"
+      "cs",
+      "saas"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "q": "A year ago, a group of customers had $1,000,000 in recurring revenue. Today the same customers: $50,000 churned, $30,000 contracted, $180,000 expanded. What are gross revenue retention (GRR) and net revenue retention (NRR)?",
     "o": [
@@ -310,16 +312,21 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://posthog.com/handbook/growth/revops/retention-metrics",
     "from": [
       "solutions-prep:cs-10"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "cs-11",
     "t": "cs",
     "topics": [
-      "cs"
+      "cs",
+      "saas"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "q": "A customer's contract commits $9,000 per month in subscription fees. They also bought a one-time $40,000 Professional Services migration. Using GitLab's public definition, what is this customer's ARR?",
     "o": [
@@ -341,7 +348,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.sec.gov/Archives/edgar/data/0001653482/000162828026059943/gtlb-20260731.htm",
     "from": [
       "solutions-prep:cs-11"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "cs-12",

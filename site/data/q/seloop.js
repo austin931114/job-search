@@ -73,13 +73,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "sel-03",
     "t": "seloop",
     "topics": [
-      "seloop"
+      "seloop",
+      "birounds"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "bi-ae": "more"
     },
     "q": "The recruiter writes: \"Next is a technical interview, 60 minutes.\" Nothing else. Which two questions help you most? Choose two.",
     "o": [
@@ -245,13 +248,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "sel-08",
     "t": "seloop",
     "topics": [
-      "seloop"
+      "seloop",
+      "birounds"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "bi-ae": "less"
     },
     "q": "One minute into a task, you see a solution that would work. An interviewer is watching. What do you do with the next three minutes?",
     "o": [

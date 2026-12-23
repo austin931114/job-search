@@ -483,7 +483,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "ana-w02",
     "type": "write",
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "topics": [
       "stats"
@@ -525,7 +526,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc15.htm",
     "from": [
       "analyst-prep:w02"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sol-w01",

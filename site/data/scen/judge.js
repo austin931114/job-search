@@ -752,10 +752,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "ana-j01",
     "type": "judge",
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "topics": [
-      "sql"
+      "sql",
+      "reconcile"
     ],
     "topic": "sql",
     "who": "All roles",
@@ -784,16 +786,21 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://careers.freddiemac.com/us/en/values-and-competencies",
     "from": [
       "analyst-prep:j01"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "ana-j02",
     "type": "judge",
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "topics": [
-      "bi"
+      "bi",
+      "dashboards"
     ],
     "topic": "bi",
     "who": "Fairfax County",
@@ -822,7 +829,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.governmentjobs.com/careers/fairfaxcounty/jobs/5450585/statistical-and-data-specialist-ii",
     "from": [
       "analyst-prep:j02"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "ana-j03",

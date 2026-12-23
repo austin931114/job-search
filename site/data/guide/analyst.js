@@ -22,7 +22,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "ana-stats",
     "title": "Statistics and experiments",
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "topics": [
       "stats"
@@ -39,7 +40,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "ana-excel",
     "title": "Excel",
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "topics": [
       "excel",
@@ -57,7 +59,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "ana-bi",
     "title": "Power BI and Tableau",
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "topics": [
       "bi"
@@ -74,7 +77,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "ana-case",
     "title": "Business cases",
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "topics": [
       "case"

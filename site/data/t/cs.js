@@ -590,14 +590,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "contraction"
     ],
     "topics": [
-      "cs"
+      "cs",
+      "saas"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:nrr"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "grr",
@@ -623,14 +628,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "arr"
     ],
     "topics": [
-      "cs"
+      "cs",
+      "saas"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:grr"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "churn",
@@ -655,14 +665,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "csm-sentiment"
     ],
     "topics": [
-      "cs"
+      "cs",
+      "saas"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:churn"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "contraction",
@@ -688,14 +703,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "grr"
     ],
     "topics": [
-      "cs"
+      "cs",
+      "saas"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:contraction"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "nps",

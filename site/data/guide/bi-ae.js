@@ -1,0 +1,1299 @@
+// Study guide sections of the BI and analytics engineer role. The longer version of each part is in interview.html?guide=bi.
+window.GUIDE = (window.GUIDE || []).concat([
+  {
+    "id": "ae-rnd",
+    "title": "Interview rounds, take-homes and AI rules",
+    "roles": [
+      "bi-ae"
+    ],
+    "topics": [
+      "birounds"
+    ],
+    "order": 1,
+    "from": "bi-ae:ae-rnd",
+    "sub": "What these interviews look like, how people score you, and what to do in each round.",
+    "summary": [
+      "There is no standard set of rounds. Plan for six kinds: a SQL test, a data modeling talk, a take-home or timed task, a walkthrough of a past project, a business case, and a behavioral or stakeholder round.",
+      "In a live round they grade how you work: read, ask, plan, build in small steps, check the total.",
+      "In a take-home they grade your judgment: a right number, how you know it is right, and a README that a busy person can read.",
+      "AI rules differ between employers, and between rounds at one employer. If nobody told you the rule, use none and ask.",
+      "Much of the process is talking. Have one project and five short stories ready, and about ten stories for Amazon."
+    ],
+    "blocks": [
+      {
+        "h": "What employers say on their own pages",
+        "table": {
+          "head": [
+            "Employer and role",
+            "Steps",
+            "What they say they judge"
+          ],
+          "rows": [
+            [
+              "Monzo, analytics engineer (UK page)",
+              "Recruiter call, 45 minutes about one or two projects, take-home (1 week), 1-hour case study, 1-hour behavioral",
+              "How you structure work, think about trade-offs, and explain decisions. Work that is \"not over-engineered\""
+            ],
+            [
+              "GitLab, analytics engineer",
+              "30-minute recruiter screen, data manager or director, take-home, data team, business partners, possibly a VP",
+              "The page does not say. The job asks for years of work with Kimball models"
+            ],
+            [
+              "Amazon, BI engineer",
+              "Online assessment (two SQL parts and a work-styles part), one or two 60-minute phone screens, five 55-minute interviews",
+              "SQL and basic scripting, metrics and reporting, business questions with basic statistics, Leadership Principles"
+            ],
+            [
+              "incident.io, data team (2022, older)",
+              "Call, 1-hour technical call, take-home of 2 hours at most, 45-minute skills interview, 1-hour culture interview",
+              "Your past work with data models and tools, how you approach an unclear problem, and a write-up of two pages at most"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "**Candidates add this** (each one is a single anonymous report, so treat it as an example): about seven SQL questions in an hour at Instacart; a SQL screen and then mostly conversation at Netflix; a final business case of two hours at Capital One; and an editor that could not run code at Amazon."
+      },
+      {
+        "h": "A live SQL question, step by step",
+        "ol": [
+          "Read the question twice, and say it back in your own words.",
+          "Ask what one row is in each table, and what to do with ties, missing values and canceled orders.",
+          "Say your plan before you type: \"I total the fees to one row per session, then I join.\"",
+          "Build it in steps, and look at a few rows after each one.",
+          "Say what you are doing and why. If you forget a function name, say what it should do, and ask if you may look it up.",
+          "Check the result: does the total match the raw table, and does the number of rows make sense?"
+        ]
+      },
+      {
+        "h": "How take-homes are graded (our count)",
+        "p": "We read 17 take-homes that employers for analytics engineers and similar roles have published. Ten of them say how they score. All ten score the explanation. Nine score the data model or what one row means, eight score tests or checks, and five score whether it runs. The time they name runs from 1 to 6 hours, and 3 hours is typical. Their names are left out here, because reading a live task before they send it to you would not be fair."
+      },
+      {
+        "h": "Three hours for a take-home (our advice)",
+        "table": {
+          "head": [
+            "Time",
+            "Do this"
+          ],
+          "rows": [
+            [
+              "First 15 minutes",
+              "Read everything twice. List the questions, and what you have to hand in."
+            ],
+            [
+              "Next 30",
+              "Look at the data: rows, keys, empty values, repeats, date ranges."
+            ],
+            [
+              "Next 15",
+              "Write down what one row is in each table. Sketch the model."
+            ],
+            [
+              "Next 60",
+              "Build the simplest version that answers every question."
+            ],
+            [
+              "Next 25",
+              "Add tests on the keys, and one check of a total against the source."
+            ],
+            [
+              "Next 25",
+              "Write the README: answers first, then problems and assumptions."
+            ],
+            [
+              "Last 10",
+              "Copy it to a new folder, and run it from your own instructions."
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Some homework is broken on purpose",
+        "trap": "One director calls the analyst homework a \"trap\": it has broken joins and other faults planted in the data, and the test is whether you notice. So check the data before you answer the questions, and write down what you found."
+      },
+      {
+        "h": "AI rules differ, so ask before each round",
+        "table": {
+          "head": [
+            "Employer",
+            "Take-home",
+            "Live interview"
+          ],
+          "rows": [
+            [
+              "GitLab",
+              "Research with AI is fine. Cite it, and answer in your own words",
+              "Technical assessments: open use is welcome if you can explain it. In conversations, do not read out AI answers"
+            ],
+            [
+              "Datadog",
+              "Must be your own conclusions, which you explain live",
+              "Not allowed, unless they tell you in advance"
+            ],
+            [
+              "Anthropic",
+              "Not allowed unless they say so",
+              "Not allowed unless they say so"
+            ],
+            [
+              "Elastic",
+              "Fine for structuring your work. Be ready to explain why",
+              "Conversations stay \"strictly human-to-human\""
+            ],
+            [
+              "Monzo (2024)",
+              "Fine to refine your own work, not to replace it",
+              "\"please do not use AI live in the interview\""
+            ]
+          ]
+        }
+      },
+      {
+        "h": "The stakeholder round: a pretend meeting",
+        "ol": [
+          "Ask what they want to decide, and what they use today.",
+          "Agree on what one word means, such as \"customer\" or \"active\".",
+          "Offer two options with dates: something small by Friday, the full version by the 15th.",
+          "Say what will not be in it.",
+          "Repeat the agreement in one sentence."
+        ]
+      },
+      {
+        "h": "Telling one project",
+        "p": "Problem, your part, the data, the hard choice, the result, and what you would do differently. Take five minutes, spend the longest part on the choice, and then ask: \"Which part would you like to go into?\" Say \"I\" for your work, and name what others did."
+      }
+    ],
+    "check": [
+      {
+        "q": "Nobody mentioned AI tools. What do you do in the live round?",
+        "a": "Switch them off, and ask at the start: \"Do you allow AI suggestions or documentation in this round?\""
+      },
+      {
+        "q": "What are the first two lines of a good README?",
+        "a": "The answers to their questions. Then how to run it, what one row is in each table, the problems you found with their effect, and your assumptions."
+      },
+      {
+        "q": "You run out of time on the last query. What do you say?",
+        "a": "How you would finish it, step by step, and how you would check it."
+      },
+      {
+        "q": "\"Why not something simpler?\" How do you answer?",
+        "a": "Name the simpler option you turned down, and the reason. Then say what your choice costs."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://monzo.com/blog/interviewing-for-analytics-engineering-at-monzo",
+        "title": "Interviewing for Analytics Engineering at Monzo",
+        "why": "The rounds and what they judge"
+      },
+      {
+        "url": "https://handbook.gitlab.com/job-description-library/marketing/enterprise-data/analytics-engineer/",
+        "title": "Analytics Engineer job family, with hiring process",
+        "why": "The hiring steps"
+      },
+      {
+        "url": "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer",
+        "title": "Business Intelligence Engineer interview prep",
+        "why": "Rounds, topics and advice on live SQL"
+      },
+      {
+        "url": "https://incident.io/blog/our-data-interview-process",
+        "title": "Our data interview process",
+        "why": "An older example with a two-hour take-home"
+      },
+      {
+        "url": "https://about.gitlab.com/jobs/ai-interview-process/",
+        "title": "Using AI in the interview process",
+        "why": "AI rule"
+      },
+      {
+        "url": "https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/",
+        "title": "Interviewing at Datadog: AI guidelines",
+        "why": "AI rule"
+      },
+      {
+        "url": "https://www.anthropic.com/candidate-ai-guidance",
+        "title": "Guidance on candidates' AI usage",
+        "why": "AI rule"
+      },
+      {
+        "url": "https://www.elastic.co/blog/ai-guidelines-interview-process",
+        "title": "Elastic's guide to AI in the interview process",
+        "why": "AI rule"
+      },
+      {
+        "url": "https://monzo.com/blog/the-ultimate-guide-on-using-ai-to-ace-an-interview-at-monzo",
+        "title": "The ultimate guide on using AI to ace an interview at Monzo",
+        "why": "AI rule, from 2024"
+      },
+      {
+        "url": "https://getthedataoffer.substack.com/p/inside-the-data-interview-tim-frazer",
+        "title": "Inside the Data Interview: Tim Frazer",
+        "why": "Homework with planted faults; on a coach's blog"
+      },
+      {
+        "url": "https://getthedataoffer.substack.com/p/inside-the-data-interview-brandon",
+        "title": "Inside the Data Interview: Brandon at dbt Labs",
+        "why": "Role-play and whiteboard rounds; on a coach's blog"
+      },
+      {
+        "url": "https://prachub.com/interview-experiences/instacart-analytics-engineer-interview-experience-seven-sql-questions-in-an-hour-then-a-three-interview-final-loop",
+        "title": "Candidate report, Instacart",
+        "why": "One person's experience"
+      },
+      {
+        "url": "https://www.teamblind.com/post/analytics-engineer-netflix-interview-experience-jnsw8gsx",
+        "title": "Candidate report, Netflix",
+        "why": "One person's experience"
+      },
+      {
+        "url": "https://prachub.com/interview-experiences/capital-one-data-analyst-interview-sql-and-final-business-case-815590f1a8",
+        "title": "Candidate report, Capital One",
+        "why": "One person's experience"
+      },
+      {
+        "url": "https://www.teamblind.com/post/amazon-business-intelligence-engineer-bie-l5-interview-2025-jdr2idmd",
+        "title": "Candidate report, Amazon BI engineer",
+        "why": "One person's experience; a commenter says they reported the post as spam"
+      }
+    ]
+  },
+  {
+    "id": "ae-how",
+    "title": "How six people prepared",
+    "roles": [
+      "bi-ae"
+    ],
+    "topics": [
+      "birounds"
+    ],
+    "order": 2,
+    "from": "bi-ae:ae-how",
+    "sub": "Six people describe what they did before their interviews. Read them as examples, not as proof.",
+    "summary": [
+      "Three of the six put SQL practice first, two of them under time pressure.",
+      "The same three gave experiments, metrics or business cases their own practice time.",
+      "Two others say the weak spot was how they answered, not how much they knew. One rebuilt the weak answers, and one practiced explaining out loud.",
+      "Five of the six report an offer. None of them can show that their way of studying caused it."
+    ],
+    "blocks": [
+      {
+        "h": "What six people did",
+        "table": {
+          "head": [
+            "Who",
+            "What they practiced",
+            "Result"
+          ],
+          "rows": [
+            [
+              "Product data scientist, Nov 2025",
+              "One SQL course, then three weeks of SQL problems. Two free courses, on statistics and on A/B testing. Metric and business questions were the hardest",
+              "Got the job"
+            ],
+            [
+              "Business analyst at Swiggy in India, Sep 2026",
+              "Medium and hard SQL problems inside the time limit of the real test, plus A/B testing",
+              "Offer"
+            ],
+            [
+              "Product analyst, Sep 2024 (older)",
+              "SQL under time pressure on two practice sites (they say one is enough), one book on online experiments, and the product and case chapters of an interview book",
+              "Six offers from eight final rounds"
+            ],
+            [
+              "Data scientist, spring 2026 (sells a course)",
+              "After three final rounds, worked out where the answers fell short and rebuilt them",
+              "One offer from the first three finals, four from the next five"
+            ],
+            [
+              "Consultant at Spotify, 2026",
+              "An AI assistant was allowed in the live round. They wrote the SQL without it, and said openly that they used it for Python syntax. They advise others to practice mostly without AI",
+              "Got the job (a consulting assignment)"
+            ],
+            [
+              "Data engineer, 2023",
+              "Passed take-homes but froze in live rounds. Practiced explaining out loud, and writing answers from scratch",
+              "Not stated"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "If timed coding is your weak spot",
+        "ul": [
+          "Most of your timed practice goes into SQL. Five easy or medium questions in 40 minutes is a good set (our advice).",
+          "Practice easy Python without pandas: dictionaries, loops, grouping, messy rows.",
+          "Leave hard algorithm problems alone, unless a recruiter tells you to expect them. Monzo, GitLab, Amazon and incident.io describe no algorithm round. Amazon's page does link to a sample coding question, so open that before you interview there.",
+          "If you freeze under a clock, practice with a clock, out loud.",
+          "Ask the recruiter: \"Is there a live coding round, and is it SQL, Python or both?\" It is a normal question."
+        ]
+      },
+      {
+        "tip": "After each real round, write down where your answer got weak, on the same day. Fix that before the next one."
+      }
+    ],
+    "check": [
+      {
+        "q": "What do you ask the recruiter before a technical round?",
+        "a": "What the round is, how long it takes, whether it is SQL, Python or both, which tool they use, and what the rule on AI and documentation is."
+      },
+      {
+        "q": "Which part of a take-home should never be cut when time runs out?",
+        "a": "The check of one total against the source, and the README. Leave out a chart instead."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.kdnuggets.com/how-i-prepared-for-a-data-science-interview-at-a-large-tech-company",
+        "title": "How I got my data science job (KDnuggets)",
+        "why": "One person's account"
+      },
+      {
+        "url": "https://prachub.com/interview-experiences/swiggy-business-analyst-hackerrank-sql-and-experimentation-interviews-10627",
+        "title": "Candidate report, Swiggy",
+        "why": "One person's account"
+      },
+      {
+        "url": "https://futureproductanalyst.substack.com/p/how-to-pass-the-product-analytics",
+        "title": "How to pass the product analytics interview in tech",
+        "why": "One person's blog, 2024"
+      },
+      {
+        "url": "https://whatstheimpact.com/data-science-interview-course/",
+        "title": "The data science interview playbook (course page)",
+        "why": "One person's blog; sells a course"
+      },
+      {
+        "url": "https://read.futureproofds.com/p/how-ai-is-changing-data-science-interviews",
+        "title": "How AI is changing data science interviews",
+        "why": "One person's blog"
+      },
+      {
+        "url": "https://ameena5432.substack.com/p/what-the-current-job-market-taught",
+        "title": "What the current job market taught me",
+        "why": "One person's blog, 2023"
+      },
+      {
+        "url": "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer",
+        "title": "Business Intelligence Engineer interview prep",
+        "why": "No algorithm round, but a link to a sample coding question"
+      }
+    ]
+  },
+  {
+    "id": "ae-rec",
+    "title": "When two numbers disagree",
+    "roles": [
+      "bi-ae"
+    ],
+    "topics": [
+      "reconcile"
+    ],
+    "order": 3,
+    "from": "bi-ae:ae-rec",
+    "sub": "Two reports should match, and they do not. Find out why, with an amount on every cause.",
+    "summary": [
+      "Do not guess the cause. Ask what each number means first.",
+      "Compare the two lists row by row, not only the totals.",
+      "Put an amount on each cause, and stop when they add up to the gap.",
+      "Small gaps can hide two big causes that cancel.",
+      "Say which number to use now, what is still open, and when you will write again."
+    ],
+    "blocks": [
+      {
+        "h": "Why this comes up",
+        "p": "13 of 46 US job postings we read name reconciling numbers or discrepancies. A recruiting firm built its 2026 interview guides for BI analysts and Tableau developers around this one exercise (a blog, so take it as one firm's view)."
+      },
+      {
+        "h": "Four questions before you look",
+        "ol": [
+          "What does each number include: refunds, tax, discounts, test accounts?",
+          "Which date does each one use, and in which time zone?",
+          "When was each one pulled?",
+          "Which system has the company agreed to trust?"
+        ]
+      },
+      {
+        "h": "Causes, and how each one looks",
+        "table": {
+          "head": [
+            "Cause",
+            "What it looks like",
+            "How to test it"
+          ],
+          "rows": [
+            [
+              "Different definition",
+              "A steady gap, about the same share each month",
+              "Rebuild your number with their rule"
+            ],
+            [
+              "Different date",
+              "The orders that only one side has are from the first or last days of the month. Daily totals can differ on any day",
+              "Match by ID, then read both dates"
+            ],
+            [
+              "Time zone",
+              "Evening rows land on the next day",
+              "Count again in their time zone"
+            ],
+            [
+              "Different rows",
+              "Test accounts, canceled orders, deleted rows",
+              "List the IDs that are only on one side"
+            ],
+            [
+              "A join repeats rows",
+              "Yours is higher, and some IDs appear twice",
+              "Count rows before and after each join"
+            ],
+            [
+              "A join drops rows",
+              "Yours is lower, and the missing IDs share something",
+              "Count the keys with no match"
+            ],
+            [
+              "Pulled at different times",
+              "The gap shrinks when both run now",
+              "Run both again, minutes apart"
+            ],
+            [
+              "Typed in by hand",
+              "A few round amounts with no order ID",
+              "Ask finance for manual entries"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "The query that does most of the work",
+        "code": "with dash as (\n    select s.session_id, sum(f.amount) as dash_amount\n    from sessions s\n    join session_fees f on f.session_id = s.session_id\n    where s.started_on >= '2026-11-01' and s.started_on < '2026-12-01'\n    group by s.session_id\n),\nledger as (\n    select session_id, sum(amount) as ledger_amount\n    from ledger_entries\n    where posted_on >= '2026-11-01' and posted_on < '2026-12-01'\n    group by session_id\n)\nselect coalesce(d.session_id, l.session_id) as session_id,\n       d.dash_amount,\n       l.ledger_amount,\n       coalesce(d.dash_amount, 0) - coalesce(l.ledger_amount, 0) as gap\nfrom dash d\nfull outer join ledger l on l.session_id = d.session_id\nwhere coalesce(d.dash_amount, 0) <> coalesce(l.ledger_amount, 0)\norder by 1;"
+      },
+      {
+        "p": "Total each side to one row per ID first. Otherwise the comparison itself repeats rows. The result is three lists: only in yours, only in theirs, and in both with different amounts. Each list usually has one cause."
+      },
+      {
+        "h": "Show it as a bridge",
+        "code": "Dashboard, November                       $26\nTake out a refund it missed      -6       $20\nAdd an October charge, paid Nov  +5       $25\nFinance, November                         $25"
+      },
+      {
+        "p": "This gap is only $1, but it is made of $6 one way and $5 the other. Next month they may not cancel."
+      },
+      {
+        "h": "Weak answers",
+        "trap": "\"It is probably timing\" is a guess. \"Mine is right, I tested it\" is no better: tests show that your logic runs, not that both teams mean the same thing. And never change a published number quietly."
+      }
+    ],
+    "check": [
+      {
+        "q": "Finance is lower than your dashboard. What are your first questions?",
+        "a": "What does each number include? Which date does each one use? When was each pulled? Which one have we agreed to trust?"
+      },
+      {
+        "q": "There is no shared order ID. What now?",
+        "a": "Compare by day and store, or by day and amount. Say that this is weaker, because two errors can cancel."
+      },
+      {
+        "q": "The meeting is in an hour. What do you say?",
+        "a": "Which number to use now, what you know, what you do not know yet, and when you will finish."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.kore1.com/bi-analyst-interview-questions/",
+        "title": "BI analyst interview questions 2026",
+        "why": "A recruiting firm's guide built around this exercise (blog)"
+      },
+      {
+        "url": "https://www.kore1.com/tableau-developer-interview-questions/",
+        "title": "Tableau developer interview questions 2026",
+        "why": "The same exercise for Tableau (blog)"
+      },
+      {
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+        "title": "PostgreSQL, table expressions",
+        "why": "How a full join keeps rows from both sides"
+      },
+      {
+        "url": "https://www.irs.gov/publications/p538",
+        "title": "Publication 538, accounting periods and methods",
+        "why": "Cash and earned income count at different times"
+      }
+    ]
+  },
+  {
+    "id": "ae-met",
+    "title": "Metric definitions and semantic layers",
+    "roles": [
+      "bi-ae"
+    ],
+    "topics": [
+      "metrics"
+    ],
+    "order": 4,
+    "from": "bi-ae:ae-met",
+    "sub": "Agree on what a number means, write it once, and let every tool use that one definition.",
+    "summary": [
+      "A full definition says what counts, what is left out, which date, how it can be split, and who owns it.",
+      "A semantic layer keeps metrics and joins in one place. The tool is the easy part. Agreeing on the rules is the hard part.",
+      "For a rate, add up the top and the bottom first, and divide last.",
+      "Counts of different people and rates cannot be added up. Month-end balances can be added across stations, but not across months.",
+      "When two teams need two versions, give them two names."
+    ],
+    "blocks": [
+      {
+        "h": "Why this comes up",
+        "p": "22 of 46 US postings we read ask for metric definitions, semantic models or a semantic layer, and 14 of the 25 BI ones do. Amazon lists \"visualization, metrics and reporting\" as a technical area."
+      },
+      {
+        "h": "What a full definition covers",
+        "table": {
+          "head": [
+            "Part",
+            "Example: revenue per kWh"
+          ],
+          "rows": [
+            [
+              "Plain meaning",
+              "The average price a driver pays for a unit of energy"
+            ],
+            [
+              "Formula",
+              "Total fees divided by total kWh"
+            ],
+            [
+              "Counts",
+              "Energy, idle and session fees, before refunds"
+            ],
+            [
+              "Leaves out",
+              "Test sessions"
+            ],
+            [
+              "Date",
+              "Start of the session, in the station's local time"
+            ],
+            [
+              "Can be split by",
+              "Station, city, plan, month"
+            ],
+            [
+              "Owner",
+              "Finance"
+            ],
+            [
+              "Known limits",
+              "Sessions with zero kWh add fees but no energy"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "What you may add up",
+        "table": {
+          "head": [
+            "Kind of number",
+            "Can you add it up?",
+            "Do this instead"
+          ],
+          "rows": [
+            [
+              "Fees, kWh, orders",
+              "Yes, over everything",
+              ""
+            ],
+            [
+              "Balance or open tickets at the end of a day",
+              "Across stations yes, across days no",
+              "Take the last day of the period"
+            ],
+            [
+              "Rate, share, average",
+              "No",
+              "Add up both parts, then divide"
+            ],
+            [
+              "Different people or accounts",
+              "No",
+              "Count again from the detail rows"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "A rate, with numbers",
+        "p": "Three stations earn $0.53, $0.43 and $0.40 per kWh. The average of these is $0.45. The real rate is $53 / 110 kWh = $0.48, because the stations do not sell the same amount."
+      },
+      {
+        "h": "Where each tool keeps it",
+        "table": {
+          "head": [
+            "Tool",
+            "Where the metric lives"
+          ],
+          "rows": [
+            [
+              "Looker",
+              "A measure in a LookML view"
+            ],
+            [
+              "Power BI",
+              "A DAX measure in the semantic model"
+            ],
+            [
+              "dbt",
+              "YAML next to the model, run by MetricFlow"
+            ],
+            [
+              "Snowflake",
+              "A semantic view, stored in the database"
+            ],
+            [
+              "Databricks",
+              "A metric view in Unity Catalog"
+            ]
+          ]
+        }
+      },
+      {
+        "tip": "Test a definition with three awkward cases before you build it: a refund in the next month, a test account, and a customer who leaves and comes back."
+      }
+    ],
+    "check": [
+      {
+        "q": "Two dashboards show different numbers of active customers. What do you do?",
+        "a": "Find the two definitions, and show the gap on the same data. Let the owners choose. If both are useful, keep both with different names."
+      },
+      {
+        "q": "Why not store revenue per kWh as a column?",
+        "a": "A ratio has to be worked out after grouping. A stored one gets averaged or summed, and both are wrong."
+      },
+      {
+        "q": "Who should own a metric?",
+        "a": "The team that makes decisions with it. The data team owns the code."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer",
+        "title": "Business Intelligence Engineer interview prep",
+        "why": "Metrics as a technical area"
+      },
+      {
+        "url": "https://handbook.gitlab.com/handbook/company/kpis/",
+        "title": "GitLab handbook, KPIs",
+        "why": "A public example of what a definition has to say"
+      },
+      {
+        "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/",
+        "title": "Additive, semi-additive and non-additive facts",
+        "why": "What can be added up"
+      },
+      {
+        "url": "https://docs.getdbt.com/docs/build/metrics-overview",
+        "title": "Metrics overview",
+        "why": "Simple, ratio, derived and other metric types"
+      },
+      {
+        "url": "https://docs.snowflake.com/en/user-guide/views-semantic/overview",
+        "title": "Overview of semantic views",
+        "why": "Metrics inside the database"
+      },
+      {
+        "url": "https://docs.databricks.com/aws/en/metric-views/",
+        "title": "Unity Catalog metric views",
+        "why": "The same idea in Databricks"
+      },
+      {
+        "url": "https://docs.cloud.google.com/looker/docs/lookml-terms-and-concepts",
+        "title": "LookML terms and concepts",
+        "why": "Measures and views"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/dax/dax-overview",
+        "title": "DAX overview",
+        "why": "Measures in Power BI"
+      }
+    ]
+  },
+  {
+    "id": "ae-dash",
+    "title": "Critiquing and improving a dashboard",
+    "roles": [
+      "bi-ae"
+    ],
+    "topics": [
+      "dashboards"
+    ],
+    "order": 5,
+    "from": "bi-ae:ae-dash",
+    "sub": "Purpose first, then the number, then the message, then the design. Colors come last.",
+    "summary": [
+      "Ask who uses it, what they decide with it, and how often.",
+      "Check that the main number is right, defined and dated before you talk about design.",
+      "The answer belongs at the top left, with something to compare it with.",
+      "Name the two or three changes that help the decision most, not twenty small ones.",
+      "Be ready to talk about a dashboard you built."
+    ],
+    "blocks": [
+      {
+        "h": "Why this comes up",
+        "p": "22 of the 25 BI postings we read name dashboards. Amazon's prep video tells BI engineers to be ready to talk about one they built. We found only a few reports of the exact exercise \"critique this dashboard\", so prepare both."
+      },
+      {
+        "h": "The order to go in (our advice)",
+        "table": {
+          "head": [
+            "Look at",
+            "Ask",
+            "Common fault",
+            "Fix"
+          ],
+          "rows": [
+            [
+              "Purpose",
+              "Which decision does this support?",
+              "It shows everything and answers nothing",
+              "One question per page"
+            ],
+            [
+              "Trust",
+              "Is it right, defined and dated?",
+              "No definition, no refresh time",
+              "Add both, and check one total"
+            ],
+            [
+              "Message",
+              "What do I see first?",
+              "A logo or filters at the top left",
+              "Put the key number there"
+            ],
+            [
+              "Context",
+              "Is this good or bad?",
+              "A bare number",
+              "Add a target, the change and the trend"
+            ],
+            [
+              "Chart",
+              "Does the shape fit the question?",
+              "A pie with 12 slices",
+              "Sorted bars"
+            ],
+            [
+              "Color",
+              "Does color mean something?",
+              "Ten colors",
+              "A neutral base and one highlight"
+            ],
+            [
+              "Access",
+              "Can everyone read it?",
+              "Only red and green",
+              "Add words or shapes"
+            ],
+            [
+              "Speed",
+              "Does it load quickly?",
+              "Too many visuals",
+              "Fewer charts, details on a second page"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Numbers and rules from official guidance",
+        "ul": [
+          "Line for change over time, bars to compare categories.",
+          "Bullet chart for progress against a goal.",
+          "Symbols of different size for totals on a map, colored areas for rates.",
+          "No 3D charts. Fewer than 8 slices in a pie, if you use one at all.",
+          "Two or three views on a Tableau dashboard. One screen without scrolling in Power BI, if you can.",
+          "Text contrast of at least 4.5 to 1. About 1 in 12 men has a color vision deficiency."
+        ]
+      },
+      {
+        "h": "Five things to say about a dashboard you built",
+        "ol": [
+          "Why you built it, and for whom.",
+          "Which design choices you made.",
+          "What people can click or filter.",
+          "Where the data comes from.",
+          "What changed for the people who use it."
+        ]
+      },
+      {
+        "h": "Weak answers",
+        "trap": "Starting with colors and fonts. Listing twenty problems of the same weight. Saying \"I would rebuild it\" before you know who uses it."
+      }
+    ],
+    "check": [
+      {
+        "q": "What are the first three things you look at?",
+        "a": "Who it is for, whether the main number is right and defined, and whether I can find the answer in a few seconds."
+      },
+      {
+        "q": "The VP likes the pie chart. What do you do?",
+        "a": "Ask what they use it for. Show both versions with their own data. If they still prefer it, keep it and move on."
+      },
+      {
+        "q": "How do you know that a dashboard works?",
+        "a": "People open it when the decision comes up, and they stop asking for the number by email."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://static.jobs.production.amazon-jobs.brightspot.cloud/bf/5d/07e4c33e47d6bbe40ddfb4754170/transcript-amazon-prep-video-business-intelligence-engineer.docx",
+        "title": "Transcript: prep video for BI engineer interviews",
+        "why": "What to say about a dashboard you built"
+      },
+      {
+        "url": "https://help.tableau.com/current/pro/desktop/en-us/dashboards_best_practices.htm",
+        "title": "Best practices for effective dashboards",
+        "why": "Top left, two or three views"
+      },
+      {
+        "url": "https://help.tableau.com/current/blueprint/en-us/bp_visual_best_practices.htm",
+        "title": "Tableau Blueprint: visual best practices",
+        "why": "Chart choice, maps and color"
+      },
+      {
+        "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards-design-tips",
+        "title": "Tips for designing a dashboard",
+        "why": "One screen, pie charts, 3D charts, digits"
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+        "title": "Understanding use of color",
+        "why": "Color must not be the only sign"
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "title": "Understanding contrast (minimum)",
+        "why": "4.5 to 1 for text"
+      },
+      {
+        "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness",
+        "title": "Color blindness",
+        "why": "1 in 12 men"
+      }
+    ]
+  },
+  {
+    "id": "ae-saas",
+    "title": "SaaS and finance metrics",
+    "roles": [
+      "bi-ae"
+    ],
+    "topics": [
+      "saas"
+    ],
+    "order": 6,
+    "from": "bi-ae:ae-saas",
+    "sub": "Recurring revenue, retention, and why finance's number differs from yours.",
+    "summary": [
+      "Recurring revenue is a level, like a bank balance. Never add up twelve months of it.",
+      "Five movements explain the change: new, returning, expansion, contraction and churn. If you bill in several currencies, add a line for exchange rates.",
+      "Gross retention shows what you kept. Net retention adds upgrades. New customers are in neither.",
+      "Bookings, billings, cash and revenue can all be right in the same month and still differ."
+    ],
+    "blocks": [
+      {
+        "h": "Why this comes up",
+        "p": "Six of 46 postings we read name subscription or customer-value metrics, and 11 name finance teams or financial data. Learn this first if the company sells subscriptions, or if the job sits with finance."
+      },
+      {
+        "h": "One month, worked out",
+        "table": {
+          "head": [
+            "Line",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "Recurring revenue at the start of the month",
+              "$100,000"
+            ],
+            [
+              "New customers",
+              "+$8,000"
+            ],
+            [
+              "Expansion",
+              "+$5,000"
+            ],
+            [
+              "Contraction",
+              "-$2,000"
+            ],
+            [
+              "Churn",
+              "-$6,000"
+            ],
+            [
+              "At the end of the month",
+              "$105,000"
+            ]
+          ]
+        }
+      },
+      {
+        "ul": [
+          "Gross retention: (100,000 - 2,000 - 6,000) / 100,000 = 92%.",
+          "Net retention: (100,000 + 5,000 - 2,000 - 6,000) / 100,000 = 97%.",
+          "Recurring revenue grew by 5%, and the existing customers shrank by 3%. That is the sentence they want to hear."
+        ]
+      },
+      {
+        "h": "How to build it",
+        "ol": [
+          "One row per customer and month, with that customer's recurring revenue.",
+          "A yearly plan is divided by 12. Taxes and one-time fees stay out.",
+          "Compare each month with the one before, and label the change.",
+          "Test that the five movements add up to the difference between the two months."
+        ]
+      },
+      {
+        "h": "Four words that people mix up",
+        "table": {
+          "head": [
+            "Word",
+            "Means",
+            "A $12,000 yearly contract, signed in March, billed every quarter from April"
+          ],
+          "rows": [
+            [
+              "Bookings",
+              "What customers signed",
+              "$12,000 in March"
+            ],
+            [
+              "Billings",
+              "What you invoiced",
+              "$3,000 in April"
+            ],
+            [
+              "Revenue",
+              "What you earned by delivering",
+              "$1,000 in April"
+            ],
+            [
+              "Deferred revenue",
+              "Paid for, and not delivered yet",
+              "What is left of the invoice"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Ask before you build",
+        "ul": [
+          "Do late payers count as active? Stripe counts them until the subscription is canceled or marked unpaid.",
+          "Do discounts lower recurring revenue? Does usage count?",
+          "When does a cancellation count: on the day of the notice, or on the last day of service?",
+          "Is a returning customer new?"
+        ]
+      },
+      {
+        "trap": "Putting new customers into net retention. It hides that existing customers are leaving."
+      }
+    ],
+    "check": [
+      {
+        "q": "Recurring revenue went up 5%. Is the business healthy?",
+        "a": "Not enough to tell. I would split it into the five movements. New sales can hide customers leaving."
+      },
+      {
+        "q": "A customer pays $1,200 for a year. What is the monthly recurring revenue?",
+        "a": "$100 in each of the 12 months, and not $1,200 in the first."
+      },
+      {
+        "q": "How do you check a revenue model against finance?",
+        "a": "Pick one closed month, agree on the definition, compare by customer, and put an amount on every gap."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.stripe.com/billing/subscriptions/analytics",
+        "title": "Billing analytics: how MRR, churn and LTV are worked out",
+        "why": "How Stripe counts active and churned subscriptions"
+      },
+      {
+        "url": "https://stripe.com/resources/more/what-is-monthly-recurring-revenue",
+        "title": "Monthly recurring revenue explained",
+        "why": "The movements"
+      },
+      {
+        "url": "https://stripe.com/resources/more/net-revenue-retention",
+        "title": "Net revenue retention for SaaS businesses",
+        "why": "Gross and net retention"
+      },
+      {
+        "url": "https://stripe.com/resources/more/bookings-vs-arr-explained-what-each-is-and-how-businesses-should-use-both",
+        "title": "Bookings vs. ARR: what each is and how businesses should use both",
+        "why": "Bookings, and why money paid in advance is deferred revenue"
+      },
+      {
+        "url": "https://www.irs.gov/publications/p538",
+        "title": "Publication 538, accounting periods and methods",
+        "why": "Cash and accrual methods"
+      },
+      {
+        "url": "https://www.saasmetricsboard.com/",
+        "title": "List of standard metric definitions",
+        "why": "Published definitions, because companies differ"
+      }
+    ]
+  },
+  {
+    "id": "ae-look",
+    "title": "Looker and LookML",
+    "roles": [
+      "bi-ae"
+    ],
+    "topics": [
+      "looker"
+    ],
+    "order": 7,
+    "from": "bi-ae:ae-look",
+    "sub": "Describe the data once in code. Looker writes the SQL.",
+    "summary": [
+      "A view lists the fields of one table. An Explore says which views may be joined, and how.",
+      "Two settings protect your totals: the primary key of each view, and the `relationship` of each join.",
+      "The default relationship is many to one. On a one-to-many join, that default is wrong.",
+      "Row filters belong to one Explore. Another Explore on the same table shows everything."
+    ],
+    "blocks": [
+      {
+        "h": "Why this comes up",
+        "p": "Looker is in 15 of 46 postings we read, and LookML in 3. We found almost no candidate reports about LookML questions, so this rests on the documentation. Learn it when the posting names it."
+      },
+      {
+        "h": "The smallest useful example",
+        "code": "view: sessions {\n  sql_table_name: analytics.fct_sessions ;;\n  dimension: session_id {\n    primary_key: yes\n    type: number\n    sql: ${TABLE}.session_id ;;\n  }\n  measure: energy_kwh {\n    type: sum\n    sql: ${TABLE}.kwh ;;\n  }\n}\n\nexplore: sessions {\n  join: session_fees {\n    type: left_outer\n    relationship: one_to_many\n    sql_on: ${sessions.session_id} = ${session_fees.session_id} ;;\n  }\n}"
+      },
+      {
+        "ul": [
+          "`${TABLE}.kwh` is a column in the database. `${sessions.session_id}` is a field in LookML.",
+          "A ratio is a measure of `type: number` that divides two other measures.",
+          "Symmetric aggregates: with both keys and the right relationship, Looker counts each row once, even when the join repeats it.",
+          "Results are cached for one hour by default. A datagroup ties the cache to your data load.",
+          "A derived table is saved in the database only if you add a rule for it.",
+          "Aggregate awareness sends a question to the smallest summary table that can answer it."
+        ]
+      },
+      {
+        "h": "A slow Explore: from cheap to costly",
+        "ol": [
+          "Read the SQL that Looker wrote, and run it in the warehouse.",
+          "Add a default date filter.",
+          "Remove joins that nobody uses.",
+          "Tie the cache to the data load.",
+          "Add a summary table, in dbt or in Looker."
+        ]
+      },
+      {
+        "tip": "Test every new join: run a measure alone, then again with a field from the joined view. The total must not change."
+      }
+    ],
+    "check": [
+      {
+        "q": "What is LookML?",
+        "a": "Looker's language for describing tables, joins and calculations. You define revenue once, in a file under version control, and Looker writes the SQL."
+      },
+      {
+        "q": "Energy goes from 110 to 150 when you add a fee field. Why?",
+        "a": "The join repeats sessions. Set `relationship: one_to_many`, and give both views a primary key."
+      },
+      {
+        "q": "Where does the logic go, dbt or LookML?",
+        "a": "Cleaning and heavy joins in dbt. Totals and labels in LookML (our advice)."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.cloud.google.com/looker/docs/what-is-lookml",
+        "title": "Introduction to LookML",
+        "why": "The language"
+      },
+      {
+        "url": "https://docs.cloud.google.com/looker/docs/lookml-terms-and-concepts",
+        "title": "LookML terms and concepts",
+        "why": "Views, Explores, dimensions and measures"
+      },
+      {
+        "url": "https://docs.cloud.google.com/looker/docs/reference/param-explore-join-relationship",
+        "title": "relationship parameter",
+        "why": "Many to one is the default"
+      },
+      {
+        "url": "https://docs.cloud.google.com/looker/docs/reference/param-field-primary-key",
+        "title": "primary_key parameter",
+        "why": "Needed on both sides"
+      },
+      {
+        "url": "https://docs.cloud.google.com/looker/docs/best-practices/understanding-symmetric-aggregates",
+        "title": "Understanding symmetric aggregates",
+        "why": "How double counting is avoided"
+      },
+      {
+        "url": "https://docs.cloud.google.com/looker/docs/caching-and-datagroups",
+        "title": "Caching queries and datagroups",
+        "why": "One hour, and datagroups"
+      },
+      {
+        "url": "https://docs.cloud.google.com/looker/docs/reference/param-explore-access-filter",
+        "title": "access_filter parameter",
+        "why": "Row filters per Explore"
+      },
+      {
+        "url": "https://docs.cloud.google.com/looker/docs/derived-tables",
+        "title": "Derived tables in Looker",
+        "why": "When results are saved"
+      },
+      {
+        "url": "https://docs.cloud.google.com/looker/docs/aggregate_awareness",
+        "title": "Aggregate awareness",
+        "why": "Summary tables"
+      }
+    ]
+  },
+  {
+    "id": "ae-aid",
+    "title": "Data for AI tools, and checking AI-written SQL",
+    "roles": [
+      "bi-ae"
+    ],
+    "topics": [
+      "aidata"
+    ],
+    "order": 8,
+    "from": "bi-ae:ae-aid",
+    "sub": "If a new analyst would misread your tables, an AI tool will too. Check its answers the way you check a person's.",
+    "summary": [
+      "AI tools read table names, descriptions and metrics. Where these are missing, they guess.",
+      "AI-written SQL usually fails quietly: the query runs, and the number is wrong.",
+      "One row means one thing, metrics are defined once, and test questions have known answers.",
+      "Say how you use AI and how you check it. Do not hide it."
+    ],
+    "blocks": [
+      {
+        "h": "Why this comes up",
+        "p": "Seven of 21 analytics engineer postings we read want data that AI tools can query. None of the 25 BI ones do. Ten of all 46 want people who use AI tools in the work. Three hiring managers on one coach's blog warn against hiding it."
+      },
+      {
+        "h": "Six checks for a query that AI wrote (our advice)",
+        "ol": [
+          "What is one row, before and after each join?",
+          "Does one total match the raw table?",
+          "Is the last day in, and in which time zone?",
+          "Is a rate total over total, or an average of averages?",
+          "What did a filter leave out without telling you?",
+          "What happens to rows with no match, or with an empty value?"
+        ]
+      },
+      {
+        "h": "Getting tables ready",
+        "table": {
+          "head": [
+            "Do this",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Start with one small star of 5 to 10 tables",
+              "Fewer ways to join wrongly"
+            ],
+            [
+              "Describe each table and column, with units and what is left out",
+              "A name like `amt_2` says nothing"
+            ],
+            [
+              "Define each metric once",
+              "The tool picks a formula instead of making one up"
+            ],
+            [
+              "Keep one kind of row per table",
+              "Daily and monthly rows together double a total without a warning"
+            ],
+            [
+              "Add approved example queries",
+              "The tool can copy a pattern you checked"
+            ],
+            [
+              "Keep about ten test questions with known answers",
+              "You notice when a change breaks something"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "A total that was exactly double",
+        "p": "In Snowflake's own example, one table held daily and monthly rows for the same sales. The assistant's totals came out exactly 2.00 times too high, and \"nothing in the answers signals a problem\". It answered 1 of 4 test questions right, and then 0 of 4. With a column that names the level, written rules and approved queries, it got 4 of 4 twice."
+      },
+      {
+        "h": "One published test",
+        "p": "dbt Labs asked 11 questions 20 times each. On well-modeled tables, SQL written by two AI models was right 90.0% and 84.1% of the time. Through a semantic layer it was 98.2% and 100%. When the semantic layer cannot answer, you get an error. When AI-written SQL fails, you get a wrong number that looks right. dbt Labs sells a semantic layer, so read this with that in mind."
+      },
+      {
+        "h": "How to say it",
+        "tip": "\"I use it for first drafts, and I check one total against a number I trust. Once it wrote a month filter that lost the last day, and that is how I caught it.\" Use a real example of your own."
+      }
+    ],
+    "check": [
+      {
+        "q": "How do you get a table ready for an AI assistant?",
+        "a": "As for a new analyst: one row per thing, clear names, descriptions with units, and metrics defined once. Then I test it with ten questions whose answers I know."
+      },
+      {
+        "q": "The assistant says revenue doubled in October. What do you check?",
+        "a": "Exactly double suggests repeated rows. I read its query, and look for a table with two kinds of rows, or a join that repeats."
+      },
+      {
+        "q": "Will AI replace this job?",
+        "a": "It writes queries faster. Someone still has to agree on what the number means, and notice when it is wrong."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://docs.snowflake.com/en/user-guide/views-semantic/best-practices-modeling",
+        "title": "Best practices for modeling semantic views",
+        "why": "Small stars, definitions and test questions"
+      },
+      {
+        "url": "https://docs.snowflake.com/en/developer-guide/cortex-ai-cookbook/mixed-grain-and-verified-queries",
+        "title": "Mixed-grain tables: diagnose and fix wrong agent answers",
+        "why": "The doubled total"
+      },
+      {
+        "url": "https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository",
+        "title": "Verified query repository",
+        "why": "Approved examples"
+      },
+      {
+        "url": "https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026",
+        "title": "Semantic layer vs. text-to-SQL: 2026 benchmark update",
+        "why": "The published test, by a vendor"
+      },
+      {
+        "url": "https://getthedataoffer.substack.com/p/inside-the-data-interview-brandon",
+        "title": "Inside the Data Interview: Brandon at dbt Labs",
+        "why": "On hiding AI use; on a coach's blog"
+      },
+      {
+        "url": "https://getthedataoffer.substack.com/p/inside-the-data-interview-tim-frazer",
+        "title": "Inside the Data Interview: Tim Frazer",
+        "why": "On directing AI tools; on a coach's blog"
+      },
+      {
+        "url": "https://getthedataoffer.substack.com/p/inside-the-data-interview-estelle",
+        "title": "Inside the Data Interview: Estelle, ex-Vercel",
+        "why": "On AI use; on a coach's blog"
+      }
+    ]
+  }
+]);

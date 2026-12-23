@@ -5,7 +5,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "dai-sql",
     "title": "SQL and window functions",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "sql"
@@ -22,7 +23,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "dai-py",
     "title": "Practical Python",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "python"
@@ -39,7 +41,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "dai-mod",
     "title": "Data modeling",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "modeling"
@@ -56,7 +59,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "dai-pipe",
     "title": "Pipelines, orchestration, and data quality",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "pipelines"
@@ -73,7 +77,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "dai-dbt",
     "title": "dbt and analytics engineering",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "dbt"
@@ -108,7 +113,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "dai-cloud",
     "title": "Cloud data platforms",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "cloud",

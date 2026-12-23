@@ -225,14 +225,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "starting-value"
     ],
     "topics": [
-      "decomp"
+      "decomp",
+      "stats"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "se-fde:comparison-group"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "trade-off",
@@ -255,13 +260,18 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "first-version"
     ],
     "topics": [
-      "decomp"
+      "decomp",
+      "birounds"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "se-fde:trade-off"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   }
 ]);

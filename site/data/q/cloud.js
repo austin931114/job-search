@@ -9,7 +9,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "cloud"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A Snowflake Medium warehouse serves a BI tool. Each query is small and finishes in about 2 seconds. At 9:00 every morning, 40 analysts open their dashboards and queries sit in the queue for up to a minute. What change targets this problem?",
     "o": [
@@ -31,7 +32,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
     "from": [
       "data-ai-prep:cloud-01"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "cloud-02",
@@ -40,7 +44,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "cloud"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "Your Snowflake compute bill for one warehouse doubled this month. Query history shows the same number of queries and the same total running hours as last month. The warehouse is single-cluster. What is the most likely cause?",
     "x": "ALTER WAREHOUSE bi_wh SET WAREHOUSE_SIZE = 'LARGE';\n-- run on the 1st of the month; the size was MEDIUM before",
@@ -63,7 +68,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
     "from": [
       "data-ai-prep:cloud-02"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "cloud-03",
@@ -103,7 +111,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "cloud"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A dashboard queries a 30 TB Snowflake table of events with `WHERE event_date = CURRENT_DATE - 1`. The query profile shows partitions scanned equal to partitions total. Most queries on this table filter by `event_date`, and the table is loaded in large daily batches. What is the best fix?",
     "o": [
@@ -125,7 +134,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.snowflake.com/en/user-guide/tables-clustering-keys",
     "from": [
       "data-ai-prep:cloud-04"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "cloud-05",
@@ -451,7 +463,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "cloud"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "On BigQuery on-demand pricing, an analyst runs the query below to peek at a 2 TB table that is not clustered. The job bills about 2 TB. What explains it, and what should the analyst use instead?",
     "x": "SELECT * FROM analytics.events LIMIT 10;",
@@ -474,7 +487,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.cloud.google.com/bigquery/docs/best-practices-costs",
     "from": [
       "data-ai-prep:cloud-15"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "cloud-16",
@@ -506,5 +522,108 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "data-ai-prep:cloud-16"
     ]
+  },
+  {
+    "id": "ae-cloud-01",
+    "t": "cloud",
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "One row is one session and one fee type, and no session is in both tables. Where does this slow query do work it does not need?",
+    "x": "SELECT session_id, fee_type, fee FROM fees_oct\nUNION\nSELECT session_id, fee_type, fee FROM fees_nov;",
+    "o": [
+      "`UNION` removes repeats, and there cannot be any here",
+      "It should use `SELECT *`, so that the database can choose the columns",
+      "It needs an `ORDER BY` at the end",
+      "The two halves should be run by two people"
+    ],
+    "a": [
+      0
+    ],
+    "e": "No row can appear twice here, but `UNION` still compares them all to look for repeats. `UNION ALL` just puts them together. Snowflake's guide to the query profile names this as a common problem.",
+    "w": [
+      "",
+      "Reading every column is more work, not less.",
+      "Sorting adds work.",
+      "That does not reduce the work."
+    ],
+    "s": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+    "from": [
+      "bi-ae:ae-cloud-01"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "ae-cloud-02",
+    "t": "cloud",
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "A BigQuery table of 2 TiB is split into one partition per day. It is not clustered. Which change cuts the cost of a query the most?",
+    "o": [
+      "Add `LIMIT 100`",
+      "Filter to the last 7 days, and name only the columns you need",
+      "Run it at night",
+      "Save the result as a CSV file, so that nobody has to run it again"
+    ],
+    "a": [
+      1
+    ],
+    "e": "On demand, you pay for the data a query reads. A date filter skips whole days, and naming columns skips the rest. The dry run shows the size before you pay for it.",
+    "w": [
+      "On a table that is not clustered, BigQuery still reads everything that the query asks for.",
+      "",
+      "The price depends on the data read, not on the hour.",
+      "That helps next time. This run has already read the data."
+    ],
+    "s": "https://cloud.google.com/bigquery/docs/best-practices-costs",
+    "from": [
+      "bi-ae:ae-cloud-02"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "ae-cloud-03",
+    "t": "cloud",
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "The warehouse bill doubled last month. What do you do first?",
+    "o": [
+      "Move every job to a smaller warehouse, which costs half as much per hour",
+      "Ask everyone to run fewer queries",
+      "Change to another vendor",
+      "Sort last month's queries by cost, and see what is new"
+    ],
+    "a": [
+      3
+    ],
+    "e": "It is usually a few jobs, not everything: a model that rebuilds in full every hour, a dashboard that refreshes every few minutes, or a warehouse that never pauses. Fix the largest one, then measure again.",
+    "w": [
+      "Some would then run longer and cost the same.",
+      "You would be guessing at the cause, and slowing everyone down.",
+      "That takes months, and the same jobs would come along.",
+      ""
+    ],
+    "s": "https://docs.snowflake.com/en/user-guide/ui-snowsight-activity",
+    "from": [
+      "bi-ae:ae-cloud-03"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   }
 ]);

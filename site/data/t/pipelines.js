@@ -26,11 +26,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:airflow-dag"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "airflow-sensor",
@@ -179,11 +183,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:airflow-catchup"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "airflow-backfill",
@@ -209,11 +217,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:airflow-backfill"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "airflow-depends-on-past",
@@ -450,11 +462,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:pipe-idempotency"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "pipe-high-watermark",
@@ -482,11 +498,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:pipe-high-watermark"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "pipe-elt",
@@ -510,11 +530,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:pipe-elt"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "pipe-cdc",
@@ -648,11 +672,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dq-checks"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dq-severity",
@@ -683,7 +711,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dq-severity",
@@ -698,7 +727,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "ex": "`severity: error, error_if: \">1000\", warn_if: \">10\"`: 50 failures warn.",
         "test": "Use `warn` when a failure should not skip downstream nodes in `dbt build`."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dq-freshness",
@@ -726,11 +758,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dq-freshness"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dq-write-audit-publish",
@@ -755,11 +791,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dq-write-audit-publish"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dq-expectations",
@@ -787,11 +827,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dq-expectations"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dq-delta-constraint",

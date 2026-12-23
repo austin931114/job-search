@@ -9,7 +9,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A daily Airflow task runs the SQL below for its run date. The first attempt inserted the rows, then failed on a later statement. The retry succeeded. The 2026-12-14 data in `sales_daily` now has twice the expected rows. What is the best fix?",
     "x": "-- :run_date comes from the run's data_interval_start\nINSERT INTO sales_daily\nSELECT * FROM raw_sales\nWHERE sale_date = :run_date;\n-- next statement failed on attempt 1",
@@ -32,7 +33,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
     "from": [
       "data-ai-prep:pipe-01"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "pipe-02",
@@ -41,7 +45,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A task loads yesterday's orders by calling `datetime.now()` inside the task and subtracting one day. You backfill the runs for 2026-11-01 to 2026-11-07. Every backfilled run loads the same day: yesterday relative to today. What change fixes this?",
     "o": [
@@ -63,7 +68,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
     "from": [
       "data-ai-prep:pipe-02"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "pipe-03",
@@ -103,7 +111,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "On Airflow 3, you deploy a new daily DAG with a `start_date` of 2026-01-01. It is now 2026-12-16. You expected runs for every past day, but the scheduler created only the most recent one. The DAG does not set `catchup`. What happened, and how do you load the history?",
     "o": [
@@ -125,7 +134,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html",
     "from": [
       "data-ai-prep:pipe-04"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "pipe-05",
@@ -290,7 +302,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A dbt incremental model has no `unique_key` and the filter below. Mobile events can arrive up to 2 days late, and late events are missing from the table. Which change loads late events without creating duplicates?",
     "x": "{% if is_incremental() %}\nwhere event_time > (select max(event_time) from {{ this }})\n{% endif %}",
@@ -313,7 +326,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/build/incremental-models",
     "from": [
       "data-ai-prep:pipe-10"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "pipe-11",
@@ -322,7 +338,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A dbt `unique` test on `orders.order_id` must warn when there are 1 to 100 duplicates and error above 100. Which test config does that?",
     "o": [
@@ -344,7 +361,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/reference/resource-configs/severity",
     "from": [
       "data-ai-prep:pipe-11"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "pipe-12",
@@ -353,7 +373,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "An upstream extract silently returned nothing. The dbt model `fct_orders` built with zero rows, and its `unique` and `not_null` tests on `order_id` passed. Why did the tests pass, and what would have caught it?",
     "o": [
@@ -375,7 +396,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/build/data-tests",
     "from": [
       "data-ai-prep:pipe-12"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "pipe-13",
@@ -384,7 +408,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "pipelines"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A dbt source has the freshness config below. At 15:00 UTC, the newest `_etl_loaded_at` in `raw.orders` is 06:00 UTC the same day. What does the freshness check report for `orders`?",
     "x": "sources:\n  - name: shop\n    config:\n      freshness:\n        warn_after: {count: 6, period: hour}\n        error_after: {count: 12, period: hour}\n      loaded_at_field: _etl_loaded_at\n    tables:\n      - name: orders",
@@ -407,7 +432,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/reference/resource-properties/freshness",
     "from": [
       "data-ai-prep:pipe-13"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "pipe-14",
@@ -471,5 +499,73 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "data-ai-prep:pipe-15"
     ]
+  },
+  {
+    "id": "ae-pipe-01",
+    "t": "pipelines",
+    "topics": [
+      "pipelines"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "The nightly load failed halfway, then ran again. This morning some sessions are counted twice. What is the lasting fix?",
+    "o": [
+      "Delete the repeated rows by hand each time",
+      "Make the load replace that day's rows instead of adding to them",
+      "Turn off automatic retries, so that a failed load can never run a second time",
+      "Add `DISTINCT` to the dashboard"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A job that gives the same result however often it runs is called idempotent. Delete the day and load it again in one step, or merge on a unique key. Test it by running the job twice on purpose and comparing the totals.",
+    "w": [
+      "It works once, and only if someone notices.",
+      "",
+      "Then a short network fault costs you a whole night of data.",
+      "The table stays wrong, and the next report has the same problem."
+    ],
+    "s": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+    "from": [
+      "bi-ae:ae-pipe-01"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-pipe-02",
+    "t": "pipelines",
+    "topics": [
+      "pipelines"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "You have 200 data checks that run once a day. Each one gives a false alarm 1% of the time. What should you expect every day?",
+    "o": [
+      "Almost no false alarms, because 1% is small",
+      "One false alarm every 100 days",
+      "About two false alarms",
+      "Twenty false alarms"
+    ],
+    "a": [
+      2
+    ],
+    "e": "200 x 1% = 2 a day, and the chance of at least one is about 87%. People soon stop reading them. Let most checks only warn. Let the few that matter stop everything that depends on them, and give each one an owner.",
+    "w": [
+      "With 200 chances a day, small numbers add up.",
+      "That is one check. You have 200.",
+      "",
+      "That would be a rate of 10%."
+    ],
+    "s": "https://docs.getdbt.com/reference/resource-configs/severity",
+    "from": [
+      "bi-ae:ae-pipe-02"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   }
 ]);

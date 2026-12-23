@@ -51,7 +51,7 @@ Prep.ready(function (R) {
   var ROLE_BY_DIR = {};
   P.ROLES.forEach(function (r) { if (r.old && r.old.dir) ROLE_BY_DIR[r.old.dir] = r.id; });
 
-  document.getElementById('lead').textContent = 'Every term the study guide and the quiz use' + (R ? ' for the ' + R.name.toLowerCase() + ' role' : ', for every role') +
+  document.getElementById('lead').textContent = 'Every term the study guide and the quiz use' + (R ? ' for the ' + R.name.replace(/[A-Z][a-z]+/g, function (w) { return w.toLowerCase(); }) + ' role' : ', for every role') +
     ', explained for someone who learned it once and forgot. Each one says what it is, gives an example, names what it is often confused with, and says what to remember for the ' + word + '.';
   document.getElementById('briefText').innerHTML = '<b>Quick review.</b> Show only what each term is and what to remember for the ' + word + '.';
 

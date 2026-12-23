@@ -9,7 +9,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "An incremental model has no `unique_key`. Its filter uses `>=` against `max(event_time)` in `{{ this }}`. The source did not change, but after a rerun the row count of the last day doubled. What is the cause?",
     "x": "{{ config(materialized='incremental') }}\nselect * from {{ ref('stg_events') }}\n{% if is_incremental() %}\nwhere event_time >= (select max(event_time) from {{ this }})\n{% endif %}",
@@ -32,7 +33,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/build/incremental-models",
     "from": [
       "data-ai-prep:dbt-01"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-02",
@@ -41,7 +45,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A `unique` test on `order_id` passes in a developer's new schema and fails in production on the same incremental model and the same code. Production has run incrementally every hour for months. What is the most likely explanation?",
     "o": [
@@ -63,7 +68,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/build/incremental-models",
     "from": [
       "data-ai-prep:dbt-02"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-03",
@@ -72,7 +80,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "You add a column `channel` to an incremental model and run `dbt run`. The run succeeds, but the target table has no `channel` column. No `on_schema_change` is set. Which two actions get the column into the table? Select two.",
     "o": [
@@ -95,7 +104,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/build/incremental-models",
     "from": [
       "data-ai-prep:dbt-03"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-04",
@@ -104,7 +116,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A model uses `incremental_strategy='microbatch'` with `batch_size='day'` and no `lookback` set. Events sometimes arrive up to 3 days after their `event_time`. Daily totals for those days stay too low. What fixes it with the least extra work?",
     "o": [
@@ -126,7 +139,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/build/incremental-microbatch",
     "from": [
       "data-ai-prep:dbt-04"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "skip"
+    }
   },
   {
     "id": "dbt-05",
@@ -135,7 +151,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A new mart model has no `materialized` config anywhere. It joins five other models, each also unconfigured. The BI dashboard that reads it is slow. What is happening, and what is the usual fix?",
     "o": [
@@ -157,7 +174,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/build/materializations",
     "from": [
       "data-ai-prep:dbt-05"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-06",
@@ -166,7 +186,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A `unique` test has this config. The test query returns 50 failing rows. What is the result?",
     "x": "data_tests:\n  - unique:\n      config:\n        severity: error\n        error_if: \">1000\"\n        warn_if: \">10\"",
@@ -189,7 +210,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/reference/resource-configs/severity",
     "from": [
       "data-ai-prep:dbt-06"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-07",
@@ -198,7 +222,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "You run `dbt build`. A `not_null` test on `stg_payments` fails with `severity: error`. `fct_revenue` selects from `stg_payments`. What happens to `fct_revenue`, and how do you let it build anyway?",
     "o": [
@@ -220,7 +245,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/reference/commands/build",
     "from": [
       "data-ai-prep:dbt-07"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-08",
@@ -229,7 +257,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A model sets `is_valid_email_address` with a CASE expression. You want to prove the logic handles 6 edge-case emails before the model is built, without depending on what production data happens to contain. What do you write, and where do you run it?",
     "o": [
@@ -251,7 +280,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/build/unit-tests",
     "from": [
       "data-ai-prep:dbt-08"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-09",
@@ -260,7 +292,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "`dim_customers` has `contract: {enforced: true}`. The YAML declares `customer_id` with `data_type: int`. After a refactor the SQL returns `customer_id` as a string. What happens on the next build?",
     "o": [
@@ -282,7 +315,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/mesh/govern/model-contracts",
     "from": [
       "data-ai-prep:dbt-09"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-10",
@@ -291,7 +327,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "You need history for a `customers` source table. It has no reliable `updated_at` column. Changes to `email`, `plan`, and `region` matter. Which snapshot config fits?",
     "o": [
@@ -313,7 +350,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/build/snapshots",
     "from": [
       "data-ai-prep:dbt-10"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-11",
@@ -322,7 +362,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A YAML-configured snapshot (dbt v1.9 or later) uses the default settings. Customers deleted in the source still show `dbt_valid_to` as null in the snapshot. You want deletions recorded as rows you can query. What do you set?",
     "o": [
@@ -344,7 +385,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/build/snapshots",
     "from": [
       "data-ai-prep:dbt-11"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-12",
@@ -353,7 +397,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "Your CI job runs `dbt build` on every pull request and rebuilds all 900 models, even for a one-model change. You have the production `manifest.json` in `prod-artifacts/`. Which command builds only what changed and its children, reading unchanged parents from production?",
     "o": [
@@ -375,7 +420,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/reference/node-selection/defer",
     "from": [
       "data-ai-prep:dbt-12"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-13",
@@ -384,7 +432,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "`int_orders_enriched` selects from `ref('fct_customer_ltv')`, and `fct_customer_ltv` selects from `ref('int_orders_enriched')`. dbt will not run the project. What is the right fix?",
     "o": [
@@ -406,7 +455,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/build/sql-models",
     "from": [
       "data-ai-prep:dbt-13"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-14",
@@ -415,7 +467,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A model's SQL uses `{{ env_var('DBT_ENV_SECRET_API_TOKEN') }}` to filter rows. The variable is set in the environment, but compilation fails. Why?",
     "o": [
@@ -437,6 +490,215 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/reference/dbt-jinja-functions/env_var",
     "from": [
       "data-ai-prep:dbt-14"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "skip"
+    }
+  },
+  {
+    "id": "ae-dbt-01",
+    "t": "dbt",
+    "topics": [
+      "dbt"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "A model reads `from analytics_prod.stg_orders` instead of `{{ ref('stg_orders') }}`. What goes wrong first?",
+    "o": [
+      "The model cannot be compiled",
+      "dbt adds a warning to the finished table",
+      "The query runs slower",
+      "A development run reads production data"
+    ],
+    "a": [
+      3
+    ],
+    "e": "`ref` does two jobs. It tells dbt what to build first, and it points to the schema of whoever is running it. With a typed name, dbt cannot see the link. It may build in the wrong order, and \"run everything downstream\" misses this model.",
+    "w": [
+      "It compiles, which is why this is easy to miss.",
+      "dbt does not change the table for this.",
+      "The speed is the same.",
+      ""
+    ],
+    "s": "https://docs.getdbt.com/reference/dbt-jinja-functions/ref",
+    "from": [
+      "bi-ae:ae-dbt-01"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-dbt-02",
+    "t": "dbt",
+    "topics": [
+      "dbt"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "Which of these belongs in a staging model?",
+    "o": [
+      "Renaming `cust_id` to `customer_id` and turning text into a date",
+      "Joining orders to payments",
+      "Revenue by month and region",
+      "The rule that decides which customers count as active in every report"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Staging has one model per raw table, with light cleanup: names, types, simple fixes. Later models can then rely on the same clean columns, and a change in the source is fixed in one place.",
+    "w": [
+      "",
+      "dbt Labs advises against joins here. Use an intermediate model or a mart.",
+      "Totals belong in marts, or in the metric.",
+      "A business rule belongs later, in one model that everyone shares."
+    ],
+    "s": "https://docs.getdbt.com/best-practices/how-we-structure/2-staging",
+    "from": [
+      "bi-ae:ae-dbt-02"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-dbt-03",
+    "t": "dbt",
+    "topics": [
+      "dbt",
+      "pipelines"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "`session_id` has a `unique` test, and it passes. Later you find three rows where `session_id` is null. Why did the test pass?",
+    "o": [
+      "The test looks only at the newest rows",
+      "`unique` ignores nulls, so you also need `not_null`",
+      "The test was set to warn",
+      "Null counts as zero, and there was only one zero in the column"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The test looks for a value that appears more than once, and it leaves nulls out. To prove that a column is a key, test both: `unique` and `not_null`. Three rows without a key can never be joined or updated correctly.",
+    "w": [
+      "It looks at every row, unless you limit it.",
+      "",
+      "It would still have reported something. It found nothing.",
+      "Null is not zero. It means that no value is known."
+    ],
+    "s": "https://docs.getdbt.com/docs/build/data-tests",
+    "from": [
+      "bi-ae:ae-dbt-03"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-dbt-04",
+    "t": "dbt",
+    "topics": [
+      "dbt"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "A model is a view with heavy joins. Five dashboards read it, and they are slow. What is the next step?",
+    "o": [
+      "Make it incremental right away",
+      "Copy the SQL into each dashboard",
+      "Store it as a table",
+      "Make it ephemeral"
+    ],
+    "a": [
+      2
+    ],
+    "e": "A view runs its joins every time someone opens a dashboard. A table runs them once per build. dbt's advice is to start with a view, use a table when BI tools query it, and go incremental only when the full rebuild takes too long.",
+    "w": [
+      "It may be needed one day. It adds ways to be wrong, so try the simple step first.",
+      "Then you have five copies of the same rule.",
+      "",
+      "dbt does not build an ephemeral model in the database, so a dashboard cannot read it."
+    ],
+    "s": "https://docs.getdbt.com/docs/build/materializations",
+    "from": [
+      "bi-ae:ae-dbt-04"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-dbt-05",
+    "t": "dbt",
+    "topics": [
+      "dbt"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "\"Revenue leaves out idle fees\" is needed in six models. What is the best place for this rule?",
+    "o": [
+      "In a macro that all six models call",
+      "In one model that the other six build on",
+      "In a comment at the top of each of the six models",
+      "In each dashboard as a filter"
+    ],
+    "a": [
+      1
+    ],
+    "e": "In a model, the rule can be tested, shows up in the lineage, and can be read by an analyst. Macros are good for repeated syntax, such as writing one column per fee type.",
+    "w": [
+      "It works, but the rule is hidden in code, and you cannot test it like a table.",
+      "",
+      "Six copies drift apart.",
+      "The next dashboard will forget it."
+    ],
+    "s": "https://docs.getdbt.com/best-practices/best-practice-workflows",
+    "from": [
+      "bi-ae:ae-dbt-05"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "ae-dbt-06",
+    "t": "dbt",
+    "topics": [
+      "dbt",
+      "modeling"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "A dbt snapshot runs every night. A driver's plan changes from Basic to Plus at 9 a.m. and to Pro at 3 p.m. What does the history show?",
+    "o": [
+      "Basic, then Plus, then Pro",
+      "Only Pro, because snapshots overwrite",
+      "An error, because two changes came on one day",
+      "Basic, then Pro"
+    ],
+    "a": [
+      3
+    ],
+    "e": "A snapshot compares the table with what it saw last time. Anything that came and went in between is lost. If every change matters, read the change log of the source system, or ask that team to store events.",
+    "w": [
+      "The snapshot was not running at noon, so it never saw Plus.",
+      "Snapshots keep the old row. Basic is still there.",
+      "It does not notice that there were two.",
+      ""
+    ],
+    "s": "https://docs.getdbt.com/docs/build/snapshots",
+    "from": [
+      "bi-ae:ae-dbt-06"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   }
 ]);

@@ -23,14 +23,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "llm-as-judge"
     ],
     "topics": [
-      "evals"
+      "evals",
+      "aidata"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "se-fde:eval-set"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "grader",
@@ -83,14 +88,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "llm-as-judge"
     ],
     "topics": [
-      "evals"
+      "evals",
+      "birounds"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "se-fde:rubric"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "outcome-check",
@@ -171,14 +181,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "unit-test"
     ],
     "topics": [
-      "evals"
+      "evals",
+      "aidata"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "se-fde:regression-set"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "passing-on",

@@ -9,7 +9,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A team starts a sales star schema. In the first workshop they list dimensions (customer, product, store) and facts (quantity, discount, order total) before anyone agrees what one fact row means. Later, order total repeats on every order line. Which design step did they skip, and why does it come before dimensions and facts?",
     "o": [
@@ -31,7 +32,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/",
     "from": [
       "data-ai-prep:mod-01"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "mod-02",
@@ -40,7 +44,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "An order line fact table stores the order-level freight charge on every line. For order 1001, `SUM(freight)` returns 30.00, but the real freight was 15.00. Which fix does the Kimball allocated facts technique recommend?",
     "x": "order_no  line_no  product  qty  line_amount  freight\n1001      1        A        2    40.00        15.00\n1001      2        B        1    60.00        15.00",
@@ -63,7 +68,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/allocated-fact",
     "from": [
       "data-ai-prep:mod-02"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "mod-03",
@@ -72,7 +80,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A bank keeps a daily account balance snapshot, one row per account per day. An analyst reports the November balance of account A as `SUM(balance)` over the month and gets 3,000. The statement shows 100. Which statement is correct?",
     "x": "snapshot_date  account  balance\n2026-11-01     A        100\n2026-11-02     A        100\n...            ...      ...\n2026-11-30     A        100",
@@ -95,7 +104,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact",
     "from": [
       "data-ai-prep:mod-03"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "mod-04",
@@ -104,7 +116,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A sales fact table stores `discount_pct` on each line. A regional dashboard shows `AVG(discount_pct)` as the discount rate, and finance says it is wrong because a 5 dollar line counts as much as a 5,000 dollar line. Which change follows the Microsoft Fabric fact table guidance?",
     "o": [
@@ -126,7 +139,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-fact-tables",
     "from": [
       "data-ai-prep:mod-04"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "mod-05",
@@ -135,7 +151,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "An insurance claims process has fixed milestones: submitted, reviewed, approved, paid. Operations wants the average days between each milestone and a count of claims currently waiting at review. Which fact table type fits best?",
     "o": [
@@ -157,7 +174,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/accumulating-snapshot-fact-table",
     "from": [
       "data-ai-prep:mod-05"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "mod-06",
@@ -166,7 +186,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "The promotions team asks which products were on promotion in a store last week but did not sell. The sales fact table has rows only where a sale happened. What do you add?",
     "o": [
@@ -188,7 +209,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/factless-fact-table",
     "from": [
       "data-ai-prep:mod-06"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "mod-07",
@@ -197,7 +221,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "Customer data comes from a CRM and a billing system. Both use an integer `customer_id`, and the values overlap. The business also wants to keep the history of each customer's segment. Which two are reasons to give the customer dimension a surrogate key instead of using `customer_id`? (Select two.)",
     "o": [
@@ -220,7 +245,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables",
     "from": [
       "data-ai-prep:mod-07"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "mod-08",
@@ -229,7 +257,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "An order line fact table has six low-cardinality columns: `is_gift`, `is_rush`, `coupon_used`, `payment_type` (4 values), `channel` (3 values), and `order_status` (5 values). A modeler proposes six one-column dimensions. What does the Kimball junk dimension technique recommend?",
     "o": [
@@ -251,7 +280,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/junk-dimension",
     "from": [
       "data-ai-prep:mod-08"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "skip"
+    }
   },
   {
     "id": "mod-09",
@@ -260,7 +292,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A sales fact table has `order_date_key` and `ship_date_key`. Analysts need one report that filters by order month and groups by ship month at the same time. How should the date dimension be modeled in the warehouse?",
     "o": [
@@ -282,7 +315,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/role-playing-dimension",
     "from": [
       "data-ai-prep:mod-09"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "mod-10",
@@ -291,7 +327,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A product dimension is normalized into `product`, `subcategory`, and `category` tables. Users find it hard to navigate, and every query needs extra joins. The dimension has 40,000 rows; the sales fact has 2 billion. What does the Microsoft Fabric dimension guidance recommend?",
     "o": [
@@ -313,7 +350,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables",
     "from": [
       "data-ai-prep:mod-10"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "mod-11",
@@ -322,7 +362,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A salesperson moves from the West region to the East region on 2026-07-01. The sales VP wants two views from one dimension: past sales under the region in effect at the time of each sale, and all past sales rolled up under each rep's current region. Which slowly changing dimension type gives both?",
     "o": [
@@ -344,7 +385,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-6",
     "from": [
       "data-ai-prep:mod-11"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "mod-12",
@@ -353,7 +397,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A sale for customer C9 dated 2026-02-20 arrives today, 2026-12-16. The fact load looks up `WHERE customer_id = 'C9' AND is_current = 'Y'`. The dimension is type 2 and `valid_to` is exclusive. Which surrogate key should the fact row get?",
     "x": "customer_sk  customer_id  segment   valid_from  valid_to    is_current\n101          C9           Retail    2025-01-01  2026-03-15  N\n245          C9           Business  2026-03-15  9999-12-31  Y",
@@ -376,7 +421,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/late-arriving-fact",
     "from": [
       "data-ai-prep:mod-12"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "mod-13",
@@ -385,7 +433,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "Bank accounts and customers are many-to-many through `bridge_account_customer`, built on type 2 account and customer dimensions. A customer was removed from joint account 77 in 2025, but a report of 2026 activity by customer still credits that customer with account 77. What is the bridge design missing?",
     "o": [
@@ -407,7 +456,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/multivalued-dimension-bridge-table",
     "from": [
       "data-ai-prep:mod-13"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "skip"
+    }
   },
   {
     "id": "mod-14",
@@ -416,7 +468,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A dbt snapshot is configured as shown. An analyst queries `select * from customers_snapshot where dbt_valid_to = '9999-12-31'` to get current rows, and it returns 0 rows although the snapshot has data. Why, and what is a fix?",
     "x": "snapshots:\n  - name: customers_snapshot\n    relation: source('app', 'customers')\n    config:\n      unique_key: id\n      strategy: timestamp\n      updated_at: updated_at",
@@ -439,6 +492,180 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.getdbt.com/docs/build/snapshots",
     "from": [
       "data-ai-prep:mod-14"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "ae-mod-01",
+    "t": "modeling",
+    "topics": [
+      "modeling"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "Which sentence states the grain of a fact table best?",
+    "o": [
+      "\"The primary key is `session_id`.\"",
+      "\"One row per completed charging session.\"",
+      "\"It holds sessions, fees and stations.\"",
+      "\"It is loaded every hour.\""
+    ],
+    "a": [
+      1
+    ],
+    "e": "State the grain in business words first, then name the key that proves it, and test that key. If the test fails, the grain is not what you said. When the grain is left unsaid, people join tables at different levels, and totals go wrong without an error.",
+    "w": [
+      "That names the key. It does not say what a session is, or whether failed starts count.",
+      "",
+      "Those are subjects. The size of one row is still open.",
+      "That is the schedule."
+    ],
+    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/",
+    "from": [
+      "bi-ae:ae-mod-01"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-mod-02",
+    "t": "modeling",
+    "topics": [
+      "modeling",
+      "sql"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "Station S1 has 3 sessions with 60 kWh in total, and 2 support tickets. You join the two fact tables on the station and sum the energy. What do you get?",
+    "o": [
+      "60 kWh",
+      "180 kWh",
+      "120 kWh",
+      "30 kWh"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Every session pairs with every ticket: 3 x 2 = 6 rows, so energy counts twice and tickets three times. Total each fact by station first, then join the two totals through a shared station dimension. Kimball calls this drilling across.",
+    "w": [
+      "That would be right, but the join repeats rows.",
+      "That would need 3 tickets for each session.",
+      "",
+      "A join never divides a total."
+    ],
+    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/conformed-dimension/",
+    "from": [
+      "bi-ae:ae-mod-02"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-mod-03",
+    "t": "modeling",
+    "topics": [
+      "modeling"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "`dim_driver` keeps history, so driver D1 has two rows: Basic and Plus. You join fees to it on `driver_id` alone. What happens?",
+    "o": [
+      "D1's fees are counted twice",
+      "D1's fees go to the current plan",
+      "D1's fees go to the plan at the time",
+      "D1's fees are dropped"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Each fee matches both versions. Join on the version that was valid on the day, or store the key of that version in the fact table when you load it. Then the join is a simple equals.",
+    "w": [
+      "",
+      "That needs a filter on the current row.",
+      "That needs the dates of each version in the join.",
+      "They match, and more than once."
+    ],
+    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-2/",
+    "from": [
+      "bi-ae:ae-mod-03"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-mod-04",
+    "t": "modeling",
+    "topics": [
+      "modeling"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "Which change should overwrite the old value, with no history kept (type 1)?",
+    "o": [
+      "A customer moves to another sales region, and past sales must stay in the old one",
+      "The company redraws its regions, and people want old and new side by side",
+      "A driver upgrades from Basic to Plus, and you report revenue by plan at the time",
+      "A customer's name was misspelled, and someone corrects it"
+    ],
+    "a": [
+      3
+    ],
+    "e": "The misspelled name was never right, so there is no history to keep. Ask one question for each column: when it changes, should old reports change too? If yes, overwrite. If no, add a row.",
+    "w": [
+      "That needs a new row for each version (type 2).",
+      "That is the rare case for an extra column (type 3).",
+      "That needs a new row for each version (type 2).",
+      ""
+    ],
+    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-1/",
+    "from": [
+      "bi-ae:ae-mod-04"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-mod-05",
+    "t": "modeling",
+    "topics": [
+      "modeling"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "Your team keeps a star schema. When does it make sense to add one wide table on top of it?",
+    "o": [
+      "When station names and cities change often",
+      "When one report needs speed and simple columns",
+      "When you want fee lines and sessions in the same table",
+      "Whenever the warehouse is fast enough"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A wide table is easy to read for one purpose. It copies the station's details onto every row, so renaming a station means rebuilding many rows. Our advice is to keep the star as the base. dbt's own guide goes further: without its Semantic Layer, it recommends wide marts in general. Know both views, and ask which one the team follows.",
+    "w": [
+      "The names are copied onto every row, so each change means rebuilding many rows.",
+      "",
+      "They have different grains, so one of them would repeat.",
+      "Speed does not solve repeated descriptions or mixed grains."
+    ],
+    "s": "https://docs.getdbt.com/best-practices/how-we-structure/4-marts",
+    "from": [
+      "bi-ae:ae-mod-05"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   }
 ]);

@@ -21,11 +21,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "case"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:break-even"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "unit-economics",
@@ -45,11 +49,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "case"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:unit-economics"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "mece",
@@ -70,10 +78,79 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "case"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:mece"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "mix-shift",
+    "term": "Mix shift",
+    "full": "",
+    "topic": "case",
+    "match": [
+      "mix shift",
+      "mix shifts",
+      "mix effect"
+    ],
+    "short": "A total changes because the shares of its parts changed, not the parts themselves.",
+    "more": "It is how an average can fall while no group changes, and it is behind Simpson's paradox.",
+    "ex": "App starts succeed 95% of the time and card starts 80%. More people use the card, so overall success falls.",
+    "vs": "A real change shows up inside at least one group.",
+    "test": "Look one level below the total before you explain it.",
+    "see": [
+      "simpsons-paradox",
+      "metric-tree"
+    ],
+    "topics": [
+      "case",
+      "reconcile"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-mix-shift"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "metric-tree",
+    "term": "Metric tree",
+    "full": "",
+    "topic": "case",
+    "match": [
+      "metric tree",
+      "metric trees",
+      "driver tree"
+    ],
+    "short": "A number split into parts that multiply or add up to it.",
+    "more": "It turns \"why did revenue fall?\" into \"which part moved?\"",
+    "ex": "Revenue = drivers x sessions per driver x revenue per session.",
+    "vs": "A list of possible causes has no end. A tree covers everything once.",
+    "test": "Put a size on each part before you go deeper.",
+    "see": [
+      "mix-shift",
+      "mece"
+    ],
+    "topics": [
+      "case"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-metric-tree"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   }
 ]);

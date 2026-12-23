@@ -26,11 +26,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "python"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:py-hash-lookup"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "py-counter",
@@ -54,11 +58,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "python"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:py-counter"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "py-defaultdict",
@@ -82,11 +90,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "python"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:py-defaultdict"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "py-deque",
@@ -197,11 +209,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "python"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:py-groupby"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "py-mutable-default",
@@ -225,11 +241,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "python"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:py-mutable-default"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "py-late-binding",
@@ -310,11 +330,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "python"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:py-csv-dictreader"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "py-json-load",
@@ -339,11 +363,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "python"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:py-json-load"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "py-aware-datetime",
@@ -512,11 +540,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "python"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:pandas-merge-validate"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "pandas-groupby-agg",
@@ -541,11 +573,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "python"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:pandas-groupby-agg"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "pandas-nullable-int",

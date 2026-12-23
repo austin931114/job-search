@@ -173,14 +173,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "mock-demo"
     ],
     "topics": [
-      "seloop"
+      "seloop",
+      "birounds"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "se-fde:recruiter-screen"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "mock-discovery",
@@ -265,14 +270,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "edge-case"
     ],
     "topics": [
-      "seloop"
+      "seloop",
+      "birounds"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "se-fde:take-home"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "bar-raiser",
@@ -293,14 +303,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "panel-interview"
     ],
     "topics": [
-      "seloop"
+      "seloop",
+      "birounds"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "se-fde:bar-raiser"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "back-channel-reference",

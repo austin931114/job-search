@@ -22,11 +22,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:p-value"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "confidence-interval",
@@ -48,11 +52,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:confidence-interval"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "type-i-error",
@@ -76,11 +84,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:type-i-error"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "power",
@@ -101,11 +113,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:power"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "simpsons-paradox",
@@ -126,11 +142,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:simpsons-paradox"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "confounder",
@@ -151,11 +171,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:confounder"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sample-ratio-mismatch",
@@ -176,11 +200,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:sample-ratio-mismatch"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "regression",
@@ -201,10 +229,75 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:regression"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "median-value",
+    "term": "Median",
+    "full": "",
+    "topic": "stats",
+    "match": [
+      "median",
+      "medians"
+    ],
+    "short": "The middle value when you sort them.",
+    "more": "A few huge values hardly move it.",
+    "ex": "Six sessions average 18.3 kWh, and the median is 17.5. Add one faulty reading of 25,000, and the average is 3,587, but the median is 20.",
+    "vs": "The average uses every value, so one mistake can pull it far away.",
+    "test": "Report both when a few large values are possible.",
+    "see": [
+      "outlier-value"
+    ],
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-median-value"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "outlier-value",
+    "term": "Outlier",
+    "full": "",
+    "topic": "stats",
+    "match": [
+      "outlier",
+      "outliers"
+    ],
+    "short": "A value far from all the others, by mistake or for real.",
+    "more": "A common rule: measure how wide the middle half of the values is. More than 1.5 times that width beyond either end is worth a look.",
+    "ex": "A charge of 25,000 kWh, because the charger sent watt-hours.",
+    "vs": "Rare is not the same as wrong.",
+    "test": "Fix a wrong one at the source. Keep a real one, and show the result with and without it.",
+    "see": [
+      "median-value",
+      "regression"
+    ],
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-outlier-value"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   }
 ]);

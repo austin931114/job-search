@@ -13,10 +13,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst",
       "support",
-      "dc-capacity"
+      "dc-capacity",
+      "bi-ae"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "bi-ae": "more"
     },
     "q": "You need regions whose total sales exceed 1,000,000. Where does the condition `SUM(amount) > 1000000` go?",
     "o": [
@@ -51,10 +53,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "analyst",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "bi-ae": "more"
     },
     "q": "This query lists each customer and a number of orders. What does it show for Cara, who has no orders?\n\n`SELECT c.name, COUNT(*) AS n_orders FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.name;`",
     "x": "customers\nid | name\n1 | Ana\n2 | Ben\n3 | Cara\n\norders\nid | customer_id | status | amount\n10 | 1 | shipped | 40\n11 | 1 | returned | 25\n12 | 2 | pending | 60",
@@ -88,10 +92,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "analyst",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "bi-ae": "more"
     },
     "q": "Four reps have scores 90, 90, 80, and 70. What does `RANK() OVER (ORDER BY score DESC)` give the rep with 80?",
     "o": [
@@ -123,7 +129,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "analyst",
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "Two rows share the date 2026-01-02. What running total does `SUM(amt) OVER (ORDER BY day)` show on those two rows?",
     "x": "sales\nday | amt\n2026-01-01 | 5\n2026-01-02 | 3\n2026-01-02 | 4\n2026-01-03 | 2",
@@ -147,7 +154,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "analyst-prep:sql-07",
       "data-ai-prep:sql-02"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sql-08",
@@ -158,10 +168,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "analyst",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "bi-ae": "more"
     },
     "q": "A column holds 10, NULL, and 20. What do `AVG(v)`, `COUNT(v)`, and `COUNT(*)` return?",
     "o": [
@@ -192,7 +204,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "Both columns are integers. `SELECT converted / visitors AS rate` returns 0 for every day, although 3 of 4 visitors converted on one day. Why?",
     "o": [
@@ -214,7 +227,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/functions-math.html",
     "from": [
       "analyst-prep:sql-09"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "sql-10",
@@ -223,7 +239,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "A table has one row per month with total revenue. Which expression gives the change from the month before on each row?",
     "o": [
@@ -245,7 +262,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/functions-window.html",
     "from": [
       "analyst-prep:sql-10"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "sql-11",
@@ -256,7 +276,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "analyst",
-      "dc-capacity"
+      "dc-capacity",
+      "bi-ae"
     ],
     "q": "A report joins customers to a refunds summary with a LEFT JOIN. Customers with no refunds show NULL in `refund_total`, and the business wants 0. Which expression gives that?",
     "o": [
@@ -279,7 +300,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "analyst-prep:sql-11",
       "datacenter-ops-prep:an-09"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "sql-13",
@@ -288,7 +312,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "A timestamp column `created_at` records each signup. Which expression groups signups by calendar month in PostgreSQL?",
     "o": [
@@ -310,7 +335,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/functions-datetime.html",
     "from": [
       "analyst-prep:sql-13"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sql-14",
@@ -319,7 +347,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "What is a common table expression (a `WITH` query)?",
     "o": [
@@ -341,7 +370,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/queries-with.html",
     "from": [
       "analyst-prep:sql-14"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sql-15",
@@ -352,10 +384,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "analyst",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "bi-ae": "more"
     },
     "q": "You want loans with no closing date. `WHERE close_date = NULL` returns no rows. Which condition works?",
     "o": [
@@ -388,10 +422,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "bi-ae": "more"
     },
     "q": "After migrating `customers`, both systems return `COUNT(*) = 120000`. You also run `COUNT(email)`: the source returns `118500` and the target returns `96200`. What does this tell you?",
     "o": [
@@ -424,10 +460,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "bi-ae": "more"
     },
     "q": "Table `subscriptions(customer_id, plan, updated_at)` has many rows per customer. The customer wants one row per customer with the current plan. Which approach is correct?",
     "o": [
@@ -458,7 +496,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "q": "The session `TimeZone` is `UTC` and `created_at` is `timestamptz`. Your daily counts from `date_trunc('day', created_at)` do not match the dashboard of a customer in New York. What is the best fix?",
     "o": [
@@ -480,7 +519,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/functions-datetime.html",
     "from": [
       "solutions-prep:sql-07"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "sol-sql-08",
@@ -618,7 +660,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A leaderboard query ranks players by points. What are `rn`, `rk` and `drk` for player cy?",
     "x": "scores\nplayer | pts\nana    | 90\nben    | 90\ncy     | 85\ndee    | 80\n\nSELECT player, pts,\n  ROW_NUMBER() OVER (ORDER BY pts DESC, player) AS rn,\n  RANK()       OVER (ORDER BY pts DESC) AS rk,\n  DENSE_RANK() OVER (ORDER BY pts DESC) AS drk\nFROM scores;",
@@ -641,7 +684,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/functions-window.html",
     "from": [
       "data-ai-prep:sql-01"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dai-sql-03",
@@ -650,7 +696,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "An analyst wants the latest price on every row for each SKU. The query returns 10, 12, 15 instead of 15, 15, 15. What is the cause and fix?",
     "x": "price\nsku | d | p\na   | 1 | 10\na   | 2 | 12\na   | 3 | 15\n\nSELECT sku, d, p,\n  LAST_VALUE(p) OVER (PARTITION BY sku ORDER BY d) AS latest\nFROM price;",
@@ -673,7 +720,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/functions-window.html",
     "from": [
       "data-ai-prep:sql-03"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sql-04",
@@ -683,7 +733,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "data-ai",
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "This query should return the top 2 earners per department. PostgreSQL rejects it, and SQLite reports a misuse of the window function alias. What is the fix?",
     "x": "SELECT dept, name,\n  RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rk\nFROM emp\nWHERE rk <= 2;",
@@ -707,7 +758,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "data-ai-prep:sql-04",
       "analyst-prep:sql-06"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dai-sql-05",
@@ -716,7 +770,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "In Snowflake, a staging model keeps the newest row per `id` with this query. Which statement about it is correct?",
     "x": "SELECT id, v,\n  ROW_NUMBER() OVER (PARTITION BY id ORDER BY loaded DESC) AS rn\nFROM raw\nQUALIFY rn = 1;",
@@ -739,7 +794,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.snowflake.com/en/sql-reference/constructs/qualify",
     "from": [
       "data-ai-prep:sql-05"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sql-06",
@@ -752,10 +810,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai",
       "analyst",
       "solutions",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "bi-ae": "more"
     },
     "q": "A report lists customers who never ordered. One order has no customer. What does the query return?",
     "x": "customers          orders\nid | name          order_id | customer_id\n1  | ana           10       | 1\n2  | ben           11       | 1\n3  | cy            12       | NULL\n\nSELECT name FROM customers\nWHERE id NOT IN (SELECT customer_id FROM orders);",
@@ -792,10 +852,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai",
       "solutions",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "bi-ae": "more"
     },
     "q": "PostgreSQL rejects this query. Which rewrite returns each customer whose payments sum to more than 100 (ana 120, ben 150)?",
     "x": "payments\ncustomer | amount\nana      | 80\nana      | 40\nben      | 150\ncy       | 30\n\nSELECT customer, SUM(amount) AS total\nFROM payments\nWHERE total > 100\nGROUP BY customer;",
@@ -831,10 +893,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai",
       "analyst",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "bi-ae": "more"
     },
     "q": "The goal is every user with their paid amount, or NULL if they have none. The query returns only ana. What fixes it?",
     "x": "users        pays\nid | name    user_id | status   | amt\n1  | ana     1       | paid     | 50\n2  | ben     1       | refunded | 20\n3  | cy      2       | refunded | 30\n\nSELECT u.name, p.amt\nFROM users u\nLEFT JOIN pays p ON p.user_id = u.id\nWHERE p.status = 'paid';",
@@ -872,11 +936,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai",
       "analyst",
       "solutions",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "imp": {
       "solutions": "more",
-      "support": "more"
+      "support": "more",
+      "bi-ae": "more"
     },
     "q": "Revenue per customer should be ana 140 and ben 70. The query shows ana 340. What is wrong?",
     "x": "ord                            items\norder_id | customer | total     order_id | sku\n1        | ana      | 100       1        | x\n2        | ana      | 40        1        | y\n3        | ben      | 70        1        | z\n                                2        | x\n                                3        | y\n\nSELECT o.customer, SUM(o.total) AS revenue,\n       COUNT(i.sku) AS n_items\nFROM ord o JOIN items i ON i.order_id = o.order_id\nGROUP BY o.customer;",
@@ -910,7 +976,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A session starts at a user's first event or after a gap of more than 30 seconds. What is `session_no` for user 1's four events, in time order?",
     "x": "ev\nuser_id | ts\n1       | 0\n1       | 10\n1       | 50\n1       | 55\n2       | 5\n\nSELECT user_id, ts,\n  SUM(CASE WHEN gap IS NULL OR gap > 30 THEN 1 ELSE 0 END)\n    OVER (PARTITION BY user_id ORDER BY ts) AS session_no\nFROM (SELECT user_id, ts,\n        ts - LAG(ts) OVER (PARTITION BY user_id ORDER BY ts) AS gap\n      FROM ev) t;",
@@ -933,7 +1000,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/functions-window.html",
     "from": [
       "data-ai-prep:sql-10"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dai-sql-11",
@@ -942,7 +1012,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A 3-day moving average uses a ROWS frame. What is `ma3` for days 1 and 2?",
     "x": "daily\nd | v\n1 | 30\n2 | 60\n3 | 90\n4 | 120\n\nSELECT d, v,\n  AVG(v) OVER (ORDER BY d\n    ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS ma3\nFROM daily;",
@@ -965,7 +1036,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS",
     "from": [
       "data-ai-prep:sql-11"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sql-12",
@@ -975,7 +1049,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "data-ai",
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "q": "Two email lists are combined. What do the three queries return?",
     "x": "a.email: x, y, y\nb.email: y, z\n\n-- 1\nSELECT COUNT(*) FROM\n  (SELECT email FROM a UNION SELECT email FROM b) u;\n-- 2\nSELECT COUNT(*) FROM\n  (SELECT email FROM a UNION ALL SELECT email FROM b) u;\n-- 3\nSELECT email FROM a EXCEPT SELECT email FROM b;",
@@ -999,7 +1074,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "data-ai-prep:sql-12",
       "solutions-prep:sql-06"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dai-sql-13",
@@ -1008,7 +1086,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "On PostgreSQL, a dashboard shows the top 2 accounts by revenue. One account has NULL revenue. Which names does the query return?",
     "x": "acct\nname | rev\na    | 500\nb    | NULL\nc    | 300\nd    | 900\n\nSELECT name FROM acct ORDER BY rev DESC LIMIT 2;",
@@ -1031,7 +1110,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/sql-select.html",
     "from": [
       "data-ai-prep:sql-13"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dai-sql-14",
@@ -1040,7 +1122,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "This runs in PostgreSQL and SQLite. `open_filter` is right (ops 2, eng 0), but `open_bug` shows ops 3 and eng 2. Why?",
     "x": "tickets\nteam | status\nops  | open\nops  | closed\nops  | open\neng  | closed\neng  | NULL\n\nSELECT team,\n  COUNT(*) FILTER (WHERE status = 'open') AS open_filter,\n  COUNT(CASE WHEN status = 'open' THEN 1 ELSE 0 END)\n    AS open_bug\nFROM tickets GROUP BY team;",
@@ -1063,7 +1146,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/sql-expressions.html",
     "from": [
       "data-ai-prep:sql-14"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dai-sql-15",
@@ -1072,7 +1158,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "A reachability query over a graph with a cycle never finishes. Which change makes it stop and return a, b and c?",
     "x": "edges\nsrc | dst\na   | b\nb   | c\nc   | a\n\nWITH RECURSIVE reach(node) AS (\n  SELECT 'a'\n  UNION ALL\n  SELECT e.dst FROM edges e JOIN reach r ON e.src = r.node\n)\nSELECT node FROM reach;",
@@ -1095,7 +1182,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/queries-with.html",
     "from": [
       "data-ai-prep:sql-15"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "skip"
+    }
   },
   {
     "id": "sql-16",
@@ -1104,7 +1194,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "This gaps-and-islands query finds streaks of consecutive login days. What does it return?",
     "x": "logins\nuser_id | d\n1       | 1\n1       | 2\n1       | 3\n1       | 5\n1       | 6\n1       | 9\n\nSELECT MIN(d) AS start_d, MAX(d) AS end_d, COUNT(*) AS len\nFROM (SELECT user_id, d,\n        d - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY d)\n          AS grp\n      FROM logins) t\nGROUP BY user_id, grp;",
@@ -1127,7 +1218,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/functions-window.html",
     "from": [
       "data-ai-prep:sql-16"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sql-17",
@@ -1136,7 +1230,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "Each region's share of total revenue should be 50, 30 and 20 percent. What does this query return, and why?",
     "x": "rev\nregion | amt\neast   | 50\nwest   | 30\nnorth  | 20\n\nSELECT region, amt,\n  100.0 * amt / SUM(amt) OVER (ORDER BY amt DESC) AS pct\nFROM rev;",
@@ -1159,7 +1254,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.postgresql.org/docs/current/functions-window.html",
     "from": [
       "data-ai-prep:sql-17"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "sql-18",
@@ -1168,7 +1266,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "q": "Using the same customers and orders as a NOT IN query (one order has a NULL customer_id), which two queries correctly return ben and cy? Select two.",
     "x": "customers: (1, ana), (2, ben), (3, cy)\norders(order_id, customer_id): (10, 1), (11, 1), (12, NULL)",
@@ -1192,6 +1291,149 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-null-semantics",
     "from": [
       "data-ai-prep:sql-18"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-sql-01",
+    "t": "sql",
+    "topics": [
+      "sql",
+      "modeling"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "A charge can have one fee line of each type. Which column or columns form the key of this table?",
+    "x": "session_id | fee_type | amount\n101        | energy   | 8\n101        | idle     | 2\n102        | energy   | 12\n103        | energy   | 4\n103        | session  | 1",
+    "o": [
+      "`session_id`",
+      "`fee_type`",
+      "`session_id` and `amount`",
+      "`session_id` and `fee_type`"
+    ],
+    "a": [
+      3
+    ],
+    "e": "A key made of several columns is called a composite key. State it in words: one row per session and fee type. Prove it with `GROUP BY session_id, fee_type HAVING COUNT(*) > 1`, which should return nothing.",
+    "w": [
+      "Session 101 appears twice.",
+      "`energy` appears three times.",
+      "It works for these rows by luck. Two fees of one session can have the same amount.",
+      ""
+    ],
+    "s": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+    "from": [
+      "bi-ae:ae-sql-01"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-sql-02",
+    "t": "sql",
+    "topics": [
+      "sql",
+      "dbt"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "Which query proves that no `session_id` appears twice?",
+    "o": [
+      "`SELECT COUNT(DISTINCT session_id) FROM sessions`",
+      "`SELECT DISTINCT session_id FROM sessions`",
+      "`SELECT session_id FROM sessions GROUP BY session_id HAVING COUNT(*) > 1`",
+      "`SELECT session_id, COUNT(*) FROM sessions GROUP BY session_id ORDER BY session_id`"
+    ],
+    "a": [
+      2
+    ],
+    "e": "It returns every ID that appears more than once, so an empty result is the proof. dbt's `unique` test works the same way: it fails when it finds rows.",
+    "w": [
+      "One number alone proves nothing. You would have to compare it with the number of rows.",
+      "It hides repeats instead of finding them.",
+      "",
+      "The counts are there, but you would have to read every row to spot a 2."
+    ],
+    "s": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+    "from": [
+      "bi-ae:ae-sql-02"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-sql-03",
+    "t": "sql",
+    "topics": [
+      "sql"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "You want a running total of fees that starts again each month. Which window is right?",
+    "o": [
+      "`SUM(fee) OVER (PARTITION BY month ORDER BY day)`",
+      "`SUM(fee) OVER (ORDER BY day)`",
+      "`SUM(fee) OVER (PARTITION BY month)`",
+      "`SUM(fee) OVER (PARTITION BY day ORDER BY month)`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "`PARTITION BY` says where to start again. `ORDER BY` says in which direction the total grows. If two rows share a day, they get the same running total, because the default frame takes in ties.",
+    "w": [
+      "",
+      "It never starts again. November continues from October.",
+      "Without an order, every row shows the whole month's total.",
+      "It starts again every day."
+    ],
+    "s": "https://www.postgresql.org/docs/current/functions-window.html",
+    "from": [
+      "bi-ae:ae-sql-03"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-sql-04",
+    "t": "sql",
+    "topics": [
+      "sql",
+      "cloud"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "The same heavy join is needed in four queries that you run one after another. What saves the most work?",
+    "o": [
+      "Putting the join in a common table expression (CTE) in each query",
+      "Saving the join in a temporary table, then reading it four times",
+      "Adding `DISTINCT` to each query",
+      "Running the four queries at the same time"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A CTE lives only inside one query. A temporary table lasts until your session ends, so the join runs once. If several people need it every day, build it as a dbt model instead. Amazon's interview prep page for BI engineers names temp tables.",
+    "w": [
+      "The join then runs four times, once per query.",
+      "",
+      "That adds work. It does not save any.",
+      "The join still runs four times, now all at once."
+    ],
+    "s": "https://www.postgresql.org/docs/current/sql-createtable.html",
+    "from": [
+      "bi-ae:ae-sql-04"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   }
 ]);

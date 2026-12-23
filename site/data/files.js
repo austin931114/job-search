@@ -11,7 +11,8 @@ window.DATA_FILES = {
     "roles/solutions.js",
     "roles/data-ai.js",
     "roles/dc-capacity.js",
-    "roles/dc-tech.js"
+    "roles/dc-tech.js",
+    "roles/bi-ae.js"
   ],
   "interview": [
     "data/interview/linux-sources.js",
@@ -77,7 +78,16 @@ window.DATA_FILES = {
     "data/interview/db-topics-4.js",
     "data/interview/db-patterns.js",
     "data/interview/db-scenarios.js",
-    "data/interview/db-practice.js"
+    "data/interview/db-practice.js",
+    "data/interview/bi-sources.js",
+    "data/interview/bi-review.js",
+    "data/interview/bi-topics-1.js",
+    "data/interview/bi-topics-2.js",
+    "data/interview/bi-topics-3.js",
+    "data/interview/bi-topics-4.js",
+    "data/interview/bi-patterns.js",
+    "data/interview/bi-scenarios.js",
+    "data/interview/bi-practice.js"
   ],
   "questions": [
     "data/q/networking.js",
@@ -159,7 +169,14 @@ window.DATA_FILES = {
     "data/q/k8s.js",
     "data/q/pipetools.js",
     "data/q/sre.js",
-    "data/q/iac-plan.js"
+    "data/q/iac-plan.js",
+    "data/q/reconcile.js",
+    "data/q/metrics.js",
+    "data/q/dashboards.js",
+    "data/q/birounds.js",
+    "data/q/saas.js",
+    "data/q/looker.js",
+    "data/q/aidata.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
@@ -173,7 +190,8 @@ window.DATA_FILES = {
     "data/scen/sql.js",
     "data/scen/write.js",
     "data/scen/solution-rounds.js",
-    "data/scen/devops.js"
+    "data/scen/devops.js",
+    "data/scen/bi-ae.js"
   ],
   "terms": [
     "data/t/networking.js",
@@ -255,7 +273,14 @@ window.DATA_FILES = {
     "data/t/docker.js",
     "data/t/k8s.js",
     "data/t/pipetools.js",
-    "data/t/sre.js"
+    "data/t/sre.js",
+    "data/t/reconcile.js",
+    "data/t/metrics.js",
+    "data/t/dashboards.js",
+    "data/t/birounds.js",
+    "data/t/saas.js",
+    "data/t/looker.js",
+    "data/t/aidata.js"
   ],
   "guide": [
     "data/guide/support.js",
@@ -268,7 +293,8 @@ window.DATA_FILES = {
     "data/guide/support-deploy.js",
     "data/guide/support-interviews.js",
     "data/guide/solutions-rounds.js",
-    "data/guide/devops.js"
+    "data/guide/devops.js",
+    "data/guide/bi-ae.js"
   ],
   "diagrams": [
     "data/diagrams.js"

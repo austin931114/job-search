@@ -5,6 +5,8 @@
 // A guide may leave out symptoms, commands, patterns, scenarios and leadership: the part is not drawn. It may also put
 // its own words in G.labels (the keys are in say() calls below; {n} becomes the number of items) and group its sources
 // with G.sourceGroups (names in order) and g on a source.
+// A topic may hold lists, tables and code in more, and why it has its tag (why). A question may hold a longer part after its
+// short answer (detail) and its own why. With G.answerFirst, a topic starts with its spoken answer.
 (function () {
   'use strict';
   var TIERS = { more: 'More important', less: 'Less important', skip: 'Can skip' };
@@ -61,12 +63,20 @@
           return '<tr' + (imp ? ' data-imp="' + imp[i] + '"' : '') + '>' + r.map(function (c, j) { return '<td data-l="' + esc(head[j]) + '">' + c + '</td>'; }).join('') + '</tr>';
         }).join('') + '</tbody></table></div>';
     }
+    // One piece of a topic or of a longer answer: a text, a list, or an object with an optional title and a list (items),
+    // a table (head and rows) or an example (code, with an optional note).
+    function block(x) {
+      if (typeof x === 'string') return '<p>' + txt(x) + '</p>';
+      if (Array.isArray(x)) return list(x);
+      return (x.title ? '<h4>' + txt(x.title) + '</h4>' : '') + (x.items ? list(x.items) : x.head ? table(x.head, x.rows.map(function (r) { return r.map(txt); })) :
+        '<pre><code>' + esc(x.code) + '</code></pre>' + (x.note ? '<p class="small">' + txt(x.note) + '</p>' : ''));
+    }
     // A question with its spoken answer, closed until tapped.
-    function answer(x, label) {
+    function answer(x, label, why) {
       var a = paragraphs(x.a).map(function (p) { return '<p>' + txt(p).replace(/\[([^\[\]]+)\]/g, '<mark class="blank">[$1]</mark>') + '</p>'; }).join('');
-      return '<details class="model"><summary>' + (label || (x.basis === 'points' ? 'Short answer' : 'Model answer')) + ' <span class="how">about ' + seconds(x.a) + ' seconds, ' + BASIS[x.basis] + '</span></summary>' + a +
+      return '<details class="model"><summary>' + (label || (x.basis === 'points' ? 'Short answer' : 'Model answer')) + ' <span class="how">about ' + seconds(x.a) + ' seconds, ' + BASIS[x.basis] + '</span></summary>' + a + (x.detail || []).map(block).join('') +
         (x.c ? '<div class="written"><b>The commands in writing</b><ul>' + x.c.map(function (c) { return '<li>' + command(c) + '</li>'; }).join('') + '</ul></div>' : '') +
-        (x.own ? '<p class="own"><b>Add your own detail:</b> ' + txt(x.own) + '</p>' : '') + sources(x.s) + '</details>';
+        (x.own ? '<p class="own"><b>Add your own detail:</b> ' + txt(x.own) + '</p>' : '') + sources(x.s) + (why ? '<p class="srcs"><b>Why this tag:</b> ' + txt(why) + '</p>' : '') + '</details>';
     }
     function section(id, title, sub, html, links, short) {
       nav.push({ id: id, title: title, short: short || title, links: links || [] });
@@ -96,16 +106,18 @@
 
     // 3. Topics
     function topic(t) {
-      return '<article class="card item" id="t-' + t.id + '" data-imp="' + t.imp + '"><div class="ih"><h3>' + fmt(t.title) + '</h3>' + tag(t.imp) + '</div><p class="what">' + txt(t.what) + '</p>' +
+      // The likely question with its answer. It comes last, or right after the first line in a guide with levels (G.answerFirst).
+      var qa = '<h4>' + fmt(say('ask', 'Likely question')) + '</h4><p class="ask">' + fmt(t.q) + '</p>' + answer(t);
+      return '<article class="card item" id="t-' + t.id + '" data-imp="' + t.imp + '"><div class="ih"><h3>' + fmt(t.title) + '</h3>' + tag(t.imp) + '</div><p class="what">' + txt(t.what) + '</p>' + (t.why ? '<details class="why"><summary>Why this tag</summary><p>' + txt(t.why) + '</p></details>' : '') + (G.answerFirst ? qa : '') + (own.more ? '<h4>' + fmt(own.more) + '</h4>' : '') +
         (t.diagram ? '<div data-diagram="' + esc(t.diagram) + '"></div>' : '') +
         (t.table ? table(t.table.head, t.table.rows.map(function (r) { return r.map(txt); })) : '') +
-        (t.more || []).map(function (p) { return '<p>' + txt(p) + '</p>'; }).join('') +
+        (t.more || []).map(block).join('') +
         (t.ex ? '<h4>' + fmt(t.ex.label) + '</h4><pre><code>' + esc(t.ex.code) + '</code></pre>' + (t.ex.note ? '<p class="small">' + txt(t.ex.note) + '</p>' : '') : '') +
         (t.breaks && t.breaks.length ? '<h4>' + fmt(say('breaks', 'How it breaks')) + '</h4>' + list(t.breaks) : '') +
         (t.checks || t.cmds ? '<h4>' + fmt(say('checks', 'How to check it')) + '</h4>' + (t.checks ? list(t.checks) : '') + (t.cmds ? '<dl class="cmds">' + t.cmds.map(function (c) { return '<div><dt>' + command(c.c) + '</dt><dd>' + txt(c.m) + '</dd></div>'; }).join('') + '</dl>' : '') : '') +
         // Two more parts a topic may have: what they ask next, with short answers, and a deeper level that stays closed until tapped.
         (has(t.next) ? '<h4>' + fmt(say('next', 'What they ask next')) + '</h4>' + table(say('nextHead', ['If they ask', 'Say']), t.next.map(function (x) { return ['<span class="see">' + fmt(x.q) + '</span>', txt(x.a)]; }), null, 'next') : '') +
-        '<h4>' + fmt(say('ask', 'Likely question')) + '</h4><p class="ask">' + fmt(t.q) + '</p>' + answer(t) +
+        (G.answerFirst ? '' : qa) +
         (has(t.deep) ? '<details class="model deep"><summary>' + fmt(say('deep', 'Go deeper')) + ' <span class="how">' + t.deep.length + (t.deep.length === 1 ? ' point' : ' points') + '</span></summary>' + list(t.deep) + '</details>' : '') + '</article>';
     }
     function inGroup(items, id) { return items.filter(function (x) { return x.group === id; }); }
@@ -133,7 +145,7 @@
 
     // 5. Patterns
     function question(q, i) {
-      return '<li class="item" id="' + q.id + '" data-imp="' + q.imp + '"><div class="ih"><p class="ask"><span class="n">' + (i + 1) + '.</span> ' + fmt(q.q) + '</p>' + tag(q.imp) + '</div>' + answer(q) + '</li>';
+      return '<li class="item" id="' + q.id + '" data-imp="' + q.imp + '"><div class="ih"><p class="ask"><span class="n">' + (i + 1) + '.</span> ' + fmt(q.q) + '</p>' + tag(q.imp) + '</div>' + answer(q, null, q.why) + '</li>';
     }
     if (has(G.patterns)) section('patterns', say('patterns', 'Three question patterns'), say('patternsSub', 'Most hard questions follow one of these. Learn the frame, then practice the questions.'),
       G.patterns.map(function (p) {

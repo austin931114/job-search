@@ -42,6 +42,11 @@
 /* What they ask next: the question, and what to say. */
 .next td:nth-child(1) { width: 38%; }
 
+/* Why a topic has its tag: small, and closed until tapped. */
+.iv .why { margin: 0.1rem 0 0.7rem; font-size: 0.9375rem; color: var(--muted); }
+.iv .why > summary { font-weight: 500; }
+.iv .why > p { margin: 0.35rem 0 0.4rem 0.95rem; }
+
 /* Commands inside a topic: the command, and below it what the result means. */
 .cmds { margin: 0.4rem 0; }
 .cmds > div { padding: 0.55rem 0; border-top: 1px solid var(--hair); }

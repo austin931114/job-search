@@ -19,11 +19,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:coalesce"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "inner-join",
@@ -51,7 +55,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "solutions",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:inner-join",
@@ -66,7 +71,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "`LEFT JOIN` keeps every row of the left table, matched or not, and fills the missing right-side columns with `NULL`.",
         "test": "Rows missing after a join usually mean an inner join was used where an outer join was needed. `INNER JOIN` and a plain `JOIN` are the same."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "left-join",
@@ -102,7 +110,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions",
       "support",
       "analyst",
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:left-join",
@@ -136,7 +145,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "FULL JOIN also keeps unmatched right rows; INNER JOIN keeps only matches.",
         "test": "Move right-table filters into ON when unmatched left rows must stay."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "one-to-many-join",
@@ -160,11 +172,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:one-to-many-join"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "count-star",
@@ -193,7 +209,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "solutions",
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:count-star",
@@ -209,7 +226,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "`COUNT(CASE WHEN x THEN 1 ELSE 0 END)` counts every row, because 0 is not NULL.",
         "test": "Wrap a SUM after a LEFT JOIN in COALESCE when zero is expected."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "group-by",
@@ -242,7 +262,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions",
       "support",
       "analyst",
-      "dc-capacity"
+      "dc-capacity",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:group-by",
@@ -276,7 +297,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "A window function aggregates without collapsing rows.",
         "test": "Say which filter runs first."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "having",
@@ -310,7 +334,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions",
       "support",
       "analyst",
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:having",
@@ -344,7 +369,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "`WHERE amount > 100` filters individual payments, which is a different question.",
         "test": "Put row filters in WHERE, so fewer rows reach GROUP BY, and aggregate filters in HAVING."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "window-function",
@@ -382,10 +410,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst",
       "data-ai",
       "dc-capacity",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "bi-ae": "more"
     },
     "from": [
       "solutions-prep:window-function",
@@ -449,7 +479,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "solutions",
       "analyst",
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:row-number",
@@ -474,7 +505,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "RANK repeats numbers on ties and leaves gaps; DENSE_RANK repeats without gaps.",
         "test": "Use ROW_NUMBER for exactly one row per key, RANK when ties should all be kept."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "cte",
@@ -501,7 +535,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "solutions",
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:cte",
@@ -516,7 +551,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "A subquery does the same job inline. A CTE is easier to read and to explain step by step.",
         "test": "In a live exercise, build the query one CTE at a time and check each result."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "union-all",
@@ -546,7 +584,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "solutions",
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:union-all",
@@ -562,7 +601,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "UNION ALL does no duplicate removal, so it is the default choice when inputs cannot overlap or duplicates are wanted.",
         "test": "Use UNION ALL unless you need duplicates removed, and say why."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "timestamptz",
@@ -586,11 +628,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:timestamptz"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "explain",
@@ -620,7 +666,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "solutions",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "from": [
       "solutions-prep:explain",
@@ -635,7 +682,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "ex": "`EXPLAIN SELECT * FROM orders WHERE customer_id = 42;` on PostgreSQL shows `Seq Scan on orders`. After an index is added, the plan shows `Index Scan using` that index.",
         "test": "First step for one slow query: read its plan with `EXPLAIN`. A sequential scan of a large table for a filter that returns few rows points to a missing index."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "data-migration-validation",
@@ -717,11 +767,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-partition-by"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "sql-window-frame",
@@ -747,11 +801,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-window-frame"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sql-rows-frame",
@@ -776,11 +834,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-rows-frame"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sql-range-frame",
@@ -808,11 +870,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-range-frame"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sql-rank",
@@ -837,11 +903,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-rank"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dense-rank",
@@ -865,11 +935,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dense-rank"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "sql-ntile",
@@ -892,11 +966,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-ntile"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "skip"
+    }
   },
   {
     "id": "sql-lag-lead",
@@ -929,7 +1007,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "data-ai",
       "analyst",
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-lag-lead",
@@ -953,7 +1032,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "ex": "`amount - LAG(amount) OVER (PARTITION BY customer_id ORDER BY month)` gives each month's change; the first month is NULL.",
         "test": "Mention the NULL on the first row of each partition, and pass a default such as 0 if the report needs one."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "sql-last-value",
@@ -978,11 +1060,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-last-value"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sql-qualify",
@@ -1006,11 +1092,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-qualify"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sql-logical-order",
@@ -1036,11 +1126,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-logical-order"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "sql-anti-join",
@@ -1067,11 +1161,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-anti-join"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "sql-semi-join",
@@ -1095,11 +1193,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-semi-join"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "join-fan-out",
@@ -1127,10 +1229,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "data-ai",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "bi-ae": "more"
     },
     "from": [
       "data-ai-prep:join-fan-out"
@@ -1159,11 +1263,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:three-valued-logic"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "sql-coalesce",
@@ -1186,11 +1294,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-coalesce"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "sql-null-ordering",
@@ -1215,11 +1327,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-null-ordering"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "conditional-aggregation",
@@ -1245,11 +1361,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:conditional-aggregation"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "gaps-and-islands",
@@ -1275,11 +1395,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:gaps-and-islands"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sql-recursive-cte",
@@ -1304,10 +1428,113 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sql"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:sql-recursive-cte"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "skip"
+    }
+  },
+  {
+    "id": "full-outer-join",
+    "term": "Full outer join",
+    "full": "",
+    "topic": "sql",
+    "match": [
+      "full outer join",
+      "full join",
+      "FULL OUTER JOIN",
+      "FULL JOIN"
+    ],
+    "short": "A join that keeps every row from both tables and fills the missing side with nulls.",
+    "more": "It is the natural start for comparing two systems. Three lists come out of it: only left, only right, and in both.",
+    "ex": "Filter on `a.id IS NULL OR b.id IS NULL` to see the rows that one system lacks.",
+    "vs": "A left join keeps the matched rows and the left table's unmatched rows. It drops the right table's unmatched rows.",
+    "test": "Total each side to one row per ID first. Otherwise the comparison itself repeats rows.",
+    "see": [
+      "left-join",
+      "sql-anti-join",
+      "reconciliation"
+    ],
+    "topics": [
+      "sql",
+      "reconcile"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-full-outer-join"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "composite-key",
+    "term": "Composite key",
+    "full": "",
+    "topic": "sql",
+    "match": [
+      "composite key",
+      "composite keys"
+    ],
+    "short": "A key made of two or more columns together.",
+    "more": "Each column may repeat. The combination may not.",
+    "ex": "In a table of fees: `session_id` and `fee_type`.",
+    "vs": "A surrogate key is one made-up column that stands in for them.",
+    "test": "Prove it with `GROUP BY` on both columns and `HAVING COUNT(*) > 1`.",
+    "see": [
+      "surrogate-key",
+      "fact-grain"
+    ],
+    "topics": [
+      "sql",
+      "modeling"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-composite-key"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "temp-table",
+    "term": "Temporary table",
+    "full": "",
+    "topic": "sql",
+    "match": [
+      "temporary table",
+      "temporary tables",
+      "temp table",
+      "temp tables"
+    ],
+    "short": "A table that lasts until your session ends.",
+    "more": "Useful when several queries need the same heavy step.",
+    "ex": "`CREATE TEMP TABLE session_fees AS SELECT ...`, then read it four times.",
+    "vs": "A CTE lives inside one query. A dbt table stays for everyone.",
+    "test": "Amazon's interview prep page for BI engineers names temp tables.",
+    "see": [
+      "cte"
+    ],
+    "topics": [
+      "sql"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-temp-table"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   }
 ]);

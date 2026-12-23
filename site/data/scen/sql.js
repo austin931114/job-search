@@ -5,7 +5,8 @@ window.SCEN = (window.SCEN || []).concat([
     "type": "sql",
     "roles": [
       "analyst",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "topics": [
       "sql",
@@ -51,14 +52,18 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/tutorial-agg.html",
     "from": [
       "analyst-prep:q01"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "ana-q02",
     "type": "sql",
     "roles": [
       "analyst",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "topics": [
       "sql",
@@ -99,7 +104,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/functions-subquery.html",
     "from": [
       "analyst-prep:q02"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "ana-q03",
@@ -152,7 +160,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "ana-q04",
     "type": "sql",
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "topics": [
       "sql"
@@ -193,7 +202,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/functions-window.html",
     "from": [
       "analyst-prep:q04"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "ana-q05",
@@ -292,7 +304,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "dai-sql-s01",
     "type": "sql",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "sql"
@@ -315,13 +328,17 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
     "from": [
       "data-ai-prep:sql-s01"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dai-sql-s02",
     "type": "sql",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "sql"
@@ -344,13 +361,17 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/functions-window.html",
     "from": [
       "data-ai-prep:sql-s02"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dai-sql-s03",
     "type": "sql",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "sql"
@@ -373,14 +394,18 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/functions-window.html",
     "from": [
       "data-ai-prep:sql-s03"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dai-sql-s04",
     "type": "sql",
     "roles": [
       "data-ai",
-      "support"
+      "support",
+      "bi-ae"
     ],
     "topics": [
       "sql",
@@ -404,13 +429,17 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/tutorial-window.html",
     "from": [
       "data-ai-prep:sql-s04"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dai-sql-s05",
     "type": "sql",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "sql"
@@ -434,13 +463,17 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/sql-expressions.html",
     "from": [
       "data-ai-prep:sql-s05"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dai-sql-s06",
     "type": "sql",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "sql"
@@ -464,13 +497,17 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/sql-expressions.html",
     "from": [
       "data-ai-prep:sql-s06"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dai-sql-s07",
     "type": "sql",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "sql"
@@ -494,7 +531,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/functions-subquery.html",
     "from": [
       "data-ai-prep:sql-s07"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sup-db-s1",

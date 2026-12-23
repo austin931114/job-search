@@ -28,7 +28,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "data-ai",
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:star-schema",
@@ -43,7 +44,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "A single wide flat table is simpler but slower and harder to filter correctly in Power BI.",
         "test": "Microsoft's Power BI guidance recommends a star schema."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dimensional-four-step",
@@ -69,11 +73,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dimensional-four-step"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "fact-grain",
@@ -105,7 +113,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "data-ai",
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:fact-grain",
@@ -121,7 +130,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "Two tables of different grain joined on a repeated key produce duplicated totals.",
         "test": "State the grain of each table before writing a join."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "transaction-fact-table",
@@ -146,11 +158,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:transaction-fact-table"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "periodic-snapshot-fact",
@@ -176,11 +192,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:periodic-snapshot-fact"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "accumulating-snapshot-fact",
@@ -206,11 +226,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:accumulating-snapshot-fact"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "factless-fact-table",
@@ -236,11 +260,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:factless-fact-table"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "additive-fact",
@@ -267,11 +295,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:additive-fact"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "semi-additive-fact",
@@ -298,11 +330,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:semi-additive-fact"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "non-additive-fact",
@@ -329,11 +365,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:non-additive-fact"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "surrogate-key",
@@ -358,11 +398,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:surrogate-key"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "natural-key",
@@ -389,11 +433,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:natural-key"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "date-dimension",
@@ -419,11 +467,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:date-dimension"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "degenerate-dimension",
@@ -448,11 +500,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:degenerate-dimension"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "junk-dimension",
@@ -478,11 +534,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:junk-dimension"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "skip"
+    }
   },
   {
     "id": "role-playing-dimension",
@@ -508,11 +568,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:role-playing-dimension"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "conformed-dimension",
@@ -537,11 +601,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:conformed-dimension"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "bus-matrix",
@@ -566,11 +634,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:bus-matrix"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "snowflake-dimension",
@@ -597,11 +669,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:snowflake-dimension"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "bridge-table",
@@ -628,11 +704,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:bridge-table"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "slowly-changing-dimension",
@@ -665,7 +745,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "data-ai",
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:slowly-changing-dimension",
@@ -681,7 +762,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "Type 1 is simpler but rewrites history.",
         "test": "Ask whether reports must show the value as of the transaction date."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "scd-type-2",
@@ -708,11 +792,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:scd-type-2"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "late-arriving-fact",
@@ -739,11 +827,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:late-arriving-fact"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "snapshot-type-2-columns",
@@ -769,10 +861,171 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "modeling"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:snapshot-type-2-columns"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "scd-type-1",
+    "term": "SCD type 1",
+    "full": "Slowly changing dimension type 1",
+    "topic": "modeling",
+    "match": [
+      "type 1"
+    ],
+    "local": true,
+    "short": "Overwrite the old value. No history is kept.",
+    "more": "Right for corrections, such as a misspelled name. It also changes how old reports look.",
+    "ex": "A customer moves from West to Central, and last year's sales move with them.",
+    "vs": "Type 2 adds a new row and keeps the old one.",
+    "test": "Ask: when this column changes, should old reports change too?",
+    "see": [
+      "scd-type-2",
+      "slowly-changing-dimension",
+      "as-reported-restated"
+    ],
+    "topics": [
+      "modeling",
+      "reconcile"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-scd-type-1"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "scd-type-3",
+    "term": "SCD type 3",
+    "full": "Slowly changing dimension type 3",
+    "topic": "modeling",
+    "match": [
+      "type 3"
+    ],
+    "local": true,
+    "short": "Keep the old value in an extra column next to the new one.",
+    "more": "It usually holds one step of history, because every further step needs another column. Kimball calls it infrequent.",
+    "ex": "Columns `region` and `previous_region`, after a planned change of sales regions.",
+    "vs": "Type 2 keeps every step, in rows.",
+    "test": "Use it when people want old and new side by side for one planned change.",
+    "see": [
+      "scd-type-2",
+      "slowly-changing-dimension"
+    ],
+    "topics": [
+      "modeling"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-scd-type-3"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "half-open-range",
+    "term": "Half-open range",
+    "full": "",
+    "topic": "modeling",
+    "match": [
+      "half-open",
+      "half-open range"
+    ],
+    "short": "A date range that includes the start and leaves out the end.",
+    "more": "Each moment then falls into exactly one version or one month.",
+    "ex": "`d >= valid_from AND (d < valid_to OR valid_to IS NULL)`",
+    "vs": "`BETWEEN` includes both ends, so a change day that is in both rows matches two versions.",
+    "test": "Use it for months on a timestamp, and for type 2 joins when the old row ends on the day the new one starts. If it ends the day before, include the end.",
+    "see": [
+      "scd-type-2"
+    ],
+    "topics": [
+      "modeling",
+      "sql"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-half-open-range"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "drill-across",
+    "term": "Drilling across",
+    "full": "",
+    "topic": "modeling",
+    "match": [
+      "drill across",
+      "drilling across"
+    ],
+    "short": "Comparing two fact tables by totaling each one first, then joining the totals.",
+    "more": "It works only when both facts share the same dimension, such as station.",
+    "ex": "Sessions per station and tickets per station, joined on the station.",
+    "vs": "Joining the two fact tables directly pairs every row with every other row.",
+    "test": "Total first, join second.",
+    "see": [
+      "conformed-dimension",
+      "join-fan-out"
+    ],
+    "topics": [
+      "modeling"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-drill-across"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "wide-table",
+    "term": "One wide table",
+    "full": "",
+    "topic": "modeling",
+    "match": [
+      "wide table",
+      "wide tables",
+      "one big table"
+    ],
+    "short": "One table with everything a report needs already joined in.",
+    "more": "Easy to read and fast for one purpose. It has one grain, and descriptions are copied onto every row.",
+    "ex": "One row per session, with the station's name, city and number of ports.",
+    "vs": "A star keeps each description once, in its dimension.",
+    "test": "Say that you keep the star as the base and build wide tables from it.",
+    "see": [
+      "star-schema"
+    ],
+    "topics": [
+      "modeling"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-wide-table"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   }
 ]);

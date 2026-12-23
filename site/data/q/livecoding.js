@@ -152,13 +152,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "lc-05",
     "t": "livecoding",
     "topics": [
-      "livecoding"
+      "livecoding",
+      "python"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "bi-ae": "more"
     },
     "q": "These four addresses belong to two people. What does the last line print, and how do you fix it?",
     "x": "emails = [\"ana@shop.example\", \"Ana@shop.example\",\n          \"ana@shop.example \", \"li@shop.example\"]\nprint(len(set(emails)))",
@@ -187,13 +190,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "lc-06",
     "t": "livecoding",
     "topics": [
-      "livecoding"
+      "livecoding",
+      "python"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "bi-ae": "less"
     },
     "q": "An invoice tool compares totals like this, and some correct invoices are refused. What does the line print, and what do you use for money?",
     "x": "print(0.10 + 0.20 == 0.30)",
@@ -222,13 +228,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "lc-07",
     "t": "livecoding",
     "topics": [
-      "livecoding"
+      "livecoding",
+      "python"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "bi-ae": "more"
     },
     "q": "The customer asks for the average order in both stores together. The code says 30. What is the right answer?",
     "x": "Store A: 100 orders, 10 dollars on average\nStore B:  10 orders, 50 dollars on average\n\nfrom statistics import fmean\nprint(fmean([10, 50]))     # 30.0",
@@ -330,15 +339,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "lc-10",
     "t": "livecoding",
     "topics": [
-      "livecoding"
+      "livecoding",
+      "python"
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "more"
+      "devops": "more",
+      "bi-ae": "less"
     },
     "q": "This function returns the hour with the most orders. Which two inputs are the most useful tests? Choose two.",
     "x": "from collections import Counter\n\ndef busiest(hours):\n    return Counter(hours).most_common(1)[0][0]",
@@ -368,15 +380,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "lc-11",
     "t": "livecoding",
     "topics": [
-      "livecoding"
+      "livecoding",
+      "aidata"
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "less"
+      "devops": "less",
+      "bi-ae": "less"
     },
     "q": "In this round you may use an AI assistant. It writes 60 lines, and your one example passes. What next?",
     "o": [
@@ -440,15 +455,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "lc-13",
     "t": "livecoding",
     "topics": [
-      "livecoding"
+      "livecoding",
+      "python"
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
       "solutions": "less",
-      "devops": "more"
+      "devops": "more",
+      "bi-ae": "less"
     },
     "q": "You must find the customer for each of 200,000 orders. There are 10,000 customers. Your first version has a loop inside a loop. What is the usual fix?",
     "o": [

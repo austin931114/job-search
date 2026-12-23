@@ -218,13 +218,17 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sef-b03",
     "type": "debug",
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "topics": [
-      "livecoding"
+      "livecoding",
+      "pipelines",
+      "python"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "bi-ae": "less"
     },
     "title": "The job is green, and 307 orders are missing",
     "area": "A job that hides its errors",
@@ -723,13 +727,16 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sef-m02",
     "type": "mc",
     "roles": [
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "topics": [
-      "cs"
+      "cs",
+      "reconcile"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "bi-ae": "more"
     },
     "title": "The trial load does not add up",
     "scenario": "You move a customer's list from their old system to yours. This is the result of the trial load. The customer asks: \"Can we load the real data tonight?\"\n\nCustomers in the old system: 12,480\nCustomers in the new system: 12,266\nRejected: 214 (180 have no postal code, 34 have an ID that is used twice)\nOpen balances, old system: $1,904,300\nOpen balances, new system: $1,871,050",

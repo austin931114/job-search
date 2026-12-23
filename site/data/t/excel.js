@@ -21,11 +21,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "excel"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:index-match"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "absolute-reference",
@@ -44,10 +48,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "excel"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "analyst-prep:absolute-reference"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   }
 ]);

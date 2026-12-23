@@ -11,7 +11,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "analyst",
-      "dc-capacity"
+      "dc-capacity",
+      "bi-ae"
     ],
     "q": "A formula `=VLOOKUP(A2, Products!A:C, 3)` returns a price for product IDs that do not exist in the list. Why?",
     "o": [
@@ -34,7 +35,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "analyst-prep:ex-01",
       "datacenter-ops-prep:an-03"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "ex-02",
@@ -43,7 +47,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "excel"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "The ID you search by is in column D, and the name you need is in column B, to its left. Which function handles this directly?",
     "o": [
@@ -65,7 +70,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://support.microsoft.com/en-us/excel/functions/xlookup-function",
     "from": [
       "analyst-prep:ex-02"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "ex-04",
@@ -74,7 +82,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "excel"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "Cell E1 holds a tax rate. You write `=B2*E1` in C2 and fill it down to C100. Rows below 2 show 0. What is the fix?",
     "o": [
@@ -96,7 +105,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://support.microsoft.com/en-us/excel/switch-between-relative-absolute-and-mixed-references",
     "from": [
       "analyst-prep:ex-04"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "ex-05",
@@ -105,7 +117,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "excel"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "In `=INDEX(B2:B200, MATCH(G1, D2:D200, 0))`, what does the 0 do?",
     "o": [
@@ -127,7 +140,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://support.microsoft.com/en-us/excel/functions/match-function",
     "from": [
       "analyst-prep:ex-05"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "ex-06",
@@ -136,7 +152,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "excel"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "A lookup of customer names returns #N/A for rows that look identical on screen. A check with `=LEN(A2)` shows 9 for \"Acme Corp\", which has 9 characters, and 10 in the other table. What is the likely cause and fix?",
     "o": [
@@ -158,7 +175,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://support.microsoft.com/en-us/excel/functions/trim-function",
     "from": [
       "analyst-prep:ex-06"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "ex-07",
@@ -167,7 +187,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "excel"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "A PivotTable shows sales by region. You want each region as a share of all sales. What is the quickest way?",
     "o": [
@@ -189,7 +210,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://support.microsoft.com/en-us/excel/show-different-calculations-in-pivottable-value-fields",
     "from": [
       "analyst-prep:ex-07"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "ex-08",
@@ -198,7 +222,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "excel"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "Which formula returns the list of distinct customer IDs in A2:A1000 as a spilled range in current Excel?",
     "o": [
@@ -220,6 +245,77 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://support.microsoft.com/en-us/excel/functions/unique-function",
     "from": [
       "analyst-prep:ex-08"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "ae-ex-01",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "`XLOOKUP` finds a station's city by ID. The station list holds ID S2 twice, with two different cities. What happens?",
+    "o": [
+      "It returns the first match, with no warning",
+      "It returns an error",
+      "It returns both cities",
+      "It returns the newest of the two cities, by date"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A repeated ID gives you one answer, and it may be the wrong one. Check first with `COUNTIF`, or remove the repeats. In SQL the same mistake shows up as extra rows. In Excel it stays hidden.",
+    "w": [
+      "",
+      "It returns an error only when nothing matches.",
+      "It returns one match.",
+      "It does not know which one is newer."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+    "from": [
+      "bi-ae:ae-ex-01"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "ae-ex-02",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "Every month you clean the same export: delete two columns, fix the dates, remove test rows. What saves the most time and mistakes?",
+    "o": [
+      "A written checklist for doing it by hand",
+      "A second person who repeats the work",
+      "Copying last month's formulas into the new file and checking the totals",
+      "Power Query steps that you refresh with the new file"
+    ],
+    "a": [
+      3
+    ],
+    "e": "Power Query records the steps once and runs them again on each new file, in the same order. You can also read the list of steps, so someone else can check them.",
+    "w": [
+      "Better than nothing, but a step still gets skipped sooner or later.",
+      "That doubles the time.",
+      "Ranges move, and nobody notices when a formula covers too few rows.",
+      ""
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/about-power-query-in-excel",
+    "from": [
+      "bi-ae:ae-ex-02"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   }
 ]);

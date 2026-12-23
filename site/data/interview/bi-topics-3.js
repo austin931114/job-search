@@ -1,0 +1,355 @@
+// BI and analytics engineering interview guide, part 5: Power BI, Tableau, Looker and dashboards.
+// why: the evidence behind the tag. more: level 2. deep: level 3. In more, an item is a text, a list, a table or a code block.
+(function () {
+  var G = window.INTERVIEW.bi;
+  G.topics = (G.topics || []).concat([
+    { id: "powerbi", group: "tools", imp: "more", title: "Power BI: data models and DAX",
+      why: "The tag is for BI titles. Only a third of analytics engineer postings name Power BI. Power BI is in 18 of 25 BI postings and 7 of 21 analytics engineer postings. DAX is in 12 of 25 and 2 of 21 (our count). DAX depends on the title: a larger count has it in 78% of Power BI developer ads and 20% of BI analyst ads. [[b-skill-pbi b-skill-bia]] So the DAX questions below are tagged for roles that name Power BI. Power BI developers report questions on running totals, share of total, filter functions, row-level security and storage modes, [[c-deloitte-pbi]] and one forum post describes a 20-minute live build [[c-fabric]] (candidate reports only). No employer guide was found that describes a Power BI test.",
+      what: "Build a star. Do cleanup before the model. Use measures for the math.",
+      more: [
+        { title: "Functions to know cold",
+          head: ["Function", "What it does"],
+          rows: [
+            [
+              "`SUM` and `SUMX`",
+              "`SUM` adds a column. `SUMX` works out a formula on each row, then adds. [[dax-sumx]]"
+            ],
+            [
+              "`CALCULATE`",
+              "Adds a filter. If the column is already filtered, the new filter replaces the old one. [[dax-calc]]"
+            ],
+            ["`REMOVEFILTERS`", "Clears filters from a column or table inside `CALCULATE`. [[dax-calc]]"],
+            ["`ALL`, `ALLEXCEPT`", "Ignore all filters on a table, or all but the columns you name. [[dax-all]]"],
+            [
+              "`ALLSELECTED`",
+              "Ignores filters inside the visual, keeps the ones the user picked outside it. [[dax-allsel]]"
+            ],
+            ["`DIVIDE`", "Divides, and returns blank when the bottom is zero. [[dax-divide]]"],
+            ["`RELATED`", "Fetches a value from the \"one\" side for the current row. [[dax-related]]"],
+            [
+              "`TOTALYTD`, `SAMEPERIODLASTYEAR`",
+              "Year to date, and the same dates one year back. [[dax-ytd dax-sply]]"
+            ]
+          ] },
+        { title: "Three measures: a total, last year, and growth",
+          code: "Revenue = SUM ( Sales[Amount] )\n\nRevenue last year =\nCALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )\n\nRevenue growth % =\nVAR LastYear = [Revenue last year]\nRETURN DIVIDE ( [Revenue] - LastYear, LastYear )" },
+        { title: "Choosing a storage mode",
+          head: ["Mode", "Good for", "Limits"],
+          rows: [
+            ["Import (default)", "Speed [[pbi-modes]]", "Only as fresh as the last refresh [[pbi-modes]]"],
+            [
+              "DirectQuery",
+              "Very large or near-live data",
+              "Depends on the source's speed; 1 million rows and 225 seconds per query [[pbi-refresh]]"
+            ],
+            ["Direct Lake", "Large tables in Microsoft Fabric", "Needs Fabric capacity [[pbi-lake]]"]
+          ] },
+        "DAX was not run for this guide. The formulas are checked against Microsoft's documentation."
+      ],
+      breaks: [
+        "**\"Calculated columns for everything.\"** The model grows and ratios break.",
+        "**\"Turn on both-way filters until it works.\"** Fix the model instead.",
+        "**\"`ALL()` for a share of total.\"** With nothing in the brackets, it clears every filter, including the date. [[dax-all]]",
+        "**\"RLS protects the data from everyone.\"** Workspace editors still see it all.",
+        "**\"I would add a calculated column\"** to repair a wrong total. The fault is in the measure, so fix it there. A recruiter's guide counts this answer against you [[k-pbi]] (blog only).",
+        "**\"Buy more capacity\"** for a slow page, before you measure it [[k-pbi]] (blog only)."
+      ],
+      checks: [
+        "**Semantic model:** The tables, relationships and measures behind a report.",
+        "**Measure:** A DAX formula worked out when someone views the report. [[pbi-star]]",
+        "**Calculated column:** A DAX formula worked out for each row. In Import mode the result is stored in the model. [[pbi-calccol]]",
+        "**Filter context:** The filters in force when a measure is worked out: slicers, row labels, other visuals.",
+        "**Row context:** \"The current row\" while a formula goes row by row. [[dax-over]]",
+        "`CALCULATE`: Works out an expression after changing the filters. [[dax-calc]]",
+        "**Import and DirectQuery:** Import keeps a copy in memory. DirectQuery asks the source each time. [[pbi-modes]]",
+        "**Row-level security (RLS):** Rules that limit which rows a viewer sees. [[pbi-rls]]"
+      ],
+      next: [
+        { q: "Why avoid two-way filters?",
+          a: "They can slow the model and confuse people. If one measure needs it, use `CROSSFILTER` there. [[pbi-bidi]]" },
+        { q: "Order date and ship date?",
+          a: "Only one link between two tables can be active. Use `USERELATIONSHIP` in a measure, or a second date table. [[pbi-rel]]" }
+      ],
+      q: "How do you build a Power BI model?",
+      a: "I build a star schema first: facts in the middle, dimensions around them, one-to-many links, and filters flowing one way from dimension to fact. I add a proper date table. I do the cleanup upstream, in the warehouse or in Power Query, and use DAX for measures. A measure is worked out when someone looks at the report, using whatever filters are on at that moment. That is called filter context, and it is the main idea in DAX. CALCULATE changes those filters. So a share of total is the sales I can see, divided by the same sales with one filter removed. I use Import mode unless the data is too big or has to be close to live. I put row-level security on a dimension and test it with View As. If a page is slow, I open Performance Analyzer before I change anything.",
+      basis: "know",
+      s: "pbi-star pbi-bidi dax-calc pbi-modes pbi-rls2 pbi-perf",
+      deep: [
+        "**Context transition.** `CALCULATE` turns the current row into a filter. A measure used inside `SUMX` does this automatically. [[dax-calc]]",
+        "**Variables** are worked out once. In Microsoft's example, that cut the query time by about half. [[dax-vars]]",
+        "**Date table rules:** unique dates, no blanks, no gaps, full years. Mark it as a date table for classic time intelligence, the kind used above. Microsoft now recommends the newer calendar-based kind, which mostly does not need the mark. [[pbi-date]]",
+        "**Size.** Imported data can shrink about 10 times. Shared capacity holds models up to 1 GB. Remove columns first, build columns in Power Query, and turn off auto date/time. [[pbi-size]]",
+        "**Refresh limits.** 8 scheduled refreshes a day on shared capacity and 48 on Premium or Fabric. A refresh must finish in 2 hours on shared and 5 hours on Premium. [[pbi-refresh]]",
+        "**Incremental refresh** uses two parameters named exactly `RangeStart` and `RangeEnd`. [[pbi-incr]]",
+        "**RLS applies only to Viewers.** Workspace Admins, Members and Contributors see everything. [[pbi-rls]] Put the rule on a dimension. That is often faster than a rule on the fact table, and the relationship carries it to the facts. It travels only along active relationships. [[pbi-rls2]]",
+        "**One rule for everyone:** `[UserEmail] = USERPRINCIPALNAME()`. [[pbi-rls]]",
+        "**PL-300 exam weights since April 20, 2026:** prepare data 25 to 30%, model 25 to 30%, visualize 25 to 30%, manage and secure 15 to 20%. Passing is 700. [[pl300]]"
+      ] },
+    { id: "service", group: "tools", imp: "less", title: "Power BI service, Power Query and Excel",
+      why: "Move it to More important if the title says Power BI. Power Query is in 9 of 25 BI postings, the Power BI service in 6, and row-level security in 5 (our count). None of the 21 analytics engineer postings ask for them. Woolpert wants someone who \"Administers the Power BI service (workspaces, deployment pipelines, row-level security, refresh schedules)\". [[j-woolpert]] In a vendor's count of 68 Power BI interviews, slow reports came up in at least six, row-level security in at least five, and gateways in three. [[v-ma-pbi]] Microsoft Fabric is in six BI postings. Excel is asked for in four. Older Microsoft tools are rare: SSIS and SSAS in three postings each, and SSRS in one (our count).",
+      what: "You build in Desktop. People use the service. Know how a report gets from one to the other safely, and what to check when it does not refresh.",
+      more: [
+        "Models and DAX have their own topic. This one is about getting data in, and getting reports out to people.",
+        { title: "The service, piece by piece",
+          head: ["Piece", "Know this"],
+          rows: [
+            [
+              "Workspace roles",
+              "Admin, Member, Contributor and Viewer. Row-level security limits only Viewers [[pbi-rls]]"
+            ],
+            ["Apps", "One app can show different content to up to 25 groups of people [[pbi-apps]]"],
+            ["Gateways", "Standard mode is shared by many people. Personal mode serves one [[pbi-gate]]"],
+            ["Pipelines", "2 to 10 stages. The default is three: development, test, production [[pbi-deploy]]"],
+            ["Trust badges", "Promoted, Certified and Master data [[pbi-endorse]]"],
+            ["Usage report", "Covers the last 30 days. You need edit access to open it [[pbi-usage]]"]
+          ] },
+        { title: "Power Query in practice",
+          items: [
+            "A **merge** is a join. An **append** stacks tables, like `UNION ALL`.",
+            "Filter rows and remove columns in the first steps. A database can then do that work for you. [[pq-fold]]",
+            "CSV and Excel files cannot fold, because there is no database behind them. [[pq-fold]]",
+            "To check folding, right-click a step and look for \"View Native Query\". If your source normally offers it and it is grayed out, that step stopped the folding. [[pq-examples]]"
+          ] },
+        { title: "Excel tasks worth having ready (task list is our advice)",
+          head: ["Task", "Use"],
+          rows: [
+            [
+              "Fetch a value from another table",
+              "`=XLOOKUP(A2, Stations[ID], Stations[City], \"not found\")` [[xl-xlookup]]"
+            ],
+            [
+              "Total for one city and one month",
+              "`=SUMIFS(Fees[Amount], Fees[City], \"Reston\", Fees[Date], \">=\"&DATE(2026,11,1), Fees[Date], \"<\"&DATE(2026,12,1))` [[xl-sumifs]]"
+            ],
+            ["Find repeated IDs", "`=COUNTIF(A:A, A2) > 1`"],
+            ["Summarize by group", "A PivotTable"],
+            ["Repeat the same cleanup each month", "Power Query, not copy and paste"]
+          ] },
+        { title: "Moving a report from Tableau or an older tool",
+          items: [
+            "List the reports, and who opens each one. Drop the ones nobody uses.",
+            "Build the star model first, then the pages. Do not copy every chart.",
+            "Compare the old and new numbers for the same dates and filters, and explain every difference. Microsoft says it is more common than you might think to find the mistake in the old report. [[pbi-migrate]]",
+            "Check three more things: security, what people click, and speed. Most reports should show their charts in under 10 seconds. [[pbi-migrate]]",
+            "Run both for a short time. Tell people the end date, then turn the old one off."
+          ] },
+        "The points without a link are our advice."
+      ],
+      breaks: [
+        "**\"I share the workspace with everyone.\"** Editors see every row, and anyone can change the report by accident.",
+        "**\"I publish straight to production.\"** Test the numbers and the security first.",
+        "**\"Power Query or DAX, it does not matter.\"** Clean and join in Power Query or earlier. Use DAX for measures.",
+        "**\"The refresh is green, so the data is right.\"** It only means that the load finished."
+      ],
+      checks: [
+        "**Power BI Desktop:** The app on your computer where you build the model and the report.",
+        "**Power BI service:** The website where reports are shared, refreshed and secured.",
+        "**Workspace:** A shared folder in the service where a team keeps its reports and models.",
+        "**App:** A tidy bundle of reports, published from a workspace for readers.",
+        "**Gateway:** A program that lets the service reach data inside your company's network. [[pbi-gate]]",
+        "**Deployment pipeline:** Moves content from development to test to production. [[pbi-deploy]]",
+        "**Power Query:** The cleanup tool in Power BI and Excel. Its language is called M.",
+        "**Query folding:** Power Query hands your steps to the database, which does the work. [[pq-fold]]",
+        "**Microsoft Fabric:** Microsoft's wider data platform. Power BI is one part of it. [[fabric]]",
+        "**OneLake:** Fabric's shared storage: one copy of the data that every tool can read. [[onelake]]"
+      ],
+      next: [
+        { q: "The refresh is slow.",
+          a: "Check folding first, then remove columns, then load only recent data (**Power BI**)." },
+        { q: "Two teams need the same measures.",
+          a: "Build one shared model, and let both teams connect their reports to it." },
+        { q: "Who should be able to edit?", a: "As few people as possible. Everyone else gets the app." }
+      ],
+      q: "How do you get a report from your laptop to the whole company?",
+      a: "I build the model and the report in Power BI Desktop and save it as a project, so the files can go in Git. I publish to a development workspace first. A deployment pipeline then moves it to test, and later to production. The data refreshes on a schedule. If the source sits inside our own network, the refresh goes through a gateway. I set row-level security in the model, and I give report readers the Viewer role, because people who can edit a workspace see every row. Before release, I test the security as a few real users. People open the report through an app, so they see a clean menu and not my work area. After a month I look at the usage numbers. If nobody opens a page, I ask why, and then I fix it or remove it.",
+      basis: "know",
+      s: "pbi-pbip pbi-deploy pbi-gate pbi-rls pbi-apps pbi-usage",
+      deep: [
+        "**Failed refreshes stop the schedule.** After four failures in a row, or an error such as an expired password, Power BI turns the refresh schedule off. You have to turn it on again. [[pbi-sched]]",
+        "**Incremental refresh depends on folding.** Microsoft calls it important that the date filter folds back to the source. [[pbi-incr]] If it does not, Power Query pulls everything and filters afterward.",
+        "**`Formula.Firewall` errors** come from Power Query's privacy rules. They stop one query from passing data between sources whose privacy levels do not fit together. [[pbi-firewall]]",
+        "**Projects in Git.** A Power BI project (PBIP) saves the model and the report as text files, so a teammate can review what changed. [[pbi-pbip]]",
+        "**`VLOOKUP` traps.** It returns the closest match unless you add `FALSE`, and it can only return columns to the right of the one it searches. [[xl-vlookup]] `XLOOKUP` looks for an exact match by default. [[xl-xlookup]]",
+        "**If the posting names Fabric,** learn three words. OneLake is the shared storage. A lakehouse is a set of files and tables in it that works like a database. [[fabric]] Direct Lake lets Power BI load those tables without a scheduled import. [[pbi-lake]]",
+        "**Older Microsoft tools: Can skip,** unless the posting names them. SSRS makes paginated reports, the kind made for printing. [[ms-ssrs]] SSIS moves and cleans data. [[ms-ssis]] SSAS holds data models on a company's own server. Power BI's models run on the same engine, called Analysis Services. [[ms-ssas]]",
+        "**Ready-made tests are short.** One vendor's Power BI test takes 10 minutes. [[v-testgorilla]] Another has 40 multiple-choice questions in 50 minutes. [[v-mettl]]"
+      ] },
+    { id: "tableau", group: "tools", imp: "less", title: "Tableau",
+      why: "Move it up if the posting names Tableau. Tableau is in 20 of 46 postings, split evenly between title groups (our count). In larger counts it is in 49% of BI engineer ads, 42% of BI analyst ads and 25% of analytics engineer ads. [[b-skill-bie b-skill-bia b-skill-ae]] Tableau developers report questions on performance, joins and relationships, level of detail expressions, extracts and parameters [[c-exl c-deloitte-tab]] (candidate reports only). An analytics engineer candidate at Home Depot put Tableau at about 10 to 15% of the interview [[c-homedepot]] (candidate report only).",
+      what: "Know where each calculation happens and in what order the filters run.",
+      more: [
+        { title: "The three LOD types [[tab-lod]]",
+          head: ["Type", "Level it uses", "Example use"],
+          rows: [
+            ["`FIXED`", "Only the fields you name", "Each driver's first charge date"],
+            ["`INCLUDE`", "The view, plus a field you add", "Average per driver, shown by station"],
+            ["`EXCLUDE`", "The view, minus a field you remove", "City total next to each station"]
+          ] },
+        [
+          "**`FIXED` ignores filters in the view**, except extract, data source and context filters. [[tab-lod]]",
+          "**Relationships first.** Tableau recommends them as your first approach and says joined data can repeat or lose values. [[tab-rel]]",
+          "**Slow dashboards** usually have too many charts or too much data. Start with the performance recorder. [[tab-perf]]"
+        ],
+        "Tableau was not run for this guide. The logic is checked against Tableau's documentation, and the arithmetic was tested in SQL."
+      ],
+      breaks: [
+        "**\"`FIXED` respects every filter.\"** Only the first three kinds.",
+        "**\"Relationships and joins are the same.\"** A join merges the tables for good. A relationship waits for the view.",
+        "**\"Table calculations go back to the database.\"** They use the numbers in the view. [[tab-calc]]",
+        "**\"Make everything a context filter.\"** Use one when the order matters."
+      ],
+      checks: [
+        "**Dimension and measure:** A field you group by, and a number you aggregate.",
+        "**Live and extract:** Live asks the source each time. An extract is a saved copy. [[tab-extract]]",
+        "**Relationship:** A flexible link. Tableau picks the join for each view. [[tab-rel]]",
+        "**Join:** A fixed merge of tables, set before you start. [[tab-rel]]",
+        "**LOD expression:** A calculation at a level you choose: `FIXED`, `INCLUDE` or `EXCLUDE`. [[tab-lod]]",
+        "**Context filter:** A filter that runs before the other filters in the view, so they see only what it lets through. Only extract and data source filters run earlier. [[tab-order]]",
+        "**Table calculation:** Math on the numbers already in the view. [[tab-calc]]"
+      ],
+      next: [
+        { q: "Live or extract?", a: "Extract for speed, [[tab-extract]] live when minutes matter." },
+        { q: "How do you limit what each user sees?",
+          a: "Use a filter tied to a security field in the data. Tableau calls that more secure than mapping users by hand. [[tab-rls]]" }
+      ],
+      q: "How do you work in Tableau?",
+      a: "I start from the question the dashboard has to answer, then set up the data. I use relationships before joins, because Tableau then picks the join for each view and keeps each table at its own level. That avoids totals being counted twice. I use an extract when the data does not have to be live. For calculations, I ask what level the number belongs to. Normal totals follow the view. When I need a different level, like city revenue next to each station, I use a level of detail expression. The part people miss is filter order. FIXED is worked out before normal dimension filters, so a city filter will not change it unless I make that filter a context filter. Table calculations run near the end and use only what is in the view.",
+      basis: "know",
+      s: "tab-rel tab-lod tab-order tab-calc",
+      deep: [
+        "**The order Tableau works in:** extract filters, data source filters, context filters, then sets, top N and `FIXED`, then dimension filters, `INCLUDE` and `EXCLUDE`, measure filters, table calculations and totals, table calculation filters, and last the trend and reference lines. [[tab-order]]",
+        "**Table calculations** need every dimension in the view to be either partitioning (where to restart) or addressing (which way to move). [[tab-calc]]",
+        "**A view with more than 1,000 marks** may be drawn by the server, and those views do not yet meet accessibility standards. [[tab-access]]",
+        "**Extract refresh** can be full or incremental. Incremental adds the new rows. Since version 2024.2 it can also reload a recent period, such as the last two months. [[tab-refresh]] Corrections older than that are still missed, so plan a full refresh now and then."
+      ] },
+    { id: "looker", group: "tools", imp: "less", title: "Looker and LookML",
+      why: "Move it up if the posting names Looker or LookML. Looker is in 15 of 46 postings and LookML in 3 (our count). A larger count has Looker in 26% of analytics engineer ads. [[b-skill-ae]] Two of those three are Looker developer roles in Tysons. [[j-credence1 j-credence2]] Monzo lists Looker in its stack. [[monzo]] Almost no candidate reports about LookML questions were found, so the questions below come from the docs.",
+      what: "You describe the data once in code. Looker writes the SQL.",
+      more: [
+        { title: "A view and an Explore",
+          code: "view: sessions {\n  sql_table_name: analytics.fct_sessions ;;\n  dimension: session_id {\n    primary_key: yes\n    type: number\n    sql: ${TABLE}.session_id ;;\n  }\n  dimension_group: started {\n    type: time\n    timeframes: [date, week, month]\n    sql: ${TABLE}.started_at ;;\n  }\n  measure: energy_kwh {\n    type: sum\n    sql: ${TABLE}.kwh ;;\n  }\n}\n\nexplore: sessions {\n  join: session_fees {\n    type: left_outer\n    relationship: one_to_many\n    sql_on: ${sessions.session_id} = ${session_fees.session_id} ;;\n  }\n}" },
+        [
+          "**`${TABLE}.kwh`** points at a database column. **`${sessions.session_id}`** points at a LookML field. [[lk-ref]]",
+          "**Ratios:** a measure of `type: number` divides two measures, for example `${revenue} / NULLIF(${sessions.energy_kwh}, 0)`. [[lk-meas]]",
+          "**Row access:** `access_filter` ties a field to a user attribute. Add it to every Explore that needs it, or that Explore shows all rows. [[lk-access]]"
+        ],
+        "Looker was not run for this guide. The code passes a LookML parser, which checks its form and not its results."
+      ],
+      breaks: [
+        "**\"Looker stores a copy of the data.\"** It queries your database and caches results. [[lk-cache]]",
+        "**\"`relationship` is only a note for developers.\"** Looker needs it to calculate correct measures. [[lk-rel]]",
+        "**\"No error means the join is right.\"** Compare the total with and without the join."
+      ],
+      checks: [
+        "**LookML:** Looker's language for describing tables, joins and calculations. [[lk-what]]",
+        "**View:** A file that lists the fields of one table. [[lk-terms]]",
+        "**Explore:** The starting point for a query, with its allowed joins. [[lk-terms]]",
+        "**Dimension and measure:** A field to group by, and an aggregate. [[lk-meas]]",
+        "**Dimension group:** One time column turned into date, week, month and more. [[lk-dimgroup]]",
+        "**Symmetric aggregates:** Looker's way to avoid double counting after a join. [[lk-sym]]",
+        "**Persistent derived table (PDT):** A query result Looker saves in your database and rebuilds on a schedule. [[lk-derived]]"
+      ],
+      next: [
+        { q: "Where does the logic go, LookML or dbt?",
+          a: "Row-level cleanup and heavy joins in dbt. Aggregations and labels in LookML (our advice)." },
+        { q: "Why is the data old?", a: "Check the cache policy first, [[lk-cache]] then the pipeline." }
+      ],
+      q: "What is LookML?",
+      a: "LookML is how you describe your data to Looker, in code. A view maps to a table and lists its dimensions, which you group by, and its measures, which are the totals. An Explore says which views can be joined and how. A business user picks fields, and Looker writes the SQL. So the definition of revenue lives in one file, under version control, and every dashboard uses it. The two things I check first are the primary key on each view and the relationship on each join. If one session has many fee lines, that join is one to many. Looker needs both settings to avoid counting energy twice. If either one is wrong, totals can be wrong with no error. For heavy queries I would build the table in dbt, or use a persistent derived table.",
+      basis: "know",
+      s: "lk-what lk-terms lk-sym lk-pk lk-derived",
+      deep: [
+        "**Defaults:** `relationship` is `many_to_one`. [[lk-rel]] Join type is `left_outer`. [[lk-type]] Leaving the default on a one-to-many join is an easy mistake.",
+        "**Symmetric aggregates need a primary key on both sides** of the join. [[lk-pk]] For a key made of several columns, make one dimension that joins them together. [[lk-pk]] In Looker's own example, the right total is 124.84 and a plain sum after the join gives 223.44. [[lk-sym]]",
+        "**Cache:** one hour by default. Even at zero, results may be stored for up to 10 minutes. [[lk-cache]] Datagroups tie the cache to your data load. [[lk-cache]]",
+        "**Derived tables:** native ones use LookML, SQL ones use a query. Neither is saved unless you add a persistence rule. [[lk-derived]]",
+        "**Aggregate awareness** sends a query to the smallest summary table that can answer it. [[lk-agg]]",
+        "**Measure rules:** `filters` works on aggregate measures such as `sum`. It does not work on `type: number`. [[lk-meas]]"
+      ] },
+    { id: "dashboard", group: "tools", imp: "more", title: "Critiquing and improving a dashboard",
+      why: "The tag is for BI titles. About half of analytics engineer postings mention dashboards. Dashboards are in 22 of 25 BI postings and 11 of 21 analytics engineer postings (our count). Amazon's loop assesses \"visualization, metrics and reporting\". [[amazon-bie]] Its prep video tells you to be ready to talk about a dashboard you have built. [[amazon-bie-video]] One published BI analyst exercise ends with a panel that asks how you present data to people who are not technical. We found few reports of the exact exercise, reviewing a dashboard, so that part of the tag rests on postings.",
+      what: "Ask who uses it and what they decide. Then check the number, the message and the design, in that order.",
+      more: [
+        { head: ["Look at", "Ask", "Common fault", "Fix"],
+          rows: [
+            [
+              "Purpose",
+              "What decision does this support?",
+              "Shows everything, answers nothing",
+              "One question per page"
+            ],
+            [
+              "Trust",
+              "Is it right, defined and dated?",
+              "No definition, no refresh time",
+              "Add both, and check one total"
+            ],
+            [
+              "Message",
+              "What do I see first?",
+              "Logo or filters at the top left",
+              "Put the key number there [[tab-dash]]"
+            ],
+            ["Context", "Is this good or bad?", "A bare number", "Add target, change and trend"],
+            ["Chart choice", "Does the shape fit the question?", "Pie with 12 slices", "Sorted bars"],
+            ["Color", "Does color mean something?", "Ten colors", "Neutral base, one highlight [[tab-visual]]"],
+            ["Access", "Can everyone read it?", "Red and green only", "Add labels or shapes [[wcag-color]]"],
+            [
+              "Speed",
+              "Does it load quickly?",
+              "Too many visuals",
+              "Fewer charts; detail on a second page [[tab-perf]]"
+            ]
+          ] },
+        { title: "Five things to say about a dashboard you built [[amazon-bie-video]]",
+          items: [
+            "Why you built it, and for whom.",
+            "Which design choices you made.",
+            "What people can click or filter.",
+            "Where the data comes from.",
+            "What it changed for the people who use it."
+          ] },
+        "The same video describes a second version: the interviewer hands you a data set and asks questions like a director would. You say which chart would answer them best, and why.",
+        "**How to say it in an interview** (our advice): start with one thing that works. Name the biggest problem and its effect on the decision. Offer a fix. Then rank the rest."
+      ],
+      breaks: [
+        "**Starting with colors and fonts.** Start with the decision.",
+        "**\"I would add more filters.\"** Filters push the work onto the reader.",
+        "**\"I would rebuild it.\"** Rank the fixes, and do the small ones first.",
+        "**Naming only faults.** Say what works too. Someone in the room may have built it."
+      ],
+      checks: [
+        "**KPI:** A number the team has agreed to manage by.",
+        "**Context:** What a number is compared with: a target, last month, a trend.",
+        "**Visual hierarchy:** Size and position that show what matters most.",
+        "**Z-layout:** Placing the key item at the top or left, because people read that way. [[tab-visual]]",
+        "**Drill-down:** Going from a total to the detail behind it.",
+        "**Contrast ratio:** How far text stands out from its background. [[wcag-text]]"
+      ],
+      next: [
+        { q: "The VP likes the pie chart.",
+          a: "Ask what they use it for. Show both versions with their own data. If they still prefer it, keep it and move on." },
+        { q: "How do you know a dashboard is working?",
+          a: "People open it when the decision comes up, and they stop asking for the number by email. Look at use by person, not total views. Retire pages nobody has opened in a quarter, after telling the owner. Power BI's own usage report covers only the last 30 days, [[pbi-usage]] so write the numbers down every month." },
+        { q: "You can make one change. Which?",
+          a: "The one that fixes a wrong or misleading number. If the numbers are right, add context to the main one." }
+      ],
+      q: "Here is a dashboard. What would you change?",
+      a: "Before I talk about colors, I want to know three things: who uses this, what do they decide with it, and how often do they open it? Then I go in order. Is the number right, and does the page say what it means and when it was updated? Can I find the main answer in a few seconds, at the top left? Does each number have something to compare it with, like a target or last month? Does each chart fit its question: lines for time, bars for comparing? After that come the smaller things: too many charts, colors with no meaning, text that is hard to read. I would pick the two or three changes that help the decision most, try them with one real user, and check later whether people act on it.",
+      basis: "know",
+      s: "tab-dash tab-visual pbi-tips",
+      deep: [
+        "**Views on one dashboard:** 2 or 3. [[tab-dash]]",
+        "**Page length:** one screen, with no scrolling if you can. [[pbi-tips]]",
+        "**Pie charts:** fewer than 8 categories. [[pbi-tips]]",
+        "**Digits shown:** no more than 3 or 4, such as 3.4 million. [[pbi-tips]]",
+        "**Text contrast:** at least 4.5 to 1, or 3 to 1 for large text. [[wcag-text]] Parts of a chart need at least 3 to 1. [[wcag-graph]]",
+        "**Color vision:** about 1 in 12 men have a color vision deficiency. [[nei]]",
+        "**Chart choice:** a line for change over time, a bar for comparing categories, a bullet chart for progress against a goal. A symbol map shows totals and a filled map shows rates. [[tab-visual]] Avoid 3D charts. [[pbi-tips]]",
+        "**Small numbers:** \"up 100%\" can mean 1 became 2. Show the count next to the rate (our advice).",
+        "**Cut-off axes:** a bar chart that does not start at zero makes small gaps look big.",
+        "**Two axes:** you can make any two lines appear to match. Use two charts.",
+        "**Part of a month:** today's month always looks low. Compare the same number of days."
+      ] }
+  ]);
+})();

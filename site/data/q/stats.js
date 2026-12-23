@@ -9,7 +9,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "A test of a new checkout page gives p = 0.03. Which statement is correct?",
     "o": [
@@ -31,7 +32,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm",
     "from": [
       "analyst-prep:st-01"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "st-02",
@@ -40,7 +44,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "The 95% confidence interval for the difference in conversion rate (new minus old) is -0.4 to +2.1 percentage points. At the 5% level, is the difference significant?",
     "o": [
@@ -62,7 +67,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc15.htm",
     "from": [
       "analyst-prep:st-02"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "st-03",
@@ -71,7 +79,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "An analyst declares that a new fraud rule lowers losses, but in fact it has no effect. What kind of error is this?",
     "o": [
@@ -93,7 +102,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm",
     "from": [
       "analyst-prep:st-03"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "st-04",
@@ -102,7 +114,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "A survey estimate has a margin of error of plus or minus 4 points. Roughly how many times the sample would you need to cut it to plus or minus 2 points?",
     "o": [
@@ -124,7 +137,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm",
     "from": [
       "analyst-prep:st-04"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "st-05",
@@ -133,7 +149,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "Treatment B has the higher approval rate overall, but A has the higher rate in each segment. What explains this?",
     "x": "Segment | A approved / applied | B approved / applied\nPrime | 81 / 87 (93%) | 234 / 270 (87%)\nSubprime | 192 / 263 (73%) | 55 / 80 (69%)\nTotal | 273 / 350 (78%) | 289 / 350 (83%)",
@@ -156,7 +173,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://plato.stanford.edu/entries/paradox-simpson/",
     "from": [
       "analyst-prep:st-05"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "st-06",
@@ -165,7 +185,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "Across 50 branches, those with more staff training hours have higher customer satisfaction. A manager wants to require more training everywhere. What is the strongest objection?",
     "o": [
@@ -187,7 +208,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm",
     "from": [
       "analyst-prep:st-06"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "st-07",
@@ -196,7 +220,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "Household income in a county is strongly right-skewed. Which summary best describes a typical household?",
     "o": [
@@ -218,7 +243,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm",
     "from": [
       "analyst-prep:st-07"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "st-08",
@@ -227,7 +255,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "An A/B test on 20 million users finds a statistically significant lift in click rate from 4.00% to 4.02%. What should you report?",
     "o": [
@@ -249,7 +278,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/",
     "from": [
       "analyst-prep:st-08"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "st-09",
@@ -258,7 +290,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "A regression of monthly card spend (in dollars) on income (in thousands of dollars) gives a slope of 12. How do you read it?",
     "o": [
@@ -280,7 +313,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://people.duke.edu/~rnau/regintro.htm",
     "from": [
       "analyst-prep:st-09"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "st-10",
@@ -289,7 +325,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "stats"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "An A/B test was planned for 14 days. The analyst checks every day and stops on day 4, the first day p drops below 0.05. What is the problem?",
     "o": [
@@ -311,6 +348,111 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.fda.gov/media/78495/download",
     "from": [
       "analyst-prep:st-10"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "ae-st-01",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "The average bill rose 40% this week, but most drivers paid the same as before. What is the most likely reason?",
+    "o": [
+      "Prices went up by 40%",
+      "A few very large bills pulled the average up",
+      "Fewer drivers charged",
+      "Drivers came more often, which raised the total and took the average with it"
+    ],
+    "a": [
+      1
+    ],
+    "e": "One huge value moves an average a lot and the median hardly at all. Look at the largest bills first. A bill 1,000 times too big may be a unit mistake, such as watt-hours read as kilowatt-hours. Report the median next to the average.",
+    "w": [
+      "Then most drivers would have paid more.",
+      "",
+      "Fewer bills of the usual size leave the average about where it was.",
+      "More bills of the usual size raise the total, not the average."
+    ],
+    "s": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc16.htm",
+    "from": [
+      "bi-ae:ae-st-01"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-st-02",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "You fit a line to predict fees from energy. One point lies far from all the others. What do you do before you trust the line?",
+    "o": [
+      "Plot the points, and fit the line with and without that point",
+      "Delete the point, because an outlier always makes a model worse",
+      "Add more variables until the fit improves",
+      "Nothing, because one point cannot matter"
+    ],
+    "a": [
+      0
+    ],
+    "e": "NIST warns that one or two outliers can seriously skew this kind of fit, and that predicting outside the range of your data is risky. If the point is wrong, fix it at the source. If it is real, show both results.",
+    "w": [
+      "",
+      "It may be a real and important case. Find out why it is far away first.",
+      "That can hide the problem behind a better score.",
+      "One or two outliers can bend the whole line."
+    ],
+    "s": "https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm",
+    "from": [
+      "bi-ae:ae-st-02"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "ae-st-03",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "An A/B test should split people 50/50. You planned 5,000 in each group and got 5,210 and 4,790. What do you do?",
+    "o": [
+      "Read the result, since the groups are nearly equal",
+      "Drop 420 people from the larger group",
+      "Stop, and find out why the split is off, before you read any result",
+      "Run the test longer, so that the two groups have time to become equal"
+    ],
+    "a": [
+      2
+    ],
+    "e": "This is called a sample ratio mismatch. It usually means that some people were lost or put in the wrong group, so the two groups are no longer alike. Microsoft treats it as a sign to stop and look for the cause first.",
+    "w": [
+      "A gap this large would come up by chance about 3 times in 100,000 tests.",
+      "You do not know which ones are there by mistake.",
+      "",
+      "The fault that caused the gap would still be there."
+    ],
+    "s": "https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/",
+    "from": [
+      "bi-ae:ae-st-03"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   }
 ]);

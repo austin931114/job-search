@@ -366,16 +366,20 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "topics": [
    "scripts",
-   "livecoding"
+   "livecoding",
+   "birounds",
+   "python"
   ],
   "roles": [
    "support",
    "solutions",
-   "devops"
+   "devops",
+   "bi-ae"
   ],
   "imp": {
    "support": "less",
-   "devops": "less"
+   "devops": "less",
+   "bi-ae": "more"
   },
   "from": [
    "support-reports:edge-case"

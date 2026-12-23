@@ -22,14 +22,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "clarifying-question"
     ],
     "topics": [
-      "livecoding"
+      "livecoding",
+      "birounds"
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "bi-ae": "more"
     },
     "from": [
       "se-fde:live-coding"
@@ -54,14 +57,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "problem-statement"
     ],
     "topics": [
-      "livecoding"
+      "livecoding",
+      "birounds"
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "bi-ae": "more"
     },
     "from": [
       "se-fde:clarifying-question"
@@ -218,14 +224,17 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "live-coding"
     ],
     "topics": [
-      "livecoding"
+      "livecoding",
+      "birounds"
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
-      "devops": "more"
+      "devops": "more",
+      "bi-ae": "more"
     },
     "from": [
       "se-fde:trace-by-hand"

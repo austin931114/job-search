@@ -11,7 +11,8 @@ window.BEHAVIORAL = {
   "solutions": "sol",
   "data-ai": "dai",
   "dc-capacity": "dcc",
-  "dc-tech": "dct"
+  "dc-tech": "dct",
+  "bi-ae": "ae"
  },
  "themes": {
   "own": "Ownership and follow-through",
@@ -246,7 +247,8 @@ window.BEHAVIORAL = {
    "roles": [
     "pm",
     "support",
-    "dc-tech"
+    "dc-tech",
+    "bi-ae"
    ],
    "posts": [
     {
@@ -707,7 +709,8 @@ window.BEHAVIORAL = {
    "id": "capitalone",
    "name": "Capital One",
    "roles": [
-    "analyst"
+    "analyst",
+    "bi-ae"
    ],
    "posts": [
     {
@@ -951,7 +954,8 @@ window.BEHAVIORAL = {
    "name": "Navy Federal Credit Union",
    "roles": [
     "analyst",
-    "data-ai"
+    "data-ai",
+    "bi-ae"
    ],
    "posts": [
     {
@@ -1062,7 +1066,8 @@ window.BEHAVIORAL = {
    "id": "fairfax",
    "name": "Fairfax County",
    "roles": [
-    "analyst"
+    "analyst",
+    "bi-ae"
    ],
    "posts": [
     {
@@ -1128,7 +1133,8 @@ window.BEHAVIORAL = {
    "name": "GitLab",
    "roles": [
     "solutions",
-    "pm"
+    "pm",
+    "bi-ae"
    ],
    "posts": [
     {
@@ -1768,7 +1774,8 @@ window.BEHAVIORAL = {
    "id": "coinbase",
    "name": "Coinbase",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "bi-ae"
    ],
    "posts": [
     {
@@ -1889,7 +1896,8 @@ window.BEHAVIORAL = {
    "id": "comcast",
    "name": "Comcast and FreeWheel",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "bi-ae"
    ],
    "posts": [
     {
@@ -3327,7 +3335,8 @@ window.BEHAVIORAL = {
   {
    "id": "ana-b01",
    "roles": [
-    "analyst"
+    "analyst",
+    "bi-ae"
    ],
    "from": [
     "analyst:b01"
@@ -3349,7 +3358,8 @@ window.BEHAVIORAL = {
   {
    "id": "ana-b02",
    "roles": [
-    "analyst"
+    "analyst",
+    "bi-ae"
    ],
    "from": [
     "analyst:b02"
@@ -3392,7 +3402,8 @@ window.BEHAVIORAL = {
   {
    "id": "ana-b04",
    "roles": [
-    "analyst"
+    "analyst",
+    "bi-ae"
    ],
    "from": [
     "analyst:b04"
@@ -3412,7 +3423,8 @@ window.BEHAVIORAL = {
   {
    "id": "ana-b05",
    "roles": [
-    "analyst"
+    "analyst",
+    "bi-ae"
    ],
    "from": [
     "analyst:b05"
@@ -3496,7 +3508,8 @@ window.BEHAVIORAL = {
   {
    "id": "ana-b09",
    "roles": [
-    "analyst"
+    "analyst",
+    "bi-ae"
    ],
    "from": [
     "analyst:b09"
@@ -3517,7 +3530,8 @@ window.BEHAVIORAL = {
   {
    "id": "ana-b10",
    "roles": [
-    "analyst"
+    "analyst",
+    "bi-ae"
    ],
    "from": [
     "analyst:b10"
@@ -4066,7 +4080,8 @@ window.BEHAVIORAL = {
   {
    "id": "cb-01",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "bi-ae"
    ],
    "from": [
     "data-ai:cb-01"
@@ -4095,7 +4110,8 @@ window.BEHAVIORAL = {
   {
    "id": "cb-02",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "bi-ae"
    ],
    "from": [
     "data-ai:cb-02"
@@ -4180,7 +4196,8 @@ window.BEHAVIORAL = {
   {
    "id": "cb-05",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "bi-ae"
    ],
    "from": [
     "data-ai:cb-05"
@@ -4349,7 +4366,8 @@ window.BEHAVIORAL = {
   {
    "id": "cc-02",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "bi-ae"
    ],
    "from": [
     "data-ai:cc-02"
@@ -4404,7 +4422,8 @@ window.BEHAVIORAL = {
   {
    "id": "cc-04",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "bi-ae"
    ],
    "from": [
     "data-ai:cc-04"
@@ -6370,7 +6389,8 @@ window.BEHAVIORAL = {
   {
    "id": "sef-p08",
    "roles": [
-    "solutions"
+    "solutions",
+    "bi-ae"
    ],
    "from": [
     "se-fde:sef-p08"
@@ -6402,7 +6422,8 @@ window.BEHAVIORAL = {
   {
    "id": "sef-p09",
    "roles": [
-    "solutions"
+    "solutions",
+    "bi-ae"
    ],
    "from": [
     "se-fde:sef-p09"
@@ -6429,6 +6450,153 @@ window.BEHAVIORAL = {
    "avoid": [
     "\"I always check everything.\" Name one case.",
     "Making fun of the tool, or of people who use it."
+   ]
+  },
+  {
+   "id": "ae-p01",
+   "roles": [
+    "bi-ae"
+   ],
+   "from": [
+    "bi-ae:p01"
+   ],
+   "cluster": "proudest",
+   "q": "Walk me through one project in five minutes, from the problem to the result.",
+   "theme": "Project walkthrough",
+   "emp": [],
+   "values": [],
+   "look": [
+    "Says who needed what, before any tool is named.",
+    "Says what one row of the main table means.",
+    "Names one hard choice, the option you turned down, and what your choice cost.",
+    "Separates your part from the team's.",
+    "Ends with what people do now that they did not do before, and one thing you would change."
+   ],
+   "avoid": [
+    "A tour of tools with no problem.",
+    "\"We\" throughout.",
+    "A percentage you cannot explain."
+   ]
+  },
+  {
+   "id": "ae-p02",
+   "roles": [
+    "bi-ae"
+   ],
+   "from": [
+    "bi-ae:p02"
+   ],
+   "cluster": "influence",
+   "q": "Tell me about a time two teams had different numbers for the same thing. How did you settle it?",
+   "theme": "Two teams, two numbers",
+   "emp": [],
+   "values": [],
+   "look": [
+    "Shows both definitions, and why each team had its own.",
+    "Compares row by row, and puts a size on the causes.",
+    "Says who decided, and how both teams heard about it.",
+    "Names what stops it happening again: one shared definition, a check, or two names."
+   ],
+   "avoid": [
+    "One team was simply \"wrong\".",
+    "You changed the number without telling anyone."
+   ]
+  },
+  {
+   "id": "ae-p03",
+   "roles": [
+    "bi-ae"
+   ],
+   "from": [
+    "bi-ae:p03"
+   ],
+   "cluster": "built-used",
+   "q": "Tell me about a dashboard you built. Who used it, and what changed for them?",
+   "theme": "A dashboard you built",
+   "emp": [],
+   "values": [],
+   "look": [
+    "Names the user and the decision.",
+    "Gives a reason for the layout: what stands at the top, and why.",
+    "Says where the data comes from and how fresh it is.",
+    "Says how you know it was used.",
+    "Names one thing you took out or would change."
+   ],
+   "avoid": [
+    "A list of charts.",
+    "\"Everyone used it.\""
+   ]
+  },
+  {
+   "id": "ae-p04",
+   "roles": [
+    "bi-ae"
+   ],
+   "from": [
+    "bi-ae:p04"
+   ],
+   "cluster": "real-need",
+   "q": "Tell me about a request for data or a report that you said no to, or \"not yet\".",
+   "theme": "A request you pushed back on",
+   "emp": [],
+   "values": [],
+   "look": [
+    "Finds out what they wanted to decide.",
+    "Gives a reason tied to their goal, and not to your workload.",
+    "Offers something smaller, with a date.",
+    "Says how it ended, also when they were not happy."
+   ],
+   "avoid": [
+    "\"I did what they asked.\"",
+    "Blaming the person who asked."
+   ]
+  },
+  {
+   "id": "ae-p05",
+   "roles": [
+    "bi-ae"
+   ],
+   "from": [
+    "bi-ae:p05"
+   ],
+   "cluster": "messy-deadline",
+   "q": "Tell me about the worst data problem you have had. How did you find it, and what did you do first?",
+   "theme": "Your worst data problem",
+   "emp": [],
+   "values": [],
+   "look": [
+    "Says how it was noticed, and by whom.",
+    "Warns people early, with a time for the next update.",
+    "Goes from cheap checks to costly ones.",
+    "Gives the cause in one plain sentence.",
+    "Names the check that would catch it today."
+   ],
+   "avoid": [
+    "Jumping to the fix without telling anyone.",
+    "No size: how many rows, how much money, how many days."
+   ]
+  },
+  {
+   "id": "ae-p06",
+   "roles": [
+    "bi-ae"
+   ],
+   "from": [
+    "bi-ae:p06"
+   ],
+   "cluster": "forecast-wrong",
+   "q": "Tell me about a report, model or pipeline that nobody used in the end, or that you had to redo.",
+   "theme": "A project that did not work",
+   "emp": [],
+   "values": [],
+   "look": [
+    "An honest cause, including your part in it.",
+    "What it cost, in time or trust.",
+    "What you do before you build now."
+   ],
+   "avoid": [
+    "A failure that is really a success.",
+    "Only other people's mistakes."
    ]
   }
  ],
@@ -8020,6 +8188,28 @@ window.BEHAVIORAL = {
    "modelLabel": "Show an outline of a strong answer",
    "drills": [],
    "copy": "Please give me direct feedback on my practice answer for a data center technician interview. Score each point the interviewer listens for from 1 to 5 and suggest one stronger sentence."
+  },
+  "bi-ae": {
+   "mode": "bank",
+   "title": "Behavioral drill",
+   "defaultEmp": "",
+   "lead": "Practice prompts for the walkthrough, behavioral and stakeholder rounds. You build one story bank from your real work, then answer each prompt out loud in about 2 minutes. The prompts are original. None is an employer's question.",
+   "how": [
+    "<b>Build the story bank first.</b> One project you can tell in five minutes, and five short stories: a wrong number, a disagreement about a definition, a \"no\" or \"not yet\", something technical in plain words, and a project that did not go well. For Amazon, prepare about ten.",
+    "<b>Pick an employer.</b> Read its values in its own words. The link opens the employer's page.",
+    "<b>Answer each prompt out loud.</b> Choose a story from your bank, say it in about 2 minutes, then tick what your answer showed.",
+    "<b>Copy for Claude.</b> The button copies the prompt, the points and your notes for a review of the answer."
+   ],
+   "scoring": "Monzo says it wants examples of working with stakeholders, \"including pushback\", and that it interviews you and not your team. Amazon asks two or three behavioral questions in each of its five interviews. The tick lists below are a study aid, not an employer's rubric.",
+   "timer": {
+    "kind": "elapsed",
+    "seconds": 120,
+    "label": "Start 2-minute timer"
+   },
+   "lookLabel": "Tick what your answer showed",
+   "avoidLabel": "Weak answers often",
+   "drills": [],
+   "copy": "Please review a practice behavioral answer for a BI or analytics engineer interview. Be direct. Say whether the story answers the question, what an interviewer would ask next, and how to make the result more specific without inventing a number."
   }
  }
 };

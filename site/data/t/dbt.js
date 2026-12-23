@@ -25,11 +25,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-model"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-ref",
@@ -54,11 +58,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-ref"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-source",
@@ -84,11 +92,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-source"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-dag",
@@ -113,11 +125,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-dag"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-staging-layer",
@@ -145,11 +161,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-staging-layer"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-materialization",
@@ -175,11 +195,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-materialization"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-ephemeral",
@@ -205,11 +229,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-ephemeral"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-incremental-model",
@@ -235,11 +263,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-incremental-model"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-unique-key",
@@ -263,11 +295,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-unique-key"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-incremental-strategy",
@@ -294,11 +330,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-incremental-strategy"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-microbatch",
@@ -322,11 +362,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-microbatch"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "skip"
+    }
   },
   {
     "id": "dbt-full-refresh",
@@ -351,11 +395,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-full-refresh"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-on-schema-change",
@@ -381,11 +429,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-on-schema-change"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-data-test",
@@ -412,11 +464,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-data-test"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-unit-test",
@@ -442,11 +498,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-unit-test"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-contract",
@@ -472,11 +532,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-contract"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-snapshot",
@@ -502,11 +566,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-snapshot"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-hard-deletes",
@@ -532,11 +600,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-hard-deletes"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "skip"
+    }
   },
   {
     "id": "dbt-build",
@@ -563,11 +635,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-build"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dbt-graph-operators",
@@ -594,11 +670,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-graph-operators"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-slim-ci",
@@ -624,11 +704,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-slim-ci"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-jinja-macro",
@@ -655,11 +739,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-jinja-macro"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dbt-versions",
@@ -686,10 +774,79 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "from": [
       "data-ai-prep:dbt-versions"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "dbt-mart",
+    "term": "Mart",
+    "full": "",
+    "topic": "dbt",
+    "match": [
+      "mart",
+      "marts"
+    ],
+    "local": true,
+    "short": "The dbt layer that people and dashboards read: one table for each business subject.",
+    "more": "Staging cleans, intermediate models prepare, marts answer.",
+    "ex": "`fct_sessions` and `dim_stations`.",
+    "vs": "A staging model mirrors one raw table and is not meant for reports.",
+    "test": "Keep the shared business rules here, where they can be tested.",
+    "see": [
+      "dbt-staging-layer",
+      "dbt-model"
+    ],
+    "topics": [
+      "dbt",
+      "modeling"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-dbt-mart"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "dbt-exposure",
+    "term": "Exposure",
+    "full": "",
+    "topic": "dbt",
+    "match": [
+      "exposure",
+      "exposures"
+    ],
+    "local": true,
+    "short": "A note in the dbt project that says which dashboard or report uses a model.",
+    "more": "It lets you see whom a change will affect, and build or test everything that feeds one dashboard.",
+    "ex": "The exposure \"Weekly station report\" lists its models, its owner and its address.",
+    "vs": "Lineage shows how models depend on each other. An exposure adds what lies outside dbt.",
+    "test": "Mention it when they ask how you know who will be hurt by a change.",
+    "see": [
+      "dbt-dag",
+      "dbt-graph-operators"
+    ],
+    "topics": [
+      "dbt"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "from": [
+      "bi-ae:t-dbt-exposure"
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   }
 ]);

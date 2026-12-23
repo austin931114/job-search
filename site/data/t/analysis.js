@@ -26,7 +26,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "dc-capacity",
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "datacenter-ops-prep:xlookup",
@@ -41,7 +42,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "VLOOKUP defaults to approximate match and only returns columns to the right of the lookup column.",
         "test": "For IDs, always use exact match. With VLOOKUP, pass FALSE as the fourth argument."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "sumifs",
@@ -112,7 +116,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "dc-capacity",
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "from": [
       "datacenter-ops-prep:pivot",
@@ -127,7 +132,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "A PivotTable does not update until you refresh it.",
         "test": "Use Show Values As for shares and running totals instead of hand formulas."
       }
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "forecast",

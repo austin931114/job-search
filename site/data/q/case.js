@@ -9,7 +9,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "case"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "A product sells for $50. Each unit costs $20 to make and ship. Fixed costs are $120,000 a year. How many units must it sell in a year to break even?",
     "o": [
@@ -31,7 +32,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.capitalonecareers.com/en/cracking-the-business-analyst-interview-students-101-cdev",
     "from": [
       "analyst-prep:cs-01"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "cs-02",
@@ -71,7 +75,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "case"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "A client's profit fell 20% this year. Revenue is flat. What is the best next question?",
     "o": [
@@ -93,7 +98,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://ocs.yale.edu/channels/the-case-interview/",
     "from": [
       "analyst-prep:cs-03"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "cs-04",
@@ -133,7 +141,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "case"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "The approval rate on an application form rose from 20% to 25%. Which statement is exact?",
     "o": [
@@ -155,7 +164,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://data.europa.eu/apps/data-visualisation-guide/percentages-versus-percentage-points",
     "from": [
       "analyst-prep:cs-05"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "cs-06",
@@ -164,7 +176,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "case"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "Each customer brings $100 of margin a year, and 75% of customers stay each year. Ignoring discounting, roughly what is a new customer worth over their lifetime?",
     "o": [
@@ -186,7 +199,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://executiveeducation.wharton.upenn.edu/thought-leadership/wharton-online-insights/why-customer-lifetime-value-matters/",
     "from": [
       "analyst-prep:cs-06"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "cs-07",
@@ -195,7 +211,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "case"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "A store pays a 2% fee on card sales. Average sale is $40, and the store makes 30% gross margin before the fee. What share of its gross margin on a card sale goes to the fee?",
     "o": [
@@ -217,7 +234,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.capitalonecareers.com/en/cracking-the-business-analyst-interview-students-101-cdev",
     "from": [
       "analyst-prep:cs-07"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "cs-08",
@@ -249,5 +269,147 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "analyst-prep:cs-08"
     ]
+  },
+  {
+    "id": "ae-case-01",
+    "t": "case",
+    "topics": [
+      "case",
+      "reconcile"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "Revenue fell from $36,000 to $30,940 in a month. Which part explains it?",
+    "x": "                      October   November\nactive drivers          1,000      1,000\nsessions per driver       4.0        3.4\nrevenue per session     $9.00      $9.10\nrevenue               $36,000    $30,940",
+    "o": [
+      "Fewer active drivers",
+      "A lower amount per session",
+      "Fewer sessions per driver",
+      "It cannot be told without the names of the stations"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Split a total into parts that multiply: drivers x sessions per driver x revenue per session. Only sessions per driver fell, by 15%. The next question is where and when: all stations or a few, from which day, and what changed then.",
+    "w": [
+      "The number of drivers did not change.",
+      "It went up a little, so it made the drop smaller.",
+      "",
+      "Stations are the next split. This table already shows which part moved."
+    ],
+    "s": "https://www.aced.io/blog/data-analyst-case-study-interview",
+    "from": [
+      "bi-ae:ae-case-01"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-case-02",
+    "t": "case",
+    "topics": [
+      "case"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "The average price per kWh fell from $0.56 to $0.50, but no station changed its price. How is that possible?",
+    "x": "          price    kWh in Oct   kWh in Nov\nAshburn   $0.60        80           50\nReston    $0.40        20           50",
+    "o": [
+      "The average must be wrong, because no price has changed",
+      "More of the energy was sold where it is cheap",
+      "Rounding",
+      "Ashburn sold at a discount"
+    ],
+    "a": [
+      1
+    ],
+    "e": "This is a mix shift: the parts stay the same, and their weights change. Always look one level below the total before you explain it. Then ask why the mix changed, because that is the real story.",
+    "w": [
+      "Both averages are right: 80 x 0.60 + 20 x 0.40, and 50 x 0.60 + 50 x 0.40, each divided by 100.",
+      "",
+      "Rounding cannot move an average by six cents.",
+      "Its price is the same in both months."
+    ],
+    "s": "https://plato.stanford.edu/entries/paradox-simpson/",
+    "from": [
+      "bi-ae:ae-case-02"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-case-03",
+    "t": "case",
+    "topics": [
+      "case",
+      "metrics"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "The app gets a new \"reserve a charger\" button. Which main number says whether it works?",
+    "o": [
+      "Taps on the button, compared with the week when it was launched",
+      "App downloads",
+      "Total energy sold",
+      "Share of arrivals that start charging within five minutes"
+    ],
+    "a": [
+      3
+    ],
+    "e": "Tie the main number to the goal: drivers find a free charger. Add two numbers that explain it, such as the share of reservations used. Add one that would show harm, such as minutes a charger sits reserved but empty. incident.io's interview includes a question of this kind: how to measure a new feature.",
+    "w": [
+      "People can tap and still find the charger busy.",
+      "Many other things move downloads.",
+      "It also moves with weather, prices and new stations.",
+      ""
+    ],
+    "s": "https://incident.io/blog/our-data-interview-process",
+    "from": [
+      "bi-ae:ae-case-03"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-case-04",
+    "t": "case",
+    "topics": [
+      "case",
+      "pipelines",
+      "reconcile"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "An interviewer says, \"Sessions fell 14% last week. Why?\" What is your first question?",
+    "o": [
+      "\"Did every station send its data on every day?\"",
+      "\"Did a competitor nearby lower its prices during that week?\"",
+      "\"Should we offer a discount?\"",
+      "\"How large is the marketing budget?\""
+    ],
+    "a": [
+      0
+    ],
+    "e": "Of these four, only this one checks the number itself. In a real round, first ask what counts as a session and what 14% is compared with. Then rule out a missing feed, which explains many sudden drops. Then split the drop by day, station and type of driver.",
+    "w": [
+      "",
+      "That is a possible cause, but nothing points to it yet.",
+      "That is a cure before you know the illness.",
+      "It may matter later. It does not tell you what happened."
+    ],
+    "s": "https://docs.getdbt.com/reference/resource-properties/freshness",
+    "from": [
+      "bi-ae:ae-case-04"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   }
 ]);

@@ -216,7 +216,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "ana-r01",
     "type": "rank",
     "roles": [
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "topics": [
       "case"
@@ -251,7 +252,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.capitalonecareers.com/strategy-interviewing",
     "from": [
       "analyst-prep:r01"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "ana-r02",
@@ -442,7 +446,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "dai-rk-s01",
     "type": "rank",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "sql"
@@ -480,7 +485,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/tutorial-window.html",
     "from": [
       "data-ai-prep:rk-s01"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dai-rk-s02",

@@ -348,14 +348,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "triage"
     ],
     "topics": [
-      "customers"
+      "customers",
+      "birounds"
     ],
     "roles": [
-      "support"
+      "support",
+      "bi-ae"
     ],
     "from": [
       "support-rounds:role-play"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "panel-interview",

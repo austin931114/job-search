@@ -327,5 +327,33 @@ window.TOPIC_LIST = [
   {
     "id": "evals",
     "name": "Testing AI assistants"
+  },
+  {
+    "id": "reconcile",
+    "name": "When two numbers disagree"
+  },
+  {
+    "id": "metrics",
+    "name": "Metric definitions and semantic layers"
+  },
+  {
+    "id": "dashboards",
+    "name": "Critiquing and improving a dashboard"
+  },
+  {
+    "id": "birounds",
+    "name": "Interview rounds, take-homes and AI rules"
+  },
+  {
+    "id": "saas",
+    "name": "SaaS and finance metrics"
+  },
+  {
+    "id": "looker",
+    "name": "Looker and LookML"
+  },
+  {
+    "id": "aidata",
+    "name": "Data for AI tools, and checking AI-written SQL"
   }
 ];

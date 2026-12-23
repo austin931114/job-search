@@ -4,7 +4,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "dai-des-s01",
     "type": "design",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "modeling"
@@ -27,13 +28,17 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-2/",
     "from": [
       "data-ai-prep:des-s01"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   },
   {
     "id": "dai-des-s02",
     "type": "design",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "modeling"
@@ -55,7 +60,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/",
     "from": [
       "data-ai-prep:des-s02"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dai-des-s03",
@@ -89,7 +97,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "dai-des-s04",
     "type": "design",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "pipelines"
@@ -111,7 +120,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
     "from": [
       "data-ai-prep:des-s04"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dai-des-s05",

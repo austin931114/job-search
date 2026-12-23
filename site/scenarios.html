@@ -196,15 +196,15 @@ Prep.ready(function (R) {
     queue = ITEMS.filter(function (i) { return chosen.indexOf(i.type) >= 0 && (!onlyNew || !sv.items[i.id]); });
     if (!queue.length) { alert(onlyNew ? 'You have done every item of the chosen types.' : 'Choose at least one type.'); return; }
     // Keep types grouped and this role's items first. SQL exercises, scripts and cases keep their written order, which runs
-    // from easier to harder; the other types are shuffled.
+    // from easier to harder; the other types are shuffled. In both, an item tagged More important for this role comes first.
     var grouped = [];
     TYPES.forEach(function (t) {
       var part = queue.filter(function (i) { return i.type === t; });
       var mine = part.filter(function (i) { return P.inRole(i); }), other = part.filter(function (i) { return !P.inRole(i); });
       if (t === 'sql' || t === 'script' || t === 'case') {
-        var byIndex = function (a, b) { return INDEX[a.id] - INDEX[b.id]; };
+        var byIndex = function (a, b) { return P.impRank(a) - P.impRank(b) || INDEX[a.id] - INDEX[b.id]; };
         grouped = grouped.concat(mine.sort(byIndex), other.sort(byIndex));
-      } else grouped = grouped.concat(P.shuffle(mine), P.shuffle(other));
+      } else grouped = grouped.concat(P.shuffle(mine).sort(function (a, b) { return P.impRank(a) - P.impRank(b); }), P.shuffle(other));
     });
     queue = grouped; idx = 0; session = [];
     $('start').classList.add('hidden'); $('done').classList.add('hidden'); $('run').classList.remove('hidden');
@@ -221,7 +221,7 @@ Prep.ready(function (R) {
     $('typeTag').textContent = label(cur.type) + (cur.area ? ' · ' + cur.area : '');
     $('pos').innerHTML = 'Item ' + (idx + 1) + ' of ' + queue.length + (cur.who ? ' · ' + P.esc(cur.who) : '') + fromTag(cur);
     $('prog').style.width = (idx / queue.length * 100) + '%';
-    $('title').innerHTML = P.esc(cur.title) + (cur.level ? '<span class="level">' + P.esc(cur.level) + '</span>' : '');
+    $('title').innerHTML = P.esc(cur.title) + (cur.level ? '<span class="level">' + P.esc(cur.level) + '</span>' : '') + (P.impOf(cur) ? ' ' + P.tierTag(P.impOf(cur)) : '');
     $('scenario').innerHTML = P.fmt(cur.scenario);
     // Analyst exhibits are bar-separated tables; the other roles' exhibits (logs, code, aligned tables) stay as written.
     var ex = $('exhibit');
@@ -320,7 +320,7 @@ Prep.ready(function (R) {
         if (oi === cur.a) cls += ' right'; else if (oi === view.sel) cls += ' wrong';
         h += '<div class="' + cls + '"><div><div>' + P.fmt(o.t) + '</div><div class="why">' + P.fmt(o.why) + '</div></div></div>';
       } else {
-        h += '<button class="' + cls + (view.sel === oi ? ' sel' : '') + '" data-i="' + oi + '">' + P.fmt(o.t) + '</button>';
+        h += '<button class="' + cls + (view.sel === oi ? ' sel' : '') + '" data-i="' + oi + '"><span>' + P.fmt(o.t) + '</span></button>';
       }
     });
     $('body').innerHTML = h;

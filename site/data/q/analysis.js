@@ -42,7 +42,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "dc-capacity",
-      "analyst"
+      "analyst",
+      "bi-ae"
     ],
     "q": "You need the total contracted kW for site \"IAD2\" where status is \"Active\". Site is in column B, status in D, kW in E. Which formula is correct?",
     "o": [
@@ -65,7 +66,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "datacenter-ops-prep:an-02",
       "analyst-prep:ex-03"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dcc-an-04",

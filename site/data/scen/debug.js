@@ -41,7 +41,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "dai-dbg-s02",
     "type": "debug",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "bi-ae"
     ],
     "topics": [
       "dbt"
@@ -72,7 +73,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://docs.getdbt.com/docs/build/incremental-models",
     "from": [
       "data-ai-prep:dbg-s02"
-    ]
+    ],
+    "imp": {
+      "bi-ae": "less"
+    }
   },
   {
     "id": "dai-dbg-s03",

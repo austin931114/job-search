@@ -12,11 +12,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai",
       "solutions",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "less"
+      "devops": "less",
+      "bi-ae": "more"
     },
     "q": "A screen asks you to remove duplicate customer ids and keep the first-seen order. What does this code print, and what is its time complexity for n ids?",
     "x": "ids = [3, 1, 3, 2, 1]\nseen = set()\nout = []\nfor i in ids:\n    if i not in seen:\n        seen.add(i)\n        out.append(i)\nprint(out)",
@@ -51,11 +53,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai",
       "solutions",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
       "solutions": "less",
-      "devops": "less"
+      "devops": "less",
+      "bi-ae": "less"
     },
     "q": "You need the first event type that occurs exactly once in a log. What does this print?",
     "x": "from collections import Counter\nevents = [\"b\", \"a\", \"c\", \"a\", \"b\", \"d\"]\ncounts = Counter(events)\nprint(next((e for e in events if counts[e] == 1), None))",
@@ -88,10 +92,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "data-ai",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "bi-ae": "less"
     },
     "q": "A helper collects tags for each record. A reviewer says the second call returns the wrong list. What do the two calls print?",
     "x": "def add_tag(tag, tags=[]):\n    tags.append(tag)\n    return tags\n\nprint(add_tag(\"a\"))\nprint(add_tag(\"b\"))",
@@ -160,10 +166,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "data-ai",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "bi-ae": "less"
     },
     "q": "Before an enrichment step, a job keeps a backup of its rows. After the step, the backup has changed too. What does this print, and why?",
     "x": "rows = [{\"id\": 1, \"tags\": [\"new\"]}]\nbackup = rows.copy()\nrows[0][\"tags\"].append(\"vip\")\nprint(backup[0][\"tags\"])",
@@ -198,11 +206,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai",
       "solutions",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
       "solutions": "less",
-      "devops": "less"
+      "devops": "less",
+      "bi-ae": "more"
     },
     "q": "A candidate uses `itertools.groupby` to count rows per region, the way SQL `GROUP BY` would. What does this print?",
     "x": "from itertools import groupby\nregions = [\"east\", \"west\", \"east\", \"east\"]\nprint([(k, len(list(g))) for k, g in groupby(regions)])",
@@ -237,11 +247,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai",
       "solutions",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
       "solutions": "less",
-      "devops": "less"
+      "devops": "less",
+      "bi-ae": "less"
     },
     "q": "A report computes a total and a row count from the same parsed values. What does it print?",
     "x": "amounts = (float(x) for x in [\"10\", \"20\", \"30\"])\ntotal = sum(amounts)\nn = len(list(amounts))\nprint(total, n)",
@@ -276,11 +288,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai",
       "solutions",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "less"
+      "devops": "less",
+      "bi-ae": "more"
     },
     "q": "A script reads orders with `csv.DictReader` and picks the largest order. What does it print?",
     "x": "import csv, io\ndata = \"order_id,amount\\nA1,9\\nA2,10\\nA3,7\\n\"\nrows = list(csv.DictReader(io.StringIO(data)))\ntop = max(rows, key=lambda r: r[\"amount\"])\nprint(top[\"order_id\"], type(rows[0][\"amount\"]).__name__)",
@@ -315,11 +329,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai",
       "solutions",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
       "solutions": "less",
-      "devops": "less"
+      "devops": "less",
+      "bi-ae": "less"
     },
     "q": "A job caches a dict to JSON and reloads it on the next run. What happens on the last line?",
     "x": "import json\ncache = {101: \"paid\", 102: \"open\"}\nrestored = json.loads(json.dumps(cache))\nprint(restored[101])",
@@ -352,10 +368,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "data-ai",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "bi-ae": "less"
     },
     "q": "A filter keeps events after a cutoff date. The event time comes from an API in UTC. What happens?",
     "x": "from datetime import datetime, timezone\ncutoff = datetime(2026, 12, 1)\nevent = datetime.now(timezone.utc)\nprint(cutoff == event)\nprint(event > cutoff)",
@@ -390,11 +408,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "data-ai",
       "solutions",
-      "devops"
+      "devops",
+      "bi-ae"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "less"
+      "devops": "less",
+      "bi-ae": "more"
     },
     "q": "A parser handles bad JSON lines. What do the two calls print, in order?",
     "x": "import json\ndef parse(raw):\n    try:\n        rec = json.loads(raw)\n    except json.JSONDecodeError:\n        print(\"bad\")\n        return None\n    else:\n        print(\"ok\")\n        return rec\n    finally:\n        print(\"done\")\n\nparse('{\"id\": 1}')\nparse('{id: 1}')",
@@ -460,10 +480,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "data-ai",
-      "solutions"
+      "solutions",
+      "bi-ae"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "bi-ae": "more"
     },
     "q": "`orders` has 1,000 rows. After `orders.merge(customers, on=\"customer_id\", how=\"left\")` the result has 1,040 rows. `customers` should hold one row per customer. Which change makes the job fail instead of silently adding rows?",
     "o": [
@@ -518,5 +540,74 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "data-ai-prep:py-14"
     ]
+  },
+  {
+    "id": "ae-py-01",
+    "t": "python",
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "This should return the average kWh. For the six sessions it returns 3.33 instead of 18.33. Why?",
+    "x": "def average_kwh(rows):\n    total = 0\n    for r in rows:\n        total += r[\"kwh\"]\n        return total / len(rows)\n\n# kwh: 20, 30, 10, 25, 10, 15",
+    "o": [
+      "It divides by the wrong number of rows",
+      "`total` should start at 1",
+      "The `return` is inside the loop, so it stops after the first row",
+      "`kwh` is text in the input rows, so adding it up gives a wrong number"
+    ],
+    "a": [
+      2
+    ],
+    "e": "20 / 6 = 3.33: only the first row was added. Move `return` out by one level. Then ask what an empty list should give, because the fixed version would divide by zero. In an interview, say which input you tried, what came back, and what you expected.",
+    "w": [
+      "6 is the right number of rows.",
+      "Then every average would be a little too high.",
+      "",
+      "Adding text to a number would raise an error, not give 3.33."
+    ],
+    "s": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+    "from": [
+      "bi-ae:ae-py-01"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ae-py-02",
+    "t": "python",
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "bi-ae"
+    ],
+    "q": "Which Python structure does the same job as `GROUP BY station` with `SUM(kwh)`?",
+    "o": [
+      "A list of all kWh values",
+      "A set of station IDs",
+      "A sorted list of the rows, so that each station's rows stand together",
+      "A dictionary that maps each station to its running total"
+    ],
+    "a": [
+      3
+    ],
+    "e": "`totals[s] = totals.get(s, 0) + kwh` for each row. Finding a key takes about the same time however many keys there are, so this stays fast. This one pattern covers many of the small Python tasks in these interviews.",
+    "w": [
+      "It loses which station each value belongs to.",
+      "It tells you which stations exist, not how much each one sold.",
+      "The rows stand together, but nothing is added up yet.",
+      ""
+    ],
+    "s": "https://docs.python.org/3/faq/design.html",
+    "from": [
+      "bi-ae:ae-py-02"
+    ],
+    "imp": {
+      "bi-ae": "more"
+    }
   }
 ]);
