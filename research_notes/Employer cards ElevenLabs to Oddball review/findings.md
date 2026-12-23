@@ -194,22 +194,24 @@ Every change was a small edit in place, and the sync hook committed them. Git hi
 - The Freestar application draft gives two different salary ranges; confirm which one was sent.
 - Earlier commits still contain what this review removed: staff names, the Evio form answer, the Fairfax Power BI supplemental answer in g5 and the Oddball status wording. AGENTS.md forbids force-pushing, so whether that matters is your decision.
 
-### Practice site (not edited)
+### Practice site
+
+At first this review edited none of these. Later on 2026-12-23 the parent session asked it to fix the items marked "Fixed" below, which was done by about 18:30 Eastern. It sent the `industry-ad.js`, `industry-fin.js` and `oa-sources.js` items to the industry and online tests reviews. `node tools/subject-picks.js` and `node check-data.js` ran clean afterward ("No problems found"), and each fix was read back on the served site.
 
 - `site/data/paths.js` line 300 says "Twilio and Navy Federal ban AI in live rounds". Navy Federal's guide says "Avoid using AI tools or other external assistance". The online tests review owns this line.
 - `site/data/interview/hire-topics-2.js` (subject `hire-auth`) and `site/data/interview/industry-gov.js` suggest lines in your voice that state your status. This needs your decision.
-- `site/data/interview/industry-ad.js`, source `ad_stagwell`: "filing date not shown"; the 10-Q was filed 2026-10-29.
-- `site/data/interview/oa-sources.js` cites a Vervoe FAQ page that now returns 404.
-- `site/data/interview/industry-fin.js` dates the end of Navy Federal's CFPB order June 30, 2025; the CFPB's page says July 1, 2025.
-- `fab` reads the guide section `pm-fab`, whose summary says "Can skip for most program jobs" and whose front-end outline is tagged skip. The Micron Industrial Engineer card lists `fab` as More important.
-- `pm-implement` has no text on rolling out in steps; that text is in `design-live` and `ai-biz`.
-- `site/data/paths.js` line 88 (it-gov panel round) and `site/data/guide/dc-tech.js` line 140 say county panels score answers against set answers. That is OPM's definition of a structured interview; no county page says it.
-- `site/data/paths.js` line 249 says Fairfax asks every candidate the same questions; Fairfax's pages say only that a panel of three or more people interviews.
-- `site/data/interview/industry-gov.js` (`gov_ldnit_job`): the source title still reads as an open posting; it closed 2026-12-21.
-- `site/data/guide/dc-capacity.js` (`rounds-dc`): says Legrand has "No stages published"; Legrand's Prepare your interview page lists an HR interview and a manager interview.
-- `site/data/guide/analyst.js` (`rounds-analyst`): the Hilton video entry could add the window of about 3 days and the 3 to 8 questions.
-- `site/data/interview/industry-dc.js`: Legrand's data center growth of close to 40% is organic.
-- `site/data/grep1.txt` is an empty stray file committed by the sync (8aac32c).
+- Sent to the industry review: `site/data/interview/industry-ad.js`, source `ad_stagwell`: "filing date not shown"; the 10-Q was filed 2026-10-29.
+- Sent to the online tests review: `site/data/interview/oa-sources.js` cites a Vervoe FAQ page that now returns 404.
+- Sent to the industry review: `site/data/interview/industry-fin.js` dates the end of Navy Federal's CFPB order June 30, 2025; the CFPB's page says July 1, 2025.
+- `fab` reads the guide section `pm-fab`, whose summary says "Can skip for most program jobs" and whose front-end outline is tagged skip. The Micron Industrial Engineer card lists `fab` as More important. Fixed: the 9 blocks now say More important (Tool qualification and single-path operations, Cycle time and x-factor, Effect of a second qualified tool, Equipment states (SEMI E10)) or Less important (the other 5), and the summary line says the section is for jobs at a chip fab. The role `pm` still tags the whole topic Can skip for other program jobs. The note on the industrial engineer sheet in `paths.js` that explained the old tags was rewritten to match.
+- `pm-implement` has no text on rolling out in steps; that text is in `design-live` and `ai-biz`. Not fixed: it was not on the parent session's list.
+- `site/data/paths.js` line 88 (it-gov panel round) and `site/data/guide/dc-tech.js` line 140 say county panels score answers against set answers. That is OPM's definition of a structured interview; no county page says it. Fixed in both: the counties do not publish their questions or how they score, so prepare as for a structured interview. Fixed the same claim in `analyst.js` too ("a structured panel" for Fairfax, and "Fairfax County and Recidiviz use structured questions"; Recidiviz's own page says structured questions, Fairfax's does not). Dated corrections were added to the research note behind the sheet, `research_notes/Support infra prep verification/datacenter-it.md`. Left alone: `analytics-topics-4.js` (`rd-gov`), which cites OPM for government interviews in general.
+- `site/data/paths.js` line 249 says Fairfax asks every candidate the same questions; Fairfax's pages say only that a panel of three or more people interviews. Another session had already fixed this by 17:18. This review added "usually", as Fairfax's page has it, and checked the new sentence on Virginia's state agencies against DHRM Policy 2.10, which says "A set of interview questions must be developed and asked of each applicant".
+- `site/data/interview/industry-gov.js` (`gov_ldnit_job`): the source title still reads as an open posting; it closed 2026-12-21. Fixed: the title now adds "closed December 21, 2026", here and in the source table of `research/41-industry-knowledge-2026-12-23.md`.
+- `site/data/guide/dc-capacity.js` (`rounds-dc`): says Legrand has "No stages published"; Legrand's Prepare your interview page lists an HR interview and a manager interview. Fixed: the row now gives the shortlist by HR, the HR interview and the manager interview, and says each business unit and country runs its own hiring (page reread 2026-12-23). The summary box now says Agilent and Legrand publish their steps in brief.
+- `site/data/guide/analyst.js` (`rounds-analyst`): the Hilton video entry could add the window of about 3 days and the 3 to 8 questions. Fixed: the Hilton row now adds that reports for other Hilton jobs, mostly from 2016, give 3 to 8 questions and about 3 days to finish (one gives 7).
+- `site/data/interview/industry-dc.js`: Legrand's data center growth of close to 40% is organic. Fixed: the sentence now says "not counting acquisitions or currency changes". Legrand's release reads "organic growth in data centers of close to +40%". The same sentence in `research_notes/Industry knowledge for interviews/cloud-datacenter.md` was fixed too.
+- `site/data/grep1.txt` is an empty stray file committed by the sync (8aac32c). Fixed: deleted (it was empty, and nothing referred to it).
 - The start page files the Navy Federal Technology Product Analyst under the Data analyst sheet; its duties fit the Data engineer sheet, which the card links.
 - Topics still missing from the site are listed in the index ("Missing site topics").
 

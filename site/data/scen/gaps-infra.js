@@ -2,6 +2,84 @@
 // Original items written from the source in src.
 window.SCEN = (window.SCEN || []).concat([
   {
+   "id": "ginf-ci-s1",
+   "type": "debug",
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "topics": [
+    "devsecops",
+    "pipetools"
+   ],
+   "title": "An SSH rerun of a deploy job fails with Unauthorized",
+   "area": "CI services",
+   "scenario": "A customer's `deploy` job passed on `main` yesterday. Today their release engineer used Rerun job with SSH on it, to look at a slow upload. The new job failed at once with `Unauthorized`, and no step ran. The engineer is still in the `release-team` group and approved yesterday's run. They ask you to fix the context.",
+   "exhibit": "Context prod-deploy (restrictions set by an organization admin)\n  Security group:  release-team\n  Expression:      pipeline.git.branch == \"main\" and not job.ssh.enabled\n\nYesterday  deploy  main  Success       triggered and approved by the release engineer\nToday      deploy  main  Unauthorized  Rerun job with SSH, by the same person",
+   "options": [
+    {
+     "t": "The person who reran the job is no longer in release-team",
+     "why": "Wrong. They are still a member, and the same person's run passed yesterday."
+    },
+    {
+     "t": "Context values expire after a day and must be entered again",
+     "why": "Wrong. Context values stay until someone changes them; `Unauthorized` means a restriction failed, not that a value is gone."
+    },
+    {
+     "t": "The expression blocks any job with SSH turned on, so an SSH rerun can never use this context. Debug the upload with a normal rerun and more logging, or with SSH on a copy of the job that has no context",
+     "why": "Right. `not job.ssh.enabled` is false in an SSH rerun, and every restriction must pass, so the workflow fails with `Unauthorized`. The rule keeps a person with a shell away from production secrets, so leave it in place."
+    },
+    {
+     "t": "SSH reruns run on a self-hosted runner that cannot reach CircleCI",
+     "why": "Wrong. No step ran: `Unauthorized` is the context check before the job starts, not a network failure."
+    }
+   ],
+   "a": 2,
+   "src": "https://circleci.com/docs/guides/security/contexts/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-ci-s1"
+   ]
+  },
+  {
+   "id": "ginf-ci-s2",
+   "type": "mc",
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "topics": [
+    "devsecops",
+    "pipetools"
+   ],
+   "title": "Pull requests from forks have no AWS keys",
+   "area": "CI services",
+   "scenario": "An open source project on CircleCI, in a GitHub OAuth organization, runs integration tests that call AWS. Pull requests from the team's own branches pass. Pull requests from forks fail when the tests sign in to AWS, because the key variables are empty. A maintainer asks you to make fork pull requests pass. What do you advise?",
+   "exhibit": "Project Settings > Advanced\n  Build forked pull requests:                         On\n  Pass secrets to builds from forked pull requests:   Off\nProject variables: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY",
+   "options": [
+    {
+     "t": "Turn on Pass secrets to builds from forked pull requests",
+     "why": "Wrong. Then anyone who opens a pull request from a fork can read every secret in the project, as CircleCI's advisory warns."
+    },
+    {
+     "t": "Run the tests that need no secrets on fork pull requests, and run the AWS tests after a maintainer's review or after the merge, with short-lived OIDC access or a restricted context",
+     "why": "Right. CircleCI holds secrets back from forked pull requests on purpose. Splitting the tests keeps forks useful without handing their code your keys."
+    },
+    {
+     "t": "Copy the keys into a context and add it to the test job",
+     "why": "Wrong. Builds from forks still get no secrets, and long-lived keys in more places add risk."
+    },
+    {
+     "t": "Rerun the failed jobs with SSH and export the keys by hand",
+     "why": "Wrong. It puts real keys next to code from a stranger, and it fixes nothing for the next pull request."
+    }
+   ],
+   "a": 1,
+   "src": "https://circleci.com/docs/guides/integration/pull-request-build-settings/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-ci-s2"
+   ]
+  },
+  {
    "id": "ginf-frontend-s1",
    "type": "debug",
    "roles": [
@@ -27,7 +105,7 @@ window.SCEN = (window.SCEN || []).concat([
     },
     {
      "t": "`TextDecoderStream` corrupts characters, so decode each chunk with a new `TextDecoder`",
-     "why": "Wrong. The streaming decoder is the safe choice: it keeps a multi-byte character that is split across chunks. The bug is in the line splitting."
+     "why": "Wrong. That is the change that corrupts text: in a Node.js test, `café` split inside the `é` came out whole from `TextDecoderStream` and broken from a new `TextDecoder` per chunk. The bug is in the line splitting."
     },
     {
      "t": "Use `await res.json()` instead of the reader",
@@ -38,6 +116,84 @@ window.SCEN = (window.SCEN || []).concat([
    "src": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
    "from": [
     "gaps-infra-2026-12-23:ginf-frontend-s1"
+   ]
+  },
+  {
+   "id": "ginf-access-s1",
+   "type": "mc",
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "topics": [
+    "itsupport"
+   ],
+   "title": "Cut access now, before HR acts",
+   "area": "Access lifecycle",
+   "scenario": "At 15:10 a manager messages the IT desk: an employee was let go in a meeting a few minutes ago and must lose access at once. HR will enter the termination in Workday tomorrow morning. The company signs in through Okta. What do you do?",
+   "exhibit": "15:10 manager: Jamie Cruz is terminated as of now. Please remove all access. HR updates Workday tomorrow.",
+   "options": [
+    {
+     "t": "Wait for HR to enter the termination, so the provisioning flow handles everything",
+     "why": "Wrong. The person keeps access overnight. An urgent leaver is cut by hand now, and the HR flow catches up when the record arrives."
+    },
+    {
+     "t": "Delete the Okta user now so nothing can be reused",
+     "why": "Wrong. Okta's delete cannot be undone and removes groups and factors. If the record changes, or data must be handed over, the account is gone."
+    },
+    {
+     "t": "Confirm the request with the manager through a known channel, suspend the Okta user now, log who asked and when, then run the full leaver checklist when HR's record arrives",
+     "why": "Right. Checking the request through a known channel guards against a fake one. Okta's suspend blocks sign-in and ends active Okta sessions while keeping everything reversible, and the log gives the audit record. When HR enters the termination, the normal flow deactivates and deprovisions."
+    },
+    {
+     "t": "Reset the user's password and send the new one to the manager",
+     "why": "Wrong. A password reset does not remove app access, and sending a working password to someone else hands over the account instead of closing it."
+    }
+   ],
+   "a": 2,
+   "src": "https://help.okta.com/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-access-s1"
+   ]
+  },
+  {
+   "id": "ginf-access-s2",
+   "type": "debug",
+   "roles": [
+    "support",
+    "devops",
+    "solutions"
+   ],
+   "topics": [
+    "itsupport",
+    "api"
+   ],
+   "title": "An edit after the account was disabled",
+   "area": "Access lifecycle",
+   "scenario": "A developer left on 2026-12-18. The ticket shows the AD account disabled at 17:00 and Entra sessions revoked at 17:05. The next morning the wiki's audit log shows a page edit by the developer at 19:40. The wiki uses single sign-on through Entra. Why did the edit work?",
+   "exhibit": "wiki audit log (local time)\n2026-12-18 16:51  user=dkim  action=login      via=sso\n2026-12-18 19:40  user=dkim  action=page.edit  via=api  auth=api_token  token_created=2026-09-02",
+   "options": [
+    {
+     "t": "The browser session from 16:51 was still open",
+     "why": "Wrong. The edit did not come from a browser session: the log shows `via=api` and `auth=api_token`."
+    },
+    {
+     "t": "The developer's own wiki API token, made in September, does not go through Entra, so disabling the account did not stop it",
+     "why": "Right. Entra cannot revoke a token that an app issued itself. Revoke the token in the wiki, make sure the wiki deprovisions the user, and add app tokens to the leaver checklist."
+    },
+    {
+     "t": "Someone else signed in with the developer's password",
+     "why": "Wrong. The account was disabled, so the password no longer signs in, and the log shows an API token, not a sign-in."
+    },
+    {
+     "t": "Entra provisioning had not run yet, so the wiki still showed the user as active",
+     "why": "Wrong. Provisioning typically runs every 20 to 40 minutes, so it had run several times by 19:40, and the log points at the token: `auth=api_token`."
+    }
+   ],
+   "a": 1,
+   "src": "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-access-s2"
    ]
   },
   {
@@ -421,6 +577,45 @@ window.SCEN = (window.SCEN || []).concat([
    "src": "https://docs.singlestore.com/cloud/reference/sql-reference/data-manipulation-language-dml/profile",
    "from": [
     "gaps-infra-2026-12-23:ginf-distsql-s2"
+   ]
+  },
+  {
+   "id": "ginf-dcdata-s1",
+   "type": "debug",
+   "roles": [
+    "data-ai",
+    "dc-capacity"
+   ],
+   "topics": [
+    "power",
+    "sql"
+   ],
+   "title": "Suite 4's bill jumped about 40 percent",
+   "area": "Utility billing data",
+   "scenario": "Suite 4's November energy came out about 40 percent above normal, and the customer says nothing changed. The pipeline turns daily register reads into kWh, and when a difference is negative it treats the register as reset to zero and uses the new read as the day's usage. Here are the reads around the jump.",
+   "exhibit": "meter tag     read at (local)    register kWh   pipeline kWh\nSUITE4-MAIN   2026-11-09 00:00   8,412,300      38,400\nSUITE4-MAIN   2026-11-10 00:00   8,450,700      38,400\nSUITE4-MAIN   2026-11-11 00:00     492,300     492,300   (negative difference: treated as reset)\nSUITE4-MAIN   2026-11-12 00:00     530,700      38,400\n\nWork order, 2026-11-10 14:00: meter replaced. Old meter final read 8,473,100. New meter start read 476,300.",
+   "options": [
+    {
+     "t": "The customer's load rose after a new deployment.",
+     "why": "Wrong. Daily usage is 38,400 kWh before and after the jump; only one day is off."
+    },
+    {
+     "t": "Daylight saving time added an hour in November.",
+     "why": "Wrong. One extra hour adds about 1,600 kWh at this load, and it fell on November 1, not November 10."
+    },
+    {
+     "t": "The meter swap was read as a reset. The new meter started at 476,300, not zero, so November 10 got 492,300 kWh instead of 22,400 from the old meter plus 16,000 from the new one, 38,400.",
+     "why": "Right. Usage is current reading minus previous reading for the same meter, times the multiplier. Split the day at the swap: 8,473,100 - 8,450,700 = 22,400 and 492,300 - 476,300 = 16,000. The extra 453,900 kWh is about 40 percent of a 30-day month of 38,400 a day."
+    },
+    {
+     "t": "The new meter has a different multiplier.",
+     "why": "Wrong. The next day's 38,400 kWh matches the old meter's days, so the multiplier did not change."
+    }
+   ],
+   "a": 2,
+   "src": "https://lge-ku.com/business/bill/meter-multiplier",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-dcdata-s1"
    ]
   }
  ]);

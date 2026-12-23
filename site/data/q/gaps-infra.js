@@ -3,6 +3,224 @@
 // a (right option indexes), e (explanation), w (why each option is wrong, empty for right ones), s (source), from.
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
+   "id": "ginf-ci-01",
+   "t": "pipetools",
+   "topics": [
+    "pipetools"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more"
+   },
+   "q": "In one workflow, the `build` job compiles a binary, and `integration-test` must test that exact binary. How should `build` hand it over?",
+   "o": [
+    "`save_cache` in `build` and `restore_cache` in `integration-test`",
+    "`store_artifacts` in `build`, then download the file in `integration-test`",
+    "`persist_to_workspace` in `build` and `attach_workspace` in `integration-test`, which `requires` `build`",
+    "Commit the binary to a branch and check it out in `integration-test`"
+   ],
+   "a": [
+    2
+   ],
+   "e": "A workspace passes files from a job to the jobs after it in the same workflow. A job sees only what its upstream jobs saved, so `integration-test` must require `build`.",
+   "w": [
+    "A cache is for speed: it is keyed, saved once, may be missing, and could hold another run's binary.",
+    "Artifacts keep files for people after the job; the tool for later jobs is the workspace.",
+    "",
+    "It puts build output into Git and slows every clone; the workspace already does this."
+   ],
+   "s": "https://circleci.com/docs/guides/orchestrate/workspaces/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-ci-01"
+   ]
+  },
+  {
+   "id": "ginf-ci-02",
+   "t": "pipetools",
+   "topics": [
+    "pipetools"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more"
+   },
+   "q": "The team updated packages in `package-lock.json`, but jobs on `main` still restore the old packages. Why?",
+   "x": "- restore_cache:\n    keys:\n      - deps-v1-{{ .Branch }}\n- run: npm ci\n- save_cache:\n    key: deps-v1-{{ .Branch }}\n    paths:\n      - ~/.npm",
+   "o": [
+    "The key changes only with the branch, and a saved cache is never overwritten, so the first copy stays. Add `{{ checksum \"package-lock.json\" }}` to the key",
+    "CircleCI keeps caches for one day, so this cache must be from today's first run",
+    "`restore_cache` takes the newest cache from any branch, so another branch's cache wins",
+    "`npm ci` ignores the cache unless `save_cache` runs before it"
+   ],
+   "a": [
+    0
+   ],
+   "e": "CircleCI caches are immutable on write: a `save_cache` with a key that already exists keeps the old cache. Put a checksum of the lock file in the key, or raise the `v1` prefix.",
+   "w": [
+    "",
+    "Caches last 15 days by default.",
+    "This key names the branch, and keys match as prefixes in the order they are listed.",
+    "Saving after `npm ci` is the normal order; the problem is the key."
+   ],
+   "s": "https://circleci.com/docs/guides/optimize/caching/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-ci-02"
+   ]
+  },
+  {
+   "id": "ginf-ci-03",
+   "t": "pipetools",
+   "topics": [
+    "pipetools",
+    "devsecops"
+   ],
+   "roles": [
+    "support",
+    "devops",
+    "solutions"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more",
+    "solutions": "less"
+   },
+   "q": "A bank wants CircleCI jobs to run on machine runners in its own data center. Its network team asks which inbound ports to open from the internet. What do you tell them?",
+   "o": [
+    "Port 22, so CircleCI can open an SSH session to start each job",
+    "Port 443, so CircleCI can push each job to the runner",
+    "A site-to-site VPN from CircleCI into the data center",
+    "None: the runner polls CircleCI over outbound HTTPS. It needs outbound access to CircleCI's runner, download and storage hosts, and to the Git host for checkout"
+   ],
+   "a": [
+    3
+   ],
+   "e": "CircleCI's runner overview says the runner polls CircleCI for work over outbound HTTPS and that no inbound connectivity is required.",
+   "w": [
+    "The runner starts jobs itself after it polls; SSH reruns are a separate debugging feature.",
+    "Work is pulled by the runner, not pushed to it.",
+    "Not needed: outbound HTTPS is enough.",
+    ""
+   ],
+   "s": "https://circleci.com/docs/runner/runner-overview/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-ci-03"
+   ]
+  },
+  {
+   "id": "ginf-ci-04",
+   "t": "devsecops",
+   "topics": [
+    "devsecops",
+    "pipetools"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "less"
+   },
+   "q": "Which region does the step use?",
+   "x": "Project variable      AWS_REGION=us-west-2\nContext aws-prod      AWS_REGION=us-east-1\n\njobs:\n  deploy:                 # the workflow gives it context: aws-prod\n    environment:\n      AWS_REGION: eu-west-1\n    steps:\n      - run: aws s3 ls --region \"$AWS_REGION\"",
+   "o": [
+    "us-east-1, because a context is set for the whole organization",
+    "eu-west-1, because the job's `environment` key comes before contexts and project variables",
+    "us-west-2, because project settings override the config file",
+    "None: the job fails because the name is set in three places"
+   ],
+   "a": [
+    1
+   ],
+   "e": "CircleCI's order is: a variable set inline in the shell command, then the step's `environment`, then the job's `environment`, then built-in variables, then contexts, then project variables. The job's value wins.",
+   "w": [
+    "A context comes after the job's `environment` key in the order.",
+    "",
+    "Project variables come last in the order.",
+    "Setting a name in several places is allowed; the order decides the value."
+   ],
+   "s": "https://circleci.com/docs/guides/security/env-vars/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-ci-04"
+   ]
+  },
+  {
+   "id": "ginf-ci-05",
+   "t": "pipetools",
+   "topics": [
+    "pipetools"
+   ],
+   "roles": [
+    "support"
+   ],
+   "imp": {
+    "support": "more"
+   },
+   "q": "An iOS release job on a macOS executor signed builds fine for eleven months. Today it fails at the signing step, and nobody changed the config or the code. What do you check first?",
+   "o": [
+    "Whether signing needs the larger `m4pro.large` resource class",
+    "Whether the npm cache key changed",
+    "The expiry dates of the distribution certificate and the provisioning profile",
+    "Whether the context that holds the signing password lost its restrictions"
+   ],
+   "a": [
+    2
+   ],
+   "e": "Something that worked for months and broke with no change points to time. Apple's provisioning profiles carry an expiry date, usually no more than a year out, and list the certificates they accept. Renew, then update the signing bundle or the match repository.",
+   "w": [
+    "Signing does not depend on the size of the machine.",
+    "A cache changes speed, not signing.",
+    "",
+    "Losing restrictions would give more people access; it would not break signing."
+   ],
+   "s": "https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-ci-05"
+   ]
+  },
+  {
+   "id": "ginf-ci-06",
+   "t": "pipetools",
+   "topics": [
+    "pipetools"
+   ],
+   "roles": [
+    "devops"
+   ],
+   "imp": {
+    "devops": "more"
+   },
+   "q": "In Bamboo, a new job builds a .NET Framework solution with an MSBuild task. It waits in the queue while the Linux agents sit idle. What is the most likely cause?",
+   "o": [
+    "No connected agent has the capabilities the job requires: choosing the MSBuild executable in the task made it a requirement, and only a Windows agent with MSBuild has it",
+    "Bamboo runs only one job of a plan at a time",
+    "The deployment project has not approved a release yet",
+    "Elastic agents must be stopped before remote agents take jobs"
+   ],
+   "a": [
+    0
+   ],
+   "e": "An agent can run a job only if its capabilities match the job's requirements, and a job takes on the requirements of its tasks. Bamboo's MSBuild page says the executable you choose becomes a requirement of the task, and so of the job.",
+   "w": [
+    "",
+    "Jobs in one stage run in parallel on several agents where agents are free.",
+    "Deployment projects deploy releases made from builds; they don't hold back build jobs.",
+    "Agent types work side by side; there is no such rule."
+   ],
+   "s": "https://confluence.atlassian.com/bamboo/msbuild-289277044.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-ci-06"
+   ]
+  },
+  {
    "id": "ginf-frontend-01",
    "t": "web",
    "topics": [
@@ -67,7 +285,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    ],
    "e": "HttpClient produces cold Observables: no request happens until the Observable is subscribed, for example with `.subscribe(...)` or the `async` pipe. Since Angular 21, HttpClient can be injected by default, and it uses `fetch`.",
    "w": [
-    "Since Angular 21 HttpClient is available for injection by default, and a missing provider throws an error rather than failing silently.",
+    "Since Angular 21 HttpClient is available for injection by default, so a missing provider is not the cause.",
     "",
     "Zoneless change detection decides when views update; it does not block requests.",
     "The default fetch backend sends any method; `withXhr()` only switches to XMLHttpRequest."
@@ -104,7 +322,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "e": "In a zoneless app Angular checks the view after notifications such as a change to a signal that the template reads, or a template event handler running. A plain field changed later, after an `await`, sends no notification; a signal does.",
    "w": [
     "A timer is not one of the notifications that start change detection in a zoneless app.",
-    "`innerHTML` does not change when Angular checks the view, and it opens a path for cross-site scripting.",
+    "An `[innerHTML]` binding also updates only when change detection runs, and it opens a path for cross-site scripting.",
     "Another request does not tell Angular that a field changed.",
     ""
    ],
@@ -186,6 +404,240 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "s": "https://angular.dev/tools/cli/serve",
    "from": [
     "gaps-infra-2026-12-23:ginf-frontend-05"
+   ]
+  },
+  {
+   "id": "ginf-access-01",
+   "t": "itsupport",
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "support",
+    "devops",
+    "solutions"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more",
+    "solutions": "more"
+   },
+   "q": "An employee starts four months of parental leave on Monday and will return to the same job. The manager asks IT to make sure nobody can sign in as them meanwhile, and that everything works again on their return. The company uses Okta. What do you do?",
+   "o": [
+    "Deactivate the user now and reactivate it on return",
+    "Delete the user now and create a new one on return",
+    "Suspend the user now and unsuspend it on return",
+    "Reset the password and keep the new one in the ticket"
+   ],
+   "a": [
+    2
+   ],
+   "e": "Okta's suspend blocks sign-in and ends active sessions, but keeps the user's app assignments, groups, factors and admin roles, so the person comes back unchanged.",
+   "w": [
+    "Deactivation removes app assignments and deprovisions apps where that is turned on; after reactivation, apps may need to be assigned again.",
+    "Deletion cannot be undone and removes groups and factors, so the person would come back as a stranger to every app.",
+    "",
+    "A password kept in a ticket can be used by anyone who reads the ticket. It changes who can sign in; it does not block sign-in."
+   ],
+   "s": "https://help.okta.com/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-access-01"
+   ]
+  },
+  {
+   "id": "ginf-access-02",
+   "t": "itsupport",
+   "topics": [
+    "itsupport",
+    "api"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "more",
+    "support": "less"
+   },
+   "q": "A contractor who left in March is rehired in December as an employee, and HR gives them a new worker ID in Workday. Microsoft's Workday connector matches workers to accounts by worker ID. What does provisioning do?",
+   "o": [
+    "It finds the old account by display name and enables it",
+    "It creates a new account; the old one stays disabled",
+    "It deletes the old account and creates a new one",
+    "It enables the old account and gives it the new worker ID"
+   ],
+   "a": [
+    1
+   ],
+   "e": "The match key is the worker ID. Microsoft's planning guide says a rehire with the same ID enables the existing account, and a rehire with a new ID gets a new account. Agree with HR before go-live which way rehires work, and clean up or link the old account.",
+   "w": [
+    "Matching is by the worker ID, not by name; that is the point of a stable key.",
+    "",
+    "Nothing deletes the old account; it stays disabled until someone cleans it up.",
+    "The connector writes the employee ID only when it creates an account, so it does not move a new worker ID onto an old account."
+   ],
+   "s": "https://learn.microsoft.com/en-us/entra/identity/app-provisioning/plan-cloud-hr-provision",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-access-02"
+   ]
+  },
+  {
+   "id": "ginf-access-03",
+   "t": "itsupport",
+   "topics": [
+    "itsupport",
+    "api"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai",
+    "devops"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "more",
+    "devops": "less"
+   },
+   "q": "To pilot Workday provisioning, an engineer edits the live job's scoping filter so that only workers in the Sales department are in scope. What happens on the next cycle to the 900 workers in other departments who already have accounts?",
+   "o": [
+    "They are disabled or deleted, because they went out of scope",
+    "Nothing, because scoping filters apply only to new hires",
+    "They stay enabled but stop getting attribute updates",
+    "Their accounts become guest accounts until HR moves them"
+   ],
+   "a": [
+    0
+   ],
+   "e": "Microsoft's Workday tutorial warns that the provisioning engine by default disables or deletes users that go out of scope. Test a scope change with on-demand provisioning on a few users before touching a live job.",
+   "w": [
+    "",
+    "The filter decides who is in scope on every cycle, not only for new hires.",
+    "Microsoft says the default for users who go out of scope is to disable or delete them, not to leave them alone.",
+    "Provisioning does not turn employees into guests; there is no such step."
+   ],
+   "s": "https://learn.microsoft.com/en-us/entra/identity/saas-apps/workday-inbound-tutorial",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-access-03"
+   ]
+  },
+  {
+   "id": "ginf-access-04",
+   "t": "itsupport",
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "support",
+    "devops",
+    "pm"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more",
+    "pm": "less"
+   },
+   "q": "A quarterly Entra access review of the Finance app uses managers as reviewers, with auto apply on and the no-response setting at Remove access. Two managers are away for the whole review. What happens to their staff?",
+   "o": [
+    "The fallback reviewer gets their decisions automatically",
+    "Nothing, because unanswered decisions keep current access",
+    "The review stays open until every manager answers",
+    "Their staff lose access to the Finance app when the review ends"
+   ],
+   "a": [
+    3
+   ],
+   "e": "With Remove access and auto apply, users that nobody reviewed lose access when the review ends. Microsoft warns that this setting can revoke all access to the resource if reviewers do not respond. Reminders go out halfway, and the fallback reviewer covers only users with no manager in the directory.",
+   "w": [
+    "The fallback reviewer is for users who have no manager in the directory, not for managers who are away.",
+    "That describes the No change setting, not Remove access.",
+    "A review has a set duration and ends on its end date.",
+    ""
+   ],
+   "s": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-access-04"
+   ]
+  },
+  {
+   "id": "ginf-access-05",
+   "t": "itsupport",
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "support",
+    "devops",
+    "solutions",
+    "data-ai",
+    "analyst"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more",
+    "solutions": "more",
+    "data-ai": "more",
+    "analyst": "less"
+   },
+   "q": "An analyst moves from Finance to Sales. They ask to keep their Finance access just in case, because they still answer a few old questions. What should the access lifecycle do?",
+   "o": [
+    "Remove the Finance access after a short handover; if a real need remains, they request it with an approver and an end date",
+    "Keep it, since the analyst is the same person with the same employer",
+    "Keep it until the next yearly access review catches it",
+    "Remove all of their access and set them up again as a new hire"
+   ],
+   "a": [
+    0
+   ],
+   "e": "Adding new access without removing the old is how privilege creep happens. NIST SP 800-53 PS-5 asks you to review the ongoing need for access at each transfer, and an Entra automatic assignment policy can keep access for a set time after the person leaves the rule's scope, for handover.",
+   "w": [
+    "",
+    "Access follows the job, not the person; a new job needs a new check.",
+    "The review may be months away, and the old access stays open until then.",
+    "That breaks the access the new job needs and adds needless work."
+   ],
+   "s": "https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-auto-assignment-policy",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-access-05"
+   ]
+  },
+  {
+   "id": "ginf-access-06",
+   "t": "itsupport",
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "support",
+    "devops",
+    "pm"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more",
+    "pm": "less"
+   },
+   "q": "A marketing coordinator left yesterday. Their account is disabled and their sessions are revoked. The team's social media account uses one shared login that the coordinator knew. What is the next step?",
+   "o": [
+    "Nothing, because the coordinator's account is disabled",
+    "Ask the coordinator to confirm in writing that they will not use it",
+    "Change the shared password, keep it in the team's vault, and note the change in the leaver ticket",
+    "Delete the social media account and open a new one"
+   ],
+   "a": [
+    2
+   ],
+   "e": "The shared login does not go through the coordinator's account, so disabling that account changes nothing there. NIST SP 800-53 AC-2 k asks that shared account passwords be changed when someone leaves the group, and the ticket line is the record.",
+   "w": [
+    "The shared login does not use the coordinator's account at all, so disabling it does not protect the shared login.",
+    "A promise is not a control, and the password still works.",
+    "",
+    "That loses the followers and history for no reason; changing the password is enough."
+   ],
+   "s": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-access-06"
    ]
   },
   {
@@ -442,7 +894,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "w": [
     "",
     "The port is where Charles listens, and HTTPS already goes through it; changing it does nothing for trust.",
-    "SSL proxying works on iOS once the root is trusted; turning it off only hides the bodies.",
+    "SSL proxying works on iOS once the root is trusted. Turning it off stops the warnings only because Charles no longer reads the traffic.",
     "Each Charles installation makes its own root, so another computer's certificate wouldn't match this Charles."
    ],
    "s": "https://support.apple.com/en-us/102390",
@@ -1230,6 +1682,192 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "s": "https://docs.yugabyte.com/stable/architecture/docdb-replication/async-replication/",
    "from": [
     "gaps-infra-2026-12-23:ginf-distsql-05"
+   ]
+  },
+  {
+   "id": "ginf-dcdata-01",
+   "t": "sql",
+   "topics": [
+    "sql",
+    "power"
+   ],
+   "roles": [
+    "data-ai",
+    "dc-capacity"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "dc-capacity": "less"
+   },
+   "q": "A meter at a site in Ashburn, Virginia reports 15-minute intervals. How many intervals should it have for November 2026, billed by the site's local month?",
+   "o": [
+    "2,880",
+    "2,884",
+    "2,876",
+    "2,976"
+   ],
+   "a": [
+    1
+   ],
+   "e": "Daylight saving time ends at 2 a.m. on the first Sunday of November, which in 2026 is November 1. That day has 25 hours, so the month has 30 x 96 + 4 = 2,884 intervals.",
+   "w": [
+    "That is 30 days of 96 and misses the extra hour on November 1.",
+    "",
+    "That takes an hour away; November gains one.",
+    "That is 31 days of 96, the count for October or December."
+   ],
+   "s": "https://www.law.cornell.edu/uscode/text/15/260a",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-dcdata-01"
+   ]
+  },
+  {
+   "id": "ginf-dcdata-02",
+   "t": "power",
+   "topics": [
+    "power",
+    "datacenter"
+   ],
+   "roles": [
+    "data-ai",
+    "dc-capacity"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "dc-capacity": "more"
+   },
+   "q": "The two 15-minute readings in the half hour from 14:30 to 15:00 are 455 kWh and 430 kWh, the highest half hour of the month. The site is billed under Dominion's Schedule GS-4. What demand does that half hour set?",
+   "o": [
+    "1,820 kW",
+    "885 kW",
+    "3,540 kW",
+    "1,770 kW"
+   ],
+   "a": [
+    3
+   ],
+   "e": "GS-4 bills the highest average kW measured in any 30-minute interval. 885 kWh in half an hour is an average of 1,770 kW. The 15-minute peak of 1,820 kW would count under a tariff that uses 15-minute averages, such as PG&E's B-19.",
+   "w": [
+    "That is the 15-minute peak, 455 x 4; GS-4 averages over 30 minutes.",
+    "That is the half hour's energy in kWh, not its demand in kW.",
+    "That multiplies the half hour's energy by 4 instead of 2.",
+    ""
+   ],
+   "s": "https://www.dominionenergy.com/-/media/content/rates-and-tariffs/pdfs/virginia/large-business/schedule-gs4.pdf",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-dcdata-02"
+   ]
+  },
+  {
+   "id": "ginf-dcdata-03",
+   "t": "datacenter",
+   "topics": [
+    "datacenter",
+    "power"
+   ],
+   "roles": [
+    "dc-tech",
+    "data-ai",
+    "dc-capacity"
+   ],
+   "imp": {
+    "dc-tech": "less",
+    "data-ai": "less",
+    "dc-capacity": "less"
+   },
+   "q": "After a breaker trip, the facility team needs the exact order of electrical events, to the millisecond, across the switchgear and the UPS. Which system is built for that?",
+   "o": [
+    "The EPMS",
+    "The BMS",
+    "DCIM",
+    "The CMMS"
+   ],
+   "a": [
+    0
+   ],
+   "e": "An EPMS monitors the electrical distribution system and power quality and captures electrical events at millisecond resolution, faster than a BMS alone.",
+   "w": [
+    "",
+    "A BMS runs and records HVAC and other building systems, and it is slower for electrical events.",
+    "DCIM manages the IT space inventory and capacity, not electrical event capture.",
+    "A CMMS tracks maintenance work orders, not live electrical events."
+   ],
+   "s": "https://www.siemens.com/en-us/industries/data-centers/bms-epms-integration/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-dcdata-03"
+   ]
+  },
+  {
+   "id": "ginf-dcdata-04",
+   "t": "datacenter",
+   "topics": [
+    "datacenter",
+    "sql"
+   ],
+   "roles": [
+    "data-ai",
+    "dc-tech"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "dc-tech": "less"
+   },
+   "q": "A customer's kW trend from the Ignition historian is perfectly flat from 01:00 to 07:00, then moves again. The tag stores on change with a deadband. What should you check before you bill those hours?",
+   "o": [
+    "Nothing: a flat line means the load held steady",
+    "Whether the BMS setpoint changed at 01:00",
+    "Whether values were stored at all: the stored timestamps, the quality of each value, the maximum time between samples, and the meter's own interval data",
+    "Whether daylight saving moved the readings by an hour"
+   ],
+   "a": [
+    2
+   ],
+   "e": "With on-change storage a value is stored only when it moves past the deadband, Max Time Between Samples forces a store when nothing changes for that long, and a query may interpolate across gaps. So a flat line can be real or missing data; check what was stored and compare with the meter's interval data.",
+   "w": [
+    "A flat line can also be the historian holding or interpolating across a gap.",
+    "A setpoint change does not explain a flat recorded load.",
+    "",
+    "A daylight saving change shifts one hour; it does not flatten six."
+   ],
+   "s": "https://docs.inductiveautomation.com/docs/8.3/ignition-modules/tag-historian/configuring-tag-history",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-dcdata-04"
+   ]
+  },
+  {
+   "id": "ginf-dcdata-05",
+   "t": "datacenter",
+   "topics": [
+    "datacenter"
+   ],
+   "roles": [
+    "pm",
+    "dc-capacity"
+   ],
+   "imp": {
+    "pm": "more",
+    "dc-capacity": "less"
+   },
+   "q": "Procurement wants to bid the electrical work for a new data hall. Which design phase has to be finished for contractors to price it?",
+   "o": [
+    "Schematic design, because it sets the program and the concept",
+    "Design development, because it lays out the electrical system",
+    "Construction administration, because it starts with the contract",
+    "Construction documents, because they hold all the information a contractor needs to price and build"
+   ],
+   "a": [
+    3
+   ],
+   "e": "The AIA describes construction documents as a set of drawings with all the information a contractor needs to price and build, including specifications for details and materials. Bidding or negotiation follows and ends with a construction contract.",
+   "w": [
+    "Schematic design gives a concept and a cost estimate from overall size, not a priceable set.",
+    "Design development adds the system details but not the full drawings and specifications a bid needs.",
+    "Construction administration comes after the contract is signed.",
+    ""
+   ],
+   "s": "https://www.aia.org/resource-center/defining-the-architects-basic-services",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-dcdata-05"
    ]
   }
  ]);

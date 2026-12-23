@@ -2,6 +2,284 @@
 // Fields: id, term, full, topic, match (aliases), local, short, more, ex, vs, test, see, topics, roles, imp, from.
 window.GLOSSARY = (window.GLOSSARY || []).concat([
   {
+   "id": "circleci-orb",
+   "term": "Orb (CircleCI)",
+   "full": "",
+   "topic": "pipetools",
+   "match": [
+    "orb",
+    "orbs",
+    "circleci orb",
+    "circleci orbs"
+   ],
+   "local": true,
+   "short": "A shareable package of CircleCI config: jobs, commands and executors that a project imports by name and version.",
+   "more": "You declare it under `orbs:`, for example `win: circleci/windows@5.0`, and use its parts through the alias, such as `executor: win/default`. Orbs come from the registry, from a URL on an allow list, or inline in the file. CircleCI advises pinning the full version, because a major-only pin takes new minor and patch releases.",
+   "ex": "`circleci/windows@5.0` gives a Windows executor, so a .NET job needs only `executor: win/default`.",
+   "vs": "Like a reusable GitHub action or a Jenkins shared library, but an orb can also carry executors.",
+   "test": "How do you see what an orb really runs? (`circleci config process` prints the config with every orb expanded.)",
+   "see": [
+    "pipeline"
+   ],
+   "topics": [
+    "pipetools",
+    "devsecops"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:circleci-orb"
+   ]
+  },
+  {
+   "id": "circleci-executor",
+   "term": "Executor (CircleCI)",
+   "full": "",
+   "topic": "pipetools",
+   "match": [
+    "docker executor",
+    "machine executor",
+    "macos executor",
+    "windows executor",
+    "circleci executor"
+   ],
+   "local": true,
+   "short": "The kind of machine a CircleCI job runs on: a Docker container, a Linux VM, a Mac or a Windows VM.",
+   "more": "A job names `docker`, `machine` or `macos`, or a named executor, such as one from an orb. Windows runs through the Windows orb or a Windows `machine` image. Arm has no key of its own: you pick an Arm resource class. Machine runners can't use Docker images.",
+   "ex": "`macos: xcode: 27.1.0` with `resource_class: m4pro.medium` gives a Mac with 6 cores and 28 GB.",
+   "vs": "The executor is the kind of machine; the resource class is its size.",
+   "test": "How do you get an Arm build? (Pick an Arm resource class such as `arm.medium` on the Docker or machine executor.)",
+   "see": [
+    "runner"
+   ],
+   "topics": [
+    "pipetools"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:circleci-executor"
+   ]
+  },
+  {
+   "id": "resource-class",
+   "term": "Resource class (CircleCI)",
+   "full": "",
+   "topic": "pipetools",
+   "match": [
+    "resource class",
+    "resource classes",
+    "resource_class"
+   ],
+   "local": false,
+   "short": "The size of the machine a CircleCI job gets, set with `resource_class`.",
+   "more": "Each executor has its own list: `medium` or `large` for Docker, `arm.medium` for Arm, `m4pro.medium` for macOS, `windows.medium` for Windows. A job that runs out of memory is often killed with exit code 137, and the job's Resources tab shows its CPU and memory use. On a self-hosted runner, the resource class names a pool of runners, not a size.",
+   "ex": "A test job that dies with 137 on `medium`, with memory at the top of the Resources tab, needs a larger class or fewer test workers.",
+   "vs": "The executor says what kind of machine; the resource class says how big, or on runners, which pool.",
+   "test": "What does the resource class mean on a self-hosted runner? (A namespace and pool name, not a size.)",
+   "see": [],
+   "topics": [
+    "pipetools"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:resource-class"
+   ]
+  },
+  {
+   "id": "circleci-context",
+   "term": "Context (CircleCI)",
+   "full": "",
+   "topic": "devsecops",
+   "match": [
+    "circleci context",
+    "circleci contexts",
+    "restricted context",
+    "restricted contexts"
+   ],
+   "local": false,
+   "short": "A named set of environment variables for the whole organization, given to the jobs that list it under `context:`.",
+   "more": "Admins can restrict a context by security group, by project, and by expressions on pipeline values such as `pipeline.git.branch == \"main\"`. Every restriction type that is set must pass; when one fails, the workflow fails with `Unauthorized`. After an approval job, the check uses the person who approved.",
+   "ex": "A `prod-deploy` context restricted to the release team and the main branch keeps the AWS keys away from feature-branch jobs.",
+   "vs": "Project variables belong to one project and can't be restricted; when both set a name, the context's value wins.",
+   "test": "Who must be in the security group when a deploy job follows an approval job? (The person who approves.)",
+   "see": [
+    "github-oidc"
+   ],
+   "topics": [
+    "devsecops",
+    "pipetools"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:circleci-context"
+   ]
+  },
+  {
+   "id": "self-hosted-runner",
+   "term": "Self-hosted runner (CircleCI)",
+   "full": "",
+   "topic": "pipetools",
+   "match": [
+    "self-hosted runner",
+    "self-hosted runners",
+    "machine runner",
+    "container runner"
+   ],
+   "local": false,
+   "short": "CircleCI's agent that runs jobs on the customer's own machines or in their Kubernetes cluster.",
+   "more": "The machine runner runs jobs on a VM or a physical machine with Linux, macOS or Windows. The container runner runs each job in its own pod in a Kubernetes cluster. Both poll CircleCI for work over outbound HTTPS, so no inbound port is needed. Caches, workspaces and artifacts also travel over outbound HTTPS, to CircleCI's storage.",
+   "ex": "A bank runs a machine runner inside its network so jobs can reach a database that has no public address.",
+   "vs": "Like a GitHub self-hosted runner or a Jenkins agent; in CircleCI the resource class picks which pool runs the job.",
+   "test": "What must the firewall allow? (Outbound HTTPS to CircleCI's runner and download hosts; nothing inbound.)",
+   "see": [
+    "runner",
+    "runner-tags"
+   ],
+   "topics": [
+    "pipetools",
+    "devsecops"
+   ],
+   "roles": [
+    "support",
+    "devops",
+    "solutions"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "less",
+    "solutions": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:self-hosted-runner"
+   ]
+  },
+  {
+   "id": "provisioning-profile",
+   "term": "Provisioning profile",
+   "full": "",
+   "topic": "pipetools",
+   "match": [
+    "provisioning profile",
+    "provisioning profiles",
+    "mobileprovision"
+   ],
+   "local": false,
+   "short": "An Apple file that says which certificates may sign which app, for which devices, and until when.",
+   "more": "In Apple's words, a profile answers who may sign code, which apps, where they can run, when, and with which entitlements. It lists the allowed certificates and has an expiry date, usually no more than a year out. A CI job needs the signing certificate with its private key (a `.p12` file) and the profile; on CircleCI you upload them as a signing bundle through the API or fetch them with fastlane match.",
+   "ex": "An ad hoc build for testers needs an ad hoc profile that lists the testers' registered devices.",
+   "vs": "The certificate proves who signs; the profile says what that signature may do.",
+   "test": "A release build that worked for a year fails at signing. What do you check? (The profile's and the certificate's expiry dates.)",
+   "see": [
+    "certificate"
+   ],
+   "topics": [
+    "pipetools"
+   ],
+   "roles": [
+    "support"
+   ],
+   "imp": {
+    "support": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:provisioning-profile"
+   ]
+  },
+  {
+   "id": "bamboo-plan",
+   "term": "Plan (Bamboo)",
+   "full": "",
+   "topic": "pipetools",
+   "match": [
+    "bamboo plan",
+    "bamboo plans",
+    "bamboo specs",
+    "bamboo agent",
+    "bamboo agents"
+   ],
+   "local": false,
+   "short": "Bamboo's build definition: stages that run in order, jobs in a stage that run in parallel, and tasks in a job that run in order on one agent.",
+   "more": "A job runs on an agent whose capabilities match the job's requirements, and a job takes on the requirements of its tasks. Agents are remote, elastic (on Amazon EC2) or ephemeral (in Kubernetes, one build each). Plans can live in the repository as Bamboo Specs, in YAML at `bamboo-specs/bamboo.yml` or in Java.",
+   "ex": "A .NET Framework job with an MSBuild task waits in the queue until a Windows agent with MSBuild is connected.",
+   "vs": "A plan builds and tests; a deployment project takes a plan's artifacts as a release and deploys it.",
+   "test": "Why does a job wait while agents are idle? (No idle agent has the capabilities the job requires.)",
+   "see": [
+    "jenkins-agent"
+   ],
+   "topics": [
+    "pipetools"
+   ],
+   "roles": [
+    "devops"
+   ],
+   "imp": {
+    "devops": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:bamboo-plan"
+   ]
+  },
+  {
+   "id": "bamboo-deployment-project",
+   "term": "Deployment project (Bamboo)",
+   "full": "",
+   "topic": "pipetools",
+   "match": [
+    "deployment project",
+    "deployment projects",
+    "bamboo release"
+   ],
+   "local": false,
+   "short": "Bamboo's container for deploying one piece of software: it takes artifacts from a build plan as a release and deploys that release to environments.",
+   "more": "A release is a snapshot of artifacts with its commits, Jira issues and the builds that tested it. Each environment, such as QA or Production, has its own tasks, its own permission for who may deploy, and a history of the releases on it.",
+   "ex": "Release 1.482 goes to Staging, QA signs it off, and only the release team may deploy it to Production.",
+   "vs": "Like an environment with approvals in GitHub or Azure Pipelines, but Bamboo keeps the release as a named, fixed set of artifacts.",
+   "test": "What does a deployment project give you that a plan doesn't? (Which release is in which environment, who may deploy, and the changes between releases.)",
+   "see": [
+    "environment",
+    "artifacts"
+   ],
+   "topics": [
+    "pipetools"
+   ],
+   "roles": [
+    "devops"
+   ],
+   "imp": {
+    "devops": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:bamboo-deployment-project"
+   ]
+  },
+  {
    "id": "server-sent-events",
    "term": "Server-sent events (SSE)",
    "full": "Server-sent events",
@@ -48,8 +326,6 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "match": [
     "readablestream",
     "readable stream",
-    "res.body",
-    "response.body",
     "textdecoderstream",
     "getreader"
    ],
@@ -241,6 +517,289 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    },
    "from": [
     "gaps-infra-2026-12-23:es-module"
+   ]
+  },
+  {
+   "id": "joiner-mover-leaver",
+   "term": "Joiner, mover, leaver",
+   "full": "JML",
+   "topic": "itsupport",
+   "match": [
+    "joiner, mover, leaver",
+    "joiners, movers and leavers",
+    "joiner-mover-leaver",
+    "jml"
+   ],
+   "local": false,
+   "short": "The three events that change a person's access: joining, moving to another job, and leaving.",
+   "more": "HR records each event with an effective date, and the identity provider turns it into account changes in every app. A joiner gets an account and birthright access, a mover gets new access and loses the old, and a leaver is disabled, then removed. Microsoft's guide to HR provisioning uses the same three words.",
+   "ex": "Workday marks a worker terminated at 17:00; Entra disables the AD account, and provisioned apps deactivate the user within a cycle.",
+   "vs": "Onboarding and offboarding are the joiner and leaver ends of it; JML adds the mover, the event most often missed.",
+   "test": "They ask what happens to old access when someone changes teams.",
+   "see": [
+    "scim",
+    "system-of-record",
+    "entra-connect",
+    "revoke-sessions"
+   ],
+   "topics": [
+    "itsupport",
+    "api"
+   ],
+   "roles": [
+    "support",
+    "devops",
+    "solutions",
+    "data-ai",
+    "analyst",
+    "pm"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more",
+    "solutions": "more",
+    "data-ai": "more",
+    "analyst": "less",
+    "pm": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:joiner-mover-leaver"
+   ]
+  },
+  {
+   "id": "hr-driven-provisioning",
+   "term": "HR-driven provisioning",
+   "full": "",
+   "topic": "itsupport",
+   "match": [
+    "hr-driven provisioning",
+    "inbound provisioning",
+    "hr provisioning"
+   ],
+   "local": false,
+   "short": "Accounts created, changed and disabled from the HR system's records instead of by hand.",
+   "more": "A provisioning service reads hires, changes and terminations from the HR system (Workday, SuccessFactors, or any system of record through an API), matches each worker to an account by employee ID, and writes the change to Active Directory or Entra ID. From there, app provisioning passes it on. As of December 2026, Entra needs a P1 license or higher for each user it brings in this way.",
+   "ex": "A Workday hire starting 2027-01-04 creates a disabled AD account a week early, and the new email address is written back to Workday.",
+   "vs": "SCIM provisioning goes outbound, from the identity provider to apps; HR-driven provisioning comes inbound, from HR to the identity provider.",
+   "test": "They ask where accounts come from, and which key links an HR record to an account.",
+   "see": [
+    "scim",
+    "system-of-record",
+    "entra-connect",
+    "active-directory"
+   ],
+   "topics": [
+    "itsupport",
+    "api"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai",
+    "support",
+    "analyst"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "more",
+    "support": "less",
+    "analyst": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:hr-driven-provisioning"
+   ]
+  },
+  {
+   "id": "birthright-access",
+   "term": "Birthright access",
+   "full": "",
+   "topic": "itsupport",
+   "match": [
+    "birthright access",
+    "birthright"
+   ],
+   "local": true,
+   "short": "The access everyone in a job, department or location gets automatically on day one.",
+   "more": "It is granted by rule from HR attributes, so nobody files a request for email, chat or the team's shared drive. In Entra, an access package with an automatic assignment policy adds and removes it as the attributes change, much like a dynamic group. Anything beyond it should be a request with an approver.",
+   "ex": "The rule `(user.department -eq \"Sales\")` gives every Sales hire the CRM and the sales channel; a person who moves out of Sales loses them.",
+   "vs": "Requested access is asked for and approved person by person; birthright access needs no request and goes away when the attribute changes.",
+   "test": "They ask how a new hire gets the right access on day one without twenty tickets.",
+   "see": [
+    "role-based-access",
+    "ad-security-group"
+   ],
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "support",
+    "solutions",
+    "data-ai"
+   ],
+   "imp": {
+    "support": "more",
+    "solutions": "more",
+    "data-ai": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:birthright-access"
+   ]
+  },
+  {
+   "id": "access-review",
+   "term": "Access review",
+   "full": "",
+   "topic": "itsupport",
+   "match": [
+    "access review",
+    "access reviews",
+    "access certification",
+    "access certifications",
+    "user access review",
+    "user access reviews"
+   ],
+   "local": false,
+   "short": "A periodic check in which owners or managers confirm or remove each person's access to a group or app.",
+   "more": "A review has a scope, reviewers, a duration and a repeat schedule. Reviewers approve or deny each user, and the results are applied at the end, by hand or automatically. The decisions and their dates are audit evidence; NIST SP 800-53 AC-2 j asks for account reviews at a set frequency.",
+   "ex": "Each quarter, managers review who can open the payroll app; denied users are removed when the review ends.",
+   "vs": "An audit log records what people did; an access review checks what they are still allowed to do.",
+   "test": "They ask what happens when a reviewer does not answer.",
+   "see": [
+    "audit-log",
+    "soc-2-report",
+    "role-based-access"
+   ],
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "devops",
+    "support",
+    "pm"
+   ],
+   "imp": {
+    "devops": "more",
+    "support": "less",
+    "pm": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:access-review"
+   ]
+  },
+  {
+   "id": "privilege-creep",
+   "term": "Privilege creep",
+   "full": "",
+   "topic": "itsupport",
+   "match": [
+    "privilege creep",
+    "access creep",
+    "permission creep"
+   ],
+   "local": false,
+   "short": "The slow build-up of access a person no longer needs, usually from job changes that added access but never removed any.",
+   "more": "Each move adds the new team's access. If the old access is not removed, a long-serving employee ends up with the rights of several jobs. Removing old access at each transfer (NIST SP 800-53 PS-5) and reviewing privileges on a schedule (AC-6(7)) are the fixes.",
+   "ex": "An engineer who moved from support to the platform team two years ago can still edit customer billing records.",
+   "vs": "Scope creep is a project growing beyond its plan; privilege creep is one person's access growing beyond their job.",
+   "test": "They ask what should happen to old access when someone moves teams.",
+   "see": [
+    "least-privilege-agent",
+    "role-based-access",
+    "scope-creep"
+   ],
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "support",
+    "devops",
+    "solutions",
+    "data-ai"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more",
+    "solutions": "more",
+    "data-ai": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:privilege-creep"
+   ]
+  },
+  {
+   "id": "orphaned-account",
+   "term": "Orphaned account",
+   "full": "",
+   "topic": "itsupport",
+   "match": [
+    "orphaned account",
+    "orphaned accounts",
+    "orphan account",
+    "orphan accounts"
+   ],
+   "local": false,
+   "short": "An account that still works although its owner has left or nobody owns it.",
+   "more": "It happens when an app sits outside the HR and identity flow, when a leaver's account in an app without single sign-on is never closed, or when a service account's owner leaves. NIST SP 800-53 AC-2(3) asks you to disable accounts that are no longer associated with a user.",
+   "ex": "A former contractor's admin login to an old reporting tool still works a year later, because the tool keeps its own user list.",
+   "vs": "A disabled account is kept on purpose, for handover or a rehire; an orphaned account is active by accident.",
+   "test": "They ask how you would find accounts that HR does not know about.",
+   "see": [
+    "audit-log",
+    "revoke-sessions"
+   ],
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "support",
+    "devops",
+    "pm"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more",
+    "pm": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:orphaned-account"
+   ]
+  },
+  {
+   "id": "separation-of-duties",
+   "term": "Separation of duties",
+   "full": "SoD",
+   "topic": "itsupport",
+   "match": [
+    "separation of duties",
+    "segregation of duties"
+   ],
+   "local": false,
+   "short": "Splitting a sensitive task between people so that no one person can do it alone, such as requesting and approving their own access.",
+   "more": "NIST SP 800-53 AC-5 asks you to write down which duties must be split and to set access to match. In access work it means the requester is never the approver, and the person who grants access does not also review it. A common finance example: the person who creates a vendor should not also pay it.",
+   "ex": "An engineer requests admin access to production; the service owner approves it, and the request tool does not let the engineer approve their own request.",
+   "vs": "Least privilege limits how much access one person has; separation of duties limits which combinations one person may hold.",
+   "test": "They ask who should approve an access request, or what goes wrong when one admin can both grant and review access.",
+   "see": [
+    "least-privilege-agent",
+    "cab",
+    "role-based-access"
+   ],
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "pm",
+    "devops",
+    "solutions",
+    "support"
+   ],
+   "imp": {
+    "pm": "less",
+    "devops": "less",
+    "solutions": "less",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:separation-of-duties"
    ]
   },
   {
@@ -685,7 +1244,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "local": false,
    "short": "A web page inside another web page, with its own document and often its own origin.",
-   "more": "Ads and payment fields run in iframes so the outer page can't read or change them: the same-origin policy gives a parent very limited access to a cross-origin frame. The two sides talk with `postMessage`. In DevTools, pick the frame in the Console's context drop-down to work inside it.",
+   "more": "Ads and payment fields often run in cross-origin iframes, which keeps the pages apart: the same-origin policy gives a page and a cross-origin frame very limited access to each other. They talk with `postMessage`. In DevTools, pick the frame in the Console's context drop-down to work inside it.",
    "ex": "A checkout page shows the card number field in an iframe from the payment provider; the page's own scripts can't read what the buyer types.",
    "vs": "A script tag runs third-party code inside your page with full access; an iframe keeps it in a page of its own.",
    "test": "Asked why the merchant's logs can't show the card number, explain that it was typed into the provider's iframe.",
@@ -759,7 +1318,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "frame-ancestors"
    ],
    "local": false,
-   "short": "A response header that tells the browser which sources a page may load scripts, frames and other content from.",
+   "short": "A set of rules, usually a response header, that tells the browser which sources a page may load scripts, frames and other content from.",
    "more": "Anything not allowed is blocked, and the Console reports it. `frame-src` lists where the page may load iframes from, falling back to `child-src`, then `default-src`. `frame-ancestors` lists which pages may embed this one; it works only as a header, and `'none'` acts like `X-Frame-Options: deny`.",
    "ex": "`Content-Security-Policy: frame-src https://*.spreedly.com/` lets a checkout page load Spreedly's card field iframes.",
    "vs": "CORS is a server letting other origins read its responses; CSP is a page limiting what it loads itself.",
@@ -1715,6 +2274,311 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    },
    "from": [
     "gaps-infra-2026-12-23:singlestore-aggregator"
+   ]
+  },
+  {
+   "id": "bms",
+   "term": "BMS",
+   "full": "Building management system",
+   "topic": "datacenter",
+   "match": [
+    "bms",
+    "building management system",
+    "building management systems",
+    "building automation system",
+    "building automation systems"
+   ],
+   "local": false,
+   "short": "The system that controls and records a building's HVAC, fire, electrical, lighting and access systems.",
+   "more": "NIST lists keeping conditions at setpoints, saving energy, recording history such as temperature and humidity, and alarming on equipment faults among its jobs. In a data center it also holds many meter points, which billing teams read.",
+   "ex": "A supply air temperature rises above its setpoint, and the controller opens a valve or raises a fan speed; the BMS trends both values.",
+   "vs": "An EPMS watches the electrical system in far more detail; DCIM tracks the IT space inventory.",
+   "test": "Name three kinds of points a BMS holds and what a setpoint is.",
+   "see": [
+    "epms",
+    "scada",
+    "dcim"
+   ],
+   "topics": [
+    "datacenter",
+    "power"
+   ],
+   "roles": [
+    "data-ai",
+    "dc-tech",
+    "dc-capacity",
+    "pm"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "dc-tech": "less",
+    "dc-capacity": "less",
+    "pm": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:bms"
+   ]
+  },
+  {
+   "id": "epms",
+   "term": "EPMS",
+   "full": "Electrical power monitoring system",
+   "topic": "datacenter",
+   "match": [
+    "epms",
+    "electrical power monitoring system",
+    "power monitoring system"
+   ],
+   "local": false,
+   "short": "Software and meters that monitor a site's electrical distribution: switchgear, breakers, UPS and power quality.",
+   "more": "It records kW, kWh, voltage, current and breaker states, and it captures electrical events at millisecond resolution, faster than a BMS. Schneider Electric's EcoStruxure Power Monitoring Expert is one product; it adds waveform analysis and energy cost allocation.",
+   "ex": "After a breaker trip, the EPMS event log shows which breaker opened first and the voltage sag before it.",
+   "vs": "A BMS runs the mechanical plant and trends slower values.",
+   "test": "Say which system you would open first after a power event, and why.",
+   "see": [
+    "bms",
+    "kw",
+    "kwh"
+   ],
+   "topics": [
+    "datacenter",
+    "power"
+   ],
+   "roles": [
+    "data-ai",
+    "dc-tech",
+    "dc-capacity"
+   ],
+   "imp": {
+    "data-ai": "less",
+    "dc-tech": "less",
+    "dc-capacity": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:epms"
+   ]
+  },
+  {
+   "id": "scada",
+   "term": "SCADA",
+   "full": "Supervisory control and data acquisition",
+   "topic": "datacenter",
+   "match": [
+    "scada"
+   ],
+   "local": false,
+   "short": "Software that gathers data from many field devices and applies control from a central place.",
+   "more": "NIST lists a control server, operator screens (HMI), engineering workstations and a data historian in the control center, with alarming, trends and reports. Ignition, named in the Vantage posting, is a SCADA platform built on SQL, Python, OPC UA and MQTT that writes plant data to SQL databases.",
+   "ex": "Ignition polls 400 meters every minute and writes their kWh tags to a SQL historian table that the billing team reads.",
+   "vs": "A BMS is one building's control system; SCADA is the general pattern of central collection and control.",
+   "test": "Explain how a meter value travels from the device to a SQL table.",
+   "see": [
+    "historian",
+    "mqtt",
+    "bms"
+   ],
+   "topics": [
+    "datacenter",
+    "power"
+   ],
+   "roles": [
+    "data-ai",
+    "dc-tech"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "dc-tech": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:scada"
+   ]
+  },
+  {
+   "id": "historian",
+   "term": "Historian",
+   "full": "Data historian",
+   "topic": "datacenter",
+   "match": [
+    "historian",
+    "historians",
+    "data historian",
+    "tag historian"
+   ],
+   "local": true,
+   "short": "A time-series database that stores values from control systems over time.",
+   "more": "NIST defines it as a centralized database for analysis with statistical process control techniques. To save space, historians store a value only when it changes past a deadband (AVEVA PI's exception and compression, Ignition's deadband), and queries may interpolate across gaps.",
+   "ex": "A kW tag set to store on change shows one value from 01:00 to 07:00; the meter's own interval data shows whether the load really held steady.",
+   "vs": "A meter's interval data has one value per fixed interval; a historian may not.",
+   "test": "Explain why a flat line in a historian may not be a steady load.",
+   "see": [
+    "scada",
+    "interval-data"
+   ],
+   "topics": [
+    "datacenter",
+    "power",
+    "sql"
+   ],
+   "roles": [
+    "data-ai",
+    "dc-tech"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "dc-tech": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:historian"
+   ]
+  },
+  {
+   "id": "interval-data",
+   "term": "Interval meter data",
+   "full": "",
+   "topic": "power",
+   "match": [
+    "interval data",
+    "interval meter data",
+    "interval reading",
+    "interval readings"
+   ],
+   "local": true,
+   "short": "Energy readings for fixed time windows, such as each 15 minutes, from a meter.",
+   "more": "Each value is the kWh used in one window, so the average kW is kWh divided by the window's hours. Utilities share it in 15-minute to monthly steps through Green Button. Billing checks count the intervals against the expected list, which changes on daylight saving days.",
+   "ex": "A 15-minute value of 455 kWh is an average of 1,820 kW for those 15 minutes.",
+   "vs": "A register read is a running total; interval kWh is the difference between two reads, times the multiplier.",
+   "test": "Say how many 15-minute intervals a New York meter has on November 1, 2026 (100).",
+   "see": [
+    "kwh",
+    "kw",
+    "billing-demand"
+   ],
+   "topics": [
+    "power",
+    "datacenter",
+    "sql"
+   ],
+   "roles": [
+    "data-ai",
+    "dc-capacity"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "dc-capacity": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:interval-data"
+   ]
+  },
+  {
+   "id": "billing-demand",
+   "term": "Billing demand",
+   "full": "",
+   "topic": "power",
+   "match": [
+    "billing demand",
+    "demand interval",
+    "demand ratchet",
+    "peak demand"
+   ],
+   "local": true,
+   "short": "The kW a utility bills for demand, set by the highest average kW in the tariff's demand interval.",
+   "more": "The tariff sets the interval and any floor or look-back. PG&E's B-19 uses the highest 15-minute average in the month. Dominion's GS-4 uses 30-minute averages, and its distribution demand is the highest of the current and previous 11 months, at least 500 kW.",
+   "ex": "Readings of 455 and 430 kWh in one half hour give 1,770 kW of demand under GS-4.",
+   "vs": "Energy (kWh) is the total used; demand (kW) is the highest rate of use.",
+   "test": "Compute a 30-minute demand from two 15-minute readings.",
+   "see": [
+    "minimum-demand-charge",
+    "kw"
+   ],
+   "topics": [
+    "power",
+    "datacenter"
+   ],
+   "roles": [
+    "data-ai",
+    "dc-capacity"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "dc-capacity": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:billing-demand"
+   ]
+  },
+  {
+   "id": "bms-point",
+   "term": "Point (BMS or SCADA)",
+   "full": "",
+   "topic": "datacenter",
+   "match": [
+    "bms point",
+    "bms points",
+    "point mapping",
+    "point map",
+    "meter tag",
+    "meter tags"
+   ],
+   "local": true,
+   "short": "One named value in a control system, such as a temperature, a setpoint, a breaker status or a meter's kWh, with its unit and status.",
+   "more": "BACnet models a point as an object with a present value in engineering units and status flags; Modbus as bits and 16-bit registers in a register map; SCADA platforms call them tags. Billing needs a point map from each meter tag to its customer, circuit, unit, multiplier and dates.",
+   "ex": "Tag SITE1.HALL2.PDU4.KWH maps to customer 1042, circuit 4A, unit kWh, multiplier 1, from 2026-03-01.",
+   "vs": "A trend is the stored history of a point.",
+   "test": "Say what you need to know about a meter tag before you bill from it.",
+   "see": [
+    "bms",
+    "scada"
+   ],
+   "topics": [
+    "datacenter",
+    "power"
+   ],
+   "roles": [
+    "data-ai",
+    "dc-tech"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "dc-tech": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:bms-point"
+   ]
+  },
+  {
+   "id": "design-phases",
+   "term": "Design phases (SD, DD, CD)",
+   "full": "Schematic design, design development, construction documents",
+   "topic": "datacenter",
+   "match": [
+    "schematic design",
+    "design development",
+    "construction documents"
+   ],
+   "local": false,
+   "short": "The architect's design stages: schematic design, design development and construction documents, followed by bidding and construction administration.",
+   "more": "Schematic design sets the program and the concept. Design development adds the mechanical, electrical, plumbing, structural and architectural detail. Construction documents hold everything a contractor needs to price and build. Owners review at set points, such as GSA's DD at 100 percent and CD at 65 percent, 95 percent and final.",
+   "ex": "A data hall's electrical package can go to bid only after its construction documents are final.",
+   "vs": "Commissioning tests what was built against the owner's requirements; the design phases decide what to build.",
+   "test": "Say what is decided in each phase and where the reviews fall.",
+   "see": [
+    "construction-rfi",
+    "submittal"
+   ],
+   "topics": [
+    "datacenter"
+   ],
+   "roles": [
+    "pm",
+    "dc-capacity"
+   ],
+   "imp": {
+    "pm": "more",
+    "dc-capacity": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:design-phases"
    ]
   }
  ]);

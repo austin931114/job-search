@@ -504,7 +504,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "partner architects"
     ],
     "short": "A technical advisor who works with partner companies, such as consulting firms and software makers that build on the product, more than with buyers.",
-    "more": "You help the partner's engineers build on the product, and help the partner sell what it builds to its own customers. At AWS a partner development manager owns the business side, such as the partner's growth and joint selling. At Shopify the architect also manages the partner and the project.",
+    "more": "You help the partner's engineers build on the product, and help the partner sell what it builds to its own customers. At AWS a partner development manager owns the business side, such as the partner's growth and joint selling. At Shopify the architect also manages the partner and does some project management.",
     "ex": "A consulting firm wants to offer moves to your database. You review its first design, run a workshop for its engineers, and join its first call with a customer.",
     "vs": "A solutions engineer helps one buyer decide. A partner solutions architect helps a partner build and sell, for many buyers.",
     "test": "Say in one sentence who your customer is in this job: the partner's engineers and sellers, not the buyer.",

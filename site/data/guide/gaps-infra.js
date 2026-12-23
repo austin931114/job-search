@@ -7,6 +7,406 @@
 // when an open posting names it; Less important otherwise; Can skip only with evidence. imp and the "who" block give the tag per role.
 window.GUIDE = (window.GUIDE || []).concat([
   {
+   "id": "ginf-ci",
+   "title": "CI services and build machines: CircleCI, Bamboo, and Mac and Windows builds",
+   "roles": [
+    "support",
+    "devops",
+    "solutions",
+    "data-ai"
+   ],
+   "topics": [
+    "pipetools",
+    "devsecops"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more",
+    "solutions": "less",
+    "data-ai": "less"
+   },
+   "order": 75,
+   "from": "research/49-gaps-infra-2026-12-23.md#ci",
+   "sub": "How CircleCI runs a config, where its jobs run and get their secrets, how to read a red build, iOS signing on a Mac, Bamboo plans and deployment projects, and a .NET build on Windows. For the CircleCI support and Alarm.com DevOps interviews.",
+   "when": "About 18 minutes",
+   "blocks": [
+    {
+     "part": "short",
+     "h": "Short answer",
+     "tier": "more",
+     "p": "**How does a CircleCI pipeline run, and how would you find out why a customer's build failed?** CircleCI reads `.circleci/config.yml`. A workflow orders jobs, and each job runs its steps on an executor (a Docker container, a Linux VM, a Mac or a Windows VM) whose resource class sets CPU and memory. Secrets come from project variables or from contexts, which admins can restrict. When a build is red, I find the job and the step that failed, read its exit code and first error, and compare with the last green run."
+    },
+    {
+     "part": "points",
+     "h": "Key points",
+     "tier": "more",
+     "ul": [
+      "**Config.** `version: 2.1` adds orbs (shared packages of jobs, commands and executors), reusable commands and parameters. `circleci config validate` checks the file and `circleci config process` prints it with every orb expanded, so a config error shows before any job runs.",
+      "**Where a job runs.** The job names `docker`, `machine` or `macos`, or a Windows executor from the Windows orb. Arm has no key of its own: you pick an Arm resource class such as `arm.medium`. Self-hosted runners run jobs on the customer's machines.",
+      "**Three ways to keep files.** A cache makes later runs faster and never changes once saved. A workspace hands files to later jobs in the same workflow. An artifact keeps files for people after the job, 30 days by default.",
+      "**Secrets.** A context reaches only jobs that name it and pass all its restrictions; otherwise the workflow fails with `Unauthorized`. Builds from forked pull requests get no secrets unless an admin turns that on, which CircleCI's advisory warns against.",
+      "**A red build.** Config error or job error? Which step? Exit code 137 usually means memory ran out (the Resources tab shows it). `Too long with no output` means a step printed nothing for 10 minutes. Rerun with SSH to look inside."
+     ]
+    },
+    {
+     "part": "who",
+     "p": "Who needs this. Cloud support: More important, CircleCI Support Engineer: the job is this product. The posting names CI/CD, self-hosted installs, support bundles, iOS testing and code signing, and Windows, macOS or Arm builds; the card expects a hands-on troubleshooting exercise. Chainguard names CI/CD too. DevOps: More important, Alarm.com DevOps Engineer names Jenkins, Bamboo or GitHub Actions, C#, PowerShell and Windows Server (posting); Verisign names Jenkins and Inovalon Azure DevOps. Solutions engineer: Less important, ArmorCode names CI/CD, Jenkins and GitLab, and Chooch names GitHub Actions; no round is known to test a CI service. Data and AI: Less important, Boomi, Sovos and Evio name CI/CD or GitHub Actions; none names CircleCI or Bamboo."
+    },
+    {
+     "part": "followups",
+     "h": "Follow-up questions",
+     "tier": "more",
+     "ul": [
+      "**How do CircleCI's words map to GitHub Actions and Jenkins?** Jobs and steps match. Executor plus resource class is `runs-on` or a Jenkins agent label, an orb is a reusable action or a shared library, a context is like organization secrets, and an approval job is a required reviewer or an `input` step.",
+      "**When does a customer need self-hosted runners?** When jobs must run on their own network or hardware, for example to reach a private database. The runner polls CircleCI over outbound HTTPS, so no inbound rule is needed.",
+      "**An iOS build that signed fine for a year fails at signing. First check?** Expiry. A provisioning profile usually lasts a year or less and lists the certificates it accepts. Renew, then update the signing bundle or the fastlane match repository.",
+      "**What is CircleCI server, and what do you ask for first?** CircleCI inside the customer's own Kubernetes cluster, with Nomad clients that run the Docker jobs. Ask for the version and a support bundle from `kubectl support-bundle`.",
+      "**Will you still meet Bamboo?** Yes. Atlassian says Bamboo Data Center will not reach end of life in 2029; after March 28, 2029 it goes on under the Bitbucket Hybrid License, open to existing customers from early 2027.",
+      "**How do you build .NET in CI?** `dotnet restore --locked-mode`, `dotnet build --no-restore -c Release`, `dotnet test --no-build -c Release`, `dotnet publish --no-build`. Locked mode fails when packages changed but `packages.lock.json` did not."
+     ]
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Save the build output with `save_cache` so the deploy job can use it.** A cache is only for speed and may be missing. Hand build output to later jobs with `persist_to_workspace` and `attach_workspace`."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**I changed the dependencies, so the next `save_cache` updates the cache.** A saved cache never changes. Put `{{ checksum \"package-lock.json\" }}` in the key, or raise the prefix from `v1` to `v2`."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Exit code 137 means a test failed.** 137 is 128 plus 9: the process was killed, usually because memory ran out. Check the Resources tab and the resource class first."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**The self-hosted runner needs an inbound port from CircleCI.** It polls CircleCI over outbound HTTPS. Nothing has to reach it from outside."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Turn on secrets for forked pull requests so the fork's tests pass.** Then anyone who opens a pull request from a fork can read the project's secrets. Run fork tests without secrets, and deploy after the merge."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: what it is",
+     "tier": "more",
+     "p": "CircleCI is a hosted CI/CD service. Each push, schedule or API call starts a pipeline: CircleCI reads `.circleci/config.yml` from the commit and runs its workflows. A workflow is a set of jobs with an order, and a job is a list of steps that run in order on one executor. CircleCI server is the same product installed in a customer's own Kubernetes cluster. Bamboo is Atlassian's self-managed CI/CD server, with plans for builds and deployment projects for releases."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: why the job needs it",
+     "tier": "more",
+     "p": "CircleCI's Support Engineer posting names CI/CD, self-hosted installs, support bundles, iOS testing and code signing, and Windows, macOS and Arm builds, and the card expects a hands-on troubleshooting exercise. Alarm.com's DevOps posting names Jenkins, Bamboo or GitHub Actions, C#, PowerShell and Windows Server. Pipelines: build, test, release already teaches GitHub Actions and Jenkins; this section maps CircleCI and Bamboo onto it."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: how it works, step by step",
+     "tier": "more",
+     "ol": [
+      "A push, a schedule or an API call starts a pipeline, with values such as `<< pipeline.git.branch >>` and `<< pipeline.number >>` that the config can read.",
+      "CircleCI expands orbs and parameters. If that fails, no job starts; `circleci config validate` and `circleci config process` show the same error on a laptop.",
+      "Each workflow schedules its jobs: a job waits for its `requires` list, an approval job (`type: approval`) waits for a person, and a job with a context must first pass the context's restrictions.",
+      "The job gets an executor of its resource class: a container, a Linux or Windows VM, a Mac with a chosen Xcode, or a self-hosted runner.",
+      "Steps run in order, usually `checkout`, `restore_cache`, `run`, `save_cache`, `store_test_results`, then `persist_to_workspace` or `store_artifacts`.",
+      "A step that exits with a code other than 0 fails the job, and later steps are skipped unless they say `when: always` or `when: on_fail`, which is how logs get uploaded from a red run. A step that prints nothing for 10 minutes is stopped; `no_output_timeout` on the step changes the limit.",
+      "You can rerun from the failed job, or rerun the job with SSH: the machine waits 10 minutes after the pipeline ends, and a session lasts up to two hours (one hour on the Free plan)."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: a worked example, one config: web tests on Linux, a .NET API on Windows, an approval, then a deploy",
+     "tier": "more",
+     "p": "`test-web` runs in a Node container and caches npm downloads under a key that changes with `package-lock.json`, so a new lock file means a new cache. `build-api` runs on the Windows executor from the Windows orb, where PowerShell is the default shell, and builds the .NET API in four commands. It hands the published files to `deploy` through the workspace, not the cache. `hold` is an approval job, and `deploy` uses the `prod-deploy` context, which an admin restricted to the release team and the main branch. If the person who approves `hold` is not in the release team, `deploy` fails with `Unauthorized` and no secret is exposed."
+    },
+    {
+     "part": "deep",
+     "code": "version: 2.1\n\norbs:\n  win: circleci/windows@5.0          # the Windows orb; 5.0 takes patch releases\n\nexecutors:\n  node:\n    docker:\n      - image: cimg/node:24.16.0\n    resource_class: medium\n\njobs:\n  test-web:\n    executor: node\n    steps:\n      - checkout\n      - restore_cache:\n          keys:\n            - npm-v1-{{ checksum \"package-lock.json\" }}\n            - npm-v1-                  # fallback: the newest npm-v1 cache\n      - run: npm ci\n      - save_cache:\n          key: npm-v1-{{ checksum \"package-lock.json\" }}\n          paths:\n            - ~/.npm\n      - run: npm test                  # the test runner writes JUnit XML to reports/\n      - store_test_results:\n          path: reports\n\n  build-api:\n    executor: win/default              # PowerShell is the default shell here\n    steps:\n      - checkout\n      - run: dotnet restore --locked-mode\n      - run: dotnet build --no-restore -c Release\n      - run: dotnet test --no-build -c Release\n      - run: dotnet publish src/Api/Api.csproj --no-build -c Release -o out\n      - persist_to_workspace:\n          root: .\n          paths:\n            - out\n\n  deploy:\n    executor: node\n    steps:\n      - checkout\n      - attach_workspace:\n          at: .\n      - run: ./scripts/deploy.sh out   # reads its keys from the context\n\nworkflows:\n  build-and-ship:\n    jobs:\n      - test-web\n      - build-api\n      - hold:\n          type: approval\n          requires: [test-web, build-api]\n      - deploy:\n          requires: [hold]\n          context: prod-deploy"
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: common mistakes",
+     "tier": "more",
+     "ul": [
+      "Passing build output through the cache, which can be missing, instead of the workspace.",
+      "A cache key without a checksum of the lock file, so the first cache is restored for good.",
+      "Reading the last red line instead of the first error, or blaming the tests for exit code 137.",
+      "Removing a context restriction to fix `Unauthorized`, instead of asking who triggered or approved the job and on which branch.",
+      "Pinning an orb to a major version only, so a new minor release changes the build without a commit.",
+      "Opening inbound firewall ports for runners that only need outbound HTTPS."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "CircleCI words next to GitHub Actions and Jenkins",
+     "tier": "more",
+     "table": {
+      "head": [
+       "CircleCI",
+       "GitHub Actions",
+       "Jenkins"
+      ],
+      "rows": [
+       [
+        "`.circleci/config.yml`",
+        "`.github/workflows/*.yml`",
+        "`Jenkinsfile`"
+       ],
+       [
+        "Workflow of jobs, ordered with `requires`",
+        "Workflow of jobs, ordered with `needs`",
+        "Pipeline of stages"
+       ],
+       [
+        "Executor and `resource_class`",
+        "`runs-on` and the runner size",
+        "`agent { label 'linux' }`"
+       ],
+       [
+        "Orb: jobs, commands and executors",
+        "Reusable action or reusable workflow",
+        "Shared library"
+       ],
+       [
+        "Context: organization variables, can be restricted",
+        "Organization or environment secrets",
+        "Credentials, global or per folder"
+       ],
+       [
+        "Workspace: files for later jobs in the run",
+        "Artifact uploaded and downloaded between jobs",
+        "`stash` and `unstash`"
+       ],
+       [
+        "Artifact: files kept for people",
+        "Artifact kept after the run",
+        "`archiveArtifacts`"
+       ],
+       [
+        "Cache: `save_cache` and `restore_cache`",
+        "`actions/cache`",
+        "A plugin, or files kept on the agent"
+       ],
+       [
+        "Approval job: `type: approval`",
+        "Environment with required reviewers",
+        "`input` step"
+       ],
+       [
+        "Self-hosted runner, chosen by resource class",
+        "Self-hosted runner, chosen by labels",
+        "Agent, chosen by label"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Caches, workspaces and artifacts",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Kind",
+       "Use it for",
+       "How long it lasts",
+       "Watch out"
+      ],
+      "rows": [
+       [
+        "Cache",
+        "Speed: packages and downloads that later runs reuse",
+        "15 days by default, also the most",
+        "Saved once per key and never changed; it may be missing"
+       ],
+       [
+        "Workspace",
+        "Build output for later jobs in the same workflow",
+        "15 days by default, also the most",
+        "A job sees only what jobs it requires saved; two parallel jobs must not save the same file"
+       ],
+       [
+        "Artifact",
+        "Reports, logs and files that people open after the job",
+        "30 days by default, also the most",
+        "Not the way to pass files between jobs"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Contexts, and who gets a secret",
+     "tier": "more",
+     "ul": [
+      "When a name is set twice, the first of these wins: a variable set inline in the shell command, the step's `environment`, the job's `environment`, CircleCI's built-in variables, the context, the project variables.",
+      "Restrictions: security groups (the person who triggered the pipeline must be in one), project restrictions, and expressions on pipeline values, such as `pipeline.git.branch == \"main\" and not job.ssh.enabled`. Every type that is set must pass, and only organization admins add them.",
+      "After an approval job, the job that uses the context runs only if the person who approved is in the context's security group. Anyone in the project can press approve.",
+      "Masking hides secret values in job output, but not values shorter than 4 characters, and not in test results or artifacts. An SSH session or `set -x` can still show them.",
+      "Forked pull requests get no secrets by default. Turning on Pass secrets to builds from forked pull requests lets anyone who opens a fork's pull request read every project secret, so CircleCI's advisory points to OIDC and restricted contexts instead."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Self-hosted runners and CircleCI server",
+     "tier": "more",
+     "p": "The machine runner runs jobs straight on a VM or a physical machine (Linux, macOS, Windows Server and others); the container runner runs each job in its own pod in a Kubernetes cluster and adds to the machine runner rather than replacing it. Customers use them for jobs that must stay on their own network or need hardware CircleCI doesn't offer. Both poll CircleCI for work over outbound HTTPS and send back status, logs and artifacts, so nothing inbound is needed; caches, workspaces and artifacts also go over outbound HTTPS to CircleCI's storage, and `checkout` needs the Git host. The resource class names a pool, written `namespace/name`, not a size. Machine runners can't use Docker images, and container runner doesn't support `setup_remote_docker`. CircleCI server (4.10 as of December 2026) is the whole product inside the customer's Kubernetes cluster: Nomad runs Docker jobs on clients outside the cluster, a machine provisioner creates VMs, and artifacts go to object storage. For a server case, ask for the version, the job, the time and the exact error, then a support bundle: `kubectl krew install support-bundle`, then `kubectl support-bundle` with the spec file from CircleCI's server-scripts repository. `kubectl get pods -n NAMESPACE`, checking the READY column, comes first."
+    },
+    {
+     "part": "deep",
+     "h": "Reading a failed job, in order",
+     "tier": "more",
+     "ul": [
+      "Did any job start? A config error stops the pipeline first: run `circleci config validate`, then `circleci config process` to see the expanded config. Without a token, only public orbs resolve.",
+      "`Unauthorized` before any step: a context restriction failed. Check who triggered or approved, the branch, and whether it was an SSH rerun.",
+      "Which step failed, with which exit code? Read the first error in that step, not the last line.",
+      "Exit code 137: the process got SIGKILL, usually from the out-of-memory killer. The job's Resources tab shows memory. A Docker `medium` has 2 vCPUs and 4 GB and `large` has 4 vCPUs and 8 GB, so raise the `resource_class` or run fewer workers.",
+      "`Too long with no output (exceeded 10m0s): context deadline exceeded`: a step printed nothing for 10 minutes. Fix a real hang, make the tool print (for Python, `PYTHONUNBUFFERED=1`), or set `no_output_timeout` on that step.",
+      "Green yesterday, red today, same code: compare the image tag, the orb version, which cache was restored, and certificate dates.",
+      "Still unclear: rerun the job with SSH and look at files, processes and paths. With parallelism, each parallel run gets its own machine. The machine stays up 10 minutes after the pipeline ends unless you cancel the job."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "iOS code signing on a Mac",
+     "tier": "more",
+     "p": "Apple needs two things to sign an app. A certificate with its private key, exported as a `.p12` file, proves who signs: development certificates put apps on test devices, and distribution certificates upload to App Store Connect. A provisioning profile ties together who may sign, which app, which devices, when and with which entitlements, and it has an expiry date, usually no more than a year out. An expired distribution certificate leaves apps already in the App Store alone but blocks new uploads. CircleCI supports two methods. With the code signing API, which CircleCI recommends, you upload the certificate and profiles once and create a signing bundle that maps the certificate to its profiles (at most 100); the job lists the bundle under `code_signing` on the `macos` executor and runs the `install_signing_bundle` step, and CircleCI builds a temporary keychain that it removes after the job. Fastlane match keeps certificates and profiles encrypted in a private Git repository (or Google Cloud or S3), unlocked with `MATCH_PASSWORD`; on CircleCI, add `setup_circle_ci` to `before_all`, and run match in `readonly` mode so CI never creates new certificates. A Mac job looks like `macos: xcode: 27.1.0` with `resource_class: m4pro.medium` (6 cores, 28 GB). When signing breaks with no code change, check the dates first, then that the profile lists the certificate in use."
+    },
+    {
+     "part": "deep",
+     "h": "Bamboo: plans, agents and deployment projects",
+     "tier": "more",
+     "p": "A Bamboo plan has stages that run one after another; the jobs in a stage run in parallel on different agents, and the tasks in a job run in order on one agent. A job runs only on an agent whose capabilities (an executable such as MSBuild, a JDK, a Git client, or a custom key and value) match the job's requirements, and a job takes on the requirements of its tasks: choosing the MSBuild executable in an MSBuild task makes it a requirement. Agents are remote (their own process), elastic (on Amazon EC2) or ephemeral (short-lived, in Kubernetes, one build each), and every connected agent uses a license, even a disabled one. A deployment project takes artifacts from one plan as a release, a fixed snapshot with its commits, Jira issues and test builds, and deploys it to environments such as QA and Production, each with its own tasks, its own permission for who may deploy, and a history of releases. Bamboo Specs keep all of this in the repository, as YAML in `bamboo-specs/bamboo.yml` or as Java."
+    },
+    {
+     "part": "deep",
+     "h": "Bamboo's status as of December 2026",
+     "tier": "less",
+     "p": "The current documentation is for Bamboo Data Center 13.0. Atlassian ends most Data Center products on March 28, 2029: new customers could no longer buy them from March 30, 2026, and existing customers can buy until March 30, 2028. Bitbucket and Bamboo Data Center are the exception. Atlassian says they will not reach end of life and will continue after 2029, sold only through the Bitbucket Hybrid License, which bundles Bitbucket Data Center, Bamboo Data Center and Bitbucket Cloud. Existing Bamboo customers can move to it from early 2027. A Bamboo Data Center site without it turns read-only after March 28, 2029. Atlassian also offers the Bitbucket Pipelines Importer, a step-by-step path from Bamboo Data Center to Bitbucket Pipelines."
+    },
+    {
+     "part": "deep",
+     "h": "A Bamboo plan and deployment project in YAML Specs",
+     "tier": "less",
+     "code": "---\nversion: 2\nplan:\n  project-key: PNL\n  key: SVC\n  name: Panel service\nstages:\n  - Build and test:\n      - Build\nBuild:\n  tasks:\n    - script:\n        - dotnet restore --locked-mode\n        - dotnet build --no-restore -c Release\n        - dotnet test --no-build -c Release\n        - dotnet publish src/Panel/Panel.csproj --no-build -c Release -o out\n  requirements:\n    - windows-dotnet        # a custom capability the admin set on Windows agents\n  artifacts:\n    - name: panel-build\n      pattern: out/**\n---\nversion: 2\ndeployment:\n  name: Deploy panel service\n  source-plan: PNL-SVC\nrelease-naming:\n  next-version-name: 1.${bamboo.buildNumber}\nenvironments:\n  - Staging\n  - Production\nStaging:\n  tasks:\n    - clean\n    - artifact-download:\n        destination: /\n    - script:\n        - echo The deploy commands for Staging go here\nProduction:\n  tasks:\n    - clean\n    - artifact-download:\n        destination: /\n    - script:\n        - echo The deploy commands for Production go here"
+    },
+    {
+     "part": "deep",
+     "h": ".NET on a Windows build machine",
+     "tier": "more",
+     "ul": [
+      "`dotnet restore` reads the package feeds from `nuget.config`. With `--locked-mode` it restores exactly what `packages.lock.json` lists, and fails if the project's package references changed after the lock file was written. Turn the lock file on with `RestorePackagesWithLockFile`, and commit it for apps, not for shared libraries.",
+      "`dotnet build --no-restore -c Release`: the default configuration of `dotnet build` is Debug for most projects, so ask for Release.",
+      "`dotnet test --no-build -c Release` runs the tests with VSTest by default; from the .NET 10 SDK, `global.json` can choose Microsoft.Testing.Platform instead.",
+      "`dotnet publish --no-build -c Release -o out` puts the app and its dependencies in one folder, ready to deploy. With `-r win-x64`, also say `--self-contained` or `--no-self-contained`.",
+      "Older .NET Framework projects are usually built with MSBuild on a Windows agent: `msbuild.exe -t:restore -p:RestoreLockedMode=true`, then the build.",
+      "Pin the SDK in `global.json`, because another SDK version can change the packages it adds by itself and break locked mode.",
+      "Supported as of December 2026: .NET 10 (LTS) and .NET 11 (STS, released November 10, 2026), both until November 14, 2028. .NET 8 and .NET 9 reached end of support on November 10, 2026."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "CircleCI CLI commands for a support case",
+     "tier": "less",
+     "code": "circleci config validate                           # is .circleci/config.yml valid?\ncircleci config process .circleci/config.yml       # the config with every orb expanded\ncircleci run get --failure-report                  # short output of each failed step\ncircleci job output get JOB_ID --step-num 3        # full output of step 3\ncircleci workflow rerun WORKFLOW_ID --from-failed  # rerun only the failed jobs\ncircleci workflow rerun WORKFLOW_ID --ssh --job run-tests"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Configuration reference, CircleCI Docs",
+     "url": "https://circleci.com/docs/reference/configuration-reference/",
+     "why": "Keys, executors, resource classes, caches, workspaces, artifacts, approval jobs and contexts on jobs; last updated 2026-12-14. Read 2026-12-23."
+    },
+    {
+     "title": "Using contexts, CircleCI Docs",
+     "url": "https://circleci.com/docs/guides/security/contexts/",
+     "why": "Restriction types, the Unauthorized status, the approver rule and expressions with job.ssh.enabled; updated 2026-12-16. Read 2026-12-23."
+    },
+    {
+     "title": "Introduction to environment variables, CircleCI Docs",
+     "url": "https://circleci.com/docs/guides/security/env-vars/",
+     "why": "Order of precedence and secret masking; updated 2026-12-16. Read 2026-12-23."
+    },
+    {
+     "title": "Caching dependencies, CircleCI Docs",
+     "url": "https://circleci.com/docs/guides/optimize/caching/",
+     "why": "Caches are immutable on write, key templates, fallback keys, 15 days; updated 2026-12-16. Read 2026-12-23."
+    },
+    {
+     "title": "CircleCI self-hosted runner overview",
+     "url": "https://circleci.com/docs/runner/runner-overview/",
+     "why": "Machine and container runner, use cases, outbound polling only, platforms; updated 2026-12-16. Read 2026-12-23."
+    },
+    {
+     "title": "Debug with SSH, CircleCI Docs",
+     "url": "https://circleci.com/docs/guides/execute/ssh-access-jobs/",
+     "why": "Rerun job with SSH, 10 minutes to connect, one or two hours per session; updated 2026-12-22. Read 2026-12-23."
+    },
+    {
+     "title": "Code signing for iOS and macOS, CircleCI Docs",
+     "url": "https://circleci.com/docs/guides/execute/ios-codesigning/",
+     "why": "Code signing API with signing bundles, temporary keychain, and fastlane match on CircleCI; updated 2026-12-16. Read 2026-12-23."
+    },
+    {
+     "title": "Troubleshooting and support, CircleCI Server 4.10",
+     "url": "https://circleci.com/docs/server-admin/latest/operator/troubleshooting-and-support/",
+     "why": "Support bundle with kubectl support-bundle and first kubectl checks; updated 2026-09-28. Read 2026-12-23."
+    },
+    {
+     "title": "Bitbucket Hybrid License, Atlassian",
+     "url": "https://www.atlassian.com/migration/bitbucket-hybrid-license",
+     "why": "Bamboo Data Center continues past 2029 only under the hybrid license, from early 2027, read-only otherwise; no date shown. Read 2026-12-23."
+    },
+    {
+     "title": "Understanding the Bamboo CI Server, Bamboo Data Center 13.0",
+     "url": "https://confluence.atlassian.com/bamboo/understanding-the-bamboo-ci-server-289277285.html",
+     "why": "Projects, plans, stages, jobs and tasks, and what runs in order or in parallel. Read 2026-12-23."
+    },
+    {
+     "title": "NuGet PackageReference in project files, Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files",
+     "why": "Lock files, locked mode in CI, MSBuild restore, SDK pinning; updated 2026-08-15. Read 2026-12-23."
+    },
+    {
+     "title": ".NET and .NET Core official support policy",
+     "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+     "why": "Release dates and end of support for .NET 8, 9, 10 and 11. Read 2026-12-23."
+    },
+    {
+     "title": "Pull request build settings, CircleCI Docs",
+     "url": "https://circleci.com/docs/guides/integration/pull-request-build-settings/",
+     "why": "Forked pull requests get no secrets by default, the setting exists only for OAuth orgs, and OIDC tokens follow it; updated 2026-12-21. Read 2026-12-23."
+    },
+    {
+     "title": "Security advisory: Secrets in builds from forked pull requests, CircleCI Discuss",
+     "url": "https://discuss.circleci.com/t/security-advisory-secrets-in-builds-from-forked-pull-requests/54554",
+     "why": "CircleCI's reminder of May 2, 2026: with both fork settings on, anyone who opens a fork's pull request can read every project secret. Read 2026-12-23."
+    },
+    {
+     "title": "CircleCI CLI reference",
+     "url": "https://cli.circleci.com/reference/",
+     "why": "config validate and process, run get --failure-report, job output get, workflow rerun --from-failed and --ssh. Read 2026-12-23."
+    },
+    {
+     "title": "MSBuild task, Bamboo Data Center",
+     "url": "https://confluence.atlassian.com/bamboo/msbuild-289277044.html",
+     "why": "The chosen executable becomes a requirement of the task and so of the job; PowerShell instead of cmd.exe. Read 2026-12-23."
+    },
+    {
+     "title": "Bamboo licensing FAQ, Atlassian",
+     "url": "https://www.atlassian.com/licensing/bamboo",
+     "why": "Remote, elastic and ephemeral agents, JMS, connected agents use a license even when disabled, the 2029 Data Center dates; modified 2026-12-04. Read 2026-12-23."
+    }
+   ]
+  },
+  {
    "id": "ginf-frontend",
    "title": "Frontend basics for an AI engineer: a streamed answer, Angular, React and Node.js",
    "roles": [
@@ -190,7 +590,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "React 19.3 for contrast",
      "tier": "less",
-     "p": "React 19.3 (released 2026-09-09) is the latest version as of December 2026. The subject Languages in the posting that you do not use yet covers components, props and state, so here is only what differs from Angular. React has no router, HTTP client or dependency injection of its own; react.dev recommends a framework (Next.js App Router, React Router v7 or Expo), or a build tool such as Vite. In the page above, state moves to `useState`; the `fetch` and stream loop stay. For forms, pass a function to the form's `action` prop: React calls it with a `FormData` of the named inputs and resets uncontrolled fields when it succeeds, and `useFormStatus` gives a button inside the form a `pending` flag. A React version of the component is in the draft folder (not compiled)."
+     "p": "React 19.3 (released 2026-09-09) is the latest version as of December 2026. The subject Languages in the posting that you do not use yet covers components, props and state, so here is only what differs from Angular. React has no router, HTTP client or dependency injection of its own; react.dev recommends a framework (Next.js App Router, React Router v7 or Expo), or a build tool such as Vite. In the page above, state moves to `useState`; the `fetch` and stream loop stay. For forms, pass a function to the form's `action` prop: React calls it with a `FormData` of the named inputs and resets uncontrolled fields when it succeeds, and `useFormStatus` gives a button inside the form a `pending` flag."
     },
     {
      "part": "deep",
@@ -305,6 +705,327 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "npm Docs: scripts (npm 12)",
      "url": "https://docs.npmjs.com/cli/v12/using-npm/scripts",
      "why": "npm run, pre and post scripts, node_modules/.bin on the PATH. Read 2026-12-23."
+    }
+   ]
+  },
+  {
+   "id": "ginf-access",
+   "title": "Access lifecycle: joiners, movers and leavers",
+   "roles": [
+    "support",
+    "devops",
+    "solutions",
+    "data-ai",
+    "analyst",
+    "pm"
+   ],
+   "topics": [
+    "itsupport",
+    "api"
+   ],
+   "imp": {
+    "support": "more",
+    "devops": "more",
+    "solutions": "more",
+    "data-ai": "more",
+    "analyst": "less",
+    "pm": "less"
+   },
+   "order": 75,
+   "from": "research/49-gaps-infra-2026-12-23.md#access",
+   "sub": "How a hire, a job change and a departure flow from the HR system to the identity provider and every app, how to remove a leaver with proof, and how an access review runs. For IT help desk, DevOps, implementation and people engineering interviews.",
+   "when": "About 14 minutes",
+   "blocks": [
+    {
+     "part": "short",
+     "h": "Short answer",
+     "tier": "more",
+     "p": "**Walk me through what happens to a person's access from their first day to their last.** Access follows the HR record. When HR enters a hire, the identity provider creates the account and gives the access everyone in that job gets; anything more is a request someone else approves. When a person moves, the new job's access is added and the old job's is removed after a short handover. When a person leaves, the account is disabled at the HR time, sessions are revoked, and apps outside single sign-on are closed by hand. Reviews and a timed record prove it."
+    },
+    {
+     "part": "points",
+     "h": "Key points",
+     "tier": "more",
+     "ul": [
+      "**HR is the source.** Workday or Rippling sends hires, changes and departures with dates. The identity provider matches each worker by employee ID, never by name or email, and passes changes on to apps by SCIM.",
+      "**Joiner:** the account exists before day one, often disabled until the start date. Birthright access comes by rule; anything else is a request approved by a manager or app owner, never by the requester.",
+      "**Mover:** add the new job's access and remove the old job's after a short handover, or access piles up over the years (privilege creep).",
+      "**Leaver:** disable the account and revoke sessions first, then groups, licenses, devices, data handover, apps without single sign-on, the person's API tokens and shared passwords. Delete only after the retention period.",
+      "**Proof:** a ticket with a time on each step, and periodic access reviews where owners confirm or remove each person's access."
+     ]
+    },
+    {
+     "part": "who",
+     "p": "Who needs this. Cloud support: More important, Sardine IT Helpdesk posting: follow offboarding procedures to revoke access and reclaim licenses; the card infers an offboarding walk-through. American Forests manages user access and permissions. DevOps: More important, Verisign SRE, AI Platform posting: user onboarding, access provisioning and access lifecycle; TherapyNotes asks for least privilege and auditability. Solutions engineer: More important, Torc Robotics card: joiner, mover and leaver flows from Workday into identity, as a likely exercise; Keeper Security posting names provisioning and directory services. Data and AI: More important, vCluster Labs People Engineer posting: automate the employee lifecycle from offer through onboarding to offboarding (Rippling, Notion, Slack, Google Workspace). Analyst: Less important, Deepgram People AI Operations names onboarding and an Okta identity stack as a plus; no round is known to test it, and only the identity part is here. Program manager: Less important, Alarm.com Program Manager, Corporate IT asks for audited environments (SOX, SOC 2, ISO 27001); access reviews are not named in the posting."
+    },
+    {
+     "part": "followups",
+     "h": "Follow-up questions",
+     "tier": "more",
+     "ul": [
+      "**Why disable first and delete later?** A disabled account can be turned back on and keeps its data for handover. Okta's delete cannot be undone, and Google Workspace can restore a deleted user for only 20 days.",
+      "**The account is disabled. Can the person still get in?** For a while. Entra access tokens last 1 hour by default, and Entra cannot revoke a session token that an app issued itself, so revoke sessions and check those apps.",
+      "**How does a new hire sign in on day one?** Entra's pre-hire workflow template runs 7 days before the hire date and can generate a Temporary Access Pass (a time-limited pass for the first sign-in) and send it by email.",
+      "**What about apps with no single sign-on or provisioning?** List them, each with an owner. Microsoft advises a set process for apps that need manual deprovisioning, such as a ticket raised for the app owner.",
+      "**Someone moves from Finance to Sales. When does the Finance access go?** After a handover window. Entra's job change templates remove old access package assignments on a delay that defaults to 15 days.",
+      "**What does an auditor want to see for a leaver?** The HR termination time, the time each account was disabled, and the ticket. NIST SP 800-53 control PS-4 asks you to disable access within a set time of termination.",
+      "**A service account's owner leaves. What then?** Name a new owner. Microsoft asks you to record each service account's owner, purpose, permissions and expected lifetime, and to confirm it on a schedule."
+     ]
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Delete the account on the last day.** Disable it first. Deleting loses files and calendar data a manager may need and cannot always be undone; delete after the retention period."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Disabling the account ends every session.** Tokens already issued work until they expire, and apps keep their own sessions. Revoke sessions, and check the apps outside single sign-on."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**A mover just needs the new team's access.** Then the old access stays. Remove it after a short overlap, or the person ends up with the rights of two jobs."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**If reviewers ignore an access review, nothing changes.** It depends on the setting. In Entra, no response can mean Remove access, and with auto apply that removes everyone a silent reviewer was meant to check."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**A shared team login is fine if only a few people know it.** When one of them leaves, the password must change; NIST SP 800-53 AC-2 asks for that. A password vault limits who can see it."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: what it is",
+     "tier": "more",
+     "p": "Access lifecycle management, also called joiner, mover, leaver (JML), gives a person access when they join, changes it when they move to another job, and removes it when they leave. The HR system (HRIS, the record of who works here, in which job, from when) is the trigger. The identity provider (IdP, the service people sign in through, such as Microsoft Entra ID or Okta) turns each HR event into an account, group memberships and app assignments, and pushes them to apps with SCIM (a standard API for creating and removing users). An access review is the periodic check that what people hold still fits their job."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: why the job needs it",
+     "tier": "more",
+     "p": "Open applications in several job families name it. Sardine's IT Helpdesk Technician follows offboarding procedures to revoke access, reclaim licenses and track equipment returns, and its card infers an offboarding walk-through with the hiring manager. Verisign's SRE for the AI platform supports user onboarding, access provisioning and access lifecycle work; its card infers a question on onboarding an engineer and removing access. The Torc Robotics integration engineer card infers an exercise built on a new hire in HR, a changed record and a last day. vCluster Labs' People Engineer automates the lifecycle from offer to offboarding across Rippling, Notion, Slack and Google Workspace. TherapyNotes asks for least privilege and auditability, and Alarm.com's Corporate IT program manager for audited environments (SOX, SOC 2, ISO 27001)."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: how it works, step by step",
+     "tier": "more",
+     "ol": [
+      "**The event.** HR enters a hire, a change or a departure with an effective date. Hiring systems can start the flow earlier: Ashby, an applicant tracking system (ATS), sends a `candidateHire` webhook when a candidate is hired, with the start date in `offer.latestVersion.startDate`.",
+      "**Matching.** The provisioning service links each HR record to one account by a stable key. Microsoft's Workday connector matches Workday's `WorkerID` to the Active Directory `EmployeeID` and writes that attribute only when it creates the account. A key such as name or email breaks at the first rename.",
+      "**Joiner.** The account is made before the start date. Microsoft's planning guide asks you to decide whether future hires are created early, and whether enabled or disabled. The new email address and username can be written back to the HR record.",
+      "**Birthright and requests.** Access that everyone in a department or job gets comes by rule, for example an Entra access package (a bundle of groups, apps and sites) with an automatic assignment policy `(user.department -eq \"Sales\")`. Anything else is a request with an approver who is not the requester: separation of duties.",
+      "**Mover.** A new department, title or manager flows down the same way. The automatic policy removes access when the person no longer matches the rule, and can keep it for a set time for handover, such as seven days after leaving Sales. NIST SP 800-53 PS-5 asks you to review the ongoing need for access at each transfer.",
+      "**Leaver.** When HR terminates a worker, Microsoft's connector disables the account in Active Directory and Entra ID. A rehire with the same worker ID gets the old account back; a new worker ID gets a new account. A change between employee and contractor creates a new account and disables the old one on the effective date.",
+      "**Scope.** Scoping filters choose which HR records sync. Microsoft warns that by default users that go out of scope are disabled or deleted, so test a filter change with on-demand provisioning on a few users first.",
+      "**Review.** On a schedule, owners or managers confirm or remove each person's access (NIST SP 800-53 AC-2 j and AC-6(7)). Accounts with no HR record, such as service accounts, shared logins and contractors outside HR, need a named owner, or no review will catch them."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: a worked example, an offboarding runbook, with the record an auditor asks for",
+     "tier": "more",
+     "p": "Jordan Lee (made up; employee ID 10482) leaves on 2026-12-18. HR enters the termination at 16:02, effective 17:00, and ticket IT-5521 opens. The company runs Active Directory synced to Entra ID, plus Google Workspace and 13 other SaaS apps. Entra provisioning manages 11 of the 14 apps, including Google Workspace; 3 have no provisioning. At 17:00 IT disables the AD account and resets the password (Microsoft says reset it twice if the account may be compromised, against pass-the-hash, the reuse of a stolen password hash). Then it revokes Entra sessions and disables the two registered devices. Entra provisioning runs every 20 to 40 minutes, so by 17:40 the 11 provisioned apps show the user deactivated; the 3 others get tasks to their owners. The team's shared social media password is changed in the vault. The laptop is locked and a return label goes out. When the retention period ends, a super admin transfers Jordan's Drive files and primary calendar to the manager while deleting the user. Every line has a time, so the record shows the disable at 17:00 against an HR time of 17:00."
+    },
+    {
+     "part": "deep",
+     "code": "Ticket IT-5521   Leaver: Jordan Lee (EmployeeID 10482)\nHR termination entered 2026-12-18 16:02, effective 17:00\n\nTime         Step                                          Evidence\n12-18 17:00  Disable-ADAccount -Identity jlee              console output saved\n12-18 17:01  Password reset (Set-ADAccountPassword)        done\n12-18 17:02  Revoke-MgUserSignInSession -UserId $User.Id   done\n12-18 17:03  Registered devices disabled (Update-MgDevice) 2 devices\n12-18 17:40  Provisioned apps: 11 of 11 deactivated        provisioning logs\n12-18 17:45  Apps without provisioning: 3 owner tasks      IT-5522, IT-5523, IT-5524\n12-18 18:05  Shared social login: password changed         vault record\n12-19 09:30  Laptop locked, return label sent              tracking number\n12-21 11:00  3 owner tasks closed                          owner replies\n01-17 10:00  Drive and primary calendar to manager,\n             Google user deleted                           admin audit log\n01-17 10:05  Ticket closed"
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: common mistakes",
+     "tier": "more",
+     "ul": [
+      "Waiting for the next sync when the person must lose access now. Disable and revoke sessions by hand; the HR flow catches up later.",
+      "Deleting the account on day one, which loses files and calendar data and the chance to undo a mistake.",
+      "Forgetting access outside the identity provider: apps without single sign-on, API tokens and personal access tokens the person made, shared passwords, and scheduled jobs and service accounts they own.",
+      "Matching HR records to accounts by name or email, so a rename creates a second account or links the wrong one.",
+      "Changing a scoping filter on the live job. Users who fall out of scope are disabled or deleted by default.",
+      "Rubber-stamp reviews: approving everyone, or setting no response to Remove access without reminders and a fallback reviewer."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "The leaver checklist, in order",
+     "tier": "more",
+     "ul": [
+      "**Cut sign-in first.** Disable the account where it lives (in a hybrid company, in Active Directory, which syncs to Entra ID), revoke sessions and disable registered devices. In Okta, deactivating a user ends all active Okta sessions and removes app assignments, but leaves the user in their groups.",
+      "**A leave of absence is different.** Okta's suspend blocks sign-in and ends active sessions but keeps apps, groups, factors (sign-in methods) and admin roles, so the person comes back unchanged.",
+      "**Then the apps.** Provisioned apps follow within a cycle. Apps without provisioning need a task to their owner. Entra cannot revoke a token an app issued itself, so revoke the person's API tokens in each tool.",
+      "**Shared and owned things.** Change shared passwords, and give each service account and scheduled job the person owned a new owner.",
+      "**Devices.** Lock or wipe the laptop and get it back. A wipe needs the device online, and data on the device cannot be recovered after it, so save what the company needs first. Rippling, for example, defaults to a full wipe and can send a box with a prepaid label.",
+      "**Data.** In Google Workspace, transfer Drive files and the primary calendar while deleting the user; data owned only by that user and not transferred is deleted with the account.",
+      "**Licenses and the record.** Remove licenses, delete after the retention period, and close the ticket with a time on each step."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Running an access review",
+     "tier": "more",
+     "ul": [
+      "**Scope.** Pick the group or app, and whether to review everyone or guests only. Entra takes a snapshot of the members when each review starts, flattens nested groups, and can remove people only from direct membership.",
+      "**Reviewers.** Group owners, chosen people, the users themselves, or each user's manager. Set a fallback reviewer for users with no manager in the directory and for groups with no owner.",
+      "**Timing.** A duration in days and a repeat schedule. Entra sends reminders halfway through.",
+      "**Help for reviewers.** Decision helpers flag users with no sign-in within 30 days, and you can require a justification for each decision.",
+      "**When it ends.** Auto apply writes the decisions. The no-response setting can be No change, Remove access, Approve access or Take recommendations. Microsoft warns that Remove access or Take recommendations with auto apply can revoke all access to the resource if reviewers do not respond.",
+      "**License.** As of December 2026, Entra access reviews need Microsoft Entra ID Governance or Microsoft Entra Suite.",
+      "**The record.** Keep the decisions, who made them and when. That is the audit evidence."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "HR and people systems by name",
+     "tier": "less",
+     "table": {
+      "head": [
+       "System",
+       "What it is",
+       "What it sends toward identity"
+      ],
+      "rows": [
+       [
+        "Workday",
+        "HR and finance system (HCM, human capital management)",
+        "Hires, changes and terminations, which Microsoft's Workday connector reads into Active Directory or Entra ID"
+       ],
+       [
+        "Rippling",
+        "HR and IT in one product",
+        "Departures that revoke access now or at a set future time, lock or wipe the device, ship a return box, and pass Google Workspace data to a teammate"
+       ],
+       [
+        "Ashby",
+        "Applicant tracking system (ATS)",
+        "A `candidateHire` webhook with the accepted offer and its start date"
+       ],
+       [
+        "BambooHR",
+        "HR system named in Deepgram's posting",
+        "Not checked for this section"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Service, shared and emergency accounts",
+     "tier": "more",
+     "p": "These accounts have no HR record, so the HR flow never removes them. Microsoft's guide to Active Directory service accounts says each service should have its own account, none should be in privileged groups, and each should be documented: owner, purpose, permission scope, risk profile, expected lifetime with a periodic attestation (the owner confirming it is still needed), and how its password is kept. A group managed service account, whose password Active Directory changes automatically, is covered in Windows administration: PowerShell scripts, Active Directory and Windows Server. NIST SP 800-53 AC-2(2) asks that temporary and emergency accounts be removed or disabled automatically after a set time, and AC-2 k asks that a shared account's password change when someone leaves the group."
+    },
+    {
+     "part": "deep",
+     "h": "NIST SP 800-53 controls behind the audit words",
+     "tier": "less",
+     "table": {
+      "head": [
+       "Control",
+       "What it asks"
+      ],
+      "rows": [
+       [
+        "AC-2 e, f",
+        "Approve requests to create accounts; create, enable, change, disable and remove them by policy"
+       ],
+       [
+        "AC-2 h, l",
+        "Tell account managers when a person leaves, moves or no longer needs an account; tie account work to the termination and transfer process"
+       ],
+       [
+        "AC-2 j",
+        "Review accounts at a set frequency"
+       ],
+       [
+        "AC-2(3)",
+        "Disable accounts that expired, have no user, break policy or sit inactive"
+       ],
+       [
+        "AC-5",
+        "Write down which duties must be split between people, and set access to match"
+       ],
+       [
+        "AC-6(7)",
+        "Review privileges and remove the ones no longer needed"
+       ],
+       [
+        "PS-4",
+        "At termination: disable access within a set time, revoke credentials, get company property back, keep access to the work the person controlled"
+       ],
+       [
+        "PS-5",
+        "At transfer: review the ongoing need for access and change it"
+       ]
+      ]
+     }
+    }
+   ],
+   "sources": [
+    {
+     "title": "Plan cloud HR application to Microsoft Entra user provisioning",
+     "url": "https://learn.microsoft.com/en-us/entra/identity/app-provisioning/plan-cloud-hr-provision",
+     "why": "HR as the source of joiner, mover and leaver events; disable on termination; rehire and conversion outcomes; future-dated hires; P1 license per user. Page updated 2026-08-06. Read 2026-12-23."
+    },
+    {
+     "title": "Configure Workday for automatic user provisioning with Microsoft Entra ID",
+     "url": "https://learn.microsoft.com/en-us/entra/identity/saas-apps/workday-inbound-tutorial",
+     "why": "WorkerID to EmployeeID matching, written on create; out-of-scope users disabled or deleted by default; on-demand provisioning to test. Page updated 2026-06-15. Read 2026-12-23."
+    },
+    {
+     "title": "Lifecycle Workflows templates and categories",
+     "url": "https://learn.microsoft.com/en-us/entra/id-governance/lifecycle-workflow-templates",
+     "why": "Pre-hire Temporary Access Pass 7 days before the hire date; mover and leaver templates and their tasks; access package removal after 15 days by default. Page updated 2026-11-17. Read 2026-12-23."
+    },
+    {
+     "title": "Configure an automatic assignment policy for an access package in entitlement management",
+     "url": "https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-auto-assignment-policy",
+     "why": "Rule-based access added and removed as attributes change, the department rule, and the option to keep access for a set time after leaving scope. Page updated 2026-10-09. Read 2026-12-23."
+    },
+    {
+     "title": "Revoke user access in an emergency in Microsoft Entra ID",
+     "url": "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access",
+     "why": "Disable, reset twice, revoke sessions, disable devices; 1-hour access tokens; app session tokens; provisioning every 20 to 40 minutes; manual deprovisioning; a wipe cannot be undone. Page updated 2026-06-19. Read 2026-12-23."
+    },
+    {
+     "title": "Create an access review of groups and applications",
+     "url": "https://learn.microsoft.com/en-us/entra/id-governance/create-access-review",
+     "why": "Scope, reviewers and fallback reviewers, duration, reminders, decision helpers, the no-response settings and the auto apply warning; license. Page updated 2026-12-08. Read 2026-12-23."
+    },
+    {
+     "title": "Deactivate and delete user accounts",
+     "url": "https://help.okta.com/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm",
+     "why": "Okta: what deactivate, suspend and delete do to sessions, apps, groups and factors; delete cannot be undone. No date on the page. Read 2026-12-23."
+    },
+    {
+     "title": "NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations",
+     "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+     "why": "AC-2 (account management), AC-5 (separation of duties), AC-6(7) (privilege review), PS-4 (termination) and PS-5 (transfer), read in the release 5.2.0 catalog of August 27, 2025. Read 2026-12-23."
+    },
+    {
+     "title": "Delete or remove a user from your organization",
+     "url": "https://knowledge.workspace.google.com/admin/users/delete-or-remove-a-user-from-your-organization",
+     "why": "Google Workspace: transfer Drive files and the primary calendar while deleting; data not transferred is deleted; restore within 20 days. No date on the page. Read 2026-12-23."
+    },
+    {
+     "title": "candidateHire",
+     "url": "https://developers.ashbyhq.com/reference/candidatehirewebhook",
+     "why": "Ashby webhook sent when a candidate is hired, with the accepted offer and its start date. Page updated 2026-12-09. Read 2026-12-23."
+    },
+    {
+     "title": "How Rippling runs IT: Ensuring smooth offboarding",
+     "url": "https://www.rippling.com/blog/how-rippling-runs-it-ensuring-smooth-offboarding",
+     "why": "Rippling's own account of revoking access now or at a set time, device lock and wipe with full wipe as the default, return shipping, and Google Workspace data handover. Updated April 10, 2025. Read 2026-12-23."
+    },
+    {
+     "title": "Introduction to Active Directory service accounts",
+     "url": "https://learn.microsoft.com/en-us/entra/architecture/service-accounts-on-premises",
+     "why": "One account per service, no privileged groups, and what to document for each service account. Page updated 2026-02-26. Read 2026-12-23."
     }
    ]
   },
@@ -698,7 +1419,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "tier": "more",
      "ul": [
       "An HTTPS debugging proxy is a man in the middle: it makes a certificate for each site on the fly and signs it with its own root. The device must trust that root, or it warns and refuses.",
-      "On an iPhone, installing the certificate is not enough: turn on full trust in Settings, General, About, Certificate Trust Settings. Android apps that target 7.0 or later trust only system certificates, so you need a debug build that trusts user ones.",
+      "On an iPhone, installing the certificate is not enough: turn on full trust in Settings, General, About, Certificate Trust Settings. Android apps that target 7.0 or later trust only system certificates, so you need a build, usually a debug build, that trusts user ones.",
       "Certificate pinning makes an app accept only its own server's keys, so it refuses the proxy even on a device that trusts it. Ask for a test build without pinning, or leave that host out of SSL proxying.",
       "A hosted card field is an iframe from the payment provider's origin. The merchant's page and logs never see the card number; you debug it through the provider's events, the iframe's console and its network calls.",
       "A gateway transcript is the exchange between the payment platform and the gateway, scrubbed of card data. It tells a decline by the card's bank apart from a setup problem such as wrong credentials or a missing field."
@@ -706,7 +1427,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "who",
-     "p": "Who needs this. Cloud support: More important, OpenX asks you to reproduce issues with browser tools and proxy tools such as Charles and to edit JavaScript and the DOM; Confiant and Spreedly name DevTools, SDK and API debugging. Analyst: More important, Testlio asks you to inspect traffic and API calls with Charles Proxy, Postman and browser dev tools; the card expects its hiring manager round to test it. Solutions engineer: Less important, No open solutions posting names proxies or hosted fields; they come up when a customer's checkout or SDK call fails."
+     "p": "Who needs this. Cloud support: More important, OpenX asks you to reproduce issues with browser tools and proxy tools such as Charles and to edit JavaScript and the DOM; Confiant and Spreedly name DevTools, SDK and API debugging. Analyst: More important, Testlio asks you to inspect traffic and API calls with Charles Proxy, Postman and browser dev tools; the card infers its hiring manager interview tests it. Solutions engineer: Less important, No open solutions posting names proxies or hosted fields; they come up when a customer's checkout or SDK call fails."
     },
     {
      "part": "followups",
@@ -761,7 +1482,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: why the job needs it",
      "tier": "more",
-     "p": "OpenX Support Engineer II asks you to reproduce issues with browser developer tools, proxy tools such as Charles and log analysis, and to read, debug and edit JavaScript, including DOM manipulation, across web, mobile, video and CTV. Testlio (Data Quality Analyst) asks you to inspect network traffic and API calls with Charles Proxy, Postman and browser dev tools, to confirm that events, parameters and payloads fire as specified; the card expects its hiring manager round to test exactly that. Confiant names DevTools and HAR analysis and, as a nice to have, in-app SDK ad debugging. Spreedly wants SDK and API troubleshooting in web environments, and a troubleshooting expert for its Checkout SDK."
+     "p": "OpenX Support Engineer II asks you to reproduce issues with browser developer tools, proxy tools such as Charles and log analysis, and to read, debug and edit JavaScript, including DOM manipulation, across web, mobile, video and CTV. Testlio (Data Quality Analyst) asks you to inspect network traffic and API calls with Charles Proxy, Postman and browser dev tools, to confirm that events, parameters and payloads fire as specified; the card infers that its hiring manager interview tests it. Confiant names DevTools and HAR analysis and, as a nice to have, in-app SDK ad debugging. Spreedly wants SDK and API troubleshooting in web environments, and a troubleshooting expert for its Checkout SDK."
     },
     {
      "part": "deep",
@@ -771,7 +1492,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Start Charles on the computer and note the computer's IP address and the Charles port, usually 8888. Put the phone on the same Wi-Fi network.",
       "On the iPhone, open Settings, Wi-Fi, tap the network, set HTTP Proxy to Manual, and enter the computer's IP as Server and the Charles port as Port, with Authentication off. Charles asks whether to allow the new device; allow it.",
       "In Safari on the phone, open `chls.pro/ssl` and install the certificate, then turn on full trust in Settings, General, About, Certificate Trust Settings. Each Charles installation makes its own root, so a certificate from another computer won't work.",
-      "On Android, a user certificate helps only apps that trust user certificates. Apps that target Android 7.0 or later need a debug build whose network security config trusts `user` certificates under `debug-overrides`.",
+      "On Android, a user certificate helps only apps that trust user certificates. Apps that target Android 7.0 or later trust only system certificates unless their network security config adds `user` ones; the usual way is a debug build with `debug-overrides`.",
       "In Charles, add only the hosts you need, such as the ad or analytics host, to the SSL Proxying list. Other HTTPS traffic passes through unread.",
       "Reproduce the problem, filter the session to that host, and read the request: URL, query string, headers and body. Save the session, so you can compare it with a working run.",
       "Test your idea without a new build. A breakpoint holds a request or response so you can edit it, then Execute, Abort or Cancel. Rewrite changes headers, query parameters, URLs and bodies by rule; Map Local answers with a local file; throttling sets bandwidth and latency.",
@@ -811,7 +1532,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Why Android needs a debug build, and what pinning does",
      "tier": "more",
-     "p": "Android's documentation says apps that target Android 7.0 (API level 24) or higher trust only the system's certificates by default; only apps that target 6.0 or lower also trust certificates the user added. `debug-overrides` applies only when the app is debuggable, and app stores don't accept debuggable apps, so the extra trust can't reach real users. Certificate pinning lists the public keys a host may use, and a chain without one of them is refused, so a pinned app rejects Charles. Pins in the network security config are skipped for chains that use a `debug-overrides` trust anchor. Pinning built into the app's own code is another matter: mitmproxy's docs say such apps won't accept its certificates unless they are modified. Ask the developers for a build without it, or leave that host out of SSL proxying."
+     "p": "Android's documentation says apps that target Android 7.0 (API level 24) or higher trust only the system's certificates by default; only apps that target 6.0 or lower also trust certificates the user added. `debug-overrides` applies only when the app is debuggable, and app stores don't accept debuggable apps, so the extra trust stays out of store builds. Certificate pinning lists the public keys a host may use, and a chain without one of them is refused, so a pinned app rejects Charles. Pins in the network security config are skipped for chains that use a `debug-overrides` trust anchor. Pinning built into the app's own code is another matter: mitmproxy's docs say such apps won't accept its certificates unless they are modified. Ask the developers for a build without it, or leave that host out of SSL proxying."
     },
     {
      "part": "deep",
@@ -846,7 +1567,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        ],
        [
         "Local overrides",
-        "Serve your saved copy of a file or its headers, kept across reloads; a purple dot marks it in Network",
+        "Serve your saved copy of a file or its headers, kept across reloads; a purple dot next to the Response tab in Network marks it",
         "Testing a fixed script or a new header without a deploy"
        ],
        [
@@ -861,7 +1582,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Payment iframes and hosted fields",
      "tier": "more",
-     "p": "A hosted field is an input inside an iframe that the payment provider serves from its own origin (scheme, host and port). The same-origin policy gives the merchant's page only very limited access to a cross-origin frame, so its scripts can't read the card number and its logs never hold it. The two sides talk with `postMessage`: MDN says a sender should name the exact target origin, not `*`, and a receiver should check `event.origin`. PCI SSC's FAQ 1438 says that for SAQ A, all elements of the payment page must come only and directly from a PCI DSS validated provider, and every field that captures card data must sit inside the iframe. The provider returns a token, and the merchant's server charges with the token. The keys involved are in the topic \"API key, HMAC key and client key\"."
+     "p": "A hosted field is an input inside an iframe that the payment provider serves from its own origin (scheme, host and port). The same-origin policy gives the merchant's page only very limited access to a cross-origin frame, so its scripts can't read the card number and its logs never hold it. Windows on different origins talk with `postMessage`: MDN says a sender should name the exact target origin, not `*`, and a receiver should check `event.origin`. PCI SSC's FAQ 1438 says that for SAQ A, all elements of the payment page must come only and directly from a PCI DSS validated provider, and every field that captures card data must sit inside the iframe. The provider returns a token, and the merchant's server charges with the token. The keys involved are in the topic \"API key, HMAC key and client key\"."
     },
     {
      "part": "deep",
@@ -872,16 +1593,16 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Keep the Pay button off until the `ready` event, which fires when the iframes are set up.",
       "Listen for `errors`: each error has an attribute, a key and a message. Examples: `errors.invalid_referrer` (the submission did not come from the Spreedly frame), `errors.environment_key_parameter_required` (no environment key passed to `init`), `errors.account_inactive` (a real card sent to a test account).",
       "`paymentMethod` hands you the token and the payment method's details; `validation` reports the state of the fields; `consoleError` reports a console error with its message, URL, line and column.",
-      "Fields that never appear usually mean a blocked frame: Spreedly asks you to allow `https://*.spreedly.com/` in your Content Security Policy.",
-      "With Enhanced Security on, every client-side tokenization needs a nonce, a timestamp, a certificate token and a signature from your server.",
-      "As of December 2026, the legacy iFrame (version 1.140 and older) and non-secure tokenization have been deprecated since October 31, 2026, with end of life on December 31, 2028. Spreedly recommends its Checkout SDK, with Hosted Fields or Express, on web, iOS, Android and React Native; on the web you listen for the `tokenGenerated` event."
+      "If the fields never appear, check the Console for a blocked frame: Spreedly asks you to allow `https://*.spreedly.com/` in your Content Security Policy.",
+      "With Enhanced Security on, every client-side tokenization needs a valid nonce, timestamp, certificate token and signature; your server generates the signature.",
+      "As of December 2026, the legacy iFrame (version 1.140 and older) and non-secure tokenization have been deprecated since October 31, 2026, with end of life on December 31, 2028; the Secure iFrame remains supported. Spreedly recommends its Checkout SDK, with Hosted Fields or Express, on web, iOS, Android and React Native; on the web you listen for the `tokenGenerated` event."
      ]
     },
     {
      "part": "deep",
      "h": "Content Security Policy and frames",
      "tier": "more",
-     "p": "A Content Security Policy (CSP) is a response header that tells the browser what the page may load; anything else is blocked and reported in the Console. `frame-src` lists where the page may load iframes from. If it is missing, the browser uses `child-src`, then `default-src`. `frame-ancestors` is the reverse: it lists which pages may embed this one. It works only as a header, not in a `meta` tag, and `frame-ancestors 'none'` acts like `X-Frame-Options: deny`. So when a payment or ad iframe stays blank on one site only, read that site's CSP header first."
+     "p": "A Content Security Policy (CSP) is a set of rules, usually sent as a response header, that tells the browser what the page may load; anything else is blocked and reported in the Console. `frame-src` lists where the page may load iframes from. If it is missing, the browser uses `child-src`, then `default-src`. `frame-ancestors` is the reverse: it lists which pages may embed this one. It works only as a header, not in a `meta` tag, and `frame-ancestors 'none'` acts like `X-Frame-Options: deny`. So when a payment or ad iframe stays blank on one site only, read that site's CSP header first."
     },
     {
      "part": "deep",
@@ -909,7 +1630,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Proxyman",
         "A debugging proxy for desktop and mobile",
-        "Runs on macOS, iOS, Android, Windows and Linux"
+        "Supports macOS, iOS, Android, Windows and Linux"
        ],
        [
         "Fiddler Everywhere",
@@ -2062,6 +2783,326 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "In Search of an Understandable Consensus Algorithm (Raft paper, extended version)",
      "url": "https://raft.github.io/raft.pdf",
      "why": "Terms, elections by majority, commit once a majority has an entry, leases rely on bounded clock skew. Read 2026-12-23."
+    }
+   ]
+  },
+  {
+   "id": "ginf-dcdata",
+   "title": "Data center facility data and design stages: BMS, SCADA, meters and the design phases",
+   "roles": [
+    "data-ai",
+    "pm",
+    "dc-capacity",
+    "dc-tech"
+   ],
+   "topics": [
+    "datacenter",
+    "power",
+    "sql"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "pm": "more",
+    "dc-capacity": "less",
+    "dc-tech": "less"
+   },
+   "order": 75,
+   "from": "research/49-gaps-infra-2026-12-23.md#dcdata",
+   "sub": "What the building and power systems record, how 15-minute meter data becomes a customer's power bill and what to check before it goes out, and what each design phase settles. For the Vantage utility billing data job and data center design program roles.",
+   "when": "About 15 minutes",
+   "blocks": [
+    {
+     "part": "short",
+     "h": "Short answer",
+     "tier": "more",
+     "p": "**Customer power bills come from meter data in the BMS and a historian. How do you make sure a month of interval data is complete and right before it goes on a bill?** A BMS runs the mechanical plant and records its points, an EPMS watches the electrical system down to millisecond events, and SCADA software such as Ignition gathers values from many devices into a historian or SQL tables. For billing I treat the meter's 15-minute data as the record: check that every interval arrived, remove duplicates, handle daylight saving days, rollovers and meter swaps, flag every filled value, then compute kWh and the peak kW the contract or tariff bills, and tie the total to the utility meters."
+    },
+    {
+     "part": "points",
+     "h": "Key points",
+     "tier": "more",
+     "ul": [
+      "A point is one value with a name, a unit and a status: a supply air temperature, a setpoint, a breaker's state, a meter's kWh. BACnet models it as an object with a present value and units; Modbus as bits and 16-bit registers in the device's register map.",
+      "A historian may not store every interval: with a deadband it stores a value only when it moves enough, and a query may interpolate across gaps. Bill from the meter's own interval or register data, and flag anything filled.",
+      "A day has 96 fifteen-minute intervals, except on daylight saving days. In America/New_York, November 2026 has 2,884 intervals and March 2026 has 2,972. Store times in UTC and bill by the site's local month.",
+      "kW for an interval is its kWh divided by its hours: times 4 for 15 minutes. The tariff sets the demand interval: PG&E's B-19 uses 15 minutes, Dominion's GS-4 uses 30."
+     ]
+    },
+    {
+     "part": "who",
+     "p": "Who needs this. Data and AI: More important, Vantage Data Infrastructure and Systems Specialist: moving BMS and Ignition meter data into PostgreSQL and SQL Server for monthly customer power bills is the job, and the card expects a technical case on interval data. Program manager: More important, Vultr TPM, Data Center Architecture prefers familiarity with data center design processes and schedules design tasks across builds; Hilton coordinates design with architects. The design phase parts are the More important ones for this role. DC capacity: Less important, Power data feeds capacity reports, but CoreSite names drawings and inventory software, not BMS or meter data. DC technician: Less important, Technicians read BMS and power alarms, but no open technician application names them."
+    },
+    {
+     "part": "followups",
+     "h": "Follow-up questions",
+     "tier": "more",
+     "ul": [
+      "**How do a BMS, an EPMS and SCADA differ?** A BMS controls and records HVAC, lighting and other building systems. An EPMS monitors switchgear, UPS and power quality with millisecond event timing. SCADA is software that gathers data from many devices and controls them from one center.",
+      "**The meter gives a cumulative register. How do you get interval kWh?** Current reading minus previous reading, times the meter multiplier. A negative result is a rollover or a meter swap, and the work order says which.",
+      "**Intervals are missing. What do you do?** List them, find the cause, such as an acquisition outage, and re-collect from the meter if it kept the data. Only then fill by the approved method, flagged, with an audit record.",
+      "**Your total does not match the utility invoice. Where do you look?** The period and time zone, the utility's demand interval, multipliers, missing or duplicate intervals, and loads not on your meter list, such as house load.",
+      "**What is settled in design development?** The schematic design gets its mechanical, electrical, plumbing, structural and architectural detail, with fully dimensioned plans, sections and elevations."
+     ]
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**A flat line in the historian means the load held steady.** With on-change storage and a deadband, a flat line can also mean no new data. Check the stored timestamps, the value quality and the maximum time between samples."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**A month has its days times 96 intervals.** The fall-back day has 100 intervals and the spring-forward day 92 at a site in New York. Build the expected list from UTC timestamps."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Peak demand is the highest 15-minute reading.** Only if the tariff or contract uses 15 minutes. Dominion's GS-4 bills the highest 30-minute average, which smooths a one-interval spike."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Interpolate the gaps so the bill is complete.** Fill only by the approved method, flag each filled value and keep the original, because the customer may dispute it. The Vantage posting names approved interpolation or correction."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: what it is",
+     "tier": "more",
+     "p": "A data center records thousands of points: single values such as a temperature, a setpoint, a breaker status or a meter's kWh. The building management system (BMS, also called a building automation system) controls and records the building's systems: HVAC, fire, electrical, lighting and access. The electrical power monitoring system (EPMS) watches switchgear, UPS and power quality. SCADA (supervisory control and data acquisition) software gathers data from many devices and controls them from one center. A historian stores the time series. A utility billing team turns the meter data into each colocation customer's monthly power bill. Before any of it is built, the design passes through schematic design, design development and construction documents."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: why the job needs it",
+     "tier": "more",
+     "p": "Vantage's Data Infrastructure and Systems Specialist posting is on the Utility Billing team. It moves physical meter data from the BMS and Ignition into PostgreSQL and Microsoft SQL Server, writes complex SQL for high-volume interval meter data, traces lineage from source meter tags, runs approved interpolation or correction for missing or inconsistent readings, and checks sample or mock bills. Its card expects a technical case on interval data. Vultr's TPM posting for data center architecture takes design requirements from customer contracts into a design queue, schedules design tasks across builds, and prefers familiarity with data center design processes."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: how it works, step by step",
+     "tier": "more",
+     "ol": [
+      "Map the points: each billing meter's tag in the BMS or SCADA system, its unit (Wh or kWh), its multiplier, and the customer and circuit it serves, with effective dates, because meters get swapped.",
+      "Collect: SCADA or the BMS reads the meters (over BACnet, Modbus or OPC UA, for example) into a historian or SQL tables; know whether it stores on change or periodically, and any deadband.",
+      "Land the raw values unchanged, in UTC, with the load time.",
+      "Build the expected intervals for the site's local month and list the gaps and duplicates.",
+      "Turn register reads into interval kWh: current minus previous, times the multiplier, and investigate every negative value.",
+      "Fill gaps only by the approved method, flag each filled value, and record who changed what.",
+      "Compute the billing quantities: kWh per customer, and the peak kW on the demand interval the contract or tariff uses.",
+      "Tie out and review: customer meters plus house load against the utility meters, this month against last month, then the mock bill before release."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: a worked example, a SQL check for gaps, duplicates and the monthly peak (PostgreSQL 16)",
+     "tier": "more",
+     "p": "Table `readings` holds one row per meter per 15-minute interval: `meter_id`, `interval_end` (a timestamptz marking the end of the interval), `kwh` and `loaded_at`. The site is in Ashburn, so the billing month is November 2026 in America/New_York. Run on test data in PostgreSQL 16.14, the queries found three missing intervals on meter M-101 during an acquisition outage on November 14, and one interval that M-102 loaded twice, where the later load wins. Each meter should have 2,884 intervals, because November 1 has 25 hours; M-101 has 2,881. M-101 peaked at 455 kWh in the 15 minutes ending 14:45 on November 18, which is 1,820 kW. On 30-minute intervals, the way Dominion's GS-4 measures demand, its peak is (455 + 430) x 2 = 1,770 kW, because the spike is averaged with its neighbor; the query assumes clock half hours, so confirm how the utility meter sets its intervals. Setting the session time zone makes the month bounds and the output local; the stored values stay absolute, and adding 15 minutes is not changed by daylight saving, while adding 1 day can be."
+    },
+    {
+     "part": "deep",
+     "code": "SET TimeZone = 'America/New_York';\n\n-- One row per meter and interval; the latest load wins.\nCREATE TEMP VIEW clean AS\nSELECT DISTINCT ON (meter_id, interval_end) meter_id, interval_end, kwh\nFROM readings\nWHERE interval_end > '2026-11-01 00:00' AND interval_end <= '2026-12-01 00:00'\nORDER BY meter_id, interval_end, loaded_at DESC;\n\n-- 1. Gaps: expected interval ends with no reading.\nSELECT m.meter_id, g.interval_end AS missing\nFROM meters m\nCROSS JOIN generate_series(timestamptz '2026-11-01 00:15', '2026-12-01 00:00',\n                           interval '15 minutes') AS g(interval_end)\nLEFT JOIN clean c ON c.meter_id = m.meter_id AND c.interval_end = g.interval_end\nWHERE c.meter_id IS NULL\nORDER BY 1, 2;\n\n-- 2. Intervals received and the 15-minute peak (kW = kWh x 4).\nSELECT DISTINCT ON (meter_id) meter_id,\n       count(*) OVER (PARTITION BY meter_id) AS intervals,\n       kwh * 4 AS peak_kw, interval_end AS peak_at\nFROM clean\nORDER BY meter_id, kwh DESC, interval_end;\n\n-- 3. Peak on 30-minute intervals (kW = kWh in the half hour x 2).\nSELECT meter_id, max(kw) AS peak_kw_30\nFROM (SELECT meter_id,\n             date_bin('30 minutes', interval_end - interval '15 minutes',\n                      timestamptz '2026-01-01') AS half_hour,\n             sum(kwh) * 2 AS kw, count(*) AS n\n      FROM clean GROUP BY 1, 2) h\nWHERE n = 2\nGROUP BY meter_id ORDER BY 1;\n\n meter_id |        missing\n M-101    | 2026-11-14 02:15:00-05\n M-101    | 2026-11-14 02:30:00-05\n M-101    | 2026-11-14 02:45:00-05\n\n meter_id | intervals | peak_kw  |        peak_at\n M-101    |      2881 | 1820.000 | 2026-11-18 14:45:00-05\n M-102    |      2884 | 1160.000 | 2026-11-20 15:00:00-05\n\n meter_id | peak_kw_30\n M-101    |   1770.000\n M-102    |   1120.000"
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: common mistakes",
+     "tier": "more",
+     "ul": [
+      "Storing local time without an offset, so the repeated hour on the fall-back day looks like duplicates and gets deleted.",
+      "Summing both rows of a reload, which adds kWh and can create a false peak.",
+      "Reading a meter swap as a register rollover, which turns the new meter's starting read into hundreds of thousands of kWh.",
+      "Billing from historian values stored on change or interpolated, without saying so."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "BMS, EPMS and SCADA: who watches what",
+     "tier": "more",
+     "table": {
+      "head": [
+       "System",
+       "Watches and controls",
+       "Typical data"
+      ],
+      "rows": [
+       [
+        "BMS (building management or automation system)",
+        "HVAC, fire, electrical, lighting, access and other building systems; keeps conditions at their setpoints and raises alarms",
+        "Temperatures, humidity, setpoints, fan and pump status, trends"
+       ],
+       [
+        "EPMS (electrical power monitoring system)",
+        "Switchgear, breakers, UPS and power quality; catches electrical events in milliseconds, faster than a BMS",
+        "kW, kWh, voltage, current, breaker status, waveforms"
+       ],
+       [
+        "SCADA (supervisory control and data acquisition)",
+        "Software that gathers data from many field devices and controls them from a center, with alarms, trends and reports",
+        "Tags from controllers, PLCs and meters; at Vantage the platform is Ignition"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Points: names, units and protocols",
+     "tier": "more",
+     "ul": [
+      "A point is one value: a measured input such as a supply air temperature, a setpoint that can be written, a status such as breaker open or closed, or a meter total. Each needs a name, a unit and a status.",
+      "BACnet (ANSI/ASHRAE Standard 135, current edition 135-2024, also EN ISO 16484-5) models each point as an object, such as an Analog Input, whose Present_Value is in engineering units, with Status_Flags (in alarm, fault, overridden, out of service) and a COV_Increment, the smallest change that triggers a change-of-value report.",
+      "Modbus has four tables: discrete inputs (one bit, read-only), coils (one bit, read and write), input registers (16 bits, read-only) and holding registers (16 bits, read and write), sent most significant byte first. A kWh total too big for 16 bits spans registers, so the device's register map says how to join them and what scale to apply.",
+      "Ignition, which the Vantage posting names, is built on SQL, Python, OPC UA and MQTT and connects plant equipment to SQL databases.",
+      "Agree one naming pattern (site, building, room, equipment, measure), and keep a point map from each billing meter tag to its customer, circuit, unit, multiplier and dates.",
+      "Security in one line: NIST SP 800-82 Rev. 3 (September 2023) is the US guide to securing these operational technology systems, and it draws on the ISA/IEC 62443 series."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Trend logs and historians",
+     "tier": "more",
+     "p": "A BACnet Trend Log object records one property of one object, with its timestamp, into a buffer: periodically, on a change of value, or when triggered. A historian is the plant-wide store; NIST defines a data historian as a centralized database for analysis with statistical process control techniques. Historians save space by not storing every value. AVEVA's PI System runs an exception test, a simple deadband at the interface, and then compression with a swinging door algorithm that drops values that can be recreated by interpolation. Ignition's Tag Historian stores on change, periodically or by tag group, with an analog or discrete deadband and a maximum time between samples, and it may interpolate across gaps when you query. For billing, read the meter's own interval or register values, or confirm the storage settings and the quality of each value."
+    },
+    {
+     "part": "deep",
+     "h": "Interval meter data and demand",
+     "tier": "more",
+     "ul": [
+      "An interval reading is the energy used in a fixed window, stamped with its start or its end; know which before you assign it to a day.",
+      "Utilities can share interval data in 15-minute, hourly, daily or monthly steps through Green Button, an XML format based on NAESB's ESPI standard, as a download (Download My Data) or through an app the customer authorizes (Connect My Data).",
+      "kW = kWh / hours in the interval: times 4 for 15 minutes, times 2 for 30.",
+      "PG&E's Schedule B-19 bills the highest 15-minute average in the month. Dominion's Schedule GS-4 (for usage from January 1, 2026) uses the highest 30-minute average; its distribution demand is the highest of the current and previous 11 months, and at least 500 kW. Cloud, data centers and chips explains Dominion's new minimum demand charges and load factor.",
+      "Register meters: usage = (current reading - previous reading) x meter multiplier, as LG&E and KU explain for large commercial meters.",
+      "Daylight saving starts at 2 a.m. on the second Sunday of March and ends at 2 a.m. on the first Sunday of November (15 U.S.C. 260a). In 2026 that is March 8, a day of 92 intervals, and November 1, a day of 100."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "How colocation customers are billed for power",
+     "tier": "more",
+     "p": "Capacity planning explains the two models: a fixed charge per committed kW, or metered energy, which wholesale leases often pass through at cost, sometimes with a PUE factor. For a metered customer, every billing circuit or meter must map to the customer. Equinix's power reports mark which circuits and meters are used for billing, name the meter a circuit is measured at, and give kWh per circuit per day. Circuits come in primary and redundant pairs, and a cage's total kWh adds both. Equinix's metered invoices list Usage, Min Commit and Billable Usage, all in kWh, so read the contract for how the minimum applies. Vantage reports an annualized PUE under 1.3, which matters wherever a contract adjusts energy by PUE."
+    },
+    {
+     "part": "deep",
+     "h": "Checks before a bill goes out",
+     "tier": "more",
+     "ul": [
+      "Completeness: expected against received intervals for every meter, with the gaps listed.",
+      "Duplicates: the same meter and interval twice after a reload; keep one by a rule, such as the latest load.",
+      "Rollovers and swaps: a negative register difference is the register passing its maximum or a new meter; the work order decides.",
+      "Units and multipliers: Wh against kWh, and the multiplier in force on each date.",
+      "Time: UTC storage, the local month, and interval start or end.",
+      "Filled values: by the approved method only, flagged, with the original kept and an audit trail.",
+      "Tie-out: customer meters plus house load against the utility meters, and this month against last month and the committed capacity (see When two numbers disagree)."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Design phases: what each one settles",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Phase",
+       "What it settles",
+       "Usual output"
+      ],
+      "rows": [
+       [
+        "Schematic design (SD)",
+        "Goals and requirements (the program) and the concept: spatial relationships, scale and form; cost estimated from overall size",
+        "Site plan, floor plans, sections, an elevation"
+       ],
+       [
+        "Design development (DD)",
+        "Mechanical, electrical, plumbing, structural and architectural details",
+        "Plans, sections and elevations with full dimensions"
+       ],
+       [
+        "Construction documents (CD)",
+        "Everything a contractor needs to price and build, with specifications for details and materials",
+        "The drawing set and specifications"
+       ],
+       [
+        "Bidding or negotiation (Procurement in AIA B101-2017)",
+        "Bid documents go out to contractors",
+        "A construction contract"
+       ],
+       [
+        "Construction administration",
+        "The architect's role from the construction contract to the final certificate of payment",
+        "The built project"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Percent-complete reviews and a design schedule",
+     "tier": "more",
+     "p": "Owners review the design at set points. GSA's 2024 P100 Submittal Matrix, one public example, asks for preliminary, developed and final concept submittals, design development at 100 percent, and construction documents at 65 percent, 95 percent and final, with a cost estimate among the items. For a data center the requirements come from the customer contract, and Vultr's TPM posting runs them through one design queue. A plan you can defend: one intake record per build, review dates for each phase on one calendar, architects and engineers assigned by specialty, and the decisions long-lead equipment depends on made before procurement needs the construction documents. Data center construction and commissioning covers RFIs, submittals and the commissioning levels."
+    }
+   ],
+   "sources": [
+    {
+     "title": "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security (September 2023)",
+     "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+     "why": "BAS functions, SCADA components, the data historian definition, ISA/IEC 62443. Read 2026-12-23."
+    },
+    {
+     "title": "OPC UA for BACnet (OPC 30030), BACnetAnalogType",
+     "url": "https://reference.opcfoundation.org/specs/OPC-30030/7.4",
+     "why": "Present_Value in engineering units, Status_Flags, COV_Increment; Trend Log pages 7.21 and 7.22. Read 2026-12-23."
+    },
+    {
+     "title": "MODBUS Application Protocol Specification V1.1b3",
+     "url": "https://www.modbus.org/file/secure/modbusprotocolspecification.pdf",
+     "why": "The four data tables and big-endian encoding. Read 2026-12-23."
+    },
+    {
+     "title": "Ignition 8.3: Configuring Tag History",
+     "url": "https://docs.inductiveautomation.com/docs/8.3/ignition-modules/tag-historian/configuring-tag-history",
+     "why": "Sample modes, deadband styles, max time between samples, interpolation. Read 2026-12-23."
+    },
+    {
+     "title": "AVEVA: Exception, Compression, and their Impacts on AVEVA PI System Performance (AVEVA World 2023)",
+     "url": "https://cdn.osisoft.com/osi/presentations/2023-AVEVA-San-Francisco/UC23NA-3PGK04-AVEVA_Bregenzer_Brent-Exception-Compression-and-their-Impacts-On-PI-System-Performance.pdf",
+     "why": "Exception deadband at the interface, swinging door compression. Read 2026-12-23."
+    },
+    {
+     "title": "US Department of Energy: Green Button",
+     "url": "https://www.energy.gov/data/green-button",
+     "why": "15-minute to monthly interval data, ESPI, XML, Download My Data and Connect My Data (page updated 2026-05-14). Read 2026-12-23."
+    },
+    {
+     "title": "Dominion Energy Virginia Schedule GS-4, Large General Service, Primary Voltage",
+     "url": "https://www.dominionenergy.com/-/media/content/rates-and-tariffs/pdfs/virginia/large-business/schedule-gs4.pdf",
+     "why": "30-minute demand, 11-month distribution demand, 500 kW minimum; effective for usage from 2026-01-01. Read 2026-12-23."
+    },
+    {
+     "title": "PG&E Electric Schedule B-19",
+     "url": "https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_B-19.pdf",
+     "why": "Maximum demand as the highest 15-minute average in the billing month. Read 2026-12-23."
+    },
+    {
+     "title": "LG&E and KU: Meter Multiplier",
+     "url": "https://lge-ku.com/business/bill/meter-multiplier",
+     "why": "Usage = (current reading - previous reading) x meter multiplier. Read 2026-12-23."
+    },
+    {
+     "title": "Equinix: Power Consumption Report column definitions",
+     "url": "https://docs.equinix.com/observability/reports/ecp-pwr-consumption-rept-column-definitions",
+     "why": "Used for Billing, Metered At, daily kWh per circuit, primary and redundant totals. Read 2026-12-23."
+    },
+    {
+     "title": "AIA Best Practice: Defining the architect's basic services (2023-11-30)",
+     "url": "https://www.aia.org/resource-center/defining-the-architects-basic-services",
+     "why": "What each design phase produces. Read 2026-12-23."
+    },
+    {
+     "title": "GSA P100 Submittal Matrix (2024), Version 2.0",
+     "url": "https://gsa.gov/system/files/2024%20P100%20Submittal%20Matrix.pdf",
+     "why": "Concept, DD 100 percent, CD 65, 95 percent and final submittals. Read 2026-12-23."
     }
    ]
   }
