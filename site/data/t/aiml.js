@@ -1959,7 +1959,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "AUC-ROC",
       "AUROC"
     ],
-    "short": "The area under the curve of true positive rate against false positive rate across all thresholds: the chance that the model scores a random positive case above a random negative one.",
+    "short": "The area under the curve of true positive rate against false positive rate across all thresholds: the chance that the model gives a random positive case a higher score than a random negative one.",
     "more": "0.5 is a coin flip and 1.0 is a perfect ranking. The false positive rate divides false alarms by all negatives, so when negatives far outnumber positives, many false alarms still make a small rate and the curve looks strong. Saito and Rehmsmeier (PLOS ONE, 2015) found ROC plots unchanged between balanced and imbalanced data. Google's Machine Learning Crash Course says ROC AUC works well for comparing models when the classes are roughly balanced, and suggests precision-recall curves when they are not.",
     "ex": "500 fraud cases in 100,000 payments: 1,600 false alarms are a false positive rate of only 0.016, while precision is 0.20.",
     "vs": "PR AUC (average precision): built from precision and recall, and it changes with the share of positives, so it shows the false alarms that ROC AUC hides.",

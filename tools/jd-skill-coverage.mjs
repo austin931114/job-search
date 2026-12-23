@@ -4,6 +4,7 @@
 //   --top N      rows to print (default 100)          --min N    only skills named in at least N postings
 //   --family ID  count only postings of one job family (ids in site/data/paths.js, or "other")
 //   --gaps       only skills scored Shallow or Missing  --json     print the rows as JSON instead of a table
+//   --show NAME  list the site headings that matched one skill (part of its name is enough), to check a score by hand
 // Reads career-data/jds/*.md and *.pdf (a PDF needs pdftotext), career-data/data/applications.md and every site data file.
 //   Postings   a posting counts a skill once. "Req" counts postings that name it outside a list of preferred skills.
 //              "Wt" weighs each posting 2 if the tracker says Applied, Assessment or Interview, else 1.
@@ -56,7 +57,7 @@ const SKILLS = [
   ['Azure', /\bAzure\b/, 'azure'],
   ['Google Cloud', /\bGCP\b|Google Cloud/, ''],
   ['Oracle Cloud or OCI', /\bOCI\b|Oracle Cloud/, ''],
-  ['Cloud platforms in general', /cloud (platforms?|services|infrastructure|environments?|computing|technologies)|public cloud|multi-?cloud/i, 'aws-core'],
+  ['Cloud platforms in general', /cloud (platforms?|services|infrastructure|environments?|computing|technologies)|public cloud|multi-?cloud/i, 'aws-core', /\bcloud\b/i],
   ['AWS S3', /\bS3\b/, 'hosting'],
   ['AWS EC2', /\bEC2\b/, 'compute'],
   ['AWS Lambda and serverless', /\bLambda\b|serverless|Azure Functions|Cloud Functions/, 'lambda'],
@@ -325,6 +326,13 @@ const rows = SKILLS.map(([name, re, subj, siteRe = re]) => {
   return r;
 }).filter((r) => r.n >= MIN && (!flag('gaps') || r.score !== 'Covered')).sort((a, b) => b.n - a.n || b.wt - a.wt || a.name.localeCompare(b.name));
 
+if (opt('show')) {
+  const sk = SKILLS.find((x) => x[0].toLowerCase().includes(opt('show').toLowerCase()));
+  if (!sk) { console.log('No skill matches ' + opt('show')); process.exit(1); }
+  const re = sk[3] || sk[1];
+  console.log(sk[0] + ': ' + items.filter((x) => re.test(x.text)).length + ' site items. Headings:\n' + items.filter((x) => re.test(x.head)).map((x) => '  ' + x.head.trim().slice(0, 120)).join('\n'));
+  process.exit(0);
+}
 if (flag('json')) { console.log(JSON.stringify(rows.slice(0, TOP), null, 1)); process.exit(0); }
 const fams = (r) => Object.entries(r.fam).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => k + ' ' + v).join(', ');
 const applied = postings.filter((p) => p.w > 1).length;

@@ -54,6 +54,22 @@ Blocked or empty:
 | DEV-26 | Linux: what is the first thing you check on high load, and how do you find zombie processes? | DevOps engineer (junior) | Not named | technical | 2025 | blog | [S2](#s2) | page | linux-perf, linux-proc |
 | DEV-27 | Kubernetes: liveness versus readiness probes; what happens if the control plane fails; why etcd? | DevOps engineer (junior) | Not named | technical | 2025 | blog | [S2](#s2) | page | k8s |
 | DEV-28 | CI/CD: how do you handle secrets, run a canary deployment, and roll back? | DevOps engineer (junior) | Not named | technical | 2025 | blog | [S2](#s2) | page | cicd, security |
+| DEV-29 | Explain Kubernetes architecture and the job of each component. | DevOps engineer | IBM (Bengaluru) | technical | 2025-10 | medium | [S3](#s3) | browser | k8s |
+| DEV-30 | What is a Kubernetes Service for, and how does it differ from a pod? | DevOps engineer | IBM (Bengaluru) | technical | 2025-10 | medium | [S3](#s3) | browser | k8s, net-lb |
+| DEV-31 | How do you build and manage Docker images efficiently? | DevOps engineer | IBM (Bengaluru) | technical | 2025-10 | medium | [S3](#s3) | browser | docker |
+| DEV-32 | Linux and Python scripting: automate a deployment, watch processes, troubleshoot from the shell. | DevOps engineer | IBM (Bengaluru) | technical | 2025-10 | medium | [S3](#s3) | browser | code-script, linux-cmd |
+| DEV-33 | How would you design an Azure DevOps pipeline for a microservices application? | DevOps engineer | PwC (Bengaluru) | technical | 2025-06 | medium | [S4](#s4) | browser | cicd, cloud-azure, design |
+| DEV-34 | How does Terraform state work, and how do you manage it in a team? | DevOps engineer | PwC (Bengaluru) | technical | 2025-06 | medium | [S4](#s4) | browser | iac |
+| DEV-35 | How does Kubernetes handle service discovery and load balancing? | DevOps engineer | PwC (Bengaluru) | technical | 2025-06 | medium | [S4](#s4) | browser | k8s, net-lb, net-dns |
+| DEV-36 | A container starts and exits at once. What steps do you take? | DevOps engineer | PwC (Bengaluru) | technical | 2025-06 | medium | [S4](#s4) | browser | docker, ts-method |
+| DEV-37 | Director round: project ownership, design decisions, and the business impact of your automation. | DevOps engineer | PwC (Bengaluru) | hiring manager | 2025-06 | medium | [S4](#s4) | browser | beh-resume, beh-story |
+| DEV-38 | How does AWS fit into a DevOps workflow? What is an image registry? | DevOps engineer | Siemens | technical | 2026-10 | medium | [S5](#s5) | browser | cloud-aws, docker |
+| DEV-39 | Walk through the lifecycle of a Docker container, and name Docker's core components. | DevOps engineer | Siemens | technical | 2026-10 | medium | [S5](#s5) | browser | docker |
+| DEV-40 | What is LVM and why is it needed? What does load average mean? | DevOps engineer | Siemens | technical | 2026-10 | medium | [S5](#s5) | browser | linux-disk, linux-perf |
+| DEV-41 | Git: what does reflog do, and how do revert and reset differ? | DevOps engineer | Siemens | technical | 2026-10 | medium | [S5](#s5) | browser | git |
+| DEV-42 | Docker CMD versus ENTRYPOINT. | DevOps engineer | Siemens | technical | 2026-10 | medium | [S5](#s5) | browser | docker |
+| DEV-43 | How do you monitor a Kubernetes cluster, and how does Kubernetes load balancing work? | DevOps engineer | Siemens | technical | 2026-10 | medium | [S5](#s5) | browser | k8s, obs, net-lb |
+| DEV-44 | Explain Jenkins architecture. | DevOps engineer | Siemens | technical | 2026-10 | medium | [S5](#s5) | browser | cicd |
 
 
 ## 3. Older, not counted
