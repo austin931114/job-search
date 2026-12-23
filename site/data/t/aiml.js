@@ -1278,7 +1278,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "With top-p 0.9, the model ignores the unlikely tail that makes up the last 10% of probability. Lower values give safer, more predictable text.",
     "ex": "Next-word odds: horses 70%, zebras 20%, unicorns 10%. With top-p 0.7 only horses can be picked; with 0.9, horses or zebras.",
     "vs": "Top-k keeps a fixed number of candidates, such as the 50 most likely. Temperature changes the odds themselves instead of cutting the list.",
-    "test": "Temperature and top-p both control randomness, not length, cost or factual accuracy. Lower values give more predictable output.",
+    "test": "Temperature and top-p both control randomness, not length, cost or factual accuracy. Lower values give more predictable output. Some newer models accept only the default value of both (checked 2026-12-23: Claude models from Opus 4.7 on), so check the model's docs first.",
     "see": [
       "temperature",
       "llm-token"

@@ -603,7 +603,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Temperature controls randomness as the model picks each next token. A lower value favors the most likely tokens, so the same input gives more consistent wording; a higher value makes output more varied. Top-p limits the choice of tokens in a similar way.",
+    "e": "Temperature controls randomness as the model picks each next token. A lower value favors the most likely tokens, so the same input gives more consistent wording; a higher value makes output more varied. Top-p limits the choice of tokens in a similar way. Check the model first: some newer models accept only the default temperature (checked 2026-12-23: Claude models from Opus 4.7 on). On those, clearer instructions, examples and a fixed output format are what make the wording consistent.",
     "w": [
       "",
       "The maximum output tokens setting caps response length. It does not change how the model chooses between likely words.",
