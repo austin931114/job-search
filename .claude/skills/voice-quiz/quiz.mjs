@@ -315,7 +315,7 @@ async function start() {
   if (!chosen.length) fail('Nothing to ask: ' + (opt.missed || opt.due ? 'no missed or due questions in that choice.' : 'every question was filtered out.'));
   // Mix the subjects, so that each answer starts with telling which subject it belongs to.
   chosen = Learn.interleave(chosen, (id) => subjectFor[id] || D.byId[id].t);
-  s.queue = chosen.map((id) => ({ id, subject: subjectFor[id] || null, order: shuffle(D.byId[id].o.map((_, i) => i)), repeat: false }));
+  s.queue = chosen.map((id) => ({ id, subject: subjectFor[id] || null, from: groupOf[id] || 'all', order: shuffle(D.byId[id].o.map((_, i) => i)), repeat: false }));
   save(s);
   const counts = { missed: 0, due: 0, unseen: 0, other: 0 };
   chosen.forEach((id) => { const x = st[id]; if (!x || !x.n) counts.unseen++; else if (x.status === 'missed') counts.missed++; else if (x.due || (x.short && x.short.due)) counts.due++; else counts.other++; });

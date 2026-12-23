@@ -173,6 +173,14 @@ ok('an employer card brings its subjects and the role of its job family, and a s
     if (job) assert.match(out, new RegExp('Role: ' + job + '\\.'));
   }
   quiz(['end'], env);
+  // Two interviews in one quiz: the count is shared between the card and the job family.
+  const mixed = quiz(['start', '--card', card.id, '--job', 'aws-support', '--count', '10', '--dry-run'], env);
+  if (!/^ERROR/m.test(mixed)) {
+    const from = JSON.parse(fs.readFileSync(env.QUIZ_SESSION, 'utf8')).queue.map((x) => x.from);
+    assert.ok(from.indexOf('job') >= 0 && from.indexOf('card') >= 0, 'both interviews: ' + from.join(' '));
+    assert.ok(Math.abs(from.filter((x) => x === 'job').length - from.filter((x) => x === 'card').length) <= 2, 'about half each: ' + from.join(' '));
+  }
+  quiz(['end'], env);
   const talk = Object.assign({}, env, { QUIZ_SESSION: path.join(TMP, 's8.json') });
   const t1 = quiz(['talk', '--card', card.id, '--count', '1'], talk);
   if (/^Spoken answers/m.test(t1)) {

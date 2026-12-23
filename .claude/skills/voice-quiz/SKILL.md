@@ -15,10 +15,14 @@ need to open the data files during a quiz, and nothing is recorded unless the sc
 
 ## Start
 
-1. Turn the request into a choice. If it names a subject, job or topic in words, run
+1. Turn the request into a choice. If it names a subject, job, employer or topic in words, run
    `node .claude/skills/voice-quiz/quiz.mjs find <words>` and pick the closest id.
    - a subject (`--subjects dns,tls`), a topic (`--topics networking`), a study sheet (`--job aws-support --round deploy`;
      leave out `--round` for every round of the job), or exact questions (`--ids a,b`)
+   - an employer the owner applied to (`--card <id>`, from `find <employer>`): the subjects its card says to study, in
+     the card's order. `--round` narrows it to one round of the card's job family.
+   - two interviews at once: give both choices, such as `--card <id> --card-round case --job aws-support --round
+     deploy`. The count is shared out between them and the subjects are mixed, so one quiz serves both.
    - `--missed`, `--due` or `--new` for only those; with none of them, missed and due come first, then new ones
    - `--imp more` for the More important questions only, `--count 10` (the default) or `--count all`. The count is of
      new questions: a miss or a guess comes back once at the end, so a quiz of 2 can ask 4. If they asked for "just
@@ -84,8 +88,9 @@ Spoken answers are not written to the answer log yet, because serve.js has no ki
   guess) sets `--sure`, `--unsure` or `--guess`.
 - If they want to skip, run `quiz.mjs skip`. If they want to stop, run `quiz.mjs end`.
 - Praise only what was earned and say why ("right, and you named the exit code, which is the point"). No cheering.
-- If they ask why, explain from the "Why" text and the source. For more, point to the subject page,
-  `site/subject.html?id=<subject id>`, and offer to go on with the quiz after.
+- If they ask why, explain from the "Why" text and the source. If they want more, teach it in short steps: ask what
+  they already have, give one point per turn, then have them say it back (the way the `learn` skill teaches). Then
+  offer to go on with the quiz. The subject page, `site/subject.html?id=<subject id>`, has the full text.
 
 ## End
 
