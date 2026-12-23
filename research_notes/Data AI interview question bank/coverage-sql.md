@@ -409,38 +409,38 @@ No item that a Covered row relied on was removed, so all 52 Covered rows stay Co
 | Q-ID | Before | After | Items that now answer it |
 |---|---|---|---|
 | SQL-002 | Shallow | Covered | coding#dates: clock-in and clock-out pairs with LEAD; a missing clock-out is listed; a night shift counts on its start day. dataeng#sqlmodel: entry and exit reads paired the same way. |
-| SQL-004 | Shallow | Covered | coding#fanout: the ON or WHERE table (the same rows for an inner join), and the follow-up "Can this WHERE condition move into ON?". coding#p5. |
+| SQL-004 | Shallow | Covered | coding#fanout: the ON or WHERE table (the same rows for an inner join), and the follow-up "Can this WHERE condition move into ON?". coding#p6. |
 | SQL-006 | Shallow | Covered | coding#having: the opening question, with both years in one pass and company growth as a ratio of totals, not an average of rates. Its follow-up: an employee in two departments, a bridge, credit rules. |
-| SQL-010 | Shallow | Covered | coding#nth: DENSE_RANK; MAX gives NULL when there are too few values; two methods with no window function. coding#p16. |
+| SQL-010 | Shallow | Covered | coding#nth: DENSE_RANK; MAX gives NULL when there are too few values; two methods with no window function. coding#p17. |
 | SQL-012 | Shallow | Covered | coding#selfjoin: the LEFT self join keeps the top boss (5 rows against 4). |
-| SQL-015 | Shallow | Covered | coding#islands: one row per user and day first, then runs of N days or more. coding#p19, dataeng#sqlmodel, dataeng#p33. |
+| SQL-015 | Shallow | Covered | coding#islands: one row per user and day first, then runs of N days or more. coding#p20, dataeng#sqlmodel, dataeng#p40. |
 | SQL-020 | Shallow | Covered | dataeng#sqlmodel, follow-up "Why LEAD and not a self join?". coding#speed, follow-up "GROUP BY or a window function?". |
 | SQL-023 | Shallow | Covered | coding#selfjoin follow-up: EXISTS on the same loans table, a return by a different user on the same day, then a distinct count. |
 | SQL-028 | Shallow | Covered | coding#dates: working days from a calendar table or ISODOW. Its follow-up: each day's share on the first and last working day. |
-| SQL-033 | Shallow | Covered | coding#dates: rolling 7-day distinct users from a date spine, with DISTINCT rejected in a window (tested). coding#p18. dataeng#active: hourly, daily and weekly actives, exact or HyperLogLog. dataeng#cumulative: monthly actives from the last active date. dataeng#p4. Retention is still dai-sql-s07. |
-| SQL-035 | Shallow | Covered | coding#speed: three scans become one pass with conditional aggregation, and PostgreSQL plans show a CTE folded once or computed once. coding#p25. |
+| SQL-033 | Shallow | Covered | coding#dates: rolling 7-day distinct users from a date spine, with DISTINCT rejected in a window (tested). coding#p19. dataeng#active: hourly, daily and weekly actives, exact or HyperLogLog. dataeng#cumulative: monthly actives from the last active date. dataeng#p5. Retention is still dai-sql-s07. |
+| SQL-035 | Shallow | Covered | coding#speed: three scans become one pass with conditional aggregation, and PostgreSQL plans show a CTE folded once or computed once. coding#p26. |
 | SQL-036 | Shallow | Covered | coding#islands, follow-up "Runs of whole weeks": the week start, one row per user and week, week number minus row number. |
 | SQL-037 | Shallow | Covered | dataeng#cumulative: today's snapshot is yesterday's FULL OUTER JOIN today's rows, with COALESCE and a rerun that replaces the day. Together with guide:dai-sql (Reconcile two numbers) and sql-07. |
 | SQL-039 | Shallow | Covered | coding#having follow-up: `HAVING COUNT(DISTINCT owner_id) = 1 AND MIN(owner_id) = 7`, or NOT EXISTS, tested. |
-| SQL-042 | Shallow | Covered | coding#having break and coding#p15: COUNT(DISTINCT payment_type) against the payment type table, and why COUNT(*) = 3 is wrong. coding#selfjoin: a parent id in the same table, the shape of the inviter question. Minor: no item uses the inviter wording. |
+| SQL-042 | Shallow | Covered | coding#having break and coding#p16: COUNT(DISTINCT payment_type) against the payment type table, and why COUNT(*) = 3 is wrong. coding#selfjoin: a parent id in the same table, the shape of the inviter question. Minor: no item uses the inviter wording. |
 | SQL-048 | Shallow | Covered | coding#islands: repeated days, runs of N days or more, and DISTINCT users when one user has two runs. |
 | SQL-049 | Shallow | Covered | dataeng#cumulative: first and last dates, safe to rerun, the cost of corrections. dataeng#scale and dataeng#snowflake: partitioning, clustering and pruning. dataeng#scd2, follow-up "Which columns are type 2?". |
-| SQL-053 | Shallow | Covered | coding#debug: INSERT ... SELECT matches by position; four tested errors; Hive dynamic partition rules. coding#p24: a silent column swap. |
-| SQL-054 | Missing | Covered | coding#strings: host, path and query with a regular expression, with a missing scheme and upper case; Snowflake PARSE_URL. coding#p20. |
-| SQL-055 | Missing | Covered | coding#strings: string_to_table and split_part, then a pivot back with MAX(CASE) before aggregating; keys in any order or missing. coding#p21, coding#p6. |
+| SQL-053 | Shallow | Covered | coding#debug: INSERT ... SELECT matches by position; four tested errors; Hive dynamic partition rules. coding#p25: a silent column swap. |
+| SQL-054 | Missing | Covered | coding#strings: host, path and query with a regular expression, with a missing scheme and upper case; Snowflake PARSE_URL. coding#p21. |
+| SQL-055 | Missing | Covered | coding#strings: string_to_table and split_part, then a pivot back with MAX(CASE) before aggregating; keys in any order or missing. coding#p22, coding#p7. |
 | SQL-057 | Shallow | Covered | coding#islands: merging intervals in SQL, with a running MAX of earlier ends, a new-block flag and a running SUM (70 minutes, not 98). |
 | SQL-065 | Shallow | Covered | dataeng#cumulative: updating a cumulative history table from one day of data and yesterday's snapshot. coding#latest: dedup the batch, MERGE only newer rows. dataeng#scd2: the two-step type 2 load. |
 | SQL-066 | Shallow | Covered | coding#nth. |
 | SQL-067 | Shallow | Covered | coding#selfjoin. |
 | SQL-071 | Shallow | Covered | coding#speed: a CTE against a correlated subquery, with plans, and when a correlated subquery is fine. Role note: index basics and DELETE, TRUNCATE and DROP are still only in support items (db guide, db-59, term:db-index). |
-| SQL-073 | Missing | Covered | coding#state: a recursive CTE carries the stock left, and a running total is shown to be wrong; follow-up on blocks of seats. coding#p22. |
+| SQL-073 | Missing | Covered | coding#state: a recursive CTE carries the stock left, and a running total is shown to be wrong; follow-up on blocks of seats. coding#p23. |
 | SQL-080 | Shallow | Covered | coding#fanout follow-ups: a sale inside a national and a store promotion matches twice, so keep one per sale with store promotions first; a five-table query that lost rows. coding#debug: the date bug, and explaining each fault. Minor: the join condition for a promotion with no store (`OR p.store_id IS NULL`) is not written out. |
 
 ### 5.2 Rows still Shallow
 
 | Q-ID | Topic tag | What is still missing | Where to add it | Subject |
 |---|---|---|---|---|
-| SQL-007 | sql-joins; sql-nulls; sql-fanout | Narrowed. The four join counts, COUNT(*) against COUNT(column) and RIGHT JOIN are now in coding#fanout, coding#p0 and coding#p1. Only COUNT(1) is left: it gives the same count as COUNT(*), because the constant 1 is never NULL, and only COUNT(column) skips NULLs. | One sentence in coding#fanout or coding#p1. | sql |
+| SQL-007 | sql-joins; sql-nulls; sql-fanout | Narrowed. The four join counts, COUNT(*) against COUNT(column) and RIGHT JOIN are now in coding#fanout, coding#p1 and coding#p2. Only COUNT(1) is left: it gives the same count as COUNT(*), because the constant 1 is never NULL, and only COUNT(column) skips NULLs. | One sentence in coding#fanout or coding#p2. | sql |
 | SQL-013 | sql-window-lag; sql-nulls | Unchanged. No frame that leaves out the current row (`ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING`) and requires 3 earlier rows. No answer to the dashboard follow-up. The only `1 PRECEDING` frame is in the interval merge of coding#islands. | A drill in `coding-practice.js`, or a quiz next to dai-sql-11 in `site/data/q/sql.js`. Put the dashboard answer in bi#dashboard. Section 3, item 10, has the questions and answers. | sql, dash |
 | SQL-018 | new:sql-security-grants | Unchanged. No SQL REVOKE in any data item, nothing on listing who holds what, and nothing on access that survives a revoke through another role, PUBLIC, ownership or a future grant. | A quiz beside snow-07 in `site/data/q/cloud.js`. Section 3, item 18. | warehouse |
 | SQL-040 | sql-cte-subquery; sql-aggregation-having; sql-window-rank | Unchanged. No case compares an item's revenue today with its own average on earlier days, with a decision on whether days with no sales count as 0, then counts per department and takes the top 5 with ties. | A follow-up under coding#having, or an exercise in `site/data/scen/sql.js`. Section 3, item 9. | sql |

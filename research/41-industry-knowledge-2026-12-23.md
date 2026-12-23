@@ -132,13 +132,13 @@ These were found while checking facts or term links. They belong to files that o
 
 ## 7. Sources, with dates
 
-The guide's 419 sources by industry, as the site lists them. The date column is the date in each title: when the page was published, updated or last reviewed. Every page was opened on 2026-12-23.
+The guide's 575 sources by industry, as the site lists them: the 574 below, and this note for the counts ("Our own counts"). (Review 2026-12-23: the review added sources, so this read 419 before.) The date column is the date in each title: when the page was published, updated or last reviewed. Every page was opened on 2026-12-23.
 
-Older sources: 21 are dated before 2025. Each backs a fact that has not changed, and the text gives its year: federal rules as printed in the 2024 Code of Federal Regulations, Virginia's records law (last amended 2023), the NAIC's 2023 model bulletin on AI at insurers, the CMS prior authorization rule of January 2024, the description of RxNorm, past events (Thoma Bravo's purchase of Ping Identity in 2022, Socure's purchase of Effectiv in 2024), the newest data of their kind (BLS injury rates for 2024, the 2021 federal study of recidivism, JLARC's 2024 study of Virginia data centers, Wood Mackenzie's 2024 transformer lead times, a 2024 TAG fraud study), and MeridianLink's last annual report before it went private in October 2025.
+Older sources: 37 are dated before 2025 (21 before the review of 2026-12-23 added sources, such as the 2024 rules for X12 834 enrollment files and for network adequacy, the 2019 PDPM guide and AACE's estimate classes of 2011). Each backs a fact that has not changed, and the text gives its year: federal rules as printed in the 2024 Code of Federal Regulations, Virginia's records law (last amended 2023), the NAIC's 2023 model bulletin on AI at insurers, the CMS prior authorization rule of January 2024, the description of RxNorm, past events (Thoma Bravo's purchase of Ping Identity in 2022, Socure's purchase of Effectiv in 2024), the newest data of their kind (BLS injury rates for 2024, the 2021 federal study of recidivism, JLARC's 2024 study of Virginia data centers, Wood Mackenzie's 2024 transformer lead times, a 2024 TAG fraud study), and MeridianLink's last annual report before it went private in October 2025.
 
 One more source, `count`, is this note: the site cites it for every count of employers, applications and posting words.
 
-### Fintech: payments, lending, identity and insurance (89 sources)
+### Fintech: payments, lending, identity and insurance (100 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research notes `research_notes/Industry knowledge for interviews/fintech-payments.md` and `research_notes/Industry knowledge for interviews/fintech-lending-identity.md` give what each source supports.
 
@@ -422,7 +422,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `hc_dea2` | [HFMA: DEA telemedicine prescribing rule, December 2, 2026](https://www.hfma.org/legal-and-regulatory-compliance/dea-telemedicine-prescribing-rule/) (added in review, 2026-12-23) | December 2, 2026 |
 | `hc_nhe2` | [Healthcare Dive: US spent $5.7 trillion on healthcare in 2025, CMS says, December 17, 2026](https://www.healthcaredive.com/news/us-spent-57-trillion-on-healthcare-in-2025-cms-says/886183/) (added in review, 2026-12-23) | December 17, 2026 |
 
-### B2B SaaS (71 sources)
+### B2B SaaS (72 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/saas-devtools.md` gives what each source supports.
 

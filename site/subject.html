@@ -13,16 +13,21 @@
 <script src="data/files.js"></script>
 <script src="common.js"></script>
 <script src="map.js"></script>
+<script src="plan.js"></script>
 <script src="sections.js"></script>
 <script src="interview.js"></script>
 <script>
 // One subject on one page: subject.html?id=dns. It puts together what the guides say about it, the best place first, then the
 // cases, the longer texts, the terms and the sources. Which parts belong to a subject is in data/subjects.js, and which files
 // to load for them is in data/picks.js. With &job=..&round=.. the page is one step of a study sheet and links to the next one.
+// With &kind=.. (and card or job, time, b) it is one step of a short plan (plan.js): it shows the part of the subject that the
+// block teaches (&part=), each short answer first with the rest closed, no longer texts, and the follow-ups to say out loud.
 Prep.ready(function (R) {
   var P = Prep, M = StudyMap, esc = P.esc, fmt = P.fmt, root = document.getElementById('subject'), at = M.here();
   var id = P.params.get('id'), s = M.subject(id), IV = window.INTERVIEW || {}, PL = window.PLACES || {}, NAMES = window.GUIDE_NAMES || {};
-  if (s && at) P.setHome(M.sheetHref(at.job, at.round), M.sheet(at.job, at.round).short, at);
+  var SP = window.StudyPlan, pl = window.PLANS && s ? SP.here() : null, plan = pl && SP.build(pl), blk = plan && SP.block(plan, pl.b);
+  if (!blk) pl = null;
+  if (s && at && !pl) P.setHome(M.sheetHref(at.job, at.round), M.sheet(at.job, at.round).short, at);
   P.nav('subject.html');
   if (!s) { root.innerHTML = '<main><h1>There is no such subject</h1><p><a class="btn primary" href="' + esc(P.href('subjects.html')) + '">All subjects</a></p></main>'; return; }
   document.title = s.name;
@@ -31,6 +36,7 @@ Prep.ready(function (R) {
     var p = PL[key]; if (!p) return null;
     return { title: p[0], guide: NAMES[key.split('#')[0]], href: p[1] === id ? '#' + key.replace('#', '-') : M.placeHref(key, at) };
   } };
+  if (pl) page.short = true;
   function pen(g) { return pens[g] || (pens[g] = InterviewGuide.pen(IV[g], page)); }
 
   // ------------------------------------------------------------ what there is to read
@@ -39,19 +45,25 @@ Prep.ready(function (R) {
     var i = ref.indexOf('#'), g = ref.slice(0, i), x = ref.slice(i + 1);
     if (i < 0) {
       var sec = (window.GUIDE || []).filter(function (y) { return y.id === ref; })[0];
-      return sec && { id: ref, imp: '', title: sec.title, from: 'Study guide', topic: (sec.topics || [])[0] || '', html: function () {
+      return sec && { id: ref, imp: '', kind: 'section', title: sec.title, from: 'Study guide', topic: (sec.topics || [])[0] || '', html: function () {
         return '<h2 class="sec-title">' + esc(sec.title) + '</h2>' + (sec.sub ? '<p class="muted">' + fmt(sec.sub) + '</p>' : '') + Sections.body(sec, (sec.topics || [])[0], !P.inRole(sec));
       }, other: !P.inRole(sec), must: !!(sec.drill && R && (sec.roles || []).indexOf(R.id) >= 0 && /data-imp="more"/.test(sec.html || '')) };
     }
     var pattern = x.indexOf('p-') === 0, list = pattern ? IV[g].patterns : IV[g].topics, y = list.filter(function (t) { return (pattern ? 'p-' : '') + t.id === x; })[0];
-    return y && { id: g + '-' + (pattern ? x : 't-' + x), imp: pattern ? 'more' : y.imp, title: pattern ? y.name.replace(/^\d+\. /, '') : y.title, from: NAMES[g], topic: IV[g].topic || '', guide: g, html: function () { return pattern ? pen(g).pattern(y) : pen(g).topic(y); } };
+    return y && { id: g + '-' + (pattern ? x : 't-' + x), imp: pattern ? 'more' : y.imp, kind: pattern ? 'pattern' : 'topic', x: y, title: pattern ? y.name.replace(/^\d+\. /, '') : y.title, from: NAMES[g], topic: IV[g].topic || '', guide: g, html: function () { return pattern ? pen(g).pattern(y) : pen(g).topic(y); } };
   }
   function draw(p) { return '<div class="piece" data-topic="' + esc(p.topic) + '"' + (p.guide ? ' data-guide="' + p.guide + '"' : ' id="' + p.id + '"') + (p.other ? ' data-other="1"' : '') + '>' + p.html() + '</div>'; }
   var read = M.split(s.read).map(part).filter(Boolean), deeper = M.split(s.deeper).map(part).filter(Boolean);
+  // In a short plan: the More important items of the part the block teaches (the others of the last part stay, behind the filter).
+  function inPlan(p) { return p.imp === '' || p.imp === 'more'; }
+  if (pl) {
+    var mine = read.filter(inPlan), ps = SP.parts(id), span = pl.part && ps[pl.part - 1] ? ps[pl.part - 1] : [0, mine.length];
+    read = mine.slice(span[0], span[1]).concat(!pl.part || pl.part >= ps.length ? read.filter(function (p) { return !inPlan(p); }) : []);
+  }
   // Follow-up chains (a section with drill: true) of the role being studied are practice, not a longer text: when they have More
   // important chains, they get their own open part after Read. Their other chains stay optional, and "Only More important" hides them.
   var drill = deeper.filter(function (p) { return p.must; }), dm = drill.length && (k.drill || {})[R.id], rest = k.less - (dm ? dm[1] : 0);
-  deeper = deeper.filter(function (p) { return !p.must; });
+  deeper = pl ? [] : deeper.filter(function (p) { return !p.must; });
   var cases = M.split(s.cases).map(function (ref) {
     var i = ref.indexOf('#'), g = ref.slice(0, i), c = IV[g].scenarios.filter(function (y) { return y.id === ref.slice(i + 1); })[0];
     return { g: g, c: c };
@@ -67,18 +79,31 @@ Prep.ready(function (R) {
   function index(list) {
     return '<ul class="index">' + list.map(function (p) { return '<li' + (p.imp ? ' data-imp="' + p.imp + '"' : '') + '><a href="#' + p.id + '">' + dot(p.imp) + fmt(p.title.split(':')[0]) + '</a></li>'; }).join('') + '</ul>';
   }
-  if (read.length) section('read', 'Read', P.mins(k.more || rest) + ' for the important parts' + (k.more && rest > 0 ? ', ' + P.mins(rest) + ' for the rest' : ''),
+  var piece = pl && (blk.pieces || []).filter(function (p) { return p.id === id && (p.of < 2 || p.part === (pl.part || 1)); })[0];
+  if (read.length) section('read', pl ? 'Learn' : 'Read', pl ? (piece ? 'About ' + P.mins(piece.learn) + ' in your plan. ' : '') + 'Read the question, say your answer out loud, then check the short answer. Open the details only if you missed.'
+    : P.mins(k.more || rest) + ' for the important parts' + (k.more && rest > 0 ? ', ' + P.mins(rest) + ' for the rest' : ''),
     (read.length > 2 ? '<div class="card index-card">' + index(read) + '</div>' : '') + read.map(draw).join(''), read.map(function (p) { return { id: p.id, t: p.title.split(':')[0] }; }));
   if (drill.length) section('drill', 'Say it out loud: follow-up chains',
     (dm ? P.mins(dm[0]) + ' for the More important chains' + (dm[1] > dm[0] ? ', ' + P.mins(dm[1] - dm[0]) + ' for the rest' : '') + '. ' : '') +
     'The interviewer keeps asking until you stop. Answer each opening out loud, then the follow-ups. Less important and Can skip chains are optional.',
     drill.map(draw).join(''), drill.map(function (p) { return { id: p.id, t: p.title.replace(/^Follow-up chains: |: (a )?follow-up chains?$/i, '') }; }));
+  // In a short plan, the last step of a block: what they ask next after each topic, and a story to tell for a subject about you.
+  if (pl) {
+    var G0 = M.groupOf(id), story = SP.split(window.PLANS.storyGroups).indexOf(G0 && G0.id) >= 0;
+    var follows = read.filter(function (p) { return p.kind === 'topic' && p.imp === 'more' && p.x.next && p.x.next.length; });
+    var say = follows.map(function (p) {
+      return '<div class="card"><h3>' + fmt(p.title) + '</h3><ol class="rows">' + p.x.next.map(function (x) {
+        return '<li class="item"><p class="ask">' + fmt(x.q) + '</p><details class="model"><summary>Say it, then open the answer</summary><p>' + pen(p.guide).txt(x.a) + '</p></details></li>';
+      }).join('') + '</ol></div>';
+    }).join('') + (story ? '<div class="card"><h3>Tell it out loud</h3><p>' + esc(s.can) + '</p><p class="small muted">Time it. Then say it again, shorter.</p><p><a class="btn" href="' + esc(P.href('behavioral.html', '', pl.role)) + '">Your stories</a></p></div>' : '');
+    if (say) section('say', 'Say it out loud', 'After the quiz. ' + (follows.length ? 'What they ask next: say each answer out loud, then open it.' : 'Say it as you would in the interview.'), say);
+  }
   if (cases.length) section('cases', 'Cases', 'Say your order of checks first, then open it.', '<div class="card"><ol class="rows">' + cases.map(function (x) { return pen(x.g).scenario(x.c); }).join('') + '</ol></div>');
   var links = M.split(s.also).map(function (ref) {
     var i = ref.indexOf('#'), key = i < 0 || ref.slice(i + 1).indexOf('p-') === 0 ? ref : ref.slice(0, i) + '#t-' + ref.slice(i + 1), p = PL[key];
     return p ? '<li><a href="' + esc(M.placeHref(key, at)) + '">' + fmt(p[0]) + '</a> <span class="muted">(' + esc(i < 0 ? 'Study guide' : NAMES[ref.slice(0, i)]) + ')</span></li>' : '';
   }).concat((s.links || []).map(function (l) { return '<li><a href="' + esc(l[1]) + '">' + esc(l[0]) + '</a></li>'; })).filter(Boolean).join('');
-  if (deeper.length || links) section('deeper', 'More, if there is time', deeper.length ? 'Longer texts, closed until tapped. You can skip them before an interview.' : '',
+  if (!pl && (deeper.length || links)) section('deeper', 'More, if there is time', deeper.length ? 'Longer texts, closed until tapped. You can skip them before an interview.' : '',
     deeper.map(function (p) { return '<details class="longer" id="in-' + p.id + '"><summary>' + fmt(p.title) + ' <span class="how">' + esc(p.from) + '</span></summary>' + draw(p) + '</details>'; }).join('') +
     (links ? '<div class="card"><h3>The same subject in other places</h3><ul>' + links + '</ul></div>' : ''));
   var T = {}; (window.GLOSSARY_ALL || []).forEach(function (t) { if (!T[t.id]) T[t.id] = t; });

@@ -298,6 +298,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb3_monitor: { g: AIS, t: "Amazon SageMaker: Model Monitor", u: AWS + "sagemaker/latest/dg/model-monitor.html" },
       qb3_deprec: { g: AIS, t: "Claude: model deprecations and retirements", u: "https://platform.claude.com/docs/en/about-claude/model-deprecations" },
       qb3_gitlabduo: { g: AIS, t: "GitLab: Duo Agent Platform", u: "https://docs.gitlab.com/user/duo_agent_platform/" },
+      qb3_gitlabfix: { g: AIS, t: "GitLab: the Fix CI/CD Pipeline flow, whose fix comes as suggestions or a merge request that you review", u: "https://docs.gitlab.com/ci/pipelines/fix_pipeline/" },
       qb3_ratelim: { g: INT, t: "Stripe engineering: scaling your API with rate limiters (2017)", u: "https://stripe.com/blog/rate-limiters" },
       qb3_hold: { g: INT, t: "Stripe: place a hold on a card (authorize now, capture later)", u: "https://docs.stripe.com/payments/place-a-hold-on-a-payment-method" },
       qb3_cardflow: { g: INT, t: "Stripe: how card authorization and settlement work", u: "https://stripe.com/resources/more/credit-card-payment-authorization-and-transaction-settlement-process" },

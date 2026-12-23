@@ -1546,7 +1546,7 @@ window.SCEN = (window.SCEN || []).concat([
     "title": "A parking garage, then monthly passes",
     "scenario": "Write a class `Garage` for a parking garage. `enter(plate, time)` records a car that comes in. `leave(plate, time)` returns the fee: 3 dollars for each hour that has started, and at most 24 dollars. Times are hours as numbers, such as 9.5 for half past nine, all on one day. `revenue()` returns the total of all fees so far. A car that enters twice without leaving, or leaves without entering, is an error.\n\nPart 2: the garage now sells monthly passes. `add_pass(plate)` adds one, and a car with a pass pays nothing.",
     "exhibit": "g = Garage()\ng.enter(\"ABC1\", 9.0);  g.leave(\"ABC1\", 11.5)   ->  9\ng.enter(\"XYZ9\", 8.0);  g.leave(\"XYZ9\", 20.0)   ->  24\ng.add_pass(\"PASS7\")\ng.enter(\"PASS7\", 7.0); g.leave(\"PASS7\", 18.0)  ->  0\ng.revenue()                                    ->  33\ng.leave(\"NOPE\", 12.0)                          ->  ValueError",
-    "hint": "Keep a dictionary of the cars inside, from plate to the time they came in. Work out the fee in one place, so that the pass is one more line there.",
+    "hint": "Keep a dictionary of the cars inside, from plate to the time they came in. Work out the fee in one place, so that the pass is a change of two lines there.",
     "checks": [
       {"label": "Keeps the cars that are inside", "re": "self\\.\\w+ ?= ?(\\{\\}|dict\\(\\))"},
       {"label": "Counts each hour that has started", "re": "ceil|//"},

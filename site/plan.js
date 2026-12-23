@@ -200,6 +200,20 @@
     o.role = (SM().job(o.job) || {}).role;
     return o;
   }
+  // The steps of block b: a piece of a subject to learn, a quiz on some subjects (n questions), or these question ids again.
+  function stepHref(o, b, p, hash) { return P().href('subject.html' + (hash || ''), 'id=' + p.id + ctx(o, b.num) + (p.of > 1 ? '&part=' + p.part : ''), o.role); }
+  function quizHref(o, b, ids, n) { return P().href('quiz.html', 'subjects=' + ids.join(',') + '&count=' + n + '&start=1' + ctx(o, b.num), o.role); }
+  function redoHref(o, b, qids) { return P().href('quiz.html', 'ids=' + qids.join(',') + '&start=1' + ctx(o, b.num), o.role); }
+  // The block with this number in a plan, and what comes after a piece of it: the next piece, or else the block's quiz.
+  function block(plan, num) { return plan.blocks.filter(function (b) { return b.num === num; })[0] || null; }
+  function after(o, plan, num, id, part) {
+    var b = block(plan, num), ps = (b && b.pieces) || [], i = -1;
+    ps.forEach(function (p, n) { if (p.id === id && (p.of < 2 || p.part === (part || 1))) i = n; });
+    if (i < 0) return null;
+    if (i + 1 < ps.length) return { href: stepHref(o, b, ps[i + 1]), text: 'Next: ' + SM().subject(ps[i + 1].id).name, at: i + 1, of: ps.length };
+    if (b.quizN) return { href: quizHref(o, b, b.subjects, b.quizN), text: 'Next: the quiz on this block', at: i + 1, of: ps.length };
+    return { href: href(o, '#b-' + num), text: 'Back to my plan', at: i + 1, of: ps.length };
+  }
   function key(o) { return (o.card ? 'card:' + o.card : 'job:' + o.job) + ':' + o.kind; }
   function done(o, k) { return ((P().load().planDone || {})[key(o)] || {})[k] || ''; }
   function tick(o, k, on) {
@@ -231,6 +245,6 @@
   window.StudyPlan = {
     kind: kind, time: time, card: card, cardText: cardText, cardFile: cardFile, sheets: sheets, pool: pool, inKind: inKind, ranked: ranked,
     itemsOf: itemsOf, parts: parts, pieces: pieces, pack: pack, build: build, href: href, ctx: ctx, here: here, key: key, done: done, tick: tick,
-    last: last, remember: remember, name: name, missed: missed, split: split
+    stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, after: after, last: last, remember: remember, name: name, missed: missed, split: split
   };
 })();

@@ -19,12 +19,12 @@
     { imp: "more", t: "Ask each person what only they can answer", d: "Having no questions was a top mistake for 25% of hiring managers in a 2024 LinkedIn survey reported by CNBC. Ask the manager about the first 90 days and the hardest problem, and always ask for the next steps. [[li_mistakes]]" },
     { imp: "more", t: "Thank them the same day, then wait without worry", d: "Send a short email the same day. Silence is normal: in Ashby's data, it takes about 21 days to close out an interviewed candidate who is not hired. [[ashby]]" },
     { imp: "less", t: "An AI interviewer scores what you say", d: "In Greenhouse's 2026 survey of its own, 52% of US hiring managers and recruiters said their employers use AI interviewers. Answer the exact question in full sentences, with one example and its result. [[gh_2026]]" },
-    { imp: "less", t: "Only the written offer counts", d: "A verbal number can change. The written offer shows the level, the start date, the bonus terms and the contingencies, such as the background check and Form I-9." },
-    { imp: "less", t: "A background check needs your written permission", d: "Under the Fair Credit Reporting Act, the employer must tell you in a separate notice, get your written consent, and give you a copy of the report before it rejects you because of it. [[ftc_bg]]" },
+    { imp: "more", t: "Only the written offer counts", d: "A verbal number can change. The written offer shows the level, the start date, the bonus terms and the contingencies, such as the background check and Form I-9." },
+    { imp: "more", t: "A background check needs your written permission", d: "Under the federal Fair Credit Reporting Act, the employer must tell you in a separate notice, get your written consent, and give you a copy of the report and a summary of your rights before it rejects you because of it. If it does reject you, you may get a free copy from the screening company within 60 days and dispute anything wrong. [[ftc_bg fcra_m]]" },
     { imp: "less", t: "You choose your Form I-9 documents", d: "A List A document, such as a US passport or a green card, proves identity and work permission by itself, but an employer may not insist on any one document. You fill in Section 1 after you accept, by your first day of paid work. [[m274 i9_s1]]" },
     { imp: "less", t: "Private stock options are worth zero in the base case", d: "They vest over years, usually with a one-year cliff, can't be sold easily, and often must be bought within about 90 days of leaving. Compare offers on cash first. [[usc422]]" },
     { imp: "less", t: "Mandarin is usually a plus, not a requirement", d: "Large Taiwanese tech employers list it as a plus or preferred. Mention it in one line, and be ready to switch to Mandarin for a few minutes if they check it. [[tsmc_post foxconn_post]]" },
-    { imp: "skip", t: "Virginia voids non-competes only for lower pay", d: "The ban covers employees below the state's average weekly wage, about $78,365 a year in 2026, and anyone entitled to overtime. Above that line, read the clause before you sign. [[va_nc doli_aww]]" }
+    { imp: "less", t: "Virginia voids non-competes only for lower pay", d: "The ban covers employees below the state's average weekly wage, about $78,365 a year in 2026, anyone entitled to overtime, and since July 1, 2026 licensed health care professionals. Above that line, read the clause before you sign. [[va_nc doli_aww]]" }
   ];
 
   G.method = {
@@ -35,7 +35,7 @@
       { imp: "more", t: "Stay true and stay positive", d: "Never invent a client, a date or a number. Don't blame a past employer. If something is not true for you, leave that sentence out." },
       { imp: "more", t: "Bridge to this job", d: "End with why this role fits: one must-have from the posting and one piece of proof." },
       { imp: "more", t: "Ask back when a number is involved", d: "\"What range do you have?\" before you give yours. \"Is this W2 or corp-to-corp?\" before you give a rate." },
-      { imp: "less", t: "Write down what you said", d: "The range, the rate, the dates and the names, in your log, so the next call matches the last one." }
+      { imp: "more", t: "Write down what you said", d: "The range, the rate, the dates and the names, in your log, so the next call matches the last one." }
     ],
     table: { title: "Fit the answer to the call", head: ["Call", "How long", "What they want first"], rows: [
       ["Recruiter screen", "15 to 30 minutes", "The four limits, then one result with a number [[c1 amz shrm_screen]]"],

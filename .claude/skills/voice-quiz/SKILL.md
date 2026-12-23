@@ -1,0 +1,77 @@
+---
+name: voice-quiz
+description: Quiz the owner out loud, or in chat, from this practice site's question bank, and record every answer in the site's answer log so the missed, due and mastered lists on study.html update. Use it whenever the owner asks in this repository to be quizzed, drilled or tested on a subject, topic, job family, interview round, or their missed or due questions, for example "quiz me on DNS", "drill my missed Deployment questions", "ask me 10 questions for the ElevenLabs case round", or "test me before my interview tomorrow at 2". Not for writing, checking or fixing questions, and not for changing the site.
+---
+
+# Voice quiz
+
+The owner studies for job interviews on the site in `site/`, often by voice on an iPad and often with one or two
+days of notice. This skill runs the site's own quiz as a conversation: one question per turn, the answer from memory
+first, then the options, then feedback that says why. Every answer goes into the same log the pages use, so the
+iPad, the laptop and this quiz agree on what is missed and what is due.
+
+All the work with files goes through one script, `quiz.mjs` in this folder. It holds the answer key, so you never
+need to open the data files during a quiz, and nothing is recorded unless the script records it.
+
+## Start
+
+1. Turn the request into a choice. If it names a subject, job or topic in words, run
+   `node .claude/skills/voice-quiz/quiz.mjs find <words>` and pick the closest id.
+   - a subject (`--subjects dns,tls`), a topic (`--topics networking`), a study sheet (`--job aws-support --round deploy`;
+     leave out `--round` for every round of the job), or exact questions (`--ids a,b`)
+   - `--missed`, `--due` or `--new` for only those; with none of them, missed and due come first, then new ones
+   - `--imp more` for the More important questions only, `--count 10` (the default) or `--count all`
+   - `--interview 2026-12-25T14:00` when they say when the interview is. Within 48 hours this turns on the short
+     schedule: missed questions come back after minutes and hours, not days.
+   - `--no-exhibits` when they are listening without a screen and want no tables or code read out
+2. Run `node .claude/skills/voice-quiz/quiz.mjs start <choice>`. It finds `serve.js` on http://localhost:8080
+   (`--server` for another port), or writes to `private/answers.jsonl` when no server answers. Say in one sentence
+   what the quiz holds ("10 questions on Deployment: 4 you missed before, 6 new"), then ask the first question.
+3. If the script says answers are NOT recorded, tell the owner before the first question.
+
+## Each question
+
+The script prints the stem under ASK FIRST and the options under THEN THE OPTIONS. Recalling an answer before seeing
+the options is the part that makes it stick, and it is how an interviewer asks, so keep that order:
+
+1. Read the stem, and the exhibit if there is one (read a short table row by row; describe a long one). Do not read
+   the options yet. Ask for their answer in their own words.
+2. When they have answered, or said they do not know, read the options with their letters and ask which one it is
+   and how sure they are: sure, not sure, or a guess. If they already said both, go on.
+3. Run `quiz.mjs answer <letter> --sure`, `--unsure` or `--guess` (two letters for "select all that apply").
+   Pass only the letters, never their sentence.
+4. If their answer from memory was wrong or empty but the letter is right, run `quiz.mjs recall-missed`. It then
+   counts as missed and comes back, because recognizing the option is not yet being able to say it.
+5. Give the feedback in two or three short sentences: right or wrong, the right answer, the reason from "Why", and
+   for a wrong answer the reason from "Why X is wrong". Leave out the other options and the source unless asked.
+6. If they were sure and wrong, say so plainly and ask them to say the right idea back in one sentence before
+   moving on. A confident error is the one most worth fixing, and putting it in their own words fixes it best.
+7. Run `quiz.mjs next`. It records the answer and prints the next question.
+
+Every five questions, or when asked, run `quiz.mjs status` and give the score in one sentence.
+
+## Talking by voice
+
+- Keep each turn under about 60 words, with no tables, lists or links. Say letters and numbers clearly.
+- Never give the answer, or a hint that holds it, before they have committed to a letter.
+- If they say "I don't know" twice, read the options at once. A pick after that is `--guess`.
+- If they want to skip, run `quiz.mjs skip`. If they want to stop, run `quiz.mjs end`.
+- Praise only what was earned and say why ("right, and you named the exit code, which is the point"). No cheering.
+- If they ask why, explain from the "Why" text and the source. For more, point to the subject page,
+  `site/subject.html?id=<subject id>`, and offer to go on with the quiz after.
+
+## End
+
+Run `quiz.mjs end` and give: the score, any question they were sure of and got wrong, and when the missed ones come
+back (the script says it, by the site's rules). Offer the link it prints, which opens the same questions on the
+iPad. Stop there: do not start another quiz unless they ask.
+
+## Rules
+
+- The answer log is the owner's private record. To test this skill, never use the real log: set
+  `ANSWERS_FILE=<a temporary file>`, `QUIZ_SESSION=<a temporary file>` and `QUIZ_SERVER` to a server started with
+  `ANSWERS_FILE`, or pass `--dry-run`.
+- Do not edit the question files during a quiz. If a question looks wrong, note its id (the script shows it in the
+  redo list) and tell the owner at the end, so it can be fixed through the usual review.
+- The rules for missed, due and mastered are in `site/learn/review.js`, the same file the pages can use. Do not work
+  them out yourself.

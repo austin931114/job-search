@@ -338,7 +338,7 @@
         "**Base comes first because it compounds.** Raises, bonus targets and the 401(k) match are usually a percent of base. One-time money is the usual trade when the band is maxed.",
         "**Late 2026 gives a mid-level candidate moderate room.** Tech job postings from January to November 2026 were up 16% on 2025, and the unemployment rate for tech jobs was 2.9% in November. [[comptia]] But quits stayed low, at 2.1% in October [[jolts]], and the growth in postings leaned toward senior roles. [[indeed_senior]] A competing offer, or an AI skill named in the posting, gives you the most room.",
         "**Sign-on bonuses are the exception.** 15.4% of new hires got one in late 2025 [[zip_q4]], and about 3% of US job postings on Indeed offered one in December 2025. Healthcare jobs were the most likely to offer one. [[indeed_signon]] Read the repayment terms: what triggers repayment, whether it is prorated by month, and whether you repay the gross or the net amount. Ask for no repayment if you are laid off. Federal tax on a bonus is usually withheld at the flat 22% supplemental rate. [[p15]]",
-        "**Virginia has no rule on sign-on repayment.** California and New York limited \"stay or pay\" terms in 2026; Virginia did not, so the contract wording decides. [[proskauer_stay]]",
+        "**Virginia has no rule on sign-on repayment.** New York's Trapped at Work Act bans most \"stay or pay\" terms in agreements made on or after December 19, 2026, though a sign-on bonus can still be taken back if you quit. [[ny_taw]] California passed a similar law in 2025, but a 2026 law moved its start to contracts signed on or after January 1, 2027. [[ca_ab1697]] Virginia's Code has no such rule, so the contract wording decides.",
         "**A contract role negotiates the rate.** \"The hourly rate, and turning it into a salary\" covers that."
       ],
       breaks: [
@@ -359,7 +359,7 @@
       q: "The recruiter calls: \"We'd like to offer you the role at $99,000.\" The posted range was $92,000 to $116,000 (made-up numbers).",
       a: "Thank you, that's great news, and I'm excited about the role and the team. Before I accept, I'd like to talk about the base. Based on the posted range of $92,000 to $116,000, and the scope we discussed, especially owning the pipeline work and the reporting for the finance team, I was hoping for $109,000. Is there room to get there? If the base is fixed, I'd also be glad to look at a sign-on bonus or a review at six months. Could you send the offer in writing, with the start date, the level and any bonus terms, so I can read it carefully? I can get back to you by Thursday.",
       basis: "sample",
-      s: "zip_q4 rg_insights comptia jolts indeed_senior indeed_signon p15 proskauer_stay"
+      s: "zip_q4 rg_insights comptia jolts indeed_senior indeed_signon p15 ny_taw ca_ab1697"
     },
     {
       id: "timeline",
@@ -407,7 +407,7 @@
       imp: "more",
       title: "Background checks and references",
       terms: ["adverse-action"],
-      what: "When an employer uses a background check company, the federal Fair Credit Reporting Act applies. The employer must tell you in a separate written notice and get your written permission. Before rejecting you because of the report, it must give you a copy and a summary of your rights, then a final notice. [[ftc_bg fcra_b]] A typical check covers identity, employment dates and titles, education and criminal records, and sometimes credit or a drug test. References usually come at the end: two or three people, often called before or alongside the written offer.",
+      what: "When an employer uses a background check company, the federal Fair Credit Reporting Act applies. The employer must tell you in a separate written notice and get your written permission. Before rejecting you because of the report, it must give you a copy and a summary of your rights, then a final notice. That notice must name the screening company and say that you may get a free copy of the report from it within 60 days and dispute anything wrong. You may refuse consent, but the employer may then stop the process. [[ftc_bg fcra_b fcra_m]] A typical check covers identity, employment dates and titles, education and criminal records, and sometimes credit or a drug test. References usually come at the end: two or three people, often called before or alongside the written offer.",
       table: {
         head: ["Part", "What to prepare"],
         rows: [
@@ -442,7 +442,7 @@
       q: "\"We'll need three references. Who would you give us?\"",
       a: "Sure. First, [name], who was my direct manager at [employer] for [time], and can speak to [the work most like this job]. Second, [name], a senior engineer on [a partner team], who worked with me on [a project] and can speak to how I handle problems in production. Third, [name], [a client or stakeholder] from my contract work, who can speak to how I scope work and keep a customer informed. [One of them] is in [time zone], so email works best to set up a time. I'll let each of them know you may call this week, and I'll send them the job description so the conversation is useful for you.",
       basis: "frame",
-      s: "ftc_bg fcra_b fcra_c polisen cpa_backdoor va_ref va_seal"
+      s: "ftc_bg fcra_b fcra_m fcra_c polisen cpa_backdoor va_ref va_seal"
     },
     {
       id: "compare",
@@ -567,7 +567,7 @@
       group: "offer",
       imp: "less",
       title: "What you sign: non-compete and invention clauses",
-      what: "Offer papers often include a non-compete, a non-solicitation clause, confidentiality, an invention assignment and sometimes arbitration. Virginia bans non-competes for low-wage employees: those who earn less than the state's average weekly wage ($1,507.01 a week in 2026, about $78,365 a year) and, since July 1, 2025, anyone entitled to overtime, whatever the pay. [[va_nc doli_aww]] A salaried mid-level hire above that line can still be bound, if a court finds the terms reasonable.",
+      what: "Offer papers often include a non-compete, a non-solicitation clause, confidentiality, an invention assignment and sometimes arbitration. Virginia bans non-competes for low-wage employees: those who earn less than the state's average weekly wage ($1,507.01 a week in 2026, about $78,365 a year) and, since July 1, 2025, anyone entitled to overtime, whatever the pay. People paid mainly by commission or bonus don't count as low-wage, and since July 1, 2026 the ban also covers licensed health care professionals at any pay. [[va_nc doli_aww]] A salaried mid-level hire above that line can still be bound, if a court finds the terms reasonable. This is general information, not legal advice.",
       table: {
         head: ["Clause", "What to check"],
         rows: [
@@ -580,8 +580,8 @@
       },
       more: [
         "**New in 2026.** A non-compete signed, changed or renewed on or after July 1, 2026 can't be enforced against someone fired without cause, unless the employer pays severance or other money that was disclosed when the clause was signed. [[ml_noncompete]]",
-        "**The federal ban is gone.** In September 2025 the FTC dropped its appeals and accepted that its 2024 nationwide ban was set aside. It now acts case by case. [[ftc_nc]]",
-        "**Virginia has no statute limiting invention clauses.** Unlike California, Virginia has no law that limits what an invention assignment may claim, so the contract wording decides what the employer owns."
+        "**The federal ban is gone.** In September 2025 the FTC dropped its appeals and accepted that its 2024 nationwide ban was set aside, and in February 2026 it took the rule out of the federal regulations. It now acts case by case, for example against one employer's non-competes in April 2026. [[ftc_nc ftc_nc_page]]",
+        "**No Virginia law on invention clauses was found.** California limits what an invention assignment may claim. This review found no such rule in Virginia's employee protection laws, so the contract wording decides what the employer owns."
       ],
       breaks: [
         "Signing without reading the restrictive clauses.",
@@ -597,7 +597,7 @@
       q: "The offer includes a two-year non-compete. What do you ask?",
       a: "I'd ask four things, politely and in writing. First, how long it lasts and where: two years nationwide is broad for a mid-level role, so I'd ask for twelve months and a list of named competitors. Second, whether it applies if I'm let go without cause; for agreements signed after July 1, 2026, Virginia doesn't enforce it then unless severance was promised when I signed. Third, I'd check whether the role is overtime-eligible, because then Virginia bans the non-compete outright. Fourth, I'd ask to list my prior work and side projects on the invention assignment, and to carve out what I build on my own time with my own equipment. None of this is legal advice; for a big clause, a short call with an employment lawyer is worth it.",
       basis: "sample",
-      s: "va_nc doli_aww ml_noncompete ftc_nc"
+      s: "va_nc doli_aww ml_noncompete ftc_nc ftc_nc_page"
     }
   ]);
 })();

@@ -153,7 +153,7 @@ function showQuestion(D, s) {
   const sub = item.subject && D.subjects[item.subject] ? D.subjects[item.subject].name : '';
   const imp = q.imp && (q.imp[s.role] || (s.role === 'all' && Object.values(q.imp)[0]));
   console.log((item.repeat ? 'Again, a question you missed (' + (s.idx + 1) + ' of ' + s.queue.length + ')' : 'Question ' + (s.idx + 1) + ' of ' + firsts) +
-    (sub ? ', subject: ' + sub : '') + ', topic: ' + (D.topics[q.t] || q.t) + (imp ? ', ' + (imp === 'more' ? 'More important' : imp === 'less' ? 'Less important' : 'Can skip') : '') + '.');
+    ' [id ' + q.id + ']' + (sub ? ', subject: ' + sub : '') + ', topic: ' + (D.topics[q.t] || q.t) + (imp ? ', ' + (imp === 'more' ? 'More important' : imp === 'less' ? 'Less important' : 'Can skip') : '') + '.');
   console.log('');
   console.log('ASK FIRST, WITHOUT THE OPTIONS:');
   console.log(plain(q.q));
@@ -271,16 +271,17 @@ async function answer() {
   save(s);
   const L = (i) => LETTERS[item.order.indexOf(i)];
   const W = q.w || [];
-  console.log(right ? (guess ? 'RIGHT, but it counts as missed because it was a guess. It comes back at the end.' : conf === 'sure' ? 'RIGHT, and you were sure.' : 'RIGHT.')
-    : (conf === 'sure' ? 'WRONG, although you were sure. Read this one twice: it comes back at the end.' : 'WRONG. It comes back at the end.'));
+  const back = item.repeat ? 'It stays on your redo list.' : 'It comes back at the end.';
+  console.log(right ? (guess ? 'RIGHT, but it counts as missed because it was a guess. ' + back : conf === 'sure' ? 'RIGHT, and you were sure.' : 'RIGHT.')
+    : (conf === 'sure' ? 'WRONG, although you were sure. Read this one twice. ' + back : 'WRONG. ' + back));
   console.log('Answer: ' + q.a.map((i) => L(i) + '. ' + plain(q.o[i])).join(' / '));
   console.log('Why: ' + plain(q.e));
   const mine = picked.filter((i) => q.a.indexOf(i) < 0 && W[i]);
-  if (mine.length) console.log('Why your answer is wrong: ' + mine.map((i) => L(i) + '. ' + plain(q.o[i]) + ': ' + plain(W[i])).join(' | '));
+  if (mine.length) console.log(mine.map((i) => 'Why ' + L(i) + ' is wrong: ' + plain(W[i])).join(' | '));
   const missedRight = q.a.filter((i) => picked.indexOf(i) < 0);
   if (q.a.length > 1 && missedRight.length && right === false) console.log('You left out: ' + missedRight.map((i) => L(i) + '. ' + plain(q.o[i])).join(' / '));
   const others = item.order.filter((i) => q.a.indexOf(i) < 0 && picked.indexOf(i) < 0 && W[i]);
-  if (others.length) console.log('The other options (only if asked): ' + others.map((i) => L(i) + '. ' + plain(W[i])).join(' | '));
+  if (others.length) console.log('The other options, only if asked: ' + others.map((i) => L(i) + ': ' + plain(W[i])).join(' | '));
   if (q.s) console.log('Source: ' + q.s);
   console.log('Progress: ' + (s.idx + 1) + ' of ' + s.queue.length + ' asked. The answer is recorded when you run next, skip or end.');
 }

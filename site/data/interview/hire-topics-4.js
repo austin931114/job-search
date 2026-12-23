@@ -89,7 +89,7 @@
       q: "\"Would you work W2 or corp-to-corp on this contract?\"",
       a: "I'd prefer W2 through your company. On W2 you handle the payroll taxes and unemployment insurance, and I can compare the offer on one number. On corp-to-corp I'd pay both halves of Social Security and Medicare myself, plus my own health insurance, bookkeeping and the time between contracts, so a C2C rate would need to be noticeably higher to come out even. If C2C is the only option for this client, I'm open to it, but let's talk about the rate on that basis. Could you also tell me which benefits come with your W2 contracts, when medical starts, what it costs per paycheck, and whether holidays are paid?",
       basis: "sample",
-      s: "irs_ic irs_554 irs_smllc dol_17e va_misclass hlc"
+      s: "irs_ic irs_554 irs_smllc irs_ein dol_17e va_misclass va_payday dol_ic hlc"
     },
     {
       id: "rate",
@@ -131,7 +131,7 @@
       q: "\"What rate are you looking for on this contract?\"",
       a: "It depends on the setup, so let me check two things first: is this W2 or corp-to-corp, and which benefits come with it? On W2 with medical and paid holidays, I'm looking at [your W2 range] an hour. That's based on what similar full-time roles pay here, adjusted for the benefits a contract doesn't include. If it's corp-to-corp, the rate would need to be about [your C2C range], because I'd carry the employer taxes and my own insurance. What range does the client have for this requisition? If we're close, I'm glad to talk it through. And could you confirm the rate in writing before I sign the right to represent?",
       basis: "frame",
-      s: "ecec ecec_t4 irs_554 kforce_10q vita_rate"
+      s: "ecec ecec_t4 irs_554 kforce_10q vita_rate doli_pay"
     },
     {
       id: "c2h",
