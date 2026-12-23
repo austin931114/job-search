@@ -273,5 +273,125 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "analyst-prep:pay-08"
     ]
+  },
+  {
+    "id": "pay-09",
+    "t": "payments",
+    "topics": ["payments"],
+    "roles": ["analyst", "data-ai", "bi-ae", "solutions", "support", "pm", "devops"],
+    "imp": { "analyst": "less", "data-ai": "less", "bi-ae": "less", "solutions": "less", "support": "less", "pm": "less", "devops": "less" },
+    "q": "Since March 31, 2025, what do PCI DSS v4.0.1 requirements 6.4.3 and 11.6.1 ask of a merchant's payment pages?",
+    "o": [
+      "A yearly penetration test of every page on the merchant's public website and app",
+      "An inventory of payment page scripts, each authorized, plus detection of changes",
+      "Storing the full card number in an encrypted cookie in the shopper's browser",
+      "A 3-D Secure challenge with a one-time code on every online card purchase"
+    ],
+    "a": [1],
+    "e": "Requirement 6.4.3 asks for an inventory of the scripts on payment pages and an authorization for each one, and 11.6.1 asks for a way to detect changes or tampering on those pages. Both took effect on March 31, 2025, with 12.3.1 (targeted risk analysis). The SAQ A self-assessment, for merchants that fully outsource their payment page, dropped these two but added a check that the merchant's site is not open to script attacks. In support, a script change on a checkout page is now a compliance event, not just a bug.",
+    "w": [
+      "PCI DSS has testing rules, but these two requirements are about the scripts on payment pages, not a yearly test of the whole site.",
+      "",
+      "PCI DSS limits where card data may be stored; it never asks a merchant to keep the full card number in a cookie.",
+      "3-D Secure is a separate protocol for checking online buyers, and PCI DSS does not require a code on every purchase."
+    ],
+    "s": "https://blog.pcisecuritystandards.org/important-updates-announced-for-merchants-validating-to-self-assessment-questionnaire-a",
+    "from": ["industry-2026-12-23:pay-09"]
+  },
+  {
+    "id": "pay-10",
+    "t": "payments",
+    "topics": ["payments"],
+    "roles": ["analyst", "data-ai", "bi-ae", "solutions", "support", "pm", "devops"],
+    "imp": { "analyst": "less", "data-ai": "less", "bi-ae": "less", "solutions": "less", "support": "less", "pm": "less", "devops": "less" },
+    "q": "Since April 1, 2026, Visa's VAMP flags a US merchant as Excessive at a ratio of 1.5% or more with at least 1,500 counts in a month. Which merchant is flagged?",
+    "o": [
+      "Ratio 1.2%: 3,600 fraud reports and disputes on 300,000 online sales",
+      "Ratio 1.6%: 1,120 fraud reports and disputes on 70,000 online sales",
+      "Ratio 1.7%: 1,700 fraud reports and disputes on 100,000 online sales",
+      "Ratio 2.0%: 900 fraud reports and disputes on 45,000 online sales"
+    ],
+    "a": [2],
+    "e": "VAMP adds fraud reports (TC40) and disputes (TC15) and divides them by settled card-not-present transactions (TC05) for the month. A merchant is flagged only when it passes both lines: a ratio of 1.5% or more and at least 1,500 counts. Before April 1, 2026 the merchant line was 2.2% in the US, Canada, the EU and Asia Pacific. Disputes resolved through pre-dispute tools are left out, so those tools lower the ratio.",
+    "w": [
+      "1.2% is under the 1.5% line, even with many counts.",
+      "1.6% is over the ratio line, but 1,120 counts is under the 1,500 minimum.",
+      "",
+      "2.0% is over the ratio line, but 900 counts is under the 1,500 minimum."
+    ],
+    "s": "https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf",
+    "from": ["industry-2026-12-23:pay-10"]
+  },
+  {
+    "id": "pay-11",
+    "t": "payments",
+    "topics": ["payments"],
+    "roles": ["analyst", "data-ai", "bi-ae", "solutions", "support", "pm", "devops"],
+    "imp": { "analyst": "more", "data-ai": "more", "bi-ae": "less", "solutions": "less", "support": "less", "pm": "less", "devops": "less" },
+    "q": "A streaming service bills its customers every month. One customer's card is lost and reissued with a new number. Which stored credential keeps the next charge working without the customer doing anything?",
+    "o": [
+      "The old card number, kept in the merchant's own database along with its expiry date",
+      "A gateway token from the merchant's payment gateway, usable only in that gateway",
+      "A network token from the card network, which updates it when the card is reissued",
+      "The one-time 3-D Secure code from the customer's first purchase, saved for later"
+    ],
+    "a": [2],
+    "e": "A network token is a stand-in card number issued by the card network, for example Visa Token Service, and tied to one merchant or device. The network updates it when the card is reissued, so subscriptions keep billing. A vault or gateway token works only inside the system that issued it, which can lock a merchant to that gateway. Because the merchant never stores the real card number, tokens also shrink its PCI scope.",
+    "w": [
+      "The old number now declines, and storing card numbers widens the merchant's PCI scope.",
+      "A gateway token works only in that gateway, and it is the network token, not this one, that the network updates when a card is reissued.",
+      "",
+      "A 3-D Secure code checks one purchase; it cannot be reused to pay later."
+    ],
+    "s": "https://www.spreedly.com/blog/how-does-payment-tokenization-work",
+    "from": ["industry-2026-12-23:pay-11"]
+  },
+  {
+    "id": "pay-12",
+    "t": "payments",
+    "topics": ["payments"],
+    "roles": ["analyst", "data-ai", "bi-ae", "solutions", "support", "pm", "devops"],
+    "imp": { "analyst": "more", "data-ai": "more", "bi-ae": "less", "solutions": "less", "support": "less", "pm": "less", "devops": "less" },
+    "q": "Which statement about the GENIUS Act, the US payment stablecoin law approved on July 18, 2025, is right?",
+    "o": [
+      "Issuers may pay holders interest on their coins if they disclose the rate every month",
+      "It takes effect by January 18, 2027, and requires reserves of at least 1 to 1",
+      "It took effect on signing, and the FDIC insures each holder's coins up to $250,000",
+      "It splits the oversight of all crypto trading between the SEC and the CFTC from 2026"
+    ],
+    "a": [1],
+    "e": "The law lets only permitted issuers offer payment stablecoins in the US. It requires reserves of at least 1 to 1 in safe assets with a published monthly reserve report, the technical ability to block, freeze and reject illegal transactions, and a ban on paying holders interest or yield just for holding the coin. It takes effect on the earlier of 18 months after enactment (January 18, 2027) or 120 days after the regulators' final rules. From July 18, 2028, exchanges may not offer a non-permitted stablecoin to people in the US.",
+    "w": [
+      "The law bans issuers from paying holders interest or yield just for holding the coin.",
+      "",
+      "It takes effect by January 18, 2027, not on signing, and the FDIC's rule says reserve deposits give holders no pass-through deposit insurance.",
+      "That was the aim of a different bill, the CLARITY Act, which failed a Senate vote on September 15, 2026."
+    ],
+    "s": "https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm",
+    "from": ["industry-2026-12-23:pay-12"]
+  },
+  {
+    "id": "pay-13",
+    "t": "payments",
+    "topics": ["payments"],
+    "roles": ["analyst", "data-ai", "bi-ae", "solutions", "support", "pm", "devops"],
+    "imp": { "analyst": "more", "data-ai": "more", "bi-ae": "less", "solutions": "less", "support": "less", "pm": "less", "devops": "less" },
+    "q": "As of December 2026, which statement about federal buy now, pay later (BNPL) rules is right?",
+    "o": [
+      "The CFPB's 2024 BNPL rule took full effect in 2025 and now covers every pay-in-4 loan",
+      "The CFPB withdrew its 2024 rule treating BNPL lenders like card issuers on May 12, 2025",
+      "Federal law exempts BNPL loans from all Truth in Lending disclosures, so none are given",
+      "A stricter CFPB rule for BNPL lenders replaced the 2024 rule and took full effect in 2026"
+    ],
+    "a": [1],
+    "e": "The CFPB's 2024 interpretive rule said BNPL lenders must give the dispute and refund rights of credit card issuers. The CFPB withdrew it on May 12, 2025, with other guidance documents. So there is no federal BNPL-specific dispute rule now, and states such as New York are filling the gap. Regulation Z, which carries out the Truth in Lending Act, is still in force.",
+    "w": [
+      "The rule was withdrawn on May 12, 2025, so it does not apply.",
+      "",
+      "Truth in Lending disclosures still apply; Affirm's annual report says they apply to its loans.",
+      "No federal BNPL rule replaced it; states such as New York are filling the gap."
+    ],
+    "s": "https://www.consumerfinance.gov/compliance/compliance-resources/consumer-cards-resources/buy-now-pay-later-bnpl-products/",
+    "from": ["industry-2026-12-23:pay-13"]
   }
 ]);

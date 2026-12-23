@@ -20,7 +20,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 2 to 4 rounds after the application; about 17 days on average across 34 CoreSite interviews for all roles, with the fastest title at 3 days and the slowest at 30 (page updated 2026-12-08; [1]). Glassdoor rates the difficulty Average, 2.97 of 5, and the experience Mixed, 54.6% positive; 47% of candidates applied online [1]. The rounds come from reports for other CoreSite roles (Procurement Manager, Business Development Representative, Salesforce Developer, Program Manager) [1] [2] [candidate reports only]; no report covers this title.
+Typical: 2 to 4 rounds after the application; about 17 days on average across 34 CoreSite interviews for all roles, with the fastest title at 3 days and the slowest at 30 (page updated 2026-12-08; [1]). Glassdoor rates the difficulty Average, 2.97 of 5, and the experience Mixed, 54.6% positive; 47% of candidates applied online [1]. The rounds come from reports for other CoreSite roles (Procurement Manager, Business Development Representative, Salesforce Developer, Program Manager) [1] [2] [candidate reports only]; no report covers this title, and a second search on 2026-12-23 found none either [25].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -77,12 +77,13 @@ Typical: 2 to 4 rounds after the application; about 17 days on average across 34
 
 - Six values on the careers page: Commitment to Excellence; Build Connections; Own It; Do the Right Thing; Have Fun; Win as a Team (checked 2026-12-16, page last modified 2026-12-08; [10] [19]).
 - The posting's culture line names collaboration, ownership and operational excellence (as of 2026-12-15; [3]).
-- CoreSite publishes no scoring method (as of 2026-12-23; [18]). Reports describe conversational questions and project examples ([1] [candidate reports only]).
+- CoreSite publishes no scoring method (as of 2026-12-23; [18]). Reports describe conversational questions, project examples and one question on stakeholders with competing priorities ([1] [2] [candidate reports only]).
 - Stories to have ready, mapped to the values [inferred from JD]:
   - Own It, seeing an initiative through: "[Leadership] Technical lead and product owner at Proptimal".
   - Commitment to Excellence, data accuracy: "[Data Accuracy] Lost rows in the Proptimal extraction pipeline".
   - Build Connections and Win as a Team, work across departments: "[Reporting] KPI dashboards for Aden".
   - The finance or operations question: "[Finance] Excel export for a financial modeling platform", or "[Automation] Validation automation at Stampin' Up!".
+  - Stakeholders with competing priorities, the reported question: a story in which you had to choose between two requests, perhaps "[Leadership] Technical lead and product owner at Proptimal". Name what each would cost if late, and the rule you used.
 
 ## Company facts (Less important)
 
@@ -111,7 +112,7 @@ Study sheet for the job family: [Data center capacity](../../site/prepare.html?j
 In order of importance:
 - More important: [Capacity planning](../../site/subject.html?id=dc-capacity) `dc-capacity`: when a hall runs out and whether space or power ends first, the core of the inventory and dashboard work; its longer text now covers DCIM tools (space, power and cooling records, stranded capacity).
 - More important: [Power and cooling](../../site/subject.html?id=dc-power) `dc-power`: the power path from the utility to the rack, for the schematics and for the highly utilized equipment duty.
-- More important: [Data center and colocation basics](../../site/subject.html?id=dc-basics) `dc-basics`: racks, power, cooling and cross-connects in plain words, for the recruiter and the panel.
+- More important: [Data center and colocation basics](../../site/subject.html?id=dc-basics) `dc-basics`: racks, power, cooling and cross-connects in plain words, for the recruiter and the panel; one CoreSite question page reports several data center questions.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the capacity and inventory dashboards for three teams.
 - More important: [Delivery and capacity forecasts](../../site/subject.html?id=dc-forecast) `dc-forecast`: the posting asks for trends in capacity use and order tracking.
 - More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau is named in the posting and is in your CV; the dashboards may be built in it or in Power BI.
@@ -119,17 +120,20 @@ In order of importance:
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer about AutoCAD, Revit, an inventory (DCIM) tool and Power BI, the posting's tools that are not in your CV.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: inventory records, drawings and readings that do not match.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: the posting asks for accurate reports and dashboards, and process changes that improve data accuracy.
-- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: the posting asks you to present findings to stakeholders at all levels, General Management included.
+- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: the posting asks you to present findings to stakeholders at all levels, General Management included; its guide has a follow-up chain on competing priorities, a question reported at CoreSite (Nov 2025).
+- More important: [Walk me through your project](../../site/subject.html?id=project) `project`: candidates report past project examples in the hiring manager round, and one reviewer advises preparing strong ones.
+- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: "walk me through your resume" is reported at the CoreSite recruiter screen (Jun 2026).
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: candidates report being asked what they know about CoreSite.
 - Less important: [Excel](../../site/subject.html?id=excel) `excel`: not named in the posting, but a quick table task in a skills test may use it [inferred from JD].
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the evaluation's red-flag question on moving from AI engineering to an analyst seat.
 - Less important: [Data center interviews](../../site/subject.html?id=rounds-dc) `rounds-dc`: what planners are asked, and in which order.
 - Less important: [Data center construction and commissioning](../../site/subject.html?id=dc-build) `dc-build`: how new halls such as DE3 come online.
+- Less important: [The owner's side of capital projects](../../site/subject.html?id=pm-capital) `pm-capital`: only its MEP part fits, the mechanical and electrical systems behind the schematics; the posting names no capital project work.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: CoreSite is cautious about AI tools.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: 2 of the 3 reports read in full describe no reply after the last round.
 
 Missing from the site:
-- AutoCAD and Revit drawing work: reading and updating a floor plan, a cage or cabinet layout, and electrical and mechanical schematics. Tools in the posting that you have not used gives the method for an honest answer but does not cover these tools, and the site's capacity role page says the track does not teach drawing software.
+- AutoCAD and Revit drawing work: reading and updating a floor plan, a cage or cabinet layout, and electrical and mechanical schematics. Tools in the posting that you have not used gives the method for an honest answer, and The owner's side of capital projects explains the MEP systems behind the schematics and what as-built drawings are, but neither teaches reading or updating a drawing; the site's capacity role page says the track does not teach drawing software.
 - Colocation order tracking: how an order for space, power or a cross connect moves from signature to installation, and which counts and intervals to trend. The posting asks for order management tracking; the capacity guide forecasts from contracts and the sales pipeline, and its DCIM text covers maintenance work orders, not customer orders.
 
 ## Gaps and how to answer them (Less important)
@@ -146,7 +150,7 @@ From the evaluation report (as of 2026-12-15; [4]):
 ## Sources (Can skip)
 
 1. Glassdoor, "CoreSite interview questions" (first page of 34 reports, with statistics), https://www.glassdoor.com/Interview/CoreSite-Interview-Questions-E354579.htm, page updated 2026-12-08, read 2026-12-23 in a browser without signing in (pages 2 to 7 not read). candidate report
-2. Glassdoor, CoreSite interview pages seen as search summaries only (Program Manager page and others), https://www.glassdoor.ca/Interview/CoreSite-Program-Manager-Interview-Questions-EI_IE354579.0,8_KO9,24.htm and https://www.glassdoor.ca/Interview/CoreSite-Sales-Development-Representative-Interview-Questions-EI_IE354579.0,8_KO9,41.htm, seen 2026-12-23. candidate report (search summaries)
+2. Glassdoor, CoreSite interview pages seen as search summaries only (the Program Manager page, interviewed Nov 2025, the Procurement Manager page, Jun 2026, and others), https://www.glassdoor.ca/Interview/CoreSite-Program-Manager-Interview-Questions-EI_IE354579.0,8_KO9,24.htm, https://www.glassdoor.co.in/Interview/CoreSite-Procurement-Manager-Interview-Questions-EI_IE354579.0,8_KO9,28.htm and https://www.glassdoor.ca/Interview/CoreSite-Sales-Development-Representative-Interview-Questions-EI_IE354579.0,8_KO9,41.htm, seen 2026-12-23. candidate report (search summaries)
 3. CoreSite, "Data Center Capacity Analyst" (req 18297412), https://jobs.coresite.com/jobs/18297412-data-center-capacity-analyst, captured 2026-12-15; saved copy `career-data/jds/2026-12-15_coresite_data-center-capacity-analyst_18297412.md`. employer page
 4. Evaluation report 001, `career-data/reports/001-coresite-2026-12-15.md`, 2026-12-15. local file
 5. American Tower, "American Tower Corporation Reports Third Quarter 2026 Financial Results", https://seekingalpha.com/pr/20700812, published 2026-10-27, read 2026-12-23. employer release (parent company)
@@ -154,7 +158,7 @@ From the evaluation report (as of 2026-12-15; [4]):
 7. CoreSite newsroom, page 1, https://www.coresite.com/resource-category/news, items 2025-09-25 to 2026-09-01, read 2026-12-23. employer page
 8. CoreSite, "About", https://www.coresite.com/about, 2026 figures, read 2026-12-23. employer page
 9. CoreSite, customer portal and CoreINSITE, https://www.coresite.com/data-centers/data-center-design/customer-portal, read 2026-12-23. employer page
-10. CoreSite, careers and values, https://www.coresite.com/about/careers, last modified 2026-12-08, read by an earlier session on 2026-12-16. employer page
+10. CoreSite, careers and values, https://www.coresite.com/about/careers, last modified 2026-12-08, read by an earlier session on 2026-12-16, and seen again as a search summary on 2026-12-23 (equity and stock purchase plan; no hiring steps). employer page
 11. Data Center Knowledge, "CoreSite Now Using FieldView DCIM", https://www.datacenterknowledge.com/data-center-infrastructure-management/coresite-now-using-fieldview-dcim, 2013, seen as a search result 2026-12-23. news (old)
 12. CoreSite blog, colocation pricing, https://www.coresite.com/blog/colocation-pricing-how-it-works-and-why-connectivity-matters, read by an earlier session (see [18]). employer page
 13. CoreSite blog, data center redundancy N+1 vs 2N+1, https://www.coresite.com/blog/data-center-redundancy-n-1-vs-2n-1, read by an earlier session (see [20]). employer page
@@ -166,3 +170,7 @@ From the evaluation report (as of 2026-12-15; [4]):
 19. Checks of CoreSite's values and posting, `research_notes/Employer values verification C/voter2-coresite-six-values.md` and `voter1-coresite-oLZEAfwI-hiring-process.md` in the same folder, 2026-12-16. local file
 20. Verification pass, `research/38-program-behavioral-verification-2026-12-23.md`, 2026-12-23. local file
 21. Research notes for this card, `research_notes/Employer interview cards Acquia to ELLKAY/group-6-coresite-dataiku-dune-ecrs-ellkay.md`, 2026-12-23. local file
+22. Glassdoor, CoreSite question page titled "I was asked multiple questions regarding data centers", https://clear.glassdoor.nl/Interview/I-was-asked-multiple-questions-regarding-data-centers-QTN_6456216.htm, date not shown, seen 2026-12-23 as a search result title only. candidate report (title only)
+23. Glassdoor, CoreSite review pages seen inside combined search summaries (a reviewer's advice on project examples and a conversational format; role and date not shown), https://www.glassdoor.co.nz/Interview/CoreSite-Interview-E354579-RVW104208008.htm, https://www.glassdoor.sg/Interview/CoreSite-Interview-E354579-RVW104356471.htm, https://www.glassdoor.co.in/Interview/CoreSite-Interview-E354579-RVW103364957.htm and https://www.glassdoor.com/Interview/CoreSite-Interview-E354579-RVW95779158.htm, seen 2026-12-23. candidate report (search summaries)
+24. Prep sites, not counted as candidate reports: Dataford, https://dataford.io/interview-guides/coresite (search summary; lists a CoreSite Financial Analyst guide, questions not shown), and InterviewQuery, https://www.interviewquery.com/interview-guides/coresite (not read, HTTP 429), seen 2026-12-23. Nothing on this card rests on them. prep site
+25. Second-pass research notes, `research_notes/Employer interview cards Acquia to ELLKAY/pass-2-group-6-coresite-dataiku-dune-ecrs-ellkay.md`, 2026-12-23 (reported questions, follow-up depth, the Mandarin search and the employer prep page search). local file

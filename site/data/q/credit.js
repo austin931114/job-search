@@ -648,5 +648,125 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "analyst": "less"
     }
+  },
+  {
+    "id": "cr-16",
+    "t": "credit",
+    "topics": ["credit"],
+    "roles": ["analyst", "data-ai", "bi-ae", "solutions", "support", "pm", "devops"],
+    "imp": { "analyst": "more", "data-ai": "more", "bi-ae": "less", "solutions": "less", "support": "less", "pm": "less", "devops": "less" },
+    "q": "On April 17, 2026, SR 26-2 replaced SR 11-7 as the model risk guidance for banks. Which statement about it is right?",
+    "o": [
+      "It covers generative and agentic AI models in full and asks for a yearly validation of each",
+      "It leaves generative and agentic AI out of its scope and keeps validation before first use",
+      "It is an enforceable rule for every credit union, and NCUA examiners apply it at each exam",
+      "It ends the validation of vendor models, because vendors will not share their code or data"
+    ],
+    "a": [1],
+    "e": "SR 26-2, from the Federal Reserve, the OCC and the FDIC, supersedes SR 11-7 and is aimed at banks with more than $30 billion in assets. It says generative and agentic AI models are novel and rapidly evolving, so they are not within its scope; each bank's own governance should cover them. It keeps effective challenge, validation that generally occurs before a model's first use, ongoing monitoring, an inventory, documentation and the validation of vendor models. It does not set enforceable standards, and the NCUA did not sign it.",
+    "w": [
+      "Generative and agentic AI models are outside its scope.",
+      "",
+      "It is guidance, not an enforceable rule, and the NCUA did not sign it, so it does not bind credit unions such as Navy Federal.",
+      "It still expects vendor models to be validated, even when the vendor will not share its code or data."
+    ],
+    "s": "https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf",
+    "from": ["industry-2026-12-23:cr-16"]
+  },
+  {
+    "id": "cr-17",
+    "t": "credit",
+    "topics": ["credit"],
+    "roles": ["analyst", "data-ai", "bi-ae", "solutions", "support", "pm", "devops"],
+    "imp": { "analyst": "more", "data-ai": "more", "bi-ae": "less", "solutions": "less", "support": "less", "pm": "less", "devops": "less" },
+    "q": "A lender's credit model declines a card applicant. Which reason on the adverse action notice meets Regulation B?",
+    "o": [
+      "You failed to achieve a qualifying score on our credit scoring system",
+      "Your application did not meet our internal standards or policies",
+      "Too many recent inquiries for new credit on your credit report",
+      "Our automated model reviewed your file and decided not to approve"
+    ],
+    "a": [2],
+    "e": "Regulation B, in section 1002.9, requires a written notice within 30 days of a completed application, with the specific principal reasons for the decision or the applicant's right to get them. It says that reasons such as \"internal standards or policies\" or \"failed to achieve a qualifying score\" are not specific enough. So a credit model needs reason codes: the inputs that pushed the score down most, mapped to plain reasons. The 2026 Regulation B rule did not change these notice rules.",
+    "w": [
+      "Regulation B says that failing to reach a qualifying score is not a specific enough reason.",
+      "Regulation B says that \"internal standards or policies\" is not a specific enough reason.",
+      "",
+      "It gives no reason at all: saying that a model decided is not a specific principal reason."
+    ],
+    "s": "https://www.law.cornell.edu/cfr/text/12/1002.9",
+    "from": ["industry-2026-12-23:cr-17"]
+  },
+  {
+    "id": "cr-18",
+    "t": "credit",
+    "topics": ["credit"],
+    "roles": ["analyst", "data-ai", "bi-ae", "solutions", "support", "pm", "devops"],
+    "imp": { "analyst": "more", "data-ai": "more", "bi-ae": "less", "solutions": "less", "support": "less", "pm": "less", "devops": "less" },
+    "q": "FinCEN's study of December 18, 2026 looked at identity-related suspicious activity reports from 2019 to 2025. Which type grew fastest?",
+    "o": [
+      "Synthetic identity fraud, which passed 1 million labeled reports in 2025",
+      "Account takeover, up 425% in value since 2019, to about $25 billion in 2025",
+      "Deepfake fraud, which was named in most identity-related reports in 2025",
+      "None: identity-related reports fell to under 10% of all reports filed in 2025"
+    ],
+    "a": [1],
+    "e": "In 2025 FinCEN received about 5 million Bank Secrecy Act reports covering about $950 billion of suspicious activity. About 2.3 million of them (46%), worth about $319 billion, involved identity. Account takeover, a criminal getting into a real customer's account, grew fastest: up 268.5% in reports and 425% in value since 2019, with about 237,000 reports and $25.14 billion in 2025. Only about 450 reports used the deepfake key term, and about 2,000 were labeled synthetic identity.",
+    "w": [
+      "Only about 2,000 reports were labeled synthetic identity in 2025, down from about 4,500 in 2023.",
+      "",
+      "Only about 450 reports in 2025 used the deepfake key term.",
+      "Identity was involved in about 46% of the 2025 reports, worth about $319 billion."
+    ],
+    "s": "https://www.fincen.gov/sites/default/files/100/FTA-Fraud-Dominates-Threat-Landscape.pdf",
+    "from": ["industry-2026-12-23:cr-18"]
+  },
+  {
+    "id": "cr-19",
+    "t": "credit",
+    "topics": ["credit"],
+    "roles": ["analyst", "data-ai", "bi-ae", "solutions", "support", "pm", "devops"],
+    "imp": { "analyst": "less", "data-ai": "less", "bi-ae": "less", "solutions": "less", "support": "less", "pm": "less", "devops": "less" },
+    "q": "Which statement about the CFPB's Section 1071 final rule of May 1, 2026, on small business lending data, is right?",
+    "o": [
+      "One compliance date, January 1, 2028, for lenders with 1,000 or more covered loans in each of two years",
+      "The largest lenders had to report from October 1, 2024, and all other lenders by January 1, 2026",
+      "It covers lenders with 100 or more covered loans, and a small business has $5 million or less in revenue",
+      "Lenders must report the denial reasons and the pricing of every small business application they decide"
+    ],
+    "a": [0],
+    "e": "The 2023 rule's dates (October 1, 2024 for the largest lenders, then April 1, 2025 and January 1, 2026) were pushed back twice. The final rule of May 1, 2026, effective June 30, 2026, sets one compliance date for every covered lender, January 1, 2028. It covers only lenders with at least 1,000 covered loans in each of two consecutive years (it was 100), defines a small business as one with $1 million or less in gross annual revenue (it was $5 million), and drops several data points, among them denial reasons and pricing.",
+    "w": [
+      "",
+      "Those were the 2023 rule's dates; they were pushed back, and the 2026 rule replaced them with January 1, 2028.",
+      "Those were the 2023 rule's lines; the 2026 rule raised the loan count to 1,000 and lowered the revenue line to $1 million.",
+      "The 2026 rule dropped denial reasons and pricing from the data that lenders must report."
+    ],
+    "s": "https://www.govinfo.gov/content/pkg/FR-2026-05-01/pdf/2026-08494.pdf",
+    "from": ["industry-2026-12-23:cr-19"]
+  },
+  {
+    "id": "cr-20",
+    "t": "credit",
+    "topics": ["credit"],
+    "roles": ["analyst", "data-ai", "bi-ae", "solutions", "support", "pm", "devops"],
+    "imp": { "analyst": "less", "data-ai": "less", "bi-ae": "less", "solutions": "less", "support": "less", "pm": "less", "devops": "less" },
+    "q": "As of December 2026, which statement about the credit scores that Fannie Mae and Freddie Mac accept on mortgages is right?",
+    "o": [
+      "Lenders may choose VantageScore 4.0 or Classic FICO, and use one model for all borrowers on a loan",
+      "Classic FICO was retired on September 9, 2026, and FICO 10T is now required on every new loan",
+      "Lenders may mix models, such as VantageScore 4.0 for one borrower and Classic FICO for the co-borrower",
+      "Lenders need a report from only one credit bureau, as long as they use VantageScore 4.0 for it"
+    ],
+    "a": [0],
+    "e": "On July 8, 2025 FHFA let lenders choose VantageScore 4.0 or Classic FICO, both under the tri-merge requirement (reports from all three credit bureaus). VantageScore 4.0 began a limited rollout on April 22, 2026 and opened to all approved lenders on September 9, 2026. Classic FICO has no announced retirement date, FICO 10T is not currently eligible for delivery, and lenders must use one model for all borrowers on a loan. A move to two bureaus is tied to retiring Classic FICO.",
+    "w": [
+      "",
+      "Classic FICO has no announced retirement date, and FICO 10T is not currently eligible for delivery.",
+      "Lenders must use one model for all borrowers on a loan.",
+      "The tri-merge requirement, with reports from all three bureaus, stays."
+    ],
+    "s": "https://www.fhfa.gov/policy/credit-scores",
+    "from": ["industry-2026-12-23:cr-20"]
   }
 ]);

@@ -221,7 +221,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "critical paths"
     ],
     "short": "The longest path through the schedule network, which sets the earliest possible finish date.",
-    "more": "The forward pass adds durations to get early dates; the backward pass subtracts from the finish to get late dates. In a schedule with no date constraints, critical path activities have zero total float. GAO counts any activity with zero or negative total float as critical, because an imposed finish date can give the whole path negative float.",
+    "more": "The forward pass adds durations to get early dates; the backward pass subtracts from the finish to get late dates. In a schedule with no date constraints, critical path activities have zero total float. Scheduling software marks any activity with zero or negative total float as critical. With an imposed finish date that can be many activities, so GAO prefers the longest path, the chain that drives the finish.",
     "ex": "Paths of 15, 14 and 13 days: the 15-day path is critical, and any delay on it moves the finish day for day.",
     "vs": "The path with the most activities or the biggest single task is not necessarily critical. Add up each path.",
     "test": "Expect a small network to solve by hand. Show the forward and backward pass and name the path with zero float.",

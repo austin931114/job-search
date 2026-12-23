@@ -371,5 +371,9 @@ window.TOPIC_LIST = [
   {
     "id": "oatests",
     "name": "Online tests and screens"
+  },
+  {
+    "id": "industry",
+    "name": "Industry knowledge"
   }
 ];

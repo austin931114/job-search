@@ -589,7 +589,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Draw only for a named risk**, with an approver and a log entry. GAO adds that management reserve cannot be used to offset cost variances already incurred.",
           "**Release what is no longer needed** as risks close, so it is not spent on something else.",
           "**Project B's next step**: report the $220,000 gap now, with options: reduce the risks, find savings, or ask for more money. Do not wait until the contingency runs out.",
-          "PMI and GAO use the words contingency and management reserve the other way round. The table is in Budget, earned value and KPIs."
+          "PMI and GAO tie the words contingency and management reserve to different kinds of risk: GAO's management reserve is for known unknowns within the contract, and its contingency is government money for unknown unknowns. The table is in Budget, earned value and KPIs."
         ]
       },
       {

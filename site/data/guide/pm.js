@@ -1533,7 +1533,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Earned value compares three numbers: PV (budget for work scheduled), EV (budget for work done) and AC (cost of work done).",
       "SV = EV - PV and CV = EV - AC, and negative is unfavorable. SPI = EV / PV and CPI = EV / AC are the same comparisons as ratios.",
       "EAC = BAC / CPI assumes today's cost efficiency continues. Cumulative CPI tends to give a best case; if the project is also behind schedule, CPI x SPI gives a higher EAC.",
-      "In PMI's terms, contingency reserve sits inside the baseline for identified risks, and management reserve outside it for unforeseen in-scope work. GAO uses the labels the other way round.",
+      "In PMI's terms, contingency reserve sits inside the baseline for identified risks, and management reserve outside it for unforeseen in-scope work, the unknown unknowns. GAO swaps only the known and unknown labels: its management reserve, also outside the baseline, is for known unknowns within the contract's scope, and its contingency is government money for unknown unknowns, held outside the contract.",
       "A good KPI leads rather than lags, cannot be shifted by the people it measures, and suits the scale of the data."
     ],
     "blocks": [
@@ -1809,7 +1809,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "In PMI's terms, where do contingency reserve and management reserve sit?",
-        "a": "Contingency reserve is inside the cost or schedule baseline, for identified risks with planned responses. Management reserve is outside the baseline, for unforeseen work within scope. GAO uses the labels the other way."
+        "a": "Contingency reserve is inside the cost or schedule baseline, for identified risks with planned responses. Management reserve is outside the baseline, for unforeseen work within scope. GAO also keeps management reserve outside the baseline, but for known unknowns within the contract, and calls the government's money for unknown unknowns contingency."
       }
     ],
     "sources": [
@@ -2956,7 +2956,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Critical path in P6: float or longest path",
         "tier": "more",
-        "p": "The basics of total float, free float and the critical path are in Scope, schedule and critical path. Three points come up with P6. First, an imposed finish date can give the whole critical path **negative float**: -5 days means 5 days must be recovered, or the date must move through change control. GAO counts any activity with zero or negative total float as critical. Second, P6 can mark activities critical by a total float threshold or by the **longest path**, the chain that drives the finish. Third, when activities use different calendars, their float is counted in different working days, so a float threshold can mark the wrong chain. GAO says the longest path is the only sure way to find the driving path in that case."
+        "p": "The basics of total float, free float and the critical path are in Scope, schedule and critical path. Three points come up with P6. First, an imposed finish date can give the whole critical path **negative float**: -5 days means 5 days must be recovered, or the date must move through change control. Scheduling software marks every activity with zero or negative total float as critical, but GAO warns that with date constraints these can outnumber the activities that really drive the finish, so it prefers the longest path. Second, P6 can mark activities critical by a total float threshold or by the **longest path**, the chain that drives the finish. Third, when activities use different calendars, their float is counted in different working days, so a float threshold can mark the wrong chain. GAO says the longest path is the only sure way to find the driving path in that case."
       },
       {
         "h": "Layouts, filters and grouping, step by step",

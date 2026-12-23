@@ -509,5 +509,36 @@ window.SUBJECTS = [
       read: 'psk-adtech' },
     { id: 'gov', name: 'Public sector data', can: 'Say which rules apply to personal data, and where a denominator comes from.',
       read: 'ana-gov', all: 'govdata' }
+  ] },
+  // Industry knowledge: "What do you know about our industry?" for the eight industries of the employers in the tracker.
+  // The texts are the interview guide "industry" (data/interview/industry-*.js); the evidence is research/41-industry-knowledge-2026-12-23.md.
+  { id: 'industry', name: 'Industry knowledge', list: [
+    { id: 'ind-how', name: 'What do you know about our industry?', can: 'Answer in about a minute: how the employer earns its money, one number with its date, one change from 2025 or 2026, and where your work fits.',
+      read: 'industry#answer', also: 'se#why support#y-product',
+      links: [['Fintech', 'subject.html?id=ind-fin'], ['Cloud, data centers and chips', 'subject.html?id=ind-dc'], ['Healthcare', 'subject.html?id=ind-health'], ['B2B SaaS', 'subject.html?id=ind-saas'], ['Public sector', 'subject.html?id=ind-gov'], ['Security and identity', 'subject.html?id=ind-sec'], ['Ad tech', 'subject.html?id=ind-ad'], ['Construction and engineering', 'subject.html?id=ind-build']] },
+    { id: 'ind-fin', name: 'Fintech: payments, lending, identity and insurance', can: 'Say how a card network, a lender, an identity check and an insurer each earn money, give one number with its date, and say what each rule changes in your work.',
+      read: 'industry#fin-pay industry#fin-lend industry#fin-rules industry#fin-new', term: 'rltc net-charge-off synthetic-identity payment-stablecoin combined-ratio',
+      links: [['Payment networks', 'subject.html?id=payments'], ['Credit and fraud risk', 'subject.html?id=credit']] },
+    { id: 'ind-dc', name: 'Cloud, data centers and chips', can: 'Say who pays whom from the cloud to the landlord, why power and memory limit growth in 2026, and what Virginia changes on January 1, 2027.',
+      read: 'industry#dc-money industry#dc-rules industry#dc-new', term: 'hbm neocloud take-or-pay capacity-auction minimum-demand-charge uptime-tier',
+      links: [['Data center and colocation basics', 'subject.html?id=dc-basics'], ['Capacity planning', 'subject.html?id=dc-capacity'], ['Power and cooling', 'subject.html?id=dc-power']] },
+    { id: 'ind-health', name: 'Healthcare: who pays whom, health data and the 2027 deadlines', can: 'Follow a claim from provider to payer, work out a medical loss ratio and PMPM, and say what changes on January 1, 2027.',
+      read: 'industry#hc-money industry#hc-data industry#hc-rules industry#hc-new', term: 'medical-loss-ratio value-based-care risk-adjustment x12-transactions prior-authorization cpt-code',
+      links: [['Healthcare data and privacy rules', 'subject.html?id=health']] },
+    { id: 'ind-saas', name: 'B2B SaaS: seats, usage and outcome prices', can: 'Explain net revenue retention and gross margin, say why prices moved from seats to usage and outcomes in 2026, and answer what a buyer asks before signing.',
+      read: 'industry#saas-money industry#saas-rules industry#saas-new', term: 'usage-pricing outcome-pricing saas-gross-margin data-processing-agreement seat-compression',
+      links: [['Metric definitions and SaaS numbers', 'subject.html?id=metrics'], ['Onboarding and customer success', 'subject.html?id=onboarding']] },
+    { id: 'ind-gov', name: 'Public sector: budgets, contracts and deadlines', can: 'Say where county and federal money comes from, what a continuing resolution and a shutdown do to the work, and which rules have 2027 deadlines.',
+      read: 'industry#gov-money industry#gov-rules industry#gov-new', term: 'fiscal-year continuing-resolution book-to-bill outcome-measure public-grant cmmc',
+      links: [['Public sector data', 'subject.html?id=gov'], ['Growth operations at a government contractor', 'subject.html?id=growth-ops']] },
+    { id: 'ind-sec', name: 'Security and identity', can: 'Say how security companies earn renewals, which flaws to fix first and why, and what SOC 2, ISO 27001 and CMMC each prove.',
+      read: 'industry#sec-money industry#sec-rules industry#sec-new', term: 'cve kev remediation-sla cmmc third-party-risk ping-identity alarm-com',
+      links: [['Sign-in: OAuth, OpenID Connect, SAML and tokens', 'subject.html?id=signin'], ['Attacks, encryption and hashing', 'subject.html?id=websec']] },
+    { id: 'ind-ad', name: 'Ad tech: fees, privacy signals and the Google case', can: 'Say how much of an ad dollar reaches the publisher, what consent strings carry, and what the 2026 Google remedy and the kept cookies change.',
+      read: 'industry#ad-money industry#ad-rules industry#ad-new', term: 'ssp dsp header-bidding ecpm reporting-discrepancy privacy-sandbox ad-fill-rate',
+      links: [['Ad tech: the auction, the impression and two counts that disagree', 'subject.html?id=adtech']] },
+    { id: 'ind-build', name: 'Construction and engineering', can: 'Say who pays an overrun under each contract type, why margins are thin, and how data center demand, prices and lead times changed in 2025 and 2026.',
+      read: 'industry#con-money industry#con-rules industry#con-new', term: 'guaranteed-maximum-price design-build look-ahead-schedule critical-chain construction-backlog recovery-schedule construction-rfi',
+      links: [['Change orders and cost reports', 'subject.html?id=changes'], ['Primavera P6 schedules', 'subject.html?id=p6'], ["The owner's side of capital projects", 'subject.html?id=pm-capital']] }
   ] }
 ];

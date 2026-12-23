@@ -22,7 +22,7 @@ window.PATHS = {
     manager: {
       name: 'Hiring manager', time: '30 to 60 minutes',
       what: 'A talk about your past work, your reason for this job, and how you would work with this team.',
-      more: ['hire-manager', 'project', 'why', 'stories', 'questions'], less: ['hire-fit', 'limit', 'ai-tools', 'offer', 'hire-follow']
+      more: ['hire-manager', 'project', 'why', 'stories', 'questions'], less: ['hire-fit', 'limit', 'ai-tools', 'offer', 'hire-follow', ['ind-how', 'Then open the subject for the industry of the employer.']]
     },
     takehome: {
       name: 'Take-home task', time: 'a few hours, then a talk about it',
@@ -32,7 +32,7 @@ window.PATHS = {
     final: {
       name: 'Final round: you, your stories, senior people', time: '30 to 60 minutes each',
       what: 'Questions about how you worked in the past, why you want this job, and often a talk with somebody senior.',
-      more: ['stories', 'why', 'questions'], less: ['leader', 'project', 'limit', 'offer', 'hire-offer', 'hire-checks', 'hire-follow']
+      more: ['stories', 'why', 'questions'], less: ['leader', 'project', 'limit', 'offer', 'hire-offer', 'hire-checks', 'hire-follow', 'ind-how']
     }
   },
 
@@ -86,7 +86,7 @@ window.PATHS = {
       rounds: [
         { id: 'apply', name: 'Application and supplemental questions', short: 'Application', time: 'before any call', what: 'HR scores the application and the supplemental answers, and credits an answer only when the work history backs it. Fairfax refers 10 to 15 applicants and interviews at least half plus one of them.', more: ['rounds-it', ['oa-gov', 'How the supplemental answers are credited, and why "see resume" ends an application.']] },
         { id: 'panel', name: 'Panel interview', short: 'Panel', time: 'about an hour', what: 'Usually a panel of three or more, with the same prepared questions for every candidate, scored against set answers. Two Prince William County reviews describe a panel of three, each asking about five questions, in about an hour.',
-          more: ['it-desk', 'stories', 'roleplay', 'why', ['it-analyst', 'More important if the job runs one business system, such as Oracle HCM.']], less: ['net-short', 'ip', 'dns', 'explain', 'angry', 'reply', 'os', 'sql', 'questions'] },
+          more: ['it-desk', 'stories', 'roleplay', 'why', ['it-analyst', 'More important if the job runs one business system, such as Oracle HCM.']], less: ['net-short', 'ip', 'dns', 'explain', 'angry', 'reply', 'os', 'sql', 'questions', ['ind-gov', 'County money, the shutdowns and the April 26, 2027 web accessibility deadline.']] },
         { id: 'test', name: 'Exercise, typing or skills test', short: 'Test', what: 'Possible, not certain. Fairfax may add an exercise, a written test or a performance test. Prince William gives a typing test only to people invited to interview.', more: ['it-desk', ['oa-gov', 'The county exercise and the typing test.']], less: ['tests'] }
       ] },
 
@@ -105,7 +105,7 @@ window.PATHS = {
         { id: 'customer', name: 'Role play or ticket exercise', short: 'Role play or tickets', time: '30 to 60 minutes, or a few days at home', what: 'In 4 of 15 reports the interviewer played the customer. GitLab and Cockroach Labs use written exercises, such as replies to customers.',
           more: ['roleplay', 'reply', 'writing', 'explain', 'angry'], less: ['incident', 'takehome', 'api'], review: ['support'] },
         { id: 'code', name: 'A small coding task', short: 'Small coding task', what: '4 of 15 people had one. Two say outright that there was none, so ask.', more: ['scripts', 'code-data', 'code-read'], less: ['sql', 'code-puzzle'] },
-        { id: 'manager', kind: 'manager', what: '14 of 15 reports had a round about the person, or a part of one. 9 people were asked why they want this role or support, and 10 about their own projects.', more: ['why', 'project'], less: ['practice'], review: ['support'] }
+        { id: 'manager', kind: 'manager', what: '14 of 15 reports had a round about the person, or a part of one. 9 people were asked why they want this role or support, and 10 about their own projects.', more: ['why', 'project'], less: ['practice', ['ind-saas', 'Most of these employers sell software as a service.']], review: ['support'] }
       ] },
 
     { id: 'devops', name: 'DevOps, SRE or platform engineer', short: 'DevOps and SRE', role: 'devops',
@@ -133,7 +133,7 @@ window.PATHS = {
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'], ask: ['Is there a practical test with real hardware?', 'Which shifts does the team work, and how often at night or on weekends?', 'Which rounds come next, and how long is each one?'] },
         { id: 'tech', name: 'Interview: hardware and how you work', short: 'Technical', time: '45 to 60 minutes', what: 'Candidate reports describe a troubleshooting scenario most often (8 to 10 of them), then behavioral questions, Linux and server parts. Amazon runs a first round of about an hour and then 3 or 4 interviews of 45 to 60 minutes, each on one area.',
-          more: ['hw', 'hw-diag', ['linux-short', 'Linux came up in 5 to 8 reports.'], 'hw-safety', ['stories', 'Have one about safety, and one about following a procedure.']], less: ['dc-basics', 'dc-power', 'os', 'net-tools', 'ip', 'reply'] },
+          more: ['hw', 'hw-diag', ['linux-short', 'Linux came up in 5 to 8 reports.'], 'hw-safety', ['stories', 'Have one about safety, and one about following a procedure.']], less: ['dc-basics', 'dc-power', 'os', 'net-tools', 'ip', 'reply', 'ind-dc'] },
         { id: 'final', kind: 'final', less: ['hw-safety'] }
       ] },
 
@@ -145,7 +145,7 @@ window.PATHS = {
       sure: 'Counted in 22 jobs that print their steps, 24 reports by solutions architects and 552 postings, and checked again in 20 printed loops. In December 2026, 417 questions reported from 2024 to 2026 for this family were scored against this site, 120 of them for solutions, presales, partner and delivery titles. (Research notes 31, 33, 36 and 45)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-solutions'], less: [['rounds-similar', 'For a partner solutions architect title, start with the topic "Partner solutions architect".'], ['writing', 'Some forms ask for written answers before any call: 4 of 7 forms that were read did. Write short, true stories for them.'], ['tests', 'More important when the posting names a test: Shopify asks for a written Life Story and an online assessment, and AWS and Epic test early too. 12 of 417 questions in the 2026 bank are about tests.']] },
-        { id: 'manager', kind: 'manager', what: 'In a survey, 95% of 103 managers who hire for this job use this talk. They gave motivation 9.3 of 10 points, and hard skills 6.1.', more: ['why', 'project'], less: ['discovery', 'objections'] },
+        { id: 'manager', kind: 'manager', what: 'In a survey, 95% of 103 managers who hire for this job use this talk. They gave motivation 9.3 of 10 points, and hard skills 6.1.', more: ['why', 'project'], less: ['discovery', 'objections', ['ind-saas', 'Most solutions jobs here are at software companies.']] },
         { id: 'demo', name: 'Demo, presentation or role play', short: 'Demo or role play', time: '30 to 90 minutes', what: '15 of 22 jobs have a demo or a presentation, and 4 a talk with somebody who plays the customer. At GitLab: 10 to 15 minutes of introductions and discovery, 20 to 30 of demo, then a discussion.',
           more: ['discovery', 'demo', 'objections', ['explain', 'Explaining a technical idea to a buyer without a technical job is asked in 10 of 417 questions in the 2026 bank, and inside most demos.']], less: ['pilot', 'roleplay', 'leader'], skip: ['products'], review: ['se'] },
         { id: 'design', name: 'Case or whiteboard', what: '6 of 22 jobs have a design round, and 6 a case. The task can be an integration, an AI system, a cloud app, a broad problem or a fault to find. Ask the recruiter which one it is. Google customer engineers report design questions most often: an app for many users, a store online, and an architecture you built.',
@@ -173,7 +173,7 @@ window.PATHS = {
         { id: 'enable', name: 'Teaching session or low-code build, for enablement titles', short: 'Enablement', time: 'a lesson of about 15 minutes, or a take-home build', what: 'Enablement titles land on this sheet. In 12 sources about them, 4 have a teaching session and 4 an AI or low-code flow that you build and explain.',
           more: [['rounds-similar', 'Start with the topic "Product enablement engineer".'], 'explain', 'project', 'demo', 'ai-tools'], less: ['agents'] },
         { id: 'trial', name: 'Trial day', time: 'half a day or more', what: '8 of 25 jobs have one: you work with the team on something real or close to it.', more: ['takehome', 'vague', 'code-data', 'ai-tools'], less: ['explain', 'questions', 'git'] },
-        { id: 'final', kind: 'final', name: 'Senior leader and values', what: '18 of 25 jobs name a founder or another senior leader. Sometimes it is the first call, so prepare it early.', more: ['leader', 'why', 'stories', 'project'], less: ['onboarding'] }
+        { id: 'final', kind: 'final', name: 'Senior leader and values', what: '18 of 25 jobs name a founder or another senior leader. Sometimes it is the first call, so prepare it early.', more: ['leader', 'why', 'stories', 'project'], less: ['onboarding', 'ind-saas'] }
       ] },
 
     { id: 'implementation', name: 'Implementation, technical account and customer success', short: 'Implementation and customer success', role: 'solutions',
@@ -196,7 +196,7 @@ window.PATHS = {
           what: 'For delivery consultants at AWS Professional Services, 7 of 9 reports describe Leadership Principle questions and 6 of 9 a phone screen on cloud basics. AWS also prints work style and work sample tests.',
           more: [['rounds-similar', 'Start with the topic "Delivery consultant".'], ['stories', 'Prepare true stories for the Leadership Principles, each with your own part and a number.'], 'aws-core', 'net-short', 'tests'], less: ['why', 'project', 'compute', 'docker', ['oa-self', 'AWS lists a work style survey and a work sample simulation among its tests.'], ['code-puzzle', 'A 2025 report describes a medium LeetCode-style problem in the associate phone screen, and a ProServe loop summary names two coding rounds and two behavioral ones.'], ['ml', 'More important for the AI and ML delivery consultant title: a 2025 senior GenAI and ML loop had ML system design, ML coding and data science questions.']],
           links: [['Amazon prompts and your stories', 'behavioral.html?employer=amazon']] },
-        { id: 'final', kind: 'final', what: '6 of 7 customer success jobs name a founder or another senior leader.', more: ['leader', 'stories'] }
+        { id: 'final', kind: 'final', what: '6 of 7 customer success jobs name a founder or another senior leader.', more: ['leader', 'stories'], less: [['ind-saas', 'Most implementation jobs here are at software companies.'], ['ind-sec', 'For a security or identity employer.']] }
       ] },
 
     { id: 'gtm', name: 'GTM engineer', short: 'GTM engineer', role: 'solutions',
@@ -245,9 +245,9 @@ window.PATHS = {
         { id: 'test', review: ['coding'], name: 'SQL, Excel or data test', short: 'Test', what: 'Capital One candidates describe a timed online test: 1 SQL task and 14 questions on data files in 70 minutes, which you may answer in Excel or Python. Navy Federal names any test in the posting. Recidiviz codes live in SQL and pandas. Check for rows that count twice.',
           more: ['sql', ['tests', 'Practice the kind that the posting or the recruiter names.'], 'excel', ['code-data', 'Recidiviz and Affirm ask for Python with pandas.']], less: ['reconcile', ['oa-code', 'If the test runs on HackerRank or CodeSignal, where SQL output must match exactly.']] },
         { id: 'tech', name: 'Numbers and tools', what: 'How you check a number, build a report and read a test.', more: ['reconcile', 'dash', 'stats', 'powerbi'], less: ['metrics', 'looker', 'model', 'quality', 'aidata', ['pm-agile', 'For product and technology analyst titles: user stories and acceptance criteria.']], review: ['analytics', 'bi'] },
-        { id: 'case', name: 'Business case', time: '30 to 60 minutes', what: 'Capital One gives a short case first and two more in the last round, and candidates say the cases weigh the most. Affirm gave a case in 4 of 9 accounts. Say your plan, do the arithmetic out loud, and end with a recommendation.', more: ['bizcase', 'metrics', 'stats'], less: [['credit', 'For lenders and fintech risk teams.'], 'explain', ['health', 'Healthcare is named in 34 of the 170 saved postings, 4 of them data analyst jobs.'], ['adtech', 'Only if the employer sells ads: 8 of the 170 saved postings name ad tech.']], skip: [['payments', 'Only for a job on a card network or a payments team.']], review: ['analytics', 'bi'] },
+        { id: 'case', name: 'Business case', time: '30 to 60 minutes', what: 'Capital One gives a short case first and two more in the last round, and candidates say the cases weigh the most. Affirm gave a case in 4 of 9 accounts. Say your plan, do the arithmetic out loud, and end with a recommendation.', more: ['bizcase', 'metrics', 'stats'], less: [['credit', 'For lenders and fintech risk teams.'], 'explain', ['health', 'Healthcare is named in 34 of the 170 saved postings, 4 of them data analyst jobs.'], ['adtech', 'Only if the employer sells ads: 8 of the 170 saved postings name ad tech.'], ['ind-fin', 'For a bank, lender, payments or insurance employer.']], skip: [['payments', 'Only for a job on a card network or a payments team.']], review: ['analytics', 'bi'] },
         { id: 'panel', name: 'Public sector: structured panel and written exercise', short: 'Public sector panel', time: '30 to 60 minutes', what: 'Fairfax County interviews with a panel of three or more people, who ask every candidate the same questions. Some hiring adds a written test or a data exercise. Some candidates got the questions a few minutes before the start.',
-          more: ['gov', 'stories', 'explain'], less: [['writing', 'For a timed writing exercise: the same skill of a clear answer that needs no second one.'], 'excel', 'reconcile'] },
+          more: ['gov', 'stories', 'explain'], less: [['writing', 'For a timed writing exercise: the same skill of a clear answer that needs no second one.'], 'excel', 'reconcile', 'ind-gov'] },
         { id: 'takehome', kind: 'takehome', more: ['takehome', 'reconcile', 'dash', ['explain', 'You present it: Capital One discusses the data challenge in its last round, and Affirm asked for slides.']], less: ['quality', 'stats'] },
         { id: 'final', kind: 'final' }
       ] },
@@ -266,7 +266,7 @@ window.PATHS = {
           more: ['pipes', 'model', 'quality', ['warehouse', 'Snowflake is in 6 of the 8 postings applied to.'], ['dbt', 'If the posting names it: 6 of the 8 postings applied to do.']], less: [['stream', 'More important if the posting names Kafka, Spark or streaming: 3 of the 8 do.'], 'reconcile', 'db-choose', 'dynamo', 'azure', 'pipeline', 'terraform', ['gcp', 'Google Cloud is named in 20 of the 170 saved postings.']], review: ['dataeng', 'bi'] },
         { id: 'design', name: 'Design a data system', short: 'Design', what: 'You draw the way of the data from the source to the report, and say what happens when a part fails. One candidate showed slides for about 25 minutes, and then had 20 minutes of questions.', more: ['design-how', 'pipes', 'stream', 'design-defend'], less: ['model', 'warehouse', 'design-blocks', 'survive', 'quality'], review: ['dataeng', 'design'] },
         { id: 'takehome', kind: 'takehome', more: ['takehome', 'quality', 'model', ['pipes', 'Guides for data engineer take-homes check first that a rerun does no harm.'], ['code-data', 'These take-homes are Python and SQL builds.']] },
-        { id: 'final', kind: 'final' }
+        { id: 'final', kind: 'final', less: [['ind-ad', 'Only if the employer sells ads.']] }
       ] },
 
     { id: 'data-sci', name: 'Data scientist', short: 'Data scientist', role: 'analyst',
@@ -278,7 +278,7 @@ window.PATHS = {
         { id: 'recruiter', kind: 'recruiter' },
         { id: 'stats', name: 'Statistics and machine learning', what: 'Experiments, p-values, overfitting, precision and recall, and how you split data. Explain each one in plain words first.', more: ['stats', 'ml'], less: ['aieval', 'explain', 'rag', 'reconcile'], review: ['analytics', 'bi'] },
         { id: 'code', review: ['coding'], name: 'SQL and Python', what: 'Queries on a few tables, and a small task on a messy file.', more: ['sql', 'code-data'], less: ['code-puzzle', 'code-read', 'model'] },
-        { id: 'case', name: 'Case: a metric, a test or a model', short: 'Case', what: 'A number moved, or somebody wants a model. Split the question into parts before you name a method.', more: ['bizcase', 'metrics', 'stats'], less: ['dash', 'vague', 'credit', 'design-defend'], review: ['analytics', 'bi'] },
+        { id: 'case', name: 'Case: a metric, a test or a model', short: 'Case', what: 'A number moved, or somebody wants a model. Split the question into parts before you name a method.', more: ['bizcase', 'metrics', 'stats'], less: ['dash', 'vague', 'credit', 'design-defend', ['ind-fin', 'For a bank, lender, payments or insurance employer.']], review: ['analytics', 'bi'] },
         { id: 'takehome', kind: 'takehome', less: ['stats', 'explain', 'quality'] },
         { id: 'final', kind: 'final' }
       ] },
@@ -334,10 +334,10 @@ window.PATHS = {
         { id: 'tech', name: 'Interview: data, CRM and process', short: 'Technical', what: 'How a sales pipeline works, how you find and repair bad data, and how you would automate one step. Clipboard calls SQL and Python strong pluses, and basic SQL is on the list of what Kin wants you to bring.',
           more: ['salesops', 'crm-data', 'sql', 'excel', 'reconcile', ['pm-agile', 'For business analyst titles: user stories, acceptance criteria and process maps.']], less: ['routing', 'metrics', 'dash', 'design-connect', 'powerbi', 'quality', ['ai-biz', 'For AI business analyst titles: use cases, value and rules. The postings ask for it; candidate reports are almost none.']], review: ['revops', 'bi'] },
         { id: 'case', name: 'Business case', what: 'A case is in 16 of 21 descriptions. A number moved or a team wants to grow: find where the deals get lost, and end with one recommendation and the number behind it.',
-          more: ['ops-case', 'bizcase', 'salesops', 'metrics', 'explain'], less: [['pm-agile', 'More important for business analyst titles: a Leidos business analyst report names Agile and Scrum questions.'], 'routing', 'stats', 'dash'], review: ['revops'] },
+          more: ['ops-case', 'bizcase', 'salesops', 'metrics', 'explain'], less: [['pm-agile', 'More important for business analyst titles: a Leidos business analyst report names Agile and Scrum questions.'], 'routing', 'stats', 'dash', ['ind-health', 'For a health plan, provider or health data employer.']], review: ['revops'] },
         { id: 'manager', kind: 'manager', what: 'At Clipboard: 30 minutes on communication, ownership, judgment, and how you work when the task is unclear.', more: ['rounds-revops'] },
         { id: 'panel', name: 'Panel at a government contractor', short: 'Panel', time: 'about 45 minutes', what: 'Of the 4 Leidos reports we found, all for other jobs, 3 describe a panel with behavioral questions or questions on your resume, and the fourth calls the interview straightforward and behavioral. One, for a business analyst, adds a group case and a basic Excel question. None has a take-home. For a growth or capture job, also know the pipeline numbers and the capture words.',
-          more: ['stories', 'growth-ops', 'project'], less: ['salesops', 'crm-data', 'ai-tools'], review: ['revops'] },
+          more: ['stories', 'growth-ops', 'project'], less: ['salesops', 'crm-data', 'ai-tools', 'ind-gov'], review: ['revops'] },
         { id: 'final', kind: 'final' }
       ] },
 
@@ -355,7 +355,7 @@ window.PATHS = {
         { id: 'test', name: 'Practical test: P6 or Excel', short: 'Practical test', time: 'often 90 to 120 minutes',
           what: 'Some employers set a timed task: build and update a small P6 schedule, or work through an Excel file. No candidate report of one was found; this comes from a recruiter guide and from test vendors. Ask the recruiter which tool and how long.',
           more: ['p6', 'excel'], less: ['delay', 'changes', 'tests'] },
-        { id: 'manager', kind: 'manager', more: ['stories', 'pm-people'] },
+        { id: 'manager', kind: 'manager', more: ['stories', 'pm-people'], less: ['ind-build'] },
         { id: 'final', kind: 'final' }
       ] },
 
@@ -383,7 +383,7 @@ window.PATHS = {
         { id: 'tech', name: 'Interviews with the buying team', short: 'Team interviews', time: 'up to an hour each',
           what: 'Microsoft names two to four talks of up to an hour. Agilent names a recruiter call, then at least one interview with behavioral questions. Expect the buying cycle, a supplier that let you down, and a negotiation.',
           more: ['vendors', ['negotiate', 'One large report site lists a difficult negotiation as the most common buyer question.'], ['bids', 'First, if the job buys for construction projects.']],
-          less: [['mrp', 'First, if the job buys parts for a factory.'], 'dc-supply', ['qmsr', 'First, if the employer makes medical devices or lab products.'], 'excel', ['sc-case', 'If a supply chain panel gives you a case to talk through.']],
+          less: [['mrp', 'First, if the job buys parts for a factory.'], 'dc-supply', ['qmsr', 'First, if the employer makes medical devices or lab products.'], 'excel', ['sc-case', 'If a supply chain panel gives you a case to talk through.'], ['ind-dc', 'If the employer builds or supplies data centers.']],
           skip: [['dc-power', 'Buyers of power equipment need only the names of the gear.']] },
         { id: 'test', name: 'Excel test or hands-on task', short: 'Excel test',
           what: 'About 11 candidate reports, mostly for analyst and buyer titles, describe an Excel test or an Excel task during the interview: the most reported technical item in this family. No employer here publishes one, so ask the recruiter.',
@@ -401,7 +401,7 @@ window.PATHS = {
         { id: 'tech', name: 'Interviews with the team', short: 'Team interviews', time: 'up to an hour each',
           what: 'For an analyst, expect freight cost and carrier performance. For a planner, expect demand and supply tracking, a weekly forecast and its gaps. Both get asked about Excel and the systems you used. Some reports at other employers describe a data case or a freight savings case with a short presentation.',
           more: ['dc-supply', ['freight', 'First, for a logistics analyst.'], ['dc-forecast', 'First, for a logistics or supply planner.'], ['demand', 'First, for a demand planner.'], ['sc-case', 'Some reports describe a data case or a freight savings case with a short presentation.']],
-          less: ['vendors', 'reconcile', ['mrp', 'If the job plans parts for a factory.'], ['dc-capacity', 'If the job plans data center capacity.']],
+          less: ['vendors', 'reconcile', ['mrp', 'If the job plans parts for a factory.'], ['dc-capacity', 'If the job plans data center capacity.'], ['ind-dc', 'If the employer builds or supplies data centers.']],
           skip: ['dc-power'] },
         { id: 'test', name: 'Excel test or a data set', short: 'Excel test',
           what: 'Several candidate reports for logistics and supply chain analysts describe an Excel test, an Excel task during the interview, or a data set to analyze and present. No employer here publishes one, so ask the recruiter.',
@@ -423,7 +423,7 @@ window.PATHS = {
           what: 'Expect how you would find a bottleneck, plan capacity, check your data and improve a process, often as what-would-you-do questions. A fab scheduling posting names throughput, cycle time, equipment utilization, dispatching and queue time, and asks for SQL.',
           more: ['ie', 'fab', 'sql'], less: ['excel', ['pm-budget', 'Only its part on utilization and waiting.'], ['sc-case', 'If the panel gives a warehouse or capacity case.']],
           skip: ['dc-power'] },
-        { id: 'manager', kind: 'manager' },
+        { id: 'manager', kind: 'manager', less: [['ind-dc', 'For a chip maker: memory demand and prices in 2026.']] },
         { id: 'final', kind: 'final' }
       ] },
 
@@ -436,7 +436,7 @@ window.PATHS = {
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'] },
         { id: 'tech', name: 'Interviews with the team', short: 'Team interviews', time: 'up to an hour each',
           what: 'No capacity analyst report was found. At CoreSite, reports for other roles describe a recruiter screen, a hiring manager call and sometimes an on-site day with several departments. Expect inventory accuracy, capacity forecasts, power at the level of the capacity stack, drawings and dashboards, and competing requests from sales and engineering.',
-          more: ['dc-capacity', 'dc-power'], less: ['dc-basics', 'dc-supply', 'vendors', 'sql', ['pm-commissioning', 'First, if the job supports a data center build.']] },
+          more: ['dc-capacity', 'dc-power'], less: ['dc-basics', 'dc-supply', 'vendors', 'sql', ['pm-commissioning', 'First, if the job supports a data center build.'], 'ind-dc'] },
         { id: 'case', name: 'A case with numbers', short: 'Case',
           what: 'No employer on our list publishes one. The exercises are what the job does: a circuit, sellable power, a run-out date, and PUE in dollars.',
           more: ['dc-capacity', 'excel', 'dc-power'], less: ['pm-budget', 'reconcile'] },

@@ -150,7 +150,16 @@ window.DATA_FILES = {
     "data/interview/dataeng-topics-2.js",
     "data/interview/dataeng-topics-3.js",
     "data/interview/dataeng-topics-4.js",
-    "data/interview/dataeng-practice.js"
+    "data/interview/dataeng-practice.js",
+    "data/interview/industry-sources.js",
+    "data/interview/industry-fin.js",
+    "data/interview/industry-dc.js",
+    "data/interview/industry-health.js",
+    "data/interview/industry-saas.js",
+    "data/interview/industry-gov.js",
+    "data/interview/industry-sec.js",
+    "data/interview/industry-ad.js",
+    "data/interview/industry-build.js"
   ],
   "questions": [
     "data/q/networking.js",
@@ -358,7 +367,15 @@ window.DATA_FILES = {
     "data/t/design.js",
     "data/t/hiring.js",
     "data/t/posting-skills.js",
-    "data/t/oatests.js"
+    "data/t/oatests.js",
+    "data/t/industry-fin.js",
+    "data/t/industry-dc.js",
+    "data/t/industry-health.js",
+    "data/t/industry-saas.js",
+    "data/t/industry-gov.js",
+    "data/t/industry-sec.js",
+    "data/t/industry-ad.js",
+    "data/t/industry-build.js"
   ],
   "guide": [
     "data/guide/support.js",
