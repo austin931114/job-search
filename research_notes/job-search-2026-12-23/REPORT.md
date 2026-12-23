@@ -240,7 +240,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 175 | Shift5 | Revenue Operations Specialist | 3.1 | Greenhouse | Applied |
 | 176 | Lone Wolf Technologies | Customer Success Manager - MLS & Associations | 3.2 | Lever | Applied |
 | 177 | Metropolitan Washington Airports Authority | Public Safety Financial and Procurement Analyst | 3.1 | Workday (sign-in) | Prepared |
-| 178 | Lattice | GTM Engineer (Temporary) | 3.1 | Greenhouse | Prepared |
+| 178 | Lattice | GTM Engineer (Temporary) | 3.1 | Greenhouse | Applied |
 | 179 | Penn Foster Group | Client Success Manager, Veterinary Vertical | 3.1 | Dayforce | Prepared |
 | 180 | Braid Technologies | DevOps Engineer | 3.1 | email or Wellfound | Prepared, not confirmed on an employer page |
 | 181 | NOVEC | Network Engineer I | 2.8 | UKG Ready (sign-in) | Prepared |

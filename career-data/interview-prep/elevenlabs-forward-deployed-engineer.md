@@ -30,7 +30,7 @@ Typical: 5 rounds after the application; about 4 to 5 weeks from application to 
 | 4 | Customer case study | About 60 minutes, mostly talk, diagram on Excalidraw | Engineer or FDE playing the customer | Discovery, a practical solution, technical judgment, product trade-offs | [3]; [4] |
 | 5 | CTO or founder round | About 45 minutes | CTO, a founder or a senior technical leader | Past projects, depth, fit | [3]; [4]; [5] |
 
-No take-home and no separate behavioral round are reported (as of 2026-11; [3]). The software engineer loop is different: a 90-minute CoderPad test, a behavioral deep dive, practical coding on a dubbing workflow and a product decomposition round (as of 2026; [16]).
+No take-home and no separate behavioral round are reported (as of 2026-11; [3]). The software engineer loop is different: a 90-minute CoderPad test, a behavioral deep dive, practical coding on a dubbing workflow and a product decomposition round (as of 2026; [16]); an older software engineer report says the project round pressed on whether past work reached production (as of 2024; [17]) [candidate reports only; 2024 source, used only for contrast].
 
 ## What each round tests, and how to prepare (More important)
 
@@ -66,7 +66,7 @@ No take-home and no separate behavioral round are reported (as of 2026-11; [3]).
 
 ## Values and the behavioral round (Less important)
 
-- Values, from the posting's "How we work": High-velocity; Impact not job titles; AI first; Excellence everywhere; Global team (as of 2026-12-23; [1]).
+- Values, from the posting's section on how the company works: High-velocity; Impact not job titles; AI first; Excellence everywhere; Global team (as of 2026-12-23; [1]).
 - Style: no separate behavioral round; each technical round opens with a few behavioral questions (as of 2026-11; [3]). ElevenLabs suggests that candidates use AI to research the company and to practice with an agent (as of 2025-08; [7]).
 - AI rules for the test and live rounds are not stated (as of 2026-11; [3]). Ask the recruiter before each round.
 - Stories to have ready:

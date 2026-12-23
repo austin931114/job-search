@@ -123,7 +123,7 @@ Missing from the site:
 
 - GAAP accruals, cost allocation and financial modeling basics (required; missing; [2]): "I have not booked accruals. I know the idea: record the cost in the month the usage happened, before the bill comes. I built the calculation engine and the Excel export of a financial modeling platform, so models are familiar, but that was software, not accounting. I would learn your close with Accounting first."
 - 3 to 4 years in finance, FP&A, accounting, FinOps or a related analytical role (required; partial; [2]): "My 4+ years are analytical and data work: BI engineering, pipelines and dashboards. None of it was in a finance team."
-- CloudZero, AWS Cost Explorer, Domo, Adaptive Insights and Salesforce (preferred; missing; [2]): "I have not used them. I have built dashboards in Tableau and with SQL, and I know the AWS, Azure and GCP services behind the bill."
+- CloudZero, AWS Cost Explorer, Domo, Adaptive Insights and Salesforce (preferred; partial, since SQL and AI prompting are strong but none of these tools is on the CV; [2]): "I have not used them. I have built dashboards in Tableau and with SQL, and I know the AWS, Azure and GCP services behind the bill."
 - Strong Excel and Google Sheets (required; partial; [2]): "My Excel work includes a formula-driven export checked against an independent recalculation. Google Sheets is not on my CV, but the formulas carry over."
 - A degree in finance, accounting or computer science (required; partial; [2]): "My degrees are quantitative, not finance."
 

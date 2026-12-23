@@ -1,0 +1,146 @@
+# Interview Intel: BJAK, Applied AI Engineer - AI Finance Agent
+
+**URL:** https://jobs.ashbyhq.com/bjakcareer/b4b2a2a0-fe31-4ee8-9a41-dc4f87c62784
+**Legitimacy:** Proceed with Caution: BJAK is a real company, but this exact title is posted for 23 locations, the US alone has 9 AI Finance Agent postings, and no US posting shows pay, which points to talent pooling (as of 2026-12-23; [3] [18]).
+**Report:** [076](../reports/076-bjak-2026-12-22.md)
+**Tracker:** #76, score 3.7/5, status Applied (applied 2026-12-22; as of 2026-12-23)
+**Researched:** 2026-12-23
+**Sources:** about 9 Glassdoor reviews (read as search summaries, none read in full; some may overlap), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 5 employer pages, 7 news and other (about 9 candidate reports in all, all of them from 2025 or 2026)
+**Audiences covered:** online-test, peer-tech, founder-or-CEO (an HR call shows up in some candidate reports)
+**Evidence strength:** Medium: the posting prints the three steps; about 9 candidate reports exist, all Glassdoor search summaries for other titles and mostly other regions, none for an AI Finance Agent role or from the US.
+
+## The 15-minute version (More important)
+
+- The first step decides most outcomes: an online assessment or a practical task, and BJAK says candidates who finish assessments quickly are prioritized (as of 2026-12-21; [1]). Answer the link the day it arrives. Reports for AI roles describe a timed, proctored test, often on TestGorilla, with LeetCode-style problems plus AI, ML and PyTorch questions [candidate reports only, 5 of about 9] (as of 2025 to 2026; [10] to [14]). Practice easy to medium Python problems on hashing, heaps and graphs, timed and with no AI help [inferred from candidate reports].
+- What is different from the general Applied AI Engineer posting (row 62): this team builds the AI Finance Agent, not the AI Neobank app; its workflows add claims, renewals, payments and internal tools, while row 62 names KYC, risk review and document handling; it asks you to design evaluation, monitoring and fallback flows and to prototype with users or operators before you ship; it prefers Python and backend systems; it adds privacy and failure modes to the constraints and insurance to the plus list; and it has no section called The Bar (as of 2026-12-21; [1] [2]).
+- The technical call: live coding, system design and maybe your own code on screen [candidate reports only] ([13]). Lead with finance: the Proptimal financial modeling agent (the model proposes edits, a deterministic engine computes every number, a person approves) and the formula-driven Excel export checked against IronCalc ([18]).
+- Biggest gap: evaluation, accuracy, latency, cost and privacy are only partly shown. cv.md has prompt caching (69% fewer uncached prompt tokens per turn), measured accuracy (62% to 71%) and local LLMs for secure inference, but no evaluation framework ([18]). Honest answer: describe the measurements, then the test set and fallback you would build for a claims or renewal agent.
+- Why BJAK: about 7 million insurance users and 16 insurer partners, profit since 2019, and plans for Europe and an IPO (as of 2025-12-16; [6]), with a US AI Finance business being built: the board lists a CEO - AI Finance seat and 9 AI Finance Agent roles (as of 2026-12-23; [3]).
+- Where the evidence is thin: all reports are Glassdoor search summaries for other titles or regions; nothing public says what the CEO round asks; reports describe no feedback and missed interviews [candidate reports only] ([10] [13]). This is your second BJAK application, so BJAK may treat both as one candidacy [inferred from [3] and [18]].
+
+## Interview steps, in order (More important)
+
+Typical: 3 rounds after the application, and for strong candidates BJAK aims to finish and make an offer within 1 week from the start of interviews (as of 2026-12-21; [1]). It can take longer: a US product designer reported 4 rounds over 3 weeks and no offer [candidate reports only, 1 report] ([10]). The same steps are printed on at least 1,319 of BJAK's 1,543 postings (as of 2026-12-23; [3]), including your other BJAK application (row 62, card [bjak-applied-ai-engineer.md](bjak-applied-ai-engineer.md)).
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Recruiter or HR call | Not printed in the posting. Some candidates had an HR call; for one, a booked HR interview never happened | HR | not reported | [10] [11] candidate reports |
+| 2 | Online assessment or practical task | Timed and proctored, often on TestGorilla: 2 LeetCode-style problems; or 1 hard problem in 45 minutes; or 3 hours with system design and AI and ML multiple choice. Screen share plus a phone camera on keyboard and monitor | Nobody live (one report says AI-proctored) | Coding (heaps, graphs), ML, PyTorch, system design | [1] employer page; [10] to [14] candidate reports |
+| 3 | Technical interview | Live coding and a system design talk; one candidate opened their own project code | Engineers (titles not reported) | Coding, design, depth on your own work | [1]; [13] candidate reports |
+| 4 | CEO or final round | not reported | A CEO; which one is unclear (see below) | not reported | [1]; [13] candidate report |
+
+No report covers an AI Finance Agent role or a US Applied AI Engineer. The details come from Glassdoor summaries for AI Engineer, AI Engineer Intern, AI and ML, computer vision, software engineer and fullstack roles, mostly in Malaysia and other regions (as of 2025 to 2026; [10] to [14]). Glassdoor statistics for all BJAK interviews: two summaries disagree (about 17.6% positive and difficulty 2.71 of 5, or about 18.3% positive and 2.7 of 5 across roughly 115 to 125 interviews); unverified, seen in a search snippet (as of 2026-12-23; [10] [11] [13]).
+
+## What each round tests, and how to prepare (More important)
+
+### Online assessment or practical task (More important)
+- What they probe: build a heap from scratch and solve a shortest-path problem on a graph (AI Engineer); hard LeetCode-style problems, system design and AI and ML multiple choice in 3 hours (computer vision); two LeetCode-style problems plus two tests on ML and PyTorch (AI and ML); generic question banks not tied to the job (AI Engineer Intern); one hard problem in 45 minutes with no hints (fullstack) [candidate reports only, 5 of about 9] (as of 2025 to 2026; [10] to [14]).
+- Which kind this role gets, how long it is, and whether AI tools are allowed: not reported. Ask the recruiter.
+- What a strong answer shows:
+  - Python solutions explained as you go: the plan, the code, then the time and space cost; how a heap works inside and when to use `heapq`; breadth-first search for unweighted paths, Dijkstra with a heap for weighted ones [inferred from candidate reports].
+  - ML in plain words, and PyTorch refreshed (tensors, a training loop, the loss, the optimizer); PyTorch is in your CV skills list ([18]).
+  - If it is a practical task: a small workflow that works, with a few test cases, a fallback when the model is unsure, and a note on what it does not do, since the posting asks for evaluation, monitoring and fallback flows (as of 2026-12-21; [1]).
+
+### Technical interview (More important)
+- What they probe: live coding and a system design discussion; one candidate was asked to open their own project code and show they understood async functions [candidate reports only] ([13]). How far the follow-ups went: not reported.
+- Language: this posting prefers Python and backend systems (as of 2026-12-21; [1]); the shared application form asked whether you used Node.js at work ([18]), and one AI and ML candidate asked why the interview turned to Node.js [candidate reports only] ([11]).
+- Likely questions [inferred from JD]:
+  - Design an agent that answers a renewal or claims question from policy data, documents and an internal API, with an evaluation set and a hand-off.
+  - When the agent is unsure about a payment, what happens: a rule, a person, or a refusal? The posting asks for judgement on where rule-based systems or human review are better ([1]).
+  - How do you prototype with operators and decide what to productionize? What do you monitor after launch?
+- What a strong answer shows:
+  - Evidence instead of claims: the posting rules out people who overclaim AI impact without evidence ([1]). Give the number and how you measured it.
+  - Your own code, ready on screen: the Proptimal agent's tool calls, streaming and approval step, and why numbers come from a deterministic engine ([18]).
+  - Privacy: the local LLMs you deployed for secure inference on long patent texts ([18]).
+
+### CEO or final round (More important)
+- What it asks: not reported. One summary says only that the last round was with the CEO [candidate reports only] ([13]).
+- Which CEO: BJAK's founder is Wei Low (Bloomberg calls him founder; another outlet calls him founder and chief executive) (as of 2025-12; [6] [9]); BJAK Malaysia has its own CEO, Ronald Lim, per a November 2025 press release ([8]); and the US board lists a CEO - AI Finance posting that owns the AI finance product strategy, P&L and team building, so the final round for this team may be with that person once hired (as of 2026-12-23; [3]) [inferred from [3]]. Ask the recruiter.
+- Likely focus [inferred from JD and [4]]: what you personally built and shipped, with numbers; speed; directness; and the posting's ask that you be "Honest about what AI can and cannot do" ([1]).
+- What a strong answer shows: one highlight in two minutes (the problem, your own part, the number, what you would change), and short, direct answers on results, cost and risk.
+
+## Values and the behavioral round (Less important)
+
+- Stated values: the culture page "How BJAK is built" uses the headings Results first; Think fast, move fast; Be direct; Hustle & Habits; Humility & Heart; Hunger. It measures performance by impact, judgment, ownership under pressure and consistency, not tenure or titles, and says rewards are uneven and follow contribution (as of 2026-12-23; [4]). Its short line: "outcomes over effort, impact over activity, and delivery over explanation" ([4]).
+- The kind of builder this posting wants: practical, not just a prompt experimenter; thinks in workflows, systems and measurable quality; builds quickly but cares about guardrails and reliability; comfortable with messy real-world data and processes (as of 2026-12-21; [1]).
+- Style of the behavioral round: not reported; prepare short stories with a number anyway.
+- Employee reviews, not interview reports, are mixed: praise for flexibility, a lean management team that moves fast, and training; complaints about unclear instructions, last-minute changes and HR (as of 2021 to 2026; [15]).
+- Stories to have ready:
+  - [Agentic] Human-in-the-loop LLM agent at Proptimal: AI for finance with the person in control.
+  - [Finance] Excel export for a financial modeling platform: numbers users can trace.
+  - [Cost] Prompt caching at Proptimal: latency and cost, with the number.
+  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: messy real-world documents.
+
+## Company facts (Less important; first three bullets More important)
+
+- (More important) What it sells: BJAK started in 2019 with a mobile-first insurance platform, calls itself the leading insurance platform in Southeast Asia, and is expanding into spending, saving, investing, exchanging and travel (as of 2026-12-21; [1]). The founder told Bloomberg: about 7 million users; 16 insurance brands, including Allianz and Tokio Marine; profitable since 2019 with very little debt; gross written premiums up 20% to 30% in 2025; almost 200 staff, with a plan to double by the end of 2026 (as of 2025-12-16; [6]).
+- (More important) The team: AI Finance Agent. It applies AI across customer support, CRM, onboarding, claims, renewals, payments, operations and internal tools; connects LLMs to internal data, APIs, documents, knowledge bases and business systems; designs evaluation, monitoring and fallback flows; and prototypes with users or operators, then productionizes what works (as of 2026-12-21; [1]).
+- (More important) Hiring at scale: 1,543 postings on the board (Engineering 667); this title is posted for 23 locations; 70 postings are for the US, 9 of them AI Finance Agent roles, and none shows pay (as of 2026-12-23; [3]). Aggregators count differently: Hirebase 3,084 open roles in 10 countries; Enhancv about 2,500, some flagged as likely ghost jobs (as of 2026; [16] [17]).
+- News: in December 2025 the founder spoke of recent entry into Japan, Taiwan and Thailand, Spain and Germany planned for 2026, and an IPO considered within two years, partly to give staff liquidity from stock grants (as of 2025-12-16; [6] [7]). In November 2025 BJAK Malaysia announced 16 insurers on one platform and called itself an approved financial adviser under Bank Negara Malaysia (as of 2025-11-28; [8]). 2026 news on a Spain or Germany launch, an IPO filing or a US finance product launch: none found (as of 2026-12-23).
+- Offices: headquarters in Malaysia, with offices in China, Thailand, Indonesia, Taiwan, Japan and Singapore (as of 2026; [5]); teams of 20+ nationalities, English as the working language (as of 2026-12-21; [1]).
+- Product lines named in US postings: AI Neobank app, AI Finance and AI Finance Agent, AI Investing, AI Stockbroking, AI Payments App, AI-Native Email App, Stock Trading App, Travel FX App, Wealth Management App (as of 2026-12-23; [3]).
+
+## Five questions to ask (More important)
+
+1. The role covers claims, renewals and payments. Is the AI Finance Agent for consumers, for your operations team, or both, and which workflow comes first? [the team's scope, [1]]
+2. The posting asks for fallback flows. When the agent is unsure today, does it hand over to a rule engine or to a person? [fallback flows and rules versus human review, [1]]
+3. BJAK has about 7 million insurance users and 16 insurer partners. Will the Finance Agent use that insurance data, such as renewal dates, and what consent rules apply in the US? [the December 2025 interview, [6]]
+4. The US board lists a CEO for AI Finance and nine AI Finance Agent roles. How big will the US team be, and how does it work across time zones with the Malaysian headquarters? [the board, [3]; the offices, [5]]
+5. I applied to both the Applied AI Engineer and the AI Finance Agent postings. Are they one process, and which team fits a background in LLM agents for financial modeling? [the two applications, [18]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng)
+
+In order of importance:
+- More important: [Online tests](../../site/subject.html?id=tests) `tests`: the first step is a timed test, and fast finishers go first.
+- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: heaps and graphs came up in AI test reports; it covers heaps and breadth-first search.
+- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents for claims, renewals and payments, with dangerous steps behind code and a person.
+- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: evaluation and monitoring are named, and they are your main gap.
+- More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: documents and knowledge bases are named in the posting.
+- More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the technical call may open your own code.
+- More important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: the posting names latency and cost; the study sheet marks it More important for BJAK.
+- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the last round is with a CEO.
+- Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and backend work, if the first step is a practical task.
+- Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the agent connects to internal APIs and business systems.
+- Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: payments are one of the named workflows.
+- Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML and PyTorch questions in one AI test report.
+- Less important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: defend the design of your own agent.
+- Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: for insurance and US finance questions beyond your experience.
+- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: ask the rules before the test.
+- Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: it has a row on BJAK's printed steps.
+
+Missing from the site:
+- Insurance basics an agent touches (policy, premium, renewal and claim steps, and where a rule or a person must decide): the posting names claims and renewals, and no subject covers insurance workflows.
+- Shortest path on a weighted graph (Dijkstra with a heap): one AI Engineer test report had a shortest-path problem, and `code-puzzle` covers heaps and breadth-first search but not weighted paths.
+- PyTorch in code (tensors, autograd, a small training loop): one AI and ML report had two tests on ML and PyTorch, and `ml` covers ideas, not PyTorch code.
+- Proctored online tests (screen sharing, a phone camera on keyboard and monitor, what to close before you start): candidates describe this setup, and `tests` does not cover proctoring.
+
+## Gaps and how to answer them (Less important)
+
+- Evaluation, accuracy, latency, cost and privacy (partial in the report; [18]): "I measured what I shipped: 69% fewer uncached prompt tokens per agent turn, patent classification accuracy from 62% to 71%, and local LLMs where data could not leave. My CV names no evaluation framework, so here is the test set and the fallback I would build for a renewal agent." If your form answer on AI evaluation frameworks comes up, name only a tool you really used.
+- The coding test (risk in the report; [18]): practice timed problems in Python; if stuck, write a correct slower version first and say how you would improve it.
+- Insurance claims and renewals: the report rates your fintech and insurance fit strong through the Proptimal financial modeling agent, a crypto market-data agent and support automation ([18]), but you have not built for claims or renewals. Say so, and show the same pattern: data in, checks, a person approves.
+- A second application to BJAK within a day (risk in the report; [18]): be open about it and ask which team fits you best.
+- Pay is not posted ([1] [18]): the form did not ask for pay. If the recruiter asks, use your standing answer (see the evaluation report, Block D) and ask for their range first.
+
+## Sources (Can skip)
+
+1. BJAK, "Applied AI Engineer - AI Finance Agent" (United States), Ashby posting, https://jobs.ashbyhq.com/bjakcareer/b4b2a2a0-fe31-4ee8-9a41-dc4f87c62784, published 2026-12-21, still listed 2026-12-23, read 2026-12-23. Employer page.
+2. BJAK, "Applied AI Engineer" (United States), Ashby posting, https://jobs.ashbyhq.com/bjakcareer/a88550fb-d5ce-4ecf-ba8a-9583629a02d7, published 2026-12-21, still listed 2026-12-23, read 2026-12-23. Employer page.
+3. BJAK, public Ashby job board API (1,543 postings), https://api.ashbyhq.com/posting-api/job-board/bjakcareer, read 2026-12-23. Employer page.
+4. BJAK, "How BJAK is built" (culture page), https://bjak.my/en/career/culture, no date shown, read 2026-12-23. Employer page.
+5. BJAK careers on Workable, https://apply.workable.com/bjak-1/llms.txt, 2026, read as a search summary 2026-12-23. Employer page.
+6. Insurance Journal (Bloomberg News), "Bjak Founder Weighs IPO as Malaysia Insurtech Seeks Expansion Into Europe", https://www.insurancejournal.com/news/international/2025/12/16/851238.htm, 2025-12-16, read 2026-12-23. News.
+7. The Star, "Bjak founder weighs IPO as company eyes Europe", https://www.thestar.com.my/business/business-news/2025/12/17/bjak-founder-weighs-ipo-as-company-eyes-europe, 2025-12-17, read as a search summary 2026-12-23. News.
+8. Malay Mail (Media OutReach press release), "BJAK Celebrates Malaysia's Largest Online Insurance Partnership with 16 Insurers", https://www.malaymail.com/amp/news/money/mediaoutreach/2025/11/28/bjak-celebrates-malaysias-largest-online-insurance-partnership-with-16-insurers/432217, 2025-11-28, read as a search summary 2026-12-23. News.
+9. The Exchange Asia, "Malaysia's Insurtech Firm Bjak Considers IPO As It Plans To Expand Into Europe", https://theexchangeasia.com/malaysias-insurtech-firm-bjak-considers-ipo-as-it-plans-to-expand-into-europe/, 2025-12, read as a search summary 2026-12-23. News.
+10. Glassdoor, Bjak interview questions (company page) and review pages that surfaced with it, https://www.glassdoor.com/Interview/Bjak-Interview-Questions-E3055055.htm, https://www.glassdoor.com/Interview/Bjak-Interview-E3055055-RVW101778068.htm and https://www.glassdoor.co.uk/Interview/Bjak-Interview-E3055055-RVW103712895.htm, 2025 to 2026, read as search summaries 2026-12-23. Candidate reports.
+11. Glassdoor, Bjak AI Engineer interviews, https://www.glassdoor.com/Interview/Bjak-AI-Engineer-Interview-Questions-EI_IE3055055.0,4_KO5,16.htm, 2025 to 2026, read as search summaries 2026-12-23. Candidate reports.
+12. Glassdoor, Bjak AI Engineer Intern interviews, https://www.glassdoor.com/Interview/Bjak-AI-Engineer-Intern-Interview-Questions-EI_IE3055055.0,4_KO5,23.htm, 2025 to 2026, read as search summaries 2026-12-23. Candidate reports.
+13. Glassdoor, Bjak Software Engineer interviews, https://www.glassdoor.com/Interview/Bjak-Software-Engineer-Interview-Questions-EI_IE3055055.0,4_KO5,22.htm, 2025 to 2026, read as search summaries 2026-12-23. Candidate reports.
+14. Glassdoor, Bjak interviews in Kuala Lumpur, https://www.glassdoor.com/Interview/Bjak-Kuala-Lumpur-Interview-Questions-EI_IE3055055.0,4_IL.5,17_IC2986682.htm, 2025 to 2026, read as search summaries 2026-12-23. Candidate reports.
+15. Glassdoor and Indeed, employee reviews of Bjak, for example https://www.glassdoor.co.in/Reviews/Employee-Review-Bjak-E3055055-RVW55440157.htm, https://www.glassdoor.ca/Reviews/Employee-Review-Bjak-E3055055-RVW97488990.htm and https://sg.indeed.com/cmp/Bjak/reviews, 2021 to 2026, read as search summaries 2026-12-23. Employee reviews.
+16. Enhancv, Bjak jobs, https://enhancv.com/jobs/bjak-jobs/, 2026, read as a search summary 2026-12-23. Job aggregator.
+17. Hirebase, Bjak, https://www.hirebase.org/company/bjak, 2026, read as a search summary 2026-12-23. Job aggregator.
+18. Local evaluation reports: career-data/reports/076-bjak-2026-12-22.md (2026-12-22) and career-data/reports/062-bjak-2026-12-21.md (2026-12-21), read 2026-12-23. Local file.

@@ -19,7 +19,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 4 to 6 steps; about 4 weeks in one New York report (date not shown; [5]) [candidate reports only, 1 of 3]; a prep site says 5 to 6 stages (as of 2026; [7]). No source covers this title, so the steps below come from Honeycomb's software engineering and SRE hiring.
+Typical: 4 to 6 steps; about 4 weeks in one New York report (date not shown; [5]) [candidate reports only, 1 of 3]; a prep site says 5 to 6 stages (as of 2026; [7]); a New York software engineer loop ended in an accepted offer, but only its title line could be read (as of 2025-04; [19]) [candidate reports only]. No source covers this title, so the steps below come from Honeycomb's software engineering and SRE hiring.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|

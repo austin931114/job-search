@@ -47,7 +47,7 @@ A Palantir option, not reported at Ethicrithm: a short recorded demo of a Foundr
 
 ### Data and SQL (More important)
 - The posting requires strong software and data concepts and code that works, and prefers deep data experience (as of 2026-12-22; [1]). No reports either way for Ethicrithm.
-- Palantir, not Ethicrithm, reported: a data problem in an object-oriented query language new to the candidate, with "why this step" at each step and a planted mistake to fix (as of 2025; [8]); a 45-minute technical comprehension round (date not shown; [5]) [candidate reports only].
+- Palantir, not Ethicrithm, reported: a data problem in an object-oriented query language new to the candidate, with a why question at each step and a mistake to fix (as of 2025; [8]); a 45-minute technical comprehension round (date not shown; [5]) [candidate reports only].
 - Follow-up depth: why each step, then fix the mistake (as of 2025; [8]) [candidate reports only].
 - A strong answer: fast, plain SQL first (joins, grouping, window functions), checked against a total; then read the unfamiliar syntax out loud before writing [inferred].
 

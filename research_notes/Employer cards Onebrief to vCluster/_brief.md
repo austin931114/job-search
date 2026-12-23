@@ -78,6 +78,22 @@ Folder: `career-data/interview-prep/`
 | 7 | Yugabyte | Technical Support Engineer | 4.3 | yugabyte-technical-support-engineer.md |
 | 64 | vCluster Labs | People Engineer (AI Engineer for HR) | 4.1 | vcluster-labs-people-engineer.md |
 
+Marked Applied after this work started (added 2026-12-23; same name range in the case-sensitive order the list above uses, so iManage and Zero Networks are in it):
+
+| Tracker # | Employer | Role | Score | Card file |
+|---|---|---|---|---|
+| 156 | Telnyx | Forward Deployed Engineer, GTM (RevOps) | 4.2 | telnyx-forward-deployed-engineer-gtm-revops.md |
+| 157 | PointClickCare | Database Analyst, Data Operations (SQL Server) | 4.0 | pointclickcare-database-analyst-data-operations.md |
+| 166 | Testlio | Data Quality Analyst, Measurement Operations | 3.3 | testlio-data-quality-analyst-measurement-operations.md |
+| 167 | iManage | Customer Success Manager, Closing Folders (West Coast) | 3.2 | imanage-customer-success-manager-closing-folders.md |
+| 169 | Sereact | Customer Success Manager, North America | 3.3 | sereact-customer-success-manager-north-america.md |
+| 170 | Solera Health | Client Success Manager | 3.2 | solera-health-client-success-manager.md |
+| 175 | Shift5 | Revenue Operations Specialist | 3.1 | shift5-revenue-operations-specialist.md |
+| 198 | Zero Networks | Customer Success Engineer | 3.6 | zero-networks-customer-success-engineer.md |
+| 200 | Quest Analytics | Product Operations Manager | 3.4 | quest-analytics-product-operations-manager.md |
+| 201 | Roo | Revenue Operations Analyst | 3.5 | roo-revenue-operations-analyst.md |
+| 203 | RainFocus | Client Care Analyst (Remote) | 3.5 | rainfocus-client-care-analyst.md |
+
 ## What the research must find, per employer and role
 
 1. The interview steps in order: recruiter screen, online test and its platform, technical rounds, take-home, panel, final round. The typical number of rounds and the time from application to offer.
