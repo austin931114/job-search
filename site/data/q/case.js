@@ -494,7 +494,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Marketing spend would not hit one platform at the exact hour of a release.",
       "The approval model acts after a form is submitted. Here the forms themselves are missing."
     ],
-    "s": "https://www.microsoft.com/en-us/research/uploads/prod/2020/08/2017-08-KDDMetricInterpretationPitfalls.pdf",
+    "s": "https://www.microsoft.com/en-us/research/wp-content/uploads/2020/08/2017-08-KDDMetricInterpretationPitfalls.pdf",
     "from": [
       "analyst-interview:ana-cs-02"
     ],

@@ -629,7 +629,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "5% of 20 metrics is 1, not 5.",
       "That would be a 50% false positive rate."
     ],
-    "s": "https://www.microsoft.com/en-us/research/uploads/prod/2020/08/2017-08-KDDMetricInterpretationPitfalls.pdf",
+    "s": "https://www.microsoft.com/en-us/research/wp-content/uploads/2020/08/2017-08-KDDMetricInterpretationPitfalls.pdf",
     "from": [
       "analyst-interview:ana-st-05"
     ],
@@ -663,7 +663,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Rerunning until you get the result you want raises the chance of a false result, and the slowdown is still there."
     ],
-    "s": "https://www.microsoft.com/en-us/research/uploads/prod/2020/08/2017-08-KDDMetricInterpretationPitfalls.pdf",
+    "s": "https://www.microsoft.com/en-us/research/wp-content/uploads/2020/08/2017-08-KDDMetricInterpretationPitfalls.pdf",
     "from": [
       "analyst-interview:ana-st-06"
     ],

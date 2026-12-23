@@ -607,7 +607,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Review costs staff time and delays good customers, so the band is kept narrow.",
       "No such rule exists. The bands are a business choice."
     ],
-    "s": "https://docs.stripe.com/radar/risk-evaluation",
+    "s": "https://docs.stripe.com/radar/transaction-risk-prevention",
     "from": [
       "analyst-interview:ana-cr-03"
     ],
