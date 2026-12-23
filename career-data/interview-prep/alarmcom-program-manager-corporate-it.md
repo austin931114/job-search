@@ -122,9 +122,11 @@ In order of importance:
 - More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: scope and accurate project plans with business and technical experts.
 - More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: Agile, Scrum and Kanban are required; Kanban is covered here.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: you must build the KPIs, not only read them.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Jira and Confluence are required and UiPath is named, and none is in your CV; it explains Jira issues, workflows, JQL, filters and boards, and how to answer about a tool you have not used.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a project walk-through is reported across Alarm.com roles.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a behavioral loop with no coding.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why Alarm.com" was asked in the Product Manager reports.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the move from engineering into program management is the biggest gap; no reports either way on how hard they probe it.
+- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why Alarm.com" was asked in the Product Manager reports; the "why us" bullet above gives the company part.
 - Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how other employers run this loop, since Alarm.com has no report.
 - Less important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: executive communications and options.
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: executive dashboards.
@@ -132,21 +134,21 @@ In order of importance:
 - Less important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk`: Corporate IT runs the service desk; ITIL and change board terms.
 - Less important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: SaaS tools, contracts and renewals.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI for documentation, reporting and automation is a preferred skill.
-- Can skip: [Primavera P6 schedules](../../site/subject.html?id=p6) `p6`: a construction scheduling tool; the posting names Jira and Confluence instead.
+- Less important: [Primavera P6 schedules](../../site/subject.html?id=p6) `p6`: a construction scheduling tool that the posting does not name (it names Jira and Confluence); no reports either way.
 
 Missing from the site:
 - OKRs (objectives and key results): writing them and tying a team's work to them. Required by the posting; no page on the site mentions OKRs.
-- Jira and Confluence as program tools: boards, JQL filters and dashboards for status, Confluence pages for plans and decisions. Required by the posting; the site names Jira only in passing.
-- UiPath RPA: what a software robot can automate, where bots break, and how to pick a first process. Named in the posting; no page covers RPA.
+- Jira across a whole program: epics, links between issues in different projects to track dependencies, and one status view for several projects; and Confluence pages for plans and decisions. Required by the posting; `worktools` explains issues, workflows, JQL, filters and boards, and Confluence only as a support wiki.
+- UiPath RPA itself: what a software robot can automate, where bots break, and how to pick a first process. Named in the posting; `worktools` gives the way to answer about a tool you have not used, but no page covers RPA.
 - SOX IT general controls: change approval, separation of duties and access reviews in a public company, and how a SOC 2 or ISO 27001 audit changes a project plan. SOC 2 appears only as a security review question in `design-access`.
 - A business impact analysis for an infrastructure change: who depends on the system, the cost of an hour down, the outage window, RTO and RPO. `survive` explains RTO and RPO for AWS, but no page walks through a BIA.
-- Corporate IT KPIs: service desk SLA attainment, first contact resolution, ticket backlog age, and SaaS license use. `metrics` teaches metric definitions with sales and SaaS revenue examples.
+- Corporate IT KPIs: service desk SLA attainment, first contact resolution, ticket backlog age, and SaaS license use as a cost measure. `metrics` teaches metric definitions with sales and SaaS revenue examples, and license use appears only as a customer health signal in the customer success pages.
 
 ## Gaps and how to answer them (Less important)
 
 - No program manager title ([17]): "I have led delivery as technical lead and product owner of a 4-engineer team. I turned requirements into specs, assigned work and reviewed code. The title is new to me; the work is not."
 - No PMP or ScrumMaster certificate ([17]): say plainly that you hold none. If you are willing, add that you would earn one if the team relies on it.
-- Jira, Confluence and Scrum are not named in the CV ([17]): name the tools you really used to plan and track work, and say you would learn the team's Jira setup in the first weeks. Claim no more than you did.
+- Jira, Confluence and Scrum are not named in the CV ([17]), and neither is UiPath: name the tools you really used to plan and track work, explain how Jira tracks work (issues, workflows, filters, boards), and say you would learn the team's setup in the first weeks. Claim no more than you did.
 - No SOX, SOC 2 or ISO 27001 work ([17]): "I have not worked under those audits. I would expect audited changes to need an approval record, separation of duties and evidence, and I would learn your controls from the change process owners."
 - ITSM, change control and monitoring are partial ([17]): you ran logging and metrics on Kubernetes platforms, but no ITSM tool. Say so, and show how incident and change records would feed the KPIs.
 - Office 4 days a week in Tysons: the owner agreed to it before applying (tracker note). Keep the answer the same in every round.

@@ -103,33 +103,35 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 
 In order of importance:
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: the posting wants logs, data and code checked before any guess.
+- More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: FHIR resources, calls and errors, HL7 v2, and what to do when patient data turns up in a ticket or a log; the posting requires FHIR, HL7 or CCDA.
 - More important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: read a 401, a 403 or a 422 and its JSON body.
 - More important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: compare a FHIR call that works with one that fails.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: read-only queries that confirm the data state.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: stack traces, and Django or React code read with a co-pilot.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: escalations and knowledge base articles.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: clinicians need answers without jargon.
-- More important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual support rounds, since Canvas publishes none.
+- Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual support rounds, since Canvas publishes none.
 - Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SSO setup, account unlocks and permissions.
 - Less important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: updates on urgent clinical tickets.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a clinician who cannot work.
-- Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: developer questions on the FHIR API and the SDK.
+- Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: developer questions on the FHIR API and the SDK, and GraphQL errors that come back inside a 200 answer.
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer "have you used Sentry or Elastic?" honestly.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: co-pilot tracing, and asking for the rules first.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: healthcare questions past what you know.
 
 Missing from the site:
-- FHIR resources and searches (Patient, Encounter, Observation), and HL7 v2 and C-CDA basics: the posting requires FHIR, HL7 or CCDA, and no subject covers them.
-- Healthcare billing (RCM): claim submission, rejections and eligibility checks: required by the posting; no subject covers it.
-- ePrescribing, including EPCS, and lab order interfaces: where an order or a prescription can stop between the EMR and the outside system; named in the posting's how-to and onboarding work.
-- Sentry issues and Elastic ES|QL log queries: named in the posting; the site's log subjects use shell, journald and CloudWatch instead.
-- A Django request path (URL, view, ORM query) and a GraphQL query with its errors inside the response body: named in the posting; `code-read` covers reading code in general, and GraphQL has only a glossary entry.
+- C-CDA documents, the clinical summaries that EHRs exchange: the posting requires FHIR, HL7 or CCDA; `health` now covers FHIR and HL7 v2, but no subject covers C-CDA.
+- Healthcare billing (RCM) work: eligibility checks, and why a claim is rejected or denied. Required by the posting; `health` explains only what the 837 claim and the 835 remittance are.
+- ePrescribing, including EPCS, and lab order interfaces: where an order or a prescription can stop between the EMR and the outside system; named in the posting's how-to and onboarding work. `health` mentions lab results only as an HL7 v2 event.
+- Sentry issues and Elastic ES|QL log queries: named in the posting. `worktools` covers how to answer about a tool you have not used, and the log subjects use shell, journald and CloudWatch, but no subject explains these two tools.
+- A Django request path (URL, view, ORM query): named in the posting. `code-read` covers reading code in general, and `api` now covers GraphQL errors inside the response body, but no subject covers Django.
 
 ## Gaps and how to answer them (Less important)
 
-- Healthcare, clinical workflows and EMR (required; none in your CV; [3]): "Healthcare is new to me. I learned commercial real estate quickly at Proptimal, and I have studied how charting, prescribing and lab orders flow in an EMR." Say the second sentence only after you have.
-- FHIR, HL7 or CCDA (required; none; [3]): "I have not used FHIR at work. I use REST APIs and JSON every day, and FHIR is a REST API with standard resources, so its docs and error bodies read the same way."
-- Healthcare billing: RCM, claims, eligibility (required; none; [3]): "I have not worked in medical billing. I would learn the claim flow from your runbooks, and pass billing questions I cannot answer yet to the right person with the evidence attached."
-- Sentry and Elastic (partial; [3]): you used Kubernetes logging and metrics at Volvo Cars, not these tools. "Reading logs and errors at scale is familiar; Sentry and ES|QL are new tools, not a new skill."
+- Healthcare, clinical workflows and EMR (required; none in your CV; [3]): "Healthcare is new to me. I learned commercial real estate quickly at Proptimal, and I have studied how charting, prescribing and lab orders flow in an EMR." Say the second sentence only after you have. Start with `health`: what HIPAA covers, and what to do when patient data turns up in a ticket.
+- FHIR, HL7 or CCDA (required; none; [3]): "I have not used FHIR at work. I use REST APIs and JSON every day, and FHIR is a REST API with standard resources, so its docs and error bodies read the same way." Study `health` first: FHIR resources, the metadata call, and what a 401 or a 422 means.
+- Healthcare billing: RCM, claims, eligibility (required; none; [3]): "I have not worked in medical billing. I would learn the claim flow from your runbooks, and pass billing questions I cannot answer yet to the right person with the evidence attached." `health` explains the 837 claim and the 835 remittance.
+- Sentry and Elastic (partial; [3]): you used Kubernetes logging and metrics at Volvo Cars, not these tools. "Reading logs and errors at scale is familiar; Sentry and ES|QL are new tools, not a new skill." `worktools` shows how to frame that answer.
 - Many open issues at once (partial; [3]): you led a four-engineer team and assigned its work, but your CV names no ticket queue. Explain how you ranked that work, and do not call it a support queue.
 - Django and GraphQL (partial; [3]): React and Next.js yes, Django and GraphQL no. Say you read unfamiliar code with AI coding agents and confirm what you read by running it.
 
