@@ -1,0 +1,149 @@
+# Interview Intel: Adaption, GTM Engineer
+
+**URL:** https://jobs.ashbyhq.com/adaption/86d5de09-a990-4bbf-90df-ae8243d650a3
+**Legitimacy:** High Confidence
+**Report:** [093](../reports/093-adaption-2026-12-22.md)
+**Tracker:** #93, score 3.5/5, status Applied, applied 2026-12-22 (as of 2026-12-23; [2] [15])
+**Researched:** 2026-12-23
+**Sources:** 0 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 3 employer pages, 10 news and other (0 candidate reports in all, 0 of them from 2025 or 2026). A search of Glassdoor, Blind and Reddit on 2026-12-23 found only other companies with similar names. Of the news and other items, 7 were read as search summaries and 3 in full. Also 2 local files: the evaluation report and the tracker.
+**Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
+**Evidence strength:** Weak: there are no candidate reports at all and the postings list no interview steps, so every step and question below is inferred from the posting.
+
+## The 15-minute version (More important)
+
+- The evidence is the thinnest in this set: no candidate report exists for Adaption on Glassdoor, Blind or Reddit, and its postings describe no interview steps (searched 2026-12-23; [3]). Every round below is inferred from the posting [inferred from JD].
+- What decides it: proof that you build and ship. The postings say Adaption looks past the usual signs of experience and cares most about what you have built and the impact it had (as of 2026-12-23; [1] [3]). Bring one data pipeline and one agent that you can explain down to the tables and the checks.
+- The case to practice: score accounts from first-party signals (trial sign-ups, dataset uploads, AutoScientist runs) and third-party signals (funding, hiring of ML staff), route the best ones to a next step, and say how you would know within a week that the play works [inferred from JD].
+- The biggest gap: no GTM (go-to-market: how a company finds and wins customers), RevOps, Clay or CRM work, and no sales numbers, while the job is measured in meetings booked, pipeline created and hours saved (as of 2026-12-22; [1] [2]). Honest answer: say so, show that the engineering half is strong (Python, SQL, PostgreSQL, REST APIs, a tool-calling agent with human approval, an MCP server, Claude Code), and try Clay's free tier before any interview ([2]).
+- For "why us": AutoScientist launched on 2026-05-13 and was free for its first 30 days, so trial and product signals are likely the richest scoring input, and as the only open GTM posting you would build the sales data stack from the start (as of 2026-12-23; [9] [3]) [inferred from source 4 and source 9].
+
+## Interview steps, in order (More important)
+
+Typical: not reported. No source gives the number of rounds, a take-home, a paid trial or the time to offer (as of 2026-12-23; [3]). The application was an Ashby form with six basic fields and no essays (applied 2026-12-22; [2]).
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Application review | Ashby form; six basic fields, no essays | not reported | What you have built | [2]; [3] |
+| 2 | Intro call | not reported | A recruiter, a founder or a GTM lead | Motivation, pace, fit | none; [inferred from JD] |
+| 3 | Deep dive on what you built | not reported | not reported | Pipelines and agents you shipped | none; [inferred from JD] |
+| 4 | Practical exercise | not reported; perhaps an enrichment and scoring design, a small build in Python or Clay, or a live build with Claude Code | not reported | The GTM data stack and AI-native building | none; [inferred from JD]; see the model below |
+| 5 | Team and values talks, possibly an SF visit | not reported | The team; a founding hire at a small startup often meets the CEO | The How We Work values | none; [inferred from JD] |
+| 6 | References | not reported | not reported | not reported | none; [inferred from JD] |
+
+A model from another company, not Adaption: a GTM engineering posting at Ashby, the hiring software company, lists a 30-minute recruiter screen, a 60-minute hiring manager interview, a 45-minute GTM Challenge interview and a 75-minute virtual onsite (date not seen; search summary; [13]). It is a reasonable model for the practical round [inferred].
+
+## What each round tests, and how to prepare (More important)
+
+### Intro call (More important)
+- No reported questions exist for this employer (as of 2026-12-23).
+- Likely questions [inferred from JD]: why a founding GTM role after data and AI engineering; who buys Adaptive Data and AutoScientist, and how you would find them; how the hybrid setup with SF HQ visits and offsites works for you ([1]).
+- A strong answer ties your pipelines and agents to the posting's scorecard (meetings booked, pipeline created, hours saved) and says plainly that sales tooling is new. Pay is not posted (as of 2026-12-21; [1]); if the form asked for a number, give the same one (see the tracker note).
+
+### Deep dive on what you built (More important)
+- Likely questions [inferred from JD]: walk me through a pipeline you built end to end; how would you join CRM, product usage and enrichment data in Postgres and keep one source of truth?
+- A strong answer: one real build with its data model, its checks and its result, such as Spark ETL from OAuth REST APIs and the Great Expectations checks that cut validation time 50 percent ([2]). Show the moment a number looked wrong and how you caught it; the posting asks for exactly that instinct ([1]).
+
+### Practical: the GTM data stack (More important)
+- What the posting asks: own the GTM data layer (enrichment, signals, CRM and product data in one clean source of truth); scoring and routing; warm, event and signal-based plays from targeting to booked meetings; Clay or a similar tool, including waterfall enrichment (asking several data providers in turn until one has the fact); SQL plus Python or TypeScript, APIs, webhooks, and Supabase or Postgres (as of 2026-12-21; [1]).
+- Likely questions [inferred from JD]: explain waterfall enrichment, and how you control cost and data quality across providers; design an account score from first-party and third-party signals, and test that it works; instrument a play so you know within a week whether it works.
+- A strong answer draws the flow (sources, enrich, score, route, send, measure), names the one table that is the source of truth, keeps a holdout group for each play, and reports meetings booked, pipeline created and hours saved.
+
+### Practical: agents for sellers (More important)
+- What the posting asks: skills and agents that give sellers account research, call prep and follow-ups in minutes; building with Claude Code, agents and MCP servers every day; knowing when automation should step aside for a human (as of 2026-12-21; [1]).
+- Likely question [inferred from JD]: build or describe an agent that writes account research and call prep; how do you check that it is right, and when should a person take over?
+- A strong answer uses your tool-calling agent with human-in-the-loop approval and your MCP server and RAG work ([2]): a small test set of real accounts, checked by a person, before sellers rely on it.
+
+### Team and values talks (Less important)
+- Likely questions [inferred from JD]: a fast experiment that failed and what changed after it; a time you gave direct feedback; something you shipped yourself without being asked.
+- A strong answer is short, has a number, and ends with what you do differently now.
+
+## Values and the behavioral round (More important)
+
+- The values appear in every posting under How We Work, and there is no separate values page (posting as of 2026-12-21; the same text across the board read 2026-12-23; [1] [3]):
+  - Impact Over Activity: execute ideas instead of commenting from the sidelines; no one is too senior to test the build, clean the data or unblock a teammate.
+  - Vulnerable, Low-Ego Collaboration: challenge, support and push each other; bold, half-baked and unorthodox ideas are welcome; disagreements are shared directly, never through side channels.
+  - Celebrate Decisively: milestones are celebrated generously and publicly, with spot bonuses, team dinners, gifts and recognition.
+- The posting also names accountability, initiative, shared success, "low egos, high velocity, and extreme ownership", and building technology that benefits the many ([1]).
+- The style of the behavioral round is not reported.
+- Stories to have ready:
+  - [Agentic] Human-in-the-loop LLM agent at Proptimal: when automation should step aside for a person.
+  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: you noticed the number was wrong and fixed the cause.
+  - [Automation] Validation automation at Stampin' Up!: hours saved, with the number.
+  - [Leadership] Technical lead and product owner at Proptimal: ownership from spec to shipped.
+
+## Company facts (Less important)
+
+- (More important) What it sells: Adaption Labs, a San Francisco AI startup, sells Adaptive Data (improves datasets, fills gaps and generates data for new tasks, in 242 languages) and Adaptive Intelligence, whose flagship AutoScientist takes an objective, finds a training recipe, runs experiments and trains a model the customer owns; Adaptive Interfaces is a research hub. The site shows results for Medical, Enterprise, Technology and Finance but names no customers (site read 2026-12-23; [4]).
+- (More important) Founders and money: Sara Hooker, CEO, was VP of research and head of Cohere Labs at Cohere and a research scientist at Google; Sudip Roy, CTO, led inference at Cohere and worked at Google. The company was announced in October 2025 and raised a $50 million seed round led by Emergence Capital Partners, with Mozilla Ventures, Fifty Years, Threshold Ventures, Alpha Intelligence Capital, E14 Fund and Neo (2025-10-09 and 2026-02-04; [8] [5] [6]). No valuation was disclosed; a claimed $1 billion valuation and a claimed earlier round of $20 to $40 million are unconfirmed, so do not repeat them ([7] [14]).
+- (More important) The team: the GTM Engineer is the only GTM posting among 10 open roles (as of 2026-12-23; [3]). Earlier job-board listings showed a Founding GTM Lead and a Head of GTM for North America; neither was on the board on 2026-12-23, and whether they were filled is unknown ([11] [12]). So you may report to a GTM lead or to a founder; ask [inferred].
+- Name check: the Ashby board called adaption matches Adaption Labs (SF headquarters; offsites in London, Mexico City and New York); the posting itself does not use the word Labs (high confidence; [1] [3] [4] [5]).
+- How the technology works: "gradient-free" learning that changes model behavior at inference time without touching the core weights, for example by merging small adapters on the fly. The seed pays for AI researchers and engineers, and for designers of interfaces beyond the chat box (2026-02-04; [5]).
+- 2026 launches: AutoScientist on 2026-05-13, automated fine-tuning that tunes data and model together, built on Adaptive Data and free for its first 30 days; TechCrunch notes that the claimed gains come from in-house tests that are hard to compare ([9]). A conference directory lists Invent a Dataset on 2026-09-04 (search summary; [10]). No Adaption news from October to December 2026 was found.
+- Self-serve entry points: Adaptive Data connects to Hugging Face, Kaggle, Google Sheets, uploads and an API (site read 2026-12-23; [4]).
+- Other open roles include a Founding Growth Marketer, a Product and Content Marketer, research and engineering roles and a Head of Operations, many with secondary locations in the US, Canada, the UK, Europe, Latin America and India ([3]). Benefits named: an annual travel allowance called Adaption Passport, a weekly food allowance, medical coverage and team offsites (as of 2026-12-21; [1]).
+- Not found: headcount, revenue, named customers, who leads GTM, the reporting line and pay.
+
+## Five questions to ask (More important)
+
+1. AutoScientist launched in May 2026 with a free 30-day period. Which trial signals best predict a paying account today, and are they in a CRM yet? [the AutoScientist launch; [9]]
+2. The site shows results for Medical, Enterprise, Technology and Finance. Which segment and which buyer (ML lead, data team, CTO) comes first? [the website; [4]]
+3. Earlier listings showed a Founding GTM Lead and a Head of GTM. Who leads GTM now, and who would I report to? [the earlier listings; [11] [12]]
+4. What is in the GTM stack today (CRM, Clay, a warehouse, Supabase or Postgres), and what should work in my first 30 days? [the posting's stack; [1]]
+5. How will you judge this role at 90 days: meetings booked, pipeline created or hours saved? [the posting's scorecard; [1]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [GTM engineer](../../site/prepare.html?job=gtm)
+
+In order of importance:
+- More important: [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build) `gtm-build`: the core of the job: enrich, score, route and measure.
+- More important: [Walk me through your project](../../site/subject.html?id=project) `project`: Adaption cares most about what you built and its impact.
+- More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: one clean source of truth for every account.
+- More important: [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing`: route the right people to the right next step.
+- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents for sellers, and when a person must take over.
+- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: APIs and webhooks are named in the posting.
+- More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: meetings booked and pipeline created are the scorecard.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Claude Code, agents and MCP every day; the term MCP is explained here.
+- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why GTM after data and AI engineering.
+- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a founding hire often meets the CEO [inferred from JD].
+- Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a practical exercise is likely [inferred from JD].
+- Less important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: test each play against a holdout group.
+- Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: check account research before sellers use it.
+- Less important: [Data modeling](../../site/subject.html?id=model) `model`: clean data models are in the posting.
+- Less important: [Data quality](../../site/subject.html?id=quality) `quality`: notice when a number looks wrong.
+- Less important: [SQL](../../site/subject.html?id=sql) `sql`: SQL is required.
+- Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python or TypeScript on real account data.
+- Can skip: [The mock demo](../../site/subject.html?id=demo) `demo`: no source mentions a demo, and the job builds the tools rather than selling them.
+- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no source mentions a puzzle round.
+
+Missing from the site:
+- Clay itself: building a table, adding enrichment columns, running a waterfall across providers and keeping the credit cost down: gtm-build teaches the waterfall idea, but no subject teaches the tool, and the subject list has no match for Clay.
+- Building an MCP server or a Claude Code skill that gives sellers account research: ai-tools defines the term MCP and agents covers when to use an agent, but no subject shows how to build one; no match for MCP or Claude Code in the subject list.
+- Scoring accounts on first-party product use from a self-serve trial (dataset uploads, runs, sign-ups): gtm-build covers intent signals and lead scoring, but nothing covers product signals; no match for product-led, trial signal or product usage.
+
+## Gaps and how to answer them (Less important)
+
+- A GTM data stack built end to end (required; missing; [2]): "I have not built one for sales. I have built the parts for other uses: Spark ETL from OAuth REST APIs, a FastAPI backend, PostgreSQL, and data quality checks."
+- Clay and waterfall enrichment (required; missing; [2]): "I have not used Clay. I will learn it on the free tier first. The work underneath is API calls and data checks, which I already write in Python."
+- Measured in meetings booked and pipeline created (required; missing; [2]): "I have no sales numbers yet. I measure my work in results, such as validation time cut 50 percent, and I would set up the meeting and pipeline numbers first."
+- 2 to 5+ years in GTM engineering, growth engineering, RevOps or data engineering (required; partial; [1] [2]): "My years are in data engineering, which the posting lists."
+- Strong writer (required; partial; [2]): "I turn requirements into specs and present to executives."
+- Open questions, not gaps: pay is not posted, and the Hybrid label with SF HQ visits leaves travel unclear, so ask how often someone outside SF travels ([2] [3]).
+
+## Sources (Can skip)
+
+1. Adaption, "GTM Engineer" posting, Ashby, https://jobs.ashbyhq.com/adaption/86d5de09-a990-4bbf-90df-ae8243d650a3, published 2026-12-21; saved copy ../jds/093-2026-12-22_adaption_gtm-engineer.md (fetched 2026-12-22), read 2026-12-23. employer page
+2. Evaluation report 093, ../reports/093-adaption-2026-12-22.md, 2026-12-22, read 2026-12-23. local file
+3. Ashby public job board data for Adaption, https://api.ashbyhq.com/posting-api/job-board/adaption, postings dated 2026-11-10 to 2026-12-21, read 2026-12-23. employer page
+4. Adaption Labs website, https://www.adaptionlabs.ai/, undated, read 2026-12-23. employer page
+5. Fortune, "Former Cohere exec Sara Hooker has raised $50 million for her AI startup Adaption Labs", https://fortune.com/2026/02/04/adaption-labs-50-million-seed-funding-emergence-captial-sara-hooker-sudip-roy-ai-models-that-learn-on-the-fly/, 2026-02-04, read 2026-12-23. news
+6. Wilson Sonsini, "Wilson Sonsini Advises Adaption Labs on $50 Million Seed Funding", https://www.wsgr.com/print/v2/content/49063812/Wilson-Sonsini-Advises-Adaption-Labs-on-%2450-Million-Seed-Funding.pdf, 2026-02-04 per the summary, seen 2026-12-23 as a search summary. news and other (law firm note)
+7. Pulse 2.0, Adaption Labs seed round at a claimed $1 billion valuation, https://pulse2.com/adaption-labs-50-million-seed-funding/, February 2026, seen 2026-12-23 as a search summary; the valuation is unconfirmed. news
+8. BetaKit, "Ex-Cohere execs Sara Hooker and Sudip Roy unveil new AI startup", https://betakit.com/ex-cohere-execs-sara-hooker-and-sudip-roy-unveil-new-ai-startup, 2025-10-09, read 2026-12-23. news
+9. TechCrunch, "Adaption aims big with AutoScientist", https://techcrunch.com/2026/05/13/adaption-aims-big-with-autoscientist-an-ai-tool-that-helps-models-train-themselves/, 2026-05-13, read 2026-12-23. news
+10. AI Engineer, Adaption organization page, https://www.ai.engineer/orgs/adaption, date not seen, seen 2026-12-23 as a search summary. news and other (conference directory)
+11. Emergence Capital talent board, Adaption "Founding GTM Lead (North America)", https://talent.emcap.com/companies/adaption/jobs/86808753-founding-gtm-lead-north-america, date not seen, seen 2026-12-23 as a search summary. news and other (job listing)
+12. Jobgether, Adaption Labs "Head of GTM North America", https://jobgether.com/offer/6a5b9c0aac00a71a5a9b5bd4-head-of-gtm-north-america, date not seen, seen 2026-12-23 as a search summary. news and other (job listing)
+13. Ashby (the software company), GTM engineering listing with interview stages, https://jobs.foundationcapital.com/companies/ashby/jobs/73708432-gtm-engineering-and-systems-manager, date not seen, seen 2026-12-23 as a search summary; the summary did not say which Ashby GTM listing held the stage list. news and other (job listing at another employer)
+14. Dealroom, Adaption Labs profile, https://dealroom.co/companies/adaption-labs/, date not seen, seen 2026-12-23 as a search summary; the claim is unconfirmed. news and other (third-party profile)
+15. Tracker, ../data/applications.md, row 93 (Notes column), read 2026-12-23. local file

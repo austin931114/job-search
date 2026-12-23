@@ -1,0 +1,158 @@
+# Interview Intel: Canvas Medical, Technical Support Specialist
+
+**URL:** https://jobs.ashbyhq.com/canvas-medical/4e43e06d-0c63-41da-8a17-9d4a14df78ce
+**Legitimacy:** High Confidence
+**Report:** [101](../reports/101-canvas-medical-2026-12-22.md)
+**Tracker:** #101, score 4.2/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([3], [4])
+**Researched:** 2026-12-23
+**Sources:** 0 Glassdoor reviews (Glassdoor searched, read as search summaries: no Canvas Medical interview reviews), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 6 employer pages, 13 news and other (0 candidate reports in all, 0 of them from 2025 or 2026); plus 4 files in this repository
+**Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
+**Evidence strength:** Weak: Canvas publishes no interview steps and no candidate report exists for any Canvas Medical role, so every step and question here is inferred from the posting.
+
+## The 15-minute version (More important)
+
+- Evidence is thin. The posting lists no interview steps, the careers page has no process text, and no candidate report turned up for any Canvas Medical role (as of 2026-12-23; [1], [19], [21], [23]). Every step and question on this card is [inferred from JD]. Ask the recruiter for the steps, and whether AI tools are allowed in any exercise.
+- What will likely decide it: hands-on troubleshooting with the tools the posting names (Sentry, Elastic ES|QL, read-only SQL, REST and FHIR API responses), and writing that both clinicians and engineers can act on (as of 2026-12-22; [1]) [inferred from JD].
+- The one exercise to practice: one ticket from start to end, out loud. Read the symptom, query the logs, confirm the data with a read-only SQL query, read the stack trace, then write the escalation: steps to reproduce, expected and actual result, and the evidence [inferred from JD].
+- Biggest gap: healthcare. The posting requires EMR workflows, FHIR, HL7 or CCDA, and medical billing, and your CV shows none of them (as of 2026-12-22; [3]). Honest answer: "Healthcare is new to me. I learn a domain fast, as I did with commercial real estate at Proptimal." Add what you studied (FHIR resources, HL7 versus FHIR, EPCS, claims) only after you have studied it.
+- For "why us": Canvas Studio, in beta since 2026-05-21, lets clinicians and staff build EMR workflows that run as plugins, powered by Claude Code and the Canvas SDK ([5]). Your Python and AI coding agent work fits the plugin tickets that will bring. Canvas was also named 2026 Best in KLAS for Ambulatory Specialty EHR (as of 2026-02-04; [9], [10]).
+
+## Interview steps, in order (More important)
+
+Typical: about 3 to 5 talks after the application; time from application to offer not reported (as of 2026-12-23) [inferred from JD]. No candidate report covers any Canvas Medical role, so no step below is confirmed.
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Recruiter or talent screen | About 30 minutes; links come through Ashby, Canvas's applicant system | A recruiter | Background, why healthcare, remote setup, pay, start date | [inferred from JD]; [1] |
+| 2 | Hiring manager talk | Not reported | Likely the support lead | Ranking 10 to 20 open issues; writing for clinicians and developers | [inferred from JD]; [1] |
+| 3 | Troubleshooting exercise | Live or take-home: not reported | Not reported | A stack trace, a log query, read-only SQL, API status codes and JSON, an escalation write-up | [inferred from JD]; [1] |
+| 4 | Panel or team talks | Not reported | Engineering, customer success or implementation | Working with engineers; care for customers | [inferred from JD] |
+| 5 | Senior leader talk | Possible; not reported | A senior leader | Motivation and fit, as is common at a small company | [inferred from JD] |
+
+- The posting mentions no coding test, and the Ashby form asked only for name, email and resume (as of 2026-12-22; [1], [3]).
+- An older Canvas job board on Lever says Canvas may use AI tools to help screen applications, and that people make the final hiring decisions (search summary, page date unknown; [18]).
+
+## What each round tests, and how to prepare (More important)
+
+### Recruiter or talent screen (Less important)
+- What they probe: not reported. Likely your background, why healthcare, remote setup and start date [inferred from JD].
+- Pay: the form asked no pay question ([3]); the posted estimate is $80,000 to $100,000 a year plus equity (as of 2026-12-22; [1]).
+- Ask which steps follow, whether the exercise is live or take-home, and the rules on AI tools. The posting asks for stack tracing with an AI co-pilot, so AI may be allowed ([1]).
+
+### Hiring manager talk (More important)
+- What they probe: how you rank many open issues, how you write for two audiences, and how fast you learn a new field. The posting asks for 10 to 20 open issues at once, and 2+ years in technical support or a solutions builder role (as of 2026-12-22; [1]).
+- Likely questions [inferred from JD]:
+  - "Here are 15 open tickets. Put them in order." Patient care comes first: an ePrescribing or EPCS failure goes ahead of a report request.
+  - "Tell me about a bug you traced from the symptom to the root cause."
+  - "How would you learn our clinical workflows in your first month?"
+- A strong answer names its ranking rule (patient safety, then how many users are blocked, then deadlines), and tells [Data Accuracy] Lost rows in the Proptimal extraction pipeline as the root-cause story ([3]).
+
+### Troubleshooting exercise (More important)
+- What they probe: the posting's own 90-day bar. Use SQL, Sentry and Elastic with confidence, and write escalations that engineers can act on with no back-and-forth (as of 2026-12-22; [1]).
+- Canvas's support leader said support staff are more and more expected to work with APIs, SDKs, the application database and technical logs, and stressed good documentation (as of 2025-01-15; [17]).
+- Likely questions [inferred from JD]:
+  - "A clinic says a lab order never reached the lab. Walk me through it." Check the interface status and the logs, confirm the order rows with SQL, then escalate with the evidence.
+  - "A developer gets a 401, 403 or 422 from the FHIR API." Think authentication, then permissions or scopes, then payload validation.
+  - "Write the escalation for engineering": steps to reproduce, expected and actual result, the Sentry issue, the ES|QL query and the SQL rows.
+  - "A customer's plugin broke after an update." Likely now that Studio lets customers build plugins ([5]).
+  - Account work: unlock an account, set up SSO, change a permission.
+- A strong answer checks logs, data and code before it names a cause, in the order the posting describes ([1]). It says what each status code points to (401: who you are; 403: what you may do; 422: what you sent), and it ends with a written escalation. Your SQL, REST API and Python work (a FastAPI backend, ETL from OAuth REST APIs) is the base to cite ([3]).
+
+### Panel or senior leader talk (Less important)
+- Not reported. Engineers or implementation staff will likely check that you can work with them, and a leader will likely check motivation [inferred from JD].
+- Have one sentence on why healthcare, and one idea for the AI-assisted guidance flywheel the posting mentions ([1]).
+
+## Values and the behavioral round (Less important)
+
+- Stated values: none published. The careers page has no values, process or remote-policy text (as of 2026-12-23; [21]). Value names seen in one search summary could not be traced to any Canvas page (the listing returned 404), so this card leaves them out ([20]).
+- Mission: "give care teams superpowers with software" (as of 2026-12-22; [1]). Glassdoor's overview puts it as better human health through clinicians and developers working together (search summary, as of 2026-12-23; [19]).
+- What the posting asks of you: debug systematically, turn technical detail into clear and caring words, be comfortable saying you do not know yet and then work it out, and care about healthcare (as of 2026-12-22; [1]).
+- Canvas's support leader named high standards, empathy, curiosity, collaboration, continuous improvement and documentation (as of 2025-01-15; [17]).
+- Round style: not reported, and no sign of a separate values round (as of 2026-12-23).
+- Stories to have ready:
+  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: systematic debugging from symptom to cause.
+  - [Efficiency] Support processing time at Volvo Cars: you know a support queue from the inside.
+  - [Community] Guiding the Aden/Hive open-source project: helping developers who build on a platform.
+  - [Leadership] Technical lead and product owner at Proptimal: many open items at once, and requests turned into clear specs.
+
+## Company facts (Less important; the first three bullets More important)
+
+- (More important) What it sells: an EMR platform built for healthcare automation, with tools for developers and clinicians (as of 2026-12-22; [1]). It is certified EHR technology (CEHRT), was established in 2015, and its CEO is Adam Farren (as of 2026-05-21; [5]). Customers range from telehealth startups to complex multi-site operations ([1]), for example primary care, psychiatry and weight-loss clinics, across the major outpatient specialties (as of 2026-05-21; [5]).
+- (More important) The team: Support sits in Operations / Customer Success. Tickets arrive from Slack, email and web forms, and the posting names Sentry, Elastic ES|QL, SQL, Django, React/TypeScript and GraphQL (as of 2026-12-22; [1]). The help center runs on Pylon, a support tool (as of 2026-12-23; [16]).
+- (More important) News from 2025 and 2026: Hyperscribe, an open source AI copilot that turns ambient audio into clinical notes and orders, launched in March 2025 ([7], [8]). Canvas was named 2026 Best in KLAS for Ambulatory Specialty EHR in February 2026, and its release credits the platform's flexibility, ease of implementation and support (search summary; [9], [10]). Canvas Studio entered beta at the Canvas BUILD Summit in San Francisco on 2026-05-21, and Canvas publishes open source reference plugins ([5], [6]).
+- Funding: a $17M Series A with an Anthem partnership in 2021 ([13]) and a $24M Series B led by M13 on 2022-07-14 ([12]) [older sources, facts unchanged]; about $44M in all, per CB Insights (as of 2026-12-23; [14]). A PitchBook entry lists a Route 66 Ventures deal dated 2026-04-01 with no amount; unconfirmed ([15]). No 2025 round was found.
+- A 2025 KLAS report on Canvas is titled around customization and workflows (title only; [11]).
+- No 2025 or 2026 leadership change and no layoffs were found in the searches run (as of 2026-12-23). Headcount, revenue and customer count: not reported; the one company profile found describes a different company ([22]).
+- Competitors and market context: not reported.
+
+## Five questions to ask (More important)
+
+1. "Canvas Studio went into beta in May, with plugins built on Claude Code and the SDK. How much of the queue is about customer-built plugins now, and does Support debug them?" [Studio beta, 2026-05-21; [5]]
+2. "Do tickets about Hyperscribe's AI-written notes and orders come to this team? How are clinical-safety issues escalated?" [Hyperscribe launch, March 2025; [7]]
+3. "Tickets come from Slack, email and web forms, and your help center runs on Pylon. How are tickets routed and ranked, and is there any after-hours cover?" [the posting and the help center; [1], [16]]
+4. "In the first month, what access does a new specialist get: read-only SQL on which databases, which Sentry projects, which Elastic indexes?" [the tools in the posting; [1]]
+5. "The posting mentions an AI-assisted flywheel for guidance. What exists today, and what would you want built in the first 90 days?" [the posting; [1]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Support engineer at a software company](../../site/prepare.html?job=support)
+
+In order of importance:
+- More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: the posting wants logs, data and code checked before any guess.
+- More important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: read a 401, a 403 or a 422 and its JSON body.
+- More important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: compare a FHIR call that works with one that fails.
+- More important: [SQL](../../site/subject.html?id=sql) `sql`: read-only queries that confirm the data state.
+- More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: stack traces, and Django or React code read with a co-pilot.
+- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: escalations and knowledge base articles.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: clinicians need answers without jargon.
+- More important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual support rounds, since Canvas publishes none.
+- Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SSO setup, account unlocks and permissions.
+- Less important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: updates on urgent clinical tickets.
+- Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a clinician who cannot work.
+- Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: developer questions on the FHIR API and the SDK.
+- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: co-pilot tracing, and asking for the rules first.
+- Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: healthcare questions past what you know.
+
+Missing from the site:
+- FHIR resources and searches (Patient, Encounter, Observation), and HL7 v2 and C-CDA basics: the posting requires FHIR, HL7 or CCDA, and no subject covers them.
+- Healthcare billing (RCM): claim submission, rejections and eligibility checks: required by the posting; no subject covers it.
+- ePrescribing, including EPCS, and lab order interfaces: where an order or a prescription can stop between the EMR and the outside system; named in the posting's how-to and onboarding work.
+- Sentry issues and Elastic ES|QL log queries: named in the posting; the site's log subjects use shell, journald and CloudWatch instead.
+- A Django request path (URL, view, ORM query) and a GraphQL query with its errors inside the response body: named in the posting; `code-read` covers reading code in general, and GraphQL has only a glossary entry.
+
+## Gaps and how to answer them (Less important)
+
+- Healthcare, clinical workflows and EMR (required; none in your CV; [3]): "Healthcare is new to me. I learned commercial real estate quickly at Proptimal, and I have studied how charting, prescribing and lab orders flow in an EMR." Say the second sentence only after you have.
+- FHIR, HL7 or CCDA (required; none; [3]): "I have not used FHIR at work. I use REST APIs and JSON every day, and FHIR is a REST API with standard resources, so its docs and error bodies read the same way."
+- Healthcare billing: RCM, claims, eligibility (required; none; [3]): "I have not worked in medical billing. I would learn the claim flow from your runbooks, and pass billing questions I cannot answer yet to the right person with the evidence attached."
+- Sentry and Elastic (partial; [3]): you used Kubernetes logging and metrics at Volvo Cars, not these tools. "Reading logs and errors at scale is familiar; Sentry and ES|QL are new tools, not a new skill."
+- Many open issues at once (partial; [3]): you led a four-engineer team and assigned its work, but your CV names no ticket queue. Explain how you ranked that work, and do not call it a support queue.
+- Django and GraphQL (partial; [3]): React and Next.js yes, Django and GraphQL no. Say you read unfamiliar code with AI coding agents and confirm what you read by running it.
+
+## Sources (Can skip)
+
+Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md (researched 2026-12-23). Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so anything from Glassdoor rests on search-result text.
+
+1. Canvas Medical, "Technical Support Specialist" (Ashby posting), https://jobs.ashbyhq.com/canvas-medical/4e43e06d-0c63-41da-8a17-9d4a14df78ce, posted 2026-12-22, read 2026-12-23 through the saved copy in [2]. employer page
+2. Repository file: career-data/jds/101-2026-12-22_canvas-medical_technical-support-specialist.md (saved copy of [1], fetched 2026-12-22 from Ashby's public job API), read 2026-12-23.
+3. Repository file: career-data/reports/101-canvas-medical-2026-12-22.md (evaluation report, 2026-12-22), read 2026-12-23.
+4. Repository file: career-data/data/applications.md, row 101 (tracker), read 2026-12-23.
+5. Canvas Medical, "Canvas Medical launches Studio", https://www.canvasmedical.com/articles/canvas-medical-launches-studio-to-enable-clinician, 2026-05-21, read 2026-12-23. employer page
+6. Fierce Healthcare, "Canvas Medical unveils Canvas Studio", https://www.fiercehealthcare.com/ai-and-machine-learning/canvas-medical-unveils-canvas-studio-customizable-emr-workflow-tool, 2026, search-result text only, seen 2026-12-23. news
+7. Fierce Healthcare, "EMR company Canvas Medical launches Hyperscribe", https://www.fiercehealthcare.com/ai-and-machine-learning/emr-company-canvas-medical-launches-hyperscribe-open-source-ai-copilot, March 2025, search-result text only, seen 2026-12-23. news
+8. HIT Consultant, "Canvas Medical launches Hyperscribe", https://hitconsultant.net/2025/03/19/canvas-medical-launches-hyperscribe-an-open-source-ai-copilot-for-clinicians, 2025-03-19, search-result text only, seen 2026-12-23. news
+9. PR Newswire, "Canvas Medical named 2026 Best in KLAS for Ambulatory Specialty EHR", https://www.prnewswire.com/news-releases/canvas-medical-named-2026-best-in-klas-for-ambulatory-specialty-ehr-302679118.html, February 2026, search-result text only, seen 2026-12-23. employer page (press release)
+10. HIT Consultant, "2026 Best in KLAS winners: full list", https://hitconsultant.net/2026/02/04/2026-best-in-klas-winners-full-list-software-services/, 2026-02-04, search-result text only, seen 2026-12-23. news
+11. KLAS Research, "Canvas Medical EMR Platform 2025: Bridging Workflow Gaps Through Customization and Robust Workflows", https://klasresearch.com/report/canvas-medical-emr-platform-2025-bridging-workflow-gaps-through-customization-and-robust-workflows/3834, 2025, title only, seen 2026-12-23. news and other
+12. TechCrunch, "Canvas Medical raises a $24 million Series B", https://techcrunch.com/2022/07/14/canvas-medical-the-tesla-of-emrs-raises-a-24-million-series-b-round, 2022-07-14, search-result text only, seen 2026-12-23. news
+13. Fierce Healthcare, "EHR startup Canvas Medical lands $17M series A and new partnership with Anthem", https://www.fiercehealthcare.com/tech/ehr-startup-canvas-medical-lands-17m-series-a-and-new-partnership-anthem, 2021, search-result title only, seen 2026-12-23. news
+14. CB Insights, Canvas Medical financials, https://www.cbinsights.com/company/canvas-medical/financials, search-result text only, seen 2026-12-23. news and other (aggregator)
+15. PitchBook, Route 66 Ventures investor profile, https://pitchbook.com/profiles/investor/64496-80, search-result text only, seen 2026-12-23. news and other (aggregator)
+16. Canvas Medical help center on Pylon (an article address seen in search results), https://canvas-medical.help.usepylon.com/articles/7194215286-canvas-patient-safety-scale, seen 2026-12-23. employer page
+17. Pylon blog, "Spotlights" article on Canvas Medical's support leader, listed at https://usepylon.com/blog, 2025-01-15, read 2026-12-23 (the article's own address is left out because it holds the person's name). news and other (vendor blog)
+18. Canvas Medical job board on Lever (older board), https://jobs.lever.co/canvasmedical, page date unknown, search-result text only, seen 2026-12-23. employer page
+19. Glassdoor, Canvas Medical overview, https://www.glassdoor.com/Overview/-EI_IE2878430.htm, search-result text only, seen 2026-12-23. news and other (third party)
+20. Built In, Canvas Medical "Full-stack Software Engineer" listing, https://builtin.com/job/full-stack-software-engineer/2040812, returned 404 on 2026-12-23; seen only in search-result text. news and other (third party)
+21. Canvas Medical, careers page, https://www.canvasmedical.com/careers, read 2026-12-23. employer page
+22. Built In, "Canvas Medical" company profile, https://builtin.com/company/canvas-medical, read 2026-12-23; its text describes a different company, so its numbers are not used. news and other (third party)
+23. Repository file: research_notes/Support infra prep verification/web-api.md (report counts for Canvas Medical, 2026-12-22), cited by the research notes.

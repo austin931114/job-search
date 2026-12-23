@@ -491,7 +491,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "budget alerts"
     ],
     "short": "A Cost Management setting that sends alerts when actual or forecasted spending passes thresholds you set.",
-    "more": "Budgets never stop resources or consumption. Cost data typically arrives within 8 to 24 hours and budgets are evaluated every 24 hours. At subscription and resource group scope a budget can call an action group to run automation.",
+    "more": "Budgets never stop resources or consumption on their own. Cost data typically arrives within 8 to 24 hours (up to 72 hours on pay-as-you-go accounts, checked 2026-12-23) and budgets are evaluated every 24 hours. At subscription and resource group scope a budget can call an action group to run automation, such as a runbook that stops VMs.",
     "ex": "A $2,000 monthly budget with actual alerts at 50% and 80% and a forecasted alert at 100%, calling ag-finops.",
     "vs": "Azure Advisor gives recommendations to reduce spending; a budget only watches totals against a limit.",
     "test": "State plainly that a budget is a notification, not a spending cap, and that alerts lag real spending.",

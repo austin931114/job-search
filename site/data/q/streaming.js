@@ -176,11 +176,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A scalar Python UDF serializes rows with pickle between the JVM and the Python worker and runs one row at a time, which is a known bottleneck on large inputs. A pandas UDF moves data with Apache Arrow and runs on blocks as pandas Series, so the math is vectorized. An Arrow-optimized UDF (`useArrow=True`) also speeds the transfer while still calling the function per row.",
+    "e": "A plain Python UDF calls your function once per row, which is a known bottleneck on large inputs. Older Spark versions also pickled every row between the JVM and the Python worker. Since Spark 4.2, plain Python UDFs move data with Apache Arrow by default (checked 2026-12-23 in the Spark 4.3.0 docs), but the call per row remains. A pandas UDF also uses Arrow and runs on whole blocks as pandas Series, so the math is vectorized.",
     "w": [
       "",
-      "There is no shuffle here, and the cost is per-row serialization, not partition count.",
-      "Cached data still crosses from the JVM to Python row by row for the UDF.",
+      "There is no shuffle here, and the cost is the Python call per row, not the partition count.",
+      "Cached data still goes to the Python worker and through the function one row at a time.",
       "This pulls 2 billion rows into one process and removes all parallelism."
     ],
     "s": "https://spark.apache.org/docs/latest/api/python/user_guide/udfandudtf.html",

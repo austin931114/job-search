@@ -1,0 +1,169 @@
+# Interview Intel: Alarm.com, Program Manager, Corporate IT
+
+**URL:** https://job-boards.greenhouse.io/alarmcom/jobs/8967031002
+**Legitimacy:** High Confidence
+**Report:** [069](../reports/069-alarmcom-2026-12-22.md)
+**Tracker:** #69, score 3.9/5, status Applied (as of 2026-12-23); applied 2026-12-22 in the owner-approved no-cap batch of that day
+**Researched:** 2026-12-23
+**Sources:** 6 Glassdoor reviews (of about 19 seen for Alarm.com) plus the Glassdoor summary page, 0 Blind posts (not searched directly), 0 Reddit threads (2 searches), 0 LeetCode Discuss posts, 1 other candidate report page (Indeed's summary), 6 employer pages, 4 news and other (7 candidate report sources in all, 2 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor and Indeed blocked full reading on 2026-12-23.
+**Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
+**Evidence strength:** Weak: no candidate report exists for this job or for any program, project or IT role at Alarm.com; the steps come from two Product Manager reports (2023, and 2025 with no detail) and company-wide summaries, all read as search summaries.
+
+Same employer, other card: [Alarm.com, DevOps Engineer (JR106244)](alarmcom-devops-engineer.md), applied the same day.
+
+## The 15-minute version (More important)
+
+- The evidence is thin. Nobody has reported an interview for this job or for any program, project or IT role at Alarm.com (as of 2026-12-23; [10]). The nearest family, Product Manager in Tysons, had a recruiter call and then two interviews with product leaders, about 4 weeks in all (2023 report; [11]) [candidate reports only]. Everything below about round content is inferred from the posting.
+- What decides it: delivery stories, not code. Expect a behavioral, delivery-focused loop with no coding test, about running Azure and SaaS projects, building KPI reports, risk analysis and AI automation [inferred from JD]. Bring four stories: one delivery, one reporting or KPI, one risk or change control, one AI automation.
+- The one thing to practice: a 5-minute walk-through of how you would track several Corporate IT projects at once: a Jira board, a RAID log (risks, assumptions, issues, dependencies) and a one-page weekly executive update with a few KPIs [inferred from JD].
+- Biggest gap: no program manager title, no PMP or ScrumMaster certificate, and no Jira or Confluence in the CV (as of 2026-12-22; [17]). Honest answer: "I have run delivery as technical lead and product owner of a 4-engineer team: requirements into specs, assigning work, reviewing code, reporting to stakeholders. I have not held the program manager title, and this job is the step I want to make."
+- Why us: Alarm.com keeps buying companies and runs them on their own at first, with platform links planned later; CellGate, bought on 2026-10-30, will run that way, like OpenEye and CHeKT ([5]). On 2026-11-05 it raised its 2026 SaaS and license revenue guidance to about $756M ([4]). Corporate IT programs sit inside that growth.
+- The office rule, 4 days a week in Tysons, is stated in the posting and in the 10-K ([1], [3]), so expect it in the recruiter screen [inferred from JD]. The application already said Yes to it (tracker note).
+
+## Interview steps, in order (More important)
+
+Typical: about 3 steps after the application (a recruiter call, then two interviews with leaders) and about 4 weeks in all, from one Product Manager report from October 2023 ([11]) [candidate reports only]; no newer report shows the steps. Company-wide: Indeed says the process usually takes about two weeks ([16]), Glassdoor's Software Engineer page gives an average of 29 days ([10]), and single reports say 3 to 5 weeks ([15]) [candidate reports only]. The likely loop for this job: a 30-minute recruiter screen, the hiring manager from Cloud Operations & IT Program Management, then a panel or onsite in Tysons with Corporate IT leads and peer program managers [inferred from JD].
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Recruiter screen | A call, about 30 minutes [inferred from JD] | A recruiter | Background, why Alarm.com, the office rule, pay | [11] Product Manager family, 2023 [candidate reports only]; office rule [1] [3] |
+| 2 | Online test | Not reported for any program, project or IT role; HackerRank appears only in engineering loops | None | Probably none: the posting names no test [inferred from JD] | [10] [candidate reports only] |
+| 3 | Hiring manager interview | Not reported; video or in person | Likely a leader of Cloud Operations & IT Program Management [inferred from JD] | Delivery, reporting, Azure and SaaS projects | [11] two interviews with product leaders, 2023 [candidate reports only] |
+| 4 | Take-home | Not reported | | | none found |
+| 5 | Panel or final round | Possibly onsite in Tysons, maybe with a short planning or reporting presentation (a presentation step is in 11% of company-wide reports) | Corporate IT leads and peer program managers [inferred from JD] | Risk and impact analysis, change control, AI automation | [10] stage mix [candidate reports only]; [1] |
+
+Company-wide stage mix, from Glassdoor's summary of 65 Software Engineer interviews: phone interview 30%, one-on-one 24%, skills test 13%, presentation 11% (seen 2026-12-23; [10]) [candidate reports only].
+
+## What each round tests, and how to prepare (More important)
+
+### Recruiter screen (More important)
+- What they probe: in the nearest family (Product Manager), why product management, why Alarm.com and your experience (2023; [11]) [candidate reports only]. Expect the office rule and pay [inferred from JD].
+- Likely questions [inferred from JD]: why move from engineering into program management; why Corporate IT; are you fine with the office 4 days a week.
+- A strong answer shows:
+  - A one-minute story: an engineer who built an Azure platform with Terraform, led a 4-engineer team as technical lead and product owner, built KPI dashboards, and cut support processing time 90% with a GPT-based classifier ([17]); now you want to run the programs, not only build the parts.
+  - Pay: give the same number you gave on the form (see the tracker note).
+
+### Online test (Less important)
+- Not reported for any program, project or IT role. HackerRank tests appear only in Alarm.com engineering loops ([10]) [candidate reports only], and the posting names no test ([1]). No reports either way: ask the recruiter.
+
+### Hiring manager interview (More important)
+- What they probe: the required items in the posting: leading complex cross-functional initiatives, Agile/Scrum, Kanban, OKRs, Jira and Confluence, building reports and metrics yourself, and clear updates on short notice (as of 2026-12-22; [1]).
+- Questions reported across Alarm.com roles: walk through a recent or past project, and describe a difficult obstacle on a project ([16], [14]) [candidate reports only].
+- Likely questions [inferred from JD]:
+  - A complex cross-functional project you led from scope to delivery: how you planned it, tracked it and reported status.
+  - How you would set up executive and operational reporting for several Corporate IT projects at once, and which KPIs you would pick for a service desk or a SaaS rollout.
+  - Priorities shift mid-quarter: how you decide, and how you tell stakeholders.
+  - Agile, Scrum, Kanban and OKRs: when you would use each, and how you run a program review.
+- A strong answer shows:
+  - A plan with owners, dates and a critical path, and a status report a director reads in one minute, told through your technical lead and product owner work ([17]).
+  - That you build the numbers yourself: KPI dashboards, and your work as a BI engineer ([17]).
+  - Honesty about tools: name the planning tools you really used, and do not claim Jira or Confluence if you have not used them.
+
+### Take-home (Less important)
+- Not reported. No source mentions one for any non-engineering role at Alarm.com.
+
+### Panel or final round (More important)
+- What they probe: the posting asks for risk assessments and business impact analyses on all medium and large infrastructure initiatives, change control, and process improvement with AI and automation ([1]). A short presentation is possible, since a presentation step is in 11% of company-wide reports ([10]) [candidate reports only].
+- Reported: a Technical Account Manager candidate was asked about regulations in the security industry (date not shown; [11]) [candidate reports only].
+- Likely questions [inferred from JD]:
+  - Walk through a risk assessment and business impact analysis for an infrastructure change, such as an Azure migration or a corporate network cutover.
+  - Change control in an audited company (SOX, SOC 2): what changes in a project plan?
+  - An example of AI or automation that removed manual work, and what you would automate first here (UiPath bots, AI tools for status reports).
+- A strong answer shows:
+  - A risk list with likelihood, impact, owner and a way back for each cutover, and the business impact in hours of downtime and who is affected.
+  - A measured AI result: the classifier that cut support processing time 90% ([17]), told with how you checked its answers.
+
+## Values and the behavioral round (More important)
+
+- Alarm.com's postings name "Keep It Fun" as a core value, described as a strong sense of community, and say employees work in the office 4 days a week (as of 2026-12-22; [1]).
+- The careers page uses three themes (solve problems that matter, make your mark, grow with the best) and describes a people-first culture and the Alarm.com Impactful Manager Program (AIM) for leaders. It lists no formal values and no hiring steps (as of 2026-12-23; [2]).
+- The posting says the company hires only the best, expects new hires to have impact quickly, and offers direct work with executives (as of 2026-12-22; [1]). The FY2025 10-K grounds conduct in integrity and ethical decision-making (filed February 2026; [3]).
+- Style: reports across roles describe mostly resume and behavioral questions plus a project discussion, and none names a fixed framework such as STAR ([13]) [candidate reports only]. Use short STAR answers anyway.
+- Stories to have ready (headings from story-bank.md):
+  - [Leadership] Technical lead and product owner at Proptimal: cross-functional delivery from requirements to release.
+  - [Reporting] KPI dashboards for Aden: building the reports and metrics yourself.
+  - [Efficiency] Support processing time at Volvo Cars: AI that removed manual work, with a number.
+  - [Capacity] Platform capacity at Volvo Cars: infrastructure and capacity planning, a preferred skill ([1]).
+  - Not in the bank yet: a risk or change-control story (a change you planned with a way back). Build it from real work only.
+
+## Company facts (Less important; the first three bullets More important)
+
+- (More important) What it sells, and to whom: a cloud platform for connected properties (security, video, access control, automation, energy management) for homes, multifamily buildings, small businesses, large commercial sites and energy markets. It sells mainly through service provider partners, who resell it and pay monthly fees; partner contracts usually run one year. ADT made up more than 15% and at most 20% of revenue in each of 2023, 2024 and 2025. More than 170 million connected devices; 365 billion data points processed in 2025. 2,058 full-time staff, 1,150 of them (about 56%) in research and development; headquarters in Tysons, Virginia; two redundant network operations centers, in Phoenix and Ashburn (as of 2025-12-31; [3]). Traded on Nasdaq as ALRM (as of 2026-12-22; [1]).
+- (More important) The team: the Cloud Operations & IT Program Management team plans and runs large cross-functional initiatives. This job supports Corporate IT, which runs the company-wide SaaS tools, audio and video technology, the IT Service Desk, corporate networking, systems infrastructure and custom software. Named project areas: Azure IT infrastructure, the Atlassian suite, UiPath RPA, Salesforce and other SaaS. The job mixes program, project and product management and will help scale the Program Management team. Base $90,000 to $115,000; requisition JR106296; posted 2026-12-09 (as of 2026-12-22; [1]). No public team size or named leaders found (as of 2026-12-23).
+- (More important) Recent news, 2025 and 2026:
+  - Q3 2026 (released 2026-11-05): SaaS and license revenue $191.2M, up 9.0%; total revenue $279.4M, up 9.0%; GAAP net income $34.3M. 2026 guidance raised to SaaS and license revenue of $756.1M to $756.3M and total revenue of $1.1011B to $1.1113B ([4]).
+  - FY2025 (released 2026-02-19): SaaS and license revenue $689.4M, up 9.2%; total revenue $1.0112B ([6], search summary only).
+  - Acquisitions: 81% of CHeKT (remote video monitoring) on 2025-02-10; through EnergyHub, Bridge to Renewables on 2025-08-15 and the assets of Resideo Grid Services on 2025-11-21; a 20.3% stake in Pronet, a Turkish alarm company, for $30.1M on 2025-11-20 ([3]). CellGate (cellular gate access and video intercoms) on 2026-10-30 for $61.7M cash at closing, plus a $6.0M holdback and an earn-out of up to $4.3M ([5], search summary only; the deal is confirmed in [4]).
+  - Products in Q3 2026: a battery video doorbell, two indoor cameras and AI Video Clip Summaries, which describe recorded video in plain language ([4]).
+  - Leadership: CEO Steve Trundle bought shares on 2025-11-18 ([8], search summary only); the longtime CFO retired in 2025 and Kevin Bradley was named CFO ([7], search summary only). No CEO change found.
+  - Layoffs: none found for 2025 or 2026; a tracker lists one employee-reported layoff in October 2024 ([9], search summary only).
+- (Less important) For "why us": a company that buys businesses and runs them on their own at first will need IT integration later (identity, SaaS licenses, networks), which is Corporate IT program work [inferred from JD and the filings].
+
+## Five questions to ask (More important)
+
+1. The posting lists Azure infrastructure next to Atlassian, UiPath and Salesforce work and says the job will help scale the Program Management team. Which two initiatives would I own first, how many program managers are there now, and what would success look like after six months? [named project areas; [1]]
+2. You want someone to set up executive and operational reporting and departmental KPIs. What reporting exists today, and where does the data live: Jira, an ITSM tool or spreadsheets? [reporting duty; [1]]
+3. Is UiPath already running bots in production, and which manual process is the top candidate for AI or automation? [AI and automation duty; [1]]
+4. CellGate will run on its own for now, like OpenEye and CHeKT. Does Corporate IT own the IT side of acquired companies (identity, SaaS licenses, networks), and how is that planned? [CellGate deal, 2026-10-30; [5]]
+5. The posting names SOX, SOC 2 and ISO 27001. How do audit and change-control rules shape how Corporate IT projects are approved and released? [preferred qualifications; [1]; public company; [3]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Program or project manager](../../site/prepare.html?job=pm)
+
+In order of importance:
+- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: executive and operational reporting and program reviews are core duties.
+- More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: risk assessments on every medium and large initiative; it also covers the RAID log.
+- More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: scope and accurate project plans with business and technical experts.
+- More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: Agile, Scrum and Kanban are required; Kanban is covered here.
+- More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: you must build the KPIs, not only read them.
+- More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a project walk-through is reported across Alarm.com roles.
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a behavioral loop with no coding.
+- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why Alarm.com" was asked in the Product Manager reports.
+- Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how other employers run this loop, since Alarm.com has no report.
+- Less important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: executive communications and options.
+- Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: executive dashboards.
+- Less important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure IT infrastructure projects.
+- Less important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk`: Corporate IT runs the service desk; ITIL and change board terms.
+- Less important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: SaaS tools, contracts and renewals.
+- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI for documentation, reporting and automation is a preferred skill.
+- Can skip: [Primavera P6 schedules](../../site/subject.html?id=p6) `p6`: a construction scheduling tool; the posting names Jira and Confluence instead.
+
+Missing from the site:
+- OKRs (objectives and key results): writing them and tying a team's work to them. Required by the posting; no page on the site mentions OKRs.
+- Jira and Confluence as program tools: boards, JQL filters and dashboards for status, Confluence pages for plans and decisions. Required by the posting; the site names Jira only in passing.
+- UiPath RPA: what a software robot can automate, where bots break, and how to pick a first process. Named in the posting; no page covers RPA.
+- SOX IT general controls: change approval, separation of duties and access reviews in a public company, and how a SOC 2 or ISO 27001 audit changes a project plan. SOC 2 appears only as a security review question in `design-access`.
+- A business impact analysis for an infrastructure change: who depends on the system, the cost of an hour down, the outage window, RTO and RPO. `survive` explains RTO and RPO for AWS, but no page walks through a BIA.
+- Corporate IT KPIs: service desk SLA attainment, first contact resolution, ticket backlog age, and SaaS license use. `metrics` teaches metric definitions with sales and SaaS revenue examples.
+
+## Gaps and how to answer them (Less important)
+
+- No program manager title ([17]): "I have led delivery as technical lead and product owner of a 4-engineer team. I turned requirements into specs, assigned work and reviewed code. The title is new to me; the work is not."
+- No PMP or ScrumMaster certificate ([17]): say plainly that you hold none. If you are willing, add that you would earn one if the team relies on it.
+- Jira, Confluence and Scrum are not named in the CV ([17]): name the tools you really used to plan and track work, and say you would learn the team's Jira setup in the first weeks. Claim no more than you did.
+- No SOX, SOC 2 or ISO 27001 work ([17]): "I have not worked under those audits. I would expect audited changes to need an approval record, separation of duties and evidence, and I would learn your controls from the change process owners."
+- ITSM, change control and monitoring are partial ([17]): you ran logging and metrics on Kubernetes platforms, but no ITSM tool. Say so, and show how incident and change records would feed the KPIs.
+- Office 4 days a week in Tysons: the application said Yes (tracker note). Keep the answer the same in every round.
+
+## Sources (Can skip)
+
+1. Alarm.com on Greenhouse, "Program Manager, Corporate IT" (JR106296), https://job-boards.greenhouse.io/alarmcom/jobs/8967031002, posted 2026-12-09, fetched 2026-12-22 (saved copy: career-data/jds/069-2026-12-22_alarmcom_program-manager-corporate-it.md). Employer page.
+2. Alarm.com, careers page, https://www.alarm.com/about/careers.aspx, read 2026-12-23. Employer page.
+3. Alarm.com, Form 10-K for FY2025, SEC, https://www.sec.gov/Archives/edgar/data/1459200/000145920026000005/alrm-20251231.htm, filed February 2026, read 2026-12-23 (first 200,000 characters). Employer filing.
+4. Alarm.com, Q3 2026 earnings release (8-K exhibit 99.1), SEC, https://www.sec.gov/Archives/edgar/data/0001459200/000145920026000018/ex991earningsreleaseseptem.htm, released 2026-11-05, read 2026-12-23. Employer filing.
+5. Alarm.com, Form 10-Q for Q3 2026 (CellGate terms), SEC, https://www.sec.gov/Archives/edgar/data/0001459200/000145920026000019/alrm-20260930.htm, filed November 2026, seen 2026-12-23 as a search summary only. Employer filing.
+6. Business Wire copy on FinancialContent, "Alarm.com Reports Fourth Quarter and Full Year 2025 Results", https://www.financialcontent.com/article/bizwire-2026-2-19-alarmcom-reports-fourth-quarter-and-full-year-2025-results, 2026-02-19, seen 2026-12-23 as a search summary only. Employer release.
+7. Security Systems News, "Longtime Alarm.com CFO to retire", https://securitysystemsnews.com/article/longtime-alarm-com-cfo-to-retire, date not seen, seen 2026-12-23 as a search summary only. News.
+8. InsiderTrades, Alarm.com CEO share purchase, https://www.insidertrades.com/alerts/nasdaq-alrm-insider-buying-and-selling-2025-11-21, 2025-11-21, seen 2026-12-23 as a search summary only. News.
+9. TrueUp, Alarm.com company page (layoff tracker), https://api.trueup.io/co/alarm-com, undated, seen 2026-12-23 as a search summary only. Aggregator.
+10. Glassdoor, "Alarm.com Interview Questions", https://www.glassdoor.com/Interview/Alarm-com-Interview-Questions-E268820.htm, page said "Updated Dec 9, 2026", seen 2026-12-23 as search summaries only (sign-in wall). Candidate reports (summary figures).
+11. Glassdoor, review RVW81525789 (Product Manager, Tysons, October 2023; the researcher saw a Technical Account Manager snippet under the same address), https://www.glassdoor.com/Interview/Alarm-com-Interview-E268820-RVW81525789.htm, seen 2026-12-23 as a search summary only. Candidate report.
+12. Glassdoor, review RVW98698434 (Product Manager II, Tysons, 2025-07-15, no questions shown), https://www.glassdoor.com/Interview/Alarm-com-Interview-E268820-RVW98698434.htm, seen 2026-12-23 as a search summary only. Candidate report.
+13. Glassdoor, review RVW103347721 (Software Engineer, March 2026), https://www.glassdoor.ie/Interview/Alarm-com-Interview-E268820-RVW103347721.htm, seen 2026-12-23 as a search summary only. Candidate report.
+14. Glassdoor, "Alarm.com Device Engineer Interview Questions", https://www.glassdoor.co.in/Interview/Alarm-com-Device-Engineer-Interview-Questions-EI_IE268820.0,9_KO10,25.htm, seen 2026-12-23 as a search summary only. Candidate reports.
+15. Glassdoor, "Alarm.com Senior Software Engineer Interview Questions", https://www.glassdoor.co.in/Interview/Alarm-com-Senior-Software-Engineer-Interview-Questions-EI_IE268820.0,9_KO10,34.htm, seen 2026-12-23 as a search summary only. Candidate reports.
+16. Indeed, "Alarm.com interviews", https://www.indeed.com/cmp/Alarm.com/interviews, HTTP 403 on 2026-12-23, seen as search summaries only. Candidate report summary.
+17. Evaluation report 069, https://github.com/austin931114/job-search/blob/main/career-data/reports/069-alarmcom-2026-12-22.md, 2026-12-22. Local file.
+
+Glassdoor summaries did not always tie a claim to one review address, so a cited Glassdoor address may be one of several pages that carried the same snippet.

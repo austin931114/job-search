@@ -396,10 +396,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Apache Arrow"
     ],
     "short": "A PySpark UDF that receives and returns pandas Series or DataFrames, with data moved by Apache Arrow in blocks.",
-    "more": "A plain scalar Python UDF pickles rows between the JVM and Python and runs one row at a time, which is a bottleneck on large data. Pandas UDFs run block by block so the code can be vectorized. `useArrow=True` gives an Arrow-optimized UDF that still runs per row.",
+    "more": "A plain Python UDF calls your function once per row, which is a bottleneck on large data. Older Spark versions also pickled every row between the JVM and Python; since Spark 4.2, plain Python UDFs move data with Arrow by default (checked 2026-12-23 in the Spark 4.3.0 docs). Pandas UDFs run block by block, so the code can be vectorized.",
     "ex": "`@pandas_udf(\"double\")\\ndef to_usd(a: pd.Series, r: pd.Series) -> pd.Series: return a * r`",
-    "vs": "An Arrow-optimized Python UDF speeds the transfer but still calls the function once per row.",
-    "test": "Explain where Python UDF time goes: serialization across the JVM and Python boundary.",
+    "vs": "An Arrow-optimized Python UDF (the default since Spark 4.2, or `useArrow=True` before that) speeds the transfer but still calls the function once per row.",
+    "test": "Explain where Python UDF time goes: the call per row in the Python worker, plus moving data across the JVM and Python boundary.",
     "see": [
       "driver-vs-executor",
       "spark-stage",

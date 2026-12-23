@@ -271,7 +271,7 @@ The support reports that survive in search snippets give question types, not wor
 
 ### Gaps
 - Real follow-up chains from SingleStore support rounds: none recorded in the snippets.
-- 1point3acres ("SingleStore 面经", "SingleStore 面试", and the old name "MemSQL 面经"), Reddit, Blind and LeetCode Discuss: not searched, because the shared search budget was used up before the rule to search them arrived.
+- Reddit, Blind and LeetCode Discuss: not searched on their own, because the shared search budget ran out. 1point3acres ("SingleStore 面经", "SingleStore 面试", and the old name "MemSQL 面经"): not searched, because the budget was used up before the rule to search it arrived.
 
 ## Coverage
 
