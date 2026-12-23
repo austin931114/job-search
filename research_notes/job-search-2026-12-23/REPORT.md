@@ -231,7 +231,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 166 | Testlio | Data Quality Analyst, Measurement Operations (contract) | 3.3 | Greenhouse | Applied |
 | 167 | iManage | Customer Success Manager, Closing Folders (West Coast) | 3.2 | Greenhouse | Prepared |
 | 168 | Sardine | IT Helpdesk Technician | 3.0 | Ashby | Prepared |
-| 169 | Sereact | Customer Success Manager - North America | 3.3 | Ashby | Prepared |
+| 169 | Sereact | Customer Success Manager - North America | 3.3 | Ashby | Applied |
 | 170 | Solera Health | Client Success Manager | 3.2 | Greenhouse | Prepared |
 | 171 | Cambium Learning Group | Lifecycle Customer Success Manager | 3.2 | Workday (sign-in) | Prepared |
 | 172 | Maven Clinic | Client Success Operations Manager | 3.1 | Greenhouse | Prepared |

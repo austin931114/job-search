@@ -365,7 +365,7 @@ Each item: what it is, who it applies to, what it means for a support or data pe
 
 ## 5. A 60-second spoken answer to "What do you know about our industry?"
 
-(167 words; say it slowly.)
+(167 words; say it slowly.) **Tag: More important.** Reason: it is the question these notes prepare for, at all 7 employers.
 
 > Digital advertising is a marketplace that runs in a fraction of a second. When a web page, an app or a streaming show has an ad slot, the publisher's ad server and header bidding code such as Prebid offer it through supply-side platforms like OpenX. Demand-side platforms like The Trade Desk or Amazon bid for advertisers, and each company in the chain keeps a fee. In the US, programmatic buying reached about 162 billion dollars in 2025, and video, including connected TV, grew about 25 percent. Three changes matter now. In September 2026 a federal judge told Google to open its ad tools to Prebid and rival ad servers instead of selling AdX. Chrome kept third-party cookies, so privacy now runs through state laws and consent signals. And AI is changing how ads are bought, checked and found, while AI search sends publishers less traffic. For someone in data or support, that means tracing each number from the logs to the invoice and explaining any gap clearly.
 
@@ -383,19 +383,19 @@ One sentence to swap in at the end for each employer:
 
 ## 6. Five terms to define without notes
 
-1. **Supply-side platform (SSP)**
+1. **Supply-side platform (SSP).** Tag: **More important**. Reason: named in 3 of 7 postings; it is what OpenX is.
    - Definition: software that sells a publisher's ad space to many buyers at once by running an auction for each impression.
    - Example: when a news site's page loads, OpenX receives the ad request and sends bid requests to dozens of DSPs within milliseconds.
-2. **Demand-side platform (DSP)**
+2. **Demand-side platform (DSP).** Tag: **More important**. Reason: named in 4 of 7 postings; FreeWheel's Buyer Cloud is one.
    - Definition: software that buys ad space for advertisers by bidding on the impressions that match their targeting and budget.
    - Example: FreeWheel's Buyer Cloud bids for a car brand on a CTV ad slot during a sports stream.
-3. **Header bidding (with Prebid)**
+3. **Header bidding (with Prebid).** Tag: **More important**. Reason: named in 3 of 7 postings (Freestar, OpenX, Confiant).
    - Definition: code on the publisher's page or server that asks several SSPs for bids at the same time, before the ad server makes its final choice.
    - Example: a publisher's header bidding wrapper built on Prebid.js collects bids from several SSPs within the timeout and passes the best one to Google Ad Manager.
-4. **eCPM**
+4. **eCPM.** Tag: **More important**. Reason: no posting names it, but it is how Freestar and OpenX measure publisher revenue.
    - Definition: what the seller earned per thousand impressions, calculated as revenue divided by impressions, times 1,000.
    - Example: $45 earned from 18,000 impressions is an eCPM of $2.50.
-5. **Reporting discrepancy**
+5. **Reporting discrepancy.** Tag: **More important**. Reason: named in 4 of 7 postings.
    - Definition: a difference between two systems' counts or revenue for the same ads over the same period.
    - Example: the publisher's ad server counts 1,000,000 impressions for a deal and the DSP counts 880,000, a 12% gap that support has to explain.
 
@@ -405,6 +405,8 @@ Next five, if there is time: ads.txt, VAST, invalid traffic, take rate, product 
 
 ## 7. The 3 facts to know first
 
+**Tag: More important.** Reason: each fact touches at least 4 of the 7 employers.
+
 1. **The money path has a big fee stack.** In Q3 2026 only 43.1% of programmatic ad spend reached a quality impression, and transaction costs took 28.5% even before agency fees ([Digiday, 2026-12-01](https://digiday.com/media-buying/ad-tech-briefing-ctv-ad-costs-rose-nearly-20-in-q3-after-adjusting-for-quality/) [opened]); US programmatic was $162.4 billion in 2025 ([IAB, 2026-04-16](https://www.iab.com/news/digital-ad-revenue-climbs-to-nearly-300b-as-iab-celebrates-30-year-anniversary/) [opened]).
 2. **Google keeps AdX but must open up.** On September 2, 2026 the court rejected a sale of AdX and instead ordered Prebid integrations, AdX bids into rival ad servers, published auction rules, bid data for publishers and a six-year monitor; Google is expected to appeal ([AdExchanger, 2026-09-16](https://www.adexchanger.com/platforms/the-court-just-unsealed-judge-brinkemas-remedies-decision-in-the-google-ad-tech-antitrust-case-heres-your-tldr/) [opened]).
 3. **Cookies stayed, so privacy is now laws plus signals.** Google retired Privacy Sandbox on October 17, 2025 and kept third-party cookies in Chrome ([Google, 2025-10-17](https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies) [opened]); by my count from the effective dates, 19 state privacy laws (20 with Florida) were in force at the end of 2026, with four more starting in 2027 and 2028, and consent travels as GPP and TCF strings (section 3).
@@ -413,29 +415,29 @@ Next five, if there is time: ads.txt, VAST, invalid traffic, take rate, product 
 
 ## 8. Twelve practice questions with short answers
 
-1. **Walk me through what happens when a page loads an ad.**
+1. **Walk me through what happens when a page loads an ad.** (More important: all 4 ad-side employers.)
    The page's header bidding code (Prebid) asks several SSPs for bids; each SSP sends an OpenRTB bid request to DSPs; DSPs bid; the ad server compares the best bid with direct deals and picks a winner; the creative loads (VAST for video); the impression is counted and checked for viewability and fraud; money is reconciled at month end.
-2. **What is the difference between an SSP and a DSP, and where does an ad server fit?**
-   The SSP sells for the publisher, the DSP buys for the advertiser, and the publisher's ad server makes the final choice for each slot and counts what ran.
-3. **eCPM, fill rate and RPM calculation.** A site earned $1,260 yesterday from 840,000 impressions; it sent 1,050,000 ad requests and had 300,000 pageviews. What are eCPM, fill rate and page RPM?
+2. **Advertiser case (BaubleBar, Bold Orange).** Last month Meta reported $50,000 in sales from $10,000 of ad spend, Google reported $40,000 from $8,000, and Shopify shows $70,000 in total online sales. How do you report ROAS? (More important for BaubleBar and Bold Orange; Can skip elsewhere.)
+   Each platform's ROAS as it reports it is 5.0 (50,000 / 10,000 and 40,000 / 8,000), but together they claim $90,000 of a $70,000 total, so they count some of the same orders twice. Show those numbers labeled "platform-reported"; add a blended figure from the warehouse (all online sales / all ad spend = 70,000 / 18,000 = about 3.9, which still includes sales that would have happened without ads); choose one attribution rule for the warehouse view, such as last click on UTM-tagged Shopify orders (UTM tags are labels added to ad links), write it down, and keep it the same every month. (Worked example; the method is my inference, not a sourced benchmark.)
+3. **eCPM, fill rate and RPM calculation.** (More important: Freestar and OpenX.) A site earned $1,260 yesterday from 840,000 impressions; it sent 1,050,000 ad requests and had 300,000 pageviews. What are eCPM, fill rate and page RPM?
    eCPM = 1,260 / 840,000 x 1,000 = **$1.50**. Fill rate = 840,000 / 1,050,000 = **80%**. Page RPM = 1,260 / 300,000 x 1,000 = **$4.20** (each pageview has several ad slots, so RPM is higher than eCPM).
-4. **Reporting discrepancy case.** Google Ad Manager shows 1,000,000 impressions for a deal last week; the DSP's report shows 880,000 and the buyer wants a credit. What do you do?
+4. **Reporting discrepancy case.** (More important: 4 of 7 postings.) Google Ad Manager shows 1,000,000 impressions for a deal last week; the DSP's report shows 880,000 and the buyer wants a credit. What do you do?
    The gap is 12%. Line up time zones and dates first; compare at hourly level by deal ID and creative; check where each side counts (served or rendered, viewable only, after invalid traffic is removed); look for timeouts, creative load errors or VAST errors; check our pipeline for late or duplicate files; then match log rows on a shared ID for one hour. Write up what is confirmed and what is not, and ask what threshold the contract sets before agreeing to a credit.
-5. **What is header bidding, and why do timeouts matter?**
+5. **What is header bidding, and why do timeouts matter?** (More important: Freestar, OpenX, Confiant.)
    It lets several SSPs bid at once. A longer timeout collects more bids but slows the page; bids that arrive late usually lose, so a bidder with many timeouts shows a low bid rate and less revenue.
-6. **What is ads.txt, and what happens if a line is missing?**
+6. **What is ads.txt, and what happens if a line is missing?** (More important: OpenX, Freestar, FreeWheel.)
    A public file listing who may sell the publisher's inventory. If an SSP's line is missing or wrong, buyers may treat that supply as unauthorized and stop bidding, so revenue from that SSP drops; the fix is the correct line with the right seller ID.
-7. **What did the court order Google to do in September 2026, and why does an SSP or a monetization company care?**
+7. **What did the court order Google to do in September 2026, and why does an SSP or a monetization company care?** (More important: OpenX and Freestar.)
    No AdX sale, but Prebid integrations for AdX and DFP, AdX bids into rival ad servers, published auction rules, bid data for publishers, and a six-year monitor. It could let Prebid-based setups and rival exchanges compete with Google's demand on more equal terms, though an appeal may delay it.
-8. **A publisher reports an ad that redirects users to a fake virus warning. What do you do?**
+8. **A publisher reports an ad that redirects users to a fake virus warning. What do you do?** (More important for Confiant; Less important at OpenX and Freestar.)
    Get the page URL, device, location, time and a screenshot or HAR capture; reproduce it with DevTools or a proxy; trace the redirect chain through the ad markup to the creative and the buyer; block the creative or domain; tell the SSP or DSP that served it; record the case and check for false positives.
-9. **What is VAST, and what is a common CTV ad problem?**
+9. **What is VAST, and what is a common CTV ad problem?** (More important: OpenX, FreeWheel, Confiant.)
    VAST is the XML that tells the video player which ad to play and which tracking links to call. Common problems: long wrapper chains that time out, media files the device cannot play, and missing tracking events, which cause count differences between the ad server and the buyer.
-10. **Did Google get rid of third-party cookies?**
+10. **Did Google get rid of third-party cookies?** (More important: all 4 ad-side employers.)
     No. In 2025 Google decided to keep third-party cookies in Chrome and on October 17, 2025 retired most Privacy Sandbox tools such as Topics and Protected Audience. Privacy now depends on state laws, consent strings (GPP, TCF) and signals like GPC.
-11. **Productsup case: 2,000 products in a retailer's Google feed are flagged for price mismatch. How do you investigate?**
+11. **Productsup case: 2,000 products in a retailer's Google feed are flagged for price mismatch. How do you investigate?** (More important for Productsup; Can skip elsewhere.)
     Compare the feed price with the landing page and the page's structured data for a sample; check currency and tax (US prices exclude tax); check whether the site changes prices more often than the feed updates; check that the mapping or XSLT rule reads the right price or sale price field; then fix the rule or schedule more frequent updates.
-12. **How do you use an AI coding tool on revenue data without sharing a wrong number?**
+12. **How do you use an AI coding tool on revenue data without sharing a wrong number?** (More important: 5 of 7 postings.)
     Use it to draft SQL or scripts, then check the result against a known total, check row counts and the grain of each join, test on a small date range, keep customer data out of unapproved tools, and say what you confirmed. Freestar's posting asks for exactly this habit. Do not use AI during a Bold Orange interview: its posting forbids it.
 
 ---
