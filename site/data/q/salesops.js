@@ -21,7 +21,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "Each opportunity stage is mapped to a forecast category that signals how likely the deal is to close. The default mapping ships with the Stage field and an admin can change it. Moving a deal to a later stage moves it into a later category.",
+    "e": "Each opportunity stage is mapped to a forecast category that signals how likely the deal is to close. The default mapping ships with the Stage field and an admin can change it. When a deal's stage changes, its forecast category changes to the one mapped to the new stage. Several stages often share one category, and an owner can override the category on a deal they own.",
     "w": [
       "The owner decides whose forecast a deal rolls into, not its category.",
       "The close date decides the forecast period, not the category.",
@@ -84,7 +84,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Salesforce says adjustments apply to forecast amounts only and do not change the underlying opportunity data. That is why a report on opportunities can differ from the forecast page: the gap is the sum of adjustments.",
+    "e": "Salesforce says adjustments apply to forecast amounts only and do not change the underlying opportunity data. That is one reason a report on opportunities can differ from the forecast page: adjustments live only in the forecast.",
     "w": [
       "",
       "Opportunity amounts are not changed by an adjustment.",
@@ -115,14 +115,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Attainment = closed / quota = $900,000 / $1,200,000 = 75%. The remaining quota is $300,000. Coverage = open pipeline / remaining quota = $1,050,000 / $300,000 = 3.5x. Salesforce recommends loading quotas so the forecast page shows attainment.",
+    "e": "Attainment = closed / quota = $900,000 / $1,200,000 = 75%. The remaining quota is $300,000. Coverage = open pipeline / remaining quota = $1,050,000 / $300,000 = 3.5x. HubSpot defines coverage as open pipeline divided by the target for the period; partway through the period, divide by what is still left to close.",
     "w": [
       "This divides pipeline by the full quota, not the remaining $300,000.",
       "",
       "133% inverts the attainment ratio.",
       "These do not follow from the numbers."
     ],
-    "s": "https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce",
+    "s": "https://www.hubspot.com/startups/resources/know-your-numbers/what-is-pipeline-coverage",
     "from": [
       "analyst-prep:so-04"
     ]
@@ -136,7 +136,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
-    "q": "How does Cisco define Annualized Recurring Revenue (ARR) in its earnings releases?",
+    "q": "How did Cisco define Annualized Recurring Revenue (ARR) in its fiscal 2022 earnings release?",
     "o": [
       "Total bookings in the last 12 months",
       "Revenue recognized in the quarter times four",
@@ -146,7 +146,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "Cisco defines ARR as the annualized revenue run-rate of active subscriptions, term licenses, and maintenance contracts at the end of a reporting period, net of rebates and certain adjustments. It reports ARR, remaining performance obligations, deferred revenue, and product orders as separate metrics.",
+    "e": "In fiscal 2022, Cisco defined ARR as the annualized revenue run-rate of active subscriptions, term licenses, and maintenance contracts at the end of a reporting period, net of rebates and certain adjustments. That release reported ARR, remaining performance obligations, and product orders as separate figures. Cisco's release for the first quarter of fiscal 2027 (November 12, 2026) no longer reports ARR.",
     "w": [
       "Bookings, or orders, measure new commitments, not a run-rate of active contracts.",
       "Quarterly revenue times four would include one-time hardware sales.",
@@ -208,14 +208,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The error is $2,000,000 - $1,700,000 = $300,000. Against the actual, that is $300,000 / $1,700,000 = 17.6%. Against the forecast it would be 15.0%. State which base you use; teams differ.",
+    "e": "The error is $2,000,000 - $1,700,000 = $300,000. Against the actual, that is $300,000 / $1,700,000 = 17.6%. Against the forecast it would be 15.0%. Forecasting texts define percentage error as 100 x (actual - forecast) / actual, so the actual is the usual base. State which base you use; teams differ.",
     "w": [
       "",
       "15.0% uses the forecast as the base. The question asks for actual as the base.",
       "85% is actual as a share of forecast, not the error.",
       "This drops the division."
     ],
-    "s": "https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce",
+    "s": "https://otexts.com/fpp3/accuracy.html",
     "from": [
       "analyst-prep:so-07"
     ]
@@ -242,14 +242,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "In a chain, every location shares the parent company domain. Domain is a strong signal for parent mapping (which company) and a weak one for location matching (which building). Match locations on fields unique to a site, such as phone, street address or a location page URL.",
+    "e": "In a chain, every location shares the parent company domain. Domain is a strong signal for parent mapping (which company) and a weak one for location matching (which building). Match locations on fields unique to a site, such as phone, street address or a location page URL. Salesforce's standard account matching rule counts Website only together with Phone or Billing Street.",
     "w": [
       "A shared domain would merge every location of the chain into one record.",
       "",
       "The domain is still useful for mapping locations to a parent.",
       "That destroys eleven real facilities."
     ],
-    "s": "https://support.fullcast.com/docs/best-match-account-functionality-with-fuzzy-logic",
+    "s": "https://help.salesforce.com/s/articleView?id=sales.matching_rules_standard_account_rule.htm&type=5",
     "from": [
       "sales-ops-takehome:so-08"
     ]
@@ -310,14 +310,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Pick the survivor (master record) by a written rule, such as best status first, then an active owner, then oldest. Then fill blank fields on the survivor from the record being merged. In a Salesforce merge, related records move to the master and the master keeps its field values unless you choose otherwise.",
+    "e": "Pick the survivor (master record) by a written rule, such as best status first, then an active owner, then oldest. Then fill blank fields on the survivor from the record being merged. In a Salesforce merge, related records move to the main (master) record, and its values win, even blank ones. In code, copy the phone onto the main record before merging; on the merge screen, pick the value to keep.",
     "w": [
       "Newer is not better; the customer history lives on A.",
       "",
       "This works but moves more data and risks breaking links to A.",
       "Leaving duplicates is what causes double counting."
     ],
-    "s": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/langCon_apex_dml_examples_merge.htm",
+    "s": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/langcon-apex-dml-examples-merge.html",
     "from": [
       "sales-ops-takehome:so-10"
     ]
@@ -332,7 +332,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst"
     ],
     "imp": {
-      "analyst": "less"
+      "analyst": "skip"
     },
     "q": "How many records can one Salesforce merge operation combine?",
     "o": [
@@ -385,7 +385,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The Account and Contact are always created or matched.",
       "Campaign membership is separate."
     ],
-    "s": "https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/create-and-convert-leads-lightning",
+    "s": "https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-dml-convertlead.html",
     "from": [
       "sales-ops-takehome:so-12"
     ]
@@ -480,14 +480,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Treat a bulk update like a release: a reviewable change file, row counts that reconcile, a hand-checked sample, a test in a sandbox (a copy of the org for testing), and a saved copy of the old values so you can roll back. Checks that fail loudly stop a bad run.",
+    "e": "Treat a bulk update like a release: a reviewable change file, row counts that reconcile, a hand-checked sample, a test in a sandbox (a copy of the org for testing), and a saved copy of the old values so you can roll back. Checks that fail loudly stop a bad run. Use a Partial Copy or Full sandbox, because Developer sandboxes copy only the setup, not the records. Also, changing OwnerId through the API changes only that record: it does not move the account's contacts or opportunities the way a transfer on the Salesforce screen does.",
     "w": [
       "Nobody would notice a problem until Monday.",
       "",
       "AI can help write checks, but you still run and verify them.",
       "Communication matters, but it does not make the data change safe."
     ],
-    "s": "https://developer.salesforce.com/docs/platform/salesforce-large-data-volumes-bp/guide/ldv-deployments-best-practices-api-loading-data.html",
+    "s": "https://help.salesforce.com/s/articleView?id=platform.create_test_instance.htm&type=5",
     "from": [
       "sales-ops-takehome:so-15"
     ]
@@ -555,7 +555,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "That is a count, not a rate.",
       "That divides won by lost."
     ],
-    "s": "https://www.armanino.com/articles/sales-funnel-metrics-for-software-companies/",
+    "s": "https://www.salesforce.com/sales/win-rate/",
     "from": [
       "sales-ops-takehome:so-17"
     ]
@@ -617,14 +617,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Join each row to a survivor map (merged id to survivor id) and count distinct survivors. Dropping rows loses real activity, and keeping raw ids double counts facilities. In the practice data the true count was 50.",
+    "e": "Join each row to a survivor map (merged id to survivor id) and count distinct survivors. Dropping rows loses real activity, and keeping raw ids double counts facilities. In the practice data the true count was 50. In Salesforce, each merged-away record keeps the survivor's ID in MasterRecordId.",
     "w": [
       "Duplicates inflate the count.",
       "",
-      "Those shifts really happened; dropping them understates volume.",
+      "Those activities really happened; dropping them understates volume.",
       "There is no fixed ratio."
     ],
-    "s": "https://www.cognism.com/blog/customer-data-deduplication",
+    "s": "https://developer.salesforce.com/docs/platform/object-reference/references/standard-objects/object-account.html",
     "from": [
       "sales-ops-takehome:so-19"
     ]
