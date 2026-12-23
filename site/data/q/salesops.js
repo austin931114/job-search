@@ -889,7 +889,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "80% is the win rate by count, not by value.",
       "20% divides the 1 loss by the 5 deals, which is the loss rate by count.",
       "",
-      "4% divides one small win by the lost deal."
+      "4% counts only one of the four wins: $50,000 / $1,200,000."
     ],
     "s": "https://www.salesforce.com/sales/win-rate/",
     "from": [
@@ -910,7 +910,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "$1,250 a day",
       "$5,000 a day",
       "$37,500 a day",
-      "$312 a day"
+      "$42 a day"
     ],
     "a": [
       0
@@ -920,7 +920,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "$5,000 leaves out the win rate.",
       "$37,500 is the expected won value, before dividing by the 30 days.",
-      "$312 divides by the cycle twice."
+      "$42 divides by the 30 days twice."
     ],
     "s": "https://www.salesforce.com/blog/sales/sales-velocity/",
     "from": [
@@ -942,7 +942,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "$350,000",
       "$140,000",
       "$175,000",
-      "$58,333"
+      "$46,667"
     ],
     "a": [
       1
@@ -951,8 +951,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "$350,000 is the unweighted total.",
       "",
-      "$175,000 applies one average probability of 50% to everything.",
-      "$58,333 averages the three weighted amounts instead of adding them."
+      "$175,000 applies a flat 50% to every deal instead of each deal's own probability.",
+      "$46,667 averages the three weighted amounts instead of adding them."
     ],
     "s": "https://knowledge.hubspot.com/forecast/set-up-the-forecast-tool",
     "from": [
@@ -973,7 +973,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "10",
       "12.5, so about 13",
       "8",
-      "7.7"
+      "12"
     ],
     "a": [
       1
@@ -983,7 +983,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "10 assumes every seller reaches 100% of quota.",
       "",
       "8 multiplies by the attainment instead of dividing by it.",
-      "7.7 divides the attainment the wrong way round."
+      "12 rounds 12.5 down. 12 sellers at $768,000 each bring about $9.2 million, short of the $9.6 million target."
     ],
     "s": "https://www.bridgegroupinc.com/research/2026-ae-models-motions-metrics",
     "from": [
@@ -1004,8 +1004,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "$900,000",
       "$735,000",
-      "$635,000",
-      "$1,400,000"
+      "$655,000",
+      "$335,000"
     ],
     "a": [
       1
@@ -1014,8 +1014,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "$900,000 counts Commit and Best Case in full.",
       "",
-      "$635,000 leaves out the Best Case deals.",
-      "$1,400,000 adds every category, including Pipeline, in full."
+      "$655,000 leaves out the Best Case deals.",
+      "$335,000 weights the open deals but leaves out the $400,000 already closed."
     ],
     "s": "https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce",
     "from": [
@@ -1041,7 +1041,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Records saved at the same time are compared only with records already in Salesforce, not with each other, so both are created. Dedupe the file before you load it.",
+    "e": "When a duplicate rule blocks or alerts, records saved at the same time are compared only with records already in Salesforce, not with each other, so both are created. Dedupe the file before you load it.",
     "w": [
       "",
       "The rule would block the second row only if the first were already saved before it.",
@@ -1062,7 +1062,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
-    "q": "You merge two Salesforce accounts. The main record has an empty phone field, and the other record has the right phone. What does the merged account show?",
+    "q": "A script merges two Salesforce accounts with the Apex merge statement. The main record has an empty phone field, and the other record has the right phone. What does the merged account show?",
     "o": [
       "The phone from the other record",
       "An empty phone, unless you copy it to the main record first",
@@ -1072,12 +1072,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Field values on the main record win, even blank ones. Copy the value onto the main record before you merge.",
+    "e": "In an Apex merge, field values on the main record win, even blank ones. Copy the value onto the main record before you merge.",
     "w": [
       "Blank values on the main record are not filled in from the others.",
       "",
       "A field holds one value. The merge does not keep both.",
-      "No owner is asked. Whoever runs the merge picks the main record."
+      "No owner is asked. The script names the main record."
     ],
     "s": "https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/langcon-apex-dml-examples-merge.html",
     "from": [
@@ -1166,14 +1166,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Delivered = 1,000 - 200 = 800, so 40 / 800 = 5%. Counted on emails sent it would be 4%, so say which base you use.",
+    "e": "Delivered = 1,000 - 200 = 800, so 40 / 800 = 5%. HubSpot's email report, for example, counts replies out of the people who received the email. Counted on emails sent it would be 4%, so say which base you use.",
     "w": [
       "4% divides by emails sent, not delivered.",
       "",
       "20% is the bounce rate.",
-      "25% divides the replies by the bounces."
+      "25% divides the bounces by the delivered emails."
     ],
-    "s": "https://support.google.com/a/answer/81126",
+    "s": "https://knowledge.hubspot.com/marketing-email/analyze-your-marketing-email-campaign-performance",
     "from": [
       "revops-2026-12-23:so-36"
     ]

@@ -118,7 +118,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 45,
       "name": "SQL",
-      "why": "Named in the Freddie Mac, Navy Federal, and Fairfax County postings. Do the 6 SQL exercises after the quiz; write each query before you look at the model.",
+      "why": "Named in the Freddie Mac, Navy Federal, and Fairfax County postings. Do the 11 SQL exercises after the quiz; write each query before you look at the model.",
       "links": [
         [
           "Terms",
