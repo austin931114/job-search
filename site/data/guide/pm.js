@@ -1398,7 +1398,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Re-forecast at every update.** Keep the baseline, move the forecast dates and the estimate at completion to what you now expect, and report the gap against the baseline. This is the normal case.",
           "**Re-baseline only for new or reduced scope, or a formal replan.** GAO's reason for a replan is to restore management's control of the remaining work, when the old baseline no longer gives a meaningful basis to measure it. GAO says a re-baseline should be rare; frequent ones suggest the scope is not understood or discipline is missing.",
-          "**A slip on its own is not a reason**, however large. It is variance: report it with its cause and the recovery options.",
+          "**A slip on its own is not a reason.** It is variance: report it with its cause and the recovery options.",
           "**Who approves**: whoever approved the baseline, through a change request. PMI defines the schedule baseline as the approved version that changes only through formal change control.",
           "**In P6**: keep the old baseline. Project, Maintain Baselines, Add saves a copy of the current project as a new baseline; Project, Assign Baselines makes it the project baseline. Write the change request number, the date and the reason in the narrative.",
           "**What it does to reports**: GAO notes that a re-baseline normally wipes out the historical variances. Show the old and new baselines side by side once, and keep the old one assigned as a secondary baseline, so the history stays visible."

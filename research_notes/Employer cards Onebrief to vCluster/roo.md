@@ -78,18 +78,18 @@ The reported Roo questions are scenario questions about both sides of the market
 ## 4. Values and the behavioral round
 
 ### Takeaway
-Roo lists five core values in the posting and on its careers page: Seek Understanding, Solve Customer Problems, Drive Measurable Impact, Bias to Urgency and Have Fun. Reports say the panel weighs culture fit and cross-functional collaboration, and the JD asks for a record of changing a team's workflow "with them, not to them".
+Roo lists five core values in the posting and on its careers page: Seek Understanding, Solve Customer Problems, Drive Measurable Impact, Bias to Urgency and Have Fun. Reports say the panel weighs culture fit and cross-functional collaboration, and the JD asks for a record of changing a team's workflow with the team, not for it.
 
 ### Cited Findings
-- Values with the careers page wording (as of 2026-12-23; [Roo careers](https://roo.vet/careers/)):
-  - Seek Understanding: "Lead with kindness, empathy, and curiosity while assuming positive intent."
-  - Solve Customer Problems: puts "the needs of veterinary caregivers front and center".
+- Values with the careers page meaning, in paraphrase except one (as of 2026-12-23; [Roo careers](https://roo.vet/careers/)):
+  - Seek Understanding: lead with kindness, empathy and curiosity, and assume good intent.
+  - Solve Customer Problems: put the needs of veterinary caregivers first.
   - Drive Measurable Impact: "Focus on outcomes over outputs."
-  - Bias to Urgency: "Think proactively and react swiftly."
-  - Have Fun: "Blend high performance with genuine enjoyment."
-- The posting lists the same five: "Bias to Urgency, Drive Measurable Impact, Seek Understanding, Solve Customer Problems and Have Fun!" and says the leadership team "values first-principles thinking, ownership and continuous improvement" (as of 2026-12-22; [posting](https://job-boards.greenhouse.io/roo/jobs/5519107008)).
+  - Bias to Urgency: think ahead and act fast.
+  - Have Fun: high performance and real enjoyment together.
+- The posting lists the same five and says the leadership team values first-principles thinking, ownership and continuous improvement (as of 2026-12-22; [posting](https://job-boards.greenhouse.io/roo/jobs/5519107008)).
 - The careers page shows a Top Workplace badge for 2023 to 2025 (from an image file name; as of 2026-12-23; [Roo careers](https://roo.vet/careers/)).
-- Reports: the panel focuses on "cross functional collaboration and culture fit"; a five-star reviewer said the process checks personality fit with the team [candidate reports only] (Glassdoor search summaries).
+- Reports: the last round focused on cross-functional collaboration and culture fit (Senior Manager, 2026-03-18); a five-star reviewer said Roo checks whether your personality fits its culture (2026-01-17) [candidate reports only] (Glassdoor).
 
 ### Inferences
 - One story per value is enough. Drive Measurable Impact and Bias to Urgency suit the candidate's automation work (a tool that cut processing time, measured); Seek Understanding suits a story of sitting with users before building; Solve Customer Problems needs a story where you put the user's need first.
@@ -100,18 +100,18 @@ Roo lists five core values in the posting and on its careers page: Seek Understa
 ## 5. Company facts, news from 2025 and 2026, and the team
 
 ### Takeaway
-Roo is a San Francisco, remote-first veterinary staffing marketplace founded in 2019. It connects vets, technicians and assistants with hospitals for relief shifts, and through Relief-to-Hire for permanent jobs. Danny Leffel has been CEO since June 2023. In 2025 and 2026 Roo launched Roo Uni for student externships, an Analytics Center for hospital staffing data, and a Canadian launch in the Greater Toronto Area. This role is Roo's first systems owner for Relief-to-Hire, the business that turns relief shifts into hires.
+Roo is a San Francisco, remote-first veterinary staffing marketplace founded in 2019. It connects vets, technicians and assistants with hospitals for relief shifts, and through Relief-to-Hire for permanent jobs. Danny Leffel has been CEO since June 2023. In 2025 and 2026 Roo launched Roo Uni for student externships, an Analytics Center for hospital staffing data, and locum staffing in the Greater Toronto Area. This role builds and owns the CRM pipeline for Relief-to-Hire, the business that turns relief shifts into hires, which today runs largely on messages and spreadsheets.
 
 ### Cited Findings
-- Scale (posting, 2026-12-22): "over 30,000 veterinary professionals"; "helping Veterinarians earn over $400 million"; "more than 5 million hours of coverage at over 10,000 animal hospitals"; "Roo is building the modern labor marketplace and operating system for veterinary care" ([posting](https://job-boards.greenhouse.io/roo/jobs/5519107008)). The September 2026 Toronto release gave 4M+ hours; the newer posting says 5M+, so use the posting.
-- Relief-to-Hire, as Roo describes it to providers: create a free account; "Test the fit during relief shifts"; "Roo plays matchmaker" and confirms the hospital's interest; negotiate the contract with the hospital directly; then accept or keep exploring; "More then 500 Veterinarians and Technicians have found part or full-time roles" this way (as of 2026-12-23; [Roo Associate Veterinarian posting](https://boards-api.greenhouse.io/v1/boards/roo/jobs/5475053008)).
-- The JD on today's state: "Today much of the placement process runs through messages and spreadsheets" (as of 2026-12-22; [posting](https://job-boards.greenhouse.io/roo/jobs/5519107008)).
-- Leaders: co-founder Lisa Hu was CEO and handed over in June 2023, becoming Strategic Advisor; Danny Leffel, founder and former CEO of Crew (a communication app for shift workers), became CEO (as of 2023-06-08; [Roo blog](https://www.roo.vet/roo4you/new-milestones-for-roo); [Roo bio](https://www.roo.vet/bio/danny-leffel)).
-- Funding: a seed round led by Floodgate (as of 2021-05-10; [Roo blog](https://www.roo.vet/roo4you/with-new-partners-roos-journey-to-change-animal-healthcare-continues)); an $11M Series A in late 2022, with Jackson Square Ventures and Floodgate ([PR Newswire](https://prnewswire.com/news-releases/roo-closes-11m-series-a-to-transform-the-future-of-work-in-the-veterinary-industry-301723751.html)). Totals conflict across aggregators ($13.9M to $18.55M). No 2025 or 2026 round found.
+- Scale (posting, 2026-12-22): over 30,000 veterinary professionals who have earned over $400 million, and more than 5 million hours of coverage at over 10,000 animal hospitals; Roo calls itself a labor marketplace and operating system for veterinary care ([posting](https://job-boards.greenhouse.io/roo/jobs/5519107008)). The September 2026 Toronto release gave 4M+ hours; the newer posting says 5M+, so use the posting.
+- Relief-to-Hire, as Roo describes it to providers: create a free account; test the fit during relief shifts; "Roo plays matchmaker" and confirms the hospital's interest; negotiate the contract with the hospital directly; then accept or keep exploring; more than 500 vets and technicians have found part-time or full-time roles this way (as of 2026-12-23; [Roo Associate Veterinarian posting](https://boards-api.greenhouse.io/v1/boards/roo/jobs/5475053008)).
+- The JD on today's state: much of the placement process runs through messages and spreadsheets (as of 2026-12-22; [posting](https://job-boards.greenhouse.io/roo/jobs/5519107008)).
+- Leaders: co-founder Lisa Hu was CEO and handed over in June 2023, becoming Strategic Advisor; Danny Leffel, founder and former CEO of Crew (a communication app for shift workers, bought by Square), became CEO (as of 2023-06-08; [Roo blog](https://www.roo.vet/roo4you/new-milestones-for-roo); [Roo bio](https://www.roo.vet/bio/danny-leffel)). He is still CEO; a search on 2026-12-23 found no layoffs, acquisition or new CEO.
+- Funding: a seed round led by Floodgate (as of 2021-05-10; [Roo blog](https://www.roo.vet/roo4you/with-new-partners-roos-journey-to-change-animal-healthcare-continues)); an $11M Series A announced 2023-01-18, led by Jackson Square Ventures with Floodgate, AirAngels and Uplyft following on ([PR Newswire](https://prnewswire.com/news-releases/roo-closes-11m-series-a-to-transform-the-future-of-work-in-the-veterinary-industry-301723751.html)). Totals conflict across aggregators ($13.9M to $18.55M). No 2025 or 2026 round found.
 - 2025: Roo Uni, described as the first national externship platform for veterinary students (as of 2025-08-19; [Business Wire](https://www.businesswire.com/news/home/20250819039851/en/Roo-Leading-Veterinary-Tech-Company-Launches-Roo-Uni-the-First-ever-National-Externship-Platform-for-Veterinary-Students)).
 - 2026: Analytics Center for hospitals and hospital groups, covering shift coverage, cancellations, utilization and fill rates, and comparisons across locations (as of 2026-07-22; [Veterinary Practice News](https://www.veterinarypracticenews.com/new-analytics-platform-bolsters-veterinary-workforce-management/)).
-- 2026: launch in the Greater Toronto Area with locum staffing (Canada's word for relief work) and free RACE-approved courses; the release does not mention Locum-to-Hire (as of 2026-09-10; [BNN Bloomberg copy](https://www.bnnbloomberg.ca/press-releases/2026/09/10/roo-launches-in-the-greater-toronto-area-bringing-flexible-locum-staffing-support-to-canadian-veterinary-professionals-and-clinics/)). The JD says the same pipeline must extend to Canada "when the business launches there as Locum-to-Hire".
-- The team and tools: the Greenhouse board shows 7 jobs and a Revenue Operations department; a Client Services posting maintains HubSpot, so HubSpot is in use (as of 2026-12-23; [Greenhouse API](https://boards-api.greenhouse.io/v1/boards/roo/jobs?content=true)). The JD names "Career Pathways managers" as the people who close placements, and Platform and Finance as invoicing partners.
+- 2026: launch in the Greater Toronto Area with locum staffing (Canada's word for relief work) and free RACE-approved courses; the release does not mention Locum-to-Hire (as of 2026-09-10; [BNN Bloomberg copy](https://www.bnnbloomberg.ca/press-releases/2026/09/10/roo-launches-in-the-greater-toronto-area-bringing-flexible-locum-staffing-support-to-canadian-veterinary-professionals-and-clinics/)). The JD says the same pipeline extends to Canada when the business launches there as Locum-to-Hire.
+- The team and tools: the Greenhouse board showed 12 jobs on 2026-12-23 (7 in the first pass), including a Senior Product Manager for Relief to Hire posted 2026-12-15, and a Revenue Operations department; a Client Services posting maintains HubSpot, so HubSpot is in use (as of 2026-12-23; [Greenhouse API](https://boards-api.greenhouse.io/v1/boards/roo/jobs?content=true)). The JD names "Career Pathways managers" as the people who close placements, and Platform and Finance as invoicing partners.
 
 ### Inferences
 - Roo's revenue comes from relief shifts and placement fees; Relief-to-Hire turns a relief match into a placement fee, so attribution "across the business units that share it" likely means the relief side and the hiring side both claim the placement. Ask.
@@ -134,7 +134,7 @@ Study sheet: `site/prepare.html?job=bizops` (Business, sales or revenue operatio
 
 More important, in order:
 - `rounds-revops` (Sales, revenue and growth operations interviews, round by round).
-- `ops-case` (The sales operations case) and `takehome`: a case study with a review call is reported at Roo.
+- `ops-case` (The sales operations case) and `takehome`: every recent Roo business or analytics loop had a case, reviewed in a call or a presentation (2025, 2026).
 - `crm-data` (CRM data: duplicates, clean records and safe bulk changes): one deal per hospital-provider pair, data standards, retiring spreadsheets.
 - `salesops` (Pipeline and forecast numbers): stages, conversion, forecast; its "fill rate" term already uses a staffing marketplace.
 - `stats` (Statistics and experiments): tests on fees with a holdout fixed before launch.
@@ -151,6 +151,8 @@ Less important:
 - `design-connect` (invoicing automation with Platform and Finance), `quality`, `model`, `routing`.
 - `looker` or `powerbi` (a BI tool), `ai-tools` (AI fluency).
 - `hire-fit` (A new kind of job, less pay, or "overqualified").
+- `hire-pay` (The pay question, Virginia's pay law and market pay): pay is posted by tier, and the form has an optional desired salary.
+- `ind-how` (What do you know about our industry?): how Roo earns money, with one dated number.
 
 Can skip: none. No report shows that a Roo round leaves any of these out.
 
@@ -163,18 +165,19 @@ Missing from the site (grep of `site/data/`, 2026-12-23):
 
 ## 8. Risks for this candidate
 
-- Hands-on HubSpot or Salesforce administration is required; the form asked for skill ratings and the candidate answered Beginner for both (report 201, status line).
+- Hands-on HubSpot or Salesforce administration is required, and the form asked for skill ratings in both (for what was entered, check the tracker note).
 - No revenue operations, placement or recruiting funnel experience in the CV (report 201).
 - Cohort analysis and holdout tests are required; the CV has statistics training but no A/B or cohort work (report 201).
-- A case study and a multi-person final are likely [candidate reports only].
+- A case study and a multi-person final are likely: every recent business or analytics loop had both (2025, 2026) [candidate reports only].
+- A long loop is possible: eight steps for Business Operations (2025), seven interviewers over two months for Client Support (2024) [candidate reports only].
 - Scam risk: treat any contact from @lifeatroo.com or text-message "interviews" as fake (posting).
 
 ## Coverage
 
-- Candidate reports counted: Glassdoor about 6 distinct reports seen only as search-result summaries (2026: 1 or 2, New York, January; undated: about 4; one appears again through a Mandarin-language search summary). Of these, 1 or 2 are from 2025 or 2026. Comparable revenue operations reports at other employers: 4 (Sigma Computing, Scratch Financial, Signifyd, Highspot; dates not shown). None of the Roo reports is for a revenue operations or analytics role.
+- Candidate reports counted (review of 2026-12-23): Glassdoor's 20 Roo interview reviews, public text read directly from the four list pages and single-review pages (posted 2026: 7; 2025: 4; 2024: 7; 2023: 1; 2022: 1), so 11 from 2025 or 2026. Comparable revenue operations reports at other employers: 3 re-read with dates (Sigma Computing 2024-11-07, Scratch Financial 2025-03-11, Signifyd 2025-05-12); a Highspot report from the first pass was not re-read and is not used in the card. None of the Roo reports is for revenue operations; the closest are Senior Data Analyst (2026), Business Operations (2025) and Senior Manager (2026). The first pass counted about 6 from search summaries.
 - Mandarin sources: "Roo 面经" searched once; the result summarized the Glassdoor reports; no 1point3acres posts.
 - Not searched or not found: Comparably (searched, none), Blind, Reddit, LeetCode Discuss, Indeed (not searched separately).
 - Employer pages read: careers page, the posting, the Associate Veterinarian posting, the Greenhouse board with content, the CEO bio, two Roo blog posts.
-- News read: Business Wire (2025-08-19), Veterinary Practice News (2026-07-22), BNN Bloomberg copy of the Toronto release (2026-09-10), PR Newswire (Series A, 2022).
-- Sparse: the loop for business roles; case format and length; follow-up depth; the team's size and manager.
+- News read: Business Wire (2025-08-19; refused automated reading on 2026-12-23, date from its address), Veterinary Practice News (2026-07-22), BNN Bloomberg copy of the Toronto release (2026-09-10), PR Newswire (Series A, 2023-01-18).
+- Sparse: the loop for revenue operations roles; case length; follow-up depth; the team's size and manager.
 - Missing site topics: holdout groups; cohorts too young to read; two-sided marketplace and placement funnels with attribution; HubSpot administration basics; veterinary industry basics.

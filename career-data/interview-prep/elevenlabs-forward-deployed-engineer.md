@@ -9,8 +9,8 @@
 **Audiences covered:** recruiter-screen, peer-tech, hiring-manager (CTO or founder)
 **Evidence strength:** Medium: a 2026 prep guide and one detailed 2025 forward deployed report agree on the steps; 3 Glassdoor reviews add little detail; ElevenLabs publishes no interview steps.
 **Process in one line:** a recruiter call of about 30 minutes, a 60-minute online test (CodeSignal in one guide; CoderPad or Codility on one prep site), live Python in a Google Doc, a customer case on Excalidraw, then the CTO or a founder; about 4 to 5 weeks to an offer, about 2 with a referral (as of 2026-11) [prep guides and candidate reports].
-**Study first:** [Practical code on messy data](../../site/subject.html?id=code-data), [Break down a vague problem](../../site/subject.html?id=vague), [Discovery: what does the customer need?](../../site/subject.html?id=discovery)
-**Biggest risk:** you have no voice or audio work, and voice agents are the core of ElevenAgents (report 079).
+**Study first:** [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle), [Practical code on messy data](../../site/subject.html?id=code-data), [Break down a vague problem](../../site/subject.html?id=vague)
+**Biggest risk:** the timed online test right after the recruiter call, where one prep site says partial scores have not been enough to pass, and then the live coding, where a 2025 candidate was told more autonomy was expected [candidate reports only].
 
 ## The 15-minute version (More important)
 
@@ -103,7 +103,7 @@ In order of importance:
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the live round is a Python task with rules that interact.
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: the case starts from one vague customer pain.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the case is graded on discovery first.
-- More important: [Online tests](../../site/subject.html?id=tests) `tests`: the 60-minute CodeSignal test.
+- More important: [Online tests](../../site/subject.html?id=tests) `tests`: the 60-minute online test (CodeSignal, or CoderPad or Codility on one prep site).
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: the 60-minute CodeSignal test, medium tasks with runnable tests.
 - More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the sources disagree on the test platform, so ask which test it is and its rules, and set up the day before.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: ElevenAgents is the product you would deploy.

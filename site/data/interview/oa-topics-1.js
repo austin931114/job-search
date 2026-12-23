@@ -290,23 +290,23 @@
       imp: "less",
       title: "What CodeSignal changed in 2025 and 2026",
       terms: ["suspicion-score", "proctoring"],
-      what: "CodeSignal changed more in these two years than any other vendor: tests with an AI assistant, tighter proctoring, and new rules on sharing a score. If an invitation names one of these features, read this first.",
+      what: "CodeSignal changed more in these two years than any other vendor: tests with an AI assistant, tighter proctoring, and new rules on sharing a score. If an invitation names one of these features, read this first. CodeSignal's monthly update pages refuse automated reading, so the rows from January, July, October and November 2026 rest on search summaries of them: check the live page if a row decides what you do.",
       table: {
         head: ["When", "What changed"],
         rows: [
           ["May 2025", "Tests with its AI assistant Cosmo, as a full co-pilot or as lighter guided support [[cs_ai2025]]"],
-          ["January 2026", "A rejected proctored result expires at once. New Kubernetes and AI-assisted RAG tests [[cs_jan26]]"],
+          ["January 2026", "A rejected proctored result expires at once [[cs_jan26]]. The catalog now has a Kubernetes Administration Assessment, a RAG Assessment and an Agentic RAG Pipelines test [[cs_catalog]]"],
           ["April 2026", "Employers can have Cosmo build a test from a job description [[cs_apr26]]"],
           ["July 2026", "A score can be shared again only into a test with the same AI setting [[cs_jul26]]"],
-          ["September 2026", "Its AI interviewers ask one question at a time. Python 2 starts to retire [[cs_sep26]]"],
-          ["October 2026", "Text pasted from Cosmo's chat is no longer flagged. A new test on writing prompts for language models. Practice mirrors the real test, and the highest-scoring attempt counts [[cs_oct26]]"],
+          ["September 2026", "Newly written conversation questions for its AI interviewers come one at a time. The retirement of Python 2 has started [[cs_sep26]]"],
+          ["October 2026", "Text pasted from Cosmo's chat is no longer flagged. The practice area gets the same question types as the real test [[cs_oct26]]. A new LLM Prompt Evaluation Assessment: 3 tasks in 1 hour [[cs_catalog]]"],
           ["November 2026", "A minimum proctoring rule, languages limited per question, and up to 10 custom practice questions [[cs_nov26]]"],
           ["December 2026", "No change for candidates [[cs_dec26]]"]
         ]
       },
       why: "Less important: these change how a test runs, not what it asks. They matter on the day if the invitation names an AI setting or proctoring.",
       more: [
-        "**Agentic Interviewing.** Employers can also run a live session in which you work alongside Claude Code, Codex or Cursor. [[cs_agentic]]",
+        "**Agentic Interviewing.** In a live interview, one question type has you work alongside Claude Code, Codex or Cursor [[cs_agentic]]. Since April 2026 agentic coding tests do the same inside an assessment [[cs_agentic_ds]].",
         "**Why the rules got tighter.** CodeSignal says the share of proctored attempts flagged for cheating or fraud rose from 16% in 2024 to 35% in 2025. [[cs_fraud]]"
       ],
       breaks: [
@@ -318,11 +318,11 @@
         "Ask which AI setting the test uses: none, guided support, or a full co-pilot.",
         "In an AI-assisted test, use the assistant's own chat. Pasting from it is not flagged, pasting from elsewhere is.",
         "Check whether a recent certified score with the same AI setting can be shared instead of a new attempt.",
-        "Use the practice area, which now mirrors the real test.",
+        "Use the practice area, which now has the same question types as the real test.",
         "Write Python 3 only."
       ],
       q: "The invitation says that the test is AI-assisted with Cosmo. What does that change about how you work?",
-      a: "It changes the tools, not the standard. I may use Cosmo as the test allows, and since October 2026 text that I paste from Cosmo's own chat is no longer flagged, but pasting from any other tool still is, so I keep other AI apps closed. I still read the task myself first and decide the approach, because the employer sees how I worked, not only the result. I ask Cosmo for small, checkable pieces, such as a parsing step or a syntax reminder, and I test every piece before I submit it. If its code is wrong, I fix it and I know why. I also note that a score from this test can be shared later only into another test with the same AI setting, so it doesn't replace a score from a test without AI.",
+      a: "It changes the tools, not the standard. I may use Cosmo as the test allows, and CodeSignal's October 2026 notes say that text pasted from Cosmo's own chat is no longer flagged, but pasting from any other tool still is, so I keep other AI apps closed. I still read the task myself first and decide the approach, because the employer sees how I worked, not only the result. I ask Cosmo for small, checkable pieces, such as a parsing step or a syntax reminder, and I test every piece before I submit it. If its code is wrong, I fix it and I know why. I also note that a score from this test can be shared later only into another test with the same AI setting, so it doesn't replace a score from a test without AI.",
       basis: "know",
       s: "cs_oct26 cs_jul26 cs_ai2025"
     },
