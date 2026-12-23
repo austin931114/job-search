@@ -341,8 +341,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.pmi.org/pmbok-guide-standards/lexicon",
     "from": [
-      "pm-applied-2026-12-23:risk-11",
-      "coverage-pm-controls:55"
+      "pm-applied-2026-12-23:risk-11"
     ]
   },
   {
@@ -374,8 +373,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.gao.gov/assets/gao-16-89g.pdf",
     "from": [
-      "pm-applied-2026-12-23:risk-12",
-      "coverage-pm-controls:55"
+      "pm-applied-2026-12-23:risk-12"
     ]
   },
   {
@@ -406,8 +404,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
     "from": [
-      "pm-applied-2026-12-23:risk-13",
-      "coverage-pm-implementation:rank-10"
+      "pm-applied-2026-12-23:risk-13"
     ]
   }
 ]);

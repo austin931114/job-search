@@ -47,7 +47,7 @@ Every row rests on candidate reports only.
 ### Reasoning test, if sent (More important)
 - Format: one test before 5 interviews (CSM 2021), verbal and non-verbal reasoning (CSM 2023), cognitive and personality tests (support 2025); no report gives the length or the vendor (as of 2025-02-25; [20], [23]) [candidate reports only].
 - Vendor: two test-prep sellers say it is the CCAT, and one adds webcam monitoring; Ping confirms neither. The posting mentions no assessment, and an archived privacy policy mentions "assessments, exercises, and interviews" without naming a test (as of 2026-12-23; [2], [11], [15], [16]).
-- Prepare: one timed set of number, word and pattern questions. At 18 seconds a question, skip and come back.
+- Prepare: one timed set of number, word and pattern questions; at 18 seconds a question, skip and return.
 
 ### VP or manager of Customer Success (More important)
 - Reported (2 reports, a 2024 CSM loop and a November 2024 Renewal Specialist loop): how do you manage and prioritize your book of business; follow-ups: not reported (as of 2025-01-10; [18], [22]) [candidate reports only].
@@ -74,9 +74,9 @@ Every row rests on candidate reports only.
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: identity and access management (sign-in, single sign-on, MFA, customer identity, and identity for AI agents) to large enterprises, including "more than half of the Fortune 100"; headquarters in Denver (as of 2026-12-22; [1]; product map [5]).
+- (More important) What it sells: identity and access management (single sign-on, MFA, customer identity, identity for AI agents) to large enterprises, including "more than half of the Fortune 100"; headquarters in Denver (as of 2026-12-22; [1]; product map [5]).
 - (More important) The team: the CSM is a named technical resource. Separate open roles cover renewals (a renewals account manager owns the renewal portfolio and sends quotes at least 90 days ahead), Technical Account Managers, Support Account Managers and support engineers; a Senior CSM with the same duties pays $98,057 to $130,000 plus variable (as of 2026-12-23; [3]). A former employee wrote that new CS leadership brought layoffs and made staff interview for their own jobs (as of 2026-02-19; [26]) [employee reports only].
-- (More important) Ownership and leaders: founded in 2002 in Denver by Andre Durand and Bryan Field-Elliot; Thoma Bravo took it private in a deal that closed on 2022-10-18 (about $2.8 billion) and combined ForgeRock with Ping on 2023-08-23; about 2,311 employees (as of 2026-12-23; [13]). Older facts, still true: Thoma Bravo still publishes Ping releases (as of 2026-01-07; [12]). Andre Durand is CEO and founder (as of 2026-01-06; [8]).
+- (More important) Ownership and leaders: founded in 2002 in Denver by Andre Durand and Bryan Field-Elliot; Thoma Bravo took it private in a deal that closed on 2022-10-18 (about $2.8 billion) and combined ForgeRock with Ping on 2023-08-23 (as of 2026-12-23; [13]). Older facts, still true: Thoma Bravo still publishes Ping releases (as of 2026-01-07; [12]). Andre Durand is CEO and founder (as of 2026-01-06; [8]).
 - News: bought Keyless, privacy-preserving biometrics (agreed 2025-10-30, live 2026-01-07; [7], [9]); a new Chief Revenue Officer from Slack over sales, marketing, solutions engineering, channels and revenue operations, in a release that does not mention customer success (as of 2026-01-06; [8]); Runtime Identity for AI agents (2026-06-16), a Leader in Gartner's 2026 Magic Quadrant for customer identity (2026-10-30), Identity for AI for consumer agents (2026-12-08) (as of 2026-12-23; [6], [10]).
 - Layoffs: none in Ping's newsroom for 2025 or 2026 (as of 2026-12-23; [6]); employees on Blind put the 2023 to 2024 cuts at 10 to 15% (as of 2026-12-23; [17]) [employee reports only]. A 2026 candidate was told of a yearly restructuring (as of 2026-06-08; [21]) [candidate reports only].
 

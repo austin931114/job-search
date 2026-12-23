@@ -5,9 +5,9 @@
 **Report:** [097](../reports/097-nebius-2026-12-22.md)
 **Tracker:** #97, score 3.2/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 2 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 8 employer pages, 1 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
+**Sources:** 2 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (3 searches on 2026-12-23, none found), 0 other candidate reports, 9 employer pages, 1 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager
-**Evidence strength:** Weak: Nebius publishes interview steps for engineers only; no report exists for any Nebius logistics or planning job; the only 2 candidate reports are Glassdoor reviews for technical roles, cited in an earlier repository note and not re-read, with no dates recorded, so neither is counted as 2025 or 2026; the posting and Nebius's own shareholder letter are detailed; no Mandarin search was run because the search budget ran out.
+**Evidence strength:** Weak: Nebius publishes interview steps for engineers only; no report exists for any Nebius logistics or planning job; the only 2 candidate reports are Glassdoor reviews for technical roles, cited in an earlier repository note and not re-read, with no dates recorded, so neither is counted as 2025 or 2026; the posting and Nebius's own shareholder letter are detailed. Mandarin sources searched 2026-12-23, none found.
 **Where the job is based:** not stated. The posting gives only "United States", with no city or office, and it is not tagged remote, while 18 other Nebius jobs are tagged "Remote - United States"; travel is "rare", with occasional visits to warehouses or data center sites (as of 2026-12-23; [1] [4]). Nebius says remote work is typically 1 to 2 days a week and asks candidates to raise remote needs in the first recruiter call ([2]). No Nebius office or site in Virginia appears in its postings or its shareholder letter ([4] [6]). Ask in the first call: if the job is tied to a site or office outside Northern Virginia, it fails your location rule.
 **US data center sites it may support:** the posting names none. Nebius's own job postings name Vineland, New Jersey; Kansas City and Independence, Missouri (including warehouse logistics jobs); Birmingham, Alabama; Oklahoma; Minnesota; and Philadelphia, Pennsylvania (as of 2026-12-23; [4]). The Q3 2026 letter maps US sites in Minnesota, Pennsylvania, Kansas City, New Jersey, Missouri, Oklahoma, South Carolina and Alabama. It says the New Jersey colocation is delayed, with the rest of the Microsoft capacity there due in Q2 2027; the owned Missouri and Alabama sites start deploying in 2027, and Missouri now has 1.1 GW under contract; a 50 MW South Carolina colocation, "our eighth US site", comes online in 2027 (as of 2026-11-12; [6]). The job's scope is a region, a lane or a group of projects, and Taiwan to US is one of its lanes, so it may support any of these sites [inferred from JD] ([1]).
 
@@ -21,11 +21,11 @@
 
 ## Interview steps, in order (More important)
 
-Typical, for engineers only: a reply within three business days, a recruiter call, several one-hour interviews on Zoom (the number depends on the role), a final meeting with a team leader or heads of teams, then the offer, with contact within a week after the interviews (as of 2026-12-23; [3]). Reports for technical roles, cited second-hand: recruiter, hiring manager, technical interview, another department head, onsite final; 5 weeks to 2 months ([9] [10] [11]) [candidate reports only]. No report covers this title or any Nebius logistics job.
+Typical, for engineers only: a reply within three business days, a recruiter call, several one-hour interviews on Zoom (the number depends on the role), a final meeting with a team leader or heads of teams, then the offer, with contact within a week after the interviews (as of 2026-12-23; [3]). Reports for technical roles, cited second-hand: recruiter, hiring manager, technical interview, another department head, onsite final; 5 weeks to 2 months ([9] [10] [11]) [candidate reports only]. Nebius's engineering interviews page adds that the recruiter call lasts about 30 minutes and needs no preparation, and that one of the last stages is a 90-minute deep dive on a project you worked on; it covers engineering roles only (as of 2026-12-23; [12]). No report covers this title or any Nebius logistics job.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter call | Call with a talent acquisition specialist or sourcer; length not given | Recruiter | Background, motivation, location and remote needs | [2] [3] employer pages |
+| 1 | Recruiter call | Call with a talent acquisition specialist or sourcer; length not given for this job; about 30 minutes for engineers | Recruiter | Background, motivation, location and remote needs | [2] [3] [12] employer pages |
 | 2 | Online test | not reported for jobs outside engineering | | | |
 | 3 | Interviews with the team | Several one-hour Zoom interviews; the number depends on the role | Likely the Planning Manager and logistics leads [inferred from JD] | Planning method, Excel, tools, communication | [3] employer page (engineers); [1] [inferred from JD] |
 | 4 | Take-home or practical task | not reported | | | |
@@ -67,6 +67,7 @@ Typical, for engineers only: a reply within three business days, a recruiter cal
 ### Final meeting with a leader (Less important)
 - Engineering processes end with a team leader or heads of teams ([3]); technical-role reports add another department head [candidate reports only] ([10] [11]).
 - What they probe: fit and ownership [inferred from JD].
+- For engineers, one of the last stages is a 90-minute deep dive on one significant project: your own part, your decisions and the trade-offs (as of 2026-12-23; [12]). Whether logistics candidates get one is not reported; have one project ready to walk through anyway [inferred].
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
@@ -142,3 +143,4 @@ Missing from the site: Project44 and TMS shipment tracking (milestones and ETA u
 9. Repository note, "Supply family coverage" (Nebius technical-role reports), research_notes/Program and behavioral prep check/supply-family-coverage.md, 2026-12-23, read 2026-12-23. other
 10. Glassdoor, "Nebius Technical Project Manager interview questions", https://clear.glassdoor.nl/Interview/Nebius-Technical-Project-Manager-Interview-Questions-EI_IE8479624.0,6_KO7,32.htm, cited in [9], not re-read. candidate report
 11. Glassdoor, "Nebius interview review RVW97827204", https://www.glassdoor.com/Interview/Nebius-Interview-E8479624-RVW97827204.htm, cited in [9], not re-read. candidate report
+12. Nebius, "Engineering interviews at Nebius", https://nebius.com/engineering-interviews, no date (copyright 2026), read 2026-12-23. employer page

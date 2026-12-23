@@ -342,8 +342,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf?rev=af7ae1c6006f43009fee4f613a350f9b",
     "from": [
-      "pm-applied-2026-12-23:stake-11",
-      "coverage-pm-controls:G4"
+      "pm-applied-2026-12-23:stake-11"
     ]
   },
   {
@@ -375,8 +374,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://scrumguides.org/scrum-guide.html",
     "from": [
-      "pm-applied-2026-12-23:stake-12",
-      "coverage-pm-controls:G8"
+      "pm-applied-2026-12-23:stake-12"
     ]
   },
   {
@@ -407,8 +405,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://handbook.gitlab.com/handbook/company/culture/all-remote/meetings/",
     "from": [
-      "pm-applied-2026-12-23:stake-13",
-      "coverage-pm-implementation:rank-17"
+      "pm-applied-2026-12-23:stake-13"
     ]
   }
 ]);

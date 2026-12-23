@@ -1,5 +1,5 @@
 // Linux interview guide, part 3c: the Linux internals that SRE and production engineer screens ask (added 2026-12-23).
-// Signals, file descriptors, vmstat and iostat, strace and /proc, at the level of a spoken answer with follow-ups.
+// Signals, file descriptors, vmstat and iostat, strace and /proc, the kernel against user space, at the level of a spoken answer with follow-ups.
 // Load it after linux-topics-2.js. The sources that only these topics cite are added here; the others are in linux-sources.js.
 // Each page was opened and checked on 2026-12-23.
 (function () {
@@ -17,7 +17,11 @@
     "n-interrupts": { t: "man page: proc_interrupts(5)", u: "https://man7.org/linux/man-pages/man5/proc_interrupts.5.html" },
     "n-sigsafety": { t: "man page: signal-safety(7)", u: "https://man7.org/linux/man-pages/man7/signal-safety.7.html" },
     "n-setsid": { t: "man page: setsid(1)", u: "https://man7.org/linux/man-pages/man1/setsid.1.html" },
-    "m-systemdkill": { t: "man page: systemd.kill(5)", u: "https://man7.org/linux/man-pages/man5/systemd.kill.5.html" }
+    "m-systemdkill": { t: "man page: systemd.kill(5)", u: "https://man7.org/linux/man-pages/man5/systemd.kill.5.html" },
+    "m-syscall2": { t: "man page: syscall(2)", u: "https://man7.org/linux/man-pages/man2/syscall.2.html" },
+    "n-procstat": { t: "man page: proc_pid_stat(5)", u: "https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html" },
+    "n-vdso": { t: "man page: vdso(7)", u: "https://man7.org/linux/man-pages/man7/vdso.7.html" },
+    "k-kthreads": { t: "Linux kernel docs: Reducing OS jitter due to per-cpu kthreads", u: "https://docs.kernel.org/admin-guide/kernel-per-CPU-kthreads.html" }
   });
   G.topicGroups.push({ id: "inside", title: "Inside Linux: what SRE screens ask" });
   G.topics = G.topics.concat([
@@ -144,6 +148,31 @@
       ],
       q: "A process on a server seems to hang. How do you find out what it is doing?",
       a: "I start with its state. ps, or the status file in /proc, tells me whether it is running, sleeping, or in D, the wait that can't be interrupted. If it is running and uses a full CPU, it is busy in its own code, and strace may show nothing. If it is sleeping, I attach strace with minus p and the PID. Usually I see one call that does not return. A read on a socket points to a slow server on the other side, a futex means it waits for a lock inside the program, and a connect points to the network. The file descriptor number in the call leads me to /proc/PID/fd, which shows which file or connection it is. If the state is D, strace can't help much, so I read wchan and stack in /proc to see where in the kernel it waits, often NFS or a slow disk. I keep strace short, because it slows the process down.",
-      basis: "know", s: "m-strace n-pstatus n-wchan v-procfd" }
+      basis: "know", s: "m-strace n-pstatus n-wchan v-procfd" },
+    { id: "kernel", group: "inside", imp: "more", title: "The kernel and user space: system calls and kernel threads",
+      terms: ["kernel", "user-mode", "system-call", "context-switch"],
+      what: "The kernel is the core of the operating system. It runs in kernel mode, where it can reach the hardware and all of memory. Programs run in user mode, each in its own memory, and ask the kernel for anything outside it, such as reading a file or opening a socket. That request is a system call, an entry point into the kernel. Kernel threads are tasks that the kernel runs for its own work, such as kworker and ksoftirqd. [[n-intro2 n-procstat k-kthreads]]",
+      breaks: [
+        "A process uses a lot of CPU, and most of it shows as `sy` in top, not `us`. `us` is time in user processes and `sy` is time in the kernel, so the kernel is doing work for it, often many small system calls. `strace -c -p PID` counts them. [[m-top m-strace]]",
+        "A program fails with a short error such as `EACCES` or `ENOENT`. That name is the error number the kernel returned from a system call. strace shows which call it was and on which file. [[n-intro2 n-errno m-strace]]",
+        "A kernel thread such as `ksoftirqd/0` or a `kworker` uses a lot of CPU. The cause is not a program. ksoftirqd runs softirq handlers when they are under heavy load, and kworker threads run queued kernel work requests, so look at what feeds them, such as the interrupt counts in `/proc/interrupts`. [[k-kthreads n-interrupts]]"
+      ],
+      cmds: [
+        { c: "ps -eo pid,stat,cmd", m: "Each process with its state and command line. ps prints a name in square brackets when there is no command line to show, which is how kernel threads appear. State `I` is an idle kernel thread. [[m-ps]]" },
+        { c: "pidstat -u -p PID 1", m: "Splits the CPU use of one process into `%usr` (user mode) and `%system` (kernel mode), once a second. [[n-pidstat]]" },
+        { c: "pidstat -w -p PID 1", m: "Voluntary (`cswch/s`) and involuntary (`nvcswch/s`) context switches per second for one process. [[n-pidstat]]" }
+      ],
+      next: [
+        { q: "What happens, step by step, when a program calls read()?", a: "The program calls the read function in the C library. That wrapper puts the system call number and the arguments in CPU registers and runs a special instruction. On x86-64 the instruction is `syscall`, the number goes in eax, and the result comes back in rax. The CPU switches to kernel mode, and the kernel does the work, perhaps waiting for the disk or the network. On an error, the kernel returns a negative error number. The wrapper copies it into `errno` and returns -1, so the program sees, for example, EBADF. [[m-syscall2 n-intro2]]" },
+        { q: "Is a system call a context switch?", a: "Strictly, no. A system call moves the same process from user mode into kernel mode and back, and no other task gets the CPU. People still use the words loosely: the vDSO man page calls the cost of entering the kernel context-switch overhead. A real context switch is when the kernel gives the CPU to another task. If the call must wait, as a read on an empty socket does, the process sleeps, and that is a voluntary switch. If its time slice runs out, the switch is involuntary. `pidstat -w` counts both. [[n-vdso n-pidstat n-pstatus]]" },
+        { q: "What are the processes in square brackets, like kworker and ksoftirqd?", a: "Kernel threads. The kernel runs them for its own work, and they have no command line, so ps prints their names in brackets. kworker threads run queued kernel work requests, and ksoftirqd runs softirq handlers when there is too much of that work to run right away. ps shows state I for an idle kernel thread. When one is busy, the fix is in what keeps it busy, such as a device, the network or the disk, not in the thread. [[m-ps k-kthreads]]" },
+        { q: "How do you tell how much of a process's CPU time is spent in the kernel?", a: "top shows it for the whole machine: `us` is time in user processes, `sy` time in the kernel. For one process, `pidstat -u` splits `%usr` and `%system`. Fields 14 and 15 of `/proc/PID/stat`, utime and stime, hold the totals in clock ticks. A high kernel share means the program asks the kernel for a lot, and `strace -c` shows which calls. [[m-top n-pidstat n-procstat m-strace]]" }
+      ],
+      deep: [
+        "**Why strace does not show clock_gettime.** The vDSO is a small library that the kernel maps into every process. A few calls that programs make very often, such as clock_gettime and gettimeofday, run there without entering the kernel, so they do not appear in strace output. [[n-vdso]]"
+      ],
+      q: "What is the kernel, and how is a kernel thread different from a user process?",
+      a: "The kernel is the core of the operating system. It runs in kernel mode, where it can reach the hardware and all of memory, and it shares the CPU, memory, disks and network among the programs. A user process runs in user mode, inside its own memory, and can't touch a device directly. When it needs something outside its memory, such as a file or a socket, it makes a system call. The CPU switches into kernel mode, the kernel does the work, and it returns a result or an error number, which the program sees in errno. A kernel thread is a task that the kernel runs for itself. It has no command line, so ps shows its name in square brackets, such as kworker, which runs queued kernel work, or ksoftirqd. On a busy server I see the split in top: us is time in user processes, sy is time in the kernel. A high sy, with many calls in strace minus c, tells me the program asks the kernel for too much, for example many tiny reads.",
+      basis: "know", s: "n-intro2 m-syscall2 m-ps k-kthreads m-top n-pidstat n-procstat n-vdso m-strace" }
   ]);
 })();

@@ -596,8 +596,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.gao.gov/assets/gao-16-89g.pdf",
     "from": [
-      "pm-applied-2026-12-23:plan-19",
-      "coverage-pm-controls:C17"
+      "pm-applied-2026-12-23:plan-19"
     ]
   },
   {
@@ -628,8 +627,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.gao.gov/assets/gao-16-89g.pdf",
     "from": [
-      "pm-applied-2026-12-23:plan-20",
-      "coverage-pm-controls:G5"
+      "pm-applied-2026-12-23:plan-20"
     ]
   },
   {
@@ -660,8 +658,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.gao.gov/assets/gao-16-89g.pdf",
     "from": [
-      "pm-applied-2026-12-23:plan-21",
-      "coverage-pm-controls:G5"
+      "pm-applied-2026-12-23:plan-21"
     ]
   },
   {
@@ -692,8 +689,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://leanconstruction.org/wp-content/uploads/2023/10/2023_LCI_LeanConstructionPlannerStandard-Work.pdf",
     "from": [
-      "pm-applied-2026-12-23:plan-22",
-      "coverage-pm-controls:G5"
+      "pm-applied-2026-12-23:plan-22"
     ]
   },
   {
@@ -725,8 +721,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://docs.oracle.com/cd/F37128_01/client_help/en_US/earned_value_tab_-_admin_preferences_dialog_box.htm",
     "from": [
-      "pm-applied-2026-12-23:plan-23",
-      "coverage-pm-controls:G7"
+      "pm-applied-2026-12-23:plan-23"
     ]
   },
   {
@@ -757,8 +752,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.gao.gov/assets/gao-20-195g.pdf",
     "from": [
-      "pm-applied-2026-12-23:plan-24",
-      "coverage-pm-implementation:rank-15"
+      "pm-applied-2026-12-23:plan-24"
     ]
   },
   {
@@ -789,8 +783,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.scl.org.uk/sites/default/files/documents/SCL_Delay_Protocol_2nd_Edition_Final.pdf",
     "from": [
-      "pm-applied-2026-12-23:plan-25",
-      "coverage-pm-controls:C25"
+      "pm-applied-2026-12-23:plan-25"
     ]
   },
   {
@@ -821,8 +814,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.scl.org.uk/sites/default/files/documents/SCL_Delay_Protocol_2nd_Edition_Final.pdf",
     "from": [
-      "pm-applied-2026-12-23:plan-26",
-      "coverage-pm-controls:C25"
+      "pm-applied-2026-12-23:plan-26"
     ]
   },
   {
@@ -854,8 +846,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://support.procore.com/products/online/user-guide/project-level/create_coordination_issues",
     "from": [
-      "pm-applied-2026-12-23:plan-27",
-      "coverage-pm-controls:R04"
+      "pm-applied-2026-12-23:plan-27"
     ]
   }
 ]);

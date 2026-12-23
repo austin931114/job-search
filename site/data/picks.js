@@ -1423,6 +1423,7 @@ window.PLACES = {
   "psk-commerce": ["Ecommerce basics: the order, the funnel and the numbers","payments",""],
   "linux#t-image": ["Image or container","","less"],
   "linux#t-exits": ["Why a container exits: ps, logs, exec","","more"],
+  "linux#t-kernel": ["The kernel and user space: system calls and kernel threads","","more"],
   "linux#p-partial": ["It stopped halfway","","more"],
   "linux#p-sometimes": ["It fails sometimes","","more"],
   "linux#p-here": ["It works here but fails there","","more"],

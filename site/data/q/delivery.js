@@ -454,8 +454,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.pmi.org/pmbok-guide-standards/lexicon",
     "from": [
-      "pm-applied-2026-12-23:deliv-11",
-      "coverage-pm-controls:G16"
+      "pm-applied-2026-12-23:deliv-11"
     ]
   },
   {
@@ -487,8 +486,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.acquisition.gov/far/part-46",
     "from": [
-      "pm-applied-2026-12-23:deliv-12",
-      "coverage-pm-controls:G16"
+      "pm-applied-2026-12-23:deliv-12"
     ]
   },
   {
@@ -520,8 +518,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.acquisition.gov/far/52.246-12",
     "from": [
-      "pm-applied-2026-12-23:deliv-13",
-      "coverage-pm-controls:84"
+      "pm-applied-2026-12-23:deliv-13"
     ]
   },
   {
@@ -552,8 +549,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://scrumguides.org/scrum-guide.html",
     "from": [
-      "pm-applied-2026-12-23:deliv-14",
-      "coverage-pm-implementation:rank-13"
+      "pm-applied-2026-12-23:deliv-14"
     ]
   },
   {
@@ -584,8 +580,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://csrc.nist.gov/glossary/term/system_development_life_cycle",
     "from": [
-      "pm-applied-2026-12-23:deliv-15",
-      "coverage-pm-implementation:rank-13"
+      "pm-applied-2026-12-23:deliv-15"
     ]
   }
 ]);

@@ -319,8 +319,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.acquisition.gov/far/52.236-2",
     "from": [
-      "pm-applied-2026-12-23:vend-11",
-      "coverage-pm-implementation:rank-5"
+      "pm-applied-2026-12-23:vend-11"
     ]
   },
   {
@@ -352,8 +351,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.acquisition.gov/far/52.236-15",
     "from": [
-      "pm-applied-2026-12-23:vend-12",
-      "coverage-pm-controls:R08"
+      "pm-applied-2026-12-23:vend-12"
     ]
   },
   {
@@ -385,8 +383,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.acquisition.gov/far/52.248-3",
     "from": [
-      "pm-applied-2026-12-23:vend-13",
-      "coverage-pm-controls:C55"
+      "pm-applied-2026-12-23:vend-13"
     ]
   }
 ]);

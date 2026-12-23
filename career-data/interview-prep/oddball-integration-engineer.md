@@ -5,9 +5,9 @@
 **Report:** [130](../reports/130-oddball-2026-12-22.md)
 **Tracker:** #130, score 3.7/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 2 Glassdoor reviews (other Oddball roles, read through the repo's earlier search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched: the shared search budget ran out), 0 other candidate reports, 9 employer pages, 5 news and other (2 candidate reports in all, 0 known to be from 2025 or 2026; none for this title)
+**Sources:** 4 Glassdoor reviews (other Oddball roles, read as search summaries: the 2 counted before, now dated where the summaries allow, plus 2 found on 2026-12-23; some may overlap), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (2 searches on 2026-12-23, none found), 0 other candidate reports, 9 employer pages, 5 news and other (4 candidate reports in all, 1 of them from 2025 or 2026; none for this title)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
-**Evidence strength:** Weak: Oddball says its loop has four steps but does not name them; no candidate has reported this title; federal contract records show what the team builds.
+**Evidence strength:** Weak: Oddball says its loop has four steps but does not name them; no candidate has reported this title; federal contract records show what the team builds. Glassdoor summaries for other roles now give dated steps (2022, 2023 and 2025-06). Mandarin sources searched 2026-12-23, none found.
 
 **Citizenship, background investigation and residency (read first, More important):**
 - The posting does not say that this role needs US citizenship. Every one of Oddball's 21 open postings carries the same line: "certain roles may also require U.S. citizenship" and the ability to obtain a federal background investigation or a clearance (as of 2026-12-23; [1] [2]).
@@ -21,21 +21,24 @@
 
 - Settle the citizenship and background investigation question above at the recruiter call, before preparing further.
 - The work: build REST APIs and data integrations that map and load CMS data files, write tested code, build pipelines on AWS, and troubleshoot data and interoperability issues during testing, to help replace legacy Medicare claims processing (as of 2026-12-23; [1]).
-- Expect four steps within a few weeks (as of 2026-12-23; [3]). Other Oddball roles reported hands-on questions and fault cases (an AWS server, an app in Docker) and, for a software engineer, a skills test (dates not shown; [5]) [candidate reports only, 2 of 2].
+- Expect four steps within a few weeks (as of 2026-12-23; [3]). Other Oddball roles reported hands-on questions and fault cases (an AWS server, an app in Docker) and, for a software engineer, a skills test (dates not shown; [5]) [candidate reports only, 2 of 4]. Dated reports for other roles: a DevOps loop went from an HR screen to a Zoom interview with developers to the direct manager, over about 2 months, and a 2023 loop had a phone technical screen, pair programming and a final talk with a VP (as of 2023 to 2025-06; [16]) [candidate reports only, 2 of 4].
 - Practice: a small Python job that reads a claims-like file, checks and maps each field, loads it, and reports rejected rows with reasons; then expose the result through a small REST API with tests [inferred from JD].
 - Biggest gaps: no health care or claims data, and no Java, COBOL or mainframe work (report 130). Honest answer: "I have not worked with claims data. I have mapped messy files into clean tables and accounted for every row, which is the core of this job."
 - Why Oddball: it is the prime contractor on CWF and won a new CWF task order that started on 2026-12-01 (as of 2026-11-25; [8]).
 
 ## Interview steps, in order (More important)
 
-Typical: four interview steps, "measured in weeks, not months" (as of 2026-12-23; [3]); Oddball fills a seat in about 21 days on average (as of 2026-12-23; [4]); Glassdoor reports usually say about 2 weeks (dates not shown; [5]) [candidate reports only]. Oddball does not name the four steps, and no report covers this title, so the table lists only what sources show.
+Typical: four interview steps, "measured in weeks, not months" (as of 2026-12-23; [3]); Oddball fills a seat in about 21 days on average (as of 2026-12-23; [4]); Glassdoor reports usually say about 2 weeks (dates not shown; [5]) [candidate reports only], but a June 2025 DevOps process took about 2 months (as of 2025-06; [16]) [candidate reports only, 1 of 4]. Oddball does not name the four steps, and no report covers this title, so the table lists only what sources show.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Four interview steps (names not published) | Within weeks; remote-first company | Not stated | Not stated | [3] employer page |
-| 2 | Technical questions and fault cases (seen in DevOps roles) | Not stated | Engineers | Ansible, Kubernetes, Linux; a fault on an AWS server; an app in Docker | [5] [candidate reports only] |
-| 3 | Skills test (seen in a software engineer role) | Platform and length not reported | None | Not reported | [5] [candidate reports only, 1] |
-| 4 | Offer and early feedback | Structured feedback in the first two weeks of the job | Manager | Not applicable | [3] |
+| 2 | HR screen (seen in a DevOps role) | Length not reported | HR | Background, fit | candidate report (as of 2025-06; [16]) [candidate reports only, 1 of 4] |
+| 3 | Technical questions and fault cases (seen in DevOps roles) | Not stated in the older reports; a Zoom interview with developers (2025-06); a live task chaining Docker, AWS CLI and Terraform commands to deploy AWS resources (2022) | Engineers | Ansible, Kubernetes, Linux; a fault on an AWS server; an app in Docker | [5] [candidate reports only]; (as of 2022 to 2025-06; [16]) |
+| 4 | Phone technical screen and pair programming (seen in one 2023 loop) | Coding on two frameworks the candidate would use every day; not tricky | Engineers | Practical coding | candidate report (as of 2023; [16]) [candidate reports only, 1 of 4] |
+| 5 | Skills test (seen in a software engineer role) | Platform and length not reported | None | Not reported | [5] [candidate reports only, 1] |
+| 6 | Manager or leader round | The direct manager (DevOps, 2025-06); a VP (2023) | Manager or VP | Culture fit, and whether your goals match the role | candidate reports (as of 2023 to 2025-06; [16]) [candidate reports only, 2 of 4] |
+| 7 | Offer and early feedback | Structured feedback in the first two weeks of the job | Manager | Not applicable | [3] |
 
 ## What each round tests, and how to prepare (More important)
 
@@ -46,13 +49,14 @@ Typical: four interview steps, "measured in weeks, not months" (as of 2026-12-23
 
 ### Technical interview: integrations, REST and data files (More important)
 - No reports either way for this title. The posting names REST API design, data mapping and ingestion of CMS data files, ETL, pipelines on AWS, and troubleshooting data and interoperability issues during testing (as of 2026-12-23; [1]).
-- Reported for other Oddball roles: Ansible, Kubernetes and Linux questions, and fault cases on an AWS server and an app in Docker (dates not shown; [5]) [candidate reports only].
+- Reported for other Oddball roles: Ansible, Kubernetes and Linux questions, and fault cases on an AWS server and an app in Docker (dates not shown; [5]) [candidate reports only]. The Ansible, Kubernetes and Linux questions came in a Zoom interview with developers (as of 2025-06; [16]); a 2022 DevOps task chained Docker, AWS CLI and Terraform commands live to deploy AWS resources (as of 2022; [16]) [candidate reports only].
 - Likely questions [inferred from JD]: design a REST endpoint that returns a claim's status; load a large file every day and rerun it safely; find out why 3% of records fail validation; test a field mapping.
-- Follow-up depth: not reported.
+- Follow-up depth: not reported for this title. In other roles the technical steps were hands-on work rather than deep follow-up questions: a live chain of commands (2022), and coding on everyday frameworks that the writer found not tricky (2023) (as of 2022 to 2023; [16]) [candidate reports only].
 - A strong answer: the [Data Accuracy] story about lost rows, and the [Standards] story about one schema built from many sources; name the checks you add (row counts in and out, rejects with reasons, totals that must match).
 
 ### Skills test or exercise (More important)
 - One software engineer report mentions a skills test, with no detail (date not shown; [5]) [candidate reports only, 1 of 1].
+- A 2023 loop used pair programming on two frameworks the candidate would use every day; the writer found it not tricky (as of 2023; [16]) [candidate reports only, 1 of 4].
 - Platform, length and tasks: not reported.
 - Follow-up depth: not reported.
 - Prepare: Python with pytest, a small FastAPI service, reading CSV and JSON files, and git; these match the posting's tested code and code review lines (as of 2026-12-23; [1]) [inferred from JD].
@@ -66,7 +70,7 @@ Typical: four interview steps, "measured in weeks, not months" (as of 2026-12-23
 ## Values and the behavioral round (More important)
 
 - Values: Client First, Big Picture, Own It, Great Teams, Growth Oriented (as of 2026-12-23; [3]).
-- What they look for: the posting asks for a remote, collaborative Agile team member who communicates clearly in code reviews and planning (as of 2026-12-23; [1]). Behavioral format: not reported; no reports either way.
+- What they look for: the posting asks for a remote, collaborative Agile team member who communicates clearly in code reviews and planning (as of 2026-12-23; [1]). Behavioral format: not reported for this title. In a June 2025 DevOps loop, every step weighed culture fit and whether the candidate's goals matched the role (as of 2025-06; [16]) [candidate reports only, 1 of 4].
 - Stories to have ready:
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline (own it; data checks).
   - [Standards] Normalized CVE database at CrowdStrike (mapping many sources into one model).
@@ -134,3 +138,4 @@ Missing from the site: Medicare claims data and the CWF (Part A and B claims, th
 13. Oddball, recognized as a Top Workplace for Engineers in 2025, https://oddball.io/oddball-recognized-as-top-workplace-for-engineers-in-2025/, 2025, read 2026-12-23. employer page
 14. Oddball, Oddcore FY25 recap, https://oddball.io/oddcore-fy25-recap/, 2025-12-18, read 2026-12-23. employer page
 15. USAspending, search of Oddball awards (BEDAP, ECOS, EASI and others), https://api.usaspending.gov/api/v2/search/spending_by_award/, read 2026-12-23. other (federal record)
+16. Glassdoor, Oddball interview reviews found on 2026-12-23 (DevOps 2025-06 and 2022; a 2023 loop with pair programming), https://www.glassdoor.ie/Interview/Oddball-Devops-Engineer-Interview-Questions-EI_IE2301908.0,7_KO8,23.htm, https://www.glassdoor.co.nz/Interview/Oddball-Software-Engineer-Interview-Questions-EI_IE2301908.0,7_KO8,25.htm, https://www.glassdoor.com.au/Interview/Oddball-Interview-E2301908-RVW71789819.htm and https://www.glassdoor.com/Interview/Oddball-Interview-E2301908-RVW78369496.htm, read as search summaries 2026-12-23 (details could not be tied to single review links). candidate report
