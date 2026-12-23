@@ -6,6 +6,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Utility feed",
     "full": "",
     "topic": "power",
+    "local": true,
     "match": [
       "utility feed",
       "utility power",
@@ -22,7 +23,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "capacity-forecast"
     ],
     "topics": [
-      "power"
+      "power",
+      "datacenter",
+      "capacity",
+      "rack",
+      "cost",
+      "industry"
     ],
     "roles": [
       "dc-capacity"
@@ -66,6 +72,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Transformer",
     "full": "",
     "topic": "power",
+    "local": true,
     "match": [
       "transformer"
     ],
@@ -80,7 +87,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "long-lead"
     ],
     "topics": [
-      "power"
+      "power",
+      "datacenter",
+      "capacity",
+      "cost",
+      "planning",
+      "procurement",
+      "supply",
+      "industry"
     ],
     "roles": [
       "dc-capacity"
@@ -124,6 +138,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Generator",
     "full": "engine generator",
     "topic": "power",
+    "local": true,
     "match": [
       "generator",
       "genset",
@@ -140,7 +155,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "long-lead"
     ],
     "topics": [
-      "power"
+      "power",
+      "datacenter",
+      "capacity",
+      "cost",
+      "planning",
+      "procurement",
+      "risk",
+      "supply",
+      "hiring",
+      "industry"
     ],
     "roles": [
       "dc-capacity"

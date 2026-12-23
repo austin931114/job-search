@@ -35,7 +35,7 @@ The posting's Job Category is Sales (as of 2026-12-23; [1]), so the loop may fol
 | 4 | HackerRank | Asynchronous, timed; length not given; four parts in a 2026 report | None | Coding, a customer email, design basics, AI-assisted coding | [3]; [13] [15] [candidate reports only] |
 | 5 | Technical round or rounds | About one hour; a lead FDE in 2026 | Engineers, a lead FDE | Your RAG or agent work, AI and Salesforce concepts | [13] [15] [candidate reports only] |
 | 6 | Final round | Not reported; prep guides say a panel | Not reported | Requirements (2025); Salesforce experience (2026) | [13] [candidate reports only]; [22] |
-| 7 | On-site at a Salesforce office, possibly the same step as 6 | Required before any offer; half a day for engineers, travel paid | Not stated for FDE | A demo and a project in one December 2026 report | [2] [3]; [13] [candidate reports only] |
+| 7 | On-site at a Salesforce office (may be step 6) | Required before any offer; half a day for engineers, travel paid | Not stated for FDE | A demo and a project in one December 2026 report | [2] [3]; [13] [candidate reports only] |
 
 Typical: 4 to 5 rounds; Glassdoor FDE reports list 4 rounds (a test and 2 interviews) and 5 rounds including HackerRank [candidate reports only] (as of 2026-03-03 and 2026-03-25; [13]). Time to offer: Glassdoor's FDE page averages 29 days across 8 reviews (35 for Salesforce overall), and candidates report 4 weeks to 2 months [candidate reports only] (read 2026-12-23; [13]); decisions come 1 to 2 weeks after the loop ([3]).
 

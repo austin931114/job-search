@@ -1525,7 +1525,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "1M-token context windows are normal at Anthropic, OpenAI and Google (as of December 2026), as \"An assistant over a customer's documents (RAG)\" notes. So whether to build retrieval is now a question of cost, speed and who may see what: every call pays for the whole prompt, and some prices rise past a size (OpenAI charges twice the input price above 272,000 input tokens). Retrieval still wins for collections far larger than 1M tokens, for document-level permissions and for citing sources.",
+          "1M-token context windows are normal at Anthropic, OpenAI and Google (as of December 2026), as \"An assistant over a customer's documents (RAG)\" notes. So whether to build retrieval is now a question of cost, speed and who may see what: every call pays for the whole prompt, and some prices rise past a size (OpenAI bills the whole request at twice the input price once it passes 272,000 input tokens). Retrieval still wins for collections far larger than 1M tokens, for document-level permissions and for citing sources.",
           "Hybrid search (keyword plus vector, merged with Reciprocal Rank Fusion) followed by reranking is still the standard, as \"Defending your RAG pipeline: chunks, hybrid search, reranking and recall at k\" explains; Amazon S3 Vectors now does full-text search (BM25, a keyword ranking) and hybrid search in the same index."
         ],
         "tier": "more"
@@ -1978,8 +1978,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Microsoft: Skype is retiring in May 2025", "url": "https://support.microsoft.com/en-us/skype/skype-is-retiring-in-may-2025-what-you-need-to-know-2a7d2501-427f-485e-8be0-2068a9f90472", "why": "The end of Skype." },
       { "title": "Microsoft 365 packaging and pricing updates, 2026", "url": "https://www.microsoft.com/en-us/licensing/news/2026-M365-Packaging-Pricing-Updates", "why": "Suites with and without Teams, and the new prices." },
       { "title": "Microsoft 365 Copilot Business", "url": "https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/02/microsoft-365-copilot-business-the-future-of-work-for-small-businesses/", "why": "The price for small organizations." },
-      { "title": "Atlassian: Opsgenie migration", "url": "https://www.atlassian.com/software/opsgenie/migration", "why": "The end date and what happens to data." },
+      { "title": "Microsoft Tech Community: Introducing Microsoft 365 Copilot Business", "url": "https://techcommunity.microsoft.com/t5/microsoft-365-copilot-blog/introducing-microsoft-365-copilot-business-empowering-small-and/ba-p/4469700", "why": "Fewer than 300 users, and the December 1, 2025 start." },
+      { "title": "Atlassian: Opsgenie migration", "url": "https://www.atlassian.com/software/opsgenie/migration", "why": "End of sale on June 4, 2025, shutdown on December 15, 2027, and what happens to data." },
       { "title": "Atlassian Rovo pricing", "url": "https://www.atlassian.com/software/rovo/pricing", "why": "Credits and billing." },
+      { "title": "Atlassian: Rovo for all (Team '25)", "url": "https://www.atlassian.com/blog/announcements/team25-rovo-for-all", "why": "Rovo added to paid plans, announced in April 2025." },
       { "title": "Zendesk Relate 2026", "url": "https://www.zendesk.com/newsroom/articles/relate-2026/", "why": "Pricing per verified resolution." }
     ]
   }

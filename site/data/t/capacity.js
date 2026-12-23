@@ -641,6 +641,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Wholesale and retail colocation",
     "full": "",
     "topic": "capacity",
+    "local": true,
     "match": [
       "wholesale colocation",
       "retail colocation",
@@ -658,7 +659,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "colo-pricing"
     ],
     "topics": [
-      "capacity"
+      "capacity",
+      "datacenter",
+      "planning",
+      "industry"
     ],
     "roles": [
       "dc-capacity"

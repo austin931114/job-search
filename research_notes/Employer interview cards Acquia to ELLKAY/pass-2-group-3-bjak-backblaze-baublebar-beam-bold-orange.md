@@ -310,6 +310,10 @@ No question content for any Bold Orange role. Three Glassdoor reports, seen as s
 ### Gaps
 - No engineering report and no question content; the role in the February 2025 report is unknown.
 
+### Review 2026-12-23
+- A third search found one more account: a January 2025 candidate who applied online (role not named in the summary, possibly the Data Analyst above) described up to 5 rounds, the last with the CEO, and was turned down before that round. The same results add that the February 2025 candidate was told they were the runner-up, and a positive report from a Senior SEO Strategist (May 2025). Source: Glassdoor Brazil, https://www.glassdoor.com.br/Entrevista/Bold-Orange-Perguntas-entrevista-E1935736.htm, read as a search summary 2026-12-23 (HTTP 403 to direct reads) [candidate reports only]. So "about four people" is not the only reported shape; the card now names a possible CEO final round, and the inference above should allow up to 5 rounds.
+- The Lever board had 9 postings on the afternoon of 2026-12-23 (the first pass and the card said 8); the new one is a Senior Strategist, AI Search & Digital Experience, Content Strategy Focus, created that day, and none describes the steps (https://api.lever.co/v0/postings/bold-orange?mode=json, read 2026-12-23).
+
 ---
 
 ## Sources

@@ -753,7 +753,7 @@
         "Did you say clearly which part was a guess?"
       ],
       next: [
-        { q: "Later in the interview you notice that an earlier answer was wrong. What do you do?", a: "Correct it yourself, briefly: \"Earlier I said that DNS uses only UDP. That is not right: long answers and zone copies use TCP.\" It shows the same honesty they look for with customers, and it costs you less than leaving the mistake. [[rfc-1035]]" },
+        { q: "Later in the interview you notice that an earlier answer was wrong. What do you do?", a: "Correct it yourself, briefly: \"Earlier I said that DNS uses only UDP. That is not right: an answer too long for UDP comes back cut short, and the client asks again over TCP. Zone copies use TCP too.\" It shows the same honesty they look for with customers, and it costs you less than leaving the mistake. [[rfc-1035]]" },
         { q: "They ask about something you have never used. How do you answer?", a: "Say that you have not used it, then connect it to what you know: \"I have not used that load balancer, but any load balancer needs a health check, so I would start there.\" Then say how you would learn it: the documentation, or a small test of your own." }
       ],
       q: "The interviewer goes deeper and deeper: \"And how exactly does that work?\" At some point you do not know. What do you say?",

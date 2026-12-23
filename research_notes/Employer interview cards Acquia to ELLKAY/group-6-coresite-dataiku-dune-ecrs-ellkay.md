@@ -310,7 +310,7 @@ Few reports exist, and none for this role. Snippets suggest 2 or 3 steps over ab
 #### Company, customers, recent news and the team
 - What it sells (homepage, 2026-12-23): healthcare data orchestration through LKOpera (an integration engine for EHRs, labs, billing systems and apps), LKOrbit (one connection to a national network of labs, payers and providers) and LKOasis (migrating, archiving and decommissioning legacy systems) [S50].
 - Customers: hospitals and health systems, ambulatory practices, labs, payers, health IT companies and EHR vendors [S50], [L9]. Claimed reach: 58K+ connected practices, 750+ EHR and practice management systems, 400+ hospitals, 770+ labs, 4,000+ reusable interface templates and 480+ systems supported for archiving [S50]. ELLKAY is a technical service provider for CommonWell and helped it become a QHIN (2024 item) [S48].
-- Leadership: Ajay Kapare was named CEO on 2025-03-03 after serving as President and Chief Strategy Officer; founder Kamal Patel moved to an advisory role; headquarters in Elmwood Park, NJ; in business since 2002; the release says ELLKAY had recently expanded into international markets [S49]. Lucky Singh was named CTO (snippet of a syndicated release dated 2026-05-13; the page was rate-limited) [S51], [S48]. Kapare took part in a White House health IT summit (release dated 2025-07-31, snippet; details not read) [S52].
+- Leadership: Ajay Kapare was named CEO on 2025-03-03 after serving as President and Chief Strategy Officer; founder Kamal Patel moved to an advisory role; headquarters in Elmwood Park, NJ; in business since 2002; the release says ELLKAY had recently expanded into international markets [S49]. A new CTO was named (snippet of a syndicated release dated 2026-05-13; the page was rate-limited) [S51], [S48]. Kapare took part in a White House health IT summit (release dated 2025-07-31, snippet; details not read) [S52].
 - Awards and claims: ELLKAY says it was named a Visionary Leader in the 2026 Frost Radar for healthcare data interoperability platforms, with the highest innovation score. That is the company's claim; I did not find it on Frost's site [S50]. A 2026 release reported outcomes from six customer organizations, with cost cuts above 60% (snippet) [S48].
 - AI direction: the homepage sells "AI-ready" data infrastructure; open roles on 2026-12-23 include a Senior AI Engineer (LLM and agentic workflows), a Staff Machine Learning Engineer (agentic AI), a Director of AIML Engineering, a Sr. MLOps or GenAI Ops Engineer and an AI Quality Architect; listings are in the US or India [S47], [S50].
 - International: a July 2026 Healthcare IT Today interview covered ELLKAY's work in Canadian healthcare (snippet; the page was rate-limited) [S53].
@@ -324,7 +324,7 @@ Few reports exist, and none for this role. Snippets suggest 2 or 3 steps over ab
 
 #### Questions to ask
 1. Of the four automation targets in the posting (intake, risk identification, executive reporting, compliance), which comes first, and what is the baseline today? [L9]
-2. Does ELLKAY have AI Studio Pro and access to AI Teammates, which Asana still described as beta? [S56], [S58]
+2. Which Asana plan and AI Studio tier (Basic, Plus or Pro) does the ePMO use, and are AI Teammates turned on? (changed in the review on 2026-12-23; see below) [S56], [S58]
 3. How will the ePMO work with the new AI engineering team (several roles are open now) on integrations and data readiness? [S47], [L9]
 4. With a new CTO since May 2026, which delivery metrics does leadership watch most closely? [S51], [L9]
 5. How are access and human review handled for AI workflows that touch healthcare project data? [L9], [S50]
@@ -337,6 +337,13 @@ Few reports exist, and none for this role. Snippets suggest 2 or 3 steps over ab
 
 ### Gaps
 - No report for this role; the Glassdoor statistics are unverified; three pages were rate-limited (White House release, CTO release, Canada article); the exact date of the 60% outcomes release is unknown.
+
+### Review 2026-12-23
+- Name removed: the CTO's name was removed from the leadership line under the repository's rule on naming staff below the CEO. The shared source entry S51 still carries the release title with that name; it is outside this section, so it is reported to the coordinator, not edited here.
+- Asana: the product pages read on 2026-12-23 show AI Teammates with no beta label, on the Starter, Advanced, Enterprise and Enterprise+ plans, not the free Personal plan (https://asana.com/product/ai/ai-teammates), and AI Studio on the same paid plans in three tiers, Basic (included on every paid plan, with usage limits), Plus and Pro (https://asana.com/product/ai/ai-studio). So "which Asana still described as beta" is out of date; question 2 was reworded.
+- The posting was still open on 2026-12-23, $125,000 to $145,000, with 884 applicants (ADP public requisition data, read 2026-12-23).
+- Checked and confirmed on 2026-12-23: the six values and the AI roles on the careers page (https://www.ellkay.com/careers), the homepage reach figures and the Frost Radar claim (https://www.ellkay.com/), and the CEO release facts (https://www.ellkay.com/news/pr-ellkay-ajay-kapare-ceo-2025, 2025-03-03).
+- Not seen again in the review search (search summaries only): the three-step recruiter, hiring manager and director sequence, so it stays unverified.
 
 ## Candidate report counts and method notes
 

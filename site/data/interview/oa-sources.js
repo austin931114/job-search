@@ -228,7 +228,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       shl_advice: { g: VEND, t: "SHL: assessment advice for candidates", u: "https://www.shl.com/shldirect/en/assessment-advice/" },
       shl_excel: { g: VEND, t: "SHL catalog: Microsoft Excel 365 simulation", u: "https://www.shl.com/products/product-catalog/view/microsoft-excel-365-new" },
       shl_opq: { g: VEND, t: "SHL: OPQ product fact sheet (2022, PDF)", u: "https://service.shl.com/docs/OPQ%20Product%20Fact%20Sheet%20(1).pdf" },
-      shl_opq_ex: { g: VEND, t: "SHL Direct: an example of the OPQ's forced-choice blocks of three", u: "https://www.shl.com/shldirect/en/assessment-advice/" },
+      shl_opq_ex: { g: VEND, t: "SHL Direct: example questions from the personality questionnaire, in forced-choice blocks of three", u: "https://www.shl.com/shldirect/en/example-questions/personality-questionnaire/" },
       shl_notes: { g: VEND, t: "SHL: release notes of 2026-08-12, including the option to hide the timer", u: "https://support.shl.com/documents/2030/attachments/7507" },
       shl_kx: { g: VEND, t: "SHL: the IBM Kenexa catalog, still listed in 2026", u: "https://shl.com/c/global/ibm-kenexa-catalog/" },
       shl_ibm: { g: VEND, t: "PR Newswire: SHL partners with IBM for Kenexa assessments (2020)", u: "https://www.prnewswire.com/news-releases/shl-partners-with-ibm-for-kenexa-talent-assessments-300984065.html" },

@@ -68,7 +68,7 @@ Typical: 4 steps after the application, about 3 hours in all if the panel is one
 
 - Stated values: Carrot's careers page lists none (as of 2026-12-23; [8]). Built In's culture page, which says its text is written by AI and not reviewed by Carrot, names no values either, only the mission "fertility care for all" (updated 2026-09-08, read 2026-12-23; [20]). Do not name any values as Carrot's in an interview. Corrected on 2026-12-23 (review): this line said Built In lists five value names; those names came from a search summary and are not on the page.
 - The posting's own culture words: mission-driven; collaborative, inclusive and values-driven; Flexible Time Off and time to recharge (as of 2026-11-19; [1]).
-- Built In's summaries of employee views mention repeated layoffs, leadership changes and shifting priorities. They come from a third party, may be machine-written, and are unverified; no layoff news was found ([20]).
+- Built In's summary of employee views mentions layoffs, reorganizations and shifting priorities (read 2026-12-23; [20]). It comes from a third party, is written by AI by the page's own note, and is unverified; no layoff news was found (as of 2026-12-23).
 - Round style: not reported.
 - Stories to have ready:
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: owning a data problem from start to end.

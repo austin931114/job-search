@@ -219,16 +219,16 @@
       table: {
         head: ["Test", "Format and time", "How it is read"],
         rows: [
-          ["Hogan HPI, HDS and MVPI", "15 to 20 minutes each, untimed, can stop and resume [[hogan_faq]]", "Percentiles against a job profile. In a 2016 sample, minimums sat near the 10th to 15th percentile and risk scales were capped near the 90th [[hogan_sample]]"],
-          ["PI Behavioral", "Two lists of 86 adjectives, at least 6 picks each, about 6 minutes [[pi_beh]]", "Since May 2026, a 10-point fit rating against a job target [[pi_may26]]"],
-          ["SHL OPQ32r", "104 blocks of 3 statements to rank, 15 to 25 minutes", "Your preferences relative to each other, mapped to job competencies [[shl_opq]]"],
-          ["Criteria EPP", "140 prompts, about 10 minutes, 12 traits [[crit_epp]]", "Fit to a job family"]
+          ["Hogan HPI, HDS and MVPI", "15 to 20 minutes each, no time limit stated, and answers save as you go, so you can stop and resume [[hogan_faq]]", "Percentiles against a job profile. In a 2016 sample, the minimums sat at the 10th or 15th percentile on a few scales, and only the top fit tier capped 3 of the 11 risk scales near the 90th [[hogan_sample]]"],
+          ["PI Behavioral", "The same 86 adjectives twice, at least 6 picks each time, about 6 minutes, untimed [[pi_beh]]", "Since 2026-05-05 employers can show fit as a number out of 10 and filter by it. The test itself did not change [[pi_may26]]"],
+          ["SHL OPQ32r", "104 blocks of 3 statements to rank, 15 to 25 minutes [[shl_opq shl_opq_ex]]", "Your preferences relative to each other, mapped to job competencies [[shl_opq]]"],
+          ["Criteria EPP", "140 prompts [[crit_types]], about 10 minutes, 12 traits [[crit_epp]]", "Fit to a job family"]
         ]
       },
       why: "Keeper reports describe an adjective list, which matches PI Behavioral, and Sovos names Criteria, which sells the EPP [[keeper_gd sovos_privacy]]. No employer in your tracker is confirmed to use one.",
       more: [
-        "**Faking shows up as a pattern.** Real applicants who retook a personality test after a rejection barely changed: at most 5.2% improved on any scale [[hogan2007]]. After a coaching rumor among about 32,000 retail manager applicants, blanket extreme answers spread, and that is the signature these tests look for [[landers2011]].",
-        "**You don't need the lowest risk scores.** In Hogan's sample the risk scales were capped near the 90th percentile, so ordinary answers pass. [[hogan_sample]]"
+        "**Faking shows up as a pattern.** Real applicants who retook a personality test after a rejection barely changed: at most 5.2% improved on any scale [[hogan2007]]. Among 32,311 applicants for retail manager jobs, extreme answers rose among internal applicants after a coaching rumor, a known pattern of faking [[landers2011]].",
+        "**You don't need perfect scores.** In Hogan's 2016 sample, the minimums used no risk scale, only the top fit tier capped any risk scale, and 70% of a US sample met the minimums. [[hogan_sample]]"
       ],
       breaks: [
         "Answering similar items differently.",
