@@ -9,7 +9,7 @@ Checked on 2026-12-23, read-only. This file is the only one written.
 - `site/data/interview/se-review.js`: the idea "A pilot needs an end".
 - `site/data/t/seloop.js`: the card partner-solutions-architect.
 
-**How.** The data was loaded with node's vm module and a context of `{ window: {} }`, in the order of `site/data/files.js`. Every cited page was fetched on 2026-12-23. Pages built with JavaScript were read through their public APIs (Ashby, Lever, Greenhouse, amazon.jobs search) or with WebFetch. Every number was recomputed with python3 or node, including the counts in `research_notes/se-fde-interviews-2026-12-22/` (count.py, reports.tsv, steps.tsv, postings.tsv). Counts were compared with the two count notes and research/31, and the notes with the sources they cite where these open. Sites that refused automated reads (Glassdoor, IGotAnOffer, Reddit, dataford.io, an aggregator copy of one posting, one Blind post) were not worked around; those claims are marked Cannot verify. The earlier verdict files in the verification folder were not opened before the verdicts below were written. A second pass on the same day reopened every page behind a verdict from the saved copies or live, and changed V-63, V-72, V-114, V-116, V-137 and V-140. One edit to the guide landed at 13:11, after this review began; it is checked in V-143.
+**How.** The data was loaded with node's vm module and a context of `{ window: {} }`, in the order of `site/data/files.js`. Every cited page was fetched on 2026-12-23. Pages built with JavaScript were read through their public APIs (Ashby, Lever, Greenhouse, amazon.jobs search) or with WebFetch. Every number was recomputed with python3 or node, including the counts in `research_notes/se-fde-interviews-2026-12-22/` (count.py, reports.tsv, steps.tsv, postings.tsv). Counts were compared with the two count notes and research/31, and the notes with the sources they cite where these open. Sites that refused automated reads (Glassdoor, IGotAnOffer, Reddit, dataford.io, an aggregator copy of one posting, one Blind post) were not worked around; those claims are marked Cannot verify. The earlier verdict files in the verification folder were not opened before the verdicts below were written. A second pass on the same day checked the verdicts again against the saved copies of the pages, or the live pages, and changed V-63, V-72, V-93, V-114, V-116, V-137 and V-140. One edit to the guide landed at 13:11, after this review began; it is checked in V-143.
 
 **Conventions.** Row and item numbers count from 1; a table's heading row is not counted. "coverage_se" is `research_notes/Solutions and GTM prep verification/coverage_se_presales.md` and "coverage_fde" is `coverage_fde_implementation.md` in the same folder. "The 31 sources" are the keys named in the task. A model answer was counted in words with every [[key]] removed.
 
@@ -109,7 +109,7 @@ Checked on 2026-12-23, read-only. This file is the only one written.
 | V-90 | se-topics-2.js, fit, why | Stripe "choose what a team can deliver in two weeks"; "1 of 10"; "Nothing in the solutions engineer, partner, presales or GTM sources has it"; "48% of forward deployed postings and 18% of solutions engineer ones" | Correct | The Stripe guide's scoping round asks what a team can deliver in 2 weeks; coverage_fde; coverage_se; postings.tsv. | https://www.aced.io/guides/stripe-forward-deployed-engineer-interview ; notes ; research/31 | 2026-12-23 |
 | V-91 | se-topics-2.js, fit, tag Can skip (was Less) | Tag Can skip | Correct | coverage_se: Can skip for the SE family. Under coverage_fde's rule it would be Less (1 of 10 employers), but the site sends the reader to Breaking down a vague problem, which covers the skill. | coverage_se ; coverage_fde | 2026-12-23 |
 | V-92 | se-topics-2.js, change, why | "3 of the 76 reports show a change in the middle: 2 for solutions architects and 1 of the 45 forward deployed ones." "None of the 20 solutions engineer loops and none of the 8 GTM engineer loops" | Correct | reports.tsv (change: 2 SA, 1 FDE); coverage_se. | research/31 ; coverage_se | 2026-12-23 |
-| V-93 | se-topics-2.js, change, why | "A former hiring manager at AWS changed the problem on purpose. Good candidates adapted their design, and did not start again with another one." | Partly right | The post (2025-11-27) is titled as if its author hired solutions architects at AWS for 5 years; its text says that the author spent five years interviewing solutions architect candidates at AWS, on the hiring side, and tweaked the problem; the panel wants someone who adapts the design rather than rebuilding it. It never says hiring manager. The source title, leaveout table row 4 and, outside the listed scope, design breaks item 1 say hiring manager too. | https://dev.to/djinn/i-hired-aws-sas-for-5-years-now-that-ive-left-i-can-tell-you-the-truth-138o | 2026-12-23 |
+| V-93 | se-topics-2.js, change, why | "A former hiring manager at AWS changed the problem on purpose. Good candidates adapted their design, and did not start again with another one." | Correct | The post (2025-11-27) says that its author was a principal solutions architect at AWS for two years, then sat on hiring panels as a manager for three years and made hire or no-hire decisions; its summary says five years of interviewing solutions architect candidates at AWS. So a former hiring manager is a fair short name. The author tweaked the problem: the good candidate pivots in real time, keeps the design and adjusts it, and is still hired (adapted correctly); the weak one falls back on memorized migration strategies, lists services and is rejected. The source title and leaveout table row 4 use the same name. | https://dev.to/djinn/i-hired-aws-sas-for-5-years-now-that-ive-left-i-can-tell-you-the-truth-138o | 2026-12-23 |
 | V-94 | se-topics-2.js, change, tag Can skip (was Less) | Tag Can skip | Correct | coverage_se: Can skip, or one line inside design. | coverage_se | 2026-12-23 |
 | V-95 | se-topics-2.js, unfamiliar, why, first sentence, and the tag More | "Debugging code that somebody else wrote is in the loops of 5 of 10 named forward deployed employers." | Partly right | coverage_fde's row (line 64) is debugging, or code you did not write: Palantir, Scale AI, Honeycomb, Ramp and Anthropic. Ramp and Anthropic check debugging in general. Code written by somebody else is at 3 of 10, or 2 of 10 without Honeycomb's removed pages. The More tag follows the note's recommendation (line 733) and its quarter rule if debugging in general counts. | coverage_fde | 2026-12-23 |
 | V-96 | se-topics-2.js, unfamiliar, why | "Honeycomb's work sample asks for small fixes in older code, then a talk about your change." | Outdated | See V-06. The pages are from 2018 and 2021 and are gone, the current postings print no steps, and the evidence was for engineers in general (coverage_fde, line 135). | https://web.archive.org/web/20260123113502/https://www.honeycomb.io/blog/observations-on-the-enterprise-of-hiring | 2026-12-23 |
@@ -163,9 +163,9 @@ Checked on 2026-12-23, read-only. This file is the only one written.
 
 ## 2. Fixes needed
 
-One entry for each row that is not Correct; a row can have more than one entry. Every Current text below was copied from the file named in its heading, and a script (python3) confirmed that each one occurs exactly once in that file on 2026-12-23. All 55 replacements were then applied to a scratch copy of the repository, where `node check-data.js` gave the same report as on an unchanged copy, except that the guide has 162 sources instead of 161 (the new `ashby_jobs`). In the copy, every [[key]] resolves, no table has more than 4 columns or a key in its heading, every row keeps its number of cells, no text has an em or en dash, and the six model answers keep their word counts (junior 191, partner 168, integration 203, delivery 194, enablement 176, leaveout 158).
+One entry for each row that is not Correct; a row can have more than one entry. Every Current text below was copied from the file named in its heading, and a script (python3) confirmed that each one occurs exactly once in that file on 2026-12-23. All 51 replacements were then applied to a scratch copy of the repository, where `node check-data.js` gave the same report as on an unchanged copy, except that the guide has 162 sources instead of 161 (the new `ashby_jobs`). In the copy, every [[key]] resolves, no table has more than 4 columns or a key in its heading, every row keeps its number of cells, no text has an em or en dash, and the six model answers keep their word counts (junior 191, partner 168, integration 203, delivery 194, enablement 176, leaveout 158).
 
-Entries RE-8, RE-11, RE-14, RE-24, RE-25 change nothing: they are listed because their rows are Cannot verify, and the text already hedges or the source cannot be read. Entries RE-1, RE-29, RE-30, RE-31 are optional. Entries RE-16, RE-20, RE-21, RE-22, RE-36, RE-42, RE-52, RE-53, RE-54, RE-55 change the count notes, not the site.
+Entries RE-8, RE-11, RE-14, RE-24, RE-25 change nothing: they are listed because their rows are Cannot verify, and the text already hedges or the source cannot be read. Entry RE-1 is optional. Entries RE-16, RE-20, RE-21, RE-22, RE-32, RE-38, RE-48, RE-49, RE-50, RE-51 change the count notes, not the site.
 
 ### RE-1 (V-02, Outdated): site/data/interview/se-sources.js, the guide's checked date
 
@@ -546,63 +546,7 @@ and for deployment jobs that ask you to defend a pilot's result, as Cursor does 
 
 Why: The Cursor guide is for its AI deployment manager job, not a deployment strategist.
 
-### RE-28 (V-93, Partly right): site/data/interview/se-topics-2.js, change, why
-
-Current:
-```text
-A former hiring manager at AWS changed the problem on purpose.
-```
-
-Replacement:
-```text
-A former AWS interviewer, five years on the hiring side for solutions architects, changed the problem on purpose.
-```
-
-Why: The post (November 27, 2025) says its author spent five years interviewing solutions architect candidates at AWS. It never says hiring manager.
-
-### RE-29 (V-93, Partly right): site/data/interview/se-sources.js, source exaws, title (outside the listed scope)
-
-Current:
-```text
-A former AWS hiring manager on solutions architect interviews
-```
-
-Replacement:
-```text
-A former AWS interviewer on solutions architect interviews (November 2025)
-```
-
-Why: Optional, same reason. The title also feeds the next entry.
-
-### RE-30 (V-93, Partly right): site/data/interview/se-topics-2.js, leaveout, table row 4 (Learning 200 cloud services), outside the listed scope
-
-Current:
-```text
-A former AWS hiring manager calls it wasted effort [[exaws]]
-```
-
-Replacement:
-```text
-A former AWS interviewer calls it wasted effort [[exaws]]
-```
-
-Why: Optional, same reason.
-
-### RE-31 (V-93, Partly right): site/data/interview/se-topics-2.js, design, breaks, item 1, outside the listed scope
-
-Current:
-```text
-A list of services. A former AWS hiring manager turned such answers down even when they were correct, because they showed no decision. [[exaws]]
-```
-
-Replacement:
-```text
-A list of services. A former AWS interviewer turned such answers down even when they were correct, because they showed no decision. [[exaws]]
-```
-
-Why: Optional, only if the exaws title changes, so that the guide names the author the same way everywhere. The rest of this sentence was not checked here.
-
-### RE-32 (V-95, Partly right): site/data/interview/se-topics-2.js, unfamiliar, why
+### RE-28 (V-95, Partly right): site/data/interview/se-topics-2.js, unfamiliar, why
 
 Current:
 ```text
@@ -616,7 +560,7 @@ Debugging is in the loops of 5 of 10 named forward deployed employers, and at 3 
 
 Why: The note's row is debugging, or code you did not write. Ramp and Anthropic check debugging in general. Palantir, Scale AI and, in old pages, Honeycomb use code that the candidate did not write.
 
-### RE-33 (V-96, Outdated): site/data/interview/se-topics-2.js, unfamiliar, why
+### RE-29 (V-96, Outdated): site/data/interview/se-topics-2.js, unfamiliar, why
 
 Current:
 ```text
@@ -630,7 +574,7 @@ Honeycomb described a take-home in existing code, then a talk about your pull re
 
 Why: Goes with the new honeycomb source line in V-06.
 
-### RE-34 (V-97, Partly right): site/data/interview/se-topics-2.js, unfamiliar, why
+### RE-30 (V-97, Partly right): site/data/interview/se-topics-2.js, unfamiliar, why
 
 Current:
 ```text
@@ -644,7 +588,7 @@ Anthropic checks debugging inside its coding round, in code that you write as th
 
 Why: The guide lists debugging instinct as passing tests and handling edge cases while requirements are added to your own solution.
 
-### RE-35 (V-103, Partly right): site/data/interview/se-topics-2.js, assessment, why
+### RE-31 (V-103, Partly right): site/data/interview/se-topics-2.js, assessment, why
 
 Current:
 ```text
@@ -658,7 +602,7 @@ But Veeva requires a personality test in every one of its presales consultant po
 
 Why: Two reads of Veeva's Lever board on 2026-12-23 found 32 postings with solution consultant titles, 19 of them with printed steps, and all 19 with the test. The 13 without steps are all in Asia, as the note says.
 
-### RE-36 (V-103, Partly right): research_notes/Solutions and GTM prep verification/coverage_se_presales.md, consultant table, row on printed steps
+### RE-32 (V-103, Partly right): research_notes/Solutions and GTM prep verification/coverage_se_presales.md, consultant table, row on printed steps
 
 Current:
 ```text
@@ -672,7 +616,7 @@ Veeva prints the same steps in 19 of its 32 postings (recount on 2026-12-23; an 
 
 Why: Same recount. Line 302 of the note repeats the 22.
 
-### RE-37 (V-106, Partly right): site/data/interview/se-topics-2.js, strategist, why
+### RE-33 (V-106, Partly right): site/data/interview/se-topics-2.js, strategist, why
 
 Current:
 ```text
@@ -686,7 +630,7 @@ only an engineering timeline for students and new graduates
 
 Why: Palantir heads that timeline as its engineering interview process, for forward deployed software engineers and software engineers.
 
-### RE-38 (V-109, Partly right): site/data/interview/se-topics-2.js, learning, why
+### RE-34 (V-109, Partly right): site/data/interview/se-topics-2.js, learning, why
 
 Current:
 ```text
@@ -700,7 +644,7 @@ a Clay posting expects candidates who have not used Clay to show growing skill w
 
 Why: See V-14.
 
-### RE-39 (V-114, Partly right): site/data/interview/se-topics-2.js, impl, more, item 3 (What employers print)
+### RE-35 (V-114, Partly right): site/data/interview/se-topics-2.js, impl, more, item 3 (What employers print)
 
 Current:
 ```text
@@ -714,7 +658,7 @@ MeridianLink says that its virtual interview may include a skills-based exercise
 
 Why: Minor. MeridianLink's page says that its talent team schedules a virtual interview, which may include a skills-based exercise relevant to the position. It does not say video.
 
-### RE-40 (V-115, Outdated): site/data/interview/se-topics-2.js, impl, more, item 3
+### RE-36 (V-115, Outdated): site/data/interview/se-topics-2.js, impl, more, item 3
 
 Current:
 ```text
@@ -728,7 +672,7 @@ In one Ashby posting, now closed, a take-home came first, then a 30-minute deep 
 
 Why: Needs the new source ashby_jobs from V-20. The postings with a mock call print no take-home, so also is wrong.
 
-### RE-41 (V-116, Partly right): site/data/interview/se-topics-2.js, impl, more, item 4 (The job and the interview differ)
+### RE-37 (V-116, Partly right): site/data/interview/se-topics-2.js, impl, more, item 4 (The job and the interview differ)
 
 Current:
 ```text
@@ -742,7 +686,7 @@ Of 28 implementation postings, more than half name troubleshooting and half name
 
 Why: The count behind it (paths.js, research/33 and the note) is 57% troubleshooting, 50% going live, 71% APIs or integrations and 39% SQL or data models. Mapping data has no share of its own, so often is not shown for it.
 
-### RE-42 (V-116, Partly right): research_notes/Solutions and GTM prep verification/coverage_fde_implementation.md, implementation section, line on what postings name
+### RE-38 (V-116, Partly right): research_notes/Solutions and GTM prep verification/coverage_fde_implementation.md, implementation section, line on what postings name
 
 Current:
 ```text
@@ -756,7 +700,7 @@ Replacement:
 
 Why: The note's own line on the tech round gives the same four shares; 71% is not one of these three.
 
-### RE-43 (V-118, Partly right): site/data/interview/se-topics-2.js, strategist, table row 1, first cell
+### RE-39 (V-118, Partly right): site/data/interview/se-topics-2.js, strategist, table row 1, first cell
 
 Current:
 ```text
@@ -770,7 +714,7 @@ Palantir, printed for engineering students and new graduates
 
 Why: See V-106. The details in the second cell match the timeline.
 
-### RE-44 (V-119, Partly right): site/data/interview/se-topics-2.js, strategist, table row 2, second cell
+### RE-40 (V-119, Partly right): site/data/interview/se-topics-2.js, strategist, table row 2, second cell
 
 Current:
 ```text
@@ -784,7 +728,7 @@ Lately some candidates build a demo in Foundry at home over about a week, then r
 
 Why: The Aced guide gives about a week, then a recorded video walkthrough or a live presentation.
 
-### RE-45 (V-121, Partly right): site/data/interview/se-topics-2.js, strategist, table row 7 (Mistral, printed), second cell
+### RE-41 (V-121, Partly right): site/data/interview/se-topics-2.js, strategist, table row 7 (Mistral, printed), second cell
 
 Current:
 ```text
@@ -798,7 +742,7 @@ Most 2026 postings: a recruiter call, 30 minutes with the hiring manager, 45 min
 
 Why: Of 24 deployment strategist postings, 22 print steps, and all 22 start with a recruiter screening call and a 30-minute hiring manager interview. 19 have the deep dive on LLMs and 2 one on physics AI.
 
-### RE-46 (V-122, Partly right): site/data/interview/se-topics-2.js, strategist, more, item 1
+### RE-42 (V-122, Partly right): site/data/interview/se-topics-2.js, strategist, more, item 1
 
 Current:
 ```text
@@ -812,7 +756,7 @@ is a title that at least one of its partner firms uses.
 
 Why: The note shows one firm with that title. Unit8's title is Deployment Strategist (USA). A second listing found by search returned HTTP 410.
 
-### RE-47 (V-124, Partly right): site/data/interview/se-topics-2.js, strategist, checks, item 4
+### RE-43 (V-124, Partly right): site/data/interview/se-topics-2.js, strategist, checks, item 4
 
 Current:
 ```text
@@ -826,7 +770,7 @@ and to show it in a short recorded video or live. [[ac_palds]] Partner firms
 
 Why: See V-119.
 
-### RE-48 (V-127, Partly right): site/data/interview/se-topics-2.js, screen, breaks, item 4
+### RE-44 (V-127, Partly right): site/data/interview/se-topics-2.js, screen, breaks, item 4
 
 Current:
 ```text
@@ -840,7 +784,7 @@ With a missing experience and weak answers about yourself, it is among the reaso
 
 Why: The note's table has a missing experience at 6 of 16, weak answers about yourself at 5 of 16, and the balance in single posts from separate sources (about 5 in all). Its takeaway names only the first and the balance.
 
-### RE-49 (V-128, Partly right): site/data/interview/se-topics-2.js, screen, breaks, item 4
+### RE-45 (V-128, Partly right): site/data/interview/se-topics-2.js, screen, breaks, item 4
 
 Current:
 ```text
@@ -854,7 +798,7 @@ One Google customer engineer was told by the recruiter that they did well on the
 
 Why: The 2019 post says a bit lacking, not poorly.
 
-### RE-50 (V-129, Partly right): site/data/interview/se-topics-2.js, screen, breaks, item 4
+### RE-46 (V-129, Partly right): site/data/interview/se-topics-2.js, screen, breaks, item 4
 
 Current:
 ```text
@@ -868,7 +812,7 @@ Another, replying in a 2020 thread, was turned down as too technical in the role
 
 Why: It is a reply of October 2020, not the post. The wish for executive messages is the replier's guess. Nobody says short.
 
-### RE-51 (V-137, Partly right): site/data/t/seloop.js, card partner-solutions-architect, more
+### RE-47 (V-137, Partly right): site/data/t/seloop.js, card partner-solutions-architect, more
 
 Current:
 ```text
@@ -882,7 +826,7 @@ At AWS a partner development manager owns the business side, such as the partner
 
 Why: True at AWS, not everywhere. AWS partner development manager postings give that role the strategic growth of a partner portfolio and joint selling (for example job 10630750, London, posted 2026-12-16: https://www.amazon.jobs/en/jobs/10630750/senior-partner-manager-system-integrators), and the AWS architect posting (aws_psa) lists business development as a separate team. Shopify's partner architect posting says that its job combines technical consulting with partner and project management. The Blind reply in c_awspsa says that the AWS architect works with an account manager on sell-to and sell-through goals.
 
-### RE-52 (V-138, Partly right): research_notes/Solutions and GTM prep verification/coverage_se_presales.md, partner section, AWS reply
+### RE-48 (V-138, Partly right): research_notes/Solutions and GTM prep verification/coverage_se_presales.md, partner section, AWS reply
 
 Current:
 ```text
@@ -896,7 +840,7 @@ working with an account manager on sell-to and sell-through goals
 
 Why: The note mis-quotes the Blind reply, and the site copied it.
 
-### RE-53 (V-140, Outdated): research_notes/Solutions and GTM prep verification/coverage_fde_implementation.md, ProServe section, postings
+### RE-49 (V-140, Outdated): research_notes/Solutions and GTM prep verification/coverage_fde_implementation.md, ProServe section, postings
 
 Current:
 ```text
@@ -910,7 +854,7 @@ Replacement:
 
 Why: The cited posting returns 404, and one posting does not show what postings in general prefer. The new link is a United States posting (Atlanta, October 2026) that names all three services.
 
-### RE-54 (V-141, Partly right): research_notes/Solutions and GTM prep verification/coverage_fde_implementation.md, reasons for a no, takeaway on AWS
+### RE-50 (V-141, Partly right): research_notes/Solutions and GTM prep verification/coverage_fde_implementation.md, reasons for a no, takeaway on AWS
 
 Current:
 ```text
@@ -924,7 +868,7 @@ Replacement:
 
 Why: See V-65 and V-66.
 
-### RE-55 (V-142, Outdated): research_notes/Solutions and GTM prep verification/coverage_fde_implementation.md, forward deployed table, Honeycomb row, sources
+### RE-51 (V-142, Outdated): research_notes/Solutions and GTM prep verification/coverage_fde_implementation.md, forward deployed table, Honeycomb row, sources
 
 Current:
 ```text
@@ -941,9 +885,23 @@ Why: The note's rows on debugging and take-homes cite the same two dead links.
 ## 3. Counts
 
 - Rows checked: 143 (V-01 to V-143).
-- Rows per verdict: Correct 97; Partly right 29; Wrong 1; Outdated 9; Cannot verify 7.
-- Fixes needed: 55 entries for the 46 rows that are not Correct. Of these, 40 change site files, 10 change the count notes, 5 change nothing, and 4 are optional.
-- New source lines: 1 (`ashby_jobs`, in RE-6). Two source lines get a new title and link (honeycomb, aws_proml), and four get a new title (clay_job, ashby_impl, ashby_spec and, optionally, exaws).
+- Rows per verdict: Correct 98; Partly right 28; Wrong 1; Outdated 9; Cannot verify 7.
+- Fixes needed: 51 entries for the 45 rows that are not Correct. Of these, 36 change site files (1 of them optional), 10 change the count notes, and 5 change nothing.
+- New source lines: 1 (`ashby_jobs`, in RE-6). Two source lines get a new title and link (honeycomb, aws_proml), and three get a new title (clay_job, ashby_impl, ashby_spec).
 - Links checked: 73 cited sources. The 71 sources cited in the reviewed text, the 31 named in the task among them, were fetched with curl: 68 opened (HTTP 200) and 3 failed: aws_proml (HTTP 404), honeycomb (HTTP 404) and iga_gce (HTTP 403, a block, not worked around). Two more cited sources were opened: amz_ai (HTTP 200) and google (HTTP 200, but no text without JavaScript).
 - Other pages opened to check the notes or to find replacements: 9 Blind posts behind the notes (the ProServe reports R1, R2, R3, R4, R6, R7 and R8, and the two posts on feedback), the archived Honeycomb blog post, Ashby's job board, 7 amazon.jobs postings (10626473, 10625948, 10578465, 10628151, 10468627, 10568760 and 10630750), the amazon.jobs search, Microsoft's Copilot Studio page, and the public APIs of Ashby (Ashby, Clay, Deepgram, Lumana, Mistral, Sauna), Lever (Palantir, Veeva) and Greenhouse (Databricks, Glean, Honeycomb, Talkdesk).
 - Links that failed: 9 in all. Besides the 3 cited sources above, 6 other pages: the Reddit thread behind enablement (an empty page), dataford.io (HTTP 429), an aggregator copy of an AI enablement posting (HTTP 403), a partner firm listing found by search (HTTP 410), an AWS partner development manager posting found by search (HTTP 404), and the ProServe report R10 on Blind (HTTP 202 with an empty page). The Glassdoor pages behind the notes were not tried again (HTTP 403 in the notes).
+
+## 4. Disagreements with the earlier review
+
+Written after the verdicts above were final. The earlier files are `se_guide_part1_facts.md`, `se_guide_part2_facts.md`, `se_guide_tags_and_topics.md` and `fixes_applied_se_guide.md` in `research_notes/Solutions and GTM prep verification/`. The two facts files reviewed the guide before most of the 2026-12-23 changes, so they overlap with this review only in places. `se_guide_tags_and_topics.md` is the log of the changes, with the counts behind them, rather than a review.
+
+- **The former AWS hiring manager (V-93).** The earlier review called it Correct (B-40 and B-54 in `se_guide_part2_facts.md`). The first draft of this review called it Partly right, because the post never uses the words hiring manager. Rereading the post showed that its author sat on hiring panels as a manager for three years and made hire or no-hire decisions, so this review now agrees with the earlier one, and the four fixes it had drafted were dropped.
+- **MeridianLink (V-114).** The earlier review marked the same sentence Cannot verify, as not opened (B-81; the sentence was then in the topic tam). The careers page opens: it says a virtual interview, not a video interview, that may include a skills-based exercise. A small wording fix.
+- **Prep guides behind the strategist rows (V-84, V-119, V-124).** The earlier review did not open the prep sites behind the strategist table (B-84). This review opened the ones in its scope. Cursor's guide is for its AI deployment manager job and never says strategist, and the Aced guide on Palantir deployment strategists allows a recorded video or a live presentation of the demo.
+- **Counts in the change log that did not reproduce on 2026-12-23.**
+  - Veeva: the log says that all 22 of its presales consultant postings with steps require the personality test. Veeva's board now has 32 solution consultant postings, 19 of them with steps, and all 19 with the test (V-103).
+  - Delivery consultant: the log gives some coding in 4 of 9 ProServe reports. R8's only account of an interview says that there were no specific coding questions, so it is 3 of 9 (V-72).
+  - Implementation: the log says that postings name mapping data, going live and troubleshooting. The shares it rests on are 57% for troubleshooting and 50% for going live, and mapping data has no share of its own (V-116).
+  - Sources: the log describes honeycomb as talk slides and aws_proml as a live posting. Both links now return HTTP 404 (V-06, V-10), and both Ashby copies are closed (V-19, V-20).
+- **Where the reviews agree.** The survey figures (personality and thinking tests each just under 20%, B-107; requests for proposal at 5.8, second lowest of nine parts of the job, A-114), Palantir's two pay ranges, Unit8's pay and the date its posting was removed, Talkdesk's consent question, Lumana's rule on AI, and the AWS partner posting's sentence on partner teams all match what this review found.
