@@ -157,7 +157,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "MEDDPPICC"
     ],
-    "short": "GitLab's version of MEDDPICC, with a second P for Partner.",
+    "short": "GitLab's version of MEDDPICC, with an added P for Partner, placed before Paper Process.",
     "more": "Partner means checking the partner landscape: the customer's cloud platforms, resellers, systems integrators, and advisors that can speed up or slow down the deal. GitLab qualifies with it throughout the sales process, especially in the 1-Discovery and 2-Scoping stages, and it is part of the Command Plan.",
     "ex": "Partner note: \"Buys through the AWS Marketplace. A systems integrator is advising on the CI choice.\"",
     "vs": "MEDDPICC has eight elements. MEDDPPICC has nine because of Partner.",

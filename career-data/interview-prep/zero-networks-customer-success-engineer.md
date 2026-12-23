@@ -5,9 +5,9 @@
 **Report:** [198](../reports/198-zero-networks-2026-12-23.md)
 **Tracker:** #198, score 3.6/5, status Applied (as of 2026-12-23); applied 2026-12-23, batch 5 ([4])
 **Researched:** 2026-12-23
-**Sources:** 11 Glassdoor reviews (8 read in full, 3 seen only as search summaries; 3 of the 11 for customer-facing jobs), 0 Blind posts (not searched), 0 Reddit threads (one search, no thread), 0 LeetCode Discuss posts (not searched), 0 1point3acres or other Mandarin posts (one search for "Zero Networks 面经 面试" returned only English Glassdoor pages), 0 other candidate reports, 13 employer pages (4 of them public GitHub repositories), 7 news and other (11 candidate reports in all, 7 of them from 2025 or 2026; none for this title, and no customer-facing technical report from 2025 or 2026); plus 4 repository files. Not searched or blocked: Blind, RepVue and Indeed (not searched); Business Wire and VMBlog (HTTP 403); one Glassdoor list page (security check, not bypassed).
+**Sources:** 11 Glassdoor reviews (8 read in full, 3 seen only as search summaries; 3 of the 11 for customer-facing jobs), 0 Blind posts (not searched), 0 Reddit threads (one search, no thread), 0 LeetCode Discuss posts (not searched), 0 1point3acres or other Mandarin posts (one search for "Zero Networks 面经 面试", English pages only), 0 other candidate reports, 13 employer pages (4 of them public GitHub repositories), 7 news and other (11 candidate reports in all, 7 from 2025 or 2026; none for this title); plus 4 repository files. Not searched or blocked: Blind, RepVue and Indeed (not searched); Business Wire and VMBlog (HTTP 403); one Glassdoor list page (security check, not bypassed).
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: no report exists for this title; the closest are two 2024 Customer Engineer reports from the same Customer Engineering department and one 2026 sales report, so most steps and every follow-up are inferred.
+**Evidence strength:** Weak: no report exists for this title; the closest are two 2024 Customer Engineer reports from the same department and one 2026 sales report, so most steps and every follow-up are inferred.
 **Process in one line:** likely an HR or recruiter screen, a Customer Engineering manager with firewall and Windows questions, a senior director, the CEO, then HR; about 4 to 5 conversations over 2 to 4 weeks (company average 13 days).
 **Study first:** [Networking in short](../../site/subject.html?id=net-short), [TCP, UDP and ports](../../site/subject.html?id=tcp), [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk)
 **Biggest risk:** Active Directory, PowerShell and Windows are listed under "Must have" and your CV shows none of them; Comeet also tags the job Senior, and Charlotte is preferred.
@@ -20,7 +20,7 @@
 - The one exercise: "A customer enforced last week, and a nightly backup job now fails." Find the blocked connection, add a rule or move the asset back to learning, prevent a repeat, and tell the customer; the public scripts show the real moves, such as extending learning and listing simulated blocks (as of 2026-12-23; [13]).
 - Biggest gap: Active Directory, PowerShell and Windows administration are missing from your CV; REST APIs, Python and Linux fit (as of 2026-12-23; [3], [14]). Answer: "I have not run Active Directory or written PowerShell at work. I use REST APIs and Python every day, and your PowerShell module wraps the same REST API, so I am learning PowerShell through it."
 - Ask about the level and location at the first call. Comeet's experience-level field says Senior, the posting asks 3+ years, the Israel twin asks 5+ years, and base pay is $130,000 to $160,000; "Ideal candidate is based in Charlotte, but we are open to other remote locations" (as of 2026-12-23; [1], [5]). Ask whether this is a senior role (you skip those) and whether remote from Virginia is fine.
-- Why us, and the CEO: two of three customer-facing reports went up to the CEO (as of 2026-12-23; [19], [20]) [candidate reports only]. Revenue rose 100% in a year, net dollar retention is above 120%, and the median time to a segmented asset is 45 days (company figures; as of 2026-09-04; [27]). Your CrowdStrike security data work is a real link.
+- Why us, and the CEO: two of three customer-facing reports went up to the CEO (as of 2026-12-23; [19], [20]) [candidate reports only]. Revenue rose 100% in a year, net dollar retention is above 120%, and the median time to a segmented asset is 45 days (company figures; as of 2026-09-04; [27]).
 
 ## Interview steps, in order (More important)
 
@@ -28,14 +28,14 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | HR or recruiter screen (likely) | Phone or video | HR | Background, level, location, pay | [inferred from JD]; phone is 28% of company stages ([18]) |
+| 1 | HR or recruiter screen (likely) | Phone or video | HR | Background, level, location, pay | [inferred from JD]; [18] |
 | 2 | Hiring manager | Call | A technical lead or manager in Customer Engineering | Firewall and OSI basics; the job's scope | [19] (2 reports, 2024) [candidate reports only] |
-| 3 | Technical or scenario round (possible) | Not reported | Not reported | Troubleshooting after enforcement, scripting | [inferred from JD]; skills tests are 30% of company stages ([18]) |
+| 3 | Technical or scenario round (possible) | Not reported | Not reported | Troubleshooting after enforcement, scripting | [inferred from JD]; [18] |
 | 4 | Senior director | Not reported | A senior director | Not reported | [19] (June 2024) [candidate reports only] |
 | 5 | CEO | Not reported | Co-Founder and CEO Benny Lakunishok | Fit, pressure, motivation [inferred] | [19], [20] [candidate reports only]; [8] |
 | 6 | HR | Not reported | HR | Offer details | [19] (June 2024) [candidate reports only] |
 
-- The June 2024 Customer Engineer loop (a technical lead or manager, a senior director, the CEO, then HR) took 4 weeks with good communication; the candidate declined the offer (as of 2024-06-26; [19]). A 2026 sales loop went up to the founder and CEO and ended with a pitch to a panel that tested pressure and objections (as of 2026-08-18; [20]) [candidate reports only].
+- The June 2024 Customer Engineer loop took 4 weeks with good communication; the candidate declined the offer (as of 2024-06-26; [19]). A 2026 sales loop went up to the founder and CEO and ended with a pitch to a panel that tested pressure and objections (as of 2026-08-18; [20]) [candidate reports only].
 - A training or presentation exercise: no reports either way; training is a core duty ([1]).
 - Zero Networks prints no hiring process (as of 2026-12-23; [5], [6]). R&D candidates in 2025 and 2026 report no answer after final rounds ([21], [22]) [candidate reports only].
 
@@ -43,7 +43,7 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 
 ### HR or recruiter screen (More important)
 - What they probe [inferred from JD]: background, location, pay, start date. Ask here whether the level is senior, whether remote from Virginia works, and how much travel and on-call there is; the posting names neither ([1]).
-- Pay: $130,000 to $160,000 base plus stock options and an annual bonus (as of 2026-12-22; [1]); the $145,000 midpoint is under your ceiling ([3]). Follow-up depth: not reported.
+- Pay: $130,000 to $160,000 base plus stock options and a bonus (as of 2026-12-22; [1]), under your ceiling ([3]). Follow-up depth: not reported.
 
 ### Hiring manager: firewalls, Windows and scope (More important)
 - Reported (2 reports, 2024, Customer Engineer): "What OSI layer do firewalls operate at?" and "At what OSI layer does Windows Firewall operate?"; follow-ups not reported (as of 2024-09-12; [19]) [candidate reports only].
@@ -54,11 +54,11 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 ### Technical or scenario round (More important)
 - Reported: nothing beyond the OSI question; for this job, no reports either way (as of 2026-12-23; [19]).
 - Likely questions [inferred from JD and the product pages]:
-  - The backup job that fails after enforcement. Likely follow-ups: how you find the blocked connection, a rule or a return to learning, how you stop a repeat, what you tell the customer.
+  - The backup job that fails after enforcement. Follow-ups: the firewall log or simulated blocks, a rule or a return to learning, what you tell the customer.
   - "An admin cannot RDP to a server since MFA went live." Follow-ups: where the MFA prompt comes from, the identity provider, break-glass access.
   - "Write or describe a script that lists every asset still in learning and exports a CSV through the REST API." Follow-ups: the API token, paging, rate limits, errors, PowerShell or Python.
   - "Only 30% of assets are protected after three months. What do you do?"
-- Practice material: the public scripts (almost all PowerShell) also find Group Policy objects that carry firewall rules, read WinRM entries in server logs, purge Kerberos tickets and enroll Linux assets (as of 2026-12-23; [13]).
+- Practice material: the public scripts (almost all PowerShell) also find Group Policy objects with firewall rules and purge Kerberos tickets (as of 2026-12-23; [13]).
 
 ### Senior director and CEO (More important)
 - Reported question (1 report, 2026, sales): "Talk about a loss that you learned from"; follow-ups not reported (as of 2026-08-18; [20]) [candidate reports only].
@@ -75,7 +75,7 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 - (More important) What it sells: Network Segmentation, Identity Segmentation (admin and service accounts limited to what operations need), Secure Remote Access (a VPN replacement), AI Segmentation (launched 2026-04-21), network-layer just-in-time MFA and an RPC Firewall (as of 2026-12-23; [10], [11]). It uses Active Directory to classify systems (2023 review, older, design only; [24]), segments OT devices through existing switches and routers (as of 2026-12-23; [10]), and can simulate rules before enforcing them (secondary source; [25]).
 - (More important) Growth: a $55 million Series C led by Highland Europe in June 2025, more than $100 million raised in all, with customers such as Evercore and Vermeer (as of 2025-06-03; [26]). On 2026-09-03 it reported enterprise customers up 230%, 99% customer retention, 15 Fortune 500 customers and 97% of policies written by the platform (company figures; as of 2026-09-04; [27]). OT customers rose 80% in a year (as of 2026-06-01; [28]).
 - (More important) The team: Customer Engineering holds this job, a Ramat Gan CSE (hybrid, 5+ years) and a Chicago presales Customer Engineer (travel, $160,000 to $180,000). Technical support is a separate team "building a new support practice" whose engineers need Active Directory, Group Policy, Windows, Linux and PowerShell or Python, so CSEs probably absorb some support work for now [inference]. R&D is in Ramat Gan, 7 hours ahead of US Eastern; sales development works in the Charlotte office (as of 2026-12-23; [5]).
-- Leadership and size: Co-Founder and CEO Benny Lakunishok; a new CFO in September 2026; "100s" of customers and an NPS of +76 (company claims; as of 2026-12-23; [8], [12]). 51 to 200 employees, headquarters Tel Aviv-Yafo, rated 4.4 of 5 from 21 ratings (as of 2026-12-23; [23]).
+- Leadership and size: Co-Founder and CEO Benny Lakunishok; "100s" of customers and an NPS of +76 (company claims; as of 2026-12-23; [8]); 51 to 200 employees, headquarters Tel Aviv-Yafo, 4.4 of 5 from 21 ratings ([23]).
 - 2026 news: a Lateral Movement Exposure Report (June), least-agency controls for AI agents (August), a wider Palo Alto Networks integration (August), Anthropic's Cyber Verification Program (October), rising law firm demand (December) (as of 2026-12-23; [12]).
 
 ## Five questions to ask (More important)

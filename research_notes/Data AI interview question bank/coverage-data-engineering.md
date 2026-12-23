@@ -252,3 +252,117 @@ What the evidence does put in doubt is some importance tags. Source for each: th
 - **Lakehouse basics are tagged too low.** The medallion-architecture and delta-lake term cards and dai-cloud (Delta Lake on Databricks) and (Lakehouse building blocks) are Less important, but the four rows DE-003, DE-007, DE-010 and DE-011 ask them, at Databricks and at Amazon at Staff level. Suggest More important for jobs on Databricks or a lakehouse.
 - **dbt incremental quiz items are tagged too low.** dbt-01, dbt-02 and dbt-03 and bi#incremental are Less important, while incremental models are the only dbt topic reported at question level (DE-056, DE-057). The guide section dai-dbt (Incremental models) is already More important; the quiz items and the bi topic should match it.
 - **Role tags, not facts:** design#datamodel and design#pipeline are tagged for solutions only, at Less important, yet they hold the site's only app schema and events-to-dashboards walk-throughs that data engineer rows need (DE-009, 020, 022, 031, 065, 074). The oltp and olap term cards are support only, while DE-015 and DE-058 ask them of data engineer and BI titles.
+
+## 5. After the new guides (2026-12-23)
+
+Second pass, the same day, after two new interview guides went up: `dataeng` (site/data/interview/dataeng-*.js, 33 topics in five groups plus 46 drills, roles data-ai and bi-ae) and `coding` (coding-*.js; its pydata group covers Python ETL; roles analyst, bi-ae and data-ai). Every row scored Shallow above was checked again against the full new topics (q, a, more, breaks and next) and drills, with the same strict rules. Covered rows stayed Covered, because none of their items was removed. Drills are cited as dataeng#p0 to dataeng#p45, as in inventory-after.txt. Still read only: no site file was changed.
+
+One added rule, used the same way on every row: a design row is Covered when its mechanics are taught at depth somewhere and some item says how they fit this case, even briefly. If the mechanics themselves are missing, or no item puts them together for this case, the row stays Shallow.
+
+### Rows whose score changed
+
+| Q-ID | Before | After | Items |
+|---|---|---|---|
+| DE-001 | Shallow | Covered | dataeng#method (next: keep the metric on the dashboard, why it dropped, what comes after the model), dataeng#sqlmodel, the coding guide for the Python part |
+| DE-002 | Shallow | Covered | dataeng#method, dataeng#rides, dataeng#supply, dataeng#sqlmodel, dataeng#p0, dataeng#p1 |
+| DE-003 | Shallow | Covered | dataeng#lakehouse (retail layers table; next: where the checks go), dataeng#supply (next: bronze, silver and gold), dataeng#p11 |
+| DE-004 | Shallow | Covered | dataeng#cumulative, dataeng#p34 |
+| DE-005 | Shallow | Covered | dataeng#sfchange (stream, task and MERGE code; next: merge live point of sale sales with history), dataeng#answer |
+| DE-007 | Shallow | Covered | dataeng#lakehouse (warehouse against lakehouse table, when to pick each) |
+| DE-009 | Shallow | Covered | dataeng#fitness, dataeng#method |
+| DE-010 | Shallow | Covered | dataeng#lakehouse (next: why keep bronze), dataeng#p11, dataeng#p28 |
+| DE-012 | Shallow | Covered | dataeng#airflow (one DAG, an Asset schedule, ExternalTaskSensor in reschedule mode with a timeout), dataeng#p12, dataeng#p20 |
+| DE-013 | Shallow | Covered | dataeng#flaky |
+| DE-016 | Shallow | Covered | dataeng#supply (a fact per stage, keys across stages, one line shipped from two warehouses, accumulating snapshot) |
+| DE-018 | Shallow | Covered | dataeng#answer (the numbers, Kinesis or Kafka, S3 by date, Glue or Spark, ten times the volume), dataeng#p29 |
+| DE-020 | Shallow | Covered | dataeng#rides (requests and trips, trip_rider, type 2 vehicle; next: indexes), dataeng#bridge, dataeng#bookings (next: normalize or denormalize) |
+| DE-021 | Shallow | Covered | dataeng#clicks (event row with device and user ids, sessions; next: cross-device stitching, partitioning) |
+| DE-022 | Shallow | Covered | dataeng#rides |
+| DE-023 | Shallow | Covered | dataeng#retention |
+| DE-025 | Shallow | Covered | dataeng#trending (next: trending dishes by city, where the app reads the top 10) |
+| DE-026 | Shallow | Covered | dataeng#trending, dataeng#p42 |
+| DE-029 | Shallow | Covered | dataeng#subs, dataeng#p32 |
+| DE-030 | Shallow | Covered | dataeng#subs |
+| DE-031 | Shallow | Covered | dataeng#sqlmodel |
+| DE-032 | Shallow | Covered | dataeng#bookings, dataeng#p15 |
+| DE-033 | Shallow | Covered | dataeng#scale, dataeng#sqlmodel |
+| DE-036 | Shallow | Covered | dataeng#scale (partition, bucket, cluster, hash partitioning), dataeng#p41 |
+| DE-039 | Shallow | Covered | dataeng#method (likes per post, share of posts with a comment), dataeng#p4 |
+| DE-042 | Shallow | Covered | dataeng#fitness (seven day trend, the missing day trap; next: week over week), dataeng#method |
+| DE-044 | Shallow | Covered | dataeng#platform |
+| DE-045 | Shallow | Covered | dataeng#clicks (the URL shortener paragraph, and the clickstream pipeline around it) |
+| DE-047 | Shallow | Covered | dataeng#active, dataeng#p40 |
+| DE-048 | Shallow | Covered | dataeng#spark (join selection table, joins with no equality condition, GROUP BY against a window) |
+| DE-051 | Shallow | Covered | dataeng#kafka, dataeng#contracts, dataeng#monitor (next: Great Expectations), dataeng#sfchange (the Kafka connector), dataeng#p27 |
+| DE-052 | Shallow | Covered | dataeng#airflow (next: where retry logic lives, how alerts are raised), coding#api, dataeng#p21 |
+| DE-053 | Shallow | Covered | dataeng#answer, dataeng#sfchange, dataeng#clicks, dataeng#airflow, dataeng#cdc (next: two systems into one schema) |
+| DE-055 | Shallow | Covered | dataeng#sfchange (stream, task, MERGE, AT and BEFORE), dataeng#p8, dataeng#p37 |
+| DE-059 | Shallow | Covered | dataeng#thload, dataeng#thlayout |
+| DE-061 | Shallow | Covered | dataeng#thlayout (layout, Ruff, README, tests) |
+| DE-062 | Shallow | Covered | dataeng#threview, dataeng#p43 |
+| DE-064 | Shallow | Covered | dataeng#method, the dataeng quick review (Say the grain before any column), dataeng#supply, dataeng#rides |
+| DE-066 | Shallow | Covered | dataeng#supply (next: prices for reports by store), dataeng#bookings (price history against price paid) |
+| DE-067 | Shallow | Covered | dataeng#method (metrics, then the model, then a check query), bi#dashboard for the charts |
+| DE-069 | Shallow | Covered | dataeng#monitor, dataeng#p22, dataeng#p45 |
+| DE-073 | Shallow | Covered | dataeng#sfchange (sharing, who pays, Snowpipe, clones), dataeng#snowflake |
+| DE-074 | Shallow | Covered | dataeng#rides |
+
+43 rows moved from Shallow to Covered. No row moved down.
+
+These 7 rows stay Shallow:
+- **DE-008.** The document pipeline is a two-sentence follow-up in dataeng#answer. The document steps themselves (parsing and OCR failures, the metadata table, sizing) are still not taught.
+- **DE-014.** dataeng-topics-3.js leaves MapReduce out on purpose. had-14 is still the only item, and it is support only.
+- **DE-034.** dataeng#thload teaches explode against explode_outer and the counts check. No PySpark code reads JSON with a schema or selects nested fields.
+- **DE-038.** The ride hailing model is covered now. How to move a KPI (levers, a test, a guardrail) is not.
+- **DE-054.** dataeng#dbtinc (next: what problems have you hit) gives the frame for dbt and Snowflake. Azure Data Factory has no content beyond a table row and the topic's evidence note.
+- **DE-060.** Presenting and changing the work live is now covered for data-ai (dataeng#threview). No item has the PySpark pipeline itself.
+- **DE-068.** dataeng#scd2 (early facts) and dataeng#sfchange (stream and task, dynamic tables) hold the pieces. No item says how a star stays fresh in near real time. dataeng#answer cites DE-068 in its evidence note but does not answer it.
+
+### Counts after
+
+| | Covered | Shallow | Missing |
+|---|---|---|---|
+| Before (sections 1 and 2) | 21 | 50 | 0 |
+| After | 64 | 7 | 0 |
+
+| Topic tag | Rows counted | Covered | Shallow | Missing |
+|---|---|---|---|---|
+| de-modeling-product | 13 | 13 | 0 | 0 |
+| de-system-design | 6 | 6 | 0 | 0 |
+| de-pipeline-design | 5 | 4 | 1 | 0 |
+| de-takehome | 5 | 3 | 2 | 0 |
+| de-modeling-star | 5 | 4 | 1 | 0 |
+| de-warehouse-vs-lake | 4 | 4 | 0 | 0 |
+| new:de-product-sense | 4 | 3 | 1 | 0 |
+| de-snowflake | 4 | 4 | 0 | 0 |
+| de-spark | 4 | 3 | 1 | 0 |
+| de-scd | 3 | 3 | 0 | 0 |
+| de-kafka-streaming | 3 | 3 | 0 | 0 |
+| de-dbt | 3 | 2 | 1 | 0 |
+| de-orchestration-airflow | 2 | 2 | 0 | 0 |
+| de-monitoring | 2 | 2 | 0 | 0 |
+| de-idempotency-backfill | 2 | 2 | 0 | 0 |
+| de-late-data | 2 | 2 | 0 | 0 |
+| de-file-formats | 1 | 1 | 0 | 0 |
+| de-cloud-aws | 1 | 1 | 0 | 0 |
+| de-incremental-cdc | 1 | 1 | 0 | 0 |
+| de-grain | 1 | 1 | 0 | 0 |
+
+### The role tag gap
+
+Mostly closed. Before, the best item on 35 rows lacked the row's role tag. Now the best item on 31 of them is a dataeng topic, tagged data-ai and bi-ae. That includes the 9 Covered rows that leaned on support, solutions or bi-ae items before (DE-006, 015, 024, 028, 035, 046, 058, 065, 072), and the bi-ae gap on DE-058's OLTP and OLAP part (dataeng#lakehouse explains both). 4 rows still lean on items tagged for another role:
+- DE-014: had-14 is support only.
+- DE-038: improving a KPI is taught only in bi-ae and analyst items.
+- DE-043 (partly): dataeng#method gives data-ai the order (start from the metric, then the grain). The full checklist for defining a metric is still only in bi#semantic and ae-des-02 (bi-ae).
+- DE-067 (partly): dashboard charts are still only in bi#dashboard and ae-des-03 (bi-ae).
+
+### Gaps that remain, ranked
+
+1. **de-takehome (2 Shallow: DE-034, DE-060). PySpark code.** **Opening:** "Read nested JSON with PySpark, flatten it, and write the result." **Answer:** Read with an explicit schema (`spark.read.schema(s).json(path)`), select nested fields by path (`col("order.customer.id")`), use `explode_outer` on arrays so orders with no items stay, and write Parquet partitioned by date. Then check the counts: orders before the flatten equal distinct orders after it. Test the transform functions with a local SparkSession and a few rows. **Where:** add a PySpark version beside the plain Python one in dataeng#thload (site/data/interview/dataeng-topics-4.js). **Subject:** talk/takehome.
+2. **de-pipeline-design (1: DE-008). Documents end to end.** **Answer:** Each file lands once, with an id and a content hash. Text and fields are extracted in their own step (OCR for scans); failures go to a review queue with the reason. Results are stored by document id with the extractor's version, so a better extractor reruns only what it changes. Size it by documents a day and pages per document. **Where:** turn the dataeng#answer follow-up into a short topic in dataeng-topics-4.js, linked from dai-llm (RAG on Foundry IQ). **Subject:** data/pipes, with ai/rag.
+3. **de-modeling-star (1: DE-068). A star in near real time.** **Answer:** Facts append in small batches by event time. Each fact looks up the current surrogate key at load time, or gets an inferred member when the dimension row has not arrived yet. Attributes that change rarely can be type 1 and are fixed in the nightly batch. Aggregates refresh through a dynamic table or materialized view with a stated lag. **Where:** a follow-up in dataeng#scd2 or dataeng#sfchange (dataeng-topics-1.js or dataeng-topics-3.js). **Subject:** data/model.
+4. **new:de-product-sense (1: DE-038). Improve a KPI.** **Answer:** Split the KPI into the parts that make it up, pick the lever with the most room to grow, and propose one change with a test, a success number and a guardrail. Then say which tables you need to measure it. **Where:** a follow-up in dataeng#method (dataeng-topics-1.js), so data-ai gets it too. **Subject:** data/bizcase.
+5. **de-spark (1: DE-014). Hadoop instead of PySpark.** **Answer:** Spark is the default for batch work today. MapReduce fits mainly when you maintain existing Hive or MapReduce jobs, or when very large batch work runs on a cluster with little memory. HDFS and YARN often still run under Spark. **Where:** add the data-ai role to had-14 (site/data/q/hadoop.js), or add one follow-up in dataeng#spark. **Subject:** data/stream.
+6. **de-dbt (1: DE-054). Azure Data Factory.** **Answer:** A story about a real problem, told as cause, fix and the check that now catches it. Common Data Factory examples are a copy activity breaking on a schema change, parameters passed wrong between pipelines, and retries that load a file twice. The story has to be the owner's own. **Where:** one follow-up in dataeng#dbtinc, or a Data Factory row in dai-cloud (AWS, Azure, and Google Cloud). **Subject:** data/dbt, with talk/project.
+
+The new topics were spot-checked against the vendor docs as known to the checker, not reopened. All of these were right: Snowflake micro-partition size, Fail-safe, Time Travel limits, the HyperLogLog error, Kafka consumer defaults and retention, the Spark join choice order and hint priority, the Databricks partitioning advice, Schema Registry's default, and the volume sums (600 million a day is about 7,000 a second, and about 440 TB raw over two years at 1 KB). None was found wrong.

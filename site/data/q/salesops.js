@@ -604,7 +604,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Winning a customer you cannot serve leads to churn. B wins easily but fills fewer than half its shifts, and 3 of 5 customers left. A wins often, fills well and keeps customers. B's sample is small, so say so, but the pattern is consistent across three measures.",
+    "e": "In this data, low fill and churn go together: B wins easily but fills fewer than half its shifts, and 3 of 5 customers left. A wins often, fills well and keeps customers. B's sample is small, so say so, but the pattern is consistent across three measures.",
     "w": [
       "A high win rate with low fill and high churn wastes the sale.",
       "",

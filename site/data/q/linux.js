@@ -2167,5 +2167,45 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": ["", "Plain `ls` reads the same entries and is fast.", "`ls -n` reads the same details from the disk and is fast.", "All three print to the same terminal."],
     "s": "https://man7.org/linux/man-pages/man3/getpwnam.3.html",
     "from": ["linux-bank-2026-12-23:lin-81"]
+  },
+  {
+    "id": "lin-82", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "more" },
+    "q": "`ps` lists `[kworker/2:1]`, in square brackets, and it uses a lot of CPU. What is it?",
+    "o": ["A kernel thread that runs queued kernel work, so the cause is whatever keeps the kernel busy, not a program", "A program whose file was deleted", "A zombie process that waits for its parent", "The main process of a container"],
+    "a": [0],
+    "e": "ps prints a name in brackets when there is no command line to show, which is how kernel threads appear. kworker threads run queued work requests for the kernel, so look at what feeds them, such as a device, the disk or the network.",
+    "w": ["", "A deleted program file shows as `(deleted)` after the path in `/proc/PID/exe`, not as brackets.", "A zombie has finished, shows state Z, and uses no CPU.", "The processes in a container are ordinary processes with command lines."],
+    "s": "https://docs.kernel.org/admin-guide/kernel-per-CPU-kthreads.html",
+    "from": ["infra-bank-2026-12-23:lin-82"]
+  },
+  {
+    "id": "lin-83", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "more", "devops": "more" },
+    "q": "A program calls `open()` on a file it may not read. What does the C library function return, and where is the reason?",
+    "o": ["-1, with the error number, here EACCES, in `errno`", "0, and the error is printed on the screen", "Nothing: the kernel ends the program with SIGSEGV", "A negative number that the program must turn into a name itself"],
+    "a": [0],
+    "e": "On an error, most system calls return a negative error number from the kernel. The wrapper in the C library copies its value into `errno` and returns -1, so the program checks for -1 and then reads `errno`. strace shows the same call ending in `= -1 EACCES (Permission denied)`.",
+    "w": ["", "0 means success for most calls, and nothing is printed by itself.", "SIGSEGV is for a bad memory access, not a refused file.", "That is what the kernel returns, but the wrapper hides it from the program."],
+    "s": "https://man7.org/linux/man-pages/man2/intro.2.html",
+    "from": ["infra-bank-2026-12-23:lin-83"]
+  },
+  {
+    "id": "lin-84", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "less" },
+    "q": "`nfsiostat` on a client shows, for writes, avg RTT 2 ms but avg exe 400 ms. Where does the time go?",
+    "o": ["The requests wait in the client before they are sent, so look at the client side", "The network is slow", "The NFS server's disk is slow", "Each write looks up the server's name in DNS"],
+    "a": [0],
+    "e": "avg RTT runs from sending the request to getting the reply, so it covers the network and the server. avg exe is the whole time and includes RTT. When exe is far above RTT, the gap is time before the request goes out, which the avg queue column shows.",
+    "w": ["", "A slow network would raise RTT, and RTT is only 2 ms.", "A slow server would raise RTT too.", "Name lookups are not part of each write's time."],
+    "s": "https://man7.org/linux/man-pages/man8/nfsiostat.8.html",
+    "from": ["infra-bank-2026-12-23:lin-84"]
+  },
+  {
+    "id": "lin-85", "t": "linux", "topics": ["linux"], "roles": ["support", "devops"], "imp": { "support": "less", "devops": "less" },
+    "q": "You run `lvconvert --merge` to roll the root volume back to an LVM snapshot, and nothing seems to change. Why?",
+    "o": ["The origin is in use, so the merge waits until it is next activated, which for root means the next boot", "Merging works only on XFS", "The snapshot must be removed first", "lvconvert needs the option `-r` for root"],
+    "a": [0],
+    "e": "A merge starts at once only when neither the origin nor the snapshot is open. A root file system can't be closed, so the merge is deferred until the origin is activated again. When the merge finishes, the snapshot is removed.",
+    "w": ["", "The merge works on the block device, whatever the file system.", "Removing the snapshot would throw away the copy you want to go back to.", "`-r` is the option of lvextend and lvreduce that resizes the file system."],
+    "s": "https://man7.org/linux/man-pages/man8/lvconvert.8.html",
+    "from": ["infra-bank-2026-12-23:lin-85"]
   }
 ]);
