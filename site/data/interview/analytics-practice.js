@@ -88,7 +88,7 @@
     { level: "medium", imp: "less", q: "A partnership costs $100,000. Each sign-up gets a $35 bonus and earns $25 a year for 3 years. How many sign-ups to break even?",
       a: "Each nets 75 - 35 = $40, so 2,500 sign-ups." },
     { level: "medium", imp: "less", q: "What does the I in ARIMA mean, and what does a random forest do?",
-      a: "Integrated: the series is differenced to make it stationary before the AR and MA parts are fit. [[nist-arima]] A random forest builds many decision trees, each on a bootstrap sample of the rows and a random subset of features at each split, and averages them. [[skl-rf]]" },
+      a: "**ARIMA** forecasts one series from its own past. The I, for Integrated, means the series is differenced (this month minus last month) one or more times until it is stationary, with a steady mean and spread. [[nist-arima]] Then the AR part uses past values and the MA part uses past forecast errors; it suits one series with a trend or season, not many inputs. **A random forest** builds many decision trees, each on a bootstrap sample of the rows with a random subset of features tried at each split, and averages them. Single deep trees overfit, and the averaging cancels out some of their errors. [[skl-rf]] It finds curves and combined effects without you naming them, but it is harder to explain than a regression, and because it averages values seen in training, it never predicts a number above the highest one it was trained on." },
     { level: "medium", imp: "less", q: "What is the derivative of x to the power x?",
       a: "Write it as e^(x ln x). The derivative is x^x (ln x + 1). At x = 2 it is 4 (ln 2 + 1), about 6.77 (checked numerically)." },
     { level: "medium", imp: "less", q: "A tester in UAT asks for a new export button. Defect or not?",
@@ -118,6 +118,22 @@
     { level: "hard", imp: "less", q: "Overall renewal fell from 74% to 66% though each group renewed as before: 90% for annual plans and 50% for monthly. What changed?",
       a: "The mix: annual plans went from 60% of customers to 40%. 0.6 x 90 + 0.4 x 50 = 74%; 0.4 x 90 + 0.6 x 50 = 66%." },
     { level: "hard", imp: "less", q: "Split the epic \"members can manage their card\" into four slices that each work for a member.",
-      a: "For example: freeze and unfreeze the card; see recent transactions; report a card lost and order a new one; set a spending alert. Each works alone and can be tested end to end." }
+      a: "For example: freeze and unfreeze the card; see recent transactions; report a card lost and order a new one; set a spending alert. Each works alone and can be tested end to end." },
+
+    // Added in the second pass (2026-12-23). They come last so the earlier numbers stay the same.
+    { level: "medium", imp: "less", q: "A function rises for x below -1 and above 1, and falls between them. It bends down for x below 0 and bends up for x above 0. Sketch it and name its special points.",
+      a: "Where f' > 0 it rises, where f' < 0 it falls; where f'' < 0 it bends down, where f'' > 0 it bends up. So there is a peak at x = -1 (f' = 0 and f'' < 0), a valley at x = 1 (f' = 0 and f'' > 0), and an inflection point at x = 0, where f'' changes sign. x^3 - 3x fits: 2 at -1, 0 at 0, -2 at 1 (checked)." },
+    { level: "medium", imp: "more", q: "A bar chart shows three regions with 50%, 30% and 20% of customers, and default rates of 2%, 5% and 10%. What is the overall default rate, and what share of defaults come from the third region?",
+      a: "Write the bars into a table first. Overall: 0.5 x 2 + 0.3 x 5 + 0.2 x 10 = 4.5%. The third region gives 0.2 x 10 = 2 of those 4.5 points, about 44% of defaults (checked in python3)." },
+    { level: "medium", imp: "less", q: "Riders pay $20 a trip, the platform keeps 20%, and a driver does 2 trips of 20 minutes an hour. What does the driver gross an hour, and what is the utilization?",
+      a: "The driver keeps $16 a trip, so $32 an hour before car costs. Utilization is 40 of 60 minutes with a rider, about 67% (checked in python3)." },
+    { level: "medium", imp: "less", q: "A grocery order: an $80 basket at a 20% margin, a $4 fee, $7 of picking, $9 of delivery and 3% of the basket for payment. What does it earn, and what fee would make it $4?",
+      a: "16 + 4 - 7 - 9 - 2.40 = $1.60 an order. A fee of $6.40 would make it $4 (checked in python3)." },
+    { level: "medium", imp: "less", q: "Keeping a show is worth $6M over the next year. Money you receive now can be reinvested at 25% for that year. What is the lowest price at which you would sell?",
+      a: "The price plus its return must reach $6M: 6 / 1.25 = $4.8M (checked in python3)." },
+    { level: "hard", imp: "less", q: "A new sandwich costs $4 in ingredients and adds $6,000 a month of fixed cost. You expect to sell 3,000 a month. What price gives a 50% margin on full cost?",
+      a: "Full cost is 4 + 6,000 / 3,000 = $6. A 50% margin on the price needs 6 / (1 - 0.5) = $12. If a $12 price sells fewer than 3,000, the full cost rises, so check the volume again (checked in python3)." },
+    { level: "medium", imp: "less", q: "A park has 20,000 season pass holders who visit 10 times each, and 300,000 single visits. A pass costs $120 and a ticket $60. How many visit days, and how much ticket and pass revenue?",
+      a: "20,000 x 10 + 300,000 = 500,000 visit days. Revenue: 20,000 x 120 + 300,000 x 60 = $20.4M (checked in python3)." }
   ];
 })();
