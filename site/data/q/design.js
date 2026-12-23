@@ -1064,7 +1064,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-design:q31"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -1074,7 +1075,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "design"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "q": "You test an agent that moves deliveries. It writes: \"Done, your delivery is now on Friday.\" What do you check to score this case?",
     "o": [
@@ -1098,7 +1100,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-design:q32"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -1108,7 +1111,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "design"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "q": "An agent solves a task in 75% of the tries. A customer uses it three times in a row for this task. How often do all three work?",
     "o": [
@@ -1132,7 +1136,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-design:q33"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -1142,7 +1147,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "design"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "q": "30,000 questions a month, and each prompt starts with the same 6,000 tokens of rules. The bill is too high. What do you try first?",
     "o": [
@@ -1166,7 +1172,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-design:q34"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -1618,7 +1625,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "design"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "q": "Your demo reads doctors' letters and fills in a form. It worked with 12 letters. The contracts for patient data are signed. The clinic wants to use it on Monday. What comes first?",
     "o": [
@@ -1642,7 +1650,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-design:q48"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     }
   },
   {

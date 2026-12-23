@@ -28,13 +28,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "solutions",
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "from": [
       "se-fde:eval-set"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -61,11 +63,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "from": [
       "se-fde:grader"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "rubric",
@@ -93,13 +99,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "solutions",
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "from": [
       "se-fde:rubric"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -125,11 +133,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "from": [
       "se-fde:outcome-check"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "pass-at-k",
@@ -152,11 +164,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "from": [
       "se-fde:pass-at-k"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "regression-set",
@@ -186,13 +202,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "solutions",
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "from": [
       "se-fde:regression-set"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -218,10 +236,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "evals"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "data-ai"
     ],
     "from": [
       "se-fde:passing-on"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   }
 ]);

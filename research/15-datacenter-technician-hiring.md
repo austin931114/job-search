@@ -83,3 +83,65 @@ CompTIA facts as of 2026-12-16, rechecked 2026-12-23: A+ 220-1201 and 220-1202 l
 - Dell and HPE ProLiant lift-label weight bands; HPE and Dell LED tables were read only through search summaries.
 - Chinese terms from Huawei, Dell, Inspur and GB 50174 pages, which could not be opened.
 - Reddit candidate reports, which could not be reached.
+
+## Second pass, 2026-12-23: facts rechecked, reports counted, county IT jobs
+
+This pass checked the data center technician pages (`site/data/guide/dc-tech.js` and the quiz and term files hardware, diag, safety, storage, rack and power) against primary sources, counted the interview evidence by topic, and added study material for county IT Technician and IT Analyst jobs. The tables in full are in `research_notes/Support infra prep verification/datacenter-it.md`.
+
+### Facts corrected
+
+- **C13 and C19:** 10 A and 16 A are the IEC ratings. Under UL in North America they are 15 A and 20 A ([Interpower](https://www.interpower.com/ic/designers/in-depth-product-line-information/More-Information-on-IEC-60320-C13-Connectors.html)).
+- **Degaussing:** a purge method for magnetic media only. It does nothing to the flash memory of an SSD. Rev. 2 also says multi-pass overwrites are not needed ([NIST SP 800-88r2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf)).
+- **Drives:** U.2, U.3 and E1.S are form factors (shape and connector), not interfaces; the interfaces are SATA, SAS and NVMe (StorageReview on [U.3](https://www.storagereview.com/news/evolving-storage-with-sff-ta-1001-u-3-universal-drive-bays) and [EDSFF](https://www.storagereview.com/what-is-edsff-form-factor), secondary).
+- **Lockout/tagout:** unplugging cord-and-plug equipment falls outside OSHA 1910.147 when the plug stays under the worker's exclusive control ([OSHA 1910.147](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147)).
+- **Amazon:** the old amazon.jobs in-person interview page now redirects to atoz.amazon. A search summary said that page judges every candidate on the Leadership Principles; the page itself could not be read to confirm it, so the site cites Amazon's interview loop page instead ([Amazon](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop)).
+- **CompTIA:** "90 questions" became "up to 90 questions"; the next Server+ code is given two ways (see section 2).
+
+### Interview evidence, counted
+
+Data center technician. The counts are distinct candidate accounts as search summaries of Glassdoor review pages for Amazon, AWS, Microsoft, Google and Equinix described them, plus one interview prep blog. The pages themselves were not opened and Reddit was blocked, so the counts are approximate.
+
+| Topic | Sources | Site |
+|---|---|---|
+| Troubleshooting scenario: no power, no display, a server offline | 8 to 10 | Yes |
+| Behavioral questions in STAR form | at least 8 | Yes |
+| Linux: commands, file systems, logs | 5 to 8 | Yes, but tagged Less important on the sheet |
+| Server components | 4 to 5 (hot-swap by name: 0) | Yes |
+| Amazon Leadership Principles | 3 to 4 | Yes, in the shared behavioral pages |
+| RAID; DNS and DHCP; fiber; networking beyond the OSI model; power and cooling | 3 each | Yes |
+| Basic IP; copper cable categories | 2 | Yes |
+| OSI model | 1, plus the Stevensburg posting | Yes |
+| Rack install planning; why this company | 1 each | Yes |
+| Safety (ESD only) | 1, the blog | Yes |
+| A concrete hands-on test | 0 | Not needed |
+
+Formats reported: Amazon, a first round of about an hour, then a loop of 3 or 4 interviews of 45 to 60 minutes; Google, a phone screen and then about 3 interviews; Microsoft, two parts; Equinix, a HireVue video screen (Ashburn, 2019) and a 30-minute panel (UK). The ten newest Amazon postings in Virginia (amazon.jobs search, 2026-12-23) state lifts of 40 or 49 lb and shifts of 12 hours or 24/7; one names "OSI model knowledge" (Stevensburg, job 10607396) and one "strict safety protocols" (Herndon, job 10631372). None names RAID, a BMC, ESD, lockout/tagout, arc flash, OSHA or Server+.
+
+Inference: the interview spends most of its time on troubleshooting scenarios and stories, and Linux comes up more often than the sheet assumes. Safety is in the postings but rarely asked. Its More important items stay, because a wrong step can hurt someone, and a safety story makes a good behavioral answer.
+
+County IT Technician and IT Analyst. Sources: the Loudoun County IT Technician posting (job 27-00991), three Prince William County IT Analyst postings, a Montgomery County MD desktop support posting, the hiring pages of Fairfax and Prince William counties, and Glassdoor search summaries.
+
+| Topic | Sources | Site |
+|---|---|---|
+| Active Directory | 8 | Added: User accounts |
+| Panel interview with set questions | 7 | Added: County IT jobs |
+| Supplemental questionnaire | 6 | Added: County IT jobs |
+| User and group management | 6 | Added: User accounts |
+| PC hardware troubleshooting | 5 | Added: Desktops, laptops, printers and devices |
+| Password reset and unlock; new PC setup; Microsoft 365; tickets and SLAs; customer service; tests; background checks; training and documentation | 4 each | Added |
+| References; printers; networking basics; department applications; "tell me about a time" | 3 each | Added, or already in the shared pages |
+| Group Policy; security and compliance; mobile devices; Windows 10 or 11 by name | 2 each | Added |
+| Remote support tools; point-of-sale devices; why government | 1 each | Added |
+| DNS and DHCP; IP and ping; MFA; ITIL | 0 | Basics already on the site; MFA and ITIL added as Less important |
+
+How the counties hire: Fairfax County refers 10 to 15 applicants, interviews at least half plus one of them, usually with a panel of three or more, may add an exercise or a test, checks references before the offer and runs the background check after it; the whole process takes 6 to 8 weeks ([Fairfax](https://www.fairfaxcounty.gov/hr/hiring-process-overview)). Prince William County's HR analysts rank the applications, the department contacts the people it will interview usually within one to three weeks of the closing date, and a typing test goes only to people invited to interview ([Prince William](https://pwcva.gov/department/human-resources/job-portal-faqs-neogov)). The Prince William IT Analyst job open in December 2026 (job 202611035) is an application analyst job on Oracle HCM: account audits, FOIA data requests, complex reports, SQL and Fast Formula, user guides and test scripts ([posting](https://www.governmentjobs.com/careers/pwcgov/jobs/newprint/5585758)). Its July 2026 Parks posting (job 202610660) was a Tier 2 support job with RecTrac.
+
+Added to the site: six guide sections (`it-hire`, `it-accounts`, `it-pc`, `it-m365`, `it-tickets`, `it-apps`), 18 quiz questions in `site/data/q/itsupport.js` and 20 term cards in `site/data/t/itsupport.js`, under a new topic `itsupport`.
+
+### Not answered in the second pass
+
+- No candidate report for the Loudoun IT Technician or the Prince William IT Analyst job. Glassdoor was read only through search summaries, and Reddit was blocked.
+- What a county written or hands-on test contains.
+- The full text of Loudoun's IT Technician I posting (Department of Information Technology, Customer Support).
+- Interviews at colocation operators (Digital Realty, CyrusOne, QTS, Vantage, Iron Mountain).
+- Which assessment Amazon gives data center applicants: its assessments page loaded only its headings.

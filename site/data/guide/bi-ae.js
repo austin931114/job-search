@@ -13,15 +13,17 @@ window.GUIDE = (window.GUIDE || []).concat([
     "from": "bi-ae:ae-rnd",
     "sub": "What these interviews look like, how people score you, and what to do in each round.",
     "summary": [
-      "There is no standard set of rounds. Plan for six kinds: a SQL test, a data modeling talk, a take-home or timed task, a walkthrough of a past project, a business case, and a behavioral or stakeholder round.",
-      "In a live round they grade how you work: read, ask, plan, build in small steps, check the total.",
-      "In a take-home they grade your judgment: a right number, how you know it is right, and a README that a busy person can read.",
-      "AI rules differ between employers, and between rounds at one employer. If nobody told you the rule, use none and ask.",
-      "Much of the process is talking. Have one project and five short stories ready, and about ten stories for Amazon."
+      "**Rounds:** there is no standard set. Plan for six kinds: a SQL test, a data modeling talk, a take-home or timed task, a walkthrough of a past project, a business case, and a behavioral or stakeholder round. Ask the recruiter which ones you will get.",
+      "**Live SQL:** they grade how you work. Say the question back, ask what one row is, say your plan, build in small steps, then check the total and the number of rows.",
+      "**Take-home:** they grade your judgment. All ten published take-homes that say how they score grade the explanation. Hand in a right number, how you know it is right, and a README with the answers first.",
+      "**AI rules:** they differ between employers, and between rounds at one employer. If nobody told you the rule, use none and ask.",
+      "**Stakeholder round:** ask what they want to decide, agree on what the words mean, offer two options with dates, and say what is left out.",
+      "**Your project:** about five minutes on the problem, your part, the data, the hard choice, the result and what you would change. Have one project and five short stories ready, and about ten stories for Amazon."
     ],
     "blocks": [
       {
         "h": "What employers say on their own pages",
+        "tier": "less",
         "table": {
           "head": [
             "Employer and role",
@@ -57,6 +59,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "A live SQL question, step by step",
+        "tier": "more",
+        "p": "**Evidence:** SQL is in 43 of the 46 postings we read (our count). Amazon's online assessment for BI engineers has two SQL parts, and its phone screens last 60 minutes. Candidates report timed or live SQL at Instacart, Netflix, Coinbase and Capital One (candidate reports only)."
+      },
+      {
         "ol": [
           "Read the question twice, and say it back in your own words.",
           "Ask what one row is in each table, and what to do with ties, missing values and canceled orders.",
@@ -67,11 +73,30 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "h": "Say it in 60 seconds",
+        "tip": "**Here is the schema and the question. Talk me through how you will solve it.** First I read the question back: we want each customer's total fees for November, and customers with no fees should show zero. Is that right? Then two questions about the data. What is one row in each table? I think `sessions` has one row per charging session, and `session_fees` can have several rows per session, so I will total the fees per session before I join. Otherwise the join repeats rows. And do canceled sessions and refunds count? My plan: a CTE that sums the fees per session, then a left join from customers, so that customers with no fees stay in, and COALESCE turns their empty total into zero. I run each step and look at a few rows. At the end I check that the grand total matches the raw fees table for November, and that there is one row per customer."
+      },
+      {
+        "p": "**Key terms:** **grain** (what one row stands for, such as one session or one fee line), **CTE** (common table expression: a named query in a `WITH` clause, used as one step of a longer query), **fan-out** (a join that repeats the rows of one table, because several rows of the other table match each of them), **COALESCE** (returns the first of its values that is not NULL, so it can turn an empty total into 0)."
+      },
+      {
         "h": "How take-homes are graded (our count)",
+        "tier": "more",
         "p": "We read 17 take-homes that employers for analytics engineers and similar roles have published. Ten of them say how they score. All ten score the explanation. Nine score the data model or what one row means, eight score tests or checks, and five score whether it runs. The time they name runs from 1 to 6 hours, and 3 hours is typical. Their names are left out here, because reading a live task before they send it to you would not be fair."
       },
       {
+        "p": "**Evidence:** Monzo, GitLab and incident.io all include a take-home. Only employers that use take-homes can publish one, so our count may overstate how common they are, and some teams use none. Ask the recruiter."
+      },
+      {
+        "h": "Say it in 60 seconds",
+        "tip": "**Walk me through the take-home you sent us.** (A made-up example: tell your own.) The question was which stations lose money, so the answer is the first line of my README: three stations, with the amount for each. Then how I got there. I looked at the data first. The sessions table has one row per session, but some sessions had two fee rows, and 40 sessions had no station. I built one fact table at the grain of one session, with the fees totaled per session, and a table of stations. I added tests on the keys, and I checked the total fees against the raw table: they match to the cent. I assumed that a refund belongs to the month of its session, and I wrote that down. With another day, I would fill in the missing stations from the operations team's list, instead of showing them as unknown."
+      },
+      {
+        "p": "**Key terms:** **README** (the text file that opens a project: your answers, how to run it, what you found and your assumptions), **fact table** (a table of events, such as sessions, with the amounts to add up), **data test** (a query that looks for rows that break a rule, such as a repeated key; it passes when it finds none), **assumption** (a choice you made where the task was unclear, written down so that the reader can disagree with it)."
+      },
+      {
         "h": "Three hours for a take-home (our advice)",
+        "tier": "less",
         "table": {
           "head": [
             "Time",
@@ -115,6 +140,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "AI rules differ, so ask before each round",
+        "tier": "more",
+        "p": "**Evidence:** each of the five employers in the table publishes its own rule, and the rules differ. GitLab welcomes open use in technical assessments, while Datadog and Anthropic do not allow AI unless they say so. So find out the rule for each round, and ask when nobody has told you."
+      },
+      {
         "table": {
           "head": [
             "Employer",
@@ -151,7 +180,15 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
+        "h": "Say it in 60 seconds",
+        "tip": "**How do you use AI tools in your work?** Openly, and for the parts where a mistake is easy to see. I use an assistant for syntax I do not remember, a first draft of a model's documentation, or a second look at a long query. I do not hand it the decisions: what one row is, which joins to use and what a metric means stay mine. I check everything it writes like a colleague's work: I run it on a case where I know the answer, and I compare one total with a number I trust. In interviews I follow your rule. Some employers welcome AI, some allow it only when they say so, and some allow it in a take-home but not in a live round. So if nobody has told me the rule, I do not use it, and I ask at the start."
+      },
+      {
+        "p": "**Key terms:** **AI assistant** (a tool such as ChatGPT, Claude or Copilot that suggests text or code), **live round** (you work while the interviewer watches, often on a shared screen), **take-home** (a task that you do on your own time and hand in)."
+      },
+      {
         "h": "Employers near Washington",
+        "tier": "less",
         "ul": [
           "**Published steps.** At Booz Allen, Deloitte, Navy Federal and Peraton, a recruiter or a first screening comes before interviews with the team or a panel. Booz Allen and Navy Federal add a skills test for some jobs, and Deloitte uses cases for some.",
           "**Candidate reports.** We found eleven short ones about contractors, and read them only as search summaries. Where they give a number, there were one to three talks. Six were about the person's own resume or past work, and one had live coding, in 2022. At MITRE, several people gave a technical talk to a panel.",
@@ -160,6 +197,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "The stakeholder round: a pretend meeting",
+        "tier": "more",
+        "p": "**Evidence:** a dbt Labs manager and a former Vercel manager describe a round that copies a meeting with a stakeholder (both on one coach's blog). Candidates report stakeholder rounds at Netflix and Instacart (candidate reports only). Stakeholders are in 78% of the postings we read (our count)."
+      },
+      {
         "ol": [
           "Ask what they want to decide, and what they use today.",
           "Agree on what one word means, such as \"customer\" or \"active\".",
@@ -169,8 +210,26 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "h": "Say it in 60 seconds",
+        "tip": "**I run sales. I need a dashboard of rep performance by Friday. Can you do it?** Yes, and I would like to get it right, so a few questions first. What will you decide with it: coaching, quotas or bonuses? That changes what we show. What do you use today? And one word we should agree on: by performance, do you mean bookings, revenue or the number of deals closed? They rank reps differently. Here is what I can do. By Friday, a simple version: bookings by rep for this quarter, next to last quarter, from the CRM data we already trust. By the 15th, the full version, with win rates. Commissions will not be in it, because they come from finance's system. So to confirm: bookings by rep by Friday, the rest by the 15th, and I will check the totals with your operations lead before you share it."
+      },
+      {
+        "p": "**Key terms:** **stakeholder** (a person who uses your work or decides with it, such as a head of sales), **scope** (what the work includes and what it leaves out), **CRM** (customer relationship management system, such as Salesforce, where sales deals are recorded), **bookings** (the value of the contracts that customers signed), **win rate** (the share of deals that a rep closes)."
+      },
+      {
         "h": "Telling one project",
+        "tier": "more",
         "p": "Problem, your part, the data, the hard choice, the result, and what you would do differently. Take five minutes, spend the longest part on the choice, and then ask: \"Which part would you like to go into?\" Say \"I\" for your work, and name what others did."
+      },
+      {
+        "p": "**Evidence:** Monzo's first interview after the recruiter call is 45 minutes about one or two of your projects, and behavioral questions get a full hour. At Amazon, each interviewer asks two or three behavioral questions."
+      },
+      {
+        "h": "Say it in 60 seconds",
+        "tip": "**Tell me about a data project you are proud of.** (A made-up example: tell your own.) Finance and the operations dashboard disagreed on monthly revenue by about 4%, and people stopped trusting both. I built the fix, and a finance analyst owned the definitions. The data came from the billing system and the session logs. The hard choice was the date: operations counted a charge when the session started, and finance when it was invoiced. Instead of picking a winner, I built one model at the grain of one invoice line, with both dates, so that each team kept its own number under its own name. I added tests on the keys and a monthly check of the total against the ledger. The gap went to zero for every closed month, and the weekly meeting about it was canceled. Next time I would agree on the definitions before I build. Which part would you like to go into?"
+      },
+      {
+        "p": "**Key terms:** **walkthrough** (you explain one past project from start to end, and they ask about any part of it), **trade-off** (what a choice costs you, as well as what it gives you), **ledger** (finance's record of every amount it has booked), **closed month** (a month whose books finance has finished and locked)."
       }
     ],
     "check": [

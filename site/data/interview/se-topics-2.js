@@ -782,7 +782,7 @@
         rows: [
           ["Palantir, printed for students and new graduates", "A coding test on HackerRank, a 30-minute recruiter chat, a 30 to 45 minute technical interview with an engineer, then two one-hour interviews, learning and decomposition, and a hiring manager interview based on them [[pal_students]]"],
           ["Palantir, reported for strategists", "A talk about motivation, a vague problem, a new query language or a data case [[pf_pal]]. Lately some candidates build a demo in Foundry at home and record a short video about it. A prep guide calls this recent and not universal [[ac_palds tally_fde]]"],
-          ["Palantir's partner firms", "Firms that deliver Foundry projects, such as Unit8, use the title too, and run their own interviews [[unit8]]. The two reports that we found had live coding or a build in Foundry [[tally_fde]]"],
+          ["Palantir's partner firms", "Firms that deliver Foundry projects for clients, such as Unit8, hire deployment strategists too, and run their own interviews [[unit8 tally_fde]]. Two reports from partner firms, both for engineering titles, had live coding or a coding project in Foundry [[tally_fde]]"],
           ["Sierra", "Values, a take-home that you present, a talk about designing an agent, the hiring manager [[ac_sierra]]"],
           ["Cursor", "Teach a large group with a live demo, then defend the result of a pilot to executives. No coding [[ac_cursor]]"],
           ["OpenAI", "Fast questions on product and project decisions, then a presentation [[c_oaids]]"],
@@ -790,7 +790,7 @@
         ]
       },
       more: [
-        "**Foundry is Palantir's data platform.** A posting titled Foundry deployment strategist is usually at a partner firm, not at Palantir. Unit8's posting for the United States asked for deep hands-on skill in Foundry and in AIP, Palantir's AI platform. [[unit8]]",
+        "**Foundry is Palantir's data platform.** Palantir's own title is deployment strategist. [[pal_ds_pay]] \"Foundry deployment strategist\" is a title used by its partner firms, not by Palantir. [[tally_fde unit8]] Unit8's posting for the United States asked for deep hands-on skill in Foundry and in AIP, Palantir's AI platform. [[unit8]]",
         "**Pay.** Palantir's own postings in Chicago pay deployment strategists $110,000 to $170,000 a year, and forward deployed software engineers $135,000 to $200,000. Both may add restricted stock. [[pal_ds_pay pal_fdse_pay]] Unit8's posting paid $130,000 to $180,000 before it was removed in October 2026. [[unit8]]"
       ],
       breaks: [
@@ -940,7 +940,7 @@
           ["Brain teasers", "AWS says that it avoids them [[aws_hire]]"],
           ["Learning 200 cloud services", "A former AWS hiring manager calls it wasted effort [[exaws]]"],
           ["A plan for your first 90 days", "None of the 54 jobs that print their steps asks for one, and no report that we could read names it [[tally]]"],
-          ["Personality and thinking tests", "Each was used by just under 20% of managers [[survey]]. AWS is an exception, see Online tests"]
+          ["Studying for personality and thinking tests in general", "Each was used by just under 20% of managers [[survey]]. But when an employer requires one, it is not optional. Veeva requires a personality test [[veeva]], Shopify starts with an online assessment [[shopify_psa]], and AWS has a work style test [[aws_hire]]. Google's customer engineer loop has a general cognitive ability interview [[iga_gce]]. See Online tests"]
         ]
       },
       breaks: ["Spending the last evening on these, because they feel like studying. Speaking out loud feels worse, and helps more."],

@@ -22,10 +22,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "aitools"
   ],
   "roles": [
-   "support"
+   "support",
+   "data-ai"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "data-ai": "more"
   },
   "from": [
    "support-reports:ai-agent"
@@ -51,10 +53,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "aitools"
   ],
   "roles": [
-   "support"
+   "support",
+   "data-ai"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "data-ai": "more"
   },
   "from": [
    "support-reports:ai-overreliance"
@@ -80,10 +84,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "aitools"
   ],
   "roles": [
-   "support"
+   "support",
+   "data-ai"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "data-ai": "less"
   },
   "from": [
    "support-reports:package-hallucination"
@@ -110,10 +116,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "aitools"
   ],
   "roles": [
-   "support"
+   "support",
+   "data-ai"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "data-ai": "more"
   },
   "from": [
    "support-reports:log-redaction"
