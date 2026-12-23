@@ -30,25 +30,25 @@
         "**URL and stage.** A stage is a named, deployed copy of the API, such as `dev` or `prod`. In a REST API, a new method doesn't exist for callers until you deploy it to the stage. So GET works, and the new POST gives 403. [[a_deploy]]",
         "**Headers.** Their total size has a limit: 20,480 bytes on a REST API. On an HTTP API it's 10,240 for the request line and headers together. A user with a very large cookie or token can fail while others work. [[a_limits a_httpq]]",
         "**Body and size.** API Gateway takes up to 10 MB, but Lambda takes only 6 MB per call. A 7 MB upload can pass the first and fail at the second. [[a_limits l_limits]]",
-        "**API keys.** An API key is a string in the `x-api-key` header that identifies a caller. No key, or a key that isn't in a usage plan for this stage, gives 403. One method can need a key while another doesn't. [[a_keysource a_plans]]",
-        "**IAM.** With IAM sign-in, the call must be signed with AWS keys, and a policy must allow this method and path: the caller's own or, in the same account, the API's. A policy that allows only `GET` fails on `POST`. [[i_sig a_authflow]]",
-        "**Cognito.** If the method has no scopes set, API Gateway expects an ID token. If it has scopes, it expects an access token with one of them. Two methods set up differently need different tokens. [[a_cognito]]",
+        "**API keys, on REST APIs only.** An API key is a string in the `x-api-key` header that identifies a caller. No key, or a key that isn't in a usage plan for this stage, gives 403. One method can need a key while another doesn't. [[a_keysource a_plans a_types]]",
+        "**IAM.** With IAM sign-in, the call must be signed with AWS keys, and a policy must allow this method and path. In the same account, the caller's policy or the API's own (REST APIs only) is enough. From another account, both must allow it. A policy that allows only `GET` fails on `POST`. [[i_sig a_authflow]]",
+        "**Cognito authorizer, on REST APIs only.** If the method has no scopes set, API Gateway expects an ID token. If it has scopes, it expects an access token with one of them. Two methods set up differently need different tokens. [[a_cognito]]",
         "**Lambda authorizer.** This is your own function that says yes or no. API Gateway can cache its answer. If the cached policy names only the first path, the second path gets 403 until the cache expires. [[a_lambdaauth a_authout]]",
         "**CORS preflight.** A plain GET may skip the preflight. A POST with JSON doesn't. So the GET works in the browser and the POST fails, though both work in curl. [[w_cors]]",
         "**Integration.** Each route has its own link to a backend. One may point at an old version, the wrong function or a slow server.",
         "**Permission to call the backend.** The function's policy can name one route only. Then the other route gets a 500 and the function never runs. [[l_apigw a_httplambda]]",
-        "**Throttling.** Limits can be set per method and per API key, so one call gets 429 while the rest are fine. [[a_throttle]]"
+        "**Throttling.** On a REST API, limits can be set per method and per API key, so one call gets 429 while the rest are fine. An HTTP API can have limits per route, but none per key. [[a_throttle a_httpthrottle a_types]]"
       ],
       checks: [
         "**Get both calls exactly.** In the browser's Network panel, right-click each request and choose Copy as cURL. [[g_net]]",
-        "**Run both from the same computer with `curl -i`.** If the bad one now works, the problem is in the browser or the app: CORS, cookies or an old token.",
+        "**Run both from the same computer with `curl -i`.** If the bad one now works, the request itself is fine, and the browser is what blocks it. Look at CORS. The copy has the same cookies and the same token, so they aren't the cause. [[g_net]]",
         "**Read the status code, the body and the headers of the bad reply.** Work out who answered: CloudFront, API Gateway or the backend.",
         "**Compare the two calls line by line** with the table above. Write down every difference.",
-        "**Find the call in the API's access log** by its request ID. The same line can hold the function's own request ID, which leads you to its log. If the function has no line, the call stopped before it. [[a_logvars a_restvars]]",
+        "**Find the call in the API's access log** by its request ID. The same line can hold the function's own request ID, which leads you to its log. If the function still has no line after a few minutes, the call stopped before it. [[a_logvars a_restvars l_exec]]",
         "**Change one thing at a time** until the bad call works. Then explain why that thing mattered."
       ],
       q: "GET /orders works and POST /orders fails. Walk me through it.",
-      a: "The good call is my reference, so I'd compare the bad one against it. First I'd get both requests exactly as they were sent, from the browser's Network panel, and run them with curl on the same machine. If they both work there, the problem is in the browser, and I'd look at CORS or an old token. If one still fails, I'd go down the layers. Same host and stage? Same method? Same headers, body size and token? Then I'd check what's behind each route, because two routes can call two functions with different permissions. The status code tells me where to begin. For a 403, I'd read the exact message, since \"Missing Authentication Token\" usually means a wrong path. For a 500 with nothing in the function's log, I'd check whether API Gateway may call that function. For a 502, I'd open the function's log, and for a 504, I'd look for what's slow. An HTTP API often just says 500, so there I'd open the log for that too. Then I'd tell the customer which difference caused it, and how to test for it before the next release.",
+      a: "The good call is my reference, so I'd compare the bad one against it. First I'd get both requests exactly as they were sent, from the browser's Network panel, and run them with curl on the same machine. If they both work there, the requests are fine and the browser is blocking one, so I'd look at CORS. If one still fails, I'd go down the layers. Same host and stage? Same method, headers, body size and token? Then I'd check what's behind each route, because two routes can call two functions with different permissions. The status code tells me where to begin. For a 403, I'd read the exact message, since on a REST API \"Missing Authentication Token\" usually means a wrong path or method. For a 500 with nothing in the function's log, I'd check whether API Gateway may call that function, and whether it's throttled. For a 502, I'd open the function's log, and for a 504, I'd look for what's slow. An HTTP API often just says 500. Then I'd tell the customer which difference caused it, and how to test for it before the next release.",
       basis: "know" },
     { id: "api-codes", group: "api", imp: "more", title: "What each error code tells you",
       what: "The status code tells you who refused the call, or who failed. Use it to choose the first log to open. The table is for a REST API with a Lambda function behind it.",
@@ -56,18 +56,18 @@
         rows: [
           [
             "400",
-            "The request is malformed or missing something required",
+            "The request is malformed or missing something required. API Gateway checks that only with a request validator. Without one, your own code said it",
             "The error text, then body and parameters against the API's rules [[a_validate]]"
           ],
           [
             "401",
-            "No valid sign-in",
-            "Token present? Expired? Right type? For a JWT authorizer, read the `www-authenticate` header in the reply [[a_jwterr]]"
+            "The token check said no: a Cognito, JWT or Lambda authorizer. With IAM sign-in you get a 403 instead",
+            "Token present? Expired? Right type? For a JWT authorizer, read the `www-authenticate` header in the reply [[a_gwtypes a_jwterr]]"
           ],
           [
             "403",
             "Refused",
-            "The exact words. \"Missing Authentication Token\": wrong path or method, or an unsigned call to a method with IAM sign-in. \"not authorized\": a policy said no. \"Forbidden\": often the API key. It can also be AWS WAF (the web firewall) or an API address that was switched off [[a_gwtypes i_sig a_keysource w_actions a_domains]]"
+            "The exact words. \"Missing Authentication Token\": wrong path or method, or an unsigned call to a method with IAM sign-in. \"not authorized\": a policy said no. \"signature\" or \"expired\": the AWS keys that sign the call. \"Forbidden\": often the API key. It can also be a token without the right scope (JWT authorizer), AWS WAF (the web firewall), or an API address that was switched off [[a_gwtypes i_sig a_keysource a_restjwt w_actions a_domains]]"
           ],
           [
             "404",
@@ -78,10 +78,14 @@
           ["429", "Too many calls, or the usage plan's quota is used up", "Which limit: API key, method, or the whole account [[a_throttle]]"],
           [
             "500",
-            "API Gateway couldn't run the backend, or your code said 500",
-            "If the function has no log line, check its permission and throttles [[l_apigw]]"
+            "API Gateway couldn't run the function or the Lambda authorizer, or your code said 500",
+            "If the function has no log line, check its permission, its throttles and the authorizer's log [[l_apigw a_gwtypes]]"
           ],
-          ["502", "The backend ran and gave a bad reply", "The function's log: a crash, or a reply that isn't in the right shape [[l_apigw]]"],
+          [
+            "502",
+            "The backend ran and gave a bad reply",
+            "The function's log: a crash, the function's own timeout, or a reply that isn't in the right shape [[l_apigw]]"
+          ],
           ["504", "No reply in time, or no connection", "IntegrationLatency near 29,000 ms, then find what's slow [[a_gwtypes a_limits]]"]
         ] },
       ex: { label: "An access log format for an HTTP API. Paste it as one line",
@@ -328,7 +332,7 @@
           ],
           [
             "**Memory pressure**",
-            "On the REPORT line, `Max Memory Used` equals `Memory Size`. The status may read `error` with `Runtime.ExitError`. That only says the process quit, so compare the two memory numbers to be sure. Does `Max Memory Used` climb from call to call in one log stream? Then something stays in memory. [[l_logs l_env bl_memgrow]]",
+            "On the REPORT line, `Max Memory Used` is at `Memory Size` or just below it. The error type can name the cause: `Runtime.OutOfMemory`. If it's `Runtime.ExitError`, you only know that the process quit, so compare the two memory numbers. Does `Max Memory Used` climb from call to call in one log stream? Then something stays in memory. [[l_logs l_env wf_trouble bl_memgrow]]",
             "Raise the memory. Read large files in parts instead of all at once. Check the size of the input before you start."
           ],
           [
@@ -415,7 +419,7 @@
           ["IteratorAge", "How far behind a stream reader is", "One bad record blocking a stream"]
         ] },
       ex: { label: "Three REPORT lines: a timeout, a crash from low memory, and a cold start that worked",
-        code: "REPORT RequestId: 1a2b  Duration: 3000.00 ms  Memory Size: 128 MB  Max Memory Used: 61 MB   Status: timeout\nREPORT RequestId: 3c4d  Duration: 412.10 ms   Memory Size: 128 MB  Max Memory Used: 128 MB  Status: error  Error Type: Runtime.ExitError\nREPORT RequestId: 5e6f  Duration: 95.30 ms    Memory Size: 128 MB  Max Memory Used: 70 MB   Init Duration: 812.44 ms",
+        code: "REPORT RequestId: 1a2b  Duration: 3000.00 ms  Memory Size: 128 MB  Max Memory Used: 61 MB   Status: timeout\nREPORT RequestId: 3c4d  Duration: 412.10 ms   Memory Size: 128 MB  Max Memory Used: 128 MB  Status: error  Error Type: Runtime.OutOfMemory\nREPORT RequestId: 5e6f  Duration: 95.30 ms    Memory Size: 128 MB  Max Memory Used: 70 MB   Init Duration: 812.44 ms",
         note: "These are shortened examples. Real lines also show Billed Duration. [[l_logs l_env]]" },
       breaks: [
         "**Errors is flat and calls still fail.** Throttled calls aren't counted in Errors. Neither are calls where the caller gave up first. [[l_metrics]]",
