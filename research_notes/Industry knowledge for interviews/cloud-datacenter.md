@@ -545,15 +545,25 @@ No posting names any of these, so know each in two sentences and spend your stud
 
 ### 3.5 Virginia and PJM rules
 
-**Dominion Energy Virginia's large-load rate class ("GS-5")** (**More important**)
-- **Tag reason:** it would decide what every Northern Virginia data center pays for power and how long it must commit. It touches CoreSite, Vantage's billing team, Microsoft and AWS. Verify it before any interview.
-- **What it is:** a separate electric rate class for very large customers such as data centers, considered in Dominion's 2025 biennial review. A biennial review is the SCC's rate review held every two years.
-- **Status, December 2026:** not verified in this run.
-  - Dominion's Virginia business rates page, opened December 23, 2026, lists Schedules GS-1 to GS-4 and others but no GS-5 ([Dominion business rates](https://www.dominionenergy.com/virginia/rates-and-tariffs/business-rates)).
-  - Dominion's Q4 2025 earnings release does not mention it ([Dominion Q4 2025 release](https://www.sec.gov/Archives/edgar/data/715957/000119312526062432/d-ex99.htm)).
-  - The SCC's docket and news lists load by script and could not be read.
-  - What to check before an interview, in the SCC's final order in the 2025 biennial review: the order date, the size threshold in MW, the minimum contract length, the minimum demand charges, and the effective date.
-  - Related verified line: the NextEra and Dominion merger release says large-load customers would pay their fair share of generation costs through large-load tariffs ([Dominion 8-K, May 18, 2026](https://www.sec.gov/Archives/edgar/data/715957/000119312526227930/d158175dex991.htm)).
+**Dominion Energy Virginia's large-load rate class, Rate Schedule GS-5** (**More important**)
+- **Tag reason:** from January 1, 2027 it sets what most large data centers in Dominion's area pay for power and how long new ones must commit. It touches CoreSite, Vantage's billing team, Microsoft and AWS, and it was upheld in court on the day these notes were written.
+- **What it is:** a new rate class for "high energy demand customers": a contracted or measured demand of 25 MW or more and an average annual load factor of 75% or more, excluding contracted defense facilities (Code § 56-596.7(A), as quoted in the opinion below). Load factor is average use divided by peak use; data centers run nearly flat, so most qualify. Dominion proposed the class in its 2025 biennial review, filed in March 2025. A biennial review is the SCC's rate review held every two years. Dominion's witness said the test covered 139 current customers, mostly data centers ([Supreme Court of Virginia opinion, December 23, 2026](https://www.vacourts.gov/opinions/opnscvwp/1260277.pdf)).
+  - Minimum demand charges: each customer pays for the higher of its actual demand or a set share of its contracted demand, separately for generation, transmission and distribution. The generation share is 60%. For transmission and distribution the opinion says 85% in one passage and 80% in another, so check the SCC order before quoting that number.
+  - New high-load customers must sign fixed 14-year contracts. Existing customers that meet the test pay the minimum demand charges but are not held to the 14-year term.
+  - Customers above 5 MW may buy power from a competitive supplier instead of Dominion ("shopping customers"). They still pay the minimum demand charges, but the PJM capacity costs they already pay through their supplier are taken off the generation charge.
+  - Why Dominion asked for it: as of July 2025 it had signed service agreements with data center customers asking for over 40 GW, more than twice the current need of its whole system, and it expects about $40 billion of infrastructure costs over five years. The minimum charges guard other customers against "stranded" costs, meaning grid built for a customer that then uses less or leaves (same opinion).
+- **Who it applies to:** Dominion customers that meet the 25 MW and 75% test.
+- **What it means for these roles:** a large customer now pays for most of the power it reserves even if it draws less. That is the same contracted-versus-drawn gap colocation providers already manage, now with a utility bill attached. Billing teams (Vantage), capacity analysts (CoreSite) and site procurement (Microsoft) will see it in budgets and contracts (my reading).
+- **Status, December 2026:** approved and upheld.
+  - The SCC's final order approved Rate Schedule GS-5 effective January 1, 2027, with the 14-year term for customers signing an Electric Service Agreement on or after that date. The opinion does not give the order's date.
+  - On December 23, 2026, the Supreme Court of Virginia affirmed the order in Retail Energy Advancement League v. State Corporation Commission, Record No. 260277. It rejected antitrust, state law and federal preemption challenges brought by a group of competitive power suppliers ([opinion](https://www.vacourts.gov/opinions/opnscvwp/1260277.pdf)).
+  - Dominion's business rates page did not list GS-5 yet on December 23, 2026 ([Dominion business rates](https://www.dominionenergy.com/virginia/rates-and-tariffs/business-rates)).
+  - Related: the NextEra and Dominion merger release says large-load customers would pay their fair share of generation costs through large-load tariffs ([Dominion 8-K, May 18, 2026](https://www.sec.gov/Archives/edgar/data/715957/000119312526227930/d158175dex991.htm)).
+
+**Virginia's 2026 demand flexibility law for large customers, Code of Virginia § 56-596.7** (**Less important**)
+- **Tag reason:** it will pay data centers to cut load at peak times, but the programs only take shape in 2027.
+- **What it is:** demand flexibility means a customer lowers its power use when the grid is stressed, usually for a payment. Using the same 25 MW and 75% load factor test as GS-5, the law requires the two large investor-owned utilities (the Code's "Phase I and Phase II Utilities", Appalachian Power and Dominion) to file a voluntary demand flexibility program for these customers with the SCC by January 15, 2027. The SCC must rule by November 30, 2027, and cooperatives must set up programs by January 1, 2029. Incentives must depend on measured and verified peak reductions ([Code of Virginia § 56-596.7](https://law.lis.virginia.gov/vacode/title56/chapter23/section56-596.7/)).
+- **Status, December 2026:** in the Code, from 2026 Acts chapters 377 and 378 (HB 284 and SB 371). The utility filings are due January 15, 2027.
 
 **PJM capacity auctions and the price cap** (**More important**)
 - **Tag reason:** this is the clearest sign that power, not land, limits Northern Virginia. It feeds every power bill.
@@ -591,6 +601,7 @@ No posting names any of these, so know each in two sentences and spend your stud
   - PJM's amended version of October 29, 2026 buys about 6,800 MW of new supply, on contracts of up to 15 years, at no more than a weighted average of $555 per MW-day ([PJM, October 29, 2026](https://insidelines.pjm.com/pjm-files-amended-reliability-backstop-proposal/)).
   - Costs go to utilities based on their large-load growth. Results are due May 10, 2027.
 - **Ride-through rules:** on November 16, 2026, PJM filed rules requiring loads of 50 MW or more to "ride through" voltage and frequency dips, meaning stay connected instead of dropping off. The proposed effective date is January 16, 2027 ([PJM, November 16, 2026](https://insidelines.pjm.com/pjm-proposes-new-rules-to-protect-grid-reliability-as-data-center-demand-grows/)).
+- **Curtailment of loads without their own supply:** Virginia's Executive Order 22 of September 18, 2026 names this PJM program the Interim Resource Adequacy Service (IRAS) and says it was still waiting for FERC approval ([EO 22](https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-22-establishing-va-data-center-accountability-and-ai-initiatives.pdf)). Its later status was not checked.
 
 **FERC rules on large-load interconnection and co-location** (**Can skip**)
 - **Tag reason:** federal detail. PJM's own rules above are what change a data center's plans.
@@ -613,14 +624,32 @@ No posting names any of these, so know each in two sentences and spend your stud
   - The project started February 6, 2024, and the two-phase plan was approved July 2, 2024.
   - **Phase 1 was adopted March 18, 2025.** It made data centers a conditional use that needs a special exception, a case-by-case approval vote by the Board of Supervisors, in areas where they had been allowed by right. By right means allowed under existing zoning without a vote.
   - Applications accepted before February 12, 2025 may continue without a special exception ([Loudoun, Data Center Standards](https://www.loudoun.gov/datacenterstandards); [Loudoun, Land Use](https://www.loudoun.gov/6410/Data-Centers-Land-Use)).
-  - The county says it cannot impose a moratorium, because state law requires each application to be considered on its merits ([Loudoun, Land Use](https://www.loudoun.gov/6410/Data-Centers-Land-Use)).
+  - The county says it cannot impose a moratorium, because state law requires each application to be considered on its merits ([Loudoun, Land Use](https://www.loudoun.gov/6410/Data-Centers-Land-Use)). The November 2026 pause below works inside that rule: it delays votes within the one year the law allows for a decision.
 - **Who it applies to:** new data centers and substations in Loudoun.
-- **What it means for these roles:** new capacity now has a public approval step, which adds time to every site plan and capacity forecast.
-- **Status, December 2026:** Phase 2 is underway: policy guidance and use-specific zoning standards for data centers and substations.
+- **What it means for these roles:** new capacity now has a public approval step, which adds time to every site plan and capacity forecast. With the pause, few new Loudoun approvals can come before summer 2027.
+- **Status, December 2026:** votes are paused while Phase 2 is written.
+  - **On November 17, 2026, the Board paused action on legislative data center and electrical substation applications for up to 12 months**, the most Virginia law allows, retroactive to September 15, 2026. It could affect 33 active applications. It does not cover the Route 28 Tax District or applications that follow administrative (staff) processes, and exceptions may be made for grid reliability or an expiring decision deadline. Developers can still apply, staff keep reviewing, and Planning Commission hearings go on. The pause ends when the Board adopts the Data Center Standards and Locations amendments, expected in summer 2027 ([Loudoun News Flash, November 18, 2026](https://www.loudoun.gov/m/newsflash/Home/Detail/10993)).
+  - Phase 2 covers policy guidance and use-specific zoning standards for data centers and substations.
   - Open house materials were posted in September 2026 ([Loudoun, Data Center Standards](https://www.loudoun.gov/datacenterstandards)).
   - Noise amendments are expected in spring or summer 2027 ([Loudoun, Noise](https://www.loudoun.gov/6405/Data-Centers-Noise-and-Air-Quality)).
   - In February 2026 the Board backed putting new transmission lines in existing corridors.
   - In late July 2026 the county began studying whether it can regulate on-site generation, with results expected before the Board in winter 2026 ([Loudoun, Energy](https://www.loudoun.gov/6404/Data-Centers-Energy-Issues-and-Considera)).
+
+**Prince William Digital Gateway rezonings, voided in court** (**Less important**)
+- **Tag reason:** the largest proposed data center corridor in Northern Virginia is blocked, which shows that an approval can be undone in court. One or two sentences are enough unless the interview is about Northern Virginia supply.
+- **What it is:** in December 2023 the Prince William County Board approved three rezonings on land previously zoned for agriculture: Compass (884 acres, 11.5 million square feet), Digital Gateway North (534 acres, 7 million square feet) and Digital Gateway South (342 acres, 3.7 million square feet), for as many as 37 data centers ([Court of Appeals of Virginia, March 31, 2026](https://www.vacourts.gov/opinions/opncavwp/1584254.pdf)).
+  - The Circuit Court found that the county's advertising for the December 2023 public hearing broke Code § 15.2-2204(A) and the county zoning ordinance, so all three rezonings were "void ab initio", meaning void from the start, as if never passed. That final order took effect September 15, 2025.
+  - On March 31, 2026, the Court of Appeals of Virginia affirmed in a published opinion and kept a partial stay that bars land disturbance and construction while any further appeal to the Supreme Court of Virginia is possible (same source).
+- **Status, December 2026:** blocked as of the March 31, 2026 opinion. Whether anyone appealed to the Supreme Court of Virginia, and with what result, was not checked.
+
+**Virginia Executive Order 22 (2026), the Virginia Data Center Accountability Framework** (**Less important**)
+- **Tag reason:** it sets the state's direction for every Virginia data center project, but most of its parts are studies and rules due in 2027.
+- **What it is:** an order signed by Governor Abigail Spanberger on September 18, 2026, effective on signing, with the Office of the Chief Energy Officer in charge ([EO 22](https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-22-establishing-va-data-center-accountability-and-ai-initiatives.pdf)). Its five pillars are community transparency, the environment, affordability, clean energy and grid reliability, and the workforce.
+  - In force at once: state agencies may not sign new nondisclosure agreements that hide material facts about a proposed data center, and the Virginia Economic Development Partnership (VEDP) gives no site-readiness or expedited-permitting help to new data center projects with a peak demand of 25 MW or more.
+  - Due later: a planning and community engagement toolkit for localities within 120 days (about January 16, 2027, my count); DEQ plans for faster noise rules, a cumulative review of backup generators that includes retrofitting Tier II units to Tier IV, and rules for "cooling water scarcity areas", starting with the Eastern Virginia Groundwater Management Area, each within 180 days; siting recommendations within 240 days; and "VA-LEAD" criteria, a tiered score for responsible data centers modeled on LEED, by the end of 2027.
+  - Costs: the state is to press for charging the costs of PJM's backstop purchase to the data center loads that cause them.
+  - It refers to "a first-in-the-nation energy consumption tax" on data centers as already in place, without naming the law (see Gaps).
+- **Status, December 2026:** in force; its first deadlines fall in January to May 2027.
 
 **Virginia's 2026 data center siting law, Code of Virginia § 15.2-2209.5** (**Less important**)
 - **Tag reason:** it adds a sound and site study to every large rezoning in the state. One sentence is enough.
@@ -666,14 +695,15 @@ No posting names any of these, so know each in two sentences and spend your stud
 - **Status, December 2026:** in effect since July 1, 2026.
 
 ### Inferences
-- In Northern Virginia, new capacity now has two gates: the county's public approval (since March 18, 2025) and the grid's ability to deliver power. PJM's auctions show the second gate getting tighter, with the 2029/2030 shortfall more than double the two before it.
+- In Northern Virginia, new capacity now passes three gates: the county's public approval (since March 18, 2025, and paused in Loudoun until about summer 2027), the grid's ability to deliver power, and from January 1, 2027 the cost of reserving it under GS-5. PJM's auctions show the grid gate getting tighter, with the 2029/2030 shortfall more than double the two before it.
 - Standards are mostly settled. The live rules are local and regional power rules, and they change every few months. Quote them with dates.
 
 ### Gaps
-- Dominion GS-5: the SCC order date, MW threshold, contract term, minimum demand charges and effective date.
-- 2025 and 2026 Virginia General Assembly bills beyond HB 153 and SB 94, including any bill on ratepayer protection or the tax exemption, and the governors' actions on them.
-- The Department of Energy's October 2025 letter to FERC, FERC's large-load and co-location orders, and their dockets.
-- Prince William Digital Gateway court rulings in 2025 and 2026: none of the pages tried could be opened.
+- Dominion GS-5: the date of the SCC's final order, and whether the transmission and distribution minimum is 80% or 85% (the Supreme Court opinion gives both).
+- The law behind the "first-in-the-nation energy consumption tax" that Executive Order 22 mentions.
+- 2025 and 2026 Virginia General Assembly bills beyond HB 153 and SB 94 (siting) and HB 284 and SB 371 (demand flexibility), including any bill on ratepayer protection or the tax exemption, and the governors' actions on them.
+- The Department of Energy's October 2025 letter to FERC, FERC's large-load and co-location orders, their dockets, and FERC's ruling on PJM's IRAS program.
+- Prince William Digital Gateway: anything after the Court of Appeals opinion of March 31, 2026.
 - Noise and water rules in Prince William and Fairfax counties.
 - Editions and status of ASHRAE TC 9.9, NFPA 70E, 75 and 76, ISO/IEC 30134, and the 2026 NEC's changes.
 - The EU reporting threshold and deadlines, and any US federal or state data center reporting rule.

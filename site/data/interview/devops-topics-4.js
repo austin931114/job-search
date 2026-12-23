@@ -111,6 +111,92 @@
       a: "At Proptimal, a user's app crashed. The data in the database had a type that the new code didn't expect. My first job was to get the user working again, so I rolled production back to the last good version and restored the data from a backup and the entry history. Then I looked for the reason with less pressure. The app had trusted that the data would always have the right type, and nothing checked it on the way in. I ran a migration that repaired the data, and we released again. What changed afterwards is the part I care about. We added strict type checks, so a mistake like that stops in the pipeline and doesn't reach a user. What I'd add today is an alert on errors, so we hear about it before a user has to tell us. Those are the two questions I'd ask after any incident: how could we have known sooner, and what would have stopped it?",
       basis: "work", own: "How long it took from the crash to the rollback, and what you told the user.", s: "s-post" },
 
+    // ---------------------------------------------------------------- monitoring products (added from the question bank map, 2026-12-23)
+    { id: "ddagent", group: "ops", imp: "more", title: "Datadog: the Agent, its keys and checks, and a broken integration",
+      terms: ["datadog-agent", "dogstatsd", "unified-service-tagging"],
+      why: "More important if you interview at Datadog, or at a company that runs it. Three reported Datadog interviews from 2024 to 2026 cover it: an online task to install Docker and the Agent on a VM and then follow the docs, a pair session to fix a broken integration (PostgreSQL in one report, with five problems in all), and questions on observability and the product. Other vendors set the same kind of task with their own agent, so the method carries over.",
+      what: "Datadog is a hosted monitoring service. The **Agent** runs on each host or as a container, collects metrics, logs and traces, and sends them to Datadog with the account's **API key**. Its main file is `/etc/datadog-agent/datadog.yaml`, with the API key, the `site` and switches such as `logs_enabled`. Each integration has its own file, such as `conf.d/postgres.d/conf.yaml`. An **application key** is something else: a script needs it, together with an API key, to use Datadog's API. [[dd-conf dd-keys dd-pg]]",
+      table: { head: ["You see", "Check first"], rows: [
+        ["Nothing arrives from the host", "Outbound internet or the proxy, the API key and the `site` in datadog.yaml, and that only one Agent runs [[dd-trouble]]"],
+        ["One integration is missing", "`datadog-agent status`, under Running Checks, and `datadog-agent configcheck` [[dd-cmds]]"],
+        ["You changed a file, and nothing changed", "Restart the Agent after every change to a yaml file [[dd-trouble dd-linux]]"],
+        ["The PostgreSQL check can't connect", "The datadog user and its password, the `pg_monitor` role, and host, port and dbname in conf.yaml [[dd-pg]]"]
+      ] },
+      breaks: [
+        "**The file is still `conf.yaml.example`.** The Agent reads `conf.yaml`, so copy or rename the example first. [[dd-conf]]",
+        "**The `site` doesn't match the account.** Datadog runs several sites, and the Agent sends to the one named in datadog.yaml. [[dd-trouble dd-docker]]",
+        "**Logs don't arrive.** Log collection needs `logs_enabled: true` in datadog.yaml, a logs block in the integration's conf.yaml with the path of the file, and for PostgreSQL, the database writing its log to a file. [[dd-pg]]",
+        "**Graphs from different services don't line up.** Put the same three tags, `env`, `service` and `version`, on metrics, logs and traces. Datadog calls it unified service tagging. [[dd-ust]]"
+      ],
+      cmds: [
+        { c: "sudo datadog-agent status", m: "The Agent's state, and under Running Checks each integration with its last error. [[dd-cmds]]" },
+        { c: "sudo datadog-agent check postgres", m: "Runs one check once and shows what it collects, or why it fails. [[dd-cmds]]" },
+        { c: "sudo datadog-agent configcheck", m: "The integration settings the Agent really loaded. [[dd-cmds]]" },
+        { c: "sudo systemctl restart datadog-agent", m: "Needed after every change to a yaml file. [[dd-linux dd-trouble]]" },
+        { c: "sudo datadog-agent flare", m: "Collects the Agent's logs and settings and sends them to Datadog support. [[dd-cmds]]" }
+      ],
+      q: "A customer's PostgreSQL integration in Datadog sends nothing. Work through it with me.",
+      a: "I'd start with the Agent's own view, because it usually names the problem. `datadog-agent status` shows whether the Agent reaches Datadog at all and, under Running Checks, whether the postgres check runs and what error it got. If the check isn't listed, the Agent didn't load the file. configcheck shows what it loaded, and a common cause is a file that's still called conf.yaml.example, or one in the wrong folder. If the check is there with an error, I go through the connection: host, port, the datadog user and its password, and whether that user has the pg_monitor role. Running the check once with `datadog-agent check postgres` lets me test each fix right away. After every change to a yaml file I restart the Agent. If nothing at all arrives from the host, the API key, the site and the proxy come first. I'd fix one thing at a time and say each finding out loud, so the other person can follow and correct me.",
+      next: [
+        { q: "Install the Agent in Docker on a VM.", a: "Run it as a container with the Docker socket and the host's /proc and cgroup folders mounted read-only, and the key and site as variables: `docker run -d --cgroupns host --pid host --name dd-agent -v /var/run/docker.sock:/var/run/docker.sock:ro -v /proc/:/host/proc/:ro -v /sys/fs/cgroup/:/host/sys/fs/cgroup:ro -e DD_SITE=SITE -e DD_API_KEY=KEY registry.datadoghq.com/agent:7`. Then check that the host shows up in Datadog. The key goes in from a secret store or the shell, never into a file in Git. [[dd-docker]]" },
+        { q: "How does the Agent find an app in a new container?", a: "Autodiscovery. The Agent notices new containers, and a label or annotation on the container says which check to run, such as `ad.datadoghq.com/CONTAINER.checks` on a Kubernetes Pod. `%%host%%` in that setting stands for the container's IP address, which changes every time. [[dd-ad]]" },
+        { q: "How does an app send its own numbers?", a: "Through DogStatsD, which comes with the Agent. The app sends small messages over UDP, to port 8125 by default, and the Agent adds them up and sends the result on every 10 seconds. [[dd-statsd]]" },
+        { q: "Where are the Agent's own logs?", a: "On Linux in `/var/log/datadog/`: agent.log for the Agent, and separate files for the trace agent, the process agent and DogStatsD. [[dd-logs]]" }
+      ],
+      basis: "know", s: "dd-cmds dd-conf dd-pg dd-trouble" },
+
+    { id: "newrelic", group: "ops", imp: "more", title: "New Relic: an APM agent in a demo app",
+      terms: ["apm-agent"],
+      why: "More important if you interview at New Relic. Three reports from 2024 and 2025, for support and account jobs there, describe a take-home that sets up the New Relic agent in a demo project. One also asked which New Relic services you'd suggest for a customer's problems.",
+      what: "New Relic is a hosted monitoring service. It covers APM (monitoring of apps and services), infrastructure, logs, browser and mobile monitoring, synthetic checks that act like a user, alerts, and NRQL, a query language like SQL. [[nr-intro]] An **APM agent** is a library inside your app's process. It needs the account's **license key**, and it should get an **app name**, which is what you look for in the UI. [[nr-pyconf nr-node]]",
+      table: { head: ["Language", "Install", "Start it"], rows: [
+        ["Node.js", "`npm install newrelic`, then copy `newrelic.js` from node_modules/newrelic into the app [[nr-node]]", "`node -r newrelic app.js`, so the agent loads before any other module [[nr-node]]"],
+        ["Python", "The agent in the app's own environment, and a newrelic.ini made by `newrelic-admin generate-config` [[nr-pynodata]]", "Point to the file with `NEW_RELIC_CONFIG_FILE`, or call `newrelic.agent.initialize()` with its path [[nr-pyconf]]"]
+      ] },
+      breaks: [
+        "**Installed in another environment.** The agent has to be in the same Python environment as the app, such as the same virtualenv. [[nr-pynodata]]",
+        "**A wrong license key** in the config file. [[nr-pynodata]]",
+        "**Loaded too late.** In Node.js the agent has to load before any other module, which `-r newrelic` makes sure of. [[nr-node]]",
+        "**A setting seems ignored.** In Python the config file beats environment variables, and server-side configuration, if it's turned on, beats the file. [[nr-pyconf]]"
+      ],
+      cmds: [
+        { c: "npm install newrelic", m: "Adds the Node.js agent to the app. [[nr-node]]" },
+        { c: "NEW_RELIC_LICENSE_KEY=KEY NEW_RELIC_APP_NAME=demo-app node -r newrelic app.js", m: "Starts the app with the agent, with the key and the name from environment variables instead of newrelic.js. [[nr-node]]" }
+      ],
+      q: "Set up New Relic APM in a small demo app, then show me that it works.",
+      a: "I'd follow the agent's own steps for the app's language, then prove it from end to end. For a Node.js app: install the newrelic package, copy newrelic.js into the project, and set two things, the license key and a clear app name such as demo-checkout. I'd pass the key as an environment variable, not in the file, so it never lands in Git. Then I start the app with node -r newrelic, which loads the agent before anything else, and I send it some traffic, because an idle app has little to show. After about five minutes the app should appear under its name in APM, with response times and throughput. If it doesn't, I check in this order: the agent is in the same environment as the app, the license key is right, the agent's log has no errors, and the agent can reach New Relic. In the write-up for a take-home I'd say what I set, how I tested it, and what I'd do next.",
+      next: [
+        { q: "A customer asks which New Relic features they should use.", a: "I start from their problem, not the product list. Slow pages for users: browser monitoring. A slow or failing API: APM. Outages they hear about from customers first: synthetic checks and alerts. Hosts and containers: infrastructure monitoring. Then I show one NRQL query on their own data, because that makes it concrete. [[nr-intro]]" },
+        { q: "Still no data after five minutes. What's your order?", a: "The agent is in the same environment as the app, and a current version. The license key in the config is right. Then the agent's own log, with detailed logging turned on if needed; if no log file appears at all, check that the agent may write in that folder. For Python, New Relic also has a diagnostics tool and a test that sends data to the UI. [[nr-pynodata]]" }
+      ],
+      basis: "know", s: "nr-node nr-pyconf nr-pynodata nr-intro" },
+
+    { id: "splunk", group: "ops", imp: "less", title: "Splunk: why a log file isn't indexed",
+      terms: ["universal-forwarder", "siem"],
+      why: "Less important unless you interview at Splunk or the job names it. Two reports from Splunk interviews in 2024 asked why the contents of a file would not be taken in, and about your experience with observability tools or SIEM (security event) products.",
+      what: "Splunk collects machine data, such as log files, into indexes that you search. On a server, a **Universal Forwarder** reads the files and sends them on. A file is read through a monitor stanza in inputs.conf, such as `[monitor:///var/log/app.log]`, with an `index` and a `sourcetype`. Without `index`, the events go to the default index, usually `main`. [[sp-monitor sp-crc]]",
+      table: { head: ["Cause", "How you see it"], rows: [
+        ["The start of the file matches a file it already read [[sp-crc]]", "`crc conflict` or `seekptr checksum` in splunkd.log, or in `splunk list inputstatus` [[sp-crc]]"],
+        ["The file is older than `ignoreOlderThan` allows [[sp-monitor]]", "The stanza in `splunk btool inputs list --debug` [[sp-crc]]"],
+        ["A whitelist or blacklist leaves it out [[sp-monitor]]", "The same btool output"],
+        ["It arrived, but in another index or with another sourcetype [[sp-monitor]]", "Search all indexes for the file's path as the source"]
+      ] },
+      breaks: [
+        "**Two files with the same first 256 bytes.** The forwarder knows a file by a checksum (CRC) of its start, kept in its fishbucket together with how far it has read. A new file with the same header looks like one it already read, so it's skipped. [[sp-crc]]",
+        "**The fix can read things twice.** `crcSalt = <SOURCE>` adds the file's path to the checksum, and `initCrcLength` makes the checksum cover more bytes. Both change the checksums, so files can be indexed again, and with `<SOURCE>` a rotated file such as app.log.1 can be read a second time. [[sp-crc]]"
+      ],
+      cmds: [
+        { c: "$SPLUNK_HOME/bin/splunk list inputstatus", m: "Whether the forwarder found the file, and how far it has read it. [[sp-crc]]" },
+        { c: "$SPLUNK_HOME/bin/splunk btool inputs list --debug", m: "The monitor stanzas that really apply, with the file each setting comes from. [[sp-crc]]" }
+      ],
+      q: "A customer says one log file never shows up in Splunk, though other files from the same server do. What could cause it?",
+      a: "Other files from that server arrive, so the forwarder and its connection work. I'd look at this one file and its input. First, does a monitor stanza cover it? btool with --debug shows the settings that really apply and where each comes from, and a whitelist, a blacklist or ignoreOlderThan can leave the file out. Second, did the forwarder see it? splunk list inputstatus says whether it found the file and how far it read. A message about a CRC conflict means the file starts with the same bytes as one it read before, such as a fixed header, so the forwarder thinks it already has it. Then crcSalt or a longer initCrcLength helps, but both can make files be read twice, so I'd agree on that with the customer first. Third, maybe it was indexed after all, in another index or under another sourcetype, so I'd search for its path in all indexes. And I'd check that the forwarder may read the file at all.",
+      next: [
+        { q: "What's your experience with observability tools or SIEM products?", a: "Say what you've used and for what, then link it to theirs: for example, metrics and dashboards in one tool, log searches in another, and one problem you found with them. A SIEM collects security events from many systems to find attacks. If you haven't used one, say so, and name the part that carries over, such as writing searches over logs." },
+        { q: "Why does `crcSalt = <SOURCE>` cause trouble with log rotation?", a: "It adds the path to the checksum. When app.log is renamed to app.log.1, the path changes, so the forwarder sees a new file and can index data it already has. [[sp-crc]]" }
+      ],
+      basis: "know", s: "sp-monitor sp-crc" },
+
     // ---------------------------------------------------------------- real reports, scripts, tickets, AI tools
     { id: "rounds", group: "live", imp: "more", title: "What people report about these interviews",
       terms: ["recruiter-screen", "panel-interview", "bar-raiser", "interview-ai-policy"],
