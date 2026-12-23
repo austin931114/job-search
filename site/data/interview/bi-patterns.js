@@ -315,7 +315,7 @@
           a: "Not enough to tell. I would split it into new, expansion, contraction and churn. New sales can hide customers leaving.",
           basis: "points",
           detail: [
-            "In the table above, MRR grew 5% while NRR was 97%. Without new customers, the business would have shrunk. Ask what new customers cost to win, and which kind of customer is leaving."
+            "An example: MRR starts at 100,000. New customers add 8,000 and upgrades 5,000. Downgrades take away 2,000, and customers who leave take 6,000. The month ends at 105,000, so MRR grew 5%. But the customers from the start are worth only 97% of what they were (NRR, worked out). Without new customers, the business would have shrunk. Ask what new customers cost to win, and which kind of customer is leaving."
           ],
           why: "More important at subscription companies. Onebrief's posting [[j-onebrief]] names ARR and retention; one writer names recurring revenue as a modeling prompt [[b-dbtips]] (blog only)." },
         { id: "q-saas-2", imp: "less", q: "What is the difference between bookings, billings and revenue?",
@@ -410,7 +410,7 @@
           a: "The top 3 was picked from all stations before the city filter ran. Only one of those three is in Reston. I would make the city filter a context filter.",
           basis: "points",
           detail: [
-            "In the order above, top N comes before dimension filters, so the city filter does not narrow the list first. A context filter runs before both, so the top 3 is then chosen from Reston only."
+            "Tableau picks the top N before it applies ordinary dimension filters, so the city filter does not narrow the list first. A context filter runs before both, so the top 3 is then chosen from Reston only."
           ],
           why: "Filter order and top N are the first example in Tableau's own docs; [[tab-order]] no report of it being asked was found." },
         { id: "q-looker-1", imp: "less", q: "How does Looker avoid double counting?",
@@ -477,7 +477,7 @@
           a: "The mix changed. More of the total now comes from a group with a lower rate.",
           basis: "points",
           detail: [
-            "Show it with two groups, as in the table above. Then ask why the mix changed, because that is the real question. Report the rate by group next to the total."
+            "Show it with two groups. App starts work 95% of the time and card starts 80%. Last month 8,000 of 10,000 starts came from the app, so 92% worked. This month it is 5,000 of 10,000, so 87.5% work, although neither rate moved (worked out). Then ask why the mix changed, because that is the real question. Report the rate by group next to the total."
           ],
           why: "No report names it. It is a common trap in this kind of round (our advice)." },
         { id: "q-stats-1", imp: "less",

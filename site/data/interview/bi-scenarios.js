@@ -132,7 +132,7 @@
         { do: "Ask what should happen.",
           tells: "Should reservation fees be their own column, or part of the total only?" },
         { do: "Remove the copies.",
-          tells: "Build the split once in `int_session_fees_pivoted` with the macro above. The three marts then use `ref`." },
+          tells: "Build the split once in `int_session_fees_pivoted`, with a macro such as `fee_columns` from the topic \"Macros and Jinja\". The three marts then use `ref`." },
         "**Add the new type** to the list in one place.",
         { do: "Guard against surprises.",
           tells: "Add an `accepted_values` test on `fee_type`, so an unknown type fails instead of vanishing. Check that the columns add up to the total." }
