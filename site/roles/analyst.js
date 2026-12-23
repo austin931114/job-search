@@ -100,6 +100,13 @@ window.ROLES.push({
       "minutes": 30,
       "guide": "ana-gov",
       "who": "Fairfax County, public sector"
+    },
+    {
+      "id": "metrics",
+      "name": "Metric definitions and workforce numbers",
+      "tier": "less",
+      "minutes": 15,
+      "who": "Recidiviz, Onebrief, Hilton"
     }
   ],
   "related": [

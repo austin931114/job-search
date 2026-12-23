@@ -425,7 +425,7 @@
           ["PWin", "Estimated chance of winning", "Keeps it current in the CRM, and flags old values"]
         ]
       },
-      why: "Gate reviews or the Win Plan are named in 4 of 8 growth operations postings, and PWin or a competitive assessment in 2 of 8. [[count]] Leidos asks the analyst to coordinate the sector gate reviews. [[leidos_job]] A capture analyst posting in Leesburg asks for capture briefings, gate review materials and PWin assessments. [[capture_job]]",
+      why: "Gate reviews or the Win Plan are named in 4 of 8 growth operations postings, and PWin or competitive intelligence in 3 of 8. [[count]] Leidos asks the analyst to coordinate the sector gate reviews. [[leidos_job]] A capture analyst posting in Leesburg asks for capture briefings, gate review materials and PWin assessments. [[capture_job]]",
       more: [
         "**Gates and color teams are different.** In Shipley's words, decision gates decide whether a pursuit goes on, while color team reviews strengthen the capture plan and the proposal between the gates, and are often more tactical than strategic. [[shipley]] The topic Color team reviews lists the colors.",
         "**You support, you don't decide.** The capture manager and leaders decide. The analyst makes sure the facts are complete, on time and the same in every system."
@@ -438,7 +438,7 @@
       checks: [
         "Explain capture, gate, PWin and bid or no bid in one sentence each.",
         "Sketch one slide for a gate review: the pursuit, value, PWin, timing, cost to bid, open risks, the decision asked for.",
-        "Learn one common way to name the stages of a federal pursuit: identify, qualify, capture, proposal, submit, award. Companies name and split them differently, so ask how this one does."
+        "Learn one simple way to name the stages of a federal pursuit: identify, qualify, capture, proposal, submit, award. Companies name and split them differently, so ask how this one does."
       ],
       next: [
         { q: "\"How would you keep PWin honest?\"", a: "Show when each was last changed, ask the capture lead to confirm at each gate, and compare past PWin with what we actually won." }
@@ -460,14 +460,14 @@
         rows: [
           ["Blue", "The capture plan and the strategy [[shipley]]"],
           ["Black Hat", "What the competitors will likely offer and how they will try to win"],
-          ["Pink", "Whether the proposal complies with the request for proposal and carries out the win strategy"],
+          ["Pink", "Compliance, and whether the proposal carries out the win strategy"],
           ["Red", "How the proposal will likely be scored, and how to improve it"],
           ["Green", "The price, for review and approval"],
           ["Gold", "That the Red and Green changes are in, before the decision to submit"],
           ["White Hat", "Lessons learned, and changes to the process"]
         ]
       },
-      why: "Color teams are named in 2 of 8 growth operations postings, where the analyst schedules the reviews and tracks the actions. [[count]] Who leads them differs by company. Know the words, but don't spend long on them.",
+      why: "Color teams are named in 2 of 8 growth operations postings. In one, the analyst schedules the reviews and tracks the action items; in the other, the analyst supports them with content reviews and input coordination. [[count capture_job]] Who leads them differs by company. Know the words, but don't spend long on them.",
       breaks: [
         "Reviews scheduled too late to make the changes.",
         "Findings from Red that nobody checks at Gold."
@@ -497,7 +497,7 @@
           ["GovWin IQ", "A paid service from Deltek that tracks opportunities and the market [[govwin]]"]
         ]
       },
-      why: "Federal market research is named in 3 of 8 growth operations postings, mostly for capture analysts and interns. [[count]] A capture analyst posting names SAM.gov, GovWin IQ and USAspending.gov among its tools. [[capture_job]]",
+      why: "Federal market research is named in 4 of 8 growth operations postings, two of them for capture roles, but not among the duties in the Leidos growth operations posting. [[count leidos_job]] A capture analyst posting names SAM.gov, GovWin IQ and USAspending.gov among its tools. [[capture_job]]",
       breaks: [
         "Comparing an award's ceiling in one source with obligated dollars in another.",
         "Using a number without saying which source and which date."
@@ -528,7 +528,7 @@
           ["Data notes", "What changed in the numbers themselves, such as a corrected value"]
         ]
       },
-      why: "Executive reporting is named in 2 of 8 growth operations postings, and it is a main duty at Leidos, together with automating it. [[count leidos_job]]",
+      why: "Executive reporting is named in 3 of 8 growth operations postings, and it is a main duty at Leidos, together with automating it. [[count leidos_job]]",
       more: [
         "**Automate the gathering, check the numbers.** An AI tool can draft the update from a CRM export. Before it goes out, check every number against the source totals, and read every sentence that names a customer or an amount.",
         "**The posting calls them \"5-15\" updates.** It doesn't define the term, so ask what format they expect. [[leidos_job]]"
@@ -562,7 +562,7 @@
       table: {
         head: ["Leave out", "Why"],
         rows: [
-          ["Commission math", "0 of 21 descriptions. It shows up only in tests for commission analysts [[count]]"],
+          ["Commission math", "0 of 21 descriptions. It shows up only in Excel practice questions and exercises [[count]]"],
           ["Clay, LeanData, Gong, Clari and Tableau, for sales operations", "Named in none of the 3 postings and none of the 21 descriptions. For GTM engineers, Clay is different [[count gtmcount]]"],
           ["Salesforce limits and product trivia", "No report asks for it"],
           ["A take-home for Leidos", "0 of 4 reports and 0 of 8 postings mention one [[count]]"],
@@ -579,7 +579,7 @@
       q: "\"What does OTE mean, and why does sales operations care?\"",
       a: "OTE means on-target earnings: what a seller earns in a year at exactly 100% of quota, base pay plus variable pay. How much of it is variable differs by role and company, so ask. Sales operations cares because the plan has to fit the quota. If quotas are set too high, few people reach them, and good sellers leave. If they're too low, the company pays a lot for sales it would have made anyway. Operations often runs the numbers behind that: how many people reach quota, how much the plan costs at different outcomes, and whether accelerators above quota and clawbacks for early cancellations work as intended. For an analyst interview, I'd know these words and the logic, and leave the detailed commission math to the job itself.",
       basis: "know",
-      s: "count"
+      s: "varicent count"
     }
   ];
 })();

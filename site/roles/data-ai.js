@@ -91,6 +91,38 @@ window.ROLES.push({
       "tier": "less",
       "minutes": 25,
       "guide": "dai-ops"
+    },
+    {
+      "id": "design",
+      "name": "AI system design: assistants, agents and cost",
+      "tier": "less",
+      "minutes": 25,
+      "guide": "dai-llm",
+      "who": "AI engineer jobs"
+    },
+    {
+      "id": "evals",
+      "name": "Evals for LLM apps",
+      "tier": "less",
+      "minutes": 20,
+      "guide": "dai-llm",
+      "who": "AI engineer jobs"
+    },
+    {
+      "id": "livecoding",
+      "name": "Practical code with someone watching",
+      "tier": "less",
+      "minutes": 25,
+      "guide": "psk-review",
+      "who": "AI engineer and software jobs"
+    },
+    {
+      "id": "aitools",
+      "name": "AI coding tools and the rules on them",
+      "tier": "less",
+      "minutes": 15,
+      "guide": "psk-aicode",
+      "who": "Every role: ask before each round"
     }
   ],
   "related": [

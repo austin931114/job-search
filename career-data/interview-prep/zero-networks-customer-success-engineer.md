@@ -19,7 +19,7 @@
 - The product: it manages the firewalls built into Windows and Linux machines from one place, learns every connection for about 30 days, then writes and enforces rules, keeping admin ports closed until a just-in-time check (as of 2026-12-23; [9]).
 - The one exercise: "A customer enforced last week, and a nightly backup job now fails." Find the blocked connection, add a rule or move the asset back to learning, prevent a repeat, and tell the customer; the public scripts show the real moves, such as extending learning and listing simulated blocks (as of 2026-12-23; [13]).
 - Biggest gap: Active Directory, PowerShell and Windows administration are missing from your CV; REST APIs, Python and Linux fit (as of 2026-12-23; [3], [14]). Answer: "I have not run Active Directory or written PowerShell at work. I use REST APIs and Python every day, and your PowerShell module wraps the same REST API, so I am learning PowerShell through it."
-- Ask about the level and location at the first call. Comeet's experience-level field says Senior, the posting asks 3+ years, the Israel twin asks 5+ years, and base pay is $130,000 to $160,000; "Ideal candidate is based in Charlotte, but we are open to other remote locations" (as of 2026-12-23; [1], [5]). Ask whether this is a senior role (you skip those) and whether remote from Virginia is fine.
+- Ask about level and location at the first call. Comeet's experience-level field says Senior, the posting asks 3+ years, the Israel twin asks 5+ years, and base pay is $130,000 to $160,000; "Ideal candidate is based in Charlotte, but we are open to other remote locations" (as of 2026-12-23; [1], [5]). Ask whether this is a senior role (you skip those) and whether remote from Virginia is fine.
 - Why us, and the CEO: two of three customer-facing reports went up to the CEO (as of 2026-12-23; [19], [20]) [candidate reports only]. Revenue rose 100% in a year, net dollar retention is above 120%, and the median time to a segmented asset is 45 days (company figures; as of 2026-09-04; [27]).
 
 ## Interview steps, in order (More important)
@@ -43,7 +43,7 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 
 ### HR or recruiter screen (More important)
 - What they probe [inferred from JD]: background, location, pay, start date. Ask here whether the level is senior, whether Virginia works, and how much travel and on-call there is; the posting names neither ([1]).
-- Pay: $130,000 to $160,000 base plus stock options and a bonus (as of 2026-12-22; [1]), under your ceiling ([3]). Follow-up depth: not reported.
+- Pay: $130,000 to $160,000 base plus options and a bonus (as of 2026-12-22; [1]), under your ceiling ([3]). Follow-up depth: not reported.
 
 ### Hiring manager: firewalls, Windows and scope (More important)
 - Reported (2 reports, 2024, Customer Engineer): "What OSI layer do firewalls operate at?" and "At what OSI layer does Windows Firewall operate?"; follow-ups not reported (as of 2024-09-12; [19]) [candidate reports only].
@@ -53,7 +53,7 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 
 ### Technical or scenario round (More important)
 - Reported: nothing beyond the OSI question; for this job, no reports either way (as of 2026-12-23; [19]).
-- Likely questions [inferred from JD and the product pages]:
+- Likely questions [inferred from JD]:
   - The backup job that fails after enforcement. Follow-ups: the firewall log or simulated blocks, a rule or a return to learning, what you tell the customer.
   - "An admin cannot RDP to a server since MFA went live." Follow-ups: where the MFA prompt comes from, the identity provider, break-glass access.
   - "Write or describe a script that lists every asset still in learning and exports a CSV through the REST API." Follow-ups: the API token, paging, rate limits, errors, PowerShell or Python.
@@ -62,26 +62,26 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 
 ### Senior director and CEO (More important)
 - Reported question (1 report, 2026, sales): "Talk about a loss that you learned from"; follow-ups not reported (as of 2026-08-18; [20]) [candidate reports only].
-- Prepare results, cost and risk in a few sentences, why Zero Networks, and how you will learn the Windows stack fast. Glassdoor shows 91% CEO approval (as of 2026-12-23; [23]).
+- Prepare results, cost and risk in a few sentences, why Zero Networks, and how you will learn the Windows stack. Glassdoor shows 91% CEO approval (as of 2026-12-23; [23]).
 
 ## Values and the behavioral round (Less important)
 
 - Five values, names exact: Friendship (no egos), Growth, Raising the bar, Transparency (ask hard questions, learn from mistakes), Perseverance (as of 2026-12-23; [7], [6]). Principles include "Make it simple", "Perfect is the enemy of good" and "Don't break, don't bother" ([7]).
-- Where tested: probably the CEO round [inferred]; scoring not reported.
-- Stories: Perseverance, [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 to all 301 rows); security work, [Standards] Normalized CVE database at CrowdStrike; Friendship, [Community] Guiding the Aden/Hive open-source project. A mistake you owned and a change that did not disturb users are not in the story bank yet; use real events only.
+- Tested probably in the CEO round [inferred]; scoring not reported.
+- Stories: Perseverance, [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 to all 301 rows); security work, [Standards] Normalized CVE database at CrowdStrike; Friendship, [Community] Guiding the Aden/Hive open-source project. Still needed: a mistake you owned, and a change that did not disturb users (real events only).
 
 ## Company facts (Less important; the first three bullets More important)
 
 - (More important) What it sells: Network Segmentation, Identity Segmentation (limits admin and service accounts), Secure Remote Access (a VPN replacement), AI Segmentation (launched 2026-04-21), network-layer just-in-time MFA and an RPC Firewall (as of 2026-12-23; [10], [11]). It uses Active Directory to classify systems (2023 review, older, design only; [24]), segments OT devices through existing switches and routers (as of 2026-12-23; [10]), and can simulate rules before enforcing them (secondary source; [25]).
 - (More important) Growth: a $55 million Series C led by Highland Europe in June 2025, more than $100 million raised in all, with customers such as Evercore and Vermeer (as of 2025-06-03; [26]). On 2026-09-03 it reported enterprise customers up 230%, 99% customer retention, 15 Fortune 500 customers and 97% of policies written by the platform (company figures; as of 2026-09-04; [27]). OT customers rose 80% in a year (as of 2026-06-01; [28]).
-- (More important) The team: Customer Engineering holds this job, a Ramat Gan CSE (hybrid, 5+ years) and a Chicago presales Customer Engineer (travel, $160,000 to $180,000). Technical support is a separate team "building a new support practice" whose engineers need Active Directory, Group Policy, Windows, Linux and PowerShell or Python, so CSEs probably absorb some support work for now [inference]. R&D is in Ramat Gan, 7 hours ahead of US Eastern; sales development works in the Charlotte office (as of 2026-12-23; [5]).
+- (More important) The team: Customer Engineering holds this job, a Ramat Gan CSE (hybrid, 5+ years) and a Chicago presales Customer Engineer (travel, $160,000 to $180,000). Technical support is a separate team, "building a new support practice", whose engineers need the same Windows stack, so CSEs probably absorb some support work for now [inference]. R&D is in Ramat Gan, 7 hours ahead of US Eastern; sales development works in the Charlotte office (as of 2026-12-23; [5]).
 - Leadership and size: Co-Founder and CEO Benny Lakunishok; "100s" of customers and an NPS of +76 (company claims; as of 2026-12-23; [8]); 51 to 200 employees, headquarters Tel Aviv-Yafo, 4.4 of 5 from 21 ratings ([23]).
-- 2026 news also includes a Palo Alto Networks integration (August), Anthropic's Cyber Verification Program (October) and rising law firm demand (December) (as of 2026-12-23; [12]).
+- Other 2026 news: a Palo Alto Networks integration (August), Anthropic's Cyber Verification Program (October) and rising law firm demand (December) (as of 2026-12-23; [12]).
 
 ## Five questions to ask (More important)
 
-1. "How many accounts does a CSE carry, and where does the work pass from the presales Customer Engineers and to Technical Support?" [2024 scope report; [19]; team postings; [5]]
-2. "Your September release cited a median of 45 days to a segmented asset. What does a good first 90 days look like, and what slows the slow ones?" [growth release; [27]]
+1. "How many accounts does a CSE carry, and where does work pass from presales and to Technical Support?" [2024 scope report; [19]; team postings; [5]]
+2. "Your September release cited a 45-day median to a segmented asset. What does a good first 90 days look like, and what slows the slow ones?" [growth release; [27]]
 3. "Which problems reach R&D most often, and how do CSEs work with R&D across the time difference?" [team postings; [5]]
 4. "Do CSEs write scripts for customers with the PowerShell module, the Python SDK (not yet production-ready) or the Terraform provider?" [GitHub, 2026; [13], [14], [15], [16]]
 5. "Is the CSE team in Charlotte, and how often would a remote CSE travel to the office, to customers or to trade shows?" [posting; [1]]
@@ -105,7 +105,7 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 
 Missing from the site:
 - Microsegmentation and zero trust: east-west traffic, lateral movement and the admin protocols it rides (RDP, SMB, WinRM, WMI, RPC, SSH, PsExec), allow lists, learning then enforcement. A site search finds no "microsegmentation" or "PsExec" (2026-12-23).
-- Windows Defender Firewall in depth: profiles, rule order, Group Policy and local rules, the firewall log, PowerShell firewall commands. The site mentions it only in passing: a one-line term, one sentence in a networking topic, an AWS remote desktop case.
+- Windows Defender Firewall in depth: profiles, rule order, Group Policy and local rules, the firewall log, PowerShell firewall commands. The site mentions it only in passing (a term, one sentence, an AWS remote desktop case).
 - Active Directory for segmentation: domain controllers and their traffic, service accounts, Kerberos and NTLM. `it-desk` covers accounts, lockouts and groups, not these.
 - PowerShell for admins: modules, Invoke-RestMethod with a token, CSV in and out, loops over assets. `scripts` uses shell and Python.
 - OT segmentation, and customer success for a security rollout: milestones, break-glass plans, change windows, progress reports.
@@ -117,11 +117,11 @@ Missing from the site:
 - Windows and Mac (must have; Linux and Docker yes, [3]): name the Linux work and the Windows basics you studied.
 - 3+ years in customer success or support (partial, [3]): client-facing solution engineering and the Volvo Cars support classifier; not a CSM title.
 - Training (a plus; partial, [3]): you present to executives; offer a first-training plan.
-- Level and location (flag, [1], [5]): ask; do not argue the Senior tag.
+- Level and location (flag, [1], [5]): ask; do not argue the tag.
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer cards Onebrief to vCluster/zero-networks.md (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor was read without signing in; after a list page showed a security check, only single review pages were opened.
+Compiled from research_notes/Employer cards Onebrief to vCluster/zero-networks.md (researched 2026-12-23). All pages read 2026-12-23 unless noted. After a Glassdoor list page showed a security check, only single review pages were opened.
 
 1. Zero Networks, "Customer Success Engineer (Remote, North Carolina, US)", https://zeronetworks.com/careers/details?uid=F5.778, updated on Comeet 2026-12-22, read through [2]. employer page
 2. Repository file: career-data/jds/198-2026-12-23_zero-networks_customer-success-engineer.md (saved copy of [1]).
@@ -152,4 +152,4 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/zero-networks.m
 27. TechIntelPro, Zero Networks growth release coverage, https://techintelpro.com/news/cybersecurity/ai/zero-networks-accelerates-growth-as-ai-speed-attacks-reshape-segmentation, 2026-09-04. news
 28. SecurityBrief UK, Zero Networks OT customer base rises 80%, https://securitybrief.co.uk/story/zero-networks-ot-customer-base-rises-80-amid-demand, 2026-06-01. news
 
-The 7 reports from 2025 or 2026: [20], two on [21], three on [22], and a December 2025 Lead Frontend Engineer search summary (7 rounds with live coding; [17]). Two 2024 engineering summaries are counted, not used.
+The 7 reports from 2025 or 2026: [20], two on [21], three on [22], and a December 2025 Lead Frontend Engineer search summary (7 rounds with live coding; [17]). Two 2024 engineering summaries are not used.

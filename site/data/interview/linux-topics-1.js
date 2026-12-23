@@ -270,7 +270,7 @@
       basis: "know", s: "n-symlink n-link2 m-unlink" },
 
     { id: "fstab", group: "disk", imp: "more", title: "Mounts and /etc/fstab",
-      terms: ["fstab", "mount", "uuid", "systemd-target", "ec2-serial-console", "rescue-instance"],
+      terms: ["fstab", "mount", "uuid", "systemd-target", "ec2-serial-console", "rescue-instance", "nfs"],
       what: "Mounting connects the file system of a disk to a folder. `/etc/fstab` is the list of mounts that Linux does at every boot. [[m-mount m-fstab]]",
       ex: { label: "A safe line for an extra disk", code: "UUID=YOUR-UUID  /data  xfs  defaults,nofail  0  2",
         note: "In order: the UUID of the file system (from `lsblk -f`, not the volume ID that starts with `vol-`), the folder, the file system type, the options, the backup flag (leave it 0) and the check order at boot (0 never, 1 root disk, 2 other disks). [[ebs-using m-fstab]]" },

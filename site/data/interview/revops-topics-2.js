@@ -50,7 +50,7 @@
       imp: "more",
       title: "Win rate, by count and by value",
       terms: ["win-rate", "sales-pipeline"],
-      what: "**Win rate** is the share of decided deals that were won: won divided by won plus lost. Leave open deals out, and say whether you count deals or dollars. The two can tell very different stories. [[sf_winrate]]",
+      what: "**Win rate** is the share of decided deals that were won: won divided by won plus lost. Leave open deals out, and say whether you count deals or dollars. The two can tell very different stories. Salesforce's own page divides won deals by all qualified opportunities in a period, so ask which way a company counts. [[sf_winrate]]",
       table: {
         head: ["Example", "By count", "By value"],
         rows: [
@@ -87,11 +87,11 @@
       imp: "less",
       title: "Pipeline coverage and sales velocity",
       terms: ["pipeline-coverage", "sales-velocity", "win-rate"],
-      what: "**Pipeline coverage** is open pipeline divided by the part of the target that is still open. The coverage you need is about one divided by the win rate. **Sales velocity** says how much revenue the pipeline produces per day. [[hs_coverage sf_velocity]]",
+      what: "**Pipeline coverage** is open pipeline divided by the revenue target for the period. Partway through the period you can divide by the part of the target that is still open instead, so say which one you use. The coverage you need is about one divided by the win rate. **Sales velocity** says how much revenue the pipeline produces per day. [[hs_coverage sf_velocity]]",
       table: {
         head: ["Measure", "Formula", "Example"],
         rows: [
-          ["Coverage", "Open pipeline / (target minus closed so far)", "$1,050,000 open, $300,000 left to close: 3.5x"],
+          ["Coverage", "Open pipeline / (target minus closed so far). At the start of the period, that is the whole target", "$1,050,000 open, $300,000 left to close: 3.5x"],
           ["Coverage needed", "About 1 / win rate", "Win rate 25%: about 4x"],
           ["Sales velocity", "(Qualified deals x average deal x win rate) / cycle length in days", "150 x $1,000 x 25% / 30 days = $1,250 a day [[sf_velocity]]"]
         ]
@@ -136,10 +136,10 @@
       why: "Only 1 of 21 descriptions has a forecast as the case, [[count]] so this is Less important. Growth operations at Leidos includes forecasts in its pipeline reviews. [[leidos_job]]",
       more: [
         "**Weighted pipeline** multiplies each deal by its stage probability. HubSpot shows it as amount times deal probability. Example: $100K at 75%, $50K at 90% and $200K at 10% weigh $140K, against $350K unweighted. [[hs_forecast]]",
-        "**Weight by your own history.** Closed plus each category times its past close rate: $400K + $300K x 85% + $200K x 40% = $735K. The rates must come from your own data.",
+        "**Weight by your own history.** Closed plus each open category times its past close rate. Say Commit has closed 85% of the time, Best Case 40%, and Pipeline too rarely to count: $400K + $300K x 85% + $200K x 40% = $735K. The rates must come from your own data.",
         "**A manager's adjustment** changes the forecast only, never the deals. So a report on the deals and the forecast page can differ by the amount of the adjustment. [[th_forecast]]",
         "**Error.** Forecast $2.0M, actual $1.7M: the error is minus $300K, or minus 17.6% of the actual. With the forecast as the base it would be minus 15.0%, so say which base you use. If a team reports \"forecast accuracy\", ask how they compute it. [[fpp]]",
-        "**Names changed.** As of December 2026, Salesforce calls the feature Salesforce Forecasting. Older material says Collaborative Forecasts, so know both names. [[sf_map]]"
+        "**Names changed.** As of December 2026, Salesforce Help calls the feature Salesforce Forecasting and says some places still call it Collaborative Forecasts. Some Help pages say Pipeline Forecasts, so know all three names. [[sf_forecasting sf_map]]"
       ],
       breaks: [
         "Adding Commit and Best Case as if both will close.",
@@ -208,9 +208,9 @@
       table: {
         head: ["Tool", "What it does", "Limit to know"],
         rows: [
-          ["Salesforce matching rule", "Finds possible duplicates, by exact or fuzzy comparison of fields", "Does nothing until a duplicate rule uses it [[th_dupes]]"],
+          ["Salesforce matching rule", "Finds possible duplicates, by exact or fuzzy comparison of fields", "Does nothing until a duplicate rule or a duplicate job uses it [[th_dupes sf_duprules]]"],
           ["Salesforce duplicate rule", "Blocks the save, or allows it with an alert, and can report it", "Through the API, an alert rule blocks the save [[sf_duprules]]"],
-          ["Salesforce merge", "A main record plus up to two others", "The main record's values win, even blank ones [[sf_merge]]"],
+          ["Salesforce merge", "A main record plus up to two others", "In Apex, the main record's values win, even blank ones [[sf_merge]]. On the merge screen you choose the values to keep [[sf_mergeui]]"],
           ["HubSpot", "Matches contacts by email and companies by domain; merges two at a time (as of December 2026)", "Merges can't be undone [[hs_dedupe hs_merge]]"]
         ]
       },
@@ -224,7 +224,7 @@
       breaks: [
         "Merging on the name alone, so two different clinics called \"Main Street Clinic\" become one.",
         "Choosing the newer record as the survivor, when the older one has the contracts and the history.",
-        "Copying a value to the wrong record before a merge, because the main record's blanks win."
+        "Copying a value to the wrong record before an Apex merge, because the main record's blanks win."
       ],
       checks: [
         "Write your matching rule in plain words: which fields, exact or fuzzy, and what counts as a match.",
@@ -252,15 +252,15 @@
         head: ["Problem", "Stop it at entry", "Find it later"],
         rows: [
           ["Empty important field", "A field required on every save, not only on the screen [[sf_required]]", "A report of records where it is empty"],
-          ["Impossible value", "A validation rule, such as a close date before the created date [[th_validation]]", "A weekly check of the same condition"],
+          ["Impossible value", "A validation rule, such as one that stops a billing country that is not a valid two-letter code [[th_validation]]", "A weekly check of the same condition"],
           ["Deal left open for months", "Make sellers update stage and close date", "Open deals with a close date in the past"],
-          ["No owner, or an owner who left", "An assignment rule or a queue", "Accounts whose owner is inactive or missing"]
+          ["No owner, or an owner who left", "For leads, an assignment rule that sends each one to a user or a queue [[sf_assign]]", "Accounts whose owner is inactive or missing"]
         ]
       },
       why: "Clipboard wants someone who guards data quality before changes reach production. [[clip_job]] Leidos asks its analyst to improve CRM data quality and user adoption. [[leidos_job]] CRM data quality is named in 5 of 8 growth operations postings. [[count]]",
       more: [
         "**Required on the screen is not required.** A field made required only on the page layout still lets imports and integrations save without it. A field required on every save applies to the API too. [[sf_required]]",
-        "**A validation rule describes the bad data.** When its formula is true, the save stops with your message. Example: a close date before the created date. [[th_validation]]",
+        "**A validation rule describes the bad data.** When its formula is true, the save stops with your message. Example: a billing country that is not a valid two-letter code. [[th_validation]] Be careful with a rule such as close date before created date: a deal entered after it was won has exactly that, and is fine.",
         "**Getting sellers to use the CRM.** Ask for fewer fields, fill in what can be filled automatically, and show sellers a report that helps them, such as their own pipeline. Ask managers to review deals from the CRM in their meetings, so sellers see that the data gets used."
       ],
       breaks: [
@@ -292,7 +292,7 @@
       table: {
         head: ["Step", "What you do", "Why"],
         rows: [
-          ["Rehearse", "Run it in a Partial Copy or Full sandbox, which hold a copy of the data. A Developer sandbox copies only the setup [[sf_sandbox]]", "Find the rules and triggers that fire"],
+          ["Rehearse", "Run it in a Full sandbox, which copies all the data, or a Partial Copy sandbox, which copies a sample of it. A Developer sandbox copies only the setup [[sf_sandbox]]", "Find the rules and triggers that fire"],
           ["Back up", "Export the records and the fields you will change", "So you can put them back"],
           ["Dry run", "Print what would change, and count it", "A count far from what you expected stops the job"],
           ["Small batch", "Change 50 records, then check them", "Mistakes stay small"],
@@ -348,7 +348,7 @@
       more: [
         "**Benchmarks from the Bridge Group's 2026 survey** of 158 companies: 48% of account executives reached quota, ramp took 6.2 months on average, and the median quota was $960K. It is a survey, so use it as a reference, not a rule. [[bridge]]",
         "**Top-down and bottom-up.** Top-down starts from the company's financial goal and divides it. Bottom-up starts with managers and sellers setting quotas they believe they can reach, which then go up to the leaders. Most companies mix the two. Salesforce's rule of thumb is a quota that at least half the team can reach. [[sf_quota]]",
-        "**Over-assignment** means the sellers' quotas add up to more than the team's target, as a cushion. Example: quotas of $11M under a $10M target is 10% over-assigned. [[forrester_quota]]"
+        "**Over-assignment** means the sellers' quotas add up to more than the team's target. Example: quotas of $11M under a $10M target is 10% over-assigned. Forrester warns that it is fine only if the commission rate allows for it, and that most companies don't do that. [[forrester_quota]]"
       ],
       breaks: [
         "Counting a new hire as a full seller from day one.",

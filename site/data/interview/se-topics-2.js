@@ -138,14 +138,18 @@
       ],
       checks: [
         "Ask the recruiter: \"Is it an algorithm problem or a practical task?\" Do this topic for the first one, or if they do not know.",
-        "On the Scenarios page, \"Write a small program\" has eleven tasks for these patterns, from easy to harder.",
+        "On the Scenarios page, \"Write a small program\" has tasks for these patterns, from easy to harder. Five are at the level of the harder screens: \"A robot on the warehouse floor\", \"The ten busiest bike stations\", \"Fill the van\", \"Two parcels to a crate\" and \"Group the codes that use the same letters\".",
         "Give each task 25 minutes. After ten minutes without an idea, open the hint and go on.",
-        "After each task, write one line: which words in the text should have told me the pattern?"
+        "After each task, write one line: which words in the text should have told me the pattern?",
+        "For a timed online test, practice two medium tasks back to back with a timer, from an empty file and without help."
       ],
       next: [
         { q: "\"Can you make it faster?\"", a: "Say what your code does again and again: \"For each order I search the whole list.\" Then say what would remember it." },
         { q: "\"What does it cost?\"", a: "Give time and memory in words: \"One pass over the orders, and one entry for each customer in memory.\"" },
-        { q: "\"What if there are a hundred million rows?\"", a: "Ask if they fit into memory. If not, read them in order and keep only a little, or let a database sort them first." }
+        { q: "\"What if there are a hundred million rows?\"", a: "Ask if they fit into memory. If not, read them in order and keep only a little, or let a database sort them first." },
+        { q: "\"Group these words: the ones that use the same letters go together.\"", a: "Give each word a key that is the same for all words with the same letters: its letters in sorted order, or a count of each of the 26 letters. Put the words in a dictionary of lists under that key. Sorting costs n times k log k for n words of length k. Counting costs n times k. [[qb2_tennr qb2_tennr2]]" },
+        { q: "\"Are there other ways? Which one would you pick?\"", a: "Comparing every pair of words works, but it costs n times n comparisons. Of the two keys, sorting is shorter to write and fine for short words. The 26 counts, kept as a tuple so that they can be a key, win for long words. Pick one, and say why. [[qb2_tennr2]]" },
+        { q: "\"This one is hard, and the timer says 70 minutes.\"", a: "Five minutes on small examples. Then the slow version that passes them, and keep those tests. Then name the family: a shortest path where steps cost different amounts, dynamic programming over a grid or a text, or a heap over intervals. In a test that hidden cases decide, a slow answer that passes some of them is worth more than a fast one that does not run. [[c_scale qb2_pal_hr]]" }
       ],
       q: "You get a problem that you have never seen. Talk me through your first minutes.",
       a: "First I say it back in my own words, and I make a tiny example, maybe four rows. I solve it by hand and write down the result that I expect. That shows me very early if I've misunderstood something. Then I ask one or two questions. Can the list be empty? Can two entries be equal, and what should happen then? After that I say the slow solution out loud, even if it's ugly. \"I could compare each booking with every other one. For ten thousand bookings, that's fifty million comparisons.\" Then I look for what it does again and again. Often one of a few old friends helps: remember things in a dictionary, sort first, or keep a window that only moves forward. I say which one I try, and why. Then I write it, and I go through my tiny example line by line before I say that it's done. If I find nothing better in about ten minutes, I write the slow version. A slow answer that works is worth more than a fast one that's half there, and I can still say where I'd go on.",

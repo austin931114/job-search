@@ -31,7 +31,7 @@ Vultr prints no interview steps on its careers page or in the posting (read 2026
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter | Video, Zoom or Google Meet; length not reported | Company recruiter | Fit, pay, location, level | [11] [candidate reports only] |
 | 2 | Peer interview | Video; "no puzzles" | A peer (here, likely an architect or a delivery TPM) | Not reported | [11] [candidate reports only]; peer type [inferred from JD] |
-| 3 | Hiring manager | Video | Hiring manager (here, likely the Director, Data Center Architecture) | Not reported; one listed question on a conflict with another engineer | [11] [candidate reports only]; [2] |
+| 3 | Hiring manager | Video | Hiring manager (here, likely the Director, Data Center Architecture) | Not reported; one listed question on a conflict with another engineer | [11] [candidate reports only]; who, [inferred from JD] [2] |
 | 4 | Director | Video | A director or more senior leader | Not reported | [11] [candidate reports only] |
 | - | Case or written exercise | No reports either way; an intake and tracking plan is the likely topic if one appears | None | None | [12] [inferred from JD] |
 | 5 | Background check | Only after an accepted offer | None | Not a test | [2] [14] |
