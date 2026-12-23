@@ -100,7 +100,7 @@ In order of importance:
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: agreements, funding and impact must match across programs, finance and development.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: scheduled checks so that Impact Hub numbers stay accurate.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: de-duplication, data entry standards and safe bulk changes.
-- More important: [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`: keys and normalization, and when Airtable is the wrong tool.
+- More important: [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`: keys and normalization, and when a relational database is the wrong choice; both help when you judge whether Airtable still fits.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI with human review, and how you check its output.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: explain systems to non-technical staff and train them.
 - Less important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: data mapping, migration and testing with a way back.
