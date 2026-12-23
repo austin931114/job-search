@@ -430,7 +430,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topic": "cloud",
     "match": [],
     "short": "Deletes data files no longer referenced by a Delta table and older than a retention threshold.",
-    "more": "The default threshold is 7 days (`delta.deletedFileRetentionDuration`). After VACUUM you cannot time travel to versions older than the retention. A safety check blocks shorter retention unless you disable it, and DRY RUN lists files that would be deleted. In Databricks Runtime 18.0 and above, time travel beyond the deleted file retention is blocked.",
+    "more": "The default threshold is 7 days (`delta.deletedFileRetentionDuration`). After VACUUM you cannot time travel to versions older than the retention. A safety check blocks shorter retention unless you disable it, and DRY RUN lists files that would be deleted. In Databricks Runtime 18.0 and above, and on Unity Catalog managed tables from Databricks Runtime 12.2 LTS, time travel beyond the deleted file retention is blocked.",
     "ex": "`VACUUM sales DRY RUN;`",
     "vs": "OPTIMIZE compacts files; VACUUM only deletes old unreferenced ones.",
     "test": "Link VACUUM to failed time travel queries, and warn against short retention.",
@@ -751,7 +751,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Avro"
     ],
     "short": "A row-based data serialization format with a compact binary encoding and a self-describing schema.",
-    "more": "It is the dominant format in event streaming systems such as Kafka. BigQuery calls Avro the preferred format for loading, because blocks can be read in parallel even when compressed.",
+    "more": "It works well with message buses such as Kafka, and it was the original default format of Confluent Schema Registry, which also supports Protobuf and JSON Schema. BigQuery calls Avro the preferred format for loading, because blocks can be read in parallel even when compressed.",
     "ex": "Kafka producers write Avro records; a job converts them to a Parquet-based table for analytics.",
     "vs": "Parquet's columnar layout gives more efficient analytic queries than Avro's row-based storage.",
     "test": "Pick Avro for transport and ingestion, Parquet for analytic scans.",

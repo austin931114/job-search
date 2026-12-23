@@ -57,7 +57,7 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
   - "204s and timeouts from the exchange": a 204 is a no-bid; late bids are dropped, so check `tmax` and the Prebid timeout, then the adapter's `unit` and `delDomain` (as of 2026-12-23; [15] to [17]).
   - "Find the bug in this ad tag": read the console error, find the line, check that the target element exists.
 - Follow-up depth: not reported for support. Timed algorithm test: no reports either way since 2016, when an engineering online test had 4 easy problems in 90 minutes (format only; [24]) [candidate reports only].
-- What a strong answer shows: hypothesis, check, what it rules out, a figure on each cause, and what you tell the partner.
+- A strong answer gives the hypothesis, the check, what it rules out, and a figure on each cause.
 
 ### Partner email or mock call (Less important)
 - Not reported; the posting wants partner emails with minimal review and troubleshooting calls (as of 2026-12-18; [1]) [inferred from JD]. Follow-up depth: not reported.
@@ -79,7 +79,7 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
 - (More important) Leadership: CEO John Gentry died in January 2026; Matt Sattel, named CEO on 2026-02-05, left by mid-2026; the chief legal officer served as interim CEO; Robert Horler became CEO on 2026-11-02 ([8], [10], [12], [13]). Horler founded and sold the agency Diffiniti, ran Dentsu Aegis Network in the US and Northern Europe, led Whalar, and worked at the Financial Times and News Corp; co-founder Tim Cadogan is chairman (as of 2026-11-02; [8]).
 - Launches: OpenXSelect 2025-07-16 and OpenXBuild 2026-01-06; 200,000+ publisher domains (company figures; as of 2026-02-09; [12]); OpenX IQ, a machine learning layer, 2026-06-23 (as of 2026-08; [13]); a CTV attention test claiming 47% lower cost per acquisition (company claim, as of 2026-11-19; [11]). OpenX claims 15 straight quarters of revenue growth (as of 2026-11-02; [8]).
 - OpenX sued Google for antitrust damages on 2025-08-04 in the Eastern District of Virginia (one secondary source; as of 2026-08; [13]).
-- Stability: last reported layoffs 2018 to 2019 (older, still the latest found; [12]); about 400 to 600 staff by outside estimates (as of 2026-12-18; [4]); Blind 3.3 from 9 reviews, work-life balance 4.6 (as of 2026-12-23; [25]). The careers page warns of scams: no offer without an interview, never a request for money (as of 2026-12-23; [7]).
+- Stability: last reported layoffs 2018 to 2019 (older, still the latest found; [12]); about 400 to 600 staff by outside estimates (as of 2026-12-18; [4]); Blind 3.3 from 9 reviews (as of 2026-12-23; [25]). The careers page warns of scams: no offer without an interview (as of 2026-12-23; [7]).
 
 ## Five questions to ask (More important)
 
@@ -89,7 +89,7 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
 4. What hours does the US remote engineer keep, and is there weekend or incident duty? [1], [3] [inferred from JD]
 5. Your docs list an MCP server with a "Troubleshoot a Deal" skill. How are AI-written answers checked before they reach a partner? [1], [14]
 
-Spares: what changes under the new CEO [8]; how this seat differs from the 2025 buy-side seat [6].
+Spares: what changes under the new CEO [8]; how this seat differs from the 2025 buy-side one [6].
 
 ## Site topics to study for this job (More important)
 
@@ -100,7 +100,7 @@ In order of importance:
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [SQL](../../site/subject.html?id=sql) `sql`: discrepancies and custom reports.
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`, [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: reproducing issues, response codes, timeouts.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`.
-- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [First reply, updates and handover](../../site/subject.html?id=reply) `reply` and [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: partner emails and calls.
+- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [First reply, updates and handover](../../site/subject.html?id=reply) `reply`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`.
 - Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (JavaScript's event loop and promises).
 - Less important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`, [Linux in short](../../site/subject.html?id=linux-short) `linux-short`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (BigQuery), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Salesforce, Jira, Charles).
 - Less important: [Networking in short](../../site/subject.html?id=net-short) `net-short`: TCP/IP is a nice-to-have, and networking came up in 11 of 15 support accounts elsewhere ([26]). Also `incident`, `angry`, `dash`, `recruiter`, `why`, `stories`, `questions` and `offer`.
@@ -119,7 +119,7 @@ Missing from the site:
 
 - Support years: "My titles were engineering, but much of the work was support: a classifier that cut support processing time 90% and a support chatbot at Volvo Cars, and data problems I chased until the numbers matched."
 - Ad tech: "Not yet in a job. I have read the OpenRTB 2.6 spec and Prebid's OpenX adapter page." Say only what you read.
-- JavaScript: "I read JavaScript more often than I write it. I start from the console error and find the line."
+- JavaScript: "I read it more often than I write it; I start from the console error."
 - Salesforce, Jira, Confluence, Charles, Looker Studio: none is in your CV. Say so, and tie each to a tool you have used.
 
 ## Sources (Can skip)

@@ -200,7 +200,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Time travel needs both the log entry and the data files of a version. `delta.logRetentionDuration` keeps table history for 30 days by default, while VACUUM deletes unreferenced data files older than `delta.deletedFileRetentionDuration`, 7 days by default. So history can list a version whose files are gone. In Databricks Runtime 18.0 and above, time travel to versions older than the deleted file retention is blocked.",
+    "e": "Time travel needs both the log entry and the data files of a version. `delta.logRetentionDuration` keeps table history for 30 days by default, while VACUUM deletes unreferenced data files older than `delta.deletedFileRetentionDuration`, 7 days by default. So history can list a version whose files are gone. In Databricks Runtime 18.0 and above, and on Unity Catalog managed tables from Databricks Runtime 12.2 LTS, time travel to versions older than the deleted file retention is blocked.",
     "w": [
       "VACUUM skips directories that begin with an underscore, including `_delta_log`; that is why history still shows version 40.",
       "",
@@ -371,7 +371,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "Avro is a row-based serialization format and is the dominant format in event streaming systems such as Kafka. Parquet's columnar layout gives more efficient query performance for analytic reads, because a query can read only the columns it needs. A common pattern keeps Avro for transport and ingestion and writes Parquet-based tables, such as Delta, for analysis.",
+    "e": "Avro is a row-based serialization format that works well with message buses such as Kafka, and it was the original default format of Confluent Schema Registry. Parquet's columnar layout gives more efficient query performance for analytic reads, because a query can read only the columns it needs. A common pattern keeps Avro for transport and ingestion and writes Parquet-based tables, such as Delta, for analysis.",
     "w": [
       "Better compression shrinks files, but a row-based reader still reads every field of every row.",
       "JSON is also row-oriented text and is usually larger, so the scan gets slower.",

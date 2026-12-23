@@ -30,7 +30,8 @@
         "Naming tools without saying what they are for.",
         "Claiming an area, and then failing the second question about it.",
         "A guess that sounds like a fact.",
-        "The wrong balance between technical depth and selling. With a missing experience, it is one of the two reasons for a no that come up most in our second count, though every count there is small. [[tally_se]] One Google customer engineer did well on the technical questions and poorly on the sales ones. [[c_gce19]] Another was too technical in the role-related round: the panel wanted a short message for executives, and depth only when it asked. [[c_gce20]]"
+        "The wrong balance between technical depth and selling. With a missing experience, it is one of the two reasons for a no that come up most in our second count, though every count there is small. [[tally_se]] One Google customer engineer did well on the technical questions and poorly on the sales ones. [[c_gce19]] Another was too technical in the role-related round: the panel wanted a short message for executives, and depth only when it asked. [[c_gce20]]",
+        "Talking about a model and never about the code around it. In one report, an OpenAI candidate was asked if they had used its API, and was turned down for showing too little backend work. [[qb2_oai_be]]"
       ],
       checks: [
         "Say the same point twice, once for an engineer and once for an executive. Then practice switching when a listener changes.",
@@ -41,7 +42,10 @@
       ],
       next: [
         { q: "\"What if there were a hundred times more data?\"", a: "Say what breaks first. Often it is the memory of one machine, or one query that reads a whole table." },
-        { q: "\"Which one would you choose?\"", a: "Choose. Then say what would change your mind." }
+        { q: "\"Which one would you choose?\"", a: "Choose. Then say what would change your mind." },
+        { q: "\"Have you called a model provider's API? What did your code do around that call?\"", a: "Name the guard rails, not only the prompt. A timeout on every call. A retry on 429 (too many requests) and on 5xx server errors, with a wait that grows each time. The answer checked against a schema, the fields and types it must have, before it is used. The key in a secret store. Tokens and cost written to the log for each call. [[qb2_oai_be qb2_rfc429 qb2_backoff]]" },
+        { q: "\"The answer does not match your schema. What happens then?\"", a: "The code rejects it and asks once more, with the error in the prompt. If it fails again, the record goes to a list for a person, and the job goes on. Count those records: a rising count means that the prompt, the data or the model has changed." },
+        { q: "\"How do you know that a new prompt did not make it worse?\"", a: "Keep a small test set: real inputs, each with the answer you expect. Run the old and the new prompt on it, and compare the score and the cost. The new one goes live only if it is not worse on either. The topic Testing an AI feature goes further. [[evals]]" }
       ],
       q: "A customer clicks Buy. How does that order get into a dashboard, and what do you check if it is missing?",
       a: "The browser sends a request to the shop's API. The API checks who the user is and what they sent, and then writes the order into a database. That's the moment when the order is real. The dashboard usually doesn't read that database, because big reports would slow the shop down. So the order gets copied. Either a job copies new rows every few minutes or hours, or the app sends an event to a queue, and another program loads it within seconds. In the warehouse the data is cleaned and joined, and the dashboard reads the result. If the order is missing, I walk the same path. Is it in the shop's database? Did the copy run? Was the row rejected on the way? Is the dashboard showing an old saved result? And I'd ask the customer one more thing: how fresh does it have to be? Five minutes is cheap. Five seconds is a different system, and somebody has to pay for it.",

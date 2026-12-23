@@ -1190,7 +1190,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai",
       "bi-ae"
     ],
-    "q": "A reachability query over a graph with a cycle never finishes. Which change makes it stop and return a, b and c?",
+    "q": "In PostgreSQL, a reachability query over a graph with a cycle never finishes. Which change makes it stop and return a, b and c?",
     "x": "edges\nsrc | dst\na   | b\nb   | c\nc   | a\n\nWITH RECURSIVE reach(node) AS (\n  SELECT 'a'\n  UNION ALL\n  SELECT e.dst FROM edges e JOIN reach r ON e.src = r.node\n)\nSELECT node FROM reach;",
     "o": [
       "Add ORDER BY node inside the recursive term.",
@@ -1201,7 +1201,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "A recursive CTE repeats the recursive term until the working table is empty. With UNION ALL, the cycle a, b, c, a keeps adding rows forever. With UNION, each step discards rows that duplicate any previous result row, so after c the step that would add a again adds nothing and the query stops. When the repeated rows are not fully identical, check one or a few fields to detect that a node was already reached.",
+    "e": "A recursive CTE repeats the recursive term until the working table is empty. With UNION ALL, the cycle a, b, c, a keeps adding rows forever. With UNION, each step discards rows that duplicate any previous result row, so after c the step that would add a again adds nothing and the query stops. When the repeated rows are not fully identical, check one or a few fields to detect that a node was already reached. This fix works in PostgreSQL and SQLite. BigQuery and Amazon Redshift allow only UNION ALL in a recursive CTE, and Snowflake's docs say to use UNION ALL, so on those engines you stop a cycle with a condition in the recursive term, such as a depth limit or a check that the node is not already on the path.",
     "w": [
       "Sorting does not remove rows, so the working table never becomes empty.",
       "The non-recursive term must come first, then UNION or UNION ALL, then the recursive term.",

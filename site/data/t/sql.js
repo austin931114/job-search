@@ -574,7 +574,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "EXCEPT"
     ],
     "short": "The operator that stacks the rows of two queries and keeps every row, duplicates included.",
-    "more": "Plain `UNION` removes duplicate rows from the result the same way `DISTINCT` does. Both queries must return the same number of columns with compatible types. `INTERSECT` and `EXCEPT` also remove duplicates unless written with `ALL`.",
+    "more": "Plain `UNION` removes duplicate rows from the result the same way `DISTINCT` does. Both queries must return the same number of columns with compatible types. `INTERSECT` and `EXCEPT` also remove duplicates. PostgreSQL can keep them with `INTERSECT ALL` and `EXCEPT ALL`, but Snowflake, BigQuery, Amazon Redshift and SQLite have no ALL form of these two. BigQuery makes you write `UNION ALL` or `UNION DISTINCT`, and `INTERSECT DISTINCT` or `EXCEPT DISTINCT`.",
     "ex": "500 trial rows plus 300 webinar rows: `UNION ALL` returns 800, `UNION` returned 760 because 40 were duplicates.",
     "vs": "A join combines columns side by side. `UNION` stacks rows.",
     "test": "Use `UNION ALL` to count events and `UNION` for a distinct list, and say which one you chose.",
@@ -1061,10 +1061,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "FIRST_VALUE"
     ],
     "short": "Return a value from the first or last row of the window frame.",
-    "more": "They use the frame, not the whole partition. With ORDER BY and the default frame, the frame ends at the current row's last peer, so LAST_VALUE usually returns the current row's value.",
+    "more": "They use the frame, not the whole partition. With ORDER BY and the default frame, the frame ends at the current row's last peer, so LAST_VALUE usually returns the current row's value. Engines differ: Snowflake reads the whole partition when you write no frame, and Amazon Redshift makes you write a ROWS frame whenever LAST_VALUE has ORDER BY.",
     "ex": "`LAST_VALUE(p) OVER (PARTITION BY sku ORDER BY d ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)` gives the latest price on every row.",
     "vs": "`FIRST_VALUE(p) OVER (PARTITION BY sku ORDER BY d DESC)` gets the same latest price with the default frame.",
-    "test": "Spot the bug: LAST_VALUE with only ORDER BY returns the current row.",
+    "test": "Spot the bug: in PostgreSQL or SQLite, LAST_VALUE with only ORDER BY returns the current row's value (or its last peer's), not the partition's last value.",
     "see": [
       "sql-window-frame",
       "sql-rows-frame",
@@ -1444,7 +1444,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "common table expression"
     ],
     "short": "A WITH query that refers to its own output, used for hierarchies, graphs and series.",
-    "more": "It is a non-recursive term, then UNION or UNION ALL, then a recursive term. The engine repeats the recursive term on the last step's rows until it returns none. UNION discards rows that repeat earlier results, which can stop a cycle.",
+    "more": "It is a non-recursive term, then UNION or UNION ALL, then a recursive term. The engine repeats the recursive term on the last step's rows until it returns none. In PostgreSQL and SQLite, UNION discards rows that repeat earlier results, which can stop a cycle. BigQuery and Amazon Redshift allow only UNION ALL here, and Snowflake's docs say to use UNION ALL, so on those engines a depth limit or a path check in the recursive term stops a cycle.",
     "ex": "`WITH RECURSIVE t(n) AS (VALUES (1) UNION ALL SELECT n+1 FROM t WHERE n < 100) SELECT sum(n) FROM t`",
     "vs": "A plain CTE is a named subquery. PostgreSQL inlines a side-effect-free, non-recursive CTE that is referenced once.",
     "test": "Make sure the recursive part eventually returns no rows, or the query loops.",

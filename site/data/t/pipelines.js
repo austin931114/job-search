@@ -218,7 +218,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "airflow backfill create"
     ],
     "short": "Creating DAG runs for past dates on purpose.",
-    "more": "Run `airflow backfill create --dag-id ID --from-date ... --to-date ...`, or start it from the UI. `--reprocess-behavior` chooses `none`, `failed`, or `completed` runs to reprocess. The backfill's `--max-active-runs` limits concurrent runs, independent of the DAG's own `max_active_runs`.",
+    "more": "Run `airflow backfill create --dag-id ID --from-date ... --to-date ...`, or start it from the UI. `--reprocess-behavior` sets which dates get a run: `none` only dates with no run yet, `failed` also dates whose run failed, and `completed` every date except one whose run is still running or queued. The backfill's `--max-active-runs` limits concurrent runs, independent of the DAG's own `max_active_runs`.",
     "ex": "`airflow backfill create --dag-id orders --from-date 2025-01-01 --to-date 2025-12-31 --max-active-runs 2`",
     "vs": "Catchup creates missed runs automatically when a DAG is scheduled; a backfill is an explicit request for a range.",
     "test": "Say how you protect the source during a backfill: a low max active runs, and idempotent tasks so reruns are safe.",
@@ -253,9 +253,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "depends_on_past"
     ],
-    "short": "A task setting that lets the task run only if the same task succeeded in the previous DAG run.",
+    "short": "A task setting that lets the task run only if the same task succeeded or was skipped in the previous DAG run.",
     "more": "On the DAG's first automated run there is no previous run, so the task runs. It orders work across runs. It does not check what the current run already wrote.",
-    "ex": "`PythonOperator(task_id='load', depends_on_past=True, ...)` waits until yesterday's `load` succeeded.",
+    "ex": "`PythonOperator(task_id='load', depends_on_past=True, ...)` waits until yesterday's `load` succeeded or was skipped.",
     "vs": "Trigger rules control dependencies on upstream tasks inside the same run.",
     "test": "Do not offer it as a fix for duplicate rows; it does nothing for idempotency.",
     "see": [

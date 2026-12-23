@@ -46,7 +46,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "ref function"
     ],
     "short": "The Jinja function that points one model at another model, seed, or snapshot.",
-    "more": "`ref()` compiles to the full object name in the target schema, so the same code works in dev and prod. It also records the dependency, which dbt uses to build the DAG and set run order.",
+    "more": "`ref()` compiles to the full object name in the database for the current environment, so the same code works in dev and prod. It also records the dependency, which dbt uses to build the DAG and set run order.",
     "ex": "`select * from {{ ref('stg_customers') }}`",
     "vs": "`source()` points at raw tables declared in YAML. `ref()` points at nodes dbt builds.",
     "test": "A hardcoded table name hides the dependency, so dbt cannot order the build or switch schemas by environment.",
