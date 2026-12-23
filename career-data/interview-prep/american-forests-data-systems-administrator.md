@@ -123,7 +123,7 @@ In order of importance:
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; no test or coding round is reported, and the posting names none.
 
 Missing from the site:
-- Airtable itself: base design with linked records, lookups and rollups, views, interfaces, permissions, automations and synced tables: worktools shows how to answer for a tool you have not used, but no subject teaches Airtable; the site has no match for Airtable, linked record or rollup.
+- Airtable itself: base design with linked records, lookups and rollups, views, interfaces, permissions, automations and synced tables: worktools shows how to answer for a tool you have not used, but no subject teaches Airtable: it appears on the site only in another employer's tool list, and nothing explains linked records or rollup fields.
 - Nonprofit systems of record: Raiser's Edge for fundraising and Unanet for finance, and the keys that tie them to program data: no match for Raiser's Edge, Unanet, fundraising or nonprofit.
 - Tracking funding agreements, deliverables and deadlines, tree allocations split across funders, and impact numbers for a public page for funders: gov covers checking a grant report's numbers before it goes out, and metrics covers consistent definitions, but nothing covers agreement tracking or impact measurement.
 

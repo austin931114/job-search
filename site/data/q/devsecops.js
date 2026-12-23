@@ -372,7 +372,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "The Planner role, added in GitLab 17.7, is for planning work: it can create, update, and delete epics and manage issues, milestones, and iterations. It is a specialized role and does not include every permission of the roles listed below it. Developer is the first role that can push code, which the manager does not need.",
+    "e": "As of December 2026, the Planner role, added in GitLab 17.7, is for planning work: it can create, update, and delete epics and manage issues, milestones, and iterations. It is a specialized role and does not include every permission of the roles listed below it. Developer is the first role that can push code, which the manager does not need.",
     "w": [
       "Guest can view and comment on issues and epics but is not meant to manage them.",
       "Reporter can also create and edit epics, but it is built for viewing code and reporting. Planner is the role built for planning, and of these four roles only Planner can delete any epic or issue, not just the ones the user wrote.",

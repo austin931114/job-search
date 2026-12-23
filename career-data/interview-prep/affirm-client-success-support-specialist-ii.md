@@ -119,7 +119,7 @@ In order of importance:
 
 Missing from the site:
 - A merchant business review for a pay-over-time lender, with Affirm's share of the merchant's sales: payments (its deeper reading, Ecommerce basics) now covers checkout conversion and average order value, and bizcase covers approval rates, but nothing puts them into a merchant business review or measures a provider's share of sales.
-- Running a large merchant portfolio one to many: tiers with a contact rhythm for each, outreach campaigns, and Salesforce account views and tasks for follow-up: onboarding covers health scores and paid success tiers for software accounts, and worktools explains CRM objects, workflows and rule-made tasks in HubSpot and Gainsight, but nothing covers working hundreds of accounts at once; no match for portfolio or one-to-many outreach.
+- Running a large merchant portfolio one to many: tiers with a contact rhythm for each, outreach campaigns, and Salesforce account views and tasks for follow-up: onboarding covers health scores and paid success tiers for software accounts, and worktools explains CRM objects, workflows and rule-made tasks in HubSpot and Gainsight, but nothing covers working hundreds of accounts at once, and the site has no match for one-to-many or tech-touch outreach.
 
 ## Gaps and how to answer them (Less important)
 
