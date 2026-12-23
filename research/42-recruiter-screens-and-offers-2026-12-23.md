@@ -277,3 +277,70 @@ Each source below is cited by the guide. The research notes list about 300 more,
 - ACTFL: official ACTFL tests and who issues the ratings. https://www.actfl.org/use-of-actfl-proficiency-guidelines-and-issuing-of-official-actfl-tests
 - Chinese Wikipedia: the shared list of IT terms, Taiwan and mainland (living page). https://zh.wikipedia.org/wiki/Module:CGroup/IT
 - Guangming Daily: 词元 released for trial use as the Chinese name for an AI token, in Chinese (March 26, 2026). https://m.gmw.cn/2026-03/26/content_38671137.htm
+
+## Review 2026-12-23
+
+A second session checked this note, the guide (`site/interview.html?guide=hire`), the term cards, the 12 hire subjects, the report and the six research notes against primary sources the same day, trying to prove each claim wrong. Every claim, verdict and fix is in `research_notes/Recruiter screens and offers review/findings.md`.
+
+- **Checked: 316 claims and items.** 180 facts on Virginia law, work authorization, federal rules, surveys, government data and staffing agencies; 46 on the Mandarin terms and the Taiwanese and Chinese firms; 90 on gaps, tags and labels.
+- **Wrong, partly wrong or outdated: 64. Fixed: 63.** The one left as it was is a checker's own error: the federal employer cost table gives a W2 factor of 1.3755, so 1.33 to 1.38 stands.
+- **Also:** 5 tags changed, 37 weak sources labeled on the site (one firm's view, a vendor survey, seen only in search results), 16 of 22 gaps filled, 5 staff names removed from the notes, 34 sources added (listed below) and 1 dropped.
+
+The main corrections, made in the guide, the report and the notes:
+
+1. **Virginia's pay range law.** It is in Title 40.1, which most likely does not reach state and local government employers (Va. Code 40.1-2.1). Virginia's labor department says it covers jobs customarily and regularly worked in Virginia, remote ones included, and postings by recruiters and job sites. The 15 business days to fix a posting bar an applicant's suit; the law does not clearly say they bar the Attorney General.
+2. **The $100,000 H-1B payment.** Courts have blocked it and it is not collected, though a proclamation extends it on paper to 2027-09-21 and the Department of Homeland Security has proposed a separate fee. The Justice Department's count of settlements with employers that preferred visa holders was 15 by 2026-10-20, not nine.
+3. **The salary history study.** Agan, Cowgill and Gee (2020) found that most people answer when asked, and that silence can be read as hiding a low number. The guide had said that declining "rarely stands out".
+4. **Personal data to an agency.** A real agency may run a background check before an offer, through its secure portal and with a consent form under the federal Fair Credit Reporting Act. The guide now says what to give, where and when, with the FTC's signs of a job scam and the FBI's 2026 alert on fake candidates.
+5. **Stay-or-pay and non-compete rules.** New York's Trapped at Work Act took effect 2026-12-19, California's AB 692 moved to 2027-01-01, and the FTC removed its non-compete rule in February 2026. Virginia's non-compete ban now covers licensed health care professionals at any pay and leaves out people paid mainly by commission or bonus.
+6. **Mandarin.** The guide gave LinkedIn's words as the names of the US government's language levels (the ILR scale); the ILR's own names for levels 3 to 5 are General Professional, Advanced Professional and Functionally Native. Two term pairs were wrong (log file, cooling). termonline is mainland China's term database, not Taiwan's; Taiwan's is the National Academy for Educational Research's 樂詞網 (NAER). The term table now marks the mainland words that Taiwan does not use. Three news stories had been misread: a hiring fair, a tax and insurance seminar, and a company statement about a separate lawsuit.
+7. **Withdrawn:** the report's quote that Loudoun County bases offers on the application. The posting it cited does not say so.
+
+Left for the owner (details in the findings file): the ten answers are not More important on the gtm and it-gov sheets, which have no recruiter round of the usual kind; whether to add Mandarin phrases for a language switch; and the private versions of the guides, which this review did not open, may still hold the old facts above. About 30 mainland term forms were not confirmed in termonline, whose server was too slow; the Taiwan side of each was checked.
+
+The site no longer cites the Proskauer piece on stay-or-pay terms (January 2026), because both laws changed after it; New York's and California's own pages replace it.
+
+### Sources added in the review
+
+#### Laws, regulations and government guidance
+
+- Code of Virginia 40.1-2.1: the labor title does not apply to the state or local governments unless a rule says so. https://law.lis.virginia.gov/vacode/title40.1/chapter1/section40.1-2.1/
+- Virginia Department of Labor and Industry: fact sheet on pay transparency and the salary history ban (updated November 16, 2026). https://doli.virginia.gov/fact-sheet-pay-transparency-salary-history-ban/
+- New York Labor Law 194-b: pay ranges in postings, including jobs outside the state that report to a New York office. https://www.nysenate.gov/legislation/laws/LAB/194-B
+- New York Department of Labor: the Trapped at Work Act, in force December 19, 2026. https://dol.ny.gov/legal/taw
+- California Senate Judiciary Committee: analysis of AB 1697, which moves the stay-or-pay law to contracts from January 1, 2027 (June 2026; signed September 30, 2026). https://sjud.senate.ca.gov/system/files/2026-06/ab-1697-kalra-sjud-analysis.pdf
+- FTC: its non-compete page, with the rule's removal (February 12, 2026) and its 2026 cases. https://www.ftc.gov/nonmerger/noncompete
+- 15 U.S.C. 1681m: the notice after a rejection, a free copy within 60 days, and the right to dispute (Cornell LII). https://www.law.cornell.edu/uscode/text/15/1681m
+- Federal Register: the September 2026 proclamation extending the H-1B payment to September 21, 2027 (September 23, 2026). https://www.federalregister.gov/documents/2026/09/23/2026-19554/restriction-on-entry-of-certain-nonimmigrant-workers
+- USCIS: the $100,000 H-1B payment, and why it is following the court order (updated June 15, 2026). https://www.uscis.gov/newsroom/alerts/presidential-proclamation-on-restriction-on-entry-of-certain-nonimmigrant-workers
+- US District Court, Northern District of California: order in Global Nurse Force v. Trump setting aside the H-1B payment policies (September 30, 2026). https://storage.courtlistener.com/recap/gov.uscourts.cand.457426/gov.uscourts.cand.457426.130.0.pdf
+- Federal Register: DHS proposed rule, a fee for certain H-1B petitions (August 25, 2026). https://www.federalregister.gov/documents/2026/08/25/2026-17324/fee-for-certain-h-1b-petitions
+- Justice Department and EEOC: $5 million settlement, the 15th under the Protecting U.S. Workers Initiative (October 20, 2026). https://www.justice.gov/opa/pr/civil-rights-division-and-equal-employment-opportunity-commission-secure-5000000-joint
+- Justice Department, Office of Special Counsel (now IER): letter to a staffing company on "citizens only" and "green card holders only" requests (May 2, 2012; older, the law is unchanged). https://www.justice.gov/crt/about/osc/pdf/publications/TAletters/FY2012/157.pdf
+- EEOC: national enforcement plan, which drops disparate impact cases (June 4, 2026). https://www.eeoc.gov/sites/default/files/2026-06/NEP_-_signed.pdf
+- ICE: Form I-9 inspections, which errors are substantive and can be fined (fact sheet, August 31, 2026). https://www.ice.gov/factsheets/i9-inspection
+- Labor Department: final rule on who is an employee and who is an independent contractor (announced November 19, 2026, in force January 22, 2027). https://www.dol.gov/agencies/whd/flsa/misclassification/2026rulemaking
+- IRS: get an employer identification number (EIN), which is free (updated December 23, 2026). https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number
+- Executive Order 14365 on state AI laws (December 11, 2025), full text from the Federal Register. https://www.federalregister.gov/documents/full_text/text/2025/12/16/2025-23092.txt
+- Colorado General Assembly: SB 26-189, the rewritten AI law, in force January 1, 2027, and its fiscal note on the court order. https://leg.colorado.gov/bills/sb26-189
+- Justice Department: it joins the lawsuit against Colorado's AI law (April 24, 2026). https://www.justice.gov/opa/pr/justice-department-intervenes-xai-lawsuit-challenging-colorados-algorithmic-discrimination
+- FTC: job scams, the warning signs (March 2023, guidance unchanged). https://consumer.ftc.gov/articles/job-scams
+- FTC: a job offer by text is probably a scam (April 2026). https://consumer.ftc.gov/consumer-alerts/2026/04/job-offer-text-probably-scam
+- FBI IC3: North Korean IT workers using paid stand-ins and stolen identities (October 13, 2026). https://www.ic3.gov/PSA/2026/PSA261013
+- State of Arizona staffing program: conversion fee table (January 2025). https://arizona.knowledgeservices.com/hubfs/Website%20-%20Program%20Sites/Arizona%20-%20azmsp/SOAZ_Conversion_Table.pdf
+- State of Michigan staffing program: right to represent form (2023). https://michigan.knowledgeservices.com/hubfs/Website%20-%20Program%20Sites/Michigan/RTR-Form-Updated-with-Attestation-Language.pdf
+- State of Iowa contract file: Insight Global's pricing, with conversion fees by hours worked (June 2024). https://bidopportunities.iowa.gov/Home/ShowContractDocument/37d45361-9184-4bbc-9262-c6b04e16a5d5
+
+#### Employers' and agencies' own pages and postings
+
+- Everforth (ASGN until April 2026, parent of Apex Systems): annual report for 2025 (SEC filing). https://www.sec.gov/Archives/edgar/data/890564/000089056426000013/asgn-20251231.htm
+- Everforth: brand unification, old brand names to be retired (December 22, 2026, SEC filing). https://www.sec.gov/Archives/edgar/data/890564/000089056426000062/pressrelease122226.htm
+- Kforce: annual report for 2025, "the majority of our consultants are directly employed" (SEC filing). https://www.sec.gov/Archives/edgar/data/930420/000093042026000007/kfrc-20251231.htm
+- Robert Half: annual report for 2025, contract talent are its employees (SEC filing). https://www.sec.gov/Archives/edgar/data/315213/000031521326000006/rhi-20251231.htm
+- KORE1, an IT staffing firm: contract staffing terms as of October 2026. https://www.kore1.com/contract-staffing-sla/
+
+#### Career guides, references, news and vendors
+
+- LinkedIn API reference: the five language proficiency levels (Microsoft Learn). https://learn.microsoft.com/en-us/linkedin/shared/references/fields/languages
+- National Academy for Educational Research (Taiwan): 樂詞網 term database, with cross-strait term lists. https://terms.naer.edu.tw/
+- 术语在线 (termonline): the mainland's term database, run by its national terms committee (CNCTST). https://www.termonline.cn/

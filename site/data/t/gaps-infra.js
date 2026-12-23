@@ -2,6 +2,248 @@
 // Fields: id, term, full, topic, match (aliases), local, short, more, ex, vs, test, see, topics, roles, imp, from.
 window.GLOSSARY = (window.GLOSSARY || []).concat([
   {
+   "id": "server-sent-events",
+   "term": "Server-sent events (SSE)",
+   "full": "Server-sent events",
+   "topic": "web",
+   "match": [
+    "server-sent events",
+    "server-sent event",
+    "text/event-stream",
+    "eventsource"
+   ],
+   "local": false,
+   "short": "A one-way stream of text events from a server to the browser over one long HTTP response.",
+   "more": "The server answers with `Content-Type: text/event-stream` and writes each event as lines: `data:` holds the payload, `event:` names it, `id:` and `retry:` help with reconnects, and a blank line ends the event. The browser's `EventSource` reads such a stream, fires `message` or named events, and reconnects by itself, but it can only open a GET.",
+   "ex": "`data: {\"text\":\"Hello \"}` and a blank line, repeated for each piece of the answer, then `event: done`.",
+   "vs": "SSE is one-way, server to browser. A WebSocket carries messages both ways.",
+   "test": "Ask why `EventSource` cannot send the question, or how the page knows where one event ends.",
+   "see": [
+    "websocket",
+    "spa"
+   ],
+   "topics": [
+    "web",
+    "llm"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "support"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:server-sent-events"
+   ]
+  },
+  {
+   "id": "readable-stream",
+   "term": "ReadableStream (a response body)",
+   "full": "",
+   "topic": "web",
+   "match": [
+    "readablestream",
+    "readable stream",
+    "res.body",
+    "response.body",
+    "textdecoderstream",
+    "getreader"
+   ],
+   "local": true,
+   "short": "The object `fetch` gives you as `res.body`, which lets you read a reply piece by piece while it downloads.",
+   "more": "Call `getReader()` and loop on `read()`, which resolves to `{ done, value }` with bytes; pipe the body through a `TextDecoderStream` first to get strings. Chunks follow the network, so one chunk can hold part of an event or several events. Aborting the fetch also stops the read.",
+   "ex": "`res.body.pipeThrough(new TextDecoderStream()).getReader()`, then `await reader.read()` in a loop.",
+   "vs": "`await res.json()` waits for the whole body; a reader sees the body as it arrives.",
+   "test": "Ask how to show an AI answer word by word, or why parsing each chunk as JSON fails.",
+   "see": [],
+   "topics": [
+    "web",
+    "llm"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:readable-stream"
+   ]
+  },
+  {
+   "id": "abortcontroller",
+   "term": "AbortController",
+   "full": "",
+   "topic": "web",
+   "match": [
+    "abortcontroller",
+    "abortsignal",
+    "aborterror"
+   ],
+   "local": false,
+   "short": "An object in browsers and Node.js that cancels a `fetch` or other async work through its `signal`.",
+   "more": "Create one, pass `controller.signal` to `fetch`, and call `controller.abort()` to cancel: the fetch promise, or a read of its body, rejects with a `DOMException` named `AbortError`. `AbortSignal.timeout(5000)` makes a signal that fires by itself; the error is then named `TimeoutError`.",
+   "ex": "A Stop button calls `controller.abort()`, and the page shows Stopped instead of an error message.",
+   "vs": "An `EventSource` stops with its own `close()` method; AbortController is for `fetch`.",
+   "test": "Ask how the Stop button in a streaming chat works, or how to tell a user's cancel from a timeout.",
+   "see": [],
+   "topics": [
+    "web"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:abortcontroller"
+   ]
+  },
+  {
+   "id": "angular-signal",
+   "term": "Signal (Angular)",
+   "full": "",
+   "topic": "web",
+   "match": [
+    "angular signal",
+    "angular signals",
+    "computed signal",
+    "writable signal"
+   ],
+   "local": true,
+   "short": "A value wrapper in Angular that tells the framework when the value changes, so the view can update.",
+   "more": "Create it with `signal(0)`, read it by calling it (`count()`), and change it with `set` or `update`. `computed()` derives a read-only signal from others, and `effect()` runs side effects. Since Angular 21 apps are zoneless by default, and a change to a signal that a template reads is one of the main triggers for updating the view.",
+   "ex": "`answer = signal('')`, then `this.answer.update(a => a + text)` for each streamed piece.",
+   "vs": "A Linux signal, such as SIGTERM, is a notice sent to a process; an Angular signal is a reactive value in the browser.",
+   "test": "Ask what updates the view in a zoneless app, or how a computed signal differs from a writable one.",
+   "see": [
+    "signal"
+   ],
+   "topics": [
+    "web"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:angular-signal"
+   ]
+  },
+  {
+   "id": "dependency-injection",
+   "term": "Dependency injection (DI)",
+   "full": "Dependency injection",
+   "topic": "web",
+   "match": [
+    "dependency injection",
+    "injector"
+   ],
+   "local": true,
+   "short": "A design in which the framework creates the objects a class needs and hands them over, instead of the class creating them.",
+   "more": "In Angular, an injector creates a service and gives it to any component that asks with `inject(AskService)`. A service declared with `@Injectable({ providedIn: 'root' })`, or `@Service()` in the v22 docs, is one shared instance for the whole app. Tests can hand the component a fake service instead.",
+   "ex": "`private api = inject(AskService);` in a component, and `this.api.ask(question, signal)` in its click handler.",
+   "vs": "Importing and calling `new AskService()` ties the component to one implementation; injection lets the app or a test choose it.",
+   "test": "Ask where an Angular app keeps its API calls, or how you would test a component without a real backend.",
+   "see": [],
+   "topics": [
+    "web"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:dependency-injection"
+   ]
+  },
+  {
+   "id": "npm-scripts",
+   "term": "npm scripts",
+   "full": "",
+   "topic": "web",
+   "match": [
+    "npm scripts",
+    "npm script",
+    "npm run",
+    "node --run"
+   ],
+   "local": false,
+   "short": "Named commands saved in the `scripts` field of `package.json` and run with `npm run`, such as `npm run dev`.",
+   "more": "`npm start` and `npm test` run the `start` and `test` scripts. Scripts named `pre...` or `post...` run before and after the script with the matching name. npm puts `node_modules/.bin` on the PATH, so project tools such as `ng` run by name. `node --run dev` runs a script faster but skips `pre` and `post` scripts.",
+   "ex": "`\"dev\": \"node --watch --env-file-if-exists=.env server.js\"`, started with `npm run dev`.",
+   "vs": "A command typed in your shell runs only on your machine; a script is saved with the project, so teammates and CI run the same thing.",
+   "test": "Ask how a new teammate starts the project, or why `ng` works inside a script but not in your shell.",
+   "see": [
+    "lock-file"
+   ],
+   "topics": [
+    "web",
+    "pipetools"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:npm-scripts"
+   ]
+  },
+  {
+   "id": "es-module",
+   "term": "ES module (ESM)",
+   "full": "ECMAScript module",
+   "topic": "web",
+   "match": [
+    "es module",
+    "es modules",
+    "esm",
+    "commonjs"
+   ],
+   "local": true,
+   "short": "JavaScript's standard module format, which uses `import` and `export`.",
+   "more": "In Node.js, `.mjs` files are always ES modules and `.cjs` files always CommonJS, the older `require()` format. A `.js` file follows the nearest `package.json`: `\"type\": \"module\"` makes it an ES module. With no type field, Node.js runs it as CommonJS first and retries as an ES module when it finds `import` syntax, which costs time.",
+   "ex": "`import { createServer } from \"node:http\";` in `server.js`, with `\"type\": \"module\"` in `package.json`.",
+   "vs": "CommonJS uses `require()` and `module.exports`, and is what a `.js` file gets with `\"type\": \"commonjs\"`.",
+   "test": "Ask what the `type` field in `package.json` does, or what a `.mjs` file is.",
+   "see": [],
+   "topics": [
+    "web"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:es-module"
+   ]
+  },
+  {
    "id": "span",
    "term": "Span",
    "full": "",
@@ -320,6 +562,298 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ]
   },
   {
+   "id": "ssl-proxying",
+   "term": "SSL proxying",
+   "full": "HTTPS interception by a debugging proxy",
+   "topic": "web",
+   "match": [
+    "ssl proxying",
+    "https interception",
+    "man-in-the-middle proxy"
+   ],
+   "local": false,
+   "short": "A debugging proxy reads HTTPS by posing as each site, with certificates signed by its own root that the device trusts.",
+   "more": "Charles makes a certificate for each server on the fly and signs it with its root certificate. A client that doesn't trust that root warns or refuses to connect. You list the hosts to decrypt; the rest passes through unread.",
+   "ex": "Add `ads.example.com` to Charles's SSL Proxying list, trust the Charles root on the phone, and the ad request's JSON body becomes readable.",
+   "vs": "An office proxy that inspects TLS does the same for every user, for security; a debugging proxy is yours, for chosen hosts.",
+   "test": "Asked why an app fails once SSL proxying is on, name an untrusted root, Android's system-only default, or pinning.",
+   "see": [
+    "certificate",
+    "certificate-authority",
+    "cert-pinning",
+    "proxy"
+   ],
+   "topics": [
+    "web",
+    "webbase"
+   ],
+   "roles": [
+    "support",
+    "analyst"
+   ],
+   "imp": {
+    "support": "more",
+    "analyst": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:ssl-proxying"
+   ]
+  },
+  {
+   "id": "charles-proxy",
+   "term": "Charles Proxy",
+   "full": "",
+   "topic": "web",
+   "match": [
+    "charles proxy",
+    "charles session"
+   ],
+   "local": false,
+   "short": "A desktop debugging proxy that shows, pauses and changes the HTTP and HTTPS traffic of browsers, phones and apps.",
+   "more": "Devices reach it through their proxy settings, usually on port 8888. Its tools: SSL proxying to read HTTPS, breakpoints to edit a request or response, Rewrite rules, Map Local to answer from a local file, and throttling for slow networks. As of December 2026 the current version is 5.2.4 (December 19, 2026).",
+   "ex": "A tester points the iPhone's Wi-Fi proxy at the Mac, plays a video, and checks that the analytics call fires once with the right parameters.",
+   "vs": "DevTools shows what one browser tab sends; Charles sees any device or app that uses it as a proxy.",
+   "test": "Asked to set it up for a phone, list the proxy setting, the root certificate with full trust, SSL proxying for the host, and pinning as the usual blocker.",
+   "see": [
+    "ssl-proxying",
+    "devtools",
+    "har"
+   ],
+   "topics": [
+    "web",
+    "webbase"
+   ],
+   "roles": [
+    "support",
+    "analyst"
+   ],
+   "imp": {
+    "support": "more",
+    "analyst": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:charles-proxy"
+   ]
+  },
+  {
+   "id": "network-security-config",
+   "term": "Network security configuration",
+   "full": "Android network security config",
+   "topic": "web",
+   "match": [
+    "network security config",
+    "network security configuration",
+    "network_security_config",
+    "debug-overrides"
+   ],
+   "local": false,
+   "short": "An Android app's XML file that says which certificates the app trusts, per domain, including debug-only extras.",
+   "more": "Apps that target Android 7.0 (API level 24) or higher trust only system certificates by default. `debug-overrides` adds trust anchors only when the app is debuggable, which app stores don't accept, so a debug build can trust a proxy's root while the release can't. The same file holds pins and the plain HTTP rules.",
+   "ex": "A `debug-overrides` block that trusts `user` certificates lets the debug build trust the Charles root installed on the phone.",
+   "vs": "Certificate pinning narrows trust to chosen keys; trust anchors decide which roots count at all.",
+   "test": "Asked why a release Android app refuses Charles, say it trusts only system certificates, and that a debug build with `debug-overrides` fixes it for testing.",
+   "see": [
+    "cert-pinning",
+    "certificate-authority"
+   ],
+   "topics": [
+    "web",
+    "websec"
+   ],
+   "roles": [
+    "support",
+    "analyst"
+   ],
+   "imp": {
+    "support": "less",
+    "analyst": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:network-security-config"
+   ]
+  },
+  {
+   "id": "iframe",
+   "term": "iframe",
+   "full": "Inline frame",
+   "topic": "webbase",
+   "match": [
+    "iframe",
+    "iframes",
+    "inline frame",
+    "inline frames"
+   ],
+   "local": false,
+   "short": "A web page inside another web page, with its own document and often its own origin.",
+   "more": "Ads and payment fields run in iframes so the outer page can't read or change them: the same-origin policy gives a parent very limited access to a cross-origin frame. The two sides talk with `postMessage`. In DevTools, pick the frame in the Console's context drop-down to work inside it.",
+   "ex": "A checkout page shows the card number field in an iframe from the payment provider; the page's own scripts can't read what the buyer types.",
+   "vs": "A script tag runs third-party code inside your page with full access; an iframe keeps it in a page of its own.",
+   "test": "Asked why the merchant's logs can't show the card number, explain that it was typed into the provider's iframe.",
+   "see": [
+    "origin-web",
+    "devtools",
+    "cors"
+   ],
+   "topics": [
+    "webbase",
+    "web"
+   ],
+   "roles": [
+    "support",
+    "analyst",
+    "solutions"
+   ],
+   "imp": {
+    "support": "more",
+    "analyst": "less",
+    "solutions": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:iframe"
+   ]
+  },
+  {
+   "id": "postmessage",
+   "term": "postMessage",
+   "full": "Window.postMessage()",
+   "topic": "webbase",
+   "match": [
+    "postmessage"
+   ],
+   "local": false,
+   "short": "The browser function that lets windows and frames from different origins send each other messages safely.",
+   "more": "The sender calls `postMessage(message, targetOrigin)` on the other window; MDN says to give an exact target origin, not `*`. The receiver gets a `message` event with `data`, `origin` and `source`, and should check the origin before trusting it.",
+   "ex": "A payment iframe tells the checkout page that the card number is valid; the page acts on it only if `event.origin` is the provider's origin.",
+   "vs": "CORS lets a page read another origin's HTTP response; postMessage passes messages between windows already open in the browser.",
+   "test": "Asked how a page and an iframe on another origin talk, name postMessage and the origin check on both sides.",
+   "see": [
+    "iframe",
+    "origin-web",
+    "cors"
+   ],
+   "topics": [
+    "webbase",
+    "websec"
+   ],
+   "roles": [
+    "support",
+    "solutions"
+   ],
+   "imp": {
+    "support": "less",
+    "solutions": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:postmessage"
+   ]
+  },
+  {
+   "id": "csp",
+   "term": "Content Security Policy",
+   "full": "CSP",
+   "topic": "websec",
+   "match": [
+    "content security policy",
+    "csp",
+    "frame-src",
+    "frame-ancestors"
+   ],
+   "local": false,
+   "short": "A response header that tells the browser which sources a page may load scripts, frames and other content from.",
+   "more": "Anything not allowed is blocked, and the Console reports it. `frame-src` lists where the page may load iframes from, falling back to `child-src`, then `default-src`. `frame-ancestors` lists which pages may embed this one; it works only as a header, and `'none'` acts like `X-Frame-Options: deny`.",
+   "ex": "`Content-Security-Policy: frame-src https://*.spreedly.com/` lets a checkout page load Spreedly's card field iframes.",
+   "vs": "CORS is a server letting other origins read its responses; CSP is a page limiting what it loads itself.",
+   "test": "Asked why a payment iframe stays blank after a security change, check the Console for a `frame-src` block.",
+   "see": [
+    "xss",
+    "iframe",
+    "cors"
+   ],
+   "topics": [
+    "websec",
+    "webbase"
+   ],
+   "roles": [
+    "support",
+    "solutions"
+   ],
+   "imp": {
+    "support": "more",
+    "solutions": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:csp"
+   ]
+  },
+  {
+   "id": "hosted-fields",
+   "term": "Hosted fields",
+   "full": "",
+   "topic": "web",
+   "match": [
+    "hosted fields",
+    "hosted field",
+    "hosted card fields"
+   ],
+   "local": false,
+   "short": "Card inputs that the payment provider serves in iframes, so the card number goes straight to the provider and the merchant gets a token.",
+   "more": "The merchant's page places the fields and listens for the provider's events, such as ready, errors and the token. PCI SSC's FAQ 1438 says that for SAQ A every field that captures card data must be inside the iframe. Spreedly's iFrame hosts only the number and CVV; its Checkout SDK offers Hosted Fields and Express.",
+   "ex": "On Spreedly's iFrame, the `paymentMethod` event hands the page a token; the server then charges with the token, never the number.",
+   "vs": "A redirect sends the buyer to the provider's own payment page; hosted fields keep the buyer on the merchant's page, with only the inputs from the provider.",
+   "test": "Asked how to debug a tokenization failure, name the provider's error events, the frame's console and its network calls, never the card number itself.",
+   "see": [
+    "iframe",
+    "client-key"
+   ],
+   "topics": [
+    "web",
+    "websec"
+   ],
+   "roles": [
+    "support",
+    "solutions"
+   ],
+   "imp": {
+    "support": "more",
+    "solutions": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:hosted-fields"
+   ]
+  },
+  {
+   "id": "gateway-transcript",
+   "term": "Transaction transcript",
+   "full": "Spreedly gateway transcript",
+   "topic": "api",
+   "match": [
+    "transaction transcript",
+    "gateway transcript"
+   ],
+   "local": false,
+   "short": "Spreedly's record of what it sent to the gateway and what came back for one transaction, scrubbed of sensitive data.",
+   "more": "Get it with `GET /v1/transactions/{transaction_token}/transcript`; Spreedly keeps it for 90 days. It is for people, not parsers, and you can send it to the gateway's support. It shows whether the gateway declined the card or rejected the request itself, for example over credentials or a missing field.",
+   "ex": "Every card fails on one gateway after a credential change, and the transcript shows the gateway rejecting the merchant's credentials, not the cards.",
+   "vs": "The transaction's `message` and `response` fields are the summary; the transcript is the raw exchange behind them.",
+   "test": "Asked how you'd find why payments fail on one gateway, say you'd read the transcript before escalating, and attach it.",
+   "see": [],
+   "topics": [
+    "api",
+    "web"
+   ],
+   "roles": [
+    "support",
+    "solutions"
+   ],
+   "imp": {
+    "support": "more",
+    "solutions": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:gateway-transcript"
+   ]
+  },
+  {
    "id": "showback",
    "term": "Showback",
    "full": "",
@@ -603,6 +1137,304 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    },
    "from": [
     "gaps-infra-2026-12-23:focus-spec"
+   ]
+  },
+  {
+   "id": "s3-compatible",
+   "term": "S3-compatible storage",
+   "full": "",
+   "topic": "aws-core",
+   "match": [
+    "s3-compatible",
+    "s3 compatible",
+    "s3-compatible api"
+   ],
+   "local": false,
+   "short": "An object store that accepts the Amazon S3 API at its own address, so S3 tools work after you change the endpoint and keys.",
+   "more": "Each vendor implements the common calls (buckets, put, get, list, multipart uploads, presigned URLs) and lists what it leaves out. Backblaze B2, Cloudflare R2, Wasabi, Google Cloud Storage's XML API, Ceph's Object Gateway and MinIO are examples.",
+   "ex": "The AWS CLI lists B2 buckets with `aws s3 ls --endpoint-url https://s3.us-west-004.backblazeb2.com`.",
+   "vs": "Amazon S3 is the service itself; S3-compatible means another vendor's service that speaks its API, usually not all of it.",
+   "test": "Asked what breaks when a customer moves from S3 to another provider.",
+   "see": [
+    "presigned-url",
+    "multipart-upload"
+   ],
+   "topics": [
+    "aws-core",
+    "web"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "more",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:s3-compatible"
+   ]
+  },
+  {
+   "id": "s3-endpoint-url",
+   "term": "Endpoint URL (custom S3 endpoint)",
+   "full": "",
+   "topic": "aws-core",
+   "match": [
+    "endpoint_url",
+    "--endpoint-url",
+    "aws_endpoint_url_s3"
+   ],
+   "local": true,
+   "short": "The setting that sends an AWS SDK or the CLI to another address instead of the AWS default, such as a B2 or MinIO server.",
+   "more": "Pass `--endpoint-url` to one CLI command or `endpoint_url` to `boto3.client`, or set it once with `AWS_ENDPOINT_URL_S3` or `endpoint_url` under a `services` section of the config file. A value in code or on the command line wins over the config file.",
+   "ex": "`aws s3 ls --profile b2 --endpoint-url https://s3.us-west-004.backblazeb2.com`",
+   "vs": "The region still matters: Backblaze's guides set it to the region the endpoint names.",
+   "test": "Asked how to point an existing script at a new store without changing its code.",
+   "see": [
+    "s3-compatible"
+   ],
+   "topics": [
+    "aws-core",
+    "python"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "more",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:s3-endpoint-url"
+   ]
+  },
+  {
+   "id": "s3-addressing-style",
+   "term": "Path-style and virtual-hosted-style URLs",
+   "full": "",
+   "topic": "aws-core",
+   "match": [
+    "path-style",
+    "virtual-hosted-style",
+    "addressing_style"
+   ],
+   "local": true,
+   "short": "Two ways to name the bucket in an S3 request: in the host name (virtual-hosted) or in the path (path-style).",
+   "more": "Virtual-hosted: `https://BUCKET.s3.REGION.amazonaws.com/KEY`. Path-style: `https://s3.REGION.amazonaws.com/BUCKET/KEY`. Amazon S3 still accepts both. boto3's default, `auto`, tries virtual first; set `path` for stores without wildcard DNS, or for bucket names with dots, which a wildcard certificate does not match.",
+   "ex": "B2 accepts both `https://bucketname.s3.us-east-005.backblazeb2.com` and `https://s3.us-east-005.backblazeb2.com/bucketname`.",
+   "vs": "The addressing style changes only the URL; the signing method stays SigV4.",
+   "test": "Asked why HTTPS fails for a bucket named `logs.example.com`.",
+   "see": [
+    "s3-endpoint-url"
+   ],
+   "topics": [
+    "aws-core",
+    "web"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "more",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:s3-addressing-style"
+   ]
+  },
+  {
+   "id": "sigv4-signing",
+   "term": "Signature Version 4 (SigV4)",
+   "full": "AWS Signature Version 4",
+   "topic": "aws-core",
+   "match": [
+    "sigv4",
+    "signature version 4",
+    "aws4-hmac-sha256"
+   ],
+   "local": false,
+   "short": "How AWS-style requests are signed: a signature over the request, made from the secret key, the date, the region and the service.",
+   "more": "The `Authorization` header starts with `AWS4-HMAC-SHA256 Credential=KEYID/DATE/REGION/s3/aws4_request`. S3 requests also carry `x-amz-content-sha256`, the payload hash or a value such as `UNSIGNED-PAYLOAD`. A wrong secret, region or changed header breaks the signature.",
+   "ex": "B2 accepts only v4 signatures; v2 signatures are not supported.",
+   "vs": "SigV4A, with the algorithm `AWS4-ECDSA-P256-SHA256`, leaves region-specific information out of the signature.",
+   "test": "Asked why a request signed for the wrong region fails.",
+   "see": [
+    "presigned-url"
+   ],
+   "topics": [
+    "aws-core",
+    "api"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "more",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:sigv4-signing"
+   ]
+  },
+  {
+   "id": "s3-default-checksums",
+   "term": "Default S3 checksums (AWS SDKs)",
+   "full": "",
+   "topic": "aws-core",
+   "match": [
+    "request_checksum_calculation",
+    "response_checksum_validation",
+    "when_required",
+    "x-amz-checksum-crc32"
+   ],
+   "local": true,
+   "short": "Since the SDK releases of December 2024 and January 2025, AWS SDKs and the CLI add a CRC checksum to each upload and check downloads by default.",
+   "more": "Both `request_checksum_calculation` and `response_checksum_validation` default to `WHEN_SUPPORTED`. Set them to `when_required` in the config file, with `AWS_REQUEST_CHECKSUM_CALCULATION` and `AWS_RESPONSE_CHECKSUM_VALIDATION`, or in botocore `Config`, when an S3-compatible store rejects the new headers.",
+   "ex": "boto3 1.36.0 turned it on; its default algorithm is CRC32, and AWS CLI v2 uses CRC64NVME.",
+   "vs": "It is not Object Lock or versioning: it checks that the bytes arrived intact, it does not protect them later.",
+   "test": "Asked why uploads to a non-AWS store broke after an SDK upgrade.",
+   "see": [
+    "s3-compatible"
+   ],
+   "topics": [
+    "aws-core",
+    "python"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "more",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:s3-default-checksums"
+   ]
+  },
+  {
+   "id": "egress-fee",
+   "term": "Egress fee",
+   "full": "",
+   "topic": "aws-core",
+   "match": [
+    "egress fee",
+    "egress fees",
+    "data transfer out"
+   ],
+   "local": true,
+   "short": "What a cloud charges when data leaves it, such as downloads to the internet.",
+   "more": "Amazon S3 bills data sent out to the internet beyond a free 100 GB a month across AWS services. Cloudflare R2 bills no egress. For data read often, egress can cost more than storage.",
+   "ex": "100 TB stored and 300 TB downloaded a month: compare storage, requests and egress together.",
+   "vs": "Request charges are per call, such as each put or get; egress is per gigabyte sent out.",
+   "test": "Asked how a customer's bill changes if they move a busy media library.",
+   "see": [
+    "s3-compatible"
+   ],
+   "topics": [
+    "aws-core"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "less",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:egress-fee"
+   ]
+  },
+  {
+   "id": "minio",
+   "term": "MinIO",
+   "full": "",
+   "topic": "aws-core",
+   "match": [
+    "minio",
+    "aistor"
+   ],
+   "local": false,
+   "short": "An S3-compatible object store that a company runs on its own servers, under the GNU AGPL v3 license.",
+   "more": "It spreads each object over drives with erasure coding. As of December 2026 the community edition is source only, and its GitHub repository has been archived since April 25, 2026; MinIO points users to AIStor Free and AIStor Enterprise.",
+   "ex": "A data team keeps sensitive raw files in MinIO in its own data center and the cleaned, shareable data in Amazon S3.",
+   "vs": "Ceph's Object Gateway is another on-premises store with an S3-compatible API, part of the Ceph storage system.",
+   "test": "Asked when you would keep data on premises instead of in S3, and what running MinIO takes in 2026.",
+   "see": [
+    "s3-compatible",
+    "erasure-coding"
+   ],
+   "topics": [
+    "aws-core",
+    "storage"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "support"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "less",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:minio"
+   ]
+  },
+  {
+   "id": "erasure-coding",
+   "term": "Erasure coding",
+   "full": "",
+   "topic": "storage",
+   "match": [
+    "erasure coding",
+    "erasure set",
+    "parity shard"
+   ],
+   "local": true,
+   "short": "Splitting each object into data shards and parity shards on different drives, so lost shards can be rebuilt from the rest.",
+   "more": "In MinIO, the N drives of an erasure set hold K data and M parity shards (N = K + M), and a read needs K shards. More parity survives more failures and leaves less usable space; MinIO's AIStor docs ask for EC:3 or more in production.",
+   "ex": "16 drives at EC:4: 12 data and 4 parity shards per object, 75% of the space usable, and 4 drives can fail.",
+   "vs": "RAID protects the drives inside one server; MinIO's erasure sets spread the shards over drives on many servers.",
+   "test": "Asked how many drives can fail, and what the parity costs in space.",
+   "see": [
+    "raid",
+    "minio"
+   ],
+   "topics": [
+    "storage",
+    "aws-core"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "support"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "less",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:erasure-coding"
    ]
   },
   {

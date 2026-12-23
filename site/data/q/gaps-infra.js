@@ -3,6 +3,192 @@
 // a (right option indexes), e (explanation), w (why each option is wrong, empty for right ones), s (source), from.
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
+   "id": "ginf-frontend-01",
+   "t": "web",
+   "topics": [
+    "web",
+    "webbase"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "support"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more",
+    "support": "less"
+   },
+   "q": "A page must send the user's question as a POST with a JSON body and an `Authorization` header, and show the AI answer while it streams. Which client code fits?",
+   "o": [
+    "`new EventSource('/api/ask?q=' + question)`, with the token added to the URL too",
+    "`new EventSource('/api/ask', { headers: { Authorization: token } })`",
+    "`fetch('/api/ask', { method: 'POST', headers, body })`, then read `res.body` with a reader and append each event",
+    "`fetch('/api/ask', ...)`, then `await res.json()` and show the result"
+   ],
+   "a": [
+    2
+   ],
+   "e": "Only `fetch` can POST a body with custom headers and still read the reply as it arrives, through `res.body`. `EventSource` opens a GET to a URL, and the only option its constructor takes is `withCredentials`.",
+   "w": [
+    "`EventSource` cannot POST, and a token in a URL ends up in logs and browser history.",
+    "The constructor has no `headers` option; its only option is `withCredentials`.",
+    "",
+    "`res.json()` waits for the whole body, so nothing shows until the answer is finished."
+   ],
+   "s": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource/EventSource",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-frontend-01"
+   ]
+  },
+  {
+   "id": "ginf-frontend-02",
+   "t": "web",
+   "topics": [
+    "web"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more"
+   },
+   "q": "In an Angular 22 component, `ngOnInit()` runs `this.http.get('/api/history');` but the browser's Network tab shows no request at all. What is the most likely reason?",
+   "o": [
+    "HttpClient was never provided, so the call failed silently",
+    "Nothing subscribes to the Observable, and HttpClient sends no request until something does",
+    "Zoneless change detection blocks HTTP calls made in `ngOnInit`",
+    "The fetch backend cannot send GET requests, so `withXhr()` is needed"
+   ],
+   "a": [
+    1
+   ],
+   "e": "HttpClient produces cold Observables: no request happens until the Observable is subscribed, for example with `.subscribe(...)` or the `async` pipe. Since Angular 21, HttpClient can be injected by default, and it uses `fetch`.",
+   "w": [
+    "Since Angular 21 HttpClient is available for injection by default, and a missing provider throws an error rather than failing silently.",
+    "",
+    "Zoneless change detection decides when views update; it does not block requests.",
+    "The default fetch backend sends any method; `withXhr()` only switches to XMLHttpRequest."
+   ],
+   "s": "https://angular.dev/guide/http/making-requests",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-frontend-02"
+   ]
+  },
+  {
+   "id": "ginf-frontend-03",
+   "t": "web",
+   "topics": [
+    "web"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more"
+   },
+   "q": "An Angular 22 app uses the default zoneless change detection. A component appends streamed text to a plain field, `this.answer += text`, inside an `async` loop that a button click starts. The text shows up only when the user clicks again. What fixes it?",
+   "o": [
+    "Wrap each update in `setTimeout`",
+    "Show the text with `innerHTML` instead of `{{ answer }}`",
+    "Call `fetch` again after each chunk",
+    "Make `answer` a signal and call `this.answer.update(a => a + text)`"
+   ],
+   "a": [
+    3
+   ],
+   "e": "In a zoneless app Angular checks the view after notifications such as a change to a signal that the template reads, or a template event handler running. A plain field changed later, after an `await`, sends no notification; a signal does.",
+   "w": [
+    "A timer is not one of the notifications that start change detection in a zoneless app.",
+    "`innerHTML` does not change when Angular checks the view, and it opens a path for cross-site scripting.",
+    "Another request does not tell Angular that a field changed.",
+    ""
+   ],
+   "s": "https://angular.dev/guide/zoneless",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-frontend-03"
+   ]
+  },
+  {
+   "id": "ginf-frontend-04",
+   "t": "web",
+   "topics": [
+    "web",
+    "webbase"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "support"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more",
+    "support": "less"
+   },
+   "q": "Your Node.js 24 backend reads `process.env.MODEL_API_KEY`. The key is in a `.env` file next to `server.js`, yet the value is `undefined` when you start the server with `node server.js`. Why?",
+   "o": [
+    "Node.js reads `.env` only when you start it with `--env-file=.env` (or `--env-file-if-exists`), or when your code loads the file",
+    "`process.env` works only in CommonJS files",
+    "Environment variable names must be lowercase",
+    "Node.js reads `.env` only in production mode"
+   ],
+   "a": [
+    0
+   ],
+   "e": "`--env-file` loads variables from a file into `process.env`; since Node.js 24.10 and 22.21 the flag is no longer experimental. Without it, Node.js does not read the file. A variable already set in the environment wins over the file.",
+   "w": [
+    "",
+    "`process.env` exists in ES modules and CommonJS alike.",
+    "Names are case-sensitive on Linux and macOS, and uppercase names work.",
+    "Node.js has no production mode that loads `.env`."
+   ],
+   "s": "https://nodejs.org/api/cli.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-frontend-04"
+   ]
+  },
+  {
+   "id": "ginf-frontend-05",
+   "t": "web",
+   "topics": [
+    "web"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more"
+   },
+   "q": "During development the Angular app runs with `ng serve` at `http://localhost:4200`, and the Node.js API at `http://localhost:3000`. Calls to the API fail with a CORS error in the console. What is the simplest fix for development?",
+   "o": [
+    "Turn off CORS checks in your browser",
+    "Put the model key in the Angular app, so it can call the model directly",
+    "Add `src/proxy.conf.json` that forwards `/api/**` to `http://localhost:3000`, set it as `proxyConfig` for `ng serve`, and call `/api/ask` with a relative URL",
+    "Start the API on port 4200 as well, while `ng serve` is running"
+   ],
+   "a": [
+    2
+   ],
+   "e": "The Angular CLI dev server can proxy requests: a proxy file maps `/api/**` to the backend, `proxyConfig` points the serve target at it, and `ng serve` must restart to pick up changes. The browser then talks to one origin, so CORS never applies.",
+   "w": [
+    "That hides the problem on your machine only, and it weakens the browser's protection.",
+    "That sends the key to every user's browser.",
+    "",
+    "Two programs cannot listen on the same port at once."
+   ],
+   "s": "https://angular.dev/tools/cli/serve",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-frontend-05"
+   ]
+  },
+  {
    "id": "ginf-otel-01",
    "t": "obs",
    "topics": [
@@ -228,6 +414,229 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    ]
   },
   {
+   "id": "ginf-proxy-01",
+   "t": "web",
+   "topics": [
+    "web",
+    "webbase"
+   ],
+   "roles": [
+    "support",
+    "analyst"
+   ],
+   "imp": {
+    "support": "more",
+    "analyst": "more"
+   },
+   "q": "A tester set the iPhone's Wi-Fi proxy to Charles and installed the Charles certificate from `chls.pro/ssl`. Now every HTTPS page in Safari shows a certificate warning, and the app's calls fail. What step is missing?",
+   "o": [
+    "Turn on full trust for the Charles root in Settings, General, About, Certificate Trust Settings",
+    "Change the proxy port from 8888 to 443, so HTTPS goes through",
+    "Turn off SSL proxying in Charles, because iOS can't use it",
+    "Install the certificate again from another computer's Charles"
+   ],
+   "a": [
+    0
+   ],
+   "e": "Apple says a certificate installed with a profile isn't trusted for SSL until you turn on full trust under Certificate Trust Settings. Charles's steps for iOS end with the same switch.",
+   "w": [
+    "",
+    "The port is where Charles listens, and HTTPS already goes through it; changing it does nothing for trust.",
+    "SSL proxying works on iOS once the root is trusted; turning it off only hides the bodies.",
+    "Each Charles installation makes its own root, so another computer's certificate wouldn't match this Charles."
+   ],
+   "s": "https://support.apple.com/en-us/102390",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-proxy-01"
+   ]
+  },
+  {
+   "id": "ginf-proxy-02",
+   "t": "web",
+   "topics": [
+    "web",
+    "webbase"
+   ],
+   "roles": [
+    "support",
+    "analyst"
+   ],
+   "imp": {
+    "support": "more",
+    "analyst": "more"
+   },
+   "q": "Your team's Android app shows decrypted HTTPS in Charles when you run the debug build. The release build on the same phone fails every call to the same API host while Charles is on. Nothing else changed. Why?",
+   "o": [
+    "The release build's host is missing from the SSL Proxying list",
+    "`debug-overrides` apply only when the app is debuggable, so the release build trusts only system certificates and refuses the Charles root",
+    "Release builds can't use a Wi-Fi proxy",
+    "The Charles root expired between the two runs"
+   ],
+   "a": [
+    1
+   ],
+   "e": "Android's network security config ignores `debug-overrides` when `android:debuggable` is false. Apps that target Android 7.0 (API level 24) or higher trust only the pre-installed system certificates by default, so the release build rejects the certificate Charles signed.",
+   "w": [
+    "The list is about hosts, not builds, and both builds call the same host.",
+    "",
+    "Both builds use the phone's proxy setting; the release build reaches Charles and then rejects its certificate.",
+    "The debug build trusts the same root at the same time, so the root is fine."
+   ],
+   "s": "https://developer.android.com/privacy-and-security/security-config",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-proxy-02"
+   ]
+  },
+  {
+   "id": "ginf-proxy-03",
+   "t": "webbase",
+   "topics": [
+    "webbase",
+    "web"
+   ],
+   "roles": [
+    "support",
+    "analyst"
+   ],
+   "imp": {
+    "support": "more",
+    "analyst": "less"
+   },
+   "q": "A creative runs in a cross-origin iframe on a publisher's page. In Chrome's Console, `document.title` returns the publisher's title, not the creative's. How do you run code inside the creative's frame?",
+   "o": [
+    "Type `window.parent.document` in the Console",
+    "Read `iframe.contentWindow.document` from the main page",
+    "Pick the iframe in the Console's JavaScript context drop-down, which starts at `top`",
+    "Turn on Preserve log, so the Console keeps the frame's messages"
+   ],
+   "a": [
+    2
+   ],
+   "e": "Chrome's Console runs code in the context chosen in its JavaScript context drop-down, which is `top`, the main document, by default. Choosing the ad's browsing context lets you inspect and change its DOM. From the main page itself, the same-origin policy gives only very limited access to a cross-origin frame.",
+   "w": [
+    "`window.parent` points up from a frame; in the main page it is the main page itself.",
+    "The same-origin policy blocks reading a cross-origin frame's document from the parent.",
+    "",
+    "Preserve log keeps messages across page loads; it does not change where your code runs."
+   ],
+   "s": "https://developer.chrome.com/docs/devtools/console/reference",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-proxy-03"
+   ]
+  },
+  {
+   "id": "ginf-proxy-04",
+   "t": "websec",
+   "topics": [
+    "websec",
+    "webbase"
+   ],
+   "roles": [
+    "support",
+    "solutions"
+   ],
+   "imp": {
+    "support": "more",
+    "solutions": "less"
+   },
+   "q": "After a security review, a merchant's checkout sends the header below. The Spreedly script loads, but the card number and CVV fields are blank boxes, and the Console reports a CSP violation. What fixes it?",
+   "x": "Content-Security-Policy: script-src 'self' https://*.spreedly.com/; frame-src 'self'",
+   "o": [
+    "Add `frame-ancestors https://*.spreedly.com/` to the checkout page",
+    "Remove `'self'` from `script-src`",
+    "Ask Spreedly to send `X-Frame-Options: deny` on its frames",
+    "Add `https://*.spreedly.com/` to `frame-src`, so the page may load Spreedly's iframes"
+   ],
+   "a": [
+    3
+   ],
+   "e": "`frame-src` lists the sources a page may load iframes from, and an iframe from anywhere else is blocked. The header allows Spreedly's script but only the page's own origin for frames. Spreedly asks merchants to include `https://*.spreedly.com/` as a valid domain for its iFrame.",
+   "w": [
+    "`frame-ancestors` says who may embed the checkout page, not what the page may embed.",
+    "The script already loads; removing `'self'` would block the merchant's own scripts.",
+    "That header would forbid framing Spreedly's pages at all.",
+    ""
+   ],
+   "s": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-src",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-proxy-04"
+   ]
+  },
+  {
+   "id": "ginf-proxy-05",
+   "t": "api",
+   "topics": [
+    "api",
+    "web"
+   ],
+   "roles": [
+    "support",
+    "solutions"
+   ],
+   "imp": {
+    "support": "more",
+    "solutions": "less"
+   },
+   "q": "A merchant says every payment through one gateway has failed since 9:00, for every card, right after they rotated that gateway's API credentials. Another gateway in the same Spreedly account works. What do you check first?",
+   "o": [
+    "Ask buyers to try another card, because issuers are declining",
+    "One failed transaction's transcript: a gateway reply about authentication or the merchant account points to the new credentials",
+    "Retry each failed payment on the same gateway until it goes through",
+    "Spreedly's rate limit, because many calls failed at once"
+   ],
+   "a": [
+    1
+   ],
+   "e": "Spreedly's troubleshooting guide says production issues are almost always about required credentials, and that the best way to debug is the transcript of what Spreedly exchanged with the gateway. It is scrubbed of sensitive data, so you can attach it for the gateway's support. Every card failing on one gateway right after a credential change is a setup error, not a decline.",
+   "w": [
+    "Declines differ by card and bank; here every card fails on one gateway only, right after a change.",
+    "",
+    "A setup error fails the same way on every retry.",
+    "Nothing points to a rate limit; the failures began with the credential change, on one gateway."
+   ],
+   "s": "https://developer.spreedly.com/docs/troubleshooting",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-proxy-05"
+   ]
+  },
+  {
+   "id": "ginf-proxy-06",
+   "t": "web",
+   "topics": [
+    "web",
+    "webbase"
+   ],
+   "roles": [
+    "analyst",
+    "support"
+   ],
+   "imp": {
+    "analyst": "more",
+    "support": "more"
+   },
+   "q": "Testers say the app's video ads time out only on slow cellular networks. You are in the office on fast Wi-Fi, with the phone already going through Charles. How do you reproduce it?",
+   "o": [
+    "Map Local the ad response to a saved file",
+    "Set a breakpoint on every ad request and wait before pressing Execute",
+    "Turn on throttling with a low bandwidth and a high latency",
+    "Add a Rewrite rule that puts a `Retry-After` header on the responses"
+   ],
+   "a": [
+    2
+   ],
+   "e": "Charles can set the bandwidth to any number of bytes a second and the latency to any number of milliseconds, so fast Wi-Fi behaves like a weak network for everything that passes through it.",
+   "w": [
+    "Map Local answers from a local file, so the delay goes away instead of growing.",
+    "A breakpoint holds requests one at a time by hand; it doesn't make the whole connection slow.",
+    "",
+    "Rewrite changes content, not speed, and the player may ignore that header."
+   ],
+   "s": "https://www.charlesproxy.com/documentation/proxying/throttling/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-proxy-06"
+   ]
+  },
+  {
    "id": "ginf-cloudcost-01",
    "t": "aws-core",
    "topics": [
@@ -445,6 +854,198 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "s": "https://docs.aws.amazon.com/cur/latest/userguide/example-split-cost-allocation-data.html",
    "from": [
     "gaps-infra-2026-12-23:ginf-cloudcost-06"
+   ]
+  },
+  {
+   "id": "ginf-objstore-01",
+   "t": "aws-core",
+   "topics": [
+    "aws-core",
+    "web"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "less",
+    "support": "less"
+   },
+   "q": "A customer points boto3 at Backblaze B2 for the first time. Every call fails with an authorization error, while the same code still works on Amazon S3. They copied the keys of the B2 account's master application key. What do you tell them?",
+   "o": [
+    "Switch to path-style addressing, because B2 refuses the bucket in the host name.",
+    "Sign with Signature Version 2, because B2 does not accept SigV4.",
+    "Create an application key in B2 and use its key ID and key, because the master application key does not work with the S3-compatible API.",
+    "Set the region to `us-east-1`, because B2 accepts no other region."
+   ],
+   "a": [
+    2
+   ],
+   "e": "Backblaze: the master application key is not supported in the S3-compatible API; create an application key, whose key ID is the access key ID and whose key is the secret. Limit it to the bucket the app needs.",
+   "w": [
+    "B2 accepts the bucket both in the host name and in the path.",
+    "It is the other way round: B2 supports only v4 signatures.",
+    "",
+    "Backblaze's own guides set the region from the endpoint, such as `us-west-004`."
+   ],
+   "s": "https://www.backblaze.com/docs/cloud-storage-s3-compatible-app-keys",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-objstore-01"
+   ]
+  },
+  {
+   "id": "ginf-objstore-02",
+   "t": "aws-core",
+   "topics": [
+    "aws-core",
+    "python"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "more",
+    "support": "less"
+   },
+   "q": "After a routine upgrade of boto3 from a 1.35 release to a 1.36 release, uploads from a data pipeline to an older S3-compatible store in the company's data center fail with a 400 error that names a checksum header. Uploads to Amazon S3 from the same code still work. What is the best fix?",
+   "o": [
+    "Set `request_checksum_calculation` and `response_checksum_validation` to `when_required` for that store's profile, and plan the store's upgrade.",
+    "Pin boto3 at the 1.35 release for good, so the pipeline never sends new headers.",
+    "Turn on path-style addressing for the store.",
+    "Switch the client to Signature Version 2."
+   ],
+   "a": [
+    0
+   ],
+   "e": "boto3 1.36.0 made checksums on uploads and checks on downloads the default. AWS documents `WHEN_REQUIRED` as the way to add a checksum only when the operation requires one, and the boto3 announcement warned that third-party services may lag behind new defaults.",
+   "w": [
+    "",
+    "Pinning works today but freezes security fixes; the setting keeps the new SDK and turns off only the optional checksums.",
+    "Addressing style decides where the bucket name goes, not which headers are sent.",
+    "boto3 lists Signature Version 2 for S3 as deprecated, and the error names a checksum header, not the signature."
+   ],
+   "s": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-dataintegrity.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-objstore-02"
+   ]
+  },
+  {
+   "id": "ginf-objstore-03",
+   "t": "aws-core",
+   "topics": [
+    "aws-core"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "less",
+    "support": "less"
+   },
+   "q": "A media customer stores 100 TB, and its viewers download about 300 TB a month. They compare storage providers only by the price per terabyte stored. What do you point out first?",
+   "o": [
+    "Storage price is the whole bill for object storage; requests and downloads are free everywhere.",
+    "They should move to MinIO, which costs nothing.",
+    "They should choose the provider with the most regions.",
+    "Many services bill downloads (egress) and requests separately, and here downloads are three times the data stored, so compare the whole monthly bill."
+   ],
+   "a": [
+    3
+   ],
+   "e": "Amazon S3 bills storage, requests and data sent out to the internet, and Cloudflare R2 bills nothing for egress. With 300 TB going out a month, egress can decide the choice; Cloud cost: allocation, commitments and egress works out a B2 against S3 bill.",
+   "w": [
+    "Amazon S3 bills requests and data out to the internet as well as storage.",
+    "MinIO moves the cost to your own servers, drives, power and staff, and it is not free to run.",
+    "The number of regions does not change this bill; the download volume does.",
+    ""
+   ],
+   "s": "https://aws.amazon.com/s3/pricing/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-objstore-03"
+   ]
+  },
+  {
+   "id": "ginf-objstore-04",
+   "t": "aws-core",
+   "topics": [
+    "aws-core",
+    "storage"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "less"
+   },
+   "q": "In December 2026 a team plans MinIO on premises for sensitive data. Their draft says: 16 drives, parity EC:2 for more space, and the latest prebuilt binary from the old release page. What is the biggest problem?",
+   "o": [
+    "MinIO cannot put 16 drives in one erasure set.",
+    "Both choices: MinIO's AIStor docs require parity EC:3 or higher in production, and the community edition is now source only, with the old prebuilt binaries no longer updated.",
+    "MinIO does not speak the S3 API, so their tools will not work.",
+    "Erasure coding needs exactly half of the drives as parity."
+   ],
+   "a": [
+    1
+   ],
+   "e": "MinIO's erasure coding docs, now written for AIStor, say production deployments must use EC:3 or higher. The README says the community edition is distributed as source code only and the legacy binaries will not receive updates; the repository was archived on April 25, 2026.",
+   "w": [
+    "Erasure sets hold 2 to 16 drives by default, so 16 is fine.",
+    "",
+    "MinIO is S3 API compatible.",
+    "Parity can be set anywhere from 0 to half of the erasure set."
+   ],
+   "s": "https://docs.min.io/aistor/operations/core-concepts/erasure-coding/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-objstore-04"
+   ]
+  },
+  {
+   "id": "ginf-objstore-05",
+   "t": "aws-core",
+   "topics": [
+    "aws-core",
+    "web"
+   ],
+   "roles": [
+    "solutions",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "more",
+    "support": "less"
+   },
+   "q": "A customer's backup tool uses virtual-hosted-style URLs, and its bucket names have dots, such as `logs.example.com`. HTTPS calls fail with a certificate error. What fixes it with the least work?",
+   "o": [
+    "Rename every bucket to remove the dots.",
+    "Turn off certificate checks in the tool.",
+    "Switch the tool to path-style addressing, so the bucket goes in the path and the host name matches the certificate.",
+    "Sign the requests with Signature Version 4A."
+   ],
+   "a": [
+    2
+   ],
+   "e": "A wildcard TLS certificate matches only bucket names without dots in a virtual-hosted host name. Path style keeps one fixed host name, such as `s3.us-west-004.backblazeb2.com`, and puts the bucket in the path; boto3 calls the setting `addressing_style`.",
+   "w": [
+    "It works, but it means copying all the data to new buckets; path style fixes it in the configuration.",
+    "Turning off certificate checks opens the traffic to interception.",
+    "",
+    "SigV4A changes how requests are signed, not which host name the certificate must match."
+   ],
+   "s": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-objstore-05"
    ]
   },
   {

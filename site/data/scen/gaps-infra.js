@@ -2,6 +2,45 @@
 // Original items written from the source in src.
 window.SCEN = (window.SCEN || []).concat([
   {
+   "id": "ginf-frontend-s1",
+   "type": "debug",
+   "roles": [
+    "data-ai",
+    "solutions"
+   ],
+   "topics": [
+    "web",
+    "webbase"
+   ],
+   "title": "Streamed answers that stop with a SyntaxError",
+   "area": "Web apps",
+   "scenario": "Your chat page streams answers from your own backend. On your laptop it always works. In staging, behind a proxy, some answers stop after a few words, and the console shows a `SyntaxError`. You run the page's reader in a Node.js test and feed it one event split across two chunks, the way a network can deliver it.",
+   "exhibit": "const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();\nwhile (true) {\n  const { done, value } = await reader.read();\n  if (done) break;\n  for (const line of value.split(\"\\n\")) {\n    if (line.startsWith(\"data: \")) answer += JSON.parse(line.slice(6)).text;\n  }\n}\n\n$ node naive-test.mjs        # chunk 1: data: {\"text\":\"Hel    chunk 2: lo\"}\nSyntaxError: Unterminated string in JSON at position 12\nanswer so far: \"\"",
+   "options": [
+    {
+     "t": "The proxy rewrites the JSON, so the server must send `Content-Type: application/json`",
+     "why": "Wrong. The bytes arrive intact, only split at a different place. Server-sent events use `text/event-stream`, and the test fails the same way with no proxy at all."
+    },
+    {
+     "t": "The reader treats each chunk as whole lines. Keep a buffer and parse an event only after the blank line that ends it",
+     "why": "Right. A read returns whatever bytes have arrived, so one event can span two chunks. Buffering until the blank line, as the event stream format defines, fixes it; the tested `sse.js` does exactly this."
+    },
+    {
+     "t": "`TextDecoderStream` corrupts characters, so decode each chunk with a new `TextDecoder`",
+     "why": "Wrong. The streaming decoder is the safe choice: it keeps a multi-byte character that is split across chunks. The bug is in the line splitting."
+    },
+    {
+     "t": "Use `await res.json()` instead of the reader",
+     "why": "Wrong. That waits for the whole body, and the body is a series of events, not one JSON document, so parsing it fails too."
+    }
+   ],
+   "a": 1,
+   "src": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-frontend-s1"
+   ]
+  },
+  {
    "id": "ginf-otel-s1",
    "type": "debug",
    "roles": [
@@ -80,6 +119,83 @@ window.SCEN = (window.SCEN || []).concat([
    ]
   },
   {
+   "id": "ginf-proxy-s1",
+   "type": "debug",
+   "roles": [
+    "support",
+    "solutions"
+   ],
+   "topics": [
+    "websec",
+    "web"
+   ],
+   "title": "Card fields work on staging, blank in production",
+   "area": "Payments and the browser",
+   "scenario": "A merchant moved its checkout from staging to production on Friday. On staging the Spreedly card number and CVV fields appear and payments work. In production the two boxes stay empty and the Pay button never turns on. The web team added stricter security headers to production the same week.",
+   "exhibit": "Production checkout, response header\n  content-security-policy: default-src 'self'; script-src 'self' https://*.spreedly.com/; frame-src 'self'\n\nStaging checkout, response headers\n  (no content-security-policy header)\n\nConsole (production): one Content Security Policy violation, directive frame-src\nNetwork (production): the Spreedly script loads with status 200",
+   "options": [
+    {
+     "t": "The environment key is wrong in production.",
+     "why": "Wrong. A bad key makes Spreedly report an error such as `errors.invalid_environment_key_parameter`; it does not make the browser refuse the frames, and the Console names `frame-src`."
+    },
+    {
+     "t": "`frame-src 'self'` blocks Spreedly's iframes. Add `https://*.spreedly.com/` to `frame-src`.",
+     "why": "Right. `frame-src` lists where the page may load iframes from, and Spreedly asks you to allow `https://*.spreedly.com/` for its iFrame. The script loads because `script-src` allows it, but its frames are refused, so `ready` never fires and Pay stays off."
+    },
+    {
+     "t": "Spreedly's own `frame-ancestors` forbids embedding in production.",
+     "why": "Wrong. That would be a header on Spreedly's frame pages and would block staging too; the violation is in the merchant's own `frame-src`."
+    },
+    {
+     "t": "The legacy iFrame has reached end of life.",
+     "why": "Wrong. As of December 2026 the legacy iFrame is deprecated (since October 31, 2026), with end of life on December 31, 2028, and staging runs the same code."
+    }
+   ],
+   "a": 1,
+   "src": "https://developer.spreedly.com/docs/iframe-payment-form",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-proxy-s1"
+   ]
+  },
+  {
+   "id": "ginf-proxy-s2",
+   "type": "mc",
+   "roles": [
+    "analyst",
+    "support"
+   ],
+   "topics": [
+    "web",
+    "webbase"
+   ],
+   "title": "Charles shows the analytics calls, but not what is in them",
+   "area": "Mobile testing",
+   "scenario": "You must confirm on an iPhone app that the `purchase` analytics event fires once, with `value` and `currency`. The Charles root is installed and fully trusted, and Safari pages on `www.example.com` decrypt fine, because you added that host to SSL Proxying earlier. The app's calls to `collect.example-analytics.com` appear in Charles, but you can't read their bodies.",
+   "options": [
+    {
+     "t": "Turn off trust for the Charles root and install it again.",
+     "why": "Wrong. Trust already works: Safari's traffic decrypts. A new certificate changes nothing for a host Charles isn't decrypting."
+    },
+    {
+     "t": "Serve the analytics host from a local file with Map Local.",
+     "why": "Wrong. Map Local replaces the server's answer; it doesn't show you what the app sent, which is what you must check."
+    },
+    {
+     "t": "Add `collect.example-analytics.com` to the SSL Proxying list and repeat the purchase.",
+     "why": "Right. Charles decrypts only the hosts you list and forwards the rest unread. Once the host is listed, the request bodies show the event name, its parameters and how often it fires."
+    },
+    {
+     "t": "Ask the developers for a build without certificate pinning.",
+     "why": "Wrong. A pinned app would refuse Charles's certificate and its calls would fail; here they go through, just undecrypted."
+    }
+   ],
+   "a": 2,
+   "src": "https://www.charlesproxy.com/documentation/proxying/ssl-proxying/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-proxy-s2"
+   ]
+  },
+  {
    "id": "ginf-cloudcost-s1",
    "type": "mc",
    "roles": [
@@ -150,6 +266,84 @@ window.SCEN = (window.SCEN || []).concat([
    "src": "https://docs.aws.amazon.com/cur/latest/userguide/example-split-cost-allocation-data.html",
    "from": [
     "gaps-infra-2026-12-23:ginf-cloudcost-s2"
+   ]
+  },
+  {
+   "id": "ginf-objstore-s1",
+   "type": "debug",
+   "roles": [
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "topics": [
+    "aws-core",
+    "python"
+   ],
+   "title": "One upload fails after the move to B2",
+   "area": "Object storage",
+   "scenario": "A customer moved a script from Amazon S3 to Backblaze B2. They set the endpoint, the region and an application key. Listing and most uploads work, but one kind of upload raises `ClientError`. What is the cause?",
+   "exhibit": "s3 = boto3.client(\"s3\",\n                  endpoint_url=\"https://s3.us-west-004.backblazeb2.com\",\n                  region_name=\"us-west-004\")\ns3.list_objects_v2(Bucket=\"nightly-export\")                        # works\ns3.put_object(Bucket=\"nightly-export\", Key=\"a.csv\", Body=b\"x\")     # works\ns3.put_object(Bucket=\"nightly-export\", Key=\"b.csv\", Body=b\"x\",\n              Tagging=\"team=data\")                                # ClientError",
+   "options": [
+    {
+     "t": "The key is the account's master application key.",
+     "why": "Wrong. The master key fails every S3 call on B2, and here the other calls work."
+    },
+    {
+     "t": "The region in the signature is wrong.",
+     "why": "Wrong. The other calls are signed the same way and succeed."
+    },
+    {
+     "t": "B2 rejects the `x-amz-tagging` header that `Tagging=` sends, because it does not support object tagging. Drop the tag and put the label in the key prefix.",
+     "why": "Right. Backblaze documents that the x-amz-tagging header is rejected on Put Object and Copy Object."
+    },
+    {
+     "t": "B2 needs path-style addressing.",
+     "why": "Wrong. B2 accepts both styles, and the other calls work with the same client."
+    }
+   ],
+   "a": 2,
+   "src": "https://www.backblaze.com/docs/cloud-storage-s3-compatible-api",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-objstore-s1"
+   ]
+  },
+  {
+   "id": "ginf-objstore-s2",
+   "type": "mc",
+   "roles": [
+    "data-ai",
+    "solutions"
+   ],
+   "topics": [
+    "aws-core",
+    "pipelines"
+   ],
+   "title": "Sensitive raw data on site, aggregates in the cloud",
+   "area": "Object storage",
+   "scenario": "A data team must keep raw viewer logs that contain personal data in the company's own data centers. Analysts in AWS need daily aggregates without personal data. The pipeline code already uses boto3. Which design fits?",
+   "options": [
+    {
+     "t": "Put everything in Amazon S3 and limit who can read the raw data with IAM.",
+     "why": "Wrong. IAM controls who reads the data, not where it lives, and the rule says the raw logs stay on site."
+    },
+    {
+     "t": "Keep the raw logs in MinIO on premises and send only the daily aggregates to Amazon S3. The same boto3 code serves both, with a different `endpoint_url` and keys.",
+     "why": "Right. MinIO speaks the S3 API, so one code path writes to both stores, and only data without personal details leaves the site."
+    },
+    {
+     "t": "Copy the raw logs to both MinIO and Amazon S3, so analysts can choose.",
+     "why": "Wrong. A copy in S3 breaks the rule that raw data stays on site."
+    },
+    {
+     "t": "Use Cloudflare R2 for the raw logs, because it has no egress fees.",
+     "why": "Wrong. R2 is a cloud service outside the data centers; its price does not change where the data lives."
+    }
+   ],
+   "a": 1,
+   "src": "https://github.com/minio/minio",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-objstore-s2"
    ]
   },
   {

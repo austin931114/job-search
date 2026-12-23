@@ -780,6 +780,16 @@ Not checked: the report's M.C. Dean Army Corps contract (2025-07-08), Woolpert's
 
 Checked 76, wrong or outdated 11, fixed 11, left 1 (note 41 section 1, line 29, still says "federal rules Can skip"; the brief keeps industry-level tags for the coordinator).
 
+## Later checks (December 23, 2026)
+
+Raised by the employer card reviews after this review ended.
+
+| Claim | Where | Source | Verdict | Fix |
+|---|---|---|---|---|
+| Study pages give how many times the owner applied ("Vultr (2 applications)", "11 employers and 14 applications", "Affirm (2)") | Guide industry-dc, -fin, -gov, -health, -ad, -build (10 places) | Not a fact question: a study page should not count the owner's applications | Removed | Now employer counts only; note 41 and the report keep the counts as the evidence record |
+| The `ad_stagwell` source lacks its filing date | Guide ad sources; adtech note, sources table | EDGAR index for accession 0000876883-26-000033: Form 10-Q, filing date 2026-10-29, period 2026-09-30; the 10-Q says the purchase closed October 23, 2026 | Site already right (fixed earlier in this review); the adtech note still said "filing date not shown" | Adtech note now gives 2026-10-29 |
+| Navy Federal's consent order ended July 1, 2025, not June 30 | Guide fin-new row; source `fin_nfcu_order`; note 41 section 7 | The termination order reads "terminated this 30 day of June, 2025" in the signer's hand; its docket stamp says "Filed 07/01/2025"; the CFPB's enforcement page says July 1, 2025 | June 30 is right (the order's own date); July 1 is the filing date | Kept June 30; the source title now says "signed June 30, 2025 and filed July 1, 2025", in the guide and note 41 |
+
 ## Left for later
 
 - **Outside the industry material, found by the page checks.** On `guide.html?role=support`, three links point to sections the support role does not include: "Fault diagnosis" (`#dct-diag`) in the IT support section `it-pc`, "Safety and procedure" (`#dct-safe`) in `it-tickets`, and "Batch and streaming: Spark, Kafka, and Flink" (`#dai-strm`) in `sup-ch-spark` and `sup-bd`. `check-data.js` lists 124 files not yet in `data/files.js` (the employer cards and `data/plans.js`). Both are other sessions' files and were not changed.
@@ -791,4 +801,4 @@ Checked 76, wrong or outdated 11, fixed 11, left 1 (note 41 section 1, line 29, 
 ## For the owner
 
 - **Spreedly's gateway count.** Its own pages say 120-plus, 140-plus and 150-plus. The guide says "more than 140", the one figure every page supports. Say a different one only if the interviewer uses it.
-- **The hiring guide and residency.** `site/data/interview/hire-*.js`, written by another session, mostly gives general answers for citizens, green card holders and people on visas, but a few lines speak to the reader as a green card holder (for example "HR asks for a new green card when yours expires"). Whether that tells readers of the public repository the owner's status is the owner's call; nothing was changed there.
+- **Work status lines in the hiring guide.** `site/data/interview/hire-*.js`, written by another session, mostly gives general answers, but a few lines speak to the reader as having one particular work status. Whether to make them general is the owner's call; nothing was changed there.
