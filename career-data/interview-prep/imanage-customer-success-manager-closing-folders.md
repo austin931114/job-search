@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 interviews; stages: phone 29%, one on one 21%, group panel 12%, skills test 11%, presentation 9% (as of 2026-12-15; [6]). A 2026 support hire took 4 weeks, and slow or missing updates are a repeated complaint ([6], [7], [9]); Comparably's snippet says 2 rounds on average and a reply in 1 to 2 weeks ([12]) [candidate reports only].
+Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 interviews; stages: phone 29%, one on one 21%, group panel 12%, skills test 11%, presentation 9% (as of 2026-12-15; [6]) [candidate reports only]. A 2026 support hire took 4 weeks, and slow or missing updates are a repeated complaint ([6], [7], [9]); Comparably's snippet says 2 rounds on average and a reply in 1 to 2 weeks ([12]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -43,7 +43,7 @@ Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 in
 - What they probe: Glassdoor's summary of all iManage reviews says non-engineering roles focus on scenarios, experience and culture fit (as of 2026-12-23; [7]) [candidate reports only].
 - Likely questions [inferred from JD]: "What Pacific hours can you cover from Virginia?"; "Why customer success, and why legal technology?"; "Can you travel 4 to 5 times a year?" ([1]). Follow-up depth: not reported.
 - Pay: posted $90,000 to $125,000; if asked, $110,000 sits inside it (as of 2026-12-23; [1], [3]).
-- Your angle: one minute on client work, executive presentations and the legal-document AI.
+- Your angle: one minute on client work and the legal-document AI.
 
 ### Hiring manager (More important)
 - What they probe [inferred from JD]: a client relationship you built, raising adoption at a law firm, handing expansion to Sales. The team's 2025 manager posting named adoption, retention, renewal and expansion, with account plans and business reviews that show return on investment (as of 2025-12-23; [21]).
@@ -52,7 +52,7 @@ Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 in
   - "How would you roll out Closing Folders to a new practice group?" Likely follow-ups: only paralegals use it and the partners never log in; how you prove value to the firm's innovation or knowledge management lead.
   - "Usage at one firm dropped after the champion left. What do you do?"
   - "How do you find expansion and hand it to Sales without hurting the relationship?"
-- Follow-up depth: not reported. Prepare the second step of each answer: the number you track, and your move if it has not changed in 30 days.
+- Follow-up depth: not reported. Prepare the second step: the number you track, and your move if it has not changed in 30 days.
 - Stories: [Reporting] KPI dashboards for Aden; [Leadership] Technical lead and product owner at Proptimal.
 
 ### Team or panel, department head, and a possible training sample (More important)
@@ -113,10 +113,10 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - Customer success or adoption role (required; partial, [3]): "In consulting and solution engineering I learned the goal, removed what blocked it, and showed the result in numbers."
-- Training from C-suite to IT (required; partial): "I present to executives. For training I start with one workflow and one champion per group, then check usage."
-- Expansion for Sales (core duty; missing): "I have not sold. I would find expansion in usage data and hand it to the account executive with the evidence."
-- Law firm work, JD or paralegal (preferred; partial): your legal-document AI is real; do not call it law firm work.
-- Pacific hours (required; partial): offer the fixed window you will keep.
+- Training from C-suite to IT (required; partial, [3]): "I present to executives. For training I start with one workflow and one champion per group, then check usage."
+- Expansion for Sales (core duty; missing, [3]): "I have not sold. I would find expansion in usage data and hand it to the account executive with the evidence."
+- Law firm work, JD or paralegal (preferred; partial, [3]): your legal-document AI is real, but not law firm work.
+- Pacific hours (required; partial, [3]): offer the fixed window you will keep.
 
 ## Sources (Can skip)
 

@@ -2,7 +2,7 @@
 
 **URL:** https://job-boards.greenhouse.io/torcrobotics/jobs/8924000002
 **Legitimacy:** High Confidence
-**Report:** [82](../reports/083-torc-robotics-2026-12-22.md)
+**Report:** [083](../reports/083-torc-robotics-2026-12-22.md)
 **Tracker:** #83, score 4.0/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([24])
 **Researched:** 2026-12-23
 **Sources:** 11 to 15 Glassdoor reviews (all search summaries, 2018 to 2026; some may repeat one review; none for Enterprise IT), 0 Blind posts (searched: the interview page has 6 posts and no interview content), 0 Reddit threads (searched; not reachable), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Torc Robotics 面经": only English Glassdoor results), 0 other candidate reports, 10 employer pages, 12 news and other, including the regulations behind the export point (11 to 15 candidate reports in all, 3 to 5 of them from 2025 or 2026); plus 5 repository files. Indeed showed no results; a third-party guide (Dataford) was seen and not used.

@@ -407,7 +407,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A line has 4 stations and a cycle time of 60 seconds. The work content is 210 seconds. What is the balance efficiency?",
     "o": [
       "87.5%",
-      "71.4%",
+      "70.0%",
       "114%",
       "28.6%"
     ],
@@ -417,7 +417,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Balance efficiency = work content ÷ (stations × cycle time) = 210 ÷ (4 × 60) = 210 ÷ 240 = 87.5%. The other 30 seconds of each cycle are idle.",
     "w": [
       "",
-      "That divides by 5 stations: 210 ÷ 300.",
+      "That divides by 5 stations: 210 ÷ 300 = 70%.",
       "That divides the other way, 240 ÷ 210; efficiency cannot pass 100%.",
       "That divides one cycle time by the work content, 60 ÷ 210. Use work ÷ (stations × cycle time)."
     ],

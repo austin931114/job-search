@@ -124,7 +124,7 @@
       imp: "more",
       title: "The recruiter call",
       terms: ["recruiter-screen", "on-target-earnings"],
-      see: "support#t-y-why support#t-y-resume",
+      see: "support#t-y-why support#t-y-resume hire#t-screen hire#t-intro",
       what: "This is a call of about 30 minutes with someone who is often not an engineer. They check pay, place and dates, and they write down what you say. The hiring manager then reads those notes.",
       table: {
         head: ["They need to write down", "So give them"],
@@ -137,7 +137,8 @@
         ]
       },
       more: ["**Why this tag.** It is the most common round in the reports, in 56 of 76. [[tally]] GitLab and Databricks both print 30 minutes for it. [[gl_loop dbx_pdf]]",
-        "**The first talk may be with a machine.** In a 2026 survey, 63% of job seekers in the United States said that they had already had an interview run by AI. One in five of them noticed only when it began. That is for all kinds of jobs, and the company behind the survey sells such tools. [[gh_ai]] Prepare for it like for the recruiter: short answers, with the number first."],
+        "**The first talk may be with a machine.** In a 2026 survey, 63% of job seekers in the United States said that they had already had an interview run by AI. One in five of them noticed only when it began. That is for all kinds of jobs, and the company behind the survey sells such tools. [[gh_ai]] Prepare for it like for the recruiter: short answers, with the number first.",
+        "**What our question bank adds.** First calls also ask about an industry that you have not served. A Snowflake sales engineer was asked about financial services clients, in a search summary of one review from May 2026. [[qb1_snow_fs]] A Palantir screen asked about the main decisions that brought the person to where they are. [[qb1_pal_path]] A prep guide for Google's forward deployed jobs lists what you are learning outside your day job. [[qb1_ac_goog]] OpenAI's screens asked whether you still code. [[qb1_oai1 qb1_oai2]]"],
       breaks: [
         "The answer is too technical to write down. A Cresta recruiter wants detail that a person outside engineering can note, such as which systems you connected and what came out of it. [[cresta]]",
         "They do not know the company. In one collected report, somebody had no real answer to \"What do you know about Databricks?\" and made something up. The no came minutes after the call, but the report does not say why. [[fastprep]]",
@@ -155,7 +156,12 @@
       next: [
         { q: "What pay do you expect?", a: "\"What range is set for this job, and how is it split between base and variable pay?\" If they need a number from you, give a range where both ends are fine for you." },
         { q: "Are you talking to other companies?", a: "Yes or no, and any deadline. You do not have to give names." },
-        { q: "How much of your work was with customers?", a: "Give an honest share. Count users inside your own company, and say so. A Stripe candidate was asked for this share on the first call. [[c_stripe]]" }
+        { q: "How much of your work was with customers?", a: "Give an honest share. Count users inside your own company, and say so. A Stripe candidate was asked for this share on the first call. [[c_stripe]]" },
+        { q: "And \"Do you still code?\"", a: "Give an honest share, and the last thing that you built, with its date. If it was a while ago, say what you build in your own time, and how you keep up, such as reading the release notes of the tools you use every week." },
+        { q: "And \"What have you built or learned lately that nobody asked you to?\"", a: "One thing, why you did it, what it taught you, and how it ties to this job. A small project that runs says more than a list of courses." },
+        { q: "\"Most of our customers are banks. Have you worked with any?\"", a: "Say your closest experience honestly, such as finance users inside your company, or data with strict rules. Then name two things that you know about how banks buy, such as long security reviews of every vendor, and risk and compliance teams who must approve new uses of data or AI. End with what you would learn first." },
+        { q: "And \"Why should a bank trust you with this?\"", a: "Do not argue. Say what carries over, such as careful work with sensitive data, and how you would close the gap in the first month: their main rules, three customer stories, and time with a colleague who has sold to banks." },
+        { q: "\"Walk me through the big choices in your career so far.\"", a: "Two or three choices, each with its reason and what it taught you. End with the choice in front of you now: this job." }
       ],
       q: "Tell me about yourself.",
       a: "I'm a [your role], and for the past [number] years I've built [what] for [who used it]. The work I'm proudest of is [project]. The problem was [the problem, in words a customer would use]. I [what you did yourself], and [the number] went from [before] to [after]. The part I liked best was [the customer side: watching people use it, explaining it, changing it with them]. That's why this job caught my eye. You need someone who can [the first need in the posting], and the closest thing I've done is [your proof]. What I haven't done yet is [your gap], and I've started on that by [what you are doing about it]. I tried your product this week, and [one thing you noticed]. I'd love to hear how your team works with customers after the first call.",
@@ -181,7 +187,8 @@
       },
       more: [
         "**Why this tag.** About 95% of the managers in the survey used this interview, and about 88% rated it a strong or good way to judge people. [[survey]] In 11 of the 76 reports the writer's own past work is a clear part, but few of them describe a whole round on one project. [[tally]]",
-        "**For solutions jobs, bring deals as well.** An older Databricks guide, from April 2025, names deals that you won and lost. [[dbx_pdf]] Two hiring guides suggest asking about a deal that you lost for a technical reason, and about one that you told your salesperson to walk away from. [[quota kore1]] No deals yet? Take a project that you stopped, or one that a customer turned down."
+        "**For solutions jobs, bring deals as well.** An older Databricks guide, from April 2025, names deals that you won and lost. [[dbx_pdf]] Two hiring guides suggest asking about a deal that you lost for a technical reason, and about one that you told your salesperson to walk away from. [[quota kore1]] No deals yet? Take a project that you stopped, or one that a customer turned down.",
+        "**Managers also ask about your risks in the new job.** A Pennylane partner architect was asked which risks they saw for themselves six months in. That comes from a search summary of one review from September 2025. [[qb1_psa_risk]] It is the same skill as a weakness question, aimed at this job."
       ],
       breaks: [
         "They pick the project with the best technology. Ashby asks its software engineers for one that they led, with decisions they can explain, and that people used after release. [[ashby]]",
@@ -198,7 +205,10 @@
       next: [
         { q: "What was the hardest part?", a: "Name one decision where both options had a real price. Technical trouble alone is a weaker answer." },
         { q: "How did you know that it worked?", a: "Say what you measured, for how long, and who looked at it." },
-        { q: "Why are you looking for a new job?", a: "One true sentence, then turn to this job: \"I'm looking for more work with customers, and that is what this team does all day.\"" }
+        { q: "Why are you looking for a new job?", a: "One true sentence, then turn to this job: \"I'm looking for more work with customers, and that is what this team does all day.\"" },
+        { q: "\"Six months in, what is most likely to go wrong for you here?\"", a: "One real risk tied to your gap, such as knowing the product less well than the customers' own engineers do. Then the early sign that you would watch for, and what you would do in the first month to prevent it." },
+        { q: "And \"How would we know early?\"", a: "Offer one thing that your manager could check at 30 and at 90 days, such as the first customer call that you lead alone. Then ask what they would expect by then." },
+        { q: "And \"What would you need from me?\"", a: "Ask for one concrete thing: a colleague to shadow on deals, five customer calls to sit in on, or a review of your first workshop. Small and specific shows that you have thought it through." }
       ],
       q: "Walk me through a project that you led.",
       a: "I cut the time our support team spent looking for answers from about six minutes a ticket to two. They had hundreds of help pages and a search that nobody liked. Before I built anything, I sat with four agents for a morning. The search wasn't the real problem. They didn't trust old answers. So my main decision was to show the source and its date next to every result. We also talked about a chatbot. I said no for the first version, because one wrong answer would have cost us that trust again. I built the first version in two weeks with one team. What went wrong was access. One folder had customer contracts in it, and I had to add permissions before we could open it to everyone. That cost a week. Now I ask about permissions on the first day. After two months, all 30 agents used it daily. I can go deeper into the search, the rollout or the numbers. Which would help you most?",

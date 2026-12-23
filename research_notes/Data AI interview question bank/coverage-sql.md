@@ -389,3 +389,138 @@ The plan is the dates opening and follow-up 1.
 2. **guide:ana-sql, "Window functions" tagged Less important.** The analyst and product analyst rows of the bank include window tasks: top category per region (SQL-074), each customer's latest loan (SQL-084), a running percent paid off (SQL-086) and the first cancellation per user (SQL-081). That is 4 of 15 analyst rows. More important fits the evidence better. Source: `sql.md`.
 3. **guide:ana-sql, "In one minute".** "That is why WHERE cannot use an alias" holds in standard SQL and PostgreSQL, but not everywhere: DuckDB documents column aliases in WHERE, GROUP BY and HAVING. guide:dai-sql already words it as "in PostgreSQL no SELECT aliases". Add the same words here. Source: [DuckDB, Friendly SQL](https://duckdb.org/docs/2.0/sql/dialect/friendly_sql.html).
 4. **Checked and still right:** guide:dai-sql and term:sql-qualify say PostgreSQL 19 still has no QUALIFY. PostgreSQL 19 came out on 2026-11-19, and a search turned up no QUALIFY in its release material. The QUALIFY patch was still in the commitfest in mid 2026. Sources: [PostgreSQL 19 release notes](https://www.postgresql.org/docs/19/release-19.html), [commitfest entry 6378](https://commitfest.postgresql.org/patch/6378/).
+
+## 5. After the new guides (2026-12-23)
+
+Second pass, made the same day after three interview guides were added:
+
+- `coding`, "SQL and Python rounds for data and AI roles", with roles analyst, bi-ae and data-ai. Its SQL group has the topics having, fanout, dates, nth, latest, speed, islands, selfjoin, debug, strings and state, plus 49 drills.
+- `dataeng`, "Data engineer interviews", with roles data-ai and bi-ae.
+- `analytics`, "Statistics, tests, metrics and cases", with roles analyst and data-ai.
+
+Every row scored Shallow or Missing above was scored again with the same strict rules. For each one I read the opening question, model answer, follow-ups (`next`), worked examples (`more`) and deeper notes (`deep`) of the new topics and drills that could answer it.
+
+The other site files that changed since the first pass were checked as well: `guide/data-ai.js`, `guide/analyst.js`, `t/sql.js`, `q/sql.js`, the bi and db guides, and the new scenarios. Their SQL changes are dialect notes, or items for support, PM and data center roles, so they changed no score.
+
+No item that a Covered row relied on was removed, so all 52 Covered rows stay Covered. In the new guide items, `coding#p15` means drill 15 of the coding guide, and `dataeng#active` means the topic active of the data engineer guide. The analytics guide has no SQL beyond a correlation query, so it changed no score.
+
+### 5.1 Rows whose score changed
+
+| Q-ID | Before | After | Items that now answer it |
+|---|---|---|---|
+| SQL-002 | Shallow | Covered | coding#dates: clock-in and clock-out pairs with LEAD; a missing clock-out is listed; a night shift counts on its start day. dataeng#sqlmodel: entry and exit reads paired the same way. |
+| SQL-004 | Shallow | Covered | coding#fanout: the ON or WHERE table (the same rows for an inner join), and the follow-up "Can this WHERE condition move into ON?". coding#p5. |
+| SQL-006 | Shallow | Covered | coding#having: the opening question, with both years in one pass and company growth as a ratio of totals, not an average of rates. Its follow-up: an employee in two departments, a bridge, credit rules. |
+| SQL-010 | Shallow | Covered | coding#nth: DENSE_RANK; MAX gives NULL when there are too few values; two methods with no window function. coding#p16. |
+| SQL-012 | Shallow | Covered | coding#selfjoin: the LEFT self join keeps the top boss (5 rows against 4). |
+| SQL-015 | Shallow | Covered | coding#islands: one row per user and day first, then runs of N days or more. coding#p19, dataeng#sqlmodel, dataeng#p33. |
+| SQL-020 | Shallow | Covered | dataeng#sqlmodel, follow-up "Why LEAD and not a self join?". coding#speed, follow-up "GROUP BY or a window function?". |
+| SQL-023 | Shallow | Covered | coding#selfjoin follow-up: EXISTS on the same loans table, a return by a different user on the same day, then a distinct count. |
+| SQL-028 | Shallow | Covered | coding#dates: working days from a calendar table or ISODOW. Its follow-up: each day's share on the first and last working day. |
+| SQL-033 | Shallow | Covered | coding#dates: rolling 7-day distinct users from a date spine, with DISTINCT rejected in a window (tested). coding#p18. dataeng#active: hourly, daily and weekly actives, exact or HyperLogLog. dataeng#cumulative: monthly actives from the last active date. dataeng#p4. Retention is still dai-sql-s07. |
+| SQL-035 | Shallow | Covered | coding#speed: three scans become one pass with conditional aggregation, and PostgreSQL plans show a CTE folded once or computed once. coding#p25. |
+| SQL-036 | Shallow | Covered | coding#islands, follow-up "Runs of whole weeks": the week start, one row per user and week, week number minus row number. |
+| SQL-037 | Shallow | Covered | dataeng#cumulative: today's snapshot is yesterday's FULL OUTER JOIN today's rows, with COALESCE and a rerun that replaces the day. Together with guide:dai-sql (Reconcile two numbers) and sql-07. |
+| SQL-039 | Shallow | Covered | coding#having follow-up: `HAVING COUNT(DISTINCT owner_id) = 1 AND MIN(owner_id) = 7`, or NOT EXISTS, tested. |
+| SQL-042 | Shallow | Covered | coding#having break and coding#p15: COUNT(DISTINCT payment_type) against the payment type table, and why COUNT(*) = 3 is wrong. coding#selfjoin: a parent id in the same table, the shape of the inviter question. Minor: no item uses the inviter wording. |
+| SQL-048 | Shallow | Covered | coding#islands: repeated days, runs of N days or more, and DISTINCT users when one user has two runs. |
+| SQL-049 | Shallow | Covered | dataeng#cumulative: first and last dates, safe to rerun, the cost of corrections. dataeng#scale and dataeng#snowflake: partitioning, clustering and pruning. dataeng#scd2, follow-up "Which columns are type 2?". |
+| SQL-053 | Shallow | Covered | coding#debug: INSERT ... SELECT matches by position; four tested errors; Hive dynamic partition rules. coding#p24: a silent column swap. |
+| SQL-054 | Missing | Covered | coding#strings: host, path and query with a regular expression, with a missing scheme and upper case; Snowflake PARSE_URL. coding#p20. |
+| SQL-055 | Missing | Covered | coding#strings: string_to_table and split_part, then a pivot back with MAX(CASE) before aggregating; keys in any order or missing. coding#p21, coding#p6. |
+| SQL-057 | Shallow | Covered | coding#islands: merging intervals in SQL, with a running MAX of earlier ends, a new-block flag and a running SUM (70 minutes, not 98). |
+| SQL-065 | Shallow | Covered | dataeng#cumulative: updating a cumulative history table from one day of data and yesterday's snapshot. coding#latest: dedup the batch, MERGE only newer rows. dataeng#scd2: the two-step type 2 load. |
+| SQL-066 | Shallow | Covered | coding#nth. |
+| SQL-067 | Shallow | Covered | coding#selfjoin. |
+| SQL-071 | Shallow | Covered | coding#speed: a CTE against a correlated subquery, with plans, and when a correlated subquery is fine. Role note: index basics and DELETE, TRUNCATE and DROP are still only in support items (db guide, db-59, term:db-index). |
+| SQL-073 | Missing | Covered | coding#state: a recursive CTE carries the stock left, and a running total is shown to be wrong; follow-up on blocks of seats. coding#p22. |
+| SQL-080 | Shallow | Covered | coding#fanout follow-ups: a sale inside a national and a store promotion matches twice, so keep one per sale with store promotions first; a five-table query that lost rows. coding#debug: the date bug, and explaining each fault. Minor: the join condition for a promotion with no store (`OR p.store_id IS NULL`) is not written out. |
+
+### 5.2 Rows still Shallow
+
+| Q-ID | Topic tag | What is still missing | Where to add it | Subject |
+|---|---|---|---|---|
+| SQL-007 | sql-joins; sql-nulls; sql-fanout | Narrowed. The four join counts, COUNT(*) against COUNT(column) and RIGHT JOIN are now in coding#fanout, coding#p0 and coding#p1. Only COUNT(1) is left: it gives the same count as COUNT(*), because the constant 1 is never NULL, and only COUNT(column) skips NULLs. | One sentence in coding#fanout or coding#p1. | sql |
+| SQL-013 | sql-window-lag; sql-nulls | Unchanged. No frame that leaves out the current row (`ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING`) and requires 3 earlier rows. No answer to the dashboard follow-up. The only `1 PRECEDING` frame is in the interval merge of coding#islands. | A drill in `coding-practice.js`, or a quiz next to dai-sql-11 in `site/data/q/sql.js`. Put the dashboard answer in bi#dashboard. Section 3, item 10, has the questions and answers. | sql, dash |
+| SQL-018 | new:sql-security-grants | Unchanged. No SQL REVOKE in any data item, nothing on listing who holds what, and nothing on access that survives a revoke through another role, PUBLIC, ownership or a future grant. | A quiz beside snow-07 in `site/data/q/cloud.js`. Section 3, item 18. | warehouse |
+| SQL-040 | sql-cte-subquery; sql-aggregation-having; sql-window-rank | Unchanged. No case compares an item's revenue today with its own average on earlier days, with a decision on whether days with no sales count as 0, then counts per department and takes the top 5 with ties. | A follow-up under coding#having, or an exercise in `site/data/scen/sql.js`. Section 3, item 9. | sql |
+| SQL-045 | new:sql-data-validation; sql-aggregation-having | Unchanged. No check of an order rule between events: a return whose previous event for the same copy (LAG) is not a checkout, then the share by branch, then a saved data test. | An exercise in `site/data/scen/sql.js`, or a follow-up under dataeng#monitor. Section 3, item 16. | quality |
+| SQL-051 | new:sql-debug; sql-dates-rolling | Narrowed. coding#debug now fixes the day boundary, COUNT(*) against COUNT(DISTINCT) and NULL users in a broken daily active users query. The partition fault is still missing: a filter on the event timestamp, or a function around the partition column, makes Hive read every partition. The fix is a range on the partition column itself. Pruning is taught in general (dataeng#scale, cloud-04), but not as a bug in a query. | A fourth fault in the daily active users example of coding#debug. | sql |
+| SQL-062 | new:sql-reconcile; sql-dedup-latest; sql-joins | Unchanged. No case has copied rows on both sides that must be deduplicated with ROW_NUMBER, not summed, before the FULL OUTER JOIN. The money edge cases are not listed: refunds as negative rows, cents against floats, currency, posting date at a month edge, a tolerance agreed in advance. | A follow-up under coding#latest, or a data-ai twin of ae-q02 in `site/data/scen/sql.js`. Section 3, item 17. | reconcile |
+
+### 5.3 Counts after
+
+Overall, out of 86 scored rows (SQL-044 is still not scored):
+
+| | Covered | Shallow | Missing |
+|---|---|---|---|
+| Before (sections 1 and 2) | 52 | 31 | 3 |
+| After the new guides | 79 | 7 | 0 |
+
+The role tag column also shrank. Before, the best item was not tagged for the row's role in 19 rows. Now that happens in 3:
+
+- **SQL-071 (data-ai):** index basics and DELETE, TRUNCATE and DROP are still only in support items.
+- **SQL-079 (analyst):** the analyst-tagged follow-up in coding#dates gives the rule (convert to the business time zone, then take the date). The SQL for it is still only in sol-sql-07 and bi#p46.
+- **SQL-081 (analyst):** the first-event-then-never-followed case is still worked best in dai-sql-s07, which is data-ai and bi-ae.
+
+The other 16 rows now have a coding or dataeng item with the role's tag: 007, 009, 010, 012, 016, 023, 026, 035, 042, 051, 063, 064, 066, 067, 078 and 083.
+
+By topic tag. A row with several tags counts under each one, as in section 2.
+
+| Topic tag | Rows scored | Covered before | Covered after | Shallow before | Shallow after | Missing before | Missing after |
+|---|---|---|---|---|---|---|---|
+| sql-aggregation-having | 24 | 18 | 22 | 5 | 2 | 1 | 0 |
+| sql-joins | 16 | 10 | 14 | 6 | 2 | 0 | 0 |
+| sql-dates-rolling | 15 | 9 | 14 | 6 | 1 | 0 | 0 |
+| sql-window-rank | 14 | 10 | 13 | 4 | 1 | 0 | 0 |
+| sql-nulls | 9 | 6 | 7 | 3 | 2 | 0 | 0 |
+| sql-dedup-latest | 7 | 6 | 6 | 1 | 1 | 0 | 0 |
+| sql-optimization | 7 | 3 | 7 | 4 | 0 | 0 | 0 |
+| sql-cte-subquery | 6 | 3 | 5 | 3 | 1 | 0 | 0 |
+| sql-gaps-islands | 5 | 1 | 5 | 4 | 0 | 0 | 0 |
+| new:sql-anti-join | 4 | 3 | 4 | 1 | 0 | 0 | 0 |
+| new:sql-set-logic | 4 | 4 | 4 | 0 | 0 | 0 | 0 |
+| sql-running-total | 4 | 3 | 4 | 1 | 0 | 0 | 0 |
+| sql-self-join | 4 | 0 | 4 | 4 | 0 | 0 | 0 |
+| sql-window-lag | 4 | 2 | 3 | 2 | 1 | 0 | 0 |
+| new:sql-debug | 3 | 0 | 2 | 3 | 1 | 0 | 0 |
+| sql-explain-order | 3 | 2 | 3 | 1 | 0 | 0 | 0 |
+| sql-fanout | 3 | 1 | 2 | 2 | 1 | 0 | 0 |
+| new:sql-reconcile | 2 | 1 | 1 | 1 | 1 | 0 | 0 |
+| new:sql-strings | 2 | 0 | 2 | 0 | 0 | 2 | 0 |
+| sql-pivot | 2 | 2 | 2 | 0 | 0 | 0 | 0 |
+| sql-retention-cohort | 2 | 1 | 2 | 1 | 0 | 0 | 0 |
+| new:sql-data-validation | 1 | 0 | 0 | 1 | 1 | 0 | 0 |
+| new:sql-date-spine | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| new:sql-procedural | 1 | 0 | 1 | 0 | 0 | 1 | 0 |
+| new:sql-scd-history | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| new:sql-security-grants | 1 | 0 | 0 | 1 | 1 | 0 | 0 |
+| new:sql-semi-join | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| new:sql-share-of-total | 1 | 0 | 1 | 1 | 0 | 0 | 0 |
+| sql-funnel | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| sql-merge-upsert | 1 | 0 | 1 | 1 | 0 | 0 | 0 |
+
+### 5.4 Gaps that remain, ranked
+
+The tags are ordered by Shallow plus Missing rows after the new guides, and ties go by name. The seven rows in 5.2 are the whole list of work; a row with several tags shows up under each of them.
+
+| Rank | Topic tag | Shallow + Missing | Rows |
+|---|---|---|---|
+| 1 | sql-aggregation-having | 2 | SQL-040, SQL-045 |
+| 2 | sql-joins | 2 | SQL-007, SQL-062 |
+| 3 | sql-nulls | 2 | SQL-007, SQL-013 |
+| 4 to 13 | new:sql-data-validation, new:sql-debug, new:sql-reconcile, new:sql-security-grants, sql-cte-subquery, sql-dates-rolling, sql-dedup-latest, sql-fanout, sql-window-lag, sql-window-rank | 1 each | SQL-045, SQL-051, SQL-062, SQL-018, SQL-040, SQL-051, SQL-062, SQL-007, SQL-013, SQL-040 |
+
+Suggested order of work, by what each row is worth:
+
+1. **SQL-062.** A senior data engineer round about reconciling money; the follow-up asks about financial edge cases.
+2. **SQL-040.** A recent Meta data engineer screen, from December 2026.
+3. **SQL-013.** An Amazon BIE onsite question, with a dashboard follow-up.
+4. **SQL-045.** A Meta data engineer screen.
+5. **SQL-051 and SQL-007.** One sentence each.
+6. **SQL-018.** A test item.
+
+### 5.5 Noticed while checking
+
+- **coding#debug, Hive note.** It says dynamic partition columns must come last in the SELECT, in the PARTITION() order, and that "Hive 3.0 and later relax this". The Hive manual says the partition columns must come last. From Hive 3.0.0 (HIVE-19083) you may leave out the PARTITION() clause, and Hive builds the partition spec itself. The column order rule is not dropped. Better wording: "From Hive 3.0 you may leave out the PARTITION() clause; the partition columns still come last." Source: [Hive Language Manual, DML](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DML).
+- **Section 4, items 1 to 3, still stand.** The evidence line in guide:dai-sql, the Less important tag on window functions in guide:ana-sql, and the alias sentence in guide:ana-sql were not changed since the first pass.

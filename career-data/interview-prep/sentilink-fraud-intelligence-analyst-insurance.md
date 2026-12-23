@@ -5,7 +5,7 @@
 **Report:** [135](../reports/135-sentilink-2026-12-22.md)
 **Tracker:** #135, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-23 ([19])
 **Researched:** 2026-12-23
-**Sources:** about 16 Glassdoor reviews (15 to 17, since some search summaries may repeat one review; 3 opened, the rest search summaries; 1 for a FIT Analyst), 0 Blind posts (searched), 0 Reddit threads (searched; not reachable), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "SentiLink 面经"), 0 other candidate reports, 6 employer pages, 5 news and other (about 16 candidate reports in all, 7 of them from 2025 or 2026); plus 5 repository files. Indeed showed no results.
+**Sources:** about 16 Glassdoor reviews (15 to 17, since some search summaries may repeat one review; 3 opened, the rest search summaries; 1 for a FIT Analyst), 0 Blind posts (searched; [12]), 0 Reddit threads (searched; not reachable), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "SentiLink 面经"), 0 other candidate reports, 6 employer pages, 5 news and other (about 16 candidate reports in all, 7 of them from 2025 or 2026); plus 5 repository files. Indeed showed no results.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: one FIT Analyst report exists, seen only as a search summary with its year unconfirmed; the other reports are for engineering, data science, model risk and sales roles.
 **Process in one line:** no published steps; the one FIT report describes long behavioral rounds and a take-home that took about 3 days, about 5 steps in all; SentiLink loops average 27 days.

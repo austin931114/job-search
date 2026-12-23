@@ -14,7 +14,7 @@
   function word() { return P && P.testWord ? P.testWord() : 'test'; }
   // PATS are the spellings found in prose. CODE_PATS are the terms marked code: true, such as the commands `top`
   // and `free`, which are only terms inside code; in prose they are ordinary words. rxFor() builds the patterns.
-  var BY = {}, LOOK = {}, PATS = [], CODE_PATS = [], RXT = {};
+  var BY = {}, LOOK = {}, PATS = [], CODE_PATS = [], RXT = {}, SHARED = null;
   // Text inside these is never marked: links and buttons cannot hold a second control, and headings stay plain.
   var SKIP = 'a,button,label,summary,h1,h2,h3,h4,script,style,textarea,select,option,svg,.term,.tier,.tag,[data-nogloss]';
 
@@ -45,14 +45,22 @@
   // The patterns for one topic hold only the spellings that stand for a term there. Otherwise a phrase that is
   // a term only in another topic, such as big data's local "exit code 137", would win the match in Linux text,
   // underline nothing, and hide the shorter term inside it ("exit code").
+  // A spelling that stands for a term in every topic goes in one shared set of patterns, built once; each topic
+  // adds a small set of its own local spellings. A full set for each of 58 topics ran out of memory on the all-roles guide.
+  function always(m) { return LOOK[norm(m)].some(function (id) { return !BY[id].local; }); }
   function rxFor(topic) {
     var key = topic || '', r = RXT[key];
     if (r) return r;
-    var here = function (m) { return pick(m, key) !== null; }, p = PATS.filter(here);
-    return (RXT[key] = { prose: pattern(p), code: pattern(p.concat(CODE_PATS.filter(here))) });
+    if (!SHARED) { var sp = PATS.filter(always); SHARED = { prose: pattern(sp), code: pattern(sp.concat(CODE_PATS.filter(always))) }; }
+    var here = function (m) { return !always(m) && pick(m, key) !== null; }, p = PATS.filter(here);
+    var prose = SHARED.prose.concat(pattern(p)), code = SHARED.code.concat(pattern(p.concat(CODE_PATS.filter(here))));
+    return (RXT[key] = { prose: prose.length ? prose : null, code: code.length ? code : null });
   }
+  // V8 runs a pattern longer than about 20,000 characters in a slow interpreter, so pattern() returns a list of
+  // parts of at most MAX characters.
+  var MAX = 12000;
   function pattern(pats) {
-    if (!pats.length) return null;
+    if (!pats.length) return [];
     pats = pats.slice().sort(function (a, b) { return b.length - a.length; });
     var alts = pats.map(function (m) {
       var p = m.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&').replace(/\s+/g, '\\s+');
@@ -61,8 +69,29 @@
       if (c.toLowerCase() !== c.toUpperCase() && m !== m.toUpperCase()) p = '[' + c.toLowerCase() + c.toUpperCase() + ']' + p.slice(1);
       return p;
     });
+    var parts = [], cur = [], size = 0;
+    alts.forEach(function (a) {
+      if (cur.length && size + a.length > MAX) { parts.push(cur); cur = []; size = 0; }
+      cur.push(a); size += a.length + 1;
+    });
+    parts.push(cur);
     // Whole words only: a letter, digit, underscore, or hyphen on either side means it is part of a longer word.
-    return new RegExp('(^|[^A-Za-z0-9_-])((?:' + alts.join('|') + ')(?:e?s)?)(?![A-Za-z0-9_-])', 'g');
+    return parts.map(function (p) { return new RegExp('(^|[^A-Za-z0-9_-])((?:' + p.join('|') + ')(?:e?s)?)(?![A-Za-z0-9_-])', 'g'); });
+  }
+  // Calls fn(m) for each match in text, as one pattern of all parts would find them: the leftmost match, then the
+  // longest, then the one in the earlier part, which holds the longer spellings.
+  function each(rxs, text, fn) {
+    var at = 0, next = [], m;
+    function find() {
+      var best = null;
+      for (var k = 0; k < rxs.length; k++) {
+        if (!next[k] || next[k].index < at) { rxs[k].lastIndex = at; next[k] = rxs[k].exec(text) || { index: Infinity }; }
+        var x = next[k];
+        if (x.index !== Infinity && (!best || x.index < best.index || (x.index === best.index && x[2].length > best[2].length))) best = x;
+      }
+      return best;
+    }
+    while ((m = find())) { at = m.index + m[0].length; fn(m); }
   }
 
   function termButton(id, text) {
@@ -96,19 +125,18 @@
   function wrap(node, seen, once, topic) {
     var r = rxFor(topic), rx = node.parentNode.closest('code') ? r.code : r.prose;
     if (!rx) return;
-    var text = node.nodeValue, m, last = 0, frag = null;
-    rx.lastIndex = 0;
-    while ((m = rx.exec(text))) {
+    var text = node.nodeValue, last = 0, frag = null;
+    each(rx, text, function (m) {
       var word = m[2], start = m.index + m[1].length, id = pick(word, topic);
-      if (!id || (once && seen[id])) continue;
+      if (!id || (once && seen[id])) return;
       // "UDP 500" and "1,500" are not HTTP status codes.
-      if (/^\d{3}$/.test(word) && /(\d,|\b(UDP|TCP|ports?) )$/.test(text.slice(0, start))) continue;
+      if (/^\d{3}$/.test(word) && /(\d,|\b(UDP|TCP|ports?) )$/.test(text.slice(0, start))) return;
       seen[id] = true;
       frag = frag || document.createDocumentFragment();
       frag.appendChild(document.createTextNode(text.slice(last, start)));
       frag.appendChild(termButton(id, word));
       last = start + word.length;
-    }
+    });
     if (frag) {
       frag.appendChild(document.createTextNode(text.slice(last)));
       node.parentNode.replaceChild(frag, node);
@@ -150,13 +178,12 @@
     var ids = [], r = rxFor(topic);
     if (!r.code || !text) return ids;
     String(text).split('`').forEach(function (part, i) {
-      var rx = i % 2 ? r.code : r.prose, m;
+      var rx = i % 2 ? r.code : r.prose;
       if (!rx) return;
-      rx.lastIndex = 0;
-      while ((m = rx.exec(part))) {
+      each(rx, part, function (m) {
         var id = pick(m[2], topic);
         if (id && ids.indexOf(id) < 0) ids.push(id);
-      }
+      });
     });
     return ids;
   }

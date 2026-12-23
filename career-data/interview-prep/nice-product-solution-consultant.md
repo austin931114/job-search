@@ -35,7 +35,7 @@ Typical: 3 to 5 interviews, ending with a demo or presentation; about 20 days to
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (Less important)
-- What they probe: background, remote work across the Americas, pay. The form already asked desired base salary, sponsorship and current address (as of 2026-12-23; [1]).
+- What they probe: background, remote work across the Americas, pay. The form already asked desired base salary and current address (as of 2026-12-23; [1]).
 - Questions reported: a walk through the resume (Solutions Engineer, Atlanta, date not shown; [27]) [candidate reports only, 1 of 11].
 - Likely questions [inferred from JD]: Why presales now? Which sales cycles have you supported? What do you know about DCGA? Can you attend customer events and industry forums?
 - Follow-up depth: not reported.
@@ -62,7 +62,7 @@ Typical: 3 to 5 interviews, ending with a demo or presentation; about 20 days to
 - What a strong answer shows: a drawing from capture to storage to review with the failure points named; your Azure architecture with Terraform and Kubernetes as proof that you can talk deployment ([Capacity] story); local LLMs for secure inference as proof that you understand data that must stay inside ([Fine-Tuning] story).
 
 ### Demo or presentation (More important)
-- Reported: a demo of a product of your choice to several NICE people for 30 to 60 minutes, to show technical and customer skills (Sales Engineer; one summary dates it 2024; [28]); 4 interviews and a presentation (Solutions Engineer; [27]) [candidate reports only, 2 of 11]. An Actimize Solution Architect loop in 2014 had a timed architecture exercise and a 30-minute presentation of a business problem and its solution ([31]) [candidate reports only, 1 of 9, 2014 source]. A prep site calls the demo the most heavily weighted round ([25]) [third-party, not checked].
+- Reported: a demo of a product of your choice to several NICE people for 30 to 60 minutes, to show technical and customer skills (Sales Engineer; one summary dates it 2024; [28]); 4 interviews and a presentation (Solutions Engineer; [27]) [candidate reports only, 2 of 11]. An Actimize Solution Architect loop in 2014 had a timed architecture exercise and a 30-minute presentation of a business problem and its solution ([31]) [candidate reports only, 1 of 11, 2014 source]. A prep site calls the demo the most heavily weighted round ([25]) [third-party, not checked].
 - Ask the recruiter: your topic or a NICE product, the length, and who plays the customer.
 - Follow-up depth: not reported.
 - What a strong answer shows:
@@ -73,6 +73,12 @@ Typical: 3 to 5 interviews, ending with a demo or presentation; about 20 days to
 ### Online test (Less important)
 - No presales report mentions one; older NICE engineering reports had aptitude or numeracy tests ([34]) [candidate reports only, 2 of 11, older, other roles]; no reports either way for this role. If the recruiter names one, practice that kind (`tests`).
 - Follow-up depth: not reported.
+
+### Final round (Less important)
+- No source describes a final round for NICE presales; the 2025 Actimize loop ended after its fifth interview with no reply ([29]) [candidate reports only, 1 of 11].
+- Likely, if there is one [inferred from JD]: a sales or presales leader; why NICE, how you would ramp up on DCGA, and how you work with account executives.
+- Follow-up depth: not reported.
+- A strong answer: the `leader` subject's habits: short answers, a number, and a plan for what you would learn first.
 
 ## Values and the behavioral round (More important)
 
@@ -134,7 +140,7 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - 5+ years of portfolio presales (missing, report 184): "I have not held a presales title. The closest work is solution engineering for Aden since 2024, ML engineering consulting for UC Berkeley Haas, and presenting to executives and stakeholders." Then tell the [Agentic] story as a demo.
-- Strategic deal wins (missing): claim none. Say how your technical work helped a client decide, and that you want to learn the sales cycle from the account executives.
+- Strategic deal wins (missing): claim none. Describe the client projects you delivered, and say you want to learn the sales cycle from the account executives.
 - DCGA (missing): name the chain in order: capture (Teams, voice, mobile), archive (WORM or audit trail, retention, legal hold), supervision (documented review by a principal), eDiscovery export, surveillance ([5] [21] [22]).
 - Financial services rules (missing): Rule 17a-4 keeps communications 3 years, the first 2 easily accessible ([21]); FINRA Rule 3110(b)(4) requires documented reviews of correspondence ([22]); CFTC Rule 1.35 requires certain futures firms to keep oral and written pre-trade communications ([23]); the SEC proposal of 2026-12-10 ([18]). SEC Chair Atkins said in May 2026 that none of the SEC's off-channel cases involved investor harm ([19]) [read as search summary].
 - UC, SIPREC, SBC and Teams capture (missing): know the words and where each sits on the call path ([24]); say you would learn NICE's setup in the first weeks.

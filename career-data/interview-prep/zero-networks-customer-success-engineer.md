@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 interviews, 37.5% positive; stages: skills test 30%, phone 28%, one on one 28%, personality test 8% (as of 2026-09-28; [18]). The 2 Customer Engineer interviews average 16 days, split evenly between phone, skills test and one on one (as of 2026-12-23; [19]).
+Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 interviews, 37.5% positive; stages: skills test 30%, phone 28%, one on one 28%, personality test 8% (as of 2026-09-28; [18]); the 2 Customer Engineer interviews average 16 days, split evenly between phone, skills test and one on one (as of 2026-12-23; [19]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -49,7 +49,7 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 - Reported (2 reports, 2024, Customer Engineer): "What OSI layer do firewalls operate at?" and "At what OSI layer does Windows Firewall operate?"; follow-ups not reported (as of 2024-09-12; [19]) [candidate reports only].
 - Likely follow-ups [inferred from JD]: the firewall ladder in the 15-minute version; "Explain users, groups, OUs and Group Policy. What is a service account, and why do attackers want one?"; the admin protocols attackers use to move between machines (RDP, SMB, WinRM, SSH).
 - Scope: a 2024 hiring manager described a job mixing presales, post-sales, customer success, support, scripting, trade shows and travel, and the candidate stopped there; the company replied that it outlines daily duties (as of 2024-09-12; [19]) [candidate reports only]. Ask how this job splits.
-- Follow-up depth: not reported; rehearse two steps below each first answer.
+- Follow-up depth: not reported; rehearse two steps below each answer.
 
 ### Technical or scenario round (More important)
 - Reported: nothing beyond the OSI question; for this job, no reports either way (as of 2026-12-23; [19]).
@@ -100,7 +100,7 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (CEO rounds in 2 of 3 customer-facing reports) and [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit` (Active Directory depth).
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (MFA and identity providers), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`, [The mock demo](../../site/subject.html?id=demo) `demo` (presales overlap in 2024), [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`.
-- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no customer-facing report mentions one, but Customer Engineer stages include a skills test ([19]).
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no customer-facing report mentions one, but Customer Engineer stages include a skills test ([19]) [candidate reports only].
 - Can skip: none; no report shows what the CSE rounds leave out ([17]).
 
 Missing from the site:
@@ -114,9 +114,9 @@ Missing from the site:
 
 - Active Directory (must have; missing, [3]): learn users, groups, OUs, Group Policy, service accounts and Kerberos; say what you learned, never that you ran it.
 - PowerShell (must have; Python yes, [3]): "Python today; PowerShell through your module, which calls the same REST API."
-- Windows and Mac (must have; Linux and Docker yes, [3]): name the Linux work and the Windows basics you studied.
+- Windows and Mac (must have; Linux and Docker yes, [3]): name the Linux work and the Windows basics studied.
 - 3+ years in customer success or support (partial, [3]): client-facing solution engineering and the Volvo Cars support classifier; not a CSM title.
-- Training (a plus; partial, [3]): you present to executives; offer a first-training plan.
+- Training (a plus; partial, [3]): offer a first-training plan.
 - Level and location (flag, [1], [5]): ask; do not argue the tag.
 
 ## Sources (Can skip)

@@ -16,7 +16,7 @@
 
 - Ask for the pay range first. It is not posted; you gave $100,000 to $125,000 on the form, and a 1 to 3 year job may pay less (as of 2026-12-23; [1], [3]). Glassdoor's estimate ($85,000 to $127,000 total pay) rests on one 2022 salary from someone with 10 to 14 years of experience, too thin to rely on (as of 2026-12-23; [16]).
 - What the job is: you support Client Success Directors: run the implementation checklist for new clients across all lines of business, keep the CRM current, prepare client reports and data for strategy meetings, help resolve client and member issues, and lead several implementations to launch with the director (as of 2026-12-22; [1]).
-- Likely process: the one close report (Client Success Director, July 2025) had an hour with the hiring manager, an hour with that manager's boss, a recruiter call, a second hiring manager talk and an offer, in 4 weeks (as of 2025-10-23; [12]) [candidate reports only]. Solera's interviews rate 84.6% positive, with a 19-day average (as of 2026-06-07; [9]).
+- Likely process: the one close report (Client Success Director, July 2025) had an hour with the hiring manager, an hour with that manager's boss, a recruiter call, a second hiring manager talk and an offer, in 4 weeks (as of 2025-10-23; [12]) [candidate reports only]. Solera's interviews rate 84.6% positive, with a 19-day average (as of 2026-06-07; [9]) [candidate reports only].
 - The question reported for client success: how you have overcome challenging clients and won them over (as of 2025-10-23; [12]) [candidate reports only]. Older reports add competing priorities and why you want a change (2022, older; [12]). Have one true story for each.
 - The one exercise: "A new health plan client goes live January 1. Walk me through its implementation checklist." Name the owner and date of each item (the eligibility file of members, member communications, billing setup), the item that usually slips, how you report a risk to the director and the client, and what you do when another team misses a date [inferred from JD].
 - Biggest gap: health insurance work, CRM upkeep and PowerPoint are not in your CV (as of 2026-12-23; [3]). Answer: "My strength is client data and reporting: KPI dashboards, a formula-driven Excel export, and a cancer-detection model for a health client. Health plan operations and your CRM are new to me." Build a 5-slide sample deck before the interview.
@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 4 conversations over 2 to 4 weeks. Glassdoor's Solera Health average is 19 days from 52 interviews; stages: phone 24%, one on one 22%, background check 16%, group panel 15%, skills test 8%, presentation 5% (as of 2026-06-07; [9]). The 4 Client Success Director interviews average 21 days, with phone, one on one, panel and background check stages only (as of 2026-12-23; [10]). Glassdoor has no Client Success Manager report ([11]).
+Typical: 3 to 4 conversations over 2 to 4 weeks. Glassdoor's Solera Health average is 19 days from 52 interviews; stages: phone 24%, one on one 22%, background check 16%, group panel 15%, skills test 8%, presentation 5% (as of 2026-06-07; [9]); the 4 Client Success Director interviews average 21 days, with phone, one on one, panel and background check stages only (as of 2026-12-23; [10]) [candidate reports only]. Glassdoor has no Client Success Manager report ([11]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -116,9 +116,9 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - Health tech (preferred; partial, [3]): "My one health project was a cancer-detection model. Health plan operations are new, and I have studied how a plan rolls a program out to employer groups." Say the last part only after you have.
-- PowerPoint (required; not in your CV, [3]): build the sample deck; say you present to executives and stakeholders.
+- PowerPoint (required; not in your CV, [3]): build the sample deck; say you present to executives.
 - Implementation checklists and CRM (core duty; missing, [3]): "As technical lead I ran a team's work through specs, owners, dates and reviews. A client checklist is the same discipline across more teams."
-- Projects in a matrixed company (required; partial, [3]): name the teams you coordinated and who decided.
+- Projects in a matrixed company (required; partial, [3]): name the teams you coordinated.
 - Above the 1 to 3 year bar ([1], [3]): explain why this job fits now (health tech, client-facing growth), so the panel does not expect a quick exit.
 
 ## Sources (Can skip)

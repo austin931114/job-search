@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 4 rounds. Glassdoor's RainFocus average is 21 days from 60 interviews, 40% positive; stages: one on one 24%, phone 22%, group panel 13%, presentation 12%, skills test 10%, background check 7%, drug test 7% (as of 2026-10-22; [13]). Solutions Consultants average 26 days ([15]); a 2026 hire took 2 months ([16]), and a 2025 candidate never heard back after progressing ([17]) [candidate reports only].
+Typical: 3 to 4 rounds. Glassdoor's RainFocus average is 21 days from 60 interviews, 40% positive; stages: one on one 24%, phone 22%, group panel 13%, presentation 12%, skills test 10%, background check 7%, drug test 7% (as of 2026-10-22; [13]) [candidate reports only]. Solutions Consultants average 26 days ([15]); a 2026 hire took 2 months ([16]), and a 2025 candidate never heard back after progressing ([17]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -116,7 +116,7 @@ Missing from the site:
 
 - CRM such as Salesforce (required; missing, [3]): "I have not used Salesforce. I know what a case record needs: the symptom, the evidence, the owner and the next update time." Use the `worktools` answer.
 - 1.5 years in technical support (required; partial, [3]): the Volvo Cars support classifier and chatbot, plus client-facing solution engineering; do not call them a support desk job.
-- Knowledge base writing (required; partial, [3]): specs and CI/CD practices you wrote for others; offer to write a sample article.
+- Knowledge base writing (required; partial, [3]): specs and practices you wrote for others; offer a sample article.
 - 24/7 shifts (flag, [1]): say which shifts you can work, honestly, before the panel.
 - A step down in scope, maybe in pay ([3]): give the pull toward customer work and a reason to stay (`hire-fit`).
 

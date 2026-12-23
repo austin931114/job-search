@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: about 4 steps after the application; plan for 5 to 8 weeks. Glassdoor's Sereact average is 39 days from 23 interviews, mostly robotics engineers; stages: skills test 34%, one on one 28%, phone 9%, presentation 6% (as of 2026-12-01; [8]).
+Typical: about 4 steps after the application; plan for 5 to 8 weeks. Glassdoor's Sereact average is 39 days from 23 interviews, mostly robotics engineers; stages: skills test 34%, one on one 28%, phone 9%, presentation 6% (as of 2026-12-01; [8]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -60,7 +60,7 @@ Typical: about 4 steps after the application; plan for 5 to 8 weeks. Glassdoor's
 - Follow-up depth: not reported. Prepare the exact metric, its normal range, the first data you would pull, and who decides.
 
 ### On-site visit with a founder (More important)
-- What Sereact says: meet the team in the office, work on a real problem like the job, and meet a founder ([5]).
+- What Sereact says: meet the team, work on a real problem, and meet a founder ([5]).
 - Where: not stated; the posting gives a Boston address ([1]); the US headquarters is in Charlestown ([12]).
 - Your angle: results, cost and risk in a few sentences. The founders are Ralf Gulde and Marc Tuscher, former AI researchers at the University of Stuttgart (as of 2026-04-27; [11]); Marc Tuscher is Co-Founder and CTO (as of 2026-11-16; [5]).
 
@@ -111,7 +111,7 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the founder at the on-site.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (HubSpot or Salesforce), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Machine learning basics](../../site/subject.html?id=ml) `ml` (Cortex in plain words), [How to search for a fault, out loud](../../site/subject.html?id=method) `method`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` (no reports either way), [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow` (silences are reported).
-- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`. Evidence: Sereact's plans for its customer-facing jobs describe a role-relevant take-home and a technical fit interview about skills for the role, with no coding step ([5]); coding and design take-homes are reported only for engineering ([9]).
+- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`. Evidence: Sereact's plans for its customer-facing jobs describe a role-relevant take-home and a technical fit interview about skills for the role, with no coding step ([5]); coding and design take-homes are reported only for engineering ([9]) [candidate reports only].
 
 Missing from the site:
 - Warehouse fulfillment basics: piece picking, goods-to-person systems such as AutoStore, WMS and WCS, induction, sortation, returns, 3PL contracts, peak season. A site search finds no "WMS", "AutoStore" or "3PL" (2026-12-23).
@@ -122,10 +122,10 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - Enterprise account management (required; missing, [3]): "My accounts were consulting clients: I owned the relationship and the result, not a renewal number."
-- Retention and expansion record (required; missing): "I have not carried an expansion target. I would find expansion in the data, such as a site at capacity, and bring it to Sales."
-- CRM and customer reporting (partial): KPI dashboards for Aden yes, HubSpot or Salesforce no; give the plain `worktools` answer.
-- Warehouse industry (required; partial): your IEOR master's covers queues and bottlenecks; say you have not worked in a warehouse.
-- Travel (flag): get the share early.
+- Retention and expansion record (required; missing, [3]): "I have not carried an expansion target. I would find it in the data, such as a site at capacity, and bring it to Sales."
+- CRM and customer reporting (partial, [3]): KPI dashboards for Aden yes, HubSpot or Salesforce no; use the `worktools` answer.
+- Warehouse industry (required; partial, [3]): your IEOR master's covers queues and bottlenecks; you have not worked in a warehouse.
+- Travel (flag, [5]): get the share early.
 - Time zones: product development is mostly in Germany, 6 hours ahead of US Eastern ([12]); expect early meetings.
 
 ## Sources (Can skip)
