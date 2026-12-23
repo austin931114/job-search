@@ -89,8 +89,8 @@
         { q: "A remote job from an employer in a state with no ban asks your pay history.", a: "The question may be legal there. You may still decline politely: \"I'd rather focus on the range for this role.\"" }
       ],
       q: "\"What are you making in your current or last role?\" (a Virginia job)",
-      a: "I'd rather keep the focus on this role and what it's worth. I saw the posted range of $95,000 to $120,000, and it works for me. Based on my experience with SQL, data pipelines and the cloud tools you listed, I'd expect to land in the upper half of it. If it helps, I can tell you what matters most to me in the package: the base first, then the bonus and the 401(k) match. Could you tell me how the level is set for this role, and where in the range a person with four years of experience usually starts?",
-      basis: "sample",
+      a: "I'd rather keep the focus on this role and what it's worth. I saw the posted range of [the posted range], and it works for me. Based on my experience with [the skills the posting lists first], I'd expect to land in the [middle or upper half] of it. If it helps, I can tell you what matters most to me in the package: the base first, then the bonus and the 401(k) match. Could you tell me how the level is set for this role, and where in the range a person with [your years] years of experience usually starts?",
+      basis: "frame",
       s: "va_payrange va_law ebg williamsmullen ny_dol cooley md_faq dc_oag"
     },
     {
@@ -191,7 +191,7 @@
         ]
       },
       more: [
-        "**The weak spots for a speaker from Taiwan.** Spoken Mandarin is rarely the problem. The likely gaps are reading and writing Simplified characters, mainland technical words, and formal written business Chinese, if the role faces mainland teams. A role that faces Taiwan mainly needs Traditional characters and Taiwan terms.",
+        "**The weak spots for a speaker who learned Mandarin in Taiwan.** Spoken Mandarin is rarely the problem. The likely gaps are reading and writing Simplified characters, mainland technical words, and formal written business Chinese, if the role faces mainland teams. A role that faces Taiwan mainly needs Traditional characters and Taiwan terms.",
         "**Bilingual work and pay.** Employers may assign bilingual staff to customers who speak that language, and federal law does not require extra pay for it, as long as the extra work is not unpaid hours. [[eeoc_no]] Ask in the screen whether the role pays a bilingual differential.",
         "**Use the labels recruiters use.** LinkedIn's five levels are Elementary, Limited working, Professional working, Full professional, and Native or bilingual. Put Mandarin at your true level, with a line on where you used it at work.",
         "**Mixing in English is normal.** If you don't know a technical word in Mandarin, say the English term inside the Mandarin sentence, such as API, pipeline or RAG. \"Mandarin terms for your field\" lists the words that change between Taiwan and the mainland."
@@ -209,7 +209,7 @@
         { q: "You'd rather answer the technical part in English.", a: "技術的部分我可以用英文回答嗎？有些專有名詞我比較習慣用英文。 (Jìshù de bùfèn wǒ kěyǐ yòng Yīngwén huídá ma? May I answer the technical part in English? I'm more used to some terms in English.)" }
       ],
       q: "\"Our team works with headquarters in Taiwan. How would you rate your Mandarin, and how have you used it at work?\"",
-      a: "[Your level, for example: Mandarin is my first language], so speaking and listening are [at a native level]. I read and write [Traditional characters fluently], and I read [Simplified characters well, though I write them more slowly]. At work, I've used it [where you really used it: with a client, a vendor, a team in Asia], for example when I [one true example]. I'm used to switching between the two languages, so in a meeting I can explain a technical point in Mandarin and then write the follow-up in English for the US team. If it helps, we can switch to Mandarin now for a few minutes, and you can judge for yourself.",
+      a: "[Your true level, for example: Mandarin is my native language / I speak Mandarin at a professional working level], so speaking and listening are [at that level]. I read and write [Traditional characters fluently], and I read [Simplified characters well, though I write them more slowly]. At work, I've used it [where you really used it: with a client, a vendor, a team in Asia], for example when I [one true example]. I'm used to switching between the two languages, so in a meeting I can explain a technical point in Mandarin and then write the follow-up in English for the US team. If it helps, we can switch to Mandarin now for a few minutes, and you can judge for yourself.",
       basis: "frame",
       s: "actfl ilr eeoc_no"
     },

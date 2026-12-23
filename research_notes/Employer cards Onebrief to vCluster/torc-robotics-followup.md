@@ -51,8 +51,8 @@ All from Glassdoor search summaries (2026-12-23); the result sets listed review 
 Two behavioral questions are on record: how you handled a disagreement with a colleague, and how you turn business needs into user stories. The TPM panel probed prioritization, stakeholders and execution. No follow-up chain is recorded.
 
 ### Cited Findings
-- Behavioral questions: how you handle a disagreement with a colleague; how you translate business needs into user stories [candidate reports only] (search summary of the Mandarin search, 2026-12-23; role likely TPM). Read directly on 2026-12-23: the colleague question is from a senior software engineer (2025-07-17) and the user story question from a Technical Product Manager (2022-06-15).
-- Project presentation followed by a coding question (review dated 2024-02-05, interviewed November 2023; earlier written here as 2025); JavaScript and system design for 2 hours (2023) [candidate reports only] (section 2).
+- Behavioral questions: how you handle a disagreement with a colleague; how you translate business needs into user stories [candidate reports only] (search summary of the Mandarin search, 2026-12-23; role likely TPM). A later search summary (2026-12-23) ties the user story question to a Technical Product Manager review ([RVW65588132](https://www.glassdoor.com/Interview/TORC-Robotics-Interview-E1027022-RVW65588132.htm)). Not re-read (blocked), from an earlier pass that read Glassdoor directly: the colleague question is from a senior software engineer (2025-07-17), and the user story review is dated 2022-06-15.
+- Project presentation followed by a coding question (interviewed November 2023, review February 2024, per search summaries on 2026-12-23; earlier written here as 2025); JavaScript and system design for 2 hours (2023) [candidate reports only] (section 2).
 
 ### Inferences
 - The user-story question maps straight onto integration work [inferred from JD]: "HR wants every new hire to have accounts on day one. Write the user story", then "What is the acceptance test?", then "What happens if the start date moves?", then "Who owns the fix when the HR feed sends bad data?"
@@ -98,7 +98,7 @@ Fill three gaps (AI policy, values, CEO) and keep the driver-out launch as not y
 - Round one could not read the AI policy, could not confirm the values on torc.ai, and lacked a 2026 source for the CEO (2026-12-23). [torc-robotics.md](torc-robotics.md)
 
 ### Inferences
-- Card Sources line (since replaced: a review on 2026-12-23 read about 73 Glassdoor reviews directly, 11 from 2025 or 2026, one for an IT Specialist; see the correction at the top of [torc-robotics.md](torc-robotics.md)): Glassdoor 11 to 15 (search summaries, 2018 to 2026; 3 to 5 from 2025 or 2026; none for Enterprise IT), Blind 0 interview posts, Reddit 0 (not reachable), LeetCode Discuss 0, Indeed 0, 1point3acres 0 (searched, none found).
+- Card Sources line (since updated: it adds one 2025 IT Specialist report marked not re-read (blocked); see the correction at the top of [torc-robotics.md](torc-robotics.md)): Glassdoor 11 to 15 (search summaries, 2018 to 2026; 3 to 5 from 2025 or 2026; none for Enterprise IT), Blind 0 interview posts, Reddit 0 (not reachable), LeetCode Discuss 0, Indeed 0, 1point3acres 0 (searched, none found).
 
 ### Gaps
 - None beyond those above.

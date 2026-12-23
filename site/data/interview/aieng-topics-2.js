@@ -127,9 +127,9 @@
       s: "owasp08 c_halluc infosys_agent ph_rag"
     },
     {
-      id: "r-access", group: "rag", imp: "less",
+      id: "r-access", group: "rag", imp: "more",
       title: "Who may see what: access control per user",
-      why: "Named inside two design questions, the enterprise RAG design tagged Amazon and Cisco's document assistant (AI-082, AI-019) [[ph_rag]] [[cisco]], not asked as a question of its own in our count. OWASP lists leaks between users who share a vector store as a top risk [[owasp08]]. Tagged Less important for interviews, but leaving it out of an enterprise design is a red flag.",
+      why: "Named inside two design questions, the enterprise RAG design tagged Amazon and Cisco's document assistant (AI-082, AI-019) [[ph_rag]] [[cisco]], not asked as a question of its own in our count. OWASP lists leaks between users who share a vector store as a top risk [[owasp08]]. Tagged More important because the postings name it: 4 of the 7 AI engineer postings ask for governance, privacy or personal data handling, and 3 of the 5 AI business postings for governance, human oversight or access control [[depth]]. Leaving it out of an enterprise design is a red flag.",
       what: "Each chunk carries the permissions of the document it came from, and the search filters by the asking user's permissions before anything reaches the model.",
       terms: ["permission-filter", "security-trimming", "tenant-isolation"],
       see: "design#t-rag",
@@ -155,7 +155,7 @@
         { q: "What about a document where only one section is secret?", a: "Split it at indexing so each chunk carries the stricter rights, or leave such documents out until the source system can say who sees which part." },
         { q: "How fast must a permission change take effect?", a: "Agree it with security. A removal should take effect within minutes or hours, not at the next weekly re-index." }
       ],
-      s: "owasp08 ph_rag cisco"
+      s: "owasp08 ph_rag cisco depth"
     },
     {
       id: "r-debug", group: "rag", imp: "more",
@@ -277,9 +277,9 @@
       s: "a_evals c_tests o_evals mmlu gpqa swebench humaneval gsm1k msft promptlayer"
     },
     {
-      id: "e-judge", group: "evals", imp: "less",
+      id: "e-judge", group: "evals", imp: "more",
       title: "Graders and LLM as judge: biases, and checking the judge against people",
-      why: "No US candidate report in our bank names LLM as judge (one report from Berlin asked to build one, AI-076, and is left out of our count). But Lendistry's posting names LLM-as-judge and golden sets, and Twilio's names offline and online evals with LLM-as-judge [[bank]] [[depth]]. It comes as a follow-up to \"how do you evaluate\", so it is tagged Less important.",
+      why: "No US candidate report in our bank names LLM as judge (one report from Berlin asked to build one, AI-076, and is left out of our count). But Lendistry's posting names LLM-as-judge and golden sets, and Twilio's names offline and online evals with LLM-as-judge [[bank]] [[depth]]. Finding no report is a limit of the search, not proof that interviews skip it, so the postings set the tag: More important. It usually comes as a follow-up to \"how do you evaluate\".",
       what: "An LLM judge is a model call that grades another model's output against a rubric. It is cheap and fast, but it has biases, so you measure how often it agrees with people before you trust it.",
       terms: ["llm-as-judge", "judge-bias", "rubric", "grader"],
       see: "se#t-evals",
@@ -320,9 +320,9 @@
       s: "judge o_evals c_tests depth"
     },
     {
-      id: "e-regress", group: "evals", imp: "less",
+      id: "e-regress", group: "evals", imp: "more",
       title: "Regression tests for prompt and model changes",
-      why: "Asked inside evaluation questions rather than on its own (AI-039, AI-116) [[msft]] [[promptlayer]]. Lendistry's posting names golden sets [[depth]], and Anthropic notes that once evals exist you get baselines and regression tests for free [[a_evals]]. Tagged Less important: it is the second half of the test set answer.",
+      why: "Asked inside evaluation questions rather than on its own (AI-039, AI-116) [[msft]] [[promptlayer]]. Lendistry's posting names golden sets [[depth]], and Anthropic notes that once evals exist you get baselines and regression tests for free [[a_evals]]. Tagged More important because a posting names it, and because it is the second half of every test set answer.",
       what: "A regression test runs the test set on every prompt, model or retrieval change, and blocks the change if cases that passed before now fail. It is the AI version of a test suite in CI.",
       terms: ["regression-set", "eval-harness", "continuous-evaluation"],
       see: "se#t-evals",
@@ -353,12 +353,12 @@
         { q: "Outputs vary from run to run. How do you avoid a noisy gate?", a: "Run each case several times and gate on the pass rate, keep checks pass or fail where you can, and fix any judge that disagrees with itself." },
         { q: "Which changes need the gate?", a: "Any change to the prompt, the model or its version, the tools, the retrieval settings or the documents. The model upgrade is the one people forget [[o_optim]]." }
       ],
-      s: "a_evals o_optim msft"
+      s: "a_evals o_optim msft depth"
     },
     {
-      id: "e-online", group: "evals", imp: "less",
+      id: "e-online", group: "evals", imp: "more",
       title: "Online metrics and A/B testing an AI feature",
-      why: "A/B testing came up in a Microsoft AI engineer round, and measuring an LLM project's efficiency and quality is credited to NVIDIA (AI-042, AI-110) [[msft]] [[aced_pm]]. Kin's AI agents analyst posting asks for A/B tests of models, prompts or workflows with clean test and control groups [[depth]]. Tagged Less important: 2 rows in our count.",
+      why: "A/B testing came up in a Microsoft AI engineer round, and measuring an LLM project's efficiency and quality is credited to NVIDIA (AI-042, AI-110) [[msft]] [[aced_pm]]. Kin's AI agents analyst posting asks for A/B tests of models, prompts or workflows with clean test and control groups, and Twilio's names offline and online evals [[depth]]. Tagged More important: only 2 rows in our count, but the postings name it.",
       what: "Online evaluation measures the live system with real users: task success, hand-offs to people, complaints, cost and speed. An A/B test sends a random share of users to the new version and compares the two groups.",
       terms: ["ab-test", "sample-ratio-mismatch", "guardrail-metric", "continuous-evaluation"],
       see: "design#t-aieval",
@@ -394,7 +394,7 @@
         { q: "Why assign by user and not by chat?", a: "So one person does not see both versions, and so all their chats count in the same group." },
         { q: "What if users rarely give feedback?", a: "Use behavior instead: repeat contacts, hand-offs, and edits to a drafted reply. Feedback is sparse and skews toward severe problems [[a_evals]]." }
       ],
-      s: "a_evals msft aced_pm"
+      s: "a_evals msft aced_pm depth"
     },
     {
       id: "e-halluc", group: "evals", imp: "more",

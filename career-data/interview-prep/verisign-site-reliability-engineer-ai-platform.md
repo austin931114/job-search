@@ -5,7 +5,7 @@
 **Report:** [039](../reports/039-verisign-2026-12-18.md)
 **Tracker:** #39, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-18 (batch 1)
 **Researched:** 2026-12-23
-**Sources:** 20 to 22 Glassdoor reviews (search summaries, 2012 to 2026, none for SRE; full text not re-read: blocked), 2 Blind posts (2021), 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (two searches, none found), 1 other candidate report (Taro, 2015), 11 employer pages, 11 news and other (one an AI interview-practice page, not counted) (23 to 25 candidate reports in all, 3 or 4 from 2025 or 2026, none for SRE or platform jobs). Not reachable: Reddit, Indeed, full Glassdoor text.
+**Sources:** 21 to 22 Glassdoor reviews (search summaries, 2012 to 2026, none for SRE; full text not re-read: blocked), 2 Blind posts (2021), 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (two searches, none found), 1 other candidate report (Taro, 2015), 11 employer pages, 11 news and other (one an AI interview-practice page, not counted) (24 to 25 candidate reports in all, 3 or 4 from 2025 or 2026, none for SRE or platform jobs). Not reachable: Reddit, Indeed, full Glassdoor text.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no Verisign SRE or platform report exists; the steps come from software, analyst and intern loops, and the questions from the posting and its sister SRE postings. No candidate report goes past DNS basics; the DNS chain with follow-ups came from an AI interview-practice site.
 **Process in one line:** recruiter or HR screen, hiring manager, one or two technical rounds with engineers, a director, then checks after the offer; 3 to 5 conversations over about 4 weeks to 2 months [candidate reports only].
@@ -57,7 +57,7 @@ Typical: 3 to 5 conversations over about 4 weeks to 2 months for experienced hir
 - Timed algorithm test: no reports either way for SRE. Software and intern loops: an easy round, then an easy to medium round (2024; [20]); a Java question, then an easy to medium problem (intern, 2025; [21]); Codility, three problems in 90 minutes (2015, older; [26]) (format only) [candidate reports only]. The posting desires Python or Bash ([1]).
 
 ### Director (Less important)
-- Reported: the November 2024 software loop and the about-2016 loop ended with a director; the older one mixed technical and behavioral questions ([19], [22]) [candidate reports only]. A 2021 Blind thread is titled as a system design final (role not shown; [25]). Follow-up depth: not reported.
+- Reported: the November 2024 software loop and the about-2016 loop ended with a director; the older one mixed technical and behavioral questions ([19], [22]) [candidate reports only]. A 2021 Blind thread is titled as a system design final (role not shown; not re-read: blocked; [25]). Follow-up depth: not reported.
 - Prepare: ownership and judgment stories, and a light design question, such as rolling a change across a fleet.
 
 ## Values and the behavioral round (Less important)
@@ -65,7 +65,7 @@ Typical: 3 to 5 conversations over about 4 weeks to 2 months for experienced hir
 - Four values on the mission page (checked 2026-12-23; [8]): stewards of the internet and of the company; passion for technology and continuous improvement; respect and integrity; responsibility and a higher standard. The posting calls the role hands-on platform operations built on dependable execution, automation and continuous improvement ([1]).
 - How it is scored: not published; an older director round mixed behavioral and technical questions ([22]) [candidate reports only].
 - Story map: Stewardship and responsibility, a change you rolled back or a mistake you owned (the story bank still needs an own-mistake story; [29]); Improvement, [Automation] Validation automation at Stampin' Up!; Integrity, saying plainly that Ansible is new and showing the playbook; Higher standard, [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read to all 301).
-- Mood: 2025 employee reviews complain about leadership and morale ([27]); Blind rates Verisign 3.7 of 5 (as of 2026-12-23; [25]). Expect "why Verisign"; mission and stability (average tenure about 11 years, as of 2026-02-05; [10]) are honest answers.
+- Mood: 2025 employee reviews complain about leadership and morale ([27]); Blind rated Verisign 3.7 of 5 in an earlier read (not re-read: blocked; [25]). Expect "why Verisign"; mission and stability (average tenure about 11 years, as of 2026-02-05; [10]) are honest answers.
 
 ## Company facts (Less important; the first three bullets More important)
 

@@ -175,7 +175,9 @@
       next: [
         { q: "How long will the restore take?", a: "I don't give a number before I know the size and how much log has to be replayed. I'd time a test restore. One interviewer calls a quick estimate a red flag. [[h_george]]" },
         { q: "Have you ever tested a restore?", a: "Say the truth. If you haven't, say how you'd run a drill: the two targets first, a restore into a new database, a check of the data, and the time on paper. [[wa_restore]]" },
-        { q: "We have three replicas. Why backups?", a: "Replicas protect you from a broken server. They copy a wrong command within a second." }
+        { q: "We have three replicas. Why backups?", a: "Replicas protect you from a broken server. They copy a wrong command within a second." },
+        { q: "What is a synthetic full backup, and how is it different from an active full?", a: "Both end as a full copy of the data. An active full reads all the data from the source again. A synthetic full doesn't read the data from the source: the backup software builds it on the backup storage, from the last full backup and the chain of incremental backups after it. Later incrementals then build on the new full, so it starts a new chain. In Veeam Backup & Replication, if both kinds are scheduled on the same day, the synthetic full is not created. [[veeam_synth]]" },
+        { q: "Incremental or differential?", a: "An incremental copies only what changed since the last backup, full or incremental, so a restore needs the full and every incremental after it. A differential holds everything that changed since the last full backup, its base. So the older the base, the bigger each new differential, and a restore needs only two files: the base first, then the newest differential. [[veeam_inc ms_diff]]" }
       ],
       deep: [
         "On your own PostgreSQL server you need a base backup and an unbroken archive of the log. You restore the whole server, not one table. [[pg_pitr]]",

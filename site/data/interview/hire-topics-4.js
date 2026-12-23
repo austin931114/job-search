@@ -25,7 +25,7 @@
       more: [
         "**Ask back before you agree to anything.** Who is the client, and what is the requisition number? W2 or C2C, and which benefits come with W2? How long is the contract, and is it contract-to-hire? Are you a direct vendor to the client, or a sub-vendor? How are hours over 40 paid? What are the interview steps and dates?",
         "**The big Northern Virginia firms work mostly on W2.** Insight Global, TEKsystems, Robert Half, Apex Systems, Randstad Digital, Kforce and others place IT contractors as their own W2 employees, often with weekly pay and benefits after a waiting period. Insight Global, for example, starts benefits on day 31 of an assignment and the 401(k) on day 89. [[insight_consult]] Few firms publish details, so ask each recruiter when medical starts and what it costs.",
-        "**Federal-focused firms often need citizens.** For a green card holder without a clearance, commercial contract roles in Reston, Herndon and Tysons are the main route. \"Are you a US citizen? Clearances and Northern Virginia\" covers the rest.",
+        "**Federal-focused firms often need citizens, and often a clearance.** For anyone without a clearance, commercial contract roles in Reston, Herndon and Tysons are the main route. \"Are you a US citizen? Clearances and Northern Virginia\" covers the rest.",
         "**Check that the recruiter is real.** Compare the email domain with the agency's official site, and be wary of a move to WhatsApp or Telegram. \"What personal data to share, and when\" lists the warning signs."
       ],
       breaks: [
@@ -43,7 +43,7 @@
         { q: "\"Can you send references now?\"", a: "\"Glad to, after the client interview.\" A request for references before any interview is a warning sign." }
       ],
       q: "A recruiter calls about a contract AI engineer role in Reston: \"Is this a good time? Tell me a bit about yourself, and what you're looking for.\"",
-      a: "Yes, this is a good time. I'm an AI and data engineer with [years] years of experience in Python, SQL, data pipelines and LLM applications. Most recently I [one result, with its number]. I'm open to contract work, including contract-to-hire, for roles like [the kind of role], and I can start [your start date]. I'm authorized to work in the US and won't need sponsorship. Before we talk about rate, could you tell me who the client is, the requisition number, whether it's W2 or corp-to-corp, how long the contract runs, and how many days a week are onsite in Reston? Then I can tell you whether it fits, and give you my rate for that setup.",
+      a: "Yes, this is a good time. I'm a [your title] with [years] years of experience in [the three skills this role names first]. Most recently I [one result, with its number]. I'm open to contract work, including contract-to-hire, for roles like [the kind of role], and I can start [your start date]. [Your two work authorization answers, in one sentence.] Before we talk about rate, could you tell me who the client is, the requisition number, whether it's W2 or corp-to-corp, how long the contract runs, and how many days a week are onsite in Reston? Then I can tell you whether it fits, and give you my rate for that setup.",
       basis: "frame",
       own: "Your own rate for the Reston contract is worked out outside this public site.",
       s: "vita_sa beeline_dup ier_letter insight_consult"
@@ -54,7 +54,7 @@
       imp: "more",
       title: "W2, 1099 and corp-to-corp contracts",
       terms: ["w2-contract", "contract-1099", "corp-to-corp"],
-      what: "On a W2 contract through an agency, the agency is your legal employer. It pays the employer half of Social Security and Medicare (7.65%), unemployment taxes and workers' compensation, completes Form I-9, and may offer benefits. [[irs_ic irs_940]] On 1099 or corp-to-corp (C2C), you or your own company pay both halves, 15.3% on 92.35% of net earnings, make estimated tax payments, and get no unemployment coverage. [[irs_554 irs_est]] A green card holder may legally work in any of the three ways; whether an agency or a client accepts 1099 or C2C is a business choice.",
+      what: "On a W2 contract through an agency, the agency is your legal employer. It pays the employer half of Social Security and Medicare (7.65%), unemployment taxes and workers' compensation, completes Form I-9, and may offer benefits. [[irs_ic irs_940]] On 1099 you pay both halves yourself, as self-employment tax of 15.3% on 92.35% of net earnings, make estimated tax payments, and get no unemployment coverage. [[irs_554 irs_est]] On corp-to-corp (C2C) your own company is paid and carries those costs; a single-member LLC is taxed like 1099 by default. [[irs_smllc]] A US citizen or a green card holder may work in any of the three ways. Someone on a visa should check what their status allows before agreeing to 1099 or C2C work. Whether an agency or a client accepts 1099 or C2C is a business choice.",
       table: {
         head: ["What", "W2 through the agency", "1099", "Corp-to-corp (C2C)"],
         rows: [
@@ -228,10 +228,10 @@
       more: [
         "**Red flags of a fake recruiter.** An email domain that isn't the agency's, or a lookalike; a move to WhatsApp, Telegram or text; an offer without a real interview; any fee, equipment purchase or check to deposit; a request for an SSN, bank data or ID copies before an offer; a recruiter who can't describe the role; pressure to act today. [[ftc_scam kforce_fraud]]",
         "**Why clients check faces now.** The FBI has warned about North Korean IT workers using stolen identities to get remote jobs, so camera-on interviews and identity checks are increasingly normal. [[ic3_nk]]",
-        "**A green card copy before an offer.** An agency should not ask for one. Say: \"I'm authorized to work in the US and don't need sponsorship. I'll complete Form I-9 with my choice of documents after I accept an offer.\" [[ier_letter]] A request to email or text an image of your ID before an offer is both a legal and a scam warning sign."
+        "**A copy of your green card, passport or other ID before an offer.** An agency should not ask for one. Say: \"I'm authorized to work in the US. I'll complete Form I-9 with my choice of documents after I accept an offer.\" [[ier_letter]] A request to email or text an image of your ID before an offer is a warning sign twice over: it is not how Form I-9 works, and it is what scammers ask for."
       ],
       breaks: [
-        "Sending a photo of your green card or driver's license by email.",
+        "Sending a photo of your green card, passport or driver's license by email.",
         "Giving your full date of birth on a first call.",
         "Following a link to an \"application portal\" on an unknown domain."
       ],

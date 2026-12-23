@@ -339,7 +339,7 @@
       s: "p-iq-c1-da pg-with",
       terms: ["sql-recursive-cte", "sql-window-frame"] },
     { id: "plain", group: "pydata", imp: "more", title: "Plain Python on lists and dicts: count, group and top N",
-      why: "Dict and string tasks are 12 of 100 Python questions and hash map tasks 8 more (our count). Reported: a parent class that counts and a child class that returns the most frequent items without `max` (PY-060, Apple Maps analytics engineer) [[c-apple-maps]], the top 3 items per category (PY-052, Meta data engineer, prep site) [[p-meta-top3]], and practical live coding in Python or SQL rather than puzzles (PY-099, Netflix analytics engineer). [[c-netflix]] Judging a feature rollout from the rows was one of two tasks in a Google online test with an AI assistant allowed (PY-083, topic only).",
+      why: "Dict and string tasks are 12 of 100 Python questions and hash map tasks 8, with one question in both (our count). Reported: a parent class that counts and a child class that returns the most frequent items without `max` (PY-060, Apple Maps analytics engineer) [[c-apple-maps]], the top 3 items per category (PY-052, Meta data engineer, prep site) [[p-meta-top3]], and practical live coding in Python or SQL rather than puzzles (PY-099, Netflix analytics engineer). [[c-netflix]] Judging a feature rollout from the rows was one of two tasks in a Google online test with an AI assistant allowed (PY-083, topic only).",
       what: "Most data Python rounds are a loop over records and a dict. Count with dict.get or Counter, group with defaultdict(list), sort with a key that also breaks ties, and handle the empty input.",
       more: [
         { title: "Count, top N with a tie rule, ties without max, and top N per group (tested)",
@@ -586,7 +586,7 @@
       terms: ["py-generator"] },
     { id: "api", group: "pydata", imp: "more", title: "Calling an API: pages, retries and backoff",
       why: "API calls are 6 of 100 Python questions (our count). One Instacart candidate says a gap in calling an API and handling its JSON ended the process (PY-061). [[c-instacart]] Others: a crawler that follows HTTP responses with solid error handling (PY-035, Ramp AI engineer) [[c-ramp-ai]], following sandbox API docs (PY-091) and calling several APIs at once (PY-032).",
-      what: "Loop until there is no next page. Retry only errors that can pass (429, 5xx and timeouts), wait longer each time with random jitter, honor Retry-After, and stop after a few tries. Never retry a 400 or a 404.",
+      what: "Loop until there is no next page. Retry only errors that can pass (429, 500, 502, 503, 504 and timeouts), wait longer each time with random jitter, honor Retry-After, and stop after a few tries. Never retry a 400 or a 404.",
       more: [
         { title: "Retries with backoff, and every page (tested)",
           code: [

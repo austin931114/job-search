@@ -195,7 +195,7 @@ The full list is in [site-changes][changes]. Four new interview guides:
 
 | Guide | Page | Topics | Drills | Sources | Roles | Topic groups |
 |---|---|---|---|---|---|---|
-| analytics, "Statistics, tests and cases" | [guide=analytics](../site/interview.html?guide=analytics) | 41 | 63 | 87 | analyst, data-ai | cases, ab, stats, product, ba, rounds |
+| analytics, "Statistics, tests and cases" | [guide=analytics](../site/interview.html?guide=analytics) | 41 | 64 | 89 | analyst, data-ai, bi-ae | cases, ab, stats, product, ba, rounds |
 | coding, "SQL and Python rounds" | [guide=coding](../site/interview.html?guide=coding) | 38 | 87 | 157 | analyst, bi-ae, data-ai | sql, pydata, patterns, practical |
 | dataeng, "Data engineering" | [guide=dataeng](../site/interview.html?guide=dataeng) | 34 | 55 | 140 | data-ai, bi-ae | model, pipes, tools, design, takehome |
 | aieng, "Applied AI engineering" | [guide=aieng](../site/interview.html?guide=aieng) | 39 | 52 | 138 | data-ai, analyst | agents, rag, evals, design, basics, product |
@@ -257,7 +257,9 @@ Where the Less important topics sit:
 - **analytics:** `ab-defend`, `ab-did`, `ab-network`, `ab-strat`, every `ba` topic except `ba-story`, `ba-push` and `ba-leaders`, `c-capacity`, `c-churn`, `c-income`, `pr-north`, `pr-notest`, `rd-gov`, `rd-takehome`, `st-causal`, `st-errors`, `st-tests`.
 - **coding:** `backtrack`, `greedy`, `intervals`, `ratelimit`, `tree`, `twoptr`, `window`, `review`, `bigfile`, `debug`, `islands`, `reconcile`, `state`, `strings`. The puzzle patterns are Less important here because they matter only for software engineer II jobs. The software engineer family's own sheets carry them as More important (see [research/37][r37]).
 - **dataeng:** `active`, `docs`, `platform`, `retention`, `bridge`, `cumulative`, `fitness`, `contracts`, `flaky`, `temporal`.
-- **aieng:** `b-kv`, `b-lab`, `d-docs`, `d-lb`, `d-recsys`, `e-judge`, `e-online`, `e-regress`, `ps-rollout`, `r-access`, `r-fresh`.
+- **aieng:** `b-kv`, `b-lab`, `d-docs`, `d-lb`, `d-recsys`, `r-fresh`. Five more were Less important until the review below.
+
+**Changed in the review of 2026-12-23 (aieng guide).** Five topics moved from Less to More important, because the postings name them and the owner's rule is that a missing report is not proof a topic goes unasked. `e-judge`: Lendistry's posting names LLM-as-judge and Twilio's names it with offline and online evals; no US candidate report names it (AI-076, from Berlin, is not counted). `e-regress`: Lendistry names golden sets; rows AI-039 and AI-116. `e-online`: Kin asks for A/B tests of prompts and models, and Twilio for online evals; rows AI-042 and AI-110. `r-access`: 4 of the 7 AI engineer postings ask for governance, privacy or personal data handling, and 3 of the 5 AI business postings for governance, human oversight or access control; rows AI-019 and AI-082. `ps-rollout`: QTS, Leidos and ELLKAY ask for adoption and value measures. Three drills moved with them: `p14` (an adoption rate), `p19` (MCP, which the postings depth table lists under agents) and `p25` (a judge's position bias). The guide now has 33 More and 6 Less important topics, and 46 More and 6 Less important drills. `b-kv` and `b-lab` stay Less important, not Can skip.
 
 **Changes the coverage files proposed for older items, not yet made.** These items belong to the data verification session's files, so they were left for that session. Each was checked again at about 15:45 on 2026-12-23 and still had its old tag.
 
@@ -358,7 +360,7 @@ Two items have changed since the coverage files were written. The `ana-sql` part
 2. **More important:** governance and data risk: `aieng#ps-govern`, `aieng#a-secure`.
 3. **More important:** success metrics for an AI feature: `aieng#ps-metrics`, `analytics#pr-success`.
 4. **More important:** requirements and user stories: `analytics#ba-story`, then `ba-epic` and `ba-uat`.
-5. **Less important:** rollout and adoption: `aieng#ps-rollout`. The AI business postings name no Python.
+5. **More important:** rollout and adoption, which 3 of the 5 AI business postings ask for: `aieng#ps-rollout`. The AI business postings name no Python.
 
 **Software engineer II or L2** (72 rows):
 1. **More important:** AI-assisted rounds and debugging a repo: `coding#airound`, `aitasks`, `debugrepo`, `review`.

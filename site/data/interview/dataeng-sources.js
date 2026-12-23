@@ -89,6 +89,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       // Snowflake documentation
       sf_micro: { g: SF, t: "Snowflake: micro-partitions and data clustering", u: SFD + "user-guide/tables-clustering-micropartitions" },
       sf_ckey: { g: SF, t: "Snowflake: clustering keys and clustered tables", u: SFD + "user-guide/tables-clustering-keys" },
+      sf_index: { g: SF, t: "Snowflake: CREATE INDEX (secondary indexes on hybrid tables)", u: SFD + "sql-reference/sql/create-index" },
       sf_wh: { g: SF, t: "Snowflake: overview of warehouses, sizes and credits per hour", u: SFD + "user-guide/warehouses-overview" },
       sf_profile: { g: SF, t: "Snowflake: monitor query activity with Query Profile (pruning, spilling, exploding joins)", u: SFD + "user-guide/ui-query-profile" },
       sf_sos: { g: SF, t: "Snowflake: search optimization service", u: SFD + "user-guide/search-optimization-service" },
@@ -181,6 +182,10 @@ window.INTERVIEW = window.INTERVIEW || {};
       deb: { g: DOC, t: "Debezium: features of log-based change data capture", u: "https://debezium.io/documentation/reference/stable/features.html" },
       s3_life: { g: DOC, t: "Amazon S3: managing the lifecycle of objects", u: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html" },
       sqlite_upsert: { g: DOC, t: "SQLite: UPSERT", u: "https://www.sqlite.org/lang_upsert.html" },
+      pg_partial: { g: DOC, t: "PostgreSQL 16: partial indexes, including a partial unique index", u: "https://www.postgresql.org/docs/16/indexes-partial.html" },
+      rs_unsup: { g: DOC, t: "Amazon Redshift: PostgreSQL features it does not support (indexes; unique and primary keys are informational only)", u: "https://docs.aws.amazon.com/redshift/latest/dg/c_unsupported-postgresql-features.html" },
+      rs_sort: { g: DOC, t: "Amazon Redshift: sort keys", u: "https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html" },
+      rs_dist: { g: DOC, t: "Amazon Redshift: distribution styles (AUTO, EVEN, KEY and ALL)", u: "https://docs.aws.amazon.com/redshift/latest/dg/c_choosing_dist_sort.html" },
       py_sqlite: { g: DOC, t: "Python 3: sqlite3, placeholders and transactions", u: "https://docs.python.org/3/library/sqlite3.html" },
       tx_how: { g: DOC, t: "Amazon Textract: synchronous and asynchronous operations", u: "https://docs.aws.amazon.com/textract/latest/dg/how-it-works.html" },
       tx_lines: { g: DOC, t: "Amazon Textract: lines and words of text, with confidence and printed or handwriting", u: "https://docs.aws.amazon.com/textract/latest/dg/how-it-works-lines-words.html" },

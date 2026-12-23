@@ -186,9 +186,9 @@
       s: "depth copilot_studio"
     },
     {
-      id: "ps-rollout", group: "product", imp: "less",
+      id: "ps-rollout", group: "product", imp: "more",
       title: "Rolling out an enterprise assistant: adoption, training and return on investment",
-      why: "From the postings, not from interview reports: QTS asks for scaling Microsoft 365 Copilot, prompt coaching and adoption measures, Leidos for responsible AI adoption, and ELLKAY for time saved, throughput and cost avoided [[depth]]. Our bank has no question-level report for these titles, so it is tagged Less important, below intake and governance.",
+      why: "From the postings, not from interview reports: QTS asks for scaling Microsoft 365 Copilot, prompt coaching and adoption measures, Leidos for responsible AI adoption, and ELLKAY for time saved, throughput and cost avoided [[depth]]. Our bank has no question-level report for these titles. That is a limit of the search, not proof that interviews skip it, so the postings set the tag: More important for AI business and enablement interviews.",
       what: "A rollout moves from a pilot group to everyone in waves, with training, a champion in each team, and numbers for adoption and value. Licenses that nobody uses are the most common waste.",
       terms: ["use-case-adoption"],
       table: { head: ["Stage", "What you measure"], rows: [

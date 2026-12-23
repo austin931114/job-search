@@ -216,7 +216,7 @@
       },
       more: [
         "**No sponsorship is worth more in 2026.** Since September 21, 2025, a new H-1B petition for a worker outside the US has carried a $100,000 payment. [[dla_h1b]] And the government has acted against employers that favor visa holders: nine Justice Department settlements by April 2026, and an EEOC lawsuit in September 2026 over an \"ONLY H-1B\" recruiting email. [[doj_compunnel eeoc_sibi]] Say it plainly once; there is no need to dwell on it.",
-        "**Documents come after you accept.** Form I-9 and E-Verify may not be run before you accept an offer, and you choose which documents to show. [[eeoc_cit]] \"Form I-9 and E-Verify with a green card\" has the steps.",
+        "**Documents come after you accept.** Form I-9 and E-Verify may not be run before you accept an offer, and you choose which documents to show. [[eeoc_cit]] \"Form I-9 and E-Verify\" has the steps.",
         "**Federal law protects permanent residents, with a timing limit.** Citizenship status discrimination is barred against \"protected individuals\", and a permanent resident stops being one for that claim if they don't apply for citizenship within six months of becoming eligible. Protection against national origin discrimination covers everyone authorized to work. [[usc1324b]] This is background, not an interview answer, and not legal advice."
       ],
       breaks: [
@@ -356,8 +356,8 @@
         { q: "\"This is our best offer.\"", a: "\"I understand the base is fixed. Could we look at a sign-on bonus, or a review at six months with a set raise if I meet agreed goals?\"" },
         { q: "\"What would it take for you to sign today?\"", a: "One number and one condition: \"If you can bring the base to X, I'm ready to sign this week.\" Say it only if it is true." }
       ],
-      q: "The recruiter calls: \"We'd like to offer you the role at $108,000.\" The posted range was $100,000 to $125,000.",
-      a: "Thank you, that's great news, and I'm excited about the role and the team. Before I accept, I'd like to talk about the base. Based on the posted range of $100,000 to $125,000, and the scope we discussed, especially owning the pipeline work and the reporting for the finance team, I was hoping for $118,000. Is there room to get there? If the base is fixed, I'd also be glad to look at a sign-on bonus or a review at six months. Could you send the offer in writing, with the start date, the level and any bonus terms, so I can read it carefully? I can get back to you by Thursday.",
+      q: "The recruiter calls: \"We'd like to offer you the role at $99,000.\" The posted range was $92,000 to $116,000 (made-up numbers).",
+      a: "Thank you, that's great news, and I'm excited about the role and the team. Before I accept, I'd like to talk about the base. Based on the posted range of $92,000 to $116,000, and the scope we discussed, especially owning the pipeline work and the reporting for the finance team, I was hoping for $109,000. Is there room to get there? If the base is fixed, I'd also be glad to look at a sign-on bonus or a review at six months. Could you send the offer in writing, with the start date, the level and any bonus terms, so I can read it carefully? I can get back to you by Thursday.",
       basis: "sample",
       s: "zip_q4 rg_insights comptia jolts indeed_senior indeed_signon p15 proskauer_stay"
     },
@@ -414,7 +414,7 @@
           ["Employment history", "Every employer with exact dates, your title, a manager and an HR contact"],
           ["Freelance work", "1099s, contracts or invoices for each year"],
           ["Education", "Degree certificates and transcripts, especially from abroad"],
-          ["Records abroad", "Tell the recruiter early. A Swedish criminal record extract is requested by you, not the employer, and takes up to two weeks [[polisen]]"],
+          ["Records abroad", "If you lived or worked in another country, tell the recruiter early and ask which records they need. Some countries issue a record only to you: in Sweden, for example, you request the extract yourself, and it takes up to two weeks [[polisen]]"],
           ["References", "Two or three people who agreed, each sent the posting and the stories you told"]
         ]
       },
@@ -530,35 +530,35 @@
       id: "i9",
       group: "offer",
       imp: "less",
-      title: "Form I-9 and E-Verify with a green card",
+      title: "Form I-9 and E-Verify",
       terms: ["form-i-9", "e-verify"],
-      what: "Every new hire fills in Form I-9. You complete Section 1 by your first day of paid work, and only after accepting the offer; the employer completes Section 2 within three business days. [[i9_s1 i9_s2]] A green card (Form I-551) is a List A document: by itself it proves both identity and permission to work. You choose which documents to show, so an employer may not insist on the green card if you show, for example, a driver's license and an unrestricted Social Security card. [[m274 ier_export]] The current edition of the form is dated 01/20/25. [[uscis_i9]]",
+      what: "Every new hire fills in Form I-9. You complete Section 1 by your first day of paid work, and only after accepting the offer; the employer completes Section 2 within three business days. [[i9_s1 i9_s2]] A List A document proves both identity and permission to work by itself: for example a US passport, a green card (Form I-551) or a work permit card (Form I-766). You choose which documents to show, so an employer may not insist on one, such as the green card, if you show, for example, a driver's license and an unrestricted Social Security card. [[m274 ier_export]] The current edition of the form is dated 01/20/25. [[uscis_i9]]",
       table: {
         head: ["Step", "What happens"],
         rows: [
-          ["Section 1", "Tick the permanent resident box and write your USCIS or A-number. Leaving it blank is now a fined error for the employer [[foley_i9]]"],
+          ["Section 1", "Tick the box that fits you: citizen, noncitizen national, permanent resident, or noncitizen authorized to work. A permanent resident writes the USCIS or A-number. Leaving it blank is now a fined error for the employer [[foley_i9]]"],
           ["Section 2", "The employer looks at your documents, in person or, for an E-Verify employer, on a live video call [[i9_remote]]"],
-          ["E-Verify", "A case by the third business day, and a green card triggers photo matching [[everify_overview everify_photo]]"],
-          ["The card expires later", "No reverification for that job [[m274]]"]
+          ["E-Verify", "A case by the third business day. A US passport, a green card or a work permit card triggers photo matching [[everify_overview everify_photo]]"],
+          ["A document expires later", "A green card or a US passport: no reverification for that job. A work permit or another time-limited permission: the employer reverifies before it expires [[m274]]"]
         ]
       },
       more: [
-        "**Not before the offer.** Form I-9 and E-Verify may not be run before you accept an offer. [[eeoc_cit]] If a recruiter asks for a copy of your green card early, say you'll complete Form I-9 when you start.",
-        "**If your card is expiring.** An expired card with the receipt for Form I-90, or a Form N-400 receipt that shows an automatic extension, counts as a List A document. [[m274]]"
+        "**Not before the offer.** Form I-9 and E-Verify may not be run before you accept an offer. [[eeoc_cit]] If a recruiter asks early for a copy of your green card, passport or other documents, say you'll complete Form I-9 when you start.",
+        "**If your green card is expiring.** An expired card with the receipt for Form I-90, or a Form N-400 receipt that shows an automatic extension, counts as a List A document. [[m274]]"
       ],
       breaks: [
         "Bringing a photocopy instead of the original document.",
-        "Leaving the USCIS or A-number blank."
+        "A permanent resident leaving the USCIS or A-number blank."
       ],
       checks: [
-        "Check your green card's expiry date now.",
-        "On day one, bring the card, or a driver's license and an unrestricted Social Security card."
+        "Check the expiry dates of the documents you plan to show.",
+        "On day one, bring one document from List A, or one from List B and one from List C, such as a driver's license and an unrestricted Social Security card."
       ],
       next: [
         { q: "HR asks for a new green card when yours expires a year after you start.", a: "Point politely to the USCIS handbook for employers (M-274, section 7.1): a permanent resident who showed a green card is not reverified." }
       ],
-      q: "Explain what Form I-9 asks of a green card holder.",
-      a: "After you accept the offer, and by your first day of paid work, you fill in Section 1 of Form I-9. You tick the box for a lawful permanent resident and write your USCIS number, which is on the card. Within three business days the employer looks at your documents and fills in Section 2. You choose the documents: the green card alone is enough, or a driver's license with an unrestricted Social Security card. If the employer uses E-Verify, it opens a case by the third business day, and your green card photo is matched. When the card later expires, the employer should not ask you to show a new one for that job.",
+      q: "Explain what Form I-9 asks of a new hire, for example a green card holder.",
+      a: "After you accept the offer, and by your first day of paid work, you fill in Section 1 of Form I-9. You tick the box for your status, and a permanent resident writes the USCIS number from the card. Within three business days the employer looks at your documents and fills in Section 2. You choose the documents: one from List A, such as a US passport or a green card, or one from List B and one from List C, such as a driver's license with an unrestricted Social Security card. If the employer uses E-Verify, it opens a case by the third business day, and the photo on a passport, a green card or a work permit card is matched. When a green card later expires, the employer should not ask you to show a new one for that job.",
       basis: "know",
       s: "i9_s1 i9_s2 m274 uscis_i9 everify_photo"
     },

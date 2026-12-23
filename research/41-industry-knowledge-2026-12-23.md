@@ -315,7 +315,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `dc_awsprice` | [AWS: Pricing (undated page, read December 23, 2026)](https://aws.amazon.com/pricing/) (added in review, 2026-12-23) | December 23, 2026 |
 | `dc_mu10q` | [Micron: Form 10-Q for the quarter ended December 3, 2026 (product descriptions), signed December 17, 2026](https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/2027-Q1-10-Q.pdf) (added in review, 2026-12-23) | December 17, 2026 |
 
-### Healthcare (99 sources)
+### Healthcare (100 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/healthcare.md` gives what each source supports.
 
@@ -420,6 +420,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `hc_dismiss2` | [STAT: report on the dismissal of the Justice Department's Medicare Advantage case against UnitedHealth, December 15, 2026](https://www.statnews.com/2026/12/15/medicare-advantage-lawsuit-dismissal-unitedhealth-justice-department/) (added in review, 2026-12-23) | December 15, 2026 |
 | `hc_hfmawork` | [HFMA: Medicaid work requirements, state decisions for 2027, December 15, 2026, updated December 22, 2026](https://www.hfma.org/payment-reimbursement-and-managed-care/medicaid-work-requirements-state-decisions-2027/) (added in review, 2026-12-23) | December 22, 2026 |
 | `hc_dea2` | [HFMA: DEA telemedicine prescribing rule, December 2, 2026](https://www.hfma.org/legal-and-regulatory-compliance/dea-telemedicine-prescribing-rule/) (added in review, 2026-12-23) | December 2, 2026 |
+| `hc_nhe2` | [Healthcare Dive: US spent $5.7 trillion on healthcare in 2025, CMS says, December 17, 2026](https://www.healthcaredive.com/news/us-spent-57-trillion-on-healthcare-in-2025-cms-says/886183/) (added in review, 2026-12-23) | December 17, 2026 |
 
 ### B2B SaaS (71 sources)
 
@@ -496,6 +497,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `saas_evio` | [Evio Pharmacy Solutions: home page, read December 23, 2026](https://www.evio.com/) | December 23, 2026 |
 | `saas_pennfoster` | [Penn Foster: home page, read December 23, 2026](https://www.pennfoster.edu/) | December 23, 2026 |
 | `saas_yipit` | [YipitData: home page, read December 23, 2026](https://www.yipitdata.com/) | December 23, 2026 |
+| `saas_databento` | [Databento: pricing page (usage-based or subscription plans), read December 23, 2026](https://databento.com/pricing) (added in review, 2026-12-23) | no date on the page |
 | `saas_torc` | [Torc Robotics: home page, read December 23, 2026](https://torc.ai/) | December 23, 2026 |
 | `saas_sereact` | [Sereact: home page, read December 23, 2026](https://sereact.ai/) | December 23, 2026 |
 

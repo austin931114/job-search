@@ -186,7 +186,7 @@
       terms: ["net-charge-off", "synthetic-identity", "combined-ratio", "fico", "precision-recall", "score-cutoff"],
       see: "design#t-aieval se#t-evals",
       what: "Banks and credit unions earn the spread between what loans pay and what deposits cost, and they lose money on bad loans and fraud. Their vendors, such as loan software and identity checks, charge per application or per check, so they sell more fraud caught and more good customers approved. A home insurer earns when premiums beat claims and expenses.",
-      why: "5 employers and 8 applications: Navy Federal (4), MeridianLink, SentiLink, Socure and Kin, plus Lendistry, approved but not yet sent. Of the 11 postings for this group, Capital One's and Lendistry's included, 4 name credit unions, 4 AI agents, 4 governance, fairness or explainability, 3 fraud and 3 personal data (PII). [[count]]",
+      why: "6 employers and 9 applications: Navy Federal (4), MeridianLink, SentiLink, Socure, Kin and Sardine, plus Lendistry, approved but not yet sent. Of the 12 postings for this group, Capital One's and Lendistry's included, 4 name credit unions, 4 AI agents, 4 governance, fairness or explainability, 4 fraud and 3 personal data (PII). [[count]]",
       table: {
         head: ["Metric", "Formula or meaning", "A real number with its date"],
         rows: [
@@ -247,7 +247,7 @@
       terms: ["model-risk", "payment-stablecoin", "synthetic-identity"],
       see: "design#t-guardrails",
       what: "Most fintech rules shape data and AI work in three ways: every decline needs specific reasons, every model needs validation and monitoring, and suspicious activity must be reported without telling the customer. Stablecoins got their own federal law in 2025, which takes effect on January 18, 2027. Learn each rule as one or two sentences on what it changes in your work.",
-      why: "Of the 9 payments postings and 11 lending postings, only 3 name a law: the Bank Secrecy Act, in a standard line in three Navy Federal postings. None names PCI DSS, the GENIUS Act, Regulation B, adverse action or SR 11-7. But expect questions on how you would explain a decision or keep an audit trail, and these rules are why. [[count]]",
+      why: "Of the 9 payments postings and 12 lending postings, only 3 name a law: the Bank Secrecy Act, in a standard line in three Navy Federal postings. None names PCI DSS, the GENIUS Act, Regulation B, adverse action or SR 11-7. But expect questions on how you would explain a decision or keep an audit trail, and these rules are why. [[count]]",
       table: {
         head: ["Rule", "What it is", "What it means for you"],
         rows: [
@@ -293,7 +293,7 @@
       title: "Fintech in 2025 and 2026: what changed",
       terms: ["payment-stablecoin", "synthetic-identity", "reg-ii"],
       what: "In 2025 the big deals closed and federal consumer protection pulled back: Capital One bought Discover, the CFPB withdrew dozens of guidance documents, and the GENIUS Act became law. In 2026 the rulebooks were rewritten (model risk, Regulation B, stablecoin rules), and new numbers showed identity fraud growing. The table gives each change with its exact date.",
-      why: "Most of the 11 employers had a deal, a launch or a new rule in 2025 or 2026, and \"What changed this year?\" tests whether you follow the field. The postings name stablecoins (3 of 9 payments postings) and governance or explainability (4 of 11 lending postings), so those changes come first. [[count]]",
+      why: "Most of the 12 employers had a deal, a launch or a new rule in 2025 or 2026, and \"What changed this year?\" tests whether you follow the field. The postings name stablecoins (3 of 9 payments postings) and governance or explainability (4 of 12 lending postings), so those changes come first. [[count]]",
       table: {
         head: ["Date", "What happened", "Who it touches"],
         rows: [

@@ -106,7 +106,7 @@ Delegation is the most asked Power Platform topic in every question bank I found
 
 ### Inferences
 
-- Many older prep guides (and my memory of older Microsoft pages) give 2,000 as the maximum Data row limit. The current Microsoft page says 10,000. Quote 500 default and 10,000 maximum, and say "on the current docs", in case an interviewer learned the older number. I did not find an older guide in this pass to confirm the 2,000 figure.
+- Many older prep guides (and my memory of older Microsoft pages) give 2,000 as the maximum Data row limit. The current Microsoft page says 10,000. Quote 500 default and 10,000 maximum, and say "on the current docs", in case an interviewer learned the older number. I did not find an older guide in this pass to confirm the 2,000 figure. (Checked 2026-12-23: Intellipaat's Power Apps question page, updated 2026-08-17, still says the limit can be raised to 2,000.)
 - For a forward deployed or solutions interview, the useful move is the owner's existing strength: explain that a non-delegable filter is like running a WHERE clause on only the first 500 rows of a table, and that the fix is to push the filter to the source, the same idea as predicate pushdown in a data pipeline.
 - For an IT or analyst interview, "build a flow" questions are answered as trigger, then actions, then error handling (who is told when it fails), then who owns the connection and license. That shape is my synthesis from the trigger docs and the prep questions.
 - **60 second answer, most asked question ("What is delegation, and how do you handle it with a SharePoint list?")** Draft built from the Microsoft pages above:
@@ -117,6 +117,7 @@ Delegation is the most asked Power Platform topic in every question bank I found
 - I found no Reddit or Blind thread from 2025 or 2026 with real Power Platform interview questions; all frequency evidence is prep sites and LinkedIn posts.
 - I found no interview evidence at all on Copilot Studio, and none on Power Platform questions in forward deployed engineer loops.
 - Not verified this pass: the exact default and maximum row counts for the SharePoint "Get items" action and the Dataverse "List rows" action, and the pagination setting limits. Check the SharePoint and Dataverse connector pages on learn.microsoft.com before quoting numbers.
+  - Checked 2026-12-23: Dataverse List rows returns up to 5,000 rows by default; its Pagination setting takes a threshold of up to 100,000 rows, and past that a flow loops with the skip token ([Microsoft Learn: List rows](https://learn.microsoft.com/en-us/power-automate/dataverse/list-rows), updated 2026-09-25). Power Automate's limits page caps paginated items at 5,000 on Low plans (such as the free license and Microsoft 365 plans) and 100,000 on all others ([Microsoft Learn: limits](https://learn.microsoft.com/en-us/power-automate/limits-and-config), updated 2026-12-16). Microsoft's pages disagree on the default for SharePoint Get items, so the site does not give one.
 - The 6 saved postings were not re-read here, so I do not know whether they ask for Power Apps building or only SharePoint site administration.
 
 ## C. CMMS and DCIM: what they are, products, and what project controls and data center capacity interviews ask

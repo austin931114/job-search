@@ -108,13 +108,14 @@
     hc_extenders2: { g: PRESS, t: "AJMC: Year-end health care package clears Congress, awaits Trump signature, December 21, 2026", u: "https://www.ajmc.com/view/year-end-health-care-package-clears-congress-awaits-trump-signature" },
     hc_dismiss2: { g: PRESS, t: "STAT: report on the dismissal of the Justice Department's Medicare Advantage case against UnitedHealth, December 15, 2026", u: "https://www.statnews.com/2026/12/15/medicare-advantage-lawsuit-dismissal-unitedhealth-justice-department/" },
     hc_hfmawork: { g: PRESS, t: "HFMA: Medicaid work requirements, state decisions for 2027, December 15, 2026, updated December 22, 2026", u: "https://www.hfma.org/payment-reimbursement-and-managed-care/medicaid-work-requirements-state-decisions-2027/" },
-    hc_dea2: { g: PRESS, t: "HFMA: DEA telemedicine prescribing rule, December 2, 2026", u: "https://www.hfma.org/legal-and-regulatory-compliance/dea-telemedicine-prescribing-rule/" }
+    hc_dea2: { g: PRESS, t: "HFMA: DEA telemedicine prescribing rule, December 2, 2026", u: "https://www.hfma.org/legal-and-regulatory-compliance/dea-telemedicine-prescribing-rule/" },
+    hc_nhe2: { g: PRESS, t: "Healthcare Dive: US spent $5.7 trillion on healthcare in 2025, CMS says, December 17, 2026", u: "https://www.healthcaredive.com/news/us-spent-57-trillion-on-healthcare-in-2025-cms-says/886183/" }
   });
 
 
   G.ideas.push(
     { imp: "more", t: "Healthcare: insurers must spend 80% to 85% of premiums on care",
-      d: "US health spending was $5.7 trillion in 2025, 18.5% of GDP, and most of it moves as claims: a provider bills, and a health plan or a government program pays [[hc_nhe]]. By law, insurers spend at least 80% to 85% of premiums on care, so a small rise in medical costs cuts their profit fast [[hc_mlr hc_mamlr]]. Medicare Advantage, the private plans that replace traditional Medicare, covers 55% of eligible people in 2026, and its payments rose only 2.48% for 2027 [[hc_kffma hc_ma27]]." },
+      d: "US health spending was $5.7 trillion in 2025, 18.5% of GDP, and most of it moves as claims: a provider bills, and a health plan or a government program pays [[hc_nhe hc_nhe2]]. By law, insurers spend at least 80% to 85% of premiums on care, so a small rise in medical costs cuts their profit fast [[hc_mlr hc_mamlr]]. Medicare Advantage, the private plans that replace traditional Medicare, covers 55% of eligible people in 2026, and its payments rose only 2.48% for 2027 [[hc_kffma hc_ma27]]." },
     { imp: "more", t: "Healthcare: HIPAA basics first; the Security Rule overhaul is still proposed",
       d: "At least 7 of the 10 employers handle PHI for health plans or providers [[hc_def]], so know the basics in the subject Healthcare data and privacy rules first, such as the 60-day breach notice [[hc_breach]]. The Security Rule overhaul proposed on January 6, 2025 is still not final, and the federal agenda targets July 2027 [[hc_secprop hc_agenda]]. Privacy Rule changes published November 19, 2026 take effect January 19, 2027, with compliance due July 19, 2027 [[hc_privacy26]]." },
     { imp: "more", t: "Healthcare: January 1, 2027 brings FHIR APIs and Medicaid work rules",
@@ -183,7 +184,7 @@
       q: "\"What do you know about our industry?\"",
       a: "US health care is a 5.7 trillion dollar system, about 18.5 percent of the economy, and most of that money moves as claims, paid to providers by insurers, self-funded employers and government programs. By law, insurers spend at least 80 to 85 cents of each premium dollar on care, and UnitedHealth spent about 89 cents in 2025, so a small rise in medical costs hits profits fast. Three changes shape the work now. Government money is tighter: Medicare Advantage rates rose only 2.48 percent for 2027, enhanced ACA subsidies ended with 2025, and Medicaid work requirements begin in 2027. Data is opening up: from January 2027, insurers in Medicare Advantage, Medicaid and the federal marketplace must offer FHIR APIs, including for prior authorization. And trust is the product: the Change Healthcare attack exposed data on about 193 million people. The hard part is clean, secure, well-explained data, and that is what I build.",
       basis: "sample",
-      s: "hc_nhe hc_mlr hc_mamlr hc_unhq4 hc_ma27 hc_kffsubsidy hc_medicaidifr hc_cms57 hc_change"
+      s: "hc_nhe hc_nhe2 hc_mlr hc_mamlr hc_unhq4 hc_ma27 hc_kffsubsidy hc_medicaidifr hc_cms57 hc_change"
     },
     {
       id: "hc-data",

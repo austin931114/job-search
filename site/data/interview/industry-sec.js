@@ -60,7 +60,7 @@
 
   G.ideas.push(
     { imp: "more", t: "Security: big platforms keep buying smaller security companies", d: "Palo Alto Networks completed its purchase of CyberArk, an identity security company, on February 11, 2026; the deal was valued at about $25 billion when announced in July 2025. Google completed its $32 billion purchase of Wiz on March 11, 2026. ArmorCode sells the other way: it works \"without replacing existing tools\". [[sec_panw sec_panw_deal sec_wiz sec_wiz_tc sec_armor_job]]" },
-    { imp: "more", t: "Security: identities and tokens are the main way in", d: "In August 2025, attackers used stolen OAuth tokens from the Salesloft Drift chat app to pull data from many companies' Salesforce instances, then searched it for AWS keys and passwords, Google Threat Intelligence found. Identity, SSO or access control appears in 5 of the 9 saved postings, and incidents in 7. [[sec_drift count]]" },
+    { imp: "more", t: "Security: identities and tokens are the main way in", d: "In August 2025, attackers used stolen OAuth tokens from the Salesloft Drift chat app to pull data from many companies' Salesforce instances, then searched it for AWS keys and passwords, Google Threat Intelligence found. Identity, SSO or access control appears in 6 of the 12 saved postings, and incidents in 8. [[sec_drift count]]" },
     { imp: "less", t: "Security: the public safety net got thinner, and rules moved", d: "CSO Online reported on March 9, 2026 that the contract behind the CVE list was renegotiated after a funding scare, and since April 15, 2026 NIST fully enriches mainly the CVEs in KEV, in federal software or in critical software. FedRAMP issued 26 of its 92 certifications in fiscal 2026 on its new 20x path, CMMC Phase 2 has been suspended since July 13, 2026, and the 2015 law that protects companies sharing threat data runs only to March 19, 2027. [[sec_cso sec_nvd sec_fedramp15 sec_hunton sec_cisa15_hunton sec_ermer]]" }
   );
 
@@ -73,7 +73,7 @@
       terms: ["nrr", "grr", "arr", "health-score", "remediation-sla", "kev", "third-party-risk"],
       see: "se#t-tam bi#t-saas support#t-a-churn",
       what: "Seven of the eight employers sell something that repeats: software subscriptions, monthly cloud fees billed through dealers, or a yearly fee for each domain name. Only Tevora sells projects. The buyer is usually a security leader (a CISO, the chief information security officer), an IT team or a compliance team; Tevora says it has spent 20+ years \"Supporting CISOs\" [[sec_tevora]]. Alarm.com sells only through the dealers that install its systems [[sec_alarm]]. Customers pay for trust, so renewals depend on reliable service, fast fixes and proof.",
-      why: "More important: 7 of the 8 employers in this group earn recurring revenue, and the 9 postings name renewal (4 of them), adoption (4), SLAs (3) and customer health (3) more often than any standard. [[count]]",
+      why: "More important: at least 9 of the 11 employers in this group earn recurring revenue (not Tevora, which sells projects; Shift5's model was not checked), and the 12 postings name renewal (4 of them), adoption (4), SLAs (4) and customer health (3) more often than any standard. [[count]]",
       table: {
         head: ["Metric", "Formula or meaning", "A real number with its date"],
         rows: [
@@ -140,7 +140,7 @@
       terms: ["soc-2-report", "security-questionnaire", "fedramp", "cmmc", "cve", "kev", "sbom", "saml", "oidc", "oauth-2", "scim"],
       see: "design#t-security se#t-rfp web#t-web-oauth devops#t-supply",
       what: "The postings almost never name a standard, but customers ask for proof in every sale and renewal. Know four groups in one sentence each: audits (SOC 2, ISO 27001), federal checks (FedRAMP, CMMC), vulnerability data (CVE, KEV, SBOM) and sign-in standards (OAuth, SAML, SCIM).",
-      why: "Less important: SOC 2, ISO 27001 and SOX appear only in Alarm.com's program manager posting, and FedRAMP and SAML only in Exiger's; CVE, KEV, SBOM, CMMC, PCI, OAuth and SCIM appear in none. Compliance words appear in 5 of the 9. [[count]]",
+      why: "Less important: SOC 2, ISO 27001 and SOX appear only in Alarm.com's program manager posting, and FedRAMP and SAML only in Exiger's; CVE, KEV, SBOM, CMMC, PCI, OAuth and SCIM appear in none. Compliance words appear in 6 of the 12. [[count]]",
       table: {
         head: ["Rule", "What it is, as of December 2026", "What it means for you"],
         rows: [

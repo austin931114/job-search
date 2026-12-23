@@ -19,7 +19,7 @@
       d: "OWASP lists leaks between users who share one vector store as a top risk, and asks for permission-aware stores [[owasp08]]. A prompt that says \"do not show HR files\" is not a permission check." },
     { imp: "more", t: "\"How do you know it works?\" needs a test set built from real cases.",
       d: "Anthropic says 20 to 50 simple tasks drawn from real failures is a great start [[a_evals]]. Grade with code where you can, with a model where you must, and with people to check the model [[c_tests]]. 14 questions in our bank ask how to evaluate [[bank]]." },
-    { imp: "less", t: "An LLM judge is a model too: check it against people before you trust its scores.",
+    { imp: "more", t: "An LLM judge is a model too: check it against people before you trust its scores.",
       d: "Judges favor the first answer shown, longer answers, and their own style [[judge]]. OpenAI's guide says to check a judge's agreement with human labels before you scale it [[o_evals]]. No US candidate report in our bank names LLM as judge, but two of the postings we read do [[depth]]." },
     { imp: "more", t: "Streaming changes the design.",
       d: "A proxy that buffers the reply, or a load balancer idle timeout, can break a streamed answer [[nginx]] [[alb]]. Checking an answer for safety is harder while it streams [[o_stream]]. Two design reports in our bank ask for streaming [[distyl_sr]] [[openai_app]]." },
