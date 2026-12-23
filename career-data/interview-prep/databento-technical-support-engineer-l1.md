@@ -44,14 +44,14 @@ Typical: 3 to 4 rounds of 30 to 60 minutes each, usually on Zoom or Google Meet,
 
 ### First-round interview (More important)
 - Not described beyond its length and platform ([3]). The form asked why you are interested ([2]), so expect it again [inferred].
-- What Databento weighs, from its FAQ (as of 2023-10-01; [3]): quality of work over the number of jobs or titles; hands-on practice over theory; staying in jobs over frequent changes; attention to detail; concise and honest remote communication; individual contributor experience; experience at companies of a similar size.
+- What Databento weighs, from its FAQ (as of 2026-06-05, the FAQ's last change; [3]): quality of work over the number of jobs or titles; hands-on practice over theory; staying in jobs over frequent changes; attention to detail; concise and honest remote communication; individual contributor experience; experience at companies of a similar size.
 - Reported questions for support: none found. Follow-up depth: not reported.
 - A strong answer shows: a short why tied to the product (one API for live and historical market data; [5]); your resume told with consistent dates; plain, short answers.
 
 ### Technical or troubleshooting interview (More important)
 - Not reported for any role. From the posting [inferred from JD]: first contact on API usage, onboarding, authentication, integration and billing; escalation to L2/L3 support or engineering with accurate ticket status, reproduction steps and logs; working Python; the tools Wireshark, tcpdump, ss, nc, telnet, strace, gdb, perf, eBPF, lsof, curl, xxd, jq and SQL; the observability tools Grafana, Prometheus, Loki and Sentry ([1]).
 - What customers ask, from the docs FAQ (no dates on the articles; [7]): client libraries versus calling the API directly; streaming versus batch download for historical data; usage-based pricing and credits; product versus instrument versus listing; venue versus publisher; the MBP-1, TBBO and BBO schemas. The docs also cover authentication and API keys, rate and size limits, live versus historical data, the MBO, MBP-10, OHLCV and trades schemas, symbology, the DBN encoding and timestamps ([7]).
-- Plain-English glosses [general term; check each against the docs, [7]]:
+- Plain-English glosses [general term; MBP-1, TBBO and BBO checked against the docs FAQ article on 2026-12-23; check the rest against the docs, [7]]:
   - MBO: every order book event, order by order. MBP-1: the best bid and ask with each update. MBP-10: the top ten price levels.
   - TBBO: each trade with the best bid and ask just before it. BBO: the best bid and ask sampled at fixed intervals.
   - OHLCV: open, high, low, close and volume bars. Trades: every trade.
@@ -67,12 +67,12 @@ Typical: 3 to 4 rounds of 30 to 60 minutes each, usually on Zoom or Google Meet,
 
 ### Written exercise, if any (Less important)
 - The FAQ says take-homes are no longer used for most roles; where one is used, it takes about an hour, its grading criteria are printed at the bottom, and it is generally graded on writing, organization, correctness and research under a time limit ([3]) [employer page].
-- Reported for other roles [candidate reports only; 2023 or undated] ([12]): a take-home described as 30 to 60 minutes took one candidate 5 to 6 hours (October 2023), and Databento replied that the first round is now an actual interview; a TAM or CSM assignment (December 2023) asked for an analysis of the company's selling points and a cold email pitch, and the candidate warned that it gathered sales leads, which Databento said its revised process prevents; an Operations Associate (undated) was asked for a LinkedIn post about a fictional partnership and a plan to roll out an internal process.
+- Reported for other roles [candidate reports only; 2023 or undated] ([12]): a take-home described as 30 to 60 minutes took one candidate 5 to 6 hours (October 2023 in one search summary, December 2023 in another), and Databento replied that the first round is now an actual interview; a TAM or CSM assignment (December 2023) asked for an analysis of the company's selling points and a cold email pitch, and the candidate warned that it gathered sales leads, which Databento said its revised process prevents; an Operations Associate (undated) was asked for a LinkedIn post about a fictional partnership and a plan to roll out an internal process.
 - Whether this role has one: unknown. If it does, a sample ticket answer or a doc fix fits the duties [inferred from JD].
 - Follow-up depth: not reported.
 
 ### References and offer (More important)
-- Two professional references, usually former managers, near the offer; titles may change at the offer to match experience ([3]). Line up two former managers early [inferred].
+- Two professional references, usually former managers, near the offer; on rare occasions the title changes at the offer to match experience ([3]). Line up two former managers early [inferred].
 - The posted base range is wide, $65,000 to $150,000, and an L1 offer may land in the lower half ([1] [13]). See the pay line under Gaps.
 - Follow-up depth: not reported; the FAQ does not say what the reference calls ask ([3]).
 

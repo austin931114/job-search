@@ -68,7 +68,7 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
 
 ### Final or leader round (More important)
 - Tagged More important on 2026-12-23 (it was Less important): the round is not reported for data roles, but the posting names its likely topic, business partnership on shared metric definitions (no reports either way).
-- What it asks: not reported for data roles. Older reports for other roles describe in-person rounds, sometimes with the co-founders, the COO and the CTO [candidate reports only] ([6]).
+- What it asks: not reported for data roles. Older reports for other roles describe in-person rounds, sometimes with the co-founders, the COO and the CTO [candidate reports only, 2023 and earlier] ([6]).
 - Likely focus [inferred from JD]: business partnership, meaning consistent metric definitions across E-Commerce, Wholesale, Merchandising, Marketing, Supply Chain, Operations and Finance ([1]).
 - Follow-up depth: none found (no data-role report in two searches).
 - What a strong answer shows: a short "why us" built on the collegiate and wholesale growth ([4]), and one example of turning a business question into a data structure.
@@ -88,11 +88,11 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells: accessories sold direct to consumers and at 8,500+ retail stores worldwide; founded in 2010 per the posting (two other sources say 2011) ([1] [10]). Lines include SUGARFIX, the lower-priced line sold at all Target stores; a Fan Shop with licenses such as Disney, NFL, MLB and college teams; and a first kids' store, BaubleBar Bead Factory at FAO Schwarz (as of 2026-12-23; [3]).
+- (More important) What it sells: accessories sold direct to consumers and at 8,500+ retail stores worldwide; founded in 2010 per the posting (two other sources say 2011) ([1] [10]). Lines include SUGARFIX, a line made for every budget and sold at all Target stores; a Fan Shop with licenses such as Disney, NFL, MLB and college teams; and a first kids' store, BaubleBar Bead Factory at FAO Schwarz (as of 2026-12-23; [3]).
 - (More important) The team: the Data Analytics team, working closely with analytics leadership; an early-to-mid-career seat asking about 2 to 4 years; it supports BI and self-service analytics on Fivetran, dbt, GitHub, Snowflake and Power BI (as of 2026-10-20; [1]).
 - (More important) Growth: the collegiate line launched in February 2025 with 12 schools and now has 25; 300+ wholesale doors, including campus bookstores, Fanatics, Dick's Sporting Goods and Rally House; 30+ retail locations added in 2026; 18+ months of collegiate data; an affiliate network of about 5,000 people; licensing with Disney since 2020 (as of 2026-08-20; [4]).
 - Ownership: co-founders Daniella Yacobovsky and Amy Jain; privately held, and it declined to share current revenue ([4]); about $38.8M of funding from Accel, Burch Creative Capital and Greycroft, per one aggregator ([9]).
-- Hiring: 14 open roles on 2026-12-23, only two of them remote (this one and an Assistant Controller); the rest are hybrid in New York (as of 2026-12-23; [2]).
+- Hiring: 14 open roles on 2026-12-23, three of them remote (this one, an Assistant Controller and a Senior Merchandising Planner); the rest are in New York, most of them hybrid (as of 2026-12-23; [2]). Corrected on 2026-12-23 (review): the card said two remote roles, but the Senior Merchandising Planner posting is remote too ([2]).
 - 2025 and 2026 news on tariffs, layoffs, funding or leadership changes: none found (as of 2026-12-23).
 
 ## Five questions to ask (More important)
