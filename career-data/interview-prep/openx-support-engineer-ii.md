@@ -43,22 +43,21 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
 - What a strong answer shows: an honest count of support-like work, then one sentence on what you have learned about the OpenRTB auction and Prebid.
 
 ### Hiring manager (More important)
-- What they probe [inferred from JD]: running the queue (assignment, triage, reproduction, diagnosis, resolution), SLAs and KPIs, owning a case to root cause without escalation, building tools and dashboards, knowledge base articles (as of 2026-12-18; [1]). The closed 2025 Director, Support Engineering posting named the KPIs: response and resolution times, client satisfaction and efficiency, in Salesforce, Jira and Confluence, with a focus on video and CTV (as of 2025-12-01, when removed; [5]).
-- Likely questions [inferred from JD]: a hard case from first report to fix; which ticket comes first; a tool that cut resolution time; how you check AI output; saying no to a partner.
-- Reported pattern (engineering, older source): the interviewer drills into a resume claim: MySQL, then the cost of different joins, then how to avoid a Cartesian product (posted late 2018; [24]) [candidate reports only]. Kept because it is the only follow-up chain on record at OpenX.
-- Follow-up depth: that one chain; none for support.
-- Stories: [Efficiency] Support processing time at Volvo Cars (90% less processing time); [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read to all 301, reproduced before it was fixed); [Automation] Validation automation at Stampin' Up! (50% less validation time).
+- What they probe [inferred from JD]: running the queue to root cause without escalation, SLAs and KPIs, tools and dashboards, knowledge base articles (as of 2026-12-18; [1]). The closed 2025 Director posting named the KPIs: response and resolution times, client satisfaction, efficiency (as of 2025-12-01, when removed; [5]).
+- Likely questions [inferred from JD]: a hard case from report to fix; which ticket comes first; a tool that cut resolution time; saying no to a partner.
+- Reported (engineering, older source): the interviewer drilled into a resume claim: MySQL, then the cost of different joins, then how to avoid a Cartesian product (posted late 2018; [24]) [candidate reports only]. Kept as the only follow-up chain on record at OpenX; none for support.
+- Stories: [Efficiency] Support processing time at Volvo Cars (90% less time); [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read to all 301); [Automation] Validation automation at Stampin' Up! (50% less validation time).
 
 ### Technical round (More important)
-- What they probe [inferred from JD]: SQL against MySQL or similar for custom reports; reporting discrepancies; HTTP response codes, JSON, HTML, CSS, web servers; developer tools, proxy tools such as Charles, log analysis; reading and editing JavaScript, including DOM manipulation; RTB, header bidding, deal IDs and ad quality (as of 2026-12-18; [1]). The closed 2025 buy-side Support Engineer II posting adds log-level data, BigQuery and strong Python for discrepancy and delivery problems (as of 2025-07-26, when removed; [6]).
+- What they probe [inferred from JD]: SQL for reports and discrepancies; HTTP codes, JSON, web servers; developer tools, Charles, logs; reading and editing JavaScript, including the DOM; RTB, header bidding, deal IDs, ad quality (as of 2026-12-18; [1]). The closed 2025 buy-side Support Engineer II posting adds log-level data, BigQuery and strong Python (as of 2025-07-26, when removed; [6]).
 - Likely questions with follow-ups [inferred from JD]:
   - "15% fewer impressions than the ad server": then the SQL, then "the time zones match", then "no ad server logs".
   - "Which join finds impressions with no matching bid?", then "what if the key repeats?", then "how would you spot a Cartesian product?" (mirrors the 2018 chain [24]).
-  - "A deal is not delivering": deal ID not set up or targeted in the DSP; `bidfloor` above the bids; buyer seat missing from `wseat`; `private_auction` set to 1 accepts only deal bids; `bcat` or `badv` blocks the advertiser (as of 2026-12-23; [17]).
+  - "A deal is not delivering": the checks in the 15-minute version; `private_auction` set to 1 accepts only deal bids (as of 2026-12-23; [17]).
   - "204s and timeouts from the exchange": a 204 is a no-bid; check `tmax` and the Prebid timeout, then the adapter's `unit` and `delDomain` (as of 2026-12-23; [15], [17]).
   - "Find the bug in this ad tag": read the console error, find the line, check that the target element exists.
-- Follow-up depth: not reported for support. Timed algorithm test: no reports either way for 2025 or 2026; a 2016 engineering online test had 4 easy problems in 90 minutes (format only, older source; [24]) [candidate reports only]. The posting asks for scripts, not algorithms (as of 2026-12-18; [1]).
-- What a strong answer shows: hypothesis, check, what it rules out; a figure on each cause of a gap; what you would tell the partner.
+- Follow-up depth: not reported for support. Timed algorithm test: no reports either way for 2025 or 2026; a 2016 engineering online test had 4 easy problems in 90 minutes (format only, older source; [24]) [candidate reports only].
+- What a strong answer shows: hypothesis, check, what it rules out, a figure on each cause, and what you tell the partner.
 
 ### Partner email or mock call (Less important)
 - Not reported. The posting wants partner emails with minimal review and troubleshooting calls with limited support (as of 2026-12-18; [1]) [inferred from JD].
@@ -77,13 +76,11 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
 ## Company facts (Less important; the first three bullets More important)
 
 - (More important) What it sells: an independent supply side platform (SSP), "The Intelligent SSP": OpenXExchange (the marketplace), OpenXSelect (curation and deals), OpenXControl (yield), OpenXBuild (APIs) (as of 2026-12-23; [9]). The posting names OpenX Exchange, DSP Connection and OpenAudience across web, mobile, video and CTV (as of 2026-12-18; [1]); the homepage drops the last two, so use the posting's names for the queue.
-- (More important) The team: Technology Operations, US remote, $89,000 to $105,000 base plus bonus and equity, in a global support team with QA, Product, Engineering, Sales, Solutions Architects and Account Management across time zones (as of 2026-12-18; [1]). The new Global Head (posted 2026-10-29) will lead Solutions Architects, Support Engineering and Deal Operations, report to the VP, Commercial Operations, push AI into monitoring and troubleshooting, monitor integration health, traffic and revenue, and close gaps in discrepancy and reporting tools (as of 2026-12-23; [3]).
-- (More important) Leadership: CEO John Gentry died in January 2026; Matt Sattel, named CEO on 2026-02-05, left by mid-2026; the chief legal officer served as interim CEO; Robert Horler became CEO on 2026-11-02 ([8], [12], [13]). Horler founded and sold the agency Diffiniti, ran Dentsu Aegis Network in the US and Northern Europe, led Whalar, and worked at the Financial Times and News Corp; co-founder Tim Cadogan is chairman (as of 2026-11-02; [8]).
-- Scale, as company figures in PPC Land: 200,000+ publisher domains, 100,000+ advertisers; OpenXSelect launched 2025-07-16; OpenXBuild 2026-01-06 (as of 2026-02-09; [12]). Rebrand 2026-04-13; OpenX IQ, a machine learning layer, 2026-06-23 (as of 2026-08; [13]). OpenX claims 15 straight quarters of year-over-year revenue growth (company claim, as of 2026-11-02; [8]).
-- CTV: an attention targeting test claimed 47% lower cost per acquisition (company claim, as of 2026-11-19; [11]); a Samba TV partnership (as of 2026-11-23; [10]).
+- (More important) The team: Technology Operations, US remote, $89,000 to $105,000 base plus bonus and equity, a global support team working with QA, Product, Engineering, Sales, Solutions Architects and Account Management across time zones (as of 2026-12-18; [1]). The new Global Head (posted 2026-10-29) will lead Solutions Architects, Support Engineering and Deal Operations, report to the VP, Commercial Operations, push AI into troubleshooting, and close gaps in discrepancy and reporting tools (as of 2026-12-23; [3]).
+- (More important) Leadership: CEO John Gentry died in January 2026; Matt Sattel, named CEO on 2026-02-05, left by mid-2026; the chief legal officer served as interim CEO; Robert Horler became CEO on 2026-11-02 ([8], [10], [12], [13]). Horler founded and sold the agency Diffiniti, ran Dentsu Aegis Network in the US and Northern Europe, led Whalar, and worked at the Financial Times and News Corp; co-founder Tim Cadogan is chairman (as of 2026-11-02; [8]).
+- Launches: OpenXSelect 2025-07-16 and OpenXBuild 2026-01-06; 200,000+ publisher domains (company figures; as of 2026-02-09; [12]); OpenX IQ, a machine learning layer, 2026-06-23 (as of 2026-08; [13]); a CTV attention test claiming 47% lower cost per acquisition (company claim, as of 2026-11-19; [11]). OpenX claims 15 straight quarters of revenue growth (as of 2026-11-02; [8]).
 - OpenX sued Google for antitrust damages on 2025-08-04 in the Eastern District of Virginia (one secondary source; as of 2026-08; [13]).
-- Stability: the last reported layoffs were in 2018 to 2019 (older events, still the latest found; [12]). Report 048 cites a 38% drop in OpenX postings in 2026 and about 400 to 600 staff by outside estimates (as of 2026-12-18; [4]). Blind: 3.3 from 9 reviews, work-life balance 4.6, career growth 2.8 (as of 2026-12-23; [25]).
-- The careers page warns of scams: no offer without an interview, and OpenX never asks for money (as of 2026-12-23; [7]).
+- Stability: last reported layoffs 2018 to 2019 (older, still the latest found; [12]); about 400 to 600 staff by outside estimates (as of 2026-12-18; [4]); Blind 3.3 from 9 reviews, work-life balance 4.6 (as of 2026-12-23; [25]). The careers page warns of scams: no offer without an interview, never a request for money (as of 2026-12-23; [7]).
 
 ## Five questions to ask (More important)
 
@@ -100,7 +97,7 @@ Spares: what changes under the new CEO [8]; how this seat differs from the 2025 
 Study sheet for the job family: [Support engineer at a software company](../../site/prepare.html?job=support)
 
 In order of importance:
-- More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: the auction, OpenRTB fields, Prebid, the discrepancy case. The site tags its ads.txt, sellers.json and VAST part Can skip for postings in general; keep it here, because this posting names VAST and CTV and OpenX's docs list ads.txt and the supply chain object ([1], [14]).
+- More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: the auction, OpenRTB fields, Prebid, the discrepancy case. The site tags its ads.txt, sellers.json and VAST part Can skip; keep it here, because this posting names VAST and CTV and OpenX's docs list ads.txt ([1], [14]).
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [SQL](../../site/subject.html?id=sql) `sql`: discrepancies and custom reports.
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`, [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: reproducing issues, response codes, timeouts.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`.
@@ -112,12 +109,12 @@ In order of importance:
 - Can skip: none with evidence. No source shows an OpenX round that leaves a topic out; subjects the posting does not name (database administration, Kubernetes, cloud infrastructure) are left off.
 
 Missing from the site:
-- Why a deal does not deliver: `adtech` names `pmp.deals` and floors only. In short: a deal has an ID, a floor in CPM and an allowed list of buyer seats; `private_auction` 1 means only deal bids count; `bcat` and `badv` block categories and advertiser domains (as of 2026-12-23; [17]).
-- Ad quality and invalid traffic controls: required by the posting ([1]); the site treats invalid traffic only as a cause of discrepancies.
-- Video and CTV: VAST is the XML that tells a video player which ad to play; VAST 4 split media files from verification and interactive code and added a file for server-side ad insertion; SIMID replaces the deprecated VPAID; a CTV addendum exists (as of 2026-12-17; [19]). OpenRTB 2.6 added CTV features and ad pods ([17]).
-- ads.txt and the supply chain, in depth: ads.txt lists who may sell a publisher's inventory, app-ads.txt does the same for apps and CTV (as of 2026-09-14; [18]), and `schain` lists every seller on the path ([17]).
-- JavaScript and DOM debugging (an ad tag, console errors, breakpoints, editing the DOM): the site's "DOM" pages mean optical monitoring.
-- Proxy tools such as Charles (named only as a key term), Looker Studio (one line) and GCP Logs Explorer (none).
+- Why a deal does not deliver: `adtech` names `pmp.deals` and floors only. A deal has an ID, a floor in CPM and a list of allowed buyer seats; `bcat` and `badv` block categories and advertiser domains (as of 2026-12-23; [17]).
+- Ad quality and invalid traffic controls: required ([1]); the site treats invalid traffic only as a cause of discrepancies.
+- Video and CTV: VAST is the XML that tells a video player which ad to play; VAST 4 added a file for server-side ad insertion, and SIMID replaces the deprecated VPAID (as of 2026-12-17; [19]); OpenRTB 2.6 added ad pods ([17]).
+- ads.txt, app-ads.txt and `schain` in depth: who may sell a publisher's inventory, and every seller on the path (as of 2026-09-14; [18]).
+- JavaScript and DOM debugging (console errors, breakpoints, editing the DOM): the site's "DOM" pages mean optical monitoring.
+- Charles (only a key term on the site), Looker Studio (one line) and GCP Logs Explorer (none).
 
 ## Gaps and how to answer them (Less important)
 

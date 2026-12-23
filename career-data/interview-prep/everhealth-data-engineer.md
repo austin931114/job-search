@@ -5,66 +5,66 @@
 **Report:** [106](../reports/106-everhealth-2026-12-22.md)
 **Tracker:** #106, score 3.7/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 8 Glassdoor reviews (read as search summaries: 6 filed under DrChrono, 2 under EverCommerce), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 4 employer pages, 12 news and other (8 candidate reports in all, 1 of them from 2025 or 2026)
+**Sources:** 8 Glassdoor reviews (read as search summaries: 6 filed under DrChrono, 2 under EverCommerce), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (2 searches for EverCommerce or DrChrono on 2026-12-23, none found), 0 other candidate reports, 4 employer pages, 12 news and other (8 candidate reports in all, 1 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: EverCommerce publishes no interview steps; 8 Glassdoor reports read as search summaries, for software engineering and other roles at DrChrono or EverCommerce, none for data engineers, and only 1 from 2025.
+**Evidence strength:** Weak: EverCommerce publishes no interview steps; 8 Glassdoor reports read as search summaries, for software engineering and other roles at DrChrono or EverCommerce, none for data engineers, and only 1 from 2025. Mandarin sources searched 2026-12-23, none found.
 
-**Labels used below:** "DrChrono report" means a Glassdoor report filed under DrChrono, the EHR product this team serves. "EverCommerce report" means one filed under the parent company. No report is filed under EverHealth. Two DrChrono reports are from before EverCommerce bought DrChrono ([15]).
+**Labels used below:** "DrChrono report" means a Glassdoor report filed under DrChrono, the EHR product this team serves. "EverCommerce report" means one filed under the parent company. No report is filed under EverHealth. Two DrChrono reports are from before EverCommerce bought DrChrono (as of 2013 and 2018; [15]).
 
 ## The 15-minute version (More important)
 
 - What decides this loop [inferred from JD]: whether you can own the intake of a new clinic's data from end to end, with AI agents writing much of the code under a written spec. The team is DrChrono's ETL team; it is overhauling the pipelines used mainly to bring in data for new clients, with Claude Code, AgentCore, Python and SQL, AWS Glue and MariaDB (as of 2026-12-18; [1]).
 - The one thing to practice: design the load for a new practice's export. DrChrono says practices send CSV, XLS or TXT files, plus XML or C-CDA for demographics, medications, allergies and problems; billing data cannot be imported; patients who match on first name, last name and date of birth are skipped by default; and an import cannot be undone (as of 2025-01-14; [4]). Show a design that can run twice without harm, a rejects report for the practice, and counts checked against the source before anything is final.
-- Coding: DrChrono software engineers report a take-home, live pair coding and a coding interview [candidate reports only, DrChrono reports, 3 of 8]; no reports either way for data engineers. Practice timed SQL and a small Python clean-up job that you explain as you go.
+- Coding: DrChrono software engineers report a take-home, live pair coding and a coding interview (as of 2022 and 2025, one undated; [15]) [candidate reports only, DrChrono reports, 3 of 8]; no reports either way for data engineers. Practice timed SQL and a small Python clean-up job that you explain as you go.
 - Biggest gap: the posting asks for 5 to 7 years, calls the job "mid to Sr. level", and names AWS Glue and healthcare data (EHR, HL7, FHIR, claims) that you have not used (report 106). Honest answer: say so, then lead with the AI-native part, which few data engineers have: Claude Code with specs, a tool-calling agent with human approval, an MCP server, plus ETL and data quality results (report 106).
 - Why us: DrChrono handled more than 27.9 million appointments and $5.69 billion in claims in the past 12 months, and its new AI front desk, FrontOffice+, books straight into the DrChrono scheduler, with general availability in early 2027 (as of 2026-12-10; [12]). Those features need clean patient and schedule data from day one [inferred].
 
 ## Interview steps, in order (More important)
 
-Typical: not published. Four reports describe 2 to 4 conversations, sometimes with a take-home or an assessment (3 DrChrono reports and 1 EverCommerce report; [15], [16]) [candidate reports only, 4 of 8]. Time to offer: not reported for 2025 or 2026; one DrChrono rejection came 2 days after the final round ([15]) [candidate reports only, 1 of 8]. Glassdoor's EverCommerce page, for all roles and read as a search summary, lists phone interviews in 36%, one-on-one interviews in 28% and a skills test in 13% of 68 interviews ([16]). No report covers data engineers; the rows come from software engineer reports.
+Typical: not published. Four reports describe 2 to 4 conversations, sometimes with a take-home or an assessment (3 DrChrono reports and 1 EverCommerce report; as of 2026-12-23, date read; [15], [16]) [candidate reports only, 4 of 8]. Time to offer: not reported for 2025 or 2026; one DrChrono rejection came 2 days after the final round (as of 2026-12-23, date read; [15]) [candidate reports only, 1 of 8]. Glassdoor's EverCommerce page, for all roles and read as a search summary, lists phone interviews in 36%, one-on-one interviews in 28% and a skills test in 13% of 68 interviews (as of 2026-12-23; [16]). No report covers data engineers; the rows come from software engineer reports.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter or manager screen | Phone or video; length not reported | Recruiter; in one DrChrono report, the hiring manager first | Fit, years, pay | [16] EverCommerce page totals; [15] DrChrono report |
-| 2 | Team fit or culture interview | 30 minutes (2022); a "cultural interview" (2025) | Team members | Behavior and team fit | [15] DrChrono reports (2 of 8) |
-| 3 | Coding round | 1 hour of live pair coding (2022); a coding interview (2025); platform not reported | Engineers | Coding | [15] DrChrono reports (2 of 8) |
-| 4 | Take-home | A take-home coding challenge (Senior Software Engineer, date not shown); an older web app project of about 10 days | Not reported | Working code | [15] DrChrono reports (2 of 8) |
-| 5 | Technical round | 2 engineers (DrChrono); one technical assessment (EverCommerce); details not reported | Engineers | Not reported | [15] DrChrono report; [16] EverCommerce report |
-| 6 | Final with a senior leader | A senior vice president (DrChrono Senior Software Engineer) | Senior leader | Not reported | [15] DrChrono report |
+| 1 | Recruiter or manager screen | Phone or video; length not reported | Recruiter; in one DrChrono report, the hiring manager first | Fit, years, pay | EverCommerce page totals (as of 2026-12-23; [16]); DrChrono report (as of 2026-12-23, date read; [15]) |
+| 2 | Team fit or culture interview | 30 minutes (2022); a "cultural interview" (2025) | Team members | Behavior and team fit | DrChrono reports, 2 of 8 (as of 2022 and 2025; [15]) |
+| 3 | Coding round | 1 hour of live pair coding (2022); a coding interview (2025); platform not reported | Engineers | Coding | DrChrono reports, 2 of 8 (as of 2022 and 2025; [15]) |
+| 4 | Take-home | A take-home coding challenge (Senior Software Engineer, date not shown); an older web app project of about 10 days | Not reported | Working code | DrChrono reports, 2 of 8 (as of 2026-12-23, date read; [15]) |
+| 5 | Technical round | 2 engineers (DrChrono); one technical assessment (EverCommerce); details not reported | Engineers | Not reported | DrChrono report (as of 2026-12-23, date read; [15]); EverCommerce report (as of 2026-12-23, date read; [16]) |
+| 6 | Final with a senior leader | A senior vice president (DrChrono Senior Software Engineer) | Senior leader | Not reported | DrChrono report (as of 2026-12-23, date read; [15]) |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter or manager screen (More important)
-- What they probe: not reported in detail. One DrChrono Senior Software Engineer process started with the manager ([15]) [candidate reports only, 1 of 8]; phone interviews are the most common type on the EverCommerce page ([16]).
+- What they probe: not reported in detail. One DrChrono Senior Software Engineer process started with the manager (as of 2026-12-23, date read; [15]) [candidate reports only, 1 of 8]; phone interviews are the most common type on the EverCommerce page (as of 2026-12-23; [16]).
 - Likely questions [inferred from JD]: Walk me through a pipeline you built and how you checked the load. The posting asks for 5 to 7 years; how does your experience map to it? Have you used AWS Glue, Redshift, Snowflake or Databricks? How do you work with Claude Code? Can you travel to Denver now and then?
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - Years: give your true total, then point to scope: production ETL, data quality results, and leading a small team as technical lead (report 106).
-  - Pay: give the same number you gave on the form (see the tracker note). The posting gives a base range for most US locations; report 106 compares it with your targets ([1]).
-  - Travel: the posting says the job may require travel to Denver or other North American offices, with no frequency given ([1]); ask how often.
+  - Pay: give the same number you gave on the form (see the tracker note). The posting gives a base range for most US locations; report 106 compares it with your targets (as of 2026-12-18; [1]).
+  - Travel: the posting says the job may require travel to Denver or other North American offices, with no frequency given (as of 2026-12-18; [1]); ask how often.
 
 ### Team fit or culture interview (More important)
-- What they probe: behavior and team fit, 30 minutes in a 2022 DrChrono report, and a "cultural interview" in a 2025 DrChrono report; questions not shown ([15]) [candidate reports only, 2 of 8].
+- What they probe: behavior and team fit, 30 minutes in a 2022 DrChrono report, and a "cultural interview" in a 2025 DrChrono report; questions not shown (as of 2022 and 2025; [15]) [candidate reports only, 2 of 8].
 - Likely questions [inferred from JD and values]: a time you handled a big change; a time you mentored someone or reviewed a junior engineer's work; how you work with QA and Product; how you work with people in other time zones.
 - Follow-up depth: not reported.
-- What a strong answer shows: EverCommerce's values in action, above all Thrive in Change and Work Flexibly with Accountability ([3]). See the stories below.
+- What a strong answer shows: EverCommerce's values in action, above all Thrive in Change and Work Flexibly with Accountability (as of 2026-12-23; [3]). See the stories below.
 
 ### Coding round (More important)
-- What they probe: 1 hour of live pair coding (DrChrono, 2022) and a coding interview (DrChrono, 2025); language and platform not shown ([15]) [candidate reports only, 2 of 8]. A skills test appears in 13% of EverCommerce interviews across all roles ([16]).
+- What they probe: 1 hour of live pair coding (DrChrono, 2022) and a coding interview (DrChrono, 2025); language and platform not shown (as of 2022 and 2025; [15]) [candidate reports only, 2 of 8]. A skills test appears in 13% of EverCommerce interviews across all roles (as of 2026-12-23; [16]).
 - Likely tasks [inferred from JD]: SQL on patient and appointment tables (joins, duplicates on name and date of birth, a window function that keeps the latest record); a Python function that cleans and normalizes a CSV export; making a slow query fast.
 - Follow-up depth: not reported.
 - What a strong answer shows: talk while you work; check counts, nulls and duplicates; name the index you would add and why (the `sql`, `code-data` and `db-slow` subjects).
 
 ### Take-home (More important)
-- What they probe: a take-home coding challenge (DrChrono Senior Software Engineer, date not shown) and an older web app project of about 10 days that ended with no offer, where the company's reply blamed a possible tracking bug ([15]) [candidate reports only, 2 of 8]. A 2013 report describes a 3-day hackathon, before EverCommerce owned DrChrono ([15]) [2013 source; the process may have changed].
-- Likely task [inferred from JD]: a small, testable job that loads a file into a table, with a spec, tests and a short write-up, since the team works spec-first with AI agents ([1]).
+- What they probe: a take-home coding challenge (DrChrono Senior Software Engineer, date not shown) and an older web app project of about 10 days that ended with no offer, where the company's reply blamed a possible tracking bug (as of 2026-12-23, date read; [15]) [candidate reports only, 2 of 8]. A 2013 report describes a 3-day hackathon, before EverCommerce owned DrChrono (as of 2013; [15]) [2013 source; the process may have changed].
+- Likely task [inferred from JD]: a small, testable job that loads a file into a table, with a spec, tests and a short write-up, since the team works spec-first with AI agents (as of 2026-12-18; [1]).
 - Follow-up depth: not reported. If a take-home is set, expect to defend each choice in a later round [inferred].
 - What a strong answer shows: a written spec first; a job that can run twice without harm; a rejects file with reasons; tests; a README that says what you would do next. Ask before you start whether AI tools are allowed (the `takehome` and `ai-tools` subjects).
 
 ### Technical round: pipeline design (More important)
-- What they probe [inferred from JD]: declarative, testable ETL and ELT pipelines; intake from EHR systems, transactional databases, third-party APIs and logs; cleaning and normalizing; data quality, validation, monitoring and alerting; REST or GraphQL APIs, webhooks or MCP servers that expose the data; small React tools that let non-technical staff run and inspect jobs ([1]). A 2018 DrChrono report asked a design question about a kiosk system in Django ([15]) [2018 source, before EverCommerce bought DrChrono]. A third-party guide, not a candidate report, says data engineer interviews here cover pipeline design, including recovering from bad data without creating duplicates ([14]).
+- What they probe [inferred from JD]: declarative, testable ETL and ELT pipelines; intake from EHR systems, transactional databases, third-party APIs and logs; cleaning and normalizing; data quality, validation, monitoring and alerting; REST or GraphQL APIs, webhooks or MCP servers that expose the data; small React tools that let non-technical staff run and inspect jobs (as of 2026-12-18; [1]). A 2018 DrChrono report asked a design question about a kiosk system in Django (as of 2018; [15]) [2018 source, before EverCommerce bought DrChrono]. A third-party guide, not a candidate report, says data engineer interviews here cover pipeline design, including recovering from bad data without creating duplicates (as of 2026-12-23, date read; [14]).
 - Likely question [inferred from JD and report 106]: "A new practice sends an export from its old EHR: patients, appointments, medications and documents. Design the load into our system."
-- Follow-up depth: not reported. Likely pushes [inferred]: the same file arrives twice; two different patients share a name and a date of birth; a bad load has to be reversed when imports cannot be undone ([4]); where PHI sits during the load.
+- Follow-up depth: not reported. Likely pushes [inferred]: the same file arrives twice; two different patients share a name and a date of birth; a bad load has to be reversed when imports cannot be undone (as of 2025-01-14; [4]); where PHI sits during the load.
 - What a strong answer shows:
   - Land raw files in a staging area, validate them against a written spec, load in steps with keys that make reruns safe, and compare counts with the source; keep a rejects report for the practice.
   - AWS Glue as the tool: crawlers infer schemas into the Glue Data Catalog, and Glue jobs run on serverless Spark on a schedule, on demand or on events ([5]). Say plainly that you have used Spark but not Glue (report 106).
@@ -72,14 +72,14 @@ Typical: not published. Four reports describe 2 to 4 conversations, sometimes wi
   - Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline; [Performance] Warehouse performance at Yatta Ops.
 
 ### Final with a senior leader (Less important)
-- One DrChrono Senior Software Engineer report ended with a senior vice president; questions not shown ([15]) [candidate reports only, 1 of 8].
+- One DrChrono Senior Software Engineer report ended with a senior vice president; questions not shown (as of 2026-12-23, date read; [15]) [candidate reports only, 1 of 8].
 - Follow-up depth: not reported.
 - Prepare a two-minute version of one project with its result in time or money, and a view on how AI agents change ETL work (the `leader` subject).
 
 ## Values and the behavioral round (More important)
 
 - Stated values (EverCommerce): Be Kind; Work Flexibly with Accountability; Value Diversity, Create Belonging; Thrive in Change; Succeed Together; Focus on Continuous Growth; Empower our Customers (as of 2026-12-23; [3]).
-- What the round looks for: not published. DrChrono reports describe a short team-fit interview and a "cultural interview" ([15]) [candidate reports only, 2 of 8]. Employee reviews are mixed and mention layoffs and frequent reorganizations ([17]). Style: not reported; use STAR.
+- What the round looks for: not published. DrChrono reports describe a short team-fit interview and a "cultural interview" (as of 2022 and 2025; [15]) [candidate reports only, 2 of 8]. Employee reviews are mixed and mention layoffs and frequent reorganizations (as of 2026-12-23, date read; [17]). Style: not reported; use STAR.
 - Stories to have ready:
   - [Agentic] Human-in-the-loop LLM agent at Proptimal: agentic engineering with a human check (Focus on Continuous Growth).
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: a careful fix to an intake bug (Empower our Customers).
@@ -88,12 +88,12 @@ Typical: not published. Four reports describe 2 to 4 conversations, sometimes wi
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells: EverCommerce (Nasdaq: EVCM), based in Denver, sells software to service businesses through three brands: EverPro (home and field services), EverHealth (health) and EverWell (wellness). It had about 1,800 employees, more than 745,000 customers and $588.9 million in revenue from continuing operations in fiscal 2025 (as of 2025-12-31; [6]). It is a Nasdaq "controlled company": sponsor stockholders led by Providence Strategic Growth funds hold most shares ([6]). EverHealth sells practice management and EHR software to small and specialty practices, behavioral health, urgent care and therapy providers ([6]).
-- (More important) The team: DrChrono's ETL team, which works with Product, Engineering and QA on EHR, practice management and revenue cycle data in a spec-driven, AI-native setup (as of 2026-12-18; [1]). DrChrono's data engineers run the transfers for new practices, which take about 3 weeks after the data arrives ([4]); that this team runs them is [inferred from JD]. Remote anywhere in the US; Chicago-area hires work hybrid 1 to 2 days a week ([1]).
-- (More important) Leadership and results: Alex Goor became EverCommerce CEO in August 2026, and founder Eric Remer stayed on the board ([7]). On 2026-09-21 EverCommerce named a new CTO, Chris Rogers; EverHealth's CEO was to leave about 2026-10-16, and EverHealth's Chief Revenue Officer leads it for now while a permanent President is sought ([8]). Third quarter 2026 revenue was $151.4 million, below guidance, and full-year guidance was cut to about $600 million (2026-11-05; [9]); a market summary says the new CEO pushed the return to faster growth out to late 2027 ([10]).
+- (More important) What it sells: EverCommerce (Nasdaq: EVCM), based in Denver, sells software to service businesses through three brands: EverPro (home and field services), EverHealth (health) and EverWell (wellness). It had about 1,800 employees, more than 745,000 customers and $588.9 million in revenue from continuing operations in fiscal 2025 (as of 2025-12-31; [6]). It is a Nasdaq "controlled company": sponsor stockholders led by Providence Strategic Growth funds hold most shares (as of 2025-12-31; [6]). EverHealth sells practice management and EHR software to small and specialty practices, behavioral health, urgent care and therapy providers (as of 2025-12-31; [6]).
+- (More important) The team: DrChrono's ETL team, which works with Product, Engineering and QA on EHR, practice management and revenue cycle data in a spec-driven, AI-native setup (as of 2026-12-18; [1]). DrChrono's data engineers run the transfers for new practices, which take about 3 weeks after the data arrives (as of 2025-01-14; [4]); that this team runs them is [inferred from JD]. Remote anywhere in the US; Chicago-area hires work hybrid 1 to 2 days a week (as of 2026-12-18; [1]).
+- (More important) Leadership and results: Alex Goor became EverCommerce CEO in August 2026, and founder Eric Remer stayed on the board (as of 2026-08-05; [7]). On 2026-09-21 EverCommerce named a new CTO, Chris Rogers; EverHealth's CEO was to leave about 2026-10-16, and EverHealth's Chief Revenue Officer leads it for now while a permanent President is sought (as of 2026-09-21; [8]). Third quarter 2026 revenue was $151.4 million, below guidance, and full-year guidance was cut to about $600 million (2026-11-05; [9]); a market summary says the new CEO pushed the return to faster growth out to late 2027 (as of 2026-11; [10]).
 - Deals and launches: bought ZyraTalk, an AI virtual assistant company (2025-09; [6]); sold the marketing technology business to Ignite Visibility for about $45 million (closed 2025-10-31; [6], [13]); launched EverHealth Scribe, ambient note drafting inside DrChrono (2026-03; [11]); FrontOffice+ in limited release (2026-12; [12]).
-- Layoffs: none named in the 2026 releases read ([8], [9]); no dedicated layoff search could run.
-- Rules in the work: the 10-K describes HIPAA and HITECH duties, ONC certification of some EHR products, and Cures Act rules on standard APIs and information blocking ([6]). Patient files reach DrChrono only through HIPAA-compliant storage or SFTP ([4]).
+- Layoffs: none named in the 2026 releases read (as of 2026-09-21 and 2026-11-05; [8], [9]); no dedicated layoff search could run.
+- Rules in the work: the 10-K describes HIPAA and HITECH duties, ONC certification of some EHR products, and Cures Act rules on standard APIs and information blocking (as of 2025-12-31; [6]). Patient files reach DrChrono only through HIPAA-compliant storage or SFTP (as of 2025-01-14; [4]).
 
 ## Five questions to ask (More important)
 
@@ -136,7 +136,7 @@ Missing from the site:
 - AWS Glue (report 106): "I have built Spark ETL. Glue runs Spark jobs without servers, and its crawlers and Data Catalog are new to me; I would learn them on the first intake I own" ([5]).
 - Redshift, Snowflake or Databricks (report 106): name the warehouses you have used (listed in report 106) and say the design ideas carry over: partitions, sort or cluster keys, and cost per query.
 - Healthcare data and HIPAA (report 106): none yet. "I would start from DrChrono's import rules and the FHIR resources the team uses, and keep PHI access to the minimum each job needs" ([4], [18]).
-- Travel to Denver: frequency not stated; ask ([1]).
+- Travel to Denver: frequency not stated; ask (as of 2026-12-18; [1]).
 
 ## Sources (Can skip)
 
