@@ -197,15 +197,17 @@
     return out;
   }
   var STATE = { new: 'New', missed: 'Learning', learning: 'Learning', got: 'Got it' };
-  // prepare(o, cb): reads the answer log once for this plan, then cb(). Every page of a plan calls it before build().
-  function prepare(o, cb) {
+  // prepare(o, cb, log): reads the answer log once for this plan (log, if the page has it already), then cb(). Every page of
+  // a plan calls it before build().
+  function prepare(o, cb, log) {
     var k = key(o);
     if ((stored().planState || {})[k] || !P() || !P().answers) { cb(); return; }
-    P().answers(function (log) {
-      var st = states(log);
+    function go(l) {
+      var st = states(l);
       P().update(function (s) { s.planState = s.planState || {}; s.planState[k] = { at: Date.now(), st: st }; });
       cb();
-    });
+    }
+    if (log) go(log); else P().answers(go);
   }
   // Read the answers again (the button "Update from my answers").
   function refresh(o, cb) { P().update(function (s) { if (s.planState) delete s.planState[key(o)]; }); prepare(o, cb); }
