@@ -1253,7 +1253,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Spark 4.0 (May 2025) turned ANSI mode on by default: a bad cast, an overflow or an array index out of range now fails the job instead of returning null. Spark 4.0 also needs Java 17 or 21 and Scala 2.13. To read the failed job itself, see \"Spark: how a job runs and why it fails\".",
           "AWS Glue 6.0 (August 21, 2026) runs Spark 4.1.1 with Python 3.13, Java 17 and Scala 2.13, so a job moved from Glue 5 gets ANSI mode. Clean the data or use `try_cast`, and set `spark.sql.ansi.enabled=false` only as a short-term step. Glue 6.0 also removed EMRFS, so `s3://` paths go through S3A, and JARs built for Scala 2.12 must be rebuilt.",
           "Spark 4.1 (December 2025) added Spark Declarative Pipelines, the open-source framework that Databricks' Lakeflow pipelines (formerly Delta Live Tables) build on, and Real-time Mode for millisecond streaming; the old Continuous trigger is now legacy.",
-          "Kafka 4.0 (March 2025) runs only in KRaft mode, with no ZooKeeper, and made the new consumer rebalance protocol (KIP-848) generally available. A consumer opts in with `group.protocol=consumer`, because the default is still `classic` (Kafka 4.4, as of December 2026). \"Kafka: partitions, consumer groups, lag and delivery\" has the details."
+          "Kafka 4.0 (March 2025) runs only in KRaft mode, where Kafka keeps its own cluster metadata, with no ZooKeeper. It also made the new consumer rebalance protocol (KIP-848) generally available, which moves the work of handing out partitions onto the brokers. A consumer opts in with `group.protocol=consumer`, because the default is still `classic` (Kafka 4.4, as of December 2026). \"Kafka: partitions, consumer groups, lag and delivery\" has the details."
         ],
         "tier": "more"
       },
@@ -1362,7 +1362,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Snowflake is ending sign-in with a password alone, account by account from August to October 2026 (the dates may be extended). People then need MFA or SSO, and service users can't use a password at all: tools sign in with a key pair, OAuth, a programmatic access token or workload identity federation. So a nightly load that fails at sign-in may still be using a password.",
+          "Snowflake is ending sign-in with a password alone, account by account from August to October 2026 (the dates may be extended). People then need multi-factor authentication (MFA) or single sign-on (SSO), and service users, the accounts that tools sign in with, can't use a password at all: tools sign in with a key pair, OAuth, a programmatic access token or workload identity federation. So a nightly load that fails at sign-in may still be using a password.",
           "Delta Live Tables is now called Lakeflow pipelines, and old code still runs. The new Python API is `from pyspark import pipelines as dp`, with `@dp.table` for streaming tables and `@dp.materialized_view` for materialized views; it matches Apache Spark Declarative Pipelines, which Lakeflow pipelines build on.",
           "The Iceberg v3 spec is complete: deletion vectors (deleted rows kept as a bitmap instead of extra delete files), row lineage, a variant type for semi-structured data and nanosecond timestamps. Version 4 is still being designed."
         ],
@@ -1413,7 +1413,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Python 3.9 (October 2025) and 3.10 (October 2026) reached end of life. pandas 3.0 needs 3.11 or newer, and NumPy 2.5 supports only 3.12 to 3.14 (as of December 2026).",
-          "pandas 3.0 (January 2026) always uses Copy-on-Write, so a chained assignment such as `df[\"y\"][mask] = 0`, which changed `df` in pandas 2, now changes nothing and warns with ChainedAssignmentError, and SettingWithCopyWarning is gone. \"pandas for analyst tests: merge, groupby and the fan-out check\" shows the one-call `.loc` fix, tested in pandas 3.1.2 and 2.2.2.",
+          "pandas 3.0 (January 2026) always uses Copy-on-Write, where every indexing result acts as a new copy, so a chained assignment such as `df[\"y\"][mask] = 0`, which changed `df` in pandas 2, now changes nothing and warns with ChainedAssignmentError, and SettingWithCopyWarning is gone. \"pandas for analyst tests: merge, groupby and the fan-out check\" shows the one-call `.loc` fix, tested in pandas 3.1.2 and 2.2.2.",
           "pandas 3.0 stores text in a new `str` dtype, with NaN for missing values, so code that looks for `object` dtype to find text columns needs a change."
         ],
         "tier": "more"

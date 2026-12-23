@@ -769,7 +769,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "retake limits"
   ],
   "short": "The wait before you may take the same test again, or the cap on attempts in a set period.",
-  "more": "CodeSignal allows 1, 2 or 3 attempts per 180 days depending on the test, never more than 2 in 30 days. PI allows up to 3 attempts, and an expired or abandoned attempt uses one. Prep sites report about 330 days before a pymetrics retake, and Criteria allows no restart.",
+  "more": "CodeSignal allows 1, 2 or 3 attempts per 180 days depending on the test (3 for its General Coding Assessment), never more than 2 in 30 days. PI gives one attempt by default, and the employer can resend it up to 2 more times; an invitation that expires unstarted, or a test started and not finished, uses an attempt. Prep sites report about 330 days before a pymetrics retake. Criteria allows no restart, and only the employer can send a new link.",
   "ex": "You spend your one CodeSignal attempt in March on a test you had not prepared for; under a 1-per-180-days rule, the next try waits until about September.",
   "vs": "Retakes inside one sitting, such as HireVue's takes per question, are set by the employer for that interview. A retake cooldown is the wait between whole attempts.",
   "test": "Before you click Start, do you know how many attempts this test allows and how long the wait is?",

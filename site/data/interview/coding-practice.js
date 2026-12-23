@@ -188,6 +188,8 @@
     { level: "easy", imp: "less", q: "A logger is set to INFO. It gets a debug, an info and an error call, then `set_level('ERROR')`, then a warning. Which lines are written?",
       a: "The info and the error. The debug is below INFO, and the warning is below ERROR once the level has changed (tested)." },
     { level: "medium", imp: "less", q: "200 of 2,000 users converted without a feature and 240 of 2,000 with it. Is the difference likely to be chance? And with 200 users in each group at the same rates?",
-      a: "With 2,000 in each group, the pooled two-proportion z is 2.02 and the p-value 0.043, below 0.05. With 200 in each, the p-value is 0.52: no evidence either way (tested). [[nist-2prop]]" }
+      a: "With 2,000 in each group, the pooled two-proportion z is 2.02 and the p-value 0.043, below 0.05. With 200 in each, the p-value is 0.52: no evidence either way (tested). [[nist-2prop]]" },
+    { level: "medium", imp: "less", q: "Stored names: data.csv, sales.csv, notes.txt and a.txt. For a new name, return the stored name that shares the longest ending with it; on a tie, the shorter name, then the earlier one. What do q4_sales.csv, todo.txt and image.png give, and how do you answer each in time that does not grow with the number of names?",
+      a: "sales.csv, a.txt and a.txt. Put the names into a trie backward, one letter per level, and keep at every node the best name that passes through it. Walk the new name from its last letter as far as the trie goes and return that node's best: todo.txt ties notes.txt and a.txt on 4 letters, and image.png shares nothing, so the root's best, the shortest name, wins. A check against every name agreed on 1,000 random cases (tested). The only report is one prep-site listing from a senior-level round. [[p-meta-maze]]" }
   ];
 })();

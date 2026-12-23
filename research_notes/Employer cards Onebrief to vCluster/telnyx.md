@@ -198,3 +198,12 @@ Missing from the site:
 - News read: GlobeNewswire copies of four 2026 releases; release notes page 1.
 - Sparse: the interview loop for this role; Telnyx's values (none published); funding and headcount (aggregators only); the exercise format and AI-tool rules.
 - Missing site topics: telecom and CPaaS basics; voice AI pipeline basics; Salesforce APIs for engineers; developer buying signals and product-led growth data.
+
+## Review pass (2026-12-23)
+
+- Posting re-read through Greenhouse's job API on 2026-12-23: open, first published 2026-12-21, requisition 790, department Business Operations, offices "Dublin Office" and "United States - Remote", no pay range, and the text never says remote, hybrid, office or travel. The form asks salary expectations with currency, primary work location, work authorization, sponsorship and an OFAC sanctioned-country question.
+- Telnyx's careers page says some roles are remote, some hybrid and some office based, and that each listing says which up front (read 2026-12-23; [careers](https://telnyx.com/careers)). This listing does not, so the remote check at the first call stands.
+- Built In's company page lists this job as "In-Office or Remote", 5 locations (read 2026-12-23; [Built In Chicago](https://builtinchicago.org/company/telnyx)).
+- The Greenhouse board lists 14 Forward Deployed Engineer jobs, as the card says.
+- Glassdoor: under the coordinator's fetch rule of 2026-12-23, Glassdoor may not be read directly. Search summaries that day support: a May 2026 Dublin software engineer loop of recruiter, technical and team-fit rounds with system design the longest; a May 2026 product support review with SIP questions and a 30-minute video interview; a 2025 support loop of an assessment, then the manager and team on the same day; a phone screen followed by an at-home test; a 2024 Dublin request for a full coding project before any salary range. No summary found a review for a forward deployed role. Two 2026 reviews (a Forward Deployed Engineer review of 2026-10-14 with no steps, and a 2026-11-23 review reporting an offer range 30% below the figure discussed with the recruiter) were seen on the review page before that rule and are not re-read: blocked.
+- 2025 FCC action: a search summary mentions an FCC robocall matter; not confirmed from a primary source, so it is not in the card.

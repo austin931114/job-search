@@ -5,7 +5,7 @@
 **Report:** [083](../reports/083-torc-robotics-2026-12-22.md)
 **Tracker:** #83, score 4.0/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([24])
 **Researched:** 2026-12-23
-**Sources:** 11 to 15 Glassdoor reviews (search summaries, 2018 to 2026; some may repeat one review), plus one 2025 IT Specialist report on a page that could not be re-read (blocked), 0 Blind posts (searched: the interview page has 6 posts and no interview content), 0 Reddit threads (searched; not reachable), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Torc Robotics 面经": only English Glassdoor results), 0 other candidate reports, 10 employer pages, 8 news and other (12 to 16 candidate reports in all, 4 to 6 of them from 2025 or 2026); plus 5 repository files. Indeed showed no results; a third-party guide (Dataford) was seen and not used.
+**Sources:** 11 to 15 Glassdoor reviews (search summaries, 2018 to 2026), plus one 2025 IT Specialist report on a page that could not be re-read (blocked), 0 Blind posts (searched: the interview page has 6 posts and no interview content), 0 Reddit threads (searched; not reachable), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Torc Robotics 面经": only English Glassdoor results), 0 other candidate reports, 10 employer pages, 8 news and other (12 to 16 candidate reports in all, 4 to 6 of them from 2025 or 2026); plus 5 repository files. Indeed showed no results; a third-party guide (Dataford) was seen and not used.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: search summaries show only software, machine learning and product loops; the one IT report (IT Specialist, 2025) could not be re-read (blocked), and Torc's only published process page dates from 2019.
 **Process in one line:** Torc's 2019 page (an older source) lists a recruiter phone screen, a technical stage that depends on the role, then on-site or Zoom interviews with team leads; a 2025 IT Specialist report (not re-read: blocked) had a recruiter video call, a one-hour hiring manager talk and two one-hour IT team interviews; about 3 to 4 rounds over 3 to 5 weeks [candidate reports only]; expect nothing before January (the application records say Torc is closed December 24 to January 3).
@@ -25,14 +25,14 @@
 
 ## Interview steps, in order (More important)
 
-Typical: about 3 to 4 rounds; most reports took 3 to 5 weeks (2 days to 3 months in all), Glassdoor's average is 27 days, and some candidates heard nothing after interviews (search summaries; as of 2026-12-23; [10]) [candidate reports only].
+Typical: about 3 to 4 rounds; most reports took 3 to 5 weeks, Glassdoor's average is 27 days, and some candidates heard nothing after interviews (search summaries; as of 2026-12-23; [10]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application review | Greenhouse; AI-assisted talent matching ranks resumes against requirements the team sets; people decide; opt-out gives a manual review | Recruiters, hiring manager | Fit to the posting | [5] |
 | 2 | Recruiter screen | Phone, background and an elevator pitch (2019 page); a brief video call about skills (IT Specialist, 2025, not re-read) | Talent acquisition | Background, interest in self-driving trucks | [4] (older source); [10] [candidate reports only] |
 | 3 | Technical stage | Depends on role: a coding assessment, a live CodePair interview on HackerRank, a case presentation, or none (2019); multiple choice plus 4 LeetCode-style problems (Software Engineer 1, 2025); none named in the IT Specialist report (2025, not re-read) | Not reported for IT | APIs, integrations, scripting [inferred from JD] | [4]; [10] [candidate reports only] |
-| 4 | Hiring manager interview | One hour, conversational (IT Specialist, 2025, not re-read); behavioral and technical questions in a senior software loop (2025) | Hiring manager | Situational and behavioral questions; integration design, data integrity, GitHub and Ansible [inferred from JD] | [10] [candidate reports only] |
+| 4 | Hiring manager interview | One hour, conversational (IT Specialist, 2025, not re-read) | Hiring manager | Situational and behavioral questions; integration design, data integrity, GitHub and Ansible [inferred from JD] | [10] [candidate reports only] |
 | 5 | Team interviews and culture round | Two back-to-back one-hour interviews with IT team members, most questions repeated (IT Specialist, 2025, not re-read); culture interviews and a project presentation in some engineering loops (2021 to 2024); team leads review technical scores first (2019) | IT team members; team leads | Fit, working style, willingness to learn, interest in self-driving | [4]; [10] [candidate reports only] |
 
 ## What each round tests, and how to prepare (More important)
@@ -43,7 +43,7 @@ Typical: about 3 to 4 rounds; most reports took 3 to 5 weeks (2 days to 3 months
 - Ask: the rounds, whether there is a coding assessment and in which language, whether AI tools may be used, and which systems come first.
 
 ### Technical assessment (More important until the recruiter rules it out)
-- Reported (engineering roles only; [10]) [candidate reports only]: online multiple choice plus 4 LeetCode-style problems (Software Engineer 1, as of 2025-02); Python technical and whiteboard rounds (as of 2025-09); a 4-hour loop of behavioral, system design, managerial and coding rounds (2025); live coding on HackerRank for a simulation engineer (undated). The IT Specialist report names no test (as of 2025-03-28; not re-read: blocked). Follow-ups: not recorded.
+- Reported (engineering roles only; [10]) [candidate reports only]: online multiple choice plus 4 LeetCode-style problems (Software Engineer 1, as of 2025-02); Python technical and whiteboard rounds (as of 2025-09); a 4-hour loop of behavioral, system design, managerial and coding rounds (2025). The IT Specialist report names no test (as of 2025-03-28; not re-read: blocked). Follow-ups: not recorded.
 - For this role: no reports either way; Python and SQL data tasks seem likelier than C++ puzzles [inferred].
 - Prepare: a Python script that reads a paged REST API with retries and writes to a table; SQL joins and duplicate removal; one medium algorithm problem as a risk check.
 
