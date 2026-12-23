@@ -368,7 +368,9 @@ window.INTERVIEW = window.INTERVIEW || {};
       "xl-details": { g: DOC, t: "Excel, PivotTable details: Expand, collapse, or show details in a PivotTable or PivotChart", u: "https://support.microsoft.com/en-us/office/expand-collapse-or-show-details-in-a-pivottable-or-pivotchart-d70d7e70-d230-4d45-81db-1f5e39bcb394" },
       "tab-box": { g: DOC, t: "Tableau, box plots: Build a box plot", u: "https://help.tableau.com/current/pro/desktop/en-us/buildexamples_boxplot.htm" },
       "pbi-visuals": { g: DOC, t: "Power BI, built-in visuals: Overview of visualizations in Power BI", u: "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview" },
-      "pbi-custom": { g: DOC, t: "Power BI, custom visuals: Main sources for acquiring Power BI custom visuals", u: "https://learn.microsoft.com/en-us/power-bi/developer/visuals/power-bi-custom-visuals" }
+      "pbi-custom": { g: DOC, t: "Power BI, custom visuals: Main sources for acquiring Power BI custom visuals", u: "https://learn.microsoft.com/en-us/power-bi/developer/visuals/power-bi-custom-visuals" },
+      "pbi-filters": { g: DOC, t: "Power BI, Filters pane: Format filters in Power BI reports", u: "https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-report-filter" },
+      "xl-cf": { g: DOC, t: "Excel, conditional formatting: Use formulas to apply conditional formatting", u: "https://support.microsoft.com/en-us/office/use-formulas-to-apply-conditional-formatting-fed60dfa-1d3f-4e13-9ecb-f1951ff89d7f" }
     }
   };
 })();

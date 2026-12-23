@@ -4584,7 +4584,7 @@ window.BEHAVIORAL = {
    "theme": "How your work was measured",
    "emp": [],
    "values": [],
-   "tip": "**More important.** An implementation specialist candidate was asked how their performance was measured, and how big a book of business or how much annual recurring revenue (ARR) they managed; another report asks how many clients or projects you handle at once. Name the two or three measures you were held to and where you stood. Give your real scale in your own units, such as projects, users, data volume or people, and say plainly if you did not own revenue. Never round up to a number you cannot defend. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**More important.** An implementation specialist candidate was asked how their performance was measured, and how big a book of business (the customer accounts they owned) or how much annual recurring revenue (ARR) they managed; another report asks how many clients or projects you handle at once. Name the two or three measures you were held to and where you stood. Give your real scale in your own units, such as projects, users, data volume or people, and say plainly if you did not own revenue. Never round up to a number you cannot defend. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
    "look": [
     "The two or three measures you were held to.",
     "Where you stood against them, with a number if you have one.",

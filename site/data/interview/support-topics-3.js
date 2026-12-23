@@ -466,7 +466,7 @@
       table: { head: ["Employer", "What the loop adds", "Source"], rows: [
         ["Microsoft (Customer Success Account Manager, CSAM)", "Candidates report a service review role play with the panel as the customer, and a demo of a delivery review. STAR(R) answers.", "Candidate reports [[r_qtam e_mstips]]"],
         ["Google (TAM)", "A prep vendor reports a case study or presentation for some roles, with the prompt sent ahead, such as cutting cloud cost or a data migration.", "Prep vendor [[v_pfgtam]]"],
-        ["Datadog", "Screen, then several rounds or panels, a take-home for some roles, an executive interview for some. Its page names no presentation.", "Employer page [[e_ddcand]]"],
+        ["Datadog", "Screen, then several rounds or panels, a take-home for some roles, an executive interview for some. One of the steps is expected to happen in person. Its page names no presentation.", "Employer page [[e_ddcand]]"],
         ["Elastic", "A panel presentation of 45 to 90 minutes, with role-playing scenarios and product demos.", "Employer page [[e_elhire]]"],
         ["MongoDB", "A use case sent ahead and talked through as if you'd just inherited the account. A mock onboarding meeting for a new Atlas customer, with a prep call. Specialists got mock accounts and data to prioritize.", "Employer blog, 2021 and 2022 [[e_mdbcs e_mdbcs22]]"],
         ["GitLab", "A written questionnaire, then manager and peer calls, and a 60-minute panel with a live demonstration.", "Employer handbook [[e_glcsm]]"]

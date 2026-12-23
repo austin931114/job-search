@@ -1304,7 +1304,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-capacity"
     ],
     "imp": {
-      "dc-capacity": "more"
+      "dc-capacity": "less"
     },
     "q": "An overseas part costs $40.00. Freight is $4.00 a unit, duty is 5% of the product price, and broker fees are $0.40 a unit. What is the landed cost per unit?",
     "o": [
@@ -1542,7 +1542,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-capacity"
     ],
     "imp": {
-      "dc-capacity": "less"
+      "dc-capacity": "more"
     },
     "q": "Total freight spend fell 8% this year. What best shows whether your changes saved money?",
     "o": [
@@ -1554,7 +1554,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Total spend moves with volume and fuel prices. Cost per hundredweight on the same lanes before and after, with the fuel surcharge apart, isolates what your changes did.",
+    "e": "Total spend moves with volume and fuel prices. Cost per hundredweight on the same lanes before and after, with the fuel surcharge apart, shows what your changes did, as long as shipment sizes stayed about the same; if they changed, re-rate this year's shipments at last year's rates.",
     "w": [
       "A fall in volume or diesel prices can cut total spend with no saving at all.",
       "",

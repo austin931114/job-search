@@ -37,9 +37,9 @@
           note: "Run in SQLite 3.54 on 7 made-up employees in 3 departments. Only North comes back. East met target 2 of 3 times but grew 16%, above the company's 8.78%. West met target exactly half the time, and the question says more than half." },
         [
           "**Sum the sales to one row per employee first.** Employee 1 has two sales rows in 2026. Join targets to raw sales, and that employee's target row is counted twice in the share.",
-          "**A share is the average of a 1 or 0 flag.** `AVG(CASE WHEN met THEN 1.0 ELSE 0.0 END)`. PostgreSQL also has `COUNT(*) FILTER (WHERE ...)`. [[pg-expr]] `CASE` works everywhere.",
+          "**A share is the average of a 1 or 0 flag.** `AVG(CASE WHEN met THEN 1.0 ELSE 0.0 END)`. PostgreSQL, SQLite and DuckDB also have `COUNT(*) FILTER (WHERE ...)` (tested). [[pg-expr]] `CASE` works everywhere.",
           "**Company growth is a ratio of totals.** Total this year over total last year. The average of the three department growth rates is 8.60%, not 8.78% (tested), because a small department counts as much as a big one.",
-          "**Divide with a decimal.** `1/2` is 0 in SQLite and PostgreSQL, and `1.0 * 1 / 2` is 0.5 (tested).",
+          "**Divide with a decimal.** `1/2` is 0 in SQLite and PostgreSQL, and `1.0 * 1 / 2` is 0.5 (tested). SQL Server also gives 0. [[ms-divide]] DuckDB gives 0.5 (tested), and so do MySQL, Snowflake and BigQuery, so say which engine you assume.",
           "**`HAVING` can hold a scalar subquery,** a subquery that returns one value, such as the company growth."
         ]
       ],
@@ -72,10 +72,10 @@
       see: "db#t-grouping bi#t-sql",
       deep: [
         "**Empty groups.** Except for count, aggregate functions return null when no rows are selected; `SUM` over no rows is null, not 0. [[pg-agg]] Wrap it in `COALESCE(..., 0)` when a report needs a zero.",
-        "**`FILTER` is shorter.** `COUNT(*) FILTER (WHERE kind = 'buy')` is PostgreSQL's way to write a conditional count. [[pg-expr]] Say you know it, then write `CASE` if the dialect is unknown."
+        "**`FILTER` is shorter.** `COUNT(*) FILTER (WHERE kind = 'buy')` is a conditional count in one clause, and it ran in PostgreSQL, SQLite and DuckDB (tested). [[pg-expr]] Say you know it, then write `CASE` if the dialect is unknown."
       ] },
     { id: "fanout", group: "sql", imp: "more", title: "Row counts: repeated keys, NULL keys and a change of grain",
-      why: "Joins are the second most common SQL tag, 17 of 87 questions, and 9 involve NULLs (our count). An Amazon BIE candidate was asked to predict the counts of all four joins on small tables with repeated keys and NULLs (SQL-007). [[c-amzn-bie-d]] Another needed a second key column, and was then asked whether a `WHERE` condition could move into `ON` (SQL-003, SQL-004). [[c-amzn-bie-b]] A Home Depot analyst round asked why a multi-table query lost rows (SQL-080). [[c-homedepot]]",
+      why: "Joins are the second most common SQL tag, 17 of 87 questions, and NULL handling is tagged on 9 (our count). An Amazon BIE candidate was asked to predict the counts of all four joins on small tables with repeated keys and NULLs (SQL-007). [[c-amzn-bie-d]] Another needed a second key column, and was then asked whether a `WHERE` condition could move into `ON` (SQL-003, SQL-004). [[c-amzn-bie-b]] A Home Depot analyst round asked why a multi-table query lost rows (SQL-080). [[c-homedepot]]",
       what: "Before you run a join, predict its row count. For each key value it gives left rows times right rows. NULL keys never match. Outer joins add back the rows that found no match.",
       more: [
         { title: "The four counts (tested)",
@@ -114,7 +114,7 @@
       ],
       next: [
         { q: "The grain changes mid-question: now give each sale with its promotion. Two promotions can cover one sale.",
-          a: "A sale inside both a national and a store promotion now matches two rows, and 3 sales became 4 rows (tested). Pick one promotion per sale with `ROW_NUMBER() OVER (PARTITION BY sale_id ORDER BY ...)`, store promotions first, keep row 1, and count the rows again: back to 3." },
+          a: "A national promotion has no store, so join on the dates and `(p.store_id = s.store_id OR p.store_id IS NULL)`. A sale inside both a national and a store promotion now matches two rows, and 3 sales became 4 rows (tested). Pick one promotion per sale with `ROW_NUMBER() OVER (PARTITION BY sale_id ORDER BY ...)`, store promotions first, keep row 1, and count the rows again: back to 3." },
         { q: "A five-table query returns far fewer rows than expected. Where do you look?",
           a: "Count rows after each join, one join at a time. The usual causes are an inner join to a table that lacks some keys, a filter on a left-joined table in `WHERE`, keys with different types or spaces, and NULL keys." },
         { q: "Can this WHERE condition move into ON?",
@@ -129,12 +129,12 @@
       terms: ["join-fan-out", "inner-join", "left-join", "full-outer-join", "composite-key", "sql-anti-join"],
       see: "db#t-joins bi#t-sql",
       deep: [
-        "**NULL-safe equality.** `a.k IS NOT DISTINCT FROM b.k` treats two NULLs as equal in PostgreSQL, and the inner join on the example then has 5 rows (tested). SQLite writes it `a.k IS b.k`. Use it only when NULL really means the same thing on both sides.",
+        "**NULL-safe equality.** `a.k IS NOT DISTINCT FROM b.k` treats two NULLs as equal, and the inner join on the example then has 5 rows in PostgreSQL, SQLite and DuckDB (tested). SQLite also accepts the short form `a.k IS b.k`. Use it only when NULL really means the same thing on both sides.",
         "**A semi-join cannot fan out.** `WHERE EXISTS (SELECT 1 FROM b WHERE b.k = a.k)` returns each row of a once however many matches it has. [[pg-sub]]"
       ] },
     { id: "dates", group: "sql", imp: "more", title: "Rolling distinct users, working days and clock-in pairs",
       why: "Dates and rolling windows are the third most common SQL tag, 15 of 87 questions (our count). Reported: hours worked from clock-in and clock-out rows (SQL-002, Amazon BIE) [[c-amzn-bie-a]], each day's share of sales on the first and last working day of the month (SQL-028, Meta, prep site) [[p-prepfully-meta]], a 3-day rolling average of deposits (SQL-061, Stripe, prep site) [[p-iq-stripe]], and daily, weekly and monthly active users (SQL-033). [[p-prachub-de2]]",
-      what: "Date questions are joins and windows on a calendar. For a rolling count of distinct users, join each day to the 7 days before it and group; a window function cannot count distinct values.",
+      what: "Date questions are joins and windows on a calendar. For a rolling count of distinct users, join each day to the 7 days that end on it and group; in PostgreSQL and SQLite a window function cannot count distinct values.",
       more: [
         { title: "Rolling 7-day distinct users, PostgreSQL (tested)",
           code: [
@@ -171,7 +171,7 @@
       ],
       breaks: [
         "**Adding up daily active users for a week.** A user active on three days counts three times.",
-        "**`COUNT(DISTINCT ...) OVER`.** It is an error in PostgreSQL and SQLite (tested).",
+        "**`COUNT(DISTINCT ...) OVER`.** It is an error in PostgreSQL and SQLite (tested), and SQL Server and MySQL do not allow it either. [[ms-over]] DuckDB and Snowflake do. [[sf-count]] In DuckDB, a 6-day `RANGE` frame gave the right counts, but only on days that had events (tested), so the spine is still needed.",
         "**`ROWS BETWEEN 6 PRECEDING` when days are missing.** It counts the last 7 rows, not the last 7 days. Fill the days from a date spine first.",
         "**Pairing every in with the next row.** A missed punch pairs an in with the next in. Check that the next row is an out, and list the ones that are not."
       ],
@@ -182,7 +182,7 @@
       ],
       next: [
         { q: "Each day's share of the month's sales, on the first and last working day of each month.",
-          a: "Daily totals, then `amount / SUM(amount) OVER (PARTITION BY month)` for the share, joined to the first and last working day per month from the calendar table. Ask for the holiday list; without it, say you are using Monday to Friday." },
+          a: "Daily totals, then `1.0 * amount / SUM(amount) OVER (PARTITION BY month)` for the share (without the 1.0, whole-number amounts gave 0 in PostgreSQL and SQLite, tested), joined to the first and last working day per month from the calendar table. Ask for the holiday list; without it, say you are using Monday to Friday." },
         { q: "Make it a 3-day rolling average of deposits instead.",
           a: "An average needs no `DISTINCT`, so a window works: `AVG(total) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)` over one row per day. Fill missing days first: with 3 December missing, the 4 December average was 60 on raw rows and 50 with the gap filled as 0 (tested)." },
         { q: "Which day does an event at 23:30 belong to?",
@@ -197,7 +197,7 @@
       terms: ["window-function", "sql-lag-lead", "sql-rows-frame", "sql-range-frame"],
       see: "db#t-window bi#t-sql",
       deep: [
-        "**A frame by time.** For sums and averages, PostgreSQL also accepts `RANGE BETWEEN INTERVAL '2 days' PRECEDING AND CURRENT ROW` on a date column, which skips missing days correctly: 150 on 4 December, from the 2nd and the 4th (tested). The frame may be given in `ROWS` or `RANGE` with an offset. [[pg-expr]] It still cannot count distinct values.",
+        "**A frame by time.** PostgreSQL and DuckDB also accept `RANGE BETWEEN INTERVAL '2 days' PRECEDING AND CURRENT ROW` on a date column, which covers 3 calendar days even when one is missing. The sum is right: 150 on 4 December, from the 2nd and the 4th (tested). The average is not the gap-filled one: it divides by the 2 days that have rows and gave 75, not 50 (tested), so fill the days first when a missing day means 0. The frame may be given in `ROWS` or `RANGE` with an offset. [[pg-expr]] In PostgreSQL it still cannot count distinct values.",
         "**The default frame.** With `ORDER BY` and no frame, a window runs from the start to the current row's last peer, so tied days are included together. [[pg-expr]]"
       ] },
     { id: "nth", group: "sql", imp: "more", title: "Nth highest: ties, too few rows and no window function",

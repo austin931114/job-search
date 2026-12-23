@@ -131,7 +131,7 @@
     {
       id: "d-live", group: "design", imp: "more",
       title: "Changing a small web app live: a streaming endpoint, cancelling on disconnect, and job states",
-      why: "Elicit's own hiring post describes a 60-minute coding round in which the interviewer plays product manager and the candidate changes a small web app: add metadata to an endpoint, turn a synchronous REST endpoint into a streaming one, cancel async work when the user closes the tab, and choose a data structure for pending, active and completed work (AI-114) [[elicit]]. Only 1 row in our count, but tagged More important: the employer published it, the same post says its technical rounds check async programming and defensive coding most, and the same parts sit under every streaming chat feature.",
+      why: "Elicit's own hiring post describes a 60-minute coding round in which the interviewer plays product manager and the candidate changes a small web app. Its example topics: add metadata to an endpoint, turn a synchronous REST endpoint into a streaming one, cancel async work when the user closes the tab, and choose a data structure for pending, active and completed work (AI-114) [[elicit]]. Only 1 row in our count, but tagged More important: the employer published it, the same post says its technical rounds check async programming and defensive coding most, and the same parts sit under every streaming chat feature.",
       what: "Four small changes, each testing one skill: an API change that keeps old clients working, a streamed response, stopping work that nobody waits for any more, and a job record with explicit states and allowed moves.",
       terms: ["long-running-operation", "latency-and-throughput"],
       see: "design#t-apidesign",
@@ -147,7 +147,7 @@
         note: "The fake model writes one word every 50 ms. The first user leaves after two words, so the job ends cancelled and the model stops early. The second user reads to the end. asyncio's own server stands in for a web framework, so nothing has to be installed."
       },
       more: [
-        "Expect new requests in the middle of the round, since the interviewer plays product manager [[elicit]]. Say what you will change, keep the old behavior working, and run the tests after each step.",
+        "Expect one change request after another: the interviewer plays product manager, and the post lists several example changes [[elicit]]. Say what you will change, keep the old behavior working, and run the tests after each step.",
         "FastAPI 0.135.0 and later stream server-sent events from a path function that yields items, with `response_class=EventSourceResponse`. It sends a keep-alive comment every 15 seconds and the `X-Accel-Buffering: no` header on its own [[fa_sse]]. For work that runs beside the stream, Starlette's docs suggest `await request.is_disconnected()` [[st_req]]. (Checked against the docs, not run.)",
         "Python's docs: `Task.cancel()` only asks a task to stop. The task gets a `CancelledError` at its next `await`, and code that catches it should re-raise it once its clean-up is done [[py_asyncio]]."
       ],

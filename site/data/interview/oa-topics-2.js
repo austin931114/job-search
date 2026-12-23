@@ -14,23 +14,25 @@
       table: {
         head: ["Test", "Items and time", "What to know"],
         rows: [
-          ["CCAT", "50 in 15 minutes, about 18 seconds each", "The average is 24 right, fewer than 1% answer all 50, and wrong answers carry no penalty [[ccat_prep]]"],
+          ["CCAT", "50 in 15 minutes, about 18 seconds each", "The median is 24 right, fewer than 1% answer all 50, and wrong answers carry no penalty [[ccat_prep ccat_brief]]"],
           ["UCAT", "40 in 20 minutes, about 30 seconds each", "No verbal part [[ucat]]"],
           ["CTRS Express (June 2025)", "12 adaptive items, about 5 minutes", "Up to 60 seconds an item. Difficulty follows your answers [[ctrs]]"],
           ["Cognify", "3 games, about 10 minutes", "Scoring looks at more than right answers [[cognify]]"]
         ]
       },
-      why: "Coinbase describes a test of cognitive ability for all roles, and candidates describe 50 questions in 15 minutes, which matches the CCAT, though no source names the vendor [[cb_blog cb_prepfully]]. Sovos's privacy notice names Criteria as its assessment vendor, without naming the test [[sovos_privacy]].",
+      why: "Sovos's privacy notice names Criteria, the maker of the CCAT, in its section on applicant data sent abroad, without naming a test [[sovos_privacy]]. An April 2026 applicant describes about 30 minutes of aptitude and personality questions that could not be paused, then a recorded video interview (a candidate report) [[sovos_gd]]. In 2024 Coinbase described a test of about 30 minutes on cognitive ability and culture fit, with stages that vary by role and no vendor named [[cb_blog]]; a prep site describes 50 questions in 15 minutes, the CCAT's format [[cb_prepfully]].",
       more: [
-        "**What a score means.** Criteria's norm group of 106,740 adults has a median of 24 right and a standard deviation of 7 [[ccat_brief]]. With a normal spread, 31 right sits near the 84th percentile and 35 near the 94th. That is arithmetic, not a Criteria table. Employers set their own target ranges, and the one range Criteria publishes, for management jobs, starts at 20 [[ccat_guide]].",
+        "**What a score means.** Criteria's norm group of 106,740 adults has a median of 24 right and a standard deviation of 7 [[ccat_brief]]. With a normal spread, 31 right sits near the 84th percentile and 35 near the 94th. That is arithmetic, not a Criteria table. Criteria's sample report suggests a range for each of 42 job families, such as 20 to 50 for IT Support and for Software Development, 22 to 50 for Analyst and for Engineering, and 24 to 50 for Data Analytics and Statistics. Employers can set their own [[crit_sample ccat_guide]].",
         "**Practice pays a little.** A review of 50 studies found an average gain of 0.26 standard deviations when people retook a cognitive test [[hausknecht]]. At the CCAT's spread that is about 2 points, so drill the item types at the real pace.",
-        "**The rules.** There are no restarts. A run that is too fast and has no errors is marked an Invalid Result. Employers can switch on AI proctoring, and results are not shared between companies. [[ccat_guide ccat_faq crit_proctor]]"
+        "**The rules.** There are no restarts, and only the employer can send a new link [[ccat_faq crit_kit]]. A run that is very fast and has no errors is marked an Invalid Result, which Criteria reads as a sign that you have seen that version before; a separate Candidate Integrity section flags signs of outside help [[ccat_guide]]. Employers can switch on AI proctoring, and you are told before you start. Results are not shared between companies. [[crit_proctor ccat_faq]]",
+        "**If the connection drops.** Criteria's sample invitations say a test can't be stopped or restarted once begun. To continue after a drop, open ondemandassessment.com and enter your Event ID. Criteria doesn't say whether the clock stops meanwhile. [[crit_kit ccat_faq]]",
+        "**Aptitude and personality together.** Criteria advises employers to pair an aptitude test with a personality test and keep the total under 40 to 45 minutes. Its sample invitation for that pair says 20 to 30 minutes, with an untimed personality part of about 10. That fits the April 2026 Sovos report. [[crit_kit crit_types]]"
       ],
       breaks: [
         "Lingering on a hard item while easy ones wait.",
         "Reaching for a calculator, which the CCAT doesn't allow.",
         "Counting on a restart. Criteria allows none.",
-        "Taking it on a phone, where spatial items are hard to read."
+        "Taking it on a phone. Criteria says any device works, but small drawings in spatial items are easier to read on a computer."
       ],
       checks: [
         "Answer every item. A blank always loses to a guess.",
@@ -42,8 +44,8 @@
       next: [
         { q: "The invitation says Criteria but not which test?", a: "Ask the recruiter. A CCAT, a UCAT and a game test need different practice." }
       ],
-      q: "Which word is most nearly the opposite of SCARCE: rare, plentiful, costly or hidden? Then say how long it should take, and what you do if you are unsure.",
-      a: "Plentiful. Scarce means there isn't enough of something, so the opposite is having more than enough. Rare is close to a synonym, costly often goes with scarce but isn't its opposite, and hidden is unrelated. It should take about 5 to 8 seconds: I define the stem word in my head in two or three words, then look for the option that reverses it. If I'm torn between two options, I pick the one that reverses the meaning most directly and move on, because the CCAT gives no penalty for a wrong answer and an average of 18 seconds an item leaves no room to linger. The seconds I save go to the word problems and the spatial items, which take longer.",
+      q: "Which word is most nearly the opposite of LENIENT: tolerant, strict, generous or quiet? Then say how long it should take, and what you do if you are unsure.",
+      a: "Strict. Lenient means easygoing about rules or punishment, so the opposite is holding firmly to the rules. Tolerant is close to a synonym, generous often goes with lenient but isn't its opposite, and quiet is unrelated. It should take about 5 to 8 seconds: I define the stem word in my head in two or three words, then look for the option that reverses it. If I'm torn between two options, I pick the one that reverses the meaning most directly and move on, because the CCAT gives no penalty for a wrong answer and an average of 18 seconds an item leaves no room to linger. The seconds I save go to the word problems and the spatial items, which take longer.",
       basis: "know",
       s: "ccat_prep"
     },

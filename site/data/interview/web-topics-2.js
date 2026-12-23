@@ -50,7 +50,7 @@
       ],
       next: [
         { q: "Both calls work with curl. Only the browser fails. What now?",
-          a: "Then the requests are fine and the browser blocks one. Open the console: a CORS message names the header or method that the reply did not allow. Look at the OPTIONS request in the Network panel, and check that its reply allows this site, this method and these headers. [[w_cors w_corserr g_net]]" },
+          a: "Then the requests are fine and the browser blocks one. Open the console: a CORS message names the header or method that the reply did not allow. Look at the OPTIONS request in the Network panel, and check that its reply allows this page's origin (its scheme, host name and port), this method and these headers. [[w_cors w_corserr g_net]]" },
         { q: "What do you ask the customer to send you?",
           a: "Both calls as curl commands, which the browser's Network panel can copy, with the token taken out. The full reply of the bad one: status, headers and body. The time, the Region and the request ID. Never ask them to paste a live token or key into the ticket. [[g_net]]" },
         { q: "You found the difference. How do you stop it from coming back?",

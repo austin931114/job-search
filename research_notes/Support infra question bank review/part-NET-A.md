@@ -1,6 +1,6 @@
 # Review part NET-A: network guide, topics file 1, the new sources, and the handed network fixes (2026-12-23)
 
-Summary: 103 claims checked. 92 Right, 9 Wrong or outdated (1 Wrong, 1 Outdated, 7 Partly right), 9 fixed, 1 left open (row 41: a sensible rule of thumb that no primary page states, so there was nothing to correct), 1 Unsupported. Every fix was made in place, in every file where the same words stood.
+Summary: 103 claims checked. 96 Right. 6 Wrong or outdated (1 Wrong, 1 Outdated, 4 Partly right), all 6 fixed. 1 Unsupported, left open (row 41: a sensible rule of thumb that no primary page states, so there was nothing to correct). Every fix was made in place, in every file where the same words stood, except research/44, which I may not edit (see the coordinator list).
 
 Scope: the `next` rows on 21 topics and the whole new topic `usernet` in `site/data/interview/network-topics-1.js`; the 21 new source keys in `site/data/interview/network-sources.js`; the handed fixes of map-HANDED section 1. All pages were read on 2026-12-23. Cloudflare pages were read in their markdown form (`index.md`), and RFCs in the text form from rfc-editor.org.
 
@@ -86,27 +86,27 @@ Short names in the table: nt1 = site/data/interview/network-topics-1.js, nt2 = n
 | 74 | Nobody outside can start a connection behind NAT without a mapping, a load balancer or a port forward | nt1:841 (nat) | https://www.rfc-editor.org/rfc/rfc3022.html section 2 ("uni-directional, outbound from the private network", static maps for chosen hosts) | Right | none |
 | 75 | NAT rewrites addresses and ports on packets; a proxy ends the connection and opens its own | nt1:842 (nat) | RFC 3022, RFC 9110 3.7 | Right | none |
 | 76 | A home router: one public address, private addresses by DHCP, address and port changed on the way out | nt1:843 (nat) | RFC 3022 2.2 (NAPT), RFC 1918, RFC 2131 | Right | none |
-| 77 | Key man-tracert opens Microsoft's tracert page; supports "ICMP echo with a growing TTL, 30 hops by default, a star when no Time Exceeded comes, pathping for loss" (network-topics-3.js:538) | src:514 | https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert | Right | none |
-| 78 | Key man-listen opens listen(2) and supports rows 17 to 19 | src:515 | https://man7.org/linux/man-pages/man2/listen.2.html | Right | none |
-| 79 | Key man-connect opens connect(2) | src:516 | https://man7.org/linux/man-pages/man2/connect.2.html | Right | none |
-| 80 | Key man-getaddrinfo opens getaddrinfo(3) | src:517 | https://man7.org/linux/man-pages/man3/getaddrinfo.3.html | Right | none |
-| 81 | Key k-napi opens the kernel NAPI page | src:518 | https://docs.kernel.org/networking/napi.html | Right | none |
-| 82 | Key rfc-4861 opens RFC 4861 (not obsoleted; updated by later RFCs that do not change row 29) | src:519 | https://www.rfc-editor.org/rfc/rfc4861.html | Right | none |
-| 83 | Key rfc-3550 opens RFC 3550 (RTP) | src:520 | https://www.rfc-editor.org/rfc/rfc3550.html | Right | none |
-| 84 | Key rfc-8216 opens RFC 8216 (HTTP Live Streaming, still current) | src:521 | https://www.rfc-editor.org/rfc/rfc8216.html | Right | none |
-| 85 | Key man-nginxup opens the nginx upstream module page | src:522 | https://nginx.org/en/docs/http/ngx_http_upstream_module.html | Right | none |
-| 86 | Key man-cf5xx opens Cloudflare's 5xx overview; the "between Cloudflare and the origin" sentence is backed by the four error pages, not the overview | src:523 | https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/ | Right | none |
-| 87 | Key man-cf521 opens the 521 page | src:524 | error-521 URL above | Right | none |
-| 88 | Key man-cf522 opens the 522 page | src:525 | error-522 URL above | Right | none (row 67 fixed the sentence that cites it) |
-| 89 | Key man-cf524 opens the 524 page | src:526 | https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/ | Right | none |
-| 90 | Key man-cf525 opens the 525 page | src:527 | error-525 URL above | Right | none |
-| 91 | Key man-cforigin opens "Protect your origin server" | src:528 | https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/ | Right | none |
-| 92 | Key man-cfddos opens Cloudflare's DDoS protection "About" page | src:529 | https://developers.cloudflare.com/ddos-protection/about/ | Right | none |
-| 93 | Key man-wifiwin opens "Fix Wi-Fi connection issues in Windows" (applies to Windows 10 and 11); also backs network-topics-3.js:509 and nsc-51 | src:530 | Microsoft support URL above | Right | none |
-| 94 | Key man-osiwin opens "Windows Network Architecture and the OSI Model" | src:531 | Microsoft Learn URL above | Right | none |
-| 95 | Key rfc-6265 opens RFC 6265 | src:532 | https://www.rfc-editor.org/rfc/rfc6265.html | Right | none |
-| 96 | Key b-idem opens the Builders' Library article on idempotent APIs | src:533 | https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/ | Right | none |
-| 97 | Key k-stats opens the kernel interface statistics page | src:534 | https://docs.kernel.org/networking/statistics.html | Right | none |
+| 77 | Key man-tracert opens Microsoft's tracert page; supports "ICMP echo with a growing TTL, 30 hops by default, a star when no Time Exceeded comes, pathping for loss" (network-topics-3.js:538) | src:515 | https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert | Right | none |
+| 78 | Key man-listen opens listen(2) and supports rows 17 to 19 | src:516 | https://man7.org/linux/man-pages/man2/listen.2.html | Right | none |
+| 79 | Key man-connect opens connect(2) | src:517 | https://man7.org/linux/man-pages/man2/connect.2.html | Right | none |
+| 80 | Key man-getaddrinfo opens getaddrinfo(3) | src:518 | https://man7.org/linux/man-pages/man3/getaddrinfo.3.html | Right | none |
+| 81 | Key k-napi opens the kernel NAPI page | src:519 | https://docs.kernel.org/networking/napi.html | Right | none |
+| 82 | Key rfc-4861 opens RFC 4861 (not obsoleted; updated by later RFCs that do not change row 29) | src:520 | https://www.rfc-editor.org/rfc/rfc4861.html | Right | none |
+| 83 | Key rfc-3550 opens RFC 3550 (RTP) | src:521 | https://www.rfc-editor.org/rfc/rfc3550.html | Right | none |
+| 84 | Key rfc-8216 opens RFC 8216 (HTTP Live Streaming, still current) | src:522 | https://www.rfc-editor.org/rfc/rfc8216.html | Right | none |
+| 85 | Key man-nginxup opens the nginx upstream module page | src:523 | https://nginx.org/en/docs/http/ngx_http_upstream_module.html | Right | none |
+| 86 | Key man-cf5xx opens Cloudflare's 5xx overview; the "between Cloudflare and the origin" sentence is backed by the four error pages, not the overview | src:524 | https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/ | Right | none |
+| 87 | Key man-cf521 opens the 521 page | src:525 | error-521 URL above | Right | none |
+| 88 | Key man-cf522 opens the 522 page | src:526 | error-522 URL above | Right | none (row 67 fixed the sentence that cites it) |
+| 89 | Key man-cf524 opens the 524 page | src:527 | https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/ | Right | none |
+| 90 | Key man-cf525 opens the 525 page | src:528 | error-525 URL above | Right | none |
+| 91 | Key man-cforigin opens "Protect your origin server" | src:529 | https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/ | Right | none |
+| 92 | Key man-cfddos opens Cloudflare's DDoS protection "About" page | src:530 | https://developers.cloudflare.com/ddos-protection/about/ | Right | none |
+| 93 | Key man-wifiwin opens "Fix Wi-Fi connection issues in Windows" (applies to Windows 10 and 11); also backs network-topics-3.js:509 and nsc-51 | src:531 | Microsoft support URL above | Right | none |
+| 94 | Key man-osiwin opens "Windows Network Architecture and the OSI Model" | src:532 | Microsoft Learn URL above | Right | none |
+| 95 | Key rfc-6265 opens RFC 6265 | src:533 | https://www.rfc-editor.org/rfc/rfc6265.html | Right | none |
+| 96 | Key b-idem opens the Builders' Library article on idempotent APIs | src:534 | https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/ | Right | none |
+| 97 | Key k-stats opens the kernel interface statistics page | src:535 | https://docs.kernel.org/networking/statistics.html | Right | none |
 | 98 | Handed fix a: Linux's default local port range is 32768 to 60999 | nt1:257 (ports), network-patterns.js:187 (nq-n5) | https://docs.kernel.org/networking/ip-sysctl.html ("The default values are 32768 and 60999 respectively") | Right | none |
 | 99 | Handed fix a: "AWS rounds it to 61000" | nt1:257 (ports); t/networking.js:328 (ephemeral-port); guide/support-chains-base.js:78; research_notes/AWS support test focus and relearning/official_and_practice_facts.md:245 | https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html ("Many Linux kernels (including the Amazon Linux kernel) use ports 32768-61000"); https://github.com/torvalds/linux/blob/v4.1/Documentation/networking/ip-sysctl.txt ("The default values are 32768 and 61000"); the v4.2 file gives 60999 | Partly right (AWS is not rounding: it gives the default that kernels used up to Linux 4.1) | nt1: "which AWS rounds to 61000" -> "AWS's page still gives 61000, the default of older kernels", plus `k-portrange41` in the topic's `s`. New key `k-portrange41` in src after `k-stats`. Term: "(AWS rounds it to 32768-61000)" -> "(AWS's page still gives 32768-61000, the default of older kernels)". Guide: "AWS's page rounds this to 61000" -> "AWS's page still gives 61000, the default of older kernels such as Linux 4.1", and a link "Linux 4.1 kernel, the older range" added to its sources line (line 98). Research note line 245: same change. research/44:238 has the old words: see the coordinator list. |
 | 100 | Handed fix: nq-n5 says only "Linux uses 32768 to 60999 by default" | network-patterns.js:187 | kernel ip-sysctl | Right | none |
@@ -134,4 +134,4 @@ None that the evidence contradicts.
 
 ## check-data.js
 
-`node check-data.js` from REPO after all edits: 2 problems, both in the `oa` guide, which I did not touch ("interview oa personality: unknown source crit_types" and "interview oa: source talkdesk_job is not used"). Nothing in the files I edited. Before my edits the only problem was "data/picks.js: out of date". The `ports` model answer has 157 words, inside the 75 to 225 rule.
+`node check-data.js` from REPO after all edits: the last run gave 20 problems, all in the `oa` guide, which I did not touch and another session is editing ("interview oa: source ... is not used", and on an earlier run "interview oa personality: unknown source crit_types"). Nothing in the files I edited. Before my edits the only problem was "data/picks.js: out of date". The `ports` model answer has 157 words, inside the 75 to 225 rule.

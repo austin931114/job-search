@@ -27,8 +27,8 @@ For the CSM job, 2024 to 2026 reports describe a recruiter or agency screen, a h
 - Budget real hours for the mock account review: the 2026 candidate called it laborious. Ask the recruiter for the expected length and format.
 
 ### Gaps
-- Two of the 5 Glassdoor CSM reports could not be read. No report says how long the mock account review should be or what data UserGems provides for it.
-- No report says whether the CSM loop now uses the recorded video screen.
+- Two of the 5 Glassdoor CSM reports could not be read. (The 2026-12-23 review pass read the CSM page directly and found one of them: a CSM review dated 2024-08-10, Minneapolis, interviewed February 2024, through a recruiter, 2 days; the recruiter asked to record the first screening call, and the question was why the candidate was looking for a new job [candidate reports only] ([Glassdoor CSM interviews](https://www.glassdoor.com/Interview/UserGems-Customer-Success-Manager-Interview-Questions-EI_IE6791259.0,8_KO9,33.htm)).) No report says how long the mock account review should be or what data UserGems provides for it.
+- No report says whether the CSM loop now uses the recorded video screen; the 2024 CSM screen above was a live call the recruiter asked to record.
 
 ## 2. What each round tests
 
@@ -51,7 +51,7 @@ The screen checks real customer success experience. The hiring manager asks how 
 ## 3. Reported questions and follow-up depth
 
 ### Takeaway
-Few questions are reported, and none with follow-ups. The CSM reports name one question (what you would change in your current CS team) and two work samples. AE reports add the recorded-video prompts and a mock demo.
+Few questions are reported, and none with follow-ups. The CSM reports name two questions (what you would change in your current CS team; why you are looking for a new job, added 2026-12-23) and two work samples. AE reports add the recorded-video prompts and a mock demo.
 
 ### Cited Findings
 - "What would you change about the way you CS team works now?" (CSM, 2024). Follow-ups: not reported. [candidate reports only] ([Glassdoor review](https://www.glassdoor.com/Interview/UserGems-Interview-E6791259-RVW85822627.htm))
@@ -93,7 +93,7 @@ UserGems sells an "AI command center" that turns buying signals (job changes, in
 - Customers named: Salesloft, Mimecast, Sendoso, Docebo, Gong, CrowdStrike, Outreach, UserTesting, Planful, Frontify, Emburse, HubSpot, Quickbase, CaptivateIQ (as of 2026-12-23; [UserGems home](https://www.usergems.com/))
 - JD claims: $6 billion in pipeline and over $1.5 billion in revenue generated for "hundreds of mid-market and enterprise companies"; scaling "from 70 to hundreds of employees"; "best quarter ever (by >2X)"; "first 7 digit contract"; "cash-flow positive by the end of the year"; median tenure 3+ years. The listing was first published 2024-10-13, so these may describe 2024 (as of 2026-12-22; [posting](https://job-boards.greenhouse.io/usergems/jobs/5353624004))
 - Investors named on the careers page: Craft Ventures, Uncork Capital, Battery, Tiger Global, Y Combinator. Bi-annual team off-sites (as of 2026-12-23; [UserGems careers](https://www.usergems.com/careers))
-- Leaders: Christian Kletzl, CEO (as of 2026-09-18; [MCP release](https://www.usergems.com/news/usergems-launches-mcp-ai)); Trinity Nguyen, CMO (as of 2026-11-23; [Gem-E for ABM release](https://www.usergems.com/news/usergems-expands-gem-e-for-abm)). Legal name "ShelfFlip, inc. dba UserGems"; footer address in Miami, FL (same release).
+- Leaders: Christian Kletzl, CEO (as of 2026-09-18; [MCP release](https://www.usergems.com/news/usergems-launches-mcp-ai)). Legal name "ShelfFlip, inc. dba UserGems"; footer address in Miami, FL (as of 2026-11-23; [Gem-E for ABM release](https://www.usergems.com/news/usergems-expands-gem-e-for-abm)).
 - News, in date order: 2024-07-09 UserGems Signal Platform; 2025-01-15 Gem-E, an AI outbound agent; 2026-06-30 MCP announced at a San Francisco event; 2026-07-28 a "Build vs. Buy" guide for AI decisions; 2026-09-09 to 09-18 UserGems MCP (inside Claude and ChatGPT), Research Agent and a new Writing Agent; 2026-11-20 a redesigned AI Chrome Extension; 2026-11-23 Gem-E for ABM with A to D account and contact grades, ad audiences in beta. No funding, layoff or acquisition news on the page (as of 2026-12-23; [UserGems news](https://www.usergems.com/news))
 - The team: the CSM joins "our CS team", works with an implementation team in the first phases, and uses Catalyst as the CS platform; open roles on the careers page include an "Account Manager - Expansion" next to the CSM (as of 2026-12-23; [posting](https://job-boards.greenhouse.io/usergems/jobs/5353624004); [UserGems careers](https://www.usergems.com/careers))
 
@@ -164,7 +164,7 @@ No clearance or citizenship wording. The risks are commercial: required Salesfor
 - The mock account review was described as laborious for the pay, and the final round left one 2026 candidate with a poor view of the leaders. [candidate reports only] ([Glassdoor review](https://www.glassdoor.com/Interview/UserGems-Interview-E6791259-RVW85822627.htm))
 - Silence: one 2026 applicant heard nothing for 32 days; CSM loops average 31 days on Glassdoor. [candidate reports only] (section 1)
 - Evergreen listing first published 2024-10-13 (as of 2026-12-22; evaluation report).
-- No citizenship or clearance line; remote across the Americas; occasional in-person off-sites (as of 2026-12-22; posting).
+- No citizenship or clearance line; a remote-first company "with employees across the Americas and Europe"; company and department in-person off-sites around the world, how often not stated (as of 2026-12-23; posting).
 
 ### Inferences
 - Pay ($100,000 to $125,000) is on target, so the main question is whether the candidate can show commercial ownership. Lead with ROI measurement and data, and say plainly that a quota-style retention target is new.

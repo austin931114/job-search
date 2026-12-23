@@ -33,8 +33,8 @@ Checked on 2026-12-23. This was a read-only check: no site or repo file was chan
 | **Docker Hardened Images.** Minimal images with few known vulnerabilities. Launched as a paid product in May 2025, made free and open source (Apache 2.0) on December 17, 2025. Paid tiers remain for FIPS, STIG and an SLA. | 2025-05; 2025-12-17 | https://www.docker.com/blog/docker-hardened-images-for-every-developer/ ; https://www.infoq.com/news/2025/12/docker-hardened-images (secondary) | Less important |
 | **IBM completed its purchase of HashiCorp** (Terraform, Vault, Packer) for $6.4 billion. | 2025-02-27 | https://newsroom.ibm.com/2025-02-27-ibm-completes-acquisition-of-hashicorp,-creates-comprehensive,-end-to-end-hybrid-cloud-platform | More important |
 | **Terraform license.** Still the Business Source License 1.1 for 1.6.0 and later, now with IBM as licensor. Each version becomes MPL 2.0 four years after it is published. Production use is allowed, except in a product that competes with IBM's paid editions. Unchanged since August 2023. | Checked 2026-12-23 | https://github.com/hashicorp/terraform/blob/main/LICENSE | More important |
-| **Terraform 1.10 and 1.11.** S3 backend native locking with `use_lockfile = true` came in 1.10 and was GA in 1.11, which deprecated DynamoDB locking. Ephemeral values (1.10) and write-only arguments (1.11) keep secrets out of state. | 1.10 on 2024-11-26, 1.11 on 2025-02-27 (dates secondary) | https://developer.hashicorp.com/terraform/language/backend/s3 ; https://endoflife.date/terraform (secondary) | More important |
-| **Terraform 1.12 to 1.15.** Released 2025-05-14, 2025-08-20, 2025-11-19 and 2026-04-29. Their features were not checked in this run. | As listed (secondary) | https://endoflife.date/terraform (secondary) | Less important |
+| **Terraform 1.10 and 1.11.** S3 backend native locking with `use_lockfile = true` came in 1.10 and was GA in 1.11, which deprecated DynamoDB locking. Ephemeral values (1.10) and write-only arguments (1.11) keep secrets out of state. | 1.10 on 2024-11-27, 1.11 on 2025-02-27 (the dates on GitHub's release pages, checked 2026-12-23) | https://developer.hashicorp.com/terraform/language/backend/s3 ; https://github.com/hashicorp/terraform/releases/tag/v1.10.0 ; https://github.com/hashicorp/terraform/releases/tag/v1.11.0 | More important |
+| **Terraform 1.12 to 1.15.** Released 2025-05-14, 2025-08-20, 2025-11-19 and 2026-04-29. Their features were not checked in this run. | As listed (confirmed on GitHub's release pages on 2026-12-23) | https://github.com/hashicorp/terraform/releases | Less important |
 | **Terraform 1.16.** Import blocks inside child modules, destroy-time lifecycles for Actions, and `on_failure` options. | 2026-08-26 | https://www.hashicorp.com/blog/terraform-116-completes-actions-lifecycles-and-brings-imports-into-child-modules | Less important |
 | **Terraform 1.17.** Variables and locals allowed in provider requirements, `-minimal-refresh`, and Terraform Policy GA (`-policies`). Newest patch 1.17.3 (2026-12-02). Only the two newest minor versions get security fixes (1.17 and 1.16 now; secondary). | 2026-10-21 | https://github.com/hashicorp/terraform/releases ; https://endoflife.date/terraform (secondary) | Less important |
 | **CDK for Terraform (CDKTF)** deprecated and its repository archived. Ways out: `cdktf synth --hcl` to get plain HCL, or the community fork CDK Terrain. | 2025-12-10 | https://github.com/hashicorp/terraform-cdk ; https://www.pulumi.com/blog/cdktf-is-deprecated-whats-next-for-your-team/ (secondary) | Less important |
@@ -174,7 +174,7 @@ Other subjects in the target list (`cicd` for CodePipeline, CodeBuild, CodeDeplo
 
 - **Search budget.** The web search budget (200 searches per turn, shared by every agent in it) ran out partway through. I didn't work around it, so the later checks used only direct fetches of known official pages.
 - **Not researched:** Pulumi, AWS CDK and CloudFormation changes (the site's CloudFormation items carry their own dates and are AWS, outside this scope); eBPF tools beyond OBI (Cilium, Tetragon, Falco); Docker Engine 28; the features of Terraform 1.12 to 1.15; the `ubuntu-latest` move to 24.04 around the start of 2025; Grafana Agent's end of life (its docs page shows no notice); whether Prometheus 3.13 is a long-term release; the Argo CD 3.0 release date.
-- **Site claims not verified:**
+- **Site claims not verified:** (A review on 2026-12-23 confirmed all six on primary pages or by a test; research/40, "Not confirmed, and left out", lists them.)
   - `site/data/interview/devops-deep.js:98` [oomk]: on cgroup v2 all processes in a container are killed together. I believe this is the kubelet's group OOM setting, but I didn't check a page.
   - `site/data/t/containers.js:711` and `site/data/guide/support-deploy.js:268`: EKS 14 plus 12 months. Long-standing AWS policy, not re-checked.
   - `research/23-containers-and-pipelines-2026-12-22.md:473`: exit code 1 when the Docker client can't reach the daemon.
@@ -193,10 +193,10 @@ Other subjects in the target list (`cicd` for CodePipeline, CodeBuild, CodeDeplo
 
 - github.blog changelog links redirect to blog.github.com. Both forms work.
 - **Secondary-only facts:**
-  - Terraform 1.10 to 1.15 release dates (endoflife.date). The 1.16 and 1.17 dates match the primary pages.
+  - Terraform 1.10 to 1.15 release dates (endoflife.date). Confirmed on GitHub's release pages on 2026-12-23, except that 1.10.0 is dated 2024-11-27 there. The 1.16 and 1.17 dates match the primary pages.
   - GitLab 19.7 (Help Net Security).
   - Docker Hub's move from March to April 2025 (The Register).
-  - The postponed fee for self-hosted runners (The Register). GitHub's billing docs do confirm that self-hosted runners are free now.
+  - The postponed fee for self-hosted runners (The Register). GitHub's billing docs do confirm that self-hosted runners are free now. Confirmed on 2026-12-23 in GitHub's own changelog of 2025-12-16, whose update says the change is postponed, with no new date.
   - CDK Terrain and the CDKTF migration advice (Pulumi blog, Thoughtworks).
   - Docker Hardened Images details (InfoQ). Docker's own blog is the primary source.
 - **Conflicts:**

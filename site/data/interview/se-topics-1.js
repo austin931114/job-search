@@ -66,7 +66,7 @@
       title: "The forward deployed engineer rounds, in order",
       terms: ["forward-deployed-engineer", "decomposition", "live-coding", "take-home"],
       see: "design#t-kinds devops#t-rounds",
-      what: "A forward deployed engineer (FDE) builds with the customer, inside the customer's systems. The first calls are the same as for a solutions engineer. After that there is more building: code, a vague problem to break down, a design, and often a take-home.",
+      what: "A forward deployed engineer (FDE) builds with the customer, inside the customer's systems. The first calls are the same as for a solutions engineer. After that there is more building: code, a vague problem to break down, a design, and often a take-home. Not every job with this title is that job. Vultr's forward deployed engineer posting of December 22, 2026 is for a 24/7 shift group that troubleshoots customers' GPU, bare metal, storage and network faults, so read the posting first, and where it fits, use the sheets under Support and operations. [[vultr_fde]]",
       table: {
         head: ["Round", "In 25 jobs", "In 45 reports", "What it looks like"],
         rows: [

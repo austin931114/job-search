@@ -5,7 +5,7 @@
 **Report:** [044](../reports/044-twilio-2026-12-18.md)
 **Tracker:** #44, score 3.6/5, status Applied (as of 2026-12-23); applied 2026-12-18
 **Researched:** 2026-12-23
-**Sources:** about 27 Glassdoor reviews (mostly search snippets; 9 review pages re-read in full on 2026-12-23; some may repeat), 7 Blind posts, 0 Reddit threads (searches returned none), 7 LeetCode Discuss posts, 1 1point3acres post (2022; two 2025 posts are hidden), 3 Jointaro reports (2 are copies of Glassdoor reviews), 9 employer pages, 7 news and other, including a 2026 prep site not counted as a candidate report (about 43 candidate reports in all, about 18 of them from 2025 or 2026 interviews; 3 of those are dated 2026 only by a search summary). Indeed was searched and had none.
+**Sources:** about 27 Glassdoor reviews (mostly search snippets; 9 re-read in full 2026-12-23; some may repeat), 7 Blind posts, 0 Reddit threads (searches returned none), 7 LeetCode Discuss posts, 1 1point3acres post (2022; two 2025 posts are hidden), 3 Jointaro reports (2 are copies of Glassdoor reviews), 9 employer pages, 7 news and other, including a 2026 prep site not counted as a candidate report (about 43 candidate reports in all, about 18 of them from 2025 or 2026 interviews; 3 of those are dated 2026 only by a search summary). Indeed was searched and had none.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Twilio's published steps and AI policy are clear, but no 2025 or 2026 report covers a US L2 loop on this team, the test length rests on reports from 2021 to 2024, and a Twilio employee says each team designs its own loop.
 **Process in one line:** maybe a timed HackerRank test, a recruiter call on values, a hiring manager deep dive, 3 to 5 team interviews (coding, debugging or pair programming, system design, values), maybe a technical assessment or take-home, then the offer; 45 to 60 minutes per interview.
@@ -40,7 +40,7 @@ Typical: about 5 to 7 sessions after the test [inferred from [1] and reports]. 2
 ## What each round tests, and how to prepare (More important)
 
 ### Online test (More important)
-- Format only. HackerRank, 100 minutes, one LeetCode medium, for a SWE II in Toronto (interviewed autumn 2024; [6] [8]); 2 mediums for a Staff role (as of 2025-01-29; [20]); 2 easy to medium problems in about 90 minutes for a remote L2 (older source, 2024; [11]); 90, 115 and 120 minutes for L2 in 2021 and 2022 (older sources; [31]); two string-processing problems in 90 minutes, and a 60-minute intern test (2026, year unconfirmed; [7]); a Karat live round in React and Node.js, an interviewer watching the screen, Claude provided (San Jose, as of 2026-10-20; [7]) [candidate reports only].
+- Format only. HackerRank, 100 minutes, one LeetCode medium, for a SWE II in Toronto (interviewed autumn 2024; [6] [8]); 2 mediums for a Staff role (as of 2025-01-29; [20]); 2 easy to medium problems in about 90 minutes for a remote L2 (older source, 2024; [11]); 90, 115 and 120 minutes for L2 in 2021 and 2022 (older sources; [31]); two string-processing problems in 90 minutes, and a 60-minute intern test (2026, year unconfirmed; [7]); a Karat live round in React and Node.js with Claude provided (San Jose, as of 2026-10-20; [7]) [candidate reports only].
 - Prepare: two mediums in 90 minutes in HackerRank's own editor, in Python; write edge cases before code.
 
 ### Recruiter interview (More important)
@@ -53,21 +53,21 @@ Typical: about 5 to 7 sessions after the test [inferred from [1] and reports]. 2
 - Prepare a 5-minute walk through the Proptimal agent (FastAPI, LiteLLM, SSE streaming, human approval) and the prompt caching cost cut ([Cost]), with what failed and what you measured.
 
 ### Coding: practical builds (More important)
-- The only reported chain: Staff, January 2025, 120 minutes, a chat server on your own machine. The candidate proposed WebSockets; the interviewer wanted a working in-memory app with message APIs; the candidate finished "just in time", was rejected, and guessed group chat was next (as of 2025-01-29; [20]) [candidate reports only].
+- The only reported chain: Staff, January 2025, 120 minutes, a chat server on your own machine; the candidate proposed WebSockets, the interviewer wanted a working in-memory app with message APIs, and the candidate guessed group chat was next (as of 2025-01-29; [20]) [candidate reports only].
 - Also reported: a REST API with create, read, update and delete for stock price points, plus latest, minimum and maximum (as of 2025-06-18; [19]); "simple real-life scenarios" rather than LeetCode (US, as of 2025-06; [10]); a method that pulls data from a backend service and filters it (L2, interviewed December 2023; [6]); a REST and backend round on data fetched from a given API, and a React round from boilerplate (SWE II, Toronto, autumn 2024; [6]); an LRU cache in 2020 and 2022 reports ([7] [21]) [candidate reports only].
-- Prepare: build a small HTTP API with in-memory storage in Python (FastAPI or Flask) in 60 to 90 minutes, with tests, then add one extension (pagination, validation, group chat).
+- Prepare: build a small HTTP API with in-memory storage in Python (FastAPI or Flask) in 60 to 90 minutes, with tests, then add pagination, validation or group chat.
 
 ### Debugging and pair programming (More important)
-- Reported: a 60-minute debugging round after the HR screen and hiring manager, web search and print statements allowed, no AI, problem type not described (April 2026; [12]); pair programming with a bug fix, then unit tests (L2, older source, 2022, the only report of this follow-up; [13]); a 60-minute technical screen where an easy problem grew in complexity to see how you adapt (SWE II, Toronto, autumn 2024; [6]) [candidate reports only]. The follow-up went from "fix it" to "prove it with tests".
+- Reported: a 60-minute debugging round after the HR screen and hiring manager, web search and print statements allowed, no AI, problem type not described (April 2026; [12]); pair programming with a bug fix, then unit tests (L2, older source, 2022; [13]); a 60-minute technical screen where an easy problem grew in complexity to see how you adapt (SWE II, Toronto, autumn 2024; [6]) [candidate reports only]. The follow-up went from "fix it" to "prove it with tests".
 - Prepare: open an unfamiliar repo with failing tests, without AI, and say each guess out loud before you check it.
 
 ### System design (More important)
 - Reported: an audit system for e-commerce platforms "with a focus on the data aspect", then a values scenario from the same interviewer (L1, as of 2025-10-07; [18]); a SQL database design (as of 2025-02; [9]); a rate limiter (2026, year unconfirmed, and undated; [7]) [candidate reports only]. Follow-up depth: not reported.
-- For this seat, expect platform pieces [inferred from JD]: a shared eval service with an LLM judge; an LLM gateway (routing, rate limits, fallbacks, cost); training and eval data on AWS (S3, DynamoDB, Aurora PostgreSQL) shared by many teams. Likely follow-ups [inferred from JD]: does the judge agree with people, and what number blocks a launch; how is one team kept out of another's data, and how is that audited.
+- For this seat, expect platform pieces [inferred from JD]: a shared eval service with an LLM judge; an LLM gateway (routing, rate limits, fallbacks, cost); training and eval data on AWS (S3, DynamoDB, Aurora PostgreSQL) shared by many teams. Likely follow-ups [inferred from JD]: does the judge agree with people, and what number blocks a launch; how is one team kept out of another's data.
 
 ### ML and evals (Less important)
 - A March 2026 Staff ML Engineer loop in Bengaluru had DSA, SQL, ML coding, ML system design and a manager round (as of 2026-03-20; [7]) [candidate reports only]; no report shows an ML round for this SWE seat.
-- Twilio's published method: step-by-step judge scoring raised agreement with human raters from about 89% to 92% (older source, 2024, kept because it is Twilio's own method; [23]).
+- Twilio's published method: step-by-step judge scoring raised agreement with human raters from about 89% to 92% (older source, 2024, Twilio's own method; [23]).
 
 ## Values and the behavioral round (More important)
 
@@ -78,7 +78,7 @@ Typical: about 5 to 7 sessions after the test [inferred from [1] and reports]. 2
 ## Company facts (Less important; the first three bullets More important)
 
 - (More important) Twilio sells communications APIs (messaging, voice, email), the Segment customer data platform and, since SIGNAL 2026, a conversation layer for AI agents: Conversation Orchestrator, Conversation Memory, Conversation Intelligence and Twilio Agent Connect (as of 2026-05-06; [26]).
-- (More important) Q3 2026: revenue $1.56 billion, up 20% (16% organic); GAAP income from operations $149 million; dollar-based net expansion 114%; 5,625 employees (as of 2026-10-29; [27]). Shares fell 14.3% right after the report ([28]). CEO: Khozema Shipchandler ([27]).
+- (More important) Q3 2026: revenue $1.56 billion, up 20% (16% organic); GAAP income from operations $149 million; dollar-based net expansion 114%; 5,625 employees (as of 2026-10-29; [27]). Shares fell 14.3% after the report ([28]). CEO: Khozema Shipchandler ([27]).
 - (More important) The team: the company-wide AI/ML platform for data preparation, training, evaluation and inference, LLM workload management, compliant data access and on-call (as of 2026-12-18; [4]). The sibling ML Engineer L3 posting lists Metaflow, MLflow, SageMaker, Airflow, Kubeflow, Argo CD and Spark/EMR (as of 2026-12-23; [5]). A Twilio engineer spoke on running LLM gateways in production at a 2026 conference ([25]).
 - Twilio bought Stytch, an identity platform for AI agents, for about $104.1 million in cash, closing 2025-11-14; the last reported layoff was about 5% in December 2023, and none was found for 2025 or 2026 (as of 2026-12-23; [29]).
 
@@ -109,15 +109,15 @@ Study sheet for the job family: [Software engineer](../../site/prepare.html?job=
 - Can skip: none. No evidence shows a round leaves out a topic the posting names.
 
 Missing from the site:
-- A timed build, on your own machine, of a small HTTP service with create, read, update, delete and an aggregate query, or of a chat server. `code-data` has two small-service sections, but no timed drill.
+- A timed build of a small HTTP service (create, read, update, delete, an aggregate query) or a chat server; `code-data` has no timed drill.
 - ML platform basics named in the posting: experiment tracking and versioned datasets (Iceberg, Parquet). `ml` has only a model registry row and a short MLflow note.
-- GPU model serving: `ml` explains vLLM, and a follow-up chain covers SageMaker endpoints that fail; TGI is not on the site.
+- GPU model serving: TGI is not on the site (`ml` covers vLLM).
 - Multi-tenant storage for training and eval data on AWS (S3 prefixes, IAM, KMS, audit).
 - Site gap that changes what you do: the Twilio row in `rounds-ai` leaves out the disclosure duty and the ban on avatars and stand-ins ([3]); only `oa-ai` covers disclosure. If a take-home appears, add a disclosure note.
 
 ## Gaps and how to answer them (Less important)
 
-- MLflow, Airflow, DynamoDB, Argo CD: not in your CV. Say so and name the nearest tools you used (SageMaker, GitHub Actions, Terraform, Helm). Report 044 suggests a small eval harness as practice: 30 to 50 golden cases, exact match plus an LLM judge, runs logged to a local MLflow server, in Docker (as of 2026-12-18; [30]).
+- MLflow, Airflow, DynamoDB, Argo CD: not in your CV. Say so; name the nearest tools you used (SageMaker, GitHub Actions, Terraform, Helm). Report 044 suggests practice: a small eval harness of 30 to 50 golden cases with an LLM judge, logged to a local MLflow server ([30]).
 - Java: the posting accepts "Python or Java" ([4]), so Python is enough.
 - A second application: Twilio may also see an earlier Partner Program Manager application (job 8370335, submission not confirmed); be ready to say why this seat fits ([30]).
 

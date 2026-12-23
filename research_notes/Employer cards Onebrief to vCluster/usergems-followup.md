@@ -31,7 +31,7 @@ The funding history is now known (a 2021 seed and a 2021 Series A, nothing later
 - Blind 0, 1point3acres 0, Reddit and Indeed not searched.
 
 ### Inferences
-- Card total: 9 candidate reports (the first round's 7 plus 2), 6 from 2025 or 2026.
+- Card total: 9 candidate reports (the first round's 7 plus 2), 6 from 2025 or 2026. The 2026-12-23 review pass added a CSM review dated 2024-08-10, so 10 in all, 4 for the CSM title.
 
 ### Gaps
 - None new.
@@ -39,12 +39,12 @@ The funding history is now known (a 2021 seed and a 2021 Series A, nothing later
 ## 3. Reported questions and follow-up depth
 
 ### Takeaway
-No new CSM questions. The engineering reports show the company's habit: a work sample at every level and, at least in 2022, a final hour with the CEO. A search summary also places the CSM "mock account review" in an April 2025 report, which differs from the first round's reading.
+No new CSM questions. The engineering reports show the company's habit: a work sample at every level and, at least in 2022, a final hour with the CEO. A search summary also places the CSM "mock account review" in an April 2025 report, which differs from the first round's reading. (Settled 2026-12-23: the review pass read the CSM page directly, and the mock account review is in the 2026-01-15 report.)
 
 ### Cited Findings
 - Software engineer, 2024: an emailed test with one hour to answer, holding algorithm questions and one system design question; only an automatic reply afterward [candidate reports only] (search summary, 2026-12-23). Format only.
-- Lviv, Ukraine, June 2022: a 30-minute HR interview, a 1-hour small coding task, a talk with the frontend lead with a small live coding challenge, a 7-hour paid larger coding task, then 1 hour with the CEO and the frontend lead [candidate reports only] (search summary, 2026-12-23).
-- CSM: a search summary says the April 2025 New York report lists "Requested a mock account review" as its interview question, and that the candidate withdrew for personal reasons; the January 2026 report is described as difficult, no offer, negative [candidate reports only] (search summary, 2026-12-23; [Glassdoor RVW85822627 and other CSM reviews](https://www.glassdoor.ca/Interview/UserGems-Interview-E6791259-RVW85822627.htm)). The first round read the reviews in a browser and placed the mock account review in the January 2026 report. Both reports may mention it.
+- Lviv, Ukraine, June 2022: a 30-minute HR interview, a 1-hour small coding task, a talk with the head of web development with a small live coding challenge, a 7-hour paid larger coding task, then 1 hour with the CEO and the head of web development [candidate reports only] (search summary, then read directly 2026-12-23; review dated 2022-07-05).
+- CSM: a search summary says the April 2025 New York report lists "Requested a mock account review" as its interview question, and that the candidate withdrew for personal reasons; the January 2026 report is described as difficult, no offer, negative [candidate reports only] (search summary, 2026-12-23; [Glassdoor RVW85822627 and other CSM reviews](https://www.glassdoor.ca/Interview/UserGems-Interview-E6791259-RVW85822627.htm)). The first round read the reviews in a browser and placed the mock account review in the January 2026 report. Both reports may mention it. Corrected 2026-12-23 (CSM page read directly): "Requested a mock account review" is the listed question of the 2026-01-15 report; the 2025-04-21 New York report's question is about the candidate's customer success experience.
 
 ### Inferences
 - Expect the mock account review whatever its exact year; it fits a company that tests with work samples. Prepare a 10-minute review of a fictional account: usage trend, pipeline and meetings sourced, risks, and the next 90 days' plan [inferred].
@@ -59,7 +59,7 @@ UserGems raised $2.4 million in seed funding (announced July 2021) and a $20 mil
 
 ### Cited Findings
 - Seed: "$2.4 million in seed funding"; investors include Uncork Capital and Craft Ventures (as of 2021-07-22; [UserGems news](https://www.usergems.com/news/usergems-snags-2-4m-seed)). One listing dates the seed to January 2021 instead (search summary, 2026-12-23).
-- Series A: $20 million, led by Craft Ventures, with Battery Ventures and Tiger Global new and Uncork Capital returning, plus angels; total raised $22.4 million; about 90 mid-market customers at the time, including Procore, Medallia, UserTesting, Sisense and BrightTALK; Christian Kletzl is CEO and co-founder, and his twin brother Stephan Kletzl co-built the company (as of 2021-10-26; [TechCrunch](https://techcrunch.com/2021/10/26/usergems-raises-20m-to-take-on-zoominfo-to-help-with-prospecting-and-sales-intelligence)). Older source, still the latest round found.
+- Series A: $20 million, led by Craft Ventures, with Battery Ventures and Tiger Global new and Uncork Capital returning, plus angels; total raised $22.4 million; about 90 mid-market customers at the time, including Procore, Medallia, UserTesting, Sisense and BrightTALK; Christian Kletzl is CEO and co-founder, and his twin brother co-built the company (as of 2021-10-26; [TechCrunch](https://techcrunch.com/2021/10/26/usergems-raises-20m-to-take-on-zoominfo-to-help-with-prospecting-and-sales-intelligence)). Older source, still the latest round found.
 - No later round: a search on 2026-12-23 found none; a Clay profile dated April 2025 still lists the Series A as the latest round; CB Insights shows $22.4 million over 5 rounds, while Welcome to the Jungle shows $25 million in all (search summary, 2026-12-23; [CB Insights](https://www.cbinsights.com/company/usergems/financials); [Welcome to the Jungle](https://app.welcometothejungle.com/companies/UserGems)).
 
 ### Inferences
@@ -71,11 +71,11 @@ UserGems raised $2.4 million in seed funding (announced July 2021) and a $20 mil
 ## 5. What changes in the first-round notes
 
 ### Takeaway
-Add the funding history; flag the mock account review's year as uncertain.
+Add the funding history; flag the mock account review's year as uncertain (settled 2026-12-23: 2026).
 
 ### Cited Findings
 - Funding: seed $2.4 million (2021), Series A $20 million (October 2021), $22.4 million in all, nothing later found (section 4).
-- Mock account review: January 2026 per the first round's direct reading; April 2025 per a search summary (section 3) [candidate reports only].
+- Mock account review: January 2026 per the first round's direct reading; April 2025 per a search summary (section 3); the direct read of 2026-12-23 confirms January 2026 [candidate reports only].
 - Coverage line for the card: 1point3acres 0 (searched), Blind 0 (searched), Reddit and Indeed not searched (blocked), RepVue and LeetCode not searched (budget).
 
 ### Inferences

@@ -104,6 +104,8 @@ Card checked: [P34](../../career-data/interview-prep/acquia-cloud-financial-anal
 | Prep sites | not searched separately | 0 seen |
 | Employer pages | read | 2: Career Exploration (six steps) and the careers page (none) |
 
+**Review 2026-12-23.** (1) The role-play link is wrong: RVW36468034 is a September 2020 engineering review, not the role play. Later search summaries put the role play in RVW70562987, an October 2022 report from a candidate who applied through a recruiter and took about 3 weeks, who called it the strangest interview they had had, mentioned many example SQL questions, and said the recruiter was hard to reach (https://www.glassdoor.co.nz/Interview/Acquia-Interview-E347852-RVW70562987.htm, search summaries, 2026-12-23). So the role play, the "SQL (2022)" item and the scheduling complaint above are probably one report, not three. (2) RVW99890684, the customer success loop of HR, the hiring manager and a VP, is dated 9 September 2025; one reported question was how to handle an upset customer (https://www.glassdoor.sg/Interview/Acquia-Interview-E347852-RVW99890684.htm, search summaries). (3) Comparably: "most respondents rated the questions medium difficulty" is misleading; two summaries give about 44 to 45 percent average and about 45 percent difficult or very difficult, from 124 Acquia employees (https://www.comparably.com/companies/acquia/interviews, search summaries, 2026-12-23). (4) The assessment of 50 questions in 15 minutes comes from a Mumbai engineering report; other India reports describe aptitude and logical reasoning tests (search summaries). The card now carries these dates.
+
 ---
 
 ## 2. Adaption (Adaption Labs): GTM Engineer, tracker row 93
@@ -144,6 +146,8 @@ Card checked: [P34](../../career-data/interview-prep/adaption-gtm-engineer.md).
 | 1point3acres, Zhihu, Xiaohongshu | yes (searches 11, 14) | 0 |
 | Prep sites | not searched separately | 0 seen |
 | Employer pages | read | 1: the Ashby board, all 10 postings, no steps |
+
+**Review 2026-12-23.** (1) The board changed the same day: a full read later on 2026-12-23 found 9 postings, because the Platform Engineer (APIs and Security) posting was gone; the GTM Engineer was still open, still the only GTM posting, and no posting describes interview steps (https://api.ashbyhq.com/posting-api/job-board/adaption, read 2026-12-23). (2) Adaption's blog, not read in either pass, dates 29 posts from 2026-02-24 to 2026-12-08, including five from October to December 2026, so the first pass's "no news from October to December 2026" was wrong; the newest are a joint study with Cloudflare (2026-12-01) and Visualize (2026-12-08) (https://adaptionlabs.ai/blog, read 2026-12-23). (3) No new search for candidate reports could be run in the review, because the search budget had run out, so the count of 0 stands as of the second pass.
 
 ---
 
@@ -366,6 +370,8 @@ Card checked: [P34](../../career-data/interview-prep/american-forests-data-syste
 | 1point3acres, Zhihu, Xiaohongshu | yes (searches 12, 14) | 0 |
 | Prep sites | not searched separately | 0 seen |
 | Employer pages | read | 2 (careers, Career Resources), no stages |
+
+**Review 2026-12-23.** (1) The careers page items above were confirmed by a full read on 2026-12-23: no stages, the promise to contact candidates on a match, the accommodation contact, the same benefits and no scam warning (https://www.americanforests.org/careers/). (2) The Glassdoor items could not be checked again: the pages still refused direct reads, and the review could run no new search because the search budget had run out, so they stay as search summaries with their dates. (3) The posting was still open on 2026-12-23 with the same text and pay, and ADP's applicant count had risen from 191 to 263 (ADP career center data, https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions/9205323087549_45?cid=f4cdd59b-bdcf-4e58-9e68-112518aa9a0a&lang=en_US&ccId=19000101_000003&locale=en_US, read 2026-12-23).
 
 ---
 

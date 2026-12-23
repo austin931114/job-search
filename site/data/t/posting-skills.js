@@ -217,11 +217,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "goroutine",
       "goroutines"
     ],
-    "short": "A function that Go runs at the same time as others. You start one with the word go, and it is much lighter than an operating system thread.",
+    "short": "A function that Go runs concurrently with the rest of the program, so it makes progress alongside other work. You start one with the word go, and it is much lighter than an operating system thread.",
     "more": "Goroutines pass data to each other over channels. Go returns failures as values, which the caller checks with if err != nil.",
     "ex": "go fetch(url) runs fetch in a new goroutine and moves on at once.",
     "vs": "An operating system thread is heavier. The Go runtime runs many goroutines on a few threads.",
-    "test": "Say how main waits for its goroutines to finish: a WaitGroup, or a channel.",
+    "test": "Say how main waits for its goroutines to finish: a WaitGroup, or a channel. When main returns, the program ends without waiting for them.",
     "from": [
       "jd-skills-2026-12-23:goroutine"
     ]

@@ -62,7 +62,7 @@ These are the Quick review ideas of each industry on the site, word for word wit
 
 **Cloud, data centers and chips**
 
-- **Power, not land, limits growth in Northern Virginia** (More important). Loudoun County's data centers draw at least 3 gigawatts (GW); since March 18, 2025 new ones need a vote of the county board, and on November 17, 2026 the board paused those votes for up to 12 months. PJM's capacity auctions cleared at the price cap four times in a row, and the latest, posted December 22, 2026, came up 16,313 megawatts (MW) short. From January 1, 2027, Dominion's GS-5 rate bills customers of 25 MW or more for at least 60% of the power they contract, even if they draw less; the Supreme Court of Virginia upheld it on December 23, 2026.
+- **Power, not land, limits growth in Northern Virginia** (More important). Loudoun County's data centers draw at least 3 gigawatts (GW); since March 18, 2025 new ones need a vote of the county board, and on November 17, 2026 the board paused those votes for up to 12 months. PJM's capacity auctions cleared at the price cap four times in a row, and the latest, posted December 22, 2026, came up 16,313 megawatts (MW) short. From January 1, 2027, Dominion's GS-5 rate bills customers of 25 MW or more for at least 85% of the demand they contract for transmission and distribution and 60% for generation, even if they draw less (the SCC's order of November 25, 2025); the Supreme Court of Virginia upheld it in an opinion of December 23, 2026 (the court's own text; no news report found yet).
 - **AI spending is enormous, and long contracts back it** (More important). For 2026, Amazon expects about $220 billion of cash capital spending and Microsoft about $170 billion. Much of the demand is under long contracts: Nebius has about $17.4 billion from Microsoft through 2031, and CoreWeave had about $132.5 billion of backlog on September 30, 2026. Microsoft said its estimate came in lower because capacity leased from others was delayed, so the risk now sits in delivery: power, equipment and memory.
 - **Memory is the other bottleneck** (More important). Micron's revenue for the quarter that ended December 3, 2026 was $63.61 billion, up 366% from a year earlier, at an 87.0% gross margin on its adjusted (non-GAAP) basis, and its HBM is sold out for 2027. TrendForce forecast conventional DRAM contract prices up another 10% to 15% in the fourth quarter of 2026. Prices downstream rose too: OVHcloud adjusted its prices for rising memory and storage costs, and Backblaze raised its pay-as-you-go storage price from May 1, 2026.
 
@@ -223,7 +223,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `fin_bs_johnson` | [Ballard Spahr, Consumer Finance Monitor: Senate confirms Brian Johnson as CFPB Director, December 21, 2026](https://www.consumerfinancemonitor.com/2026/12/21/senate-confirms-brian-johnson-as-cfpb-director-in-en-bloc-vote-with-102-other-nominees-what-happens-next/) | December 21, 2026 |
 | `fin_hns` | [Help Net Security: TransUnion report on synthetic identity fraud risks, October 26, 2026](https://www.helpnetsecurity.com/2026/10/26/transunion-synthetic-identity-fraud-risks-report/) | October 26, 2026 |
 
-### Cloud, data centers and chips (57 sources)
+### Cloud, data centers and chips (63 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/cloud-datacenter.md` gives what each source supports.
 
@@ -286,6 +286,12 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `dc_cbre` | [CBRE: North America Data Center Trends H1 2026, August 27, 2026](https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026) | August 27, 2026 |
 | `dc_jll` | [JLL: North America data centers report, midyear 2026, August 11, 2026](https://www.jll.com/en-us/insights/market-dynamics/north-america-data-centers) | August 11, 2026 |
 | `dc_tfdram` | [TrendForce: global DRAM revenue rises 24.5% in the third quarter of 2026, December 1, 2026](https://www.trendforce.com/presscenter/news/20261201-13333.html) | December 1, 2026 |
+| `dc_sccgs5` | [Virginia State Corporation Commission: news release on its order in Dominion's 2025 biennial review (GS-5), November 25, 2025](https://www.scc.virginia.gov/about-the-scc/newsreleases/release/2025/scc-rules-in-dev-biennial-review-case.html) (added in review, 2026-12-23) | November 25, 2025 |
+| `dc_sccfacts` | [Virginia State Corporation Commission: SCC Data Center Initiatives fact sheet, posted February 24, 2026](https://www.scc.virginia.gov/media/sccvirginiagov-home/about-the-scc/fact-sheets/scc-data-center-initiatives-02-2026.pdf) (added in review, 2026-12-23) | February 24, 2026 |
+| `dc_pwcpage` | [Prince William County: PW Digital Gateway (county page, update of August 5, 2026)](https://www.pwcva.gov/department/planning-office/pw-digital-gateway) (added in review, 2026-12-23) | August 5, 2026 |
+| `dc_amzn10q` | [Amazon: Form 10-Q for the quarter ended September 30, 2026 (Note 1, Unearned Revenue), filed October 30, 2026](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm) (added in review, 2026-12-23) | October 30, 2026 |
+| `dc_awsprice` | [AWS: Pricing (undated page, read December 23, 2026)](https://aws.amazon.com/pricing/) (added in review, 2026-12-23) | December 23, 2026 |
+| `dc_mu10q` | [Micron: Form 10-Q for the quarter ended December 3, 2026 (product descriptions), signed December 17, 2026](https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/2027-Q1-10-Q.pdf) (added in review, 2026-12-23) | December 17, 2026 |
 
 ### Healthcare (78 sources)
 

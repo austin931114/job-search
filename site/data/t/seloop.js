@@ -106,7 +106,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "FDEs"
     ],
     "short": "An engineer who works inside one customer's team and systems, and builds what makes the product useful there.",
-    "more": "Palantir made the title known, and many AI companies use it now. The interviews often add two rounds that few solutions architects report: a vague problem to break down, and practical code. Ask anyway. Databricks prints a coding round for solutions jobs too.",
+    "more": "Palantir made the title known, and many AI companies use it now. The interviews often add two rounds that few solutions architects report: a vague problem to break down, and practical code. Ask anyway. Databricks prints a coding round for solutions jobs too. Some employers use the title for other work: Vultr's posting of December 22, 2026 is a 24/7 shift job that troubleshoots customers' infrastructure faults.",
     "ex": "Four weeks at an insurance company: understand how claims are sorted, connect two systems, and get a first version into daily use.",
     "vs": "A solutions engineer proves that something would work. A forward deployed engineer makes it work.",
     "test": "Have one project ready where you went from a vague request to something that people used.",

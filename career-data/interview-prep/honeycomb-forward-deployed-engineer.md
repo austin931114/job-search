@@ -8,6 +8,9 @@
 **Sources:** 3 Glassdoor reviews (other roles, read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (2 searches on 2026-12-23, none found), 1 other candidate report (title line only), 9 employer pages, 9 news and other (4 candidate reports in all, 1 of them from 2025 or 2026; none for this title)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no candidate has reported this loop (the title was first posted 2026-11-30); Honeycomb's engineering leaders describe their take-home and debrief, and 3 Glassdoor summaries cover other roles. Mandarin sources searched 2026-12-23, none found.
+**Process in one line:** no report for this title yet; Honeycomb's engineering pattern is recruiter, hiring manager, a time-boxed take-home or a pull request review, a debrief with two engineers, then a panel or cross-functional round (employer statements, 2025-04 and 2026-07); 4 to 6 steps and about 4 weeks for other roles [candidate reports only].
+**Study first:** [Monitoring, targets and alerts](../../site/subject.html?id=monitoring), [Lead an incident](../../site/subject.html?id=incident), [Agents that act, and their limits](../../site/subject.html?id=agents)
+**Biggest risk:** observability depth (tracing, SLOs and sampling) is the core of the posting and only partly in your background, and you have not carried a formal on-call rotation (report 009).
 
 ## The 15-minute version (More important)
 
@@ -23,7 +26,7 @@ Typical: 4 to 6 steps; about 4 weeks in one New York report (date not shown; [5]
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter screen | Video call; length not reported | Recruiter | Fit, motivation, pay | not reported for this title |
+| 1 | Recruiter screen | Call; format and length not reported | Recruiter | Fit, motivation, pay | not reported for this title |
 | 2 | Hiring manager talk | One report: talks with managers before the exercise | FDE manager | Experience, customer work | [5] [candidate reports only, 1 of 3] |
 | 3 | Exercise | A coding challenge in a fixed time window from a GitHub repo, returned as a zip or private pull request; the SRE team uses a pull request review instead; one report: about 1.5 hours; a prep site: a 48-hour window with AI allowed | None | Time management, steady progress, judgment | [3] [4] employer statements; [5]; [7] |
 | 4 | Debrief of the exercise | Live, about 60 minutes (prep site) | Two team members | Your approach and the unfinished parts | [3]; [7] |
@@ -112,6 +115,8 @@ In order of importance:
 - Less important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: one report has talks with managers before the exercise.
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: a prep site says AI is allowed in the exercise; ask.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: for "why Honeycomb": pricing by events, and why vendors hire forward deployed engineers.
+- Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how forward deployed loops usually run elsewhere; Honeycomb's loop for this title is not reported.
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the form did not ask, and pay is base plus commission, so expect the question in the recruiter call.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
 Missing from the site: Refinery and dynamic sampling (the site has one line on head versus tail sampling); hands-on OpenTelemetry instrumentation (adding spans and attributes, semantic conventions); Honeycomb's own product (boards, triggers and its SLO feature).

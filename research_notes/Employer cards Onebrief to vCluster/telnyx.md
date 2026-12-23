@@ -186,7 +186,7 @@ Missing from the site:
 - Pay not posted; forward deployed roles can pay above the owner's ceiling (report 156).
 - No CRM, RevOps or telecom experience; the team runs Salesforce ([Techstars job mirror](https://jobs.techstars.com/companies/telnyx/jobs/92710404-software-engineer-gtm-ai-python)).
 - A practical exercise is likely, possibly a week-long take-home or live coding plus system design [candidate reports only, other roles]. No timed algorithm test is reported, but there are no reports either way for this role.
-- No clearance or citizenship wording. The OFAC sanctioned-country question is not a problem for this candidate, and the form's work authorization and sponsorship questions are answered by the green card (report 156). One undated review says a candidate got no offer "due to specific legal requirements", with no detail [candidate reports only].
+- No clearance or citizenship wording in the posting. The form asks about work authorization, sponsorship and an OFAC sanctioned-country question (report 156); if anything there is unclear, settle it at the first call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`). One undated review says a candidate got no offer "due to specific legal requirements", with no detail [candidate reports only].
 - Slow or missing feedback after interviews appears in several reviews [candidate reports only].
 
 ## Coverage

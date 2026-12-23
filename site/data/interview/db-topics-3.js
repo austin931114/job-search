@@ -159,7 +159,7 @@
 
     { id: "window", group: "sql", imp: "more", title: "Window functions",
       what: "They calculate over a group of rows but keep every row. Use them for \"the latest per customer\" and \"compared with the row before\". [[pg_win]]",
-      why: "More important since 2026-12-23: two reported support interview rounds asked about window functions, one of them with `rank` and `dense_rank`, and SQL is the most reported database subject for support roles, with 17 reported questions from 2024 to 2026.",
+      why: "More important since 2026-12-23: in one reported Google technical solutions consultant interview, a role close to support, two rounds asked about window functions, the second with `rank` and `dense_rank`. SQL is the most reported database subject in the question bank, with 17 reported questions from 2024 to 2026, 15 of them from technical support and solutions interviews.",
       ex: { label: "The newest order of each customer (tested)",
         code: "select customer_id, id, amount\nfrom (\n  select o.*, row_number() over\n    (partition by customer_id\n     order by created_at desc) as rn\n  from orders o\n) t\nwhere rn = 1;",
         note: "You can't write `where row_number() ... = 1` directly, because window functions run after `WHERE`. That's why there is an outer query. [[pg_win]]" },
@@ -229,7 +229,7 @@
         ] },
       checks: [
         "`INFO persistence`: `rdb_last_bgsave_status` and `aof_last_write_status` say whether the last snapshot and the last log write worked, and `aof_enabled` whether the log is on. [[rd_info]]",
-        "`INFO replication`: `role` says master or replica, and on a replica `master_link_status` says whether the link to the primary is up or down. [[rd_info]]",
+        "`INFO replication`: `role` is `master` on a primary and `slave` on a replica (the field keeps the old word), and on a replica `master_link_status` says whether the link to the primary is up or down. [[rd_info]]",
         "`SENTINEL get-master-addr-by-name mymaster` asks Sentinel which server is the primary now. Apps should ask Sentinel instead of keeping an old address. [[rd_sent]]",
         "`redis-cli -c` follows the cluster's redirects to the node that holds the key. [[rd_clus]]"
       ],

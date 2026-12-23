@@ -100,11 +100,17 @@ In order of importance:
 - More important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how panels judge project managers.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: no project manager title means "why this job" will come.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the guide asks you to know what sets Navy Federal apart from other financial firms; it explains credit unions, with a sentence for Navy Federal.
+- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
+- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the one-minute shape for the guide's top tip, what sets Navy Federal apart; `ind-fin` has the facts.
+- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Navy Federal asks you to avoid AI tools in interviews.
 - Less important: [Delays and recovery schedules](../../site/subject.html?id=delay) `delay`: for the late-project question.
 - Less important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: not named in the summary of the posting; no reports either way.
 - Less important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`, [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`, [Excel](../../site/subject.html?id=excel) `excel`.
 - Less important: [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: you have not held a project manager title; give the pull toward the work and proof you have done some of it.
+- Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: only if a test link came after you applied; the FAQ says it must be done before the application counts.
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the posting gave the range; give the same number as on the form.
+- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the guide asks for a thank-you email to the recruiter the next day.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: a verbal offer, a letter, then a check of employment, education, criminal and credit history.
 - Can skip: none.
 
@@ -123,10 +129,10 @@ Missing from the site: Smartsheet basics (task lists, dependencies, baselines), 
 2. Navy Federal Careers, "FAQs", https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs, no date shown, read in a browser 2026-12-23. employer page
 3. Navy Federal, "About Us", https://www.navyfederal.org/about.html, no date shown, read 2026-12-23. employer page
 4. This repository, evaluation report 054 (summary of the posting for job 35513, posted 2026-12-18, closed 2026-12-21), ../reports/054-navy-federal-pm-2026-12-21.md, read 2026-12-23. other
-5. Navy Federal, public job feed query for job 35513, https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=%2235513%22,siteNumber=CX_1001, returned no record, read 2026-12-23. employer page
+5. Navy Federal, public job feed query for job 35513, https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=%2235513%22,siteNumber=CX_1001, returned no record, read 2026-12-23; the job page, https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/35513, said the job is no longer available, read in a browser 2026-12-23. employer page
 6. Navy Federal, "Annual Report 2026" (press release on the 2025 annual report), https://www.navyfederal.org/about/press-releases/2026-press-releases/Annual-Report-2026.html, 2026-05-12, read 2026-12-23. employer page
 7. Navy Federal, "2026 Press Releases", https://www.navyfederal.org/about/press-releases/2026-press-releases/, read 2026-12-23. employer page
-8. Virginia Business, "Banking and finance 2026: Dietrich Kuhlmann" (title taken from the page address), https://virginiabusiness.com/banking-finance-2026-dietrich-kuhlmann/, 2026-08-30, read 2026-12-23. news
-9. CFPB, "Navy Federal Credit Union" (enforcement action, overdraft, 2024), https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union-overdraft-2024/, order terminated 2025-07-01, read as a search summary 2026-12-23. news
-10. Glassdoor, "Navy Federal Credit Union Interview Questions", https://www.glassdoor.com/Interview/Navy-Federal-Credit-Union-Interview-Questions-E7281.htm, 8 reports used (2014 to 2025), read as search summaries 2026-12-23 (the page itself could not be opened). candidate report
-11. The Muse, Navy Federal SkillBridge fellowship posting for a Project Manager in Security and Fraud (job title taken from the page address), https://www.themuse.com/jobs/navyfederalcreditunion/dow-skillbridge-hoh-fellowship-project-manager-security-fraud, date not shown, read as a search summary 2026-12-23. employer page
+8. Virginia Business, "Banking | Finance 2026: Dietrich Kuhlmann", https://virginiabusiness.com/banking-finance-2026-dietrich-kuhlmann/, 2026-08-30, read 2026-12-23. news
+9. CFPB, "Navy Federal Credit Union" (enforcement action, overdraft, 2024), https://www.consumerfinance.gov/enforcement/actions/navy-federal-credit-union-overdraft-2024/, order of 2024-11-07, terminated 2025-07-01, read 2026-12-23. news
+10. Glassdoor, "Navy Federal Credit Union Interview Questions", https://www.glassdoor.com/Interview/Navy-Federal-Credit-Union-Interview-Questions-E7281.htm, 8 reports used (2014 or 2022 to 2025; one report's date is unclear), read as search summaries 2026-12-23 (the page itself could not be opened). candidate report
+11. The Muse, Navy Federal SkillBridge fellowship posting for a Project Manager in Security and Fraud (job title taken from the page address), https://www.themuse.com/jobs/navyfederalcreditunion/dow-skillbridge-hoh-fellowship-project-manager-security-fraud, a job-board copy dated 2026-07-17, read only as search summaries 2026-12-23; on 2026-12-23 the page said the job is no longer available. employer page

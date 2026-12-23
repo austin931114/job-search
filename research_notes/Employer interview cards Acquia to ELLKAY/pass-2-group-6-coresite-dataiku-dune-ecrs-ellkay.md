@@ -88,6 +88,12 @@ Already on the card: "walk me through your resume", "what do you know about Core
 ### Gaps
 - No analyst or capacity report. The role, date and content behind the data center question are unknown. InterviewQuery and Dataford could not be read. Blind, Reddit and Indeed were not searched.
 
+### Review 2026-12-23
+- The reviewer's advice: a search summary on 2026-12-23 ties the advice to prepare strong project examples and expect a conversational format to the Procurement Manager report (Jun 2026; a neutral experience, no offer, first question a resume walk-through), so it is probably not a second reviewer (https://www.glassdoor.co.in/Interview/CoreSite-Procurement-Manager-Interview-Questions-EI_IE354579.0,8_KO9,28.htm). The same summary says the three conversational rounds may come from a different Denver report, so their tie to the Procurement Manager is not settled.
+- The applicant tracking reply answers that Procurement Manager review, dated 2026-06-11, and was posted about a month later (search summary, 2026-12-23).
+- Careers page, now read directly (https://www.coresite.com/about/careers, 2026-12-23): equity grants vest over three years, the stock purchase plan buys at a 15% discount twice a year, and there are no hiring steps.
+- The kW and kWh wording in the inference above: CoreSite's pricing post gives flat-rate power on committed kW and metered power on kWh used as two kinds of plan (https://www.coresite.com/blog/colocation-pricing-how-it-works-and-why-connectivity-matters, read 2026-12-23).
+
 ## 2. Dataiku: Sales Engineer (East) (row 4)
 
 ### Takeaway
@@ -95,7 +101,7 @@ This pass found about 7 more Glassdoor fragments (search summaries) and a Compar
 - A French-language report in which the role-play made the process feel difficult.
 - A candidate turned down because Dataiku wanted more AI experience.
 - Three behavioral questions from nearby roles.
-- A Dataiku reply saying it had moved to competency-based hiring.
+- A Dataiku reply saying it had moved to competency-based hiring (not found again on 2026-12-23; see the Review below).
 - Comparably's figures: most say the questions are difficult, and there are 4 rounds on average.
 
 Mandarin: 3 searches, 0 posts. Dataiku publishes no interview prep page for sales roles. Its only hiring write-up covers engineering.
@@ -110,7 +116,7 @@ Recruiter or early rounds:
 Hiring manager or behavioral rounds:
 - How do you handle a misalignment of expectations? This question appears on the same Glassdoor page as a review (RVW53717914) in which the candidate says the process took about 3 weeks. That candidate was told Dataiku wanted someone with more AI experience who could start contributing at once. Role and date not shown ([S9], search summary) [candidate reports only].
 - Walk me through how you work with senior stakeholders and build credibility with them. Solutions Consultant, date not shown. This is the nearest role to sales engineer in the results ([S12], search summary) [candidate reports only].
-- In a Glassdoor reply, Dataiku said it had introduced competency-based hiring "this year". The year was not shown, and the summary did not say which review carried the reply ([S15], search summary). Competency-based hiring means structured questions, each scored against a skill set in advance.
+- In a Glassdoor reply, Dataiku said it had introduced competency-based hiring "this year". The year was not shown, and the summary did not say which review carried the reply ([S15], search summary). Competency-based hiring means structured questions, each scored against a skill set in advance. Not found again on 2026-12-23; see the Review below.
 
 Technical rounds:
 - Kubernetes experience. Technical Support Engineer, Tokyo, date not shown ([S13], search summary) [candidate reports only].
@@ -150,7 +156,7 @@ Engineering roles, outside this job's scope: engineering postings, by a search s
 - Greenhouse board, read 2026-12-23: 32 openings and no text about the process [S22].
 - The posting (copy of 2026-12-15): interviews use Zoom only. Dataiku never asks for payment, purchases or third-party downloads, and it points to a page for reporting fraudulent recruiting [L8]. The card already has this.
 - Dataiku blog, "Apply. Interview. Learn: Dataiku's Engineering Hiring Philosophy", search summary only. It names four principles, treats interviews as an evaluation in both directions, and values reasoning and problem solving above any one specialty. It covers engineering only. I could not open it or date it (see the pages list) [S23].
-- Glassdoor employer reply, search summary: competency-based hiring was introduced "this year", and the year was not shown [S15].
+- Glassdoor employer reply, search summary: competency-based hiring was introduced "this year", and the year was not shown [S15]. Not found again on 2026-12-23; see the Review below.
 - RepVue, a sales community site, has a question page on the interview process for sales roles at Dataiku. It returned 429 and was not read [S24].
 
 ### Contradictions with the card
@@ -179,6 +185,11 @@ Engineering roles, outside this job's scope: engineering postings, by a search s
 ### Gaps
 - No US sales engineer report read in full. No candidate account of how hard the personas push back. The demo brief (length, persona, product) is still unknown. The year of the competency-based hiring reply is unknown. RepVue, Dataford and the engineering hiring post could not be read. Comparably's sample size is unknown.
 
+### Review 2026-12-23
+- Competency-based hiring: not confirmed. Three searches on 2026-12-23 found no Dataiku reply that uses that wording or says "this year". The nearest is a Dataiku reply on a Glassdoor FAQ page saying its hiring decisions rest on whether a candidate has the skills the role needs and meets Dataiku's cultural competencies (https://www.glassdoor.com/FAQ/Dataiku-Question-FAQ200095-E1037713.htm, search summary, date not shown). Talent acquisition replies elsewhere say only that Dataiku keeps refining its interview process. So the takeaway line, the reported question line, the employer prep line, the inference and the gap above overstate it: a statement about skills and culture is not an interview format. The behavioral round can still be More important on the two reported questions and the culture interview.
+- Comparably (search summary, 2026-12-23): 4 rounds on average and a reply within 2 to 4 weeks were seen again; the "most rate difficult" figure and the A- grade were not, so they rest on the earlier summary only.
+- Final round: search summaries on 2026-12-23 again show a director or global director at the end, and a culture interview and roundtable.
+
 ## 3. Dune: Solutions Engineer (row 59)
 
 ### Takeaway
@@ -187,7 +198,7 @@ This pass found one new candidate report with steps: a French-language Glassdoor
 ### Reported questions by round
 Already on the card: the October 2024 software engineer loop (engineering lead, pair programming, system design, founders, with a CRUD API question) and the January 2026 review with no detail.
 
-- New report, French-language Glassdoor page (RVW103966990), role and date not shown in the summary. Steps: an initial screening; an interview with the engineering manager; a couple of technical rounds; a final interview with the CEO or CTO. No questions were shown ([S26], search summary) [candidate reports only]. Its review number is close to that of the January 2026 report [S27], so it is probably from early 2026. This is an inference from the numbering only.
+- New report, French-language Glassdoor page (RVW103966990), role and date not shown in the summary. Steps: an initial screening; an interview with the engineering manager; a couple of technical rounds; a final interview with the CEO or CTO. No questions were shown ([S26], search summary) [candidate reports only]. Its review number is close to that of the January 2026 report [S27], so it is probably from early 2026. This is an inference from the numbering only (softened in the Review 2026-12-23 below).
 - Go-to-market or solutions roles: none found.
 - Prep site resumegeni, as a search summary (the page now returns 410 Gone; no sources shown):
   - 4 to 6 weeks: a recruiter screen, the hiring manager, a technical or role-specific assessment, a panel of 3 to 4 people, and a founder round for finalists.
@@ -224,6 +235,12 @@ Already on the card: the October 2024 software engineer loop (engineering lead, 
 
 ### Gaps
 - No go-to-market report. The exercise format is unknown. The date and role of the new report are unknown. The "AI interview" claim is unverified.
+
+### Review 2026-12-23
+- Date of the French-language review: the January 2026 report [S27] is dated January 2026 in one search summary and March 2026 in another, so "probably from 2026" is as far as the numbering goes. The same review also appears at https://www.glassdoor.it/Colloquio/Dune-Analytics-Colloquio-E6746061-RVW103966990.htm (search summary, 2026-12-23).
+- CEO or CTO: the CTO is co-founder Mats Olsen (RootData, https://www.rootdata.com/projects/detail/Dune?k=MjIyMQ%3D%3D, read 2026-12-23), so both reports with steps end with a founder.
+- Careers page, read directly on 2026-12-23 (https://dune.com/careers): the four values and no interview stages.
+- The 2024 report is a senior software engineer's (applied online, no offer, a positive experience; search summary, 2026-12-23).
 
 ## 4. ECRS: Implementation Database Specialist (row 89)
 
@@ -263,6 +280,12 @@ Nothing new for this role. The 2025 Customer Care report now has an exact date, 
 
 ### Gaps
 - No report for an implementation or database role. Whether the 2015 and 2011 reports are one review is unresolved. Blind, Reddit and Indeed were not searched.
+
+### Review 2026-12-23
+- The card's second-pass change (de-escalation moved to More important because the 2025 report "shows being asked in rounds HR joined") goes further than this summary: the summary lists prior sales experience and de-escalation among the questions and says HR and the customer care director ran rounds 1 and 2, but it does not say which round asked them [S34]. The card now says so, and keeps de-escalation More important because ECRS has asked it and the job keeps customers on schedule by phone when their data is late. One report, for another job [candidate reports only].
+- Glassdoor still refuses automated reads, so the 2025-05-30 date and the report count (2 or 3) could not be checked again; the review number of the 2025 report fits a spring 2025 review.
+- New on 2026-12-23: the posting was still open, remote US, with no pay shown and 255 applicants, up from 190 on 2026-12-22 (ADP public job data, read 2026-12-23).
+- Confirmed on 2026-12-23: the careers page facts above (https://www.ecrs.com/careers/), the news dates the card uses (https://www.ecrs.com/news) and the team page's Founder and CEO (https://www.ecrs.com/company/team/).
 
 ## 5. ELLKAY: ePMO AI Business Analyst (row 63)
 

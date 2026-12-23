@@ -81,6 +81,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       amz_csm: { g: OWN, t: "Amazon: customer success manager interview", u: "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/customer-success-manager" },
       amz_ai: { g: OWN, t: "Amazon: how it uses AI in hiring, with an AI assistant in the coding test for software engineers (January 2026)", u: "https://www.aboutamazon.com/news/workplace/artificial-intelligence-resume-jobs-hiring-amazon" },
       cresta_job: { g: OWN, t: "Cresta: senior forward deployed engineer (AI Agent), United States, remote (2026)", u: "https://job-boards.greenhouse.io/cresta/jobs/4759347008" },
+      vultr_fde: { g: OWN, t: "Vultr: forward deployed engineer posting for a 24/7 shift group (December 22, 2026)", u: "https://jobs.ashbyhq.com/Vultr/69e91180-0af9-42ad-91a1-cbb401a30180" },
       amz_loop: { g: OWN, t: "Amazon: the interview loop", u: "https://atoz.amazon/en-us/jobs/hiring-process/interview-loop" },
       amz_lp: { g: OWN, t: "Amazon: the Leadership Principles", u: "https://atoz.amazon/en-us/discover/leadership-principles" },
       aws_rec: { g: OWN, t: "AWS: recruiters share 10 ways to excel in an in-person interview", u: "https://aws.amazon.com/careers/life-at-aws-recruiters-share-10-ways-to-excel-in-your-aws-in-person-interview" },

@@ -115,8 +115,8 @@
       ] },
     login: {
       next: [
-        { q: "What is row level security in PostgreSQL?", a: "Policies on a table decide which rows each user can see or change. You turn it on with `alter table ... enable row level security`, and with no policy nobody sees any row. The table's owner and superusers skip it, unless you add `force row level security`. A `using` rule hides rows silently, so a query returns zero rows or an update changes none, with no error. [[pg_rls]]" },
-        { q: "A Supabase user sees an empty table, but the data is there. Why?", a: "Usually row level security: it's on, and no policy lets this user read. For someone who isn't signed in, `auth.uid()` is null, so a rule like `auth.uid() = user_id` matches nothing. The service role key skips all policies, which is why the same query works from a server with that key, and why that key must never reach the browser. [[sb_rls]]" },
+        { q: "What is row level security in PostgreSQL?", a: "Policies on a table decide which rows each user can see or change. You turn it on with `alter table ... enable row level security`, and with no policy nobody sees any row. Superusers and roles with `BYPASSRLS` always skip it, and the table's owner skips it too, unless you add `force row level security`. A `using` rule hides rows silently, so a query returns zero rows or an update changes none, with no error. [[pg_rls]]" },
+        { q: "A Supabase user sees an empty table, but the data is there. Why?", a: "Usually row level security: it's on, and no policy lets this user read. For someone who isn't signed in, `auth.uid()` is null, so a rule like `auth.uid() = user_id` matches nothing. A secret key (the `service_role` key in older projects) skips all policies, which is why the same query works from a server with that key, and why it must never reach the browser. [[sb_rls]]" },
         { q: "And when an insert fails because of a policy?", a: "That's the `with check` part. A new or changed row that doesn't pass it raises an error instead of being dropped silently. \"Permission denied for table\" is something else: it comes from missing grants, not from a policy. [[pg_rls]]" }
       ],
       deep: [
@@ -213,7 +213,7 @@
       next: [
         { q: "How many rows can a join return?", a: "Between none and all pairs. If a key appears 3 times on one side and 4 times on the other, you get 12 rows for it." },
         { q: "How do you fix a sum that got too high?", a: "Sum first, then join. Or use `exists` if I only need to know that a payment is there." },
-        { q: "What kinds of join are there?", a: "Inner keeps only matching pairs. Left keeps every row of the left table, with nulls where nothing matches, and right is the mirror. Full outer keeps the unmatched rows of both. Cross pairs every row with every row. A self join joins a table to itself, like employees to their managers. For \"has at least one\" or \"has none\", `exists` and `not exists` don't multiply rows. [[pg_sel]]" }
+        { q: "What kinds of join are there?", a: "Inner keeps only matching pairs. Left keeps every row of the left table, with nulls where nothing matches, and right is the mirror. Full outer keeps the matching pairs plus the unmatched rows of both sides. Cross pairs every row with every row. A self join joins a table to itself, like employees to their managers. For \"has at least one\" or \"has none\", `exists` and `not exists` don't multiply rows. [[pg_sel]]" }
       ] },
     grouping: {
       next: [
@@ -244,6 +244,7 @@
       deep: [
         "An AOF that was cut off at the end in a crash loads anyway, with `aof-load-truncated yes`, the default. Damage in the middle stops the start: keep a copy of the file, then run `redis-check-aof`, first without `--fix`. [[rd_pers]]",
         "Since Redis 7.0 the AOF is several files: a base file, incremental files, and a manifest that lists them. [[rd_pers]]",
+        "The license depends on the version. Redis 7.2 and earlier use the BSD license. Redis 7.4 through 7.8 offer a choice of the Redis Source Available License (RSALv2) or the Server Side Public License (SSPLv1), and neither is an open source license. Redis 8 and later, called Redis Open Source, add the GNU AGPLv3, an open source license, as a third choice, and include the JSON, search, time series and probabilistic features that used to be separate modules. [[rd_lic]]",
         "Memory is the usual next question. For one object, JSON costs the most memory, then a hash, then a plain string; JSON pays for reading and changing nested fields by path. Among the collections, a sorted set costs the most, then a set; it is the only one that keeps its members in order. [[rd_types]]",
         "For a lab task, one primary, one replica and three Sentinels can run on one computer. Write keys, stop the primary, and record which replica took over, how long it took, and whether the last writes survived. [[rd_sent]]"
       ] },

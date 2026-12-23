@@ -16,8 +16,8 @@ window.ROLES.push({
     "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "About 4 hours 35 minutes, for every role in this family",
-    "less": "About 3 hours 30 minutes. Capacity analysts treat capacity, power and cooling as More important, and industrial engineers the industrial engineering step"
+    "more": "About 5 hours 20 minutes, for every role in this family",
+    "less": "About 3 hours 55 minutes. Capacity analysts treat capacity, power and cooling as More important, and industrial engineers the industrial engineering step"
   },
   "quizTitle": "Knowledge quiz",
   "quizLead": "Practice for the knowledge that hiring managers and panels probe in procurement, supply chain, industrial engineering and data center capacity interviews. These are original practice questions written from standards and official references. None comes from an employer's interview or test.",
@@ -60,7 +60,7 @@ window.ROLES.push({
       "id": "procurement",
       "name": "Procurement and sourcing",
       "tier": "more",
-      "minutes": 55,
+      "minutes": 60,
       "why": "Every buying posting in this family names the sourcing cycle, bids and contracts, and one large report site lists a difficult negotiation as the most common question for buyers.",
       "guide": "dcc-proc",
       "guides": [
@@ -73,7 +73,7 @@ window.ROLES.push({
       "id": "supply",
       "name": "Lead times, inventory, and logistics",
       "tier": "more",
-      "minutes": 55,
+      "minutes": 80,
       "why": "The core of the logistics and planning postings, and part of every construction buying job: long-lead gear, stock levels, freight and delivery forecasts.",
       "guide": "dcc-supply",
       "guides": [
@@ -96,7 +96,7 @@ window.ROLES.push({
       "id": "capacity",
       "name": "Capacity planning and colocation terms",
       "tier": "less",
-      "minutes": 40,
+      "minutes": 45,
       "who": "Capacity analysts: More important",
       "why": "The core of the capacity analyst posting: what can be sold, what blocks it, and when it runs out. Other roles in this family can skip it.",
       "guide": "dcc-capacity"
@@ -105,7 +105,7 @@ window.ROLES.push({
       "id": "power",
       "name": "Power chain and redundancy",
       "tier": "less",
-      "minutes": 40,
+      "minutes": 45,
       "who": "Capacity analysts: More important",
       "why": "Capacity analysts size circuits and read electrical drawings. Buyers of power equipment need only the names of the gear.",
       "guide": "dcc-power"
@@ -114,7 +114,7 @@ window.ROLES.push({
       "id": "cooling",
       "name": "Cooling and efficiency",
       "tier": "less",
-      "minutes": 25,
+      "minutes": 30,
       "who": "Capacity analysts: More important",
       "why": "Capacity analysts need PUE and how heat leaves the hall. The ASHRAE class tables, WUE and CUE can be skipped.",
       "guide": "dcc-cooling"
@@ -123,7 +123,7 @@ window.ROLES.push({
       "id": "fab",
       "name": "Industrial engineering and fab basics",
       "tier": "less",
-      "minutes": 45,
+      "minutes": 55,
       "who": "Industrial engineers: More important",
       "why": "For industrial engineers, especially at a semiconductor fab: tool capacity, bottlenecks, dispatching and control charts. Other roles can skip it.",
       "guide": "dcc-ie"
@@ -144,7 +144,7 @@ window.ROLES.push({
     {
       "key": "proc",
       "tier": "more",
-      "minutes": 55,
+      "minutes": 60,
       "name": "Procurement, bids and negotiation",
       "why": "For every buying role: RFI, RFQ and RFP, bid leveling and total cost, contract terms, purchase to pay and the three-way match, then negotiating with suppliers. Construction buyers add the bid cycle; buyers for medical device and life sciences makers add supplier controls.",
       "links": [
@@ -176,7 +176,7 @@ window.ROLES.push({
     {
       "key": "supply",
       "tier": "more",
-      "minutes": 55,
+      "minutes": 80,
       "name": "Lead times, stock, freight and forecasts",
       "why": "Back-scheduling long-lead gear, reorder points, Incoterms and FOB. Then MRP and shortages for buyers at manufacturers, freight cost analysis for logistics analysts, and rolling delivery forecasts for logistics planners.",
       "links": [
@@ -244,7 +244,7 @@ window.ROLES.push({
     {
       "key": "calc",
       "tier": "more",
-      "minutes": 45,
+      "minutes": 60,
       "name": "Calculations and exhibits",
       "why": "Reorder points, a ten-year cost comparison, freight density and back-scheduling an order for buying and logistics roles; rack circuits, sellable power, run-out dates and PUE in dollars for capacity analysts. Then read the exhibits. Microsoft says interviews may ask how you would approach a role-related task.",
       "links": [
@@ -283,7 +283,7 @@ window.ROLES.push({
     {
       "key": "cap",
       "tier": "less",
-      "minutes": 40,
+      "minutes": 45,
       "name": "Capacity planning and colocation terms",
       "why": "More important for capacity analysts: installed, usable, contracted and drawn capacity, stranded capacity, the run-out date, and colocation pricing. The core of the CoreSite posting. Other roles can skip it.",
       "links": [
@@ -307,7 +307,7 @@ window.ROLES.push({
     {
       "key": "power",
       "tier": "less",
-      "minutes": 40,
+      "minutes": 45,
       "name": "Power chain and redundancy",
       "why": "More important for capacity analysts: the path from utility to rack, kW and kVA, the 80% rule, N+1 and 2N, and the Uptime tiers. Buyers of power equipment need only the names of the gear.",
       "links": [
@@ -331,7 +331,7 @@ window.ROLES.push({
     {
       "key": "cool",
       "tier": "less",
-      "minutes": 25,
+      "minutes": 30,
       "name": "Cooling and efficiency",
       "why": "For capacity analysts, PUE is More important and how heat leaves the hall is background. The ASHRAE class tables, WUE and CUE can be skipped.",
       "links": [
@@ -355,7 +355,7 @@ window.ROLES.push({
     {
       "key": "ie",
       "tier": "less",
-      "minutes": 45,
+      "minutes": 55,
       "name": "Industrial engineering: bottlenecks, dispatching, lean and SPC",
       "why": "More important for industrial engineers: tool capacity and the bottleneck, Little's Law, dispatching and queue-time limits, DMAIC and control charts. A fab scheduling posting names throughput, cycle time, utilization, dispatching and queue time.",
       "links": [

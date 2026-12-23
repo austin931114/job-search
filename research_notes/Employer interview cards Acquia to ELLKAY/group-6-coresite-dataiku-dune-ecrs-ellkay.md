@@ -129,7 +129,7 @@ Candidate reports (snippets only) describe 4 or 5 steps over a few weeks: a recr
 - No published scoring [L13]. A culture interview appears in reports [S22] [candidate reports only]. Stories that fit: learning a new domain fast (Dedicated to learning), helping a colleague in another function (Accountable camaraderie), choosing governance over speed (Conscious long-term responsibility) [inferred from JD].
 
 #### Company, customers, recent news and the team
-- What it sells: the "Platform for AI Success", an orchestration layer that sits above data platforms, clouds and AI services for building, deploying and governing analytics, ML and AI agents (posting 2026-12-15; brand launched 2026-03-09) [L3], [S20]. Co-founder and CEO Florian Douetteau and co-founder and CTO Clément Stenac were quoted at the launch (2026-03-09) [S20]. Maxwell Long joined as President and Chief Revenue Officer (2026-06-01) [S17].
+- What it sells: the "Platform for AI Success", an orchestration layer that sits above data platforms, clouds and AI services for building, deploying and governing analytics, ML and AI agents (posting 2026-12-15; brand launched 2026-03-09) [L3], [S20]. Co-founder and CEO Florian Douetteau and co-founder and CTO Clément Stenac were quoted at the launch (2026-03-09) [S20]. A new President and Chief Revenue Officer joined on 2026-06-01 [S17].
 - Size: more than $350 million ARR, 750+ customers including one in four of the Forbes Global 2000, 1,250+ employees, 13 offices and remote locations (2025-10-17) [S18]. The careers page says about 30% of staff work fully remote and lists 12 offices, New York and Denver among them (2026-12-23) [S16].
 - Funding and IPO: the last round was a $200 million Series F in December 2022 at a $3.7 billion valuation. Reuters reported on 2025-10-02 that Dataiku had picked Morgan Stanley and Citigroup for a US IPO that could come as soon as the first half of 2026 [S19]. I found no filing or listing by 2026-12-23 (search results only).
 - 2026 launches and recognition (newsroom) [S17]: Cobuild on Snowflake (05-14); Snowflake Product Partner of the Year, AI Platform (06-02); Cobuild generally available (06-10); Leader in a Gartner Magic Quadrant for the fifth time (06-22); NVIDIA manufacturing blueprint (06-25); Frontrunner awards (09-21); Agent Management, a Cobuild expansion, and a survey in which 81% of CIOs said they had lost oversight of their AI agents (09-24); customer stories (09-25); Headless, for agentic coding tools (10-27); Leader in IDC MarketScapes for agentic AI platforms (11-03) and unified AI platforms (11-23); Migrate+, to move Alteryx and SAS workflows (12-03); the Enterprise AI Success Report 2026, in which 91% of AI decision-makers expect industry-specific AI to be a competitive requirement by 2027 (12-07).
@@ -150,7 +150,7 @@ Candidate reports (snippets only) describe 4 or 5 steps over a few weeks: a recr
 4. How do sales engineers and the Account Executive split qualification, and how is a sales engineer's success measured (technical wins, POC conversion, commission)? [L3]
 5. A Sales Engineer II (East) requisition opened on 2026-12-10 and was gone by 2026-12-16. Were the two merged, and at which level is this hire? [L4], [L13]
 6. What does ramp look like for a new sales engineer: training, shadowing, and when do they run their first POC alone? [L3]
-7. Since Maxwell Long became President and CRO in June 2026, what has changed in how pre-sales works with sales? [S17]
+7. Since the new President and CRO joined in June 2026, what has changed in how pre-sales works with sales? [S17]
 
 ### Inferences
 - The demo or role-play decides the loop. A short discovery step before the demo, and a demo built around one customer problem, matter more than covering features.
@@ -163,6 +163,14 @@ Candidate reports (snippets only) describe 4 or 5 steps over a few weeks: a recr
 - No US Sales Engineer report read in full; no Glassdoor statistics seen; the demo brief (length, persona, product) is unknown.
 - IPO status after the October 2025 Reuters report is unconfirmed.
 - Whether any layoffs touched sales engineering is unknown.
+
+### Review 2026-12-23
+- Posting: job 6275323004 was still open on 2026-12-23 with the same text and pay (Greenhouse job board API, https://boards-api.greenhouse.io/v1/boards/dataiku/jobs/6275323004, last updated 2026-12-16). The Sales Engineer II (East) job, 6275321004, returned 404, which fits its being gone by 2026-12-16. On the board (https://boards-api.greenhouse.io/v1/boards/dataiku/jobs, read 2026-12-23), Sr Sales Engineer I (West) was open, Sales Engineer - West (6293377004) was first published 2026-12-16, and Director, Sales Engineering (US remote) had been open since 2026-10-27.
+- Final round: search summaries on 2026-12-23 again show it: Bravado's final screen with a global director, the Jan 2022 Implementation Manager's director, a culture interview and a roundtable, and the French-language review's last step with the hiring manager's manager.
+- Not confirmed: the employer reply on competency-based hiring, which the second pass added (see its Review). Three searches found only a Dataiku reply on a Glassdoor FAQ page saying hiring decisions rest on the skills the role needs and on Dataiku's cultural competencies (https://www.glassdoor.com/FAQ/Dataiku-Question-FAQ200095-E1037713.htm, search summary, date not shown).
+- New search summaries, not added to the card because they named no review page: a May 2026 Solutions Consultant review in German describing several conversations with different departments and levels; a 2026 Paris talent acquisition report of 5 rounds ending in a culture fit round; and a 2025 Enterprise Account Executive report (San Francisco) calling the process straightforward, with weight on sales process and coachability.
+- Confirmed on 2026-12-23: the 2026 news dates (https://www.dataiku.com/company/news), the ARR release, the Reuters report via The Star, the SiliconANGLE launch story, the six values and their glosses (https://www.dataiku.com/careers/), JobMentis (updated 2026-12-21) and the scenario triggers docs. Comparably (search summary) again gave 4 rounds on average and a reply within 2 to 4 weeks. Dataford still returned 429.
+- Changed under the repository rules: the President and Chief Revenue Officer is now named by title only (company facts and question 7).
 
 ## 3. Dune: Solutions Engineer, GTM team (row 59, score 4.2)
 
@@ -199,10 +207,10 @@ There is no candidate report for any Dune go-to-market role. The only Dune repor
 - Products: the analytics app, datashare, market data feeds, AI agents, the dbt connector, APIs and connectors [S27]; the Sim API for real-time multichain wallet and DeFi data across 60+ chains [S30].
 - News:
   - 2025-11-19, DuneCon25: dbt connector, datashare expansion, Analytics API updates and Sim API; over 1 million users [S30].
-  - 2026-05-14: Dune let about a quarter of its staff go. CEO Fredrik Haga said the company stays well capitalized and is refocusing on core data products and a high-touch service for institutions, with AI tools such as Dune MCP at the center [S28].
+  - 2026-05-14: Dune let about a quarter of its staff go. CEO Fredrik Haga said the company stays well capitalized and is refocusing on core data products and a high-touch service for institutions, with AI tools such as Dune MCP at the center [S28] (corrected in the Review 2026-12-23 below).
   - 2026-10-22: Market Data Feeds launched: spot trades from 200+ onchain venues on 12 networks about one second after execution, plus perpetuals from Hyperliquid and Lighter, aimed at hedge funds, asset managers, market makers and brokers. Haga put onchain trading at about a quarter of spot crypto volume [S29].
   - Changelog highlights [S31]: credit-based pricing for self-serve plans (Feb 2026); stablecoin research with Visa (Mar 2026); prediction markets dataset (May 2026); real-world assets dataset and Hyperliquid data (Jul 2026); Markets hub and SOC 2 Type II (Nov 2026); Dune Agent (Dec 2026).
-- Practice access changed in 2026: the free plan became a 14-day trial on 2026-09-10, then view-only; from Oct 2026 trials start with a chosen plan and a card, and skipping the card gives view-only access; the Nov 2026 entry mentions 7-day trials with a card hold (as summarized by the fetch tool; confirm on the page) [S31]. The evaluation's advice to use the free query editor [L6] may be out of date.
+- Practice access changed in 2026: the free plan became a 14-day trial on 2026-09-10, then view-only; from Oct 2026 trials start with a chosen plan and a card, and skipping the card gives view-only access; the Nov 2026 entry mentions 7-day trials with a card hold (as summarized by the fetch tool; confirmed on the page in the Review 2026-12-23 below) [S31]. The evaluation's advice to use the free query editor [L6] may be out of date.
 - The team: Solutions Engineering is the technical bridge between customers and Dune data. It wins the technical decision before signature, owns the technical relationship, gets customers to production, grows accounts and brings feedback to Product. The SE reports to the Solutions Engineering Lead and works with Account Executives, Customer Success, Engineering and Product (2026-12-21) [L5].
 
 #### Glassdoor or Indeed statistics (seen)
@@ -228,6 +236,13 @@ There is no candidate report for any Dune go-to-market role. The only Dune repor
 ### Gaps
 - No GTM or SE report; the exercise format is unknown; pay is not posted; which Glassdoor URL holds the Jan 2026 report is unclear.
 
+### Review 2026-12-23
+- Corrected: The Block (https://www.theblock.co/post/401322/crypto-data-firm-dune-cuts-25-of-staff-citing-ai-efficiencies, 2026-05-14, read 2026-12-23) names the refocus as core data products and service for institutions. It ties AI to the cuts, since Haga named Dune's AI investments as one reason for them, and calls AI a core part of Dune's data products, with Dune MCP letting teams and agents build dashboards without SQL. It does not put AI tools at the center of the refocus.
+- Confirmed on the page: the changelog, read in full as https://dune.com/docs/changelog.md on 2026-12-23 (the page itself returned 404 to a direct fetch). New signups got a 14-day trial in Jul 2026; teams on the free plan moved onto it from September 10 (Aug 2026 entry), and when it ends the account is view-only, so running queries needs a paid plan; from Oct 2026 a card is needed before the trial, and skipping it leaves the account view-only with no trial; from Nov 2026 trials last 7 days, and adding a card places a hold for the plan amount.
+- Leadership round: search summaries on 2026-12-23 show the 2024 report is a senior software engineer's (applied online, Oct 2024, no offer, a positive experience). The CTO is co-founder Mats Olsen (RootData, https://www.rootdata.com/projects/detail/Dune?k=MjIyMQ%3D%3D, read 2026-12-23; Wellfound and CryptoSlate as search summaries, CryptoSlate calling him co-founder and president), so the French-language review's CEO or CTO round is a founder round too.
+- The report dated Jan 2026 [S35] is dated January 2026 in one search summary and March 2026 in another.
+- Confirmed on 2026-12-23: the Ashby board (3 jobs, this text unchanged, pay not posted), the about page, the Market Data Feeds story of 2026-10-22, the DuneCon25 post, the DuneSQL docs, the careers values, the levelling post and the Built In removal date. The about page's menu names the products Data Hub, Datashare, Market Data Feeds, AI Agents, the dbt Connector, and APIs and Connectors.
+
 ## 4. ECRS: Implementation Database Specialist (row 89, score 3.6)
 
 ### Takeaway
@@ -236,7 +251,7 @@ No report exists for this role. ECRS reports (snippets; two of three are old) de
 ### Cited Findings
 
 #### Steps in order
-- The posting (ADP Workforce Now, posted 2026-12-21, 190 applicants by 2026-12-22) lists no steps and requires US work authorization [L7]. The careers page lists no process (2026-12-23) [S37].
+- The posting (ADP Workforce Now, posted 2026-12-21, 190 applicants by 2026-12-22) lists no steps [L7]. The careers page lists no process (2026-12-23) [S37].
 - Customer Care Representative, 2025 (snippet): about 6 weeks from first interview to offer; HR and the customer care director in rounds 1 and 2; the candidate shadowed an employee during round 1; the final interview was with the CEO; questions on past sales experience and de-escalation [S45] [candidate reports only].
 - Deployment Coordinator, 2015 (snippet): a phone interview, an in-person interview, then a lunch interview; loosely structured, with probing questions [S45] [candidate reports only; old].
 - A report from an interview in Jan 2011 (snippet): 4 weeks, with the EVP of HR and the department manager [S45] [candidate reports only; old]. Two search summaries disagreed on which title this report was for.
@@ -253,7 +268,7 @@ No report exists for this role. ECRS reports (snippets; two of three are old) de
 - Careers page (2026-12-23): names "Recognize and Reward" as a core value tied to the recognition program and annual awards; stresses teamwork, company events and volunteering in the Boone area; over 200 employees [S37].
 - Certified Evergreen (Tugboat Institute) since 2019, built on the Evergreen 7Ps: purpose, perseverance, people first, private ownership, profit, paced growth and pragmatic innovation (2019 release) [S39]. The status still stands: ECRS was named a Top 25 Evergreen Company for the third year on 2026-03-17 [S38].
 - The posting describes courteous, knowledgeable people who strive for excellence, and says applicants who show integrity and competence get consideration (2026-12-21) [L7].
-- Ownership and leadership: family-owned since 1989 [S39]. Caroline Catoe became President in February 2022 and runs day-to-day operations; her father, founder Pete Catoe, stayed CEO [S40]. The team page still lists Pete Catoe as Founder and CEO (snippet, 2026) [S44].
+- Ownership and leadership: family-owned since 1989 [S39]. A new President took over day-to-day operations in February 2022, and founder Pete Catoe stayed CEO [S40]. The team page still lists Pete Catoe as Founder and CEO (read in review, 2026-12-23) [S44].
 - No scoring is published. Stories that fit: keeping a customer calm and on schedule; owning a data quality fix; steady long-term work (people first, perseverance) [inferred from JD].
 
 #### Company, customers, recent news and the team
@@ -261,7 +276,7 @@ No report exists for this role. ECRS reports (snippets; two of three are old) de
 - To whom: supermarkets, natural grocery, food co-ops, specialty foods, convenience, liquor, beer and wine, pharmacy and micro markets; customer logos include CUB, Erewhon, Piggly Wiggly and Harps (2026-12-23) [S41].
 - News, 2025 to 2026 (newsroom) [S38]:
   - 2025: Cognition live in 600+ stores (05-30); SOC 2 Type 1 (08-04); POS Data Bridge (11-04); AI chat assistant in ECRS Docs (11-18); DemandFill 3.0 AI ordering results (12-11).
-  - 2026: CATAPULT Fuel (01-12); Chat with Cognition (01-22); EDI Fast Track (01-28); SOC 2 Type 2 (02-11); AI pilot results at the NGA Show (02-18); Merrick Rosner hired as Chief Revenue Officer (03-09, also reported by The Shelby Report [S46]); integration and API guidance (03-12); Top 25 Evergreen (03-17); reciProfity prepared-foods integration (04-01); 98% customer retention claim (04-15); Best Place to Work in Watauga County (04-23); AutoScale Max G3 (06-11); record attendance at the Ignite 2026 conference in Nashville (08-18); 820+ CATAPULT locations accepting health benefit cards (10-26); Vision Match (11-11).
+  - 2026: CATAPULT Fuel (01-12); Chat with Cognition (01-22); EDI Fast Track (01-28); SOC 2 Type 2 (02-11); AI pilot results at the NGA Show (02-18); a new Chief Revenue Officer (03-09); integration and API guidance (03-12); Top 25 Evergreen (03-17); reciProfity prepared-foods integration (04-01); 98% customer retention claim (04-15); Best Place to Work in Watauga County (04-23); AutoScale Max G3 (06-11); record attendance at the Ignite 2026 conference in Nashville (08-18); 820+ CATAPULT locations accepting health benefit cards (10-26); Vision Match (11-11).
   - No acquisitions in 2025 or 2026; reciProfity was acquired in September 2023.
 - The team: the specialist builds each new customer's CATAPULT database and supports supplier onboarding, working with the customer, the suppliers and the project manager to meet install timelines (2026-12-21) [L7].
 
@@ -287,6 +302,14 @@ No report exists for this role. ECRS reports (snippets; two of three are old) de
 
 ### Gaps
 - No report for this role; the skills test is unknown; the database platform is unknown; pay is not posted; no Glassdoor statistics seen.
+
+### Review 2026-12-23
+- Names removed: the President's name and family tie, and the Chief Revenue Officer's name, under the repository's rule on naming staff below the CEO and the founders. The shared source entry S46 still carries a trade-press title and address with that name; it is outside this section, so it is reported to the coordinator, not edited here.
+- Changed under the repository rules: one line of posting terms on work authorization was removed from the steps.
+- De-escalation: the 2025 summary lists it, with past sales experience, among the questions of a process whose first two rounds HR and the customer care director ran; it does not say which round asked it [S45] [candidate reports only].
+- Candidate reports: 2 or 3, not 3; the second pass tied the 2011 interview to the 2015 review (see the second-pass note, section 4). Glassdoor still refuses automated reads, so neither summary could be checked again.
+- The posting was still open on 2026-12-23, remote US, with no pay shown and 255 applicants (ADP public job data, read 2026-12-23).
+- Checked and confirmed on 2026-12-23: every news date above (https://www.ecrs.com/news), the careers page facts (https://www.ecrs.com/careers/), the products and customer logos (https://www.ecrs.com/), the team page's Founder and CEO (https://www.ecrs.com/company/team/), and the 2019 Evergreen release with the 7Ps and family ownership since 1989 (https://ecrs.com/?p=12428, dated 2019-11-14).
 
 ## 5. ELLKAY: ePMO - AI Business Analyst (row 63, score 3.7)
 
@@ -427,7 +450,7 @@ Web sources
 48. S48. ELLKAY, news page, https://www.ellkay.com/news, no dates shown, read 2026-12-23. Employer page.
 49. S49. ELLKAY, "ELLKAY Names Ajay Kapare CEO", https://www.ellkay.com/news/pr-ellkay-ajay-kapare-ceo-2025, published 2025-03-03, read 2026-12-23. Employer release.
 50. S50. ELLKAY, homepage, https://www.ellkay.com/, read 2026-12-23. Employer page.
-51. S51. Syndicated PR Newswire copy, "ELLKAY Appoints Lucky Singh as Chief Technology Officer", https://lifestyle.folsomlocalnews.com/?p=665570, dated 2026-05-13 in the snippet; page rate-limited 2026-12-23. Employer release (snippet).
+51. S51. Syndicated PR Newswire copy of ELLKAY's release naming a new Chief Technology Officer, https://lifestyle.folsomlocalnews.com/?p=665570, dated 2026-05-13 in the snippet; page rate-limited 2026-12-23. Employer release (snippet). Title left out on 2026-12-23 (review): it names the CTO, an executive below the CEO.
 52. S52. ELLKAY, "ELLKAY President & CEO Joins White House Health IT Summit", https://www.ellkay.com/news/ellkay-president-ceo-joins-white-house-health-it-summit, dated 2025-07-31 in the snippet; page rate-limited 2026-12-23. Employer release (snippet).
 53. S53. Healthcare IT Today, "Trust and interoperability: how ELLKAY is connecting Canadian healthcare", https://www.healthcareittoday.com/2026/07/08/trust-and-interoperability-how-ellkay-is-connecting-canadian-healthcare/, published 2026-07-08; page rate-limited 2026-12-23. News (snippet).
 54. S54. Glassdoor, ELLKAY interview pages seen as search snippets only, https://www.glassdoor.com/Interview/ELLKAY-Interview-Questions-E280682.htm (403 on fetch), https://www.glassdoor.ca/Interview/ELLKAY-Interview-E280682-RVW53493703.htm, https://www.glassdoor.fr/Entretien/ELLKAY-Entretien-E280682-RVW92451516.htm and https://www.glassdoor.ie/Interview/ELLKAY-Interview-E280682-RVW92292262.htm, seen 2026-12-23. Candidate reports (snippets).

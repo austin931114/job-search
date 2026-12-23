@@ -26,10 +26,10 @@
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Screen | Call; AE candidates in 2025 recorded a 3 to 5 minute Loom video instead | Recruiter, or an agency hired by UserGems | Your customer success experience | CSM 2025 [13]; AE 2025 [14] |
+| 1 | Screen | Call, which a 2024 CSM recruiter asked to record; an AE candidate in 2025 recorded a 3 to 5 minute Loom video instead | Recruiter, or an agency hired by UserGems | Your customer success experience; why you are looking | CSM 2024 [11]; CSM 2025 [13]; AE 2025 [14] |
 | 2 | Hiring manager | Call; an AE's sales leader call was 30 minutes, about 10 for questions | Hiring manager | How you would improve a CS team | CSM 2024 [13]; AE 2025 [14] |
 | 3 | Team conversations | 1 or 2 calls | CS team members | Experience and fit | CSM 2026 [13] |
-| 4 | Work sample | A presentation (2024) or a mock account review (2026 or 2025); brief and length not reported | Not reported | Running an account: value, risk, plan | CSM 2024 and 2026 [13] |
+| 4 | Work sample | A presentation (2024) or a mock account review (2026); brief and length not reported | Not reported | Running an account: value, risk, plan | CSM 2024 and 2026 [13] |
 | 5 | Final | Video | Head of CS and another team lead (2026); the CEO (2024) | Judgment and fit | CSM 2024 and 2026 [13] |
 
 UserGems' careers and role pages describe no interview process (as of 2026-12-23; [2], [3]). Every row rests on candidate reports only. Across all 18 UserGems reports the average is 23 days, and CSM is the slowest title (as of 2026-12-23; [12]). Glassdoor's CSM page (5 interviews) names one-on-one 33%, phone 27%, skills test 20%, presentation 13% and group panel 7%; 20% of CSM candidates rated the experience positive (as of 2026-12-23; [11]) [candidate reports only]. One 2026 applicant for another role heard nothing for 32 days (as of 2026-10-18; [16]).
@@ -38,6 +38,7 @@ UserGems' careers and role pages describe no interview process (as of 2026-12-23
 
 ### Screen (More important)
 - Reported (1 report, 2025): an agency hired by UserGems asked about your customer success experience; follow-ups: not reported (as of 2025-04-21; [13]) [candidate reports only].
+- Reported (1 report, CSM, interviewed February 2024): a recruiter screen that the recruiter asked to record; the question reported was why you are looking for a new job; the process took 2 days (as of 2024-08-10; [11]) [candidate reports only]. Say yes to recording and answer as you would on a live call.
 - Reported (1 report, AE, 2025): a recorded video answering the recruiter's prompts, in paraphrase: background and why you applied; why UserGems; a time you solved something without a playbook; how you would approach your day; what motivates you; what teammates or a manager would say about you; what you do when you fall short of a goal (as of 2025-09-03; [14]) [candidate reports only]. It was a recruiter's screen, not a proctored test.
 - Your angle: 60 seconds on why customer success after data and AI work. Rehearse a video version with a timer.
 
@@ -51,7 +52,7 @@ UserGems' careers and role pages describe no interview process (as of 2026-12-23
 - Prepare: how you would work with the implementation team and with marketing on adoption content, both named in the posting (as of 2026-12-22; [1]) [inferred from JD].
 
 ### Work sample: presentation or mock account review (More important)
-- Reported (2 reports): a presentation (2024) and a requested mock account review (2026, or April 2025 per a search summary); brief, length, scoring and follow-ups: not reported (as of 2026-01-15; [13]) [candidate reports only].
+- Reported (2 reports): a presentation (2024) and a requested mock account review (2026); brief, length, scoring and follow-ups: not reported (as of 2026-01-15; [13]) [candidate reports only].
 - UserGems tests with work samples elsewhere too: a 1-hour emailed test for a 2024 engineer, a 7-hour paid task for a 2022 engineer, and a mock demo or intro call for a 2026 Account Executive (as of 2026-04-17; [15], [17]) [candidate reports only]. Mock demos are also in the posting's first-week ramp (as of 2026-12-22; [1]).
 - Ask the recruiter what data you get, how long to spend, and who is in the room. Use made-up but consistent numbers, and say how each one is counted.
 
@@ -93,10 +94,10 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build) `gtm-build` and [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: the product is signals, scoring and pipeline, so its ROI is pipeline math.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: renewal and upsell pushback.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce is required and Catalyst is used; the page covers HubSpot and Gainsight.
-- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro` and [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: a recorded video screen is on record for 2025.
+- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro` and [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: a recorded video screen is on record for a 2025 sales candidate, and a recorded recruiter call for a 2024 CSM candidate.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names UserGems among go-to-market tools and as the only employer in its group whose posting sets a net retention target, with NRR and GRR medians and why AI agents cut seat counts at renewal (added to the site 2026-12-23).
-- Less important: [The mock demo](../../site/subject.html?id=demo) `demo` (in the first-week ramp), [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`, [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot` (ROI), [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (a CEO chat in 2024), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase` and [Improve a dashboard](../../site/subject.html?id=dash) `dash` (usage and pipeline trends in the account review), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow` (slow replies), [Pay, references and the offer](../../site/subject.html?id=offer) `offer`.
+- Less important: [The mock demo](../../site/subject.html?id=demo) `demo` (in the first-week ramp), [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`, [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot` (ROI), [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (a CEO chat in 2024), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase` and [Improve a dashboard](../../site/subject.html?id=dash) `dash` (usage and pipeline trends in the account review), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow` (slow replies), [Pay, references and the offer](../../site/subject.html?id=offer) `offer`, [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video` (the 2025 Loom video screen for a sales job; no reports either way for this job).
 - Can skip: none. No source shows a round that leaves a topic out. Coding and cloud subjects are left off because the posting does not ask for them (no reports either way).
 
 Missing from the site:
@@ -115,7 +116,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-1. UserGems on Greenhouse, "Customer Success Manager", https://job-boards.greenhouse.io/usergems/jobs/5353624004, first published 2024-10-13, updated 2026-12-18, read 2026-12-22 ([saved copy](../jds/141-2026-12-22_usergems_customer-success-manager.md)). employer page
+1. UserGems on Greenhouse, "Customer Success Manager", https://job-boards.greenhouse.io/usergems/jobs/5353624004, first published 2024-10-13, updated 2026-12-18, read 2026-12-22 and again 2026-12-23 (still open, same pay) ([saved copy](../jds/141-2026-12-22_usergems_customer-success-manager.md)). employer page
 2. UserGems, Careers, https://www.usergems.com/careers, accessed 2026-12-23. employer page
 3. UserGems, Customer Success Manager role page, https://www.usergems.com/careers/customer-success-manager, accessed 2026-12-23. employer page
 4. UserGems, home page, https://www.usergems.com/, accessed 2026-12-23. employer page
@@ -125,12 +126,12 @@ Missing from the site:
 8. UserGems, seed funding news, https://www.usergems.com/news/usergems-snags-2-4m-seed, 2021-07-22. employer page
 9. TechCrunch, "UserGems raises $20M to take on ZoomInfo", https://techcrunch.com/2021/10/26/usergems-raises-20m-to-take-on-zoominfo-to-help-with-prospecting-and-sales-intelligence, 2021-10-26. news
 10. CB Insights, UserGems financials ($22.4 million in all), https://www.cbinsights.com/company/usergems/financials, read as a search summary 2026-12-23. other
-11. Glassdoor, UserGems CSM interviews (summary of 5), https://www.glassdoor.com/Interview/UserGems-Customer-Success-Manager-Interview-Questions-EI_IE6791259.0,8_KO9,33.htm, accessed 2026-12-23. other
+11. Glassdoor, UserGems CSM interviews (summary of 5, updated 2026-01-15; its list also shows a CSM review dated 2024-08-10), https://www.glassdoor.com/Interview/UserGems-Customer-Success-Manager-Interview-Questions-EI_IE6791259.0,8_KO9,33.htm, accessed 2026-12-23. other; candidate report
 12. Glassdoor, UserGems interview summary (18 interviews), https://www.glassdoor.com/Interview/UserGems-Interview-Questions-E6791259.htm, accessed 2026-12-23. other
 13. Glassdoor, review RVW85822627 (CSM, January 2024) and the CSM reviews on its page (2025-04-21 and 2026-01-15), https://www.glassdoor.com/Interview/UserGems-Interview-E6791259-RVW85822627.htm, accessed 2026-12-23; also a search summary of its .ca copy. candidate reports
 14. Glassdoor, review RVW99780043 (Account Executive, July 2025), https://www.glassdoor.com/Interview/UserGems-Interview-E6791259-RVW99780043.htm, 2025-09-03. candidate report
 15. Glassdoor, review RVW103612768 (Account Executive, early 2026), https://www.glassdoor.com/Interview/UserGems-Interview-E6791259-RVW103612768.htm, 2026-04-17. candidate report
 16. Glassdoor, review RVW104952585 (Account Executive, spring 2026) and a 2026-10-18 review on its page, https://www.glassdoor.com/Interview/UserGems-Interview-E6791259-RVW104952585.htm, 2026-07-27. candidate reports
-17. Glassdoor, engineering reports from 2024 and 2022, read as search summaries 2026-12-23: https://www.glassdoor.sg/Interview/UserGems-Interview-E6791259-RVW64151140.htm and https://www.glassdoor.com.au/Interview/UserGems-Software-Engineer-Interview-Questions-EI_IE6791259.0,8_KO9,26.htm. candidate reports
+17. Glassdoor, engineering reports from 2024 and 2022, read as search summaries and then read directly 2026-12-23 (Software Engineer dated 2024-10-03, Software Developer dated 2022-07-05; a third, dated 2022-05-15, describes the same two steps): https://www.glassdoor.sg/Interview/UserGems-Interview-E6791259-RVW64151140.htm and https://www.glassdoor.com.au/Interview/UserGems-Software-Engineer-Interview-Questions-EI_IE6791259.0,8_KO9,26.htm. candidate reports
 18. Evaluation report 141, [../reports/141-usergems-2026-12-22.md](../reports/141-usergems-2026-12-22.md), 2026-12-22. repository file
 19. Tracker row #141, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file

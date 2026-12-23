@@ -658,7 +658,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "On April 17, 2026, SR 26-2 replaced SR 11-7 as the model risk guidance for banks. Which statement about it is right?",
     "o": [
       "It covers generative and agentic AI models in full and asks for a yearly validation of each",
-      "It leaves generative and agentic AI out of its scope and keeps validation before first use",
+      "It leaves generative and agentic AI out of its scope and keeps validation, generally before first use",
       "It is an enforceable rule for every credit union, and NCUA examiners apply it at each exam",
       "It ends the validation of vendor models, because vendors will not share their code or data"
     ],

@@ -560,6 +560,7 @@ No posting names any of these, so know each in two sentences and spend your stud
   - The SCC's final order approved Rate Schedule GS-5 effective January 1, 2027, with the 14-year term for customers signing an Electric Service Agreement on or after that date. The opinion does not give the order's date.
     - (Review 2026-12-23: the SCC announced its final order on November 25, 2025, in Case PUR-2025-00058; [SCC news release](https://www.scc.virginia.gov/about-the-scc/newsreleases/release/2025/scc-rules-in-dev-biennial-review-case.html); [SCC fact sheet](https://www.scc.virginia.gov/media/sccvirginiagov-home/about-the-scc/fact-sheets/scc-data-center-initiatives-02-2026.pdf).)
   - On December 23, 2026, the Supreme Court of Virginia affirmed the order in Retail Energy Advancement League v. State Corporation Commission, Record No. 260277. It rejected the antitrust, state law and federal preemption challenges brought by the Retail Energy Advancement League (REAL), which argued mainly for the shopping customers' right to buy from competitive suppliers ([opinion](https://www.vacourts.gov/opinions/opnscvwp/1260277.pdf)).
+    - (Review 2026-12-23: four searches found no news report of this ruling yet, only the court's own opinion, so the site attributes it to the opinion.)
   - Dominion's business rates page did not list GS-5 yet on December 23, 2026 ([Dominion business rates](https://www.dominionenergy.com/virginia/rates-and-tariffs/business-rates)).
   - Related: the NextEra and Dominion merger release says large-load customers would pay their fair share of generation costs through large-load tariffs ([Dominion 8-K, May 18, 2026](https://www.sec.gov/Archives/edgar/data/715957/000119312526227930/d158175dex991.htm)).
 
@@ -644,6 +645,7 @@ No posting names any of these, so know each in two sentences and spend your stud
   - The Circuit Court found that the county's advertising for the December 2023 public hearing broke Code § 15.2-2204(A) and the county zoning ordinance, so all three rezonings were "void ab initio", meaning void from the start, as if never passed. That final order took effect September 15, 2025.
   - On March 31, 2026, the Court of Appeals of Virginia affirmed in a published opinion and kept a partial stay that bars land disturbance and construction while any further appeal to the Supreme Court of Virginia is possible (same source).
 - **Status, December 2026:** blocked as of the March 31, 2026 opinion. Whether anyone appealed to the Supreme Court of Virginia, and with what result, was not checked.
+  - (Review 2026-12-23: Prince William County's page, updated August 5, 2026, says that after a Court of Appeals order of July 29, 2026 the zoning of the properties went back to what it was before the Board's approval, while the Comprehensive Plan amendment stays; [county page](https://www.pwcva.gov/department/planning-office/pw-digital-gateway).)
 
 **Virginia Executive Order 22 (2026), the Virginia Data Center Accountability Framework** (**Less important**)
 - **Tag reason:** it sets the state's direction for every Virginia data center project, but most of its parts are studies and rules due in 2027.
@@ -703,10 +705,12 @@ No posting names any of these, so know each in two sentences and spend your stud
 
 ### Gaps
 - Dominion GS-5: the date of the SCC's final order, and whether the transmission and distribution minimum is 80% or 85% (the Supreme Court opinion gives both).
+  - (Review 2026-12-23: closed. The SCC's order of November 25, 2025 set 85% for transmission and distribution and 60% for generation; [SCC news release](https://www.scc.virginia.gov/about-the-scc/newsreleases/release/2025/scc-rules-in-dev-biennial-review-case.html).)
 - The law behind the "first-in-the-nation energy consumption tax" that Executive Order 22 mentions.
 - 2025 and 2026 Virginia General Assembly bills beyond HB 153 and SB 94 (siting) and HB 284 and SB 371 (demand flexibility), including any bill on ratepayer protection or the tax exemption, and the governors' actions on them.
 - The Department of Energy's October 2025 letter to FERC, FERC's large-load and co-location orders, their dockets, and FERC's ruling on PJM's IRAS program.
 - Prince William Digital Gateway: anything after the Court of Appeals opinion of March 31, 2026.
+  - (Review 2026-12-23: the county says the zoning reverted after a Court of Appeals order of July 29, 2026; [county page](https://www.pwcva.gov/department/planning-office/pw-digital-gateway).)
 - Noise and water rules in Prince William and Fairfax counties.
 - Editions and status of ASHRAE TC 9.9, NFPA 70E, 75 and 76, ISO/IEC 30134, and the 2026 NEC's changes.
 - The EU reporting threshold and deadlines, and any US federal or state data center reporting rule.
@@ -877,6 +881,7 @@ Three things changed the industry in 2025 and 2026:
 **Dominion's GS-5 rate class** (**More important**)
 - March 2025: Dominion filed its biennial review with the large-load proposal; the SCC ordered notice and a hearing on April 24, 2025.
 - The SCC's final order (date not given in the court opinion) approved Rate Schedule GS-5 effective January 1, 2027: 25 MW or more at a load factor of 75% or more, minimum demand charges, and 14-year contracts for new customers.
+  - (Review 2026-12-23: the final order is dated November 25, 2025; [SCC news release](https://www.scc.virginia.gov/about-the-scc/newsreleases/release/2025/scc-rules-in-dev-biennial-review-case.html).)
 - December 23, 2026: the Supreme Court of Virginia affirmed the order ([opinion](https://www.vacourts.gov/opinions/opnscvwp/1260277.pdf)). Details are in section 3.5.
 
 **Loudoun Phase 1, then a pause** (**More important**)
@@ -1081,6 +1086,7 @@ One sentence per employer, to put in place of "That money flows ...":
 6. **What is Dominion's GS-5 rate class, and why does it matter to a data center company?** (More important)
    - A new rate class from January 1, 2027 for customers of 25 MW or more at a load factor of 75% or more, which fits most data centers.
    - They pay minimum demand charges: the higher of actual demand or a set share of contracted demand (60% for generation, and 80% or 85% for transmission and distribution; the court opinion gives both). New customers sign 14-year contracts.
+     (Review 2026-12-23: the SCC's order of November 25, 2025 set 85% for transmission and distribution; [SCC news release](https://www.scc.virginia.gov/about-the-scc/newsreleases/release/2025/scc-rules-in-dev-biennial-review-case.html).)
    - So power that is reserved but not used now costs money, and the forecast of how much power to contract matters more. The Supreme Court of Virginia upheld it on December 23, 2026.
 7. **What is a neocloud, and how does it make money?** (More important)
    - A GPU-focused cloud such as Nebius, Vultr or CoreWeave.

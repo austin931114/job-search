@@ -5,7 +5,7 @@
 **Report:** [065](../reports/065-nice-2026-12-22.md)
 **Tracker:** #65, score 4.1/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 12 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 11 employer pages, 4 news and other (12 candidate reports in all, 5 of them from 2025 or 2026)
+**Sources:** 12 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 11 employer pages, 5 news and other (12 candidate reports in all, 5 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: NiCE publishes no hiring steps; the 12 reports (read as search summaries) are for other NiCE and Cognigy roles, none for this title; no Mandarin post was found.
 **Process in one line:** no published steps; NiCE and Cognigy reports for other roles show 3 to 4 steps: a recruiter screen, a call of about 30 minutes with a manager or VP, sometimes a test or a take-home task, then a panel (candidate reports only; time to offer not reported for this title).

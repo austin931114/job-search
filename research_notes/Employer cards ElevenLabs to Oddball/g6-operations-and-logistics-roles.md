@@ -180,7 +180,7 @@ Nebius publishes interview steps for engineers only: a reply within three busine
 - The job probably supports any US site within its assigned scope, since Taiwan to US is one of its lanes; the New Jersey tranches due in Q2 2027 and the Missouri and Alabama owned sites that start in 2027 are the likely busy scopes.
 
 ### Gaps
-- No report for any Nebius logistics or planning role; no Mandarin search was run; no layoff search was run. A layoff search in the 2026-12-23 review found none, and TrueUp's page shows "No known layoffs" in an undated snapshot (https://www.trueup.io/co/nebius/layoffs, search summary).
+- No report for any Nebius logistics or planning role; no Mandarin search was run; no layoff search was run. A layoff search in the 2026-12-23 review found none, and TrueUp's company page shows "No known layoffs" in a snapshot with data as of mid-2026 (https://trueup.io/co/nebius-group, search summary); an unanswered anonymous Blind question from March 2025 about a Serbian office is not a report.
 - Which planning tool is being introduced is not named.
 
 ## Values and the behavioral round at the four employers
@@ -189,8 +189,8 @@ Nebius publishes interview steps for engineers only: a reply within three busine
 Hilton's values spell its name (Hospitality, Integrity, Leadership, Teamwork, Ownership, Now) and its tips ask for specific, measurable examples. Holder lists five values and its interviews lean on why Holder and why construction. Legrand lists five values and its HR interview checks values fit and motivation. Nebius names no values; its posting lists a culture line about speed, ownership and trust.
 
 ### Cited Findings
-- Hilton values and meanings (2019 annual report CEO message; for example, Integrity means doing the right thing all the time, Now means urgency and discipline). [Hilton 2019 annual report](https://www.corporatereport.com/hilton/2019/ar/ceo-message.php)
-- Fortune (2025-10-09) described Hilton's culture work across 50 European countries and its values acronym (search summary). [Fortune](https://fortune.com/2025/10/09/leading-across-borders-how-hilton-adapted-a-winning-culture-to-50-european-countries/)
+- Hilton values and meanings (2019 annual report CEO message; for example, Integrity means doing the right thing all the time, Now means urgency and discipline). [Hilton 2019 annual report](https://www.corporatereport.com/hilton/2019/ar/ceo-message.php) In the 2026-12-23 review this page returned HTTP 404 to direct reads, so it now stands only as a search summary.
+- Fortune (2025-10-09) described Hilton's culture work across 50 European countries and its values acronym (search summary). Read directly in the 2026-12-23 review: it lists the six values and describes Now as a sense of urgency and discipline. [Fortune](https://fortune.com/2025/10/09/leading-across-borders-how-hilton-adapted-a-winning-culture-to-50-european-countries/)
 - Hilton was No. 1 on the World's Best Workplaces list for a second year in a row (third time overall), from a Great Place to Work survey (2026-11-12). [Hilton release](https://stories.hilton.com/releases/hilton-named-no-1-on-worlds-best-workplaces-list-for-second-consecutive-year)
 - Holder values (careers page) and "Builders at Heart", with more than 90% of its work from repeat clients (about page). [Holder, Careers](https://www.holderconstruction.com/careers), [Holder, About](https://www.holderconstruction.com/about)
 - Legrand US values: We Seize the Future, We Embrace Inclusion, We Move In Sync, We Strive For Simplicity, We Are Dependable. [Legrand, Vision and values](https://www.legrand.us/about-us/vision-and-values)
@@ -208,7 +208,7 @@ Hilton's values spell its name (Hospitality, Integrity, Leadership, Teamwork, Ow
 Hilton is growing rooms and hiring, moved its listing to Nasdaq and named a new CTO; no 2026 Hilton layoff was found, while Marriott and Hyatt cut corporate staff. Holder rides the data center boom. Legrand's North and Central America business grew fastest in the group in 2026 and it bought several US power companies. Nebius is building US capacity fast, with New Jersey colocation delays.
 
 ### Cited Findings
-- Hilton Q3 2026 (released 2026-10-27): comparable RevPAR up 5.8%; net unit growth 6.0%; pipeline 543,100 rooms; more than 9,600 properties, about 1.4 million rooms, 144 countries and territories, 28 brands; Jeff Moore appointed EVP and CTO; full-year adjusted EBITDA guidance $4,060 to $4,080 million. [Hilton, Q3 2026 results](https://stories.hilton.com/releases/hilton-reports-2026-third-quarter-results)
+- Hilton Q3 2026 (released 2026-10-27): comparable RevPAR up 5.8%; net unit growth 6.0%; pipeline 543,100 rooms; more than 9,600 properties, about 1.4 million rooms, 144 countries and territories, 28 brands; a new EVP and CTO appointed; full-year adjusted EBITDA guidance $4,060 to $4,080 million. [Hilton, Q3 2026 results](https://stories.hilton.com/releases/hilton-reports-2026-third-quarter-results)
 - Hilton moved its listing from the NYSE to Nasdaq, ticker HLT, trading from 2026-11-05 (release of 2026-10-20). [Hilton, Nasdaq transfer](https://stories.hilton.com/releases/hilton-announces-planned-transfer-of-stock-listing-to-nasdaq)
 - Apartment Collection by Hilton was announced in January 2026 with Placemakr. [Hilton, Apartment Collection](https://stories.hilton.com/releases/hilton-introduces-apartment-collection-by-hilton)
 - Skift (2026-10-27): a new CTO, the Nasdaq move and AI agents in Hilton's tech pitch (search summary). [Skift](https://skift.com/2026/10/27/a-new-cto-a-nasdaq-move-and-ai-agents-hilton-makes-its-tech-pitch/)
@@ -235,6 +235,7 @@ Each card's questions build on one sourced fact. The site already covers Excel, 
 - Subject ids and their "can" lines: `research_notes/Employer cards ElevenLabs to Oddball/_site-subject-ids.txt`.
 - Job family sheets: data-analyst, pm, controls and logistics in `site/data/paths.js`.
 - Searches of `site/data/` on 2026-12-23 found no text for "time to fill", "offer acceptance", "occupancy", "move management", "punch list", "Project44", "3PL", "dock-to-stock", "PCCO" or "SCO", and one file for the word RMA; they found turnover rate (metrics), OTBI subject areas (the it-analyst subject), three-way match and OFCI (vendors), pay applications, schedule of values and retainage (changes), and LTL, freight class and accessorials (dc-supply and freight).
+- A recheck of `site/data/` in the 2026-12-23 review (the site had changed since): "punch list" and closeout to final payment are now in pm-capital; "dock to stock" and choosing or renewing a 3PL (rate card, minimums, service levels, billing audit, liability) are in freight and sc-case; suppressing small counts is in gov (Public sector data); RMA appears as a term and in technician texts, not as a logistics flow; "time to fill" appears only as a job seeker's wait, and "occupancy" only as a certificate of occupancy. Still not found: "offer acceptance", "requisition aging", a headcount plan, "move management" or "move readiness", PCCO or SCO as change documents, "MEP manifest" billing, TMS, freight audit and payment, Project44, slot booking and "pre-arrival".
 
 ### Inferences
 - Site subject choices per card are listed in each card.

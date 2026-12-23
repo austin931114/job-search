@@ -2103,7 +2103,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "Spilling happens while the query runs, not in the result cache.",
-      "Time in the queue is a different number in the profile.",
+      "Waiting in the queue is a different problem, which happens before the query runs: Query History shows such a query as queued.",
       "Spilling is about the memory a step needs, not about keys."
     ],
     "s": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
@@ -2123,7 +2123,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "less"
     },
-    "q": "A PostgreSQL table has row level security enabled and no policies. A normal user runs `select * from orders`. What happens?",
+    "q": "A PostgreSQL table has row level security enabled and no policies. A normal user who has been granted SELECT on it, and does not own it, runs `select * from orders`. What happens?",
     "o": [
       "The query returns zero rows, with no error",
       "The query fails with \"permission denied for table orders\"",
@@ -2133,7 +2133,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "With row level security on and no policy, the default is deny: no rows are visible or can be changed, and the query simply returns nothing. \"Permission denied\" comes from missing grants instead. The table's owner and superusers skip row security unless `force row level security` is set.",
+    "e": "With row level security on and no policy, the default is deny: no rows are visible or can be changed, and the query simply returns nothing. \"Permission denied\" comes from missing grants instead. Superusers and roles with `BYPASSRLS` always skip row security, and the table's owner skips it too unless `force row level security` is set.",
     "w": [
       "",
       "That error comes from grants, not from row security.",

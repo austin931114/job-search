@@ -114,7 +114,7 @@ Missing from the site:
 
 - Power BI and DAX (required, missing; as of 2026-12-22; [2]): the 15-minute answer, then study measures, filter context, CALCULATE, date tables and row-level security on the Power BI page.
 - Row-level security and finance reporting (partial; as of 2026-12-22; [2]): "I have limited what each user sees with filtered views and roles in SQL; in Power BI the same rule lives in a role on the model." For finance, use the Excel export story, where every number traced to a formula.
-- PL-300 certification and Fabric (preferred, missing; as of 2026-12-22; [1]): say you do not hold them yet; do not claim them.
+- A data or BI certification, such as Power BI Data Analyst Associate (exam PL-300), and Microsoft Fabric (preferred, missing; as of 2026-12-23; [1]): say you do not hold them yet; do not claim them.
 
 ## Sources (Can skip)
 

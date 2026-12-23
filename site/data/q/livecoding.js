@@ -865,7 +865,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Python limits how deep calls may go, to protect the C stack, and raises `RecursionError` past the limit. Raising the limit can crash Python on some platforms, so a queue or a list used as a stack is the safe fix. Both versions visit each cell once: O(rows x columns).",
     "w": [
       "",
-      "A million short strings fit in memory easily.",
+      "1,000 strings of 1,000 characters are about 1 MB, which fits in memory easily.",
       "It doesn't get slow, it stops with an error. The cost of both versions is the same.",
       "Python lists have no such limit."
     ],

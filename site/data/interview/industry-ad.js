@@ -13,7 +13,7 @@
     ad_baublebar_job: { g: OWN, t: "BaubleBar: Analytics Engineer posting, posted October 20, 2026", u: "https://boards.greenhouse.io/baublebar/jobs/8303479" },
     ad_freestar_home: { g: OWN, t: "Freestar: Home page, no date shown, read December 23, 2026", u: "https://freestar.com/" },
     ad_maq: { g: OWN, t: "Confiant: MAQ Index 2026, covering 2025, read December 23, 2026", u: "https://confiant.com/maqindex" },
-    ad_stagwell: { g: OWN, t: "Stagwell: Form 10-Q for the quarter ended September 30, 2026 (SEC), filing date not shown", u: "https://www.sec.gov/Archives/edgar/data/0000876883/000087688326000033/stgw-20260930.htm" },
+    ad_stagwell: { g: OWN, t: "Stagwell: Form 10-Q for the quarter ended September 30, 2026 (SEC), filed October 29, 2026", u: "https://www.sec.gov/Archives/edgar/data/0000876883/000087688326000033/stgw-20260930.htm" },
     ad_productsup_ai: { g: OWN, t: "Productsup: Productsup launches AI channels, March 22, 2026", u: "https://www.productsup.com/media/productsup-launches-AI-channels-to-power-product-discovery-in-AI/" },
     ad_productsup_enrich: { g: OWN, t: "Productsup: Productsup AI Enrich, May 21, 2026", u: "https://www.productsup.com/media/productsup-ai-enrich-news-page/" },
     ad_iab: { g: DATA, t: "IAB: Digital Ad Revenue Climbs to Nearly $300B as IAB Celebrates 30 Year Anniversary, April 16, 2026", u: "https://www.iab.com/news/digital-ad-revenue-climbs-to-nearly-300b-as-iab-celebrates-30-year-anniversary/" },

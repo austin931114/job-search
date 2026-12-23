@@ -126,7 +126,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Prompt 3: a feed or recommendations",
         "tier": "more",
-        "p": "Reported prompts: a recommendation based news feed (Microsoft), a recommendation system judged on trade-offs (Netflix), and Instagram (Meta, undated). For the photos, the design round guide works A social app: posts, follows and the home feed."
+        "p": "Reported prompts: a recommendation based news feed (Microsoft), a recommendation system judged on trade-offs (Netflix), and Instagram (Meta, undated). For photo upload and the home feed, see A social app: posts, follows and the home feed, in the design round guide."
       },
       {
         "ul": [
@@ -567,7 +567,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ol": [
           "**They ask:** Design a system that deploys software to servers in every region. **You say:** A build is stored once, then copied to each region. It goes out in waves: a few servers, one region, then the rest, with a health check and a wait between waves. A failed check stops the rollout on its own.",
           "**Then:** What are the failure cases? **You say:** A bad build, a wave that half finishes, a region the system cannot reach, and the deploy system itself going down. For each, I say what the servers do: keep the old version, stop the wave, or allow a manual path for an urgent fix.",
-          "**Then:** What about latency? **You say:** Two kinds. Copying the build across oceans is slow, so each region keeps its own copy. And the waits between waves make a global rollout take days, which is the price of safety: Amazon describes about four or five business days to reach all its Regions. An urgent fix can use shorter waits, with a person approving.",
+          "**Then:** What about latency? **You say:** Two kinds. Copying the build across oceans is slow, so each region keeps its own copy. And the waits between waves can stretch a global rollout to days, which is the price of safety: Amazon describes about four or five business days to reach all its Regions. An urgent fix can use shorter waits, with a person approving.",
           "**Then:** How do rollbacks work? **You say:** Keep the last good version ready and roll back by deploying it, the same way as a release. Database changes go in two steps, add the new column first and remove the old one in a later release, so the old version still works after a rollback."
         ]
       },
@@ -1217,7 +1217,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
-        "p": "GSA lists what a test record holds: the test reference, the date and time, whether it is a first test or a retest, the systems tested, the conditions, the expected and the observed performance, the issues raised, and dated signatures. Trace each requirement in the sequence to a step, so you can show that nothing went untested."
+        "p": "GSA lists what a test record holds: the test reference, the date and time, whether it is a first test or a retest, the systems tested, the conditions, the expected and the observed performance, the issues raised, and dated signatures. Trace each requirement in the sequence to a step, so you can show that nothing went untested. Before you trust the readings, check the instruments: calibration, sensor locations, units, clocks synchronized across the controls system, meters and test logs, and a trend interval short enough for each response. The recruiter guide's follow-ups ask about each."
       },
       {
         "h": "Startup, pre-functional, functional and integrated tests told apart",
@@ -1253,7 +1253,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
-        "p": "GSA puts the line simply: functional testing takes over where the construction checklists end. The checklists run on both sides of startup: installation is checked before the equipment is started, and balancing follows it. The functional test needs all of that finished and signed, and the integrated test needs every functional test. In the five levels in Data center construction programs, these are levels 3, 4 and 5."
+        "p": "GSA puts the line simply: functional testing takes over where the construction checklists end. The checklists run on both sides of startup: installation is checked before the equipment is started, and balancing follows it. The functional test needs all of that finished and signed, and the integrated test needs every functional test. In the five levels in Data center construction programs, the checklists and startup are Levels 2 and 3, the functional test Level 4 and the integrated test Level 5."
       },
       {
         "h": "Go or no-go: energization and the integrated test",
@@ -1280,7 +1280,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
-        "p": "A common cause in this exact test: after a power loss of more than a fraction of a second, a chiller has to restart. Schneider Electric's white paper puts that at typically 10 to 15 minutes, or 4 to 5 for newer quick-start chillers. If the pumps and air handler fans are not on UPS, or no chilled water storage covers the gap, temperatures climb even though each machine works."
+        "p": "A common cause in this exact test: after a power loss of more than a few milliseconds, a chiller has to restart. Schneider Electric's 2013 white paper puts that at typically 10 to 15 minutes, or 4 to 5 for quick-start chillers; check the installed model's figure in its submittal. If the pumps and air handler fans are not on UPS, or no chilled water storage covers the gap, temperatures climb even though each machine works."
       },
       {
         "h": "The issues log, from discovery to verified closure",
@@ -1742,7 +1742,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Explain the why first**: the data or the customer feedback behind the change, so the team sees a reason, not churn.",
           "**Re-plan in the open**: what stops, what stays and what is new. Bring stopped work to a clean point, write down what it taught, and close it, so it does not linger.",
           "**Restart with a short, visible win** on the new goal, and keep the definition of done, the checks every item must pass: quality cut to look fast comes back as bugs.",
-          "**Watch the pace instead of demanding it**: throughput often dips for a sprint or two. Track it with the bug backlog, and remove blockers rather than add pressure.",
+          "**Watch the pace instead of demanding it**: expect throughput to dip at first. Track it with the bug backlog, and remove blockers rather than add pressure.",
           "**Credit the stopped work in public**, so effort on a plan that changed is not seen as wasted."
         ]
       },
@@ -1755,8 +1755,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Say it as you go.** Read the inputs back, say the plan (saving per call, then net per month, then payback), then work the numbers. When one input changes, read that line back and redo only what depends on it.",
           "**Rank options on the same terms.** A simpler form costs $150,000, runs at $5,000 a month and moves 4,000 calls: 4,000 x 8 - 5,000 = $27,000 a month, payback in under 6 months. Over two years it nets 24 x 27,000 - 150,000 = $498,000, against 24 x 28,000 - 600,000 = $72,000 for the full form at 6,000 calls. The full form wins over two years only above about 8,200 calls a month.",
-          "**Then the timeline, with a number at each step**: design, build, a pilot with 10 percent of callers, then everyone. Watch calls moved each month, the share of forms finished, cost per case, and complaints as the guardrail. Payback counts from launch, not from the start of the build.",
-          "The method, with more practice read aloud, is in Break-even and profit, with the numbers read aloud and in A required return, payback and NPV, in the interview guide Statistics, tests, metrics and cases."
+          "**Then the timeline, with a number at each step**: design (6 weeks), build (12 weeks), a pilot with 10 percent of callers (4 weeks), then everyone. Watch calls moved each month, the share of forms finished, cost per case, and complaints as the guardrail. Payback counts from the full launch, about 5 months in, so at 10,000 calls the money is back about 15 months after the work starts.",
+          "More practice: the interview guide Statistics, tests, metrics and cases has Break-even and profit, with the numbers read aloud, and A required return, payback and NPV."
         ]
       },
       {
@@ -1852,7 +1852,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**They ask:** What is the break-even in this business case? **You say:** I write the inputs down as I hear them and say my plan. Each call moved saves $8, so 2,500 calls a month pay the $20,000 running cost. At 10,000 calls the form nets $60,000 a month and pays back the $600,000 build 10 months after launch.",
           "**Then:** Say only 6,000 calls move. **You say:** I read the changed line back and redo what depends on it: 48,000 minus 20,000 is $28,000 a month, so payback is about 21 months. It still pays, but I'd check the volume estimate before committing.",
           "**Then:** Rank it against a cheaper option. **You say:** Over the same two years, the simpler form nets $498,000 against $72,000, so I'd start with it, and build the full form only if volume passes about 8,200 calls a month.",
-          "**Then:** Draft a rough timeline with metrics. **You say:** Design, build, a pilot with 10 percent of callers, then everyone, with a number at each step: calls moved, the share of forms finished, cost per case, and complaints as the guardrail."
+          "**Then:** Draft a rough timeline with metrics. **You say:** Design 6 weeks, build 12, a 4-week pilot with 10 percent of callers, then everyone, with a number at each step: calls moved, the share of forms finished, cost per case, and complaints as the guardrail."
         ]
       },
       {
@@ -1927,7 +1927,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Who gets these questions",
         "tier": "more",
-        "p": "Hiring-team and vendor guides for IT project managers (2026), and candidate reports from consultants and onboarding specialists (2024 and 2025), ask about test plans, UAT with open defects, go-live readiness, hypercare and onboarding plans. The solutions guide topic Implementation and onboarding covers the first week, data checks and the case rounds. This section covers testing, go-live and handover for project manager readers."
+        "p": "Hiring-team and vendor guides for IT project managers (2026), and candidate reports from consultants and onboarding specialists (2025), ask about test plans, UAT with open defects, go-live readiness, hypercare and onboarding plans. The solutions guide topic Implementation and onboarding covers the first week, data checks and the case rounds. This section covers testing, go-live and handover for project manager readers."
       },
       {
         "h": "Test plan or test strategy",
@@ -2025,7 +2025,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Hypercare** is a short period after go-live with extra people and attention, so the business keeps running while early problems are fixed.",
           "**A named team**: project, support and vendor people in one room or channel, with one lead.",
-          "**Ticket categories**: how-to questions, access, data, defects, change requests. Most early tickets are how-to and access.",
+          "**Ticket categories**: how-to questions, access, data, defects, change requests. Expect many of the early tickets to be how-to and access.",
           "**A daily review** of the top five causes, and a fix at the root: a short guide, a training session, a setting, a defect fix.",
           "**Tell users** each day about known issues and workarounds, so the same ticket is not raised 200 times.",
           "**Exit criteria**, agreed before go-live: for example no critical issues open, key processes running, service levels met, and the support team solving most tickets without the project team. Set an end date with a plan to meet them."
@@ -2210,7 +2210,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Who gets these questions",
         "tier": "more",
-        "p": "Candidate reports from Colliers (owner's representative) and Cushman and Wakefield (project manager) in 2025 ask whether you have worked with owner's representatives and what you know about MEP systems. A hotel operator's question list adds a pause for a guest event, a phase that fails brand standards, and telling the General Manager the project is late. A recruiting firm's 2026 guide asks how you run closeout. Change orders, entitlement and budget changes are in Change orders and cost reports and in Budget, earned value and KPIs."
+        "p": "Candidate reports from Colliers (owner's representative) and Cushman and Wakefield (project manager) in 2025 ask whether you have worked with owner's representatives and what you know about MEP systems. A prep site's 2026 list for a hotel operator adds a pause for a guest event, a phase that fails brand standards, and telling the General Manager the project is late. A recruiting firm's 2026 guide asks how you run closeout. Change orders, entitlement and budget changes are in Change orders and cost reports and in Budget, earned value and KPIs."
       },
       {
         "h": "Who is on the project, and what each signs",
@@ -2400,7 +2400,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "Under the federal construction payment clause, what must come before final payment?",
-        "a": "Completion and acceptance of all work, a properly executed invoice, and a release of claims, apart from claims the contractor lists."
+        "a": "Completion and acceptance of all work, a properly executed voucher (the final payment request), and a release of claims, apart from claims the contractor lists."
       },
       {
         "q": "What does an ICRA decide?",

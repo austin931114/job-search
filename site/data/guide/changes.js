@@ -1612,8 +1612,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "MCP (Model Context Protocol, the standard way for an AI app to call tools and read data) had four versions: 2025-03-26 (Streamable HTTP and OAuth), 2025-06-18 (structured tool output, and elicitation, where the server asks the user for input), 2025-11-25 (URL elicitation, and experimental tasks for long calls) and 2026-07-28, the current one (as of December 2026). What 2026-07-28 changed, a stateless protocol with no `initialize` handshake or sessions, and roots, sampling and logging deprecated with removal possible from July 28, 2027, is explained in \"Frameworks: LangGraph, a plain loop, or ReAct, and what MCP is for\".",
-          "MCP, goose and AGENTS.md moved to the Linux Foundation's new Agentic AI Foundation on December 9, 2025, with AWS, Anthropic, Google, Microsoft and OpenAI among its platinum members.",
+          "MCP (Model Context Protocol, the standard way for an AI app to call tools and read data) is at version 2026-07-28 (as of December 2026). That version is stateless, with no `initialize` handshake and no sessions, and it deprecates roots, sampling and logging, which can be removed from July 28, 2027. Both changes are explained in \"Frameworks: LangGraph, a plain loop, or ReAct, and what MCP is for\".",
           "OpenAI shut down the Assistants API on August 26, 2026 and Agent Builder on November 30, 2026; new agent code on OpenAI uses the Responses API with Conversations, or the Agents SDK in place of Agent Builder."
         ],
         "tier": "more"
@@ -1621,6 +1620,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
+          "MCP's earlier versions were 2025-03-26 (Streamable HTTP and OAuth), 2025-06-18 (structured tool output, and elicitation, where the server asks the user for input) and 2025-11-25 (URL elicitation, and experimental tasks for long calls).",
+          "MCP, goose and AGENTS.md moved to the Linux Foundation's new Agentic AI Foundation on December 9, 2025, with AWS, Anthropic, Google, Microsoft and OpenAI among its platinum members.",
           "LangChain and LangGraph 1.0 (October 2025) moved the ready-made agent to LangChain's `create_agent`, which replaces `create_react_agent` from the now deprecated `langgraph.prebuilt`, and Microsoft Agent Framework 1.0 (April 2026) follows Semantic Kernel and AutoGen for new work.",
           "A2A, the protocol for agents to talk to each other, reached version 1.0 in March 2026."
         ],
@@ -1631,6 +1632,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "What changed for an MCP server in the 2026-07-28 version?",
         "a": "It keeps no session. There is no `initialize` handshake and no `Mcp-Session-Id`; each request carries its protocol version and the client's capabilities, and a client finds out what the server offers with `server/discover`. So the server can sit behind a normal load balancer without sticky sessions."
+      },
+      {
+        "q": "A customer's agent still calls OpenAI's Assistants API. What do you tell them?",
+        "a": "OpenAI shut that API down on August 26, 2026, so those calls no longer work. The replacement is the Responses API, with the Conversations API to keep a chat's history; I'd move one flow first and rerun its tests before moving the rest."
       }
     ],
     "sources": [
@@ -1680,6 +1685,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A Foundry evaluator gives an answer a 3. Did it pass?",
         "a": "By default, yes: Foundry's AI-judged quality evaluators, such as groundedness, score 1 to 5 and pass at 3. I'd still check the threshold the team set, and read a sample of the 3s, because a pass at the edge says little."
+      },
+      {
+        "q": "Your team's tests ran on OpenAI's Evals API. What now?",
+        "a": "That API and its dashboard shut down on November 30, 2026. The test cases and grading rules are the team's own, so I'd move them to a tool that exists now, such as Promptfoo, which OpenAI names as the replacement, or a cloud's managed graders, and rerun the old cases to see that the scores still line up."
       }
     ],
     "sources": [
@@ -1953,14 +1962,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "SAP ECC's mainstream maintenance ends at the end of 2027 and extended maintenance at the end of 2030. The largest customers can keep ECC to the end of 2033 under the SAP ERP, private edition, transition option if they move to it by the end of 2030, so many buying teams will work through an ERP move.",
-          "Next-gen SAP Ariba (March 2026) is a rebuilt, AI-native platform; moving to it is voluntary, and it can run next to classic Ariba during the move."
+          "SAP ECC's mainstream maintenance ends at the end of 2027 and extended maintenance at the end of 2030. After that, SAP's largest and most complex customers can keep a supported ECC only through a paid cloud subscription, the SAP ERP, private edition, transition option: they must move to it, on SAP HANA, before the end of 2030, and since SAP's update of October 13, 2026 it may run to December 31, 2035, with further conditions. SAP says it is not an extension of maintenance, so many buying teams will work through an ERP move."
         ],
         "tier": "more"
       },
       {
         "h": "Good to know",
         "ul": [
+          "Next-gen SAP Ariba (March 2026) is a rebuilt, AI-native platform; moving to it is voluntary, and it can run next to classic Ariba during the move.",
           "SAP Business Data Cloud (February 2025) puts SAP data and Databricks together for analytics and AI.",
           "SAP Ariba Intake Management, the front door for buying requests, is available worldwide (as of December 2026)."
         ],
@@ -1975,7 +1984,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "sources": [
       { "title": "SAP: S/4HANA maintenance to 2040, and the ECC dates", "url": "https://news.sap.com/2020/02/sap-s4hana-maintenance-2040-clarity-choice-sap-business-suite-7/", "why": "End of 2027 and end of 2030." },
-      { "title": "SAP: ERP private edition transition option", "url": "https://news.sap.com/2025/02/sap-erp-private-edition-transition-option/", "why": "ECC to the end of 2033." },
+      { "title": "SAP: ERP private edition transition option", "url": "https://news.sap.com/2025/02/sap-erp-private-edition-transition-option/", "why": "The offer, announced in February 2025, for the largest and most complex customers." },
+      { "title": "SAP: updates for the ERP private edition transition option", "url": "https://news.sap.com/2025/08/rise-with-sap-journey-sap-erp-private-edition-transition-option-updates/", "why": "The prerequisites, and the update of October 13, 2026: subscriptions may run to December 31, 2035." },
       { "title": "SAP: next-gen SAP Ariba", "url": "https://news.sap.com/2026/03/next-gen-sap-ariba-foundation-for-intelligent-procurement/", "why": "The rebuilt platform, and Intake Management." },
       { "title": "SAP and Databricks: Business Data Cloud", "url": "https://news.sap.com/2025/02/sap-databricks-open-bold-new-era-data-ai/", "why": "February 2025." }
     ]

@@ -256,7 +256,7 @@
             "        self.data = {}                       # key -> record, not a bare value",
             "",
             "    def set(self, ts, key, value, ttl=None):  # level 1, then ttl at level 3",
-            "        self.data[key] = {'value': value, 'expires': ts + ttl if ttl else None}",
+            "        self.data[key] = {'value': value, 'expires': None if ttl is None else ts + ttl}",
             "",
             "    def _live(self, ts, key):",
             "        rec = self.data.get(key)",
@@ -344,7 +344,7 @@
             "#   'total twice gives the same answer' now PASSED, but only because both calls returned 0.",
             "# After fixing B and C (a local set): 0 failed."
           ].join("\n"),
-          note: "The tests were run by calling each test function, since pytest is not installed on the test machine. A default argument is created once, when the function is defined, so the list kept the ids from earlier calls (tested)." },
+          note: "Five practice tests gave these results under pytest 9.2.0 (tested). A default argument is created once, when the function is defined, so the list kept the ids from earlier calls (tested)." },
         [
           "**The order of work.** Reproduce: run everything. Read: the error and the line, not only the test name. Group: one cause can fail several tests. Fix one thing, rerun everything, say what you changed.",
           "**Run a failing test on its own too.** Shared state, like the list above, makes results depend on which tests ran before.",
@@ -513,6 +513,12 @@
           code: [
             "import random",
             "import pytest",
+            "from window import max_sum_k             # the code under test",
+            "",
+            "def slow_max_sum_k(nums, k):             # tries every window",
+            "    if k <= 0 or k > len(nums):",
+            "        return None",
+            "    return max(sum(nums[i:i + k]) for i in range(len(nums) - k + 1))",
             "",
             "@pytest.mark.parametrize('nums, k, want', [",
             "    ([2, -1, 3, 5, -2], 2, 8),        # normal",
@@ -533,7 +539,7 @@
             "        k = rng.randint(0, 9)",
             "        assert max_sum_k(nums, k) == slow_max_sum_k(nums, k)"
           ].join("\n"),
-          note: "All seven fixed cases passed, and the function agreed with the slow version, which tries every window, on 2,000 random lists (tested by running the same checks in plain Python 3.14, since pytest is not installed on the test machine). `parametrize` runs one test function once for each row of inputs. [[pytest-param]]" },
+          note: "All seven fixed cases passed, and the function agreed with the slow version, which tries every window, on 2,000 random lists (tested with pytest 9.2.0 on Python 3.14). `parametrize` runs one test function once for each row of inputs. [[pytest-param]]" },
         { title: "Edge cases to name",
           items: [
             "Empty input, one item, all items equal.",

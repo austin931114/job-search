@@ -376,6 +376,8 @@ window.INTERVIEW.db = { id: "db", roles: ["support"], topic: "databases", name: 
       u: "https://redis.io/docs/latest/commands/info/" },
     rd_types: { g: "Oracle, MongoDB, Redis and Snowflake", t: "Redis: which data type to use",
       u: "https://redis.io/docs/latest/develop/data-types/compare-data-types/" },
+    rd_lic: { g: "Oracle, MongoDB, Redis and Snowflake", t: "Redis: licenses",
+      u: "https://redis.io/legal/licenses/" },
     mg_atlasip: { g: "Oracle, MongoDB, Redis and Snowflake", t: "MongoDB Atlas: IP access list",
       u: "https://www.mongodb.com/docs/atlas/security/ip-access-list/" },
     mg_pa: { g: "Oracle, MongoDB, Redis and Snowflake", t: "MongoDB Atlas: Performance Advisor",

@@ -490,7 +490,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "Two positions that walk through a list or a text at the same time, so one pass does the work of a loop inside a loop.",
   "more": "Either one from each end that move toward each other (is it a palindrome?), or one in each of two sorted lists (merge them). Each step moves one pointer forward, so the whole is O(n).",
-  "ex": "Merging two sorted lists of a million numbers each: two pointers take two million steps. Putting them together and sorting takes about forty million.",
+  "ex": "Merging two sorted lists of a million numbers each: two pointers take two million steps. A general sort of both together takes about forty million comparisons.",
   "vs": "A sliding window is two pointers that both move the same way and keep a range between them.",
   "test": "Ask: is the input sorted, or can I sort it first? Then two pointers may work.",
   "see": [
@@ -616,7 +616,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "NALSD",
    "non-abstract large system design"
   ],
-  "short": "Google's name for a design round in which you must say how many machines, disks and network links your design needs.",
+  "short": "Google's name for designing a large system with real numbers: how many machines, disks and network links it needs. Google SRE interviews have a round by that name.",
   "more": "Its method asks in turn: is it possible, can we do better, is it feasible at this size, is it resilient, can we do better. The sums are said out loud, and each one should change the design.",
   "ex": "1 million log lines a second at 500 bytes is 500 MB a second, about 43 TB a day. That decides disks and machines before any tool is named.",
   "vs": "A design round without numbers stops at boxes and arrows.",
