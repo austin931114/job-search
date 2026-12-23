@@ -8,7 +8,7 @@
 - **Pay:** $59,418.63 - $101,011.68 Annually (Grade 119, FLSA Non-Exempt, FT Hourly W BN)
 - **Job Number:** 27-00991
 - **Opening (posted) date:** 12/16/2026
-- **Closing date:** Continuous
+- **Closing date:** Continuous when saved; the posting closed on 2026-12-21 at 8:20 AM Eastern (card review, 2026-12-23)
 - **Fetched:** 2026-12-18 with curl from the employer's governmentjobs.com print view (HTTP 200). Text below is the posting body as served, including the supplemental questionnaire.
 
 ---

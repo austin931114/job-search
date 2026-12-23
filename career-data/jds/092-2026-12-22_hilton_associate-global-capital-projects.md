@@ -8,7 +8,7 @@
 - **Pay:** $57,500 - $80,000, plus Hilton Annual Incentive (Bonus) Plan
 - **Clearance:** none mentioned
 - **Job ID:** 235031 (Oracle requisition)
-- **Posted:** 2026-12-22; posting ends 2027-01-22
+- **Posted:** 2026-12-22; posting ends at 1:00 AM Eastern on 2027-01-22 (06:00 UTC), so the last full day to apply is 2027-01-21
 - **Fetched:** 2026-12-22 from Oracle's public requisition data
 
 ---

@@ -11,7 +11,7 @@
 **Verification:** fetched with curl on 2026-12-18 (print view, HTTP 200, full posting and supplemental questionnaire). Saved as `jds/052-2026-12-18_loudoun-county_it-technician.md`.
 **Job number:** 27-00991 (Parks, Recreation and Community Services)
 **Location and commute:** PRCS, 742 Miller Drive SE, Leesburg, VA. Leesburg is in Northern Virginia (Hard Limit 1 passes). Roughly 15 miles from Aldie, about 25 to 30 minutes by car (my estimate). The duties (installing printers, card readers, laptops) mean on site.
-**Closing date:** none stated ("Continuous"; opened 12/16/2026). Open-until-filled postings can close without notice.
+**Closing date:** none stated ("Continuous"; opened 12/16/2026). Open-until-filled postings can close without notice. It closed on 2026-12-21 at 8:20 AM Eastern (card review, 2026-12-23).
 **Application access:** your governmentjobs.com profile is already complete from the Data Analyst application (041), so only the three supplemental questions and the certification are new.
 **PDF:** output/052-loudoun-it-technician-cv-yong-nan-chang-2026-12-18.pdf
 **Batch ID:** 052
@@ -98,4 +98,4 @@ High confidence: the employer's own NEOGOV site, job number 27-00991, opened 12/
 
 ## Machine Summary
 
-company: Loudoun County Government | role: IT Technician | score: 3.1 | decision: Consider | location: Leesburg, VA (on site) | pay: $59,418.63 - $101,011.68 | job number: 27-00991 | closes: Continuous | url: https://www.governmentjobs.com/careers/loudoun/jobs/5583384/it-technician
+company: Loudoun County Government | role: IT Technician | score: 3.1 | decision: Consider | location: Leesburg, VA (on site) | pay: $59,418.63 - $101,011.68 | job number: 27-00991 | closes: 2026-12-21 (was Continuous) | url: https://www.governmentjobs.com/careers/loudoun/jobs/5583384/it-technician

@@ -16,7 +16,7 @@
         "Use one real moment when you helped someone with a technical problem, and what they could do afterwards.",
         "Say what you did to check that you'd like the job: used the product, read a support team's handbook, talked to someone who does it.",
         "Don't talk development down. You're choosing something. You aren't running away.",
-        "You're not a strange case. Elastic's support director names developers who want more contact with people as one of the usual kinds of hire. [[i_sager]] Former developers at GitLab, MongoDB and Sonar describe the move. [[j_gldev j_mdb j_sonar]]"
+        "You're not a strange case. Elastic's support director names developers who want more contact with people as one of the usual kinds of hire. [[i_sager]] Former developers at GitLab and MongoDB describe the move. [[j_gldev j_mdb]]"
       ],
       q: "Your resume looks like a developer's. Why support?",
       a: "I understand why you ask, so let me be direct. The part of my work I like most is when something is broken, someone is waiting, and I find out why. In [your last role] I [one real example: who had the problem, what you found, what they could do afterwards]. I got more out of that than out of the feature I was building that week. In development I had days like that now and then. In support, it's the job. I know what I'd give up: I'd write less new code, and I'd answer some questions more than once. What I bring is that I can read the code and the logs myself, reproduce a bug, and hand your engineers a report they can use. To be sure, I [what you did: used your product, read how your support team works, talked to someone who does this]. So this isn't a stop on the way to something else.",
@@ -27,10 +27,10 @@
         { q: "Why DevOps or cloud work, then, and not support?", a: "The same frame works. Name the part of your past work that's already like it, give one real example, and say what you'd give up. For a data engineer that's often the pipelines you kept running, the failures you debugged at night, and the scripts that made a manual step go away. Then say which part you want more of: building the platform, or keeping it running." }
       ],
       deep: [
-        "What former developers say they like. At Sonar: learning something new with the next ticket, where the old job meant building one more similar service. At GitLab: following a problem through its twists, and becoming the expert for one part of the product. [[j_sonar j_gldev]]",
+        "What a former developer at GitLab says they like: following a problem through its twists, and becoming the expert for one part of the product. [[j_gldev]]",
         "A test to run on yourself: do you enjoy talking with people as much as digging into code, and finding a cause as much as building a feature?",
         "The old skills still count. The GitLab engineer built a browser extension that sorted the files from customers' tickets for the whole team. [[j_gldev]]",
-        "Read the other side as well. An engineer left AWS support after about 15 months. They'd expected interesting technical problems, and it felt closer to a service job. [[j_leo]] Know which part you'd find hard, and say it before they do."
+        "Read the other side as well. Support can feel closer to a service job than to solving interesting technical problems, and some people leave for that reason. Know which part you'd find hard, and say it before they do."
       ],
       basis: "frame",
       own: "Put in one real person and one real problem. This answer stands or falls with the example." },

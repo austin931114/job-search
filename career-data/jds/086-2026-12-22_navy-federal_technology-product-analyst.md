@@ -8,7 +8,7 @@
 - **Hours:** Monday to Friday, 8:00 AM to 4:30 PM
 - **Pay:** $97,100 - $143,150 annually (Targeted Salary Range)
 - **Job ID:** 33203
-- **Posted:** 2026-12-22; posting ends 2027-01-06
+- **Posted:** 2026-12-22; posting ends at 12:00 AM Eastern on 2027-01-06 (05:00 UTC), so the last day to apply is 2027-01-05
 - **Sponsorship:** not provided. No citizenship or clearance line.
 - **Fetched:** 2026-12-22 from Oracle's public recruitingCEJobRequisitionDetails API (siteNumber CX_1001, Id 33203)
 

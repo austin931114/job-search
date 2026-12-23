@@ -7,7 +7,7 @@
 - **Location:** McLean, VA, hybrid, corporate office
 - **Pay:** $67,500 - $95,000, plus Hilton Annual Incentive (Bonus) Plan
 - **Job ID:** 232177 (Oracle requisition)
-- **Posted:** 2026-12-10; posting end date 2027-01-31
+- **Posted:** 2026-12-10; posting ends at 12:00 AM Eastern on 2027-01-31 (05:00 UTC), so the last full day to apply is 2027-01-30
 - **Sponsorship:** not stated. No citizenship or clearance line.
 - **Fetched:** 2026-12-22 from Oracle's public requisition data (hcmRestApi recruitingCEJobRequisitionDetails, Id 232177, site CX_1)
 
