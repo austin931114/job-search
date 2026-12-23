@@ -15,11 +15,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "from": "pm-prep/data/guide-*.js#hiring",
     "sub": "What each employer says about its stages and how it scores answers, so you know what to practice. Read the row of the employer you are about to meet.",
     "summary": [
-      "Amazon and Google publish the most, and both ask for real examples and suggest the STAR form.",
-      "Google judges every candidate for a role on the same rubrics, with role-related, open-ended questions. Its careers pages name no attributes.",
+      "Amazon and Google publish the most; both ask for real examples in the STAR form.",
+      "Google judges every candidate for a job on the same rubrics, with role-related, open-ended questions. Its careers pages name no attributes.",
       "Amazon gives each loop interviewer different competencies to judge, based on its Leadership Principles.",
-      "Amazon program managers and TPMs both get a 60-minute phone screen with a senior leader, a writing assessment 2 days before the loop, and a loop of five 55-minute interviews.",
-      "Eaton lists five steps, from application to final selection. Micron and DataBank publish little for experienced hires: prepare the posting's skills and their values, and treat prep-site stage lists as reports only."
+      "Amazon program managers and TPMs both get a 60-minute phone screen with a senior leader, a writing assessment 2 days before the loop, and five 55-minute interviews.",
+      "Eaton lists five steps. Micron and DataBank publish little for experienced hires: prepare the posting's skills and their values, and treat prep-site stage lists as reports."
     ],
     "blocks": [
       {
@@ -1072,7 +1072,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "From an approved charter to a WBS, a logic network, the critical path and the ways to shorten it. More important for every job in this family.",
     "summary": [
       "The charter authorizes the project; the WBS breaks the approved scope into deliverables, and work outside the WBS is not part of the project.",
-      "The critical path is the longest path through the network. When the schedule has no date constraints, its activities have zero total float, so each day of delay on them moves the finish by a day. With an imposed finish date, the critical path is the path with the lowest total float, which can be negative.",
+      "The critical path is the longest path through the network. Without date constraints, its activities have zero total float: each day of delay on them moves the finish by a day.",
+      "With an imposed finish date, the critical path is the path with the lowest total float, which can be negative.",
       "Shortening the project means shortening the critical path: crashing adds resources and cost, fast-tracking overlaps work and adds risk.",
       "The baseline changes only through change control. Otherwise scope creeps in unseen and variance disappears."
     ],
@@ -1321,8 +1322,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "summary": [
       "Earned value compares three numbers: PV (budget for work scheduled), EV (budget for work done) and AC (cost of work done).",
       "SV = EV - PV and CV = EV - AC, and negative is unfavorable. SPI = EV / PV and CPI = EV / AC are the same comparisons as ratios.",
-      "EAC = BAC / CPI assumes the remaining work runs at today's cost efficiency. Cumulative CPI tends to give a best case; when the project is also behind schedule, CPI x SPI gives a higher EAC.",
-      "In PMI's terms, contingency reserve sits inside the baseline for identified risks, and management reserve sits outside it for unforeseen work within scope. GAO uses the labels the other way round.",
+      "EAC = BAC / CPI assumes today's cost efficiency continues. Cumulative CPI tends to give a best case; if the project is also behind schedule, CPI x SPI gives a higher EAC.",
+      "In PMI's terms, contingency reserve sits inside the baseline for identified risks, and management reserve outside it for unforeseen in-scope work. GAO uses the labels the other way round.",
       "A good KPI leads rather than lags, cannot be shifted by the people it measures, and suits the scale of the data."
     ],
     "blocks": [

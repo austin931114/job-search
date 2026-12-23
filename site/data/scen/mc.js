@@ -390,7 +390,7 @@ window.SCEN = (window.SCEN || []).concat([
       },
       {
         "t": "R1, because it has the highest probability times impact and no response yet.",
-        "why": "Correct. R1 scores 4 x 5 = 20, the highest, and it has no response. A high score with no plan is the first gap to close."
+        "why": "Correct. R1 scores 4 x 5 = 20, the highest, and it has no response. A high score with no plan is the first gap to close. The product only ranks risks on this scale; it is not a measured quantity."
       },
       {
         "t": "R4, because firmware problems are hard to predict.",

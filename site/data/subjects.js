@@ -62,7 +62,9 @@ window.SUBJECTS = [
     { id: 'rounds-revops', name: 'Sales, revenue and growth operations interviews, round by round', can: 'Know the rounds, the two kinds of take-home, and how to make a small live change in the walkthrough.',
       read: 'revops#loop revops#kinds revops#walkthrough revops#ownership', deeper: 'revops#leaveout', term: 'live-change' },
     { id: 'rounds-dc', name: 'Data center interviews', can: 'Know what planners and technicians are asked, and in which order.',
-      read: 'dcc-interview dct-hire' }
+      read: 'dcc-interview dct-hire' },
+    { id: 'rounds-it', name: 'County IT interviews: the application, the panel and the checks', can: 'Know how a county screens the application, runs the panel and checks references, and prepare for each.',
+      read: 'it-hire' }
   ] },
 
   { id: 'customer', name: 'Working with customers', list: [
@@ -164,7 +166,11 @@ window.SUBJECTS = [
     { id: 'linux-in', name: 'Get into an instance', can: 'Name four ways into an instance, and what each one needs.',
       read: 'linux#ways linux#pubkey linux#imds linux#distros', cases: 'linux#sc-timeout linux#sc-refused linux#sc-pubkey linux#sc-ssm linux#sc-locked network#nsc-3', topics: 'linux aws-core networking', find: '\\bSSH\\b|key pair|Session Manager|serial console|\\bIMDS|instance metadata|authorized_keys|Amazon Linux|Ubuntu' },
     { id: 'os', name: 'Operating system basics', can: 'Explain a process and a thread, virtual memory, and what is different on Windows.',
-      read: 'sup-osbasics', deeper: 'dct-cli devops#windows', also: 'web#code-cs', all: 'osbasics', rest: 'linuxnet' }
+      read: 'sup-osbasics', deeper: 'dct-cli devops#windows', also: 'web#code-cs', all: 'osbasics', rest: 'linuxnet' },
+    { id: 'it-desk', name: 'Windows accounts, PCs and the IT service desk', can: 'Say why a user cannot sign in, what you check when a PC will not start, and which ticket comes first.',
+      read: 'it-accounts it-pc it-tickets', deeper: 'it-m365', rest: 'itsupport' },
+    { id: 'it-analyst', name: 'Application analyst work: reports, audits, testing and records requests', can: 'Say how you test a change before release, what an account audit looks for, and how fast a records request must be answered.',
+      read: 'it-apps', q: 'its-16 its-17 its-18', term: 'test-environment otbi fast-formula foia' }
   ] },
 
   { id: 'web', name: 'Web, APIs and sign-in', list: [

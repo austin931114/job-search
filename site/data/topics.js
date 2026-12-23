@@ -301,6 +301,10 @@ window.TOPIC_LIST = [
     "name": "Operating system basics"
   },
   {
+    "id": "itsupport",
+    "name": "Windows, Active Directory and the IT service desk"
+  },
+  {
     "id": "customers",
     "name": "Working with customers"
   },

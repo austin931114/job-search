@@ -158,6 +158,20 @@ window.ROLES.push({
       "guide": "sup-osbasics"
     },
     {
+      "id": "itsupport",
+      "name": "Windows, Active Directory and the IT service desk",
+      "tier": "less",
+      "minutes": 150,
+      "guide": "it-accounts",
+      "guides": [
+        "it-hire",
+        "it-pc",
+        "it-m365",
+        "it-tickets",
+        "it-apps"
+      ]
+    },
+    {
       "id": "databases",
       "name": "Databases",
       "tier": "more",
@@ -896,6 +910,34 @@ window.ROLES.push({
       ]
     },
     {
+      "key": "itdesk",
+      "tier": "less",
+      "minutes": 150,
+      "name": "County IT jobs: accounts, PCs, tickets and the panel",
+      "why": "For IT Technician and IT Analyst jobs at counties: Active Directory came up in 8 sources and a panel with set questions in 7.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#it-hire"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=itsupport&imp=more&count=all&start=1"
+        ],
+        [
+          "Quiz, all",
+          "quiz.html?topics=itsupport&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=itsupport&brief=1"
+        ]
+      ],
+      "topics": [
+        "itsupport"
+      ]
+    },
+    {
       "key": "db",
       "tier": "more",
       "minutes": 90,
@@ -1214,7 +1256,7 @@ window.ROLES.push({
       "links": [
         [
           "Missed questions",
-          "quiz.html?topics=support,scripts,customers,osbasics,aitools,web,webbase,api,websec,spark,netdeep,hadoop,networking,linux,bigdata,databases,analytics,aiml,aws-core&mode=missed&count=all&start=1"
+          "quiz.html?topics=support,scripts,customers,osbasics,itsupport,aitools,web,webbase,api,websec,spark,netdeep,hadoop,networking,linux,bigdata,databases,analytics,aiml,aws-core&mode=missed&count=all&start=1"
         ]
       ],
       "topics": [
@@ -1222,6 +1264,7 @@ window.ROLES.push({
         "scripts",
         "customers",
         "osbasics",
+        "itsupport",
         "aitools",
         "web",
         "webbase",

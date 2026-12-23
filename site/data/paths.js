@@ -37,7 +37,7 @@ window.PATHS = {
   },
 
   groups: [
-    { name: 'Support and operations', jobs: ['aws-support', 'support', 'devops', 'dc-tech'] },
+    { name: 'Support and operations', jobs: ['aws-support', 'it-gov', 'support', 'devops', 'dc-tech'] },
     { name: 'Customers and solutions', jobs: ['solutions', 'fde', 'implementation', 'gtm'] },
     { name: 'Data, AI and software', jobs: ['analytics-eng', 'data-analyst', 'data-eng', 'data-sci', 'ai-eng', 'swe'] },
     { name: 'Business and projects', jobs: ['bizops', 'controls', 'pm', 'dc-capacity'] }
@@ -75,6 +75,18 @@ window.PATHS = {
           what: 'Expect two to four of these questions in every interview, and a follow-up question on every number. One person who was hired had been told to prepare 12 to 16 stories. The same story twice costs points.',
           more: [['stories', 'Start with the principle that you have no story for. For many people it is "Have Backbone; Disagree and Commit".'], 'why', ['ai-tools', 'All 48 open postings asked for AI in daily work. Have one true story ready.'], 'project', 'questions'], less: ['leader', 'offer', 'tests'],
           links: [['Amazon prompts and your stories', 'behavioral.html?employer=amazon']], review: ['support'] }
+      ] },
+
+    { id: 'it-gov', name: 'IT technician or IT analyst, as at a county', short: 'IT technician or analyst', role: 'support',
+      match: '\\bIT (technician|specialist|analyst)|desktop support|service desk|computer support|help ?desk|\\bIT support (technician|specialist)',
+      also: ['IT Technician', 'IT Analyst', 'Desktop Support Technician', 'IT Specialist'],
+      about: 'You support the staff of one organization: their accounts, PCs, printers and devices, or one business system such as an HR and payroll system.',
+      sure: 'From the hiring pages of Fairfax and Prince William counties, four county postings, and two candidate reviews read only as search summaries. No report gives the questions of these jobs. (Research notes 15 and 35)',
+      rounds: [
+        { id: 'apply', name: 'Application and supplemental questions', short: 'Application', time: 'before any call', what: 'HR scores the application and the supplemental answers, and credits an answer only when the work history backs it. Fairfax refers 10 to 15 applicants and interviews at least half plus one of them.', more: ['rounds-it'] },
+        { id: 'panel', name: 'Panel interview', short: 'Panel', time: 'about an hour', what: 'Usually a panel of three or more, with the same prepared questions for every candidate, scored against set answers. Two Prince William County reviews describe a panel of three, each asking about five questions, in about an hour.',
+          more: ['it-desk', 'stories', 'roleplay', 'why', ['it-analyst', 'More important if the job runs one business system, such as Oracle HCM.']], less: ['net-short', 'ip', 'dns', 'explain', 'angry', 'reply', 'os', 'sql', 'questions'] },
+        { id: 'test', name: 'Exercise, typing or skills test', short: 'Test', what: 'Possible, not certain. Fairfax may add an exercise, a written test or a performance test. Prince William gives a typing test only to people invited to interview.', more: ['it-desk'], less: ['tests'] }
       ] },
 
     { id: 'support', name: 'Support engineer at a software company', short: 'Software support', role: 'support',
@@ -116,11 +128,11 @@ window.PATHS = {
       match: 'data ?cent(er|re) (technician|operations tech)|break.?fix|hardware technician|server technician|field (service )?technician',
       also: ['Server Break-Fix Technician', 'Data Center Operations Technician'],
       about: 'You replace server parts, find hardware faults, and lay cables, safely and by the procedure.',
-      sure: 'From postings, the CompTIA exam lists and summaries of a few reports. No employer publishes what it asks. (Research note 15)',
+      sure: 'Counted in candidate reports read as search summaries (Amazon, Microsoft, Google, Equinix) and in Amazon postings in Virginia. No employer publishes its questions. (Research notes 15 and 35)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'], ask: ['Is there a practical test with real hardware?', 'Which shifts does the team work, and how often at night or on weekends?', 'Which rounds come next, and how long is each one?'] },
-        { id: 'tech', name: 'Interview: hardware and how you work', short: 'Technical', time: '45 to 60 minutes', what: 'The few reports describe about half technical questions and half questions about how you work. The level is that of a beginner: name the parts, read the lights and the log, and replace a part safely.',
-          more: ['hw', 'hw-diag', 'hw-safety', ['stories', 'Have one about safety, and one about following a procedure.']], less: ['dc-basics', 'dc-power', 'os', 'linux-short', 'net-tools', 'ip', 'reply'] },
+        { id: 'tech', name: 'Interview: hardware and how you work', short: 'Technical', time: '45 to 60 minutes', what: 'Candidate reports describe a troubleshooting scenario most often (8 to 10 of them), then behavioral questions, Linux and server parts. Amazon runs a first round of about an hour and then 3 or 4 interviews of 45 to 60 minutes, each on one area.',
+          more: ['hw', 'hw-diag', ['linux-short', 'Linux came up in 5 to 8 reports.'], 'hw-safety', ['stories', 'Have one about safety, and one about following a procedure.']], less: ['dc-basics', 'dc-power', 'os', 'net-tools', 'ip', 'reply'] },
         { id: 'final', kind: 'final', less: ['hw-safety'] }
       ] },
 
