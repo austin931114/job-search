@@ -32,6 +32,15 @@ The coordinator copied these points from the researchers' final replies, for the
 - Lattice: dropped its HRIS and payroll products; a tracker reports a 150-person layoff (November 2025).
 - Lone Wolf: new CEO (February 2026) and Chief Customer Officer (April 2026).
 
+## Added by the second round (cards #184, #186, #187 and the gap fills)
+
+- NICE (#184): NICE is reported to be selling Actimize, the unit the Product Solution Consultant job sits in; Brookfield was reported in exclusive talks at about $2 billion on 2026-09-23, and NICE gave no update on 2026-11-04. Card: nice-product-solution-consultant.md.
+- NICE (#184): on 2026-12-10 the SEC proposed a safe harbor for off-channel messages, with comments due 2027-02-12; useful in discovery talk and questions.
+- Evio (#186): no deadline on this posting; the associate posting reviews applications in the first week of January, so a reply in January 2027 is likely. The single Glassdoor report on the earlier Evio card is very likely for another company named EVIO.
+- Launchmetrics (#187): a talent pool posting; a Brand Insights Manager talent pool went up the same day and may fit the data side better. Launchmetrics is at 1 of 2 applications in 30 days.
+- Two 1point3acres posts were found (Fieldguide, a Staff AI Engineer onsite in late 2026; Nash, a backend engineer at "Nash AI" in late 2025). Their questions are visible only when signed in, so the owner would have to read them.
+- Machinify now has 2 software engineer reports (2022), 1 Blind thread (2025-12), 4 Performant reports and Machinify's "How we hire" page.
+
 ## Limits of the research
 
 - Glassdoor, Taro and 1point3acres blocked direct reading, so most candidate reports were read as search summaries.

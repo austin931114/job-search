@@ -33,7 +33,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:py-hash-lookup"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -65,7 +66,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:py-counter"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -97,7 +99,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:py-defaultdict"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -126,7 +129,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:py-deque"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "py-sort-stability",
@@ -155,7 +161,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:py-sort-stability"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "py-generator",
@@ -184,7 +193,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:py-generator"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "py-groupby",
@@ -216,7 +228,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:py-groupby"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -248,7 +261,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:py-mutable-default"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -277,7 +291,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:py-late-binding"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "py-shallow-copy",
@@ -306,7 +323,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:py-shallow-copy"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "py-csv-dictreader",
@@ -337,7 +357,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:py-csv-dictreader"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -370,7 +391,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:py-json-load"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -400,7 +422,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:py-aware-datetime"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "py-try-else-finally",
@@ -429,7 +454,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:py-try-else-finally"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "py-logging",
@@ -458,7 +486,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:py-logging"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "pytest-parametrize",
@@ -486,7 +517,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:pytest-parametrize"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "pytest-fixture",
@@ -514,7 +548,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:pytest-fixture"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "pandas-merge-validate",
@@ -547,7 +584,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:pandas-merge-validate"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -580,7 +618,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:pandas-groupby-agg"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -610,7 +649,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:pandas-nullable-int"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "pandas-copy-on-write",
@@ -639,7 +681,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:pandas-copy-on-write"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "py-gil",
@@ -669,7 +714,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:py-gil"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "pandas-merge-indicator",

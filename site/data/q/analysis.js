@@ -50,7 +50,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "bi-ae": "less",
-      "dc-capacity": "more"
+      "dc-capacity": "more",
+      "analyst": "less"
     },
     "q": "You need the total contracted kW for site \"IAD2\" where status is \"Active\". Site is in column B, status in D, kW in E. Which formula is correct?",
     "o": [

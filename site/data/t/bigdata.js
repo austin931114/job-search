@@ -527,7 +527,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "Too few shuffle partitions makes all tasks big; skew makes one task big.",
         "test": "Diagnose from the task distribution, then pick a fix: AQE skew join or a broadcast join."
       }
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "spark-partition",

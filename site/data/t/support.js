@@ -669,7 +669,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "Root cause analysis finds why the incident happened; the postmortem turns that and the response experience into tracked improvements.",
         "test": "Say mitigation comes first, then root cause, then a blameless review with owners for each action item."
       }
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "coe",

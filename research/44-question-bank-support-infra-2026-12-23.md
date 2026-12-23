@@ -1,6 +1,8 @@
-# 44. Support and infrastructure question bank: the site now answers 446 of 481 reported questions at the depth asked, up from 229, 2026-12-23
+# 44. Support and infrastructure question bank: the site now answers 449 of 481 reported questions at the depth asked, up from 229, 2026-12-23
 
-481 interview questions reported from 2024 to 2026 were each matched to the study site and scored. They cover 5 role groups: technical support engineers at software vendors other than Amazon, technical account managers (TAM), DevOps and platform engineers, site reliability engineers (SRE), and IT analysts and technicians. **Before today's fill the site had 229 Covered, 190 Shallow and 62 Missing. After it, the counts are 446 Covered, 21 Shallow and 14 Missing** ([counts][counts]). The most asked topic is **troubleshooting a broken system out loud, in 65 rows**, and all of them but 1 are now Covered. Of the 35 rows still open, the 2 largest groups are questions about a single employer's own product (11 rows: Salesforce Apex, Workday, Epic, Oracle CX sales and others) and harder or live coding (6 rows: writing a proxy and a load balancer, LeetCode medium to hard puzzles, timed tests). Amazon is covered in [research/43][r43] and is not repeated here.
+## 1. The short version
+
+481 interview questions reported from 2024 to 2026 were each matched to the study site and scored. They cover 5 role groups: technical support engineers at software vendors other than Amazon, technical account managers (TAM), DevOps and platform engineers, site reliability engineers (SRE), and IT analysts and technicians. **Before today's fill the site had 229 Covered, 190 Shallow and 62 Missing. After it, the counts are 449 Covered, 19 Shallow and 13 Missing** ([counts][counts]). The most asked topic is **troubleshooting a broken system out loud, in 65 rows**, and all of them are now Covered. Of the 32 rows still open, the 2 largest groups are questions about a single employer's own product (11 rows: Salesforce Apex, Workday, Epic, Oracle CX sales and others) and harder or live coding (6 rows: writing a proxy and a load balancer, LeetCode medium to hard puzzles, timed tests). Amazon is covered in [research/43][r43] and is not repeated here.
 
 **To study, you don't need this note. Open [the start page](../site/index.html)** and choose the job and the round. The ranked lists are in [Study these first](#8-study-these-first).
 
@@ -52,28 +54,28 @@ Rows by source type and role group ([counts][counts]):
 
 ## 3. Covered, Shallow and Missing, before and after
 
-**Overall: 229 Covered, 190 Shallow, 62 Missing before; 446 Covered, 21 Shallow, 14 Missing after.** C/S/M in the tables below means Covered, Shallow, Missing.
+**Overall: 229 Covered, 190 Shallow, 62 Missing before; 449 Covered, 19 Shallow, 13 Missing after.** C/S/M in the tables below means Covered, Shallow, Missing.
 
 By role group:
 
 | Role group | Rows | Before C/S/M | After C/S/M |
 |---|---|---|---|
-| TSE | 177 | 105/44/28 | 162/7/8 |
-| SRE | 116 | 36/63/17 | 108/4/4 |
+| TSE | 177 | 105/44/28 | 164/6/7 |
+| SRE | 116 | 36/63/17 | 109/3/4 |
 | DevOps and platform | 93 | 49/43/1 | 87/6/0 |
 | TAM | 48 | 20/18/10 | 45/2/1 |
 | IT | 47 | 19/22/6 | 44/2/1 |
 
-**SRE was the thinnest group before the fill**, with only 36 of 116 rows Covered. Its questions go down to system calls, signals and file descriptors, and to practical coding with follow-ups, and the site had the ideas but not that depth. TSE still has 7 Shallow and 8 Missing rows, because the product questions sit there.
+**SRE was the thinnest group before the fill**, with only 36 of 116 rows Covered. Its questions go down to system calls, signals and file descriptors, and to practical coding with follow-ups, and the site had the ideas but not that depth. TSE still has 6 Shallow and 7 Missing rows, because the product questions sit there.
 
 By area, the family each row was mapped in. The LINUX family holds the Linux rows (46, in [map-LINUX][m-linux]) and the coding and design rows (69, in [map-CODE][m-code]). DB and IT were mapped together in [map-ITDB][m-itdb].
 
 | Family | Rows | Before C/S/M | After C/S/M | Map |
 |---|---|---|---|---|
-| SUP (support craft, behavior, TAM) | 161 | 98/46/17 | 147/5/9 | [map-SUP][m-sup] |
+| SUP (support craft, behavior, TAM) | 161 | 98/46/17 | 148/5/8 | [map-SUP][m-sup] |
 | LINUX (Linux, coding, design) | 115 | 43/61/11 | 110/5/0 | [map-LINUX][m-linux], [map-CODE][m-code] |
-| DEVOPS | 86 | 39/37/10 | 80/5/1 | [map-DEVOPS][m-devops] |
-| NET | 61 | 25/27/9 | 54/3/4 | [map-NET][m-net] |
+| DEVOPS | 86 | 39/37/10 | 81/4/1 | [map-DEVOPS][m-devops] |
+| NET | 61 | 25/27/9 | 55/2/4 | [map-NET][m-net] |
 | DB | 34 | 17/10/7 | 32/2/0 | [map-ITDB][m-itdb] |
 | IT | 24 | 7/9/8 | 23/1/0 | [map-ITDB][m-itdb] |
 
@@ -82,7 +84,7 @@ By source type:
 | Source type | Rows | Before C/S/M | After C/S/M |
 |---|---|---|---|
 | Glassdoor | 158 | 88/48/22 | 146/5/7 |
-| Prep vendor | 113 | 57/39/17 | 108/3/2 |
+| Prep vendor | 113 | 57/39/17 | 111/1/1 |
 | Blog | 60 | 25/32/3 | 56/3/1 |
 | Other | 54 | 34/13/7 | 47/5/2 |
 | LeetCode Discuss | 36 | 3/23/10 | 31/3/2 |
@@ -99,7 +101,7 @@ A row can count under several topics, so the row counts below add up to more tha
 
 | # | Topic | Rows | Main role groups | Before C/S/M | After C/S/M | Status |
 |---|---|---|---|---|---|---|
-| 1 | Troubleshooting a broken system out loud | 65 | TSE 30, SRE 13, IT 12, DevOps 10 | 35/23/7 | 64/0/1 | Covered |
+| 1 | Troubleshooting a broken system out loud | 65 | TSE 30, SRE 13, IT 12, DevOps 10 | 35/23/7 | 65/0/0 | Covered |
 | 2 | Kubernetes: architecture and broken pods | 38 | DevOps 33, SRE 3, TSE 2 | 23/15/0 | 37/1/0 | Covered |
 | 3 | Linux commands, a slow server, a full disk | 38 | SRE 17, TSE 13, DevOps 8 | 21/15/2 | 38/0/0 | Covered |
 | 4 | Walk me through your resume, yourself, a project | 37 | TSE 14, DevOps 9, IT 6, SRE 5, TAM 3 | 32/4/1 | 37/0/0 | Covered |
@@ -108,16 +110,16 @@ A row can count under several topics, so the row counts below add up to more tha
 | 7 | Docker and CI/CD pipelines | 35 | DevOps 26, SRE 5, TSE 3, TAM 1 | 21/13/1 | 34/1/0 | Covered |
 | 8 | Behavioral stories: conflict, mistakes, hard projects | 33 | TAM 9, IT 8, TSE 7, SRE 6, DevOps 3 | 15/15/3 | 33/0/0 | Covered |
 | 9 | Algorithm puzzles (easy to medium) | 32 | SRE 22, DevOps 5, TSE 5 | 11/15/6 | 29/3/0 | 3 open |
-| 10 | Monitoring, SLOs and incidents | 29 | SRE 12, TAM 7, DevOps 4, IT 3, TSE 3 | 9/15/5 | 27/2/0 | 2 open |
+| 10 | Monitoring, SLOs and incidents | 29 | SRE 12, TAM 7, DevOps 4, IT 3, TSE 3 | 9/15/5 | 29/0/0 | Covered |
 | 11 | Windows, Active Directory, Microsoft 365, PCs | 29 | IT 18, TSE 9, TAM 2 | 8/12/9 | 28/1/0 | Covered |
 | 12 | Networking basics: DNS, TCP and UDP, the OSI layers, a URL | 28 | TSE 14, SRE 8, DevOps 4, IT 2 | 13/13/2 | 26/2/0 | 2 open |
 | 13 | Cloud services: AWS, Azure, GCP; Terraform | 28 | DevOps 23, TSE 3, TAM 2 | 12/13/3 | 24/3/1 | 4 open |
-| 14 | Infrastructure design and scale | 27 | SRE 14, DevOps 8, TSE 3, TAM 2 | 8/15/4 | 24/3/0 | 3 open |
+| 14 | Infrastructure design and scale | 27 | SRE 14, DevOps 8, TSE 3, TAM 2 | 8/15/4 | 25/2/0 | 2 open |
 | 15 | Network tools, load balancers and proxies | 26 | TSE 10, DevOps 5, IT 5, SRE 5, TAM 1 | 7/17/2 | 24/0/2 | 2 open |
 
 "DevOps" in this table means the DevOps and platform group.
 
-**1. Troubleshooting out loud.** Covered: 64 of 65. The 1 Missing row is TSEC-17, the common causes of a slow Mac, which no guide explains.
+**1. Troubleshooting out loud.** Covered: all 65. The last open row, TSEC-17 (the common causes of a slow Mac), was closed by a new block in `it-pc`, "A Mac that is slow".
 - **Where:** `support#r-method` ("How do you troubleshoot?" Your method, out loud, new) and `support#r-broken`. Then the Linux guide's scenarios (`linux#sc-cpu`, `linux#sc-full`). For IT, add `network#usernet` and the tables in `it-pc`.
 - **Follow-ups:** 2 to 4 steps, and in at least 2 reports the interviewer changed the facts midway ([q-sre][q-sre] 5.5). An older Google report kept asking "what else" until the candidate ran out ([q-tsec][q-tsec]). GitLab and Datadog run it live, on a real server or a broken Agent integration, and score the questions you ask ([q-tsea][q-tsea], [q-tsed][q-tsed]).
 
@@ -168,9 +170,9 @@ A row can count under several topics, so the row counts below add up to more tha
 - **Where:** `devops#sre-code` (Puzzle or script: what the SRE coding round asks), `devops#sre-patterns` (Ten puzzles for SRE screens), `devops#sre-wildcard`, tasks 8 to 15 in `labs/support/coding_tasks.py`, and quiz items lc-infra-01 to lc-infra-09.
 - **Follow-ups:** brute force, then optimize, then the complexity. A Google chain went from a wildcard match to generating every match, to 50 or more wildcards, then to running it in parallel at scale ([LeetCode][lc-gdub]). Bloomberg moved on to Python internals ([Bloomberg report][rw-bbg]).
 
-**10. Monitoring, SLOs and incidents.** Not Covered: 27 Covered, 2 Shallow.
-- SRE-94 asks you to design metrics ingestion and alerting at scale (Datadog, vendor). It was scored against `devops#design` and `devops#mlt` only. The new topic `devops#sre-metricsys` (Design metrics and alerting) was written for this kind of question, so scoring the row again may close it.
-- TSEA-38 asks for the first steps on a suspected account breach. The guide section `sup-websec` covers stolen sign-ins only at a general level.
+**10. Monitoring, SLOs and incidents.** Covered: all 29. 2 rows were closed after the first pass:
+- SRE-94 asks you to design metrics ingestion and alerting at scale (Datadog, vendor). It was first scored against `devops#design` and `devops#mlt` only, then scored again against the new topic `devops#sre-metricsys` (Design metrics and alerting), which answers it: pull or push, the number of series, a dead source against a quiet one, grouped alerts, and alerting that stays up.
+- TSEA-38 asks for the first steps on a suspected account breach. The `sup-websec` card "Guessed and stolen sign-ins" now gives them in order, and says that support does not decide on its own whether it is a breach.
 - **Where:** `incident#inc-lead`, `incident#inc-sev`, `incident#inc-escalate`, `incident#inc-review`, `devops#slo`, `devops#alert`, `devops#signals`, `devops#mlt`, `devops#sre-metricsys`.
 - **Follow-ups:** a Bloomberg chain asked whether the site is down for everyone or only you, how you tell stakeholders, what alerting exists and who you bring in (SRE-72). Datadog's on-call round walks through a real past incident decision by decision (SRE-96). Datadog also asked how to tell a missing metric from a late one (SRE-95). **No 2024 to 2026 report named error budgets** ([q-sre][q-sre] 5.7).
 
@@ -189,10 +191,9 @@ A row can count under several topics, so the row counts below add up to more tha
 - **Where:** `devops#azure`, `devops#azvm` (An Azure VM: create it, and get in when Remote Desktop fails, new), `devops#state`, `devops#apply`, `network#peer`, `network#subnet`, `network#eip`, and the guide section `sup-core`.
 - **Follow-ups:** the deepest DevOps chain in the bank is 5 levels of AWS networking (DEV-13 to DEV-16). The follow-ups go into VPC networking, meaning subnets, routes and gateways, rather than into service trivia ([q-dev][q-dev], an inference there). Terraform follow-ups aim at state: how it works and how a team shares it (DEV-35).
 
-**14. Infrastructure design and scale.** Not Covered: 24 Covered, 3 Shallow:
+**14. Infrastructure design and scale.** Not Covered: 25 Covered, 2 Shallow:
 - DEV-67: a self-scaling Kubernetes platform, CoreWeave. `devops#scale` gives the building blocks, but no worked design for this prompt.
 - SRE-93: low-level design patterns such as Factory, Media.net. Not written, because no primary source was checked for it.
-- SRE-94: metrics ingestion at scale, Datadog (see topic 10).
 
 - **Where:** the subject `design-infra`; `devops#sre-nalsd` (Design with numbers), `devops#sre-metricsys`, `devops#sre-logpipe`, `devops#sre-fleet` (Roll a change across a fleet: the kernel upgrade), `devops#sre-kv`, `devops#design`, `devops#scale`, `design#numbers`.
 - **Follow-ups:** most reports give the prompt and 1 to 2 follow-ups at most ([q-sre][q-sre] 5.4). Google's published method asks in turn whether the design is possible, can be better, is feasible at scale and is resilient, and it expects real machine counts ([SRE Workbook][nalsd]).
@@ -205,7 +206,7 @@ Just below the top 15:
 - Rank 16: IP, subnets, routing, VPN, DHCP and Wi-Fi, 25 rows; 23/2/0 after.
 - Rank 17: Linux internals and processes, 22 rows; 22/0/0 after, up from 3 Covered.
 - Rank 18: SQL and database troubleshooting, 22 rows, 20 of them TSE; 22/0/0 after.
-- Rank 19: security and sign-in, 21 rows; 18/2/1 after.
+- Rank 19: security and sign-in, 21 rows; 19/1/1 after.
 - Rank 21: TAM account work, 16 rows; 16/0/0 after, up from 3 Covered.
 
 ## 5. What was added to the site
@@ -220,6 +221,7 @@ Each area's map lists every edit. The counts:
 | DevOps ([map-DEVOPS][m-devops]) | 78 in 33 topics (53, then 25 more in a second pass) | 4: azvm, ddagent, newrelic, splunk | none | 7 | 7 | 53 sources, new source group "Datadog, New Relic and Splunk" |
 | IT and databases ([map-ITDB][m-itdb]) | 23, plus 5 `deep`, in 9 chains | 3: redis, mongo, cap | 5 new IT guide blocks, 4 extended | 23 (its-19 to its-30, db-70 to db-78, sup-sql-01, sup-sql-02) | 23 | 16 database sources |
 | Networking ([map-NET][m-net]) | 126 in 43 chains (99, then 27 more in a second pass) | 1: usernet | 2 scenarios (nsc-51, nsc-52) | 12 | 3 | 22 network and 2 web sources |
+| Later pass: rows handed over, and 2 more closed ([map-HANDED][m-handed]) | 8 (4 on `linux#kernel`, 2 on `linux#lvm`, 2 on `linux#fstab`), plus 2 `deep` items | 1: kernel | 2 Check yourself items; 4 guide blocks and 4 bullets in `it-pc`, `it-accounts`, `sup-osbasics` and `sup-websec` | 12 (lin-82 to lin-85, os-31 to os-34, its-31 to its-34) | 6 | 9 Linux sources; 4 network facts checked |
 
 The incident guide's chains also got rows: `inc-lead` 4, `inc-sev` 1, `inc-escalate` 1, `inc-review` 1. The TAM loop table in `support#a-role` compares 6 employers: Microsoft CSAM, Google TAM, Datadog, Elastic, MongoDB and GitLab.
 
@@ -406,7 +408,7 @@ Source types ([counts][counts]):
 | Source type | Rows | What it is | After C/S/M |
 |---|---|---|---|
 | Glassdoor | 158 | Candidate reviews, mostly seen as search snippets | 146/5/7 |
-| Prep vendor | 113 | Prepfully, MeetAssist, hackajob, techinterview.org, Dataford and similar; often undated or with relative dates | 108/3/2 |
+| Prep vendor | 113 | Prepfully, MeetAssist, hackajob, techinterview.org, Dataford and similar; often undated or with relative dates | 111/1/1 |
 | Blog | 60 | Candidate blogs, among them Reliability Whisperer (SRE) and 2 DevOps blogs that name no employer | 56/3/1 |
 | Other | 54 | AmbitionBox, Taro, Levels.fyi, forum posts | 47/5/2 |
 | LeetCode Discuss | 36 | First-hand SRE, production engineer and platform engineer reports | 31/3/2 |

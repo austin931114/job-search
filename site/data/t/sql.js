@@ -26,7 +26,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst-prep:coalesce"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "analyst": "more"
     }
   },
   {
@@ -148,7 +149,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "analyst": "more"
     }
   },
   {
@@ -301,7 +303,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       }
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     }
   },
   {
@@ -374,7 +377,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "analyst": "more"
     }
   },
   {
@@ -419,7 +423,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "imp": {
       "support": "less",
       "bi-ae": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "analyst": "more"
     },
     "from": [
       "solutions-prep:window-function",
@@ -512,7 +517,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "analyst": "more"
     }
   },
   {
@@ -558,7 +564,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       }
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     }
   },
   {
@@ -1048,7 +1055,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "analyst": "less"
     }
   },
   {

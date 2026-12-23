@@ -254,7 +254,8 @@ window.SCEN = (window.SCEN || []).concat([
       "analyst-prep:r01"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     }
   },
   {
@@ -296,7 +297,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://scrumguides.org/scrum-guide.html",
     "from": [
       "analyst-prep:r02"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "sol-r01",

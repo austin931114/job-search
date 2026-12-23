@@ -32,7 +32,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     },
     "from": [
       "data-ai-prep:batch-vs-streaming"
@@ -72,7 +73,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:spark-lazy-evaluation"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "less"
     }
   },
   {
@@ -127,7 +129,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       }
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "less"
     }
   },
   {
@@ -164,7 +167,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:spark-stage"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "less"
     }
   },
   {
@@ -198,7 +202,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:spark-shuffle-partitions"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "less"
     }
   },
   {
@@ -247,7 +252,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       }
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "less"
     }
   },
   {
@@ -297,7 +303,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       }
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "less"
     }
   },
   {
@@ -348,7 +355,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       }
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "less"
     }
   },
   {
@@ -379,7 +387,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:spark-coalesce"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "pandas-udf",
@@ -417,7 +428,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:pandas-udf"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -451,7 +463,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:structured-streaming"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "streaming-trigger",
@@ -484,7 +499,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:streaming-trigger"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "streaming-output-mode",
@@ -516,7 +534,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:streaming-output-mode"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "stream-watermark",
@@ -554,7 +575,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "support": "less",
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -591,7 +613,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:streaming-checkpoint"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -625,7 +648,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     },
     "from": [
       "data-ai-prep:exactly-once-semantics"
@@ -666,7 +690,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:kafka-partition"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -701,7 +726,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:kafka-offset-commit"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "kafka-consumer-group",
@@ -736,7 +764,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:kafka-consumer-group"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -771,7 +800,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:kafka-consumer-lag"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -803,7 +833,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:kafka-acks"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "idempotent-producer",
@@ -832,7 +865,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:idempotent-producer"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "kafka-transactions",
@@ -863,7 +899,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:kafka-transactions"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "kafka-log-compaction",
@@ -895,7 +934,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:kafka-log-compaction"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "kraft",
@@ -925,7 +967,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:kraft"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "event-time",
@@ -956,7 +1001,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:event-time"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "flink-window",
@@ -991,7 +1039,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:flink-window"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "flink-savepoint",
@@ -1022,7 +1073,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:flink-savepoint"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "kinesis-shard",
@@ -1053,6 +1107,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:kinesis-shard"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   }
 ]);

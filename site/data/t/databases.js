@@ -200,7 +200,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "A UNION stacks rows; a join puts columns side by side.",
         "test": "Check row counts before and after every join."
       }
-    ]
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   },
   {
     "id": "sql-null",
@@ -255,7 +258,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "ex": "`SELECT count(*) FROM users WHERE email = NULL` returns 0 every time. `WHERE email IS NULL` returns the 1500 users with no email.",
         "test": "Say that NULL makes comparisons unknown, which is why `NOT IN` against a list with a NULL returns no rows. Mention `COUNT(col)` skips NULLs."
       }
-    ]
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   },
   {
     "id": "sql-where",

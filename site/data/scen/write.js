@@ -477,7 +477,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.freddiemac.com/fmac-resources/research/pdf/general_user_guide_july_2026.pdf",
     "from": [
       "analyst-prep:w01"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "ana-w02",
@@ -528,7 +531,8 @@ window.SCEN = (window.SCEN || []).concat([
       "analyst-prep:w02"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "analyst": "more"
     }
   },
   {

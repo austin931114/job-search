@@ -54,7 +54,8 @@ window.SCEN = (window.SCEN || []).concat([
       "analyst-prep:q01"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     }
   },
   {
@@ -106,7 +107,8 @@ window.SCEN = (window.SCEN || []).concat([
       "analyst-prep:q02"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     }
   },
   {
@@ -154,7 +156,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/tutorial-window.html",
     "from": [
       "analyst-prep:q03"
-    ]
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   },
   {
     "id": "ana-q04",
@@ -204,7 +209,8 @@ window.SCEN = (window.SCEN || []).concat([
       "analyst-prep:q04"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "less"
     }
   },
   {
@@ -251,7 +257,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/functions-window.html",
     "from": [
       "analyst-prep:q05"
-    ]
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   },
   {
     "id": "ana-q06",
@@ -298,7 +307,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/tutorial-join.html",
     "from": [
       "analyst-prep:q06"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "dai-sql-s01",

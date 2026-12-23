@@ -35,7 +35,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "more"
     },
     "from": [
       "data-ai-prep:llm-token",
@@ -94,7 +95,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "ex": "A team pastes a 900-page manual into every prompt. Bedrock returns `ValidationException` with the message \"Input is too long for requested model\". Retrieving only the relevant chunks fixes it.",
         "test": "Over the context window, the request is rejected with `ValidationException`, and retrying never helps. Fix it with chunking and retrieval, or by summarizing first."
       }
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "system-prompt",
@@ -124,7 +128,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:system-prompt"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "structured-outputs",
@@ -154,7 +161,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:structured-outputs"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "prompt-caching",
@@ -185,7 +195,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     },
     "from": [
       "data-ai-prep:prompt-caching"
@@ -226,7 +237,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     },
     "from": [
       "data-ai-prep:rag-chunking",
@@ -272,7 +284,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:bm25"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "hybrid-search",
@@ -304,7 +319,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     },
     "from": [
       "data-ai-prep:hybrid-search"
@@ -337,7 +353,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:rrf"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "semantic-ranker",
@@ -367,7 +386,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:semantic-ranker"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "security-trimming",
@@ -397,7 +419,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:security-trimming"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "tool-use",
@@ -433,7 +458,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:tool-use"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -472,7 +498,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "support": "less",
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -503,7 +530,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:parallel-tool-calls"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "indirect-prompt-injection",
@@ -540,7 +570,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:indirect-prompt-injection"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -573,7 +604,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:prompt-shields"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "foundry-guardrails",
@@ -603,7 +637,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:foundry-guardrails"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "human-approval",
@@ -640,7 +677,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:human-approval"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -677,7 +715,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "support": "less",
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -717,7 +756,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "support": "less",
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -752,7 +792,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:llm-as-judge"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "groundedness-evaluator",
@@ -782,7 +825,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:groundedness-evaluator"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "retrieval-evaluator",
@@ -812,7 +858,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:retrieval-evaluator"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "continuous-evaluation",
@@ -843,7 +892,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:continuous-evaluation"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "agent-tracing",
@@ -872,7 +924,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:agent-tracing"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "microsoft-foundry",
@@ -902,7 +957,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:microsoft-foundry"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "foundry-project",
@@ -931,7 +989,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:foundry-project"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "foundry-agent-service",
@@ -962,7 +1023,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:foundry-agent-service"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "foundry-deployment-type",
@@ -994,7 +1058,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:foundry-deployment-type"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "tpm-quota",
@@ -1026,7 +1093,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:tpm-quota"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "keyless-auth",
@@ -1056,7 +1126,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:keyless-auth"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "message-batches",

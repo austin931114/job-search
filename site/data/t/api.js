@@ -1133,5 +1133,201 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "support-reports:saml-metadata"
     ]
+  },
+  {
+    "id": "client-key",
+    "term": "Client key",
+    "full": "Called a publishable key at Stripe",
+    "topic": "api",
+    "match": [
+      "client key",
+      "client keys",
+      "publishable key",
+      "publishable keys"
+    ],
+    "short": "A public key that sits in the web page or the app and only lets it load the payment provider's form.",
+    "more": "It is public by design. At Adyen it starts with `test_` or `live_`, renders the secure card fields of Drop-in and Components, and is not used for API requests. Adyen accepts it only from the website addresses (origins) you allow, and those must use HTTPS in live.",
+    "ex": "The checkout page loads the payment form with the client key, and the server then creates the payment with the secret API key.",
+    "vs": "A secret API key stays on the server and can change the account. An HMAC key checks webhooks.",
+    "test": "Asked which key may go in the page, say: only the client key, limited to the sites you allow.",
+    "see": [
+      "api-key",
+      "hmac-key"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "from": [
+      "solutions-gtm-2026-12-23:client-key"
+    ]
+  },
+  {
+    "id": "hmac-key",
+    "term": "HMAC key",
+    "full": "Hash-based message authentication code key; Stripe calls it the webhook signing secret",
+    "topic": "api",
+    "match": [
+      "HMAC key",
+      "HMAC keys",
+      "webhook signing secret"
+    ],
+    "short": "A shared secret that your server uses to check that a webhook came from the provider and was not changed on the way.",
+    "more": "The provider signs each webhook with HMAC-SHA256 using the key, and your server computes the same signature and compares. Adyen makes one HMAC key per webhook endpoint; during a change of key, accept the previous key for a while. The key cannot call the API.",
+    "ex": "A fake \"payment authorized\" webhook fails the HMAC check, so the order is not shipped.",
+    "vs": "An API key proves who is calling the provider. An HMAC key proves who is calling you.",
+    "test": "Say where the signature is computed: over the exact data the provider names, such as Stripe's timestamp plus the raw body, before any JSON parsing.",
+    "see": [
+      "webhook-signature",
+      "webhook",
+      "client-key"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "from": [
+      "solutions-gtm-2026-12-23:hmac-key"
+    ]
+  },
+  {
+    "id": "authn-authz",
+    "term": "Authentication and authorization",
+    "full": "Often shortened to AuthN and AuthZ",
+    "topic": "api",
+    "match": [
+      "authentication and authorization",
+      "authentication versus authorization",
+      "AuthN",
+      "AuthZ"
+    ],
+    "short": "Authentication proves that you are who you say you are. Authorization grants a caller who has proved it permission to do something.",
+    "more": "Microsoft's identity docs map OpenID Connect, and SAML in many enterprise apps, to authentication, and OAuth 2.0 to authorization. A failed authentication gives 401. A caller who is known but not allowed gets 403.",
+    "ex": "The user signs in with the company's identity provider (authentication). The product's role Approver lets them approve invoices (authorization).",
+    "vs": "SCIM is neither: it creates and removes the accounts that both depend on.",
+    "test": "Give one sentence for each word, then one example of each failing: 401 for a bad token, 403 for a missing role.",
+    "see": [
+      "oidc",
+      "oauth-2",
+      "saml",
+      "scim"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "from": [
+      "solutions-gtm-2026-12-23:authn-authz"
+    ]
+  },
+  {
+    "id": "ldap",
+    "term": "LDAP",
+    "full": "Lightweight Directory Access Protocol",
+    "topic": "api",
+    "match": [
+      "LDAP",
+      "LDAPS",
+      "LDAP bind",
+      "LDAP signing"
+    ],
+    "short": "The protocol that programs use to read and write a directory such as Active Directory.",
+    "more": "A program first binds, signing in to the directory, often with a name and password, then searches from a base with a scope and a filter. A wrong name or password gives result code 49. LDAPS runs it over TLS on port 636, or 3269 for the global catalog. A domain that requires LDAP signing rejects simple binds on a plain connection to port 389.",
+    "ex": "An on-premises app binds as a service account and searches `OU=Staff,DC=example,DC=com` for `(mail=pat@example.com)`.",
+    "vs": "SAML and OpenID Connect sign people in to cloud apps through an identity provider. LDAP talks to the directory itself.",
+    "test": "Name the two steps, bind and search, and the usual faults: a wrong password, a wrong base, or a certificate the app does not trust.",
+    "see": [
+      "active-directory",
+      "entra-id",
+      "group-claim"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "from": [
+      "solutions-gtm-2026-12-23:ldap"
+    ]
+  },
+  {
+    "id": "group-claim",
+    "term": "Group claim",
+    "topic": "api",
+    "match": [
+      "group claim",
+      "group claims",
+      "groups claim"
+    ],
+    "short": "The list of a user's groups that the identity provider puts in the SAML assertion or the token, so the product can map groups to roles.",
+    "more": "Microsoft Entra ID sends at most 150 groups in a SAML assertion and 200 in a JWT, nested groups included. Above the limit it leaves the groups out entirely. Send only the groups assigned to the app, or use app roles, which Microsoft recommends for new apps.",
+    "ex": "The group Finance-Approvers in the assertion becomes the role Approver in the product.",
+    "vs": "SCIM can also send groups, ahead of sign-in. A group claim arrives with each sign-in.",
+    "test": "Asked why a few users land with no role, name the group limit first.",
+    "see": [
+      "saml-assertion",
+      "jwt",
+      "ldap"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "from": [
+      "solutions-gtm-2026-12-23:group-claim"
+    ]
+  },
+  {
+    "id": "content-negotiation",
+    "term": "Content negotiation",
+    "topic": "api",
+    "match": [
+      "content negotiation",
+      "406 Not Acceptable"
+    ],
+    "short": "The server picks a format the client can read, from the client's `Accept` header, and names its choice in `Content-Type`.",
+    "more": "Weights such as `application/xml;q=0.9` rank the choices, and `*/*` means any format. When nothing matches, the server may answer 406 Not Acceptable, or send its default format, which MDN says is sometimes the better choice.",
+    "ex": "`Accept: application/xml` gets XML with `Content-Type: application/xml`. `Accept: text/csv` gets 406 from a server that has only JSON and XML.",
+    "vs": "415 Unsupported Media Type is about the body the client sent. 406 is about the reply it wants.",
+    "test": "In a live task, say that a simple check ignores the weights, or parse them if asked.",
+    "see": [
+      "content-type"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "from": [
+      "solutions-gtm-2026-12-23:content-negotiation"
+    ]
   }
 ]);

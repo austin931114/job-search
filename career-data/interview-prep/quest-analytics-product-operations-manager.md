@@ -41,7 +41,7 @@ Typical: six printed steps; reports for other Quest roles run from about 3 weeks
 ### Recruiter video interview (More important)
 - What they probe: fit and logistics. Reported (Data Engineer, 2019, older): a senior technical recruiter call; depth not described ([16]) [candidate reports only].
 - Likely questions [inferred from JD]: your healthcare background; whether you accept the in-person requirement; pay (not posted: "Competitive salary and success sharing bonus") ([1]).
-- Your angle: ask the travel questions here; give the same answers as on the form ([3]).
+- Your angle: ask the travel questions here. Pay is not posted, so ask for the range before you name a number (see `hire-pay`). On healthcare, say plainly what you have done and what you have learned for this interview.
 
 ### Hiring manager video interview (More important)
 - Reported (Data Engineer, 2019, older): the future manager talked about the business model and tools ([16]) [candidate reports only].

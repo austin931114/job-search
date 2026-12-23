@@ -165,7 +165,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "Partitioning in a lake decides which files to read; distribution decides where rows live for joins.",
         "test": "Explain choosing KEY on the join column for two large joined tables."
       }
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "redshift-sort-key",
@@ -611,7 +614,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "BigQuery on-demand pricing also bills by bytes read.",
         "test": "Name the three levers: partitions, columnar format, compression."
       }
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "athena-data-scanned",
@@ -1027,7 +1033,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "Avro is row-based and suits streaming and write-heavy transport.",
         "test": "Explain column pruning and predicate pushdown, and why tiny Parquet files lose the benefit."
       }
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "data-compression",
@@ -1215,7 +1224,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "The catalog holds metadata only; the data stays in S3.",
         "test": "Fix wrongly merged tables with one Include path per table root."
       }
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "glue-job-bookmark",
@@ -1348,7 +1360,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "An OutOfMemoryError in a task is an executor problem; more driver memory does not fix it.",
         "test": "Know where an OutOfMemoryError happened, driver or executor, before you pick a fix."
       }
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "table-schema",
@@ -1632,7 +1647,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "Kafka reports lag in records; Kinesis iterator age reports it in time.",
         "test": "Alarm on the Maximum statistic of iterator age."
       }
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "kinesis-retention",

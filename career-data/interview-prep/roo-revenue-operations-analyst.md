@@ -42,7 +42,7 @@ The posting asks for "Clear, concise writing" and requirements for automations, 
 ### HR or recruiter screen (More important)
 - What they probe: preparation. A New York candidate warned the recruiter discussion is thorough; a January 2026 candidate had recruiter questions first, then a hiring manager round; depth not described (as of 2026-12-23; [13]) [candidate reports only].
 - Likely questions [inferred from JD]: why Roo and veterinary care; your CRM experience (the form asked for ratings); remote and the area pay tier.
-- Your angle: know the four stages and the five values, and give the same answers as on the form ([3]).
+- Your angle: know the four stages and the five values. Ask which pay tier applies to you, and give a number inside the posted range for that tier (see `hire-pay`). On CRM depth, say plainly what you have and have not administered.
 
 ### Hiring manager (More important)
 - Reported: a mix of technical questions with the hiring manager, with the other interviews more behavioral (San Francisco, undated); follow-ups not described ([13]) [candidate reports only].

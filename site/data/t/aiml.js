@@ -1272,7 +1272,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "Structured Outputs: temperature changes randomness, Structured Outputs enforces a format.",
         "test": "State that temperature 0 is not deterministic, so tests must tolerate variation or grade meaning, not exact text."
       }
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "top-p",
@@ -1338,7 +1341,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "more"
     },
     "from": [
       "aws-support-prep:embedding",
@@ -1449,7 +1453,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     },
     "from": [
       "aws-support-prep:rag",
@@ -1512,7 +1517,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "RAG: supplies fresh facts at query time without changing the model. Prompting: cheapest, try it first.",
         "test": "Choose RAG for changing facts and fine-tuning for consistent behavior or format."
       }
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "hallucination",
@@ -1560,7 +1568,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "A retrieval miss: the right document was never found. A hallucination can happen even when the right context was retrieved.",
         "test": "Name two mitigations and say you measure it with a groundedness evaluator."
       }
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "grounding",

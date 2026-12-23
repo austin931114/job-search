@@ -185,8 +185,10 @@
         "Prepare one honest mistake with data, and what you changed afterwards."
       ],
       next: [
-        { q: "\"What would you do in your first month?\"", a: "Learn how the numbers are made: the CRM, the reports, the jobs that run at night. Fix one small thing that people complain about." },
-        { q: "\"How do you decide when to escalate?\"", a: "When the change is large, hard to undo, or touches money or customers, and the owner hasn't agreed. Otherwise I decide and tell people." }
+        { q: "\"Was there another way to handle it?\"", a: "Yes: name one or two real options, such as running it as asked with a backup, or doing only the safe part, and why you chose yours: the risk, the time, or what the owner needed." },
+        { q: "\"How do you decide when to escalate?\"", a: "When the change is large, hard to undo, or touches money or customers, and the owner hasn't agreed. Otherwise I decide and tell people." },
+        { q: "\"And if the owner says to run it anyway?\"", a: "Put the risk and the numbers in writing once, and ask for the decision in writing. If it is theirs to make, run it the safest way: a backup, a dry run and a small first batch." },
+        { q: "\"What would you do in your first month?\"", a: "Learn how the numbers are made: the CRM, the reports, the jobs that run at night. Fix one small thing that people complain about." }
       ],
       q: "\"Tell me about a time you stopped a change that would have hurt the data.\"",
       a: "At [company], a [team or person] asked me to [the change, such as reassigning all accounts in a region] before [a deadline]. Before running it, I [the check you did, such as a dry run or a count] and saw that [what was wrong, such as 400 accounts that belonged to customers with signed contracts]. Running it as asked would have [the harm: wrong owners, lost history, a bad report to leaders]. I told [the person] what I found, with the numbers, and offered [a safer version: only the new accounts, or a list to review first]. We agreed to [what you did], and I [backed up the data, ran it in small steps, checked the result]. The result was [a number: accounts moved correctly, zero complaints]. Since then I [what you changed: always run a dry run first, or added a check to the script].",
@@ -216,7 +218,8 @@
       more: [
         "**Separate what the source says from what the model added.** A guide on GTM case interviews rewards exactly this, and in another exercise marks down accuracy measured against labels written after reading the output. [[gtmsearch]]",
         "**A/B tests of prompts** need clean test and control environments, as Kin's posting puts it. [[kin_job]] Split the cases at random, decide the measure before you look, and run both versions on the same kind of cases.",
-        "**Leidos** speaks of \"approved AI tools\" and \"responsible AI adoption\". [[leidos_job]] Ask which tools are approved, and keep customer and contract data out of the others."
+        "**Leidos** speaks of \"approved AI tools\" and \"responsible AI adoption\". [[leidos_job]] Ask which tools are approved, and keep customer and contract data out of the others.",
+        "**An AI process, taken to market.** One GTM engineer report (December 2025) asked which process you would change with AI, and how you would take it to market. [[qb4_g_activecampaign]] Answer in two halves. The process: one with high volume and a clear cost, who checks the output, and a small pilot with one number, such as minutes per case or the error rate. The market: who buys it, the message in one sentence, the price, and how you would measure use after launch."
       ],
       breaks: [
         "Letting an agent write to the CRM before a person has checked a sample.",
@@ -231,7 +234,8 @@
       ],
       next: [
         { q: "\"What would make you trust the agent enough to let it write to the CRM?\"", a: "A score on held-out cases above a bar we agreed on, a review queue for unsure cases, a dry run, and a way to undo its writes." },
-        { q: "\"How do you test a new prompt against the old one?\"", a: "Same cases, split at random, one measure decided in advance, enough cases to tell a real difference from luck." }
+        { q: "\"How do you test a new prompt against the old one?\"", a: "Same cases, split at random, one measure decided in advance, enough cases to tell a real difference from luck." },
+        { q: "\"And when the provider changes or retires the model?\"", a: "Run the same held-out cases on the new model before switching, compare accuracy, cost and speed, move a small share of the work first, and keep the old results to compare with." }
       ],
       q: "\"How do you check the work of an AI agent before it changes our CRM?\"",
       a: "I start before the agent does anything, with a short spec: the task, the inputs, the rules, and what a correct result looks like. Then I write test cases whose answers I know, and I keep some aside that the agent never sees while I build. I let it work one step at a time, and I read each result before the next step. I don't let it write to the CRM directly. It produces a list of proposed changes first, as a dry run. I check that list against my test cases, look at a random sample by hand, and count how many it got right on the cases it never saw. Anything it isn't sure about goes to a review list for a person. Only then do I apply the changes, in a small batch first, with a backup so I can undo them. And I report the result with the number of cases behind it, not just \"it works\".",

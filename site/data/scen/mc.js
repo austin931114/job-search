@@ -543,7 +543,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.freddiemac.com/fmac-resources/research/pdf/general_user_guide_july_2026.pdf",
     "from": [
       "analyst-prep:m01"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "ana-m02",
@@ -585,7 +588,8 @@ window.SCEN = (window.SCEN || []).concat([
       "analyst-prep:m02"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "analyst": "more"
     }
   },
   {
@@ -643,7 +647,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce",
     "from": [
       "analyst-prep:m03"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "ana-m04",
@@ -718,7 +725,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm",
     "from": [
       "analyst-prep:m04"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "ana-m05",
@@ -757,7 +767,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www2.census.gov/about/policies/quality/quality-standards.pdf",
     "from": [
       "analyst-prep:m05"
-    ]
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   },
   {
     "id": "ana-m06",
@@ -796,7 +809,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://ncua.gov/regulation-supervision/letters-credit-unions-other-guidance/updates-interest-rate-risk-supervisory-framework-0",
     "from": [
       "analyst-prep:m06"
-    ]
+    ],
+    "imp": {
+      "analyst": "skip"
+    }
   },
   {
     "id": "sol-m01",

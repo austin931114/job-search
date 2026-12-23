@@ -789,12 +789,12 @@
     {
       id: "upset",
       group: "customer",
-      imp: "skip",
+      imp: "less",
       title: "The upset customer",
       terms: ["account-escalation", "service-level-agreement", "root-cause"],
       see: "support#t-u-angry incident#t-inc-update incident#t-adv-hard",
-      what: "Someone plays a customer whose system is down, or who was promised something that did not come. We found it in a guide, an exercise and a posting: at Stripe and Ethyca for forward deployed jobs, and at Sira for customer success. [[ac_stripe ethyca sira]]",
-      why: "None of the 20 solutions engineer loops that print their steps has an upset customer, and no implementation or integration report names one. [[tally_se tally_fde]] It comes from forward deployed and customer success sources. Acting with a customer is in at least 4 of the 76 reports, and in 9 of the 54 jobs that print their steps. [[tally]] Stripe mixes a customer support simulation into a design round, says a prep guide. [[ac_stripe]] Ethyca's published exercise asks for the reply to the customer as well as the technical finding. [[ethyca]] Keep it for customer success jobs, and for the role plays that 3 of 24 implementation employers run. [[tally_fde]]",
+      what: "Someone plays a customer whose system is down, or who was promised something that did not come. We found it in a guide, an exercise and a posting: at Stripe and Ethyca for forward deployed jobs, and at Sira for customer success. [[ac_stripe ethyca sira]] An Ashby posting for a manager of implementations has one too, as a 45-minute mock customer escalation call. [[qb1_ashby_esc]]",
+      why: "Asked in 13 of 417 rows of the 2026-12-23 question bank (research note 45): questions about a difficult, frustrated or stubborn customer, for example at Adyen for implementation engineers, at Google for customer engineers and at Stripe for forward deployed engineers. [[qb1_tally qb1_adyen qb1_gce_gd qb1_stripe_cl]] Some implementation loops act it out: Ashby with the escalation call, and Agave with a 30-minute mock onboarding call in which a team member plays the customer. [[qb1_ashby_esc agave]] No source says that interviews leave this out, so it is not Can skip. It stays below More important for solutions engineers. None of the 20 solutions engineer loops that print their steps has an upset customer, and no implementation or integration report in our second count has a played angry customer. [[tally_se tally_fde]] It comes from forward deployed and customer success sources. Acting with a customer is in at least 4 of the 76 reports, and in 9 of the 54 jobs that print their steps. [[tally]] Stripe mixes a customer support simulation into a design round, says a prep guide. [[ac_stripe]] Ethyca's published exercise asks for the reply to the customer as well as the technical finding. [[ethyca]] Treat it as More important for customer success jobs, and for the role plays that 3 of 24 implementation employers run. [[tally_fde]]",
       ex: {
         label: "An update in five lines, for a made-up fault",
         code: "What you see: orders placed since 9:10 are missing from your dashboard.\nWhat we know: the orders are safe. The copy to the dashboard has stopped.\nWhat we are doing: two people are on it. They are testing a restart now.\nWhat you can do: use the order list in the shop system until then.\nNext update: 10:30, even if nothing has changed."
@@ -812,7 +812,8 @@
       ],
       next: [
         { q: "\"When will it be fixed?\"", a: "\"I don't know yet, and I won't guess. I'll know more after this test, and I'll call you at 10:30.\"" },
-        { q: "\"I want to speak to your boss.\"", a: "\"Of course. I'll set it up now. Is there something I can do for you in the meantime?\" Then really set it up." }
+        { q: "\"I want to speak to your boss.\"", a: "\"Of course. I'll set it up now. Is there something I can do for you in the meantime?\" Then really set it up." },
+        { q: "In a behavioral round: \"How do you stay calm when a customer escalates?\"", a: "Say what you do in the first minute: let them finish, write down their words, and say back the damage. Then one real case, and what you did on time afterwards. A list of questions that users report has this one from PwC. [[qb1_pf_sol2]]" }
       ],
       q: "The customer is angry: \"This is the third time this month. Why should we stay with you?\"",
       a: "\"You're right to ask that. Three times in a month is not what you pay for. Before I say anything about the cause, tell me what it did to you today.\" Then I listen, and I write it down. I don't defend us. When they're done, I say it back: \"So your drivers left without routes, twice, and you had to call each of them.\" Then I give only what I know. \"The first two had the same cause, and we fixed that on the ninth. Today is something else. I don't know what yet, and I won't guess. By four o'clock I'll send you what happened, and by Friday, what we change so that it can't happen the same way again.\" I also ask what would help until then. As for why they should stay, I wouldn't argue. \"I'd like to earn that with the next four weeks. Let's agree now on what you'd need to see.\" Then I'd do every small thing on time, because that's the only answer that counts.",
@@ -822,12 +823,12 @@
     {
       id: "rfp",
       group: "customer",
-      imp: "skip",
+      imp: "less",
       title: "Security questionnaires and requests for proposal",
       terms: ["request-for-proposal", "security-questionnaire", "soc-2-report", "data-residency"],
       see: "design#t-security",
       what: "A request for proposal (RFP) is a long list of questions that a buyer sends to several sellers. A security questionnaire is the same idea for security. Both are part of the work at larger companies, and seldom a round of their own.",
-      why: "None of the 20 solutions engineer loops that print their steps has a round on it. It shows up only as one essay on an application form and as a duty in one posting. [[tally_se]] Requests for proposal are named in 2% of solutions engineer postings, and security reviews in 3%. [[tally]] Managers rated filling in requests for proposal second lowest of nine parts of the job, at 5.8 out of 10. The survey did not ask about security questionnaires. [[survey]] Keep it at Less important for presales consultant jobs at large companies, where this work is part of the job.",
+      why: "Named in 3 of the 10 solutions and presales postings that we read in depth: Appspace, SAI360 and NICE ask you to answer requests for proposal or for information. [[qb1_jd]] No source says that interviews leave it out, so it is not Can skip. As a round it is rare. None of the 20 solutions engineer loops that print their steps has a round on it. It shows up only as one essay on an application form and as a duty in one posting. [[tally_se]] Requests for proposal are named in 2% of solutions engineer postings, and security reviews in 3%. [[tally]] Managers rated filling in requests for proposal second lowest of nine parts of the job, at 5.8 out of 10. The survey did not ask about security questionnaires. [[survey]] Keep it at Less important for presales consultant jobs at large companies, where this work is part of the job.",
       table: {
         head: ["Security area", "What buyers want to know"],
         rows: [

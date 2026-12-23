@@ -65,7 +65,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "pm-prep:deliv-02",
       "analyst-prep:ba-01"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "deliv-03",
@@ -130,7 +133,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "pm-prep:deliv-04",
       "analyst-prep:ba-03"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "deliv-05",

@@ -252,7 +252,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "less"
     },
     "q": "A job must reduce 2,000 partitions to 100 before writing, with the least extra work. Which call fits?",
     "o": [

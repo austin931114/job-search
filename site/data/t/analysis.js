@@ -44,7 +44,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       }
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "analyst": "more"
     }
   },
   {
@@ -88,7 +89,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "SUMIFS puts the sum range first; SUMIF puts it last.",
         "test": "Check the total against a PivotTable of the same data."
       }
-    ]
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   },
   {
     "id": "pivot",
@@ -134,7 +138,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       }
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "analyst": "more"
     }
   },
   {

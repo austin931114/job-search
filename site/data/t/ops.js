@@ -27,7 +27,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:azure-resource-manager"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "azure-management-group",
@@ -56,7 +59,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:azure-management-group"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "azure-resource-group",
@@ -85,7 +91,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:azure-resource-group"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "azure-rbac",
@@ -116,7 +125,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:azure-rbac"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "azure-policy",
@@ -146,7 +158,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:azure-policy"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "managed-identity",
@@ -177,7 +192,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:managed-identity"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "entra-service-principal",
@@ -206,7 +224,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:entra-service-principal"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "azure-key-vault",
@@ -236,7 +257,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:azure-key-vault"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "network-security-group",
@@ -267,7 +291,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:network-security-group"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "azure-private-endpoint",
@@ -297,7 +324,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:azure-private-endpoint"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "azure-service-endpoint",
@@ -326,7 +356,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:azure-service-endpoint"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "log-analytics-workspace",
@@ -357,7 +390,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:log-analytics-workspace"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "azure-action-group",
@@ -388,7 +424,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:azure-action-group"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "azure-activity-log",
@@ -417,7 +456,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:azure-activity-log"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "azure-resource-health",
@@ -447,7 +489,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:azure-resource-health"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "dai-availability-zone",
@@ -477,7 +522,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:availability-zone"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "azure-budget",
@@ -508,7 +556,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:azure-budget"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "arm-what-if",
@@ -537,6 +588,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:arm-what-if"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   }
 ]);

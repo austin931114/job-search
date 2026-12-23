@@ -47,7 +47,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "analyst": "more"
     }
   },
   {
@@ -138,7 +139,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "imp": {
       "bi-ae": "more",
       "solutions": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "analyst": "more"
     }
   },
   {
@@ -788,7 +790,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "more",
-      "data-ai": "more"
+      "data-ai": "more",
+      "analyst": "less"
     }
   },
   {

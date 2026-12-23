@@ -486,7 +486,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "The Definition of Done applies to all work; acceptance criteria apply to one story.",
         "test": "Write them so a tester can say pass or fail."
       }
-    ]
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   },
   {
     "id": "single-source",

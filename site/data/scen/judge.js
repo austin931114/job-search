@@ -788,7 +788,8 @@ window.SCEN = (window.SCEN || []).concat([
       "analyst-prep:j01"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     }
   },
   {
@@ -831,7 +832,8 @@ window.SCEN = (window.SCEN || []).concat([
       "analyst-prep:j02"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
     }
   },
   {
@@ -870,7 +872,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://scrumguides.org/scrum-guide.html",
     "from": [
       "analyst-prep:j03"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "sol-j01",

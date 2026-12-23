@@ -40,7 +40,7 @@ Typical: "our interview process typically takes 3-4 weeks to complete" ([1]); re
 ### Recruiter interview (More important)
 - Reported across Testlio roles: past experience, a self-introduction, why you fit, and time management; depth not described ([14]) [candidate reports only].
 - Likely questions [inferred from JD]: your hourly rate; whether you own a 2023 or newer MacBook and a test device; US business hours; whether you accept contractor terms.
-- Your angle: ask questions 1 and 2 below here, before you invest in later rounds. Give the same rate as on the form ([3]).
+- Your angle: ask questions 1 and 2 below here, before you invest in later rounds. Ask for the hourly band first; any rate you name should cover your salaried floor after self-employment tax, insurance and unpaid time off (see `hire-agency` and `hire-pay`).
 
 ### Hiring manager interview (More important)
 - Reported for other roles: testing assignments that need manual testing and bug-reporting knowledge (software tester, date not shown); a take-home, then a second technical interview "based on the take home assignment and task feedback" (software engineer, date not shown) ([14]) [candidate reports only].
@@ -116,7 +116,7 @@ Missing from the site (site search, 2026-12-23; [16]):
 - Analytics and measurement on web, mobile and connected TV (core duty; missing; [2]): "I have not tagged media analytics. I validate data for a living: I find where a count goes wrong and why."
 - Charles Proxy and network traffic (required; partial; [2]): Postman, Pytest, Playwright and Cypress are in your CV, and you build APIs with FastAPI; install Charles and run the exercise once before the hiring manager round.
 - Raw logs or session data (required; partial; [2]): the lost-rows root cause, and Kubernetes services you ran with logging and metrics.
-- Your own 2023 or newer MacBook and a test device (required; unknown; [2]): answer as on the form.
+- Your own 2023 or newer MacBook and a test device (required; unknown; [2]): say plainly what you have, and ask which test devices the client work needs.
 - Strengths to lead with ([2]): 4+ years with data validation (Great Expectations checks; validation time cut 50%), AI tools in daily work, clear written English in community code reviews, and automation scripts in C#, Bash and SQL.
 
 ## Sources (Can skip)

@@ -208,7 +208,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "Acceptance criteria are per story.",
         "test": "Work that does not meet it is not released."
       }
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "sprint-review",

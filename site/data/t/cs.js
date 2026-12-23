@@ -517,7 +517,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "solutions-prep:star"
-    ]
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   },
   {
     "id": "arr",
@@ -564,7 +567,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "vs": "Bookings are new contract value; revenue is what is recognized in the period.",
         "test": "Use the company's own definition from its filings."
       }
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "nrr",
