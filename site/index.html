@@ -82,27 +82,52 @@ Prep.ready(function (R) {
       return '<div class="card job-card"><h3><a class="over" href="' + esc(M.sheetHref(j.id)) + '">' + esc(j.name) + '</a></h3><p>' + esc(j.about) + '</p><p class="small muted">' + esc(j.also.join(', ')) + '</p></div>';
     };
     main.innerHTML = '<h1>Which interview is coming up?</h1>' +
-      '<p class="lead">Pick the job, then the round. You get one study sheet: what to expect, what to learn first, and how long it takes to read.</p>' +
-      '<div class="gl-search"><label class="sr-only" for="find">A job title or a subject</label><input type="search" id="find" placeholder="A job title, or a subject such as DNS" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div id="hits" aria-live="polite"></div>' +
-      '<div id="all">' + cont + window.PATHS.groups.map(function (g) {
-        return '<h2>' + esc(g.name) + '</h2><div class="role-grid">' + g.jobs.map(function (id) { return job(M.job(id)); }).join('') + '</div>';
+      '<p class="lead">Pick the job, the round and the time left. You get one plan: short blocks to do in order, the most asked first.</p>' +
+      cont + picker +
+      '<div class="gl-search"><label class="sr-only" for="find">An employer, a job title or a subject</label><input type="search" id="find" placeholder="An employer, a job title, or a subject such as DNS" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div id="hits" aria-live="polite"></div>' +
+      '<div id="all"><h2>Study sheets by job family</h2><p>Each job family has a study sheet for every round, with every subject it asks. Use them when the interview is more than 2 days away.</p>' + window.PATHS.groups.map(function (g) {
+        return '<h3>' + esc(g.name) + '</h3><div class="role-grid">' + g.jobs.map(function (id) { return job(M.job(id)); }).join('') + '</div>';
       }).join('') +
       '<h2>Or pick up one subject</h2><p>The same material sorted by subject, with a search over everything.</p><div class="chips">' + window.SUBJECTS.map(function (g) { return '<a href="' + esc(P.href('subjects.html#' + g.id)) + '">' + esc(g.name) + '</a>'; }).join('') + '</div>' +
       '<h2>Full study plans by role</h2><p>Every topic of a role in one long list. Use a plan when no interview is near.</p><div class="chips">' + P.ROLES.map(function (r) { return '<a href="' + esc(P.href('index.html', '', r.id)) + '">' + esc(r.name) + '</a>'; }).join('') + '</div>' +
       '<div class="card"><h2>How it works</h2><ul>' +
+      '<li><b>A plan is the quickest way.</b> Do its blocks in order: learn a few subjects, take a quiz on them, then say the answers out loud. Each day ends with what you missed.</li>' +
       '<li><b>Say it out loud first.</b> Every subject starts with what you should be able to do. If you can do it, take the quiz and go on.</li>' +
-      '<li><b>The tags are the plan.</b> Do everything tagged More important first. The rest is for the time that is left.</li>' +
+      '<li><b>On a study sheet, the tags set the order.</b> Do everything tagged More important first. The rest is for the time that is left.</li>' +
       '<li><b>A tick stays.</b> What you learned for one interview is still ticked on the next sheet, with its date.</li>' +
       '<li><b>Progress is saved in this browser.</b> Opened through <code>node serve.js</code>, the pages also keep your quiz answers on that computer, so a laptop and an iPad share them.</li>' +
       '<li><b>All questions and cases are original.</b> None are an employer\'s.</li></ul></div>' +
       '<footer class="note">Unofficial practice. Not affiliated with any employer named here. Take every real assessment and interview yourself.</footer></div>';
+    // The picker: the job, round and time buttons change the address of "Open my plan".
+    var pjob = document.getElementById('pjob'), popen = document.getElementById('popen');
+    function paintPick() {
+      pjob.value = pick.src;
+      Array.prototype.forEach.call(main.querySelectorAll('[data-pick] button'), function (b) { b.setAttribute('aria-pressed', String(pick[b.parentNode.getAttribute('data-pick')] === b.getAttribute('data-v'))); });
+      popen.href = SP.href(planO(pick));
+    }
+    pjob.addEventListener('change', function () { pick.src = pjob.value; paintPick(); });
+    main.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pick] button');
+      if (!b) return;
+      pick[b.parentNode.getAttribute('data-pick')] = b.getAttribute('data-v');
+      paintPick();
+    });
+    paintPick();
+    // An employer or job title you applied to: its plan, with the round and time picked above.
+    function cardHits(t) {
+      var w = t.toLowerCase();
+      return CARDS.filter(function (c) { return (c.employer + ' ' + c.title).toLowerCase().indexOf(w) >= 0; }).slice(0, 8);
+    }
     var find = document.getElementById('find'), hits = document.getElementById('hits'), all = document.getElementById('all');
     find.addEventListener('input', function () {
-      var t = find.value.trim(), js = M.findJobs(t), ss = M.findSubjects(t).slice(0, 8);
+      var t = find.value.trim(), js = M.findJobs(t), ss = M.findSubjects(t).slice(0, 8), cs = t.length < 2 ? [] : cardHits(t);
       all.classList.toggle('hidden', t.length > 1);
-      hits.innerHTML = t.length < 2 ? '' : (js.length ? '<h2>' + (js.length === 1 ? 'This interview' : 'These interviews') + '</h2><div class="role-grid">' + js.map(job).join('') + '</div>' : '') +
+      hits.innerHTML = t.length < 2 ? '' : (cs.length ? '<h2>Jobs you applied to</h2><div class="card hits"><ul>' + cs.map(function (c) {
+        var o = planO({ src: 'card:' + c.id, kind: pick.kind, time: pick.time });
+        return '<li><a href="' + esc(SP.href(o)) + '">' + esc(c.employer + ': ' + c.title) + '</a><small>Plan: ' + esc(SP.kind(pick.kind).name.toLowerCase() + ', ' + SP.time(pick.time).name) + ' left</small></li>';
+      }).join('') + '</ul></div>' : '') + (js.length ? '<h2>' + (js.length === 1 ? 'This interview' : 'These interviews') + '</h2><div class="role-grid">' + js.map(job).join('') + '</div>' : '') +
         (ss.length ? '<h2>Subjects</h2><div class="card hits"><ul>' + ss.map(function (x) { return '<li><a href="' + esc(x.key ? M.placeHref(x.key) : M.subjectHref(x.s.id)) + '">' + esc(x.s.name) + '</a><small>' + esc(x.at ? 'in it: ' + x.at : x.s.can) + '</small></li>'; }).join('') + '</ul></div>' : '') +
-        (js.length || ss.length ? '' : '<p>No job or subject has this name. Try a shorter word, or the kind of work, such as support, data or sales.</p>') +
+        (cs.length || js.length || ss.length ? '' : '<p>No job or subject has this name. Try a shorter word, or the kind of work, such as support, data or sales.</p>') +
         '<p><a class="btn" href="' + esc(P.href('subjects.html', 'find=' + encodeURIComponent(t))) + '">Search all texts for "' + esc(t) + '"</a></p>';
     });
     return;
@@ -263,7 +288,7 @@ Prep.ready(function (R) {
   });
   paint();
   if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
-}, { need: PLAN ? ['map', 'questions', 'scenarios', 'terms', 'guide', 'behavioral'] : ['map'] });
+}, { need: PLAN ? ['map', 'questions', 'scenarios', 'terms', 'guide', 'behavioral'] : ['map', 'plan'] });
 </script>
 </body>
 </html>

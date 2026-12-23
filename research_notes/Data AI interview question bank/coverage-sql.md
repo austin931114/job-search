@@ -460,7 +460,7 @@ Overall, out of 86 scored rows (SQL-044 is still not scored):
 The role tag column also shrank. Before, the best item was not tagged for the row's role in 19 rows. Now that happens in 3:
 
 - **SQL-071 (data-ai):** index basics and DELETE, TRUNCATE and DROP are still only in support items.
-- **SQL-079 (analyst):** the analyst-tagged follow-up in coding#dates gives the rule (convert to the business time zone, then take the date). The SQL for it is still only in sol-sql-07 and bi#p46.
+- **SQL-079 (analyst):** the analyst-tagged follow-up in coding#dates gives the rule (convert to the business time zone, then take the date). The SQL for it is still only in sol-sql-07 and bi#p47.
 - **SQL-081 (analyst):** the first-event-then-never-followed case is still worked best in dai-sql-s07, which is data-ai and bi-ae.
 
 The other 16 rows now have a coding or dataeng item with the role's tag: 007, 009, 010, 012, 016, 023, 026, 035, 042, 051, 063, 064, 066, 067, 078 and 083.
