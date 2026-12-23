@@ -1885,5 +1885,39 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "support-db:sup-db-m2"
     ]
+  },
+  {
+    "id": "dcc-m06",
+    "type": "mc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "Check a PO before it goes out",
+    "scenario": "A requisition asks for 200 rack PDUs for a new hall, delivered to site by 14 March. You drafted the PO from the supplier's quote. Before you release it, you compare the three.",
+    "exhibit": "Requisition   REQ-2218   200 rack PDUs, model RP-30   need on site 14 Mar   ship to: Hall 3, Site B\nQuote         Q-5580     model RP-30   $410 each   lead time 6 weeks   FCA supplier dock\nDraft PO      PO-7730    200 x model RP-30   $410 each   deliver 14 Mar   ship to: Hall 3, Site A   FCA supplier dock",
+    "options": [
+      {
+        "t": "The unit price on the PO does not match the quote.",
+        "why": "Both show $410 each."
+      },
+      {
+        "t": "The ship-to site on the PO is wrong.",
+        "why": "Correct. The requisition says Site B and the PO says Site A, so the PDUs would go to the wrong site. Fix the ship-to address before release, and check the date again: with a 6-week lead time, the order must go out by about 31 January."
+      },
+      {
+        "t": "FCA is the wrong rule for a truck shipment, so the Incoterm must be changed to FOB.",
+        "why": "FCA fits trucks and containers; FOB under Incoterms is for sea transport. The Incoterm matches the quote."
+      },
+      {
+        "t": "The quantity on the PO does not match the requisition, so it needs a new approval.",
+        "why": "Both say 200."
+      }
+    ],
+    "a": 1,
+    "src": "https://1prd-dxp.cips.org/intelligence-hub/procurement-technology/procure-to-pay-process",
+    "from": [
+      "supply-gaps-2026-12-23:dcc-m06"
+    ]
   }
 ]);

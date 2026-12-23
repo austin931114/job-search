@@ -417,5 +417,107 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "datacenter-ops-prep:pw-13"
     ]
+  },
+  {
+    "id": "pw-14",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "The utility fails at a site with double-conversion UPS. What carries the critical load in the first seconds?",
+    "o": [
+      "The UPS inverter, fed by its batteries",
+      "The generators, which start up at the same time",
+      "The ATS, which holds the load briefly",
+      "The PDU, which stores some energy"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In a double-conversion UPS the inverter is always on, so when the input fails the batteries or flywheel feed it with no transfer. The generators take several seconds to start and stabilize before the ATS moves the load to them.",
+    "w": [
+      "",
+      "Generators need time to start and reach a stable speed; the UPS covers that gap.",
+      "An ATS switches between sources; it stores no energy.",
+      "A PDU steps voltage down and distributes it; it stores no energy."
+    ],
+    "s": "https://download.se.com/doc/SPD_SADE-5TNM3Y_EN/WP1_V10_EN.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:pw-14"
+    ]
+  },
+  {
+    "id": "pw-15",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "An ATS set for open transition moves the load from the utility to the generator. What happens at the switch?",
+    "o": [
+      "It overlaps both sources for under 100 ms",
+      "It breaks before it makes: a short break",
+      "It never disconnects the utility at all",
+      "It moves the load in about 4 to 8 ms"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Open transition is break-before-make, so the load fed by the switch loses power briefly; the UPS rides through it. Closed transition is make-before-break, with the whole sequence under 100 ms.",
+    "w": [
+      "That is closed transition, make-before-break.",
+      "",
+      "Every transfer disconnects one source; the modes differ in whether the two overlap.",
+      "About 4 to 8 ms is the transfer time of a static transfer switch between two UPS feeds."
+    ],
+    "s": "https://se.com/us/en/faqs/FAQ000219583",
+    "from": [
+      "supply-gaps-2026-12-23:pw-15"
+    ]
+  },
+  {
+    "id": "pw-16",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "What does a static transfer switch do when its primary UPS feed fails?",
+    "o": [
+      "It starts the generators",
+      "Moves the load to its second feed in 4 to 8 ms",
+      "It shuts the load down safely",
+      "It splits the load evenly across both of its feeds"
+    ],
+    "a": [
+      1
+    ],
+    "e": "An STS has two inputs and one output. When its primary feed fails, it transfers the load to the secondary feed in about 4 to 8 ms, keeping it on protected power. It is common in distributed redundant designs.",
+    "w": [
+      "Generator start comes from the generator controls, not the STS.",
+      "",
+      "Its purpose is to keep the load running, not to shut it down.",
+      "It feeds the load from one input at a time."
+    ],
+    "s": "https://download.se.com/files?p_Doc_Ref=SPD_SADE-5TPL8X_EN",
+    "from": [
+      "supply-gaps-2026-12-23:pw-16"
+    ]
   }
 ]);

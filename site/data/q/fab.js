@@ -357,5 +357,277 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "supply-2026-12-23:fab-11"
     ]
+  },
+  {
+    "id": "fab-12",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "The tasks for one unit add up to 300 seconds of work, and takt time is 70 seconds. What is the minimum number of stations?",
+    "o": [
+      "4",
+      "5",
+      "70",
+      "3"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Minimum stations = total work content ÷ takt, rounded up: 300 ÷ 70 = 4.3, so 5. Precedence can push the real number higher.",
+    "w": [
+      "4 stations give 280 seconds of capacity per cycle, less than the 300 seconds of work.",
+      "",
+      "70 is the takt time in seconds, not a number of stations.",
+      "3 stations hold only 210 seconds of work at a 70-second takt."
+    ],
+    "s": "https://faculty.ksu.edu.sa/sites/default/files/line_balancing.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:fab-12"
+    ]
+  },
+  {
+    "id": "fab-13",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A line has 4 stations and a cycle time of 60 seconds. The work content is 210 seconds. What is the balance efficiency?",
+    "o": [
+      "87.5%",
+      "71.4%",
+      "114%",
+      "28.6%"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Balance efficiency = work content ÷ (stations × cycle time) = 210 ÷ (4 × 60) = 210 ÷ 240 = 87.5%. The other 30 seconds of each cycle are idle.",
+    "w": [
+      "",
+      "That divides by 5 stations: 210 ÷ 300.",
+      "That divides the other way, 240 ÷ 210; efficiency cannot pass 100%.",
+      "That divides one cycle time by the work content, 60 ÷ 210. Use work ÷ (stations × cycle time)."
+    ],
+    "s": "https://peer.asee.org/47876.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:fab-13"
+    ]
+  },
+  {
+    "id": "fab-14",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "One task takes 120 seconds and cannot be split. Takt time is 60 seconds. How many workers should that station have?",
+    "o": [
+      "1",
+      "2",
+      "3",
+      "60"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Workers at a station = station time ÷ takt, rounded up: 120 ÷ 60 = 2, working in parallel and each taking every second unit. First check whether some of the work can move to a station with slack.",
+    "w": [
+      "One worker finishes a unit every 120 seconds, half the pace the line needs.",
+      "",
+      "Three would leave a third of the station idle; two meet takt exactly.",
+      "60 is the takt in seconds."
+    ],
+    "s": "https://www.lean.org/lexicon-terms/operator-balance-chart/",
+    "from": [
+      "supply-gaps-2026-12-23:fab-14"
+    ]
+  },
+  {
+    "id": "fab-15",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A line has 450 minutes a day. Demand rises from 300 to 360 units a day. What is the new takt time?",
+    "o": [
+      "90 seconds",
+      "75 seconds",
+      "1.25 seconds",
+      "108 seconds"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Takt = available time ÷ demand = 450 × 60 ÷ 360 = 27,000 ÷ 360 = 75 seconds. Any station with more than 75 seconds of work now fails.",
+    "w": [
+      "90 seconds is the old takt, at 300 units.",
+      "",
+      "1.25 is the takt in minutes, not seconds.",
+      "That multiplies 90 by 1.2; when demand rises, takt falls."
+    ],
+    "s": "https://www.lean.org/lexicon-terms/takt-time/",
+    "from": [
+      "supply-gaps-2026-12-23:fab-15"
+    ]
+  },
+  {
+    "id": "fab-16",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "Operators walk to a shared cabinet several times an hour to look for tools. Which of the seven wastes is that?",
+    "o": [
+      "Conveyance",
+      "Motion",
+      "Overproduction",
+      "Inventory"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Motion is movement by people that adds no value, such as walking, reaching or searching for parts, tools or documents. 5S fixes it by giving each tool a place at the station.",
+    "w": [
+      "Conveyance is moving parts and products, not people searching.",
+      "",
+      "Overproduction is making more, or sooner, than the next step needs.",
+      "Inventory is holding more stock than the process needs."
+    ],
+    "s": "https://www.lean.org/lexicon-terms/seven-wastes/",
+    "from": [
+      "supply-gaps-2026-12-23:fab-16"
+    ]
+  },
+  {
+    "id": "fab-17",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "Which three elements make up standardized work?",
+    "o": [
+      "Takt time, the work sequence and the standard inventory",
+      "Sort, straighten, shine, standardize and sustain the work area",
+      "Define, measure and analyze",
+      "Availability, performance and quality"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Standardized work sets takt time, the exact sequence in which an operator does the tasks within takt, and the standard inventory needed to keep the process running.",
+    "w": [
+      "",
+      "Those are the five steps of 5S, a way to organize the workplace.",
+      "Those are the first three phases of DMAIC.",
+      "Those are the three factors of OEE."
+    ],
+    "s": "https://www.lean.org/lexicon-terms/standardized-work/",
+    "from": [
+      "supply-gaps-2026-12-23:fab-17"
+    ]
+  },
+  {
+    "id": "fab-18",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "On a 3-sigma control chart, a point falls outside the limits although nothing in the process changed. What is that?",
+    "o": [
+      "A type 2 error",
+      "A type 1 error, a false alarm",
+      "A failure to meet the specification",
+      "A special cause"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A type 1 error is a false alarm: a signal when the process is stable. With the 3-sigma rule alone, it happens about once in 371 points. A type 2 error is the opposite: a real shift that no point reveals.",
+    "w": [
+      "A type 2 error is a missed shift, no signal when something did change.",
+      "",
+      "Specification limits come from the customer; control limits come from the process.",
+      "A special cause is a real change; here nothing changed."
+    ],
+    "s": "https://itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm",
+    "from": [
+      "supply-gaps-2026-12-23:fab-18"
+    ]
+  },
+  {
+    "id": "fab-19",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "A machine runs at 80% availability, 95% performance and 95% quality. OEE is about 72%. Where do you look first to raise it?",
+    "o": [
+      "Quality: scrap and rework",
+      "Performance: slow cycles",
+      "Availability: stops and changeovers",
+      "All three factors equally, at the same time"
+    ],
+    "a": [
+      2
+    ],
+    "e": "OEE = 0.80 × 0.95 × 0.95 = 72%. Availability is the largest loss, 20 points against 5 for each of the others, so breakdowns and changeovers come first: preventive maintenance and shorter changeovers.",
+    "w": [
+      "Quality loses 5 points, a quarter of what availability loses.",
+      "Performance loses 5 points, the same as quality.",
+      "",
+      "Start with the largest loss; spreading effort evenly wastes most of it."
+    ],
+    "s": "https://www.ibm.com/think/topics/oee",
+    "from": [
+      "supply-gaps-2026-12-23:fab-19"
+    ]
   }
 ]);

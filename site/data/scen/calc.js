@@ -482,5 +482,126 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "pm-rounds-2026-12-23:pm-c01"
     ]
+  },
+  {
+    "id": "dcc-c09",
+    "type": "calc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "Safety stock when the lead time varies too",
+    "scenario": "A distribution center uses an average of 50 units a day of one part, with a standard deviation of 10 units a day. The supplier's lead time averages 16 days, with a standard deviation of 3 days. You want a 95% cycle service level, so z = 1.65.",
+    "parts": [
+      {
+        "label": "Safety stock if only demand varied (lead time fixed at 16 days)",
+        "unit": "units",
+        "answer": 66,
+        "show": "66",
+        "tol": 1
+      },
+      {
+        "label": "Safety stock with both demand and lead time varying",
+        "unit": "units",
+        "answer": 256,
+        "show": "256",
+        "tol": 2
+      },
+      {
+        "label": "Reorder point with both varying",
+        "unit": "units",
+        "answer": 1056,
+        "show": "1,056",
+        "tol": 2
+      }
+    ],
+    "work": "Demand only: safety stock = z × σd × √L = 1.65 × 10 × √16 = 1.65 × 10 × 4 = 66.\n\nBoth vary: σ over the lead time = √(L × σd² + d² × σL²) = √(16 × 100 + 2,500 × 9) = √(1,600 + 22,500) = √24,100 = 155.2. Safety stock = 1.65 × 155.2 = 256.\n\nReorder point = average demand over the lead time + safety stock = 50 × 16 + 256 = 1,056.\n\nThe lead time term (22,500) is about 14 times the demand term (1,600), so the supplier's reliability drives this safety stock. If the supplier held its lead time to within 1 day (σL = 1), σ would be √(1,600 + 2,500) = 64.0 and safety stock about 106.",
+    "src": "https://web.stanford.edu/class/msande262/coursework/LectureNotes_14April2004.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:dcc-c09"
+    ]
+  },
+  {
+    "id": "dcc-c10",
+    "type": "calc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "Balance a line to takt",
+    "scenario": "An assembly line has 420 minutes of working time a day and must make 280 units a day. The tasks for one unit add up to 330 seconds of work. After balancing, the line has the minimum number of stations and its slowest station takes exactly the takt time.",
+    "parts": [
+      {
+        "label": "Takt time",
+        "unit": "seconds",
+        "answer": 90,
+        "show": "90",
+        "tol": 0
+      },
+      {
+        "label": "Minimum number of stations",
+        "unit": "stations",
+        "answer": 4,
+        "show": "4",
+        "tol": 0
+      },
+      {
+        "label": "Balance efficiency",
+        "unit": "%",
+        "answer": 91.7,
+        "show": "91.7",
+        "tol": 0.1
+      }
+    ],
+    "work": "Takt = available time ÷ demand = 420 × 60 ÷ 280 = 25,200 ÷ 280 = 90 seconds.\n\nMinimum stations = work content ÷ takt, rounded up = 330 ÷ 90 = 3.67, so 4.\n\nBalance efficiency = work content ÷ (stations × cycle time) = 330 ÷ (4 × 90) = 330 ÷ 360 = 91.7%. The other 30 seconds of each cycle are idle, spread over the stations.\n\nIf demand rose to 336 a day, takt would fall to 75 seconds, the minimum would become 330 ÷ 75 = 4.4, so 5 stations, and every station above 75 seconds would have to be rebalanced.",
+    "src": "https://faculty.ksu.edu.sa/sites/default/files/line_balancing.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:dcc-c10"
+    ]
+  },
+  {
+    "id": "dcc-c11",
+    "type": "calc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "Score a demand forecast",
+    "scenario": "Four weeks of actual demand were 100, 120, 90 and 130. The forecasts for those weeks were 110, 105, 95 and 115. Take the error as actual minus forecast.",
+    "parts": [
+      {
+        "label": "Bias (mean error)",
+        "unit": "units",
+        "answer": 3.75,
+        "show": "3.75",
+        "tol": 0.01
+      },
+      {
+        "label": "MAD",
+        "unit": "units",
+        "answer": 11.25,
+        "show": "11.25",
+        "tol": 0.01
+      },
+      {
+        "label": "Tracking signal",
+        "unit": "",
+        "answer": 1.33,
+        "show": "1.33",
+        "tol": 0.01
+      },
+      {
+        "label": "Weighted MAPE",
+        "unit": "%",
+        "answer": 10.2,
+        "show": "10.2",
+        "tol": 0.1
+      }
+    ],
+    "work": "Errors: 100 − 110 = −10, 120 − 105 = 15, 90 − 95 = −5, 130 − 115 = 15.\n\nBias = (−10 + 15 − 5 + 15) ÷ 4 = 15 ÷ 4 = 3.75 units: slightly low on average.\n\nMAD = (10 + 15 + 5 + 15) ÷ 4 = 45 ÷ 4 = 11.25 units.\n\nTracking signal = sum of errors ÷ MAD = 15 ÷ 11.25 = 1.33, well inside −4 to 4, so no sign of lasting bias yet.\n\nWeighted MAPE = sum of absolute errors ÷ sum of actuals = 45 ÷ 440 = 10.2%.",
+    "src": "https://scm.ncsu.edu/scm-articles/article/measuring-forecast-accuracy-approaches-to-forecasting-a-tutorial",
+    "from": [
+      "supply-gaps-2026-12-23:dcc-c11"
+    ]
   }
 ]);

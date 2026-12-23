@@ -647,5 +647,515 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "supply-2026-12-23:su-19"
     ]
+  },
+  {
+    "id": "su-20",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Demand averages 30 a day with a standard deviation of 8 a day. The lead time is a fixed 16 days. What safety stock gives a 95% cycle service level (z = 1.65)?",
+    "o": [
+      "About 53 units",
+      "About 211 units",
+      "About 13 units",
+      "About 480 units"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Safety stock = z × σd × √L = 1.65 × 8 × √16 = 1.65 × 8 × 4 = 52.8, so about 53. The reorder point is 30 × 16 + 53 = 533.",
+    "w": [
+      "",
+      "That uses L instead of √L: 1.65 × 8 × 16. The spread over the lead time grows with the square root of its length.",
+      "That leaves out the lead time and uses z × σd ÷ 1: about 13 covers only one day.",
+      "That is the average demand over the lead time, 30 × 16, not the safety stock."
+    ],
+    "s": "https://scm.ncsu.edu/scm-articles/article/safety-stock",
+    "from": [
+      "supply-gaps-2026-12-23:su-20"
+    ]
+  },
+  {
+    "id": "su-21",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Demand averages 100 a day (σ 20 a day). The lead time averages 4 days with a standard deviation of 2 days. Which change cuts safety stock the most?",
+    "o": [
+      "Halving the day-to-day spread of demand",
+      "Making the supplier ship far more steadily",
+      "Raising the service level from 95% up to 99%",
+      "Ordering twice as often in smaller lots"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The spread over the lead time is √(L × σd² + d² × σL²) = √(4 × 400 + 10,000 × 4) = √41,600. The lead time term, 40,000, dwarfs the demand term, 1,600, so a steadier supplier cuts safety stock far more than steadier demand.",
+    "w": [
+      "Halving σd cuts the demand term from 1,600 to 400, which barely moves √41,600.",
+      "",
+      "A higher service level raises safety stock; it does not cut it.",
+      "Smaller, more frequent orders cut cycle stock, not the safety stock that covers the lead time."
+    ],
+    "s": "https://web.stanford.edu/class/msande262/coursework/LectureNotes_14April2004.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:su-21"
+    ]
+  },
+  {
+    "id": "su-22",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "What does a 95% cycle service level mean?",
+    "o": [
+      "95% of all units ordered are shipped from stock",
+      "In 95% of cycles, stock does not run out before the order arrives",
+      "Stock is checked against the records 95% of the time",
+      "The supplier delivers on time in 95% of all of the replenishment cycles"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Cycle service level is the probability of not running out during a replenishment cycle. The share of demand filled from stock is a different measure, the fill rate, and the same stock gives different numbers on the two.",
+    "w": [
+      "That describes the fill rate, the share of demand met from stock on hand.",
+      "",
+      "That is about record accuracy, which cycle counting checks.",
+      "Supplier on-time delivery is a supplier measure, not your service level."
+    ],
+    "s": "https://courses.edx.org/asset-v1:MITx+CTL.SC1x_2+1T2016+type@asset+block/SC1x_KeyConceptDocument_v5_1_Complete.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:su-22"
+    ]
+  },
+  {
+    "id": "su-23",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "You raise an item from a 95% to a 99% cycle service level, so z goes from 1.65 to 2.33. What happens to safety stock?",
+    "o": [
+      "It rises by about 4%",
+      "It rises by about 41%",
+      "It stays the same",
+      "It exactly doubles in size"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Safety stock is proportional to z, so it rises by 2.33 ÷ 1.65 = 1.41, about 41%. The last few percent of service cost the most stock, so keep 99% for items whose stockout stops a line or a customer.",
+    "w": [
+      "4% is the change in the service level, not in the stock it needs.",
+      "",
+      "Safety stock = z × σ, so a higher z always means more stock.",
+      "It would double only if z doubled, from 1.65 to 3.30."
+    ],
+    "s": "https://scm.ncsu.edu/scm-articles/article/safety-stock",
+    "from": [
+      "supply-gaps-2026-12-23:su-23"
+    ]
+  },
+  {
+    "id": "su-24",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Last week's forecast was 200 and actual demand was 240. With exponential smoothing at α = 0.2, what is the next forecast?",
+    "o": [
+      "208",
+      "232",
+      "240",
+      "220"
+    ],
+    "a": [
+      0
+    ],
+    "e": "New forecast = α × actual + (1 − α) × old forecast = 0.2 × 240 + 0.8 × 200 = 48 + 160 = 208. A small α moves the forecast only part of the way toward the latest actual.",
+    "w": [
+      "",
+      "That puts the 0.8 on the actual: 0.8 × 240 + 0.2 × 200. α = 0.2 weights the newest actual by 0.2.",
+      "That is the naive forecast, last actual only, which is α = 1.",
+      "That is the plain average of 200 and 240, which is α = 0.5."
+    ],
+    "s": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc431.htm",
+    "from": [
+      "supply-gaps-2026-12-23:su-24"
+    ]
+  },
+  {
+    "id": "su-25",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Over 10 weeks, the errors (actual minus forecast) add up to +60 and the MAD is 10. What does the tracking signal say?",
+    "o": [
+      "It is 0.6, so the forecast is fine",
+      "It is 6, so the forecast runs too low",
+      "It is 6, so the forecast runs too high",
+      "It is 600, so the data has an error"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Tracking signal = sum of errors ÷ MAD = 60 ÷ 10 = 6, outside the usual −4 to 4. With error = actual − forecast, a positive sum means actuals keep beating the forecast, so it is biased low.",
+    "w": [
+      "60 ÷ 10 is 6, not 0.6.",
+      "",
+      "With error defined as actual − forecast, a positive sum means the forecast is too low, not too high.",
+      "The signal divides the sum by the MAD, it does not multiply."
+    ],
+    "s": "https://scm.ncsu.edu/scm-articles/article/measuring-forecast-accuracy-approaches-to-forecasting-a-tutorial",
+    "from": [
+      "supply-gaps-2026-12-23:su-25"
+    ]
+  },
+  {
+    "id": "su-26",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Many of your items have weeks with zero demand. Which error measure still works across all of them?",
+    "o": [
+      "MAPE, the average of each week's percentage error",
+      "Weighted MAPE, total absolute error ÷ total actual",
+      "The bias, the average of the errors with their signs",
+      "The largest single error seen in any week"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Weighted MAPE divides the total absolute error by the total actual demand, so a zero week does not break it and big items count most. Plain MAPE divides by each week's actual and is undefined at zero.",
+    "w": [
+      "MAPE divides by the actual, so a zero week makes it undefined and small weeks make it extreme.",
+      "",
+      "Bias shows the direction, but errors of opposite sign cancel, so it hides the size.",
+      "One largest error says nothing about typical accuracy."
+    ],
+    "s": "https://help.sap.com/doc/f34f13519204438c95bf0631a85ac4da/1908/en-US/89eed15489e16374e10000000a44538d.html",
+    "from": [
+      "supply-gaps-2026-12-23:su-26"
+    ]
+  },
+  {
+    "id": "su-27",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "At what level should you measure forecast accuracy for replenishment decisions?",
+    "o": [
+      "The total for the whole company each year",
+      "Each item at each location, in the period you order",
+      "Each product family for each month",
+      "Whatever level of detail gives the best-looking number"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Measure at the level of the decision. Replenishment orders an item for a location, so measure there. Family-month accuracy fits S&OP and capacity, and it usually looks better because errors partly cancel when you add items up.",
+    "w": [
+      "A company total hides the item errors that cause stockouts and excess.",
+      "",
+      "Family by month suits S&OP, not the order for one item at one site.",
+      "Choosing the level that flatters the number hides the errors that matter."
+    ],
+    "s": "https://courses.edx.org/asset-v1:MITx+CTL.SC1x_2+1T2016+type@asset+block/SC1x_KeyConceptDocument_v5_1_Complete.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:su-27"
+    ]
+  },
+  {
+    "id": "su-28",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "In S&OP, which step reconciles the demand and supply plans with the financial targets?",
+    "o": [
+      "The demand review with sales and marketing",
+      "The supply review with operations",
+      "The financial review, or pre-S&OP meeting",
+      "The weekly MRP run"
+    ],
+    "a": [
+      2
+    ],
+    "e": "The financial review, often called the pre-S&OP meeting, puts money on the consensus demand and supply plans and prepares options for the gaps. The executive meeting then decides and approves one plan.",
+    "w": [
+      "The demand review produces the consensus forecast.",
+      "The supply review checks whether the business can meet the demand and lists the gaps.",
+      "",
+      "MRP plans orders for parts; it is not a step of S&OP."
+    ],
+    "s": "https://docs.oracle.com/cd/E18727_01/doc.121/e10533/T506362T506365.htm",
+    "from": [
+      "supply-gaps-2026-12-23:su-28"
+    ]
+  },
+  {
+    "id": "su-29",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A case says a distribution center shipped 9,000 orders a day at peak. Why ask whether that is orders received or orders shipped?",
+    "o": [
+      "Shipped orders stop at capacity and can hide real demand",
+      "Orders received are always far lower than the orders shipped",
+      "The two are always the same number in practice",
+      "Only the finance team uses orders received"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A site cannot ship more than it can handle, so shipped orders stop at its capacity and the rest becomes backlog or lost sales. Orders received show the real gap. Saying what the data cannot show is one of the things panels say candidates miss.",
+    "w": [
+      "",
+      "Received can be higher than shipped when the site is full; the gap is the backlog.",
+      "They differ exactly when the site is over capacity, which is the case being asked about.",
+      "Planners use received orders to size capacity; it is not a finance-only number."
+    ],
+    "s": "https://courses.edx.org/asset-v1:MITx+CTL.SC1x_2+1T2016+type@asset+block/SC1x_KeyConceptDocument_v5_1_Complete.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:su-29"
+    ]
+  },
+  {
+    "id": "su-30",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "A site is short 500 orders a day for 50 peak days. A third shift costs $1.20 more per order; an outside warehouse $3.00 more. What is the third shift's yearly extra cost?",
+    "o": [
+      "$30,000",
+      "$75,000",
+      "$600",
+      "$25,000"
+    ],
+    "a": [
+      0
+    ],
+    "e": "500 × 50 = 25,000 orders a year. At $1.20 more each, the third shift adds $30,000; the outside warehouse would add $75,000, plus any extra transit time.",
+    "w": [
+      "",
+      "That is the outside warehouse: 25,000 × $3.00.",
+      "That is one day of the third shift: 500 × $1.20.",
+      "That is the number of orders, 25,000, not dollars."
+    ],
+    "s": "https://courses.edx.org/asset-v1:MITx+CTL.SC1x_2+1T2016+type@asset+block/SC1x_KeyConceptDocument_v5_1_Complete.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:su-30"
+    ]
+  },
+  {
+    "id": "su-31",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Which planner KPI shows most directly whether suppliers deliver when they promised?",
+    "o": [
+      "Inventory turns",
+      "Supplier on-time delivery to the confirmed date",
+      "Forecast accuracy",
+      "Excess and obsolete stock as a share of all stock"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Supplier on-time delivery counts the lines received by the confirmed date out of all lines due. Agree whether the confirmed or the requested date counts, and watch past-due orders by age beside it.",
+    "w": [
+      "Turns measure how fast stock moves, not supplier timing.",
+      "",
+      "Forecast accuracy measures demand, not supply.",
+      "Excess stock comes mostly from forecast bias and early orders."
+    ],
+    "s": "https://www.mty.ascm.org/s/CPIM-8-ECM.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:su-31"
+    ]
+  },
+  {
+    "id": "su-32",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "Cost of goods sold is $18 million a year and average inventory at cost is $3 million. What are the turns and the days of supply?",
+    "o": [
+      "6 turns, about 61 days",
+      "3 turns, about 122 days",
+      "6 turns, about 30 days",
+      "0.17 turns, about 2,190 days"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Turns = cost of goods sold ÷ average inventory = 18 ÷ 3 = 6. Days of supply = 365 ÷ 6 = about 61.",
+    "w": [
+      "",
+      "That divides by $6 million. 18 ÷ 3 is 6 turns.",
+      "The turns are right, but 365 ÷ 6 is about 61 days, not 30.",
+      "That divides inventory by cost of goods sold, upside down."
+    ],
+    "s": "https://openstax.org/books/principles-financial-accounting/pages/10-5-examine-the-efficiency-of-inventory-management-using-financial-ratios",
+    "from": [
+      "supply-gaps-2026-12-23:su-32"
+    ]
+  },
+  {
+    "id": "su-33",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "A spare part is used in 3 of 52 weeks, 1 or 2 units each time. Why is safety stock = z × σ × √L a poor guide for it?",
+    "o": [
+      "The formula only works for items that cost under $100",
+      "It assumes steady demand, which this item lacks",
+      "Spare parts never need any safety stock",
+      "The lead time is always zero for spares"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The formula treats demand as steady and roughly normal. Lumpy demand, mostly zeros, breaks that. Forecast the size and the gap separately, as Croston's method does, and for a critical spare decide from the cost of being without it.",
+    "w": [
+      "Price has nothing to do with whether the formula fits.",
+      "",
+      "A critical spare may need stock precisely because it is rare and slow to get.",
+      "Spares have lead times like any other part, often long ones."
+    ],
+    "s": "https://otexts.com/fpp3/counts.html",
+    "from": [
+      "supply-gaps-2026-12-23:su-33"
+    ]
+  },
+  {
+    "id": "su-34",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "A new warehouse will ship 4,800 order lines a day. A picker does about 80 lines an hour on an 8-hour shift. How many pickers on one shift, before breaks and absence?",
+    "o": [
+      "6",
+      "8",
+      "60",
+      "7"
+    ],
+    "a": [
+      1
+    ],
+    "e": "4,800 ÷ 80 = 60 picker hours. 60 ÷ 8 = 7.5, rounded up to 8 pickers.",
+    "w": [
+      "6 pickers give only 48 hours, 3,840 lines.",
+      "",
+      "60 is the picker hours, not the people.",
+      "7.5 rounds up, not down: 7 pickers give only 56 hours."
+    ],
+    "s": "https://courses.edx.org/asset-v1:MITx+CTL.SC1x_2+1T2016+type@asset+block/SC1x_KeyConceptDocument_v5_1_Complete.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:su-34"
+    ]
   }
 ]);

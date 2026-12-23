@@ -647,5 +647,175 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "supply-2026-12-23:pr-19"
     ]
+  },
+  {
+    "id": "pr-20",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A quote prices cable at $12.40 per box of 10. The draft PO orders 500 cables at $12.40 each. What is wrong?",
+    "o": [
+      "The unit of measure: it prices each cable at the box price",
+      "The quantity is too large to place on a single purchase order line",
+      "The price has to be rounded to whole dollars on a PO",
+      "Nothing, because the PO price matches the quoted price"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The quote is per box of 10, so 500 cables are 50 boxes at $12.40, or $620. The PO as drafted commits $6,200. Before release, check quantity, unit of measure and price against the quote or contract.",
+    "w": [
+      "",
+      "Nothing limits a PO to fewer units. The error is the unit of measure.",
+      "Prices are entered as quoted, with cents. Rounding is not the issue.",
+      "The number matches, but per box against per cable, so the total is ten times too high."
+    ],
+    "s": "https://1prd-dxp.cips.org/intelligence-hub/procurement-technology/procure-to-pay-process",
+    "from": [
+      "supply-gaps-2026-12-23:pr-20"
+    ]
+  },
+  {
+    "id": "pr-21",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "You have about 300 open PO lines with many suppliers. Which way of following them up works best?",
+    "o": [
+      "Call every supplier every day about every open line",
+      "Sort by confirmed vs need date and chase unconfirmed POs",
+      "Wait for each supplier to tell you when an order is going to be late",
+      "Follow up only on the lines with the highest dollar value"
+    ],
+    "a": [
+      1
+    ],
+    "e": "One open-order report sorted by confirmed date beside the need date shows which lines will arrive too late. Chase every unacknowledged PO, check the lines due soon each week, and escalate by the impact on a line or a site.",
+    "w": [
+      "Daily calls on every line waste the time you need for the few that matter, and suppliers stop answering.",
+      "",
+      "Suppliers often report a slip late or not at all, so the shortage shows up when it is too late to act.",
+      "A cheap part can stop a line. Impact, not dollar value, sets the order."
+    ],
+    "s": "https://1prd-dxp.cips.org/intelligence-hub/procurement-technology/procure-to-pay-process",
+    "from": [
+      "supply-gaps-2026-12-23:pr-21"
+    ]
+  },
+  {
+    "id": "pr-22",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "An interviewer asks which vendors you bought from, but your last employer treats its supplier list as confidential. What is the best answer?",
+    "o": [
+      "Name them anyway, since the interviewer asked directly",
+      "Refuse to say anything at all about the suppliers you worked with before",
+      "Describe them by type and size, and say names are confidential",
+      "Say you cannot remember any of the suppliers you used"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Describing a vendor as, for example, a top-three switchgear maker answers the question without breaking confidentiality. Then talk about what you did with them, such as a scorecard or a renegotiated term.",
+    "w": [
+      "Breaking a confidentiality rule in an interview tells the panel you might break theirs.",
+      "A flat refusal gives no evidence of your experience. You can describe vendors without naming them.",
+      "",
+      "Not remembering suppliers you managed sounds like you did not manage them."
+    ],
+    "s": "https://careers.microsoft.com/v2/global/en/hiring-tips",
+    "from": [
+      "supply-gaps-2026-12-23:pr-22"
+    ]
+  },
+  {
+    "id": "pr-23",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "In a negotiation role play, the supplier says the price is final. What is the best next move?",
+    "o": [
+      "Accept the price, since the supplier said it was final",
+      "Ask what drives the price, then trade on another term",
+      "Threaten to move all your business to a competitor today",
+      "Repeat your price target until the supplier gives way"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A fixed price still leaves room on lead time, payment terms, a partial shipment, a late-delivery credit or a price hold. Ask questions first, then trade: give something only when you get something back.",
+    "w": [
+      "Accepting at once leaves the other terms on the table and shows you had no plan.",
+      "",
+      "A threat you may not carry out weakens your position and the relationship. Use your alternative as a fact, not a threat.",
+      "Repeating a number is not a trade. It stalls the talk without giving the supplier a reason to move."
+    ],
+    "s": "https://www.pon.harvard.edu/tag/batna",
+    "from": [
+      "supply-gaps-2026-12-23:pr-23"
+    ]
+  },
+  {
+    "id": "pr-24",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "Talks with a supplier have stalled on price for an hour. What is most likely to move them?",
+    "o": [
+      "End the call and send the business to another supplier",
+      "Go back to what each side needs and add other terms",
+      "Split the difference between the two prices right away",
+      "Keep going on price until one side runs out of time"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A stall usually means both sides are arguing positions. Ask why each side wants its number, then widen the package with lead time, volume, payment or contract length. A short break or a date to decide can help too.",
+    "w": [
+      "Walking away is right only when the offer is worse than your alternative, not because the talk is slow.",
+      "",
+      "Splitting the difference gives away value before you know what else the supplier could offer.",
+      "Pushing on the same point is what caused the stall."
+    ],
+    "s": "https://www.pon.harvard.edu/tag/batna",
+    "from": [
+      "supply-gaps-2026-12-23:pr-24"
+    ]
   }
 ]);

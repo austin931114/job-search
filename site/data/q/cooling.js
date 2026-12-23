@@ -378,5 +378,107 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "datacenter-ops-prep:cl-12"
     ]
+  },
+  {
+    "id": "cl-13",
+    "t": "cooling",
+    "topics": [
+      "cooling"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "In the refrigeration cycle, where does the refrigerant take heat from the room?",
+    "o": [
+      "In the compressor, as it is squeezed",
+      "In the evaporator, as it boils into a gas",
+      "In the condenser, as it turns into a liquid",
+      "In the expansion valve, as it speeds up"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The cold, low-pressure liquid takes heat from the room air or chilled water in the evaporator and boils into a gas. The compressor then raises its pressure and temperature, the condenser rejects the heat outside, and the expansion valve drops the pressure again.",
+    "w": [
+      "The compressor adds energy and raises the pressure and temperature; it does not take heat from the room.",
+      "",
+      "The condenser is where the heat leaves, to the outdoor air or water.",
+      "The valve drops the pressure, which cools the liquid before the evaporator."
+    ],
+    "s": "https://courses.ems.psu.edu/egee102/node/2426",
+    "from": [
+      "supply-gaps-2026-12-23:cl-13"
+    ]
+  },
+  {
+    "id": "cl-14",
+    "t": "cooling",
+    "topics": [
+      "cooling"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "In a water-side economizer, what does the heat exchanger do?",
+    "o": [
+      "It adds refrigerant to the chilled water",
+      "It mixes cooling tower water into the chilled water loop",
+      "Passes heat between the loops, keeping them apart",
+      "It replaces the cooling towers in hot weather"
+    ],
+    "a": [
+      2
+    ],
+    "e": "A heat exchanger moves heat from the chilled water loop to the cooling tower water loop while keeping the two loops separate. In mild weather that cools the chilled water with little or no chiller work.",
+    "w": [
+      "Refrigerant stays in the chillers; the economizer is a water-to-water exchange.",
+      "The point of the exchanger is that the loops do not mix.",
+      "",
+      "The economizer depends on the towers and works in mild, not hot, weather."
+    ],
+    "s": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:cl-14"
+    ]
+  },
+  {
+    "id": "cl-15",
+    "t": "cooling",
+    "topics": [
+      "cooling"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "Perforated tiles right next to a CRAH get too little air. What is a likely cause?",
+    "o": [
+      "Fast air there has low static pressure",
+      "Air is warmer near the cooling unit",
+      "The tiles are placed too far away from the unit",
+      "The room set point is too low"
+    ],
+    "a": [
+      0
+    ],
+    "e": "By Bernoulli, where air moves fast its static pressure is low. High velocity near a unit can leave low or even negative static pressure under the nearest tiles, so they deliver little air or draw room air down. Deeper floors and careful unit layout help.",
+    "w": [
+      "",
+      "Air is coldest near the unit; temperature is not the issue.",
+      "They are close to the unit, which is exactly where the fast air is.",
+      "The set point changes the temperature, not how much air the tiles get."
+    ],
+    "s": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+    "from": [
+      "supply-gaps-2026-12-23:cl-15"
+    ]
   }
 ]);

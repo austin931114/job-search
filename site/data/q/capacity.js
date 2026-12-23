@@ -440,5 +440,107 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "datacenter-ops-prep:cp-13"
     ]
+  },
+  {
+    "id": "cp-14",
+    "t": "capacity",
+    "topics": [
+      "capacity"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A hall has 2,000 kW sellable and 500 cabinets. Customers average 5 kW a cabinet. Which runs out first?",
+    "o": [
+      "Power, at 400 cabinets",
+      "Space, at 500 cabinets",
+      "Both at the same time",
+      "Neither, with 500 kW to spare"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Break-even density is 2,000 ÷ 500 = 4 kW a cabinet. At 5 kW, power runs out at 2,000 ÷ 5 = 400 cabinets, leaving 100 cabinets stranded.",
+    "w": [
+      "",
+      "Space would run out first only below 4 kW a cabinet.",
+      "Only at exactly 4 kW a cabinet would both end together.",
+      "500 cabinets at 5 kW need 2,500 kW, 500 more than the hall has."
+    ],
+    "s": "https://jobs.jobvite.com/coresite-careers/job/oLZEAfwI",
+    "from": [
+      "supply-gaps-2026-12-23:cp-14"
+    ]
+  },
+  {
+    "id": "cp-15",
+    "t": "capacity",
+    "topics": [
+      "capacity"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A hall has 450 kW and 120 cabinets left. Bookings run at 6 cabinets a month at 5 kW each. When does it run out, and on what?",
+    "o": [
+      "In 15 months, on power",
+      "In 20 months, on space",
+      "In 90 months, on power",
+      "In 24 months, on space"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Power: 6 × 5 = 30 kW a month, so 450 ÷ 30 = 15 months. Space: 120 ÷ 6 = 20 months. The first limit sets the date: 15 months, on power.",
+    "w": [
+      "",
+      "Space lasts 20 months, but power runs out 5 months sooner.",
+      "That divides 450 by 5 kW, as if one cabinet a month were booked.",
+      "That divides 120 by 5, mixing kW with cabinets."
+    ],
+    "s": "https://jobs.jobvite.com/coresite-careers/job/oLZEAfwI",
+    "from": [
+      "supply-gaps-2026-12-23:cp-15"
+    ]
+  },
+  {
+    "id": "cp-16",
+    "t": "capacity",
+    "topics": [
+      "capacity"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "q": "Which input belongs in the capacity review that looks 18 months to 3 years ahead?",
+    "o": [
+      "Next week's install schedule",
+      "Low, base and high growth cases",
+      "The breaker loads read this morning",
+      "Today's open work orders"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The long review decides on new halls, land and utility power, so it rests on trends shown as a range of cases, plus the lead times for power and equipment. Near-term reviews use signed contracts, ramps and metered load.",
+    "w": [
+      "Install schedules belong in the weekly or monthly review.",
+      "",
+      "Breaker readings are operational, for the near term.",
+      "Work orders are day-to-day operations."
+    ],
+    "s": "https://jobs.jobvite.com/coresite-careers/job/oLZEAfwI",
+    "from": [
+      "supply-gaps-2026-12-23:cp-16"
+    ]
   }
 ]);
