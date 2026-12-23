@@ -13,7 +13,7 @@
 **Closing date:** not stated. Posted November 9, 2026; still listed on 2026-12-22.
 **PDF:** output/151-ping-identity-csm-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 151
-**Status:** Evaluated 2026-12-22; not submitted yet.
+**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 batch 4). Greenhouse; NDA and privacy I Agree (owner approved); owner entered the email code
 
 **Apply, at the bar.** A technical CSM job for an identity security company: incidents, support-case data and cloud solutions fit you well. The posting wants 4 years of customer success, plus Salesforce or Gainsight, which you do not have.
 
