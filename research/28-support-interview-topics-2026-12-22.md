@@ -156,7 +156,7 @@ The same interviewer has two more tips:
 - Enterprise On-Ramp ends the same day, and its customers are moved to Enterprise Support during 2026.
 - All three stay in AWS GovCloud (US).
 - Enterprise Support now starts at $5,000, down from $15,000.
-- The response targets did not change. Only Enterprise Support and Unified Operations customers can change the severity of an open case, and Basic Support can't open technical cases ([case management][supcase]).
+- Corrected 2026-12-23: the targets for the four lower severities did not change (24, 12, 4 and 1 hours). The critical target got faster: under 30 minutes on Business Support+, where Business Support's fastest was 1 hour, and under 15 minutes on Enterprise Support, where Enterprise On-Ramp's was 30 minutes ([FAQ][supfaq]). Only Enterprise Support and Unified Operations customers can change the severity of an open case, and Basic Support can't open technical cases ([case management][supcase]).
 
 **Technical account managers (TAM).** A count of what TAM interviews test was made from two kinds of source:
 - 17 short candidate texts, only 2 of them dated:

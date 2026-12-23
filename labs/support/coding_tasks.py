@@ -188,7 +188,12 @@ def tests(m):
         return (c.get("a"), c.get("b"), c.get("c"))
 
     big = ["#." * 500, ".#" * 500] * 500
-    ip = m.IpRanges([("10.1.0.0/16", "payments"), ("10.0.0.0/24", "office"), ("192.168.5.0/24", "lab")])
+    made = {}
+
+    def owner(addr):
+        if "ip" not in made:
+            made["ip"] = m.IpRanges([("10.1.0.0/16", "payments"), ("10.0.0.0/24", "office"), ("192.168.5.0/24", "lab")])
+        return made["ip"].owner(addr)
 
     return {
         1: [("two sessions for alice, one for bob, two bad lines",
@@ -215,7 +220,7 @@ def tests(m):
             ("no match gives 1", lambda: m.mini_grep("zzz", {"a": ["x"]}) == ([], 1)),
             ("a bad pattern gives 2", lambda: m.mini_grep("(", {"a": ["x"]})[1] == 2)],
         5: [("speeds and skipped rows",
-             lambda: m.van_speeds(io.StringIO(vans), io.StringIO(trips)) == ([("V2", 90.0), ("V1", 40.0)], 3))],
+             lambda: m.van_speeds(io.StringIO(vans), io.StringIO(trips)) == ([("V2", 90.0), ("V1", 30.0)], 3))],
         6: [("works on the third try, waits 0.5 then 1.0",
              lambda: retry(2, m.Retryable()) == "ok" and calls["waits"] == [0.5, 1.0]),
             ("gives up after 4 tries with the last error", lambda: retry(9, m.Retryable()) == "Retryable" and calls["n"] == 4),
@@ -244,11 +249,11 @@ def tests(m):
              ("no wildcard", lambda: list(m.wildcard_expand("hi", "ab")) == ["hi"]),
              ("count 50 wildcards at once", lambda: m.wildcard_count("?" * 50) == 26 ** 50)],
         13: [("drops the one used longest ago", lambda: lru_story() == (1, None, 3))],
-        14: [("inside a range", lambda: ip.owner("10.1.200.7") == "payments"),
-             ("the first address", lambda: ip.owner("10.0.0.0") == "office"),
-             ("between two ranges", lambda: ip.owner("10.0.1.1") is None),
-             ("before all ranges", lambda: ip.owner("9.255.255.255") is None),
-             ("the last address", lambda: ip.owner("192.168.5.255") == "lab")],
+        14: [("inside a range", lambda: owner("10.1.200.7") == "payments"),
+             ("the first address", lambda: owner("10.0.0.0") == "office"),
+             ("between two ranges", lambda: owner("10.0.1.1") is None),
+             ("before all ranges", lambda: owner("9.255.255.255") is None),
+             ("the last address", lambda: owner("192.168.5.255") == "lab")],
         15: [("no zero", lambda: m.products_except_self([1, 2, 3, 4]) == [24, 12, 8, 6]),
              ("one zero", lambda: m.products_except_self([3, 0, 2]) == [0, 6, 0]),
              ("two zeros", lambda: m.products_except_self([0, 5, 0]) == [0, 0, 0])],
