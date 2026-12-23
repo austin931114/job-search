@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "skip"
+    },
     "q": "On a Lenovo ThinkSystem server, a part has orange colour on it or next to it. What does the orange mark tell you?",
     "o": [
       "The part has failed and must be replaced",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "skip"
+    },
     "q": "A Lenovo parts list marks the system board as \"F\" (FRU). What does that tier mean?",
     "o": [
       "The customer must replace it",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "You are replacing a DIMM in a Lenovo SR650 V3. You have shut the server down and unplugged both power cords. What does the procedure say to do before you open the cover?",
     "o": [
       "Nothing, start at once",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "After you press a new DIMM into its slot, you see a small gap between the module and one retaining clip. What does that mean?",
     "o": [
       "It is normal; the clips never close fully",
@@ -135,6 +147,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "A Lenovo server has only one power supply installed, and that power supply failed. Can you hot-swap it?",
     "o": [
       "Yes, power supplies are always hot-swap",
@@ -166,6 +181,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "You are replacing a hot-swap fan in a Lenovo SR650 V3 while the server is running. What time limit does the procedure set?",
     "o": [
       "Complete the swap within 30 seconds",
@@ -197,6 +215,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "You replace the CMOS battery in a Lenovo SR650 V3. What must you do after the server is back on?",
     "o": [
       "Nothing; settings are stored on the battery",
@@ -228,6 +249,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "During a processor replacement, which rule from the Lenovo procedure applies to the processor socket?",
     "o": [
       "Clean the socket pins with your finger",
@@ -259,6 +283,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "A server is hung and the operating system does not answer. Which component lets you power cycle it from the network without going to the rack?",
     "o": [
       "The RAID controller",
@@ -290,6 +317,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "CompTIA Server+ lists hot-swappable hardware. Which item is NOT normally hot-swappable?",
     "o": [
       "Drives",
@@ -321,6 +351,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "skip"
+    },
     "q": "On a Supermicro X13 board, the memory guide says to populate which slots first?",
     "o": [
       "The black slots",
@@ -352,6 +385,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "You remove a failed drive from a Lenovo server and the replacement has not arrived. What does the procedure warn about the empty bay?",
     "o": [
       "Leave it empty until the part arrives",
