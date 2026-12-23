@@ -169,11 +169,25 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [ ] https://scopegroup.bamboohr.com/careers/337 | Scope Group | Supply Chain Specialist (USA) | Remote US; East Coast or Chicago area preferred; travel up to 5% | posted: not shown | yrs: 5+ in end-to-end supply chain | note: triage MARGINAL 3.2 (2026-12-22): Supply chain archetype fits IEOR degree, pay above floor; needs 5+ years hands-on supply chain, S&OP, ERP; pay $82,000 base; clearance/citizenship: none found; src: career-ops directory sweep 2026-12-22
 
 - [ ] https://coremanaged.applytojob.com/apply/Wt2gMSRFvF/Technical-Support-Specialist | Core Managed | Technical Support Specialist | Fairfax, VA | posted: 2026-10-16 | yrs: none stated | note: src: JazzHR sitemap 2026-12-23; posted 2026-10-16, past the 45-day window, open until 2027-01-14; added at the owner's request
-
 - [ ] https://axiomcloud.applytojob.com/apply/4KchornRQq/Software-Engineer-Fully-Remote | Axiom Cloud | Software Engineer (Fully Remote) | San Jose (Fully Remote), CA | yrs: 3+ | note: src: JazzHR sitemap 2026-12-23
 - [ ] https://infinitive.applytojob.com/apply/Fdltw4mSb2/Consultant-Data-Engineer | Infinitive Inc | Consultant, Data Engineer | McLean, VA | posted: 2026-12-09 | yrs: 1-3 | note: src: JazzHR sitemap 2026-12-23
 - [ ] https://assureddataprotection.applytojob.com/apply/HDjd9YVoZ9/Technical-Account-Manager | Assured Data Protection | Technical Account Manager | Herndon, VA | posted: 2026-11-25 | yrs: 3+ | note: src: JazzHR sitemap 2026-12-23
 - [ ] https://infinitive.applytojob.com/apply/RYdgwao3E1/Data-Engineer-Temporal-Apache-Kafka-Required | Infinitive Inc | Data Engineer (Temporal & Apache Kafka required) | McLean, VA | yrs: 4+ | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://americanincomelifeaokevinblomquist.applytojob.com/apply/BtKPmLVFgy/NOW-HIRING-BILINGUAL-ENGLISHSPANISH-REMOTE-SALES-ASSOCIATE | AO Platinum Agency | NOW HIRING: BILINGUAL (ENGLISH/SPANISH) REMOTE SALES ASSOCIATE | Remote | yrs: 0+ | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://archetypestrategy.applytojob.com/apply/OhNTb5QE3y/Data-Center-Technician | The Archetype Strategy | Data Center Technician | Ashburn, VA | yrs: none stated | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://archetypestrategy.applytojob.com/apply/u9tOEatx02/Data-Center-Technician | The Archetype Strategy | Data Center Technician | Fairfax, VA | yrs: none stated | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://archetypestrategy.applytojob.com/apply/gQFQ9NP92o/Data-Center-Technicians | The Archetype Strategy | Data Center Technicians | Arlington, VA | yrs: none stated | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://archetypestrategy.applytojob.com/apply/2FQC6h9Tcr/Data-Center-Technician | The Archetype Strategy | Data Center Technician | Alexandria, VA | yrs: none stated | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://archetypestrategy.applytojob.com/apply/Cd1nssb1KJ/Data-Center-Technician | The Archetype Strategy | Data Center Technician | Gainesville, VA | yrs: none stated | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://archetypestrategy.applytojob.com/apply/L0hEbgzSpJ/Data-Center-Technician | The Archetype Strategy | Data Center Technician | Fairfax, VA | yrs: 1-3 | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://bti.applytojob.com/apply/51MS6oVbFI/Oracle-Integration-Engineer | BTI | Oracle Integration Engineer | Reston, VA | posted: 2026-11-24 | yrs: 5+ above band | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://diu.applytojob.com/apply/Tv6TCaa7o0/Technical-Program-Manager | Defense Innovation Unit | Technical Program Manager | Arlington, VA | yrs: none stated | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://estesaerospace.applytojob.com/apply/EBGP0qnXQO/Flight-Controls-Engineer | Estes Aerospace | Flight Controls Engineer | Vienna, VA | yrs: none stated | note: src: JazzHR sitemap 2026-12-23; the form asks about US citizen or permanent resident status
+- [ ] https://infinitive.applytojob.com/apply/V7nAm8bNyQ/Technical-Project-Manager | Infinitive Inc | Technical Project Manager | McLean, VA | posted: 2026-12-09 | yrs: 7+ above band | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://mmsholdingsinc.applytojob.com/apply/E9UkcgK74B/Project-Manager-II-Regulatory-Submissions-Remote-US | MMS | Project Manager II - Regulatory Submissions (Remote - US) | Phoenix, AZ | posted: 2026-11-12 | yrs: 5+ above band | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://mmsholdingsinc.applytojob.com/apply/acORmJ16fZ/Project-Manager-II-Regulatory-Submissions-Remote-US | MMS | Project Manager II - Regulatory Submissions (Remote - US) | Austin, TX | posted: 2026-11-12 | yrs: 5+ above band | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://mmsholdingsinc.applytojob.com/apply/naOIVv9DXu/Project-Manager-II-Regulatory-Submissions-Remote-US | MMS | Project Manager II - Regulatory Submissions (Remote - US) | Philadelphia, PA | posted: 2026-11-12 | yrs: 5+ above band | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://netforinc.applytojob.com/apply/md39GYERC2/Level1-Technical-Support-Specialist-Remote-90-Day-Contract | Netfor, Inc. | Level1 Technical Support Specialist - Remote - 90 Day Contract | Indianapolis, IN | 37440-41600 USD | posted: 2026-12-21 | yrs: none stated | note: src: JazzHR sitemap 2026-12-23
 
 ## Processed
 
