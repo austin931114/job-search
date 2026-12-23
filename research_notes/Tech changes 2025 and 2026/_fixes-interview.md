@@ -23,7 +23,7 @@ Rows by note: linux-network-web 15 taken (12 applied, 3 skipped); aws-services-l
 
 New source keys, each checked to be unique in its guide: `linux-sources.js` al27-news, u-rel2604, u-sudors, u-sshrel; `bi-sources.js` pbi-copilot, pbi-archive, pbi-new, pbi-pmig, tab-next, lk-datastudio, spark-420; `design-sources.js` az_search, g_agentplat; `web-sources.js` ps_update, rfc9700, oauth21, node_rel; `network-sources.js` man-acmhistory, man-cabsc081, man-opensslnews, man-applepq; `devops-sources.js` g-ubu26; `db-sources.js` pg_versions.
 
-Files edited (33): bi-patterns, bi-sources, bi-topics-1, bi-topics-2, bi-topics-3, bi-topics-4, db-sources, db-topics-4, design-scenarios, design-sources, design-topics-1, design-topics-3, design-topics-4, devops-deep, devops-scenarios, devops-sources, devops-topics-1, devops-topics-3, incident-topics, linux-scenarios, linux-sources, linux-topics-1, linux-topics-2, network-scenarios, network-sources, network-topics-1, network-topics-3, revops-practice, revops-topics-2, se-topics-2, web-scenarios, web-sources, web-topics-1, web-topics-2, web-topics-4 (all `.js` in `site/data/interview/`).
+Files edited (35): bi-patterns, bi-sources, bi-topics-1, bi-topics-2, bi-topics-3, bi-topics-4, db-sources, db-topics-4, design-scenarios, design-sources, design-topics-1, design-topics-3, design-topics-4, devops-deep, devops-scenarios, devops-sources, devops-topics-1, devops-topics-3, incident-topics, linux-scenarios, linux-sources, linux-topics-1, linux-topics-2, network-scenarios, network-sources, network-topics-1, network-topics-3, revops-practice, revops-topics-2, se-topics-2, web-scenarios, web-sources, web-topics-1, web-topics-2, web-topics-4 (all `.js` in `site/data/interview/`).
 
 ## Every change
 
