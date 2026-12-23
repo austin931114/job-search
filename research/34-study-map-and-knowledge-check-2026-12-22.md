@@ -105,7 +105,7 @@ These could come up in an interview. The complete list has the old and the new w
 - **16 claims stay open.** Most of them rest on those sites. Two Salesforce guides and one page of the SEC refuse automated reading as well.
 - **What only a real system shows.** Nobody had an AWS account, a cluster, Terraform, Helm, Ansible, Power BI, Tableau or Looker here. Those commands, formulas and outputs were compared with the documentation or the source code. SQL and Python examples were run.
 - **Our own counts,** such as "14 of 45 reports". The checkers could only see that the numbers agree with each other. The solutions guide and the design guide count different sets of reports, so their numbers differ a little. The design guide says that now.
-- **The older quizzes, cases and terms** of the roles data and AI, project management, analyst and data center. The last full check of those was on 2026-12-16 ([note 17](17-knowledge-verification-2026-12-16.md)). This time one checker read them for contradictions and for numbers that change, and looked up about 30 of them.
+- **The older quizzes, cases and terms** of the roles data and AI, project management, analyst and data center. The last full check of those was on 2026-12-16 ([note 17](17-knowledge-verification-2026-12-16.md)). This time one checker read them for contradictions and for numbers that change, and compared about 50 of their facts with a source.
 
 ## What is still missing
 
