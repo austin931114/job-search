@@ -272,7 +272,7 @@
         { q: "Where do you want to be in three years?", a: "Name a direction that this job leads to, such as harder customers, one industry, or teaching others." },
         { q: "And \"If we hired you, how long would you stay?\"", a: "Say what you want to learn and do there over two or three years, and what would keep you longer. Do not promise a number of years." },
         { q: "Why not stay in engineering?", a: "Say what you will miss, and why the trade is worth it. An answer with only good sides is hard to believe." },
-        { q: "\"Which part of presales matters most?\"", a: "Pick one and defend it. Trust is a good pick: in a survey published in 2023, pre-sales managers rated building trust 9.4 out of 10, above discovery at 8.4. [[survey]] Then say how you earn it: honest limits, and doing what you promised by the date." },
+        { q: "\"Which part of presales matters most?\"", a: "Pick one and defend it. Trust is a good pick: in a survey published in 2023, pre-sales managers rated building trust 9.4 out of 10, the top trait in the survey and above every task they rated, such as discovery at 8.4. [[survey]] Then say how you earn it: honest limits, and doing what you promised by the date." },
         { q: "\"This team works for government agencies. Why would you want that?\"", a: "One real reason, such as work at public scale or rules that make it matter, and any work that you did with public bodies. Ask early whether the work needs US citizenship or a clearance. \"Are you a US citizen?\" Clearances and Northern Virginia, in the hiring guide, says how." }
       ],
       q: "You are an engineer. Why do you want to spend your day with customers?",
@@ -449,7 +449,7 @@
       deep: [
         "GitLab's handbook tells its people to plan each call: the result they want, the questions and their order, the likely objections, and the next step they will suggest. [[gl_disc]]",
         "An open guide lists four people the interviewer may play: a skeptical engineering leader, an executive who watches cost, a security team that blocks the project, and a customer of a competitor. Each one needs different proof. [[dg_sa]]",
-        "Managers in a survey published in 2023 rated building trust at 9.4 out of 10, higher than discovery itself at 8.4. [[survey]] So do not trade the person for the checklist."
+        "Managers in a survey published in 2023 rated building trust at 9.4 out of 10, the top trait in the survey and higher than every task they rated, discovery itself included at 8.4. [[survey]] So do not trade the person for the checklist."
       ]
     },
     {

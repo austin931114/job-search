@@ -602,23 +602,23 @@ Every other tag is fully Covered.
 |---|---|---|---|
 | PY-001 | Shallow | Covered | coding#classes (rule text parser), coding#airound |
 | PY-002 | Shallow | Covered (review, 2026-12-23) | coding#apibuild (follow-up: draw what the API returns), coding#api, coding#stages |
-| PY-011 | Shallow | Covered | coding#p70, coding#p34 |
-| PY-012 | Shallow | Covered | coding#service, coding#p76 |
-| PY-014 | Shallow | Covered | coding#apibuild, coding#p65, coding#airound |
-| PY-015 | Shallow | Covered | coding#classes, coding#p64 |
-| PY-027 | Shallow | Covered | coding#backtrack, coding#p53, coding#tree |
+| PY-011 | Shallow | Covered | coding#p71, coding#p35 |
+| PY-012 | Shallow | Covered | coding#service, coding#p77 |
+| PY-014 | Shallow | Covered | coding#apibuild, coding#p66, coding#airound |
+| PY-015 | Shallow | Covered | coding#classes, coding#p65 |
+| PY-027 | Shallow | Covered | coding#backtrack, coding#p54, coding#tree |
 | PY-028 | Shallow | Covered | coding#apibuild, coding#service |
-| PY-029 | Shallow | Covered | coding#apibuild, coding#p65 |
+| PY-029 | Shallow | Covered | coding#apibuild, coding#p66 |
 | PY-034 | Shallow | Covered | coding#reconcile (receipts against charges), coding#aitasks |
 | PY-039 | Shallow | Covered | coding#heap (top 3 and recall at 3), aieng#r-defend (chunks with overlap, BM25 in plain Python) |
 | PY-041 | Shallow | Covered | coding#service, coding#airound, coding#tests |
 | PY-045 | Shallow | Covered | coding#hashmap (computer science follow-ups, sorted map, lock order), coding#plain |
-| PY-055 | Shallow | Covered | coding#bigfile, coding#p71 |
+| PY-055 | Shallow | Covered | coding#bigfile, coding#p72 |
 | PY-057 | Shallow | Covered | coding#pandas (expected value and allocation), ana-py-02, ana-py-03 |
-| PY-059 | Shallow | Covered | coding#hashmap, coding#p63, coding#p61 |
-| PY-060 | Shallow | Covered | coding#classes, coding#p52, coding#plain |
+| PY-059 | Shallow | Covered | coding#hashmap, coding#p64, coding#p62 |
+| PY-060 | Shallow | Covered | coding#classes, coding#p53, coding#plain |
 | PY-063 | Shallow | Covered | coding#pandas (the groupby in PySpark) |
-| PY-064 | Shallow | Covered | coding#aitasks, coding#p66, coding#bfs |
+| PY-064 | Shallow | Covered | coding#aitasks, coding#p67, coding#bfs |
 | PY-065 | Shallow | Covered | coding#classes, coding#lru |
 | PY-070 | Shallow | Covered | coding#greedy, coding#p75, coding#p41 |
 | PY-074 | Shallow | Covered | coding#debugrepo (full-stack watch list trace), coding#airound |

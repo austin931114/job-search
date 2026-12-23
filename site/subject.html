@@ -141,6 +141,17 @@ Prep.ready(function (R) {
     '<footer class="note">Unofficial study notes. Original practice, not an employer\'s questions. Not affiliated with any employer or vendor named here.</footer></div></div></main>';
 
   // ------------------------------------------------------------ drawings, links, term pop-ups, ticks
+  // In a short plan a study guide section shows its one-minute version first, and the rest closed under Details.
+  if (pl) Array.prototype.forEach.call(root.querySelectorAll('#read .piece[id]'), function (el) {
+    var one = Array.prototype.filter.call(el.querySelectorAll('.callout'), function (c) { var l = c.querySelector('.label'); return l && /^in one minute/i.test(l.textContent.trim()); })[0];
+    var title = el.querySelector('.sec-title'), keep = [title, title && title.nextElementSibling && title.nextElementSibling.matches('p.muted') ? title.nextElementSibling : null];
+    var d = document.createElement('details'), box = document.createElement('div');
+    d.className = 'model more'; d.innerHTML = '<summary>Details <span class="how">open them only if you missed</span></summary>';
+    Array.prototype.slice.call(el.childNodes).forEach(function (n) { if (keep.indexOf(n) < 0) d.appendChild(n); });
+    box.className = 'card';
+    if (one) box.appendChild(one); else box.innerHTML = '<p class="small muted">This section has no one-minute version yet. Skim the details.</p>';
+    el.appendChild(box); el.appendChild(d);
+  });
   Sections.finish(root);
   Array.prototype.forEach.call(root.querySelectorAll('[data-guide] code, #cases code'), function (c) { c.setAttribute('data-nogloss', ''); });
   // Each term is underlined at its first use on the page.
@@ -150,15 +161,17 @@ Prep.ready(function (R) {
   paint();
   // A link to a longer text opens it.
   function openLonger() { var d = document.getElementById('in-' + decodeURIComponent(location.hash.slice(1))); if (d) { d.open = true; d.scrollIntoView(); } }
+  // A step of a short plan keeps its own setting of the filter, which starts on: only what the plan teaches.
+  function setting(x) { return pl ? 'plan-' + x : x; }
   InterviewGuide.wire(root, {
-    get: function (x) { return (P.load().interview || {})[x]; },
-    set: function (x, v) { P.update(function (st) { st.interview = st.interview || {}; st.interview[x] = v; }); }
+    get: function (x) { var v = (P.load().interview || {})[setting(x)]; return pl && x === 'more' && v == null ? true : v; },
+    set: function (x, v) { P.update(function (st) { st.interview = st.interview || {}; st.interview[setting(x)] = v; }); }
   });
   addEventListener('hashchange', openLonger);
   openLonger();
-}, { need: ['map', 'terms', 'diagrams', 'media'], gloss: true, more: function () {
-  var k = (window.PICKS || {})[Prep.params.get('id')];
-  return k ? StudyMap.split(k.files).map(function (f) { return 'data/' + f + '.js'; }) : [];
+}, { need: ['map', 'terms', 'diagrams', 'media'].concat(Prep.params.get('kind') ? ['plan'] : []), gloss: true, more: function () {
+  var k = (window.PICKS || {})[Prep.params.get('id')], c = Prep.params.get('kind') && Prep.params.get('card'), cf = c && window.StudyPlan ? window.StudyPlan.cardFile(c) : '';
+  return (k ? StudyMap.split(k.files).map(function (f) { return 'data/' + f + '.js'; }) : []).concat(cf ? [cf] : []);
 } });
 </script>
 </body>
