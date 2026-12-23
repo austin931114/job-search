@@ -34,7 +34,7 @@ window.ROLES.push({
       "id": "stats",
       "name": "Statistics and experiments",
       "tier": "more",
-      "minutes": 35,
+      "minutes": 45,
       "guide": "ana-stats",
       "who": "All roles"
     },
@@ -42,7 +42,7 @@ window.ROLES.push({
       "id": "excel",
       "name": "Excel",
       "tier": "more",
-      "minutes": 20,
+      "minutes": 30,
       "guide": "ana-excel",
       "who": "All roles"
     },
@@ -57,24 +57,25 @@ window.ROLES.push({
     {
       "id": "case",
       "name": "Business cases",
-      "tier": "less",
+      "tier": "more",
+      "minutes": 40,
       "guide": "ana-case",
-      "who": "Capital One"
+      "who": "Capital One, Affirm, and most product and fintech analyst roles"
     },
     {
       "id": "payments",
       "name": "Payment networks",
-      "tier": "less",
+      "tier": "skip",
       "guide": "ana-pay",
-      "who": "Capital One"
+      "who": "Only for a job at a card network or a card issuer's payments team"
     },
     {
       "id": "credit",
       "name": "Mortgage credit risk",
       "tier": "less",
-      "minutes": 50,
+      "minutes": 60,
       "guide": "ana-credit",
-      "who": "Freddie Mac"
+      "who": "Freddie Mac; fintech fraud and credit teams such as Affirm"
     },
     {
       "id": "salesops",
@@ -82,23 +83,23 @@ window.ROLES.push({
       "tier": "less",
       "minutes": 25,
       "guide": "ana-sales",
-      "who": "Cisco"
+      "who": "Cisco, and other sales or revenue operations titles"
     },
     {
       "id": "ba",
       "name": "Requirements, delivery, and balance sheet risk",
       "tier": "less",
-      "minutes": 25,
+      "minutes": 35,
       "guide": "ana-ba",
-      "who": "Navy Federal"
+      "who": "Business analyst titles and Navy Federal"
     },
     {
       "id": "govdata",
       "name": "Public sector data",
       "tier": "less",
-      "minutes": 20,
+      "minutes": 30,
       "guide": "ana-gov",
-      "who": "Fairfax County"
+      "who": "Fairfax County and other public sector jobs"
     }
   ],
   "related": [

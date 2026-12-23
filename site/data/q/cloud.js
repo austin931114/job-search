@@ -666,5 +666,333 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "bi-ae": "less"
     }
+  },
+  {
+    "id": "snow-01",
+    "t": "cloud",
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "q": "A nightly Snowflake job runs the MERGE below. Tonight the staging table holds two rows for `id = 7`, with different emails, and the target already has a row for id 7. With default settings, what happens?",
+    "x": "MERGE INTO dim_customer t\nUSING stg_customer s\n  ON t.id = s.id\nWHEN MATCHED THEN UPDATE SET email = s.email\nWHEN NOT MATCHED THEN INSERT (id, email) VALUES (s.id, s.email);",
+    "o": [
+      "The statement fails with an error, because two source rows meet one target row and `ERROR_ON_NONDETERMINISTIC_MERGE` is TRUE by default",
+      "Snowflake updates the row twice, and the email from the later staging row wins",
+      "Snowflake skips id 7 and merges the other rows",
+      "Snowflake inserts a second row for id 7"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Snowflake calls a MERGE nondeterministic when several source rows match one target row for an update or a delete. The `ERROR_ON_NONDETERMINISTIC_MERGE` parameter is TRUE by default, so the statement returns an error. Set to FALSE, Snowflake uses one of the source rows, and its documentation says which one is not defined. Fix the source instead: keep one row per key first, for example with `QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY loaded_at DESC) = 1`, or with `GROUP BY`.",
+    "w": [
+      "",
+      "MERGE follows no order of the staging rows, and with the default setting the statement does not finish at all.",
+      "MERGE does not skip a key. The whole statement fails.",
+      "The row for id 7 already exists, so both staging rows match it. Extra rows are inserted only for keys that are missing from the target."
+    ],
+    "s": "https://docs.snowflake.com/en/sql-reference/sql/merge",
+    "from": [
+      "bi-ae:snow-01"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "snow-02",
+    "t": "cloud",
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "q": "A daily job runs `COPY INTO raw_orders FROM @orders_stage`. Yesterday it loaded `orders_1201.csv`. Today someone reruns yesterday's job by mistake, and the file is still in the stage, unchanged. A teammate then suggests adding `FORCE = TRUE`, so that a rerun never misses a file. What happens on the rerun, and what would FORCE change?",
+    "o": [
+      "The rerun skips the file, because the table's load metadata shows it was loaded. With `FORCE = TRUE`, it would load again and the rows would be duplicated",
+      "The rerun loads the rows again, because COPY does not track files. FORCE only changes the error handling",
+      "The rerun fails with an error. FORCE makes it skip the file",
+      "Both load the file again, but Snowflake removes the duplicate rows on its own"
+    ],
+    "a": [
+      0
+    ],
+    "e": "COPY INTO keeps load metadata for each table: which files it loaded, with a checksum of each. By default it skips a file that it already loaded, so a rerun is safe. `FORCE = TRUE` loads every file again, and Snowflake's page warns that this can duplicate data. The metadata expires after 64 days. After that, a file's load status is unknown, and COPY skips it unless you set `LOAD_UNCERTAIN_FILES = TRUE`. A file that was changed and staged again has a new checksum, so COPY loads it again.",
+    "w": [
+      "",
+      "COPY does track files: it keeps load metadata for each table. FORCE turns that check off, which is what duplicates the rows.",
+      "A file that was already loaded is skipped quietly. It is not reported as an error.",
+      "Snowflake does not remove duplicate rows for you."
+    ],
+    "s": "https://docs.snowflake.com/en/sql-reference/sql/copy-into-table",
+    "from": [
+      "bi-ae:snow-02"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "snow-03",
+    "t": "cloud",
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "q": "Table `orders` has a VARIANT column `doc` that holds JSON with an array `items`. Order 3 has an empty array. The query below returns rows for orders 1 and 2, but none for order 3. The report must list every order, with NULL item fields when there are no items. What do you change?",
+    "x": "SELECT o.order_id, i.value:sku::string AS sku\nFROM orders o,\n     LATERAL FLATTEN(INPUT => o.doc:items) i;",
+    "o": [
+      "Add `OUTER => TRUE` to FLATTEN",
+      "Add `RECURSIVE => TRUE` to FLATTEN",
+      "Write `TABLE(FLATTEN(...))` in place of `LATERAL FLATTEN(...)`",
+      "Add `MODE => 'ARRAY'` to FLATTEN"
+    ],
+    "a": [
+      0
+    ],
+    "e": "FLATTEN turns each element of an array into a row. With the default `OUTER => FALSE`, an input that cannot be expanded, such as an empty array or a missing path, gives no row, so the order drops out of the result. With `OUTER => TRUE`, FLATTEN returns exactly one row for it, with NULL in KEY, INDEX and VALUE, much like a left join. VARIANT is Snowflake's data type for semi-structured data such as JSON.",
+    "w": [
+      "",
+      "RECURSIVE also expands the elements nested inside each element. It does nothing for an array with no elements.",
+      "That is another way to call the same function, with the same default of `OUTER => FALSE`.",
+      "MODE says whether to flatten objects, arrays or both. An empty array still gives no rows."
+    ],
+    "s": "https://docs.snowflake.com/en/sql-reference/functions/flatten",
+    "from": [
+      "bi-ae:snow-03"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "snow-04",
+    "t": "cloud",
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "q": "A standard stream `cust_stream` tracks the table `customers`. Since the stream was last consumed, one row changed: the email of customer 42 was updated. A job counts the rows in the stream to report how many customers changed, and it reports 2. What explains the 2?",
+    "o": [
+      "A standard stream shows an update as a DELETE row and an INSERT row, both with `METADATA$ISUPDATE` = TRUE",
+      "The stream recorded the change once for each column of the table",
+      "The update ran inside a transaction, which Snowflake records twice",
+      "The stream is stale and repeats old changes"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A stream returns the changed rows with extra metadata columns. `METADATA$ACTION` is INSERT or DELETE, and an update appears as a pair: a DELETE row with the old values and an INSERT row with the new values, both with `METADATA$ISUPDATE` = TRUE. To count changed customers, count distinct keys. A standard stream also nets out changes between two offsets: a row that was inserted and then deleted before the stream was read does not appear at all.",
+    "w": [
+      "",
+      "A stream records changed rows, not changed columns. One updated row gives one pair of rows, however many columns changed.",
+      "A transaction does not double the change rows. The pair comes from the way a stream shows an update.",
+      "A stale stream has lost its unread changes, and you have to create it again. It does not repeat changes."
+    ],
+    "s": "https://docs.snowflake.com/en/user-guide/streams-intro",
+    "from": [
+      "bi-ae:snow-04"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "skip"
+    }
+  },
+  {
+    "id": "snow-05",
+    "t": "cloud",
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "q": "A stream on `orders` fed a task that was suspended during a long change freeze. Two months later someone resumes the task, and it fails because the stream is stale. The table has the default data retention of 1 day. What happened, and what is the fix?",
+    "o": [
+      "Nothing read the stream within the table's retention period, which Snowflake extends for a stream by up to 14 days by default. The unread changes are gone, so create the stream again and rebuild what was missed from the table",
+      "Streams expire after exactly 30 days. Resume the task twice to bring the stream back",
+      "Suspending a task deletes its stream. Resume the task with a new schedule",
+      "The stream is only paused. A SELECT on it moves the offset forward and clears the error"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A stream stores only an offset, a point in the table's change history. If nothing consumes the stream within the table's data retention period, the offset falls outside that history and the stream becomes stale. To prevent this, Snowflake extends the retention for an unconsumed stream, up to `MAX_DATA_EXTENSION_TIME_IN_DAYS`, which is 14 days by default. The `STALE_AFTER` column of `SHOW STREAMS` says when a stream will go stale. A stale stream cannot be repaired: create it again with CREATE STREAM, and find the missed changes another way, for example by comparing the table with the target.",
+    "w": [
+      "",
+      "Staleness depends on the retention period and its extension, not on a fixed expiry, and a stale stream cannot be brought back.",
+      "Suspending a task leaves its stream in place. The stream went stale because nothing read it.",
+      "A SELECT never moves a stream's offset. Only a DML statement that reads the stream does, and a stale stream has lost its changes anyway."
+    ],
+    "s": "https://docs.snowflake.com/en/user-guide/streams-intro",
+    "from": [
+      "bi-ae:snow-05"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "bi-ae": "skip"
+    }
+  },
+  {
+    "id": "snow-06",
+    "t": "cloud",
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "q": "An X-Small Snowflake warehouse uses 1 credit per hour. A job resumes it 30 times a day, runs one 10-second query each time, and suspends it again at once. About how many credits does the warehouse use per day?",
+    "o": [
+      "About 0.5, because each resume is billed for at least 60 seconds",
+      "About 0.08, because billing is per second",
+      "30, because each resume is billed as a full hour",
+      "About 0.25, because the first minute is billed at half rate"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Snowflake bills a warehouse per second, with a 60-second minimum each time it starts or resumes. 30 resumes of 60 billed seconds are 30 minutes, which is 0.5 credits on an X-Small. Per-second billing alone would give 300 seconds, about 0.08 credits. Snowflake's cost page also warns that suspending and resuming within the first minute leads to several charges, because the 1-minute minimum starts over at each resume. Run the queries in fewer batches, or keep the warehouse up for a short auto-suspend time.",
+    "w": [
+      "",
+      "Per-second billing starts only after the first 60 seconds of each resume.",
+      "Warehouses are billed per second after the first minute, not per hour.",
+      "There is no half rate. The first minute is billed in full."
+    ],
+    "s": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute",
+    "from": [
+      "bi-ae:snow-06"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "snow-07",
+    "t": "cloud",
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "q": "Last month an admin ran the grant below. Analysts with role `analyst_ro` still get \"does not exist or not authorized\", both on the old tables and on `fct_returns`, which a dbt run created yesterday. Which grants fix both problems?",
+    "x": "GRANT SELECT ON ALL TABLES IN SCHEMA sales.mart TO ROLE analyst_ro;",
+    "o": [
+      "USAGE on database `sales` and on schema `sales.mart`, plus `GRANT SELECT ON FUTURE TABLES IN SCHEMA sales.mart`",
+      "OWNERSHIP of every table in the schema",
+      "The same `ON ALL TABLES` grant again, because it covers new tables from then on",
+      "The role ACCOUNTADMIN for the analysts"
+    ],
+    "a": [
+      0
+    ],
+    "e": "To query a table, a role needs SELECT on the table and USAGE on its database and schema. That is why the old tables fail too. `ON ALL TABLES` affects only the tables that exist when you run it, so `fct_returns` was never granted. `ON FUTURE TABLES` gives the privilege on tables created later. If both the database and the schema have future grants, the schema's grants win. In dbt, the `grants` config can give the same access each time a model is built.",
+    "w": [
+      "",
+      "Ownership is far more than read access, and it takes control of the tables away from the team that builds them.",
+      "`ON ALL TABLES` covers only the tables that exist at that moment, every time you run it.",
+      "ACCOUNTADMIN is the most powerful role. Give read access with the smallest grants that work."
+    ],
+    "s": "https://docs.snowflake.com/en/user-guide/security-access-control-overview",
+    "from": [
+      "bi-ae:snow-07"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "snow-08",
+    "t": "cloud",
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "q": "A vendor fixes a bad file and uploads it again under the same name, `sales_0412.csv`, to the stage that a Snowpipe with auto-ingest loads from. The fixed rows never appear in the table. Why?",
+    "o": [
+      "Snowpipe skips a file whose path and name match one in its load history, even when the content changed",
+      "Snowpipe loads only once a day, so the file waits for the next daily run",
+      "A pipe with auto-ingest cannot load CSV files",
+      "Snowpipe loaded the file, but into a hidden staging table"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Snowpipe keeps a load history for each pipe and ignores any staged file whose path and name match a file in it, even if the file was changed. Upload the fix under a new name. Snowpipe's history lasts 14 days, while the load metadata of bulk COPY INTO lasts 64 days on the table. Snowpipe runs on compute that Snowflake manages, while COPY INTO runs on your warehouse. Auto-ingest starts a load from a cloud storage event, and the other way is a call to the Snowpipe REST API. Snowpipe does not promise to load files in the order they arrived.",
+    "w": [
+      "",
+      "Snowpipe loads files soon after they arrive, not on a daily schedule.",
+      "Snowpipe loads CSV files. The file format is not the problem.",
+      "There is no hidden table. Snowpipe skipped the file."
+    ],
+    "s": "https://docs.snowflake.com/en/user-guide/data-load-snowpipe-intro",
+    "from": [
+      "bi-ae:snow-08"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "bi-ae": "skip"
+    }
+  },
+  {
+    "id": "snow-09",
+    "t": "cloud",
+    "topics": [
+      "cloud"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "q": "You create the task below to move new rows from a stream every 5 minutes. A day later nothing has run, and the task has no run history. What did you most likely forget?",
+    "x": "CREATE TASK load_orders\n  WAREHOUSE = etl_wh\n  SCHEDULE = '5 MINUTES'\n  WHEN SYSTEM$STREAM_HAS_DATA('orders_stream')\nAS\n  INSERT INTO orders_hist\n  SELECT order_id, amount FROM orders_stream;",
+    "o": [
+      "`ALTER TASK load_orders RESUME`, because a new task starts suspended",
+      "A COMMIT after the INSERT",
+      "A CRON expression, because SCHEDULE does not take minutes",
+      "A grant of SELECT on the stream to the task itself"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Snowflake creates every task suspended, so it runs only after `ALTER TASK ... RESUME`. The WHEN condition skips a run while the stream is empty. Snowflake's CREATE TASK page says that checking it needs no compute resources, so the warehouse stays off. If a run is still going when the next one is due, Snowflake skips that next run, because only one run of a scheduled task goes at a time. A task can use a warehouse that you name, as here, or serverless compute that Snowflake manages.",
+    "w": [
+      "",
+      "The INSERT commits on its own. The task never started.",
+      "`SCHEDULE = '5 MINUTES'` is a valid schedule. CRON is another option, not a requirement.",
+      "A task runs with the privileges of its owner's role. And this one never got as far as reading the stream."
+    ],
+    "s": "https://docs.snowflake.com/en/user-guide/tasks-intro",
+    "from": [
+      "bi-ae:snow-09"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "bi-ae": "skip"
+    }
   }
 ]);
