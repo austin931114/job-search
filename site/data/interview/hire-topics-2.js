@@ -101,7 +101,7 @@
       more: [
         "**Say yes to the range out loud.** If the posting shows a range and it works for you, say so. Since July 1, 2026, Virginia has required a good-faith pay range in every job posting, so a Virginia posting gives you one to point to. [[va_law]]",
         "**Steady income is a fair reason.** In a 2025 survey for a staffing firm, the need for income was the most common reason job seekers gave for applying to roles they were overqualified for (59%), just ahead of better work-life balance (56%). [[express]] Pair it with a reason about the work.",
-        "**Don't name your old salary.** A Virginia employer may not ask for it, and may not hold it against you if you decline. If you volunteer it, they may use it only to offer more. [[va_law]] \"Virginia's pay rules: posted ranges and no salary history\" has the details, and \"What are you expecting?\" has the answer to the pay question itself."
+        "**Don't name your old salary.** A private Virginia employer may not ask for it, and may not hold it against you if you decline. If you volunteer it, they may use it only to offer more. [[va_law]] \"Virginia's pay rules: posted ranges and no salary history\" has the details, and \"What are you expecting?\" has the answer to the pay question itself."
       ],
       breaks: [
         "A long pause, then \"I guess so\".",
@@ -420,7 +420,7 @@
       },
       more: [
         "**Back-channel references happen.** In a 2026 survey of more than 1,000 US workers, 37% said a potential employer had contacted someone they never listed. [[cpa_backdoor]] You can ask the recruiter not to contact a current employer before an offer, and offer the names you'd prefer they call.",
-        "**What a former employer may say in Virginia.** An employer that answers questions about your performance, conduct or reasons for leaving is immune from civil suits unless it acted in bad faith, proven by clear and convincing evidence. [[va_ref]] Many employers give only dates and title, by their own policy.",
+        "**What a former employer may say in Virginia.** When another employer asks, a Virginia employer that shares your performance, conduct or reasons for leaving can't be held liable unless it acted in bad faith. Good faith is presumed, and overcoming it takes clear and convincing evidence that it knew the information was false, didn't care whether it was, or meant to mislead. [[va_ref]] Some employers give only dates and title, by their own policy; no source we found says how many.",
         "**Virginia's Clean Slate rule.** Since July 1, 2026, public employers, and private employers that no federal law or rule governs in hiring, may not require you to disclose sealed criminal records, with exceptions such as police jobs and federal national security positions. [[va_seal ml_cleanslate]]",
         "**Above $75,000 the seven-year limit doesn't apply.** For a job paying $75,000 or more, a background check may report items older than seven years, and convictions are never time-limited. [[fcra_c]]",
         "**Who to pick as references.** A recent direct manager first, then a senior peer or partner team, then someone you supported, such as a client. For a manager abroad, say which time zone they are in."

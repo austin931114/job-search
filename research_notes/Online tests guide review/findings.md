@@ -10,7 +10,7 @@ Verdicts: **OK** (the source says it), **Wrong**, **Outdated**, **Unsupported**,
 
 - Sections 4 to 10: 304 claims. 201 were correct. 103 were not right as written: 13 wrong, 40 overstated, 27 citing a page that doesn't say it, 18 unverified and 5 outdated. Of the 103, 92 were fixed in the site files; a second check found 10 of those only partly done, and they were finished afterwards. The other 11 concern only research note 39 and the raw notes (see "Research note and report" at the end).
 - Section 2: 19 employer claims checked against the cards. 2 were right; the other 17 were changed.
-- Section 3: 9 other checks, including two errors of this review's own, both fixed.
+- Section 3: 9 other checks; 1 was right and 8 led to changes. Two of the errors found in sections 2 and 3 were made during this review (E18, a wrong review link, and O6, a wrong page address), and both were fixed.
 - Section 1: 8 lines that tied the guide to the owner's own status, all removed.
 - Section 11: 25 practice items and quiz questions checked for copying. 2 were close paraphrases of Wonderlic items and 1 was borderline; all 3 were replaced.
 

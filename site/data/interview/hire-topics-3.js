@@ -63,18 +63,18 @@
         head: ["The rule", "What it means for you"],
         rows: [
           ["A pay range in every posting", "A Virginia posting should show a range. If it doesn't, you may ask, and asking is protected"],
-          ["No pay history questions", "\"What are you making now?\" is a question a Virginia employer may not ask"],
+          ["No pay history questions", "\"What are you making now?\" is a question a private Virginia employer may not ask"],
           ["Pay history you volunteer", "They may use it only to offer more than their first offer"],
           ["Penalties", "The Attorney General can seek up to $1,000 for a first violation and up to $5,000 for each later one, and you can sue within one year"],
-          ["A posting without a range", "The employer gets 15 business days after written notice to fix it before anyone can sue"]
+          ["A posting without a range", "The employer gets 15 business days after written notice to fix it before an applicant can sue. The law does not clearly say whether this also stops the Attorney General"]
         ]
       },
       more: [
-        "**Who it covers.** The text sets no size threshold, and law firms read it as covering all Virginia employers. It does not say whether it reaches remote jobs or public employers. [[va_payrange williamsmullen]]",
+        "**Who it covers.** The law sets no size limit. [[va_payrange]] The state labor department says it covers postings for jobs whose workers customarily and regularly work in Virginia, which can include remote jobs, but not jobs with only occasional work here, and that a recruiter's or job site's posting for an employer must show the range too. [[doli_pay]] The labor laws do not apply to state or local government employers unless a rule extends them, and this section has no such rule, so public employers such as Fairfax County or a state university are most likely not covered. [[va_public]] The law does not name staffing agencies, but an agency that would hire you onto its own W2 payroll is your employer. This is general information, not legal advice.",
         "**Remote jobs from other states.** Many remote US postings show a range because of laws in Colorado, California, Washington, New York, Illinois, Maryland, DC and other places. The reach differs: some laws cover any job that could be filled in the state, and New York also covers jobs outside the state that report to a New York office. [[ny_dol cooley]]",
         "**Nearby rules.** Maryland covers jobs done at least partly in Maryland, including remote workers there. DC's rule, in force since June 30, 2024, covers DC jobs wherever the employer is based, and bans wage history questions. [[md_faq dc_oag]]",
         "**No county rule.** No Fairfax or Loudoun County rule on pay ranges or salary history for private employers was found; the state law now does that job.",
-        "**The posting is a fixable mistake, not bad faith.** Because of the 15-day cure period, the useful move when a range is missing is simply to ask for it."
+        "**The posting is a fixable mistake, not bad faith.** Because the employer gets 15 business days to fix a posting, the useful move when a range is missing is simply to ask for it."
       ],
       breaks: [
         "Arguing the law on a first call. A calm turn to the range works better.",
@@ -85,13 +85,13 @@
         "Practice the one-line answer to \"What are you making now?\"."
       ],
       next: [
-        { q: "A recruiter for a Virginia job asks your current salary.", a: "\"I'd rather keep the focus on this role. The posted range works for me.\" If they press: \"Virginia's law doesn't let employers ask that now, so let's work from the range.\"" },
+        { q: "A recruiter for a Virginia job asks your current salary.", a: "\"I'd rather keep the focus on this role. The posted range works for me.\" If they press, and the employer is a private company: \"Virginia's law doesn't let employers ask that now, so let's work from the range.\" A county or state employer is most likely outside that law, so there, just turn to the range." },
         { q: "A remote job from an employer in a state with no ban asks your pay history.", a: "The question may be legal there. You may still decline politely: \"I'd rather focus on the range for this role.\"" }
       ],
       q: "\"What are you making in your current or last role?\" (a Virginia job)",
       a: "I'd rather keep the focus on this role and what it's worth. I saw the posted range of [the posted range], and it works for me. Based on my experience with [the skills the posting lists first], I'd expect to land in the [middle or upper half] of it. If it helps, I can tell you what matters most to me in the package: the base first, then the bonus and the 401(k) match. Could you tell me how the level is set for this role, and where in the range a person with [your years] years of experience usually starts?",
       basis: "frame",
-      s: "va_payrange va_law ebg williamsmullen ny_dol cooley md_faq dc_oag"
+      s: "va_payrange doli_pay va_public va_law ebg williamsmullen ny_dol cooley md_faq dc_oag"
     },
     {
       id: "market",

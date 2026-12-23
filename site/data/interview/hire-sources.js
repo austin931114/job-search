@@ -34,6 +34,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       va_seal: { g: LAW, t: "Code of Virginia 19.2-392.15: sealed records need not be disclosed (rule in force July 1, 2026)", u: VA + "title19.2/chapter23.2/section19.2-392.15/" },
       va_misclass: { g: LAW, t: "Code of Virginia 40.1-28.7:7: a worker paid for work is presumed an employee", u: VA + "title40.1/chapter3/section40.1-28.7:7/" },
       va_payday: { g: LAW, t: "Code of Virginia 40.1-29: how often wages must be paid", u: VA + "title40.1/chapter3/section40.1-29/" },
+      va_public: { g: LAW, t: "Code of Virginia 40.1-2.1: the labor title does not apply to the state or local governments unless a rule says so", u: VA + "title40.1/chapter1/section40.1-2.1/" },
+      doli_pay: { g: LAW, t: "Virginia Department of Labor and Industry: fact sheet on pay transparency and the salary history ban (updated November 16, 2026)", u: "https://doli.virginia.gov/fact-sheet-pay-transparency-salary-history-ban/" },
       usc1324b: { g: LAW, t: "8 U.S.C. 1324b: citizenship status and national origin discrimination (Cornell LII)", u: "https://www.law.cornell.edu/uscode/text/8/1324b" },
       cfr117: { g: LAW, t: "32 CFR 117.10: security clearances and non-citizens (Cornell LII)", u: "https://www.law.cornell.edu/cfr/text/32/117.10" },
       cfr5_73: { g: LAW, t: "5 CFR 7.3: citizenship for the federal competitive service (rule from 1976, unchanged)", u: "https://www.law.cornell.edu/cfr/text/5/7.3" },

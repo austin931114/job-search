@@ -105,17 +105,30 @@
     function topic(t) {
       // The likely question with its answer. It comes last, or right after the first line in a guide with levels (G.answerFirst).
       var qa = '<h4>' + fmt(say('ask', 'Likely question')) + '</h4><p class="ask">' + fmt(t.q) + '</p>' + answer(t);
-      return '<article class="card item" id="' + pre + 't-' + t.id + '" data-imp="' + t.imp + '"><div class="ih"><h3>' + fmt(t.title) + '</h3>' + tag(t.imp) + '</div><p class="what">' + txt(t.what) + '</p>' + (t.why ? '<details class="why"><summary>Why this tag</summary><p>' + txt(t.why) + '</p></details>' : '') + keyTerms(t.terms) + (G.answerFirst ? qa : '') + (own.more ? '<h4>' + fmt(own.more) + '</h4>' : '') +
+      var head = '<article class="card item" id="' + pre + 't-' + t.id + '" data-imp="' + t.imp + '"><div class="ih"><h3>' + fmt(t.title) + '</h3>' + tag(t.imp) + '</div>';
+      var why = t.why ? '<details class="why"><summary>Why this tag</summary><p>' + txt(t.why) + '</p></details>' : '';
+      // The short view (page.short, for a step of a short plan): the short answer first (short, or else what), then the likely
+      // question with its answer, and every other part closed under Details. What they ask next is left to the page, which
+      // puts it in its own part for saying out loud.
+      if (page.short) {
+        var rest = why + keyTerms(t.terms) + parts(t) + (has(t.deep) ? '<h4>' + fmt(say('deep', 'Go deeper')) + '</h4>' + list(t.deep) : '') + alsoSee(t.see);
+        return head + '<p class="what">' + txt(t.short || t.what) + '</p>' + qa + (rest ? '<details class="model more"><summary>Details <span class="how">open them only if you missed</span></summary>' + rest + '</details>' : '') + '</article>';
+      }
+      return head + '<p class="what">' + txt(t.what) + '</p>' + why + keyTerms(t.terms) + (G.answerFirst ? qa : '') + parts(t) +
+        // Two more parts a topic may have: what they ask next, with short answers, and a deeper level that stays closed until tapped.
+        (has(t.next) ? '<h4>' + fmt(say('next', 'What they ask next')) + '</h4>' + table(say('nextHead', ['If they ask', 'Say']), t.next.map(function (x) { return ['<span class="see">' + fmt(x.q) + '</span>', txt(x.a)]; }), null, 'next') : '') +
+        (G.answerFirst ? '' : qa) +
+        (has(t.deep) ? '<details class="model deep"><summary>' + fmt(say('deep', 'Go deeper')) + ' <span class="how">' + t.deep.length + (t.deep.length === 1 ? ' point' : ' points') + '</span></summary>' + list(t.deep) + '</details>' : '') + alsoSee(t.see) + '</article>';
+    }
+    // The body of a topic between its first lines and what they ask next: lists, tables, code, how it breaks and how to check it.
+    function parts(t) {
+      return (own.more ? '<h4>' + fmt(own.more) + '</h4>' : '') +
         (t.diagram ? '<div data-diagram="' + esc(t.diagram) + '"></div>' : '') +
         (t.table ? table(t.table.head, t.table.rows.map(function (r) { return r.map(txt); })) : '') +
         (t.more || []).map(block).join('') +
         (t.ex ? '<h4>' + fmt(t.ex.label) + '</h4><pre><code>' + esc(t.ex.code) + '</code></pre>' + (t.ex.note ? '<p class="small">' + txt(t.ex.note) + '</p>' : '') : '') +
         (t.breaks && t.breaks.length ? '<h4>' + fmt(say('breaks', 'How it breaks')) + '</h4>' + list(t.breaks) : '') +
-        (t.checks || t.cmds ? '<h4>' + fmt(say('checks', 'How to check it')) + '</h4>' + (t.checks ? list(t.checks) : '') + (t.cmds ? '<dl class="cmds">' + t.cmds.map(function (c) { return '<div><dt>' + command(c.c) + '</dt><dd>' + txt(c.m) + '</dd></div>'; }).join('') + '</dl>' : '') : '') +
-        // Two more parts a topic may have: what they ask next, with short answers, and a deeper level that stays closed until tapped.
-        (has(t.next) ? '<h4>' + fmt(say('next', 'What they ask next')) + '</h4>' + table(say('nextHead', ['If they ask', 'Say']), t.next.map(function (x) { return ['<span class="see">' + fmt(x.q) + '</span>', txt(x.a)]; }), null, 'next') : '') +
-        (G.answerFirst ? '' : qa) +
-        (has(t.deep) ? '<details class="model deep"><summary>' + fmt(say('deep', 'Go deeper')) + ' <span class="how">' + t.deep.length + (t.deep.length === 1 ? ' point' : ' points') + '</span></summary>' + list(t.deep) + '</details>' : '') + alsoSee(t.see) + '</article>';
+        (t.checks || t.cmds ? '<h4>' + fmt(say('checks', 'How to check it')) + '</h4>' + (t.checks ? list(t.checks) : '') + (t.cmds ? '<dl class="cmds">' + t.cmds.map(function (c) { return '<div><dt>' + command(c.c) + '</dt><dd>' + txt(c.m) + '</dd></div>'; }).join('') + '</dl>' : '') : '');
     }
     function question(q, i) {
       return '<li class="item" id="' + pre + q.id + '" data-imp="' + q.imp + '"><div class="ih"><p class="ask"><span class="n">' + (i + 1) + '.</span> ' + fmt(q.q) + '</p>' + tag(q.imp) + '</div>' + answer(q, null, q.why) + '</li>';
