@@ -371,7 +371,7 @@ sheet does.** Size S.
 
 Passed. Of 36 answers given in one browser, `GET /api/answers` (status 200) returned all 36 with that browser's
 device id: 28 quiz answers and 8 repeats. The browser's queue of unsent answers was empty afterwards, and Study next
-counted them ("Using 20 recorded answers ... from every device ... plus this browser" during the first quiz). A
+counted them ("Using 20 recorded answers ... from every device ... plus this browser" after the first quiz). A
 fresh browser saw the same answers in the plan's redo counts. The scratch log held 112 lines at the end with no
 duplicate ids.
 
