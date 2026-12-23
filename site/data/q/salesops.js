@@ -1465,7 +1465,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "In 8 printed GTM engineer loops, 7 have a take-home, a timed task or a work trial, 6 include a founder or CEO, and none has a mock discovery call or a product demo.",
+    "e": "In 8 printed GTM engineer loops, 7 have a take-home, a timed task or a work trial, 6 include a founder or CEO, and none has a mock discovery call or a product demo. That counts printed steps only: one Glassdoor review from February 2026 says Clay's own GTM engineer loop had a mock discovery call, so prepare one if the job faces customers.",
     "w": [
       "4 of 8 printed loops have a take-home or a timed task, and 3 more have a work trial.",
       "6 of 8 include a founder or CEO, and a seventh a VP.",
