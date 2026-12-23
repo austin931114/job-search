@@ -76,6 +76,11 @@
         "Application layer: an answer arrives, but it is an error such as 403 or 502."
       ],
       checks: ["Start in the middle: `nc -vz host 443`. If it connects, the lower layers work and you look up. If not, you look down."],
+      next: [
+        { q: "Name the seven layers.", a: "From the bottom: physical (the signal on the cable or radio), data link (frames between hardware addresses), network (IP and the path), transport (TCP and UDP), then session, presentation and application. The internet's own model, TCP/IP, folds them into four: link, internet, transport and application. [[man-osiwin rfc-1122]]" },
+        { q: "Where does TLS sit?", a: "Between TCP and HTTP. TLS needs a reliable stream below it, which TCP gives, and HTTP runs inside it. People place it at layer 5 or 6 of the OSI picture. Do not argue about the number. Say what sits below it and what sits above it. [[rfc-8446]]" },
+        { q: "At which layer do a switch, a router and a load balancer work?", a: "A switch works at layer 2 with MAC addresses, and a router at layer 3 with IP addresses. A Network Load Balancer works at layer 4, and an Application Load Balancer at layer 7, because it reads the HTTP request. That tells you which errors each one can make: only a layer 7 device can answer with a 502. [[man-kbridge rfc-1812 nlb-introduction alb-introduction]]" }
+      ],
       q: "How do you use the OSI model when you troubleshoot?",
       a: "I do not recite it. I use it to cut the problem in half. I test the port first, because that is the middle. If the port connects, the addresses, the routes and the firewalls are fine. Then I look at the certificate, the web answer and the app. If the port does not connect, I look at the route and the firewalls. It also helps me to read errors. A timeout belongs to the lower layers. A 403 or a 502 belongs to the top. So I do not waste time on security groups when the server has already answered. I learned the website path in this order: DNS, load balancer, network ACL and security group, instance, web server, app, database. That is the same idea with AWS names.",
       basis: "know",

@@ -21,14 +21,14 @@ YipitData prints no interview steps, and no candidate report for this title was 
 ### Cited Findings
 - The posting and the job feed describe no interview steps or assessments (read 2026-12-23; [Greenhouse job feed](https://boards-api.greenhouse.io/v1/boards/yipitdata/jobs/8164264)). The careers page does not describe the hiring process either (read 2026-12-23; [YipitData careers](https://www.yipitdata.com/careers)).
 - The application form: "A final step in the hiring process is for you to arrange reference calls with former managers, direct reports (for managerial roles), and others." It also asks "Why are you interested in this role at YipitData? What about this job opportunity compels you?", "Why are you looking for a new opportunity at this time?" and "What is your minimum required yearly salary (in USD) to consider this position?" (form as recorded on 2026-12-21 in `career-data/application-drafts/060-yipitdata-2026-12-21.md`, questions 10 to 12 and 18).
-- Other YipitData roles, from Glassdoor search excerpts [candidate reports only]: one process had a short screening assignment, a one-hour recorded information session, a week-long Excel assignment on a larger dataset, then interviews with a review of the assignment and informal cases; a 2025 data analyst process had a Python take-home; another had two model projection tests and a day of 3 to 4 interviews ([Glassdoor, YipitData interview](https://www.glassdoor.com/Interview/YipitData-Interview-E423131-RVW6577451.htm), via `research_notes/Solutions and GTM prep verification/coverage_se_presales.md`, line 170).
+- Other YipitData roles, from Glassdoor search excerpts [candidate reports only]: one process had a short screening assignment, a one-hour recorded information session, a week-long Excel assignment on a larger dataset, then interviews with a review of the assignment and informal cases; a 2025 data analyst process had a Python take-home; another had two model projection tests and a day of 3 to 4 interviews ([Glassdoor, YipitData interview](https://www.glassdoor.com/Interview/YipitData-Interview-E423131-RVW6577451.htm), via `research_notes/Solutions and GTM prep verification/coverage_se_presales.md`, line 171).
 - Data Product Analyst and Data Analyst reports: a take-home of small analysis questions on a spreadsheet, answerable with SQL or Google Sheets, reviewed in later interviews; a June 2026 report lists a screen, a take-home, one technical interview and two HR talks [candidate reports only] ([Glassdoor, YipitData interviews](https://www.glassdoor.com/Interview/YipitData-Interview-Questions-E423131.htm), search snippet, via `research_notes/Solutions GTM question bank/se_presales.md`, row SE-O7). Another repo note found no 2026 YipitData report that could be dated with confidence (`coverage_se_presales.md`, line 184), so treat the June 2026 date as uncertain.
-- Glassdoor's summary for YipitData data specialists (88 reports): one-on-one interviews 25%, presentation 17%, skills test 15%, phone 13% [candidate reports only] (excerpt, same note, line 170).
+- Glassdoor's summary for YipitData data specialists (88 reports): one-on-one interviews 25%, presentation 17%, skills test 15%, phone 13% [candidate reports only] (excerpt, same note, line 171).
 - A survey of online tests found nothing on YipitData tests (`research_notes/Online assessments and screening tests/employers-p-to-z.md`, line 61).
 
 ### Inferences
 - Plan for: recruiter screen (the two "why" questions and pay), a hiring manager from the Data Validation or Solutions Engineering team, a data take-home or live data exercise, a review of it with the team and perhaps an Account Executive, then references. About 4 or 5 conversations plus the exercise [inferred from other-role reports].
-- This is closer to an analyst loop than to a sales engineer loop; the repo coverage note reached the same view (`coverage_se_presales.md`, line 180).
+- This is closer to an analyst loop than to a sales engineer loop; the repo coverage note reached the same view (`coverage_se_presales.md`, line 181).
 
 ### Gaps
 - Time to offer: not reported.
@@ -43,7 +43,7 @@ From the posting: making prospects trust the data, scoping a deal to what the da
 - Duties: "Support our Sales and Account Executive teams through technical expertise, product mastery, and in-depth data analysis work to help prospective partners gain trust in our data, methodologies, and product outputs."; "scope appropriate solutions for them, balancing customer demand, budgets, and available data assets and coverage"; "Troubleshoot data quality issues to overcome skepticism and guide improvements to data coverage and methodology."; guide onboarding and early customer success with the data, insights, client strategy and account executive teams; refine "GTM assets and processes to accelerate deal cycles" (as of 2026-12-23; posting).
 - Who fits: 1 to 4 years in "Sales Engineering, Client-Facing Data Analysis, Customer Success in a Technical Environment, or Sales/Account Management"; "committed to long term account health"; "eager to be in a highly customer facing role"; comfortable "at the intersection of revenue and data, troubleshooting with urgency and curiosity" (posting).
 - The posting names no tool and no test; report 060 notes "No coding test is mentioned" (report 060, section A).
-- Take-homes in other roles were graded on "Correct analysis, and following the expected method (one reviewer says a different method led to a no)" [candidate reports only] (`coverage_se_presales.md`, table after line 170).
+- Take-homes in other roles were graded on "Correct analysis, and following the expected method (one reviewer says a different method led to a no)" [candidate reports only] (`coverage_se_presales.md`, line 175).
 
 ### Inferences
 - The hiring manager will likely test whether you can stand in front of a skeptical buyer and show, with numbers, why the data tracks reality and where it does not.
@@ -58,7 +58,7 @@ From the posting: making prospects trust the data, scoping a deal to what the da
 No question from a YipitData Solutions Engineering interview is on record. For other roles only topic areas are known. The likely questions below come from the posting and report 060.
 
 ### Cited Findings
-- Topic areas reported for data analyst take-homes [candidate reports only]: small analysis questions on a spreadsheet; handling missing data in a weekly series; model projection tests in another role (`se_presales.md`, row SE-O7; `coverage_se_presales.md`, line 170). Format and topics only; no items are reproduced here.
+- Topic areas reported for data analyst take-homes [candidate reports only]: small analysis questions on a spreadsheet; handling missing data in a weekly series; model projection tests in another role (`se_presales.md`, row SE-O7; `coverage_se_presales.md`, line 171). Format and topics only; no items are reproduced here.
 - Form questions (exact text in section 1): why this role at YipitData, why now, minimum salary, NYS tax withholding, reference calls.
 - Likely questions [inferred from JD]:
   - A prospect says your numbers do not match their own sales data. How do you respond, and what analysis would you run?
@@ -192,7 +192,7 @@ Not on the site yet: alternative data basics: what a card or receipt panel is; p
 The new domain and the lack of sales history are the main risks; the take-home method and the reference step are process risks. No clearance or citizenship wording appears.
 
 ### Cited Findings
-- Alternative data and market research: "Missing, New domain"; sales engineering or account management: "Partial, Solution engineer title at Aden; no quota or deal support" (report 060, section B). Risk summary: no sales engineering or account management history; alternative data is new; required acknowledgments of NYS tax withholding and reference calls (report 060, Risk Summary).
+- Alternative data and market research: missing, a new domain; sales engineering or account management: partial, with no quota or deal support on the CV (report 060, section B). Risk summary: no sales engineering or account management history; alternative data is new; required acknowledgments of NYS tax withholding and reference calls (report 060, Risk Summary).
 - Take-homes in other roles were judged on following the expected method [candidate reports only] (section 2).
 - The form makes reference calls with former managers a final step (section 1).
 - "If the remote work is performed outside of these offices, income may be subject to New York State tax withholding." (posting).

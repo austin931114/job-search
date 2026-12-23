@@ -177,6 +177,8 @@ def tests(m):
         calls["n"], calls["waits"] = 0, []
         try:
             return m.with_retries(flaky(fail_times, error), tries=tries, base=0.5, sleep=calls["waits"].append, rand=lambda: 1.0)
+        except NotImplementedError:
+            raise
         except Exception as e:
             return type(e).__name__
 
