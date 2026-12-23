@@ -37,30 +37,28 @@ Salesforce prints no FDE-specific process. The posting's Job Category is Sales (
 | 6 | Final round | Not reported; prep guides say a panel | Not reported | Requirements (2025); Salesforce experience (2026) | [13] [candidate reports only]; [22] |
 | 7 | On-site at a Salesforce office, possibly the same step as 6 | Required before any offer; half a day for engineers, travel paid | Not stated for FDE | A demo and a project in one December 2026 report | [2] [3]; [13] [candidate reports only] |
 
-Typical: 4 to 5 rounds. Glassdoor FDE reports list 4 rounds (a test and 2 interviews) and 5 rounds including HackerRank, and a nearby software engineer loop had HackerRank, then a four-round final [candidate reports only] (as of 2026-03-03 and 2026-03-25; [13] [21]); two prep guides give 4 stages (as of 2026-08-29 and 2026-10-28; [22] [23]). Time to offer: Glassdoor's FDE page averages 29 days across 8 reviews, against 35 for Salesforce overall; candidates report 4 weeks to 2 months [candidate reports only] (read 2026-12-23; [13]); engineering decisions come 1 to 2 weeks after the loop ([3]).
+Typical: 4 to 5 rounds. Glassdoor FDE reports list 4 rounds (a test and 2 interviews) and 5 rounds including HackerRank; a nearby software engineer loop had HackerRank, then a four-round final [candidate reports only] (as of 2026-03-03 and 2026-03-25; [13] [21]); two prep guides give 4 stages ([22] [23]). Time to offer: Glassdoor's FDE page averages 29 days across 8 reviews (35 for Salesforce overall), and candidates report 4 weeks to 2 months [candidate reports only] (read 2026-12-23; [13]); engineering decisions come 1 to 2 weeks after the loop ([3]).
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter call (More important)
-- What they probe: background, fit and interest in customer work (prep guide, as of 2026-10-28; [22]); the role, the process and why Salesforce (as of 2026-12-23; [4]). No reported questions for FDE.
-- Likely: why forward deployed work and why Salesforce; technical delivery you did in front of a customer, which the posting makes a hard requirement [inferred from JD] (as of 2026-12-23; [1]).
-- Your angle: get five answers here: the level, the test, the written AI rules, which office hosts the on-site (the posting lists Herndon and Mclean), and the travel pattern. Then ask which part of the pay band fits your level in Virginia and give a narrow range inside it (site topic `hire-pay`).
+- What they probe: background, fit, interest in customer work and why Salesforce (as of 2026-10-28 and 2026-12-23; [22] [4]); no reported FDE questions. Likely: why forward deployed work, and technical delivery you did in front of a customer, which the posting makes a hard requirement [inferred from JD] ([1]).
+- Your angle: get five answers here: the level, the test, the written AI rules, which office hosts the on-site (the posting lists Herndon and Mclean), and the travel pattern; then ask which part of the pay band fits your level in Virginia and give a narrow range inside it.
 
 ### Hiring manager (More important)
-- What they probe: one AI delivery end to end: the business problem, design decisions, testing, production issues and results (as of 2026-10-28; [22]); your background, how you approach challenges and how you work with others (as of 2026-12-23; [3]).
+- What they probe: one AI delivery end to end, from the business problem to design, testing, production issues and results, and how you work with others (as of 2026-10-28 and 2026-12-23; [22] [3]). Likely: a prompt that failed, why, and what you changed [inferred from JD] ([1]).
 - Reported (1 report, September 2025): your experience with AI and the challenges in your AI projects; follow-ups not reported [candidate reports only] ([14]). A nearby AI Engineer loop (August 2025) asked how you built an AI agent system [candidate reports only] ([17]).
-- Likely: a production system you are proud of; a prompt that failed, why, and what you changed [inferred from JD] (as of 2026-12-23; [1]).
 - Your angle: lead with the human-in-the-loop LLM agent at Proptimal ([Agentic] in the story bank), then prompt caching ([Cost]: uncached tokens down 69%).
 
 ### HackerRank step (More important)
-- What it is: asynchronous and timed; length and language not reported (as of 2026-12-23; [3]). In the August 2026 report the coding part was an easy question on heaps (a data structure that always hands back the smallest or largest item), and a December 2025 reply also called the test easy [candidate reports only] (as of 2026-12-16 and 2025-12-12; [13] [15]); no test items are recorded here. The engineering loop assesses algorithms and data structures, low-level design and test automation ([3]); a nearby AI Engineer take-home mixed coding, communication and multiple choice (format only, August 2026; [18]) [candidate reports only].
+- What it is: asynchronous and timed; length and language not reported ([3]). In the August 2026 report the coding part was an easy question on heaps (a data structure that always hands back the smallest or largest item) (as of 2026-12-16; [13]); a nearby AI Engineer take-home had a similar mix (August 2026; [18]) [candidate reports only]. No test items are recorded here.
 - Prepare: timed small Python functions (heaps, sorting, dictionaries), a short customer email, and coding with an AI assistant while checking its output. A 2025 FDE candidate says Salesforce sent written guidance on how to prepare and how to use AI and how not to (as of 2025-10-21; [13]) [candidate reports only]: ask the recruiter for it.
 
 ### Technical rounds: your AI work, agentic AI and the platform (More important)
 - What they probe (5 reports; follow-ups not reported): a one-hour round; replies said to prepare a RAG system you built, Agentforce, RAG pipelines and vector databases, and the poster expected live coding (as of 2025-12-11; [15]). In 2026: AI and Salesforce concepts plus hands-on knowledge (as of 2026-03-03); the generative AI landscape and LangChain (as of 2026-03-25); the tools, use case and outcome of your AI work, and whether you have used Salesforce apps (as of 2026-08-27); a lead FDE who reviewed your test code, then asked STAR questions (as of 2026-12-16) [candidate reports only] ([13]).
 - Reported (1 report, 2025-10-21): what do you do if the client insists on a different large language model than the one you proposed? [candidate reports only] ([13]). A likely chain: why your model; cost, speed and quality if you switch; how you prove it on the customer's own test set; what the trust and data rules allow [inferred from JD].
-- Platform topics from a prep guide, not candidates: the data model and permissions, Apex and Flow, governor limits (Salesforce's per-transaction caps), integration and guardrails (as of 2026-10-28; [22]). Nearby platform roles in 2025 got governor limit questions and a follow-up on a client who resists change [candidate reports only] ([19] [20]).
-- Likely: design an agent that takes real actions in a customer's system (instructions, tool calls, what must stay deterministic); check AI output before a customer depends on it; load data into Data 360, Snowflake or Databricks and validate it [inferred from JD] (as of 2026-12-23; [1]).
+- Platform topics from a prep guide: permissions, Apex and Flow, governor limits (Salesforce's per-transaction caps), integration and guardrails (as of 2026-10-28; [22]); nearby platform roles in 2025 got governor limit questions [candidate reports only] ([19] [20]).
+- Likely: design an agent that takes real actions in a customer's system (tool calls, what must stay deterministic); check AI output before a customer depends on it; load data into Data 360, Snowflake or Databricks and validate it [inferred from JD] ([1]).
 - Your angle: the engineering roadmap treats LLMs, MCP (a standard way to connect tools to a model), RAG and prompting as a baseline ([3]); that is your strongest ground. For data, use the Proptimal extraction fix ([Data Accuracy]: rows read went from 40 to all 301).
 
 ### Final round: requirements and the customer (More important)
@@ -70,17 +68,17 @@ Typical: 4 to 5 rounds. Glassdoor FDE reports list 4 rounds (a test and 2 interv
 
 ## Values and the behavioral round (More important)
 
-- Values: Trust (called the #1 value), Customer Success, Innovation, Equality and Sustainability (read 2026-12-23; [5]). Questions are behavioral, competency-based or situational (as of 2026-12-23; [2]), in the "Tell us about a time when..." style of an older page (older source, same style as the 2026 pages; [6]).
-- The engineering roadmap asks for STAR answers and 3 to 5 story types: a hard technical challenge, an innovation, cross-team work, quality, and ambiguity (as of 2026-12-23; [3]); the sales roadmap asks for an AI story ([4]). Salesforce's people chief said hiring looks for "builder archetypes" (as of 2026-09-18; [32]).
+- Values: Trust (called the #1 value), Customer Success, Innovation, Equality and Sustainability (read 2026-12-23; [5]). Questions are behavioral, competency-based or situational ([2]), in the "Tell us about a time when..." style of an older page (older source, same style as the 2026 pages; [6]).
+- The engineering roadmap asks for STAR answers and 3 to 5 story types: a hard technical challenge, an innovation, cross-team work, quality, and ambiguity ([3]); the sales roadmap asks for an AI story ([4]). Salesforce's people chief said hiring looks for "builder archetypes" (as of 2026-09-18; [32]).
 
 Stories to have ready: Trust, the approval step you kept on an AI action before it touched customer data ([Agentic]); Customer Success, support time at Volvo Cars ([Efficiency]); Innovation, prompt caching ([Cost]); ambiguity and quality, the lost rows ([Data Accuracy]); cross-team work, leading 4 engineers at Proptimal ([Leadership]); a builder story, the Aden/Hive open-source project ([Community]).
 
 ## Company facts (Less important; the first three bullets More important)
 
 - The FDE team: some FDEs work alone, others in pods (a Deployment Strategist finds the use case, two FDEs build and deploy the agent). Onboarding is "Ready in Six", six weeks ending in a two-week on-site course (as of 2025-11-19; [7] [9]); the growth path runs to pod thought leader, then FDE leadership (as of 2025-11-14; [8]).
-- The product: Dreamforce in October 2025 launched Agentforce 360, renamed Data Cloud to Data 360, and introduced Agentforce Builder with Agent Script, a way to control an agent in code (search summaries, as of 2025-10; [24] [25]). Early FDE feedback shaped Agentforce Observability ([7]).
-- Latest numbers: CEO Marc Benioff; in the quarter to 2026-10-31, revenue was $11.6 billion, up 13%, including $470 million from Informatica (bought 2025-11-18; [12]); Salesforce counted 15.2 billion Agentic Work Units to date (its measure of tasks done by agents) and gave no Agentforce ARR figure (as of 2026-12-02; [11] [33]). A year earlier, Agentforce ARR had passed $500 million (as of 2025-12-03; [10]).
-- Jobs: Benioff said support headcount fell from about 9,000 to about 5,000 as AI agents took on work (as of 2025-09-02; [26] [27]). About 1,000 cuts were reported in February 2026, some on the Agentforce AI team, and 86 in June 2026, found in a California state filing rather than announced (as of 2026-02-10 and 2026-06-10; [28] [29] [30] [31]).
+- The product: Dreamforce in October 2025 launched Agentforce 360, renamed Data Cloud to Data 360, and introduced Agentforce Builder with Agent Script, a way to control an agent in code (search summaries, as of 2025-10; [24] [25]).
+- Latest numbers: Marc Benioff is Chair and CEO. In the quarter to 2026-10-31, revenue was $11.6 billion, up 13%, including $470 million from Informatica (bought 2025-11-18; [12]); Salesforce counted 15.2 billion Agentic Work Units to date (its measure of tasks done by agents) and gave no Agentforce ARR figure, after passing $500 million a year earlier (as of 2026-12-02 and 2025-12-03; [11] [33] [10]).
+- Jobs: Benioff said support headcount fell from about 9,000 to about 5,000 as AI agents took on work (as of 2025-09-02; [26] [27]). About 1,000 cuts were reported in February 2026, some on the Agentforce AI team, and 86 in June 2026, found in a California filing rather than announced (as of 2026-02-10 and 2026-06-10; [28] [29] [30] [31]).
 - This team: from one large strategic customer to several accounts at once, across 35 US locations including Virginia - Remote; Salesforce asks for at most 3 applications in 12 months, and this was your first (as of 2026-12-23; [1] [36]).
 
 ## Five questions to ask (More important)
@@ -118,9 +116,9 @@ Where the site differs: `rounds-fde` lists Salesforce's timed coding test on one
 
 ## Gaps and how to answer them (Less important)
 
-- No Salesforce platform work (report 017, section B; [35]). Answer: "I have not built on Salesforce yet. Agentforce actions are tools with permissions, which is what I built at Proptimal; here is how I would map it."
-- The senior bar in the same loop, and a 2026 rejection that cited no formal leadership ([1] [13]): answer with components you owned, the 4 engineers you led at Proptimal and customer work, and ask for the mid level by name.
-- Snowflake and Databricks not used: tie them to your warehouse work at Yatta Ops ([Performance]: 20% faster) and say what you would check first [inferred from JD].
+- No Salesforce platform work (report 017, section B; [35]): "I have not built on Salesforce yet. Agentforce actions are tools with permissions, which is what I built at Proptimal; here is how I would map it."
+- The senior bar, and a 2026 rejection that cited no formal leadership ([1] [13]): name components you owned and the 4 engineers you led at Proptimal, and ask for the mid level by name.
+- Snowflake and Databricks not used: tie them to your warehouse work at Yatta Ops ([Performance]: 20% faster) [inferred from JD].
 
 ## Sources (Can skip)
 

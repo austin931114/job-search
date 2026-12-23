@@ -5,11 +5,14 @@
 **Report:** [049](../reports/049-evio-2026-12-18.md)
 **Tracker:** #49, score 3.7/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 1 Glassdoor review (read as a search summary; it may be for another company named EVIO), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 12 employer pages, 5 news and other (1 candidate report in all, 0 of them from 2025 or 2026)
+**Sources:** 0 Glassdoor reviews (the Glassdoor page "EVIO" belongs to another company in India; checked and excluded), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 12 employer pages, 6 news and other (0 candidate reports in all, 0 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: Evio publishes no interview steps, and the only candidate report is undated and may be for another company named EVIO; the round notes rest on the posting.
+**Evidence strength:** Weak: Evio publishes no interview steps, and no candidate report exists for Evio Pharmacy Solutions (the Glassdoor page named "EVIO" belongs to another company); the round notes rest on the posting.
+**Process in one line:** application review (AI-assisted tools, with people involved) in the first week of January, then a recruiter or HR call by phone or video, then a technical round on Python, SQL, APIs and tests [inferred from JD]; the number of rounds, any test and the time to offer are not reported.
+**Study first:** [Practical code on messy data](../../site/subject.html?id=code-data), [SQL](../../site/subject.html?id=sql), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api)
+**Biggest risk:** no healthcare data or PHI work, and no API Gateway or Redshift in production (report 049).
 
-**Timing (read first):** Evio accepts applications until January 4 and reviews them in the first week of January (as of 2026-12-17; [1]). The posting gives no year; it was published 2026-12-17, so expect any reply in January 2027. It was still open on 2026-12-23 ([2]). Evio never interviews by text message only, and its real mail comes only from @evio.com addresses (as of 2026-12-23; [1], [3]).
+**Timing (read first):** Evio accepts applications until January 4 and reviews them in the first week of January (as of 2026-12-17; [1]). The posting gives no year; it was published 2026-12-17, so expect any reply in January 2027. It was still open on 2026-12-23 ([2]). Evio never holds text-only interviews (its notice names Teams, SMS, WhatsApp and Telegram), and its real mail comes only from @evio.com addresses (as of 2026-12-23; [1], [3]).
 
 ## The 15-minute version (More important)
 
@@ -21,26 +24,26 @@
 
 ## Interview steps, in order (More important)
 
-Typical: not published. One undated Glassdoor report under the profile "EVIO" describes 3 rounds: a technical round, a technical and personal round with a VP, and an HR round (as of 2026-12-23, date read; [17]) [candidate reports only, 1 of 1]. Evio's team page lists no VP, so that report may be for another company named EVIO (as of 2026-12-23; [10]). Time to offer: not reported. No report covers this exact title.
+Typical: not published, and no candidate report exists for Evio Pharmacy Solutions (as of 2026-12-23; [4] [17]). The Glassdoor employer page "EVIO" holds a sales manager report from Andheri, India (interview in 2019) and project engineer reports from India, so it is another company ([17]); Evio's team page lists no VP either ([10]). Time to offer: not reported. Applications close January 4 and are reviewed in the first week of January ([1]). The steps below come from Evio's own postings.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application review | Automated or AI-assisted tools may help review applications and detect fraud, with people involved; review in the first week of January | Recruiting team | Fit to the posting | employer page (as of 2026-12-17; [1]) |
-| 2 | Recruiter or HR call | Phone or video, never text only; length not reported | Recruiter or HR | Fit, level, timing | employer pages (as of 2026-12-23; [1] [3]); candidate report, undated (as of 2026-12-23, date read; [17]); HR came last there |
-| 3 | Technical round | Not reported: platform, length, and live or take-home are unknown | Engineers | Not reported; the posting points to Python, SQL, APIs and tests | candidate report, undated (as of 2026-12-23, date read; [17]) |
-| 4 | Technical and personal round | Not reported | A VP in the one report; Evio's team page lists a Head of Technology and no VP | Not reported | candidate report, undated (as of 2026-12-23, date read; [17]); employer page (as of 2026-12-23; [10]) |
+| 2 | Recruiter or HR call | Phone or video, never text only; length not reported | Recruiter or HR | Fit, level, timing | employer pages (as of 2026-12-23; [1] [3]) |
+| 3 | Technical round | Not reported: platform, length, and live or take-home are unknown | Engineers; Technology is led by a Head of Technology | Not reported; the posting points to Python, SQL, APIs and tests | employer pages ([1] [10]); no report |
+| 4 | Final or leader round | Not reported | Not reported | Not reported | No source |
 | 5 | Online test or take-home | Not reported | | | No source |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter or HR call (More important)
-- What they probe: not reported for Evio. In the one report, HR came last (undated; as of 2026-12-23, date read; [17]) [candidate reports only, 1 of 1].
+- What they probe: not reported; no candidate report exists for Evio Pharmacy Solutions (as of 2026-12-23).
 - Likely questions [inferred from JD]: Why Evio, and why drug costs? What have you built in Python and SQL? Have you used Lambda and API Gateway? How do you use AI coding tools, and how do you check what they write? This is an early-career role; why this level?
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - A one-minute pitch that joins Python services, SQL that you check, and testing AI tools: the three things the posting leads with ([1]).
   - On level: the posting describes an early-career engineer who works with senior engineers (as of 2026-12-17; [1]). Say you want to ship tested code quickly in a small team, and ask what the step up to Software Engineer (AWS / Python) needs; that role asks for 5+ years (as of 2026-12-22; [5]).
-  - If pay comes up: the posted base is $85,000 to $100,000 plus variable pay (as of 2026-12-17; [1]). The form had no salary question; use the pay plan in report 049.
+  - If pay comes up: the posted base is $85,000 to $100,000 plus variable pay (as of 2026-12-17; [1]). The form had no salary question; name a figure inside that range.
 
 ### Technical round (More important)
 - What they probe [inferred from JD]: Python REST APIs and Lambda functions behind API Gateway; SQL with joins and filters on Redshift or PostgreSQL, parameterized and read-only, checked against expected results; unit and integration tests, including missing data and error responses; HTTP, REST, JSON and Git; logs and monitoring when something fails (as of 2026-12-17; [1]). No reports either way on the format.
@@ -56,8 +59,8 @@ Typical: not published. One undated Glassdoor report under the profile "EVIO" de
   - Access tests: 200 for the right role, 403 for the wrong role, 401 with no sign-in (report 049).
   - Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline; [Automation] Validation automation at Stampin' Up!
 
-### Technical and personal round with a leader (More important)
-- What they probe: the one report mixed technical and personal questions with a VP; its questions were cut off in the summary (undated; as of 2026-12-23, date read; [17]) [candidate reports only, 1 of 1].
+### Final or leader round: AI testing and data care (More important)
+- What they probe: not reported, and no candidate report exists. The posting's AI testing and PHI rules are the likeliest topics for any later round [inferred from JD].
 - Likely questions [inferred from JD]:
   - How would you test an AI-assisted workflow before people rely on it?
   - How do you keep protected health information out of an AI tool?
@@ -70,7 +73,7 @@ Typical: not published. One undated Glassdoor report under the profile "EVIO" de
   - Stories: [Agentic] Human-in-the-loop LLM agent at Proptimal; [Deployment] Cancer-detection model on AWS.
 
 ### Online test or take-home (Less important)
-- No source mentions one at Evio, and the posting names none; no reports either way (as of 2026-12-23; [1], [17]). If the recruiter names a platform, practice that kind of task (the `tests` subject).
+- No source mentions one at Evio, and the posting names none; no reports either way (as of 2026-12-23; [1]). If the recruiter names a platform, practice that kind of task (the `tests` subject).
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
@@ -85,7 +88,7 @@ Typical: not published. One undated Glassdoor report under the profile "EVIO" de
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells: help with high-cost drugs for health plans: claims analytics (Evio Insights and Evio Compass, run on the Aetion Evidence Platform), contracts with drug makers (direct purchase and value-based), Evio Connect advice inside the prescriber's EHR, and Evio Engage outcome, rebate and warranty reporting (as of 2026-12-23; [9]). Owned by six Blue Cross plans: Blue Cross Blue Shield of Massachusetts, Blue Cross Blue Shield of Michigan, Blue Shield of California, Highmark, Independence Blue Cross and Wellmark (as of 2026-12-23; [8]). Based in Denver; LinkedIn shows the 11 to 50 size band, with about 80 people listed (as of 2026-12-23; [16]).
+- (More important) What it sells: help with high-cost drugs for health plans: claims analytics (real-world evidence studies run on the Aetion Evidence Platform and delivered in the Evio Insights portal, and Evio Compass, which runs algorithms across medical and pharmacy claims to find high-risk patients), contracts with drug makers (direct purchase and value-based), Evio Connect advice inside the prescriber's EHR, and Evio Engage outcome, rebate and warranty reporting (as of 2026-12-23; [9]). Owned by six Blue Cross plans: Blue Cross Blue Shield of Massachusetts, Blue Cross Blue Shield of Michigan, Blue Shield of California, Highmark, Independence Blue Cross and Wellmark (as of 2026-12-23; [8]). Based in Denver; LinkedIn shows the 11 to 50 size band, with about 80 people listed (as of 2026-12-23; [16]).
 - (More important) The team: the technology team builds cloud apps and AI-enabled tools in Python, SQL and AWS (as of 2026-12-17; [1]); the team page lists a Head of Technology and no CTO (as of 2026-12-23; [10]). Technology is hiring three roles at once: this one, Software Engineer (AWS / Python) and Systems Analyst (as of 2026-12-23; [4]). The sister engineer role works with Lambda, Step Functions, API Gateway, Glue, Redshift, S3 and Kinesis over HL7, medical claims and pharmacy claims, under HIPAA (as of 2026-12-22; [5]); it is #186 in the tracker, evaluated at 2.8/5 (as of 2026-12-23).
 - (More important) News: Evio Access for drug makers launched (2025-02; [11]). Wellmark joined as the sixth owner, the first new investor in four years (2025-03; [13]). Owner-plan members gained access to an adalimumab biosimilar in January 2025 under a direct purchase deal announced in October 2024 (as of 2024-10-01; [14]) [2024 source, fact unchanged]. Blue Cross Blue Shield of Michigan credited Evio in its 2025 biosimilar savings (2026-02; [15]). The Systems Analyst posting says direct contracting with drug makers is growing (2026-10; [6]). Layoffs, new funding or acquisitions: none found (as of 2026-12-23).
 - Drug data words you may hear: NDC and HCPCS codes, rebates and contract rules (Systems Analyst posting, as of 2026-10-26; [6]); NCPDP standards for e-prescribing, prior authorization and formularies, plus HL7 and FHIR (Product Analyst posting, as of 2026-12-23; [7]).
@@ -159,5 +162,5 @@ Missing from the site:
 14. PR Newswire, Evio direct purchase agreement for an adalimumab biosimilar, https://www.prnewswire.com/news-releases/evio-announces-groundbreaking-direct-purchase-agreement-for-adalimumab-biosimilar-302263346.html, 2024-10-01, read 2026-12-23. news
 15. MI Blues Perspectives (Blue Cross Blue Shield of Michigan), story on the 2025 biosimilar program, https://bcbsm.mibluedaily.com/stories/pharmacy/blue-cross-blue-shield-of-michigan-biosimilar-program-saves-members-customers-over-90-on-specialty-drugs-in-2025, 2026-02-17, read 2026-12-23. news
 16. LinkedIn, Evio Pharmacy Solutions company page, https://www.linkedin.com/company/eviopharmacysolutions, read as a search summary 2026-12-23. news and other
-17. Glassdoor, EVIO interview review, https://www.glassdoor.co.nz/Interview/EVIO-Interview-E1150032-RVW77431437.htm, undated, read as a search summary 2026-12-23 (the page returned 403). candidate report
+17. Glassdoor, employer page "EVIO" (E1150032), review RVW77431437 (a sales manager interview in Andheri, India, in 2019; another company), https://www.glassdoor.co.nz/Interview/EVIO-Interview-E1150032-RVW77431437.htm, read 2026-12-23 as a search summary (the page returned 403). news and other (checked and excluded)
 18. Cornell Legal Information Institute, 45 CFR 164.502, part (b), the minimum necessary standard, https://www.law.cornell.edu/cfr/text/45/164.502, read 2026-12-23. news and other

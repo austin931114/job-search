@@ -550,7 +550,7 @@
             "            data = f.read(step) + data",
             "    return [l.decode('utf-8') for l in data.splitlines()[-n:]]"
           ].join("\n"),
-          note: "On a made-up 100,000-row file, the totals added to 450,000, the same as a direct sum. `tail` returned the right last 3 lines with a 16-byte block, and both lines of a 2-line file when asked for 5 (tested)." },
+          note: "On a made-up 100,000-row file, the totals added to 450,000, the same as a direct sum. `tail` returned the right last 3 lines with a 16-byte block, both lines of a 2-line file when asked for 5, and nothing when asked for 0 (tested)." },
         [
           "A generator is a function that uses `yield`; each call to `next` runs it to the next `yield`. [[py-glossary]]",
           "`itertools.batched(rows, 1000)` (Python 3.12 and later) gives tuples of 1,000, and the last one may be shorter; `islice` takes the first few. [[py-itertools]]",

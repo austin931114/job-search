@@ -58,6 +58,7 @@ Corrected on 2026-12-23 (review): the 2025 Product Manager II report does give s
 ### Hiring manager interview (More important)
 - What they probe: the required items in the posting: leading complex cross-functional initiatives, Agile/Scrum, Kanban, OKRs, Jira and Confluence, building reports and metrics yourself, and clear updates on short notice (as of 2026-12-22; [1]).
 - Questions reported across Alarm.com roles: walk through a recent or past project, and describe a difficult obstacle on a project ([16], [14]) [candidate reports only].
+- Added 2026-12-23 (review) [candidate reports only]: in the 2025 Product Manager II loop the hiring manager call was followed by a call with a team member ([12]), so expect a peer program manager to judge how you work day to day [inferred]; a senior software engineer was asked about a time they disagreed with the direction their team was taking a project, and how they resolved it (date not shown; [15]).
 - Likely questions [inferred from JD]:
   - A complex cross-functional project you led from scope to delivery: how you planned it, tracked it and reported status.
   - How you would set up executive and operational reporting for several Corporate IT projects at once, and which KPIs you would pick for a service desk or a SaaS rollout.
@@ -74,8 +75,9 @@ Corrected on 2026-12-23 (review): the 2025 Product Manager II report does give s
 - Follow-up depth: not reported.
 
 ### Panel or final round (More important)
-- What they probe: the posting asks for risk assessments and business impact analyses on all medium and large infrastructure initiatives, change control, and process improvement with AI and automation ([1]). A short presentation is possible, since a presentation step is in 11% of company-wide reports ([10]) [candidate reports only].
-- Reported for other roles [candidate reports only]: a March 2024 loop (role not shown) ended with a behavioral interview led by a company director, on culture fit and leadership potential ([19]); a web development loop also ended with a behavioral interview ([21]); a Technical Account Manager candidate was asked about regulations in the security industry (date not shown; [11]).
+- What they probe: the posting asks for risk assessments and business impact analyses on all medium and large infrastructure initiatives, change control, and process improvement with AI and automation ([1]). A short presentation is possible, since a presentation step is in 11% of Software Engineer reports ([10]) [candidate reports only].
+- Reported in the nearest family [candidate reports only]: the 2025 Product Manager II onsite had 5 interviews back to back ([12]); another Product Manager candidate had a second round with a lead product manager and an interview with a Senior Director of Product Management that included brain teasers, and advised practicing them and talking through your reasoning; a 2025 Product Manager report had a product case about a new video camera (dates of the last two not shown; [23]). Plan your energy for five interviews in a row, and practice one brain teaser out loud.
+- Reported for other roles [candidate reports only]: a Software Engineer II loop (March 2024 or May 2025) ended with behavioral questions from some company directors, on culture fit and leadership potential ([19]); a Sales Operations Associate met HR, a VP, a director and the CEO in a final in-office round, and another process ended with a video interview with a director on the resume and behavioral questions (dates not shown; [24]); a web development loop also ended with a behavioral interview ([21]); a Technical Account Manager candidate was asked about regulations in the security industry (date not shown; [11]).
 - Likely questions [inferred from JD]:
   - Walk through a risk assessment and business impact analysis for an infrastructure change, such as an Azure migration or a corporate network cutover.
   - Change control in an audited company (SOX, SOC 2): what changes in a project plan?
@@ -84,14 +86,14 @@ Corrected on 2026-12-23 (review): the 2025 Product Manager II report does give s
 - A strong answer shows:
   - A risk list with likelihood, impact, owner and a way back for each cutover, and the business impact in hours of downtime and who is affected.
   - A measured AI result: the classifier that cut support processing time 90% ([17]), told with how you checked its answers.
-  - For a director's behavioral round: one story about leading people who did not report to you, and one about a hard call made without the full picture [inferred from one 2024 report and the posting].
+  - For a director's behavioral round: one story about leading people who did not report to you, and one about a hard call made without the full picture [inferred from the director round reports and the posting].
 
 ## Values and the behavioral round (More important)
 
 - Alarm.com's postings name "Keep It Fun" as a core value, described as a strong sense of community, and say employees work in the office 4 days a week (as of 2026-12-22; [1]).
 - The careers page uses three themes (solve problems that matter, make your mark, grow with the best) and describes a people-first culture and the Alarm.com Impactful Manager Program (AIM) for leaders. It lists no formal values and no hiring steps (as of 2026-12-23; [2]).
 - The posting says the company hires only the best, expects new hires to have impact quickly, and offers direct work with executives (as of 2026-12-22; [1]). The FY2025 10-K grounds conduct in integrity and ethical decision-making (filed February 2026; [3]).
-- Style: reports across roles describe mostly resume and behavioral questions plus a project discussion, and none names a fixed framework such as STAR ([13]); one 2024 loop's last round was a director's behavioral interview on culture fit and leadership potential ([19]) [candidate reports only]. Use short STAR answers anyway.
+- Style: reports across roles describe mostly resume and behavioral questions plus a project discussion, and none names a fixed framework such as STAR ([13]); one engineering loop's last round was behavioral questions from some company directors on culture fit and leadership potential ([19]), and one reported question asks about a time you disagreed with your team's direction on a project ([15]) [candidate reports only]. Use short STAR answers anyway.
 - Stories to have ready (headings from story-bank.md):
   - [Leadership] Technical lead and product owner at Proptimal: cross-functional delivery from requirements to release.
   - [Reporting] KPI dashboards for Aden: building the reports and metrics yourself.
