@@ -7,6 +7,7 @@ window.INTERVIEW = window.INTERVIEW || {};
     DOCS = "How the tools and the government data work", DATA = "Surveys and research",
     CAND = "Candidate reports and our count of them", PREP = "Recruiters, prep sites and vendors";
   var NOTES = "https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/";
+  var QB = "https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20GTM%20question%20bank/";
   var SF = "https://help.salesforce.com/s/articleView?id=";
   window.INTERVIEW.revops = { id: "revops", roles: ["analyst", "solutions"], topic: "salesops", name: "Sales and revenue operations",
     title: "Sales, revenue and GTM operations interviews, round by round",

@@ -125,6 +125,7 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the consultant role, notes, due dates and updates.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: patient data in tickets and logs.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: a SQL test is in every database report found.
+- Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start` and [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: in case the SQL test arrives as a timed online test; no reports either way on its platform.
 - Less important: [Lead an incident](../../site/subject.html?id=incident) `incident` and [After the incident](../../site/subject.html?id=postmortem) `postmortem`: the shared on-call rotation.
 - Less important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow` and [The server under the database](../../site/subject.html?id=db-server) `db-server`: a slow fix script, and the server under it.
 - Less important: [Git](../../site/subject.html?id=git) `git` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Git, Bash or PowerShell are preferred.

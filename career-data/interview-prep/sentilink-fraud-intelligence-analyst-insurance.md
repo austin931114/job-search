@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: about 5 steps in the FIT report, 7 to 10 in other roles' loops, 3 to 4 weeks. Glassdoor counts 62 SentiLink interviews: 58.1 percent positive, difficulty 3.11 of 5, 27 days on average; named stages are phone 22 percent, one-on-one 21, skills test 16, panel 12, background check 11, presentation 7 (as of 2026-12-17; [6]) [candidate reports only]. All reported rounds were video calls. SentiLink's careers page calls interviews a two-way conversation, with a high bar for preparation and clear thinking (as of 2026-12-23; [3]).
+Typical: about 5 steps in the FIT report, 7 to 10 in other roles' loops, 3 to 4 weeks. Glassdoor counts 62 SentiLink interviews: 58.1 percent positive, difficulty 3.11 of 5, 27 days on average; named stages are phone 22 percent, one-on-one 21, skills test 16, panel 12, background check 11, presentation 7 (as of 2026-12-17; [6]) [candidate reports only]. Reported rounds were all virtual. SentiLink's careers page calls interviews a two-way conversation, with a high bar for preparation and clear thinking (as of 2026-12-23; [3]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -55,7 +55,7 @@ Typical: about 5 steps in the FIT report, 7 to 10 in other roles' loops, 3 to 4 
 - Your angle: finish small; one-line reason per label, one table that sizes the pattern, and what you would check with more data.
 
 ### Behavioral and values rounds (More important)
-- Reported (3 reports): long behavioral rounds for the FIT Analyst ([7]); relate one value to past work (Software Engineer, June 2026; [6]); a 10-round loop mostly on past experience and personality ([7]) (as of 2026-12-23) [candidate reports only]. Follow-ups: not reported.
+- Reported (3 reports): long behavioral rounds for the FIT Analyst ([7]); relate one value to past work (Software Engineer, June 2026; [6]); a 10-round loop that included past experience and personality questions ([7]) (as of 2026-12-23) [candidate reports only]. Follow-ups: not reported.
 
 ### Fraud case and data rounds (Less important)
 - Reported: a fraud case walk-through, an easy LeetCode-style question and product data science questions (10-round loop, role not named; [7]); a fraud-specific FIT round in a backend engineer's onsite (June 2024, older source; [8]); a Data Scientist who found the technical questions easy (April 2026; [9]) (as of 2026-12-23) [candidate reports only].
@@ -85,7 +85,7 @@ Stories from your story bank ([22]):
 
 - (More important) What it sells: identity fraud scores and tools used at account opening: Synthetic Fraud Score, ID Theft Score, First-Party Fraud, ID Complete, eCBSV, CIP Match and Watchlists, Repute, Facets and Intercept (as of 2026-12-23; [11]). Customers: 14 of the top 15 U.S. banks (as of 2026-12-12; [1]); more than 500 institutions, including 8 of the top 10 U.S. credit unions and 3 of the 5 major wireless carriers (as of 2026-12-16; [14]). The home page's only insurance item is a testimonial from a head of fraud and claims ([11]).
 - (More important) The team: FIT sits where fraud investigation, product and revenue meet; analysts label cases at scale, turn casework into feedback for Product and Data Science (feature gaps, model behavior, new data checks), size patterns and write narratives for partners (as of 2026-12-12; [1]). A new Head of Fraud Intelligence (posted 2026-11-10) and Director of Fraud Product Strategy (2026-11-17) are to transform FIT, measured on labeling volume, quality, turnaround time, cost efficiency, SLA adherence and business impact, with sampling-based quality checks and an entry-level talent program (as of 2026-12-23; [2]).
-- (More important) Money: in December 2026 existing holders sold $70 million of shares in a deal that valued SentiLink at $1 billion, led by Fifth Down Capital with FTV Capital; no new money went to the company, whose last primary round was a $70 million Series B in August 2021; FF News calls it profitable (as of 2026-12-17; [13]). Forbes Australia's "$1.6 billion" headline appears to be the same value in Australian dollars; it reports SentiLink as not profitable under GAAP but slightly profitable before stock pay (as of 2026-12-15; [15] [20]).
+- (More important) Money: in December 2026 existing holders sold $70 million of shares in a deal that valued SentiLink at $1 billion, led by Fifth Down Capital with FTV Capital; no new money went to the company, whose last primary round was a $70 million Series B in August 2021; the company says it is profitable (as of 2026-12-17; [13]). Forbes Australia's "$1.6 billion" headline appears to be the same value in Australian dollars; it reports SentiLink as not profitable under GAAP but slightly profitable before stock pay (as of 2026-12-15; [15] [20]).
 - Forbes Australia also reports about 200 staff, a business mix of identity theft 32 percent, synthetic fraud 31 percent and first-party fraud 18 percent, Repute (a consumer reporting agency) launching in March 2027, and a tool in development to tell people from AI agents at login (as of 2026-12-15; [15]).
 - 2026 news: a FICO Industry Vanguard Decision Award (2026-03-30; [16]); chosen by Florida's Medicaid agency to screen providers (June); Intercept, a case investigation tool for fraud analysts (August); FedRAMP Class C (November) (as of 2026-12-16; [14]).
 - Insurance context: a competitor's blog cites TransUnion's first-half 2026 report of a 145 percent rise in digital insurance fraud attempts (as of 2026-06-25; search summary; [17]).
@@ -129,7 +129,7 @@ Missing from the site:
 - Identity, fraud or insurance domain (missing; [18]): "This is new to me. Here is what I learned for this interview," once it is true.
 - Early-career level: you want to learn fraud from the casework up; the paths into Product and Data Science fit your background ([1]).
 - In-person time: ask how often SentiWeeks and offsites happen, and where ([3]).
-- No clearance, citizenship or export wording; the form asked only about work authorization and sponsorship (as of 2026-12-22; [18]).
+- No clearance or citizenship line; the form asked only about work authorization and sponsorship (as of 2026-12-22; [18]).
 
 ## Sources (Can skip)
 

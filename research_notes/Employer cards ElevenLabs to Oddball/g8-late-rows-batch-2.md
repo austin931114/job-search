@@ -94,10 +94,14 @@ Reported questions are few and shallow for all three, and no source gives follow
 - No description of the Launchmetrics customer success skills assessment (format, length, data given).
 - No Evio technical round detail of any kind.
 
-## Q5 pointer
-The questions to ask, the site subjects and the missing site topics are under Q5.
-
 ## Q3. Role-specific questions (NICE presales loop and DCGA product line; Evio loop compared with the associate AI loop; Launchmetrics CSM work, talent pool and case)
+
+### Takeaway
+- NICE: the job is a product specialist in presales for NICE Actimize's communications compliance line: compliance recording (NTR-X) with automated assurance tests, retention and legal holds, Teams, Zoom and mobile capture, the ARCHIVE-X cloud archive and SURVEIL-X surveillance, joined as Compliancentral. Buyers are broker-dealers, buy-side and sell-side firms, trading platforms, insurers and wealth managers. The rules behind it: SEC Rule 17a-4 (keep communications 3 years, the first 2 easily accessible, on WORM or audit-trail storage), FINRA Rule 3110 (documented supervisory review of correspondence), CFTC Rule 1.35 (oral and written pre-trade communications), and the SEC's off-channel safe harbor proposal of 2026-12-10.
+- Evio: no source shows how this loop differs from the associate AI loop in format; both are unknown. What differs is the content: AWS data engineering on claims (Glue, Step Functions, Kinesis, Redshift, MWAA), SQL objects (views, stored procedures, triggers), and technical leadership, against the associate's Python APIs and AI workflow tests.
+- Launchmetrics: CSMs own client relationships for one product line (Metrics in London): adoption, account reviews showing value and ROI, brand performance reports, training, product feedback, upsell with sales and Insights and Advisory, implementations with pre-sales, and records in Gainsight or Salesforce. The skills assessment is a "project"; its form for customer success is not described anywhere.
+
+### Cited Findings
 
 #### NICE: the DCGA product line, and the market and rules it sells into (working notes)
 - Compliancentral (launched 2022-09-20): NICE Actimize's cloud platform for communications and trade compliance, made of compliance recording (NTR-X), archiving, holistic surveillance (SURVEIL-X) and behavioral insights; captures telephony, Microsoft Teams, Webex, Zoom, WhatsApp and more [E, 2022 source, platform still sold]: [NICE press release, Compliancentral](https://www.nice.com/press-releases/nice-actimize-launches-compliancentral-industrys-first-end-to-end-communications) (read as search summary; Business Wire copy returned 403)
@@ -107,6 +111,10 @@ The questions to ask, the site subjects and the missing site topics are under Q5
 - Gartner: NICE is a named vendor in the Magic Quadrant for Digital Communications Governance and Archiving Solutions of 2025-01-08 and of 2026-10-29 (13 vendors in 2026, including Bloomberg, Global Relay, Jatheon, LeapXpert, Microsoft, NiCE, Red Oak (MirrorWeb), Shield, SteelEye, Theta Lake); the Critical Capabilities of 2025-11-10 lists "NiCE (Compliancentral)". NICE's placement could not be read; Mimecast, Proofpoint and Smarsh say they are Leaders in 2026 [N, read as search summaries]: [Gartner MQ 2026 abstract](https://www.gartner.com/en/documents/8567173); [Gartner MQ 2025 abstract](https://www.gartner.com/en/documents/6065663); [Gartner Critical Capabilities abstract](https://www.gartner.com/en/documents/7160230); [Smarsh, 2026 MQ](https://www.smarsh.com/report/gartner-magic-quadrant-dcga/); [Mimecast, 2026 MQ](https://www.mimecast.com/resources/analyst-reports/2026-gartner-magic-quadrant-for-digital-communications-governance-and-archiving-solutions/)
 - The SEC rule change of this month: on 2026-12-10 the SEC proposed an off-channel communications safe harbor and a modernized investment adviser recordkeeping rule (Advisers Act Rule 204-2; Exchange Act Rule 17a-4 itself is not amended, but the safe harbor covers broker-dealers too). A firm would not be deemed in violation for unapproved-channel messages if it has written policies reasonably designed to detect and prevent them, with annual training, an annual review, prompt fixes and documentation. The SEC also said existing rules apply to AI-generated communications: client-facing chatbot messages are records; an AI research query becomes a record once shared; a new exception for AI meeting notes given only to the participants. Federal Register 2026-12-14; comments due 2027-02-12. Since 2021 the SEC's off-channel cases brought more than $2 billion in penalties; the Commission is no longer actively pursuing them, while FINRA still is (a March 2026 FINRA settlement) [N]: [WilmerHale client alert, 2026-12-14](https://www.wilmerhale.com/en/insights/client-alerts/20261214-off-channel-off-the-hook-sec-proposes-safe-harbor-narrows-adviser-recordkeeping-requirements-and-weighs-in-on-ai); [Sidley, 2026-12](https://www.sidley.com/en/insights/newsupdates/2026/12/sec-proposes-off-channel-communications-safe-harbor)
 - SEC Chair Paul Atkins at a May 2026 FINRA event said none of the SEC's off-channel cases involved investor harm and that the SEC would not bring them anymore (read as search summary) [N]: [Bond Buyer](https://www.bondbuyer.com/news/secs-atkins-criticizes-off-channel-comms-enforcement); a 2026-08 article argues the SEC changed focus but FINRA has not [N]: [CPA Practice Advisor, 2026-08-28](https://www.cpapracticeadvisor.com/2026/08/28/the-sec-changed-focus-finra-has-not/189239/)
+- SEC Rule 17a-4: paragraph (b)(4) has a broker-dealer keep originals of communications received and copies of communications sent about its business as such, for 3 years, the first 2 in an easily accessible place; (f)(2)(i) lets electronic records be kept either on a system with a complete time-stamped audit trail of changes and deletions (A) or in a non-rewriteable, non-erasable format, that is WORM (B); (f)(3)(v) requires an undertaking from a designated executive officer or a designated third party to give regulators access [E, regulation, read 2026-12-23]: [17 CFR 240.17a-4, Cornell LII](https://www.law.cornell.edu/cfr/text/17/240.17a-4)
+- FINRA Rule 3110 "Supervision": (b)(4) requires written procedures for a registered principal to review incoming and outgoing written correspondence (electronic included) and internal communications about the business, with the review documented; supplementary material .06 allows a risk-based review, and .07 says the documented review must show who reviewed what, when, and what was done; merely opening a message is not a review [E, rule, read 2026-12-23]: [FINRA Rule 3110](https://www.finra.org/rules-guidance/rulebooks/finra-rules/3110)
+- CFTC Rule 1.35(a)(1)(iii): futures commission merchants, retail foreign exchange dealers, certain introducing brokers and members of designated contract markets or swap execution facilities must keep oral communications that lead to the execution of a commodity interest transaction, and written ones (email, instant message, chat, mobile messages) including pre-trade communications; retention follows Rule 1.31 [E, regulation, read 2026-12-23]: [17 CFR 1.35, Cornell LII](https://www.law.cornell.edu/cfr/text/17/1.35)
+- SIPREC is the Session Recording Protocol, RFC 7866 (May 2016): a Session Recording Client on the call path (a back-to-back user agent or an endpoint) sends copies of the media and metadata to a Session Recording Server [N, standard]: [RFC 7866](https://www.rfc-editor.org/rfc/rfc7866)
 
 #### Launchmetrics: steps, the talent pool, the skills assessment, and what CSMs do (working notes)
 - The careers page prints five hiring stages: an intro call with People Ops, a meet and greet with the hiring manager, a skills assessment project, a culture fit meeting with possible teammates, and a leadership interview (read 2026-12-23) [E]: [Launchmetrics careers](https://careers.launchmetrics.com/)
@@ -124,11 +132,28 @@ The questions to ask, the site subjects and the missing site topics are under Q5
 - HIPAA standards, current: retail pharmacy drug claims use the NCPDP Telecommunication Standard D.0 (with Batch 1.2) through 2027-08-14; version F6 (with Batch 15) may be used from 2027-08-14 and is the only one on and after 2028-04-14. Medical claims use ASC X12 837 version 5010 (837P professional, 837I institutional, 837D dental) [E, regulation]: [45 CFR 162.1102, Cornell LII](https://www.law.cornell.edu/cfr/text/45/162.1102); CMS says X12 5010 is the format for all transactions except retail pharmacy (read as search summary; page updated 2026-03-16) [E]: [CMS, Adopted Standards and Operating Rules](https://www.cms.gov/about-cms/what-we-do/administrative-simplification/hipaa/adopted-standards-operating-rules)
 - Synergie Medication Collective (2023-01-05): a drug contracting company formed by Blue Cross Blue Shield plans for medical-benefit drugs (injected or infused in a clinic, such as gene therapies and infused cancer drugs); founding investors include Evio; the founders serve almost 100 million people [N, 2023 source, fact unchanged]: [Managed Healthcare Executive, 2023-01-05](https://www.managedhealthcareexecutive.com/blue-cross-organizations-launch-drug-contracting-collective). Evio's team page lists its CEO as a Synergie board member (read 2026-12-23) [E]: [Evio team](https://www.evio.com/team)
 
-#### NICE inferences
-- The job is a product specialist overlay ("Product Pre-Sales") for the communications compliance line, beside the account executives and the portfolio presales engineers ("Portfolio Pre-Sales"). Expect a demo or presentation round: three of the presales reports name one, and the posting asks for demo storyboards and POCs.
-- The SEC proposal moves the buyer's question from "avoid a fine" to "show that your policies detect and prevent off-channel use", which is a capture, supervision and evidence story; FINRA still enforces. Good material for discovery and for a question to ask.
+### Inferences
+- NICE: the job is a product specialist overlay ("Product Pre-Sales") for the communications compliance line, beside the account executives and the portfolio presales engineers ("Portfolio Pre-Sales"). Expect a demo or presentation round: three of the presales reports name one, and the posting asks for demo storyboards and POCs.
+- NICE: the SEC proposal moves the buyer's question from "avoid a fine" to "show that your policies detect and prevent off-channel use", which is a capture, supervision and evidence story; FINRA still enforces. Good material for discovery and for a question to ask.
+- NICE: because some compliance customers renew on premises (Q3 2026 call, Q4), on-premises and hybrid sizing questions are as likely as cloud ones.
+- Evio: the 2026 data engineer posting (removed 2026-05-07) asked for medical and Rx claims, MWAA and stored procedures, the same things this posting's form and text ask, so this job may be a lower-level version of it with the same interviewers; no source confirms that.
+- Launchmetrics: the London opening is the best picture of what a US CSM would do; the CSM upsells the Brand Insights Managers' advisory work, so the two talent pools posted the same day are two sides of one team.
+
+### Gaps
+- NICE's placement in Gartner's 2026 DCGA Magic Quadrant could not be read.
+- No source describes NICE's own POC rules or demo environment for DCGA.
+- No source says whether a Launchmetrics talent pool applicant is ever contacted, or how fast.
+- No Evio source names the coding platform, the design question or any test.
 
 ## Q4. Values, behavioral round, company facts, team and 2025 to 2026 news
+
+### Takeaway
+- NICE: values in Winning@NiCE (Execute with Excellence, Partner for Success, Earn Our Customers' Admiration), read only as search summaries. The big news for this job: NICE is selling Actimize (Brookfield in exclusive talks at about $2 billion, reported 2026-09-23; no update on the 2026-11-04 call), about 5% of NICE staff are being cut, and compliance customers are moving to the cloud more slowly than NICE expected.
+- Evio: values Empathy, Diversity, Adventure, Relentless, Transparency, Excellence; Technology is led by a Head of Technology, with no CTO listed; no 2026 news found.
+- Launchmetrics: values One Team, Customer Focused, Experts, Innovators; Lectra owns a majority and buys the rest in stages through 2030 (second tranche paid in 2025; full ownership in 2026 claimed by one news summary, unconfirmed); new AI measures launched October 2026; no layoffs, funding or leadership change found.
+- No source describes the behavioral round's style at any of the three.
+
+### Cited Findings
 
 #### NICE (working notes; company facts reused from g4 section 6 and re-checked)
 - Values: the Winning@NiCE page names (in search summaries) Execute with Excellence (adapting to change and staying resilient), Partner for Success (engaging stakeholders and working together) and Earn Our Customers' Admiration (keeping the customer's view in the work); leader competencies Own Your Strategy, Make Quick Data-Driven Decisions, Build a Winning Team. The page itself redirects to the NICE home page when fetched (2026-12-23), so the full list could not be read. Note: the earlier NICE card tied "keeping the customer's view" to Execute with Excellence; this summary ties it to Earn Our Customers' Admiration [E, read as search summary]: [Winning@NiCE](https://www.nice.com/websites/winningatnice); [Winning for leaders](https://www.nice.com/websites/winningatnice/winning-for-leaders.html)
@@ -153,7 +178,35 @@ The questions to ask, the site subjects and the missing site topics are under Q5
 - Team page (read 2026-12-23): 10 leaders, including President and CEO (also a Synergie board member), Chief Pharma and Customer Officer, Head of Digital Health, Head of Actuarial and Analytics, Head of Technology; no CTO, VP of engineering or chief data officer [E]: [Evio team](https://www.evio.com/team)
 - News page (read 2026-12-23): items are undated; newest known dated items are Evio Access (2025-02-25) and Wellmark as sixth owner (2025-03-06). No 2026 Evio press release, funding, layoff, acquisition or leadership change found (searches "\"Evio Pharmacy Solutions\" 2026" and "Evio pharmacy Denver CEO named OR appointed OR joins 2025 2026", 2026-12-23). A CB Insights profile says "formerly Kent Pharmacy Newco", founded 2019 (third-party; its funding figure is not used) [E, N]: [Evio news](https://www.evio.com/news); [CB Insights, Evio](https://www.cbinsights.com/company/evio-3)
 - Reused, unchanged: owned by six Blue Cross plans; products Evio Insights and Evio Compass (on the Aetion Evidence Platform), drug maker contracting, Evio Connect, Evio Engage; Blue Cross Blue Shield of Michigan credited Evio in 2025 biosimilar savings of $80 million (2026-02-17); LinkedIn band 11 to 50 with about 80 people listed (g2 notes and the associate card).
+- Evio's 2026 Systems Analyst posting names NDC and HCPCS drug reference codes, rebate operations and pharmaceutical contracting; the associate posting requires synthetic or approved non-PHI data for AI integration tests, with PHI kept in approved AWS environments [E]: [Greenhouse API, Evio jobs](https://boards-api.greenhouse.io/v1/boards/evio/jobs?content=true)
+
+### Inferences
+- NICE: the Actimize sale is the main uncertainty for anyone joining the Actimize presales team; ask the hiring manager, not the recruiter.
+- NICE: the "customer's view" value is mapped differently in the NICE AI card and in this summary; the card for this job uses the newer summary and notes the conflict.
+- Evio: a small company with three Technology openings at once suggests the team is growing; no source says by how much.
+- Launchmetrics: with Lectra buying the rest in stages and AI measures launched in 2026, "why us" answers can use the AI Visibility Score and MIV.
+
+### Gaps
+- Full Winning@NiCE list not readable (the page redirects).
+- Evio funding, revenue and headcount beyond the LinkedIn band: not found.
+- Whether Lectra now owns all of Launchmetrics: conflicting sources.
 
 ## Q5. Questions to ask, site subjects to study, and what the site lacks
 
-(filled in below as research runs)
+### Takeaway
+- Top three subjects: NICE `demo`, `discovery`, `pilot` (sheet `solutions`); Evio `pipes`, `sql`, `warehouse` (sheet `data-eng`, with `swe` for a coding round); Launchmetrics `onboarding`, `tam-account`, `metrics` (sheet `implementation`).
+- Missing from the site: for NICE, DCGA basics, US financial communications rules and voice and Teams capture; for Evio, claims data in depth, stored procedure practice and MWAA itself; for Launchmetrics, brand and media measurement (MIV, earned media, share of voice, influencer measurement) and fashion industry basics.
+
+### Cited Findings
+- Site keyword checks (site/data, 2026-12-23) [L]: no hits for 17a-4, FINRA, SIPREC, off-channel, session border, SIP trunk, legal hold, compliance officer, MWAA, share of voice, earned media, Media Impact, influencer, MIV, PBM or adjudication. eDiscovery appears only in the data center technician guide (Microsoft 365 mailbox context), and surveillance only in procurement contexts. The `health` subject's reading briefly names X12 837 (professional, institutional, dental), 835 and the separate NCPDP standard for retail pharmacy, plus HIPAA, PHI, minimum necessary, HL7 and FHIR; "NDC" hits are only NDCG, a ranking metric. Stored procedures and triggers appear only as one-line definitions in the database review and a DMS quiz. Glue, Redshift sort and distribution keys, Lake Formation, Firehose, Kinesis Data Streams, slowly changing dimensions, late-arriving data and Airflow are covered. Gainsight (17 hits), health scores, success plans, business reviews, churn, net revenue retention, renewals and adoption are covered. RFP, proof of concept and sizing are covered.
+- Questions to ask, by source:
+  - NICE: the SEC safe harbor's effect on what buyers ask for (WilmerHale, 2026-12-14); the cloud, hybrid and on-premises split (Q3 call); how a POC runs (posting); where NICE adds most when a bank has Microsoft 365 (Gartner 2026 vendor list, NICE product page); how the team keeps steady during the Actimize sale (Calcalist, Q3 call).
+  - Evio: Glue against Step Functions against MWAA for the claims pipelines (form, 2026 postings); Iceberg against Redshift (full stack posting); claim formats across the six owner plans (posting, solutions page); the NCPDP D.0 to F6 change (45 CFR 162.1102); the data this team prepares for Evio Compass on Aetion (solutions page).
+  - Launchmetrics: whether a US opening exists now (posting, London opening); AI Visibility Score use (FashionUnited); the line between CSM and Brand Insights Manager (two talent pools); the skills assessment format (careers page, PM blog); how a CSM is measured and which system is the record (posting, London opening).
+
+### Inferences
+- The `implementation` sheet fits Launchmetrics better than `gtm`, because the work is adoption, account reviews and renewals rather than new sales.
+- For Evio, `azure` and `worktools` matter more than usual, because the main screening gap is AWS-only years.
+
+### Gaps
+- The site has no subject for any of the three industries' own vocabulary (financial communications compliance, pharmacy claims, fashion media measurement); each card says what to learn.

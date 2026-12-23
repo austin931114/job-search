@@ -487,7 +487,8 @@ window.SCEN = (window.SCEN || []).concat([
       "data-ai-prep:rk-s01"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -532,7 +533,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://learn.microsoft.com/en-us/azure/foundry/concepts/observability",
     "from": [
       "data-ai-prep:rk-s02"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "dcc-r01",

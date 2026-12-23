@@ -107,6 +107,7 @@ Study sheet for the job family: [Business, sales or revenue operations](../../si
 - Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people` and [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: rolling out playbooks and training.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`, [Excel](../../site/subject.html?id=excel) `excel` and [SQL](../../site/subject.html?id=sql) `sql`: a case is the most common round in this family.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` and [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: finals with the CEO are reported, and this is a new kind of job for you.
+- Less important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: one candidate got a Codility test after applying (role and date not given); no reports either way for this role ([15]).
 - Can skip: none. No Shift5 report shows a round that leaves a topic out, and the "What you can leave out" rows do not apply here.
 
 Missing from the site (site search, 2026-12-23; [22]):

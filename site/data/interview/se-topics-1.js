@@ -523,7 +523,9 @@
       },
       more: [
         "**Why this tag.** 14 of the 76 reports have a prepared talk, a demo or a defense of own work. Eight of them are for forward deployed jobs. [[tally]] At Cognition the session on a past project takes about 45 minutes. Speak so that an outsider understands, but expect engineers and leaders in the room, and some who play a difficult customer. Say why the project mattered in the first five minutes. [[ac_cog]]",
-        "**The questions afterwards can count more than the talk.** One manager who hires solutions engineers says that you can see in 10 to 15 minutes if somebody presents well. So now they keep plenty of time to ask how the person prepares and solves problems. [[pslc]]"
+        "**The questions afterwards can count more than the talk.** One manager who hires solutions engineers says that you can see in 10 to 15 minutes if somebody presents well. So now they keep plenty of time to ask how the person prepares and solves problems. [[pslc]]",
+        "**Some panels want more architecture, not less.** One Google Cloud customer engineer passed the role-related round, then heard that the presentation needed more architectural depth. That rests on one Reddit post from May 2026, relayed by a prep site. [[qb1_gce_arch]] So the right level depends on the room, as the AWS advice under How people fail it shows from the other side. Bring one diagram with the choices and their costs, even to a business talk, and open it when engineers ask.",
+        "**Talks for leaders who are not technical.** Google has asked customer engineers how they would prepare a talk about the cloud for such leaders. That comes from a search summary of a review from May 2025. [[qb1_gce_gd]]"
       ],
       breaks: [
         "The result comes at minute 15.",
@@ -542,7 +544,10 @@
       next: [
         { q: "\"Say that again, for our finance lead.\"", a: "The cost before, the cost after, and what it took to get there. No system names." },
         { q: "\"Why not buy something?\"", a: "Say what you looked at, and what it could not do or what it would have cost." },
-        { q: "\"How much of this was you?\"", a: "Name your parts. Then name the parts that were not yours. The second half makes the first half believable." }
+        { q: "\"How much of this was you?\"", a: "Name your parts. Then name the parts that were not yours. The second half makes the first half believable." },
+        { q: "\"We expected more architecture.\"", a: "Open your one diagram. Walk one request through it, name two choices and what each cost, and say what breaks first at ten times the load." },
+        { q: "And \"Why not the other design?\"", a: "Name the option that you turned down, the reason, and when you would choose it after all, such as at another size, budget or deadline." },
+        { q: "\"Prepare a talk about the cloud for leaders who are not technical.\"", a: "Start from their goal, such as opening in a new country faster. Explain the cloud as renting computers by the hour instead of buying them. Then give one cost, one risk and one example from their industry, with no service names." }
       ],
       q: "Give me the two-minute version, as if I ran the business.",
       a: "\"Your support team was losing about a day a week to one task: finding the right answer in old documents. We cut that by two thirds. An agent now types a question and sees the answer, the page it came from, and the date. We started with one team of six for two weeks, because I wanted to know if people would trust it before we paid for more. They did, but only after we showed the date. That was the one change that mattered. Two things to know before you decide on the rest. First, it's only as good as the documents, so somebody on your side has to own them. That's about two hours a week. Second, it doesn't answer customers directly, and I'd keep it that way for now. If you want to go on, the next step is the second team, and we'd know within a month if it holds there.\" Then I'd stop and ask what they'd want to see before saying yes.",
@@ -731,12 +736,12 @@
     {
       id: "teach",
       group: "customer",
-      imp: "less",
+      imp: "more",
       title: "Teach me something in three minutes",
       terms: ["workshop"],
-      see: "support#t-r-learn",
+      see: "support#t-r-learn design#t-agents",
       what: "You explain one technical idea to someone who does not know it. It is short, but it shows the daily work: finding the right level, and noticing when the other person is lost.",
-      why: "As a round of its own it is rare: none of the 20 solutions engineer loops that print their steps has one. [[tally_se]] As a question it does come up. One hiring guide has it as a standard question and calls it a small version of the whole job. [[quota]] GitLab says it may ask you to explain technical ideas at different levels. [[gl_peer]] Sauna has it in the first call for forward deployed engineers. [[sauna]] Move it up for enablement jobs, where a teaching session is in 4 of 12 sources. [[tally_fde]] See Product enablement engineer.",
+      why: "Asked in 15 of 417 rows of the 2026-12-23 question bank (research note 45): 10 ask you to explain a technical idea simply, and 5 ask for a teaching or training session. [[qb1_tally]] Some name the idea: the difference between AI and machine learning at Elastic, what generative AI is at Snowflake, and AI agents for two audiences at MongoDB. Each comes from a search summary of one review. [[qb1_elastic qb1_snow_gen qb1_mongo]] And 6 of the 10 solutions and presales postings that we read in depth name AI, most of them for someone who can explain the ideas. [[qb1_jd]] As a round of its own it is still rare: none of the 20 solutions engineer loops that print their steps has one. [[tally_se]] One hiring guide has it as a standard question and calls it a small version of the whole job. [[quota]] GitLab says it may ask you to explain technical ideas at different levels. [[gl_peer]] Sauna has it in the first call for forward deployed engineers. [[sauna]] For enablement jobs, a teaching session is in 4 of 12 sources. [[tally_fde]] See Product enablement engineer.",
       table: {
         head: ["Listener", "What a database index is"],
         rows: [
@@ -758,7 +763,13 @@
       ],
       next: [
         { q: "\"I still don't get it.\"", a: "Change the example. Do not repeat the same words more slowly." },
-        { q: "\"Now explain it to an engineer.\"", a: "Add the limit and the cost, and drop the picture." }
+        { q: "\"Now explain it to an engineer.\"", a: "Add the limit and the cost, and drop the picture." },
+        { q: "\"AI and machine learning: are they the same thing?\"", a: "No. AI is the broad goal: software that does tasks we link with thinking. Machine learning is the main way to get there today: instead of writing the rules, you let a program learn them from examples. Deep learning is machine learning with large neural networks." },
+        { q: "And \"So what is generative AI?\"", a: "Machine learning that makes new content, such as text, images or code, instead of picking a label. A spam filter answers yes or no. A language model writes the next word, again and again, from patterns in a huge amount of text." },
+        { q: "And \"Explain an AI agent to our office manager.\"", a: "An assistant that does not only answer, but takes steps. It reads the request, picks a tool such as the calendar, checks the result, and goes on until the task is done. Like a new hire with a checklist, it needs limits on what it may touch." },
+        { q: "And \"Now to an engineer.\"", a: "A loop around a language model. The model gets the goal and a list of tools, and returns a tool call. Our code runs it and sends back the result, until the model says it is done. Add limits in code, logs and tests. What happens inside the model is in How a language model works." },
+        { q: "\"Teach us something for ten or fifteen minutes. You choose the topic.\"", a: "Choose a small topic that you know well, with one skill that people can try in the room. Say why it matters, show it once, let them do it, and check with a question. Product enablement engineer has the full plan. Interviews at Simpro and for a training job used this format. [[qb1_simpro qb1_training]]" },
+        { q: "\"Our product is complex. Explain its hardest part to a new customer who is lost.\"", a: "First ask what they are trying to do this week. Explain only the part that blocks it, with an example from their own work, and check with a question. One Ashby posting, now closed, listed a 30-minute talk named Product Complexity with its vice president of customer success, without saying what is in it. [[ashby_spec]]" }
       ],
       q: "Explain what an API is to someone who works in accounting.",
       a: "\"When you need a number from the payroll team, you don't walk into their office and open their files. You fill in a request form. The form says what you may ask for, what you have to put in, and what you'll get back. An API is that form, but between two programs. Our app fills in the form, 'Give me the invoices for March', and the other program sends back the list. That has two good sides. The other team can rearrange its files whenever it likes, as long as the form stays the same. And it can say no, if you're not allowed to see something. Where it's different from paper: a program can fill in the form a thousand times a minute. So there's usually a limit on how often you may ask. Does that fit with something you use today? For example, how do your bank payments get into your system?\"",
