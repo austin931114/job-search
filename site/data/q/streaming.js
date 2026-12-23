@@ -176,7 +176,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A plain Python UDF calls your function once per row, which is a known bottleneck on large inputs. Older Spark versions also pickled every row between the JVM and the Python worker. Since Spark 4.2, plain Python UDFs move data with Apache Arrow by default (checked 2026-12-23 in the Spark 4.3.0 docs), but the call per row remains. A pandas UDF also uses Arrow and runs on whole blocks as pandas Series, so the math is vectorized.",
+    "e": "A plain Python UDF calls your function once per row, which is a known bottleneck on large inputs. Older Spark versions also pickled every row between the JVM and the Python worker. Since Spark 4.2, plain Python UDFs move data with Apache Arrow by default (the PySpark migration guide, \"Upgrading from PySpark 4.1 to 4.2\", checked 2026-12-23), but the call per row remains. A pandas UDF also uses Arrow and runs on whole blocks as pandas Series, so the math is vectorized.",
     "w": [
       "",
       "There is no shuffle here, and the cost is the Python call per row, not the partition count.",

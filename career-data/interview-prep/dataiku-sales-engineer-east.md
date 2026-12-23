@@ -1,0 +1,147 @@
+# Interview Intel: Dataiku, Sales Engineer (East)
+
+**URL:** https://job-boards.greenhouse.io/dataiku/jobs/6275323004
+**Legitimacy:** High Confidence
+**Report:** [004](../reports/004-dataiku-2026-12-15.md)
+**Tracker:** #4, score 4.1/5, status Applied (as of 2026-12-23); applied about 2026-12-15 (the exact date was not recorded; the owner confirmed the application on 2026-12-17)
+**Researched:** 2026-12-23
+**Sources:** 0 Glassdoor reviews read in full; about 11 Glassdoor fragments, all read as search summaries (about 6 this session, plus 4 summaries and 1 Amsterdam sales engineer review from earlier sessions; some may be the same review); 0 Blind posts and 0 LeetCode Discuss posts (not searched); 0 Reddit threads (searched, none found); 1 other candidate report (a Bravado search summary; the site did not load); 5 employer pages, the posting and the docs included; 2 news and other, plus 1 third-party guide not counted as a candidate report; 4 local research files (about 12 candidate reports in all, at least 1 of them from 2025 or 2026; most are older or undated)
+**Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
+**Evidence strength:** Weak: several independent sources agree on a role-play demo, but every candidate report is a search summary, none was read in full, and only 2 are in the Sales Engineer family (Dubai 2020, Amsterdam undated).
+
+## The 15-minute version (More important)
+
+- What decides this loop: a prepared demo run as a mock sales meeting, a role-play with competing customer personas, judged by a manager or senior sales engineers (search summaries seen 2026-12-23; [8] [9] [2] [candidate reports only]). The evidence is thin: every report is a search summary or an older report, none is for this East requisition, and none comes from a US sales engineer.
+- The one thing to practice: a discovery-led demo for one buyer in Financial Services, Life Sciences or Manufacturing, the three verticals the posting names (as of 2026-12-15; [1]). Ask a few discovery questions first, then show one flow from data to model to result built around one customer problem; that matters more than covering features [inferred from JD].
+- Biggest gap: no sales or pre-sales history, while the posting leads with experience selling tailored solutions (as of 2026-12-15; [1] [2]). Honest answer: "I have no quota or deal history. In client work, discovery was turning requirements into specs, the proof of concept was a human-in-the-loop agent, and the close was presenting to executives." Never invent a deal [2].
+- "Why us" fact: Dataiku's 2026 message is control of AI agents. Agent Management shipped on 2026-09-24 with a survey in which 81% of CIOs said they had lost oversight of their AI agents (as of 2026-12-23; [4]). Your human-in-the-loop agent story fits that message.
+- No coding round is reported for these customer-facing roles (as of 2026-12-16; [12]), but a 2023 Solutions Consultant was turned down over technical skills that were not in the posting and had not come up before ([9] [candidate reports only]). Ask the recruiter what the technical round covers, and whether the demo must use Dataiku itself.
+
+## Interview steps, in order (More important)
+
+Typical: 4 or 5 steps over a few weeks; summaries range from about one day to five weeks ([9] [candidate reports only]), and a third-party guide estimates 3 to 5 weeks and 4 rounds (an aggregator, not a candidate report; [10]). This rests on candidate reports only, all seen as search summaries. The steps come from Sales Engineer reports (Dubai 2020; Amsterdam, undated), an Implementation Manager report (Jan 2022), a Solutions Consultant report (2023) and undated fragments; none is for this East requisition. The posting and the careers page give no steps (as of 2026-12-23; [1] [3]).
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Recruiter or HR screen | Zoom, the only video tool Dataiku uses (as of 2026-12-15; [1]); length not reported | A recruiter or HR | Why pre-sales, territory, travel and pay [inferred from JD] | [8] [9] [12] candidate reports |
+| 2 | Hiring manager | Zoom; length not reported | Likely a pre-sales manager [inferred from JD] | How you run discovery, prepare a demo and work with sales | [9] candidate reports |
+| 3 | Peer interview | Not reported in detail | A sales engineer | Not reported; one summary mentions a deep technical conversation | [8] [9] candidate reports |
+| 4 | Online test | Not reported | Not reported | Not reported | none found |
+| 5 | Demo or role-play (the only take-home is the demo you prepare) | A prepared demo run as a mock sales meeting; length not reported | A manager or senior sales engineers; two senior engineers in the Amsterdam report | Speaking to competing personas and to the platform's value | [9] [12] [2] candidate reports; [10] guide |
+| 6 | Final | Not reported in detail | A director, or a global director | Culture fit and the values | [8] [9] candidate reports |
+
+- Bravado (search summary): HR screening; manager and peer interviews; a second-level manager with a demo; a final screen with a global director ([8] [candidate reports only]).
+- Glassdoor summaries: recruiter screen, hiring manager, a sales meeting role-play, a culture interview and a roundtable ([9] [candidate reports only]). Implementation Manager, Jan 2022, about 2 weeks: recruiter, team lead, a presentation to the team lead and a director, a Sales Engineer interview, then a director ([9] [candidate reports only]).
+- Likely steps for this job [inferred from JD]: a recruiter screen; a pre-sales manager; a peer sales engineer; a prepared demo or role-play for a manager and senior sales engineers; a final with a director or regional leader.
+- Dataiku interviews only on Zoom, never asks for payment, and never asks candidates to buy or download other apps (as of 2026-12-15; [1]).
+
+## What each round tests, and how to prepare (More important)
+
+### Recruiter or HR screen (More important)
+- Likely topics [inferred from JD]: why pre-sales; the East territory and travel, which the posting does not state; pay. The posted base is $128,000 to $160,000, and commission or other variable pay may apply to eligible roles (as of 2026-12-15; [1]). If the form asked for pay, give the same number again (see the tracker note).
+- Ask: which requisition fits a first-time sales engineer, since a Sales Engineer II (East) posting carried the same text and pay [2]; what the technical round covers; the demo brief (length, persona, product), which no source gives.
+
+### Hiring manager (More important)
+- Reported: how you run a discovery call and prepare a demo, and how you work with the sales team ([9] [candidate reports only]).
+- Likely questions [inferred from JD]: how you qualify an opportunity; a deal you helped win; which use case you would lead with in one of the three verticals (all predicted by the evaluation, 2026-12-15; [2]).
+- A strong answer: learn one qualification framework (MEDDICC or BANT) before the call, and bring one true story per vertical [2]: Manufacturing, the support classifier at Volvo Cars (processing time down 90%); Financial Services, the Proptimal model in which a deterministic engine computes every number; Life Sciences, the cancer-detection model deployed on AWS (91% accuracy).
+
+### Peer interview (More important)
+- What the posting names (as of 2026-12-15; [1]): the modern AI lifecycle (LLM fine-tuning, prompt engineering, RAG pipelines, agentic orchestration) and the classic one (feature engineering, model training, model deployment); cloud AI services (AWS Bedrock, Azure Foundry, GCP Vertex AI); frameworks (LangChain, LlamaIndex, Hugging Face, TensorFlow, PyTorch, Scikit-learn). Expect probing questions on these [inferred from JD].
+- Platform basics: Flow, recipes, engines, scenarios, nodes and LLM Mesh (as of 2026-12-16; [12]). Scenarios start by hand, through the public API, or by triggers: time-based, a dataset change, a SQL query change, after another scenario, or Python (checked 2026-12-16; [11] [12]).
+- A strong answer: QLoRA fine-tuning that raised patent classification accuracy from 62% to 71%, the multi-agent LangGraph chatbot, the tool-calling agent with human-in-the-loop approval, and prompt caching that cut uncached prompt tokens 69% per agent turn (as of 2026-12-15; [2]). Say which named services and frameworks you have not used.
+
+### Demo or role-play (More important)
+- Reported: a mock sales meeting in which you speak to several competing personas and to the value of the platform; in another summary, a deep technical conversation plus a live demo on the platform itself ([9] [candidate reports only]); a final-round role-play demo for two senior engineers in Amsterdam ([2] [candidate reports only]). A third-party guide says interviewers may play a skeptical client and gives a 15-minute demo for a retail customer as its example (unverified aggregator; [10]).
+- Prepare [inferred from JD]: two minutes of discovery questions; one problem in one vertical; data to model to result; where a person stays in control; cost per run and monitoring, which fit Dataiku's governance message. The evaluation's case study fits here: the human-in-the-loop agent at Proptimal, told as a small proof of concept [2].
+- Whether the demo must use Dataiku, or any product, is unclear; ask the recruiter. A practice demo on Dataiku may need a trial account, which the owner would create.
+
+### Final with a director (Less important)
+- Reported: culture fit and the values ([8] [9] [candidate reports only]).
+- Speak about results, cost and risk in a few sentences. Know that Maxwell Long joined as President and Chief Revenue Officer on 2026-06-01 [4].
+
+### Online test (Can skip)
+- None reported, and no SQL, API or scripting screen is reported for these customer-facing roles (as of 2026-12-16; [12]).
+
+## Values and the behavioral round (Less important)
+
+- Six values on the careers page: Diversity of people & perspective; Tolerance & open-mindedness; Accountable camaraderie (trusting and supporting each other regardless of function); Work-life balance (counting progress, not hours); Dedicated to learning; Conscious long-term responsibility (as of 2026-12-23; [3]). An earlier check removed an invented gloss for Accountable camaraderie, so use the page's own wording (as of 2026-12-16; [13]).
+- No scoring is published (as of 2026-12-16; [12]). A culture interview appears in reports ([9] [candidate reports only]).
+- Stories to have ready [inferred from JD]:
+  - Conscious long-term responsibility, choosing control over speed: "[Agentic] Human-in-the-loop LLM agent at Proptimal".
+  - Accountable camaraderie, helping people outside your own team: "[Community] Guiding the Aden/Hive open-source project".
+  - Business value in one number: "[Efficiency] Support processing time at Volvo Cars".
+  - Dedicated to learning: a time you learned a new domain fast; no story-bank entry is written for this yet, so pick one true example.
+
+## Company facts (Less important)
+
+- More important: what it sells. The "Platform for AI Success", an orchestration layer that sits above data platforms, clouds and AI services for building, deploying and governing analytics, ML and AI agents (as of 2026-12-15; [1]). The brand launched on 2026-03-09, with co-founder and CEO Florian Douetteau and co-founder and CTO Clément Stenac quoted [7].
+- More important: size and customers. More than $350 million ARR, 750+ customers including one in four of the Forbes Global 2000, 1,250+ employees, 13 offices and remote locations (as of 2025-10-17; [5]); about 30% of staff fully remote, 12 offices listed, New York and Denver among them (as of 2026-12-23; [3]). Named 2026 customers: Perdue Farms, Air Canada and Trane Technologies (2026-09-25), and award winners Novo Nordisk, Standard Chartered and SLB (2026-09-21) [4].
+- More important: the team. Sales Engineering qualifies deals with the Account Executive, the BDR (business development representative) and sales management; runs discovery; designs and runs demos, POCs and evaluations; answers the customer's technical team; and helps at trade shows and campaigns (as of 2026-12-15; [1]). Three sales engineer requisitions opened on 2026-12-10: this one, Sales Engineer II (East) and Sr Sales Engineer I (West) [2]; on 2026-12-16 the board showed no Sales Engineer II title [12] [13].
+- Funding and IPO: the last round was a $200 million Series F in December 2022 at a $3.7 billion valuation. Reuters reported on 2025-10-02 that Dataiku had picked Morgan Stanley and Citigroup for a US IPO that could come as soon as the first half of 2026 [6]. No filing or listing was found by 2026-12-23 (search results only).
+- 2026 launches and awards [4]: Cobuild on Snowflake (2026-05-14), generally available on 2026-06-10; Snowflake Product Partner of the Year, AI Platform (2026-06-02); a Leader in a Gartner Magic Quadrant for the fifth time (2026-06-22); an AI blueprint for manufacturing with NVIDIA (2026-06-25); Agent Management (2026-09-24); Headless, for agentic coding tools (2026-10-27); a Leader in IDC MarketScapes for agentic AI platforms (2026-11-03) and unified AI platforms (2026-11-23); Migrate+, to move Alteryx and SAS workflows (2026-12-03); the Enterprise AI Success Report 2026, in which 91% of AI decision-makers expect industry-specific AI to be a competitive requirement by 2027 (2026-12-07).
+- Layoffs: no announcement found. An anonymous April 2026 Glassdoor employee review mentioned several limited layoff rounds in the six months before ([2] [candidate reports only]).
+- Market context (Less important): the posting asks you to prove that Dataiku delivers the needed value better than competitors [1]; Migrate+ is aimed at teams on Alteryx and SAS [4].
+
+## Five questions to ask (More important)
+
+1. Agent Management, Cobuild and Headless all shipped in 2026. In East deals, which comes up first in discovery, and which is hardest to prove in a POC? [the 2026 launches [4]; the agent orchestration message [7]]
+2. Your 2026 report says most AI decision-makers expect industry-specific AI to be required by 2027. Which vertical plays does the East team lead with, and is there a demo kit for each? [the Enterprise AI Success Report [4]; the three verticals [1]]
+3. Migrate+ targets Alteryx and SAS workflows. How often is a migration the way into an East account, and who runs that POC? [Migrate+ [4]]
+4. How do sales engineers and the Account Executive split qualification, and how is a sales engineer's success measured? [the first duty in the posting [1]]
+5. A Sales Engineer II (East) requisition opened the same day as this one and was gone by 2026-12-16. Were the two merged, and at which level is this hire? [the twin requisitions [2] [12]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job=solutions)
+
+In order of importance:
+- More important: [The mock demo](../../site/subject.html?id=demo) `demo`: one thing that solves their problem in the time you have; the round that decides this loop.
+- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the step before the demo; its longer text covers MEDDPICC and BANT qualification.
+- More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: skeptical personas, competitors, and splitting work with the Account Executive.
+- More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the POCs and evaluations the posting names, with an end date and a measure for success.
+- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: the classic ML lifecycle; its longer text is the site's Dataiku platform section (Flow, recipes, LLM Mesh, deployment).
+- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic orchestration with a person in control, Dataiku's 2026 message.
+- More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: RAG pipelines are named in the posting.
+- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why pre-sales, and why Dataiku.
+- Less important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: the usual order and what each round is judged on.
+- Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: practice for the persona part of the role-play.
+- Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: how to show an AI result is good enough in a POC.
+- Less important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: cost per run, an early question in enterprise AI deals.
+- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the director final.
+- Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: for the business personas in the role-play.
+- Less important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: material for a Financial Services demo story.
+- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no coding round is reported.
+- Can skip: [Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric](../../site/subject.html?id=products) `products`: other employers' products.
+
+Missing from the site:
+- Feature engineering, the first step of the classic ML lifecycle the posting names: encoding categories, scaling, and building features from dates and history. No subject or site file mentions it; the `ml` subject covers splits, overfitting, and precision and recall.
+- LangChain and LlamaIndex: what each library does for RAG and agents, and how they compare with LangGraph. No site file names them or TensorFlow, and Hugging Face appears only as one term in the Dataiku section.
+- AI use cases for Life Sciences and Manufacturing (for example equipment and quality data in a plant, or lab data), to pick a demo story for those two verticals. The `credit` subject gives Financial Services material; nothing covers the other two.
+
+## Gaps and how to answer them (Less important)
+
+From the evaluation report (as of 2026-12-15; [2]):
+- Sales-cycle partnership with the AE and BDR, and winning against competitors (high, missing; the largest gap): "I have not carried a quota. I scoped and delivered client work, and I can show how each step maps to a sales cycle." Learn MEDDICC or BANT. If a freelance engagement began with a pitch, proposal or proof of concept that won the work, add it to cv.md first, and only then use it.
+- Discovery, demos, POCs and evaluations (critical, partial): no sales demos or competitive evaluations in your CV; the solution engineer work for Aden and the technical lead and product owner role at Proptimal are the nearest proof. Build one practice demo before the loop.
+- Industry selling in Financial Services, Life Sciences or Manufacturing (high, partial): delivery only, no selling. Lead with Manufacturing (Volvo Cars) and keep one story per vertical.
+- Named cloud AI services and frameworks (AWS Bedrock, Azure Foundry, GCP Vertex AI, LangChain, LlamaIndex, Hugging Face, TensorFlow): not in your CV. Say what you have used instead: AWS SageMaker, Azure, GCP, PyTorch, Scikit-learn and LangGraph.
+- Prior pre-sales, trade shows and campaigns, hands-on Dataiku: learnable on the job; ask how new sales engineers ramp (shadowing, training, demo environments).
+- Travel for the East territory is not stated: ask for the percentage.
+
+## Sources (Can skip)
+
+1. Dataiku, "Sales Engineer (East)" (Greenhouse job 6275323004, requisition R-2611024), https://job-boards.greenhouse.io/dataiku/jobs/6275323004, posted 2026-12-10, read 2026-12-15; saved copy `career-data/jds/004-2026-12-15_dataiku_sales-engineer-east_09edaf7e20ac4cef.md`. employer page
+2. Evaluation report 004, `career-data/reports/004-dataiku-2026-12-15.md`, 2026-12-15. local file
+3. Dataiku, careers and values, https://www.dataiku.com/careers/, read 2026-12-23. employer page
+4. Dataiku, news page, https://www.dataiku.com/company/news, items 2026-05-14 to 2026-12-07, read 2026-12-23. employer page
+5. Dataiku, "Dataiku Surpasses $350 Million ARR", https://www.dataiku.com/company/news/dataiku-surpasses-350-million-arr, published 2025-10-17, read 2026-12-23. employer release
+6. Reuters via The Star, "AI data analytics startup Dataiku picked banks for US IPO, sources say", https://www.thestar.com.my/tech/tech-news/2025/10/02/exclusive-ai-data-analytics-startup-dataiku-picked-banks-for-us-ipo-sources-say, published 2025-10-02, read 2026-12-23. news
+7. SiliconANGLE, Dataiku as the orchestration layer for enterprise AI agents, https://siliconangle.com/2026/03/09/dataiku-evolving-orchestration-layer-enterprise-grade-ai-agents/, published 2026-03-09, read 2026-12-23. news
+8. Bravado, Dataiku interviews, https://bravado.co/salaries/company/dataiku/interviews/, did not load on 2026-12-23; seen as a search summary and in the 2026-12-15 evaluation. candidate report (search summary)
+9. Glassdoor, Dataiku interview reviews seen as search summaries only, for example https://www.glassdoor.ca/Interview/Dataiku-Implementation-Manager-Interview-Questions-EI_IE1037713.0,7_KO8,30.htm, https://www.glassdoor.co.uk/Interview/Dataiku-Interview-E1037713-RVW104762055.htm and https://www.glassdoor.sg/Interview/Dataiku-Interview-E1037713-RVW38507996.htm, seen 2026-12-23. candidate reports (search summaries)
+10. Dataford, Dataiku solutions engineer interview guide, https://dataford.io/interview-guides/dataiku/solutions-engineer, seen as a search summary 2026-12-23. third-party guide (not counted as a candidate report)
+11. Dataiku documentation, scenario triggers, https://doc.dataiku.com/dss/latest/scenarios/triggers.html, checked by an earlier session on 2026-12-16. docs (employer page)
+12. Solutions engineer hiring research, `research/12-solutions-engineer-hiring.md`, 2026-12-16. local file
+13. Verification pass, `research/17-knowledge-verification-2026-12-16.md`, 2026-12-16. local file
+14. Research notes for this card, `research_notes/Employer interview cards Acquia to ELLKAY/group-6-coresite-dataiku-dune-ecrs-ellkay.md`, 2026-12-23. local file

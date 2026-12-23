@@ -5,7 +5,7 @@
 **Report:** [045](../reports/045-freestar-2026-12-18.md)
 **Tracker:** #45, score 4.2/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 4 employer pages, 14 news and other (4 candidate reports in all, 3 of them from 2025 or 2026)
+**Sources:** 4 Glassdoor reviews (read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 4 employer pages, 11 news and other (4 candidate reports in all, 3 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: Freestar publishes no interview steps; 4 Glassdoor reports read as search summaries, none for a data role; the posting is very specific about the skills, and the technical points come from Prebid, Google and Airflow documentation.
 
@@ -128,16 +128,16 @@ Missing from the site:
 1. Freestar (Greenhouse), "Data Support Engineer", https://freestar.io/careers/?gh_jid=8989841002, first published 2026-12-16, updated 2026-12-23, read 2026-12-23 (saved copy in career-data/jds/). employer page
 2. Freestar, Greenhouse job list, https://boards-api.greenhouse.io/v1/boards/freestar/jobs?content=true, read 2026-12-23. employer page
 3. Freestar, "Careers", https://freestar.com/careers/, read 2026-12-23. employer page
-4. Freestar, "Introducing pubOS: A Toolkit for the Future of Publishing in the AI Age", https://freestar.com/introducing-pubos-a-toolkit-for-the-future-of-publishing-in-the-ai-age/, 2026-02-26, read 2026-12-23. employer page
+4. Freestar, blog post introducing pubOS, https://freestar.com/introducing-pubos-a-toolkit-for-the-future-of-publishing-in-the-ai-age/, 2026-02-26, read 2026-12-23. employer page
 5. AdExchanger, Stagwell acquires publisher monetization network Freestar, https://www.adexchanger.com/agencies/stagwell-acquires-publisher-monetization-network-freestar/, 2026-10-26, read 2026-12-23. news
-6. Axios, Stagwell buys publisher ad tech firm Freestar, https://www.axios.com/2026/10/26/stagwell-publisher-ad-tech-freestar, 2026-10-26, read as a search summary 2026-12-23. news
+6. Axios, article on Stagwell buying Freestar, https://www.axios.com/2026/10/26/stagwell-publisher-ad-tech-freestar, 2026-10-26, read as a search summary 2026-12-23. news
 7. Prebid, "Introduction to Header Bidding", https://docs.prebid.org/overview/intro-to-header-bidding.html, read 2026-12-23. other
-8. Prebid, "Ad Server Key Values", https://docs.prebid.org/features/adServerKvps.html, read as a search summary 2026-12-23. other
+8. Prebid, "Prebid.js and Ad Server Key Values", https://docs.prebid.org/features/adServerKvps.html, read as a search summary 2026-12-23. other
 9. Prebid, "Line Item Considerations", https://docs.prebid.org/adops/line-item-creation.html, read as a search summary 2026-12-23. other
 10. Google Ad Manager Help, "Investigate report discrepancies", https://support.google.com/admanager/answer/6160380?hl=en, read 2026-12-23. other
-11. Google Cloud, BigQuery, "Query partitioned tables", https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables, read 2026-12-23. other
-12. Apache Airflow (docs 3.4.1), "DAG Runs", https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html, read 2026-12-23. other
-13. Fingerprint For Success, Culture Index explained, https://fingerprintforsuccess.com/blog/culture-index, read as a search summary 2026-12-23. other
+11. Google Cloud, BigQuery documentation on querying partitioned tables, https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables, read 2026-12-23. other
+12. Apache Airflow documentation (version 3.4.1), DAG runs, https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html, read 2026-12-23. other
+13. Fingerprint For Success, blog post on the Culture Index, https://fingerprintforsuccess.com/blog/culture-index, read as a search summary 2026-12-23. other
 14. Glassdoor, Freestar interview review (marketing, New York), https://www.glassdoor.com/Interview/Freestar-Interview-E1918852-RVW101431340.htm, 2025-03, read as a search summary 2026-12-23. candidate report
 15. Glassdoor (French site), Freestar interview reviews (an HR screen in April 2026; a yield analyst in 2021), https://www.glassdoor.fr/Entretien/Freestar-Entretien-E1918852-RVW43353267.htm, read as a search summary 2026-12-23. candidate report
 16. Glassdoor, Freestar interview review (account manager, no steps shown), https://www.glassdoor.co.in/Interview/Freestar-Interview-E1918852-RVW45167296.htm, 2025-03, read as a search summary 2026-12-23. candidate report
