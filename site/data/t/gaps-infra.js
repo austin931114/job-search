@@ -1717,6 +1717,624 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ]
   },
   {
+   "id": "xid-error",
+   "term": "Xid error",
+   "full": "",
+   "topic": "diag",
+   "match": [
+    "xid",
+    "xids",
+    "xid error",
+    "xid errors"
+   ],
+   "local": false,
+   "short": "An error report from the NVIDIA driver, written to the kernel log with a number that says what kind of fault it was.",
+   "more": "Search the log for `NVRM: Xid`; each line has the GPU's PCI address and the Xid number. NVIDIA's Xid catalog gives each number an action, such as `RESTART_APP`, `RESET_GPU` or `CONTACT_SUPPORT`. NVIDIA's Kubernetes device plugin also watches for critical Xids and marks the GPU unhealthy.",
+   "ex": "`NVRM: Xid (PCI:0000:5a:00): 79, GPU has fallen off the bus.`",
+   "vs": "An ECC count in nvidia-smi is a counter you read; an Xid is an event the driver logs when something happens.",
+   "test": "Asked what you do first after seeing Xid 79 on one GPU of a busy node.",
+   "see": [
+    "ecc",
+    "rma",
+    "dcgm"
+   ],
+   "topics": [
+    "diag",
+    "hardware"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "dc-tech"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "less",
+    "dc-tech": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:xid-error"
+   ]
+  },
+  {
+   "id": "dcgm",
+   "term": "DCGM",
+   "full": "Data Center GPU Manager",
+   "topic": "diag",
+   "match": [
+    "dcgm",
+    "dcgmi",
+    "data center gpu manager"
+   ],
+   "local": false,
+   "short": "NVIDIA's tools for watching and testing the GPUs in a cluster, used through the `dcgmi` command.",
+   "more": "Health watches (`dcgmi health`) are non-invasive and run during jobs: PCIe, memory, InfoROM, thermal and power, NVLink and more. Diagnostics (`dcgmi diag -r 1` to `-r 4`) stress the GPUs and need exclusive access. DCGM Exporter turns its data into metrics for monitoring.",
+   "ex": "After a repair, `dcgmi diag -r 3` passes on every GPU before the node returns to service.",
+   "vs": "nvidia-smi shows one GPU's state right now; DCGM watches groups of GPUs over time and runs stress tests.",
+   "test": "Asked why a diagnostic failed on a node that still had jobs running.",
+   "see": [
+    "xid-error",
+    "ecc"
+   ],
+   "topics": [
+    "diag",
+    "hardware"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "dc-tech"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "less",
+    "dc-tech": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:dcgm"
+   ]
+  },
+  {
+   "id": "row-remapping",
+   "term": "Row remapping",
+   "full": "",
+   "topic": "diag",
+   "match": [
+    "row remapping",
+    "row remap",
+    "row remaps",
+    "row remapper",
+    "remapped rows",
+    "remapping failure"
+   ],
+   "local": false,
+   "short": "How Ampere and newer NVIDIA GPUs move a faulty memory row to a reserved row in the same bank.",
+   "more": "A row is remapped after one uncorrectable error or several correctable ones. The remap needs a GPU reset to take effect and then persists. `nvidia-smi -q -d ROW_REMAPPER` shows remaps by cause, a pending remap, and whether a remapping failure occurred; that failure flag, validated by NVIDIA's field diagnostic, meets the RMA criterion.",
+   "ex": "Xid 63 records a remap; NVIDIA's action is `RESET_GPU_DEFERRED`, a reset at a convenient time.",
+   "vs": "Older GPUs retired whole memory pages, up to 64; row remapping allows up to 512 remaps.",
+   "test": "Asked when a GPU with remapped rows needs an RMA.",
+   "see": [
+    "ecc",
+    "rma",
+    "hbm",
+    "xid-error"
+   ],
+   "topics": [
+    "diag",
+    "hardware"
+   ],
+   "roles": [
+    "solutions",
+    "dc-tech",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "dc-tech": "less",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:row-remapping"
+   ]
+  },
+  {
+   "id": "mig",
+   "term": "MIG (Multi-Instance GPU)",
+   "full": "Multi-Instance GPU",
+   "topic": "hardware",
+   "match": [
+    "mig",
+    "multi-instance gpu",
+    "mig instance",
+    "mig instances"
+   ],
+   "local": true,
+   "short": "A way to cut one supported NVIDIA GPU into up to seven isolated GPU instances, each with its own memory and cache path.",
+   "more": "Profiles name the slice, such as `1g.10gb` or `3g.40gb` on an H100 80GB. Supported GPUs include A100, A30, H100, H200, B200 and GB200. In Kubernetes, the GPU Operator's MIG manager applies a layout from a node label, and pods ask for `nvidia.com/gpu` (single strategy) or a named slice such as `nvidia.com/mig-1g.10gb` (mixed strategy).",
+   "ex": "An H100 80GB split into seven `1g.10gb` instances serves seven small models, each with its own memory.",
+   "vs": "Time-slicing lets pods take turns on a whole GPU with no memory or fault isolation; MIG gives fixed, isolated slices.",
+   "test": "Asked how you would let two teams share a GPU without one hurting the other.",
+   "see": [
+    "gpu-time-slicing",
+    "gpu-device-plugin"
+   ],
+   "topics": [
+    "hardware",
+    "k8s"
+   ],
+   "roles": [
+    "data-ai",
+    "devops",
+    "solutions"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "devops": "less",
+    "solutions": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:mig"
+   ]
+  },
+  {
+   "id": "gpu-time-slicing",
+   "term": "GPU time-slicing",
+   "full": "",
+   "topic": "k8s",
+   "match": [
+    "time-slicing",
+    "gpu time-slicing",
+    "time-sliced gpu",
+    "time-sliced gpus"
+   ],
+   "local": false,
+   "short": "A GPU Operator setting that lets several pods take turns on one GPU, by advertising each GPU several times.",
+   "more": "A ConfigMap sets `replicas` for `nvidia.com/gpu`; with 4 replicas, a node with two GPUs advertises eight. There is no memory or fault isolation between replicas, so one pod can use up the memory the others need.",
+   "ex": "Four notebook pods share one GPU for light experiments, where an occasional slowdown is fine.",
+   "vs": "MIG splits a GPU into isolated slices with their own memory; time-slicing only shares turns.",
+   "test": "Asked why a time-sliced pod ran out of GPU memory although it asked for one GPU.",
+   "see": [
+    "mig",
+    "gpu-device-plugin"
+   ],
+   "topics": [
+    "k8s",
+    "hardware"
+   ],
+   "roles": [
+    "data-ai",
+    "devops"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:gpu-time-slicing"
+   ]
+  },
+  {
+   "id": "gpu-device-plugin",
+   "term": "Device plugin (GPU)",
+   "full": "",
+   "topic": "k8s",
+   "match": [
+    "device plugin",
+    "device plugins",
+    "nvidia device plugin",
+    "nvidia.com/gpu"
+   ],
+   "local": false,
+   "short": "A kubelet add-on that tells Kubernetes which special devices a node has, such as GPUs as `nvidia.com/gpu`.",
+   "more": "The plugin registers with the kubelet and advertises the devices as an extended resource. Extended resources are whole numbers and cannot be overcommitted, so a pod gets whole GPUs, set in `limits`. NVIDIA's plugin also watches for critical Xids and marks a GPU unhealthy, which takes it out of the node's Allocatable count.",
+   "ex": "An 8-GPU node shows `nvidia.com/gpu: 7` after the plugin marked one GPU unhealthy.",
+   "vs": "DRA (dynamic resource allocation, stable since Kubernetes 1.35) is the newer way to ask for devices, with claims and device classes.",
+   "test": "Asked why a node offers fewer GPUs than it has.",
+   "see": [
+    "taint",
+    "kubelet",
+    "pending-pod"
+   ],
+   "topics": [
+    "k8s"
+   ],
+   "roles": [
+    "devops",
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "devops": "less",
+    "data-ai": "less",
+    "solutions": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:gpu-device-plugin"
+   ]
+  },
+  {
+   "id": "infiniband",
+   "term": "InfiniBand",
+   "full": "",
+   "topic": "netdeep",
+   "match": [
+    "infiniband",
+    "ndr400"
+   ],
+   "local": false,
+   "short": "A separate high-speed network, with its own switches and adapters, used to connect GPU servers for training.",
+   "more": "In NVIDIA's DGX SuperPOD B200 design, each server has eight 400 Gb/s NDR links into Quantum switches, on a rail-optimized, non-blocking fat tree. It carries RDMA, so servers exchange data memory to memory without going through the remote CPU.",
+   "ex": "A 31-server scalable unit uses 8 leaf and 4 spine InfiniBand switches.",
+   "vs": "RoCE carries the same kind of RDMA traffic over Ethernet, which needs a lossless setup with flow control.",
+   "test": "Asked what one flapping compute link does to a training job that spans many servers.",
+   "see": [
+    "roce"
+   ],
+   "topics": [
+    "netdeep",
+    "hardware"
+   ],
+   "roles": [
+    "solutions",
+    "pm",
+    "dc-tech"
+   ],
+   "imp": {
+    "solutions": "more",
+    "pm": "less",
+    "dc-tech": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:infiniband"
+   ]
+  },
+  {
+   "id": "roce",
+   "term": "RoCE (RDMA over Converged Ethernet)",
+   "full": "RDMA over Converged Ethernet",
+   "topic": "netdeep",
+   "match": [
+    "roce",
+    "rocev2",
+    "roce v2",
+    "rdma over converged ethernet"
+   ],
+   "local": false,
+   "short": "RDMA carried over Ethernet instead of InfiniBand, used for GPU and storage traffic.",
+   "more": "RoCEv2 runs over UDP and can be routed. RoCE needs a lossless network, so NVIDIA's guide sets priority flow control (PFC) on every host and switch. NVIDIA's Spectrum-X is an Ethernet platform for AI built on it.",
+   "ex": "NVIDIA's GB200 NVL72 SuperPOD uses RoCE for its storage network.",
+   "vs": "InfiniBand is a separate fabric built for RDMA; RoCE reuses Ethernet but must be set up so it does not drop packets.",
+   "test": "Asked what you check first when RDMA over Ethernet slows down under load.",
+   "see": [
+    "infiniband"
+   ],
+   "topics": [
+    "netdeep"
+   ],
+   "roles": [
+    "solutions",
+    "pm"
+   ],
+   "imp": {
+    "solutions": "more",
+    "pm": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:roce"
+   ]
+  },
+  {
+   "id": "powershell-remoting",
+   "term": "PowerShell remoting",
+   "full": "",
+   "topic": "itsupport",
+   "match": [
+    "powershell remoting",
+    "winrm",
+    "windows remote management",
+    "invoke-command",
+    "enter-pssession"
+   ],
+   "local": false,
+   "short": "Running PowerShell commands on other computers, over WinRM by default.",
+   "more": "WinRM (Windows Remote Management) is Microsoft's version of the WS-Management standard. `Enter-PSSession` opens an interactive prompt on one computer; `Invoke-Command` runs a script block on many at once and tags each result with `PSComputerName`. Windows Server 2012 and later have it on by default, and PowerShell 7 can also remote over SSH.",
+   "ex": "`Invoke-Command -ComputerName (Get-Content C:\\Lists\\web.txt) -ScriptBlock { Get-Service -Name W3SVC }` checks a service on 50 servers, 32 at a time.",
+   "vs": "Remote Desktop gives you the whole desktop of one server; remoting runs commands on many servers and returns objects.",
+   "test": "They ask how you would check a setting on 200 servers, or why a command fails only when run remotely.",
+   "see": [
+    "rdp",
+    "kerberos",
+    "test-netconnection"
+   ],
+   "topics": [
+    "itsupport",
+    "scripts"
+   ],
+   "roles": [
+    "devops",
+    "solutions",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "devops": "more",
+    "solutions": "more",
+    "data-ai": "more",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:powershell-remoting"
+   ]
+  },
+  {
+   "id": "double-hop",
+   "term": "Second hop (double hop)",
+   "full": "",
+   "topic": "itsupport",
+   "match": [
+    "double hop",
+    "double-hop",
+    "second hop",
+    "second-hop"
+   ],
+   "local": false,
+   "short": "The access denied you get when a remote session tries to reach a third computer with your credentials.",
+   "more": "Your machine to server B is the first hop. When a command on B reaches server C, such as a file share, B cannot pass your credentials on, so C says access denied. Microsoft lists fixes including resource-based Kerberos constrained delegation set on C, passing a credential with `$Using:`, Just Enough Administration, and CredSSP, which it keeps for the most trusted environments.",
+   "ex": "`Invoke-Command -ComputerName APP01 -ScriptBlock { Get-ChildItem \\\\FILES01\\share }` fails, while the same `Get-ChildItem` typed on APP01 works.",
+   "vs": "Access denied on the first hop is a rights or group problem on B; on the second hop, the same user works when signed in on B directly.",
+   "test": "They ask why a script works on the server but not through `Invoke-Command`.",
+   "see": [
+    "kerberos",
+    "smb"
+   ],
+   "topics": [
+    "itsupport",
+    "scripts"
+   ],
+   "roles": [
+    "devops",
+    "solutions",
+    "data-ai"
+   ],
+   "imp": {
+    "devops": "more",
+    "solutions": "more",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:double-hop"
+   ]
+  },
+  {
+   "id": "gmsa",
+   "term": "Group managed service account",
+   "full": "gMSA",
+   "topic": "itsupport",
+   "match": [
+    "gmsa",
+    "gmsas",
+    "group managed service account",
+    "group managed service accounts"
+   ],
+   "local": false,
+   "short": "A domain account for services, usable on several servers, whose password Active Directory manages and changes.",
+   "more": "The domain controller manages the password and only the hosts you allow can retrieve it, so nobody knows or types it. It changes every 30 days by default. Services, IIS application pools and scheduled tasks can run as one; failover clusters themselves cannot. A KDS root key must exist in the domain first.",
+   "ex": "`New-ADServiceAccount -Name svc-report -DNSHostName svc-report.corp.example.com -PrincipalsAllowedToRetrieveManagedPassword ReportServers` makes one for the three report servers.",
+   "vs": "A standalone managed service account works on one server only; a gMSA works on many.",
+   "test": "They ask how a service on three servers can share an account without a shared password.",
+   "see": [
+    "active-directory",
+    "managed-identity",
+    "kerberos"
+   ],
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "devops",
+    "solutions",
+    "support"
+   ],
+   "imp": {
+    "devops": "more",
+    "solutions": "more",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:gmsa"
+   ]
+  },
+  {
+   "id": "dmsa",
+   "term": "Delegated managed service account",
+   "full": "dMSA",
+   "topic": "itsupport",
+   "match": [
+    "dmsa",
+    "delegated managed service account",
+    "delegated managed service accounts"
+   ],
+   "local": false,
+   "short": "A Windows Server 2025 account type that replaces an old service account and ties its sign-in to chosen machines.",
+   "more": "Migration moves a traditional service account to a machine account with managed, random keys and disables the old password. Its secret cannot be retrieved anywhere but on the domain controller, and Microsoft says it helps prevent kerberoasting. As of December 2026, every machine that uses the account must support dMSA, and a gMSA or standalone MSA cannot be migrated to one.",
+   "ex": "`Start-ADServiceAccountMigration` begins moving an old `svc-sql` user account to a dMSA; `Complete-ADServiceAccountMigration` finishes it at least 14 days later.",
+   "vs": "A gMSA password is machine-generated but not bound to a machine, so it can still be stolen; a dMSA's secret is bound to the machines mapped to it.",
+   "test": "They ask what is new for service accounts in Windows Server 2025.",
+   "see": [
+    "active-directory",
+    "kerberos"
+   ],
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "devops",
+    "solutions"
+   ],
+   "imp": {
+    "devops": "less",
+    "solutions": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:dmsa"
+   ]
+  },
+  {
+   "id": "service-account",
+   "term": "Service account",
+   "full": "",
+   "topic": "itsupport",
+   "match": [
+    "service account",
+    "service accounts"
+   ],
+   "local": true,
+   "short": "An account that a program or service signs in as, not a person.",
+   "more": "On Windows, a service, scheduled task or IIS application pool runs as it. Microsoft's guidance: one account per service, never in privileged groups, a managed account (gMSA) where possible, and a written owner, purpose, permission scope and lifetime for each. With no HR record behind it, it outlives the people who made it unless someone owns it.",
+   "ex": "`svc-backup` runs the nightly backup on three file servers and needs read access to the shares, nothing more.",
+   "vs": "A user account belongs to a person and follows HR; a service account belongs to a system and follows its owner.",
+   "test": "They ask who owns a service account, or why it should not be a Domain Admin.",
+   "see": [
+    "active-directory",
+    "managed-identity",
+    "least-privilege-agent"
+   ],
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "devops",
+    "solutions",
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "devops": "more",
+    "solutions": "more",
+    "support": "less",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:service-account"
+   ]
+  },
+  {
+   "id": "shouldprocess",
+   "term": "ShouldProcess and -WhatIf",
+   "full": "",
+   "topic": "scripts",
+   "match": [
+    "shouldprocess",
+    "supportsshouldprocess"
+   ],
+   "local": false,
+   "short": "The PowerShell feature that gives a script `-WhatIf` and `-Confirm`, so it can show what it would change before changing it.",
+   "more": "Add `[CmdletBinding(SupportsShouldProcess)]`, then wrap each change in `if ($PSCmdlet.ShouldProcess($target, $operation))` inside the loop. With `-WhatIf` it prints `What if: Performing the operation ... on target ...` and changes nothing; with `-Confirm` it asks per item; `ConfirmImpact = 'High'` makes it ask by default.",
+   "ex": "`.\\Disable-Stale.ps1 -WhatIf` lists the 37 accounts it would disable and disables none.",
+   "vs": "A dry-run switch you write yourself works only in your own code; with ShouldProcess, `-WhatIf` also reaches the cmdlets your script calls, such as `Export-Csv`.",
+   "test": "They ask how you would test a bulk change before running it.",
+   "see": [
+    "dry-run",
+    "execution-policy"
+   ],
+   "topics": [
+    "scripts",
+    "itsupport"
+   ],
+   "roles": [
+    "devops",
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "devops": "more",
+    "data-ai": "more",
+    "solutions": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:shouldprocess"
+   ]
+  },
+  {
+   "id": "non-terminating-error",
+   "term": "Non-terminating error",
+   "full": "",
+   "topic": "scripts",
+   "match": [
+    "non-terminating error",
+    "non-terminating errors",
+    "terminating error",
+    "terminating errors"
+   ],
+   "local": false,
+   "short": "A PowerShell error that is reported but does not stop the command, so `catch` does not see it.",
+   "more": "Most cmdlet failures are non-terminating: the error is written, `$?` turns false, and the script goes on. `-ErrorAction Stop` on the call, or `$ErrorActionPreference = 'Stop'`, makes it terminating so `try` and `catch` work. Native programs raise no PowerShell error by default; check `$LASTEXITCODE`, or set `$PSNativeCommandUseErrorActionPreference` in PowerShell 7.4 and later.",
+   "ex": "`Get-Item -Path C:\\NoSuchFile.txt -ErrorAction Stop` inside `try` jumps to `catch`; without `-ErrorAction Stop` it prints the error and carries on.",
+   "vs": "A terminating error stops the statement or the script and triggers `catch`; a non-terminating error is only written.",
+   "test": "They show a script with `try` and `catch` that reports success after a failure and ask why.",
+   "see": [],
+   "topics": [
+    "scripts",
+    "itsupport"
+   ],
+   "roles": [
+    "devops",
+    "data-ai",
+    "solutions",
+    "analyst"
+   ],
+   "imp": {
+    "devops": "more",
+    "data-ai": "more",
+    "solutions": "more",
+    "analyst": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:non-terminating-error"
+   ]
+  },
+  {
+   "id": "firewall-profile",
+   "term": "Firewall profile",
+   "full": "",
+   "topic": "netdeep",
+   "match": [
+    "firewall profile",
+    "firewall profiles",
+    "domain profile",
+    "private profile",
+    "public profile"
+   ],
+   "local": true,
+   "short": "One of Windows Firewall's three sets of settings, domain, private and public, chosen by the network a machine is on.",
+   "more": "The domain profile applies by itself when a domain-joined machine finds a domain controller and cannot be set by hand; private is for networks like a home network; public is the default for unknown networks. A rule can apply to one, two or all three profiles, so a rule that works in the office can fail on another network.",
+   "ex": "A server whose network shows as Public in `Get-NetConnectionProfile` ignores an allow rule made for the Domain profile only.",
+   "vs": "A profile decides which rules apply; a rule decides which traffic is allowed or blocked.",
+   "test": "They ask why a rule works on one network and not another, or how to check which profile is active.",
+   "see": [
+    "host-firewall",
+    "group-policy",
+    "firewall"
+   ],
+   "topics": [
+    "netdeep",
+    "itsupport"
+   ],
+   "roles": [
+    "solutions",
+    "devops",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "more",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:firewall-profile"
+   ]
+  },
+  {
    "id": "ssl-proxying",
    "term": "SSL proxying",
    "full": "HTTPS interception by a debugging proxy",

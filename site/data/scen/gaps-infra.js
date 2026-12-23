@@ -392,6 +392,126 @@ window.SCEN = (window.SCEN || []).concat([
    ]
   },
   {
+   "id": "ginf-gpu-s1",
+   "type": "debug",
+   "roles": [
+    "solutions",
+    "support",
+    "dc-tech"
+   ],
+   "topics": [
+    "diag",
+    "hardware"
+   ],
+   "title": "One slow node in a training job",
+   "area": "GPU clusters",
+   "scenario": "A customer's 32-node training job runs 20% slower since this morning. Their dashboards show one node, `gpu-12`, finishing each step last. No Xid appears in its kernel log. You run DCGM's health check on the node's GPU group and get the report below. What is the most likely cause, and what do you do?",
+   "exhibit": "Health Monitor Report\n+----------------------------------------------------------------------------+\n| Group 1          | Overall Health: Warning                                 |\n+==================+=========================================================+\n| GPU ID: 0        | Warning                                                 |\n|                  | PCIe system: Warning - Detected more than 8 PCIe        |\n|                  | replays per minute for GPU 0: 13                        |\n+------------------+---------------------------------------------------------+",
+   "options": [
+    {
+     "t": "The job's code leaks memory on GPU 0; restart the application.",
+     "why": "Wrong. A leak shows as memory use, not as PCIe replays. The warning points at the link between the GPU and the rest of the server."
+    },
+    {
+     "t": "GPU 0's PCIe link keeps retrying transfers, so that GPU runs slow and the whole job waits for it at each collective step. Drain the node, let the job move, and open a case with the system vendor with the DCGM report and a bug report.",
+     "why": "Right. DCGM flagged more than 8 PCIe replays a minute on GPU 0. In a job spread over 32 nodes, collective steps wait for the slowest GPU, so one bad link slows everyone, and a link fault inside the server is a matter for the vendor."
+    },
+    {
+     "t": "The InfiniBand fabric is congested; ask the network team to add spine switches.",
+     "why": "Wrong. The warning is on the PCIe path inside one server, and only one node is slow. Fabric congestion would not show as PCIe replays on a single GPU."
+    },
+    {
+     "t": "Nothing is wrong: 13 replays a minute is normal, so tune the job's batch size.",
+     "why": "Wrong. DCGM raised a Warning because the replays passed its threshold of 8 a minute, and that GPU is the one finishing last. Follow the lead before tuning anything."
+    }
+   ],
+   "a": 1,
+   "src": "https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/feature-overview.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-gpu-s1"
+   ]
+  },
+  {
+   "id": "ginf-windows-s1",
+   "type": "debug",
+   "roles": [
+    "devops",
+    "data-ai",
+    "solutions"
+   ],
+   "topics": [
+    "scripts",
+    "itsupport"
+   ],
+   "title": "The script said OK, but the file is missing",
+   "area": "PowerShell scripts",
+   "scenario": "A script copies a config file to 40 web servers listed in a CSV and prints a result line per server. It reports every server as OK, but WEB03 does not have the file, and `$Error.Count` after the run is 1. Why?",
+   "exhibit": "foreach ($row in Import-Csv -Path C:\\Lists\\web.csv) {\n    try {\n        Copy-Item -Path C:\\Build\\app.config -Destination \"\\\\$($row.Name)\\app\"\n        \"$($row.Name),OK\"\n    }\n    catch {\n        \"$($row.Name),FAILED\"\n    }\n}\n\nWEB01,OK\nWEB02,OK\nWEB03,OK\nWEB04,OK\n...\n\nPS> $Error.Count\n1",
+   "options": [
+    {
+     "t": "`try` and `catch` do not work inside a `foreach` loop",
+     "why": "Wrong. They work in loops; the catch block never ran because no terminating error happened."
+    },
+    {
+     "t": "`Copy-Item` wrote a non-terminating error, so the script went on and printed OK; add `-ErrorAction Stop` to `Copy-Item`",
+     "why": "Right. Non-terminating errors do not trigger `catch` by default. With `-ErrorAction Stop`, the WEB03 failure jumps to `catch` and the line says FAILED. The 1 in `$Error.Count` is the error that was written and ignored."
+    },
+    {
+     "t": "Copying to another server's share needs CredSSP",
+     "why": "Wrong. This copy goes straight from your machine to the share, one hop; CredSSP is about passing credentials on from a remote session."
+    },
+    {
+     "t": "`Copy-Item` needs `-Force` before it reports errors",
+     "why": "Wrong. `-Force` is about overwriting items such as read-only files; it does not change how errors are reported."
+    }
+   ],
+   "a": 1,
+   "src": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_error_handling?view=powershell-7.6",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-windows-s1"
+   ]
+  },
+  {
+   "id": "ginf-windows-s2",
+   "type": "debug",
+   "roles": [
+    "devops",
+    "solutions",
+    "support"
+   ],
+   "topics": [
+    "itsupport",
+    "netdeep"
+   ],
+   "title": "Remoting works by name, fails by address",
+   "area": "PowerShell remoting",
+   "scenario": "A new domain server has no DNS record yet, so you connect by its IP address. The same command works against other servers by name. The error reads as Microsoft's troubleshooting page shows it. What is the cause?",
+   "exhibit": "PS> Invoke-Command -ComputerName 10.0.4.21 -ScriptBlock { Get-Service -Name WinRM }\nERROR: The WinRM client cannot process the request. If the authentication scheme is different from Kerberos, or if the client computer is not joined to a domain, then HTTPS transport must be used or the destination machine must be added to the TrustedHosts configuration setting.",
+   "options": [
+    {
+     "t": "The WinRM service is not running on 10.0.4.21",
+     "why": "Wrong. A service that is not running gives a different error, that the client cannot connect to the destination; this one is about authentication."
+    },
+    {
+     "t": "Your account is not an administrator on the server",
+     "why": "Wrong. That gives access denied after connecting; this request stopped before authentication."
+    },
+    {
+     "t": "Kerberos cannot be used with an IP address; add the DNS record and connect by name, or use HTTPS or a TrustedHosts entry with `-Credential`",
+     "why": "Right. With an address, PowerShell cannot use Kerberos and falls back to NTLM, which needs HTTPS or a TrustedHosts entry plus explicit credentials. Connecting by name keeps Kerberos."
+    },
+    {
+     "t": "The firewall blocks WinRM on the server",
+     "why": "Wrong. A blocked port shows up as a failure to connect; this error comes from the WinRM client before it sends the request."
+    }
+   ],
+   "a": 2,
+   "src": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_remote_troubleshooting?view=powershell-7.6",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-windows-s2"
+   ]
+  },
+  {
    "id": "ginf-proxy-s1",
    "type": "debug",
    "roles": [

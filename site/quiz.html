@@ -105,6 +105,7 @@
 <script src="common.js"></script>
 <script src="map.js"></script>
 <script src="plan.js"></script>
+<script src="learn/review.js"></script>
 <script>
 // The quiz. Ported from aws-support-prep/technical.html (the fullest of the 7 quiz pages): four modes, recall first,
 // an "I'm guessing" box, a reason for every wrong answer, term cards that hold back the term a question asks
@@ -494,6 +495,12 @@ Prep.ready(function (R) {
     }
   }
 
+  // The subjects whose quiz has a question (data/picks.js q), for the link to read it again.
+  var QSUB = null;
+  function subjectsOf(qid) {
+    if (!QSUB) { QSUB = {}; var K = window.PICKS || {}; Object.keys(K).forEach(function (sid) { window.StudyMap.split(K[sid].q).forEach(function (x) { (QSUB[x] = QSUB[x] || []).push(sid); }); }); }
+    return QSUB[qid] || [];
+  }
   // Feedback: the verdict, the right answer, why, the diagram that explains it, and where to read or watch more.
   // After a miss it also says why your choice is wrong and gives a one-line refresher of the terms behind the
   // question: explained feedback teaches more than the right answer alone (see research/05).
@@ -542,6 +549,9 @@ Prep.ready(function (R) {
       } else d.appendChild(fig);
     }
     var t = session ? home(item) : q.t, info = P.topicInfo(t), links = [];
+    // The subject that teaches this question (data/picks.js), opened at the part about its topic: read it again.
+    var ss = subjectsOf(q.id), rs = ss.filter(function (x) { return subj.indexOf(x) >= 0; })[0] || ss[0];
+    if (rs) links.push('<a href="' + P.esc(P.href('subject.html', 'id=' + rs + '&t=' + encodeURIComponent(q.t))) + '" target="_blank" rel="noopener">Read again: ' + P.esc(window.StudyMap.subject(rs).name) + '</a>');
     links.push('<a href="' + P.esc(guideHref(t)) + '" target="_blank" rel="noopener">' + (!guideId(t) && info.interview ? 'Interview guide: ' : 'Study guide: ' + (info.n ? info.n + ' ' : '')) + P.esc(info.name) + '</a>');
     var vf = P.videoFor(q.id), vid = vf && vf.v;
     if (vid) links.push('<a href="https://www.youtube.com/watch?v=' + encodeURIComponent(vid.id) + (vid.start ? '&amp;t=' + vid.start + 's' : '') + '" target="_blank" rel="noopener">Watch: ' + P.esc(vid.title) + (vid.seconds ? ' (' + P.fmtDur(vid.seconds) + ')' : '') + ' ↗</a>');
@@ -725,7 +735,7 @@ Prep.ready(function (R) {
   var M = window.StudyMap, subj = (params.get('subjects') || '').split(',').filter(function (id) { return M.subject(id); }), at = M.here();
   if (subj.length) ids = M.quizIds(subj, c || 10);
   var SP = window.StudyPlan, pl = window.PLANS && SP ? SP.here() : null;
-  if (pl) P.fetchFiles(pl.card ? [SP.cardFile(pl.card)] : [], function () { fromPlan(pl); });
+  if (pl) P.fetchFiles(pl.card ? [SP.cardFile(pl.card)] : [], function () { SP.prepare(pl, function () { fromPlan(pl); }); });
   else if (subj.length || at) from(subj, at);
   var list = want && want !== 'all' ? want.split(',').filter(Boolean) : null;
   if (list && R && P.scope() !== 'all') {
@@ -755,13 +765,13 @@ Prep.ready(function (R) {
     poolInfo();
   }
   // Clean the address but keep the role and the scope, so a reload shows the same setup.
-  ['topics', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round', 'card', 'kind', 'time', 'b'].forEach(function (k) { params.delete(k); });
+  ['topics', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round', 'card', 'kind', 'mix', 'time', 'b'].forEach(function (k) { params.delete(k); });
   if (sc === 'role') params.delete('scope');
   params.set('role', P.role);
   history.replaceState(null, '', location.pathname + '?' + params.toString().replace(/%2C/g, ',') + location.hash);
   if (go && ids.length) start(ids, 'list');
   else if (go) start();
-}, { need: ['map', 'questions', 'diagrams', 'media'].concat(Prep.params.get('kind') ? ['plan'] : []), gloss: true });
+}, { need: ['map', 'questions', 'diagrams', 'media'].concat(window.StudyPlan.inAddress() ? ['plan'] : []), gloss: true });
 </script>
 </body>
 </html>

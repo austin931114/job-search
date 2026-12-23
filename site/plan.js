@@ -197,6 +197,11 @@
     return out;
   }
   var STATE = { new: 'New', missed: 'Learning', learning: 'Learning', got: 'Got it' };
+  // The subjects among these with an answer said out loud that was last rated Partly or Missed: they come back in a review.
+  function saidMissed(ids) {
+    var said = stored().said || {};
+    return ids.filter(function (id) { return saidKeys(id).some(function (k) { var l = said[k]; return l && l.length && l[l.length - 1].r !== 'got'; }); });
+  }
   // prepare(o, cb, log): reads the answer log once for this plan (log, if the page has it already), then cb(). Every page of
   // a plan calls it before build().
   function prepare(o, cb, log) {
@@ -425,7 +430,7 @@
     kind: kind, time: time, card: card, cardText: cardText, cardFile: cardFile, sheets: sheets, pool: pool, inKind: inKind, ranked: ranked,
     itemsOf: itemsOf, parts: parts, pieces: pieces, pack: pack, build: build, href: href, ctx: ctx, here: here, inAddress: inAddress, key: key, done: done, tick: tick,
     kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, find: find, after: after, last: last, remember: remember, name: name, missed: missed, split: split,
-    modeOf: modeOf, setMode: setMode, setModes: setModes, prepare: prepare, refresh: refresh, stateOf: stateOf, states: states, stateIn: stateIn, STATE: STATE, saidKeys: saidKeys,
+    modeOf: modeOf, setMode: setMode, setModes: setModes, prepare: prepare, refresh: refresh, stateOf: stateOf, states: states, stateIn: stateIn, STATE: STATE, saidKeys: saidKeys, saidMissed: saidMissed,
     mixes: mixes, mixOf: mixOf, freeName: freeName, saveMix: saveMix, dropMix: dropMix, homeJob: homeJob, moreCount: moreCount, mixRanked: mixRanked
   };
 })();

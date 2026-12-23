@@ -215,6 +215,9 @@ function drawSubject(R, log) {
   });
   addEventListener('hashchange', openLonger);
   openLonger();
+  // From a quiz answer (&t=<its topic>): go to the first part about that topic, and open it if it is closed.
+  var wantT = P.params.get('t'), hit = wantT && !location.hash && root.querySelector('.piece[data-topic="' + String(wantT).replace(/[^a-z0-9-]/gi, '') + '"]');
+  if (hit) { var dd = hit.closest('details'); if (dd) dd.open = true; hit.scrollIntoView(); }
 }
 </script>
 </body>

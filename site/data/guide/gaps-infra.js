@@ -1977,6 +1977,721 @@ window.GUIDE = (window.GUIDE || []).concat([
    ]
   },
   {
+   "id": "ginf-gpu",
+   "title": "GPU infrastructure: health, fabrics, schedulers and sharing GPUs between teams",
+   "roles": [
+    "solutions",
+    "pm",
+    "dc-capacity",
+    "data-ai",
+    "support",
+    "devops",
+    "dc-tech"
+   ],
+   "topics": [
+    "hardware",
+    "diag",
+    "k8s",
+    "datacenter"
+   ],
+   "imp": {
+    "solutions": "more",
+    "pm": "more",
+    "dc-capacity": "more",
+    "data-ai": "more",
+    "support": "less",
+    "devops": "less",
+    "dc-tech": "less"
+   },
+   "order": 75,
+   "from": "research/49-gaps-infra-2026-12-23.md#gpu",
+   "sub": "How to tell a sick GPU node from a busy one and what to do next, how GPU servers are wired together, how Slurm and Kubernetes hand out and share GPUs, and what goes into a GPU cluster build, for FDE, program, capacity, AI engineering and support interviews.",
+   "when": "About 16 minutes",
+   "blocks": [
+    {
+     "part": "short",
+     "h": "Short answer",
+     "tier": "more",
+     "p": "**A customer says one node in their training job is slow and its GPU logs errors. Walk me through what you check and what you do.** A healthy GPU node shows every GPU to the driver and the scheduler, keeps its error counters quiet and passes DCGM's checks. When a GPU logs a serious Xid error, such as Xid 79 (the GPU has fallen off the bus), drain the node so no new work lands, save `nvidia-bug-report.sh`, and follow NVIDIA's action for that Xid: restart the app, reset the GPU, or open a case. Slurm and the Kubernetes device plugin hand out whole GPUs; MIG and time-slicing share them, and quotas cap each team."
+    },
+    {
+     "part": "points",
+     "h": "Key points",
+     "tier": "more",
+     "ul": [
+      "**Health signals.** Xid errors are the driver's error reports in the kernel log (`NVRM: Xid`). `nvidia-smi -q` shows ECC counts and row remapping. DCGM (Data Center GPU Manager) runs health watches during jobs, and diagnostics that need the GPUs to themselves.",
+      "**Act by the Xid.** NVIDIA's catalog gives each Xid an action: restart the app (Xid 13, 94), reset the GPU (Xid 64, 95) or contact support (Xid 79). Drain first. NVIDIA says its field diagnostic is usually required before an RMA.",
+      "**Fabrics.** NVLink and NVSwitch join the GPUs inside a server. Between servers, NVIDIA's DGX SuperPOD gives each server eight 400 Gb/s InfiniBand links on a rail-optimized, non-blocking fat tree, because steps such as all-reduce wait for the slowest link.",
+      "**Scheduling and sharing.** Slurm hands out GPUs as GRES (`--gres=gpu:2`); Kubernetes uses the device plugin's `nvidia.com/gpu`, a whole-number resource with no overcommit. MIG cuts a GPU into up to seven isolated instances; time-slicing shares one with no memory or fault isolation.",
+      "**Building a cluster.** Start from power and cooling (a DGX B200 draws up to 14.3 kW), then GPUs, the compute fabric, storage for data and checkpoints, and the management networks. Get dated lead times from suppliers."
+     ]
+    },
+    {
+     "part": "who",
+     "p": "Who needs this. Solutions engineer: More important, Vultr Forward Deployed Engineer: the posting asks for GPU servers (NVIDIA HGX or DGX, AMD Instinct), nvidia-smi, DCGM, XID and ECC errors, link flaps, InfiniBand, RDMA or RoCE, and Slurm or Kubernetes as a plus; the card expects the peer round to walk GPU faults (inferred). Backblaze names GPU workloads and checkpointing. Program manager: More important, Vultr TPM, Data Center Architecture: the posting names hardware BOMs and data center design; the card expects a question on a GPU cluster BOM and its longest lead times (inferred). DC capacity: More important, Nebius Logistics Planning Specialist: the posting names exposure to GPU infrastructure or AI and ML compute environments. Data and AI: More important, Twilio Software Engineer L2: the posting names serving self-hosted LLMs on GPUs with vLLM or TGI, including scaling and inference cost; its final loop includes system design. Cloud support: Less important, No support posting names GPUs, but the Vultr FDE card studies the support sheet, because the job is support shifts. DevOps: Less important, Verisign SRE runs an on-premises AI platform on Kubernetes; its card guesses a GPU pod stuck Pending, but the posting names no GPUs. DC technician: Less important, No open data center technician application; GPU server health fits the hands-on work, and the Vultr FDE card adds the technician sheet."
+    },
+    {
+     "part": "followups",
+     "h": "Follow-up questions",
+     "tier": "more",
+     "ul": [
+      "**What is the difference between a DCGM health watch and a diagnostic?** Health watches (`dcgmi health`) are non-invasive and run while jobs run. Diagnostics (`dcgmi diag`) stress the GPUs and need exclusive access, so drain first; level 3 is the long run, with stress and power tests.",
+      "**What is row remapping?** On Ampere and newer GPUs, the driver points a faulty memory row to a reserved row in the same bank. It takes effect after a GPU reset and persists. A remapping failure flag, confirmed by the field diagnostic, meets NVIDIA's RMA criterion.",
+      "**How do you take a node out of service in Slurm?** `scontrol update NodeName=gpu-07 State=DRAIN Reason=\"Xid 79\"`. No new jobs start, running ones finish, and the node goes from DRAINING to DRAINED. `sinfo -R` lists the reasons, and `State=RESUME` brings it back.",
+      "**Why not give every team time-sliced GPUs?** Time-slicing has no memory or fault isolation, so one team's job can starve or break another's. MIG gives each instance its own memory and cache path, on A100, H100, H200, B200 and other supported GPUs.",
+      "**How is RoCE different from InfiniBand?** RoCE carries RDMA (one server writing straight into another's memory without its CPU) over Ethernet; RoCEv2 runs over UDP and can be routed. It needs a lossless network, normally PFC (priority flow control) on every host and switch."
+     ]
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Any ECC error means the GPU must be replaced.** Single-bit errors are corrected and only counted. What matters is uncorrectable errors, a high single-bit rate (Xid 92) and remapping failures; NVIDIA's RMA test is the remapping failure flag, confirmed by the field diagnostic."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Run `dcgmi diag -r 3` on the busy node to see what is wrong.** Diagnostics need exclusive access and fail when other processes use the GPU. Drain first, or use the non-invasive health watches while jobs run."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Give a pod a GPU request of 1 and a limit of 2, like CPU.** GPUs belong in `limits`. If you also set requests, they must equal the limits, and Kubernetes cannot overcommit an extended resource."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**With 4 time-slicing replicas, each pod gets a quarter of the GPU's memory.** Pods only take turns. The node advertises 4 times as many GPUs, but nothing splits or protects memory; use MIG for fixed slices."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**The node answers ping, so its fabric is fine.** Ping uses the management or in-band Ethernet. The compute links are separate: check the InfiniBand or RoCE ports and DCGM's NVLink and ConnectX watches."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: what it is",
+     "tier": "more",
+     "p": "GPU infrastructure is the layer under AI training and inference: servers that usually hold 8 GPUs, the fast links inside and between them, the schedulers that hand GPUs to jobs, and the power, cooling and storage around them. Running it well takes three habits: read the health signals (Xid errors, ECC and row remapping, DCGM), take a bad node out of service without killing more work than needed, and share a limited number of GPUs fairly between teams."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: why the job needs it",
+     "tier": "more",
+     "p": "Vultr's Forward Deployed Engineer posting asks you to watch GPU health, XID and ECC errors and link flaps, to drain a node or open an RMA on your own, and to know nvidia-smi, DCGM, InfiniBand or RoCE, and Slurm or Kubernetes; its card expects the peer round to walk these faults (inferred). Vultr's TPM for data center architecture names hardware BOMs. Twilio names serving LLMs on GPUs with vLLM or TGI, Nebius GPU infrastructure, and Backblaze GPU workloads and checkpointing."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: how it works, step by step",
+     "tier": "more",
+     "ol": [
+      "See what the scheduler sees: `kubectl describe node` (the `nvidia.com/gpu` count under Capacity and Allocatable) or `sinfo -R` in Slurm. Fewer GPUs than the server holds usually means the device plugin marked one unhealthy.",
+      "Read the kernel log: `sudo dmesg | grep -i xid`. Note the Xid number, the PCI address and the time, and look the number up in NVIDIA's Xid catalog.",
+      "Check the GPU: `nvidia-smi -q -d ECC,ROW_REMAPPER` shows volatile ECC counts (since the driver loaded), aggregate counts (lifetime), and whether a row remap is pending or has failed.",
+      "Drain before you test or reset. Kubernetes: `kubectl cordon`, then `kubectl drain`, which evicts the pods. Slurm: `State=DRAIN`, which lets running jobs finish and starts no new ones.",
+      "Save evidence before any reset: `sudo nvidia-bug-report.sh` writes `nvidia-bug-report.log.gz`; send it with the Fabric Manager and DCGM logs to the system vendor.",
+      "Act on the Xid's action: restart the app, reset the GPU with `nvidia-smi -r` (as root, with no processes on the GPU), reboot, or open a case. For Xid 79, NVIDIA's triage guide says drain, then report.",
+      "Before an RMA, run the field diagnostic. After a repair, run `dcgmi diag -r 3` and return the node to service only when every test passes."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: a worked example, one of 8 GPUs disappears from a Kubernetes node",
+     "tier": "more",
+     "p": "A customer's 8-GPU training job sits Pending. `gpu-node-1` should offer 8 GPUs but shows 7. The device plugin log shows why: it saw Xid 79 on one GPU and marked that GPU unhealthy, which takes it out of Allocatable. The kernel log confirms Xid 79, the GPU has fallen off the bus. NVIDIA's catalog gives Xid 79 the action `CONTACT_SUPPORT`, and the triage guide says to drain, then report. So you drain `gpu-node-1`, so the job can start on another node with 8 free GPUs, run `sudo nvidia-bug-report.sh`, and open a case with the system vendor. Whether the GPU goes back under RMA is decided by the field diagnostic. After the repair, run `dcgmi diag -r 3` with the node still cordoned, and uncordon only when every test shows `Pass`. The outputs are NVIDIA's examples from its GPU Operator troubleshooting page, shortened."
+    },
+    {
+     "part": "deep",
+     "code": "$ kubectl describe node gpu-node-1\nCapacity:\n  nvidia.com/gpu:          7\nAllocatable:\n  nvidia.com/gpu:          7\n\n$ kubectl logs -n gpu-operator nvidia-device-plugin-daemonset-9bmvc -c nvidia-device-plugin\nI0624 22:58:05.486697       1 health.go:185] XidCriticalError: Xid=79 on Device=GPU-adb24b25-1db1-436e-d958-ddee5da83d07; marking device as unhealthy.\nI0624 22:58:05.486727       1 server.go:276] 'nvidia.com/gpu' device marked unhealthy: GPU-adb24b25-1db1-436e-d958-ddee5da83d07\n\n$ sudo dmesg | grep -i xid\nNVRM: Xid (PCI:0000:ca:00): 79, pid='<unknown>', name=<unknown>, GPU has fallen off the bus.\n\n$ kubectl cordon gpu-node-1\n$ kubectl drain gpu-node-1 --ignore-daemonsets\n$ sudo nvidia-bug-report.sh"
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: common mistakes",
+     "tier": "more",
+     "ul": [
+      "Rebooting before saving the bug report and the Xid lines the vendor needs.",
+      "Running DCGM diagnostics on a node that still runs jobs; they need the GPUs to themselves.",
+      "Treating every Xid the same: Xid 13 and 94 call for an app restart, Xid 79 for the vendor.",
+      "Leaving a pending row remap in place for weeks: it takes effect only after a GPU reset, so drain and reset at a convenient time.",
+      "Using time-slicing where teams need isolation, or writing a GPU quota without the `requests.` prefix.",
+      "Quoting lead times from memory instead of a dated supplier quote."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Xid errors to recognize",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Xid",
+       "What it means",
+       "Action in NVIDIA's catalog"
+      ],
+      "rows": [
+       [
+        "13",
+        "Graphics engine exception, usually an application fault",
+        "`RESTART_APP`"
+       ],
+       [
+        "43",
+        "The GPU stopped processing",
+        "`IGNORE` while running; `REPORT_ISSUE` if you investigate"
+       ],
+       [
+        "48",
+        "Double-bit (uncorrectable) ECC error",
+        "`WORKFLOW_XID_DBE`; if Xid 63 or 64 follows, drain, let work finish, reset the GPU"
+       ],
+       [
+        "63",
+        "A memory row remapping was recorded",
+        "`RESET_GPU_DEFERRED`: reset at a convenient time"
+       ],
+       [
+        "64",
+        "A memory row remapping failed",
+        "`RESET_GPU`; `CONTACT_SUPPORT` if you investigate"
+       ],
+       [
+        "74",
+        "NVLink error",
+        "`WORKFLOW_NVLINK_ERR`; `REPORT_ISSUE` if you investigate"
+       ],
+       [
+        "79",
+        "The GPU has fallen off the bus",
+        "`CONTACT_SUPPORT`"
+       ],
+       [
+        "92",
+        "High single-bit ECC error rate",
+        "`IGNORE` while running; `CONTACT_SUPPORT` if you investigate"
+       ],
+       [
+        "94",
+        "Contained memory error: only the application that hit it is affected",
+        "`RESTART_APP`"
+       ],
+       [
+        "95",
+        "Uncontained memory error",
+        "`RESET_GPU`"
+       ],
+       [
+        "154",
+        "The GPU's recovery action changed",
+        "Follow the action it names; it overrides the other Xids"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "ECC, row remapping and the RMA line",
+     "tier": "more",
+     "p": "ECC (error-correcting code) memory fixes single-bit errors and detects double-bit errors it cannot fix. In `nvidia-smi -q -d ECC`, volatile counts start at the last driver load (without persistence mode, Linux can reset them between jobs) and aggregate counts cover the GPU's life. On Ampere and newer GPUs, a row with an uncorrectable error, or with several correctable ones, is remapped to a reserved row in the same bank. The remap needs a GPU reset to take effect and then persists. `nvidia-smi -q -d ROW_REMAPPER` shows remaps by cause, whether one is Pending, and whether a Remapping Failure Occurred. NVIDIA's RMA criterion is the remapping failure flag, validated by the field diagnostic. The flag is set by an uncorrectable-error remap in a bank that already has eight such rows remapped, by a new failure in a row that was already remapped, or after 512 uncorrectable-error remaps in total. On Blackwell, a third remap in a bank can first trigger HBM channel repair."
+    },
+    {
+     "part": "deep",
+     "h": "DCGM in practice",
+     "tier": "more",
+     "code": "dcgmi group -c GPU_Group     # make a group; the reply gives its ID\ndcgmi health -g 1 -s mpi     # watch PCIe (p), memory (m) and InfoROM (i)\ndcgmi health -g 1 -c         # check the group's health\ndcgmi diag -r 1              # quick: software and deployment checks\ndcgmi diag -r 3              # long: adds stress, power, NVBandwidth and NCCL tests\n\n# A warning, as NVIDIA documents it for dcgmi health -c\nHealth Monitor Report\n+----------------------------------------------------------------------------+\n| Group 1          | Overall Health: Warning                                 |\n+==================+=========================================================+\n| GPU ID: 0        | Warning                                                 |\n|                  | PCIe system: Warning - Detected more than 8 PCIe        |\n|                  | replays per minute for GPU 0: 13                        |\n+------------------+---------------------------------------------------------+"
+    },
+    {
+     "part": "deep",
+     "h": "The links inside and between servers",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Link",
+       "Where",
+       "What to know"
+      ],
+      "rows": [
+       [
+        "PCIe",
+        "GPU to CPU, NICs and drives inside a server",
+        "DCGM's PCIe watch flags replays, as in the warning above"
+       ],
+       [
+        "NVLink and NVSwitch",
+        "GPU to GPU inside a server, or across a rack in GB200 NVL72",
+        "Fifth generation: 1.8 TB/s per GPU; NVL72 puts 72 GPUs in one NVLink domain"
+       ],
+       [
+        "InfiniBand",
+        "Server to server: the compute fabric",
+        "DGX SuperPOD B200 uses NDR400 links and Quantum QM9700 switches, managed with NVIDIA's UFM (Unified Fabric Manager)"
+       ],
+       [
+        "RoCE",
+        "Server to server or to storage, over Ethernet",
+        "RDMA on lossless Ethernet, with PFC on every host and switch; RoCEv2 runs over UDP and can be routed; NVIDIA's Spectrum-X is an Ethernet platform for AI built on it"
+       ],
+       [
+        "In-band and out-of-band Ethernet",
+        "Provisioning, management and the BMC",
+        "Separate networks in a SuperPOD; a ping on them says nothing about the compute fabric"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Rail-optimized and non-blocking, in plain words",
+     "tier": "more",
+     "p": "A training job spreads over many servers, and collective steps such as all-reduce (every GPU contributes its share and every GPU gets the combined result) finish only when every GPU has its part, so one slow link slows the whole job. The compute fabric is therefore built non-blocking: the switches can carry full speed on every port at once, with no oversubscription. In NVIDIA's DGX SuperPOD B200 design, each server has eight NDR400 links, spread over the leaf switches so that the same link on every server meets at the same leaf, a rail. Servers on one rail are one hop apart, and traffic between rails crosses the spine. A scalable unit (SU) is designed for 32 servers; the reference one-SU build lists 31 servers and 248 GPUs, with 8 leaf and 4 spine switches. The storage fabric, by contrast, runs at about 4:3 oversubscription."
+    },
+    {
+     "part": "deep",
+     "h": "How Slurm and Kubernetes hand out GPUs",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Need",
+       "Slurm",
+       "Kubernetes"
+      ],
+      "rows": [
+       [
+        "Declare the GPUs",
+        "`GresTypes=gpu`, and `gres=gpu:8` on the node line; gres.conf can use `AutoDetect=nvml`",
+        "The NVIDIA device plugin, which the GPU Operator installs, advertises `nvidia.com/gpu`"
+       ],
+       [
+        "Ask for GPUs",
+        "`--gres=gpu:2`, or `--gpus`, `--gpus-per-node`, `--gpus-per-task` (these need `select/cons_tres`)",
+        "`nvidia.com/gpu: 2` under `limits`; requests, if set, must equal the limits"
+       ],
+       [
+        "Take a node out",
+        "`scontrol update NodeName=gpu-07 State=DRAIN Reason=\"...\"`; running jobs finish",
+        "`kubectl drain` cordons the node and evicts the pods"
+       ],
+       [
+        "Share one GPU",
+        "MIG instances as GRES (since Slurm 21.08); `shard` shares with no isolation",
+        "MIG (`single` or `mixed` strategy) or time-slicing replicas"
+       ],
+       [
+        "Share fairly between teams",
+        "`priority/multifactor`: fair-share, QOS, age and more; `sprio` shows the factors",
+        "A ResourceQuota on `requests.nvidia.com/gpu` per namespace; Kueue queues with a `nominalQuota`"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Sharing GPUs between teams",
+     "tier": "more",
+     "p": "By default each GPU is one unit: the device plugin offers whole GPUs and cannot overcommit them. To share, MIG (Multi-Instance GPU) cuts a supported GPU into up to seven GPU instances, each with its own path through the cache and memory. An H100 80GB can be seven `1g.10gb` instances or two `3g.40gb`. With the GPU Operator, you label the node, for example `nvidia.com/mig.config=all-1g.10gb`, and the MIG manager applies the layout; with the `mixed` strategy, pods ask for a slice such as `nvidia.com/mig-1g.10gb`. Time-slicing instead lets pods take turns on one GPU: with `replicas: 4`, a node with two GPUs advertises eight, but with no memory or fault isolation. To cap teams, give each team a namespace with a ResourceQuota on `requests.nvidia.com/gpu`. Kueue adds queues: a ClusterQueue holds a `nominalQuota` of GPUs, each team's LocalQueue points to it, and a cohort lets one team borrow GPUs another team is not using."
+    },
+    {
+     "part": "deep",
+     "h": "What goes into a GPU cluster build",
+     "tier": "more",
+     "ul": [
+      "Power and cooling first. A DGX B200 draws up to 14.3 kW, so three need up to 42.9 kW before switches and storage. GB200 NVL72 racks cool their GPUs and CPUs with liquid. The room side is in Power and cooling and in Capacity planning.",
+      "Compute, counted in scalable units: 32 DGX B200 per SU in NVIDIA's reference design.",
+      "The compute fabric: leaf and spine switches, NICs, cables and optics. The one-SU B200 build lists 252 compute and UFM cables and 256 spine-leaf cables.",
+      "Storage and its fabric, sized by speed: NVIDIA's B200 guide gives 40 GBps reads and 20 GBps writes per SU (standard) up to 125 and 62 (enhanced).",
+      "In-band and out-of-band networks, management servers, racks, PDUs and, for liquid cooling, coolant distribution.",
+      "The bill of materials (BOM) lists every part with its quantity. Lead times change with the market, so ask each supplier and quote the date; see Lead times, stock and freight."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Storage that feeds the GPUs",
+     "tier": "more",
+     "p": "Training reads data sets and writes checkpoints (saved copies of the model's state, so a failed job can resume instead of starting over). NVIDIA's DGX SuperPOD storage guide says checkpoints are written synchronously and halt training while they write, so write speed matters: it advises writes of at least half the read speed. For computer vision data sets over 30 TB, it plans 4 GBps per GPU."
+    },
+    {
+     "part": "deep",
+     "h": "Serving models on GPUs: TGI and vLLM",
+     "tier": "more",
+     "p": "Hugging Face's text-generation-inference (TGI) docs say it is now in maintenance mode, taking only minor fixes, and point to engines such as vLLM, SGLang, llama.cpp and MLX; the notice has no date (read 2026-12-23). vLLM serves models with PagedAttention and continuous batching, which Machine learning basics explains. If a posting names TGI, as Twilio's does, know what it is, and design new services around a maintained engine."
+    },
+    {
+     "part": "deep",
+     "h": "The GPU Operator's parts",
+     "tier": "less",
+     "p": "On Kubernetes, the NVIDIA GPU Operator (v26.7 as of December 2026) installs the driver, the container toolkit, the device plugin, DCGM and DCGM Exporter, GPU Feature Discovery and the MIG manager, mostly as DaemonSets (one pod per GPU node). Check `kubectl get pods -n gpu-operator`: the validator pods should complete, and `kubectl get clusterpolicy` should be ready."
+    }
+   ],
+   "sources": [
+    {
+     "title": "NVIDIA Xid Errors: Analyzing the Xid Catalog",
+     "url": "https://docs.nvidia.com/deploy/xid-errors/analyzing-xid-catalog.html",
+     "why": "Xid names with their in-operation and investigatory actions, and the `NVRM: Xid` log format; last updated Dec 22, 2026. Read 2026-12-23."
+    },
+    {
+     "title": "NVIDIA GPU Debug Guidelines: GPU Node Triage",
+     "url": "https://docs.nvidia.com/deploy/gpu-debug-guidelines/gpu-node-triage.html",
+     "why": "Drain then report for Xid 79, resets after Xid 48 with 63 or 64, DCGM levels, the field diagnostic before an RMA, what to send the vendor; updated Nov 11, 2026. Read 2026-12-23."
+    },
+    {
+     "title": "NVIDIA GPU Memory Error Management",
+     "url": "https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/index.html",
+     "why": "Row remapping, error containment, the RMA criterion and what sets the remapping failure flag; updated Nov 11, 2026. Read 2026-12-23."
+    },
+    {
+     "title": "nvidia-smi documentation",
+     "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html",
+     "why": "The `-d` display types, volatile and aggregate ECC counts, the Row Remapper fields, `--gpu-reset`. Read 2026-12-23."
+    },
+    {
+     "title": "NVIDIA DCGM User Guide: Feature Overview",
+     "url": "https://docs.nvidia.com/datacenter/dcgm/latest/user-guide/feature-overview.html",
+     "why": "Groups, health watches and their output, invasive diagnostics that need exclusive access. Read 2026-12-23."
+    },
+    {
+     "title": "NVIDIA GPU Operator: Troubleshooting",
+     "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/troubleshooting.html",
+     "why": "The node that shows fewer GPUs, device plugin Xid log lines, the dmesg Xid line, taints and nouveau. Read 2026-12-23."
+    },
+    {
+     "title": "NVIDIA GPU Operator: Time-Slicing GPUs in Kubernetes",
+     "url": "https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html",
+     "why": "The time-slicing ConfigMap, replicas, and no memory or fault isolation between replicas. Read 2026-12-23."
+    },
+    {
+     "title": "NVIDIA Multi-Instance GPU User Guide",
+     "url": "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/index.html",
+     "why": "Up to seven isolated GPU instances, supported GPUs and H100 profiles; updated Nov 4, 2026. Read 2026-12-23."
+    },
+    {
+     "title": "Schedule GPUs, Kubernetes documentation",
+     "url": "https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/",
+     "why": "GPUs set in `limits`, with requests equal to limits if both are set. Read 2026-12-23."
+    },
+    {
+     "title": "Slurm Generic Resource (GRES) Scheduling",
+     "url": "https://slurm.schedmd.com/gres.html",
+     "why": "`GresTypes`, gres.conf, `--gres` and `--gpus` options, `CUDA_VISIBLE_DEVICES`, MIG and shards; Slurm 26.11. Read 2026-12-23."
+    },
+    {
+     "title": "NVIDIA DGX SuperPOD B200 Reference Architecture: Network Fabrics",
+     "url": "https://docs.nvidia.com/dgx-superpod/reference-architecture-scalable-infrastructure-b200/latest/network-fabrics.html",
+     "why": "Rail-optimized, non-blocking fat tree, eight NDR400 links per server, the one-SU switch and cable counts; updated Sep 2, 2026. Read 2026-12-23."
+    },
+    {
+     "title": "Hugging Face: Text Generation Inference",
+     "url": "https://huggingface.co/docs/text-generation-inference/index",
+     "why": "The maintenance mode notice and the engines it points to; no date on the notice. Read 2026-12-23."
+    }
+   ]
+  },
+  {
+   "id": "ginf-windows",
+   "title": "Windows administration: PowerShell scripts, Active Directory and Windows Server",
+   "roles": [
+    "devops",
+    "solutions",
+    "data-ai",
+    "analyst",
+    "support"
+   ],
+   "topics": [
+    "itsupport",
+    "scripts",
+    "osbasics",
+    "netdeep"
+   ],
+   "imp": {
+    "devops": "more",
+    "solutions": "more",
+    "data-ai": "more",
+    "analyst": "less",
+    "support": "less"
+   },
+   "order": 75,
+   "from": "research/49-gaps-infra-2026-12-23.md#windows",
+   "sub": "How to write a PowerShell admin script that is safe to run twice, run it on many servers, pick a service account, read and change Windows Firewall rules, and do routine Windows Server work. For DevOps, implementation and automation interviews that name Windows.",
+   "when": "About 15 minutes",
+   "blocks": [
+    {
+     "part": "short",
+     "h": "Short answer",
+     "tier": "more",
+     "p": "**How would you write and run a PowerShell script that changes 500 Active Directory users, or touches 50 servers, safely?** A safe admin script reads its input from a CSV, finds exactly one object per row, skips what is already right, and changes the rest inside a ShouldProcess check, so `-WhatIf` shows the plan first. Every risky call gets `-ErrorAction Stop` inside `try`, and every row gets a result line. `Invoke-Command` runs it on many servers at once. Services run as a group managed service account, and in Windows Firewall an explicit block beats a conflicting allow."
+    },
+    {
+     "part": "points",
+     "h": "Key points",
+     "tier": "more",
+     "ul": [
+      "**Rerunnable:** look each row up by a unique key, skip rows that are already right, write one result row per item with `Export-Csv`, and run with `-WhatIf` first.",
+      "**Catchable errors:** most cmdlet errors are non-terminating, so `catch` never runs and the script reports success. `-ErrorAction Stop` on the call fixes that.",
+      "**Many servers:** `Invoke-Command -ComputerName` runs one script block on many servers over WinRM. Reaching a third computer from there fails (the second hop) unless delegation is set up.",
+      "**Accounts and secrets:** a group managed service account (gMSA) runs a service on several servers with a password the domain changes; API tokens come from a vault at run time, never from the script.",
+      "**Firewall:** Windows Firewall blocks inbound traffic by default, applies a domain, private or public profile, and has no rule order: an explicit block beats any conflicting allow."
+     ]
+    },
+    {
+     "part": "who",
+     "p": "Who needs this. DevOps: More important, TherapyNotes and Alarm.com postings name Windows Server and PowerShell, and Inovalon names PowerShell; TherapyNotes' timed test has two coding problems (card). Solutions engineer: More important, Zero Networks asks for Active Directory, PowerShell and Windows, and its hiring manager round has asked where a firewall works (card); Keeper and AWS ProServe name PowerShell. Data and AI: More important, RFA Automation Engineer posting names PowerShell automation; its card asks for remoting, error handling, safe reruns and logging. Analyst: Less important, PointClickCare Database Analyst lists Bash or PowerShell as a plus; no round is known to test it. Cloud support: Less important, No open support posting names PowerShell administration or Windows Server; sign-in and account basics are in Windows accounts, PCs and the IT service desk."
+    },
+    {
+     "part": "followups",
+     "h": "Follow-up questions",
+     "tier": "more",
+     "ul": [
+      "**Which PowerShell would you target?** As of December 2026, PowerShell 7.6 is the supported long-term release; 7.4 and 7.5 ended on November 10, 2026. Windows PowerShell 5.1 ships with Windows and is supported with it.",
+      "**Your `try` and `catch` did not catch a failed `Copy-Item`. Why?** Its error was non-terminating. `-ErrorAction Stop` on the command, or `$ErrorActionPreference = 'Stop'` at the top, makes it one that `catch` sees.",
+      "**A command works when you are signed in on the server but gets access denied through `Invoke-Command`. Why?** If it reaches a third computer, such as a file share, that is the second hop. Set resource-based Kerberos constrained delegation on the target, or pass a credential with `$Using:`.",
+      "**How do you call a REST API with a token?** `Invoke-RestMethod -Authentication Bearer -Token $token` in PowerShell 6.0 and later, with `$token` a SecureString from a vault or `Read-Host -AsSecureString`. It refuses to send it over plain http.",
+      "**Why a gMSA instead of a user account for a service?** Nobody knows or types its password. The domain changes it, every 30 days by default, and only the servers you allow can retrieve it.",
+      "**What does a Windows Firewall rule match on?** IP addresses (network layer), protocol and ports (transport layer), and the program or service that owns the traffic, for a direction and one or more profiles.",
+      "**What is Server Core?** A Windows Server install option with no desktop. Server Manager, Event Viewer and services.msc are not there, so you manage it remotely with PowerShell, RSAT or Windows Admin Center."
+     ]
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**`try` and `catch` around a cmdlet catch its errors.** Only terminating errors. Without `-ErrorAction Stop`, a failed cmdlet writes an error and the script carries on as if it worked."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Move my allow rule above the block rule.** Windows Firewall has no rule order. An explicit block beats a conflicting allow; narrow the block or change it where it is set."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Stop the firewall service to test.** Microsoft does not support stopping it, and parts of Windows such as the Start menu can break. Turn off a profile for a short test instead."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Turn on CredSSP to fix the double hop.** CredSSP leaves your credentials on the middle server, where they can be stolen; Microsoft keeps it for the most trusted environments. Resource-based constrained delegation avoids that."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Put the API token in the script so it runs unattended.** Anyone who reads the script or the repository has it. Read it at run time from a vault or the scheduler's secret store."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: what it is",
+     "tier": "more",
+     "p": "In interviews, Windows administration means four things: PowerShell scripts that change many objects safely, PowerShell remoting to run them on many servers, the accounts that services run as, and Windows Firewall rules. PowerShell is Microsoft's shell and scripting language; a cmdlet (command-let) is one of its commands, such as `Get-ADUser`. Active Directory (AD) is the Windows directory of users, groups and computers, and Windows Server is the server edition of Windows that runs AD, file shares and many business apps."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: why the job needs it",
+     "tier": "more",
+     "p": "Open applications name it in three job families. TherapyNotes' Cloud Systems Engineer and Alarm.com's DevOps Engineer list Windows Server and PowerShell, and Inovalon names PowerShell. TherapyNotes' timed test had multiple choice and two coding problems in about an hour and a half (a 2026 report from a developer candidate, card). Zero Networks' Customer Success Engineer asks for Active Directory, PowerShell and Windows, and its hiring manager round has asked at which network layer a firewall works (two 2024 reports, card). Keeper Security and AWS ProServe name PowerShell, and RFA's Automation Engineer names PowerShell automation; its card asks for remoting, error handling, safe reruns and logging. PointClickCare lists Bash or PowerShell as a plus."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: how it works, step by step",
+     "tier": "more",
+     "ol": [
+      "**Pick the shell.** Windows PowerShell 5.1 ships with Windows; PowerShell 7.6 is the supported long-term release as of December 2026. Features differ: `Invoke-RestMethod -Authentication` exists only in PowerShell 6.0 and later.",
+      "**Declare inputs.** Start with `[CmdletBinding(SupportsShouldProcess)]` and a `param()` block; that gives the script `-WhatIf`, `-Confirm` and `-Verbose`. Read the input with `Import-Csv`, which returns every value as a string.",
+      "**Find exactly one object.** Look each row up by a unique key, such as `Get-ADUser -Filter \"EmployeeID -eq '$id'\"`, wrap the result in `@()`, and skip the row unless the count is exactly 1.",
+      "**Skip what is already right.** Compare the current values first. A script that changes only what differs can be run again after a failure and does only what is left.",
+      "**Change inside ShouldProcess.** Call `$PSCmdlet.ShouldProcess($target, $operation)` inside the loop, right before each change. With `-WhatIf` it prints one `What if: Performing the operation ...` line per item.",
+      "**Make errors catchable.** Most cmdlet errors are non-terminating: they are written, the script carries on, and `catch` does not run. Add `-ErrorAction Stop` to the call inside `try`, and record the error for that row in `catch`. A native program (an `.exe`) raises no PowerShell error by default; check `$LASTEXITCODE`.",
+      "**Keep a record.** Emit one `[pscustomobject]` per row and pipe them to `Export-Csv`, with `Select-Object` before it if needed, never `Format-Table`. `Start-Transcript` records the commands and console output. Both support `-WhatIf` themselves, so give them `-WhatIf:$false`, or a dry run writes no record.",
+      "**Run it on many servers.** `Invoke-Command -ComputerName` runs a script block on many computers, 32 at a time by default (`-ThrottleLimit`), and tags each result with `PSComputerName`. Pass local values in with `$Using:`."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: a worked example, a rerunnable script: 500 users' department and title from HR's CSV",
+     "tier": "more",
+     "p": "HR sends `moves.csv` with 500 rows of `EmployeeID`, `Department` and `Title`. The script looks each user up by employee ID, skips users who already match, and changes the rest inside a ShouldProcess check. Every row ends as Updated, Skipped, NotFound, Ambiguous, WhatIf or Failed with the error message. The dry run, `.\\Set-UserJob.ps1 -Path C:\\Data\\moves.csv -WhatIf`, prints 482 What if lines and changes nothing; 12 users already match and 6 IDs are not found. The real run updates 480 users. Two fail because their accounts sit in an OU (organizational unit) the service desk group cannot write to. After the permission fix, the same command updates those 2 and skips the rest. The results file and the transcript go into the change ticket."
+    },
+    {
+     "part": "deep",
+     "code": "[CmdletBinding(SupportsShouldProcess)]\nparam(\n    [Parameter(Mandatory)] [string] $Path,\n    [string] $ResultPath = 'C:\\Logs\\Set-UserJob-results.csv'\n)\nImport-Module ActiveDirectory\nStart-Transcript -Path 'C:\\Logs\\Set-UserJob.txt' -Append -WhatIf:$false\n\n$results = foreach ($row in Import-Csv -Path $Path) {\n    $id = $row.EmployeeID\n    $user = @(Get-ADUser -Filter \"EmployeeID -eq '$id'\" -Properties Department, Title)\n    if ($user.Count -eq 0) { $status = 'NotFound' }\n    elseif ($user.Count -gt 1) { $status = 'Ambiguous' }\n    elseif ($user[0].Department -eq $row.Department -and $user[0].Title -eq $row.Title) {\n        $status = 'Skipped'\n    }\n    elseif ($PSCmdlet.ShouldProcess($user[0].SamAccountName, 'Set department and title')) {\n        try {\n            Set-ADUser -Identity $user[0] -Department $row.Department -Title $row.Title -ErrorAction Stop\n            $status = 'Updated'\n        }\n        catch { $status = \"Failed: $($_.Exception.Message)\" }\n    }\n    else { $status = 'WhatIf' }\n    Write-Verbose \"$id $status\"\n    [pscustomobject]@{ EmployeeID = $id; Status = $status }\n}\n$results | Export-Csv -Path $ResultPath -NoTypeInformation -WhatIf:$false\nStop-Transcript"
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: common mistakes",
+     "tier": "more",
+     "ul": [
+      "Wrapping a cmdlet in `try` without `-ErrorAction Stop`, so a failure prints in red and the result file still says OK.",
+      "Calling `ShouldProcess` once before the loop instead of once per item, so `-WhatIf` shows one line and nobody sees which objects would change.",
+      "Trusting `-WhatIf` to reach functions from another script module; Microsoft says not to rely on it and to pass `-WhatIf:$WhatIfPreference` yourself.",
+      "Keeping a password or token in the script, or in a text file next to it.",
+      "Turning on CredSSP everywhere to fix the second hop, which leaves admin credentials on every middle server.",
+      "Adding a local allow rule on a server whose firewall comes from Group Policy, then wondering why nothing changed."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "PowerShell remoting and the second hop",
+     "tier": "more",
+     "ul": [
+      "**What it is.** Remoting runs commands on other computers over WinRM (Windows Remote Management, Microsoft's version of the WS-Management standard). Windows Server 2012 and later have it on by default; `Enable-PSRemoting`, run as administrator, turns it on elsewhere.",
+      "**Who may connect.** By default, your account must be in the Administrators group on the remote computer, or you give an administrator's credentials.",
+      "**One or many.** `Enter-PSSession` opens a prompt on one server. `Invoke-Command` runs a script block on many and returns objects, not text.",
+      "**Public networks.** On servers, the WinRM firewall rule for the public profile allows only the local subnet. Microsoft shows `Set-NetFirewallRule -Name \"WINRM-HTTP-In-TCP-PUBLIC\" -RemoteAddress Any` to widen it and notes that the rule name can differ.",
+      "**IP addresses.** Kerberos cannot be used with an IP address, so connecting by address needs HTTPS or a TrustedHosts entry plus `-Credential`. Use the DNS name instead.",
+      "**The second hop.** From a session on server B, reaching server C fails with access denied, because B cannot pass your credentials on. Resource-based Kerberos constrained delegation is set on C, needs no Domain Admin and works across domains, but does not cover a second hop over WinRM itself. Passing a credential with `$Using:cred` also works. A new delegation can be blocked for 15 minutes by a negative cache, which `klist purge -li 0x3e7` on B clears.",
+      "**PowerShell 7 over SSH.** PowerShell 7 can also remote over SSH, which reaches Linux servers too."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Commands: many servers, the second hop and a REST call",
+     "tier": "more",
+     "code": "# One script block on many servers; each result is tagged with PSComputerName\n$servers = Get-Content -Path C:\\Lists\\web-servers.txt\nInvoke-Command -ComputerName $servers -ScriptBlock {\n    Get-Service -Name W3SVC | Select-Object Name, Status\n} | Select-Object PSComputerName, Name, Status\n\n# Second hop: let APP01 pass users on to FILES01 (set on FILES01's computer object)\n$ServerB = Get-ADComputer -Identity APP01\n$ServerC = Get-ADComputer -Identity FILES01\nSet-ADComputer -Identity $ServerC -PrincipalsAllowedToDelegateToAccount $ServerB\n# then on APP01, clear the 15-minute negative cache (or wait 15 minutes)\nklist purge -li 0x3e7\n\n# REST call with a bearer token that never sits in the script (PowerShell 6.0 and later)\n$token = Read-Host -Prompt 'API token' -AsSecureString\nInvoke-RestMethod -Uri 'https://inventory.example.com/api/v1/servers' -Authentication Bearer -Token $token -MaximumRetryCount 3 -RetryIntervalSec 5"
+    },
+    {
+     "part": "deep",
+     "h": "Service accounts: gMSA first, dMSA on Windows Server 2025",
+     "tier": "more",
+     "ul": [
+      "**Why not a user account.** A computer account, a standalone managed service account or a virtual account cannot be shared across servers. A user account can, but nothing manages its password, so someone must change it and copy it to every server by hand. A gMSA solves both. Owners and records for service accounts are in Access lifecycle: joiners, movers and leavers.",
+      "**gMSA.** A domain account that runs services on several servers without anyone managing its password: the domain controller manages it and the allowed hosts retrieve it. Services, IIS application pools and scheduled tasks can use it; failover clusters themselves cannot.",
+      "**Setting one up.** A KDS root key (the domain's key for gMSA passwords) must exist first; event 4004 in the KdsSvc Operational log confirms it. Then `New-ADServiceAccount` with `-PrincipalsAllowedToRetrieveManagedPassword` set to a group of hosts, `Install-ADServiceAccount` on each host, and `Test-ADServiceAccount` to check. The password interval defaults to 30 days and can be set only at creation.",
+      "**dMSA, as of December 2026.** Windows Server 2025 adds the delegated managed service account. It can be new or replace an existing service account, ties sign-in to the machines mapped to it, and on migration disables the old password, which Microsoft says helps prevent kerberoasting (an attacker asking for a service's Kerberos ticket and cracking its password offline).",
+      "**dMSA limits.** You cannot migrate a gMSA or a standalone managed service account to a dMSA, every machine that uses the account must support dMSA, and Microsoft says to wait at least two ticket lifetimes (14 days) before completing a migration."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Windows Firewall: profiles, precedence and logs",
+     "tier": "more",
+     "ul": [
+      "**Defaults.** On in every edition. Inbound traffic is blocked unless it answers a request the machine made or matches an allow rule; outbound is allowed unless a rule blocks it.",
+      "**Profiles.** Domain applies by itself when a domain-joined machine finds a domain controller and cannot be chosen by hand; private is for networks like a home network; public is the default for unknown networks. `Get-NetConnectionProfile` shows which one applies. Microsoft advises creating a rule in all three profiles and enabling it only where it fits.",
+      "**Precedence, not order.** An explicit allow beats the default block, an explicit block beats any conflicting allow, and a more specific rule beats a less specific one, except against an explicit block. You cannot reorder rules.",
+      "**Group Policy.** A GPO (Group Policy object) can turn off local rule merging, and then rules a local admin adds are ignored. `Get-NetFirewallRule -PolicyStore ActiveStore -TracePolicyStore` lists the rules in force, and `PolicyStoreSourceType` shows whether each came from Local or GroupPolicy (`PolicyStoreSource` names the GPO).",
+      "**Logs.** Dropped packets are not logged until you turn it on: `Set-NetFirewallProfile -LogBlocked True` writes them to `%windir%\\system32\\logfiles\\firewall\\pfirewall.log`, 4,096 KB by default.",
+      "**Do not stop the service.** Stopping the firewall service is not supported and can break parts of Windows; turn off a profile for a short test instead."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Commands: read, add and log firewall rules",
+     "tier": "more",
+     "code": "# Inbound rules in force, and where each came from\nGet-NetFirewallRule -PolicyStore ActiveStore -TracePolicyStore -Direction Inbound -Enabled True |\n    Select-Object DisplayName, Action, Profile, PolicyStoreSourceType\n\n# Allow the backup agent's port from one subnet, domain profile only\nNew-NetFirewallRule -DisplayName \"Backup agent TCP 5000\" -Direction Inbound -Protocol TCP -LocalPort 5000 -RemoteAddress 10.20.0.0/16 -Profile Domain -Action Allow\n\n# Which profile is active, then log drops on it\nGet-NetConnectionProfile\nSet-NetFirewallProfile -Profile Domain -LogBlocked True -LogMaxSizeKilobytes 20480"
+    },
+    {
+     "part": "deep",
+     "h": "Why Zero Networks customers care",
+     "tier": "more",
+     "p": "Zero Networks segments networks with each host's own firewall (on Windows, Windows Firewall) and the existing network, learns the traffic before it enforces rules, and puts admin access behind just-in-time MFA (multi-factor authentication) without jump servers (the company's blog, February 25, 2025). So a customer success engineer there reads Windows Firewall rules, profiles and logs, knows which admin protocols a server needs (RDP, SMB, WinRM, WMI and RPC) and which service accounts and domain controllers a job talks to, and checks servers with PowerShell remoting. The card's practice case, a nightly backup job that fails after enforcement, needs exactly that: the job's service account, its protocol and port, and the drop in the firewall log."
+    },
+    {
+     "part": "deep",
+     "h": "Windows Server work by name",
+     "tier": "less",
+     "table": {
+      "head": [
+       "Task",
+       "How",
+       "Note"
+      ],
+      "rows": [
+       [
+        "Add a role or feature",
+        "`Install-WindowsFeature -Name DNS -IncludeManagementTools`",
+        "PowerShell leaves management tools out unless asked; `-Restart` restarts if needed"
+       ],
+       [
+        "See what is installed",
+        "`Get-WindowsFeature | Where-Object Installed -eq $true`",
+        "Add `-ComputerName` for another server"
+       ],
+       [
+        "Server Core",
+        "No desktop; manage with PowerShell, RSAT or Windows Admin Center",
+        "Locally there is PowerShell, regedit, Task Manager and `wevtutil`, but no Server Manager, Event Viewer or services.msc"
+       ],
+       [
+        "Services and event logs",
+        "`Get-Service`, `Get-WinEvent -FilterHashtable`",
+        "Explained in Operating system basics"
+       ],
+       [
+        "Updates",
+        "Not covered here",
+        "Patching has its own section"
+       ]
+      ]
+     }
+    }
+   ],
+   "sources": [
+    {
+     "title": "PowerShell Support Lifecycle",
+     "url": "https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle",
+     "why": "PowerShell 7.6 is the long-term release (end of support November 14, 2028); 7.4 and 7.5 ended November 10, 2026; Windows PowerShell 5.1 and the ActiveDirectory module follow the Windows lifecycle. Page updated 2026-09-09. Read 2026-12-23."
+    },
+    {
+     "title": "about_Remote_Requirements",
+     "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_remote_requirements?view=powershell-7.6",
+     "why": "WinRM and WS-Management, remoting on by default on Windows Server 2012 and later, administrator rights, the public profile rule limited to the local subnet, SSH remoting. Page updated 2025-11-07. Read 2026-12-23."
+    },
+    {
+     "title": "Making the second hop in PowerShell Remoting",
+     "url": "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ps-remoting-second-hop",
+     "why": "Why the second hop fails; CredSSP; resource-based Kerberos constrained delegation and its limits; the 15-minute negative cache; passing credentials with $Using. Page updated 2025-12-09. Read 2026-12-23."
+    },
+    {
+     "title": "about_Error_Handling",
+     "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_error_handling?view=powershell-7.6",
+     "why": "Non-terminating and terminating errors, catch not triggered by non-terminating errors, -ErrorAction Stop, native programs. Page updated 2026-07-02. Read 2026-12-23."
+    },
+    {
+     "title": "Everything you wanted to know about ShouldProcess",
+     "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-shouldprocess",
+     "why": "SupportsShouldProcess, where to call ShouldProcess, the What if output, ConfirmImpact, and passing -WhatIf into other script modules. Page updated 2026-05-27. Read 2026-12-23."
+    },
+    {
+     "title": "Invoke-RestMethod (Microsoft.PowerShell.Utility)",
+     "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-restmethod?view=powershell-7.6",
+     "why": "-Authentication Bearer with a SecureString -Token (PowerShell 6.0 and later), no credentials over http unless forced, retries. Page updated 2026-06-16. Read 2026-12-23."
+    },
+    {
+     "title": "Manage Group Managed Service Accounts",
+     "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/manage-group-managed-service-accounts",
+     "why": "What a gMSA is, the KDS root key and event 4004, New-ADServiceAccount, Install-ADServiceAccount and Test-ADServiceAccount, the 30-day default interval, failover clusters. Page updated 2026-04-21. Read 2026-12-23."
+    },
+    {
+     "title": "Delegated Managed Service Accounts overview in Windows Server 2025",
+     "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/delegated-managed-service-accounts/delegated-managed-service-accounts-overview",
+     "why": "dMSA: new in Windows Server 2025, machine-bound, kerberoasting, no migration from gMSA or MSA, every machine must support it, the 14-day wait. Page updated 2026-02-16. Read 2026-12-23."
+    },
+    {
+     "title": "Windows Firewall Rules",
+     "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules",
+     "why": "Rule precedence, no administrator-assigned order, local policy merge, rules in all three profiles. Page updated 2026-10-08. Read 2026-12-23."
+    },
+    {
+     "title": "Windows Firewall",
+     "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/",
+     "why": "Default inbound and outbound behavior, what rules match on, the three profiles and how each is chosen, not stopping the service. Page updated 2026-11-17. Read 2026-12-23."
+    },
+    {
+     "title": "What is Server Core?",
+     "url": "https://learn.microsoft.com/en-us/windows-server/administration/server-core/what-is-server-core",
+     "why": "The minimal install option, remote management, and which tools are available locally. Page updated 2025-10-31. Read 2026-12-23."
+    },
+    {
+     "title": "How Microsegmentation Works: Benefits, Challenges, and Built-in Zero Trust",
+     "url": "https://zeronetworks.com/blog/how-microsegmentation-works-benefits-challenges-zero-trust",
+     "why": "Zero Networks' own account of segmenting with each host's firewall, learning before enforcing, and just-in-time MFA. Published February 25, 2025. Read 2026-12-23."
+    }
+   ]
+  },
+  {
    "id": "ginf-proxy",
    "title": "Proxy and SDK debugging on web and mobile",
    "roles": [
@@ -2339,7 +3054,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "ul": [
       "**EPSS is a probability, not a severity.** FIRST publishes a daily score from 0 to 1 for each published CVE: the chance of exploitation activity in the next 30 days. The percentile only ranks it against the other scores. The current model is EPSS v5, since June 15, 2026 (as of December 2026).",
       "**Never multiply EPSS by CVSS.** FIRST calls that score laundering. Keep the inputs apart: KEV says exploitation was seen, EPSS how likely it is soon, CVSS how bad a successful attack would be, and your own context whether the flaw is present and reachable.",
-      "**Two scanners count differently** because they read different advisory data, match packages in different ways (Grype falls back to name matching against NVD for binaries, which its docs say may produce false positives), filter unfixed findings differently, and may not have scanned the same image digest.",
+      "**Two scanners count differently** because they read different advisory data, match packages differently (Grype falls back to name matching against NVD for binaries, which may give false positives), filter unfixed findings differently, and may have scanned different digests.",
       "**\"Is my image affected?\"** Pin the digest and platform, confirm the package and version are in the image, check the supplier's advisory for the fixed version (it may be a backport), and read its VEX statement. Answer with that evidence, not with a scanner total.",
       "**ASPM and CSPM.** An ASPM platform (application security posture management) gathers findings from many scanners, removes duplicates, links each to an asset and an owner, ranks them and opens tickets. A CSPM tool (cloud security posture management) checks cloud settings, such as a public S3 bucket."
      ]
@@ -2354,24 +3069,24 @@ window.GUIDE = (window.GUIDE || []).concat([
      "tier": "more",
      "ul": [
       "**What is the difference between the EPSS score and its percentile?** The score is the probability: 0.10 means about a 1 in 10 chance of exploitation activity in 30 days. The percentile ranks it against the other scores and moves when they change; FIRST writes both, as in 15.3% (92nd).",
-      "**A CVE is in KEV, but its EPSS score is low. Which do you trust?** KEV. It records exploitation that already happened, while EPSS is a forecast, and FIRST's guide says to treat a KEV entry as actively exploited whatever its EPSS score.",
-      "**Grype reports a CVE that the image vendor says is fixed. What do you check?** In Chainguard's order: the scanned digest is the tag's current one, the installed version is at or past the fix, the scanner reads the vendor's advisories, and its database is newer than the advisory (`grype db status`).",
-      "**What must a VEX \"not affected\" statement include?** In OpenVEX, a justification or an impact statement. The five justifications run from the component not being present to the vulnerable code never running or being blocked by built-in mitigations.",
-      "**What does an ASPM platform add over the scanners themselves?** One list instead of many: findings in one model, duplicates merged, each tied to an asset and an owner, ranked with KEV, EPSS, reachability and business criticality, and tracked against an SLA in Jira or ServiceNow.",
-      "**What does a CSPM check look at?** Cloud account settings, not code. AWS Security Hub CSPM, for example, checks that the root user has no access key and uses MFA, that S3 buckets block public access, and that no security group opens admin ports to 0.0.0.0/0."
+      "**A CVE is in KEV, but its EPSS score is low. Which do you trust?** KEV. It records exploitation that already happened, while EPSS is a forecast; FIRST says to treat a KEV entry as actively exploited whatever its EPSS score.",
+      "**Grype flags a CVE that the image vendor says is fixed. What do you check?** In Chainguard's order: the scanned digest is the tag's current one, the installed version is at or past the fix, the scanner reads the vendor's advisories, and its database is newer than the advisory (`grype db status`).",
+      "**What must a VEX \"not affected\" statement include?** In OpenVEX, a justification or an impact statement. The five justifications range from the component not being present to the vulnerable code never running.",
+      "**What does an ASPM platform add over the scanners themselves?** One list instead of many: findings in one model, duplicates merged, each tied to an asset and an owner, ranked with KEV, EPSS, reachability and business criticality, and tracked against an SLA.",
+      "**What does a CSPM check look at?** Cloud settings, not code: in AWS Security Hub CSPM, whether the root user has an access key or no MFA, whether S3 buckets block public access, and whether a security group opens admin ports to 0.0.0.0/0."
      ]
     },
     {
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**Risk is EPSS times CVSS.** FIRST calls this score laundering: CVSS is an ordinal severity scale and EPSS a probability, so the product means nothing. Use them as separate inputs, with KEV and your own context."
+     "trap": "**Risk is EPSS times CVSS.** FIRST calls this score laundering: CVSS is an ordinal scale and EPSS a probability, so the product means nothing. Keep them as separate inputs."
     },
     {
      "part": "trap",
      "h": "Trap",
      "tier": "more",
-     "trap": "**The scanner with more findings is the more thorough one.** Extra findings are often false matches, such as version-only checks that miss backported fixes, or name matches against NVD. Compare the two lists package by package."
+     "trap": "**The scanner with more findings is the more thorough one.** Extra findings are often false matches, such as version-only checks that miss backported fixes. Compare the two lists package by package."
     },
     {
      "part": "trap",

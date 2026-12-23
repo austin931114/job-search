@@ -145,10 +145,11 @@ Prep.ready(function (R) {
     // Its questions can belong to any role, so their state comes from all answers.
     var M = StudyMap, home = s.home || {}, sheet = home.job && home.round ? M.sheet(home.job, home.round) : null, h = '';
     // ---------------------------------------------------------- the short plan opened last (plan.js), if there is one
-    var SP = window.StudyPlan, lp = SP && SP.last(), po = lp && (lp.card ? SP.card(lp.card) : M.job(lp.job)) ? { card: lp.card || '', job: lp.card ? SP.card(lp.card).job : lp.job, kind: lp.kind, time: lp.time } : null;
+    var SP = window.StudyPlan, lp = SP && SP.last(), po = lp && lp.mix ? (SP.mixOf(lp.mix) ? { mix: lp.mix, time: lp.time } : null)
+      : lp && (lp.card ? SP.card(lp.card) : M.job(lp.job)) ? { card: lp.card || '', job: lp.card ? SP.card(lp.card).job : lp.job, kind: lp.kind, time: lp.time } : null;
     var plan = po && SP.build(po);
-    if (plan && (!po.card || plan.text)) {
-      po.role = plan.job.role;
+    if (plan && (!plan.card || plan.text) && plan.blocks.some(function (b) { return b.type === 'learn'; })) {
+      po.role = plan.role;
       var ticks = plan.blocks.filter(function (b) { return b.key; }), nb = ticks.filter(function (b) { return !SP.done(po, b.key); })[0];
       var seen = {}, learned = ticks.filter(function (b) { return b.type === 'learn' && SP.done(po, b.key); }).reduce(function (a, b) { return a.concat(b.subjects); }, []);
       learned.forEach(function (id) { M.split(M.picks(id).q).forEach(function (q) { if (byId[q]) seen[q] = true; }); });
@@ -224,8 +225,8 @@ Prep.ready(function (R) {
     out.innerHTML = h;
   });
 }, { need: ['map', 'questions', 'scenarios', 'plan'], more: function () {
-  var l = window.StudyPlan && window.StudyPlan.last();
-  return l && l.card && window.StudyPlan.card(l.card) ? [window.StudyPlan.cardFile(l.card)] : [];
+  var SP = window.StudyPlan, l = SP && SP.last(), m = l && l.mix && SP.mixOf(l.mix), c = m ? m.card : l && l.card;
+  return c && SP.card(c) ? [SP.cardFile(c)] : [];
 } });
 </script>
 </body>

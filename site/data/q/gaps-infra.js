@@ -1236,6 +1236,471 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    ]
   },
   {
+   "id": "ginf-gpu-01",
+   "t": "diag",
+   "topics": [
+    "diag",
+    "hardware"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "dc-tech"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "less",
+    "dc-tech": "less"
+   },
+   "q": "At 02:10 a customer's 16-node training job slows down. On node `gpu-07` the kernel log shows the line below, and the scheduler now offers 7 of its 8 GPUs. What do you do first?",
+   "x": "NVRM: Xid (PCI:0000:ca:00): 79, pid='<unknown>', name=<unknown>, GPU has fallen off the bus.",
+   "o": [
+    "Run `dcgmi diag -r 3` on the node right away, while the job still runs, to confirm the fault.",
+    "Restart the customer's application on the same node, since Xid 79 is usually an application bug.",
+    "Drain the node so no new work lands, save `sudo nvidia-bug-report.sh`, and open a case with the system vendor.",
+    "Leave it until the next maintenance window, since the other 7 GPUs still work."
+   ],
+   "a": [
+    2
+   ],
+   "e": "Xid 79 means the GPU has fallen off the bus. NVIDIA's Xid catalog gives it the action `CONTACT_SUPPORT`, and its triage guide says to drain the node, then report. Save the bug report before any reset or reboot, because the vendor asks for it.",
+   "w": [
+    "DCGM diagnostics are invasive and need exclusive access to the GPUs; run them after draining.",
+    "NVIDIA's catalog sends Xid 79 to support; restarting the app is the action for faults such as Xid 13.",
+    "",
+    "NVIDIA's action for Xid 79 is to contact support, and leaving the node in service lets new jobs land on a faulty server."
+   ],
+   "s": "https://docs.nvidia.com/deploy/gpu-debug-guidelines/gpu-node-triage.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-gpu-01"
+   ]
+  },
+  {
+   "id": "ginf-gpu-02",
+   "t": "diag",
+   "topics": [
+    "diag",
+    "hardware"
+   ],
+   "roles": [
+    "solutions",
+    "dc-tech",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "dc-tech": "less",
+    "support": "less"
+   },
+   "q": "On an A100 node, `nvidia-smi -q -d ROW_REMAPPER` shows one row remapped after an uncorrectable error, a remap still pending, and no remapping failure. Jobs still run. What is the right plan?",
+   "o": [
+    "Drain the node when convenient, let the work finish, and reset the GPU so the remap takes effect; no RMA yet.",
+    "Open an RMA now, because any uncorrectable error means the GPU is bad.",
+    "Do nothing: remaps take effect on their own without a reset.",
+    "Reboot the node at once, even mid-job, because a pending remap corrupts every job."
+   ],
+   "a": [
+    0
+   ],
+   "e": "Row remapping points the faulty row to a reserved one, but the GPU must be reset for the remap to take effect; NVIDIA's catalog gives the remap event (Xid 63) the action `RESET_GPU_DEFERRED`. The RMA criterion is the remapping failure flag, validated by the field diagnostic, and here it is not set.",
+   "w": [
+    "",
+    "NVIDIA's RMA criterion is a set remapping failure flag confirmed by the field diagnostic, not one remapped row.",
+    "nvidia-smi's docs say the GPU must be reset for a pending remap to go into effect.",
+    "A deferred reset is enough: NVIDIA's triage guide keeps the node running until a convenient time when only a remap was recorded."
+   ],
+   "s": "https://docs.nvidia.com/deploy/a100-gpu-mem-error-mgmt/index.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-gpu-02"
+   ]
+  },
+  {
+   "id": "ginf-gpu-03",
+   "t": "k8s",
+   "topics": [
+    "k8s",
+    "hardware"
+   ],
+   "roles": [
+    "data-ai",
+    "devops",
+    "solutions"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "devops": "less",
+    "solutions": "less"
+   },
+   "q": "Two teams share an 8-GPU H100 80GB node for small inference models. Team A's job sometimes fills most of a GPU's memory, and Team B must not be hurt when that happens. Which setup fits?",
+   "o": [
+    "Time-slicing with `replicas: 4`, so each pod gets a quarter of each GPU.",
+    "MIG, for example two `3g.40gb` instances per GPU, so each team's pods get their own memory and cache path.",
+    "Set `nvidia.com/gpu: 0.5` in each pod's limits.",
+    "Give both teams whole GPUs and let the device plugin overcommit them."
+   ],
+   "a": [
+    1
+   ],
+   "e": "MIG splits a supported GPU into up to seven GPU instances with isolated paths through the cache and memory; an H100 80GB can be two `3g.40gb` instances. Time-slicing only takes turns, with no memory or fault isolation between replicas.",
+   "w": [
+    "Time-slicing gives no memory or fault isolation, so Team A can still use up memory that Team B needs.",
+    "",
+    "Extended resources such as `nvidia.com/gpu` are whole numbers only; a fraction is not allowed.",
+    "Kubernetes cannot overcommit extended resources such as `nvidia.com/gpu`."
+   ],
+   "s": "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/index.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-gpu-03"
+   ]
+  },
+  {
+   "id": "ginf-gpu-04",
+   "t": "k8s",
+   "topics": [
+    "k8s"
+   ],
+   "roles": [
+    "devops",
+    "data-ai"
+   ],
+   "imp": {
+    "devops": "less",
+    "data-ai": "less"
+   },
+   "q": "Each team has its own namespace on a shared GPU cluster, and Team A must never hold more than 4 GPUs at once. Which line in Team A's ResourceQuota does it?",
+   "o": [
+    "`limits.nvidia.com/gpu: 4`",
+    "`nvidia.com/gpu: 4`",
+    "`count/nvidia.com/gpu: 4`",
+    "`requests.nvidia.com/gpu: 4`"
+   ],
+   "a": [
+    3
+   ],
+   "e": "For extended resources such as GPUs, Kubernetes allows only quota items with the `requests.` prefix, because extended resources cannot be overcommitted. A pod that would take Team A past 4 GPUs is rejected with a 403 error.",
+   "w": [
+    "Kubernetes allows only the `requests.` prefix for extended resources in a quota.",
+    "Without the `requests.` prefix, the quota item is not allowed for an extended resource.",
+    "The `count/` form counts API objects such as pods, not devices.",
+    ""
+   ],
+   "s": "https://kubernetes.io/docs/concepts/policy/resource-quotas/",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-gpu-04"
+   ]
+  },
+  {
+   "id": "ginf-gpu-05",
+   "t": "capacity",
+   "topics": [
+    "capacity",
+    "power",
+    "hardware"
+   ],
+   "roles": [
+    "pm",
+    "dc-capacity",
+    "solutions"
+   ],
+   "imp": {
+    "pm": "more",
+    "dc-capacity": "more",
+    "solutions": "less"
+   },
+   "q": "A customer wants 3 DGX B200 servers in one cabinet rated for 30 kW. What is the first problem to raise?",
+   "o": [
+    "Three DGX B200 can draw up to 42.9 kW, more than the cabinet's 30 kW, before any switches.",
+    "DGX B200 needs a liquid cooling loop, so the cabinet must be converted first.",
+    "Each server needs 10 InfiniBand links, so the cabinet runs out of switch ports.",
+    "Three servers are fewer than one scalable unit, so NVIDIA does not support them."
+   ],
+   "a": [
+    0
+   ],
+   "e": "The DGX B200 user guide gives a maximum power of 14.3 kW per system, so three can draw up to 42.9 kW. Plan the cabinet, its PDUs and the cooling for that peak, or spread the servers over more cabinets.",
+   "w": [
+    "",
+    "The DGX B200 user guide gives an airflow figure, 1,550 CFM, for cooling by air; the blocking issue here is power.",
+    "Each DGX B200 has 8 ConnectX-7 ports for the compute fabric plus 2 BlueField-3 cards; ports are a switch question, not the cabinet's limit.",
+    "A scalable unit is NVIDIA's building block for large clusters, not a minimum size for running servers."
+   ],
+   "s": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-gpu-05"
+   ]
+  },
+  {
+   "id": "ginf-gpu-06",
+   "t": "diag",
+   "topics": [
+    "diag",
+    "hardware"
+   ],
+   "roles": [
+    "solutions",
+    "support",
+    "dc-tech"
+   ],
+   "imp": {
+    "solutions": "more",
+    "support": "less",
+    "dc-tech": "less"
+   },
+   "q": "A Slurm node's GPU logged Xid 48 (a double-bit ECC error) and then Xid 63 during a job. You want the running job to finish, no new jobs to start, and then a GPU reset. Which command comes first?",
+   "o": [
+    "`scontrol update NodeName=gpu-07 State=DOWN Reason=\"Xid 48\"`",
+    "`scontrol update NodeName=gpu-07 State=DRAIN Reason=\"Xid 48\"`",
+    "`scontrol update NodeName=gpu-07 State=RESUME`",
+    "`sinfo -R`"
+   ],
+   "a": [
+    1
+   ],
+   "e": "Slurm's DRAIN means no new jobs may start on the node while existing jobs run to completion, and the node shows DRAINED once they finish. NVIDIA's triage guide says that after Xid 48 followed by Xid 63 or 64, you drain the node, wait for the work to finish and reset the GPU.",
+   "w": [
+    "DOWN stops all running and suspended jobs on the node, which kills the job you want to keep.",
+    "",
+    "RESUME returns a drained or down node to service; it does not take it out.",
+    "`sinfo -R` lists why nodes are down or drained; it changes nothing."
+   ],
+   "s": "https://slurm.schedmd.com/scontrol.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-gpu-06"
+   ]
+  },
+  {
+   "id": "ginf-windows-01",
+   "t": "itsupport",
+   "topics": [
+    "itsupport",
+    "scripts"
+   ],
+   "roles": [
+    "devops",
+    "solutions",
+    "data-ai"
+   ],
+   "imp": {
+    "devops": "more",
+    "solutions": "more",
+    "data-ai": "more"
+   },
+   "q": "From your laptop you run `Invoke-Command -ComputerName APP01 -ScriptBlock { Get-ChildItem \\\\FILES01\\reports }`. Signed in on APP01 itself, the same `Get-ChildItem` works, but through `Invoke-Command` it fails with access denied. What is the best fix?",
+   "o": [
+    "Turn on CredSSP on every server so credentials always pass on",
+    "Set resource-based Kerberos constrained delegation on FILES01 so it trusts APP01",
+    "Add APP01 to the laptop's TrustedHosts list",
+    "Raise `-ThrottleLimit` so the command gets more time"
+   ],
+   "a": [
+    1
+   ],
+   "e": "This is the second hop: the session on APP01 cannot pass your credentials on to FILES01. Resource-based Kerberos constrained delegation is set on FILES01, needs no Domain Admin, and works for a file share. Microsoft's example is `Set-ADComputer -Identity $ServerC -PrincipalsAllowedToDelegateToAccount $ServerB`, here with FILES01 as ServerC and APP01 as ServerB. Passing a credential with `$Using:cred` also works.",
+   "w": [
+    "CredSSP works, but it leaves your credentials on APP01, where they can be stolen; Microsoft keeps it for the most trusted environments.",
+    "",
+    "TrustedHosts matters when Kerberos cannot be used, such as connecting by IP address; the first hop already works here.",
+    "The throttle limit sets how many computers run at once; it has nothing to do with credentials."
+   ],
+   "s": "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ps-remoting-second-hop",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-windows-01"
+   ]
+  },
+  {
+   "id": "ginf-windows-02",
+   "t": "scripts",
+   "topics": [
+    "scripts",
+    "itsupport"
+   ],
+   "roles": [
+    "devops",
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "devops": "more",
+    "data-ai": "more",
+    "solutions": "more"
+   },
+   "q": "A script disables 300 stale accounts. It has `[CmdletBinding(SupportsShouldProcess)]` and calls `$PSCmdlet.ShouldProcess('300 accounts', 'Disable')` once, before the `foreach` loop. A colleague runs it with `-WhatIf` and sees one line. What should change?",
+   "o": [
+    "Nothing; one line is enough for a review",
+    "Replace the call with `Read-Host` asking for yes or no",
+    "Set `$WhatIfPreference = $false` at the top of the script",
+    "Call it inside the loop, with each account as the target, right before `Disable-ADAccount`"
+   ],
+   "a": [
+    3
+   ],
+   "e": "Microsoft's ShouldProcess guide says to call it inside the loop, once per item and close to the change. Then `-WhatIf` prints one `What if:` line per account, `-Confirm` asks per account, and a real run with `-Verbose` writes the same line as verbose output.",
+   "w": [
+    "A reviewer cannot see which 300 accounts would be disabled, and `-Confirm` would ask only once for all of them.",
+    "`Read-Host` breaks unattended runs and gives no `-WhatIf` or `-Confirm`.",
+    "That turns off the dry run the colleague asked for.",
+    ""
+   ],
+   "s": "https://learn.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-shouldprocess",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-windows-02"
+   ]
+  },
+  {
+   "id": "ginf-windows-03",
+   "t": "netdeep",
+   "topics": [
+    "netdeep",
+    "itsupport"
+   ],
+   "roles": [
+    "solutions",
+    "devops",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "more",
+    "support": "less"
+   },
+   "q": "After a policy update, a server's backup agent on TCP 5000 stopped answering. A local admin added an allow rule, with no effect. The rules in force are below. What explains it, and what is the fix?",
+   "x": "PS> Get-NetFirewallRule -PolicyStore ActiveStore -TracePolicyStore -Direction Inbound |\n      Where-Object DisplayName -like '*5000*' |\n      Select-Object DisplayName, Action, Enabled, PolicyStoreSourceType\n\nDisplayName              Action Enabled PolicyStoreSourceType\n-----------              ------ ------- ---------------------\nAllow backup agent 5000  Allow  True    Local\nBlock legacy ports 5000  Block  True    GroupPolicy",
+   "o": [
+    "An explicit block beats any conflicting allow, and this block comes from Group Policy, so narrow or remove it in the GPO",
+    "Move the allow rule above the block rule",
+    "Restart the firewall service so it loads the new rule",
+    "Create the same allow rule inside the GPO, so both rules come from Group Policy"
+   ],
+   "a": [
+    0
+   ],
+   "e": "Windows Firewall has no rule order. An explicit block beats a conflicting allow wherever the allow lives, and `PolicyStoreSourceType` shows the block comes from Group Policy. Change the block in the GPO, for example by scoping it so it no longer matches the backup traffic.",
+   "w": [
+    "",
+    "There is no rule order to change; Windows Firewall applies precedence, not position.",
+    "Stopping or restarting the firewall service is not a supported fix, and the active store shows the rule is already in force.",
+    "An allow rule in the GPO still loses to the explicit block."
+   ],
+   "s": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/rules",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-windows-03"
+   ]
+  },
+  {
+   "id": "ginf-windows-04",
+   "t": "itsupport",
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "devops",
+    "solutions"
+   ],
+   "imp": {
+    "devops": "more",
+    "solutions": "more"
+   },
+   "q": "A reporting service runs on three Windows Server 2022 hosts under a user account whose password has not changed in four years. The security team wants a managed account now. Which fits?",
+   "o": [
+    "A delegated managed service account (dMSA)",
+    "A standalone managed service account shared by the three hosts",
+    "A group managed service account (gMSA) that the three hosts may retrieve",
+    "A new user account with a 30-character password"
+   ],
+   "a": [
+    2
+   ],
+   "e": "A gMSA runs a service on several servers without anyone managing its password; the hosts in the allowed group retrieve it, and the domain changes it every 30 days by default. A dMSA is new in Windows Server 2025, and every machine that uses it must support dMSA, so it does not fit these hosts.",
+   "w": [
+    "dMSA arrived with Windows Server 2025, and every machine that uses the account must support it; these hosts run 2022.",
+    "A standalone managed service account is limited to one server, so three hosts cannot share it.",
+    "",
+    "A long password still has to be stored, shared and changed by people; the problem stays."
+   ],
+   "s": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/manage-group-managed-service-accounts",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-windows-04"
+   ]
+  },
+  {
+   "id": "ginf-windows-05",
+   "t": "scripts",
+   "topics": [
+    "scripts",
+    "api"
+   ],
+   "roles": [
+    "devops",
+    "solutions",
+    "data-ai"
+   ],
+   "imp": {
+    "devops": "more",
+    "solutions": "more",
+    "data-ai": "more"
+   },
+   "q": "A nightly PowerShell 7 job pulls the asset list from an inventory API that takes a bearer token. How should the job pass the token?",
+   "o": [
+    "Put the token in the script as a string, since the repository is private",
+    "Save the token in a text file next to the script and add it with `-Headers`",
+    "Call the API over http inside the company network, since that traffic is trusted",
+    "Read the token at run time from the job's secret store as a SecureString, and call `Invoke-RestMethod -Authentication Bearer -Token $token` over https"
+   ],
+   "a": [
+    3
+   ],
+   "e": "`-Authentication Bearer` with `-Token` takes a SecureString and sends the `Authorization: Bearer` header. `Invoke-RestMethod` refuses to send it over plain http unless you add `-AllowUnencryptedAuthentication`, which Microsoft does not recommend. Reading the token at run time keeps it out of the script and the repository.",
+   "w": [
+    "Anyone who can read the repository, its history or a copy of the script has the token.",
+    "A text file next to the script is the same secret on disk, readable by anyone who can read the folder.",
+    "`Invoke-RestMethod` refuses to send credentials over http unless forced, and the token would cross the network in clear.",
+    ""
+   ],
+   "s": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-restmethod?view=powershell-7.6",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-windows-05"
+   ]
+  },
+  {
+   "id": "ginf-windows-06",
+   "t": "netdeep",
+   "topics": [
+    "netdeep",
+    "itsupport"
+   ],
+   "roles": [
+    "solutions",
+    "devops",
+    "support"
+   ],
+   "imp": {
+    "solutions": "more",
+    "devops": "more",
+    "support": "less"
+   },
+   "q": "A server drops connections from a new monitoring tool. You open `%windir%\\system32\\logfiles\\firewall\\pfirewall.log` and it is empty. What next?",
+   "o": [
+    "Turn on logging of dropped packets for the active profile with `Set-NetFirewallProfile -LogBlocked True`, reproduce the failure, then read the log",
+    "Conclude that the firewall is not dropping anything",
+    "Stop the firewall service and see whether the tool connects",
+    "Search the Security log for event 4740"
+   ],
+   "a": [
+    0
+   ],
+   "e": "Windows Firewall does not log dropped packets until you turn it on. Find the active profile with `Get-NetConnectionProfile`, set `-LogBlocked True` on it, reproduce, and look for the tool's address and port. If Group Policy manages the firewall, the setting may have to come from the GPO.",
+   "w": [
+    "",
+    "An empty log means logging is off, not that nothing was dropped.",
+    "Microsoft does not support stopping the firewall service; turn off a profile for a short test if you must.",
+    "Event 4740 is an account lockout, not a firewall drop."
+   ],
+   "s": "https://learn.microsoft.com/en-us/powershell/module/netsecurity/set-netfirewallprofile",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-windows-06"
+   ]
+  },
+  {
    "id": "ginf-proxy-01",
    "t": "web",
    "topics": [
