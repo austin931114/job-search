@@ -12,7 +12,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     sub: 'Five questions an interviewer opens with, and the follow-ups that go deeper: MapReduce steps, MapReduce 1 against YARN, data locality, the shuffle, and a stuck reducer.',
     when: 'About 25 minutes, out loud',
     tag: '<span class="tag src-advice">Documented</span>',
-    sources: 9,
+    sources: 14,
     html: `
       <div class="card">
         <div class="callout">
@@ -130,7 +130,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     sub: 'RDD against DataFrame against Dataset, how Kafka keeps messages when a broker fails, and how KRaft replaced ZooKeeper and stops split brain.',
     when: 'About 20 minutes, out loud',
     tag: '<span class="tag src-advice">Documented</span>',
-    sources: 13,
+    sources: 14,
     html: `
       <div class="card">
         <div class="callout">
@@ -305,7 +305,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     sub: 'DELETE against TRUNCATE in PostgreSQL and MySQL, and primary, unique and foreign keys, with the errors and locks behind them.',
     when: 'About 15 minutes, out loud',
     tag: '<span class="tag src-advice">Documented</span>',
-    sources: 7,
+    sources: 8,
     html: `
       <div class="card">
         <div class="callout">
