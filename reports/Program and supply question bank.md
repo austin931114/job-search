@@ -64,9 +64,9 @@ Prompts can now be written faster than stories can be found. The story bank's ne
 
 | Area | Added | One line on what it does |
 |---|---|---|
-| Program guide (pm.js) | 42 headed blocks, 28 follow-up chains, 25 deepened blocks, 9 checks, 2 terms, 23 quiz items, 45 sources | Answers the change order, delay, P6, earned value and stakeholder follow-ups; the file grew from about 186 KB to 294 KB |
+| Program guide (pm.js) | 42 headed blocks, 28 follow-up chains, 15 added paragraphs, 9 check questions, 2 key terms, 23 quiz items, 45 sources | Answers the change order, delay, P6, earned value and stakeholder follow-ups; the file grew from about 186 KB to 294 KB |
 | New rounds file (pm-rounds.js) | 7 sections, 7 subjects, 17 chains, 11 quiz items, exercise pm-c01, 11 study sheet places | TPM design, cost forecasting, commissioning, technical basics, program sense, implementation and capital projects |
-| Capacity and supply guide (dc-capacity.js) | 2 sections, 10 deepened, 55 blocks, 25 chains, 37 quiz items, 4 exercises, 2 subjects | Supply chain cases, demand forecasting, safety stock, MRP, negotiation, buyer ethics and Amazon loops |
+| Capacity and supply guide (dc-capacity.js) | 2 sections, 10 deepened, 55 tagged blocks with 25 follow-up chains, 37 quiz items, 4 exercises, 2 subjects | Supply chain cases, demand forecasting, safety stock, MRP, negotiation, buyer ethics and Amazon loops |
 | Behavioral page | 21 prompts, 5 clusters, follow-ups on 45 prompts, a closed "Follow-ups to expect" list on the page | Ten top types answered, with the next questions shown before the answer is written |
 | Story bank | A "Stories still needed" section | The 13 kinds above, placed so the provenance check still passes |
 

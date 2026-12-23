@@ -14,13 +14,13 @@
 
 ## The 15-minute version (More important)
 
-- What decides this job: running a new team's on-premises AI and LLM platform on Kubernetes: clusters in development, QA and production, maintenance under change management, user onboarding and access, runbooks, CI/CD, Ansible automation (required) and alert response with other teams (as of 2026-12-23; [1]). It is the junior grade: 2+ years and $89,900 to $121,700 base plus bonus, against 8+ years for the sister Kubernetes SRE posting ([1], [3]).
+- What decides this job: running a new team's on-premises AI and LLM platform on Kubernetes: clusters in development, QA and production, maintenance under change management, user onboarding and access, runbooks, CI/CD, Ansible automation (required) and alert response with other teams (as of 2026-12-23; [1]). The bar is lower than the sister Kubernetes SRE posting's: 2+ years and $89,900 to $121,700 base plus bonus, against 8+ years ([1], [3]).
 - No SRE report exists, so every step is borrowed from other Verisign roles [candidate reports only]. Ask the recruiter for this team's rounds; one report says the process differs by department ([23]).
 - The one exercise to practice: the DNS chain. A Software Engineer II candidate on Verisign's DNS and Security Platform team was taken past DNS basics into zone transfers, DNSSEC, key rotation and caching behavior [candidate reports only; [18]]. Practice it out loud: how a resolver finds an answer; what a zone transfer does and who may ask for one; a signed name returns SERVFAIL, so is it a signing fault or a resolver fault; what a key rollover changes and what breaks if a resolver misses it; how TTLs and negative caching keep a fix from showing [inferred from JD].
 - Ansible: required ([1]) and not on your CV ([2]). Before the screen, write a playbook that sets up a RHEL node (users, packages, a systemd service, an SELinux context), run it in check mode, then twice to show the second run changes nothing. Answer: "Not at work yet. I ran Kubernetes with Helm at Volvo Cars and wrote Terraform on Azure, and I built this playbook to learn Ansible."
 - No citizenship, clearance or export-control wording appears in any of Verisign's 19 postings; checks come after an offer: references, criminal record and other background checks, and a credit check where the role needs it (as of 2026-12-23; [6], [7]).
 - Hybrid in Reston: the form requires living within 70 driving miles (as of 2026-12-23; [1]), and the 10-K says most staff are in the office at least two days a week (as of 2026-02-05; [10]). On-call: both Kubernetes SRE postings (Reston and Switzerland) name a 24x7 tier 2/3 rotation; this one names only alert response (as of 2026-12-23; [1], [3], [4]). Ask.
-- Timed coding: no reports either way for SRE; software, intern and campus loops from 2024 to 2026 used easy to medium LeetCode-style problems ([19] to [21]) [candidate reports only]. Do one light session.
+- Timed coding: no reports either way for SRE; software, intern and campus loops from 2024 to 2026 used easy to medium LeetCode-style problems ([20], [21]) [candidate reports only]. Do one light session.
 
 ## Interview steps, in order (More important)
 
@@ -57,21 +57,21 @@ Typical: 3 to 5 conversations over about 3.5 weeks to 2 months for experienced h
 - Timed algorithm test: no reports either way for SRE. Software and intern loops: an easy round, then an easy to medium round (2024; [20]); a Java question, then an easy to medium problem (intern, 2025; [21]); Codility, three problems in 90 minutes (2015, older; [26]) (format only) [candidate reports only]. The posting desires Python or Bash ([1]).
 
 ### Director (Less important)
-- Reported: the July 2025 software loop and the about-2016 loop ended with a director, mixing technical and behavioral questions ([19], [22]) [candidate reports only]. A 2021 Blind thread is titled as a system design final (role not shown; [25]). Follow-up depth: not reported.
+- Reported: the July 2025 software loop and the about-2016 loop ended with a director; the older one mixed technical and behavioral questions ([19], [22]) [candidate reports only]. A 2021 Blind thread is titled as a system design final (role not shown; [25]). Follow-up depth: not reported.
 - Prepare: ownership and judgment stories, and a light design question, such as rolling a change across a fleet.
 
 ## Values and the behavioral round (Less important)
 
 - Four values on the mission page (checked 2026-12-23; [8]): stewards of the internet and of the company; passion for technology and continuous improvement; respect and integrity; responsibility and a higher standard. The posting calls the role hands-on platform operations built on dependable execution, automation and continuous improvement ([1]).
-- How it is scored: not published; director rounds mix behavioral and technical questions ([19], [22]) [candidate reports only].
+- How it is scored: not published; an older director round mixed behavioral and technical questions ([22]) [candidate reports only].
 - Story map: Stewardship and responsibility, a change you rolled back or a mistake you owned (the story bank still needs an own-mistake story; [29]); Improvement, [Automation] Validation automation at Stampin' Up!; Integrity, saying plainly that Ansible is new and showing the playbook; Higher standard, [Data Accuracy] Lost rows in the Proptimal extraction pipeline (checked against the source count, 40 rows read to all 301).
 - Mood: 2025 employee reviews complain about leadership and morale ([27]); Blind rates Verisign 3.7 of 5 (as of 2026-12-23; [25]). Expect "why Verisign"; mission and stability (average tenure about 11 years, as of 2026-02-05; [10]) are honest answers.
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: .com and .net registry services, sold through registrars; it is the Root Zone Maintainer under an ICANN agreement that runs to 2032, and operates the A and J root servers, 2 of the 13 letters (as of 2026-02-05; [10], [13]); the 13 letters run 2,060 instances worldwide (as of 2026-12-23; [16]). Verisign is the root zone signing key (ZSK) operator and ICANN the key signing key (KSK) operator ([14]); the new root KSK, KSK-2024, began signing on 2026-10-11, and ICANN reported the rollover completed as planned (as of 2026-10-15; [15]).
+- (More important) What it sells: .com and .net registry services, sold through registrars; it is the Root Zone Maintainer under an ICANN agreement that runs to 2032, and operates two of the 13 root server letters, A and J (as of 2026-02-05; [10], [13], [16]); the 13 letters run 2,060 instances worldwide (as of 2026-12-23; [16]). Verisign is the root zone signing key (ZSK) operator and ICANN the key signing key (KSK) operator (practice statement of July 2024; [14]); the new root KSK, KSK-2024, began signing on 2026-10-11, and ICANN reported the rollover completed as planned (as of 2026-10-15; [15]).
 - (More important) The team: new; it establishes and operates the company's on-premises AI and LLM platform on Kubernetes, giving engineers secure AI tooling, and works with infrastructure, security and engineering teams; size and manager not stated (as of 2026-12-23; [1]).
-- (More important) Numbers: Q3 2026 revenue $443.0 million, up 5.7%; 182.5 million .com and .net names, up 6.1%; a record 13.1 million new registrations (as of 2026-10-22; [11]). 2026 guidance for domain growth rose from 1.5% to 3.5% in February to 6.5% to 7.0% in October, and the company credits AI website tools (as of 2026-10-23; [17]). Full year 2025: revenue $1.66 billion, net income $826 million ([12]).
+- (More important) Numbers: Q3 2026 revenue $443.0 million, up 5.7%; 182.5 million .com and .net names, up 6.1%; 13.1 million new registrations in the quarter (as of 2026-10-22; [11]). 2026 guidance for domain growth rose from 1.5% to 3.5% in February to 6.5% to 7.0% in October, and the company credits AI website tools (as of 2026-10-23; [2], [17]). Full year 2025: revenue $1.66 billion, net income $826 million (as of 2026-02-05; [12]).
 - Leader: Jim Bidzos, Executive Chairman, President and CEO (as of 2026-02-05; [10]).
 - People: 928 employees at the end of 2025, about 93% in the US ([10]). No layoffs found (as of 2026-12-23; [2], [25]).
 - AI in the 10-K: AI sharpens attacks and DDoS, and AI compute raises costs ([10]); an on-premises platform fits that view [inference].
@@ -85,7 +85,7 @@ Typical: 3 to 5 conversations over about 3.5 weeks to 2 months for experienced h
 4. This is a new team. What must the platform deliver in its first six months, who are its first users, and how will you know it works? [1] [inferred from JD]
 5. Where does Ansible sit next to GitOps here (node builds, GPU drivers, RHEL settings), and how much is expected on day one? [1], [3]
 
-Spare: what data may go into the platform, and how are models and containers vetted before they run? [10]
+Spare: what data may go into the platform, and how are models vetted before they run? [10]
 
 ## Site topics to study for this job (More important)
 
@@ -114,7 +114,7 @@ Missing from the site:
 
 - RHEL administration: report 039 found Linux only as listed skills and Kubernetes work ([2]). Practice on a RHEL-compatible machine: `systemctl`, `journalctl`, `dnf`, SELinux contexts.
 - GPUs and model serving: your self-hosted Qwen work shows you have served models; say how you would expect GPUs to reach pods (a device plugin) and admit what you have not run.
-- Change management: not in your CV. Describe a change you would plan: ticket, window, rollback plan, check after.
+- Change management: without a change-window story, describe how you would plan one: ticket, window, rollback plan, check after.
 
 ## Sources (Can skip)
 
