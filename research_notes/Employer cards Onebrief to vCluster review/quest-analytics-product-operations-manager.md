@@ -17,7 +17,7 @@ Method note: Glassdoor pages were first read directly on 2026-12-23. After the c
 | 6 | Cameras on in all virtual interviews; AI-generated interview summaries; people decide | [1] | right | quotes paraphrased |
 | 7 | PDLC duties, planning, portfolio reviews, metrics, AI automation, no needless process | [1] | right | quotes paraphrased |
 | 8 | 90% of U.S. health plans use its tools, including the eight largest | [1] | right | paraphrased |
-| 9 | Application row: work authorization "(citizen or green card)", healthcare asked twice | [21] | right, but breaks the public repository rule | now "work authorization" only; the health-insurance, software-company and salary questions added (no answers given) |
+| 9 | Application row: work authorization with the statuses the form accepts spelled out; healthcare asked twice | [21] | right, but breaks the public repository rule | now "work authorization" only; the health-insurance, software-company and salary questions added (no answers given) |
 | 10 | Fraud warning: website, @questanalytics.com email, verified social accounts | [1] | right | none |
 | 11 | CMS renewed the contract for five years on 2025-12-02; since 2007; 7K+ networks; 150B+ records a month | [8] | right | none |
 | 12 | New CPO appointed 2026-05-12 for the product portfolio and AI-powered solutions | [9] | right | name kept out |
@@ -42,7 +42,7 @@ Method note: Glassdoor pages were first read directly on 2026-12-23. After the c
 | 31 | Legitimacy High Confidence | report 200, section G | right | none |
 | 32 | Tracker #200, 3.4, Applied 2026-12-23 | [3] | right | none |
 
-Public repository fixes: the application row no longer says "(citizen or green card)"; `quest-analytics.md` no longer says the form accepts U.S. citizenship or a green card (it now says the form asks about work authorization); the salary figure the form took is referred to "check the tracker note"; the CPO is not named; quotes cut to one per source in the card and notes. Report 200 (off-limits to reviewers) still shows the owner's work authorization answer, status line and salary.
+Public repository fixes: the application row and `quest-analytics.md` no longer spell out which statuses the form accepts; both now say only that the form asks about work authorization; the salary figure the form took is referred to "check the tracker note"; the CPO is not named; quotes cut to one per source in the card and notes. Report 200 (off-limits to reviewers) still contains owner form answers, including a salary figure; left for the owner.
 Study list fixes: added `hire-pay` as More important (pay not posted, the form took a figure), linked by its title in the 15-minute version; the notes' study list gained `ind-health`, `hire-pay` and `ai-biz` to match the card; the checker finds every subject id and sheet id.
 Length: 2998 words before Sources (was 3013); 15-minute version 535 words (was 452).
 Left open: all 18 Quest reviews are labeled not re-read; the 2025 buyer is still unknown; the CMS guidance and HSD reference files for contract years 2026 and 2027 were not read; which interview steps are in person is not stated.

@@ -25,40 +25,40 @@
 
 ## Interview steps, in order (More important)
 
-Intel for this title is absent; Solutions Engineer and Partner Manager loops are used as stand-ins and labeled. The posting's order is Life Story, then "an online assessment, followed by a craft assessment", then craft interviews (read 2026-12-23; [1]); a January 2026 New York report put the assessment first [candidate reports only] ([12]). Shopify's careers FAQ and candidate guide describe no steps (read 2026-12-23; [4] [5]). Ask the recruiter for this seat's order.
+No report covers this title; Solutions Engineer and Partner Manager loops are labeled stand-ins. The posting's order is Life Story, an online assessment, a craft assessment, then craft interviews (read 2026-12-23; [1]); a January 2026 New York report put the assessment first [candidate reports only] ([12]). Shopify's candidate guide describes no steps, and its careers FAQ now redirects to the careers home page (read 2026-12-23; [4] [5]). Ask the recruiter for this seat's order.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Read the culture guide | "Are you ready?" asks you to read it before booking the Life Story, and to opt out if the culture does not suit you | None | Fit, by self-selection | [2] employer page |
+| 1 | Read the culture guide | The guide asks you to read it before booking the Life Story, and to opt out if the culture does not suit you | None | Fit, by self-selection | [2] |
 | 2 | Recruiter screen | Not described by Shopify; stand-in loops start with one | Recruiter | Why Shopify, background | [11] [14] [candidate reports only, stand-in] |
 | 3 | Online assessment | Cognitive test, often with a personality test; Criteria Corp named once; length not reported | None | Reasoning under time pressure, work style | [1]; [12] [13] [candidate reports only] |
 | 4 | Life Story | About 1 hour (2022 article, older), 60 to 75 minutes (a search excerpt of the careers FAQ) or 30 minutes (a 2026 report) | Recruiter or HR | The themes of your career: problems solved, challenges, decisions, lessons | [1] [5] [6]; [12] [15] [candidate reports only] |
 | 5 | Craft assessment | Not described | Not reported | Not reported | [1] |
-| 6 | Craft interviews | "Depending on the role": deep dives on past projects, a design critique, exploring a dataset using SQL, or solving a problem with an interviewer | Interviewers | Craft skill | [1] |
+| 6 | Craft interviews | Depending on the role: deep dives on past projects, a design critique, exploring a dataset using SQL, or solving a problem with an interviewer | Interviewers | Craft skill | [1] |
 | 7 | Hiring manager and a case or demo (stand-in) | Solutions Engineer loops: a hiring manager 1:1, then a final case study or a panel demo for a mock business | Hiring manager, panel | Platform limits, large integrations, ecommerce sense | [11] [candidate reports only, stand-in] |
 
-Typical: 4 to 6 steps. Time to offer: single reviews report about 2 to 4 weeks; one prep site says 3 to 4 months from application to decision (search summary, read 2026-12-23; [21]) [candidate reports only for the reviews].
+Typical: 4 to 6 steps. Time to offer: single reviews report about 2 to 4 weeks [candidate reports only]; a prep site says several weeks, with some reports of 3 to 4 months (read 2026-12-23; [21]).
 
 ## What each round tests, and how to prepare (More important)
 
 ### Online assessment (More important)
-- What it is: 2025 and 2026 reports describe a cognitive test, often with a personality test: before the Life Story (Toronto, 2026), first in the process, before the recruiter screen (New York, January 2026), or like an IQ test (London, 2025); one names a "Criteria Corp assessment" [candidate reports only] ([12] [13]). Engineering posts on 1point3acres say their test mixed coding with IQ-type questions [candidate reports only] ([15]). Format only; no test items are recorded here.
-- Length and pass mark: not reported. Whether Shopify still uses Criteria in 2026: not confirmed by Shopify, whose pages describe no test (read 2026-12-23; [1] [4] [5]).
+- What it is: 2025 and 2026 reports describe a cognitive test, often with a personality test, before the Life Story (Toronto, 2026), before the recruiter screen (New York, January 2026) or like an IQ test (London, 2025); one names Criteria Corp; engineering posts add coding [candidate reports only] ([12] [13] [15]). Format only; no test items are recorded here.
+- Length and pass mark: not reported; Shopify's pages name no vendor (read 2026-12-23; [1] [4]).
 - Prepare: one timed practice set of verbal, number and logic items, and answer a personality test honestly and consistently (site topics `oa-speed` and `oa-self`).
 
 ### Life Story (More important)
-- What they probe: "how we understand the themes of your career journey so far": problems solved, challenges, decisions and lessons (read 2026-12-23; [1]). Engineering posts say a recruiter or HR runs it and asks why Shopify, career goals and projects (2025 to 2026; [15]) [candidate reports only]. One 2026 candidate called it a 30-minute behavioral interview ([12]) [candidate reports only].
-- Follow-up depth (1 report, 2021, older): interviewers walk through each job (what drew you, what you did, whose idea the solution was) and look for self-awareness and intentional choices; one commenter was pressed hard on background details and rejected [candidate reports only] (older source, 2021, used because the Life Story still exists in the 2026 posting; [16]).
+- What they probe: the themes of your career so far: problems solved, challenges, decisions and lessons (read 2026-12-23; [1]). Engineering posts say a recruiter or HR asks why Shopify, career goals and projects (2025 to 2026; [15]); one 2026 candidate called it a 30-minute behavioral interview ([12]) [candidate reports only].
+- Follow-up depth (2021, older; not re-read: blocked): interviewers walk through each job (what drew you, what you did, whose idea the solution was) and look for self-awareness and intentional choices [candidate reports only] ([16]).
 - Likely: why Shopify; why partner work after engineering roles; what you learned from each move [inferred from JD].
-- Your angle: give a reason for every career move, and tie each to a problem you chose to solve. Older lists of Life Story "traits" seen in search summaries are not on Shopify's current pages, so this card does not use them.
+- Your angle: give a reason for every career move, tied to a problem you chose to solve.
 
 ### Craft assessment and craft interviews (More important)
-- What they probe: deep dives on past projects, a design critique, exploring a dataset using SQL, or solving a problem with an interviewer (read 2026-12-23; [1]). The posting asks for "Deep expertise in web technologies, APIs, integrations, and data flows, with strong command of Shopify architecture, scalability, and security", and for someone who "Designs and validates complex architectures" (as of 2026-12-17; [27]).
-- Reported, stand-in (Solutions Engineer, 2022 to 2024): "How do you handle conversations around platform limitations?"; "What performance issues have you seen with large-scale integrations", and how you solved them; your experience using Shopify and any entrepreneurial experience; one thing you achieved in your last role. One candidate was rejected for "lack of ecommerce experience". Follow-ups: not reported [candidate reports only] ([11]).
+- What they probe: deep dives on past projects, a design critique, exploring a dataset using SQL, or solving a problem with an interviewer (read 2026-12-23; [1]). The posting wants deep expertise in web technologies, APIs, integrations and data flows, command of Shopify's architecture, and someone who designs and validates complex architectures ([1]).
+- Reported, stand-in (Solutions Engineer, 2022 to 2024): how you handle conversations about platform limitations; performance issues you have seen with large-scale integrations, and how you solved them; your Shopify and entrepreneurial experience; one thing you achieved in your last role. One candidate was rejected for lack of ecommerce experience. Follow-ups: not reported [candidate reports only] ([11]).
 - Likely: walk through an international order from the shopper clicking Buy to the tax being remitted; a Merchant of Record partner wants to take over pricing and duties, so which parts of Shopify would they touch and what would you check first; advising another company's engineers on an integration you did not own [inferred from JD].
 - A likely follow-up chain for the cross-border question, not reported: where duties are calculated and shown; what happens on a refund or an edited order; which side holds the tax liability; how you would test it before launch [inferred from JD].
 - Your angle: the SQL option is your strongest ground. For the design critique, review a partner's integration design out loud: what it depends on, where it fails, what you would change and why. Use the Proptimal extraction pipeline ([Data Accuracy]: 40 rows to all 301) for "a data flow you fixed".
-- AI tools: Shopify publishes no candidate rule. Engineering posts say AI tools such as Cursor were allowed in pair programming and that interviewers checked whether you understood and verified the AI's code (2025 to 2026; [15]) [candidate reports only]. Nothing confirms that for this role, so ask before the craft assessment.
+- AI tools: Shopify publishes no candidate rule. Engineering posts say AI tools such as Cursor were allowed in pair programming if you understood and checked the code (2025 to 2026; [15]) [candidate reports only]; ask before the craft assessment.
 
 ### Partnerships-side conversations (Less important)
 - Reported, nearby Partner Manager loops (2 reports, April and October 2025, both without offers): why you want to work at Shopify; your current role's duties; no case study described. Follow-ups: not reported [candidate reports only] ([14]).
@@ -66,9 +66,9 @@ Typical: 4 to 6 steps. Time to offer: single reviews report about 2 to 4 weeks; 
 
 ## Values and the behavioral round (More important)
 
-- Shopify publishes no single named values list. Its "Are you ready?" guide has headings such as "Great products come from great craftsmanship.", "To grow entrepreneurship, you have to decrease friction." and "Reflexive AI usage is now a baseline expectation at Shopify.", and says employees must "re-qualify for our jobs every year" (read 2026-12-23; [2]).
+- Shopify publishes no single named values list. Its candidate guide has sections on craftsmanship, decreasing friction for entrepreneurs and reflexive AI use, and says everyone must re-qualify for their job every year (read 2026-12-23; [2]).
 - CEO Tobi Lütke's March 2025 memo, reproduced on Shopify's AI usage page, says AI usage questions go into performance and peer reviews and that teams must show why AI cannot do the work before asking for more headcount (read 2026-12-23; [3]); it became public in April 2025 (as of 2025-04-08; [19] [20]).
-- The posting: "You build with AI: hands-on experience using, building, and shipping with AI tools and models", and "High learning aptitude" (as of 2026-12-17; [27]).
+- The posting asks for hands-on experience building and shipping with AI tools and models, and a high learning aptitude ([1]).
 - The Life Story is the behavioral round; no rubric is published (read 2026-12-23; [1] [2]).
 
 Stories to have ready:
@@ -80,12 +80,11 @@ Stories to have ready:
 
 ## Company facts (Less important; the first three bullets More important)
 
-- The team: Partnerships "builds the ecosystem our merchants count on"; the posting allows up to 20% travel, which "may include international travel", and says "This is not a true project management role" (as of 2026-12-17; [27]). Shopify cut jobs in Partnerships in January 2026 and gave BetaKit no number, linking the change to agentic commerce (as of 2026-01-22; [17]); The Logic reported at least 53 cuts, an estimated close to 100 of a little over 300 (via report 024, not re-read; [18] [25]).
-- Cross-border and tax on Shopify: Winter '26 added Enhanced Managed Markets (US only), Shop Pay in every market with Global-e handling international orders, recalculated duties and taxes on edited orders, and DDP and DDU shipping labels (delivered duty paid: the seller pays duties; delivered duty unpaid: the buyer does) in some countries (read 2026-12-23; [7]). Fall '26 added duty-inclusive international prices and Shopify Tax remitting US sales tax for new merchants, and ended new script tags (as of 2026-10-28; [8] [9]). Ask where third-party partners fit now.
+- The team: Partnerships builds the partner ecosystem merchants rely on, and the posting says this is not a true project management role ([1]). Shopify cut jobs in Partnerships in January 2026 without giving BetaKit a number, as it refocused the division on agentic commerce (as of 2026-01-22; [17]); The Logic reported at least 53 cuts, an estimated close to 100 of a little over 300 (via report 024, not re-read; [18] [25]).
+- Cross-border and tax on Shopify: Winter '26 added Enhanced Managed Markets (US only), Shop Pay in every market with Global-e handling international orders, duties and taxes recalculated on edited unfulfilled orders, and DDP and DDU labels (delivered duty paid: the seller pays duties; unpaid: the buyer does) in the US and Canada (read 2026-12-23; [7]). Fall '26 added duty-inclusive international prices, Shopify Tax remitting US sales tax for new merchants, and an end to new script tags (as of 2026-10-28; [8] [9]).
 - Results: Q3 2026 revenue $3,742 million, up 32%; GMV $119,145 million, up 29%; free cash flow $816 million, a 22% margin (as of 2026-11-03; [10]). Merchants sold $18.1 billion over Black Friday and Cyber Monday 2026, up 24% (as of 2026-12-01; [9]).
 - Agentic commerce: Agentic Storefronts selling in ChatGPT, Copilot and Perplexity, the Catalog API and Checkout MCP (Winter '26; [7]); the Universal Commerce Protocol and selling in Google AI Mode and the Gemini app (Fall '26; [8]).
 - Partners: Shopify paid partners over $1 billion in 2025 (as of 2026-01-22; [17]); from Fall '26, partners earn on subscription revenue and online GMV for businesses they bring, for four years ([8]).
-- Pay: not posted; "Mastery-matched compensation" and Flex Comp, a chosen mix of cash, RSUs and options (as of 2026-12-17; [1] [27]).
 
 ## Five questions to ask (More important)
 
