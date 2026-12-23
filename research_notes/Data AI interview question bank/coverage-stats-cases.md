@@ -378,8 +378,8 @@ How this pass was scored:
 | ST-018 | Missing | Covered | analytics#st-bayes (one and two re-rolls), analytics#p17 |
 | ST-019 | Missing | Shallow | analytics#c-ev |
 | ST-020 | Shallow | Covered | analytics#st-regression (its opening question, with R-squared) |
-| ST-022 | Shallow | Covered | analytics#st-tests, analytics#st-regression, analytics#st-logistic |
-| ST-023 | Shallow | Covered | analytics#st-regression, analytics#st-causal, the analytics guide's answer steps |
+| ST-022 | Shallow | Covered | analytics#st-tests, analytics#st-regression (and, since the review of 2026-12-23, its follow-up on planning a flight delay analysis), analytics#st-logistic |
+| ST-023 | Shallow | Covered | analytics#st-regression (its follow-up on planning a flight delay analysis that ends in a recommendation, added in the review of 2026-12-23), analytics#st-causal, the analytics guide's answer steps |
 | ST-024 | Shallow | Covered | analytics#st-logistic (checks on unseen data), analytics#rd-capone (what is wrong with a model) |
 | ST-025 | Shallow | Covered | analytics#st-logistic, analytics#c-card (default chance of a new segment) |
 | ST-026 | Shallow | Covered | analytics#st-regression (ranking features) |

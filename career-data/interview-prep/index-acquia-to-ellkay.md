@@ -103,12 +103,20 @@ Each card ends its site topics with a "Missing from the site" list. These gaps c
 ## Changes found since the evaluations (Less important)
 
 These turned up while the cards were made. The tracker and the reports belong to the job search session, so nothing there was changed.
-- Coinbase, Data Analytics Engineer (row 51): the posting returned 404 on 2026-12-23, so it looks closed.
-- Coinbase: the December 2026 postings set a limit of 3 applications in 6 months. A 2025 posting allowed 4 in any 30 days.
-- Dune (row 59): the free plan became a 14-day trial on 2026-09-10, and later trials ask for a card, so report 059's advice to practice in the free query editor is out of date. This comes from a summary of Dune's changelog, so confirm it on the page.
-- Dataiku (row 4): a Sales Engineer II (East) posting opened the same day as this job and was gone by 2026-12-16.
-- CoreSite (row 1): in a Glassdoor reply from about June 2026, CoreSite said it had switched applicant tracking systems the month before and some steps had slowed.
-- Cordance (rows 174 and 195): both jobs appear to serve Aldrich Web Solutions, a business unit of Cordance, and both applications went in on 2026-12-23. That reaches the limit of 2 applications to one employer in 30 days.
+- Coinbase, Data Analytics Engineer (row 51): the posting returned 404 on 2026-12-23, so it looks closed. Checked again in review at about 16:10 that day: Greenhouse's job page redirects with an error, and the role is not among the 216 jobs listed.
+- Coinbase: the December 2026 postings set a limit of 3 applications in 6 months. A 2025 posting allowed 4 in any 30 days. Confirmed in review: all 216 open postings say at most 3 in 6 months, and the 2025 posting was job P74526 (posted 2025-11-14).
+- Dune (row 59): the free plan became a 14-day trial on 2026-09-10, and later trials ask for a card, so report 059's advice to practice in the free query editor is out of date. Confirmed in review on the changelog itself (https://dune.com/docs/changelog.md, read 2026-12-23): since October 2026 a trial starts only with a card, and since November 2026 it lasts 7 days with a hold for the plan amount. Creating any account is the owner's step.
+- Dataiku (row 4): a Sales Engineer II (East) posting opened the same day as this job and was gone by 2026-12-16. Confirmed in review: that job (6275321004) returned 404 on 2026-12-23, and this one (6275323004) is still open with the same text and pay, so the tracker note asking which of the two fits is out of date.
+- CoreSite (row 1): in a Glassdoor reply from about July 2026, CoreSite said it had switched applicant tracking systems the month before and some steps had slowed. Corrected on 2026-12-23 (review): the reply answers a Procurement Manager review dated 2026-06-11 and was posted about a month later (search summary), so it is from about July, not June.
+- Cordance (rows 174 and 195): both jobs appear to serve Aldrich Web Solutions, a business unit of Cordance, and both applications went in on 2026-12-23. That reaches the limit of 2 applications to one employer in 30 days, so no other Cordance job before 2027-01-22 without the owner's yes. Confirmed in review: the link to Aldrich comes from the Greenhouse department names (Customer Support - Aldrich, Customer Success - Aldrich) and Aldrich's own footer, not from the posting texts.
+- Found in review: four more employers are at the same limit. Affirm (rows 87 and 147), Alarm.com (rows 69 and 110) and BJAK (rows 62 and 76) until 2027-01-21, and Coinbase (rows 51 and 138) until 2027-01-17, where Coinbase's own limit of 3 in 6 months also applies. For Amazon Web Services the owner approved going over the limit (tracker row 118).
+- Capital One (row 42), found in review: the job was reposted on 2026-12-21, and Workday's public job data gives an end date of 2026-12-26. The tracker says posted 2026-12-17 and office days unstated; Capital One's FAQ and hybrid page give three office days a week.
+- Comcast (row 5), found in review: Workday's public job data gives an end date of 2027-01-15.
+- BJAK (rows 62 and 76), found in review: BJAK's own pages now say more than 9 million users; the cards and reports used Bloomberg's 7 million of 2025-12-16.
+- American Forests (row 88), found in review: ADP showed 263 applicants on 2026-12-23, up from 191, and its internal job class says Senior Manager, though the title, the years asked and the pay are mid level.
+- Chainguard (row 36), found in review: the board fell from 97 jobs (2026-12-18) to 87 (2026-12-23), and the Senior Technical Support Engineer, AMER - East posting is gone.
+- Canvas Medical (row 101), found in review: an earlier listing of the same title closed (Upfront, posted 6+ months ago).
+- Beam (row 139), found in review: Glassdoor's "Beam (UK)" page is this Beam, so its London Customer Success Manager report counts.
 
 ## What the second pass changed (Can skip)
 

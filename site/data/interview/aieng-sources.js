@@ -189,10 +189,11 @@ window.INTERVIEW = window.INTERVIEW || {};
       gsm1k: { g: PAPER, t: "Zhang and others: a careful examination of LLM performance on grade school arithmetic, GSM1k (2024)", u: AX + "2405.00332" },
       // ---------------------------------------------------------------- laws, rules and frameworks
       nist_rmf: { g: LAW, t: "NIST AI Risk Management Framework 1.0 (January 2023, PDF)", u: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" },
-      nist_page: { g: LAW, t: "NIST: the risk management framework page, with the draft update of 2026-12-09", u: "https://www.nist.gov/itl/ai-risk-management-framework" },
+      nist_page: { g: LAW, t: "NIST: the SI Risk Management Framework page, with the draft SI RMF 2.0 of 2026-12-09", u: "https://www.nist.gov/itl/ai-risk-management-framework" },
       nist_genai: { g: LAW, t: "NIST AI 600-1: the generative AI profile (July 2024)", u: "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" },
       nyc_aedt: { g: LAW, t: "New York City: automated employment decision tools (Local Law 144)", u: "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page" },
-      cfr1607: { g: LAW, t: "29 CFR 1607.4: the four-fifths rule for adverse impact", u: "https://www.law.cornell.edu/cfr/text/29/1607.4" }
+      cfr1607: { g: LAW, t: "29 CFR 1607.4: the four-fifths rule for adverse impact", u: "https://www.law.cornell.edu/cfr/text/29/1607.4" },
+      eeoc_ugesp: { g: LAW, t: "EEOC: final rule rescinding the selection standards of the Uniform Guidelines, approved 2026-12-08", u: "https://www.eeoc.gov/newsroom/eeoc-approves-final-rule-rescinding-uniform-guidelines-employee-selection-procedures" }
     }
   };
 })();

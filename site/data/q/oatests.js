@@ -1693,7 +1693,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    2
   ],
-  "e": "In Excel simulations such as Kenexa Prove It, now delivered through SHL, a task counts only if it is done correctly, and partial work scores nothing. Do exactly what the wording asks, here a formula such as `=B2+C2` or `=SUM(B2:C2)`. Most keyboard shortcuts work and are not penalized, so use the fastest method you know, but avoid trial and error inside the simulation.",
+  "e": "In Excel simulations such as the Kenexa Excel tests that SHL now delivers, a task counts only if it is done correctly, and partial work scores nothing. Do exactly what the wording asks, here a formula such as `=B2+C2` or `=SUM(B2:C2)`. Most keyboard shortcuts work and are not penalized, so use the fastest method you know, but avoid trial and error inside the simulation.",
   "w": [
    "The task asked for a formula. A typed value does not do what it asked.",
    "Partial work scores nothing in a simulation.",
