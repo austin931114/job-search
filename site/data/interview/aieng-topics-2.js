@@ -334,7 +334,7 @@
       },
       more: [
         "Keep prompts in version control next to the test set, so every change is reviewed and can be rolled back.",
-        "A model upgrade is a change too. OpenAI notes that outputs can change when you update a prompt or switch model snapshots [[o_optim]].",
+        "A model upgrade is a change too. OpenAI notes that outputs can change when you update a prompt or move to a newer dated version of the model [[o_optim]].",
         "Track cost and latency per case as well. A prompt that passes but doubles the tokens is still a regression [[a_evals]]."
       ],
       breaks: [

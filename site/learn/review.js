@@ -1,0 +1,197 @@
+// Review rules for the answer log, shared by the pages and by the voice quiz (.claude/skills/voice-quiz/quiz.mjs).
+// A question's state comes from its recorded answers alone. Prep.answers() gives the server log of every device plus
+// this browser's unsent answers, so the laptop, the iPad and the voice quiz can agree on what is missed, due or
+// mastered. Nothing here touches the page, the storage or the network.
+//
+// Two schedules.
+//   days   The rules of study.html (README, "Study next"): the last answer wrong, or right with "I'm guessing", is a
+//          miss; mastered after right answers on 2 different days; due again 1, 3 and 7 days after the 1st, 2nd and
+//          3rd day with a right answer. SETTINGS.days must stay equal to SETTINGS in study.html.
+//   short  For an interview less than 48 hours away, when those waits never come due before it. A missed question
+//          comes back 10 minutes after the miss, then 1 hour and 4 hours after each right answer, until it has been
+//          answered right 3 times in a row. A question right the first time comes back once, 4 hours later. In the
+//          last 3 hours before the interview, every question missed in those 48 hours comes back once more.
+//          The end-of-session repeat of a miss counts here, because it comes some minutes later and is real recall.
+// The numbers are design choices taken from research, not fitted to this learner. research/54-learning-skills-
+// 2026-12-23.md gives the sources: tests with feedback beat rereading, relearning until 3 right recalls, and a gap
+// between sessions of roughly a tenth to a fifth of the time left before the test.
+//
+// In a page: <script src="learn/review.js"></script>, then
+//   Prep.answers(function (log) { var st = Learn.states(log, { ids: byId, interviewAt: when }); ... });
+// In Node: const Learn = require('<repo>/site/learn/review.js').
+(function (root, make) {
+  var api = make();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Learn = api;
+})(typeof window !== 'undefined' ? window : this, function () {
+  'use strict';
+  var MIN = 60 * 1000, HOUR = 60 * MIN, DAY = 24 * HOUR;
+
+  var SETTINGS = {
+    days: { masteryDays: 2, schedule: [1, 3, 7] },
+    short: { windowHours: 48, missSteps: [10, 60, 240], target: 3, recheck: 240, finalHours: 3 }
+  };
+  var LABELS = {
+    'days.masteryDays': 'Mastered means right, without "I\'m guessing", on this many different days',
+    'days.schedule': 'Days until a question is due again, after the 1st, 2nd and 3rd day it was answered right',
+    'short.windowHours': 'Hours before the interview when the short schedule takes over',
+    'short.missSteps': 'Minutes until a missed question comes back, after 0, 1 and 2 right answers since the miss',
+    'short.target': 'Right answers in a row that end the short schedule for a missed question',
+    'short.recheck': 'Minutes until a question answered right the first time comes back once',
+    'short.finalHours': 'Hours before the interview when everything missed in the window comes back once more'
+  };
+
+  function time(v) { return typeof v === 'number' ? v : new Date(v).getTime(); }
+  function dayKey(ms) {
+    var d = new Date(ms);
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function dayStart(ms) { var d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  // A right answer with "I'm guessing" ticked, or marked as a guess by voice, counts as a miss.
+  function isMiss(e) { return !e.ok || !!e.guess || e.conf === 'guess'; }
+  // ids may be an array of ids, an object keyed by id (such as a page's byId), or left out for every id in the log.
+  function toSet(ids) {
+    if (!ids) return null;
+    if (!Array.isArray(ids)) return ids;
+    var o = {}; ids.forEach(function (id) { o[id] = true; }); return o;
+  }
+
+  // group(log, ids): quiz answers by question id, oldest first. Answers of other kinds are left out.
+  function group(log, ids) {
+    var known = toSet(ids), by = {};
+    (log || []).forEach(function (e) {
+      if (!e || e.kind !== 'quiz' || !e.id || !e.at) return;
+      if (known && !known[e.id]) return;
+      (by[e.id] = by[e.id] || []).push(e);
+    });
+    Object.keys(by).forEach(function (id) { by[id].sort(function (a, b) { return time(a.at) - time(b.at); }); });
+    return by;
+  }
+
+  // shortState(es, now, interviewAt): the short schedule of one question, from all its answers (repeats included).
+  function shortState(es, now, at) {
+    var C = SETTINGS.short, from = at - C.windowHours * HOUR, finalFrom = at - C.finalHours * HOUR;
+    var o = { active: now < at && at - now <= C.windowHours * HOUR, streak: 0, lastAt: 0, lastMissAt: 0,
+      missedInWindow: false, done: false, due: false, nextDue: 0, final: false };
+    es.forEach(function (e) {
+      var t = time(e.at);
+      o.lastAt = Math.max(o.lastAt, t);
+      if (isMiss(e)) { o.streak = 0; o.lastMissAt = t; if (t >= from && t < at) o.missedInWindow = true; }
+      else o.streak++;
+    });
+    if (!es.length) return o; // unseen: new questions are a choice of their own, not a review
+    var wait = 0;
+    if (o.lastMissAt) {
+      if (o.streak >= C.target) o.done = true;
+      else wait = C.missSteps[Math.min(o.streak, C.missSteps.length - 1)] * MIN;
+    } else if (o.streak >= 2) o.done = true;
+    else wait = C.recheck * MIN;
+    if (!o.done) { o.nextDue = o.lastAt + wait; o.due = now >= o.nextDue; }
+    if (o.nextDue >= at) { o.nextDue = 0; o.due = false; } // a review after the interview helps nobody
+    if (now >= finalFrom && now < at && o.missedInWindow && o.lastAt < finalFrom) { o.due = true; o.final = true; }
+    if (!o.active) { o.due = false; o.final = false; }
+    return o;
+  }
+
+  // state(es, opt): one question's state from its answers, oldest first. opt.now (ms), opt.interviewAt (ms or ISO).
+  //   status   unseen, missed, learning or mastered (the rules of study.html; repeats inside a session do not count)
+  //   due      true when the days schedule says it is time to answer it again; nextDue when it will be
+  //   sureWrong  the last answer was wrong although it was marked as sure
+  //   short    the short schedule, when opt.interviewAt is given
+  function state(es, opt) {
+    opt = opt || {};
+    var now = opt.now || Date.now(), D = SETTINGS.days, days = {};
+    var counted = es.filter(function (e) { return !e.repeat; });
+    var st = { n: counted.length, right: 0, rightDays: 0, last: null, lastAt: 0, lastRightDay: 0,
+      status: 'unseen', due: false, nextDue: 0, sureWrong: false };
+    counted.forEach(function (e) {
+      st.last = e; st.lastAt = time(e.at);
+      if (!isMiss(e)) { st.right++; days[dayKey(time(e.at))] = true; st.lastRightDay = Math.max(st.lastRightDay, dayStart(time(e.at))); }
+    });
+    st.rightDays = Object.keys(days).length;
+    if (counted.length) {
+      var k = st.rightDays, S = D.schedule, today = dayStart(now);
+      st.status = isMiss(st.last) ? 'missed' : k >= D.masteryDays ? 'mastered' : 'learning';
+      if (st.status !== 'missed' && k >= 1 && k <= S.length) {
+        if (today - st.lastRightDay >= S[k - 1] * DAY) st.due = true;
+        else st.nextDue = st.lastRightDay + S[k - 1] * DAY;
+      }
+      st.sureWrong = !st.last.ok && st.last.conf === 'sure';
+    }
+    if (opt.interviewAt) st.short = shortState(es, now, time(opt.interviewAt));
+    return st;
+  }
+
+  // states(log, opt): { id: state } for every question with an answer. opt.ids limits it to known questions.
+  function states(log, opt) {
+    opt = opt || {};
+    var by = group(log, opt.ids), out = {};
+    Object.keys(by).forEach(function (id) { out[id] = state(by[id], opt); });
+    return out;
+  }
+
+  // lists(st, ids): the ids sorted into missed, learning, mastered and unseen, plus due (days schedule) and short (due in
+  // the short schedule). Wrong answers given as sure come first in missed: they are the ones to read twice.
+  function lists(st, ids) {
+    var out = { missed: [], learning: [], mastered: [], unseen: [], due: [], short: [] };
+    (ids || Object.keys(st)).forEach(function (id) {
+      var s = st[id];
+      if (!s || !s.n) { if (!(s && s.short && s.short.due)) { out.unseen.push(id); return; } }
+      else out[s.status].push(id);
+      if (s && s.due) out.due.push(id);
+      if (s && s.short && s.short.due) out.short.push(id);
+    });
+    out.missed.sort(function (a, b) { return (st[b].sureWrong ? 1 : 0) - (st[a].sureWrong ? 1 : 0); });
+    return out;
+  }
+
+  // redo(st, ids, opt): the next questions to answer again, most useful first. With an interview within the window
+  // (opt.interviewAt), the short schedule decides; otherwise missed, then due, as on study.html.
+  function redo(st, ids, opt) {
+    opt = opt || {};
+    var L = lists(st, ids), seen = {}, out = [];
+    function add(list) { list.forEach(function (id) { if (!seen[id]) { seen[id] = true; out.push(id); } }); }
+    var shortOn = opt.interviewAt && L.short.length >= 0 && isShortNotice(opt.interviewAt, opt.now);
+    if (shortOn) {
+      add(L.short.filter(function (id) { return st[id] && st[id].sureWrong; }));
+      add(L.short.filter(function (id) { return st[id] && st[id].status === 'missed'; }));
+      add(L.short);
+    } else { add(L.missed); add(L.due); }
+    return opt.max ? out.slice(0, opt.max) : out;
+  }
+
+  // isShortNotice(interviewAt, now): true when the interview is in the future and at most SETTINGS.short.windowHours away.
+  function isShortNotice(at, now) {
+    if (!at) return false;
+    var t = time(at), n = now || Date.now();
+    return t > n && t - n <= SETTINGS.short.windowHours * HOUR;
+  }
+
+  // calibration(log, ids): how often answers were right by how sure the learner said they were. Answers sent through
+  // serve.js keep only the "I'm guessing" tick until it keeps a conf field too, so most answers are "unmarked".
+  function calibration(log, ids) {
+    var known = toSet(ids), c = { sure: { n: 0, right: 0 }, unsure: { n: 0, right: 0 }, guess: { n: 0, right: 0 }, unmarked: { n: 0, right: 0 } };
+    (log || []).forEach(function (e) {
+      if (!e || e.kind !== 'quiz' || e.repeat || (known && !known[e.id])) return;
+      var k = e.conf === 'sure' ? 'sure' : e.conf === 'unsure' ? 'unsure' : (e.guess || e.conf === 'guess') ? 'guess' : 'unmarked';
+      c[k].n++; if (e.ok) c[k].right++;
+    });
+    return c;
+  }
+
+  // interleave(items, keyOf): the same items in an order that changes key (subject, topic or job) as often as it can,
+  // keeping the order inside each key. Mixed practice teaches which method fits which problem (Rohrer and Taylor 2007).
+  function interleave(items, keyOf) {
+    var keys = [], by = {}, out = [];
+    (items || []).forEach(function (x) {
+      var k = String(keyOf(x));
+      if (!by[k]) { by[k] = []; keys.push(k); }
+      by[k].push(x);
+    });
+    while (out.length < items.length) keys.forEach(function (k) { if (by[k].length) out.push(by[k].shift()); });
+    return out;
+  }
+
+  return { SETTINGS: SETTINGS, LABELS: LABELS, isMiss: isMiss, group: group, state: state, states: states, lists: lists,
+    redo: redo, isShortNotice: isShortNotice, calibration: calibration, interleave: interleave, dayKey: dayKey };
+});
