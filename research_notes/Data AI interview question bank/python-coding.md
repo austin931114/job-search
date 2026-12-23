@@ -1,10 +1,14 @@
 # Python, pandas and general coding questions reported in US interviews, 2024 to 2026
 
-Status: in progress (written as the research goes, so partial work is saved).
+Researched 2026-12-23. Scope: data analyst, analytics engineer, data engineer, applied AI engineer, associate AI engineer, agentic AI engineer, AI growth engineer, software engineer II or L2. A row counts only when a source says the question was asked in a real interview or test: a candidate report, a prep vendor that ties the question to a named employer ("prep vendor, claims asked"), or the employer's own page. Questions are paraphrased in one line. Online assessment and take-home rows give the topic and type only. No interviewer or recruiter names, no links to candidate solutions.
 
-Scope: data analyst, analytics engineer, data engineer, applied AI engineer, associate AI engineer, agentic AI engineer, AI growth engineer, software engineer II or L2. Only questions that a source says were asked in a real interview or test. Questions are paraphrased in one line. Online assessment and take-home content is recorded as topic and type only.
+How to read the columns:
+- **Source date.** For candidate reports it is the month the interview was reported (or held, where the page says so). "listed" means the date a prep vendor posted the question page, not the interview date. aced.io pages show only relative dates ("4 months ago"); those rows give the month worked out from today's date (2026-12-23) and say so.
+- **Evidence type.** "candidate report read directly" was opened and read in this session. PracHub marks some reports as reposts from Interview Query; those rows say "(Interview Query repost)". "search extract" was seen only as a search engine summary, because the site refuses automated reading (LeetCode, Glassdoor).
+- **Topic tag.** The tags from the brief, plus new ones that start with `new:`. `new:format-only` marks a row where the source names the round and its rules but not the problem; those rows still count for format and frequency, not for topic coverage.
+- Location: most PracHub reports do not state a location. Oracle (PY-071 to PY-073) says United States; aced.io rows for Handshake, Ramp, American Express and Stripe say United States. Reports that said India, Canada or Australia were left out (see "Left out" below).
 
-## Question bank
+## Question bank (100 rows)
 
 | ID | Question in your own words | Follow-ups reported | Role as reported | Round | Employer (if named) | Source URL | Source date | Evidence type | Topic tag |
 |---|---|---|---|---|---|---|---|---|---|
@@ -108,3 +112,177 @@ Scope: data analyst, analytics engineer, data engineer, applied AI engineer, ass
 | PY-098 | Fill-in-the-blanks Python exercise built on loops and dictionaries | None reported | Analytics Engineer | Technical round | Alma | https://www.glassdoor.com/Interview/Alma-Interview-Questions-E3378157.htm | 2026-06 | search extract (via the earlier session's accounts.tsv) | python-dicts-strings |
 | PY-099 | Live coding in Python or SQL (your choice) on data manipulation and basics, practical rather than LeetCode style, rated medium | None reported | Analytics Engineer | Technical screens and loop | Netflix | https://www.teamblind.com/post/netflix-analytics-engineer-8ph2tron | 2025-05 | candidate report read directly | pandas-clean; new:format-only |
 | PY-100 | A LeetCode-hard Python problem followed by an object-oriented design part | Commenters asked which data structures it covered; no answer | Senior Analytics Engineer | Technical round | Faire | https://www.teamblind.com/post/anyone-interviewed-for-senior-analytics-engineer-at-faire-dfonxi6k | 2026 (page shows month only; year from the earlier session's accounts.tsv) | candidate report read directly | python-oop; new:format-only |
+
+### Rows that were seen but not counted
+
+**Format-only reports outside the table** (the source names a coding round but not its problem; useful for how often a round type appears):
+- Meta, AI Engineer (interviewed 2025, reported 2026-08): CodeSignal screen; an "AI-native" round of linked problems that build on each other, rated medium, with AI agents whose suggestions were often misleading; one traditional coding problem ([PracHub](https://prachub.com/interview-experiences/meta-ai-engineer-codesignal-and-ai-assisted-coding-loop-10638)).
+- Point72, AI Engineer (2026-11): HackerRank online test of LeetCode-style problems from easy to medium-hard ([PracHub](https://prachub.com/interview-experiences/ai-recommendation-design-rag-and-transformer-questions-36740)).
+- ServiceNow, AI Engineer, campus (2026-03): HackerRank test with one medium and one hard algorithm problem, a hard SQL query and a prompt-writing task ([PracHub](https://prachub.com/interview-experiences/servicenow-ai-engineer-interview-hackerrank-coding-sql-and-prompt-writing-3943)).
+- Amazon, AI Engineer (2026-01): two LeetCode-style rounds on CS fundamentals, "nothing too exotic" ([PracHub](https://prachub.com/interview-experiences/amazon-ai-engineer-interview-with-five-virtual-rounds-14200)).
+- Datadog, Software Engineer (2026-07 and 2026-11): HackerRank tests of two LeetCode-style problems, easy to medium ([PracHub](https://prachub.com/interview-experiences/datadog-software-engineer-interview-with-hackerrank-and-streaming-system-design-12077), [PracHub](https://prachub.com/interview-experiences/ninety-minute-code-walkthrough-feature-design-and-pr-review-36722)).
+- Atlassian, Software Engineer (2026-11): a 1-hour browser coding round and a 1-hour AI-assisted coding round, tasks not described ([PracHub](https://prachub.com/interview-experiences/atlassian-software-engineer-interview-with-an-ai-assisted-coding-round-37639)).
+- Meta, Data Engineer (two reports, 2026-07): timed screens of several SQL and Python tasks; Python was "data-structure-style coding", graded on speed and complete runs, with repeated questions on thought process and time complexity ([PracHub](https://prachub.com/interview-experiences/meta-data-engineer-interview-with-timed-sql-python-modeling-and-product-scenarios-e98ad2c69b), [PracHub](https://prachub.com/interview-experiences/data-engineer-interview-at-meta-platforms-timed-python-and-sql-screen-ceb5d673d4)).
+
+**Adjacent role (data scientist), not counted, but the closest pandas evidence found:**
+- Boston Consulting Group, Data Scientist, technical screen: clean two CSVs of transactions with pandas (UTC times, keep the latest row per id, drop invalid rows), build monthly features with a rolling median, top 3 categories per user-month. Follow-ups: no `groupby.apply` or row loops because of 100M+ rows, idempotent and memory-light (categorical types), explain DST and near-duplicate edge cases. Prep vendor, claims asked, updated 2026-03-29 ([PracHub](https://prachub.com/coding-questions/transform-messy-transactions-with-pandas)).
+- Boston Consulting Group, Data Scientist, online assessment (topic only): merge seven inconsistent order tables into one table with imputation. Follow-ups: which merges and groupbys you use for speed, check one output row, explain how imputation avoids leakage. Updated 2026-03-29 ([PracHub](https://prachub.com/coding-questions/unify-7-tables-and-impute-missing-values)).
+- LinkedIn, Data Scientist (account published 2026-08): a Python ratio question where the candidate aggregated before joining, a grain error ([PracHub resource](https://prachub.com/resources/pandas-interview-questions-for-data-analysts-joins-groupby-and-messy-data)).
+- Shopify, Data Scientist, AI-assisted (listed 2026-04-28): measure the effect of unlicensed theme use on shops ([PracHub](https://prachub.com/ai-assisted)).
+
+**Left out** (out of range, outside the US, undated, or not a real reported question):
+- Twilio Software Engineer L2 on Blind: two easy LeetCode questions, a simple bug fix and unit tests, but dated 2022 ([Blind](https://www.teamblind.com/post/upcoming-twilio-software-engineer-l2-interview-tjyoqgca)). Twilio's 60-minute debugging interview (no AI; Google, logs and debug prints allowed) shows no year ([Blind](https://www.teamblind.com/post/twilio-debugging-interview-3stotz0u)).
+- Blind threads on data analyst and Amazon data engineer Python rounds are from 2021 and 2022 ([Blind](https://www.teamblind.com/post/data-analyst-python-interviews-hky8thkv), [Blind](https://www.teamblind.com/post/amazon-data-engineer-on-site-coding-interview-evewmz8s)). The 2022 Amazon reply said pandas was most likely not allowed and puzzles were easy to medium.
+- Amazon data engineer Glassdoor extracts (per-student averages and sums from a CSV with no libraries; easy to medium LeetCode-style Python; one from Sydney): no date visible in the extract ([Glassdoor](https://www.glassdoor.co.uk/Interview/Amazon-Interview-E6036-RVW93815733.htm)).
+- Microsoft Software Engineer II (next greater element, an add-and-search data structure, LRU cache): India ([aced.io](https://www.aced.io/experiences/microsoft-software-engineer-interview-a7a9e5)). RBC data engineer intern (Series versus DataFrame): Canadian bank, intern ([PracHub](https://prachub.com/coding-questions/explain-pandas-and-sql-basics-2)).
+- PracHub "Processing Large CSV" (clean a 100 GB CSV without loading it whole): tagged to company "General", not a named employer ([PracHub](https://prachub.com/interview-questions/processing-large-csv)).
+- interviewing.io's Meta AI-assisted examples are the author's own scenarios, not reported questions ([interviewing.io](https://interviewing.io/blog/how-to-use-ai-in-meta-s-ai-assisted-coding-interview-with-real-prompts-and-examples)). AlgoMonster's Coinbase page names no reported task ([AlgoMonster](https://algo.monster/ai-coding-interview/coinbase)).
+- Duplicates: no report was found on two sites. 15 PracHub rows are marked as Interview Query reposts; the Interview Query originals were not opened, so each counts once. PY-085 and PY-086 (Rippling courier cost tracking) and PY-079 and PY-080 (Meta key-and-door maze) look like the same question type from separate listings; they stay as separate rows so frequency can be counted.
+
+## Summary
+
+### Counts by topic tag (one row can carry several tags; 100 rows)
+
+| Tag | Rows | Tag | Rows |
+|---|---|---|---|
+| ai-assisted-coding | 36 | python-etl-function | 4 |
+| practical-build | 15 | pandas-clean | 3 |
+| python-oop | 15 | pandas-groupby | 3 |
+| python-dicts-strings | 12 | python-files-big | 3 |
+| python-debug-repo | 10 | new:asyncio | 3 |
+| algo-hashmap | 8 | algo-two-pointers-window | 2 |
+| algo-graph-bfs | 8 | new:parser, new:in-memory-store, new:async-jobs, new:reconcile, new:validation, new:greedy | 2 each |
+| new:format-only | 7 | pandas-merge, pandas-reshape, pandas-dates | 1 each |
+| algo-heap | 7 | new:numpy-vectorize, new:pyspark, new:http-retries, new:rag-from-scratch, new:recursion-vs-stack | 1 each |
+| python-api-pagination (API integration) | 6 | new:algo-bits, new:algo-backtracking, new:algo-binary-search, new:algo-recursion, new:algo-tree | 1 each |
+| python-testing | 5 | | |
+| algo-design-lru-ratelimit | 4 | | |
+| code-review | 4 | | |
+| algo-intervals | 4 | | |
+
+### Counts by source type
+- Candidate report read directly: 59 (15 of them PracHub reposts of Interview Query reports).
+- Prep vendor, claims asked: 33 (PracHub question pages 30, Hello Interview 3).
+- Official employer page: 6 (Elicit 4, Canva 1, AngelList 1).
+- Search extract: 2 (LeetCode Discuss 1, Glassdoor 1).
+
+### Counts by role as reported
+- Software engineer, level not stated or L4: 53 (18 of them from PracHub's AI-assisted question hub), plus 2 rows for wider engineer titles (Canva, AngelList).
+- Software engineer II, SDE II or P40: 7 (Atlassian 3, Amazon AWS 4).
+- AI engineer or applied AI engineer: 17 (4 of them senior or staff: Handshake 2, Further AI 2; 1 entry level: American Express).
+- Agentic AI developer: 3 (Cisco).
+- Data engineer: 10 (Meta 7, Cohere 1, xAI 1, Amazon 1).
+- Analytics engineer: 6 (Apple Maps, DoorDash, Alma, Netflix, Faire senior, and Instacart's AI Analytics Lead II, which the candidate called an analytics engineer job).
+- Data analyst: 2 (Capital One online tests).
+- Associate AI engineer and AI growth engineer: 0. The nearest is American Express's entry-level AI engineer (PY-036).
+
+### Counts by round
+- Live technical rounds (onsite, power day, final, technical interview): 37.
+- AI-assisted live rounds: 26.
+- Online assessments: 15 (topic only).
+- Phone or technical screens: 10.
+- Pair programming: 4. Take-homes: 4 (topic only). Code review or codebase walkthrough: 3. A round named "debugging": 1.
+- Across rounds, the debugging-an-existing-repo task appears in 10 rows and code reading or review in 4.
+
+### Counts by year (source date)
+- 2026: 82. 2025: 11. 2024: 4 (all Elicit). Undated page with a 2026 footer: 3 (Hello Interview on Shopify; kept because the page describes Shopify's AI-enabled rounds, which began in 2025 and 2026).
+- PracHub "listed" dates run from 2025-07 to 2026-09; the interviews behind them may be earlier.
+
+### The 10 most frequent topics, with the usual follow-up chain and the level asked
+
+1. **ai-assisted-coding (36).** Opening: build a small feature or fix bugs in a given repo with an AI assistant (Stripe PY-001, Capital One PY-013 and PY-043, Bloomberg PY-009, Rippling and Scale AI PY-077 to PY-090). Follow-ups: (a) how did you check what the AI wrote (PY-001, PY-017, PY-020, PY-044); (b) a new requirement or operator arrives, does the design hold (PY-001, PY-064, PY-065); (c) add and run tests, then explain each change (PY-041, PY-082). Level: medium where stated (Stripe, Bloomberg, Meta); PracHub tags some Rippling, Ramp and Amazon items hard. SWE rows dominate (34 of 36).
+2. **practical-build (15).** Opening: build a small service, CLI or integration (OpenAI async video service PY-012, Further AI workflow API PY-041, Klaviyo FastAPI PY-028, Elicit web app changes PY-092 to PY-095). Follow-ups: (a) more parts added as you finish (Stripe PY-002, Klaviyo 4 parts PY-029); (b) a harder level such as auth headers collected while crawling (Ramp PY-035); (c) scaling talk after the code (PY-029). Level: not rated in most reports; candidates call them time-pressured rather than hard. Mostly AI engineer and SWE.
+3. **python-oop (15).** Opening: design classes for a bank, file store, in-memory database or a parent and child class (Shopify PY-007, Atlassian PY-004, Ramp PY-033, Apple Maps PY-060). Follow-ups: (a) requirements change mid-session (PY-007); (b) each stage adds a feature (PY-033); (c) extend the class after fixing a bug (American Express PY-036). Level: "not algorithmically tricky" (Shopify), medium (Apple Maps).
+4. **python-dicts-strings (12).** Opening: parse or classify strings and records with dicts (Capital One card numbers PY-015, input validation PY-042, Apple frequency dict PY-060, Alma loops and dicts PY-098). Follow-ups: (a) rules change mid-interview (PY-015); (b) extend the validator for one more rule (PY-042); (c) do it without a built-in such as max() (PY-060). Level: easy to medium.
+5. **python-debug-repo (10).** Opening: an existing project with failing tests or planted bugs (Stripe PY-003, Bloomberg PY-009, Apple PY-030, Salesforce PY-023). Follow-ups: (a) explain each fix (PY-003); (b) do the unit tests cover this edge case (PY-013); (c) add a feature and a unit test for it (PY-030, PY-036, PY-043). Level: medium (Bloomberg, Capital One); finding all bugs is not required (PY-009).
+6. **algo-hashmap (8).** Opening: speed up with dicts and sets (Datadog PY-048), settle balances (Stripe PY-047), validate alternating events (Meta PY-059). Follow-ups: (a) state O(n) time and space (PY-059); (b) tie-breaks and fewer items than k (PY-058). Level: easy to medium.
+7. **algo-graph-bfs (8).** Opening: connected components (AWS PY-067), course order (Oracle PY-072), two-hop follow recommendations (Meta DE PY-051), key-and-door maze (Meta PY-079, PY-080). Follow-ups: (a) complexity (PY-067); (b) dedupe and sort by frequency, then write it in SQL (PY-051); (c) more agents or maps (Shopify PY-064). Level: medium.
+8. **algo-heap (7).** Opening: top k per group (Meta DE PY-052), task scheduler (AWS PY-069), meeting rooms (Salesforce PY-024). Follow-ups: (a) reach O(n log k) (PY-052); (b) compare a priority queue with a graph approach (PY-070); (c) one named edge case (PY-069). Level: medium.
+9. **python-api-pagination, read as API integration (6).** Opening: call an API from its docs or handle JSON (Stripe PY-002, Klaviyo PY-029, Instacart PY-061, Profound PY-091, Handshake async calls PY-032, Ramp crawler PY-035). Follow-ups: (a) error handling (PY-035); (b) a second level with auth (PY-035); (c) further parts or scaling (PY-029). No reported question asked for pagination or retry with backoff by name. Level: not rated; the Instacart candidate failed on this part.
+10. **python-testing (5).** Rarely the opening question; it is the follow-up: write a unit test for the feature (PY-030), write your own test cases while debugging (PY-018), outline a test plan (Meta DE PY-050), tests for empty, deep and invalid input (PY-049), unit tests for the cleaning code (PY-053).
+
+Next most frequent, at 4 rows each: algo-design-lru-ratelimit (Atlassian rate limiter, Shopify, AWS and Oracle LRU; follow-up TTL), code-review (ServiceNow Tennis Kata refactor, Datadog 90-minute codebase walkthrough, Intuit project review, Ramp defend a repo change), algo-intervals (merge intervals, meeting rooms, courier intervals), python-etl-function (Meta nested JSON to Parquet, Cohere JSONL loads, xAI one-pass cleaning, Instacart API ingestion).
+
+**Level by role, where stated.** Software engineer II and mid-level: LeetCode medium (Salesforce, AWS SDE II, Workday), online tests easy to medium (Datadog), AI-assisted rounds medium. AI engineer: classic puzzles easy ("very simple" merge intervals at Further AI, a "simple" array problem at Cisco), online tests medium to hard (ServiceNow, Point72), and the weight on practical builds. Data engineer: Meta's Python is medium and plain data structures; Amazon data engineer extracts say easy to medium. Analytics engineer: medium (Apple Maps, Netflix), hard at Faire (senior) and on DoorDash's listing, easy at Instacart.
+
+## Key question 1: For data roles, which pandas and Python tasks come up most?
+
+### Takeaway
+Reported data-role coding questions are mostly plain Python on lists and dicts plus small ETL jobs, not pandas. Of 18 data-role rows, only 2 name pandas outright (Capital One's analyst online test and an Amazon phone screen; Netflix's screens are described as Python data manipulation without naming pandas), while Meta's data engineer questions are dict, heap and graph tasks and the newer ETL questions (JSON Lines, Parquet, nested JSON) come from Meta, Cohere and xAI.
+
+### Cited Findings
+- Meta data engineer questions listed on PracHub are plain Python: flatten a nested list without recursion ([PracHub](https://prachub.com/coding-questions/solve-python-and-sql-data-tasks)), two-hop follow recommendations from a dict ([PracHub](https://prachub.com/coding-questions/recommend-two-hop-follows-in-python)), top 3 per category with a heap ([PracHub](https://prachub.com/coding-questions/return-top-3-content-per-category)), and an alternating checkout validator in O(n) ([PracHub](https://prachub.com/coding-questions/solve-library-sql-and-python-tasks)). Each comes paired with SQL on the same data.
+- Meta's onsite also has a 15-minute slot for a small function or class, graded on clarifying questions, edge cases, complexity and a test plan ([PracHub](https://prachub.com/interview-questions/tackle-python-tasks-under-time-pressure)).
+- ETL-style Python: parse nested JSON into flat fields and write partitioned Parquet with unit tests (Meta, [PracHub](https://prachub.com/coding-questions/write-sql-and-python-for-data-prep)); design daily JSON Lines loads with dedup and idempotency (Cohere, [PracHub](https://prachub.com/interview-questions/load-daily-jsonl-llm-chat-logs-into-a-warehouse-schema-validation-dedup-idempotency)); a one-pass cleaner for about a million Parquet documents within a memory budget (xAI, [PracHub](https://prachub.com/interview-questions/single-pass-python-cleaning-pipeline-for-million-document-web-crawl-parquet-files)).
+- pandas by name: Capital One's data analyst online test covers merging several CSVs, missing values as zero, a monthly rollup and a pivot ([PracHub](https://prachub.com/coding-questions/merge-csvs-and-build-revenue-pivot-with-pandas)); an Amazon Data Engineer I phone screen in December 2026 had an unexpected pandas question and the interviewer suggested PySpark (search extract, [LeetCode](https://leetcode.com/discuss/post/8640351/)).
+- Analytics engineer rows lean on OOP and APIs: a parent and child class with a frequency dict at Apple Maps ([PracHub](https://prachub.com/interview-experiences/apple-maps-analytics-engineer-interview-experience-two-technical-rounds-rejected-despite-glowing-feedback)); calling an API and handling JSON at Instacart, which ended the process ([PracHub](https://prachub.com/interview-experiences/instacart-ai-analytics-lead-ii-interview-experience-an-api-data-ingestion-gap-ended-the-process)); a sliding-window sum at DoorDash ([PracHub](https://prachub.com/coding-questions/find-maximum-window-sum)); a LeetCode-hard problem plus OOP at Faire ([Blind](https://www.teamblind.com/post/anyone-interviewed-for-senior-analytics-engineer-at-faire-dfonxi6k)).
+- Netflix analytics engineer screens covered SQL, Python data manipulation and basics, and ETL practice, "practical" rather than LeetCode (May 2025, [Blind](https://www.teamblind.com/post/netflix-analytics-engineer-8ph2tron)).
+- The clearest pandas cleaning questions found are for data scientists: Boston Consulting Group's messy transactions task bans `groupby.apply` and row loops at 100M+ rows ([PracHub](https://prachub.com/coding-questions/transform-messy-transactions-with-pandas)).
+
+### Inferences
+- From the brief's list, the reported data tasks rank roughly: dicts and string parsing, then small ETL functions (JSON, Parquet, dedup, idempotency), then groupby and aggregation, then API calls with JSON. Merge fan-out, reshape and pivot, date parsing and missing values appear only inside the Capital One online test; generators for big files appear only as "memory budget" (xAI) and the Shopify tail task.
+- Practice plain Python first and pandas second, and expect the same question to be asked in SQL too (every Meta row pairs the two).
+
+### Gaps
+- No dated, named data analyst live Python round was found; the 2 analyst rows are online tests.
+- No reported question names merge fan-out, `merge_asof`, `pivot_table`, `melt`, generators or API pagination with retries for a data role.
+- Glassdoor, Reddit and LeetCode Discuss could not be read in full; Interview Query was not opened. PracHub locks many data questions, so only the visible part is recorded.
+
+## Key question 2: For software engineer II and applied AI engineer roles, which LeetCode-style topics come up, and how hard?
+
+### Takeaway
+Where a named problem is reported, the topics are graphs (components, topological order, BFS mazes), heaps and scheduling, intervals, LRU cache and rate limiter, and hash map work, almost all at medium. Applied AI engineer loops get fewer and easier puzzles and more builds.
+
+### Cited Findings
+- AWS SDE II (2026-11): connected components, LRU cache with TTL, a Task Scheduler-like problem, and an Optimal Account Balancing-like greedy problem, all medium where rated ([PracHub](https://prachub.com/interview-experiences/amazon-software-engineer-interview-experience-an-aws-sde-ii-loop-from-graphs-to-gaming-statistics)).
+- Atlassian SWE II P40 (2026-09): an in-memory file storage system and an API rate limiter in 60-minute pair sessions, after an online test ([PracHub](https://prachub.com/interview-experiences/atlassian-software-engineer-ii-interview-on-api-rate-limiting-tagging-and-sre-17728)).
+- Salesforce SWE (2026-12): Meeting Rooms II and Search a 2D Matrix, both medium; the online test had Gray code and palindrome partitioning ([PracHub](https://prachub.com/interview-experiences/salesforce-software-engineer-interview-experience-hackerrank-an-ai-bug-fixing-assessment-then-dsa-lld-and-hld)).
+- Oracle SWE, US (2026-07): LRU cache, course ordering, container with most water ([PracHub](https://prachub.com/interview-experiences/oracle-software-engineer-interview-lru-cache-and-course-ordering-3875f724b7)).
+- Datadog SWE (2026-07): live problems on speeding code up with dicts and sets, described as time-pressured ([PracHub](https://prachub.com/interview-experiences/datadog-software-engineer-interview-with-hackerrank-and-streaming-system-design-12077)).
+- Applied AI: merge intervals, called "very simple", then an AI-assisted workflow service (Further AI, [PracHub](https://prachub.com/interview-experiences/further-ai-staff-applied-ai-engineer-interview-experience-ai-assisted-coding-round-and-a-four-session-onsite)); a binary tree problem, a simple array problem and a from-scratch document ranking task (Cisco, [aced.io](https://www.aced.io/experiences/cisco-ai-engineer-interview-8e3db9)); an in-memory database online test, receipt reconciliation and a crawler (Ramp, [aced.io](https://www.aced.io/experiences/ramp-ai-engineer-interview-13abb1)).
+- Shopify's AI-enabled rounds use LRU cache, robot navigation and Unix tail, according to candidate reports gathered by Hello Interview ([Hello Interview](https://www.hellointerview.com/blog/shopify-ai-enabled-coding)).
+
+### Inferences
+- LRU cache (4 rows: Shopify, AWS, Oracle, plus Atlassian's rate limiter) is the single most repeated named problem for SWE roles in this sample.
+- Sliding window and two pointers are thin here (2 rows); that may reflect what candidates choose to name rather than what is asked.
+
+### Gaps
+- Few reports state the level; only 7 rows say SWE II, SDE II or P40.
+- No 2025 or 2026 US report for Twilio, Lumen or Appian at question level was found.
+
+## Key question 3: What do the newer formats look like, and which companies use them in 2025 and 2026?
+
+### Takeaway
+Three newer formats are well reported: debugging a small existing repo (often with AI allowed), code reading or review, and open-ended builds with your own AI tools where requirements change. API integration from documentation is a fourth, mostly at payments and AI startups.
+
+### Cited Findings
+- Debugging a repo: Stripe (failing tests in a Python project, [PracHub](https://prachub.com/interview-experiences/stripe-software-engineer-interview-experience-rule-parser-bikemap-and-python-debugging)), Bloomberg (about 5 planted bugs in a booking simulation, AI allowed, [PracHub](https://prachub.com/interview-experiences/bloomberg-software-engineer-interview-experience-first-round-was-ai-assisted-debugging-of-a-booking-system)), Capital One (a dropped user ID, with Claude inside CodeSignal, [PracHub](https://prachub.com/interview-experiences/capital-one-software-engineer-interview-experience-level-4-full-stack-power-day-with-ai-coding)), Salesforce (an AI agent assessment until all tests pass), Apple and American Express (fix, extend, test).
+- Code reading and review: ServiceNow's live Tennis Kata refactor ([PracHub](https://prachub.com/interview-experiences/servicenow-software-engineer-tennis-kata-code-review-39351)), Datadog's 90-minute codebase walkthrough and PR review ([PracHub](https://prachub.com/interview-experiences/ninety-minute-code-walkthrough-feature-design-and-pr-review-36722)), Intuit's review of a project built with AI ([PracHub](https://prachub.com/interview-experiences/intuit-software-engineer-interview-with-an-ai-assisted-project-review-and-graph-coding-33602)).
+- AI-assisted builds: Canva's airport takeoff and landing control system, designed so one prompt cannot solve it (official, 2025-06-11, [Canva](https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews)); Shopify's empty repo with evolving requirements, pushed to a branch ([Hello Interview](https://www.hellointerview.com/blog/shopify-ai-enabled-coding)); AngelList's take-home with Claude provided (official, 2026-05-15, [AngelList](https://blog.angellist.com/the-interview-that-ships-to-production)); PracHub lists 104 AI-assisted questions, including Amazon, Stripe, Meta, Rippling, Ramp, Scale AI, Google, HeyGen and Profound items from January to June 2026 ([PracHub](https://prachub.com/ai-assisted)).
+- API integration: Stripe's map API from docs, Klaviyo's Stripe payment integration in CoderPad ([PracHub](https://prachub.com/interview-experiences/klaviyo-ai-engineer-interview-with-fastapi-and-a-stripe-integration-exercise-36336)), Profound's sandbox credit API, Ramp's crawler, Instacart's API ingestion.
+- Graders look at how you check AI output: Coinbase graded prompting, checking output and choosing what to keep ([PracHub](https://prachub.com/interview-experiences/coinbase-software-engineer-interview-with-codesignal-and-an-ai-coding-round-30211)); Capital One warned that the highest reasoning setting could run past the time limit ([PracHub](https://prachub.com/interview-experiences/capital-one-software-engineer-loop-with-a-business-case-and-ai-assisted-coding-39440)).
+
+### Inferences
+- For a support or data candidate, the debugging format is the closest to daily work and the most transferable: read failing tests, find the cause, fix, explain, add a test.
+
+### Gaps
+- No question-level report of an AI-assisted round for a data analyst or analytics engineer title was found (Shopify's is a data scientist item).
+- DoorDash's 2026 post on its new AI interviews returned 403 in the earlier session, so its tasks are unknown.
+
+## Key question 4: What follow-ups come after the first answer?
+
+### Takeaway
+The most common follow-ups are a changed or added requirement, complexity, tests and edge cases, and explaining or defending your changes (including what you took from the AI). Memory on a very large file and vectorizing instead of looping are rare in dated, named reports.
+
+### Cited Findings
+- Changed or added requirements: Shopify bank system ([PracHub](https://prachub.com/interview-experiences/pair-programming-on-a-bank-system-after-an-ai-enabled-assessment-36714)), Capital One card rules ([PracHub](https://prachub.com/interview-experiences/capital-one-software-engineer-interview-experience-level-4-full-stack-power-day-with-ai-coding)), Ramp staged in-memory database ([aced.io](https://www.aced.io/experiences/ramp-ai-engineer-interview-13abb1)), Stripe new parser operators ([PracHub](https://prachub.com/interview-experiences/stripe-software-engineer-interview-experience-rule-parser-bikemap-and-python-debugging)).
+- Complexity: AWS SDE II on every coding round ([PracHub](https://prachub.com/interview-experiences/amazon-software-engineer-interview-experience-an-aws-sde-ii-loop-from-graphs-to-gaming-statistics)); Meta data engineer O(n log k) and O(n) targets ([PracHub](https://prachub.com/coding-questions/return-top-3-content-per-category)).
+- Tests and edge cases: Apple (add a unit test, [PracHub](https://prachub.com/interview-experiences/debugging-extending-and-testing-existing-code-for-an-applied-ai-role-36501)); Meta (empty, deeply nested and invalid input, [PracHub](https://prachub.com/coding-questions/solve-python-and-sql-data-tasks)); Capital One (do the tests cover the edge case).
+- Memory and scale: xAI's memory budget on a million documents ([PracHub](https://prachub.com/interview-questions/single-pass-python-cleaning-pipeline-for-million-document-web-crawl-parquet-files)); Shopify's tail that should not read the whole file ([Hello Interview](https://www.hellointerview.com/blog/shopify-ai-enabled-coding)); Cohere's idempotent loads and Spark skew ([PracHub](https://prachub.com/interview-questions/load-daily-jsonl-llm-chat-logs-into-a-warehouse-schema-validation-dedup-idempotency)).
+- Vectorize: OpenAI's vectorized nearest neighbor ([PracHub](https://prachub.com/interview-experiences/openai-applied-ai-engineer-interview-with-nearest-neighbors-and-async-video-generation-11915)); for pandas, only the data scientist BCG item bans row loops and `groupby.apply` ([PracHub](https://prachub.com/coding-questions/transform-messy-transactions-with-pandas)).
+
+### Inferences
+- A good practice item ends with three steps: a new requirement, a test for an edge case, and a short spoken defense of the design.
+
+### Gaps
+- No dated, named report asks the classic "now the file is 10 GB" follow-up for a data role; prep guides claim it is common, but that is not evidence.

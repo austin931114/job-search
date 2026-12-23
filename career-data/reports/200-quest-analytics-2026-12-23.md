@@ -13,7 +13,7 @@
 **Closing date:** not stated. Posted 2026-12-11; still open on 2026-12-23.
 **PDF:** output/200-quest-analytics-product-ops-cv-yong-nan-chang-2026-12-23.pdf
 **Batch ID:** 200
-**Status:** Evaluated 2026-12-23; not submitted yet.
+**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Lever; healthcare No; Overland Park onsite visits Yes; 3 to 5 years (owner approved)
 
 **Consider.** A product operations job reporting to the Chief Product Officer of a healthcare software company, with a clear ask to use AI and automation in how the product team works. Your AI automation and product owner work fit. The years in product, operations or program roles, the healthcare background and business-case work do not. Re-scored from the quick 3.5 to 3.4: the full form screens for healthcare and health insurance work (No for you on both), and the 3+ years in product, operations or program roles counts as a gap.
 

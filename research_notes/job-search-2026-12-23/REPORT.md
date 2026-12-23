@@ -261,7 +261,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 197 | Town of Vienna | ERP Systems & Operations Specialist | 3.6 | governmentjobs (account) | Prepared |
 | 198 | Zero Networks | Customer Success Engineer | 3.6 | Comeet | Applied |
 | 199 | Assured Data Protection | Technical Account Manager | 3.5 | JazzHR | Prepared |
-| 200 | Quest Analytics | Product Operations Manager | 3.4 | Lever | Prepared |
+| 200 | Quest Analytics | Product Operations Manager | 3.4 | Lever | Applied |
 | 201 | Roo | Revenue Operations Analyst | 3.5 | Greenhouse | Applied |
 | 202 | Appfire | Customer Success Manager | 3.3 | Greenhouse | Prepared |
 | 203 | RainFocus | Client Care Analyst (Remote) | 3.5 | Lever | Applied |
