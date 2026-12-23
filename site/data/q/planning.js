@@ -799,7 +799,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "Under the Protocol the contractor's concurrent delay does not reduce the extension of time due.",
       "",
-      "Order does not decide it, and cost needs the costs of each delay separated.",
+      "With both delays on the critical path in the same weeks, cost still needs the costs of each delay separated.",
       "It is the other way round: time is usually given, and cost needs separated costs."
     ],
     "s": "https://www.scl.org.uk/sites/default/files/documents/SCL_Delay_Protocol_2nd_Edition_Final.pdf",

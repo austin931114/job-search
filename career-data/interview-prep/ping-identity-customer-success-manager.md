@@ -99,9 +99,11 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: a week across many accounts, a renewal at risk, a mock business review.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the posting's first duty.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: a reasoning test in 2 of 4 CSM reports.
-- More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: pace and practice items for a timed reasoning test like the one in those reports (added to the site 2026-12-23).
+- More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: pace and practice items in case the test is the CCAT, as sellers claim (added to the site 2026-12-23).
+- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: ask the recruiter which test it is, how long it runs and whether it is watched by webcam.
+- More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (the posted range is Colorado's and starts below $80,000) and [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit` (a first CSM title, from consulting and solution engineering).
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: identity terms for business stakeholders.
-- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce or Gainsight is required; the page has a Gainsight card.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: SFDC (Salesforce), Gainsight or an equivalent CRM is required; the page has a HubSpot and Gainsight card.
 - More important: [Your questions to them](../../site/subject.html?id=questions) `questions`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: most reported.
 - More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: Ping's line for "What do you know about our industry?", the renewal risk signals in Ping's posting, NRR and GRR, and the 2025 theft of app tokens through Salesloft Drift, which the guide ties to Ping (added to the site 2026-12-23).
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` (renewal rate, churn, at-risk ARR); [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase` (support-case and survey trends); [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`; [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Angry customers, and saying no](../../site/subject.html?id=angry) `angry` (a role play is on record only for a support loop); [The mock demo](../../site/subject.html?id=demo) `demo` (in case of a product talk); [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`; [Negotiating and comparing offers](../../site/subject.html?id=hire-offer) `hire-offer` (a 2026 TAM offer was withdrawn after an email negotiation, so counter briefly by phone; [21] [candidate reports only]).
@@ -115,9 +117,9 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - 4 years in customer success: "My customer-facing years are as a consultant and solution engineer. I have not held the CSM title; here is how I would run a book: tiers, a weekly routine, early risk signals."
-- Salesforce or Gainsight: say plainly you have not used them, explain how a CS tool builds a health score, and tie it to your KPI dashboards for Aden.
+- SFDC, Gainsight or an equivalent CRM: say plainly you have not used them, explain how a CS tool builds a health score, and tie it to your KPI dashboards for Aden ([1], [27]).
 - Identity and access management: "I have not run an IAM product. I have built pipelines that pull from OAuth REST APIs and worked on cybersecurity threat data at CrowdStrike." Add that you studied SAML, OIDC and MFA once it is true ([27]).
-- Pay: ask how large the variable part is; the posting does not say (as of 2026-12-22; [1]).
+- Pay: ask how large the variable part is and which range applies outside Colorado; the posting gives only the Colorado range (as of 2026-12-23; [1], [2]).
 
 ## Sources (Can skip)
 

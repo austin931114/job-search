@@ -120,8 +120,8 @@ A row can count under several topics, so the row counts add up to more than 594.
 | 14 | LLM evals, judges, hallucination and guardrails | 26 | 14 | 25 | 0 | 1 | Covered |
 | 15 | Algorithms: graphs, heaps, two pointers, recursion | 24 | 2 | 23 | 1 | 0 | PY-079 open |
 
-**1. Business and profit cases.** Covered: all 33 scored rows. 9 of the 11 unscored rows are Capital One case reports with no date; the other 2 describe Power Day rounds. Before, only 6 were Covered.
-- **Where:** [the statistics, tests and cases guide](../site/interview.html?guide=analytics): `analytics#c-breakeven` (break-even and profit, with the numbers read aloud), `c-cannibal`, `c-return`, `c-capacity`, `c-deals`, `c-ev`, `c-income`, `c-card`, `rd-capone`, `rd-takehome`; drills `p18`, `p22`, `p56` to `p60`; and the exercise `ana-m08` (a weighted average and a mix shift).
+**1. Business and profit cases.** Covered: all 33 scored rows. 9 of the 11 unscored rows are Capital One case reports with no date; the other 2 describe a round, not a question: a Capital One Power Day with four cases (ST-113) and a case from a Prosper hiring manager (ST-128). Before, only 6 were Covered.
+- **Where:** [the statistics, tests and cases guide](../site/interview.html?guide=analytics): `analytics#c-breakeven` (break-even and profit, with the numbers read aloud), `c-cannibal`, `c-return`, `c-capacity`, `c-deals`, `c-ev`, `c-income`, `c-card`, `rd-capone`, `rd-takehome`; drills `p18`, `p22`, `p56` to `p60` and `p63` (the cost and benefit of fixing a fee bug, ST-117, added in the review of 2026-12-23); and the exercise `ana-m08` (a weighted average and a mix shift).
 - **Follow-ups:** work out the profit or break-even, then say how sensitive it is to the inputs, then name the risks and levers, then go or no-go, sometimes with a test ([stats-cases][b-st]). Break-even means the volume at which revenue just covers costs.
 
 **2. AI-assisted coding rounds.** You code with an AI tool, then explain and check what it wrote. 36 of 37 scored rows Covered. PY-079 is Shallow: a maze with keys and doors plus a suffix problem, with AI allowed. `coding#bfs` and drill `p40` cover the maze, but the site has no suffix or trie item. The title is senior level, which the owner skips.
@@ -249,7 +249,7 @@ The study map ([research/34][r34] explains it):
 | Topic tier "Python and pandas for analysts" | none | analyst | 0 |
 
 Where the Less important topics sit:
-- **analytics:** `ab-defend`, `ab-did`, `ab-network`, `ab-strat`, every `ba` topic except `ba-story`, `c-capacity`, `c-churn`, `c-income`, `pr-north`, `pr-notest`, `rd-gov`, `rd-takehome`, `st-causal`, `st-errors`, `st-tests`.
+- **analytics:** `ab-defend`, `ab-did`, `ab-network`, `ab-strat`, every `ba` topic except `ba-story`, `ba-push` and `ba-leaders`, `c-capacity`, `c-churn`, `c-income`, `pr-north`, `pr-notest`, `rd-gov`, `rd-takehome`, `st-causal`, `st-errors`, `st-tests`.
 - **coding:** `backtrack`, `greedy`, `intervals`, `ratelimit`, `tree`, `twoptr`, `window`, `review`, `bigfile`, `debug`, `islands`, `reconcile`, `state`, `strings`. The puzzle patterns are Less important here because they matter only for software engineer II jobs. The software engineer family's own sheets carry them as More important (see [research/37][r37]).
 - **dataeng:** `active`, `docs`, `platform`, `retention`, `bridge`, `cumulative`, `fitness`, `contracts`, `flaky`, `temporal`.
 - **aieng:** `b-kv`, `b-lab`, `d-docs`, `d-lb`, `d-recsys`, `e-judge`, `e-online`, `e-regress`, `ps-rollout`, `r-access`, `r-fresh`.

@@ -92,7 +92,7 @@
       group: "saas",
       imp: "more",
       title: "How SaaS makes money: seats, usage and outcomes",
-      terms: ["usage-pricing", "outcome-pricing", "saas-gross-margin", "nrr", "grr", "arr", "churn", "contraction", "time-to-first-value"],
+      terms: ["usage-pricing", "outcome-pricing", "saas-gross-margin", "nrr", "grr", "arr", "churn", "contraction", "expansion-mrr", "time-to-first-value"],
       see: "bi#t-saas se#t-value design#t-modelcost",
       what: "Business software sold as a service over the internet (SaaS) earns most of its money from subscriptions, often a price per user, called a **seat**, paid a year ahead. Since 2025, prices have moved toward **usage**, **credits** and **outcomes**, because AI agents now do work that used to need a paid seat. The two numbers to know are net revenue retention and gross margin.",
       why: "More important. The 28 saved postings of 26 employers in this group name the work: APIs at 19, demos at 15, AI agents and implementation at 11 each, Python at 10, SQL at 8 and MCP at 4. None names ARR, churn, CAC or the Rule of 40; only UserGems sets a net retention target [[count saas_usergems_job]]. So the metrics matter most for customer success, sales operations, GTM and FinOps, and less for support and software jobs.",

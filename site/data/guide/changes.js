@@ -1963,7 +1963,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "when": "About 3 minutes",
     "summary": [
       "More tools got granular permissions in 2026, and a redesigned Permissions page has been an opt-in beta since October 13, 2026.",
-      "Procore Helix is Procore's AI, with Procore Assist and Agent Builder."
+      "Procore sells its AI as Procore AI, in Digital Coworker packages since July 2026; the older Agent Builder takes no new activations."
     ],
     "blocks": [
       {
@@ -1977,7 +1977,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "Procore's AI (Procore Helix, Procore Assist and Agent Builder) and the January 2025 change to deleted RFIs are in \"Procore administration\".",
+          "Procore's AI tools and the January 2025 change to deleted RFIs are in \"Procore administration\".",
           "Procore bought Datagrid in January 2026."
         ],
         "tier": "less"

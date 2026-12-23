@@ -1,6 +1,7 @@
 // SQL and Python coding rounds, part 7: quick drills, easy to hard. Every answer was run on made-up data:
-// SQL in SQLite 3.54 or PostgreSQL 16; plain Python in 3.14.2; pandas 2.2.2, NumPy 1.26.4, pyarrow 14.0.2 and pydantic 2.5.3 in
-// Anaconda's Python 3.12.4. The page shows the answers in a separate section. The second pass (2026-12-23) added the drills after
+// SQL in SQLite 3.54 or PostgreSQL 16; plain Python and pydantic 2.14.4 in Python 3.14.2; pandas 3.1.2, NumPy 2.5.5 and
+// pyarrow 27.0.0, checked again in pandas 2.2.2, NumPy 1.26.4 and pyarrow 14.0.2 (2026-12-23). PySpark was not run.
+// The page shows the answers in a separate section. The second pass (2026-12-23) added the drills after
 // "second pass" below: frames without the current row, reconciling, partitions, services, idempotency and the AI-round task shapes.
 // The drills include the rows that were missing from the site before this guide: SQL string functions, carrying state,
 // the LRU cache, bits and Gray code, two pointers, greedy settlement and NumPy without loops.
@@ -181,7 +182,7 @@
     { level: "medium", imp: "less", q: "East won 2 of 2 attempts and north 31 of 40, and a success is worth the same in both. You have 10 units and no cap. Why not send all 10 to east?",
       a: "Two attempts say little. Smoothed with one made-up win and one made-up loss, east is 0.75 and north 0.76, so north edges ahead (tested); better still, set a cap or keep a few units to learn more about the small groups." },
     { level: "easy", imp: "less", q: "A group has 3 rows, and one has no value. What do pandas `size` and `count` return for it, and which PySpark expressions match them?",
-      a: "3 and 2 (tested with pandas 2.2.2). In PySpark, `count(expr('*'))` counts every row like `size`, and `count('years')` skips nulls like `count`. [[spark-count]]" },
+      a: "3 and 2 (tested with pandas 3.1.2 and 2.2.2). In PySpark, `count(expr('*'))` counts every row like `size`, and `count('years')` skips nulls like `count` (from the PySpark docs, not run). [[spark-count]]" },
     { level: "medium", imp: "less", q: "A watch list page ticks every movie as watched. The network tab shows `\"watched\": \"0\"` for a movie that the table stores as 0. Where is the bug?",
       a: "In the API: the store is right and the response is wrong. It sends the string \"0\", and in JavaScript every non-empty string counts as true; sending `bool(w)` fixed the page (tested). [[mdn-truthy]]" },
     { level: "easy", imp: "less", q: "A logger is set to INFO. It gets a debug, an info and an error call, then `set_level('ERROR')`, then a warning. Which lines are written?",

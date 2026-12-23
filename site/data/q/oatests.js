@@ -439,7 +439,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "The CCAT counts right answers and takes nothing for wrong ones, so a blank always loses to a guess. It is also built so that almost nobody finishes: fewer than 1% answer all 50, and the average is 24 right. So keep moving at about 9 seconds an item here, take the ones you can see quickly, and leave no blank when time runs out. PI's cognitive test also counts only correct answers.",
+  "e": "The CCAT counts right answers and takes nothing for wrong ones, so a blank always loses to a guess. It is also built so that almost nobody finishes: fewer than 1% answer all 50, and the median is 24 right, so half of test takers get fewer. So keep moving at about 9 seconds an item here, take the ones you can see quickly, and leave no blank when time runs out. PI's cognitive test also counts only correct answers.",
   "w": [
    "Blanks score nothing, and a wrong answer costs nothing. Guess on the other 11.",
    "",
@@ -489,11 +489,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "Wonderlic says not to skip questions planning to return. Its scoring weights each item by difficulty and the effect of guessing, not just the count of right answers, so make quick, informed guesses as you go rather than blind clicks at the end. Difficulty rises as the test goes on, so bank the early items fast: at about 14 seconds an item, rule out what you can, pick the likeliest answer, and go.",
+  "e": "Wonderlic advises a best guess and moving on, and advises against skipping an item to come back to it. Its scoring weighs each item's difficulty and the effect of guessing. It publishes no rule on random guessing, so steering clear of blind clicks at the end is this guide's inference, not a Wonderlic rule. Difficulty rises as the test goes on, so bank the early items fast: at about 14 seconds an item, rule out what you can, pick the likeliest answer, and go.",
   "w": [
-   "Wonderlic says not to skip questions planning to return.",
+   "Wonderlic advises against skipping an item to come back to it.",
    "Two minutes is a sixth of the test. Early items are the easiest, so bank them fast.",
-   "Wonderlic adjusts for guessing, so blind clicks at the end are a poor plan.",
+   "Wonderlic advises a best guess on each item as you go. Avoiding blind clicks at the end is this guide's inference from its scoring, which weighs guessing.",
    ""
   ],
   "s": "https://wonderlic.com/?p=37164",
@@ -629,24 +629,24 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "devops": "less",
    "bi-ae": "less"
   },
-  "q": "A new employer sends a CodeSignal test with Cosmo, CodeSignal's AI assistant, switched on. Your recent verified score came from a test with AI off. What applies?",
+  "q": "A new employer sends a CodeSignal test with Cosmo, CodeSignal's AI assistant, switched on. You have a recent verified score from a test with AI off. What is the best first step?",
   "o": [
-   "That score can't be reshared here, because the AI settings differ",
+   "Ask the recruiter whether your verified score can be shared into this test",
    "Press Decline in the Assessment Hub, and undo it later if needed",
    "Retake the AI-off test this week to raise the score you share",
-   "The old score goes to the new employer on its own"
+   "Do nothing, since the old score goes to the new employer on its own"
   ],
   "a": [
    0
   ],
-  "e": "Since July 2026, CodeSignal reshares a score only into a test with the same AI setting. Where the settings match, the Assessment Hub can share your best verified score with a new employer, and its Decline button can't be undone. Attempts are scarce: 1, 2 or 3 per 180 days depending on the test, never more than 2 in 30 days. Before any CodeSignal invitation, ask the recruiter which test it is, which AI setting it uses, and whether a recent certified score can be shared.",
+  "e": "CodeSignal's Assessment Hub can share your best verified score with a new employer, so ask whether this test can take yours before you spend an attempt. Prep sites say that since July 2026 a score can be shared only into a test with the same AI setting, but CodeSignal's own page on it could not be read, so ask rather than assume. Attempts are scarce: 1, 2 or 3 per 180 days depending on the test, never more than 2 in 30 days. You can't undo Decline yourself, though the employer can reactivate a declined invitation.",
   "w": [
    "",
-   "Decline in the Assessment Hub can't be undone.",
-   "Attempts are limited to 1 to 3 per 180 days, and an AI-off score still could not be reshared into this test.",
-   "Sharing goes through the Assessment Hub, and since July 2026 only into a test with the same AI setting."
+   "You can't undo Decline in the Assessment Hub. Only the employer can reactivate a declined invitation.",
+   "Attempts are limited to 1 to 3 per 180 days and never more than 2 in 30, so don't spend one chasing a score.",
+   "Sharing goes through the Assessment Hub. It does not happen on its own."
   ],
-  "s": "https://support.codesignal.com/hc/en-us/articles/43346994129047-Product-Updates-July-2026",
+  "s": "https://support.codesignal.com/hc/en-us/articles/13261900596887-Overview-of-the-Assessment-Hub",
   "from": [
    "oa-2026-12-23:oat-13"
   ]

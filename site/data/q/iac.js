@@ -336,7 +336,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "support": "less",
+      "support": "more",
       "devops": "more"
     },
     "q": "In Terraform's S3 backend, what does `use_lockfile = true` do?",

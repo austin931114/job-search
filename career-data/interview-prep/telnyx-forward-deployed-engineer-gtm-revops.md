@@ -45,7 +45,7 @@ For this seat the manager is likely from RevOps or GTM engineering, and the tech
 
 ### Hiring manager (More important)
 - What they probe: a manager "digging into my past experiences, future plans" (as of 2021-10-24, older source; [14]); in 2026, your technical background and the most technical topic you learned recently (vendor associate, 2026-05-04; [11]) [candidate reports only]. Follow-up depth: not reported.
-- Likely question [inferred from JD]: "Walk me through an agent you shipped that acts, not just suggests." Likely follow-ups: what state it keeps and where; what happens on a tool error halfway; how a person approves risky actions; what you log for an audit. Also: "Which GTM workflow would you automate first, and how would you prove it moved pipeline?"
+- Likely [inferred from JD]: "Walk me through an agent you shipped that acts on its own": what state it keeps, what happens on a tool error halfway, how a person approves risky actions, what you log. Also: which GTM workflow you would automate first, and how you would prove it moved pipeline.
 - Your angle: the Proptimal tool-calling agent (SSE streaming, human-in-the-loop approval, a deterministic engine that computes every number) and the multi-agent LangGraph chatbot at Volvo Cars. Proptimal is pre-launch, so "production" rests mostly on the Volvo work (as of 2026-12-23; [2]).
 
 ### Technical: practical build or live coding (More important)
