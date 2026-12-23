@@ -86,9 +86,9 @@
             "SELECT COUNT(*) FROM a RIGHT JOIN b ON a.k = b.k;  -- 6",
             "SELECT COUNT(*) FROM a FULL JOIN b  ON a.k = b.k;  -- 7",
             "",
-            "-- on the left join: COUNT(*) = 5, COUNT(b.k) = 4 (COUNT of a column skips NULLs)"
+            "-- on the left join: COUNT(*) = 5, COUNT(1) = 5, COUNT(b.k) = 4"
           ].join("\n"),
-          note: "Run in SQLite 3.54. Key 1 gives 2 x 1 = 2 rows, key 2 gives 1 x 2 = 2. The left join adds a's NULL row; the right join adds b's 3 and NULL; the full join adds all three." },
+          note: "Run in SQLite 3.54. Key 1 gives 2 x 1 = 2 rows, key 2 gives 1 x 2 = 2. The left join adds a's NULL row; the right join adds b's 3 and NULL; the full join adds all three. `COUNT(1)` counts rows just like `COUNT(*)`, because the constant 1 is never NULL; only `COUNT(column)` skips NULLs (tested). [[pg-agg]]" },
         { title: "ON or WHERE: the same for an inner join, not for a left join (tested)",
           head: ["The filter `b.b_val <> 'b3'` goes in", "Inner join", "Left join"],
           rows: [

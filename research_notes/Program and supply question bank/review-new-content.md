@@ -88,3 +88,14 @@ No other problems were found. In plan-23, risk-11, vend-13, su-24, su-30, cp-15 
 | site/data/guide/pm-rounds.js | pm-forecast, chain "forecast the final cost at 70 percent", step 2 | Same mismatch | The answer now checks the bottom-up number on the same scope as the budget, and explains or raises a number below the CPI forecast |
 | site/data/guide/pm.js | pm-changes, "Worked example: one cost code" | 500,000 / 0.88 is about $568,200, not $566,700 | The CPI is now shown as about 0.882, which gives about $566,700 |
 | site/data/guide/pm-rounds.js | pm-forecast, "Say it in 60 seconds" | Same mismatch as the EAC example | The answer now tests the bottom-up number on the same scope as the budget, and explains or raises a number below the CPI forecast |
+
+## Fixed from a fact review by another session (2026-12-23, about 15:00)
+
+| File | Item | What was wrong | What changed |
+|---|---|---|---|
+| site/data/guide/pm.js | pm-cost, reserves line; pm-cost check answer | "GAO uses the labels the other way round" read as if GAO's management reserve sat inside the baseline | GAO swaps only the known and unknown labels: its management reserve, also outside the baseline, is for known unknowns within the contract; its contingency is government money for unknown unknowns (GAO-20-195G p. 13 note 5, p. 235, glossary) |
+| site/data/guide/pm-rounds.js | pm-forecast, contingency drawdown note | Same wording | Same correction, shorter |
+| site/data/guide/pm.js | pm-p6, "Critical path in P6" paragraph | "GAO counts any activity with zero or negative total float as critical" | Scheduling software marks them critical; GAO warns that with date constraints they can outnumber the activities that drive the finish, and prefers the longest path (GAO-16-89G, Best Practice 6, pp. 75 to 76) |
+| site/data/t/planning.js | critical-path, more | Same | Same correction |
+| research/38-program-behavioral-verification-2026-12-23.md | "The most important fixes" | Both old wordings | Both corrected, with the date and the pages |
+| research_notes/Industry knowledge for interviews/construction.md | Critical path row | The float wording | Corrected, with the date |

@@ -83,6 +83,10 @@
       a: "Is it complete (a count and a sum), is it today's, are the columns the same, and is the number of rows close to yesterday?" },
     { level: "medium", imp: "less", q: "Two parts have 99.9% each, and you need both. What do you get?",
       a: "About 99.8%, so twice the downtime: 17 to 18 hours a year and not 9. That is why a queue between them helps." },
+    { level: "medium", imp: "more", q: "Why does the first word of an AI answer take longer when the prompt is long?",
+      a: "The model reads the whole prompt before it writes the first token. That step, the prefill, grows with the prompt. After it, each new token is one small step. [[qb3_nim]]" },
+    { level: "medium", imp: "more", q: "A model predicts next month's cancels. Why not shuffle the rows before you split them?",
+      a: "Because live, it always predicts the future from the past. A random split lets the test peek at later months, so it looks better than it will be. Train on the older months and test on the latest. [[qb3_sk_cv]]" },
 
     { level: "hard", imp: "more", q: "The charge timed out. You do not know if it worked. What do you do, exactly?",
       a: "I made the key before the first try and saved it with the order. Now I send the same request again, with the same key and the same amount. If the first one worked, I get its result back. If it never arrived, this one does the work. If I get an error again, or a day has passed, I look the charge up at the provider before I try anything new. [[stripe_idem stripe_low]]" },
