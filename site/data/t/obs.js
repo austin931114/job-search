@@ -14,7 +14,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "local": true,
     "short": "A record of the path one request takes through an application and the services it calls.",
-    "more": "OpenTelemetry names three main signals: traces, metrics, and logs. A metric is a measurement taken at runtime, a log is a record of one event, and a trace follows one request across service boundaries. Traces answer where a slow or failed request spent its time.",
+    "more": "OpenTelemetry names three main signals: traces, metrics, and logs, and all three are stable. A fourth, profiles, has been in public alpha since 2026 and isn't meant for critical production use yet. A metric is a measurement taken at runtime, a log is a record of one event, and a trace follows one request across service boundaries. Traces answer where a slow or failed request spent its time.",
     "ex": "A checkout request touches `web`, `cart`, `payments`, and `inventory`. The trace shows `payments` took 1.8 seconds of the 2.1 seconds total.",
     "vs": "A metric tells you latency is high on average. A trace tells you which hop made one specific request slow.",
     "test": "Map each signal to a question: metrics say something is wrong, traces say where in the request path, logs say what happened in detail.",

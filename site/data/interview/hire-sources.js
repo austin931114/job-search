@@ -75,6 +75,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       dol_17e: { g: LAW, t: "Labor Department Fact Sheet 17E: overtime and computer workers (August 2024)", u: "https://www.dol.gov/agencies/whd/fact-sheets/17e-overtime-computer" },
       bis_deemed: { g: LAW, t: "Commerce Department, BIS: deemed exports FAQ (July 2025)", u: "https://www.bis.gov/media/documents/deemed-exports-faqs.pdf" },
       doj_dsp: { g: LAW, t: "Justice Department: Data Security Program FAQ (September 24, 2025)", u: "https://www.justice.gov/nsd/media/1415006/dl" },
+      cfr202: { g: LAW, t: "28 CFR 202.256: who is a US person under the Data Security Program, including permanent residents (Cornell LII)", u: "https://www.law.cornell.edu/cfr/text/28/202.256" },
       md_faq: { g: LAW, t: "Maryland Department of Labor: wage range transparency FAQ", u: "https://labor.maryland.gov/labor/wages/esswagerangefaq.shtml" },
       dc_oag: { g: LAW, t: "DC Attorney General: advisory on wage transparency (July 23, 2025)", u: "https://oag.dc.gov/release/attorney-general-schwalb-issues-business-advisory" },
       ny_dol: { g: LAW, t: "New York Department of Labor: pay transparency", u: "https://dol.ny.gov/pay-transparency" },

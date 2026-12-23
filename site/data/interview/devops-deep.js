@@ -146,7 +146,9 @@
   ]);
   add('pipe', [
     { q: "Roll back or fix forward?", a: "Roll back first, if the old version works with today's data. Fix forward when going back would do more harm, for example after a database change that can't be undone." },
-    { q: "Which numbers show that delivery works well?", a: "The five DORA numbers: how often you deploy, how long a change takes, how often it fails, how fast you recover, and how much rework there is. [[dora]]" }
+    { q: "Which numbers show that delivery works well?", a: "The five DORA numbers: how often you deploy, how long a change takes, how often it fails, how fast you recover, and how much rework there is. [[dora]]" },
+    { q: "What does continuous testing mean?", a: "Tests of every kind run all through delivery, not in one phase at the end. DORA's advice: the developers mainly own the tests, the fast ones give an answer in under ten minutes, they run in the pipeline on every change, and flaky tests aren't tolerated, because people stop trusting a red build. [[dora-test]]" },
+    { q: "Fifty services need the same pipeline. How do you manage it over time?", a: "One shared definition in its own repository, which each service calls: a reusable workflow in GitHub Actions (`on: workflow_call`), a template in Azure Pipelines, a shared library in Jenkins. Each service pins the version it uses, by commit or tag, so a change to the shared part rolls out on purpose and can be taken back. Old versions get a date when they stop being supported. [[g-reuse az-tmpl j-shared]]" }
   ], [
     "A step fails when its command returns something other than 0. Everything else, such as red text in the log, doesn't count. [[g-syntax j-sh]]",
     "Move an image between stages by its digest, or by a tag that's never used twice. [[d-best]]"
@@ -169,7 +171,8 @@
   add('state', [
     { q: "Why not keep the state in Git?", a: "There's no lock, old copies are everywhere, and passwords end up in the history. [[t-state t-sens]]" },
     { q: "Are workspaces enough to separate test from production?", a: "Not if they need different access rights, because all workspaces share one place. [[t-ws t-cliws]]" },
-    { q: "Someone deleted the state file.", a: "Nobody runs apply. Bring back the last version from the bucket, and check it with a plan. [[t-s3 t-recover]]" }
+    { q: "Someone deleted the state file.", a: "Nobody runs apply. Bring back the last version from the bucket, and check it with a plan. [[t-s3 t-recover]]" },
+    { q: "How would you lay out Terraform for a large system in several Regions?", a: "Modules for the parts that repeat, each with main.tf, variables.tf and outputs.tf and a README, under a modules folder. Separate state for parts that change at different speeds or belong to different teams, such as the network, the data stores and each app, so a plan stays small and one mistake can't reach everything. For a second Region, a second provider block with an alias, such as `aws.west`, passed to the module through `providers`. [[t-modstruct t-wsbest t-provider]]" }
   ], [
     "If the state can't be saved at the end, Terraform writes `errored.tfstate` next to your code. Fix the access and push it. A pipeline that throws its folder away loses it. [[t-src-apply]]",
     "`.terraform.lock.hcl` is another kind of lock. It records the versions of the providers, and it does belong in Git. [[t-lockfile]]",
@@ -178,7 +181,8 @@
   add('apply', [
     { q: "How do you protect the production database from a bad plan?", a: "`prevent_destroy`, deletion protection in the cloud, and a person who reads every plan with a destroy in it. [[t-life]]" },
     { q: "Who should run apply?", a: "The pipeline, from the main branch, after a review, with short-lived access and one run at a time. [[t-auto g-oidc]]" },
-    { q: "What does tainted mean?", a: "Terraform thinks the thing is damaged and will replace it next time. To ask for that yourself, use `-replace=ADDRESS`. [[t-taint]]" }
+    { q: "What does tainted mean?", a: "Terraform thinks the thing is damaged and will replace it next time. To ask for that yourself, use `-replace=ADDRESS`. [[t-taint]]" },
+    { q: "Write five servers, each with its own name and size.", a: "A map and `for_each`: `for_each = { web = \"t3.small\", api = \"t3.medium\" }` with three more entries, then `instance_type = each.value` and a Name tag from `each.key`. Each server gets an address by its key, such as `aws_instance.app[\"web\"]`, so taking one out of the map removes only that one. With `count`, the addresses are numbers, so they depend on the position in a list. [[t-foreach t-count]]" }
   ], [
     "Terraform works on 10 things at a time by default. [[t-apply]]",
     "A provider can give up waiting after the thing was made. Then it's in the state, marked as tainted. Look at it before you apply again. [[t-src-taint t-taint]]",

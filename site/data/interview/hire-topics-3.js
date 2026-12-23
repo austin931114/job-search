@@ -141,7 +141,7 @@
       group: "mandarin",
       imp: "less",
       title: "Interviews at Taiwanese and Chinese firms in the US",
-      what: "Large Taiwanese tech employers usually list Mandarin as \"a plus\" or \"preferred\", not as a requirement. [[tsmc_post foxconn_post]] Near Northern Virginia, the clearest \"Mandarin required\" listings seen were technician and project roles at small data center service firms in Ashburn that serve Chinese clients. The big hiring by Taiwanese server makers (Foxconn, Quanta, Wistron, Wiwynn) is in Wisconsin, Texas and California, with a recruiting fair planned for the Washington, DC area. [[cna_fair]] No company publishes its full US process; candidates describe a recruiter screen, a hiring manager round, then technical or panel rounds, over about 2 to 4 weeks at TSMC and Lenovo, and longer at TikTok.",
+      what: "Large Taiwanese tech employers usually list Mandarin as \"a plus\" or \"preferred\", not as a requirement. [[tsmc_post foxconn_post]] Near Northern Virginia, the clearest \"Mandarin required\" listings seen were technician and project roles at small data center service firms in Ashburn that serve Chinese clients. The big hiring by Taiwanese server makers (Foxconn, Quanta, Wistron, Wiwynn) is in Wisconsin, Texas and California, with a recruiting fair planned for the Washington, DC area. [[cna_fair]] No company publishes its full US process; candidates describe a recruiter screen, a hiring manager round, then technical or panel rounds, often about two weeks at TSMC and Lenovo by candidates' own reports, sometimes two or three months, and 4 to 12 weeks at TikTok.",
       table: {
         head: ["What differs", "What to expect", "What to ask"],
         rows: [
@@ -149,13 +149,13 @@
           ["Headquarters", "Daily contact with Taiwan or China, and calls in the late evening, US time", "\"What time are meetings with headquarters, Eastern time?\""],
           ["Training", "TSMC may offer 6 to 12 months of training in Taiwan [[tsmc_post]]", "\"Is there a training period abroad, and how long is it?\""],
           ["Hours and hierarchy", "Reports of long days and strict rules at some sites", "\"What are the usual hours, and is there on-call?\""],
-          ["Personal questions", "Age, marriage or hometown questions are routine in HR rounds in Taiwan, but risky for US employers", "Steer back to the work, politely"]
+          ["Personal questions", "No source shows these firms asking about age or marriage in US interviews, but be ready if someone does", "Steer back to the work, politely [[eeoc_marital]]"]
         ]
       },
       more: [
-        "**Prepare your introduction and one project story in Mandarin.** Candidate reviews describe TikTok, Foxconn and TSMC interviews held partly or fully in Mandarin, sometimes with no warning.",
-        "**US law still applies.** Taiwanese firms in the US have faced suits over Mandarin-only meetings, documents in Chinese and strict management. [[wj_suits]] A 2024 class action against TSMC alleges a preference for Asian and Taiwanese workers; these are allegations, and TSMC denies wrongdoing. [[howington focus_tsmc]]",
-        "**Export and data rules.** A green card holder is a US person under both the deemed export rule and the Justice Department's Data Security Program, so working for a Chinese or Taiwanese firm's US unit does not by itself make you a \"covered person\". [[bis_deemed doj_dsp]] At TikTok, ask which entity a role sits in: the majority-American USDS joint venture (US data, the recommendation algorithm, trust and safety) or a TikTok global US entity (ads, e-commerce, marketing). [[tiktok_jv]]",
+        "**Prepare your introduction and one project story in Mandarin.** Anonymous candidate reviews, seen only in search summaries, describe TikTok and Foxconn interviews, and TSMC interviews in Taiwan, that switched to Mandarin without warning.",
+        "**US law still applies.** At a December 2025 seminar for Taiwanese firms in the US, a speaker warned that US staff often sue them over Chinese in meetings, documents in Chinese and strict Taiwan-style rules. [[wj_suits]] A 2024 class action against TSMC alleges a preference for Asian and Taiwanese workers; these are allegations, and no ruling on the merits was found by December 2026. [[howington]] Answering a separate suit, TSMC Arizona said in December 2026 that it hires without regard to gender, race or nationality. [[focus_tsmc]]",
+        "**Export and data rules.** A green card holder is exempt from the deemed export rule, and counts as a US person under the Justice Department's Data Security Program, so working for a Chinese or Taiwanese firm's US unit does not by itself make you a \"covered person\". [[bis_deemed cfr202 doj_dsp]] At TikTok, ask which entity a role sits in: the majority-American USDS joint venture (US data, the recommendation algorithm, trust and safety) or a TikTok global US entity (ads, e-commerce, marketing). [[tiktok_jv]]",
         "**Ask about stability in a final round.** New US limits on Chinese drones, connected cars and AI chips shape these firms' business, so it is fair to ask how the team's work depends on them."
       ],
       breaks: [
