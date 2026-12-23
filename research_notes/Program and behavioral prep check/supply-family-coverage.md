@@ -177,6 +177,7 @@ Formats:
 - The sample is small and uneven: 9 target titles, about 25 employers, and many reports older than 2023.
 - No source gives true frequencies (for example "x% of buyer interviews include an Excel test"). Glassdoor's question pages show counts of questions, not of topics.
 - Counts come from merged snippets and could be off by one or two in either direction.
+- One more buyer Excel test report (about late 2025) was found but left out of the notes and the count, because its page address quotes one of the test's questions.
 
 ## 3. Certifications: CPSM, CSCP, CPIM and Six Sigma Green Belt
 
@@ -531,6 +532,7 @@ Summary:
 - Word counts of the ten spoken answers were checked by script; each is 138 to 150 words.
 - ISO 13485:2016 clause 7.4 (purchasing) was not read, because it is a paid standard. The practice sentence in Draft 10 (approved suppliers, exact specification on the PO, incoming checks, supplier changes reviewed before acceptance) matches how the clause is usually summarized, but verify it against the text before publishing. Whether the life sciences materials in the posting fall under device rules (for example, diagnostic kits) or are research-use only is not stated.
 - The bottleneck definition in Draft 6 is the standard textbook one; no source for it was read in this session.
+- The shop drawing rule in Draft 3 comes from the site's pm-vendors text and the FAR 52.236-21 source it lists; the clause itself was not reopened in this session.
 - Subcontract topics with no primary source read this session: flow-down clauses, lien waivers, schedule of values, insurance certificates. Leave them out of the site until checked.
 - The FabTime finding on critical ratio comes from a 2014 newsletter as summarized by search; the newsletter itself was not opened, and the exact issue number is not certain.
 - The FPP3 ARIMA chapter was linked but not opened in this session.
