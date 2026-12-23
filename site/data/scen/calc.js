@@ -427,5 +427,60 @@ window.SCEN = (window.SCEN || []).concat([
     "imp": {
       "analyst": "more"
     }
+  },
+  {
+    "id": "pm-c01",
+    "type": "calc",
+    "roles": [
+      "pm"
+    ],
+    "topics": [
+      "cost"
+    ],
+    "title": "Build a three-line cost sheet",
+    "scenario": "Build the monthly cost sheet for three cost codes. Concrete: revised budget $800,000, actual cost to date $520,000, open commitments $200,000, uncommitted work left $60,000. Electrical: revised budget $1,500,000, actual $900,000, open commitments $450,000, uncommitted work left $250,000. General conditions: revised budget $600,000, actual $420,000, and 5 months left at $40,000 a month. The project also holds $150,000 of contingency outside these codes. Cost to complete is open commitments plus uncommitted work, and EAC is actual cost plus cost to complete.",
+    "parts": [
+      {
+        "label": "EAC for electrical",
+        "unit": "$",
+        "answer": 1600000,
+        "show": "1,600,000",
+        "tol": 0
+      },
+      {
+        "label": "Total EAC for the three codes",
+        "unit": "$",
+        "answer": 3000000,
+        "show": "3,000,000",
+        "tol": 0
+      },
+      {
+        "label": "Total variance, revised budget minus EAC",
+        "unit": "$",
+        "answer": -100000,
+        "show": "-100,000",
+        "tol": 0,
+        "why": "A negative variance is an overrun."
+      },
+      {
+        "label": "Percent complete, cost to cost (actual over EAC)",
+        "unit": "%",
+        "answer": 61.33,
+        "show": "61.3",
+        "tol": 0.1
+      },
+      {
+        "label": "Contingency left after covering the overrun",
+        "unit": "$",
+        "answer": 50000,
+        "show": "50,000",
+        "tol": 0
+      }
+    ],
+    "work": "Step 1. Cost to complete: concrete 200,000 + 60,000 = 260,000; electrical 450,000 + 250,000 = 700,000; general conditions 5 x 40,000 = 200,000.\nStep 2. EAC: concrete 520,000 + 260,000 = 780,000; electrical 900,000 + 700,000 = 1,600,000; general conditions 420,000 + 200,000 = 620,000.\nStep 3. Total EAC = 780,000 + 1,600,000 + 620,000 = 3,000,000. Total revised budget = 800,000 + 1,500,000 + 600,000 = 2,900,000.\nStep 4. Variance = 2,900,000 - 3,000,000 = -100,000: concrete +20,000, electrical -100,000, general conditions -20,000.\nStep 5. Percent complete = (520,000 + 900,000 + 420,000) / 3,000,000 = 1,840,000 / 3,000,000 = 61.3%.\nStep 6. Contingency left = 150,000 - 100,000 = 50,000.\n\nSay it in one line: \"We forecast $3.0 million against a $2.9 million budget. Electrical drives the $100,000 overrun, and contingency covers it with $50,000 left, so I'd look hard at the $250,000 of electrical work not yet bought.\"",
+    "src": "https://www.gao.gov/assets/gao-20-195g.pdf",
+    "from": [
+      "pm-rounds-2026-12-23:pm-c01"
+    ]
   }
 ]);

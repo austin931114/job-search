@@ -140,8 +140,11 @@ Not edited; they are outside this scope. `guide/changes.js` (another agent's new
 
 ## check-data result
 
-`node check-data.js` was run from the repository at about 13:36, after the last edit. It exits with 1 and reports 4 problems, none in this scope:
+`node check-data.js` was run from the repository after the last edit, at about 13:36 and again at 13:39. Both runs exit with 1, and no problem is in a file edited here. The 13:39 run reports 12 problems, all of one kind: "not listed in data/files.js, so no page loads it", for files that other sessions are creating right now:
 
-- `data/interview/aieng-review.js`, `data/interview/aieng-sources.js`, `data/interview/analytics-review.js` and `data/interview/analytics-sources.js`: "not listed in data/files.js, so no page loads it". These are new files from another session.
+- `data/guide/changes.js` (the other agent's new file, outside this scope) and `data/guide/pm-rounds.js` (created by another session at 13:38:39, while this log was being written).
+- `data/interview/aieng-review.js`, `aieng-sources.js`, `aieng-topics-1.js`, `aieng-topics-2.js`, `analytics-review.js`, `analytics-sources.js`, `analytics-topics-1.js`, `analytics-topics-2.js`, `dataeng-review.js` and `dataeng-sources.js`.
 
-An earlier run at about 13:17 reported 22 problems, also none in this scope: two interview files missing from `files.js`, and 20 items with no subject in the linux, network, devops, support and db interview guides. Those were gone by the second run.
+Adding them to `data/files.js` is outside this scope. The sessions that made them, or the coordinator, should do it.
+
+An earlier run at about 13:17 reported 22 problems, also none in this scope: two interview files missing from `files.js`, and 20 items with no subject in the linux, network, devops, support and db interview guides. Those were gone by the 13:36 run.

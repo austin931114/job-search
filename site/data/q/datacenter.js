@@ -452,5 +452,129 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "pm-prep:dc-14"
     ]
+  },
+  {
+    "id": "dc-15",
+    "t": "datacenter",
+    "topics": [
+      "datacenter"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "On a data center build, when may the functional performance test of a cooling system start?",
+    "o": [
+      "As soon as the equipment is set in place and wired up on site",
+      "When its construction checklists, startup and balancing are done",
+      "Right after the integrated systems test of the whole site has passed",
+      "Once the owner's operators have finished all of their training"
+    ],
+    "a": [
+      1
+    ],
+    "e": "GSA's commissioning guide says functional performance testing takes over where the construction checklists end: the equipment must be installed, started and balanced first. The integrated systems test comes after the functional tests, and training usually runs alongside them.",
+    "w": [
+      "Set in place is not ready to test; installation checks, startup and balancing come first.",
+      "",
+      "The integrated test comes after the functional tests, not before them.",
+      "Training matters for handover, but it is not what lets a functional test start."
+    ],
+    "s": "https://www.wbdg.org/FFC/GSA/gsa_commissioning_guide_2020.pdf",
+    "from": [
+      "pm-rounds-2026-12-23:dc-15"
+    ]
+  },
+  {
+    "id": "dc-16",
+    "t": "datacenter",
+    "topics": [
+      "datacenter"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A contractor reports that an issue on a chilled water pump is fixed. What closes the item in the issues log?",
+    "o": [
+      "The contractor's written note that the fix is done",
+      "A retest or inspection by the commissioning provider, recorded",
+      "The general contractor's project manager agreeing it can be closed",
+      "The item reaching its due date with no new complaints"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A reported fix is not a verified one. The commissioning provider verifies it, with a retest, an inspection or the trend data, and records the evidence and the final resolution. GSA's guide lists final resolution among the issues log's minimum fields, and the log becomes part of the commissioning record.",
+    "w": [
+      "A note says work was done, not that the problem is gone.",
+      "",
+      "Agreement is not evidence; the item still needs to be verified.",
+      "Silence is not verification; the fault may simply not have come back yet."
+    ],
+    "s": "https://www.wbdg.org/FFC/GSA/gsa_commissioning_guide_2020.pdf",
+    "from": [
+      "pm-rounds-2026-12-23:dc-16"
+    ]
+  },
+  {
+    "id": "dc-17",
+    "t": "datacenter",
+    "topics": [
+      "datacenter"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "Every system passed its own functional test. In the utility-loss test, the generators started and transferred on time, but cooling did not recover and room temperatures kept rising. What do you check first?",
+    "o": [
+      "Whether the generators are big enough for the whole facility load",
+      "The handoffs, such as chiller restart time and backup power for pumps",
+      "Whether the temperature sensors in the room are reading correctly",
+      "Whether to cancel the test and repeat every functional test first, in full"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Each part did its own job, so look at how they worked together: an integration failure. After a power loss a chiller has to restart, typically in 10 to 15 minutes, or 4 to 5 for quick-start models, per Schneider Electric's white paper. If the pumps and air handler fans are not on UPS, or no chilled water storage covers the gap, temperatures rise during it.",
+    "w": [
+      "The generators started and transferred on time, so their size is not the first suspect.",
+      "",
+      "Possible, but a steady rise after a power loss fits a restart gap; check the handoffs first.",
+      "Repeating every functional test costs days, and they already passed. Find the handoff that failed."
+    ],
+    "s": "https://www.sustainabilitymatters.net.au/content/sustainability/white-paper/data-centre-temperature-rise-during-a-cooling-system-outage-303657868/download",
+    "from": [
+      "pm-rounds-2026-12-23:dc-17"
+    ]
+  },
+  {
+    "id": "dc-18",
+    "t": "datacenter",
+    "topics": [
+      "datacenter"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A functional test fails because of a contractor's installation error. Who should pay for the retest and the delay it causes?",
+    "o": [
+      "The owner, since testing is always part of the owner's own cost",
+      "The contractor, as the specification should state",
+      "The commissioning provider, since it directed and witnessed the test",
+      "The owner and the contractor equally, to keep the peace on site"
+    ],
+    "a": [
+      1
+    ],
+    "e": "GSA's commissioning guide says the cost of retests, and of the delays they cause, should be the contractor's, and that the specification should set out the failure protocol and who pays for retests. It is a common point of contention, so settle it in the specification, not on the day.",
+    "w": [
+      "The owner pays for commissioning, but not for retests caused by the contractor's error.",
+      "",
+      "The commissioning provider directs and records tests; it did not cause the failure.",
+      "An even split has no basis when the cause is known and the specification assigns it."
+    ],
+    "s": "https://www.wbdg.org/FFC/GSA/gsa_commissioning_guide_2020.pdf",
+    "from": [
+      "pm-rounds-2026-12-23:dc-18"
+    ]
   }
 ]);

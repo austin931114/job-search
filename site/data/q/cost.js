@@ -503,5 +503,222 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "pm-controls-2026-12-23:cost-16"
     ]
+  },
+  {
+    "id": "cost-17",
+    "t": "cost",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A job has a contract price of $3,000,000 and an estimated total cost of $2,400,000. Cost to date is $1,200,000 and billing to date is $1,350,000. What does the WIP schedule show?",
+    "o": [
+      "Overbilled by $150,000",
+      "Underbilled by $150,000",
+      "Overbilled by $150,000, since billing is above cost to date",
+      "Underbilled by $1,650,000, the price not yet billed"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Percent complete by cost to cost is 1,200,000 / 2,400,000 = 50%, so revenue earned is 50% x 3,000,000 = $1,500,000. Billing of $1,350,000 is $150,000 less: underbilled. Underbilling is uncommon and worth a question: is billing behind, or is the cost estimate too low?",
+    "w": [
+      "Billing is below the revenue earned, not above it.",
+      "",
+      "Over and under billing compares billing with revenue earned, not with cost to date.",
+      "That is the part of the price not yet billed, not the gap between billing and the work done."
+    ],
+    "s": "https://www.cmaanet.org/sites/default/files/resource/WIP%20Schedules.pdf",
+    "from": [
+      "pm-rounds-2026-12-23:cost-17"
+    ]
+  },
+  {
+    "id": "cost-18",
+    "t": "cost",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A project is 70 percent complete. What is left is mostly commissioning, testing and closeout. The cumulative CPI is 0.99. Which forecast should you report?",
+    "o": [
+      "BAC / CPI, since 0.99 shows costs are on track",
+      "A bottom-up EAC, checked against the CPI forecasts",
+      "The revised budget, since the variance is small",
+      "AC + (BAC - EV), assuming the rest goes exactly to budget"
+    ],
+    "a": [
+      1
+    ],
+    "e": "When the work left differs from the work done, past cost efficiency does not predict it, and GAO's guide notes that the cumulative CPI forecast tends to be a best case. Build the EAC bottom-up, with the retest and delay risks priced, and show the CPI and CPI x SPI forecasts as a check.",
+    "w": [
+      "Testing and closeout do not follow the cost efficiency of the build, and this forecast tends to be a best case.",
+      "",
+      "The budget is the plan, not a forecast of the final cost.",
+      "This assumes no further overrun at all, the most optimistic choice with testing still ahead."
+    ],
+    "s": "https://www.gao.gov/assets/gao-20-195g.pdf",
+    "from": [
+      "pm-rounds-2026-12-23:cost-18"
+    ]
+  },
+  {
+    "id": "cost-19",
+    "t": "cost",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A data center job is delayed four weeks near the end. Which of these costs grows with the length of the delay?",
+    "o": [
+      "Mobilization of the site team",
+      "Trailer rental and site staff",
+      "The building permit fee",
+      "Setting up the trailers and the temporary power"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Time-related costs, such as site staff, trailer rental, temporary utilities and standing equipment, grow with each week on site; one-time costs do not. Price the extra weeks at the rate of the people actually on site then, which near the end of a job is often above the job's average.",
+    "w": [
+      "Mobilization is paid once, however long the job runs.",
+      "",
+      "A permit fee is a one-time cost.",
+      "Setting up is a one-time cost; only the monthly rental and running costs grow with time."
+    ],
+    "s": "https://www.cmaanet.org/sites/default/files/resource/Pricing%20Contractor%20Delay%20Costs.pdf",
+    "from": [
+      "pm-rounds-2026-12-23:cost-19"
+    ]
+  },
+  {
+    "id": "cost-20",
+    "t": "cost",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "Contingency was $600,000. At 30 percent complete, $390,000 of it is used, and the expected cost of the open risks is $350,000. What is the best first step?",
+    "o": [
+      "Wait until month end to see whether the trend holds",
+      "Report the $140,000 gap now, with options",
+      "Use management reserve to cover the overrun so far",
+      "Lower the risk register's estimates to fit"
+    ],
+    "a": [
+      1
+    ],
+    "e": "$600,000 - $390,000 leaves $210,000 against $350,000 of risk: a $140,000 gap, with 65 percent of the contingency used at 30 percent complete. Report it now, with options: reduce the risks, find savings or ask for funds. GAO warns about reserve spent faster than the work is done, and says management reserve cannot offset cost variances already incurred.",
+    "w": [
+      "The gap is already known; waiting only removes options.",
+      "",
+      "Management reserve is for future in-scope work, not for overruns already incurred.",
+      "Changing the estimates to fit hides the risk instead of managing it."
+    ],
+    "s": "https://www.gao.gov/assets/gao-20-195g.pdf",
+    "from": [
+      "pm-rounds-2026-12-23:cost-20"
+    ]
+  },
+  {
+    "id": "cost-21",
+    "t": "cost",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "On a government program that uses earned value, what is the main purpose of an Integrated Baseline Review?",
+    "o": [
+      "To approve the contractor's final invoice and release the retainage held",
+      "To check that the baseline covers all the work and is realistic",
+      "To audit the contractor's accounting system for fraud",
+      "To reset the baseline each time costs run over"
+    ],
+    "a": [
+      1
+    ],
+    "e": "GAO's guide describes the IBR as a joint government and contractor review, before or soon after award and after major changes, that checks the baseline holds all the work in the statement of work, with enough staff and materials, in one schedule. It samples control accounts and interviews their managers.",
+    "w": [
+      "Final payment comes at closeout, not at a baseline review.",
+      "",
+      "Audits of the accounting system are separate; the IBR looks at the baseline.",
+      "A baseline is not reset to hide an overrun; the IBR checks it at the start and after major changes."
+    ],
+    "s": "https://www.gao.gov/assets/gao-20-195g.pdf",
+    "from": [
+      "pm-rounds-2026-12-23:cost-21"
+    ]
+  },
+  {
+    "id": "cost-22",
+    "t": "cost",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "Which statement about a project's budget and its forecast is right?",
+    "o": [
+      "The budget changes only by approved change; the forecast monthly",
+      "Budget and forecast should always be the same number, by design",
+      "The forecast is the budget minus the cost spent so far to date",
+      "The budget is revised every month so that it matches the forecast"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The budget is the approved plan and moves only when a change is approved or the project gets a new baseline. The forecast, the estimate at completion, is today's best estimate of the final cost and is updated every month. The gap between them is the variance you explain.",
+    "w": [
+      "",
+      "If they were always equal there would be no variance to report, and no early warning.",
+      "Budget minus spent is only what is left to spend; the forecast is a new estimate of the final cost.",
+      "Moving the budget to match the forecast hides every overrun."
+    ],
+    "s": "https://www.gao.gov/assets/gao-20-195g.pdf",
+    "from": [
+      "pm-rounds-2026-12-23:cost-22"
+    ]
+  },
+  {
+    "id": "cost-23",
+    "t": "cost",
+    "topics": [
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A subcontractor finishes $85,000 of work in March. The invoice arrives on April 10, and the March cost report closes on April 6. What should March show?",
+    "o": [
+      "Nothing, since no invoice arrived in March",
+      "$85,000 accrued as March cost",
+      "$85,000 as a pending change",
+      "$42,500 in March and $42,500 in April"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A cost belongs to the month the work was done. Accrue the $85,000 in March, and reverse the accrual when the invoice posts in April. Without it, March cost is $85,000 too low and April's too high, and the CPI moves for no real reason.",
+    "w": [
+      "Waiting for the invoice puts the cost in the wrong month.",
+      "",
+      "It is agreed work, already done, not a change.",
+      "Splitting it has no basis; all the work was done in March."
+    ],
+    "s": "https://www.cmaanet.org/sites/default/files/resource/WIP%20Schedules.pdf",
+    "from": [
+      "pm-rounds-2026-12-23:cost-23"
+    ]
   }
 ]);
