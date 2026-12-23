@@ -1510,7 +1510,7 @@ Garages --> Receiver --> Queue (by job) --> Workers --> Job table --> Live board
 - How often do documents change? Weekly. Contracts are restricted, about 1,200 files.
 - How will you judge it? Fewer emails, and no leak of a restricted file.
 
-**Math.** 9,000 documents x 12 pages x about 900 tokens = 97 million tokens. (A plain page of 500 words is roughly 900 tokens on a current Claude model.) Even a model that accepts 1 million tokens cannot take that in one prompt ([Claude docs][claude-ctx]), so we need retrieval. At 512 tokens per passage with 25% overlap, it is about 250,000 passages and about 1.6 GB of vectors with 1,536 numbers each. That is small, so any search service will do.
+**Math.** 9,000 documents x 12 pages x about 900 tokens = 97 million tokens. (A plain page of 500 words is roughly 900 tokens on a current Claude model, as of December 2026.) Even a model that accepts 1 million tokens cannot take that in one prompt ([Claude docs][claude-ctx]), so we need retrieval. At 512 tokens per passage with 25% overlap, it is about 250,000 passages and about 1.6 GB of vectors with 1,536 numbers each. That is small, so any search service will do.
 
 ```
 PREPARE  SharePoint --files, permissions--> Extract, split, label --> Index

@@ -1508,7 +1508,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "replica shard"
     ],
     "short": "A unit that holds part of the data. In Kinesis, a shard is one ordered lane of a stream. In OpenSearch, a shard is one piece of an index.",
-    "more": "A provisioned Kinesis shard takes up to 1 MB or 1,000 records per second of writes and serves up to 2 MB per second of reads, and the partition key's hash picks it. An OpenSearch index has primary shards and replica copies spread over the nodes.",
+    "more": "A provisioned Kinesis shard takes up to 1 MB or 1,000 records per second of writes and serves up to 2 MB per second of reads (as of December 2026), and the partition key's hash picks it. An OpenSearch index has primary shards and replica copies spread over the nodes.",
     "ex": "A Kinesis stream with 4 shards can take at most 4 MB per second of writes in total, and only if the partition keys spread records evenly.",
     "test": "Kinesis throttling on one shard while others are idle: hot key. All shards busy: add shards or use on-demand mode. OpenSearch red: a primary shard is unassigned. Yellow: only replicas are.",
     "see": [
@@ -1673,7 +1673,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "enhanced fan-out"
     ],
     "short": "A Kinesis option that gives each registered consumer its own read throughput from every shard, pushed to it over HTTP/2, instead of a share of it.",
-    "more": "Without it, all consumers of a shard share its 2 MB per second and poll with `GetRecords`. Enhanced fan-out costs extra and lowers delivery delay.",
+    "more": "Without it, all consumers of a shard share its 2 MB per second (as of December 2026) and poll with `GetRecords`. Enhanced fan-out costs extra and lowers delivery delay.",
     "ex": "Five applications read one stream and keep hitting read throttling. Registering them as enhanced fan-out consumers gives each its own read throughput.",
     "test": "Several consumers on one stream and read throttling: enhanced fan-out. Write throttling is a producer problem that it does not fix.",
     "see": [

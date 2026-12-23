@@ -741,7 +741,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A hash of the partition key picks the shard, so equal keys always go to the same one. A shard accepts 1 MB or 1,000 records per second. Use a key with many different values, or add a suffix to the busy key if order across those records does not matter. On-demand mode does not solve this either if a single key goes over the limit of one shard.",
+    "e": "A hash of the partition key picks the shard, so equal keys always go to the same one. A shard accepts 1 MB or 1,000 records per second (as of December 2026). Use a key with many different values, or add a suffix to the busy key if order across those records does not matter. On-demand mode does not solve this either if a single key goes over the limit of one shard.",
     "w": [
       "",
       "The stream uses only 7% of its total. Adding shards does not divide one key.",
@@ -945,7 +945,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Ordinary consumers share 2 MB per second for each shard, so five applications divide it. With enhanced fan-out, each registered consumer gets its own 2 MB per second per shard.",
+    "e": "Ordinary consumers share 2 MB per second for each shard (as of December 2026), so five applications divide it. With enhanced fan-out, each registered consumer gets its own 2 MB per second per shard.",
     "w": [
       "",
       "This gives slow readers more time, but no more capacity.",
