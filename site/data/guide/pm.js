@@ -3503,7 +3503,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**What the proposal shows**, in the FAR's list: what changes against the contract, which requirements must change, separate cost estimates before and after, what the owner pays to put it in place, such as redesign and testing, the effect on other costs such as operation and maintenance, the date a decision is needed, and any earlier submissions.",
           "**What to weigh**: the saving against the risk to performance, the days lost to redesign and new submittals, the warranty, and the cost of running it for years. A cheaper part that raises maintenance can cost more over its life.",
           "**Who decides**: the owner, after the designer of record checks it. Under the FAR clause, accepting a proposal is the contracting officer's decision alone, and a rejection is given in writing with reasons.",
-          "**Who keeps the saving**: under FAR 52.248-3, the government's share of the instant saving is 45% on a fixed-price contract and 75% on a cost-reimbursement contract; the contractor keeps the rest. Commercial contracts set their own split."
+          "**Who keeps the saving**: under FAR 52.248-3, the government's costs are taken off the saving on the contract, and the government's share of the rest is 45% on a fixed-price contract and 75% on a cost-reimbursement contract; the contractor keeps the remainder. Commercial contracts set their own split."
         ]
       },
       {
@@ -3767,7 +3767,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
-        "p": "These are the six methods of the Society of Construction Law's Delay and Disruption Protocol (2nd edition, 2017), a UK guidance note; contracts, courts and AACE's practices elsewhere may differ, so read the contract first. The Protocol says not to wait and see: deal with time as the work goes on. It calls **concurrent delay** two or more delays at the same time, one the owner's risk and one the contractor's, both on the critical path, and says true concurrent delay is rare. Where it happens, the contractor's delay should not reduce the extension of time due, but the contractor recovers extra cost only if it can separate the costs the owner's delay caused. The Protocol also says float is not for the sole use of either party, unless the contract says so."
+        "p": "These are the six methods of the Society of Construction Law's Delay and Disruption Protocol (2nd edition, 2017), a UK guidance note; contracts and courts in the US and elsewhere may treat delay differently, so read the contract first. The Protocol says not to wait and see: deal with time as the work goes on. It calls **concurrent delay** two or more delays at the same time, one the owner's risk and one the contractor's, both on the critical path, and says true concurrent delay is rare. Where it happens, the contractor's delay should not reduce the extension of time due, but the contractor recovers extra cost only if it can separate the costs the owner's delay caused. The Protocol also says float is not for the sole use of either party, unless the contract says so."
       },
       {
         "h": "Follow-up chain: delay analysis",

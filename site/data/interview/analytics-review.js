@@ -48,6 +48,16 @@
         ["\"The metric dropped.\"", "Is it real? Then split it until one part explains most of it"],
         ["\"Explain this to a business partner.\"", "The decision first, then one number in plain words, then how sure you are"],
         ["\"Write the user story.\"", "Who, what and why, then acceptance criteria with the happy path and the blocked case"]
-      ] }
+      ] },
+    phrases: [
+      "\"Let me write the numbers down first: $11 a burger, $5.50 to make, $30,000 a month fixed. Is that right?\"",
+      "\"My plan: margin per unit, then what we lose elsewhere, then the fixed cost.\"",
+      "\"That gives minus $4,000 a month, so on these numbers I would not launch.\"",
+      "\"The number this turns on is the share of buyers who switch. That is what I would test.\"",
+      "\"The data fit a lift of about zero to two points.\"",
+      "\"Before I read the result, let me check that the groups are the size we planned.\"",
+      "\"I am fairly sure about the direction. I am not sure about the size yet.\""
+    ],
+    tip: "If you get lost in a case, read your table of numbers back out loud. Interviewers often change one number next, so a clean table saves you in the follow-ups too (our advice)."
   };
 })();
