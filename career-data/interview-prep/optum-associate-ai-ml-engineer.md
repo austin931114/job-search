@@ -14,7 +14,7 @@
 
 ## The 15-minute version (More important)
 
-- **Status first.** The posting is closed: its link returned HTTP 404 and UHG's job search found 0 results for requisition 2394474 (as of 2026-12-23; [5] [6]). It had warned it "may come down early due to volume of applicants" (as of 2026-12-18; [5]), and UHG says review "can take several days or weeks" (as of 2026-12-23; [1]), so the application may still be under review. The tracker stays as it is. This card also fits other UHG and Optum AI and ML postings, which use the same hiring steps ([1]).
+- **Status first.** The posting is closed: its link returns HTTP 404 and UHG's job search finds no requisition 2394474 (as of 2026-12-23; [5] [6]). Review "can take several days or weeks" (as of 2026-12-23; [1]), so the application may still be under review; the tracker stays as it is. The card also fits other UHG and Optum AI and ML postings, which follow the same hiring steps ([1]).
 - **What decides it:** your AI work. A July 2026 Associate AI/ML Engineer loop had basic coding, then a design for a system that ingests a company's internal documents (as of 2026-07; [15]); another had easy stack-based coding, then an agentic application design (as of 2025-11, date uncertain; [16]). A senior candidate in India passed the technical rounds and lost at the manager round for lacking "Agent Development Kit or related AI tooling" experience (as of 2026-05-23; [14]) [candidate reports only].
 - **Steps UHG prints:** an online assessment for some positions, before recruiter review; phone, live video or in-person interviews; recorded answers "reviewed by a human"; a drug test before you start (as of 2026-12-23; [1]). Recorded interviews run on HireVue, 3 minutes per answer, most answers re-recordable up to three times (as of 2026-12-23; [2]).
 - **Timed test flag:** possible. A November 2025 report began with a "LeetCode-style coding quiz" (as of 2025-11; [16]), and in February 2026 Optum India's first round for Java roles was "an AI-based coding round" that built several features, with no word on whether AI help was allowed (as of 2026-03-30; [13]) [candidate reports only]. Practice easy array, stack and hash map problems in Python under a timer, and ask the recruiter which test applies.
@@ -39,11 +39,11 @@ Typical: 2 to about 5 rounds in AI and ML reports (as of 2025 to 2026; [15] [16]
 ## What each round tests, and how to prepare (More important)
 
 ### Online assessment (More important)
-- Format only, no items. UHG: "Some positions require an online assessment to evaluate skills and competencies" (as of 2026-12-23; [1]). Reported: HackerRank with coding, SQL and multiple choice (2019); 6 coding questions in 170 minutes, called easy (2020); a coding quiz before a recorded video (November 2025); an "AI-based coding round" implementing several features (February 2026, India, Java roles) (as of 2019 to 2026; [17] [16] [13]) [candidate reports only]. A 2026 prep blog describes either a 60 to 90 minute project with an AI assistant built in or a 90 to 120 minute proctored test; no review confirms the first (as of 2026; [20]) [secondary].
+- Format only, no items. UHG: "Some positions require an online assessment" (as of 2026-12-23; [1]). Reported: HackerRank with coding, SQL and multiple choice (2019); 6 coding questions in 170 minutes, called easy (2020); a coding quiz, then a recorded video (November 2025); the February 2026 feature-building round (as of 2019 to 2026; [17] [16] [13]) [candidate reports only]. A 2026 prep blog adds a 60 to 90 minute project with a built-in AI assistant, which no review confirms (as of 2026; [20]) [secondary].
 - Other 2026 UHG postings with this title ask for "basic software engineering concepts, data structures, and algorithms" (as of 2026-12-23; [33]).
 - Prepare: easy problems in Python against a 45-minute timer, and one practice of adding a feature to code you did not write.
 
-### Recorded HireVue answers (Less important)
+### Recorded HireVue answers (More important)
 - Topics only: yourself, your projects, why Optum, why you would be a great candidate (undated; [16]); a 2022 UHG recorded interview asked for a self-introduction and the hardest feedback you had received (as of 2022-10; [19]) [candidate reports only]. It is one-way, so there are no follow-ups.
 - Practice four 90-second answers aloud on camera, each with one real situation and a number.
 
@@ -58,7 +58,7 @@ Typical: 2 to about 5 rounds in AI and ML reports (as of 2025 to 2026; [15] [16]
 - AI and ML reports: Python and pandas coding, SQL coding (as of 2025; [16]) [candidate reports only].
 
 ### Technical: ML and LLM concepts (More important)
-- Reported (4 reports): binomial probability, with one panelist on statistics and one on programming and ML algorithms (Bengaluru, as of 2025-05; [16]); case studies with ML and deep learning concepts (as of 2025; [16]); LLMs, LoRA, GRPO, QLoRA and transformer architecture right after live coding (undated; [16]); bias and variance, overfitting, imbalanced data and deployment (UHG, Minnetonka, as of 2024-07; [17]) [candidate reports only]. A Blind reply on a lead ML and AI interview held more than 1.5 years earlier recalled quantization, catastrophic forgetting, RAG and knowledge graphs; it does not name Optum outright (as of 2025-11-13; [18]) [candidate reports only].
+- Reported (4 reports): binomial probability, with one panelist on statistics and one on programming and ML algorithms (Bengaluru, as of 2025-05; [16]); case studies with ML and deep learning concepts (as of 2025; [16]); LLMs, LoRA, GRPO, QLoRA and transformer architecture right after live coding (undated; [16]); bias and variance, overfitting, imbalanced data and deployment (UHG, Minnetonka, as of 2024-07; [17]) [candidate reports only]. A Blind reply about an older lead-role interview, not naming Optum outright, recalled quantization, catastrophic forgetting, RAG and knowledge graphs (as of 2025-11-13; [18]) [candidate reports only].
 - Follow-up depth: the one chain went from code into model internals ([16]). Expect [inferred from JD]: what LoRA changes, why QLoRA saves memory, when fine-tuning beats RAG. You fine-tuned with QLoRA and Unsloth ([32]), so they may push here.
 
 ### Technical: AI design (More important)

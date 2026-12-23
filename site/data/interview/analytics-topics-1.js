@@ -71,7 +71,14 @@
           ["$100 and $60", "10%", "$40 to $30", "1.33 times"],
           ["$80 and $50", "25%", "$30 to $10", "3 times"]
         ] },
-        "The rule: volume after / volume before = margin before / margin after. Say it as a ratio of margins, not of the discount (worked out)."
+        "The rule: volume after / volume before = margin before / margin after. Say it as a ratio of margins, not of the discount (worked out).",
+        { title: "Keep both burgers, or replace the beef one? (worked out)", head: ["Choice", "What happens", "Monthly contribution"], rows: [
+          ["Today, beef only", "10,000 beef at $6, minus $12,000 of beef fixed cost", "$48,000"],
+          ["Keep both", "7,000 beef at $6 and 8,000 new burgers at $5.50, minus $42,000 of fixed cost", "$44,000"],
+          ["Replace beef", "11,000 new burgers at $5.50 (6,000 of them former beef buyers), minus $30,000; 4,000 beef buyers leave", "$30,500"]
+        ] },
+        "Replacing saves the $12,000 of beef fixed cost but loses the margin of every beef buyer who does not switch, and each one who does switch earns $0.50 less. Here keeping both beats replacing by $13,500 a month.",
+        "**A price for a target margin.** Spread the fixed cost first: $5.50 + $30,000 / 8,000 = $9.25 of full cost per burger. A 40% margin on the price needs 9.25 / (1 - 0.40) = about $15.42. The full cost depends on the volume, and the volume falls at a higher price, so say both (worked out)."
       ],
       breaks: [
         "**Counting every new sale as new.** Ask how many buyers would have bought something of yours anyway.",
@@ -108,6 +115,7 @@
         ] },
         "The capital recovery factor is i(1 + i)^n / ((1 + i)^n - 1). At i = 10% and n = 20 years it is 0.1175. The first row pays the 10% but never gives the $50M back. [[psu-crf]]",
         "**NPV** = the sum over the years of (benefits - costs) / (1 + r)^t. A project with an NPV above zero earns more than the rate r, and among options you pick the highest NPV. [[psu-npv]]",
+        "**When the buyer is a government.** A utility or a government compares offers on cost per MWh over the plant's life, how reliable the supply is, and its policy goals, such as emissions and local jobs. Your side of the table is the lowest contract price that still earns 10%: $6.87M a year divided by the output. If the contract guarantees to buy 150,000 MWh a year, that is about $45.80 a MWh. A guaranteed buyer also removes price risk, which is a reason to accept a lower return (worked out; the buyer's criteria are our framing).",
         "**Payback** = cost / yearly net cash. At 172,000 MWh the plant nets $5.87M a year, so it pays back in about 8.5 years. Payback ignores the time value of money and everything after payback (worked out)."
       ],
       breaks: [
@@ -145,7 +153,7 @@
         "With 1,000 vouchers, 30% used by regulars and the rest by new guests as in the last row: 1,000 x (0.3 x -37.50 + 0.7 x 8) = -$5,650. It breaks even when regulars are 8 / 45.50, about 18% of buyers (tested).",
         { title: "Two more deals (worked out)", items: [
           "**Partnership.** A card gives a $30 bonus to members of a gym chain. Each new account earns $45 a year for 2 years, so $60 net. The partnership costs $150,000, so it needs 2,500 sign-ups. If 4% of members sign up, the gym needs 62,500 members.",
-          "**Loss leader.** Mulch sells at $2 a bag and costs $3, so 10,000 bags lose $10,000. It pays if the extra purchases it brings beat that: if 30% of buyers add $60 they would not have spent, at a 30% margin, that is +$54,000. It breaks even at about 5.6% of buyers."
+          "**Loss leader.** Mulch sells at $2 a bag and costs $3. Assume each buyer takes one bag, so 10,000 buyers and 10,000 bags lose $10,000. It pays if the extra purchases it brings beat that: if 30% of buyers add $60 they would not have spent, at a 30% margin, that is +$54,000. It breaks even at about 5.6% of buyers."
         ] }
       ],
       breaks: [

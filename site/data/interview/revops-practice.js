@@ -28,7 +28,7 @@
       a: "A decision meeting in the life of a pursuit: go on to the next stage, or stop spending money on it. The analyst prepares the materials and tracks the actions." },
     { level: "easy", imp: "less", q: "Which three email checks must a bulk sender set up for Gmail?",
       a: "SPF, DKIM and DMARC. They let the receiving server check that the email really comes from the domain it claims. Google also asks for one-click unsubscribe." },
-    { level: "easy", imp: "skip", q: "What is OTE?",
+    { level: "easy", imp: "less", q: "What is OTE?",
       a: "On-target earnings: what a seller earns in a year at 100% of quota, base plus variable pay." },
 
     // ------------------------------------------------------------ medium
@@ -50,7 +50,7 @@
       a: "9.6M / (960K x 0.8) = 12.5, so 13, plus extra for people who leave and for new hires who are still ramping." },
     { level: "medium", imp: "less", q: "Three sellers get leads with weights 1, 1 and 0.5. What share does each get?",
       a: "Weight divided by the sum of weights, 2.5: 40%, 40% and 20%." },
-    { level: "medium", imp: "skip", q: "One facility exists 7 times in Salesforce. How many merges does it take? And in HubSpot?",
+    { level: "medium", imp: "less", q: "One facility exists 7 times in Salesforce. How many merges does it take? And in HubSpot?",
       a: "Salesforce merges a main record with up to two others, so 3 merges. HubSpot merges two at a time (as of December 2026), so 6." },
     { level: "medium", imp: "more", q: "Your nightly upsert on an External ID returns status 300 for one record. What does it mean?",
       a: "Several records share that External ID, so the upsert wrote nothing. Find the duplicates, merge them or fix the ID, then rerun." },
@@ -93,6 +93,20 @@
     { level: "hard", imp: "more", q: "In the walkthrough you change a routing rule live. You expected about 10 accounts to move, but the dry run says 900. What now?",
       a: "Stop and say so. The rule probably also catches existing accounts. Look at a few of the 900, fix the filter, run the dry run again, and only then run it for real." },
     { level: "hard", imp: "more", q: "Leaders want a weekly pipeline update drafted by an AI tool. What must happen before it goes out?",
-      a: "Check every total against the CRM, and awards against Finance. Read each sentence that names a customer or an amount. Keep a log of corrections, and fix the step behind any mistake that repeats." }
+      a: "Check every total against the CRM, and awards against Finance. Read each sentence that names a customer or an amount. Keep a log of corrections, and fix the step behind any mistake that repeats." },
+
+    // ------------------------------------------------------------ added 2026-12-23 from the question bank (research note 45)
+    { level: "easy", imp: "less", q: "A deal is priced at $100 and costs $60 to deliver. What are its margin and its markup?",
+      a: "Margin is profit over price: 40 / 100 = 40%. Markup is profit over cost: 40 / 60 = 66.7%. Say which one you mean, because people mix them up." },
+    { level: "medium", imp: "less", q: "The seller wants 10% off that $100 deal. How many more deals keep the same total profit?",
+      a: "Profit per deal falls from $40 to $30, so it takes 40 / 30 = 1.33 times the deals, a third more. A 10% discount costs 25% of the profit per deal." },
+    { level: "medium", imp: "more", q: "A buyer asks what Clay does. Answer in three sentences.",
+      a: "It pulls lists of companies and people into a table, and adds facts to each row from many data providers, trying them in order until one finds an answer. It can also research each row with AI and send the results to your CRM or email tool. So your sellers spend their time on the right accounts, and in a waterfall you pay a provider only when it finds the data." },
+    { level: "medium", imp: "less", q: "A Clay waterfall asks provider A, then B, then C for work emails on 100 rows. A finds 50, B finds 20 of the rest, and C finds 10. Who is paid credits for what?",
+      a: "Each row pays only the provider that found its match: 50 rows for A, 20 for B and 10 for C. The 20 rows that nobody found pay no provider. Actions, Clay's count of its own work, are counted on top, and a validation step costs credits too." },
+    { level: "medium", imp: "less", q: "One Salesforce dashboard must show each sales manager only their own team's deals. What do you use?",
+      a: "A dynamic dashboard: its running user is whoever is logged in, so each viewer sees what their own access allows. A normal dashboard shows everyone what its one running user can see." },
+    { level: "hard", imp: "less", q: "A trigger runs one SOQL query for each record. It works on one record but fails on a load of 1,000. Why?",
+      a: "Triggers get the records in batches of 200, so one query per record is 200 queries in the first batch, twice the 100 that synchronous Apex allows in a transaction. Query once for the whole batch instead." }
   ];
 })();

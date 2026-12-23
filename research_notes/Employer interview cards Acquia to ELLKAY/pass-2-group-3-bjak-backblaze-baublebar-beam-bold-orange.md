@@ -40,7 +40,7 @@ Not searched, because the budget ran out: Reddit for all five (it also refuses a
 ## 1. BJAK: Applied AI Engineer (row 62) and Applied AI Engineer - AI Finance Agent (row 76)
 
 ### Takeaway
-No new report covers a US Applied AI Engineer or an AI Finance Agent role. This pass dates the key AI Engineer test report to November 2025, finds a computer vision report whose HR round asked behavioral and past-experience questions, and turns up two signals for the cards: the test can arrive before any conversation, and HR may describe it as short and easy when it is not. Mandarin posts found: 0, although BJAK recruits in China under Chinese job titles.
+No new report covers a US Applied AI Engineer or an AI Finance Agent role. This pass dates the key AI Engineer test report to November 2025, adds the HR round of a computer vision report (behavioral and past-experience questions), and turns up two signals for the cards: the test can arrive before any conversation, and HR may describe it as short and easy when it is not. Mandarin posts found: 0, although BJAK recruits in China under Chinese job titles.
 
 ### Reported questions by round (2025 and 2026)
 
@@ -48,7 +48,7 @@ Online assessment or home assessment (topics only):
 - AI Engineer, November 2025: write a min-heap from scratch and solve a shortest-path problem on a graph; the set also covered heaps, graphs, PyTorch and machine learning. The candidate called it difficult and got no offer. [P2, search summary] [candidate reports only] The first pass had these topics without a date [first pass S8, S9].
 - AI Engineer, date not shown: HR described the home assessment as very easy and about 30 minutes long; the candidate found the questions random and difficult. This may be the same person as the November 2025 report. [P3, search summary] [candidate reports only]
 - Role not shown, 2025 to 2026: the candidate was asked to take the assessment right after being shortlisted, before any conversation with the company. [P3, search summary] [candidate reports only]
-- Computer Vision Engineer, Jakarta (one summary dates the review June 2026; the other gives no date): a test of about 3 hours with hard LeetCode-style problems, system design and AI and ML multiple-choice questions; only about 10 of the questions were about computer vision. [P1, search summary] [candidate reports only]
+- Computer Vision Engineer, Jakarta (one summary dates the review June 2026; the other gives no date): a test of about 3 hours with hard LeetCode-style problems, system design and AI and ML multiple-choice questions; only about 10 of the questions were about computer vision. [P1, search summary] [candidate reports only] The first pass had the format [first pass S8]; the office, the date and the count of role questions are new.
 - Product Designer, November 2025 and April 2026 (other role; useful only for the shape of the process): an HR screen, then a 3-day design assessment, in 4 rounds; a later candidate called the assessment a waste of time. [P3, search summary] [candidate reports only]
 
 HR or recruiter interview:
@@ -141,7 +141,7 @@ Questions Backblaze prints for the nearest roles (employer postings, read 2026-1
 - The careers page covers pay, benefits, values, teams and culture. It has no hiring process, FAQ or prep advice, and links only to the Greenhouse job board. [P16, read 2026-12-23]
 - The postings are the real prep pages: each customer-facing posting has a section on how Backblaze will interview, listed above. [P11]
 - Blog: the 2020 SE team post [P12]; job posts from 2016 and 2018 that say only how to apply (email a resume and describe your programming experience) [P14, P15]; and the older software engineer interview post [P13].
-- The 2020 SE post also says the title changed from "sales engineer" to "solutions engineer" in 2018, because the team's goal is solving problems rather than quotas. In 2020 the team was a manager and three SEs; an Account Executive brought them in for technical requests, and they stayed in touch with customers after setup. [P12, read; older, team size surely changed]
+- The 2020 SE post also says the title changed from "sales engineer" to "solutions engineer" in 2018, because the team's goal is solving problems rather than quotas. In 2020 the team was a manager and three SEs; an Account Executive brought them in for technical requests, and they stayed in touch with customers after setup. [P12, read; older] The team has since grown: the current manager seat covers AI and Enterprise SEs, and a VP seat sits above it [first pass S21, S22].
 
 ### Contradictions with the card
 - None on round order, number of rounds or platform. Both reqs still print the same four conversations on 2026-12-23. [P11]
@@ -153,7 +153,7 @@ Questions Backblaze prints for the nearest roles (employer postings, read 2026-1
 - Comparably: 1 statistics page, search summary. [P18]
 - Blind, Reddit, LeetCode Discuss, Jointaro, PracHub: not searched. Prepfully 0 and InterviewQuery 0 (search 16 returned none).
 - Mandarin: 0.
-- Employer pages: the careers page, the board API (SE loop plus 6 nearby loops), and 5 blog posts (3 read, 1 search summary, 1 refused).
+- Employer pages: the careers page, the board API (the SE loop plus 7 nearby loops), and 5 blog posts (3 read in full; 2 seen only as search summaries, because direct reads were refused).
 
 ### Inferences
 - The SE loop is probably conversations only. Backblaze names a panel, take-home or presentation when it wants one, and the SE posting names none. [inferred from P11]
@@ -219,14 +219,14 @@ Candidate reports (Glassdoor "Beam (UK)", search summaries):
 - Customer Success Manager, London, 2026 (one summary dates it April 2026, another June 2026): a rigorous, multi-stage process that tested commercial thinking, implementation logic and stakeholder communication, ending in two final-round interviews after a take-home task. The candidate rated the experience average and got no offer. The summaries do not say what the take-home asked. [P25] [candidate reports only]
 - Senior Software Engineer, London, date not shown: a recruiter call, the CTO, a problem-solving round, system design, then a call with the founder. [P26] [candidate reports only]
 - Marketing Lead, date not shown: very poor communication. [P26] [candidate reports only]
-- Statistics: about 14 days on average across 3 interviews, in a 2025 snapshot. [P26, search summary]
+- Glassdoor statistic: about 14 days on average across 3 interviews, shown next to a 2025 review. [P26, search summary]
 
 Steps Beam prints for the nearest roles (Ashby board, read in full 2026-12-23) [P30]:
-- Customer success postings, none with steps: Customer Success Manager (US) and Senior Customer Success Manager (US) (both published 2026-12-22, New York, remote); Customer Success Manager (London, 2026-10-30); Senior Customer Success Manager (London, 2026-11-27); Customer Success Manager (Melbourne, 2026-11-25). They carry an "AI in our hiring process" section saying Beam uses AI to support its talent team when reviewing applications and screening calls; the London Senior CSM posting also has a reasonable adjustments section.
-- Account Manager family, US: Founding Account Manager, East Coast and West Coast (2026-11-13); Senior Founding Account Manager, East Coast and West Coast (2026-11-20); and an Account Manager for the Mountain or Pacific time zones. The steps: a 30-minute call with the talent team; a take-home task; a role-play or presentation with team members; individual final interviews with the CEO and the CCO. One posting calls this "a four-stage interview process".
+- Customer success postings, none with steps: Customer Success Manager (US) and Senior Customer Success Manager (US) (both published 2026-12-22, New York, remote); Customer Success Manager (London, 2026-10-30); Senior Customer Success Manager (London, 2026-11-27); Customer Success Manager (Melbourne, 2026-11-25). They carry an "AI in our hiring process" section saying Beam uses AI to support its talent team when reviewing applications and screening calls, and a reasonable adjustments section (seen in the London Senior CSM posting in this pass, and in the US CSM posting in the first pass [first pass S54]).
+- Account Manager family, US: Founding Account Manager, East Coast and West Coast (2026-11-13); Senior Founding Account Manager, East Coast and West Coast (2026-11-20); and another Account Manager posting (its title was cut off in my read) for the Mountain or Pacific time zones. The steps: a 30-minute call with the talent team; a take-home task; a role-play or presentation with team members; individual final interviews with the CEO and the CCO. One posting calls this "a four-stage interview process".
 - Account Executives, US: Senior AE, East Coast (2026-07-13); Senior AE, West Coast (2026-10-23); Strategic AE (2026-12-11). The steps: a screening call; a take-home task; a live role-play with the hiring manager; a final with the CEO and the CCO.
 - Founding Account Executive (Melbourne, 2025-10-30): a screening call; a case study presented to the Head of GTM; a live role-play with the hiring manager and the CCO; a final with the CEO.
-- Product and engineering, for contrast: product engineers and an engineering manager (2026 postings) have a 30-minute talent call, a 30-minute interview with a Lead Engineer (the VP of Engineering for the manager), a 1-hour technical test and a 1-hour systems design interview with two senior engineers, then a 30-minute product and cultural interview with a founder (optional on two postings). A Senior Product Manager (2026-07-20) gives a 45-minute presentation to the hiring manager, then does a task with a full debrief with two PMs. A Senior Product Designer (2026-10-28) has a 90-minute case study deep dive and a 60-minute whiteboarding session, then a founder interview.
+- Product and engineering, for contrast: senior and staff product engineers (2026 postings) have a 30-minute talent call, a 30-minute interview with a Lead Engineer, a 1-hour technical test and a 1-hour systems design interview with two senior engineers, then a 30-minute product and cultural interview with a founder (optional on two postings). An Engineering Manager (2026-09-15) has the talent call, 30 minutes with the VP of Engineering, the systems design interview, a 1-hour leadership interview, then the founder interview. A Senior Product Manager (2026-07-20) gives a 45-minute presentation to the hiring manager, then does a task with a full debrief with two PMs. A Senior Product Designer (2026-10-28) has a 90-minute case study deep dive and a 60-minute whiteboarding session, then a founder interview.
 
 ### Follow-up depth
 - The careers page says the first interview is a deep dive into what you built, how you approached it, and "the trade-offs you made along the way". [P28, P29] Expect "why that way" and "what would you change" questions on your own stories. [inferred]

@@ -722,6 +722,64 @@
       ],
       s: "claude_models claude_cache claude_batch",
       own: "one time you made something cheaper or faster, with both numbers."
+    },
+    {
+      id: "mlsystem",
+      group: "ai",
+      imp: "more",
+      title: "A machine learning system: features, training, serving and drift",
+      why: "In the question bank of 2026-12-23, 6 of 417 rows ask for it [[qb3_bank]]. One forum post lists a scheduled AWS loop for a senior delivery consultant in GenAI and ML with three such rounds: ML system design, ML coding, and data science in depth and breadth [[qb3_aws_genai]]. A Snowflake solutions architect was asked what a feature store is, and a Databricks resident solutions architect challenge needed Spark and MLflow, both seen only in search summaries [[qb3_snow_sa qb3_dbx_rsa]]. Databricks' own prep guide for field engineers asks about pipelines for machine learning applications [[qb3_dbx_prep]]. Not every loop has it: one review for the same AWS title saw no AI questions at all [[qb3_aws_noai]].",
+      what: "The model is one box. Around it you need a clear label and the moment you predict it, features built only from data known at that moment, a test split by time, the same feature code for training and serving, a nightly or a live score, a registry that says which version is live, and a check that today's data still looks like the training data.",
+      terms: ["data-splits", "data-leakage", "class-imbalance", "drift", "ml-inference"],
+      table: {
+        head: ["Part", "What it does", "Ask the customer"],
+        rows: [
+          ["Label and moment", "Says what you predict and when, such as \"cancels within 30 days, scored each Monday\"", "Who acts on the score, and by when?"],
+          ["Features", "Inputs built only from data known at that moment. A field filled in later leaks the answer", "When does each field get its value?"],
+          ["Split by time", "Train on the past and test on a later period, because that is how the model will be used [[qb3_sk_cv]]", "How far back is the data good?"],
+          ["Feature store", "Keeps each feature once for both sides: an offline store with all history for training, and an online store with the latest values for fast scoring [[qb3_fs]]", "Do two teams build the same features today?"],
+          ["Model registry", "Lists each version, the run that made it, and which one is live, for example through an alias called champion [[qb3_mlflow]]", "Who approves a new version?"],
+          ["Monitor", "Compares live inputs and predictions with a baseline from the training data, and alerts on drift [[qb3_monitor]]", "Who acts on the alert?"]
+        ]
+      },
+      more: [
+        "**Training and serving skew.** The model does worse live than in the test because the live data differs. Google names three causes: different code for training and serving, data that changed in between, and a loop from the model back into its own data. Its advice: log the features at serving time and train on those, and reuse the same code [[qb3_rules_ml]].",
+        "**The split.** scikit-learn's ordinary folds assume that rows do not depend on each other. For data over time it offers TimeSeriesSplit, which always tests on rows that come after the training rows. Fit cleaning steps, such as scaling, on the training rows only, inside a pipeline, or the test looks better than real use [[qb3_sk_cv]]. Google puts it as a rule: train on data up to January 5, test on January 6 and after [[qb3_rules_ml]].",
+        "**Rare classes.** If 2 in 100 customers cancel, a model that says \"nobody cancels\" is 98% accurate and useless. Report precision and recall for the rare class, and keep the share of each class the same in every fold, as StratifiedKFold does [[qb3_sk_cv]].",
+        "**Nightly or live.** A score each night in a table is cheap and easy to check. A live endpoint is needed only when the answer must come back inside a user's request. Many first projects need only the table."
+      ],
+      ex: {
+        label: "Worked scenario: a cancel score, planned before any code",
+        code: "LABEL      cancels within 30 days after the Monday it is scored\nFEATURES   plan, months as a customer, support tickets in the last 30 days,\n           logins in the last 14 days (all known on that Monday)\nLEFT OUT   \"reason for cancel\": it is filled in after the cancel\nSPLIT      train on January to September, test on October to December\nBASELINE   \"flag everyone with 3 or more tickets\", which the model must beat\nSERVING    a score each Monday, in a table the retention team already reads\nREGISTRY   version 4 is live, version 5 waits for its test on December\nWATCH      the share flagged each week, and recall on last month's real cancels",
+        note: "Each line is a question for the customer. The baseline follows Google's first rule: don't be afraid to launch without machine learning. The model has to beat something simple [[qb3_rules_ml]]."
+      },
+      breaks: [
+        "**A field from the future.** The test looks great, and the live model fails. Ask when each field gets its value, and drop the ones filled in after the event.",
+        "**A random split on data over time.** The test peeks at the future. Split by time [[qb3_sk_cv]].",
+        "**Features made one way for training and another way live.** SQL for training, app code for serving, and the numbers differ. Use one code path or a feature store, and log what was served [[qb3_rules_ml]].",
+        "**Nobody owns the alert.** Drift is found, and nobody retrains. Name the person and the action before launch."
+      ],
+      checks: [
+        "Starting with the algorithm instead of the label, the moment and the data.",
+        "Accuracy as the only number for a rare class.",
+        "A live endpoint for a score that someone reads once a week."
+      ],
+      next: [
+        { q: "What is a feature store?", a: "One place where each feature is defined once and used twice: an offline store with all history for training, and an online store with the latest value for each customer, read in milliseconds while serving. It narrows the gap between training and serving, and teams reuse features [[qb3_fs]]." },
+        { q: "How do you train on the right history?", a: "For each training row, I take every feature's value as it was at that row's moment, not today's value. The offline store keeps every version of a record, so I can read the data as it was at any point in time [[qb3_fs]]." },
+        { q: "The model is live. When do you retrain?", a: "On two signals. Drift: the live inputs move away from the training baseline. Quality: once real outcomes arrive, recall on last month's cases falls. Either one starts a retrain tested on the newest period, and the live alias in the registry moves only if the new version wins [[qb3_monitor qb3_mlflow]]." }
+      ],
+      q: "A customer wants to predict which subscribers will cancel. Walk me through the system, not the algorithm.",
+      a: "I start with the decision. Who acts on the score, and when? Say the retention team calls people each Monday. Then the label is \"cancels within 30 days after that Monday\", and every feature must be known on that Monday. A field filled in after the cancel, such as the reason, would leak the answer.\n\nI split by time: train on the first nine months and test on the last three, because that is how it will be used. If two in a hundred cancel, accuracy says nothing, so I report precision and recall, and compare with a simple rule, such as three support tickets.\n\nServing is a score each Monday in a table they already read, so no live endpoint. The same feature code runs for training and scoring, or the features come from a feature store, so the two can't drift apart. Each model goes into a registry with a version, and an alias marks the live one. A monitor compares each week's inputs with the training data, and one person owns the alert and the retrain.",
+      basis: "know",
+      deep: [
+        "**On AWS.** SageMaker Feature Store keeps the offline store in S3, as Parquet files that are only added to, never changed [[qb3_fs]]. SageMaker Model Monitor checks data quality, model quality, bias drift and feature attribution drift against a baseline, but it is no longer open to new customers, so check what the account can use before you promise it [[qb3_monitor]].",
+        "**With MLflow.** The registry links each version to the run that made it, and code loads the live model by alias, as in models:/churn@champion. Moving the alias to a new version does not change the code [[qb3_mlflow]].",
+        "**Data science in depth and breadth.** The forum post gives no detail on that round, so expect the basics behind this topic: leakage, splits, rare classes, overfitting, and how you explain a model's errors to the business [[qb3_aws_genai]]."
+      ],
+      s: "qb3_rules_ml qb3_sk_cv qb3_fs qb3_mlflow qb3_monitor qb3_bank",
+      own: "one model or pipeline you put into use, and how you knew a month later that it still worked.",
+      see: "design#t-pipeline design#t-production aieng#t-d-monitor"
     }
   ]);
 })();

@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: about 4 to 5 rounds; a marketing candidate's process took over a month and felt a little long (year not visible; [5]) [candidate reports only]. Dataford, an aggregator, rates RVO Health interviews 5.1 out of 10 for difficulty from 40 reports (as of 2026; [9]). RVO plans to fill this job by 2027-02-18 (as of 2026-12-18; [1]).
+Typical: about 4 to 5 rounds; a marketing candidate's process took over a month and felt a little long (year not visible; [5]), and a Senior UX Researcher had interviews cancelled several times before hearing that someone else was hired (year not visible; [6]) [candidate reports only]. Dataford, an aggregator, rates RVO Health interviews 5.1 out of 10 for difficulty from 40 reports (as of 2026; [9]). RVO plans to fill this job by 2027-02-18 (as of 2026-12-18; [1]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
