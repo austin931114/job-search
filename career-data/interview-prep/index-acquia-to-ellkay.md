@@ -61,7 +61,7 @@ These subjects apply to every card, so most cards don't repeat them:
 - A claim that rests only on candidate reports is flagged [candidate reports only]. A guess from the posting is flagged [inferred from JD]. Facts carry an "as of" date and a numbered source.
 - Mandarin sources (1point3acres and other Chinese-language posts) were not searched for any card in this set, because the web search budget for this turn ran out. Each card's Sources line says "not searched".
 - Online tests: the cards give topics and depth only, never the wording of a question. No card links another candidate's take-home work.
-- How subjects are tagged (the owner's rule): a round or subject is Can skip only when there is evidence that it is not tested. When the evidence is thin either way, a subject the posting names is More important, and any other subject is Less important.
+- How subjects are tagged (the owner's rule): a round or subject is Can skip only when there is evidence that it is not tested. When the evidence is thin either way, a subject the posting names is More important, and any other subject is Less important. So a card whose posting names many topics has a long More important list: 10 to 21 subjects per card in this set. Each list is in order of importance, so start at the top and go as far as time allows.
 
 ## Jobs in this range without a card (Less important)
 
