@@ -134,7 +134,7 @@
       what: "A cookie is a small piece of text the server asks the browser to keep and send back with each request. A session is the server's memory of who you are, and the cookie usually carries only the session's ID. [[w_cookies]]",
       breaks: [
         "**SameSite.** This setting says whether the cookie travels when the request starts on another site. With `Lax` or `Strict`, a page embedded elsewhere gets no cookie and the user looks signed out. `None` needs `Secure`, which means HTTPS only. [[w_setcookie]]",
-        "**One browser only.** Safari blocks third-party cookies, the ones set by another site. Chrome allows them in a normal window and blocks them in Incognito. So a sign-in that depends on them can work in Chrome and fail in Safari. [[w_third]]",
+        "**One browser only.** Safari blocks third-party cookies, the ones set by another site. As of December 2026, Chrome allows them in a normal window and blocks them in Incognito; in 2025 Google decided to keep it that way. So a sign-in that depends on them can work in Chrome and fail in Safari. [[w_third ps_update]]",
         "**Domain.** A cookie set for `app.example.com` isn't sent to `api.example.com` unless its `Domain` says so. [[w_cookies]]",
         "**Several servers.** If the session lives in one server's memory, the next request may land on a server that doesn't know the user.",
         "**CloudFront** doesn't pass cookies to your server unless you tell it to. [[f_origreq]]"

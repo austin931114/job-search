@@ -1775,7 +1775,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support-interview:aws-shield",
    "support-reports:aws-shield"
   ],
-  "more": "Standard stops the common attacks on the network and transport layers. Advanced costs extra and adds more detection. With Business or Enterprise Support, AWS's experts help too (as of December 2026; Business Support ends on 2027-01-01, so check whether AWS's page then names Business Support+). Neither of them makes caching and rate limits unnecessary.",
+  "more": "Standard stops the common attacks on the network and transport layers. Advanced costs extra and adds more detection. With Business or Enterprise Support, AWS's experts help too (as of December 2026). Neither of them makes caching and rate limits unnecessary.",
   "vs": "Shield is about floods on the network. AWS WAF looks at web requests: what is in them, and how many come.",
   "test": "Flood of SYN packets: Shield. Flood of searches: WAF, cache, rate limit."
  }
