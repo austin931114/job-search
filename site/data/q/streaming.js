@@ -38,6 +38,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aws-support-prep:bd-08"
     ],
     "imp": {
+      "data-ai": "less",
       "support": "more"
     }
   },
@@ -74,6 +75,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:strm-02"
     ],
     "imp": {
+      "data-ai": "less",
       "support": "less"
     }
   },
@@ -110,6 +112,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:strm-03"
     ],
     "imp": {
+      "data-ai": "less",
       "support": "more"
     }
   },
@@ -147,6 +150,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:strm-04"
     ],
     "imp": {
+      "data-ai": "less",
       "support": "more"
     }
   },
@@ -184,6 +188,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:strm-06"
     ],
     "imp": {
+      "data-ai": "less",
       "support": "less"
     }
   },
@@ -220,6 +225,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:strm-07"
     ],
     "imp": {
+      "data-ai": "less",
       "support": "more"
     }
   },
@@ -257,6 +263,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:strm-08"
     ],
     "imp": {
+      "data-ai": "less",
       "support": "less"
     }
   },
@@ -290,7 +297,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html#inner-joins-with-optional-watermarking",
     "from": [
       "data-ai-prep:strm-09"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "strm-10",
@@ -321,7 +331,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html#triggers",
     "from": [
       "data-ai-prep:strm-10"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "strm-11",
@@ -356,6 +369,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:strm-11"
     ],
     "imp": {
+      "data-ai": "less",
       "support": "less"
     }
   },
@@ -392,6 +406,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:strm-12"
     ],
     "imp": {
+      "data-ai": "less",
       "support": "less"
     }
   },
@@ -425,7 +440,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html",
     "from": [
       "data-ai-prep:strm-13"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "strm-14",
@@ -456,7 +474,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://kafka.apache.org/44/configuration/topic-configs/#topicconfigs_min.insync.replicas",
     "from": [
       "data-ai-prep:strm-14"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "strm-15",
@@ -487,7 +508,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://kafka.apache.org/44/design/design/#log-compaction",
     "from": [
       "data-ai-prep:strm-15"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "strm-16",
@@ -518,7 +542,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://nightlies.apache.org/flink/flink-docs-stable/docs/ops/state/checkpoints_vs_savepoints/#overview",
     "from": [
       "data-ai-prep:strm-16"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "strm-17",
@@ -549,7 +576,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/#allowed-lateness",
     "from": [
       "data-ai-prep:strm-17"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "strm-18",
@@ -563,6 +593,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support"
     ],
     "imp": {
+      "data-ai": "less",
       "support": "more"
     },
     "q": "A provisioned Kinesis data stream has 10 shards and uses `advertiser_id` as the partition key. One advertiser sends about 3 MB/s. `WriteProvisionedThroughputExceeded` is high on one shard while the other shards are nearly idle. What fixes it?",
