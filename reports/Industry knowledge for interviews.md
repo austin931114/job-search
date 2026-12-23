@@ -504,7 +504,7 @@ Who enforces what (More important). HHS OCR, the Office for Civil Rights, enforc
 | Fairfax County, Statistical and Data Specialist II | Criminal background and Child Protective Services Registry checks; no citizenship line | No citizenship line, as far as the posting shows |
 | Loudoun County, Data Analyst and IT Technician | Fingerprints, credit, criminal and driving record checks; the analyst role adds an NCIC check (the FBI's national crime records system) and a TB test | Open, as far as the postings show |
 | Recidiviz, Impact Analytics Data Analyst | No visa sponsorship; hires remotely in the US | Open to anyone already allowed to work in the US |
-| Oddball, Integration Engineer (CMS team) | "Certain roles may" need US citizenship and a federal background investigation; this role says neither | Unclear: ask early whether the CMS contract needs a federal background investigation and whether non-citizens qualify |
+| Oddball, Integration Engineer (CMS team) | "Certain roles may" need US citizenship and a federal background investigation; this role says neither | Unclear: ask early whether the CMS contract needs a federal background investigation or US citizenship |
 | Onebrief, BI Analyst | Clearance not required; eligibility preferred | Open; the role is business operations, not classified work |
 | Leidos, Growth Operations Analyst | "Clearance: None" | Open |
 | Ethicrithm, Foundry Deployment Strategist | About 5% travel in Canada and the US "without the need for Visas" | Check whether your travel documents let you enter Canada without a visa or electronic travel authorization (not checked in this research) |

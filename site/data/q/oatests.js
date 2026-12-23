@@ -1805,5 +1805,255 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "from": [
    "oa-2026-12-23:oat-36"
   ]
+ },
+ {
+  "id": "oat-37",
+  "t": "oatests",
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "q": "An employer's Vervoe skills assessment has two questions you answer on video. What does Vervoe's AI score in those answers?",
+  "o": [
+   "Your face, tone of voice and accent, as the camera records them",
+   "What you say, read from the transcript, against the employer's criteria",
+   "How fast you finish, since using less time than allowed adds points",
+   "Its own criteria, and its score is final, with no person to check it"
+  ],
+  "a": [
+   1
+  ],
+  "e": "Vervoe says its AI grades only the content of an answer: for video and audio it reads the transcript, not your face, tone or accent. The employer sets the criteria, recruiters can override the AI's grade, and the employer makes the decision. Lumen, which uses Vervoe for some roles, says it scores against answers its own leaders and experts define, never on looks, accent or time used. So put your effort into clear, complete content: say the steps, the reasons and the result out loud.",
+  "w": [
+   "Vervoe's AI reads the transcript of a video answer, not your face, tone or accent.",
+   "",
+   "Vervoe's AI grades only the content, and Lumen says it never scores on time used.",
+   "The employer sets the criteria and makes the decision, and recruiters can override the AI's grade."
+  ],
+  "s": "https://help.vervoe.com/hc/en-us/articles/36643610251412-Is-AI-Grading-Me",
+  "from": [
+   "oa-2026-12-23:oat-37"
+  ]
+ },
+ {
+  "id": "oat-38",
+  "t": "oatests",
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "less",
+   "pm": "less",
+   "analyst": "less",
+   "solutions": "less",
+   "data-ai": "less",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "less"
+  },
+  "q": "Partway through a timed Vervoe assessment, you have to step away for an hour. A Complete Later button shows on the screen. What applies?",
+  "o": [
+   "You can leave and come back, but the timers keep running",
+   "The timers stop while you are away, so no time is lost",
+   "Vervoe's support team can extend your deadline if you ask",
+   "You can close it now and take it again from the start tomorrow"
+  ],
+  "a": [
+   0
+  ],
+  "e": "The employer sets Vervoe's overall timer, any timers on single questions, and the deadline, which is 4 days by default. You can pause only if a Complete Later button shows, and even then the timers keep running. Only the employer can extend the deadline, and you get one attempt per email address, so check the timers and the deadline before you start.",
+  "w": [
+   "",
+   "Vervoe says the timers keep running even when you use Complete Later.",
+   "Only the employer can extend the deadline or resend the assessment, so ask the employer.",
+   "Vervoe allows one attempt per email address. An employer may allow a retake only after a reapply window, 180 days by default."
+  ],
+  "s": "https://help.vervoe.com/hc/en-us/articles/360057411132-What-to-Expect-From-Your-Vervoe-Assessment",
+  "from": [
+   "oa-2026-12-23:oat-38"
+  ]
+ },
+ {
+  "id": "oat-39",
+  "t": "oatests",
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "more"
+  },
+  "q": "A PI Cognitive Assessment invitation arrives in a busy week. You start the test, answer three items, and close the tab, planning a fresh start on the weekend. What applies?",
+  "o": [
+   "Closing the tab resets the test, so nothing is used up",
+   "That attempt is used, and only the employer can send it again",
+   "You may retake it yourself up to 3 times, so the weekend is fine",
+   "Letting the invitation expire unstarted would have saved the attempt"
+  ],
+  "a": [
+   1
+  ],
+  "e": "PI's Cognitive Assessment gives 50 items in 12 minutes, and only right answers count. By default you get one attempt, and the employer can resend it up to 2 more times. An invitation that expires before you start, or a test you start and don't finish, uses an attempt, so open it only when you have 15 quiet minutes to finish in one sitting.",
+  "w": [
+   "PI counts a test started and not finished as a used attempt. Closing the tab doesn't reset it.",
+   "",
+   "PI gives one attempt by default. Only the employer can send more, up to 2.",
+   "An invitation that expires unstarted uses an attempt too."
+  ],
+  "s": "https://docs.predictiveindex.com/en/articles/11465247-allowing-and-viewing-multiple-cognitive-assessment-attempts",
+  "from": [
+   "oa-2026-12-23:oat-39"
+  ]
+ },
+ {
+  "id": "oat-40",
+  "t": "oatests",
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "less",
+   "dc-tech": "less",
+   "devops": "less",
+   "bi-ae": "more"
+  },
+  "q": "Ten minutes into a Criteria test such as the CCAT, your connection drops. It comes back a minute later. What do you do?",
+  "o": [
+   "Open ondemandassessment.com and enter your Event ID to continue",
+   "Ask Criteria's support team for a fresh link to start over",
+   "Leave it for now, and finish it tomorrow on a steadier connection",
+   "Click the invitation link again to restart the test from item 1"
+  ],
+  "a": [
+   0
+  ],
+  "e": "Criteria's sample invitations say a test can't be stopped or restarted once you begin it. To continue after a drop, open ondemandassessment.com and enter your Event ID; Criteria doesn't say whether the clock stops while you are away, so get back in at once. Only the employer can send a new link, so if you can't get back in, write to the recruiter and say when the drop happened.",
+  "w": [
+   "",
+   "Only the employer can send a new link, as Criteria's sample emails show.",
+   "A begun test can't be stopped, and Criteria doesn't say the clock stops, so get back in right away.",
+   "A begun test can't be restarted. Continue it with your Event ID instead."
+  ],
+  "s": "https://www.criteriacorp.com/candidates/candidate-faqs",
+  "from": [
+   "oa-2026-12-23:oat-40"
+  ]
+ },
+ {
+  "id": "oat-41",
+  "t": "oatests",
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "more",
+   "dc-tech": "more",
+   "devops": "more",
+   "bi-ae": "more"
+  },
+  "q": "As part of a Twilio application, you hand in code, and an AI assistant drafted much of it. What does Twilio's candidate AI policy ask you to do?",
+  "o": [
+   "Add a short note that names the AI tool and the part it drafted",
+   "Send it with no note, since AI use is fine in applications",
+   "Attach the full chat log of every prompt and every reply",
+   "Run it through another AI tool, so it no longer reads as AI-written"
+  ],
+  "a": [
+   0
+  ],
+  "e": "Twilio's policy asks you to disclose AI that \"significantly shaped\" any part of your application, such as code or writing samples, and says a simple note that a section was drafted with help from a named tool is enough. AI is fine for interview practice, grammar and your resume, but not for producing or feeding answers in live interviews, and an assigned assessment should be done on your own. AI avatars, deepfakes, outside agents and any masking of who you are are banned, and Twilio warns that help it hasn't allowed can lead to disqualification.",
+  "w": [
+   "",
+   "Twilio asks you to disclose AI that significantly shaped any part of your application, code included.",
+   "Twilio says a simple note is enough. A full log isn't asked for.",
+   "Hiding AI help is the opposite of disclosing it, and Twilio warns that help it hasn't allowed can lead to disqualification."
+  ],
+  "s": "https://www.twilio.com/content/dam/twilio-com/global/en/company/jobs/candidate-assets/candidate-ai-responsible-use-policy.pdf",
+  "from": [
+   "oa-2026-12-23:oat-41"
+  ]
  }
 ]);

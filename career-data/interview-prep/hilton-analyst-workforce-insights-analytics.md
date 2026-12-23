@@ -145,7 +145,7 @@ Missing from the site: recruiting funnel metrics (time to fill, offer acceptance
 
 ## Sources (Can skip)
 
-1. Hilton (Oracle Recruiting Cloud), "Analyst, Workforce Insights & Analytics", job 232177, https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/232177, posted 2026-12-10, ends 2027-01-31, read 2026-12-23 through Oracle's public job API. employer page
+1. Hilton (Oracle Recruiting Cloud), "Analyst, Workforce Insights & Analytics", job 232177, https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/232177, posted 2026-12-10, ends at 05:00 UTC on 2027-01-31 (12:00 AM Eastern, so the last full day to apply is 2027-01-30; the job page shows no end date), read 2026-12-23 through Oracle's public job API. employer page
 2. Hilton Careers, "10 interview tips from Hilton recruitment", https://jobs.hilton.com/us/en/blogarticle/10-interview-tips-from-hilton-recruitment, 2023-01-24, read 2026-12-23. employer page
 3. Hilton Careers, "career paths", https://jobs.hilton.com/us/en/career-paths, no date, read 2026-12-23 as a search summary. employer page
 4. Glassdoor, "Hilton LAUNCH Program Analytics interview questions" (Nov 2023 report), https://www.glassdoor.co.in/Interview/Hilton-LAUNCH-Program-Analytics-Previous-Rotational-Analyst-Interview-Questions-EI_IE330.0,6_KO7,59.htm, read 2026-12-23 as a search summary. candidate report

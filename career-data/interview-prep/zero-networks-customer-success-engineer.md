@@ -24,17 +24,18 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 4 to 5 conversations; a current CSE counted five in 2026 (as of 2026-09-02; [29]) [candidate reports only]. Glassdoor's company average is 13 days from 24 interviews, 37.5% positive; stages: skills test 30%, phone 28%, one on one 28%, personality test 8% (as of 2026-09-28; [18]); the 2 Customer Engineer interviews average 16 days, split evenly between phone, skills test and one on one (as of 2026-12-23; [19]) [candidate reports only].
+Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 interviews, 37.5% positive; stages: skills test 30%, phone 28%, one on one 28%, personality test 8% (as of 2026-09-28; [18]); the 2 Customer Engineer interviews average 16 days, split evenly between phone, skills test and one on one (as of 2026-12-23; [19]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter screen | Phone or video | A recruiter | Background, level, location, pay [inferred from JD] | [29] (2026) [candidate reports only]; [18] |
-| 2 | Hiring manager | Call | A technical lead or manager in Customer Engineering | Firewall and OSI basics; the job's scope | [19] (2 reports, 2024), [29] (2026) [candidate reports only] |
-| 3 | Customer Engineering presales lead | Not reported | The Customer Engineering or presales lead (2026); a senior director in this slot (June 2024), probably the same step [inference] | Not reported; troubleshooting after enforcement and scripting are likely [inferred from JD] | [29], [19] [candidate reports only] |
-| 4 | CEO | Not reported | Co-Founder and CEO Benny Lakunishok | Fit, pressure, motivation [inferred] | [19], [20], [29] [candidate reports only]; [8] |
-| 5 | HR | Not reported | HR | Offer details | [19] (June 2024), [29] (2026) [candidate reports only] |
+| 1 | HR or recruiter screen (likely) | Phone or video | HR | Background, level, location, pay | [inferred from JD]; [18] |
+| 2 | Hiring manager | Call | A technical lead or manager in Customer Engineering | Firewall and OSI basics; the job's scope | [19] (2 reports, 2024) [candidate reports only] |
+| 3 | Technical or scenario round (possible) | Not reported | Not reported | Troubleshooting after enforcement, scripting | [inferred from JD]; [18] |
+| 4 | Senior director | Not reported | A senior director | Not reported | [19] (June 2024) [candidate reports only] |
+| 5 | CEO | Not reported | Co-Founder and CEO Benny Lakunishok | Fit, pressure, motivation [inferred] | [19], [20] [candidate reports only]; [8] |
+| 6 | HR | Not reported | HR | Offer details | [19] (June 2024) [candidate reports only] |
 
-- Reported loops [candidate reports only]: a current CSE in Austin, TX, reviewing in September 2026, had five conversations with steady communication and was hired; the same review says processes and tooling are still being built by the staff themselves (as of 2026-09-02; [29]). The June 2024 Customer Engineer loop took 4 weeks with good communication, and the candidate declined the offer (as of 2024-06-26; [19]); a 2026 sales loop went up to the founder and CEO and ended with a pitch to a panel that tested pressure and objections (as of 2026-08-18; [20]).
+- Reported loops [candidate reports only]: the June 2024 Customer Engineer loop took 4 weeks with good communication, and the candidate declined the offer (as of 2024-06-26; [19]); a 2026 sales loop went up to the founder and CEO and ended with a pitch to a panel that tested pressure and objections (as of 2026-08-18; [20]).
 - A training or presentation exercise: no reports either way; training is a core duty ([1]).
 - Zero Networks prints no hiring process (as of 2026-12-23; [5], [6]). R&D candidates in 2025 and 2026 report no answer after final rounds ([21], [22]) [candidate reports only].
 
@@ -51,7 +52,7 @@ Typical: 4 to 5 conversations; a current CSE counted five in 2026 (as of 2026-09
 - Follow-up depth: not reported; rehearse two steps below each answer.
 
 ### Technical or scenario round (More important)
-- Reported: a 2026 CSE met the Customer Engineering presales lead but gave no questions (as of 2026-09-02; [29]) [candidate reports only]; otherwise nothing beyond the OSI question ([19]).
+- Reported: nothing beyond the OSI question; for this job, no reports either way (as of 2026-12-23; [19]).
 - Likely questions [inferred from JD]:
   - The backup job that fails after enforcement. Follow-ups: the firewall log or simulated blocks, a rule or a return to learning, what you tell the customer.
   - "An admin cannot RDP to a server since MFA went live." Follow-ups: where the MFA prompt comes from, the identity provider, break-glass access.
@@ -96,8 +97,8 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: from purchase to protected assets.
 - More important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns` and [Lead an incident](../../site/subject.html?id=incident) `incident`: a block rule that stops a business system.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: training and calming an admin.
-- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (CEO rounds in 3 of 4 customer-facing reports) and [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit` (Active Directory depth).
-- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager` (a hiring manager step in the 2024 and 2026 loops), [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (CEO rounds in 2 of 3 customer-facing reports) and [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit` (Active Directory depth).
+- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager` (a hiring manager step in both 2024 Customer Engineer reports), [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (MFA and identity providers), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`, [The mock demo](../../site/subject.html?id=demo) `demo` (presales overlap in 2024).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no customer-facing report mentions one, but Customer Engineer stages include a skills test ([19]) [candidate reports only].
 - Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: how security companies earn renewals (NRR, GRR, customer health) and what changed in 2025 and 2026 (platform deals, stolen app tokens), for "What do you know about our industry?"; it does not name Zero Networks (added to the site 2026-12-23).
@@ -118,7 +119,7 @@ Missing from the site:
 - Windows and Mac (must have; Linux and Docker yes, [3]): name the Linux work and the Windows basics you studied.
 - 3+ years in customer success or support (partial, [3]): client-facing solution engineering and the Volvo Cars support classifier; not a CSM title.
 - Training (a plus; partial, [3]): offer a first-training plan.
-- Level and location (flag, [1], [5], [30]): Comeet says Senior and Built In says Mid level; ask, and do not argue the tag.
+- Level and location (flag, [1], [5], [29]): Comeet says Senior and Built In says Mid level; ask, and do not argue the tag.
 
 ## Sources (Can skip)
 
@@ -152,7 +153,6 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/zero-networks.m
 26. SiliconANGLE, Zero Networks raises $55 million, https://siliconangle.com/2025/06/03/zero-networks-raises-55-million-expand-microsegmentation-zero-trust-solutions/, 2025-06-03. news
 27. TechIntelPro, Zero Networks growth release coverage, https://techintelpro.com/news/cybersecurity/ai/zero-networks-accelerates-growth-as-ai-speed-attacks-reshape-segmentation, 2026-09-04. news
 28. SecurityBrief UK, Zero Networks OT customer base rises 80%, https://securitybrief.co.uk/story/zero-networks-ot-customer-base-rises-80-amid-demand, 2026-06-01. news
-29. Glassdoor employee review by a current Customer Success Engineer (Austin, TX), dated 2026-09-02, read in the reviews section of [23] on 2026-12-23 because the review's own page returned HTTP 403, https://www.glassdoor.com/Reviews/Employee-Review-Zero-Networks-E4266763-RVW105427139.htm. candidate report
-30. Built In, Zero Networks "Customer Success Engineer" listing (Mid level, Remote, North Carolina, 130K to 160K), https://builtin.com/job/customer-success-engineer/13864891, read 2026-12-23. news and other
+29. Built In, Zero Networks "Customer Success Engineer" listing (Mid level, Remote, North Carolina, 130K to 160K), https://builtin.com/job/customer-success-engineer/13864891, read 2026-12-23. news and other
 
-The 8 reports from 2025 or 2026: [20], two on [21], three on [22], [29], and a December 2025 Lead Frontend Engineer search summary (7 rounds with live coding; [17]). Two 2024 engineering summaries are not used.
+The 7 reports from 2025 or 2026: [20], two on [21], three on [22], and a December 2025 Lead Frontend Engineer search summary (7 rounds with live coding; [17]). Two 2024 engineering summaries are not used.

@@ -133,7 +133,7 @@ Missing from the site: office occupancy and utilization analysis (seats, peak an
 
 ## Sources (Can skip)
 
-1. Hilton (Oracle Recruiting Cloud), "Associate, Global Capital Projects", job 235031, https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/235031, posted 2026-12-22, ends 2027-01-22, read 2026-12-23 through Oracle's public job API. employer page
+1. Hilton (Oracle Recruiting Cloud), "Associate, Global Capital Projects", job 235031, https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/235031, posted 2026-12-22, ends at 06:00 UTC on 2027-01-22 (1:00 AM Eastern, so the last full day to apply is 2027-01-21; the job page shows no end date), read 2026-12-23 through Oracle's public job API. employer page
 2. Hilton Careers, "10 interview tips from Hilton recruitment", https://jobs.hilton.com/us/en/blogarticle/10-interview-tips-from-hilton-recruitment, 2023-01-24, read 2026-12-23. employer page
 3. Hilton Careers, "career paths", https://jobs.hilton.com/us/en/career-paths, no date, read 2026-12-23 as a search summary. employer page
 4. Glassdoor, "Hilton Analyst interview questions" (Nov 2025 and Aug 2026 reports), https://static.glassdoor.com.br/Interview/Hilton-Analyst-Interview-Questions-EI_IE330.0,6_KO7,14.htm, read 2026-12-23 as search summaries. candidate report

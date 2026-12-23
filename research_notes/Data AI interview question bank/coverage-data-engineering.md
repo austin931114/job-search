@@ -270,11 +270,11 @@ One added rule, used the same way on every row: a design row is Covered when its
 | DE-005 | Shallow | Covered | dataeng#sfchange (stream, task and MERGE code; next: merge live point of sale sales with history), dataeng#answer |
 | DE-007 | Shallow | Covered | dataeng#lakehouse (warehouse against lakehouse table, when to pick each) |
 | DE-009 | Shallow | Covered | dataeng#fitness, dataeng#method |
-| DE-010 | Shallow | Covered | dataeng#lakehouse (next: why keep bronze), dataeng#p11, dataeng#p28 |
-| DE-012 | Shallow | Covered | dataeng#airflow (one DAG, an Asset schedule, ExternalTaskSensor in reschedule mode with a timeout), dataeng#p12, dataeng#p20 |
+| DE-010 | Shallow | Covered | dataeng#lakehouse (next: why keep bronze), dataeng#p11, dataeng#p30 |
+| DE-012 | Shallow | Covered | dataeng#airflow (one DAG, an Asset schedule, ExternalTaskSensor in reschedule mode with a timeout), dataeng#p12, dataeng#p22 |
 | DE-013 | Shallow | Covered | dataeng#flaky |
 | DE-016 | Shallow | Covered | dataeng#supply (a fact per stage, keys across stages, one line shipped from two warehouses, accumulating snapshot) |
-| DE-018 | Shallow | Covered | dataeng#answer (the numbers, Kinesis or Kafka, S3 by date, Glue or Spark, ten times the volume), dataeng#p29 |
+| DE-018 | Shallow | Covered | dataeng#answer (the numbers, Kinesis or Kafka, S3 by date, Glue or Spark, ten times the volume), dataeng#p31 |
 | DE-020 | Shallow | Covered | dataeng#rides (requests and trips, trip_rider, type 2 vehicle; next: indexes), dataeng#bridge, dataeng#bookings (next: normalize or denormalize) |
 | DE-021 | Shallow | Covered | dataeng#clicks (event row with device and user ids, sessions; next: cross-device stitching, partitioning) |
 | DE-022 | Shallow | Covered | dataeng#rides |
@@ -286,17 +286,17 @@ One added rule, used the same way on every row: a design row is Covered when its
 | DE-031 | Shallow | Covered | dataeng#sqlmodel |
 | DE-032 | Shallow | Covered | dataeng#bookings, dataeng#p17 |
 | DE-033 | Shallow | Covered | dataeng#scale, dataeng#sqlmodel |
-| DE-036 | Shallow | Covered | dataeng#scale (partition, bucket, cluster, hash partitioning), dataeng#p41 |
+| DE-036 | Shallow | Covered | dataeng#scale (partition, bucket, cluster, hash partitioning), dataeng#p47 |
 | DE-039 | Shallow | Covered | dataeng#method (likes per post, share of posts with a comment), dataeng#p4 |
 | DE-042 | Shallow | Covered | dataeng#fitness (seven day trend, the missing day trap; next: week over week), dataeng#method |
 | DE-044 | Shallow | Covered | dataeng#platform |
 | DE-045 | Shallow | Covered | dataeng#clicks (the URL shortener paragraph, and the clickstream pipeline around it) |
 | DE-047 | Shallow | Covered | dataeng#active, dataeng#p46 |
 | DE-048 | Shallow | Covered | dataeng#spark (join selection table, joins with no equality condition, GROUP BY against a window) |
-| DE-051 | Shallow | Covered | dataeng#kafka, dataeng#contracts, dataeng#monitor (next: Great Expectations), dataeng#sfchange (the Kafka connector), dataeng#p27 |
-| DE-052 | Shallow | Covered | dataeng#airflow (next: where retry logic lives, how alerts are raised), coding#api, dataeng#p21 |
+| DE-051 | Shallow | Covered | dataeng#kafka, dataeng#contracts, dataeng#monitor (next: Great Expectations), dataeng#sfchange (the Kafka connector), dataeng#p29 |
+| DE-052 | Shallow | Covered | dataeng#airflow (next: where retry logic lives, how alerts are raised), coding#api, dataeng#p23 |
 | DE-053 | Shallow | Covered | dataeng#answer, dataeng#sfchange, dataeng#clicks, dataeng#airflow, dataeng#cdc (next: two systems into one schema) |
-| DE-055 | Shallow | Covered | dataeng#sfchange (stream, task, MERGE, AT and BEFORE), dataeng#p8, dataeng#p37 |
+| DE-055 | Shallow | Covered | dataeng#sfchange (stream, task, MERGE, AT and BEFORE), dataeng#p8, dataeng#p43 |
 | DE-059 | Shallow | Covered | dataeng#thload, dataeng#thlayout |
 | DE-061 | Shallow | Covered | dataeng#thlayout (layout, Ruff, README, tests) |
 | DE-062 | Shallow | Covered | dataeng#threview, dataeng#p49 |
@@ -379,7 +379,7 @@ Third pass, the same day. The dataeng guide then had 34 topics and 53 drills (54
 | DE-038 | Shallow | Covered | dataeng#rides (next: pick a KPI and improve it: split it into parts, find the lever, one change, a success number and a guardrail, test by city and hour, what the model must store) |
 | DE-054 | Shallow | Covered | dataeng#dbtinc (next: problems with Data Factory, Snowflake and dbt, told as cause, fix and check; Data Factory's terms and how they map to Airflow) |
 | DE-060 | Shallow | Covered | dataeng#thload (the PySpark pipeline and its test), dataeng#threview (the tour, live changes) |
-| DE-068 | Shallow | Covered | dataeng#scd2 (near real time: a task graph with dimensions before facts, placeholders filled in place, type 1 for slow attributes, a dynamic table with a target lag), dataeng#p51, dataeng#p52 |
+| DE-068 | Shallow | Covered | dataeng#scd2 (near real time: a task graph with dimensions before facts, placeholders filled in place, type 1 for slow attributes, a dynamic table with a target lag), dataeng#p52, dataeng#p53 |
 
 ### Counts, final
 

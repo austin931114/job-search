@@ -9,7 +9,8 @@ This note lists the sources behind [the report](../reports/Online%20assessments%
 - **A work task is the likeliest next screen.** Clipboard sent one; 10 more tracker employers describe one.
 - **HackerRank and CodeSignal come next**, named by Twilio, Exiger and Capital One.
 - **HireVue's AI reads the transcript, not your face**, by HireVue's own 2025 statement.
-- **Only Sovos names a speed test vendor** (Criteria); for Coinbase and Keeper the format comes from candidates.
+- **Only Sovos names an aptitude test vendor** (Criteria, but not which test, so "speed test" is a guess). Coinbase's 15-minute format comes from a prep site, Keeper's from candidates and a prep site.
+- **Lumen names Vervoe.** Its FAQ says some roles send a Vervoe skills test, to finish within 3 days of applying; only those who finish it stay in the running.
 - **AI rules are set round by round.** Most bar AI unless a round allows it; Clipboard and Coinbase announce AI rounds.
 - **County screens test the form first.** No Northern Virginia posting names a test vendor; no candidate reports were found.
 - **Candidate reports are the weakest layer.** Glassdoor gave only snippets, and many "nothing found" rows mean "not searched".
@@ -20,11 +21,11 @@ This note lists the sources behind [the report](../reports/Online%20assessments%
 |---|---|---|---|
 | 1 | Take-home or work task | Clipboard (invited); Carrot, Hologram, BJAK, Capital One, Recidiviz, Shopify, Kin, vCluster Labs, Talkdesk and OVHcloud say so; Honeycomb and Dataiku by prep sites | High: employer pages, some only "where relevant" |
 | 2 | HackerRank coding and SQL | Twilio and Exiger say so; Comcast FreeWheel, Affirm, Salesforce and Micron by report or prep site | Medium: Exiger names no roles; reports are few |
-| 3 | CodeSignal | Capital One; Coinbase for engineering; ElevenLabs by a prep site | High for Capital One, medium for Coinbase, low for ElevenLabs |
+| 3 | CodeSignal | Capital One; Coinbase for product, engineering and design in 2024 (since March 2026 engineers start with an AI-assisted test, platform not named); ElevenLabs by a prep site | High for Capital One, medium for Coinbase, low for ElevenLabs |
 | 4 | One-way video, mostly HireVue | Hilton by about 6 reports; UnitedHealth Group (Optum) says so; Sovos lists a video step | Medium: snippets; no employer names the vendor |
-| 5 | 12 to 15 minute speed reasoning test | Coinbase says so; Sovos names Criteria; Keeper by reports | Medium: only Sovos names a vendor |
+| 5 | 12 to 15 minute speed reasoning test | Coinbase's 2024 blog describes a 30-minute cognitive and culture test (the 15 minutes comes from a prep site); Sovos names Criteria; Keeper by reports | Medium: only Sovos names a vendor |
 
-Just outside the five sit Amazon's work style survey and simulation for the delivery consultant role, the county panel exercise, and Karat at Exiger.
+Just outside the five sit Lumen's Vervoe skills test for some roles, Amazon's work style survey and simulation for the delivery consultant role, the county panel exercise, and Karat at Exiger.
 
 ## How the research was done
 

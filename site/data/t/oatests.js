@@ -11,7 +11,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "online tests"
   ],
   "short": "A test you take on your own computer as an early hiring screen, such as a coding test, a timed reasoning test, a survey or a recorded video.",
-  "more": "The platform scores it, and the employer sees the result and any flags. Each platform has its own rules on time, retakes, AI tools and proctoring, so read the invitation and the onboarding screen before you start. Every vendor says a person makes the hiring decision, and flags go only to the employer that ran the test.",
+  "more": "The platform scores it, and the employer sees the result and any flags. Each platform has its own rules on time, retakes, AI tools and proctoring, so read the invitation and the onboarding screen before you start. Most vendors say a person makes the hiring decision, and flags go only to the employer that ran the test.",
   "ex": "A CodeSignal coding test for Capital One, or Amazon's work style survey and work sample simulation.",
   "vs": "A take-home is a longer task that people score against the role, with only a deadline. An online assessment is usually shorter, and the platform scores it first.",
   "test": "For your next invitation, can you name the platform, the time limit, the retake rule and the AI rule?",
@@ -59,8 +59,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "proctored"
   ],
   "short": "A test platform's own watch for cheating: webcam pictures, screen capture, a locked browser, or tracking of pastes and tab switches.",
-  "more": "The employer picks how much to switch on, and some of it starts on: HackerRank's paste and tab tracking is on by default. CodeSignal's proctored tests take a face photo and a government photo ID before the timer starts, then record camera, microphone and screen, and delete the recordings within 15 days. A flag goes to a person at the employer, who decides.",
-  "ex": "HackerRank's Proctor Mode takes a screenshot every 15 seconds (every 5 after a suspicious event) and a webcam image every 5 seconds, turns copy and paste off, and allows one monitor.",
+  "more": "The employer picks how much to switch on, and some of it starts on: HackerRank's paste and tab tracking is on by default. CodeSignal's proctored tests take a face photo and a government photo ID before the timer starts, then record camera, microphone and screen. Only CodeSignal reviews those recordings, and it deletes them within 15 days. On most other platforms, a flag goes to a person at the employer, who decides.",
+  "ex": "HackerRank's Proctor Mode takes a screenshot every 15 seconds (every 5 after a suspicious event), turns copy and paste off, and allows one monitor. In tests that collect personal details, it also takes a webcam image every 5 seconds.",
   "vs": "A similarity check compares your finished code with other answers. Proctoring watches how you work while the test runs.",
   "test": "Which of these does your next test use: webcam, screen recording, a locked browser, paste tracking?",
   "see": [
@@ -105,7 +105,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "Suspicion Score"
   ],
   "short": "CodeSignal's rating of how suspicious a test session looks, built from signals such as pastes and code similarity.",
-  "more": "It draws on code similarity, suspicious pastes, language switches, copying the question text and retyping. Since October 2026, text pasted from the chat of Cosmo, CodeSignal's own AI assistant, is no longer flagged. The score goes to the employer, and a person makes the decision.",
+  "more": "It draws on code similarity, suspicious pastes, language switches, copying the question text and retyping. CodeSignal's October 2026 update reportedly stopped flagging text pasted from the chat of Cosmo, its own AI assistant, but that page could not be read to confirm it, so don't count on it. The score goes to the employer, and a person makes the decision.",
   "ex": "You paste a helper function from your notes and switch from Python to Java halfway through: both feed the score.",
   "vs": "A similarity check looks only at the code. The Suspicion Score also weighs how you worked, such as pastes and language switches.",
   "test": "Name three things that raise a CodeSignal Suspicion Score.",
@@ -150,10 +150,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "hidden test case",
    "hidden test cases"
   ],
-  "short": "An input and its expected output that the platform runs on your code in grading, without showing it to you.",
-  "more": "HackerRank gives credit for each hidden case passed and recommends 8 to 15 of them to employers. It says they target boundary values and error handling, so empty input, ties, duplicates, nulls and very large inputs are the usual traps. Passing the sample cases you can see says little about the score.",
+  "short": "An input that the platform runs your code on to grade it, where you never see the output it expects.",
+  "more": "HackerRank gives credit for each hidden case passed and recommends 8 to 15 of them to employers. It says they target boundary values and error handling, so empty input, ties, duplicates, nulls and very large inputs are the usual traps. Its Run Code button runs the hidden cases too and shows your own output and debug prints, but not the expected output, unless the question setter turned that off. HackerRank suggests print statements for debugging them, and passing the sample cases you can see says little about the score.",
   "ex": "A function passes both sample cases but crashes on an empty list, so it fails every hidden case built on empty input.",
-  "vs": "A sample case is shown while you work. A hidden case runs only in grading, and CoderPad says its graders differ from the checks you see.",
+  "vs": "A sample case shows its input and expected output while you work. A hidden case never shows its expected output, and CoderPad says its graders differ from the checks you see.",
   "test": "Before you submit, can you name four inputs that the hidden cases probably use?",
   "see": [
    "edge-case",
@@ -196,7 +196,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "partial credit"
   ],
   "short": "Points for part of an answer, such as some test cases passed or some right options chosen.",
-  "more": "Tests differ a lot here. HackerRank coding questions earn credit per hidden case passed, but its SQL questions are full marks or zero by default. IKM gives partial credit for partial understanding but takes heavy losses on extreme wrong answers, and an Excel simulation task counts only if it is done exactly as asked.",
+  "more": "Tests differ a lot here. HackerRank coding questions earn credit per hidden case passed, but its SQL questions are full marks or zero by default, unless an employer awards partial credit by hand. IKM gives partial credit for partial understanding but takes heavy losses on extreme wrong answers, and an Excel simulation task counts only if it is done exactly as asked.",
   "ex": "A HackerRank coding answer that passes 6 of 10 hidden cases earns credit for 6. A SQL answer with one column out of order earns nothing.",
   "vs": "No guessing penalty means a wrong answer costs nothing. Partial credit means a half-right answer earns something. A test can have one without the other.",
   "test": "For your next test, do you know whether a half-working answer earns any points?",
