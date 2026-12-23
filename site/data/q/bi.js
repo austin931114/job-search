@@ -521,7 +521,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Five million rows is well within reach of Import, because the data is compressed.",
       "It does not. A day old is fine.",
       "",
-      "It needs Microsoft Fabric, and nothing here calls for it."
+      "It needs Microsoft Fabric capacity (as of December 2026), and nothing here calls for it."
     ],
     "s": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand",
     "from": [

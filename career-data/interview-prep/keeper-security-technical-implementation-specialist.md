@@ -15,7 +15,7 @@
 - Expect a gate early. A March 2025 report describes an HR screen, then a personality list of adjectives and a timed cognitive test of about 50 questions, and says failing it removes you from every Keeper opening [candidate reports only, 1 of 6]. Keeper's posting says it uses assessment providers (as of 2026-12-22; [1]). Practice a 50-question, 12-minute reasoning test ([18], [19]); see "Personality and cognitive tests" below.
 - The one case to practice: "A 2,000-person company on on-premises Active Directory wants Keeper with single sign-on." Say the plan: discovery, AD Bridge or SCIM for provisioning, SSO Connect Cloud for sign-in, roles and policies in the Admin Console, a pilot group, vault and browser extension rollout, Group Policy to switch off the browser's own password manager, then usage monitoring ([4], [5]) [inferred from JD].
 - Biggest gap: Active Directory, LDAP, PowerShell and a vendor-side implementation title (report 162). Honest answer: "I have not administered Active Directory. I have built and run enterprise integrations on Azure and AWS, I read Python every day, and I run and debug containers. I have already studied how Keeper provisions from AD and from Entra ID."
-- The form had a screening question on whether you personally led an enterprise SaaS implementation (report 162). Tell the same story you gave on the form (see the application draft).
+- A required screening question asked whether you have personally led an enterprise SaaS implementation (report 162). Expect it again in the recruiter screen: answer it the way you did on the form (see the application draft), then name the closest work you have done.
 - Why Keeper: it passed $225 million in annual recurring revenue in July 2026, is profitable, and its newer privileged access product (KeeperPAM, launched February 2025) grew revenue 10x since launch ([9]). Implementations now reach past the password vault into infrastructure access.
 
 ## Interview steps, in order (More important)
@@ -41,8 +41,8 @@ A take-home or technical exercise is not reported for this role. The careers pag
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - A one-minute story: client-facing solution engineering, enterprise data integrations on Azure and AWS, containers and APIs, and one fault you traced end to end.
-  - The same implementation story you gave on the form's screening question.
-  - On pay, give the same number you gave on the form (see the tracker note). Remote work from your state is allowed; Virginia is on the form's list of hiring states (report 162).
+  - An answer to the implementation screening question that matches the form (see the application draft).
+  - On pay, give the same number you gave on the form (see the tracker note). The role is remote from a list of US states on the form, and report 162 confirms your location is on it.
 
 ### Personality and cognitive tests (More important)
 - Reported: after the HR screen, a personality survey that lists adjectives without definitions, and a cognitive test of about 50 questions with a short time limit; the candidate finished about half and says a fail removes you from all Keeper openings (Senior Software Engineer, March 2025; [13]) [candidate reports only, 1 of 6]. No report says whether implementation candidates take it; no reports either way for this title.
@@ -139,7 +139,7 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- 4+ years of SaaS implementation (partial): "My client-facing work is solution engineering and enterprise delivery rather than an implementation title. The core is the same: discovery, configuration, troubleshooting, training and a clean handoff."
+- 4+ years in SaaS implementation, technical support, systems administration or a related customer-facing role (partial): "My client-facing work is solution engineering and enterprise delivery rather than an implementation title. The core is the same: discovery, configuration, troubleshooting, training and a clean handoff."
 - Active Directory, LDAP and DNS (missing): "I have not run Active Directory. I know how Keeper provisions from it through the AD Bridge and how SCIM works from Entra ID, and I would set up a lab in my first weeks."
 - PowerShell and Windows or macOS administration (partial): "My scripting is Bash and Python; PowerShell follows the same idea of objects in a pipeline, and I can read and adapt scripts now."
 - Salesforce (partial): "I have kept project records in other tools; Salesforce records are a habit I can learn fast."

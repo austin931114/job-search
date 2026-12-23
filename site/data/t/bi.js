@@ -196,7 +196,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "RLS"
     ],
     "short": "Filters that restrict which rows each user can see in a Power BI semantic model.",
-    "more": "Tableau reaches the same goal with user filters, a filter on a security field in the data, or data policies on virtual connections (which need Data Management).",
+    "more": "Tableau reaches the same goal with user filters, a filter on a security field in the data, or data policies on virtual connections (which need Data Management, as of December 2026).",
     "ex": "A role filters Region = the user's region, so each manager sees only their own data.",
     "vs": "Hiding a page does not secure the data behind it.",
     "test": "Test each role with View as before publishing.",
@@ -381,8 +381,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A mode in Microsoft Fabric that reads lake tables without a scheduled import.",
     "more": "It loads the columns a report needs straight from OneLake, Fabric's shared storage.",
     "ex": "A large table that is updated all day, in a company that already pays for Fabric.",
-    "vs": "Import works everywhere. This one needs Fabric.",
-    "test": "Know the word if the posting names Fabric. Otherwise you can skip it.",
+    "vs": "Import works everywhere. This one needs Fabric capacity, or Premium capacity until it retires (as of December 2026).",
+    "test": "Know the word for any Power BI role. The PL-300 skills list dated April 20, 2026 asks you to choose between Direct Lake, DirectQuery and Import.",
     "see": [
       "import-mode",
       "microsoft-fabric"

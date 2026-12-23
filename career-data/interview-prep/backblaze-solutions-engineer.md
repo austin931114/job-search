@@ -15,7 +15,7 @@
 - The one thing to practice: the Proptimal extraction fix told as a PoC. Success criterion: every row read. Test: a 300-unit rent roll and a 22-page file. Result, reported plainly: 40 of 301 rows at first, then all 301, and 87 seconds down to 29 ([23]). For the result the customer did not hope for, use only a case you really remember; never invent one ([23]).
 - Biggest gap: cv.md has no vendor PoC and no pre-sales title ([23]). Honest answer: "I have not run a vendor PoC. I have run tests for clients that proved or disproved a fix, and I reported the numbers plainly, including the bad ones." Then tell the story.
 - Why Backblaze: B2 revenue grew 47% in Q3 2026 and B2 ARR 53%; three of four large deals were for AI workloads; the CEO calls B2 the "capacity tier for AI infrastructure companies and AI builders" (as of 2026-11-02; [8]). This seat focuses on AI and application storage customers ([1]).
-- No coding round, demo, presentation or take-home is named ([1]). The role reports to the SE Manager, or to the VP of Solutions Engineering until the manager is hired, and both seats are open (as of 2026-12-23; [1] [3] [4]), so your hiring manager may change during the process [inferred from [3] [4]].
+- No coding round, demo, presentation or take-home is named, but the posting names programming fluency, so be ready to describe a test script you wrote ([1]). The role reports to the SE Manager, or to the VP of Solutions Engineering until the manager is hired, and both seats are open (as of 2026-12-23; [1] [3] [4]), so your hiring manager may change during the process [inferred from [3] [4]].
 - Where the evidence is thin: no candidate report exists for any Backblaze SE role; the one report is a company-wide Glassdoor summary with role and date not shown ([20]). Which conversation covers which topic is [inferred from JD].
 
 ## Interview steps, in order (More important)
@@ -66,8 +66,8 @@ Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average acros
   - Training and inference you did: QLoRA fine-tuning and local LLM inference on long patent texts, and where those jobs read and write large files ([23]).
   - AWS S3 is in your skills list; describe only what you actually did with it ([23]).
 
-### Solutions Engineering team member (Less important)
-- What they probe: not reported. Likely the daily work: shared customer channels, scripting a test, writing up what you found [inferred from JD].
+### Solutions Engineering team member (More important)
+- What they probe: not reported; the employer names this conversation, so it is tagged by the posting (no reports either way). Likely the daily work: shared customer channels, scripting a test, writing up what you found [inferred from JD].
 - The team's work, from the posting: join at the first discovery call; run the PoC; lead through the technical win, then step back so the AE can negotiate; answer questions in shared customer channels after the sale; help adoption; work with the AE on expansion; carry gaps to Product with evidence; contribute benchmarks, technical content and events ([1]).
 - Follow-up depth: not reported.
 - What a strong answer shows: hands-on habits with numbers, such as the parallel validation scripts and Great Expectations checks that cut validation time 50% ([23]). Report 008 suggests a short practice run before the loop: a Python script that uploads and reads files against an S3-compatible bucket, timed, with a one-page write-up. Present it only as practice ([23]).
@@ -109,7 +109,7 @@ Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average acros
 
 Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job=solutions)
 
-The posting says what the four conversations will ask, but no candidate report covers this role, so beyond that list the tags follow the job description (no reports either way).
+The posting says what the four conversations will ask, but no candidate report covers this role, so beyond that list the tags follow the job description (no reports either way). Topics the posting names that are not under More important are Less important only because More important is kept to eight.
 
 In order of importance:
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the posting's interview section is built around a PoC you ran.
@@ -131,7 +131,7 @@ In order of importance:
 - Less important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: working with AEs, and the comparison with AWS and Google.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: programming fluency is named, so be ready to describe a test script out loud, though no coding round is named.
 - Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: no demo round is named, though Glassdoor shows a presentation in about 9% of processes across all roles (unverified; [20]); read it if the recruiter adds one.
-- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the employer itself prints all four conversations and what they will ask, and none is a coding round; the study sheet also marks puzzles to skip for this family.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the employer prints four conversations and none is a coding round, but the posting names programming fluency and one company-wide report (role not shown) had an interviewer focused on Python; no reports either way for this role.
 
 Missing from the site:
 - Storage in AI training and inference pipelines (how data reaches GPUs, checkpoints during training, where model artifacts live): the posting asks where a storage layer sits and lists checkpointing as a plus; no subject covers it.

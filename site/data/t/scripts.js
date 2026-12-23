@@ -506,7 +506,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "devops"
   ],
   "imp": {
-   "support": "less",
+   "support": "more",
    "devops": "more"
   },
   "from": [

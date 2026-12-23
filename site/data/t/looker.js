@@ -9,7 +9,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "LookML"
     ],
     "short": "Looker's language for describing tables, joins and calculations.",
-    "more": "You describe the data once, and Looker writes the SQL. The files are kept in Git.",
+    "more": "You describe the data once, and Looker writes the SQL. The files are kept in Git. Looker Studio, renamed Data Studio on April 10, 2026, is a separate free tool, not Looker.",
     "ex": "`measure: revenue { type: sum  sql: ${TABLE}.amount ;; }`",
     "vs": "SQL asks one question. LookML describes the data for every question.",
     "test": "Two things to check first: the primary key of each view and the `relationship` of each join.",

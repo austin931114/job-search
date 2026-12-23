@@ -16,6 +16,7 @@ How pages were read. Most pages were read with the fetch tool. These were read i
 - help.salesforce.com and jobs.ashbyhq.com pages, usaspending.gov/search and a Fed-Spend article, because they render by script.
 - The Cisco 10-K on sec.gov and FAR 16.504, because the fetch tool would not return their full text.
 - Four developer.salesforce.com pages (rows C-08, C-09, C-37, C-42), which returned HTTP 403 to the fetch tool. If reading them in a browser after a 403 counts as working around a block, treat those four rows as Cannot verify.
+- FAR 4.606 and the Varicent page were read with the fetch tool and then reopened in the browser to check their exact wording.
 
 Pages that refused or are gone were not worked around: The Muse (HTTP 403), GovConWire (HTTP 403), Federal News Network (HTTP 403), jobg8 (HTTP 410), Himalayas (HTTP 404), and the old Leidos listing for G3 (it opens the careers home page). Glassdoor pages were not opened.
 
@@ -40,12 +41,12 @@ Almost all are right. Three claims go past their source: the Pink row adds "with
 ### Inferences
 
 - Proposals are due between the solicitation and the award, so lead times of this size mean awards often come months after submissions, as the guide says.
-- "Companies may use other colors" is plausible, but the only primary source says something narrower: each company sets its own review points. The fix uses Shipley's words.
+- "Companies may use other colors" is plausible, but the only primary source I found says something narrower: each company sets its own review points. The fix uses Shipley's words.
 
 ### Gaps
 
 - No source names the six pursuit stages "identify, qualify, capture, proposal, submit, award". Row T-24 stays Cannot verify until one is found.
-- No government source gives a typical time from submission to award; the PALT figures run from the solicitation (GAO) or from a complete acquisition package (Interior) to the award.
+- No government source I found gives a typical time from submission to award; the PALT figures run from the solicitation (GAO) or from a complete acquisition package (Interior) to the award.
 
 ## Do the Leidos and other posting claims match the postings?
 
@@ -103,7 +104,7 @@ The guide's counts match the count note exactly, and every tag follows from its 
 
 ### Inferences
 
-- The Bridge Group figures (48% at quota, 6.2 months ramp) are from a June 2026 survey, so they are current as of 2026-12-23. The Cisco RPO figure is dated in the card, so it is not out of date.
+- The Bridge Group figures (48% at quota, 6.2 months ramp) are from a survey run in the first half of 2026 and published on June 22, 2026, so they are current as of 2026-12-23. The Cisco RPO figure is dated in the card, so it is not out of date.
 
 ### Gaps
 
@@ -242,7 +243,7 @@ The guide's counts match the count note exactly, and every tag follows from its 
 | C-38 | CARDS, ramp-time | "A 2026 survey of 158 companies found 6.2 months on average." | Correct | Bridge Group (published June 22, 2026): "158 B2B companies", an online survey in Q1 to Q2 2026; average ramp time "6.2 mo", "Highest in study history". | [Bridge Group 2026](https://www.bridgegroupinc.com/research/2026-ae-models-motions-metrics) | 2026-12-23 |
 | C-39 | CARDS, quota-attainment | $900,000 of $1,200,000 is 75%; "In a 2026 survey, 48% of account executives reached quota." | Correct | Bridge Group's 2026 AE study: "48%" "Reps at quota", down from 51% in 2024. Recomputed: 0.75. | [Bridge Group 2026](https://www.bridgegroupinc.com/research/2026-ae-models-motions-metrics) | 2026-12-23 |
 | C-40 | CARDS, territory | Accounts defined by rules such as region, industry or size, plus the sellers who work them | Correct | Salesforce: "Territories organize groups of accounts, leads, and the Salesforce users who work with them." LeanData: territory routing "assigns leads by geographic region, industry, company size, or named account lists". | [Sales Territories](https://help.salesforce.com/s/articleView?id=sales.tm2_territory_mgmt_overview.htm&type=5); [LeanData](https://www.leandata.com/blog/lead-routing-software-guide/) | 2026-12-23 |
-| C-41 | CARDS, round-robin | In turn among eligible reps; weighted shares; weight 0.5 gets half as many; "In a typical design it runs only after owner, parent and territory rules." | Correct | HubSpot: round robin will "assign records in a rotating, sequential order". LeanData (April 20, 2026): "a lead might first match to an account, then route based on territory ownership" and "fall back to a round robin pool if the account is unowned"; weighted round robin assigns more leads to some reps. The parent step is not on the LeanData page; it follows from the account-hierarchy card. 0.5 / 1 = half. | [HubSpot](https://knowledge.hubspot.com/workflows/assign-and-rotate-record-owners-using-workflows); [LeanData](https://www.leandata.com/blog/lead-routing-software-guide/) | 2026-12-23 |
+| C-41 | CARDS, round-robin | In turn among eligible reps; weighted shares; weight 0.5 gets half as many; "In a typical design it runs only after owner, parent and territory rules." | Correct | HubSpot: round robin will "assign records in a rotating, sequential order". LeanData (April 20, 2026): "a lead might first match to an account, then route based on territory ownership" and "fall back to a round robin pool if the account is unowned"; weighted round robin assigns more leads to some reps. A second LeanData page (May 26, 2026) adds the parent step: "A lead from Waymo should probably go to the rep who owns Alphabet." Both are the seller's own pages. 0.5 / 1 = half. | [HubSpot](https://knowledge.hubspot.com/workflows/assign-and-rotate-record-owners-using-workflows); [LeanData](https://www.leandata.com/blog/lead-routing-software-guide/); [LeanData hierarchy routing](https://www.leandata.com/blog/account-hierarchy-routing/) | 2026-12-23 |
 | C-42 | CARDS, soql | No JOIN; a query starts from one object and follows relationships | Correct (developer.salesforce.com, read in the browser) | "Relationship queries are similar to SQL joins. However, you cannot perform arbitrary SQL joins." | [SOQL relationship queries](https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-relationships.html) | 2026-12-23 |
 | C-43 | CARDS, speed-to-lead, and all see fields and ids | Leads go cold fast, so set a target in minutes; every see target exists; no duplicate ids | Correct | HBR (March 2011): "most companies are not responding nearly fast enough". All 2,121 cards in the 91 files of `site/data/t/` load (count at the time of checking; other sessions add cards); every salesops see target resolves; the 40 salesops ids are unique and appear in no other file. | [HBR](https://hbr.org/2011/03/the-short-life-of-online-sales-leads) | 2026-12-23 |
 

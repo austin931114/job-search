@@ -827,7 +827,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "t": "livecoding",
     "topics": ["livecoding", "python"],
     "roles": ["support", "devops"],
-    "imp": { "support": "less", "devops": "more" },
+    "imp": { "support": "more", "devops": "more" },
     "q": "This function checks whether a sentence is a palindrome when you ignore case and signs. What does it cost, and why use two pointers here?",
     "x": "def is_palindrome(text):\n    i, j = 0, len(text) - 1\n    while i < j:\n        if not text[i].isalnum():\n            i += 1\n        elif not text[j].isalnum():\n            j -= 1\n        elif text[i].lower() != text[j].lower():\n            return False\n        else:\n            i, j = i + 1, j - 1\n    return True",
     "o": [
@@ -926,7 +926,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "t": "livecoding",
     "topics": ["livecoding", "python"],
     "roles": ["support", "devops"],
-    "imp": { "support": "less", "devops": "less" },
+    "imp": { "support": "more", "devops": "less" },
     "q": "Return a list in which each item is the product of all the other numbers. Why not multiply everything once and divide by each number?",
     "o": [
       "A zero breaks the division. Two passes, the products to the left of each item and to the right, give O(n) without dividing",
@@ -998,7 +998,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "t": "livecoding",
     "topics": ["livecoding", "python"],
     "roles": ["support", "devops"],
-    "imp": { "support": "less", "devops": "less" },
+    "imp": { "support": "more", "devops": "less" },
     "q": "Can the letters of a word be rearranged into a palindrome? Which check is quickest?",
     "o": [
       "Count the letters with a hash map (`Counter`). At most one letter may appear an odd number of times. O(n)",
