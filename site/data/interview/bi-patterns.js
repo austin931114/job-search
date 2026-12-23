@@ -367,7 +367,7 @@
           a: "Import by default, because it is fast. DirectQuery when the data is too big to load or has to be close to live, and the source can take the load.",
           basis: "points",
           detail: [
-            "Ask how fresh the data needs to be. \"Hourly\" fits Import if the model sits on Premium or Fabric capacity, which allows up to 48 scheduled refreshes a day. Shared capacity allows 8, so it covers only part of the day. [[pbi-refresh]] A mix is possible: summary tables in Import and details in DirectQuery. [[pbi-size]]"
+            "Ask how fresh the data needs to be. \"Hourly\" fits Import if the model sits on Premium Per User, Premium or Fabric capacity, which allows up to 48 scheduled refreshes a day (as of December 2026). Shared capacity allows 8, so it covers only part of the day. [[pbi-refresh]] A mix is possible: summary tables in Import and details in DirectQuery. [[pbi-size]]"
           ],
           why: "V4C.ai's posting names the trade-off; [[j-v4c]] candidates report it (candidate reports only)." },
         { id: "q-service-1", imp: "less", q: "The 6 a.m. refresh failed. What do you check?",

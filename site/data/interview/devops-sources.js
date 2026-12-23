@@ -1,7 +1,8 @@
 // Containers and pipelines interview guide, part 1: the title, and every source it cites. Each page here was opened and checked on 2026-12-22,
 // except the Glassdoor, Taro, Blind and PracHub pages. They block automated reading, so they were read through search results.
 // The pages added in the 2026-12-23 check (the group "Azure and Windows", and k-releases, k-patchrel, k-v138, k-kubeadmup,
-// d-buildkit, d-rn23, a-eksupdate) were opened on 2026-12-23.
+// d-buildkit, d-rn23, a-eksupdate) were opened on 2026-12-23. So were the pages added for the question bank map of 2026-12-23
+// (the group "Datadog, New Relic and Splunk", and the keys listed after uvi-beh at the end of this file).
 // Load this file before the other devops-*.js files. In the texts, [[key]] points to one of these sources, and g names its group.
 window.INTERVIEW = window.INTERVIEW || {};
 window.INTERVIEW.devops = {
@@ -30,6 +31,7 @@ window.INTERVIEW.devops = {
     "Azure and Windows",
     "Running services: SRE books, PagerDuty, Atlassian and DORA",
     "Prometheus and OpenTelemetry",
+    "Datadog, New Relic and Splunk",
     "Employers on their own interviews",
     "Reports from candidates and interviewers",
     "Source code and specifications",
