@@ -146,18 +146,21 @@ NiCE publishes no hiring steps. Reports for NiCE and Cognigy roles show a recrui
 ## 7. Values and the behavioral round
 
 ### Takeaway
-Micron lists six values; Microsoft lists four values plus six culture traits and asks for STAR(R).
+Micron lists six values; Microsoft lists four values plus six culture traits and asks for STAR(R); Lumen lists eight behaviors (the Lumen 8); NiCE has Winning@NiCE competencies, of which only some could be read.
 
 ### Cited Findings
 - Micron values: People, Innovation, Tenacity, Collaboration, Customer Focus, Speed; vision "Accelerate intelligence to enrich life for all"; mission "Be a global leader in memory and storage solutions" [employer] ([Micron company](https://www.micron.com/about/company), read with curl 2026-12-23).
 - Micron university page: real stories that show initiative, teamwork and problem solving; generic answers do not stand out [employer] ([university recruiting](https://www.micron.com/about/careers/university-recruiting)).
 - Microsoft: values respect, integrity, accountability and growth mindset; structured interviews; STAR(R) [employer] ([How we hire](https://careers.microsoft.com/v2/global/en/hiring-tips.html), [Interview tips](https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips.html)).
 
+- Lumen 8 behaviors: Teamwork, Trust, Transparency, Clarity, Courage, Customer Obsession, Growth Mindset, Respect; a Dare to Lead leadership program [employer] ([Life at Lumen](https://jobs.lumen.com/global/en/life-at-lumen)). The Vervoe audit dimensions in the FAQ include adaptability, communication, composure, dependability, drive and initiative, relationship building, service orientation, team orientation and willingness to learn [employer] ([FAQ](https://jobs.lumen.com/global/en/faq)).
+- NiCE: the Winning@NiCE competencies are the skills and behaviors for winning at NiCE; one is Execute with Excellence (embed NiCE's customer perspective in everything you do); leader competencies include Own Your Strategy, Make Quick Data-Driven Decisions and Build a Winning Team; the careers page describes a culture of respect and teamwork that strives for excellence; NiCE-FLEX is the hybrid model of 2 office days a week, which matters little for a remote role [employer, search summary] ([Winning@NiCE](https://www.nice.com/websites/winningatnice), [Winning for leaders](https://www.nice.com/websites/winningatnice/winning-for-leaders.html), [NiCE careers](https://www.nice.com/careers)). The posting opens with "We challenge our limits" and "we play to win" [employer] ([posting](https://job-boards.eu.greenhouse.io/nice/jobs/5082190101)).
+
 ### Inferences
 - Micron's values have no published one-line definitions (as research note 17 also found), so prepare one story per value from the plain meaning.
 
 ### Gaps
-- Lumen and NICE values: in progress.
+- The full Winning@NiCE list could not be read: the page redirected to the NiCE home page when read with curl.
 
 ## 8. Company facts and recent news (2025 and 2026)
 
@@ -176,11 +179,19 @@ Micron is in a record AI memory cycle and is expanding Manassas (Apple commitmen
 - Microsoft fiscal Q1 2027 (released 2026-10-28): capital expenditures including finance leases $45.2 billion, below expectations because some third-party capacity deliveries slipped; more than $50 billion expected next quarter; 24 new datacenters in the quarter; commercial remaining performance obligation $677 billion [news, search summary] ([Redmond](https://redmondmag.com/articles/2026/10/30/microsoft-revenue-jumps-as-azure-and-ai-demand--fuel-growth.aspx), [24/7 Wall St.](https://247wallst.com/cards/microsoft-q1-2027-earnings-msft-01m6223bcjxyqzvby9cw8yzzqb)).
 - Microsoft Fairwater: first Mount Pleasant, Wisconsin facility construction completed (2026-06-23), second facility under way; Atlanta Fairwater 2 began operating in October 2025 [employer] ([Microsoft Source, 2026-06-23](https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/), [Microsoft Source, AI superfactory](https://news.microsoft.com/source/features/ai/from-wisconsin-to-atlanta-microsoft-connects-datacenters-to-build-its-first-ai-superfactory/)).
 
+- Lumen: AT&T closed its $5.75 billion purchase of Lumen's consumer fiber business on 2026-02-02 (announced 2025-05-21); about $4.8 billion retires super-priority debt, cutting interest about $300 million a year; total debt below $13 billion; Lumen is now an enterprise-only company [employer and news] ([Lumen release on BusinessWire](https://www.businesswire.com/news/home/20260201658367/en/Lumen-Completes-Sale-of-Consumer-Fiber-to-the-Home-Business-to-ATT/), [Fierce Network](https://www.fierce-network.com/broadband/atts-575b-lumen-deal-now-complete)).
+- Lumen Q3 2026 (early November 2026): revenue $2.715 billion versus $3.09 billion a year earlier; strategic revenue up about 10% to $1.28 billion; AI installs up fivefold; Private Connectivity Fabric deals above $13.5 billion in total [news] ([Futurum](https://futurumgroup.com/insights/lumen-technologies-q3-fy-2026-digital-growth-faces-legacy-revenue-pressure/)).
+- Lumen job cuts: about 90 Global Partner Solutions employees plus voice portfolio staff, reported 2026-07-09 as the second major workforce reduction of 2026; no WARN notices filed [news] ([Channel Dive](https://www.channeldive.com/news/lumen-confirms-cuts-to-commercial-organization/824897/)). CEO Kate Johnson; chief technology and product officer Jim Fowler since early 2026 [news] (Fortune 2026-03-18, section 5). Blue Planet AI agents adopted for network operations, 2026-02-19 [employer, search summary] ([Lumen release](https://s25.q4cdn.com/550667411/files/doc_news/2026/02/Lumen-Boosts-AI-Network-Transformation-with-Blue-Planet-s-AI-Studio-and-Agents.pdf)).
+- NiCE Q3 2026 (2026-11-04): revenue $790.7 million, up 8.0%; cloud revenue $622.7 million, up 10.6% (a $10 million customer credit lowered both); AI ARR up 46% to $392 million, 16% of cloud revenue; Cognigy called the key AI growth driver; CXone backlog up 27%; GAAP operating margin 15.3% versus 22.0%; 2026 revenue guidance $3.17 billion to $3.19 billion [employer and news, search summary] ([finviz copy of the release](https://finviz.com/news/415113/nice-exceeds-revenue-and-eps-guidance-ranges-reporting-8-year-over-year-revenue-growth-in-third-quarter-2026)).
+- NiCE layoffs: about 500 jobs, about 5% of the workforce, restructuring charges of about $15 million to $20 million mainly in Q4 2026; reasons given: AI productivity, slower-growing businesses, fewer management layers [news, search summary] ([Ynet](https://www.ynetnews.com/business/article/hj4dhkw6ge), [Calcalist](https://www.calcalistech.com/ctechnews/article/selqjgkso)). CEO Scott Russell (as of 2026-11).
+- NiCE and Cognigy: agreement announced 2025-07-28, about $955 million; closed 2025-09-08; Cognigy offered inside CXone Mpower and standalone [news and employer] ([SiliconANGLE](https://siliconangle.com/2025/07/28/nice-acquires-customer-service-ai-startup-cognigy-955m/), [NiCE release](https://www.nice.com/press-releases/press-releases-nice-closes-acquisition-of-cognigy-transforming-customer-experience-with-best-in-class-data-driven-cx-ai-platform)).
+- NiCE 2026 launches: Nexus, March 2026 (wider MCP integration; automation discovery that proposes AI agents from engagement data) [employer] ([BusinessWire](https://www.businesswire.com/news/home/20260310494828/en/NiCE-Cognigy-Unveils-Breakthrough-Agentic-AI-Innovations-at-Nexus-2026)); NiCE World, June 2026 (an AI-native CX platform with Cognigy's agentic AI at its core; a Workforce Empowerment Suite) [employer] ([BusinessWire, 2026-06-09](https://www.businesswire.com/news/home/20260609594222/en/NiCE-Announces-the-Future-of-AI-Powered-CX)); next-generation Cognigy, November 2026 (section 6). Gartner Magic Quadrant leader for CCaaS in 2026, the 11th year in a row; Cognigy a leader in the Forrester Wave 2026 for conversational AI platforms [employer] ([NiCE home page](https://www.nice.com/)).
+
 ### Inferences
 - Micron's Manassas fab gets new product (LPDDR5X) from 2028, so the scheduling team will face a new product mix: a good topic for a question to ask.
 
 ### Gaps
-- No Micron layoff in 2026 found in this search. Lumen and NICE news: in progress.
+- No Micron layoff in 2026 found in this search.
 
 ## 9. Questions to ask (draft)
 
