@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 4 conversations (as of 2026-11-18, unchanged on 2026-12-23; [1] [2] [5]). Time: about 25 days on average across all Backblaze roles on Glassdoor (as of 2026-10; [20]); 2 weeks to 2 months in Glassdoor reports, mostly for software engineers [candidate reports only] ([27]); about two rounds and a reply within a week on Comparably ([28]). The sources disagree, none is for an SE role, and all were seen in search snippets.
+Typical: 4 conversations (as of 2026-11-18, unchanged on 2026-12-23; [1] [2] [5]). Time: about 25 days on average across all Backblaze roles on Glassdoor (as of 2026-10; [20]; seen once in a search summary, and not found again in two searches on 2026-12-23) [candidate reports only]; 2 weeks to 2 months in Glassdoor reports, mostly for software engineers, dates mostly not shown [candidate reports only] ([27]); about two rounds and a reply within a week on Comparably, date not shown [candidate reports only] ([28]). The sources disagree, none is for an SE role, and all were seen in search summaries.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -34,9 +34,9 @@ Typical: 4 conversations (as of 2026-11-18, unchanged on 2026-12-23; [1] [2] [5]
 | 4 | Solutions Engineering team member | not reported | A member of the SE team | Daily work: hands-on tests, write-ups, customer channels [inferred from JD] | [1] employer page |
 
 - The posting names who you meet and three topics: a PoC you ran (with the unwelcome result), a technical problem you dug into, and how you work with customers and AEs ([1]). Length and platform of each conversation: not reported.
-- Other Backblaze postings print a panel, a take-home or a presentation when the employer wants one: AE Neocloud UK (a pursuit walkthrough, including one that stalled, talks with the Sales Engineer and the Field CTO, then a panel); the AI Specialist and Executive Program Lead (a presentation of your own 90-day plan, then a panel); customer success roles (talent acquisition intro, hiring manager, panel, final); an account-based marketing role (take-home and panel) (as of 2026-12-23; [5]). The SE Manager loop, for comparison: recruiter, VP of Solutions Engineering, principal solutions architect, and a sales manager from the AE team ([3]).
+- Other Backblaze postings print a panel, a take-home or a presentation when the employer wants one: AE Neocloud UK (a pursuit walkthrough, including one that stalled, talks with the Sales Engineer and the Field CTO, then a panel); the AI Specialist and Executive Program Lead (your own 90-day plan for the role, then a panel; corrected on 2026-12-23 (review): the posting asks for the plan but does not call it a presentation); customer success roles (talent acquisition intro, hiring manager, panel, final); an account-based marketing role (take-home and panel) (as of 2026-12-23; [5]). The SE Manager loop, for comparison: recruiter, VP of Solutions Engineering, principal solutions architect, and a sales manager from the AE team ([3]).
 - Backblaze publishes no hiring guide or candidate FAQ: the careers page links only to the job board, the postings carry the interview sections, and the blog's hiring posts that show a date are from 2016 to 2020 ([5] [6] [24] to [26]).
-- Glassdoor statistics across all roles: about 71% positive across 17 interviews, difficulty about 2.7 of 5, a presentation in about 9% of reported processes; unverified, seen in a search snippet (as of 2026-10; [20]).
+- Glassdoor statistics across all roles: about 71% positive across 17 interviews, difficulty about 2.7 of 5, a presentation in about 9% of reported processes; unverified, seen in a search snippet (as of 2026-10; [20]) [candidate reports only]. Checked on 2026-12-23 (review): a search summary of another Glassdoor page showed 79% positive and the same 2.7 difficulty, so treat the share as uncertain ([20]).
 
 ## What each round tests, and how to prepare (More important)
 
