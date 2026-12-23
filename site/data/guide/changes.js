@@ -1599,7 +1599,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "OpenAI shut down its Evals API and dashboard on November 30, 2026 and names Promptfoo, which it agreed to buy in March 2026, as the replacement. When asked how you'd run evals, name a tool that exists now.",
-          "The clouds sell managed graders: AgentCore Evaluations on AWS (preview since December 2025) and the Microsoft Foundry evaluators, which score 1 to 5 and pass at 3 by default."
+          "The clouds sell managed graders: AgentCore Evaluations on AWS (preview in December 2025, generally available since March 2026) and the Microsoft Foundry evaluators. Foundry's AI-judged quality evaluators, such as groundedness and relevance, score 1 to 5 and pass at 3 by default."
         ],
         "tier": "more"
       },
@@ -1607,7 +1607,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "ClickHouse bought Langfuse, the open-source tool for tracing and evaluating LLM apps, in January 2026.",
-          "OpenAI stopped reporting SWE-bench Verified in February 2026 because many of its tasks are flawed, so don't quote it as the headline coding score."
+          "OpenAI stopped reporting SWE-bench Verified in February 2026 because models have seen its tasks in training and many of its tests are flawed; it reports SWE-bench Pro instead. So don't quote Verified as the headline coding score."
         ],
         "tier": "less"
       }
@@ -1615,13 +1615,14 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A Foundry evaluator gives an answer a 3. Did it pass?",
-        "a": "By default, yes: Foundry's evaluators score 1 to 5 and pass at 3. I'd still check the threshold the team set, and read a sample of the 3s, because a pass at the edge says little."
+        "a": "By default, yes: Foundry's AI-judged quality evaluators, such as groundedness, score 1 to 5 and pass at 3. I'd still check the threshold the team set, and read a sample of the 3s, because a pass at the edge says little."
       }
     ],
     "sources": [
       { "title": "OpenAI to acquire Promptfoo", "url": "https://openai.com/index/openai-to-acquire-promptfoo/", "why": "The purchase, March 2026." },
       { "title": "OpenAI deprecations", "url": "https://developers.openai.com/api/docs/deprecations", "why": "The end of the Evals API." },
-      { "title": "AWS What's New: AgentCore Policy and Evaluations preview", "url": "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-bedrock-agentcore-policy-evaluations-preview", "why": "Managed graders on AWS." },
+      { "title": "AWS What's New: AgentCore Policy and Evaluations preview", "url": "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-bedrock-agentcore-policy-evaluations-preview", "why": "Managed graders on AWS, December 2025." },
+      { "title": "Amazon Bedrock AgentCore document history", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/doc-history.html", "why": "AgentCore Evaluations generally available, March 2026." },
       { "title": "Microsoft Foundry RAG evaluators", "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators", "why": "The 1 to 5 scale and the pass mark." },
       { "title": "ClickHouse acquires Langfuse", "url": "https://clickhouse.com/blog/clickhouse-acquires-langfuse-open-source-llm-observability", "why": "January 2026." },
       { "title": "OpenAI: why we no longer evaluate SWE-bench Verified", "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/", "why": "February 2026." }

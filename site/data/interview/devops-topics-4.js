@@ -115,7 +115,7 @@
     { id: "ddagent", group: "ops", imp: "more", title: "Datadog: the Agent, its keys and checks, and a broken integration",
       terms: ["datadog-agent", "dogstatsd", "unified-service-tagging"],
       why: "More important if you interview at Datadog, or at a company that runs it. Three reported Datadog interviews from 2024 to 2026 cover it: an online task to install Docker and the Agent on a VM and then follow the docs, a pair session to fix a broken integration (PostgreSQL in one report, with five problems in all), and questions on observability and the product. Other vendors set the same kind of task with their own agent, so the method carries over.",
-      what: "Datadog is a hosted monitoring service. The **Agent** runs on each host or as a container, collects metrics, logs and traces, and sends them to Datadog with the account's **API key**. Its main file is `/etc/datadog-agent/datadog.yaml`, with the API key, the `site` and switches such as `logs_enabled`. Each integration has its own file, such as `conf.d/postgres.d/conf.yaml`. An **application key** is something else: a script needs it, together with an API key, to use Datadog's API. [[dd-conf dd-keys dd-pg]]",
+      what: "Datadog is a hosted monitoring service. The **Agent** runs on each host or as a container, collects metrics, logs and traces, and sends them to Datadog with the account's **API key**. Its main file is `/etc/datadog-agent/datadog.yaml`, with the API key, the `site` and switches such as `logs_enabled`. Each integration has its own file, such as `conf.d/postgres.d/conf.yaml`. An **application key** is something else: a script needs it, together with an API key, to use Datadog's API. For a new script or AI tool, Datadog now suggests a personal or service access token instead, which needs no API key. [[dd-conf dd-keys dd-pg]]",
       table: { head: ["You see", "Check first"], rows: [
         ["Nothing arrives from the host", "Outbound internet or the proxy, the API key and the `site` in datadog.yaml, and that only one Agent runs [[dd-trouble]]"],
         ["One integration is missing", "`datadog-agent status`, under Running Checks, and `datadog-agent configcheck` [[dd-cmds]]"],
@@ -147,11 +147,11 @@
 
     { id: "newrelic", group: "ops", imp: "more", title: "New Relic: an APM agent in a demo app",
       terms: ["apm-agent"],
-      why: "More important if you interview at New Relic. Three reports from 2024 and 2025, for support and account jobs there, describe a take-home that sets up the New Relic agent in a demo project. One also asked which New Relic services you'd suggest for a customer's problems.",
+      why: "More important if you interview at New Relic. Three reports from 2024 and 2025, for support and account jobs there: two describe a take-home that sets up the New Relic agent in a demo project, and one asked which New Relic services you'd suggest for a customer's problems.",
       what: "New Relic is a hosted monitoring service. It covers APM (monitoring of apps and services), infrastructure, logs, browser and mobile monitoring, synthetic checks that act like a user, alerts, and NRQL, a query language like SQL. [[nr-intro]] An **APM agent** is a library inside your app's process. It needs the account's **license key**, and it should get an **app name**, which is what you look for in the UI. [[nr-pyconf nr-node]]",
       table: { head: ["Language", "Install", "Start it"], rows: [
         ["Node.js", "`npm install newrelic`, then copy `newrelic.js` from node_modules/newrelic into the app [[nr-node]]", "`node -r newrelic app.js`, so the agent loads before any other module [[nr-node]]"],
-        ["Python", "The agent in the app's own environment, and a newrelic.ini made by `newrelic-admin generate-config` [[nr-pynodata]]", "Point to the file with `NEW_RELIC_CONFIG_FILE`, or call `newrelic.agent.initialize()` with its path [[nr-pyconf]]"]
+        ["Python", "The agent in the app's own environment, and a newrelic.ini made by `newrelic-admin generate-config` [[nr-pynodata]]", "Start the app under `newrelic-admin run-program`, with `NEW_RELIC_CONFIG_FILE` naming the file, or call `newrelic.agent.initialize()` with its path [[nr-pyadmin nr-pyconf]]"]
       ] },
       breaks: [
         "**Installed in another environment.** The agent has to be in the same Python environment as the app, such as the same virtualenv. [[nr-pynodata]]",
