@@ -119,7 +119,7 @@ window.INTERVIEW = window.INTERVIEW || {};
 
       // Candidate reports and our count of them
       count: { g: CAND, t: "Our count: 21 sales and revenue operations process descriptions, 3 of them postings, and 8 growth operations postings (research note, 2026-12-23)", u: NOTES + "coverage_sales_revops.md" },
-      gtmcount: { g: CAND, t: "Our count: 8 printed GTM engineer loops and 20 employers' postings (research note, 2026-12-23)", u: NOTES + "coverage_se_presales.md" },
+      gtmcount: { g: CAND, t: "Our count: 8 printed GTM engineer loops, and notes on Clay's postings (research note, 2026-12-23)", u: NOTES + "coverage_se_presales.md" },
       gtmrecount: { g: CAND, t: "Our recount: 30 GTM engineer postings in the United States, read on 2026-12-23, and what each one names (research note)", u: "https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20second%20review/gtm_postings_recount.md" },
       g_rippling: { g: CAND, t: "Glassdoor: a Rippling revenue strategy and operations interview (June 2026)", u: "https://www.glassdoor.com/Interview/Rippling-Interview-E2521509-RVW104214580.htm" },
       g_linkedin: { g: CAND, t: "Glassdoor: LinkedIn Sales Operations Analyst interviews", u: "https://www.glassdoor.com/Interview/LinkedIn-Sales-Operations-Analyst-Interview-Questions-EI_IE34865.0,8_KO9,33.htm" },

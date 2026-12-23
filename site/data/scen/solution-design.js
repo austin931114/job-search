@@ -162,6 +162,39 @@ window.SCEN = (window.SCEN || []).concat([
     }
   },
   {
+    "id": "sol-des-06",
+    "type": "design",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "design"
+    ],
+    "title": "A cancel score for a chain of gyms",
+    "area": "Machine learning",
+    "scenario": "A chain of 120 gyms on AWS loses about 3% of its members each month. The retention team can call 400 members a week and wants a list each Monday of the members most likely to cancel. The data: three years of check-ins, payments, class bookings and support tickets, in their warehouse. Design the system around the model, not the algorithm. Say what you ask, how you split the data, how the score reaches the team, and how you know in month three that it still works.",
+    "minutes": 20,
+    "checks": [
+      "Starts from the decision: 400 calls each Monday, so the list and its timing come first.",
+      "Defines the label and the moment, for example a cancel within 30 days after the Monday it is scored.",
+      "Uses only features known on that Monday, and names one that would leak, such as the cancel reason.",
+      "Splits by time: trains on the older months and tests on the latest ones.",
+      "Counts how many of the top 400 cancel, or uses recall, instead of accuracy, because only about 3% cancel.",
+      "Compares the model with a simple rule that the team could use today.",
+      "Scores once a week into a table, with no live endpoint, and gives each name a reason the caller can use.",
+      "Keeps one feature code for training and scoring, or a feature store, and a registry that marks the live version.",
+      "Watches the inputs for drift and the quality once real cancels are known, and names who acts on an alert."
+    ],
+    "model": "Goal: a list each Monday of the 400 members most likely to cancel, so that the calls go to the right people.\n\nI ask\n- What does a call do today? Say it keeps one in five who would have left.\n- What counts as a cancel? A cancel request, or no payment for 60 days.\n- When is the data ready on Monday? The warehouse loads by 6 a.m.\n- May we use all the data? Notes from the trainers about health are out.\n\nThe label and the moment\nEach Monday, for each active member: will they cancel within the next 30 days? Every feature must be known on that Monday: check-ins in the last 4 weeks against the 4 before, missed payments, classes booked, tickets opened, months as a member. Out: the cancel reason and the final invoice, because they exist only after the cancel.\n\nThe split\nTrain on the first 30 months, test on the last 6. Never shuffle, because live, the model always predicts the future from the past. Cleaning steps are fitted on the training months only.\n\nThe number\n3% cancel, so accuracy says nothing. The team calls 400 names, so I count how many of the top 400 cancel within 30 days. I compare that with a simple rule they could use today: members whose check-ins fell by half. The model goes live only if it clearly beats the rule on the test months.\n\nServing\nA job each Monday at 7 a.m. scores all members and writes a table: member, score, and the two features that raised the score most, so the caller has a reason to call. No live endpoint, because nobody needs a score within a second. The same feature code runs for training and for scoring, from one place, so the two can't drift apart. On AWS that can be a feature store with an offline store for training. Here a set of SQL views is enough.\n\nVersions\nEach trained model goes into a registry with its data range and its test result. An alias marks the live one, so going back is one change.\n\nMonth three\nEach week: the share of members with a high score, and the inputs against the training months. Each month, once the real cancels are known: how many of the top 400 cancelled, and how many of the called ones stayed. If either falls two months in a row, we retrain on the newest months and compare with the live version. The retention lead owns the alert.\n\nThe trap\nCalling people changes what happens, so the members we called no longer show whether the model was right. I keep a random 10% of the list as a group we do not call, to measure both the model and the calls.\n\nFirst version\nFour weeks with the rule and the model side by side, both lists checked by the team, before the calls follow the model.",
+    "basis": "original",
+    "from": [
+      "solutions-design:des-06"
+    ],
+    "imp": {
+      "solutions": "more"
+    }
+  },
+  {
     "id": "sol-dbg-01",
     "type": "debug",
     "roles": [

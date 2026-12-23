@@ -538,12 +538,14 @@
         { q: "There are too many users for the dict.",
           a: "Split the rows into a few files by a hash of the user id, then total each file on its own; or load the file into a database or Spark and let it group." },
         { q: "How much memory does it use?",
-          a: "One row at a time plus the dict of totals. The generator object itself was under 1 KB (tested); the dict grows with the number of users, not rows." }
+          a: "One row at a time plus the dict of totals. The generator object itself was under 1 KB (tested); the dict grows with the number of users, not rows." },
+        { q: "The documents are in Parquet files, not CSV. Clean and dedupe them within a memory budget.",
+          a: "Read each file in batches with pyarrow's `ParquetFile.iter_batches(batch_size=..., columns=[...])`, which yields record batches of at most that many rows and reads only the columns named. [[pa-parquet]] For each row, apply the cleaning rules in a fixed order (lowercase, collapse spaces, drop texts that are too short), then keep a 20-byte SHA-1 digest of the cleaned text in a set and skip repeats. On 8 made-up texts in 2 row groups, batches of 3 came back as 3, 3 and 2 rows, and 4 texts were kept (tested with pyarrow 14.0.2 on Python 3.12.4). Exact hashes miss near duplicates; for those, name MinHash and say it is a second pass." }
       ],
       q: "A 50 GB CSV has a user and an amount on each row. Total the amount per user on a machine with 8 GB of memory.",
       a: "I never load the whole file. A generator function opens it, skips the header and yields one parsed row at a time, and a dict keeps one running total per user. Memory then depends on the number of users, not the number of rows. If there are too many users for memory, I would first split the rows into a few files by a hash of the user id and total each file on its own, or hand it to a database or Spark. With pandas, read_csv with a chunksize returns an iterator of DataFrames, and I add each chunk's group totals into the running result. I would test on a small file whose answer I can get another way; on my 100,000-row test the generator's totals matched a direct sum. If they ask about the end of a file, like tail, I seek from the end in binary mode and read backward in blocks until I have enough lines.",
       basis: "know",
-      s: "p-cohere-jsonl p-shopify-hello py-glossary py-itertools py-io pd-readcsv",
+      s: "p-cohere-jsonl p-shopify-hello py-glossary py-itertools py-io pd-readcsv pa-parquet",
       terms: ["py-generator"] },
     { id: "api", group: "pydata", imp: "more", title: "Calling an API: pages, retries and backoff",
       why: "API calls are 6 of 100 Python questions (our count). One Instacart candidate says a gap in calling an API and handling its JSON ended the process (PY-061). [[c-instacart]] Others: a crawler that follows HTTP responses with solid error handling (PY-035, Ramp AI engineer) [[c-ramp-ai]], following sandbox API docs (PY-091) and calling several APIs at once (PY-032).",

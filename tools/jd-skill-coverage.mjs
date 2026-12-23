@@ -327,7 +327,7 @@ const rows = SKILLS.map(([name, re, subj, siteRe = re]) => {
 }).filter((r) => r.n >= MIN && (!flag('gaps') || r.score !== 'Covered')).sort((a, b) => b.n - a.n || b.wt - a.wt || a.name.localeCompare(b.name));
 
 if (opt('show')) {
-  const sk = SKILLS.find((x) => x[0].toLowerCase().includes(opt('show').toLowerCase()));
+  const q = opt('show').toLowerCase(), sk = SKILLS.find((x) => x[0].toLowerCase() === q) || SKILLS.find((x) => x[0].toLowerCase().includes(q));
   if (!sk) { console.log('No skill matches ' + opt('show')); process.exit(1); }
   const re = sk[3] || sk[1];
   console.log(sk[0] + ': ' + items.filter((x) => re.test(x.text)).length + ' site items. Headings:\n' + items.filter((x) => re.test(x.head)).map((x) => '  ' + x.head.trim().slice(0, 120)).join('\n'));
