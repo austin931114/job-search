@@ -156,7 +156,7 @@
         ["`Start request repeated too quickly`", "The service crashed at every start, and systemd gave up. [[y-sysconf]]", "the lines before it: the first error"]
       ] },
       next: [
-        { q: "After a reboot, the old journal is gone. Why?", a: "The journal was only in memory. With `Storage=auto`, the default before systemd 259, journald writes to the disk only if the folder `/var/log/journal` exists. Ubuntu 26.04 has 259, so there it always writes to the disk. [[m-journaldconf sd-259]]" }
+        { q: "After a reboot, the old journal is gone. Why?", a: "The journal was only in memory. With `Storage=auto`, the default before systemd 259, journald writes to the disk only if the folder `/var/log/journal` exists. Ubuntu 26.04 has 259, so there it writes to the disk by default, unless a setting such as `Storage=volatile` turns that off. [[m-journaldconf sd-259]]" }
       ],
       deep: [
         "**The journal says that messages were suppressed. What is that?** A limit. If one service writes too much in a short time, journald drops the rest. The default is 10,000 messages in 30 seconds, and several times more when the disk has much free space. So the line you need may be missing. [[m-journaldconf]]"

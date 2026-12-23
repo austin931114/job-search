@@ -95,6 +95,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       "jira-wf": { g: AGILE, t: "Atlassian: understand workflows in Jira (statuses and one-way transitions)", u: "https://support.atlassian.com/jira-cloud-administration/docs/work-with-issue-workflows/" },
       "wiki-elicit": { g: AGILE, t: "Wikipedia: requirements elicitation (interviews, workshops, user observation and other practices)", u: "https://en.wikipedia.org/wiki/Requirements_elicitation" },
       "safe-pi": { g: AGILE, t: "SAFe (Scaled Agile Framework): PI Planning", u: "https://framework.scaledagile.com/pi-planning" },
+      "safe-int": { g: AGILE, t: "SAFe: the Planning Interval (PI), a timebox of 8 to 12 weeks (called a Program Increment before SAFe 6.0)", u: "https://framework.scaledagile.com/planning-interval" },
       "uark-uat": { g: AGILE, t: "University of Arkansas IT knowledge base: UAT exit criteria", u: "https://uark.teamdynamix.com/TDClient/33/Portal/KB/PrintArticle?ID=674" },
 
       // Where the questions were reported (cited only as evidence that a topic was asked)

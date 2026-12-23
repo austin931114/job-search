@@ -1881,6 +1881,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
+          "Amazon Bedrock AgentCore (generally available in October 2025) runs agents built with any framework or model. Its parts work alone or together: Runtime hosts each agent session in isolation, Gateway turns APIs and Lambda functions into tools the agent calls over MCP (the Model Context Protocol), Memory keeps short-term and long-term context, Identity manages the agent's identity, access and sign-ins and works with the identity provider a company already has, such as Okta or Entra ID, Observability traces each step, and Evaluations scores the answers (as of December 2026).",
           "OpenAI shut down self-serve fine-tuning on December 15, 2026, so a fine-tuning plan on OpenAI needs a fresh check."
         ],
         "tier": "less"
@@ -1897,6 +1898,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "AWS What's New: automatic enablement of Bedrock models", "url": "https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-automatic-enablement-serverless-foundation-models", "why": "October 2025." },
       { "title": "Bedrock endpoints", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html", "why": "bedrock-runtime and bedrock-mantle." },
       { "title": "Bedrock token burndown", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html", "why": "How tokens count against quotas." },
+      { "title": "What is Amazon Bedrock AgentCore", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html", "why": "Its parts, which work alone or together." },
+      { "title": "Amazon Bedrock AgentCore release notes", "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/doc-history.html", "why": "Generally available in October 2025." },
       { "title": "OpenAI API changelog", "url": "https://developers.openai.com/api/docs/changelog", "why": "The end of self-serve fine-tuning." }
     ]
   },

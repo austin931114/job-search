@@ -5,7 +5,7 @@
 **Report:** [017](../reports/017-salesforce-2026-12-16.md)
 **Tracker:** #17, score 4.2/5, status Applied (as of 2026-12-23); applied 2026-12-17
 **Researched:** 2026-12-23
-**Sources:** 9 Glassdoor reviews (7 for the FDE title: 3 also seen as search summaries, the others seen on the review page on 2026-12-23 before a fetch rule and marked not re-read; 2 pages for nearby platform roles, search summaries), 3 Blind posts (not re-read in review), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched; none for FDE), 0 1point3acres or other Mandarin posts (searched twice, none found), 2 other candidate reports (Taro, nearby AI Engineer role), 13 employer pages, 11 news and other (14 candidate reports in all, all of them from 2025 or 2026). Not searched: Reddit and Indeed.
+**Sources:** 9 Glassdoor reviews (7 for the FDE title: 3 also seen as search summaries, the others seen on the review page on 2026-12-23 before a fetch rule and marked not re-read; 2 pages for nearby platform roles, search summaries), 3 Blind posts (not re-read in review), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched; none for FDE), 0 1point3acres or other Mandarin posts (searched twice, none found), 2 other candidate reports (Taro, nearby AI Engineer role), 13 employer pages, 11 news and other (14 candidate reports in all, all of them from 2025 or 2026). Not searched: Indeed.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Salesforce's own 2026 candidate pages set the shape, and seven Glassdoor FDE reviews and three Blind threads from 2025 and 2026 agree, though most of them could not be re-read; no report gives the test's length or a full follow-up chain.
 **Process in one line:** recruiter call, hiring manager on one past AI project, a timed HackerRank test, one or two technical rounds on your AI work, agentic AI and the Salesforce platform, a final round on requirements, and an in-person interview at a Salesforce office before any offer; about 4 to 5 rounds and about 2 months.
@@ -21,7 +21,7 @@
 - The one exercise to practice: a requirements walk-through for a vague customer ask (your first five questions, how you confirm the success metric, how you write it back), plus the reported scenario of a client who insists on a different large language model than the one you proposed (as of 2025-10-21; [13]) [candidate reports only].
 - Biggest gap and the answer: you have not built on Salesforce, and in two 2026 reports the final interviewer wanted prior Salesforce experience (as of 2026-08-27 and 2026-12-16; not re-read: blocked; [13]) [candidate reports only]. Say so, then map its building blocks (Agentforce topics, instructions and actions, Agent Script, Apex and Flow, Data 360) to agent work you have shipped: tools, approval steps, evaluation [inferred from JD].
 - Best "why us" fact: Salesforce started its FDE team in April 2025 with a goal of 1,000 FDEs, in pods of one Deployment Strategist and two FDEs that stay about three months with a client (as of 2025-11-19; [7]); in September 2026 it named FDE one of four "hot" AI roles (as of 2026-09-18; [32]).
-- Limits to check: the posting is open until 2027-03-31; travel is about 25%, your limit; "Office - Flexible" means about three office days a week under Salesforce's hybrid guidelines (as of 2026-12-23 and 2024-07-09; [1] [34]). Ask how the travel is spread and what that means for Virginia - Remote.
+- Limits to check: open until 2027-03-31; travel about 25%, your limit; "Office - Flexible" means about three office days a week under Salesforce's hybrid guidelines (as of 2026-12-23 and 2024-07-09; [1] [34]). Ask how the travel is spread and what that means for Virginia - Remote.
 
 ## Interview steps, in order (More important)
 
@@ -41,7 +41,7 @@ Typical: 4 to 5 rounds; a 2026 Glassdoor FDE report lists 5 rounds including Hac
 
 ## What each round tests, and how to prepare (More important)
 
-Glassdoor and Blind details below were seen on 2026-12-23 before a fetch rule stopped direct reading; except the five-round, LangChain, different-model and requirements reviews, which search summaries also show, they count as not re-read: blocked.
+Glassdoor and Blind details below were seen on 2026-12-23 before a fetch rule; only the five-round, LangChain, different-model and requirements reviews also appear in search summaries, so the rest count as not re-read: blocked.
 
 ### Recruiter call (More important)
 - What they probe: background, fit, interest in customer work and why Salesforce (as of 2026-10-28 and 2026-12-23; [22] [4]); no FDE questions reported. Likely: technical delivery you did in front of a customer, a hard requirement in the posting [inferred from JD] ([1]).
@@ -49,8 +49,8 @@ Glassdoor and Blind details below were seen on 2026-12-23 before a fetch rule st
 
 ### Hiring manager (More important)
 - What they probe: one AI delivery end to end, from the business problem to testing and results, and how you work with others (as of 2026-10-28 and 2026-12-23; [22] [3]). Likely: a prompt that failed, why, and what you changed [inferred from JD] ([1]).
-- Reported (1 report, September 2025): your experience with AI and the challenges in your AI projects; follow-ups not reported [candidate reports only] ([14]). A nearby AI Engineer loop (August 2025) asked how you built an AI agent system [candidate reports only] ([17]).
-- Your angle: lead with the human-in-the-loop LLM agent at Proptimal ([Agentic] in the story bank), then prompt caching ([Cost]: uncached tokens down 69%).
+- Reported (September 2025): your AI experience and the challenges in your AI projects [candidate reports only] ([14]). A nearby AI Engineer loop asked how you built an agent system (August 2025; [17]) [candidate reports only].
+- Your angle: lead with the human-in-the-loop agent at Proptimal ([Agentic]), then prompt caching ([Cost]: uncached tokens down 69%).
 
 ### HackerRank step (More important)
 - What it is: asynchronous and timed; length and language not reported ([3]). In the August 2026 report the coding part was an easy question on heaps (a data structure that always hands back the smallest or largest item) (as of 2026-12-16; [13]); a nearby AI Engineer take-home had a similar mix (August 2026; [18]) [candidate reports only].
@@ -58,7 +58,7 @@ Glassdoor and Blind details below were seen on 2026-12-23 before a fetch rule st
 
 ### Technical rounds: your AI work, agentic AI and the platform (More important)
 - What they probe (5 reports; follow-ups not reported): a one-hour round; prepare a RAG system you built, Agentforce and vector databases (as of 2025-12-11; [15]). In 2026: AI and Salesforce concepts (2026-03-03); the generative AI landscape and LangChain (2026-03-25); the tools, use case and outcome of your AI work, and Salesforce apps you used (2026-08-27); a lead FDE who reviewed your test code, then asked STAR questions (2026-12-16) [candidate reports only] ([13]).
-- Reported (1 report, 2025-10-21): the client insists on a different large language model than the one you proposed; what do you do? [candidate reports only] ([13]). A likely chain: why your model; cost, speed and quality if you switch; how you prove it on the customer's own test set; what the data rules allow [inferred from JD].
+- Reported (2025-10-21): the client insists on a different large language model than the one you proposed [candidate reports only] ([13]). Likely chain: why your model; cost, speed and quality if you switch; proof on the customer's own test set; what the data rules allow [inferred from JD].
 - Likely: Apex, Flow and governor limits (Salesforce's per-transaction caps) from a prep guide (as of 2026-10-28; [22]), which nearby platform roles were asked in 2025 [candidate reports only] ([19] [20]); an agent that takes real actions in a customer's system; checking AI output before a customer depends on it; loading data into Data 360, Snowflake or Databricks [inferred from JD] ([1]).
 - Your angle: the engineering roadmap expects LLMs, MCP (a standard way to connect tools to a model), RAG and prompting ([3]), your strongest ground; for data, the Proptimal extraction fix ([Data Accuracy]: rows read went from 40 to all 301).
 
@@ -69,7 +69,7 @@ Glassdoor and Blind details below were seen on 2026-12-23 before a fetch rule st
 
 ## Values and the behavioral round (More important)
 
-- Values: Trust (called the #1 value), Customer Success, Innovation, Equality and Sustainability (read 2026-12-23; [5]). Questions are behavioral, competency-based or situational ([2]).
+- Values: Trust (called the #1 value), Customer Success, Innovation, Equality and Sustainability (read 2026-12-23; [5]). Questions are behavioral or situational ([2]).
 - The engineering roadmap asks for STAR answers and 3 to 5 story types: a hard technical challenge, an innovation, cross-team work, quality, and ambiguity ([3]); the sales roadmap asks for an AI story ([4]). Its people chief says hiring seeks "builder archetypes" (as of 2026-09-18; [32]).
 
 Stories to have ready: Trust, the approval step on an AI action before it touched customer data ([Agentic]); Customer Success, support time at Volvo Cars ([Efficiency]); Innovation, prompt caching ([Cost]); ambiguity and quality, the lost rows ([Data Accuracy]); cross-team work, leading 4 engineers at Proptimal ([Leadership]); a builder story, the Aden/Hive open-source project ([Community]).
@@ -80,7 +80,7 @@ Stories to have ready: Trust, the approval step on an AI action before it touche
 - Jobs: Benioff said support headcount fell from about 9,000 to about 5,000 as AI agents took on work (as of 2025-09-02; [26] [27]); about 1,000 cuts were reported in February 2026, some on the Agentforce AI team, and 86 in June 2026, found in a California filing (as of 2026-02-10 and 2026-06-10; [28] [29] [30] [31]).
 - The FDE team: in a pod the Deployment Strategist finds the use case and two FDEs build the agent; onboarding is "Ready in Six", six weeks ending in a two-week on-site course (as of 2025-11-19; [7] [9]); the path runs to pod thought leader, then FDE leadership (as of 2025-11-14; [8]).
 - The product: Dreamforce in October 2025 launched Agentforce 360, renamed Data Cloud to Data 360, and added Agent Script for controlling an agent in code (search summaries, as of 2025-10; [24] [25]).
-- This team: one large customer or several accounts at once, across 35 US locations including Virginia - Remote; Salesforce asks for at most 3 applications in 12 months, and this was your first (as of 2026-12-23; [1] [36]).
+- This team: one large customer or several accounts at once; Salesforce asks for at most 3 applications in 12 months, and this was your first (as of 2026-12-23; [1] [36]).
 
 ## Five questions to ask (More important)
 
@@ -134,10 +134,10 @@ Where the site differs: `rounds-fde` cites one report for Salesforce's timed tes
 10. Third quarter fiscal 2026 results, Salesforce, 2025-12-03, https://www.salesforce.com/news/press-releases/2025/12/03/fy26-q3-earnings/ (employer page)
 11. Third quarter fiscal 2027 results, Salesforce, 2026-12-02, https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/ (employer page)
 12. Salesforce completes acquisition of Informatica, Salesforce, 2025-11-18, https://www.salesforce.com/news/press-releases/2025/11/18/salesforce-completes-acquisition-of-informatica/ (employer page)
-13. Salesforce Forward Deployed Engineer interview questions, Glassdoor, pages 1 and 2 read directly 2026-12-23 (8 reviews, 7 visible, dated 2025-10-21, 2026-03-03, 2026-03-25, 2026-08-27, 2026-09-30, 2026-12-11 and 2026-12-16; page updated 2026-12-16), https://www.glassdoor.com/Interview/Salesforce-Forward-Deployed-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,36.htm, with review pages https://www.glassdoor.co.in/Interview/Salesforce-Interview-E11159-RVW100783028.htm (2025-10-21), https://www.glassdoor.it/Colloquio/Salesforce-Colloquio-E11159-RVW103300591.htm (2026-03-25) and https://www.glassdoor.it/Colloquio/Salesforce-Colloquio-E11159-RVW105360671.htm (2026-08-27) (candidate reports, 7 accounts)
-14. Salesforce Forward Deployed Engineer interview, Blind, September 2025, https://www.teamblind.com/post/salesforce-forward-deployed-engineer-interview-hvwc5kcr (candidate report)
-15. Salesforce FDE tech interview, Blind, 2025-12-11, https://www.teamblind.com/post/salesforce-fde-tech-interview-od4c5cn4 (candidate report)
-16. Deployment Strategist leadership role, Blind, 2025-12-21, https://www.teamblind.com/post/deployment-strategist-leadership-role-salesforce-6wdlqhu1 (candidate report, nearby role)
+13. Salesforce Forward Deployed Engineer interview questions, Glassdoor, pages 1 and 2 seen 2026-12-23 before the coordinator's fetch rule, so not re-read: blocked; search summaries also show the five-round, LangChain, different-model and requirements reviews (8 reviews, 7 visible, dated 2025-10-21, 2026-03-03, 2026-03-25, 2026-08-27, 2026-09-30, 2026-12-11 and 2026-12-16; page updated 2026-12-16), https://www.glassdoor.com/Interview/Salesforce-Forward-Deployed-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,36.htm, with review pages https://www.glassdoor.co.in/Interview/Salesforce-Interview-E11159-RVW100783028.htm (2025-10-21), https://www.glassdoor.it/Colloquio/Salesforce-Colloquio-E11159-RVW103300591.htm (2026-03-25) and https://www.glassdoor.it/Colloquio/Salesforce-Colloquio-E11159-RVW105360671.htm (2026-08-27) (candidate reports, 7 accounts)
+14. Salesforce Forward Deployed Engineer interview, Blind, September 2025, read in the first research round; not re-read in review (fetch rule), https://www.teamblind.com/post/salesforce-forward-deployed-engineer-interview-hvwc5kcr (candidate report)
+15. Salesforce FDE tech interview, Blind, 2025-12-11, read in the first research round; not re-read in review (fetch rule), https://www.teamblind.com/post/salesforce-fde-tech-interview-od4c5cn4 (candidate report)
+16. Deployment Strategist leadership role, Blind, 2025-12-21, read in the first research round; not re-read in review (fetch rule), https://www.teamblind.com/post/deployment-strategist-leadership-role-salesforce-6wdlqhu1 (candidate report, nearby role)
 17. Salesforce AI Engineer, London, Taro, 2025-08-18, not re-read on 2026-12-23 (HTTP 429), https://www.jointaro.com/interviews/companies/salesforce/experiences/ai-engineer-london-england-august-18-2025-declined-offer-neutral-aca8079d/ (candidate report, nearby role)
 18. Salesforce AI Engineer, United States, Taro, 2026-08-25, not re-read on 2026-12-23 (HTTP 429), https://www.jointaro.com/interviews/companies/salesforce/experiences/ai-engineer-united-states-august-25-2026-no-offer-neutral-35bebce3/ (candidate report, nearby role)
 19. Salesforce Technical Architect interview questions, Glassdoor, 2025 reports read as search summaries 2026-12-23, https://www.glassdoor.com.au/Interview/Salesforce-Technical-Architect-Interview-Questions-EI_IE11159.0,10_KO11,30.htm (candidate report, nearby role)

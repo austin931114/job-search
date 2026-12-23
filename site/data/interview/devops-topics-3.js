@@ -124,8 +124,8 @@
       a: "I'd replace the key with short-lived access. A key that's two years old may have been copied anywhere, and it works until somebody turns it off. The steps are clear. I tell AWS to trust tokens from GitHub. I create a role with only the rights the deployment needs. In its trust policy I name our repository and the production environment, so a fork can't use it. And on GitHub I let only the main branch deploy to that environment, because otherwise any branch could ask for it. Then the job asks for a token, gets access for a short time, and nothing is stored. I run both ways side by side for one release. When the new one works, I turn the old key off and wait a few days before I delete it, in case something else was using it. AWS shows when a key was last used, so I'd look at that first. And I'd check that the role can't do more than deploy, because a short-lived administrator is still an administrator.",
       basis: "know", s: "g-oidcaws g-oidc g-env" },
 
-    { id: "jenkins", group: "cicd", imp: "less", title: "Jenkins, if you've used another tool",
-      why: "Less important: Jenkins is named in about 14% of DevOps postings (22% in Northern Virginia). If a posting names it, this topic moves up, because the interview will ask how you'd learn it.",
+    { id: "jenkins", group: "cicd", imp: "more", title: "Jenkins, if you've used another tool",
+      why: "More important: 3 DevOps interviews in the 2026 question bank ask about Jenkins: how it differs from GitHub Actions, how it is built, and scenario questions at a large bank. It is named in about 14% of DevOps postings (22% in Northern Virginia), so ask whether the team uses it.",
       what: "Jenkins is a build server that you run yourself. The controller plans the work, agents do it, and a `Jenkinsfile` in the repository describes the pipeline. [[j-nodes j-file]]",
       table: { head: ["GitHub Actions", "Jenkins"], rows: [
         ["Workflow file", "`Jenkinsfile` [[j-file]]"],

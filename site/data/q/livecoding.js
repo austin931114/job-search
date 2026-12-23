@@ -926,7 +926,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "t": "livecoding",
     "topics": ["livecoding", "python"],
     "roles": ["support", "devops"],
-    "imp": { "support": "more", "devops": "less" },
+    "imp": { "support": "more", "devops": "more" },
     "q": "Return a list in which each item is the product of all the other numbers. Why not multiply everything once and divide by each number?",
     "o": [
       "A zero breaks the division. Two passes, the products to the left of each item and to the right, give O(n) without dividing",
@@ -998,7 +998,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "t": "livecoding",
     "topics": ["livecoding", "python"],
     "roles": ["support", "devops"],
-    "imp": { "support": "more", "devops": "less" },
+    "imp": { "support": "more", "devops": "more" },
     "q": "Can the letters of a word be rearranged into a palindrome? Which check is quickest?",
     "o": [
       "Count the letters with a hash map (`Counter`). At most one letter may appear an odd number of times. O(n)",

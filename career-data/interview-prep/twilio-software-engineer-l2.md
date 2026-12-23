@@ -5,7 +5,7 @@
 **Report:** [044](../reports/044-twilio-2026-12-18.md)
 **Tracker:** #44, score 3.6/5, status Applied (as of 2026-12-23); applied 2026-12-18
 **Researched:** 2026-12-23
-**Sources:** about 26 Glassdoor reviews (search snippets and summaries only; some may repeat), 6 Blind posts, 0 Reddit threads (searches returned none), 7 LeetCode Discuss posts (3 seen only as search summaries), 1 1point3acres post (2022; two 2025 posts are hidden), 3 Jointaro reports (one is the same Toronto report as a Glassdoor review), 9 employer pages, 7 news and other, including a 2026 prep site not counted as a candidate report (about 40 candidate reports in all, about 19 of them from 2025 or 2026, most dated only by search summaries). Indeed was searched and had none.
+**Sources:** about 25 Glassdoor reviews (search snippets and summaries only; some may repeat), 6 Blind posts, 0 Reddit threads (searches returned none), 7 LeetCode Discuss posts (3 seen only as search summaries), 1 1point3acres post (2022; two 2025 posts are hidden), 3 Jointaro reports (one is the same Toronto report as a Glassdoor review), 2 test reports from a search summary that named no page, 9 employer pages, 7 news and other, including a 2026 prep site not counted as a candidate report (about 43 candidate reports in all, some of them repeats, about 19 of them from 2025 or 2026, most dated only by search summaries). Indeed was searched and had none.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Twilio's published steps and AI policy are clear, but no 2025 or 2026 report covers a US L2 loop on this team, reported test lengths run from 50 minutes to about 3 hours, and a Twilio employee says each team designs its own loop.
 **Process in one line:** maybe a timed HackerRank test, a recruiter call on values, a hiring manager deep dive, 3 to 5 team interviews (coding, debugging or pair programming, system design, values), maybe a technical assessment or take-home, then the offer; 45 to 60 minutes per interview.
@@ -49,7 +49,7 @@ Typical: about 5 to 7 sessions after the test [inferred from [1] and reports]. 2
 - Ask: which rounds this team uses; which language and IDE to have ready; HackerRank or your own machine.
 
 ### Hiring manager (More important)
-- Twilio calls it a "Deep dive" on the role and team dynamics ([1]). Reported: introductions, current experience, behavioral and scenario questions (L1, as of 2025-10-07; [18]); experience and values (London, as of 2025-01; [6]) [candidate reports only].
+- Twilio calls it a "Deep dive" on the role and team dynamics ([1]). Reported: introductions, current experience, behavioral and scenario questions (L1, as of 2025-10-07; [18]) [candidate reports only].
 - Prepare a 5-minute walk through the Proptimal agent (FastAPI, LiteLLM, SSE streaming, human approval) and the prompt caching cost cut ([Cost]), with what failed and what you measured.
 
 ### Coding: practical builds (More important)
@@ -58,7 +58,7 @@ Typical: about 5 to 7 sessions after the test [inferred from [1] and reports]. 2
 - Prepare: build a small HTTP API with in-memory storage in Python (FastAPI or Flask) in 60 to 90 minutes, with tests, then add pagination, validation or group chat.
 
 ### Debugging and pair programming (More important)
-- Reported: a 60-minute debugging round, web search and print statements allowed, no AI, problem type not described (April, probably 2026; [12]); pair programming with a bug fix, then unit tests (L2, older source, 2022; [13]); pair programming as the technical round (London, as of 2025-01; [6]); a 60-minute technical screen, about half coding (SWE II, Toronto, October 2024; [6] [8]) [candidate reports only]. The follow-up went from "fix it" to "prove it with tests".
+- Reported: a 60-minute debugging round, web search and print statements allowed, no AI, problem type not described (April, probably 2026; [12]); pair programming with a bug fix, then unit tests (L2, older source, 2022; [13]); a 60-minute technical screen, about half coding (SWE II, Toronto, October 2024; [6] [8]) [candidate reports only]. The follow-up went from "fix it" to "prove it with tests".
 - Prepare: open an unfamiliar repo with failing tests, without AI, and say each guess out loud before you check it.
 
 ### System design (More important)
@@ -71,7 +71,7 @@ Typical: about 5 to 7 sessions after the test [inferred from [1] and reports]. 2
 
 ## Values and the behavioral round (More important)
 
-- The values round, as reported: how you would handle "specific situations encompassing the company values" (undated; [6]); a loop of a code challenge, a hiring manager, a values interview and a system design (another review, undated; [6]); hypothetical customer situations (undated; [7]) [candidate reports only].
+- The values round, as reported: how you would handle "specific situations encompassing the company values" (undated; [6]); a reported loop of a code challenge, a hiring manager, a values interview and a system design (undated; [6]); hypothetical customer situations (undated; [7]) [candidate reports only].
 - Values, in page order: Wear the customers' shoes; Ask "what if?"; Own the outcome; We > me (debate openly, then fully commit once a decision is made); No shenanigans (as of 2026-12-23; [2]). Twilio asks you to "bring them to life with real stories" and recommends STAR ([1]). A 2022 Twilio-tagged commenter called values fit the most important factor (older source, 2022; [15]) [candidate reports only]. A 2026 prep site lists different values; Twilio's page wins ([2] [22]).
 - Stories (story bank tags): [Efficiency] for Wear the customers' shoes (support processing time down 90%); [Fine-Tuning] for Ask "what if?"; [Data Accuracy] for Own the outcome; [Leadership] for We > me, plus a disagree-and-commit story, which the story bank still lacks; [Agentic] for No shenanigans (a deterministic engine computes every number).
 
@@ -129,7 +129,7 @@ Missing from the site:
 4. Twilio, "Software Engineer (L2)", Req ID 51654, https://job-boards.greenhouse.io/twilio/jobs/8476924, archived in the repository's JD file 2026-12-18; re-read through the Greenhouse API on 2026-12-23 (still open, same deadline, pay tiers and excluded states).
 5. Twilio, "Machine Learning Engineer (L3)", https://job-boards.greenhouse.io/twilio/jobs/8476926, read 2026-12-23.
 6. Glassdoor, Twilio interview reviews, search snippets and summaries, 2026-12-23: SWE II, Toronto, interviewed October 2024, posted April 2025, https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW96854786.htm; the values-round review, https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW61959286.htm; L2, January 2024, https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW84451570.htm; https://www.glassdoor.co.uk/Interview/Twilio-Interview-E410790-RVW52701859.htm.
-7. Glassdoor, Twilio reviews found by 2026 searches, search summaries: Staff ML Engineer, Bengaluru, 2026-03-20, https://www.glassdoor.ie/Interview/Twilio-Interview-E410790-RVW100159209.htm; a May 2026 backend take-home and other 2026 reviews, for example https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW98379308.htm and https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW34881196.htm, 2026-12-23.
+7. Glassdoor, Twilio reviews found by 2026 searches, search summaries, 2026-12-23: Staff ML Engineer, Bengaluru, 2026-03-20, https://www.glassdoor.ie/Interview/Twilio-Interview-E410790-RVW100159209.htm; a May 2026 SDE-1 backend review with a large take-home (page not named in the summary); other reviews, for example https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW98379308.htm and https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW34881196.htm.
 8. Jointaro, SWE II, Toronto, October 2024 (the same text as the Glassdoor review RVW96854786 in [6], per search summaries), https://www.jointaro.com/interviews/companies/twilio/experiences/software-engineer-ii-toronto-on-october-1-2024-no-offer-positive-2cbbd066.
 9. Jointaro, Software Engineer, United States, February 2025, https://www.jointaro.com/interviews/companies/twilio/experiences/software-engineer-united-states-february-17-2025-no-offer-neutral-d9228bb8.
 10. Jointaro, Software Engineer, United States, June 2025, https://www.jointaro.com/interviews/companies/twilio/experiences/software-engineer-united-states-june-30-2025-no-offer-positive-8aa8d8ee.

@@ -354,7 +354,7 @@ The depth also backed tags. For example, `sql` on the forward deployed code roun
 - **No second look.** The 272 rows that were Covered at first were not checked again after the fixes.
 - **Tag changes not reviewed.** The second review of note 36, which finished on 2026-12-23, checked none of this note's tag changes: not the 14 in the guides and the quiz, and not the 20 subject changes on the study sheets. Its verdicts in the table above are about the earlier tags. The coordinator proposed a separate review of this note.
 - **What Covered means.** A site item answers the question at the depth needed. It does not mean that the owner can answer it yet.
-- **Code not run.** The scikit-learn and pandas code in the `sol-code` part "Train and check a model" was checked against the scikit-learn 1.10.0 and pandas 3.1.2 documentation but not run, because neither library is installed on this computer. The site says so. Each fix log says which other code was run.
+- **Code not run.** The scikit-learn and pandas code in the `sol-code` part "Train and check a model" was checked against the scikit-learn 1.10.0 and pandas 3.1.2 documentation but not run, because neither library is installed on this computer. Each fix log says which other code was run. *Review 2026-12-23:* the review ran both parts in a scratch environment (scikit-learn 1.10.0, pandas 3.1.2, Python 3.14) on a made-up file of 1,000 customers with 20 cancels: no error and no warning. The site now says so, and adds one trap: with few cancels, the first time-ordered fold can hold none, and the fit stops with an error.
 - **Pages not read again.** Palantir's hiring page did not load for the fetch tool, so two story frames rest on the question bank's reading of it. Taro answered "too many requests" in round 1, so facts from Taro reports rest on the question files, and the two Mistral AI reports behind FD-65 returned the same error in round 2. The Blind post behind PD-10 and PD-11 and the Taro report behind FD-88 were not opened again in round 2.
 
 ## Still open
@@ -371,7 +371,7 @@ The depth also backed tags. For example, `sql` on the forward deployed code roun
 | FD-33 | The grid version of the rainwater problem is described in two sentences, without its own code | `sef-s21` "Rainwater in the dips of a field" |
 | GT-42 | CRM dashboards are written for Salesforce; HubSpot dashboards are not described | `revops#t-update` |
 | PD-32 | MLflow at a basic level only, with no hands-on exercise | `design#t-mlsystem` or `sol-code` |
-| PD-10 | No model written from scratch, such as k-means, and the scikit-learn code has not been run | `sol-code` "Train and check a model" |
+| PD-10 | No model written from scratch, such as k-means. (The scikit-learn code ran in the review of 2026-12-23.) | `sol-code` "Train and check a model" |
 | FD-28 | Functional style gets one sentence and no practice | `se#t-learning` |
 | FD-77 | The practice case is meal kits, without the two sides of a ride market | `sef-d10` |
 | FD-3 | One short frame for work with government agencies | `se#t-why` |

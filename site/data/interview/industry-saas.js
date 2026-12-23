@@ -95,7 +95,7 @@
       terms: ["usage-pricing", "outcome-pricing", "saas-gross-margin", "nrr", "grr", "arr", "churn", "contraction", "expansion-mrr", "time-to-first-value"],
       see: "bi#t-saas se#t-value design#t-modelcost",
       what: "Business software sold as a service over the internet (SaaS) earns most of its money from subscriptions, often a price per user, called a **seat**, paid a year ahead. Since 2025, prices have moved toward **usage**, **credits** and **outcomes**, because AI agents now do work that used to need a paid seat. The two numbers to know are net revenue retention and gross margin.",
-      why: "More important. The 28 saved postings of 26 employers in this group name the work: APIs at 19, demos at 15, AI agents and implementation at 11 each, Python at 10, SQL at 8 and MCP at 4. None names ARR, churn, CAC or the Rule of 40; only UserGems sets a net retention target [[count saas_usergems_job]]. So the metrics matter most for customer success, sales operations, GTM and FinOps, and less for support and software jobs.",
+      why: "More important. The 44 saved postings of 41 employers in this group name the work: APIs at 33, demos at 22, Python at 16, AI agents and SQL at 15 each, implementation at 14 and MCP at 6. Revenue metrics are rare: Appfire's customer success posting names ARR and gross and net retention, Penn Foster's names net revenue retention and churn, and UserGems sets a net retention target; none names CAC or the Rule of 40 [[count saas_usergems_job]]. So the metrics matter most for customer success, sales operations, GTM and FinOps, and less for support and software jobs.",
       table: {
         head: ["Metric", "Formula or meaning", "A real number with its date"],
         rows: [
@@ -149,7 +149,7 @@
       s: "saas_batch saas_sfprice saas_zendesk saas_intercom saas_cj saas_bvp",
       deep: [
         "**Why AI lowers gross margin.** Every AI answer runs a model, paid per token or per hour of GPU time, so cost grows with use. ICONIQ says that as AI products mature, cloud, inference and governance costs overtake staff as the largest cost; in its April 2025 survey, 37% of 300 software executives planned to change their pricing within a year [[saas_iconiq]].",
-        "**How support work changes.** At CircleCI, AI agents answer customers first; support engineers write the agents' instructions, test their answers and take what the agents cannot solve [[saas_circleci_job]]. Honeycomb, ElevenLabs, Salesforce and Chooch hire forward deployed engineers, who build inside a customer's team [[count]]; a 2026 update to one article puts such listings up about 4 times in 12 months [[saas_pragmatic]]."
+        "**How support work changes.** At CircleCI, AI agents answer customers first; support engineers write the agents' instructions, test their answers and take what the agents cannot solve [[saas_circleci_job]]. Honeycomb, ElevenLabs, Salesforce, Chooch and Telnyx hire forward deployed engineers, who build inside a customer's team [[count]]; a 2026 update to one article puts such listings up about 4 times in 12 months [[saas_pragmatic]]."
       ]
     },
     {
@@ -160,7 +160,7 @@
       terms: ["data-processing-agreement", "soc-2-report", "security-questionnaire", "data-residency", "fedramp", "business-associate-agreement"],
       see: "se#t-rfp design#t-security",
       what: "Before a large customer buys, its security and legal teams ask for proof: a **SOC 2** report, a signed **data processing agreement** for personal data, where the data is stored, and now how AI is used. In support, solutions and success roles you rarely own these documents, but you send them, explain what they cover, and route the hard questions.",
-      why: "Less important: postings rarely name the rules. SOC 2 appears in the postings of 1 of the 26 employers (Chooch) and HIPAA in 2 (Chooch, Evio); none names GDPR, ISO 27001, FedRAMP or data residency, while security appears at 11 and privacy at 10 [[count]]. The questions still come up in enterprise deals. AI laws matter more at ElevenLabs, NICE, Talkdesk, Dataiku, Sovos and vCluster Labs.",
+      why: "Less important: postings rarely name the rules. SOC 2 appears in the postings of 1 of the 41 employers (Chooch) and HIPAA in 2 (Chooch, Evio); none names GDPR, ISO 27001, FedRAMP or data residency. Security appears in the job text of 13 and privacy in 5; at 7 more, the word appears only in the employer's privacy notice [[count]]. The questions still come up in enterprise deals. AI laws matter more at ElevenLabs, NICE, Talkdesk, Dataiku, Sovos and vCluster Labs.",
       table: {
         head: ["Rule", "What it is", "What it means for you"],
         rows: [
@@ -202,7 +202,7 @@
       terms: ["seat-compression", "mcp", "ai-agent"],
       see: "design#t-agents",
       what: "In early 2026 investors feared that AI agents would cut the number of paid seats, and software stocks fell hard. Vendors answered with prices for agent actions and outcomes. New laws and standards for AI followed: new EU dates, a draft of the next SOC 2 criteria, a new MCP version, and FOCUS billing data that covers AI.",
-      why: "More important: seat compression touches every seat-priced employer in this group, such as Salesforce, NICE, Talkdesk, Appian, Appspace, UserGems and Acquia, and every renewal talk. AI agents appear in the postings of 11 of the 26 employers and MCP in 4 [[count]].",
+      why: "More important: seat compression touches every seat-priced employer in this group, such as Salesforce, NICE, Talkdesk, Appian, Appspace, UserGems and Acquia, and every renewal talk. AI agents appear in the postings of 15 of the 41 employers and MCP in 6 [[count]].",
       table: {
         head: ["Date", "What happened", "What it means"],
         rows: [

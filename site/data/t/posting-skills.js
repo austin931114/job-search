@@ -1,4 +1,7 @@
-// Term cards for skills that the saved job postings name: healthcare data (topic health) and Go (topic livecoding).
+// Term cards for skills that the saved job postings name: healthcare data (topic health), Go (topic livecoding),
+// and Google Sheets (topic excel) and Apps Script (topic scripts), added 2026-12-23 with the Sheets and Workspace topics
+// in "Tools in the posting that you have not used". Those three are Less important for every role: they matter when the
+// posting names Google Sheets, Apps Script or Workspace admin.
 // Written 2026-12-23 with the sections in data/guide/posting-skills.js; research/48-job-posting-skill-coverage-2026-12-23.md says why.
 // Fields: id, term, full, topic, topics, roles, match (aliases), short, more, ex, vs, test, see, from, imp.
 // The health cards are Less important for every role: they matter most at a healthcare employer (24 of the 170 saved postings
@@ -224,6 +227,104 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "test": "Say how main waits for its goroutines to finish: a WaitGroup, or a channel. When main returns, the program ends without waiting for them.",
     "from": [
       "jd-skills-2026-12-23:goroutine"
+    ]
+  },
+  {
+    "id": "importrange",
+    "term": "IMPORTRANGE",
+    "topic": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae",
+      "pm"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less",
+      "pm": "less"
+    },
+    "match": [
+      "IMPORTRANGE"
+    ],
+    "short": "A Google Sheets function that pulls a range from another spreadsheet and stays linked to it.",
+    "more": "The first time, the cell shows #REF! and \"You need to connect these sheets\" until someone clicks Allow access. After that, any editor of your sheet can import from the source, until the person who allowed it is removed from the source file. Each call brings back at most 10 MB, and the data is checked for updates every hour while the file is open.",
+    "ex": "`=IMPORTRANGE(\"https://docs.google.com/spreadsheets/d/abc123\", \"Orders!A1:F500\")` pulls the Orders tab of another file into a report.",
+    "vs": "A pasted copy goes stale. IMPORTRANGE stays linked, so a change in the source shows up in your sheet.",
+    "test": "Say what the #REF! on first use means, and that someone who can't open the source file must ask its owner for access first.",
+    "see": [
+      "arrayformula"
+    ],
+    "from": [
+      "jd-skills-2026-12-23:importrange"
+    ]
+  },
+  {
+    "id": "arrayformula",
+    "term": "ARRAYFORMULA",
+    "topic": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae",
+      "pm"
+    ],
+    "imp": {
+      "analyst": "less",
+      "bi-ae": "less",
+      "pm": "less"
+    },
+    "match": [
+      "ARRAYFORMULA"
+    ],
+    "short": "A Google Sheets function that runs one formula over a whole range, so one cell at the top fills the column.",
+    "more": "Pressing Ctrl+Shift+Enter while you edit a formula adds it. The results need empty cells to fill; if something is in the way, the cell shows #REF!.",
+    "ex": "`=ARRAYFORMULA(B2:B100*C2:C100)` in D2 fills D2:D100 with price times quantity.",
+    "vs": "Excel 365 spills a formula such as `=B2:B100*C2:C100` into the cells below by itself. Older Excel needed Ctrl+Shift+Enter for an array formula.",
+    "test": "Say why the formula shows #REF!: a value sits in a cell the result needs.",
+    "see": [
+      "importrange"
+    ],
+    "from": [
+      "jd-skills-2026-12-23:arrayformula"
+    ]
+  },
+  {
+    "id": "apps-script",
+    "term": "Apps Script",
+    "full": "Google Apps Script",
+    "topic": "scripts",
+    "topics": [
+      "scripts"
+    ],
+    "roles": [
+      "support",
+      "solutions",
+      "analyst"
+    ],
+    "imp": {
+      "support": "less",
+      "solutions": "less",
+      "analyst": "less"
+    },
+    "match": [
+      "Apps Script",
+      "Google Apps Script"
+    ],
+    "short": "Google's JavaScript platform for automating Sheets, Gmail, Drive and the other Workspace apps. Scripts run on Google's servers.",
+    "more": "A simple trigger such as onEdit runs by itself, but it can't use services that need permission and stops after 30 seconds. An installable trigger, such as a time-driven one, runs as the person who created it. One run stops after 6 minutes, and daily quotas cap the time triggers can run and the number of URL Fetch calls.",
+    "ex": "A time-driven trigger runs a function each morning that calls an API with `UrlFetchApp.fetch()` and writes the rows to a tab.",
+    "vs": "Excel's VBA macros run inside desktop Excel. Apps Script runs in Google's cloud, so a time-driven trigger runs with the file closed.",
+    "test": "Say what happens at the 6-minute limit: the run stops with an error, so work in batches and save where you stopped.",
+    "see": [
+      "cron"
+    ],
+    "from": [
+      "jd-skills-2026-12-23:apps-script"
     ]
   }
 ]);

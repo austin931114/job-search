@@ -18,13 +18,13 @@
 - Expect a work sample. Spreedly's older careers text puts one right after the introductory call ([5]); a 2025 engineering loop had a take-home with a few days to do it, and a 2024 account project billed at 30 minutes took longer ([19], [29]); a 2020 Technical Support report (not re-read) put its challenge at up to about 10 hours ([27]) [candidate reports only]. Ask for its scope and time in writing.
 - The one exercise to practice [inferred from JD]: "Authorizations started failing on one gateway this morning." Pull the transaction's transcript (Spreedly's readable record of the exchange with the gateway), read the gateway response and Spreedly's mapped error code, check test versus production; then "the transcript shows a timeout, whose side is it?", "the gateway never got the request", and "what do you tell the merchant?" ([9]).
 - Know the pitch, because "What do you know about Spreedly?" was asked in a July 2025 Account Manager screen, and a 2024 project asked about a dozen questions on its products ([29]) [candidate reports only]: an open payments platform with a vault, 140+ gateways, Composer 2.0 routing rules and Checkout SDKs; on average 7.9% of failed transactions succeed at once when retried on a second gateway (as of 2026-12-23; [1], [6]).
-- Biggest gaps: payments, Ruby on Rails and mobile SDKs. Answer: "Not in a payments job yet. I have learned the card lifecycle, tokens and 3DS, and I debug from the request, the response and the logs. I read Python stack traces daily, and a Rails trace reads the same way: find the first frame in the app's own code."
+- Biggest gaps: payments, Ruby on Rails and mobile SDKs. Answer: "Not in a payments job yet. I have learned the card lifecycle, tokens and 3DS, and I debug from the request, the response and the logs. A Rails stack trace reads like a Python one: find the first frame in the app's own code."
 - Pay, place and checks: pay is not posted, so ask for the range first ([The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay)); the live page says "Remote, United States", with no level tag (as of 2026-12-23; [1], [26]). The saved copy and a Jobicy copy add no sponsorship, no remote staff living in New York, and background and reference checks, and Jobicy adds a "Senior" tag (as of 2026-12-21 and 2026-12-15; [4], [2]); the live page lacks those lines, so confirm them at the first call ([Work authorization and citizenship](../../site/subject.html?id=hire-auth)). Hours and on-call are not stated ([1]).
 - Why Spreedly: the support team is tiered (Tier 1 round the clock, Tier 2 deeper investigations), and this seat adds engineering depth and lays groundwork for a possible Tier 3 (as of 2026-12-23; [1], [3]). A chance to shape that tier.
 
 ## Interview steps, in order (More important)
 
-Typical: 2 weeks (Account Manager, July 2025, Durham) to 3 weeks (Partner Manager, 2023, who felt strung along for weeks); a search summary of Glassdoor gives about 36 days on average from 25 interviews, date not shown ([19], [28], [29]) [candidate reports only]. Its listed stages are mostly phone and one-on-one interviews, then presentations, a skills test and a background check ([19]).
+Typical: 2 weeks (Account Manager, July 2025, Durham) to 3 weeks (Partner Manager, 2023, who felt strung along for weeks); a search summary of Glassdoor gives about 36 days on average from 25 interviews, date not shown ([19], [28], [29]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -33,7 +33,7 @@ Typical: 2 weeks (Account Manager, July 2025, Durham) to 3 weeks (Partner Manage
 | 3 | Manager and engineer | About an hour, video | Hiring manager and an engineer | A hard bug, reproduce before escalating | 2025 Senior Quality Engineer report [19] |
 | 4 | Culture fit, or a back-to-back block | Four people back to back (2023); four 45-minute talks in a 3-hour slot (2019) | Team members | Values, broad experience | 2025, 2023, 2019 [19], [28] |
 | 5 | Final | About an hour | A director and an engineer | Ownership, projects, judgment | 2025 Senior Quality Engineer report [19] |
-| 6 | References and background check | After the final | None | Checks | Saved and Jobicy copies [2], [4]; older careers text [5]; Glassdoor's listed stages [19] |
+| 6 | References and background check | After the final | None | Checks | Saved and Jobicy copies [2], [4]; older careers text [5] |
 
 ## What each round tests, and how to prepare (More important)
 
@@ -44,17 +44,16 @@ Typical: 2 weeks (Account Manager, July 2025, Durham) to 3 weeks (Partner Manage
 
 ### Work sample (More important)
 - Employer evidence: an older employer-written brief for an engineering role (last active 2022-05-20): a Ruby take-home of roughly 4 to 8 hours that adds a small payments integration, open book, graded blind against a fixed checklist of 20+ criteria, each grade confirmed by a second reviewer ([24]). It shows how Spreedly grades, not the support exercise; it sits on a personal account, so it is not linked.
-- Reported: a 2025 engineering take-home with a few days to do it ([19]); a 2024 Account Manager project billed at 30 minutes, with about a dozen questions on Spreedly's products, that took longer ([29]); a quick process with a single take-home technical interview ([19]); in 2023 a Data Analyst had two mostly behavioral interviews before a promised take-home ([20]; a second 2023 thread has no process detail, [21]) [candidate reports only]. Not re-read: a 2020 Technical Support challenge of up to about 10 hours, then a rejection based on it ([27]).
+- Reported: a 2025 engineering take-home with a few days to do it ([19]); a 2024 Account Manager project billed at 30 minutes, with about a dozen questions on Spreedly's products, that took longer ([29]); a quick process with a single take-home technical interview ([19]); in 2023 a Data Analyst had two mostly behavioral interviews before a promised take-home ([20]; a second 2023 thread has no process detail, [21]) [candidate reports only]. Not re-read: a 2020 Technical Support challenge of up to about 10 hours ([27]).
 - Likely for support [inferred from JD]: a written investigation from logs, a transcript or code, or an SDK problem to reproduce and explain. A blind checklist rewards evidence, a clear cause, next steps and a customer update.
 - Follow-up depth: not reported. Timed algorithm test: none in any report found, for any role.
 
 ### Hiring manager with an engineer (More important)
-- What they probe [inferred from JD]: source code, logs, and API and SDK behavior; reproducing in test before escalating; escalations that say what fails, where, and possible fixes, with engineering deciding; the Checkout SDK; incidents (as of 2026-12-23; [1]). The platform: Ruby, Rails, Puma, Sidekiq, CockroachDB, PostgreSQL, Redis, Kafka, GraphQL, Docker and AWS, traced with Datadog and Sentry; exposure helps but is not required ([1]).
+- What they probe [inferred from JD]: source code, logs, and API and SDK behavior; reproducing in test before escalating; escalations that say what fails, where, and possible fixes; the Checkout SDK; incidents (as of 2026-12-23; [1]). The platform: Ruby, Rails, Puma, Sidekiq, CockroachDB, PostgreSQL, Redis, Kafka, GraphQL, Docker and AWS, traced with Datadog and Sentry; exposure helps but is not required ([1]).
 - Reported: a 2025 hour with a manager and an engineer, with a question on API testing practices; basic software and DevOps questions for a 2023 engineering candidate in Raleigh ([19]) [candidate reports only].
 - Likely chains [inferred from JD]:
   - "The card form works in test but not in production": console, network tab, environment key; then "no console error": the page's content security policy, the iFrame origin, the SDK version.
   - "A customer was charged twice": prove it from the logs; why a retry causes it (no idempotency key); what you change so it cannot recur.
-  - The gateway chain in the 15-minute version.
 - Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read to all 301); [Efficiency] Support processing time at Volvo Cars (applied AI in support); [Agentic] Human-in-the-loop LLM agent at Proptimal.
 
 ### Culture fit or back-to-back interviews (Less important)
@@ -77,7 +76,7 @@ Typical: 2 weeks (Account Manager, July 2025, Durham) to 3 weeks (Partner Manage
 - (More important) The team: department "COGS - Support"; Tier 1 round the clock, Tier 2 deeper investigations, and this role toward a possible Tier 3 that needs leadership approval; tools Zendesk, Intercom with the Fin AI agent, Jira, the Spreedly API and the Checkout SDK, with SDK work on React, Android and iOS (as of 2026-12-23; [1], [3]). Pay is not posted (as of 2026-12-23; [1], [26]).
 - (More important) 2025 and 2026: the Dodgeball fraud orchestration deal closed in September 2025, and Spreedly began processing agentic commerce transactions in Q4 2025 (as of 2026-01-27; [12], [22]); Composer 2.0 (no-code routing), the Checkout SDKs that replace the legacy iFrame and Express, and AI Analytics (as of 2026-04-01; [13]); a standalone vault (as of 2026-07-15; [14]); a new CFO (as of 2026-10-21; [15]); Riskified fraud decisions, including on orders by AI agents, as a Composer step (as of 2026-11-10; [30]). CEO Justin Benson is quoted in the vault release ([14]).
 - Security: PCI Level 1; SOC 2 Type 2; EMVCo-certified 3DS2; a network token provider certified with Visa and Mastercard; at least 99.9% uptime; TLS 1.2; post-mortems at status.spreedly.com (as of 2026-12-23; [8]).
-- Product lines in the posting: Protect runs fraud checks from partners such as Forter and Kount in the same request, with built-in 3DS for strong customer authentication; agentic selling inside ChatGPT, Gemini and other agent platforms (as of 2026-12-23; [1]).
+- Product lines in the posting: Protect, fraud checks from partners such as Forter and Kount in the same request, with built-in 3DS; agentic selling inside ChatGPT, Gemini and other agent platforms (as of 2026-12-23; [1]).
 - Stability: layoffs in 2022 and early 2024 per an aggregator; none found for 2025 or 2026 (as of 2026-12-23; [16]).
 
 ## Five questions to ask (More important)
@@ -87,8 +86,6 @@ Typical: 2 weeks (Account Manager, July 2025, Durham) to 3 weeks (Partner Manage
 3. Since Composer 2.0, do support engineers debug merchants' routing, retry and fraud rules, or only the calls to gateways? [13]
 4. Spreedly began processing agentic commerce transactions in Q4 2025. Do those reach support yet, and how do they differ? [12]
 5. When a gateway has an outage, how do Tier 1 and this role split the incident, and is there on-call or weekend coverage for Tier 2? [1], [8] [inferred from JD]
-
-Spare: how does the team use AI today, and when should Fin hand a case to a person? [1], [13]
 
 ## Site topics to study for this job (More important)
 
@@ -105,8 +102,8 @@ In order of importance:
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: a Spreedly sentence for "What do you know about our industry?", a falling approval rate (soft and hard declines), 3-D Secure, tokens and PCI scope.
 - Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: authorization, capture, void, refund and expiry.
-- Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns` (works in test, fails in production), [After the incident](../../site/subject.html?id=postmortem) `postmortem` (retrospectives), [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring` (Datadog).
-- Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (Ruby), [Mobile apps](../../site/subject.html?id=mobile) `mobile` (Android and iOS SDKs), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, `tls`, `signin`, `ai-tools`, `scripts`.
+- Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns` (works in test, fails in production), `postmortem` (retrospectives), `monitoring` (Datadog).
+- Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (Ruby), [Mobile apps](../../site/subject.html?id=mobile) `mobile` (Android and iOS SDKs), `websec`, `tls`, `signin`, `ai-tools`, `scripts`.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` (the background and reference check), `hire-auth` (the sponsorship line in the Jobicy copy), `hire-fit` (support after engineering titles).
 - Less important: `roleplay`, `angry`, `credit` (fraud rules), `reconcile`, `sql`, `net-short`, `tcp`, `dns`, `pm-people`, `stories`, `why`, `recruiter`, `questions`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for support; one light session.

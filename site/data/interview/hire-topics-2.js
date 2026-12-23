@@ -54,7 +54,7 @@
       id: "switch",
       group: "hard",
       imp: "more",
-      title: "Why this kind of job, after AI engineering?",
+      title: "Why this kind of job, after a different one?",
       see: "se#t-why support#t-y-why",
       what: "Every application in a new job family invites this question, from the recruiter and again from the manager. Behind it are three worries: you will leave soon, you lack the experience, or you will slow the team while you learn. [[bu_change]] In a 2025 survey of 1,000 hiring decision makers, 74% worried that a person who looks like a step down will leave when something better comes along. [[express]] The answer that works has four parts: the pull toward the new work, proof you have done some of it, your plan for the gaps, and a reason to stay.",
       table: {
@@ -67,7 +67,7 @@
         ]
       },
       more: [
-        "**Angles that are true for an AI and data engineer.** Technical support: you debug production problems and you write things down. Solutions: you can build what you demo and explain it to buyers. Data analyst or BI: you already work with SQL, pipelines and metrics, and you want to answer business questions instead of running the infrastructure. Supply chain or operations: use it only with a true link, such as a client project or your operations research degree. [[bu_change]]",
+        "**An example: angles that are true for an AI and data engineer.** Technical support: you debug production problems and you write things down. Solutions: you can build what you demo and explain it to buyers. Data analyst or BI: you already work with SQL, pipelines and metrics, and you want to answer business questions instead of running the infrastructure. Supply chain or operations: use it only with a true link, such as a client project or a degree in the field. Every other background has its own angles; find the true ones the same way. [[bu_change]]",
         "**Job hopping is the top red flag.** It was named by 65% of 1,500 hiring managers in 2026, so the answer must point to staying. [[rgtrends]]",
         "**Don't promise never to leave.** It isn't believable. Name a realistic next step inside this job family instead.",
         "**If the market played a part, one clause is enough.** \"The market made me think hard about what I want\" is honest. Then move to the pull."
@@ -83,11 +83,11 @@
         "Write one sentence about where you'd like to be in two years, inside this job family."
       ],
       next: [
-        { q: "\"Won't you go back to engineering when the market recovers?\"", a: "\"I've thought about that. What I'm choosing is this work itself, and my engineering background makes me better at it, not restless.\" Then name a next step inside this job family." },
-        { q: "\"Why not stay in AI engineering?\"", a: "The pull first, then at most one clause about the market. No complaints." }
+        { q: "\"Won't you go back to your old field when the market recovers?\"", a: "\"I've thought about that. What I'm choosing is this work itself, and my background makes me better at it, not restless.\" Then name a next step inside this job family." },
+        { q: "\"Why not stay in your old field?\"", a: "The pull first, then at most one clause about the market. No complaints." }
       ],
-      q: "\"You've been an AI and platform engineer. Why move into [this kind of role]?\"",
-      a: "In my engineering work, the part I did best and enjoyed most was [one true example: debugging production problems with users, turning messy data into answers, or explaining systems to customers]. At [employer], for example, I [one piece of work that looks like this job], and [its result, with a number]. I want a job where that is the center of the work, not a side task. The gap I see for this role is [one honest gap], and I'm closing it by [what you are doing: a course, practice, a project]. My background helps here, because [one way engineering makes you better at this job]. I'm looking for a team to grow with: in two years I'd like to be [a realistic next step inside this job family].",
+      q: "\"You've been a [your last kind of job]. Why move into [this kind of role]?\"",
+      a: "In my work as a [your last title], the part I did best and enjoyed most was [one true example, for an engineer: debugging production problems with users, turning messy data into answers, or explaining systems to customers]. At [employer], for example, I [one piece of work that looks like this job], and [its result, with a number]. I want a job where that is the center of the work, not a side task. The gap I see for this role is [one honest gap], and I'm closing it by [what you are doing: a course, practice, a project]. My background helps here, because [one way your past work makes you better at this job]. I'm looking for a team to grow with: in two years I'd like to be [a realistic next step inside this job family].",
       basis: "frame",
       s: "bu_change express rgtrends"
     },
@@ -202,16 +202,16 @@
       id: "auth",
       group: "hard",
       imp: "more",
-      title: "Work authorization: the two questions, and a green card",
+      title: "Work authorization: the two questions",
       terms: ["form-i-9", "e-verify"],
-      what: "Almost every application, and many first calls, ask two questions that the Justice Department's office for immigrant and employee rights (IER) calls appropriate: are you legally authorized to work in the US, and will you now or in the future need sponsorship for a work visa. [[ier_letter]] A green card holder answers yes, then no. IER calls it best practice not to ask about citizenship or immigration status at all, unless a law, regulation, executive order or government contract requires it. [[ier_fact]]",
+      what: "Almost every application, and many first calls, ask two questions that the Justice Department's office for immigrant and employee rights (IER) calls appropriate: are you legally authorized to work in the US, and will you now or in the future need sponsorship for a work visa. [[ier_letter]] A US citizen or a green card holder answers yes, then no. Someone whose permission to work is temporary or tied to one employer, such as a student on OPT or an H-1B worker, usually answers yes, then yes. IER calls it best practice not to ask about citizenship or immigration status at all, unless a law, regulation, executive order or government contract requires it. [[ier_fact]] This is general information, not legal advice.",
       table: {
-        head: ["Question", "A green card holder's answer"],
+        head: ["Question", "A US citizen or a green card holder", "Someone who needs a visa now or later"],
         rows: [
-          ["Are you legally authorized to work in the US?", "Yes"],
-          ["Will you now or in the future need sponsorship?", "No. \"I'm a permanent resident, so I won't need sponsorship.\""],
-          ["What is your visa status?", "\"I'm a lawful permanent resident, so I don't need a visa or sponsorship.\""],
-          ["Can you send a copy of your green card?", "\"I'll complete Form I-9 when I start. For now I can confirm I'm authorized to work for any employer.\""]
+          ["Are you legally authorized to work in the US?", "Yes", "Usually yes, if your status lets you work now. Read the exact words: \"for any employer\" is a narrower question"],
+          ["Will you now or in the future need sponsorship?", "No", "Yes, if a new employer would have to file for you, now or later, as for an H-1B transfer or after OPT ends"],
+          ["What is your visa status?", "\"I'm a [citizen / permanent resident], so I don't need a visa or sponsorship.\"", "Your status and the date that matters, in one sentence"],
+          ["Can you send a copy of your green card or passport?", "\"I'll complete Form I-9 when I start. For now I can confirm I'm authorized to work.\"", "The same answer"]
         ]
       },
       more: [
@@ -221,8 +221,8 @@
       ],
       breaks: [
         "Explaining your whole immigration history.",
-        "Sending a photo of your green card to a recruiter before an offer.",
-        "Ticking \"will need sponsorship\" by mistake on a form."
+        "Sending a photo of your green card, passport or other ID to a recruiter before an offer.",
+        "A wrong click on either question: it can end the application before a person reads it."
       ],
       checks: [
         "Read how each application form words the two questions before you answer.",
@@ -232,8 +232,9 @@
         { q: "\"Are you a US citizen?\"", a: "Answer truthfully, then ask whether citizenship is a real requirement. \"Are you a US citizen? Clearances and Northern Virginia\" has the full answer." }
       ],
       q: "\"Before we go further: are you authorized to work in the US, and will you need sponsorship?\"",
-      a: "Yes, I'm authorized to work in the US, and no, I won't need sponsorship, now or in the future. I'm a lawful permanent resident, so I can work for any employer without a visa. When we get to an offer, I'll complete Form I-9 like everyone else. Is there anything about the role itself, such as a security clearance or a citizenship requirement from a government contract, that I should know about? I'd rather we both find that out now than later, so neither of us loses time on a role I can't take.",
-      basis: "sample",
+      a: "Yes, I'm authorized to work in the US, and [no, I won't need sponsorship, now or in the future / yes, I will: I'm on (your status), so a new employer would need to (file an H-1B transfer, or sponsor me by a date)]. When we get to an offer, I'll complete Form I-9 like everyone else. Is there anything about the role itself, such as a security clearance or a citizenship requirement from a government contract, that I should know about? I'd rather we both find that out now than later, so neither of us loses time on a role that doesn't fit.",
+      basis: "frame",
+      own: "Keep only the part that is true for you. Your own answers are kept outside this public site.",
       s: "ier_letter ier_fact eeoc_cit dla_h1b"
     },
     {
@@ -244,13 +245,13 @@
       terms: ["us-person"],
       what: "In Northern Virginia many jobs are federal or sit on classified contracts, so recruiters often ask about citizenship. Those limits are lawful: a security clearance requires US citizenship, with only rare exceptions tied to one contract, and federal competitive service jobs require citizenship too. [[cfr117 cfr5_73]] Virginia law lets an employer require citizenship where a federal national security rule applies. [[va_2905]] Export control is not such a reason: ITAR and the EAR count a permanent resident as a US person, and they contain no hiring rules. [[itar ear ier_export]]",
       table: {
-        head: ["The job needs", "Open to a green card holder?", "What to say"],
+        head: ["The job needs", "Who is eligible", "What to say"],
         rows: [
-          ["A security clearance (Secret, Top Secret)", "No", "\"I can't hold a clearance. Does the team have work without one?\""],
-          ["A federal civil service job", "Usually no", "Read the citizenship line in the announcement"],
-          ["Public Trust", "Depends on the agency", "\"Is a permanent resident eligible for this one?\""],
-          ["Data under ITAR or the EAR", "Yes: you are a US person", "\"As a permanent resident I'm a US person under ITAR and the EAR.\""],
-          ["None of these", "Yes", "\"Is citizenship a real requirement for this role?\""]
+          ["A security clearance (Secret, Top Secret)", "US citizens, with rare exceptions", "A citizen: whether you hold one, or that you would go through the investigation. Anyone else: \"Does the team have work without a clearance?\""],
+          ["A federal civil service job", "Usually US citizens only", "Read the citizenship line in the announcement"],
+          ["Public Trust", "Depends on the agency", "A non-citizen: \"Is a non-citizen eligible for this one?\""],
+          ["Data under ITAR or the EAR", "US persons: citizens, green card holders, refugees and people granted asylum", "A green card holder: \"As a permanent resident I'm a US person under ITAR and the EAR.\""],
+          ["None of these", "Anyone authorized to work", "\"Is citizenship a real requirement for this role?\""]
         ]
       },
       more: [
@@ -261,7 +262,7 @@
         "**Equal finalists.** Federal law lets an employer prefer a US citizen over an equally qualified non-citizen. [[usc1324b]]"
       ],
       breaks: [
-        "Saying \"I can get a clearance\" or \"I'm getting one\".",
+        "Saying \"I can get a clearance\" when you are not a citizen, or \"I'm getting one\" when no employer has started it.",
         "Arguing the law with a recruiter.",
         "A false answer because the question shouldn't have been asked."
       ],
@@ -270,12 +271,14 @@
         "Have the one-line US person answer ready for export-controlled roles."
       ],
       next: [
-        { q: "\"Can you obtain a security clearance?\"", a: "\"No. Clearances require US citizenship, and I'm a permanent resident. I can do all the unclassified work, and I'm a US person for export control.\"" },
-        { q: "\"The client requires citizens only.\"", a: "\"Then I'm not eligible for this one. If you have roles without a clearance requirement, or commercial clients, I'd like to be considered for those.\"" }
+        { q: "\"Can you obtain a security clearance?\"", a: "A citizen: \"I'm a US citizen. I don't hold one now, and I'm willing to go through the investigation.\" Don't predict the result. A non-citizen: \"No. Clearances require US citizenship. I can do the unclassified work.\" A green card holder can add: \"And I'm a US person for export control.\"" },
+        { q: "\"Do you hold an active clearance?\"", a: "The level, whether it is active, and when the last investigation was, in one sentence. If you have none, say so, and say whether you would go through one." },
+        { q: "\"The client requires citizens only.\"", a: "If you are not a citizen: \"Then I'm not eligible for this one. If you have roles without a clearance requirement, or commercial clients, I'd like to be considered for those.\"" }
       ],
       q: "A Reston recruiter asks: \"Are you a US citizen?\"",
-      a: "No, I'm a US permanent resident. I'm authorized to work for any employer, and I'll never need sponsorship. Is citizenship a requirement for this role, for example because it needs a security clearance or sits on a federal contract? If it does, I'm not eligible, and I'd rather tell you now than waste your time. If the team also has work without a clearance, or commercial clients, I'd like to be considered for that. And if the concern is export-controlled data under ITAR or the EAR, permanent residents count as US persons there, so that wouldn't be a barrier.",
-      basis: "sample",
+      a: "If you are a citizen: \"Yes, I am. Does the role need a clearance? I [hold an active (level) clearance / don't hold one now, and I'm willing to go through the investigation].\" If you are not: \"No, I'm a [permanent resident, or your status]. I'm authorized to work [for any employer], and I [won't / will] need sponsorship. Is citizenship a requirement for this role, for example because it needs a security clearance or sits on a federal contract? If it is, I'm not eligible, and I'd rather tell you now than waste your time. If the team also has work without a clearance, or commercial clients, I'd like to be considered for that.\" A green card holder can add, if they name export control: \"Under ITAR and the EAR, permanent residents count as US persons, so that wouldn't be a barrier.\"",
+      basis: "frame",
+      own: "Say only the version that is true for you. Your own answer is kept outside this public site.",
       s: "cfr117 cfr5_73 va_2905 itar ear ier_export ier_fact"
     },
     {
@@ -287,9 +290,9 @@
       table: {
         head: ["They ask", "The concern behind it", "A calm answer"],
         rows: [
-          ["\"Where are you from originally?\"", "Language, or work authorization", "\"I've lived and worked in the US since [year], and I don't need sponsorship.\""],
+          ["\"Where are you from originally?\"", "Language, or work authorization", "\"I've lived and worked in the US for [N] years, and I'm authorized to work here.\""],
           ["\"Do you have kids?\" or \"Are you married?\"", "Your schedule", "\"Nothing gets in the way of the schedule this role needs. Is there on-call I should know about?\""],
-          ["\"When did you graduate?\"", "Age, or experience", "\"I have about [N] years of experience, plus my master's.\""],
+          ["\"When did you graduate?\"", "Age, or experience", "\"I have about [N] years of experience[, plus a (degree)].\""],
           ["\"Any health conditions?\" before an offer", "Whether you can do the job", "\"I can perform the duties of this role. Is there a specific requirement?\""]
         ]
       },
@@ -306,10 +309,10 @@
         "Prepare one neutral sentence about where you are from."
       ],
       next: [
-        { q: "\"Is English your first language?\"", a: "\"No, Mandarin is. I've studied and worked in English for [N] years.\" If the role is bilingual, that is a strength, so say so." }
+        { q: "\"Is English your first language?\"", a: "The true answer, then the fact that matters for the job: \"I've studied and worked in English for [N] years.\" If the role is bilingual, your other language is a strength, so say so." }
       ],
       q: "\"So where are you originally from? Is your family here with you?\"",
-      a: "I grew up in [place, only if you are comfortable saying], and I've lived and worked in the US since [year]. I'm a permanent resident, so I'm authorized to work for any employer without sponsorship. As for family, nothing in my personal life gets in the way of the hours or the travel this role needs. Is there a particular schedule, on-call rotation or travel pattern I should know about? I'd like to make sure I understand what the job asks for day to day, so I can tell you honestly whether it fits.",
+      a: "I grew up in [place, only if you are comfortable saying], and I've lived and worked in the US for [N] years. I'm authorized to work here[, and I won't need sponsorship: only if true]. As for family, nothing in my personal life gets in the way of the hours or the travel this role needs. Is there a particular schedule, on-call rotation or travel pattern I should know about? I'd like to make sure I understand what the job asks for day to day, so I can tell you honestly whether it fits.",
       basis: "frame",
       s: "eeoc_prohib eeoc_marital crowell va_2905"
     },

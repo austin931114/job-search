@@ -46,7 +46,7 @@ No TherapyNotes reports. The JD's "What You Will Own" and "How We Work" lists, a
 ## 3. Reported questions and follow-up depth
 
 ### Takeaway
-(Out of date: the follow-up note and a review on 2026-12-23 found about 31 Glassdoor reports; see [therapynotes-followup.md](therapynotes-followup.md).) None reported for TherapyNotes. The run's shared web search budget ran out before TherapyNotes could be searched, and before the Mandarin-source rule arrived (1point3acres not searched). Everything below is [inferred from JD] and must not be presented as reported.
+(Out of date: the follow-up note and search summaries on 2026-12-23 found about 15 Glassdoor reports; see [therapynotes-followup.md](therapynotes-followup.md).) None reported for TherapyNotes. The run's shared web search budget ran out before TherapyNotes could be searched, and before the Mandarin-source rule arrived (1point3acres not searched). Everything below is [inferred from JD] and must not be presented as reported.
 
 ### Cited Findings
 - None.

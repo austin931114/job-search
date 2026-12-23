@@ -567,7 +567,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ol": [
           "**They ask:** Design a system that deploys software to servers in every region. **You say:** A build is stored once, then copied to each region. It goes out in waves: a few servers, one region, then the rest, with a health check and a wait between waves. A failed check stops the rollout on its own.",
           "**Then:** What are the failure cases? **You say:** A bad build, a wave that half finishes, a region the system cannot reach, and the deploy system itself going down. For each, I say what the servers do: keep the old version, stop the wave, or allow a manual path for an urgent fix.",
-          "**Then:** What about latency? **You say:** Two kinds. Copying the build across oceans is slow, so each region keeps its own copy. And the waits between waves can stretch a global rollout to days, which is the price of safety: Amazon describes about four or five business days to reach all its Regions. An urgent fix can use shorter waits, with a person approving.",
+          "**Then:** What about latency? **You say:** Two kinds. Copying the build across oceans is slow, so each region keeps its own copy. And the waits between waves can stretch a global rollout to days, which is the price of safety: Amazon describes about four or five business days for a typical pipeline to reach all its Regions, and longer waits for its largest or most critical services. An urgent fix, such as a security fix, can have its waits shortened after the most senior engineers review it, and it still goes through every stage.",
           "**Then:** How do rollbacks work? **You say:** Keep the last good version ready and roll back by deploying it, the same way as a release. Database changes go in two steps, add the new column first and remove the old one in a later release, so the old version still works after a rollback."
         ]
       },
@@ -752,7 +752,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "Builders' Library: automating safe, hands-off deployments",
         "url": "https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments",
-        "why": "Waves that start with one box, then one Region, a wait after each wave, automatic rollback on an alarm, and about four or five business days to reach all Regions."
+        "why": "Waves that start with one box, then one Region, a wait after each wave, automatic rollback on an alarm, and about four or five business days for a typical pipeline to reach all Regions (published June 2020)."
       },
       {
         "title": "Apache Kafka: introduction",

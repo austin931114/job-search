@@ -5,17 +5,17 @@
 **Report:** [077](../reports/077-socure-2026-12-22.md)
 **Tracker:** #77, score 3.6/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([19])
 **Researched:** 2026-12-23
-**Sources:** 15 Glassdoor reviews (read in full 2026-12-23: 9 data scientist, 4 senior data scientist, 1 Associate Machine Learning Engineer, 1 Senior Data Engineer), 0 Blind posts (searched: 16 posts, none about interviews; [9]), 0 Reddit threads (searched; not reachable), 0 LeetCode Discuss posts (searched: one unanswered question), 0 1point3acres or other Mandarin posts (searched "Socure 面经"), 1 other candidate report (a PracHub summary, October 2026), 6 employer pages, 8 news and other (16 candidate reports in all, 7 of them from 2025 or 2026; none names Client Analysis); plus 5 repository files. Indeed showed no results.
+**Sources:** 10 to 14 Glassdoor reviews (all search summaries, 2026-12-23; some may repeat one review), 0 Blind posts (searched: 16 posts, none about interviews; [9]), 0 Reddit threads (searched; not reachable), 0 LeetCode Discuss posts (searched: one unanswered question), 0 1point3acres or other Mandarin posts (searched "Socure 面经"), 1 other candidate report (a PracHub summary, October 2026), 6 employer pages, 8 news and other (11 to 15 candidate reports in all, 4 to 5 of them from 2025 or 2026; none names Client Analysis); plus 5 repository files. Indeed showed no results.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Medium: 15 Glassdoor reviews of Socure data science loops from 2020 to 2026, read in full, agree on one pattern, but none names Client Analysis.
-**Process in one line:** recruiter call, a live SQL and Python screen with a medium Python problem (PySpark in two 2025 reports), hiring manager, a take-home that compares classification models or models fraud-like data (length not reported for data scientists), a panel where you present it, then a VP; about 4 to 6 rounds over 2 to 5 weeks.
+**Evidence strength:** Medium: search summaries of Socure data scientist loops from 2024 to 2026 agree on one pattern, but none names Client Analysis.
+**Process in one line:** recruiter call, a live SQL and Python screen with a medium Python problem (PySpark in two 2025 reports), hiring manager, a take-home that compares classification models (length not reported for data scientists), a panel where you present it, then a VP; about 4 to 6 rounds over 2 to 5 weeks.
 **Study first:** [SQL](../../site/subject.html?id=sql), [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle), [Machine learning basics](../../site/subject.html?id=ml)
-**Biggest risk:** the live screen had an easy-to-medium or medium Python problem in 5 reports from 2024 to 2025, and once tested PySpark without warning (January 2025), which makes it a timed algorithm test in practice.
+**Biggest risk:** the live screen had an easy-to-medium or medium Python problem in 3 reports from 2024 to 2025, and once tested PySpark without warning (January 2025), which makes it a timed algorithm test in practice.
 
 ## The 15-minute version (More important)
 
 - Evidence is medium for Socure data scientist loops and none for Client Analysis. The pattern: recruiter call, a live SQL and Python screen, hiring manager, take-home, a panel where you present it, then a VP; about 4 to 6 rounds over 2 to 5 weeks; several candidates were ghosted (as of 2026-12-23; [7] [11]) [candidate reports only].
-- Timed algorithm risk: in 5 reports from 2024 to 2025 the live screen paired SQL with an easy-to-medium or medium Python problem; in February 2025 it was one LeetCode-medium problem plus PySpark plus SQL, and in January 2025 a Senior Data Scientist was tested on PySpark without notice in a round billed as Python and SQL (as of 2025-03-22; [7]) [candidate reports only]. Ask the recruiter what the screen covers, on which platform, whether PySpark is in scope, and the take-home's time limit (no data scientist report gives one); then practice window-function SQL and one medium Python problem a day.
+- Timed algorithm risk: in 3 reports from 2024 to 2025 the live screen paired SQL with an easy-to-medium or medium Python problem; in February 2025 it was one LeetCode-medium problem plus PySpark plus SQL, and in January 2025 a Senior Data Scientist was tested on PySpark without notice in a round billed as Python and SQL (search summaries, as of 2026-12-23; [7]) [candidate reports only]. Ask the recruiter what the screen covers, on which platform, whether PySpark is in scope, and the take-home's time limit (no data scientist report gives one); then practice window-function SQL and one medium Python problem a day.
 - What decides it: explaining how Socure's fraud and identity models perform on a client's own data, to bank risk teams and to Socure's sales staff. The team sits in the Commercial department, works with Sales, Solution Consultants, Account Managers and Technical Account Managers before and after a sale, and pays a $75,000 commission on top of base (as of 2026-12-23; [1] [2] [17]).
 - The one exercise: a client readout. Score a client's past applications; table the fraud caught and good customers flagged at review rates of 1, 3 and 5 percent; pick a threshold and say what it trades; explain AUC and what it hides; end on one slide [inferred from JD]. Socure's marketing states results this way, for example 98 percent of fraud in the riskiest 5 percent with a false reject rate under 1 percent for DocV Omega, its document check (as of 2026-12-23; [14]).
 - Biggest gap: fraud and identity experience is strongly preferred, and backtesting, threshold tuning, SHAP, Databricks and Snowflake are not on your CV (as of 2026-12-22; [18]). Say so, then bridge with measured classifiers (62 to 71 percent), the CrowdStrike threat classifier, and Spark ETL on Azure, and show you can read a score band table.
@@ -24,47 +24,47 @@
 
 ## Interview steps, in order (More important)
 
-Typical: a February 2025 referral described four rounds: HR call, a technical round, the hiring manager, then a take-home presented to a panel; in September 2026 the hiring manager came right after the recruiter, with a project promised to those who passed; Glassdoor's data scientist average is 26 days (10 reports); a Senior Data Scientist was promised a reply within 72 hours and got none (January 2025); an Associate Machine Learning Engineer's process took 4 days (August 2025); a guide lists six unconfirmed stages (as of 2026-12-23; [7] [8] [11]) [candidate reports only]. Socure's application form asks for consent to identity verification and to keeping contact data for 5 years, so expect an identity check during hiring (as of 2026-12-22; [18]).
+Typical: a February 2025 referral called it a standard four-round process, starting with an HR call and a technical round and ending with the hiring manager; summaries put it at 2 to 4 weeks; a Senior Data Scientist was promised a reply within 72 hours and got none (January 2025); an Associate Machine Learning Engineer's process took 4 days (August 2025); a guide lists six unconfirmed stages (search summaries, as of 2026-12-23; [7] [8] [11]) [candidate reports only]. Socure's application form asks for consent to identity verification and to keeping contact data for 5 years, so expect an identity check during hiring (as of 2026-12-22; [18]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter call | About 30 minutes (a guide's estimate) | A recruiter | Projects you owned, impact, ambiguity, AI use; hub and travel; a basic ML question (May 2024) | [7] [11] [candidate reports only]; length [12] |
+| 1 | Recruiter call | About 30 minutes (a guide's estimate) | A recruiter | Projects you owned, impact, ambiguity, AI use; hub and travel | [7] [11] [candidate reports only]; length [12] |
 | 2 | Technical screen | Live, about 60 minutes (a guide's estimate); platform not named | A data scientist | Two window-function SQL questions, one medium Python problem, PySpark at times | [7] [candidate reports only]; length [12] |
 | 3 | Hiring manager | Length not reported | The hiring manager | Fit, ML basics, past work | [7] [candidate reports only] |
-| 4 | Take-home | Length not reported for data scientists; a guide budgets 3 to 6 hours (its own estimate) | Done alone | Compare classification models, or model a fraud-like data set and justify the metrics; prepare data; business case; slides | [7] [11] [candidate reports only] |
-| 5 | Panel presentation | A panel of 4 or 5 (2024) | Data scientists, or the hiring manager, a VP and a data lead (2025); sales staff possible [inferred] | Defend your approach | [7] [candidate reports only] |
-| 6 | VP or leader | Length not reported | A VP | Plain explanations (2024); ML cases in a "behavioral" final (2025) | [7] [candidate reports only] |
+| 4 | Take-home | Length not reported for data scientists; a guide budgets 3 to 6 hours (its own estimate) | Done alone | Compare classification models; prepare data; business case; slides | [7] [11] [candidate reports only] |
+| 5 | Panel presentation | A panel of four (May 2024) | Team members, or the hiring manager, a VP and a senior data lead; sales staff possible [inferred] | Defend your approach | [7] [candidate reports only] |
+| 6 | VP or leader | Length not reported | A VP | Plain explanations; ML cases in a "behavioral" final (November 2025 in a summary, not re-read) | [7] [candidate reports only] |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter call (Less important)
-- Reported: end-to-end projects you owned, quantified impact, ambiguous problems, trade-offs, and how you use AI in daily work (PracHub, October 2026); a basic ML question (May 2024); a 2022 HR call turned into p-value and regression questions without warning (older) (as of 2026-12-23; [7] [11]) [candidate reports only].
+- Reported: end-to-end projects you owned, quantified impact, ambiguous problems, trade-offs, and how you use AI in daily work (PracHub, October 2026; [11]) [candidate reports only].
 - Likely [inferred from JD]: you must live near a hub; 30 percent travel; the commission; why client-facing data science ([1]).
 
 ### Technical screen: SQL, Python and maybe PySpark (More important)
-- Reported (6 reports, 2024 to 2025): two hard SQL questions and one LeetCode-medium problem (January 2024); two PARTITION BY SQL questions and one medium Python problem (April or May 2024); two SQL ranking questions and LeetCode easy-to-medium Python (Senior Data Scientist, March or April 2024); two SQL and one Python, both medium (Senior Data Scientist, July 2024); PySpark without notice (Senior Data Scientist, January 2025); one LeetCode-medium problem, PySpark and SQL (February 2025) (as of 2025-03-22; [7]) [candidate reports only]. The PracHub guide suggests pandas-style practice (duplicates, running totals); that is its advice, not a report ([11]).
+- Reported (4 reports, 2024 to 2025): two PARTITION BY SQL questions and one medium Python problem with a data scientist (May 2024); two SQL ranking questions and LeetCode easy-to-medium Python (July 2024); PySpark without notice in a round billed as Python and SQL, and the candidate did not pass (Senior Data Scientist, January 2025); one LeetCode-medium problem, PySpark and SQL (February 2025) (search summaries, as of 2026-12-23; [7]) [candidate reports only]. The PracHub guide suggests pandas-style practice (duplicates, running totals); that is its advice, not a report ([11]).
 - Follow-up depth: not recorded for the live rounds.
 - Prepare: ROW_NUMBER, RANK, LAG and running sums over PARTITION BY; one medium Python problem in 25 minutes, talking as you go; PySpark DataFrame basics (select, filter, groupBy, join, a window).
 
 ### Statistics and ML questions (More important)
-- Reported: define AUC for a person without a technical background (October 2024, a hire); ML and deep learning concepts from your CV (June 2025); a p-value, and linear against logistic regression (February 2022, older) (as of 2026-12-23; [7]) [candidate reports only].
+- Reported: define AUC for a person without a technical background (October 2024); questions drawn from your CV and projects; a p-value, and linear against logistic regression (February 2022, older) (search summaries, as of 2026-12-23; [7]) [candidate reports only].
 - Likely [inferred from JD]: precision and recall at a cutoff; train, holdout and out-of-time tests; threshold tuning; SHAP output explained to a fraud manager ([1]).
 - A chain to practice [inferred from JD]: "AUC is 0.85 on the client's file. Is that good?", then "What does the client see at their review rate?", then "Why might it drop next quarter?", then "Show it on one slide."
 
 ### Hiring manager (Less important)
-- Reported: the hiring manager after the technical round (February 2025) or right after the recruiter (September 2026); a project walk-through with the manager (Senior Data Scientist, July 2024); a behavioral round with a lead (May 2024); no question text (as of 2026-10-06; [7]) [candidate reports only].
+- Reported: the hiring manager after the technical round, on background and fit (February 2025); a behavioral round with a lead on the best and worst jobs you have had (May 2024) (search summaries, as of 2026-12-23; [7]) [candidate reports only].
 - Likely [inferred from JD]: a data story you presented to executives; a client whose fraud labels are weak; working with Sales on a deadline ([1]).
 
 ### Take-home (More important)
-- Reported: evaluate classification models, with code, data preparation, a business case and a presentation (April or May 2024; January 2024); analyze a fraud-like data set, build a model and justify the metrics (February 2025); no data scientist report gives its length (as of 2026-12-23; [7]) [candidate reports only]. Older or other roles: Python, R and shell questions (Senior Data Scientist, 2020); a coding project billed at 2 hours that took about 3, with no feedback (Senior Data Engineer, 2021).
+- Reported: evaluate classification models, with code, data preparation, a business case and a presentation; no data scientist report gives its length (search summaries, as of 2026-12-23; [7]) [candidate reports only]. Other roles: Python, R and shell questions (Senior Data Scientist, undated); a coding project billed at 2 hours, which the candidate thought would take most people about 3, with no feedback (Senior Data Engineer, 2021, older).
 - Prepare: ask for the time limit and whether AI tools are allowed; the PracHub guide budgets 3 to 6 hours, its own estimate ([11]); check every number twice (Details matter is a value; [3]); end with the business case in the client's terms.
 
 ### Panel presentation (More important)
-- Reported: a panel of four asked about approach and thought process (May 2024), the only recorded follow-up depth; a panel of five (January 2024); the hiring manager, a VP and a senior data lead (February 2025) (as of 2025-02-28; [7]) [candidate reports only].
+- Reported: a panel of four asked about approach and thought process (May 2024), the only recorded follow-up depth; another panel had the hiring manager, a VP and a senior data lead (undated) (search summaries, as of 2026-12-23; [7]) [candidate reports only].
 - The team is in Commercial, so sales staff may join [inferred]; ask who sits on it ([2]).
 
 ### VP or leader (Less important)
-- Reported: a VP final on explaining work to non-technical people (May 2024); a VP culture round (January 2024); a June 2025 final billed as behavioral became ML case studies, then no reply after four weeks (as of 2025-06-13; [7]) [candidate reports only]. Keep ML case answers ready even for a "behavioral" final.
+- Reported: a VP final (May 2024); a final billed as behavioral became ML case studies, then no reply after four weeks (November 2025 in a search summary; not re-read) (as of 2026-12-23; [7]) [candidate reports only]. Keep ML case answers ready even for a "behavioral" final.
 
 ## Values and the behavioral round (Less important)
 
@@ -110,7 +110,7 @@ Stories from your story bank ([22]):
 Study sheet for the job family: [Data scientist](../../site/prepare.html?job=data-sci)
 
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: window-function questions in two 2024 screens ([7]).
-- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: a LeetCode-medium problem in January 2024 and February 2025 ([7]); your weak spot.
+- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: a LeetCode-medium problem in February 2025 and medium Python in 2024 ([7]); your weak spot.
 - More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: PySpark in January and February 2025 ([7]); Spark and Databricks in the posting ([1]).
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: pandas-style tasks the PracHub guide suggests ([11]).
 - More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: AUC and regression questions; precision, recall and splits.
@@ -142,8 +142,8 @@ Missing from the site (beyond what `ind-fin` covers; [21]):
 4. Socure, growth investment and Fravity acquisition, https://www.socure.com/resources/news-and-press/strategic-growth-investment-fravity-acquisition, 2026-08-27. employer page
 5. Socure, "Socure acquires Qlarifi", https://www.socure.com/news-and-press/socure-acquires-qlarifi, 2025-12-05. employer page
 6. Socure, Effectiv acquisition, https://www.socure.com/news-and-press/socure-to-acquire-effectiv-for-136m, 2024-10-24 (older). employer page
-7. Glassdoor, Socure Data Scientist and Senior Data Scientist interview pages and single reviews (reviews dated 2020 to 2026, including RVW95445992 from 2025-02-28 and the Senior Data Engineer review RVW46636777 from 2021), https://www.glassdoor.com/Interview/Socure-Interview-Questions-E1627708.htm, read in full 2026-12-23 (the data scientist page showed 10 reports, an average of 26 days). candidate reports
-8. Glassdoor, Socure Associate Machine Learning Engineer (interviewed August 2025, review dated 2025-09-13), https://www.glassdoor.ca/Interview/Socure-Associate-Machine-Learning-Engineer-Interview-Questions-EI_IE1627708.0,6_KO7,42.htm, read 2026-12-23. candidate report
+7. Glassdoor, Socure interviews, data scientist and other reports read as search summaries, https://www.glassdoor.com/Interview/Socure-Interview-Questions-E1627708.htm, accessed 2026-12-23; result pages included https://www.glassdoor.com/Interview/Socure-Interview-E1627708-RVW42595760.htm, https://www.glassdoor.com.au/Interview/Socure-Interview-E1627708-RVW92174355.htm, https://www.glassdoor.ca/Interview/Socure-Interview-E1627708-RVW104045412.htm and https://www.glassdoor.com/Interview/Socure-Interview-E1627708-RVW92433930.htm; on review (search summaries, 2026-12-23) the four-round report is a February 2025 referral (RVW95445992) and the 2-hour take-home a 2021 Senior Data Engineer review (RVW46636777); page mapping otherwise not confirmed. candidate reports
+8. Glassdoor, Socure Associate Machine Learning Engineer (August 2025), https://www.glassdoor.ca/Interview/Socure-Associate-Machine-Learning-Engineer-Interview-Questions-EI_IE1627708.0,6_KO7,42.htm, search summary. candidate report
 9. Blind, Socure interview page, https://www.teamblind.com/company/Socure/posts/socure-interview, accessed 2026-12-23. other
 10. SentiLink, "What goes into a SentiLink retrostudy", https://www.sentilink.com/resources/blog/what-goes-into-a-sentilink-retrostudy, 2026-05-05 (a competitor's method guide). other
 11. PracHub, Socure data scientist guide, https://prachub.com/interview-guide/socure-data-scientist-interview-questions-guide-2026, updated 2026-09-24 (stages unconfirmed; one October 2026 candidate summary counted). candidate report

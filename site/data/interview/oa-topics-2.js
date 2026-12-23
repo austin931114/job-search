@@ -419,6 +419,50 @@
       s: "sparkhire_ow willo_int"
     },
     {
+      id: "vervoe",
+      group: "video",
+      imp: "more",
+      title: "Vervoe: a skills test that mixes video, writing and code",
+      terms: ["online-assessment", "one-way-video-interview"],
+      what: "A Vervoe assessment is a set of job tasks that the employer picks: multiple choice, written answers, recorded video or audio answers, document and spreadsheet tasks, simulations and code [[vervoe_expect vervoe_types]]. The employer sets the timers and the deadline, and its graders and Vervoe's AI score the content of what you hand in [[vervoe_settings vervoe_ai]].",
+      table: {
+        head: ["Part", "What Vervoe says"],
+        rows: [
+          ["Time", "An overall timer that starts when you begin, timers on single questions, and a deadline, all set by the employer. The deadline is 4 days by default, with a reminder 48 hours before [[vervoe_settings vervoe_deadline]]"],
+          ["Pausing", "Only if a Complete Later button shows, and the timers keep running [[vervoe_expect]]"],
+          ["Extensions and retakes", "Only the employer can extend or resend, and if it does, the timers reset and saved answers stay. One attempt per email address, and a retake only after a reapply window, 180 days by default [[vervoe_deadline vervoe_cheat vervoe_settings]]"],
+          ["Scoring", "The employer sets the criteria. Vervoe's AI learns from the employer's own grading and sample answers, recruiters can override it, and the employer decides. For audio and video the AI reads only the transcript, not your face, tone or accent [[vervoe_ai]]"],
+          ["AI tools and checks", "The employer decides whether AI tools are allowed. With plagiarism checks on, a screen says no AI tools and no pasting, and flagged answers go to the employer. Other checks: answers matched across candidates, copying blocked, full screen and, where paid for, random camera stills [[vervoe_aiexp vervoe_cheat]]"],
+          ["Device", "Chrome on a computer. A phone works, but spreadsheets are easier on a computer, and Safari is best avoided. Video questions need a webcam, a microphone and a setup check [[vervoe_expect]]"]
+        ]
+      },
+      why: "Lumen uses a Vervoe skills assessment for some roles, asks you to finish it at the latest within 3 days of applying, and considers only those who finish. Its examples of the skills checked are decision making, Excel, data analysis and communication, and its FAQ names Vervoe when it answers whether Lumen uses AI or automated interviewing. [[lumen_faq]]",
+      more: [
+        "**Lumen's rules.** Lumen scores answers against what its leaders and subject matter experts define as a great answer, never on looks, accent or the time you take, and its Talent Acquisition team audits the scoring. A score is reused for 6 months for the same assessment, video interview results for 12 months, and Lumen doesn't use facial recognition. [[lumen_faq]]",
+        "**After you submit.** Vervoe says reviews typically take 1 to 4 weeks, and asks you to contact the employer, not Vervoe, about your status. [[vervoe_expect]]",
+        "**Accessibility.** Vervoe says no practice is needed, and you can ask the employer for extra time or a version without timers. [[vervoe_access]]"
+      ],
+      breaks: [
+        "Opening the link to look, then finding the overall timer running.",
+        "Leaving for a break where no Complete Later button shows.",
+        "Pasting text into an answer where pasting is checked.",
+        "A spreadsheet task on a phone, or a video answer without the setup check.",
+        "Video answers read from a script, or so short that they hold no example."
+      ],
+      checks: [
+        "Read the whole first screen: the timers, the deadline, the AI rule and whether you can pause.",
+        "Use Chrome on the Mac, and check the webcam and microphone first.",
+        "In video answers, give one real example and one number in 60 to 90 seconds.",
+        "In written answers, lead with the answer, then the reason, in a few short paragraphs.",
+        "In code tasks, keep the code simple, test it on an edge case, and say what you would add with more time.",
+        "Review each answer before you submit it."
+      ],
+      q: "A Vervoe task asks you to record a 2-minute video: \"A teammate's script that loads daily sales data failed this morning, and the report is due at noon. What do you do?\" Outline your answer.",
+      a: "I'd answer in four parts and keep it under two minutes. First, the impact and the time: the report is due at noon, so I tell its owner now that it may be late and when I'll update them. Second, the facts: I read the script's error and its log, and check whether the source file arrived, changed its format or has bad rows, because most failed loads are a missing file or a changed column. Third, the fix: if it's bad data, I load the good rows and set the bad ones aside with a note; if it's the script, I make the smallest safe fix, test it on a copy, and rerun it. Fourth, the follow-up: I tell my teammate what I found, add a check that would have caught it, and confirm that the report went out. I'd tie it to one real example from my own work, with a number, such as how long the fix took.",
+      basis: "know",
+      s: "vervoe_expect vervoe_ai lumen_faq"
+    },
+    {
       id: "aiint",
       group: "video",
       imp: "less",

@@ -5,51 +5,51 @@
 **Report:** [011](../reports/011-singlestore-2026-12-16.md)
 **Tracker:** #11, score 4.0/5, status Applied (as of 2026-12-23); applied 2026-12-16
 **Researched:** 2026-12-23
-**Sources:** about 18 Glassdoor reviews (8 support reports from 2017 to 2023, read on the pages; about 10 for engineering, SRE, solutions and customer success roles, 2015 to 2026), 0 Blind posts, 0 Reddit threads, 4 LeetCode Discuss posts (engineering, 2024-10 to 2026-06), 0 1point3acres or other Mandarin posts (two searches, none found), 0 other candidate reports, 18 employer pages, 5 news and other (about 22 candidate reports in all, about 6 of them from 2025 or 2026, all engineering). Not reachable: Reddit, Indeed, AmbitionBox; Glassdoor hides some reviews behind a sign-in.
+**Sources:** 18 Glassdoor reviews (search summaries: 7 support reports from 2017 to 2023 and 10 for engineering, SRE, solutions and customer success roles; 1 more support report from 2018 and the review dates were read on the pages earlier and are not re-read), 0 Blind posts, 0 Reddit threads, 4 LeetCode Discuss posts (engineering, 2024-10 to 2026-06), 0 1point3acres or other Mandarin posts (two searches, none found), 0 other candidate reports, 18 employer pages, 5 news and other (22 candidate reports in all, at least 3 of them from 2025 or 2026, all engineering). Not reachable: Reddit, Indeed, AmbitionBox, full Glassdoor text.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Medium: 8 support reports read on Glassdoor (2017 to 2023) agree on the formats (a take-home or sample tickets, database and Linux troubleshooting, a customer simulation, hands-on work on a cluster), but none is newer than 2023; 2024 to 2026 engineering loops add the unfamiliar code base pattern.
-**Process in one line:** a recruiter or hiring manager call, a take-home or sample tickets, 2 to 3 technical conversations with support engineers (one may be hands-on or a customer simulation), then the hiring manager and sometimes a vice president; 5 to 6 interviews over 4 to 9 weeks [candidate reports only].
+**Evidence strength:** Medium: 7 support reports from 2017 to 2023 agree on the formats (an assignment or sample tickets, database and Linux troubleshooting, a role play, hands-on work on provided servers), but the newest is from 2023; 2024 to 2026 engineering loops add the unfamiliar code base pattern.
+**Process in one line:** recruiter screen, a written assignment or sample tickets, 2 to 3 technical conversations with support engineers (one may be hands-on or a role play), then the hiring manager and sometimes a vice president; 5 to 6 interviews over 4 to 9 weeks [candidate reports only].
 **Study first:** [Slow queries, plans and indexes](../../site/subject.html?id=db-slow), [The server under the database](../../site/subject.html?id=db-server), [How to search for a fault, out loud](../../site/subject.html?id=method)
 **Biggest risk:** the posting wants 4+ years of advanced customer-facing support plus database internals and memory allocators, and the hours are noon to 9 PM Eastern, with on-call in earlier postings.
 
 ## The 15-minute version (More important)
 
 - What decides this job: the posting says it leans further toward engineering than typical support: database internals, memory allocators, Linux host configuration and SQL query behavior (as of 2026-12-23; [1]). The rounds test that with sample tickets, live troubleshooting and a role play (2017 to 2023; [6], [7]) [candidate reports only].
-- The one exercise to practice: explore an unfamiliar system out loud. In 2019 the situation was meant to be unfamiliar and was worked through with the interviewer ([8]); in 2020 one interview ran on servers SingleStore provided ([6]); 2024 to 2026 engineering candidates got an unknown code base on a remote machine ([9], [10]) [candidate reports only]. Find the logs, grep the error, read the config, check memory, disk I/O and network, and say what each check rules out.
+- The one exercise to practice: explore an unfamiliar system out loud. Support candidates got situations meant to be unfamiliar, worked through with the interviewer, and one 2019 interview ran on servers SingleStore provided ([6], [8]); 2024 to 2026 engineering candidates got an unknown code base on a remote machine ([10]) [candidate reports only]. Find the logs, grep the error, read the config, check memory, disk I/O and network, and say what each check rules out.
 - The database chain to rehearse [inferred from JD]: a query got slow after a big load; read the plan; rows move between leaves, so why; which shard key stops that, at what cost; the customer cannot change the schema this week.
 - Biggest gaps: no support title against "4+ years", and MySQL and database internals. Answer: "My titles were engineering, but I built support tooling and debugged data problems for users. I have run PostgreSQL and SQL Server in production, and I have studied how SingleStore splits data across leaves and why a bad shard key causes skew."
 - Decide on the hours first: the job is remote in the US at $90,000 to $130,000 base, Monday to Friday, 9 AM to 6 PM Pacific, which is noon to 9 PM Eastern (as of 2026-12-23; [1]). Earlier SingleStore support postings had an on-call rotation that could include weekends and holidays (as of 2026-04-09, when the last one was removed; [4], [5]); the current one does not mention on-call. Ask in the first call.
-- No timed algorithm test is reported for support (2017 to 2023), but there were small script tasks, in Lua (2017) and Go (2018), and a 2019 candidate found data structures and algorithms useful ([6], [8], [28]) [candidate reports only]. No reports either way since 2023; ask the recruiter.
+- No timed algorithm test is reported for support (2017 to 2023), but one candidate wrote a Lua script to find an error across several log files ([6]) [candidate reports only]. No reports either way since 2023; ask the recruiter.
 - Why SingleStore: Vector Capital's growth buyout closed on 2025-10-16 and CEO Raj Verma stayed ([13]); cloud is more than 35% of ARR, and its net new ARR grew more than 80% (as of 2025-09-04; [11]). Support sits on the front line of a product that is moving to the cloud and to AI features.
 
 ## Interview steps, in order (More important)
 
-Typical: 5 to 6 interviews over 4 weeks (a 2023 referral; [7]); 4 weeks also in 2017 and 2019, and about 2 months for a 2018 Customer Support Engineer ([6], [8], [28]) [candidate reports only]. Glassdoor's average for all roles is 23 days from 140 interviews (as of 2026-11-07; [9]); its Support Engineer page shows 30 days from 6 interviews (as of 2023-09-19; [6]).
+Typical: 5 to 6 interviews over 4 to 9 weeks (2017 to 2023; [6], [7], [8]) [candidate reports only]. Not re-read: 4 weeks in 2017, 2019 and 2023, about 2 months for a 2018 Customer Support Engineer ([28]), and Glassdoor's average for all roles, 23 days from 140 interviews (as of 2026-11-07; [9]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter call, or the hiring manager | Call; 15 to 30 minutes in 2024 to 2026 engineering loops | Recruiter, talent partner or hiring manager | Support years, hours, on-call, pay | Recruiter first in 2017 and 2018 [6], [28]; hiring manager first in 2023 [7]; engineering [9], [10] |
-| 2 | Take-home or sample tickets | By email (2017); with specific instructions (2023); length not reported | None during the work | Written answers, reading a cluster report | 2017, 2018, 2019, 2020, 2023 [6], [7], [8], [28] |
-| 3 | Technical rounds, 2 to 3 | Video [inferred]; once on servers SingleStore provided (2020) | Support engineers | Databases, Linux, performance tuning, distributed systems | 2017 to 2023 [6], [7], [8], [28] |
-| 4 | Customer simulation or role play | Its own round or inside a technical round | Support engineers | Calm, facts, updates, no guessing | 2017, 2018, 2020 [6], [28] |
-| 5 | Hiring manager | Phone or video | Support manager | Ownership, depth on the posting's must-haves | 2017, 2018, 2020, 2023 [6], [7], [28]; engineering [10] |
-| 6 | Vice president, maybe | Video | A vice president | Fit | 2020 support [6]; a 2025 engineering loop [10] |
+| 1 | Recruiter call, or the hiring manager | Call | Recruiter or hiring manager | Support years, hours, on-call, pay | Support reports [6], [7]; engineering [10] |
+| 2 | Take-home or sample tickets | By email (2017); with specific instructions (2023); length not reported | None during the work | Written answers, reading a cluster report | 2017 to 2023 [6], [7], [8]; an assignment first in 2023 [6] |
+| 3 | Technical rounds, 2 to 3 | Video [inferred]; once on servers SingleStore provided (2019) | Support engineers | Databases, Linux, performance tuning, distributed systems | 2017 to 2023 [6], [7], [8] |
+| 4 | Customer simulation or role play | Its own round or inside a technical round | Support engineers | Calm, facts, updates, no guessing | 2023 [6]; earlier years not re-read [28] |
+| 5 | Hiring manager | Phone or video | Support manager | Ownership, depth on the posting's must-haves | 2023, twice [6]; engineering [10] |
+| 6 | Vice president, maybe | Video | A vice president | Fit | 2023 support [6]; a 2025 engineering loop, not re-read [9] |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
 - What they probe [inferred from JD]: 4+ years of advanced customer-facing support; MySQL, Kubernetes and Linux; the hours; pay, posted at $90,000 to $130,000 (as of 2026-12-23; [1]).
-- Reported: why technical support at SingleStore (2023; [7]); why this company, asked under the old name MemSQL (2019; [7]); your experience with distributed systems, and with databases, Linux and coding (2018; [28]) [candidate reports only]. Follow-up depth: not reported.
+- Reported: why you want to join technical support; experience with distributed systems, databases and Linux ([6], [7]) [candidate reports only]. Not re-read: the years (2023 and 2018), and "why memsql", asked under the old name in 2019 ([7], [28]). Follow-up depth: not reported.
 - What a strong answer shows: an honest count of support-like work (no support title) and why database support. Ask about on-call here.
 
 ### Written assignment or sample tickets (More important)
-- Reported: example support tickets (2023; [6]); a take-home challenge with specific instructions (2023; [7]); an assignment first (2020; [6]); a take-home project (2019; [8]); a take-home code review, or a comparison of two programs' run times (2018; [28]); a take-home test by email (2017; [6]) [candidate reports only]. Length and timing: not reported. Follow-up depth: not reported.
+- Reported: example support tickets or scenarios (several reports) and an assignment first (2023) ([6], [7]) [candidate reports only]. Not re-read: a take-home challenge with specific instructions (2023), a take-home project (2019), a take-home code review or a comparison of two programs' run times (2018), and a take-home test by email (2017) ([6], [7], [8], [28]). Length and timing: not reported.
 - Prepare [inferred from JD]: ask for the missing facts (version, Helios or Self-Managed, cluster size, the exact error); say what you will do next and when you will write again (as of 2026-12-23; [1]).
 
 ### Technical rounds: database, Linux and distributed systems (More important)
 - What they probe: MySQL-like databases and query optimization; Kubernetes and Linux (system I/O, network throughput, large logs); Python, Bash or Go, and navigating SingleStore's code base; distributed systems on AWS or GCP, with credit for finding bottlenecks (as of 2026-12-23; [1]).
-- Reported: database and Linux troubleshooting with team members (2023; [7]); three live rounds on servers SingleStore provided: troubleshooting, a role play, performance tuning (2020; [6]); unfamiliar situations worked through together (2019; [8]); a Go script that reads a cluster report (2018; [28]); a script tuned to use all of the host's resources, and an out-of-memory check, in Lua, for a cluster report read without shell access (2017; [6]) [candidate reports only]. Follow-up depth: in 2017 the interviewers guided the candidate through each challenge ([6]).
-- Pattern across roles, 2024 to 2026: engineers got an unknown code base on a remote machine (EC2 over SSH, often in C) and added a feature; a data structures round asked for a solution, then a constant-space version; one 2025 loop added a Go concurrency round and a VP of Engineering talk ([9], [10]) [candidate reports only].
+- Reported: a technical round in three parts, troubleshooting, a role play and performance tuning (2023); a live interview on servers SingleStore provided (2019); unfamiliar situations worked through together; a Lua script to find an error across several log files; database knowledge, Linux troubleshooting and distributed systems ([6], [7], [8]) [candidate reports only]. Not re-read: a Go script that reads a cluster report (2018; [28]), and interviewers who guided a 2017 candidate through each challenge ([6]).
+- Pattern across roles, 2024 to 2026: engineers logged in to a remote machine (EC2) and explored an unknown code base written in C; a data structures round asked for a solution, then a constant-space version ([10]) [candidate reports only]. Not re-read: a 2025 Go concurrency round and a VP of Engineering talk ([9]).
 - Likely chains [inferred from JD and docs]:
   - Memory: a leaf is near its memory limit; which tables live in memory (rowstore); how you see what uses it; what you tell the customer meanwhile.
   - Host: one node is slow; CPU is fine, so disk I/O with iostat, then throughput with iperf3; you cannot log in, so what you ask the customer for.
@@ -57,17 +57,17 @@ Typical: 5 to 6 interviews over 4 weeks (a 2023 referral; [7]); 4 weeks also in 
 - Timed algorithm test: none reported for support; engineering loops have data structures rounds ([10]).
 
 ### Customer role play (More important)
-- Reported as a customer simulation in 2017 and 2018 (an install on a setup that breaks the standards) and as a role play inside the technical rounds in 2020 ([6], [28]) [candidate reports only]. Also asked in 2017: when do you escalate to engineering ([6]). Follow-up depth: not reported.
+- Reported as a role play inside the technical round (2023; [6]) [candidate reports only]. Not re-read: a customer simulation in 2017 and 2018 (an install on a setup that breaks the standards), and a 2017 question on when to escalate to engineering ([6], [28]). Follow-up depth: not reported.
 - What it tests [inferred from JD]: email and live support on critical outages: stay calm, collect facts, set the next update time, never guess (as of 2026-12-23; [1]).
 
 ### Hiring manager, maybe a vice president (Less important)
-- Reported: a hiring manager phone call in 2017 and 2018, two manager rounds in 2020, and the hiring manager first and last in 2023; a vice president in 2020 ([6], [7], [28]) [candidate reports only]. Follow-up depth: not reported for support; 2025 engineering managers went deep on the posting's must-haves, such as Kubernetes or Go ([10]).
+- Reported: a manager round, a vice president, a second manager round, then HR (2023; [6]) [candidate reports only]; other years are not re-read ([7], [28]). Follow-up depth: not reported for support; 2025 engineering managers went deep on the posting's must-haves, such as Kubernetes or Go ([10]).
 - Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read to all 301); [Performance] Warehouse performance at Yatta Ops (SQL Server, 20% faster); [Capacity] Platform capacity at Volvo Cars (Kubernetes and Helm); [Efficiency] Support processing time at Volvo Cars (90% less time).
 
 ## Values and the behavioral round (Less important)
 
 - The careers page names four values (checked 2026-12-23; [2]): Customers First (understand customers, help them succeed, be easy to do business with); Performance Driven (bold goals, measured results, accountability); Innovation Forward (simplicity, quality, intelligence); Open & Honest Communication (transparent and with integrity).
-- Behavioral questions come in the phone interviews: in 2019 they were mostly behavioral but not in the STAR form, and the candidate said the loop tested problem solving and culture more than anything ([8]) [candidate reports only].
+- Not re-read: in 2019 the phone interviews were mostly behavioral but not in the STAR form, and the loop tested problem solving and culture most ([8]) [candidate reports only].
 - Story map: Customers First, [Efficiency] Support processing time at Volvo Cars; Performance Driven, [Data Accuracy] Lost rows in the Proptimal extraction pipeline; Innovation Forward, [Automation] Validation automation at Stampin' Up!; Open & Honest Communication, say plainly that MySQL and a support title are missing, and how you close the gap.
 
 ## Company facts (Less important; the first three bullets More important)
@@ -124,7 +124,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-All read 2026-12-23 unless stated. Glassdoor reviews were read on the pages; the LeetCode posts were read, with their dates, through LeetCode's own data interface.
+All read 2026-12-23 unless stated. Glassdoor facts come from search summaries; dates and details marked not re-read were taken from the Glassdoor pages earlier and are not checked again. The LeetCode posts were read, with their dates, through LeetCode's own data interface.
 
 1. SingleStore (Greenhouse API), Support Engineer, job 8230462, https://boards-api.greenhouse.io/v1/boards/singlestore/jobs/8230462, first published 2026-09-24. employer page
 2. SingleStore, Careers, https://www.singlestore.com/careers/. employer page

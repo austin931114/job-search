@@ -982,7 +982,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support"
     ],
     "imp": {
-      "support": "less"
+      "support": "more"
     },
     "q": "A laptop that has no IP address yet sends its first DHCP message. Which source and destination IP addresses does that packet carry?",
     "o": [
@@ -1016,7 +1016,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support"
     ],
     "imp": {
-      "support": "less"
+      "support": "more"
     },
     "q": "A Windows user says they have no internet. Which command shows, in one output, the IP address, the default gateway, the DNS servers and whether the address came from DHCP?",
     "o": [

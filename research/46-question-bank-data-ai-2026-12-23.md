@@ -1,8 +1,8 @@
-# 46. Data, analytics and AI question bank: the site now answers 584 of 594 reported questions at the depth asked, up from 224, 2026-12-23
+# 46. Data, analytics and AI question bank: the site now answers 586 of 594 reported questions at the depth asked, up from 224, 2026-12-23
 
 ## 1. The short version
 
-668 interview questions reported from 2024 to 2026 were collected for the data, analytics and AI job family, and 594 of them were matched to the study site and scored. The family covers data analyst, senior data analyst, BI analyst, analytics engineer, data engineer (Snowflake included), statistical and data specialist, technology product analyst, AI business analyst, the applied, associate, growth, agentic and enterprise enablement AI engineer titles, and software engineer II or L2. **Before this work the site had 224 Covered, 307 Shallow and 63 Missing. After it, the site has 584 Covered, 10 Shallow and 0 Missing.** The other 74 rows only describe a round, list an employer's topics, carry no date, or come from outside the US, so they were not scored.
+668 interview questions reported from 2024 to 2026 were collected for the data, analytics and AI job family, and 594 of them were matched to the study site and scored. The family covers data analyst, senior data analyst, BI analyst, analytics engineer, data engineer (Snowflake included), statistical and data specialist, technology product analyst, AI business analyst, the applied, associate, growth, agentic and enterprise enablement AI engineer titles, and software engineer II or L2. **Before this work the site had 224 Covered, 307 Shallow and 63 Missing. After it, the site has 586 Covered, 8 Shallow and 0 Missing.** The other 74 rows only describe a round, list an employer's topics, carry no date, or come from outside the US, so they were not scored.
 
 **To study, you don't need this note. Open [the start page](../site/index.html)** and choose the job and the round. The ranked lists are in [Study these first](#8-study-these-first).
 
@@ -76,7 +76,7 @@ Rows by bank and role group:
 
 ## 3. Covered, Shallow and Missing, before and after
 
-**Overall: 224 Covered, 307 Shallow, 63 Missing before; 584 Covered, 10 Shallow, 0 Missing after.** C/S/M in the tables below means Covered, Shallow, Missing.
+**Overall: 224 Covered, 307 Shallow, 63 Missing before; 586 Covered, 8 Shallow, 0 Missing after.** C/S/M in the tables below means Covered, Shallow, Missing.
 
 The fill ran in passes. "After the first fill" is the count in section 5 of each coverage file, taken after the four new guides were first built. Later passes then closed most of what was left, and a review on 2026-12-23 closed the last 3 BI rows (BI-102, BI-107, BI-140).
 
@@ -88,10 +88,10 @@ The fill ran in passes. "After the first fill" is the count in section 5 of each
 | Data engineering | 71 | 21/50/0 | 64/7/0 | 71/0/0 | [coverage-data-engineering][c-de] |
 | AI and LLM | 114 | 51/37/26 | 91/21/2 | 106/8/0 | [coverage-ai-llm][c-ai] |
 | BI, business analyst and employers | 105 | 50/46/9 | 65/37/3 | 105/0/0 | [coverage-bi-ba][c-bi] |
-| **All** | **594** | **224/307/63** | **460/129/5** | **584/10/0** | |
+| **All** | **594** | **224/307/63** | **460/129/5** | **586/8/0** | |
 
 What each bank lacked before, and what closed it. The topic counts come from the topic ranking in [counts][counts].
-- **Python and coding was the thinnest bank: 19 of 93 Covered.** The site had algorithm patterns, but few practical builds (9 of 29 scored rows Covered before), no class design (0 of 14) and only 2 of 24 algorithm rows at the depth asked. Two more passes took it from 53 to 82, then to 91 Covered.
+- **Python and coding was the thinnest bank: 19 of 93 Covered.** The site had algorithm patterns, but few practical builds (9 of 29 scored rows Covered before), no class design (0 of 14) and only 2 of 24 algorithm rows at the depth asked. Two more passes took it from 53 to 82, then to 91 Covered, and a review on 2026-12-23 closed the last 2 (PY-002, PY-079).
 - **Statistics and cases: 31 of 125 Covered.** The site taught break-even and payback, but not the case variants Capital One asks most. Of the 47 scored Capital One rows, only 6 were Covered before; all 47 are Covered now. A second pass took the bank to 123 Covered, and the two chart exercises (`ana-m07`, `ana-m08`) closed the last 2.
 - **AI and LLM had the most Missing rows: 26.** LLM basics had 2 of 19 scored rows Covered and LLM system design 6 of 26. 13 of the 114 scored rows are lab only. Leave those out and the AI bank is 101 of 101 Covered. The 8 Shallow rows that remain are all lab only.
 - **Data engineering had no Missing rows but 50 Shallow.** The site named the topics, but not the chains: keys and cardinality, partitioning past 1 TB, type 2 history. Data models had 5 of 23 rows Covered before.
@@ -197,9 +197,9 @@ The full list is in [site-changes][changes]. Four new interview guides:
 |---|---|---|---|---|---|---|
 | analytics, "Statistics, tests and cases" | [guide=analytics](../site/interview.html?guide=analytics) | 41 | 63 | 87 | analyst, data-ai | cases, ab, stats, product, ba, rounds |
 | coding, "SQL and Python rounds" | [guide=coding](../site/interview.html?guide=coding) | 38 | 87 | 157 | analyst, bi-ae, data-ai | sql, pydata, patterns, practical |
-| dataeng, "Data engineering" | [guide=dataeng](../site/interview.html?guide=dataeng) | 34 | 54 | 136 | data-ai, bi-ae | model, pipes, tools, design, takehome |
+| dataeng, "Data engineering" | [guide=dataeng](../site/interview.html?guide=dataeng) | 34 | 55 | 140 | data-ai, bi-ae | model, pipes, tools, design, takehome |
 | aieng, "Applied AI engineering" | [guide=aieng](../site/interview.html?guide=aieng) | 39 | 52 | 138 | data-ai, analyst | agents, rag, evals, design, basics, product |
-| **Total** | | **152** | **256** | **518** | | |
+| **Total** | | **152** | **257** | **522** | | |
 
 - **Every topic** has an opening question, a spoken model answer of 75 to 225 words, and a chain of 2 to 5 follow-ups with short answers (most have 3 or 4).
 - **What was run.**
@@ -212,7 +212,7 @@ The full list is in [site-changes][changes]. Four new interview guides:
   - coding: `history`, `reconcile`, `service`, `apibuild` and `aitasks`.
   - dataeng: `docs`.
   - aieng: `d-live` and `d-recsys`.
-- **Sources added in the review of 2026-12-23:** dataeng gained 3, the Kafka 4.0 and 4.2 release announcements and Snowflake's page on version 4 of its Kafka connector, so it lists 136 (133 as first built).
+- **Added to dataeng in the review of 2026-12-23:** 7 sources (the Kafka 4.0 and 4.2 release announcements, Snowflake's page on version 4 of its Kafka connector, and four Databricks pages on Delta Lake, table history, job task dependencies and table update triggers) and 1 drill (`p54`, a 15 minute window count in plain Python), so it lists 140 sources and 55 drills (133 and 54 as first built).
 
 Items added to shared files:
 
@@ -251,6 +251,8 @@ The study map ([research/34][r34] explains it):
 
 **Changed in the review of 2026-12-23 (analytics guide).** `ba-push` and `ba-leaders` moved from Less to More important, because the postings name them: 3 of the 13 analyst postings ask to manage multiple priorities (Affirm's among them, with row BI-033), and 8 of the 13 ask for presenting or explaining findings to leaders, stakeholders or partners; Navy Federal's business analyst posting names both. Rows: BI-120, BI-144, BI-091, BI-124, BI-125, BI-090 and BI-149. The analytics guide now has 21 More and 20 Less important topics, and its new drill `p63` (More) makes the drills 25 and 39. The table above keeps the tags as first set.
 
+**Checked in the review of 2026-12-23 (dataeng guide).** No dataeng tag changed. `spark` and `kafka` stay More important for data engineer interviews: Spark is named in 5 of the 8 saved data engineer postings and required in 3, Kafka, Kinesis or Flink in 4 and required in 2, and screens asked Spark basics directly (DE-027, DE-028, DE-048). Their `why` lines now add that neither is named in the 5 saved analytics engineer and BI postings, so both are Less important for those interviews. The new drill `p54` (More) makes the dataeng drills 42 and 13.
+
 Where the Less important topics sit:
 - **analytics:** `ab-defend`, `ab-did`, `ab-network`, `ab-strat`, every `ba` topic except `ba-story`, `ba-push` and `ba-leaders`, `c-capacity`, `c-churn`, `c-income`, `pr-north`, `pr-notest`, `rd-gov`, `rd-takehome`, `st-causal`, `st-errors`, `st-tests`.
 - **coding:** `backtrack`, `greedy`, `intervals`, `ratelimit`, `tree`, `twoptr`, `window`, `review`, `bigfile`, `debug`, `islands`, `reconcile`, `state`, `strings`. The puzzle patterns are Less important here because they matter only for software engineer II jobs. The software engineer family's own sheets carry them as More important (see [research/37][r37]).
@@ -280,10 +282,10 @@ Two items have changed since the coverage files were written. The `ana-sql` part
 
 | Role group | Employer | What the process is | What it changes | How sure | Source |
 |---|---|---|---|---|---|
-| Software engineer | Capital One | A level 4 full-stack Power Day (Capital One's final round day) had 2 AI coding parts with Claude inside CodeSignal (an online coding platform): a bug fix, then a new feature. A case-study coding task followed, with rules that changed. Another loop had a CodeSignal test, a business case and an agentic coding final. That candidate was warned that the highest reasoning setting could run past the time limit. | Practice fixing and extending a small repo with an AI tool on the clock, and pick a fast model setting (`coding#airound`, `coding#debugrepo`) | 2 candidate reports on PracHub, read directly; one is from 2026-11 | [PracHub][c1-swe] |
+| Software engineer | Capital One | A level 4 full-stack Power Day (Capital One's final round day) had 2 AI coding parts with Claude inside CodeSignal (an online coding platform): a bug fix, then a new feature. A case-study coding task followed, with rules that changed. Another loop had a CodeSignal test, a business case and an agentic coding final. That candidate was warned that the highest reasoning setting could run past the time limit. | Practice fixing and extending a small repo with an AI tool on the clock, and pick a fast model setting (`coding#airound`, `coding#debugrepo`) | 2 candidate reports on PracHub, read directly; both are from 2026-11 | [PracHub][c1-swe] |
 | Software engineer | Stripe, Bloomberg, Salesforce | Debug an existing repo: failing tests in a Python project (Stripe); about 5 planted bugs with AI allowed (Bloomberg); an AI agent assessment that runs until all tests pass (Salesforce) | Read the tests first, fix, explain, add a test (`coding#debugrepo`) | 3 candidate reports, read directly | [python-coding][b-py] |
 | Software engineer | Canva | Candidates use their own AI tools on a problem built so that one prompt cannot solve it. The round replaced the computer science fundamentals screen | Show your checking and your design, not only the code | Employer page, 2025-06-11 | [Canva][canva] |
-| Software engineer | Shopify | An empty repo, requirements that grow, and the result pushed to a branch, in an easy AI-allowed format | `coding#stages` | Prep vendor that draws on candidate reports (Hello Interview), 3 rows | [Hello Interview][hi-shop] |
+| Software engineer | Shopify | An empty repo, your own editor and AI tools, requirements that grow, and the result pushed to a branch. The page says the problems are not hard as algorithms; the design is the test | `coding#stages` | Prep vendor that draws on candidate reports (Hello Interview), 3 rows | [Hello Interview][hi-shop] |
 | Software engineer | AngelList | A take-home with Claude provided, then ship a pull request | Treat the take-home as real work: tests, a clear pull request | Employer page, 2026-05-15 | [AngelList][angel] |
 | Software engineer | Coinbase | A CodeSignal test with one simple problem, then an AI coding round graded on prompting, checking the output and choosing what to keep | Say out loud why you keep or reject each AI suggestion | 1 candidate report, read directly | [PracHub][coinbase] |
 | AI engineer | Meta | An "AI-native" round of linked problems in which the AI's suggestions were often misleading | Check every suggestion against a test | 1 candidate report (PracHub) | [PracHub][meta-ai] |
@@ -367,13 +369,11 @@ Two items have changed since the coverage files were written. The `ana-sql` part
 
 ## 9. Still open
 
-**10 scored rows are still open, all Shallow.** They fall into 2 groups. A review on 2026-12-23 closed a third group, the single BI rows BI-102, BI-107 and BI-140, with a follow-up on `bi#tableau` and the quiz items `dai-ex-13` and `dai-ex-14`.
+**8 scored rows are still open, all Shallow and all lab only.** A review on 2026-12-23 closed two other groups: the single BI rows BI-102, BI-107 and BI-140, with a follow-up on `bi#tableau` and the quiz items `dai-ex-13` and `dai-ex-14`; and the single coding rows PY-002 and PY-079, with a drawing step in a `coding#apibuild` follow-up and the trie drill `coding#p87`.
 
 | Group | Rows | What is asked | Why it is still open | What would close it |
 |---|---|---|---|---|
 | Model internals, lab only | AI-051, AI-052, AI-053, AI-056, AI-085, AI-088, AI-089, AI-090 | LoRA from first principles; quantization; speculative decoding; RoPE; a custom attention variant with its cost; debug a transformer and add a KV cache; batching on one GPU; an API for batched sampling | Asked only by model labs and an LLM core team; Less important for the target titles. `aieng#b-lab`, `b-kv` and `d-cost` give the outline, not the math or the code | Worked math and short code in `aieng#b-lab` and `b-kv`, only if the owner applies to such a team |
-| Single coding rows | PY-002, PY-079 | Drawing a route on a map in a Stripe build; a suffix or trie problem in a Meta AI-allowed round | 1 row each. PY-079 has a senior title, which the owner skips | A drawing step in `coding#apibuild`; a trie drill in `coding#hashmap` |
-
 **Left for other sessions** ([site-changes][changes]):
 - **The data verification session's facts and tags:** "WHERE cannot use an alias" in `ana-sql`; the evidence lines of `dai-sql` and `ana-stats`; `ana-pay` at Can skip; the wording on temperature and top-p; Snowflake Gen2 warehouses as the default. The tag proposals in [Tag changes](#6-tag-changes) belong to the same session.
 - **Role tags on other sessions' items:**
@@ -441,9 +441,9 @@ Source sites ([counts][counts]):
 - OPM: [structured interviews][opm]
 - Freddie Mac: [values and competencies][fmac] (the competencies named here; its recruitment process article showed no text when checked on 2026-12-23)
 
-**Official documentation the four new guides cite.** The guides hold 518 sources. The main families:
+**Official documentation the four new guides cite.** The guides hold 522 sources. The main families:
 - **coding:** the Python docs (26 links), PostgreSQL (17), pandas (7), Spark, Snowflake, Apache Hive, MDN, NumPy, FastAPI, pytest, Oracle, SQLite, the RFC editor, Pydantic, Stripe's docs, dbt, Apache Arrow, Starlette, Google's API design guide and NIST.
-- **dataeng:** Snowflake (30), Spark (19, 2 of them its source code), Airflow (9), Kafka (8), dbt (7), the Kimball Group (7), Temporal (4), Databricks, AWS, Ruff, Microsoft Learn, Great Expectations, Confluent, Debezium, the Python docs, pytest, SQLite and USENIX.
+- **dataeng:** Snowflake (30), Spark (19, 2 of them its source code), Airflow (9), Kafka (8), dbt (7), the Kimball Group (7), Databricks (7), Temporal (4), AWS, Ruff, Microsoft Learn, Great Expectations, Confluent, Debezium, the Python docs, pytest, SQLite and USENIX.
 - **aieng:** Microsoft Learn (4), Google's developer docs (4), NIST, the Model Context Protocol docs, Hugging Face, the Python docs, scikit-learn, Google Research, Anthropic's platform docs and site, OpenAI's developer docs, the OWASP GenAI project, Ragas, LangChain, LlamaIndex, FastAPI, nginx, New York City's Local Law 144, Cornell's Legal Information Institute, AWS, MDN and arXiv papers.
 - **analytics:** Atlassian, Capital One's careers pages, NIST, Evan Miller's A/B test tools, the Agile Alliance, arXiv, PubMed Central, SAS, the Scrum Guide, SAFe, scikit-learn, Penn State's statistics courses, Columbia public health, OPM, Microsoft Learn, the CFPB, the SEC, Fairfax County, the American Statistical Association and Google's developer docs.
 - **The BI guide's new follow-ups:** Microsoft Learn (Power BI, Fabric and Power Query), Tableau's help pages and blog, and Microsoft Support (Excel).
