@@ -431,5 +431,21 @@ window.TOPIC_LIST = [
   {
     "id": "mkt-imanage",
     "name": "Employer market: iManage"
+  },
+  {
+    "id": "ipaas",
+    "name": "Integration platforms and managed ELT"
+  },
+  {
+    "id": "training",
+    "name": "Training sessions and adoption"
+  },
+  {
+    "id": "renewals",
+    "name": "Renewals and a book of accounts"
+  },
+  {
+    "id": "timetoevent",
+    "name": "Time-to-event analysis"
   }
 ];
