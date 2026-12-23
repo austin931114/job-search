@@ -229,6 +229,8 @@ window.INTERVIEW.web = { id: "web", roles: ["support"], topic: "web", name: "Web
     w_corserr: { t: "MDN: CORS errors", u: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors" },
     w_cache: { t: "MDN: HTTP caching", u: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching" },
     w_cc: { t: "MDN: Cache-Control", u: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control" },
+    w_vary: { t: "MDN: Vary", u: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary" },
+    w_accept: { t: "MDN: Accept", u: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept" },
     w_ws: { t: "MDN: WebSocket API", u: "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API" },
     w_rest: { t: "MDN: REST", u: "https://developer.mozilla.org/en-US/docs/Glossary/REST" },
     w_spa: { t: "MDN: SPA", u: "https://developer.mozilla.org/en-US/docs/Glossary/SPA" },
