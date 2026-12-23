@@ -423,7 +423,8 @@ From the coordinator's hand-over; not done here:
 
 A review on the same day tried to prove this note's site changes wrong. Its [findings.md][rev45] has one row per claim, with the source and the fix.
 
-- **Counts.** 549 claims checked: 471 correct, 53 partly right, 11 wrong, 6 outdated, 2 that could not be checked (source lists that only Glassdoor holds), 1 not applicable, and 5 gaps. All 70 that were wrong, outdated or partly right are fixed, and the 5 gaps are filled.
+- **Counts.** 550 claims checked: 471 correct, 54 partly right, 11 wrong, 6 outdated, 2 that could not be checked (source lists that only Glassdoor holds), 1 not applicable, and 5 gaps. All 71 that were wrong, outdated or partly right are fixed, and the 5 gaps are filled.
+- **Site test.** 53 pages showed no console error, and all 1,132 links between the site's own pages load. "Only More important" hides every tagged part on the three guides and the subject pages tested. In "APIs and integrations", 5 table rows and one paragraph carried their tag inline, where the filter could not read it; they now carry it on the row.
 - **Code ran.** The scikit-learn, pandas and FastAPI code of "Train and check a model" ran with Python 3.14, scikit-learn 1.10.0, pandas 3.1.2 and FastAPI 0.168.4. Every Python, SQL and spreadsheet answer in the new exercises ran too (sqlite3, PostgreSQL 16.14, LibreOffice 25.8).
 - **Main corrections.**
   - Amazon architect candidates: both 2026 reports had an online test, so the site now says to ask the recruiter. The point under "What sources say outright about one employer" above was withdrawn the same way.

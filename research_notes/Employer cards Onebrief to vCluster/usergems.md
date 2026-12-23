@@ -40,7 +40,7 @@ The screen checks real customer success experience. The hiring manager asks how 
 - Hiring manager: "What would you change about the way you CS team works now?" (CSM, 2024). [candidate reports only] (same page)
 - Work sample: a presentation (CSM, 2024) and a mock account review (CSM, 2026). [candidate reports only] (same page)
 - Final: head of CS plus another lead (CSM, 2026); a chat with the CEO (CSM, 2024). [candidate reports only] (same page)
-- What the JD says the CSM is accountable for [inferred from JD]: adoption, retention and satisfaction; upsell and account growth; trust as a strategic advisor at VP and C-level; data-driven measures of adoption and ROI; mutual action plans; working with the implementation team in the first phases; content with marketing; feedback to engineering, marketing and sales; by day 60, "actively managing the book of business, achieving your net retention target". Requirements: 2 to 4 years in Customer Success hitting metrics; at least 1 year of Salesforce; comfort leading "business value" and "ROI" conversations across several decision makers; phone, email and social communication; Catalyst (used) or Gainsight a plus (as of 2026-12-22; [posting](https://job-boards.greenhouse.io/usergems/jobs/5353624004))
+- What the JD says the CSM is accountable for [inferred from JD]: adoption, retention and satisfaction; identifying upsell and account growth opportunities; trust as a strategic advisor at VP and C-level; data-driven measures of adoption and ROI; mutual action plans; working with the implementation team in the first phases; content with marketing; feedback to engineering, marketing and sales; by day 60, "actively managing the book of business, achieving your net retention target". Requirements: 2 to 4 years in Customer Success hitting metrics; at least 1 year of Salesforce; comfort leading "business value" and "ROI" conversations across several decision makers; phone, email and social communication; Catalyst (used) or Gainsight a plus (as of 2026-12-22; [posting](https://job-boards.greenhouse.io/usergems/jobs/5353624004))
 
 ### Inferences
 - A mock account review for UserGems should show: the customer's goals, adoption of signals and plays, pipeline and meetings sourced from UserGems, ROI against cost, risks before renewal, an expansion idea, and a mutual action plan with dates. This is built from the JD and the product page, not from a report of the actual prompt.
@@ -98,7 +98,7 @@ UserGems sells an "AI command center" that turns buying signals (job changes, in
 - The team: the CSM joins "our CS team", works with an implementation team in the first phases, and uses Catalyst as the CS platform; open roles on the careers page include an "Account Manager - Expansion" next to the CSM (as of 2026-12-23; [posting](https://job-boards.greenhouse.io/usergems/jobs/5353624004); [UserGems careers](https://www.usergems.com/careers))
 
 ### Inferences
-- The open "Account Manager - Expansion" role suggests some expansion selling may sit outside the CSM, but the CSM JD still names upsell and a net retention target. Ask how the two split (section 6).
+- The "Account Manager - Expansion" posting settles the split (job 6266158004, first published 2026-11-19, read 2026-12-23; [AM posting](https://job-boards.greenhouse.io/usergems/jobs/6266158004)). The AM is "the commercial counterpart to the CSM": it owns the expansion pipeline and closes upsells and cross-sells, and runs joint account planning, QBR prep and whitespace reviews with the CSMs, while CS owns adoption and health. The CSM JD asks the CSM to identify upsell and whitespace and to hit a net retention target, so the CSM finds upsell and the AM closes it. Ask how a found upsell is handed over and how it counts toward the CSM's target (section 6).
 - Customers are sales and marketing teams at B2B software companies, so the CSM's ROI language is pipeline, meetings, reply rates and win rates.
 
 ### Gaps
@@ -113,7 +113,7 @@ Ask about the net retention target, the book, the split with the expansion role,
 ### Cited Findings
 - 1. "What net retention target does a new CSM carry by day 60, and how is it measured?" Basis: the JD ramp ([posting](https://job-boards.greenhouse.io/usergems/jobs/5353624004)).
 - 2. "How many accounts and how much ARR are in a typical book, and how is it split between mid-market and enterprise?" Basis: the JD names both segments but no size (same posting).
-- 3. "How do CSMs and the Account Manager for expansion split upsell?" Basis: both roles are open ([UserGems careers](https://www.usergems.com/careers)).
+- 3. "When a CSM finds an upsell, how does it pass to the Account Manager for expansion, and how does it count toward the CSM's net retention target?" Basis: the CSM posting asks CSMs to identify upsell and hit a net retention target, and the expansion posting gives the expansion pipeline and closes to the AM ([CSM posting](https://job-boards.greenhouse.io/usergems/jobs/5353624004); [AM posting](https://job-boards.greenhouse.io/usergems/jobs/6266158004)).
 - 4. "How are customers adopting Gem-E for ABM and the MCP, and how does that change the ROI story at renewal?" Basis: the 2026 launches ([UserGems news](https://www.usergems.com/news)).
 - 5. For the recruiter: "For the mock account review, what data do you give me, how long should I spend, and who is in the room?" Basis: the 2026 report of a laborious mock account review [candidate reports only] ([Glassdoor review](https://www.glassdoor.com/Interview/UserGems-Interview-E6791259-RVW85822627.htm)).
 
@@ -160,7 +160,7 @@ No clearance or citizenship wording. The risks are commercial: required Salesfor
 
 ### Cited Findings
 - Requires 2 to 4 years in Customer Success with metrics and at least 1 year of Salesforce; the candidate has neither a CSM title nor Salesforce (as of 2026-12-22; [evaluation report](../../career-data/reports/141-usergems-2026-12-22.md)).
-- Renewals and upsell with a net retention target by day 60 (as of 2026-12-22; [posting](https://job-boards.greenhouse.io/usergems/jobs/5353624004)).
+- Renewals, a net retention target by day 60, and finding upsell, which the Account Manager - Expansion closes (as of 2026-12-23; [posting](https://job-boards.greenhouse.io/usergems/jobs/5353624004); [AM posting](https://job-boards.greenhouse.io/usergems/jobs/6266158004)).
 - The mock account review was described as laborious for the pay, and the final round left one 2026 candidate with a poor view of the leaders. [candidate reports only] ([Glassdoor review](https://www.glassdoor.com/Interview/UserGems-Interview-E6791259-RVW85822627.htm))
 - Silence: one 2026 applicant heard nothing for 32 days; CSM loops average 31 days on Glassdoor. [candidate reports only] (section 1)
 - Evergreen listing first published 2024-10-13 (as of 2026-12-22; evaluation report).

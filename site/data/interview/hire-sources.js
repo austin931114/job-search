@@ -200,13 +200,16 @@ window.INTERVIEW = window.INTERVIEW || {};
       leon_rtr: { g: PREP, t: "Leon Consulting, a recruiting firm: the right to represent, scam or legit? (November 29, 2026)", u: "https://leonstaff.com/blogs/right-to-represent-agreement-scam-or-legit/" },
       leon_dup: { g: PREP, t: "Leon Consulting, a recruiting firm: can two recruiters submit you for the same job? (December 3, 2026)", u: "https://leonstaff.com/blogs/can-two-recruiters-submit-you-same-job/" },
       cna_fair: { g: PREP, t: "Central News Agency (Taiwan): Taiwanese firms' US hiring fair, in Chinese (October 27, 2025)", u: "https://www.cna.com.tw/news/afe/202510270013.aspx" },
-      wj_suits: { g: PREP, t: "World Journal: Taiwanese firms in the US and employment suits, in Chinese (December 21, 2025)", u: "https://www.worldjournal.com/wj/story/122693/9216846" },
+      wj_suits: { g: PREP, t: "World Journal: a tax and insurance seminar on why US staff sue Taiwanese firms, in Chinese (December 21, 2025)", u: "https://www.worldjournal.com/wj/story/122693/9216846" },
       howington: { g: PREP, t: "Howington v. TSMC: the complaint, allegations only (filed August 22, 2024)", u: "https://storage.courtlistener.com/recap/gov.uscourts.cand.435057/gov.uscourts.cand.435057.1.0.pdf" },
-      focus_tsmc: { g: PREP, t: "Focus Taiwan: TSMC affirms its equal hiring policy (December 16, 2026)", u: "https://focustaiwan.tw/society/202612160004" },
+      focus_tsmc: { g: PREP, t: "Focus Taiwan: a TSMC Arizona spokesperson on its hiring policy, about a gender discrimination suit (December 16, 2026)", u: "https://focustaiwan.tw/society/202612160004" },
       actfl: { g: PREP, t: "ACTFL: official ACTFL tests and who issues the ratings", u: "https://www.actfl.org/use-of-actfl-proficiency-guidelines-and-issuing-of-official-actfl-tests" },
       ilr: { g: LAW, t: "Interagency Language Roundtable: the ILR speaking levels", u: "https://www.govtilr.org/Skills/ILRscale2.htm" },
+      li_levels: { g: PREP, t: "LinkedIn API reference: the five language proficiency levels (Microsoft Learn)", u: "https://learn.microsoft.com/en-us/linkedin/shared/references/fields/languages" },
+      naer: { g: PREP, t: "National Academy for Educational Research (Taiwan): 樂詞網 term database, with cross-strait term lists", u: "https://terms.naer.edu.tw/" },
+      termonline: { g: PREP, t: "术语在线 (termonline): the mainland's term database, run by its national terms committee (CNCTST)", u: "https://www.termonline.cn/" },
       cg_it: { g: PREP, t: "Chinese Wikipedia: the shared list of IT terms, Taiwan and mainland (living page)", u: "https://zh.wikipedia.org/wiki/Module:CGroup/IT" },
-      gmw: { g: PREP, t: "Guangming Daily: the Chinese name for an AI token is set as 词元, in Chinese (March 26, 2026)", u: "https://m.gmw.cn/2026-03/26/content_38671137.htm" }
+      gmw: { g: PREP, t: "Guangming Daily: 词元 released for trial use as the Chinese name for an AI token, in Chinese (March 26, 2026)", u: "https://m.gmw.cn/2026-03/26/content_38671137.htm" }
     }
   };
 })();
