@@ -256,6 +256,68 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "analyst-prep:model-risk"
-    ]
+    ],
+    "imp": {
+      "analyst": "skip"
+    }
+  },
+  {
+    "id": "score-cutoff",
+    "term": "Score cutoff",
+    "topic": "credit",
+    "match": [
+      "score cutoff",
+      "score cutoffs",
+      "cutoff score",
+      "tiered cutoffs"
+    ],
+    "short": "The score at which a lender or a fraud system changes its decision, such as approve above 660 or block at 75 or more.",
+    "more": "Tiered cutoffs add a middle band that goes to review or extra checks, so people spend time only where the model is unsure.",
+    "ex": "Stripe Radar scores payments from 0 to 99: 75 or more is high risk and blocked by default, 65 to 74 is elevated risk and can go to a review queue.",
+    "vs": "Raising a cutoff lowers losses but turns away good customers. The best cutoff balances the two in dollars.",
+    "test": "Compare profit at each cutoff: approvals x (revenue per loan minus expected loss per loan).",
+    "see": [
+      "precision-recall",
+      "vintage"
+    ],
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-interview:score-cutoff"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "precision-recall",
+    "term": "Precision and recall",
+    "topic": "credit",
+    "match": [
+      "precision and recall"
+    ],
+    "short": "Precision: of everything flagged, the share that really was fraud. Recall: of all the fraud, the share the model flagged.",
+    "ex": "1,000 orders flagged, 200 of them fraud, 250 fraud orders in all: precision 200 / 1,000 = 20%, recall 200 / 250 = 80%.",
+    "vs": "Lowering the cutoff usually raises recall and lowers precision.",
+    "test": "Say what each error costs: a missed fraud order, or a good customer blocked or delayed.",
+    "see": [
+      "score-cutoff"
+    ],
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-interview:precision-recall"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   }
 ]);

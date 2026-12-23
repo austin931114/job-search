@@ -28,6 +28,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst-prep:break-even"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "less"
     }
   },
@@ -56,6 +57,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst-prep:unit-economics"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "less"
     }
   },
@@ -85,6 +87,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst-prep:mece"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -112,12 +115,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "from": [
       "bi-ae:t-mix-shift"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
     }
   },
@@ -144,13 +149,43 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "case"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "from": [
       "bi-ae:t-metric-tree"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
+    }
+  },
+  {
+    "id": "sizing-estimate",
+    "term": "Sizing estimate",
+    "topic": "case",
+    "match": [
+      "sizing estimate",
+      "market sizing"
+    ],
+    "short": "A rough number built by multiplying stated assumptions, such as customers x share who adopt x use per month.",
+    "ex": "2,000,000 cardholders x 15% who turn on an alert x 4 alerts a month x 12 months = 14.4 million alerts a year.",
+    "vs": "A forecast fits past data. A sizing estimate starts from assumptions you say out loud.",
+    "test": "State each assumption with its number before you multiply, then name the one that moves the answer most.",
+    "see": [
+      "metric-tree"
+    ],
+    "topics": [
+      "case"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-interview:sizing-estimate"
+    ],
+    "imp": {
+      "analyst": "less"
     }
   }
 ]);

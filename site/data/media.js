@@ -1136,6 +1136,18 @@ window.MEDIA = {
       {
         "title": "Salesforce: report formats",
         "url": "https://help.salesforce.com/s/articleView?id=analytics.reports_changing_format.htm&type=5"
+      },
+      {
+        "title": "HubSpot for Startups: what is pipeline coverage",
+        "url": "https://www.hubspot.com/startups/resources/know-your-numbers/what-is-pipeline-coverage"
+      },
+      {
+        "title": "Cisco fiscal 2022 fourth quarter results (ARR and RPO)",
+        "url": "https://investor.cisco.com/news/news-details/2022/CISCO-REPORTS-FOURTH-QUARTER-AND-FISCAL-YEAR-2022-EARNINGS/default.aspx"
+      },
+      {
+        "title": "a16z: 16 startup metrics (bookings, revenue, ARR)",
+        "url": "https://a16z.com/16-startup-metrics/"
       }
     ]
   },

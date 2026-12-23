@@ -137,6 +137,96 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "analyst-prep:referred-list"
-    ]
+    ],
+    "imp": {
+      "analyst": "more"
+    }
+  },
+  {
+    "id": "rate-per-population",
+    "term": "Rate per 1,000",
+    "topic": "govdata",
+    "match": [
+      "rate per 1,000",
+      "rates per 1,000",
+      "per 1,000 residents"
+    ],
+    "short": "A count divided by the size of the group it comes from, over a stated period, then scaled to a round number of people.",
+    "ex": "120 calls / 40,000 residents = 3 per 1,000 residents a year. 90 / 15,000 = 6, so the smaller district has twice the rate.",
+    "vs": "A count alone ignores how many people could have made the calls.",
+    "test": "Always say the denominator and the period, and ask whether the denominator fits: commuters call from districts they do not live in.",
+    "see": [
+      "small-cell"
+    ],
+    "topics": [
+      "govdata"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-interview:rate-per-population"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
+  },
+  {
+    "id": "complementary-suppression",
+    "term": "Complementary suppression",
+    "topic": "govdata",
+    "match": [
+      "complementary suppression",
+      "complementary suppressions"
+    ],
+    "short": "Hiding at least one more cell in each row and column that has a hidden small cell, so the hidden value cannot be worked out from the totals.",
+    "ex": "A ZIP code row shows 12, a hidden cell and 20, with a total of 35. Anyone can get the 3, so hide one more cell in that row and in that column.",
+    "vs": "Primary suppression hides the small cell itself. Complementary suppression protects it.",
+    "test": "Often it is simpler to combine small groups, such as ZIP codes into a larger area, before you publish.",
+    "see": [
+      "small-cell",
+      "de-identification"
+    ],
+    "topics": [
+      "govdata"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-interview:complementary-suppression"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "structured-interview",
+    "term": "Structured interview",
+    "topic": "govdata",
+    "match": [
+      "structured interview",
+      "structured interviews",
+      "structured panel interview"
+    ],
+    "short": "An interview in which every candidate gets the same questions in the same order, and a panel scores each answer on the same scale.",
+    "ex": "Fairfax County panels usually have three or more members, and some selections add a job-related exercise.",
+    "vs": "In a conversational interview, a good rapport can carry you. In a structured one, each answer is scored on its own.",
+    "test": "Answer every question fully with a specific example: the situation, what you did, and the result.",
+    "see": [
+      "referred-list"
+    ],
+    "topics": [
+      "govdata"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-interview:structured-interview"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   }
 ]);

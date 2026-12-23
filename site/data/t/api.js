@@ -700,7 +700,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "HMAC"
     ],
     "short": "A hash of the webhook body made with a shared secret, sent in a header so the receiver can prove the request came from the real sender.",
-    "more": "GitLab sends `webhook-signature` as an HMAC-SHA256 over the message ID, timestamp, and raw body. The receiver computes the same value and compares in constant time, and checks `webhook-timestamp` is recent to block replays. GitLab's older secret token is sent as plain text in `X-Gitlab-Token` and is weaker.",
+    "more": "With a signing token (new in GitLab 19.0), GitLab sends `webhook-signature`, an HMAC-SHA256 over the message ID (`webhook-id`), the timestamp, and the raw body. The receiver computes the same value and compares in constant time, and checks `webhook-timestamp` is recent to block replays. GitLab's older secret token is sent as plain text in `X-Gitlab-Token` and is weaker.",
     "ex": "`webhook-signature: v1,K5oZfzN95Z9UVu1EsfQmfVNQhnkZ2pj9o9NDN/H/pI4=`",
     "vs": "A plain shared secret header only proves the sender knows the secret. A signature also proves the body was not changed.",
     "test": "If every signature check fails, ask whether the code hashes the raw body or re-serialized JSON.",

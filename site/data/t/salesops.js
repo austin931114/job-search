@@ -12,10 +12,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Commit"
     ],
     "local": true,
-    "short": "A label such as Pipeline, Best Case, Commit, or Closed that groups deals by how likely they are to close.",
+    "short": "A label such as Pipeline, Best Case, Commit, Closed, or Omitted (left out of the forecast) that groups deals by how likely they are to close.",
     "ex": "Salesforce maps each opportunity stage to a forecast category.",
     "vs": "Stage describes the sales step; forecast category describes confidence.",
-    "test": "In Salesforce rollups, Commit includes Closed deals.",
+    "test": "With cumulative rollups, Commit includes Closed deals.",
     "see": [
       "pipeline-coverage"
     ],
@@ -139,10 +139,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "matching rules",
       "duplicate rules"
     ],
-    "short": "In Salesforce, a matching rule says how two records are compared; a duplicate rule says what happens when they match (block or alert).",
+    "short": "In Salesforce, a matching rule says how two records are compared; a duplicate rule says what happens when they match: block the save, or allow it with an alert and an optional report.",
     "ex": "Match accounts on name (fuzzy) plus city, then alert the user instead of blocking the save.",
     "vs": "Matching rule = how to compare; duplicate rule = what to do.",
-    "test": "They stop new duplicates at entry; they do not clean old ones.",
+    "test": "They check records as they are created or edited, not old duplicates. Duplicate jobs (Performance and Unlimited Editions) scan existing records.",
     "topics": [
       "salesops"
     ],
@@ -164,9 +164,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "weighted routing"
     ],
     "short": "Assigning new records to eligible reps in turn. Weighted round robin gives some reps a larger or smaller share.",
-    "ex": "A ramping rep at weight 0.5 gets every other turn.",
+    "ex": "A ramping rep at weight 0.5 gets half as many new records as a full rep, for example a turn in every other cycle.",
     "vs": "Territory routing decides who is eligible; round robin picks among them.",
-    "test": "It runs only after owner, parent and territory rules.",
+    "test": "In a typical design it runs only after owner, parent and territory rules.",
     "topics": [
       "salesops"
     ],
@@ -212,8 +212,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "Update a record if its key matches, insert it if not. The key is often an External ID field holding another system's id.",
     "ex": "A nightly sync upserts on Billing_System_Id__c so reruns never create duplicates.",
-    "vs": "Insert always creates; update needs the Salesforce id.",
-    "test": "Upsert makes a load safe to rerun.",
+    "vs": "Insert always creates; update needs the Salesforce Id, unless you upsert with updateOnly=true.",
+    "test": "Upsert makes a load safe to rerun, as long as the External ID is unique.",
     "topics": [
       "salesops",
       "design"
@@ -259,8 +259,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sandbox",
       "Salesforce sandbox"
     ],
-    "short": "A copy of a Salesforce org for building and testing without touching live data.",
-    "ex": "Run the owner-change script in a sandbox, check the results, then run it in production.",
+    "short": "An isolated copy of a Salesforce org for building and testing. Developer sandboxes copy only the setup; Partial Copy and Full sandboxes also copy some or all records.",
+    "ex": "Run the owner-change script in a Partial Copy or Full sandbox, check the results, then run it in production.",
     "vs": "Production is the live org that reps use.",
     "test": "Test bulk changes there first and keep a rollback file.",
     "topics": [

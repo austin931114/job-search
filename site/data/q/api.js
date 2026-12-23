@@ -478,7 +478,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "GitLab computes the `webhook-signature` HMAC over the message ID, timestamp, and raw body. Re-serialized JSON can differ in spacing or key order, so the HMAC changes. Use the raw bytes, compare in constant time, and check that `webhook-timestamp` is recent to block replays.",
+    "e": "With a signing token, GitLab computes the `webhook-signature` HMAC over the message ID, timestamp, and raw body. Re-serialized JSON can differ in spacing or key order, so the HMAC changes. Use the raw bytes, compare in constant time, and check that `webhook-timestamp` is recent to block replays.",
     "w": [
       "",
       "The compare method is not the cause, and GitLab advises a constant time compare.",

@@ -1373,5 +1373,234 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "support-interview:subnet-mask"
     ]
+  },
+  {
+    "id": "round-trip-time",
+    "term": "Round trip time",
+    "topic": "netdeep",
+    "match": [
+      "round trip time",
+      "round trip",
+      "RTT"
+    ],
+    "short": "The time that a packet needs to reach the other side, plus the time for the answer to come back.",
+    "more": "A new HTTPS connection costs round trips before the request can even go out: one for the TCP handshake, and one more for a TLS 1.3 handshake. So a far server is slow to start, even when it answers at once.",
+    "ex": "`ping` prints `time=78.2 ms` for each answer: that is the round trip time to this host.",
+    "vs": "Bandwidth is how much data a line carries each second. More bandwidth does not make the round trip shorter.",
+    "test": "Slow for users far away, fast nearby: compare `time_namelookup` and `time_connect` from `curl -w` in both places. The gap between the two is about one round trip.",
+    "see": [
+      "handshake",
+      "ping",
+      "time-to-first-byte"
+    ],
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-interview:round-trip-time"
+    ]
+  },
+  {
+    "id": "time-to-first-byte",
+    "term": "Time to first byte",
+    "topic": "netdeep",
+    "match": [
+      "time to first byte",
+      "first byte",
+      "TTFB"
+    ],
+    "short": "The time from the start of a request until the first byte of the answer arrives.",
+    "more": "It holds the name lookup, the connection, the TLS handshake, and the time that the server needs to work out the answer. curl calls it `time_starttransfer`.",
+    "ex": "`curl -s -o /dev/null -w '%{time_connect} %{time_appconnect} %{time_starttransfer}' https://www.example.com` prints `0.071 0.140 0.912`. TLS was done after 140 ms, and the first byte came about 770 ms later: the server is slow.",
+    "vs": "The total time also counts the download of the whole answer. A fast first byte with a slow total means a big answer or a slow line.",
+    "test": "The first byte is late, but the connection was quick: look at the app and what it waits for, such as a database, not at the network.",
+    "see": [
+      "curl",
+      "round-trip-time",
+      "tls"
+    ],
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-interview:time-to-first-byte"
+    ]
+  },
+  {
+    "id": "public-ip",
+    "term": "Public IP address",
+    "topic": "netdeep",
+    "match": [
+      "public IP address",
+      "public IPv4 address",
+      "public IP",
+      "public address"
+    ],
+    "short": "An address that can be reached from the internet. On EC2 the public IPv4 address is not on the machine itself: the operating system knows only the private address.",
+    "more": "The internet gateway swaps the private address for the public one on the way out, and back on the way in. AWS releases an ordinary public IPv4 address when the instance stops, and gives it a new one when it starts again.",
+    "ex": "`ip addr` on the instance shows only `10.0.1.20`. The EC2 console shows the public address `203.0.113.25` for the same instance. Both are right.",
+    "vs": "An Elastic IP address is public too, but it stays with your account until you release it, so a stop and start does not change it.",
+    "test": "An app can't listen on the public address, because the machine doesn't have it. It listens on `0.0.0.0` or on the private address.",
+    "see": [
+      "elastic-ip",
+      "internet-gateway",
+      "private-ip-range",
+      "nat"
+    ],
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-interview:public-ip"
+    ]
+  },
+  {
+    "id": "virtual-private-gateway",
+    "term": "Virtual private gateway",
+    "topic": "netdeep",
+    "match": [
+      "virtual private gateway",
+      "VGW"
+    ],
+    "short": "The end of a Site-to-Site VPN on the AWS side, attached to one VPC.",
+    "more": "A VPC can have only one attached at a time. Each VPN connection on it has two tunnels to the device in the office. The subnets reach the office through a route to it, written by hand or added by route propagation.",
+    "ex": "The route table of the private subnet sends `192.168.0.0/16`, the range of the office, to the virtual private gateway.",
+    "vs": "A transit gateway can end the same kind of VPN and share it with many VPCs.",
+    "test": "The tunnels are up, but the VPC never answers the office: the subnet's route table has no route to the virtual private gateway, and route propagation is off.",
+    "see": [
+      "ipsec-vpn",
+      "customer-gateway",
+      "transit-gateway",
+      "route-table"
+    ],
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-interview:virtual-private-gateway"
+    ]
+  },
+  {
+    "id": "customer-gateway",
+    "term": "Customer gateway",
+    "topic": "netdeep",
+    "match": [
+      "customer gateway",
+      "customer gateway device"
+    ],
+    "short": "The entry in AWS that describes the VPN device in the customer's office: its public IP address and, for BGP, its AS number (the number that names its network).",
+    "more": "It only describes the device and changes nothing on it. The customer sets up the device itself, with the settings that AWS gives for the VPN connection.",
+    "ex": "The customer gateway names `198.51.100.7`, the outside address of the office firewall. If the firewall sits behind NAT, it names the address of the NAT device.",
+    "vs": "The virtual private gateway or the transit gateway is the AWS end of the tunnels. The customer gateway stands for the office end.",
+    "test": "Both tunnels stay down after the setup: by default the device in the office must start them, by sending traffic. Ask for the device type and its VPN log.",
+    "see": [
+      "ipsec-vpn",
+      "virtual-private-gateway",
+      "bgp"
+    ],
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-interview:customer-gateway"
+    ]
+  },
+  {
+    "id": "endpoint-private-dns",
+    "term": "Private DNS (interface endpoint)",
+    "topic": "netdeep",
+    "local": true,
+    "match": [
+      "private DNS",
+      "private DNS name"
+    ],
+    "short": "A setting of an interface endpoint: the normal name of the AWS service then leads to the endpoint's private addresses inside the VPC.",
+    "more": "AWS makes a hidden private hosted zone for it, so code that calls the normal name needs no change. It works only when both DNS settings of the VPC are on: DNS support and DNS hostnames.",
+    "ex": "With private DNS on, `dig +short sqs.us-east-1.amazonaws.com` inside the VPC prints `10.0.3.45`, the endpoint. Outside the VPC the same name gives a public address.",
+    "vs": "A gateway endpoint for S3 or DynamoDB changes routes, not DNS.",
+    "test": "Somebody made an endpoint for API Gateway with private DNS on. Now public APIs fail from that VPC under their normal names, because those names lead to the endpoint.",
+    "see": [
+      "vpc-endpoint",
+      "privatelink",
+      "hosted-zone",
+      "vpc-resolver"
+    ],
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-interview:endpoint-private-dns"
+    ]
+  },
+  {
+    "id": "vpc-resolver",
+    "term": "Route 53 VPC Resolver",
+    "topic": "netdeep",
+    "match": [
+      "Route 53 VPC Resolver",
+      "Route 53 Resolver",
+      "VPC Resolver",
+      "Amazon DNS server",
+      "AmazonProvidedDNS"
+    ],
+    "short": "The DNS server that every VPC has, at `169.254.169.253` and at the VPC's base address plus two, such as `10.0.0.2`.",
+    "more": "It answers for the VPC's own names, for the private hosted zones linked to the VPC, and for public names. It was called Route 53 Resolver, and the VPC guide also calls it the Amazon DNS server. It answers only while the VPC setting DNS support is on, which is the default.",
+    "ex": "`dig @169.254.169.253 db.corp.internal` asks it directly, even if `/etc/resolv.conf` names another server.",
+    "vs": "A Resolver endpoint carries DNS queries between the VPC and an office network. The VPC Resolver itself answers only inside the VPC.",
+    "test": "Private names fail in a new VPC: DNS hostnames is off by default in a VPC that you create, and private hosted zones need both DNS settings on.",
+    "see": [
+      "dhcp-option-set",
+      "resolver-endpoint",
+      "hosted-zone",
+      "resolv-conf"
+    ],
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-interview:vpc-resolver"
+    ]
   }
 ]);

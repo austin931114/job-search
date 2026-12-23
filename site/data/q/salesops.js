@@ -653,12 +653,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "e": "In Salesforce every account record has an owner (OwnerId). \"Unowned\" usually means owned by someone who left, or by a placeholder or integration user. Ask which one the leader means, then filter on the owner's IsActive flag or the placeholder user.",
     "w": [
-      "OwnerId is required, so it is never blank.",
+      "Salesforce sets OwnerId to the current user when a record is inserted, so it is never blank.",
       "",
       "Contacts are unrelated to ownership.",
       "Opportunities are unrelated to account ownership."
     ],
-    "s": "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_account.htm",
+    "s": "https://developer.salesforce.com/docs/platform/object-reference/guide/sforce-api-objects-fequently-occurring-fields.html",
     "from": [
       "sales-ops-takehome:so-20"
     ]
@@ -692,7 +692,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "SOQL has no JOIN; use relationship fields such as Owner.Name.",
       "That is not SOQL syntax."
     ],
-    "s": "https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql_select_groupby.htm",
+    "s": "https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-select-groupby.html",
     "from": [
       "sales-ops-takehome:so-21"
     ]
@@ -787,12 +787,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "CMS defines the CCN as a 6-character text field. It can start with a zero and can contain a letter, and CMS warns that spreadsheet tools strip the leading zeros. Read every ID, ZIP code and phone as text so 015009 stays 015009.",
+    "e": "CMS defines the CCN as a 6-character text field. It can start with a zero and can contain a letter, and CMS warns that Excel removes leading zeros when it opens CSV files. Read every ID, ZIP code and phone as text so 015009 stays 015009.",
     "w": [
       "The CRM is not the problem: the IDs changed when the file was read.",
       "",
       "Fuzzy matching on an ID hides the real bug and invites false matches.",
-      "The CCN stays with the building when the owner changes, so it is a better key than the name."
+      "When a facility changes owner, its Medicare provider agreement normally passes to the new owner, so the CCN usually stays the same. That makes it a better key than the name."
     ],
     "s": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
     "from": [
@@ -821,7 +821,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Rules or prompts tuned on a set of examples look good on those same examples. A fair estimate comes from examples held back while building, for the same reason a model is judged on data it never trained on. With small samples, give the count and say the range is wide: 19 of 20 fits anything from about 76% to 99%.",
+    "e": "Rules or prompts tuned on a set of examples look good on those same examples. A fair estimate comes from examples held back while building, for the same reason a model is judged on data it never trained on. With small samples, give the count and say the range is wide: for 19 of 20, a 95% range (Wilson interval) runs from about 76% to 99%.",
     "w": [
       "Scoring on the notes you tuned on overstates accuracy.",
       "",
