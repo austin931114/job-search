@@ -37,7 +37,8 @@
       ],
       next: [
         { q: "\"Conversion from Proposal to won fell. What next?\"", a: "Split it by segment, seller, deal size and competitor, and check whether the stage's meaning changed." },
-        { q: "\"Can a deal skip a stage?\"", a: "Often yes. Then count it as having passed the skipped stage, or the rate of that stage looks too low." }
+        { q: "\"Can a deal skip a stage?\"", a: "Often yes. Then count it as having passed the skipped stage, or the rate of that stage looks too low." },
+        { q: "\"The stages were renamed in March. How do you compare this year with last?\"", a: "Map the old stages to the new ones in a table that sales agrees with, and recount last year with the map. Where no clean match exists, compare only the steps that stayed the same, and say so." }
       ],
       q: "\"Meetings booked are flat, but new revenue fell 20% this quarter. Where do you look?\"",
       a: "If meetings are flat, the loss is later in the funnel, so I'd follow the deals step by step. First I'd take the meetings from the last few quarters and check what share became opportunities, what share of those reached a proposal, and what share were won, each counted on the same group of deals. That shows which step changed. Then I'd check the other two parts of revenue: the number of wins and the average deal size. Revenue can fall with the same win rate if deals got smaller, for example because of more discounts or a shift to smaller customers. I'd also check timing: a longer sales cycle pushes wins into next quarter, which looks like a loss now. And I'd make sure the data didn't change, such as renamed stages or deals closed as lost in a cleanup. Then I'd split the step that changed by segment and seller, and recommend one fix for that step.",
@@ -74,7 +75,9 @@
         "Prepare one sentence on why a higher win rate can be bad news."
       ],
       next: [
-        { q: "\"Our win rate is 50%. Is that good?\"", a: "Compared with what? Last year, the same segment, the same starting stage. And check that the pipeline didn't shrink to only the easy deals." }
+        { q: "\"Our win rate is 50%. Is that good?\"", a: "Compared with what? Last year, the same segment, the same starting stage. And check that the pipeline didn't shrink to only the easy deals." },
+        { q: "\"Next quarter it drops to 40%. Where do you look?\"", a: "Split it by seller, region and deal size, to see whether the drop is in one place or everywhere. Check how many deals it rests on, and whether losses grew or wins fell." },
+        { q: "\"It's all in one region. What now?\"", a: "Look at that region's lost deals: the stage where they were lost, the loss reasons, and whether a seller left or a new competitor arrived. Talk to its manager before you report it." }
       ],
       q: "\"Your win rate went from 20% to 30%. Is that good news?\"",
       a: "Maybe, but I'd check three things before celebrating. First, did the definition change? If sellers now create opportunities later, only after a deal looks likely, the win rate goes up while nothing real improved. I'd check the number of new opportunities and the stage at which they enter. Second, did the mix change? If we stopped chasing large, hard deals, we win more often but earn less. So I'd look at the win rate by value next to the win rate by count, and at revenue. Third, how many deals is it based on? Thirty percent of 20 decided deals could easily be luck. If the definition and the mix are the same, the base is large enough, and revenue went up too, then yes, it's good news. And then I'd want to know what caused it, so we can do more of it.",

@@ -188,7 +188,9 @@
     r = r || role;
     var hash = '', at = page.indexOf('#');
     if (at >= 0) { hash = page.slice(at); page = page.slice(0, at); }
-    var q = new URLSearchParams(extra || '');
+    var q = new URLSearchParams(extra || ''), qa = page.indexOf('?');
+    // A query written in page, such as 'interview.html?guide=devops', joins the query, or the link gets two '?'.
+    if (qa >= 0) { new URLSearchParams(page.slice(qa + 1)).forEach(function (v, k) { if (!q.has(k)) q.set(k, v); }); page = page.slice(0, qa); }
     if (!q.has('role')) q.set('role', r);
     var qs = q.toString().replace(/%2C/g, ',');
     return page + (qs ? '?' + qs : '') + hash;

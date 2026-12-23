@@ -4391,7 +4391,7 @@ window.BEHAVIORAL = {
    "theme": "Your leadership style",
    "emp": [],
    "values": [],
-   "tip": "**More important.** Asked at QTS for data center work, where it came after 'Your favorite and least favorite kinds of project', and in other program manager reports as 'your management style'. Give two habits, each with one real example from work where the people did not report to you, then one thing you are still working on. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**More important.** Asked at QTS for data center work, and at The Home Depot. A second QTS report asked 'Your favorite and least favorite kinds of project', then 'your management style'. Give two habits, each with one real example from work where the people did not report to you, then one thing you are still working on. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
    "look": [
     "Two habits, each with one real example.",
     "Examples where the people did not report to you.",

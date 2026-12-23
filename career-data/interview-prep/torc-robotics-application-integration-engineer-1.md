@@ -25,7 +25,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: about 3 to 4 rounds over 3 to 6 weeks [inferred]. Candidate timelines for other roles ran from 4 weeks to 2 months; one software candidate waited a month for online assessments; one engineering candidate reported little or no feedback (as of 2026-12-23; [10] [26]) [candidate reports only]. Torc's 2019 tips: read its safety and trucking pages, and prepare questions (as of 2019-06-21; [4]).
+Typical: about 3 to 4 rounds over 3 to 6 weeks [inferred]. Candidate timelines for other roles ran from 4 weeks to 2 months; one software candidate waited a month for online assessments; one engineering candidate reported little or no feedback (as of 2026-12-23; [10] [26]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
