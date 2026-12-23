@@ -14,7 +14,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "batch vs streaming"
     ],
     "short": "Bounded data has an end and suits batch processing; unbounded data keeps arriving and needs streaming.",
-    "more": "In Flink a job is bounded if all its sources are bounded. Batch mode can only run bounded jobs, while streaming mode runs both. Batch is usually cheaper and simpler when the result is needed hourly or daily.",
+    "more": "In Flink a job is bounded if all its sources are bounded. Batch mode can only run bounded jobs, while streaming mode runs both. Streaming is Flink's default, so you choose BATCH, or AUTOMATIC, which picks from whether the sources are bounded. Batch is usually cheaper and simpler when the result is needed hourly or daily.",
     "ex": "A day of S3 logs is bounded. A Kafka topic of live clicks is unbounded.",
     "vs": "Micro-batch streaming (Spark default) runs small batch jobs on an unbounded source; it is still streaming because it never ends on its own.",
     "test": "Say when batch is the right answer: when the latency need is hours, a scheduled batch or Available-now run costs less than an always-on stream.",
@@ -51,7 +51,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Spark actions"
     ],
     "short": "Spark transformations only record a plan; work runs when an action needs a result.",
-    "more": "`filter`, `select`, `join`, and `withColumn` are transformations. `count`, `collect`, `show`, and `write` are actions. Each action runs a job over the whole plan, so without caching a second action recomputes from the source.",
+    "more": "`filter`, `select`, `join`, and `withColumn` are transformations. `count`, `collect`, `show`, and `write` are actions. Each action runs a job over the whole plan, so without caching a second action may recompute from the source. Spark keeps some shuffle output on its own, but persist what you reuse.",
     "ex": "`clean = df.filter(...)` reads nothing. `clean.count()` reads the files.",
     "vs": "Caching is also lazy: `cache()` only marks the data; the first action fills the cache.",
     "test": "Explain why a job read its source twice: two actions, no cache.",

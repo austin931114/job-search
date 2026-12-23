@@ -1,0 +1,142 @@
+# Interview Intel: Dune, Solutions Engineer
+
+**URL:** https://jobs.ashbyhq.com/dune/bdbaa819-db6e-46d7-9aab-cb2c824dacb5
+**Legitimacy:** High Confidence
+**Report:** [059](../reports/059-dune-2026-12-21.md)
+**Tracker:** #59, score 4.2/5, status Applied (as of 2026-12-23); applied 2026-12-22, in the "Top 10 tonight" batch the owner approved in chat
+**Researched:** 2026-12-23
+**Sources:** 0 Glassdoor reviews read in full and 2 read as search summaries; 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched); 0 other candidate reports; 8 employer pages and docs, the posting included, plus 1 old posting copy; 2 news; 2 local research files (2 candidate reports in all, 1 of them from 2025 or 2026)
+**Audiences covered:** hiring-manager, peer-tech, panel-mixed (no recruiter screen is reported at Dune)
+**Evidence strength:** Weak: no candidate report exists for any Dune go-to-market role; the only report with steps is a software engineer's from October 2024, seen as a search summary, so this card rests mostly on the posting.
+
+## The 15-minute version (More important)
+
+- The evidence is thin. No report exists for any Dune go-to-market role. The only Dune report with steps (software engineer, Oct 2024, search summary) describes four calls: an intro with the engineering lead, pair programming, system design, then the founders, with no recruiters at any point, over about three weeks ([12] [candidate reports only]). Every step below for this role is [inferred from JD].
+- What likely decides it [inferred from JD]: a hands-on exercise that matches the job, such as a DuneSQL query, a dashboard, a demo or a coverage statement for an institutional use case, or a mock call such as onboarding a bank to a BigQuery datashare or debugging a missing-data complaint (as of 2026-12-21; [1] [2]).
+- The one thing to practice: DuneSQL style. DuneSQL is a fork of Trino tuned for blockchain analytics; addresses and hashes are stored as varbinary (raw bytes, not text), and UINT256 and INT256 are supported [10]. Efficient queries filter on block_time or block_date, add a blockchain filter on cross-chain tables such as dex.trades, select only the needed columns, prefer curated tables over raw logs and traces, and LIMIT exploratory queries (docs read 2026-12-23; [11]). Practice from the docs and with the site's SQL subjects. Do not count on a free Dune account: the free plan became a 14-day trial on 2026-09-10, and later trials need a card [9]; any account would be one you create yourself.
+- Biggest gap: onchain data. Your CV has a crypto AI agent on real-time market data APIs, but no onchain tables such as transactions, logs or DEX trades (as of 2026-12-21; [2]). Honest answer: say so, then show what you have learned since applying: how a transaction, its logs and a token transfer relate, and what a DEX trade and a stablecoin transfer look like as rows [2].
+- "Why us" fact: after Dune let about a quarter of its staff go in May 2026, CEO Fredrik Haga said it is refocusing on core data products and a high-touch service for institutions, with AI tools such as Dune MCP at the center (as of 2026-05-14; [6]). The posting asks the SE to build AI tools that the whole GTM team uses [1].
+
+## Interview steps, in order (More important)
+
+Typical: not reported for this role. The one Dune report with steps took about three weeks (software engineer, Oct 2024; [12] [candidate reports only]). A January 2026 report, role not shown, says only: applied online, negative experience, no offer ([13] [candidate reports only]). Dune's Ashby board and careers page describe no process (as of 2026-12-23; [3] [4]). The application had a required question on blockchain data (applied 2026-12-22; [2]).
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Recruiter screen | Not reported; the 2024 engineering candidate met no recruiters or HR at any point | Not reported | Not reported | [12] candidate report |
+| 2 | Intro call [inferred from JD] | A video call; length not reported | The Solutions Engineering Lead, the stated manager | Agency, communication, why Dune | [1] |
+| 3 | Online test | Not reported | Not reported | Not reported | none found |
+| 4 | Practical exercise [inferred from JD] | A DuneSQL query, a dashboard, a demo, a coverage statement, or a mock customer call | Likely the SE Lead or senior SEs | SQL, Python, APIs, onchain data, clear explanation | [1] [2]; the 2024 engineering loop used pair programming and system design [12] |
+| 5 | Take-home | Not reported | Not reported | Not reported | none found |
+| 6 | Talks with the team [inferred from JD] | Not reported | Account Executives, Customer Success, Engineering or Product | Working across groups | [1] |
+| 7 | Founder call | Not reported for this role; the 2024 engineering loop ended with the founders | A founder | Why onchain finance; ambition | [12] candidate report |
+
+- The 2024 engineering report also mentions a question on CRUD APIs ([12] [candidate reports only]).
+- Likely steps for this role [inferred from JD]: (1) a call with the Solutions Engineering Lead; (2) a practical exercise that matches the job; (3) talks with Account Executives, Customer Success, Engineering or Product, the groups the role works with; (4) a final with a founder, as in the 2024 report.
+
+## What each round tests, and how to prepare (More important)
+
+### Intro call with the Solutions Engineering Lead (More important)
+- What the posting asks for (as of 2026-12-21; [1]): agency, owning a problem to the end without being asked; clear writing and calls with engineers and business people; working SQL, Python and APIs; blockchain data (transactions, logs, tokens, DEXs, stablecoins) or proof you learn it fast; fluent use of AI tools such as Claude, Cursor or Amp. Nice to have: cloud warehouses, dbt or pipelines, and work with financial institutions.
+- Likely questions [inferred from JD]: a problem you drove to the end without being asked; how you use AI tools and check what they produce; how you would learn onchain data in your first weeks.
+- A strong answer: the Aden solution engineer work (a backend API and data pipelines), Spark ETL from OAuth REST APIs, and the crypto market data agent, each told with what you built and how you checked it (as of 2026-12-21; [2]).
+
+### Practical exercise (More important)
+- The format is unknown. Plausible tasks [inferred from JD]: a DuneSQL query or dashboard on stablecoin volume or DEX trades; a coverage statement for a bank's use case; a mock call that onboards a bank to a BigQuery datashare, or debugs a missing-data complaint [1] [2]. The evaluation suggests writing one Dune query on stablecoin volume to show [2].
+- Delivery facts to use: customers get data through the API, datashares (Dune's tables delivered into Snowflake, BigQuery, Databricks or S3) and data feeds (as of 2026-12-21; [1]); the Databricks datashare uses Delta Sharing and refreshes every five minutes by default (as of Oct 2026; [9]); the dbt connector runs customers' dbt projects on Dune's warehouse (as of 2025-11-19; [8]).
+- More DuneSQL advice from the docs: put time filters in join conditions, use CTEs, avoid large sorts, use materialized views and incremental queries, and check EXPLAIN ANALYZE for full scans (read 2026-12-23; [11]). Query views and materialized views exist [10].
+- A strong answer [inferred from JD]: say your plan, filter on time first, use a curated table, check the result against a second source, and end with what you would tell the customer.
+
+### Talks with Account Executives, Customer Success, Engineering and Product (Less important)
+- Likely topics [inferred from JD]: how you split a deal with an Account Executive, how you close the loop on a data issue with Engineering, and how you bring feedback to Product as clear, prioritized themes (as of 2026-12-21; [1]).
+- An earlier Dune solutions role (Solutions Architect, Sim IDX, removed 2025-07-21) listed technical discovery calls, quick prototypes, security and architecture reviews with customer engineers, and tracking engagements in HubSpot [14].
+
+### Founder call (Less important)
+- In the 2024 engineering loop, the last call was with the founders ([12] [candidate reports only]). Prepare a short "why onchain finance" answer tied to the institutional customers: banks, asset managers, regulators and government agencies (as of 2026-12-21; [1]).
+
+### Recruiter screen, online test and take-home (Can skip)
+- None is reported at Dune. If a recruiter does call, ask which rounds come next and what the exercise is.
+
+## Values and the behavioral round (Less important)
+
+- Four values on the careers page: Create Customer Magic; Change The Game; One Team, One Dream; Sense of Urgency (as of 2026-12-23; [4]).
+- The posting adds being ambitious while staying humble and lighthearted, and asks for someone who drives problems to the end (as of 2026-12-21; [1]).
+- No scoring method is published (as of 2026-12-23; [4]). Stories to have ready [inferred from JD]:
+  - Create Customer Magic, rescuing a customer's data problem: "[Data Accuracy] Lost rows in the Proptimal extraction pipeline".
+  - Sense of Urgency, automating your own repetitive work: "[Automation] Validation automation at Stampin' Up!".
+  - One Team, One Dream, helping people outside your own team: "[Community] Guiding the Aden/Hive open-source project".
+  - Learning a new domain fast (blockchain data): no story-bank entry is written for this yet; the crypto market data agent in your CV is the nearest true example.
+
+## Company facts (Less important)
+
+- More important: what it sells, and to whom. Dune's mission is to make onchain finance observable. It delivers structured datasets (stablecoins, real-world assets, tokens, lending, trading) from 130+ chains to 1,000+ organizations, including Visa, WisdomTree, FINRA, the IMF, Bloomberg, Standard Chartered, Coinbase, Forbes and the Financial Times (as of 2026-12-21; [1]). Products: the analytics app, datashare, market data feeds, AI agents, the dbt connector, APIs and connectors (as of 2026-12-23; [5]), and the Sim API for real-time multichain wallet and DeFi data across 60+ chains (as of 2025-11-19; [8]).
+- More important: size and ownership. Founded in 2018 in Oslo by Fredrik Haga (now CEO) and a co-founder, Mats; 50+ employees; $80 million raised; a Series B in 2022 at a $1 billion valuation, when Dune had 16 employees (as of 2026-12-23; [5] [6]). The posting says about 50 people and a Series B in February 2022 led by Coatue and Union Square Ventures [1]; The Block put that round at $69.42 million [6].
+- More important: the team. Solutions Engineering is the technical bridge between customers and Dune data: it wins the technical decision before signature, owns the technical relationship, gets customers to production, grows accounts and brings feedback to Product. Its customers are banks, asset managers, trading firms, regulators, government agencies, exchanges, DeFi protocols and data providers. The SE reports to the Solutions Engineering Lead, works with Account Executives, Customer Success, Engineering and Product, and sits in a GTM team that calls itself AI first (as of 2026-12-21; [1]).
+- News: DuneCon25 (2025-11-19) brought the dbt connector, a datashare expansion, Analytics API updates and the Sim API, with over 1 million users [8]. On 2026-05-14 Dune let about a quarter of its staff go; the CEO said it stays well capitalized [6]. On 2026-10-22 Market Data Feeds launched: spot trades from 200+ onchain venues on 12 networks about one second after execution, plus perpetuals from Hyperliquid and Lighter, for hedge funds, asset managers, market makers and brokers; Haga put onchain trading at about a quarter of spot crypto volume [7].
+- Changelog highlights (read 2026-12-23; [9]): credit-based pricing for self-serve plans and Dune MCP (Feb 2026); the Dune CLI and agent skills, and stablecoin research with Visa (Mar 2026); a prediction markets dataset (May 2026); real-world assets and Hyperliquid data (Jul 2026); a Markets hub and SOC 2 Type II (Nov 2026); Dune Agent, which writes and runs DuneSQL and charts the answer, and Dune Agent for Slack (Dec 2026).
+- Named users of the delivery products: RWA.xyz (Databricks), BitGo and Artemis (datashare), Farcaster (Sim API) (as of 2025-11-19; [8]).
+- Trials: the free plan became a 14-day trial on 2026-09-10, then view-only; from Oct 2026 trials start with a chosen plan and a card, and skipping the card gives view-only access; the Nov 2026 entry mentions 7-day trials with a card hold (as summarized by the research fetch, so confirm on the page; [9]). The evaluation's advice to practice in the free query editor is out of date [2].
+- Hiring and pay: the Ashby board listed three jobs on 2026-12-23: Head of Product (published 2026-10-19), Demand Gen Associate and this Solutions Engineer role (both 2026-12-21) [3]. Pay is not posted; the posting says salary and equity are in the top 25% of companies in the space (as of 2026-12-21; [1]).
+
+## Five questions to ask (More important)
+
+1. After the May 2026 refocus on institutions and high-touch service, how does the SE team split its time between new deals and existing accounts? [the refocus [6]; the two halves of the job in the posting [1]]
+2. Market Data Feeds launched in October 2026. How does a feeds trial differ from a datashare trial, and what proves success? [the launch [7]; trials in the changelog [9]]
+3. When a bank onboards to a Snowflake or BigQuery datashare, what breaks first: access, freshness or coverage? [the delivery channels [1]; the Databricks refresh default [9]]
+4. Which AI tools has the GTM team built on Dune MCP or the CLI, and what should a new SE build first? [the AI-first GTM team [1]; the MCP and CLI launches [9]]
+5. How are coverage statements produced and checked before they reach a regulator or a bank? [coverage statements in the duties [1]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job=solutions)
+
+In order of importance:
+- More important: [SQL](../../site/subject.html?id=sql) `sql`: joins, groupings and window functions you can trust; DuneSQL is Trino SQL.
+- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: why a query is slow or costly in Snowflake or BigQuery, where datashares land; the same thinking as Dune's partition filters.
+- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the API is one of the three delivery channels.
+- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: getting customers from contract to production is half the job.
+- More important: [Data quality](../../site/subject.html?id=quality) `quality`: missing-data complaints and freshness checks.
+- More important: [The mock demo](../../site/subject.html?id=demo) `demo`: queries, dashboards and demos that prove a use case.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: fluent AI tool use is a must-have, and the GTM team is AI first.
+- More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when a customer's figure differs from Dune's.
+- Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: trials and POCs with senior SEs and Account Executives.
+- Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the first call with an institution.
+- Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: Dune Agent writes DuneSQL, and you will check AI-written SQL.
+- Less important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: delivery issues to investigate with Engineering.
+- Less important: [dbt](../../site/subject.html?id=dbt) `dbt`: a nice-to-have, and Dune has a dbt connector.
+- Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: if the exercise is hands-on Python.
+- Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: clear writing is a must-have, and the job includes long-form guides.
+- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the founder call.
+- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the only Dune report used pair programming, not puzzles.
+
+Missing from the site:
+- Onchain data basics: how a blockchain transaction, its event logs and traces, token transfers, DEX trades and stablecoin transfers appear as table rows. No site file mentions blockchain, onchain data, Ethereum or stablecoins.
+- DuneSQL as a dialect: Trino SQL with addresses and hashes as varbinary, UINT256 and INT256 types, and block_time or block_date filters on curated tables such as dex.trades. Trino appears on the site only as an engine name in two term entries, and varbinary nowhere.
+- Data delivery by warehouse share: how a customer receives data as a Snowflake, BigQuery or Databricks share (Delta Sharing) or in S3, and what to check when a share is stale or missing rows. No subject mentions data shares.
+
+## Gaps and how to answer them (Less important)
+
+From the evaluation report (as of 2026-12-21; [2]):
+- Blockchain data (required, partial): "My crypto work is an AI agent on real-time market data APIs, with an MCP server and RAG. I have not worked with onchain tables yet; here is what I have learned so far." Your application answer already called your blockchain data experience limited and pointed to the crypto agent, so keep the same line.
+- Cloud data warehouses, dbt and pipelines (nice to have, partial): BigQuery, Azure Synapse and Spark ETL are in your CV; Snowflake, Databricks and dbt are not. Say so.
+- Financial institutions (nice to have, missing): Proptimal is real estate finance software, not a bank or a fund; say that plainly.
+- Location and travel: the posting prefers NYC or London and has quarterly offsites (as of 2026-12-21; [1]). Ask whether the city preference matters for a remote US East hire.
+- Pay is not posted: ask for the range early.
+
+## Sources (Can skip)
+
+1. Dune, "Solutions Engineer" (Ashby job bdbaa819-db6e-46d7-9aab-cb2c824dacb5), https://jobs.ashbyhq.com/dune/bdbaa819-db6e-46d7-9aab-cb2c824dacb5, published 2026-12-21, read 2026-12-21; saved copy `career-data/jds/059-2026-12-21_dune_solutions-engineer.md`. employer page
+2. Evaluation report 059, `career-data/reports/059-dune-2026-12-21.md`, 2026-12-21 (status line updated 2026-12-22). local file
+3. Ashby public job board API, Dune, https://api.ashbyhq.com/posting-api/job-board/dune, read 2026-12-23. employer page
+4. Dune, careers and values, https://dune.com/careers, read 2026-12-23. employer page
+5. Dune, "About", https://dune.com/about, read 2026-12-23. employer page
+6. The Block, "Crypto data firm Dune cuts 25% of staff citing AI efficiencies", https://www.theblock.co/post/401322/crypto-data-firm-dune-cuts-25-of-staff-citing-ai-efficiencies, published 2026-05-14, read 2026-12-23. news
+7. The Block, "Dune launches onchain trading data feeds as tokenized markets expand", https://theblock.co/news/business/2026-10-22-dune-onchain-trading-data-feeds-421889, published 2026-10-22, read 2026-12-23. news
+8. Dune blog, "DuneCon25: becoming the onchain data platform", https://dune.com/blog/dunecon25-becoming-the-onchain-data-platform, published 2025-11-19, read 2026-12-23. employer page
+9. Dune docs, changelog, https://dune.com/docs/changelog, entries Nov 2025 to Dec 2026, read 2026-12-23. docs (employer page)
+10. Dune docs, query engine overview (DuneSQL), https://dune.com/docs/query-engine/overview, no date shown, read 2026-12-23. docs (employer page)
+11. Dune docs, writing efficient queries, https://dune.com/docs/query-engine/writing-efficient-queries, no date shown, read 2026-12-23. docs (employer page)
+12. Glassdoor, Dune Analytics software engineer review (Oct 2024), https://www.glassdoor.com/Interview/Dune-Analytics-Interview-E6746061-RVW92252915.htm, seen as a search summary 2026-12-23. candidate report (search summary)
+13. Glassdoor, Dune Analytics review (Jan 2026; the summary did not show which of these two URLs holds it), https://www.glassdoor.co.nz/Interview/Dune-Analytics-Interview-E6746061-RVW103124789.htm and https://fr.glassdoor.ch/Entretien/Dune-Analytics-Entretien-E6746061-RVW103966990.htm, seen 2026-12-23. candidate report (search summary)
+14. Built In, Dune "Solutions Architect (SIM IDX)" posting, removed 2025-07-21, https://builtin.com/job/sales-solutions-engineer-crypto/6201210, read 2026-12-23. old posting copy
+15. Research notes for this card, `research_notes/Employer interview cards Acquia to ELLKAY/group-6-coresite-dataiku-dune-ecrs-ellkay.md`, 2026-12-23. local file

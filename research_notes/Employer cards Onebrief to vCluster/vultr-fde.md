@@ -147,8 +147,8 @@ Ask about the shift, the accounts, what you may do alone, the GPU and fabric mix
 Use the support round guide, not the forward deployed one: this job is 24/7 infrastructure support. Study hardware faults, Linux, Kubernetes node handling, networking and incident work. GPU fleet operations and GPU fabrics are not on the site.
 
 ### Cited Findings
-- The site's forward deployed guide is built on software FDE loops: coding rounds, puzzles at some employers, vague problems and take-homes (`site/data/interview/se-topics-2.js`, lines 58 to 103 and 425 to 440). This job's duties match support and operations work (sections 2 and 4).
-- A search of `site/data/` on 2026-12-23 found no mention of nvidia-smi, DCGM, InfiniBand, RDMA, NVLink or PXE, and "XID" only as a database term. Slurm appears only in a site list. IPMI, BMC, ECC and Redfish appear in the hardware and diagnosis topics; cordon in the Kubernetes topics; BGP and VLAN in the AWS hybrid networking topic; GPUs only in passing (a Kubernetes taint example, lspci, GPU drivers on EC2).
+- The site's forward deployed guide is built on software FDE loops: practical coding on messy data, puzzles at some employers, and vague problems or cases (`site/data/interview/se-topics-2.js`, the topics around lines 56 to 104 and 423 to 441). This job's duties match support and operations work (sections 2 and 4).
+- A search of `site/data/` on 2026-12-23 found no mention of nvidia-smi, DCGM, InfiniBand, RDMA, NVLink or PXE. "XID" appears only as a PostgreSQL field and inside the word "oxide". Slurm appears only in a list of sites. IPMI, BMC, ECC and Redfish appear in the hardware and diagnosis topics; cordon in the Kubernetes topics; BGP in the support networking guide and the AWS hybrid networking topic; VLAN in two networking files. GPUs appear only in passing: a Kubernetes case where a GPU job stays Pending because of a taint (`devops#cs-gpu`), lspci, and GPU drivers on EC2.
 - Evidence for the one Can skip tag: the January 2026 Vultr report says the technical part had no puzzles, and the posting asks for scripting, not algorithms [candidate reports only] (section 1).
 
 ### Inferences
@@ -157,9 +157,9 @@ More important, in this order:
 2. `hw-diag` (Find a hardware fault): GPU node faults, RMAs, one change at a time.
 3. `hw` (Server hardware, drives and RAID): BMC and IPMI, ECC memory, parts you can swap.
 4. `method` (How to search for a fault, out loud): "quickly and methodically".
-5. `k8s` and `k8s-bad` (Kubernetes): cordon and drain, GPU nodes; Kubernetes for AI workloads is a plus.
-6. `linux-short`, `load`, `linux-logs` and `linux-net` (Linux): "Strong Linux troubleshooting".
-7. `net-short`, `tcp`, `ip` and `net-tools` (Networking): TCP/IP fundamentals.
+5. `k8s` and `k8s-bad` (Kubernetes: how it works; the four bad states): cordon and drain, and the case of a GPU job that stays Pending; Kubernetes for AI workloads is a plus.
+6. `linux-short`, `load`, `linux-logs` and `linux-net` (Linux in short; CPU, memory and load; Logs and scheduled jobs; Networking on a Linux server): "Strong Linux troubleshooting".
+7. `net-short`, `tcp`, `ip` and `net-tools` (Networking in short; TCP, UDP and ports; Layers, IP addresses and subnet math; Network commands): TCP/IP fundamentals.
 8. `hybrid` (Connected networks: peering, VPN, Direct Connect): the site's only BGP and VLAN material.
 9. `incident` and `postmortem` (Lead an incident; After the incident): incident bridges and root-cause reports.
 10. `reply` (First reply, updates and handover): the 5-minute response and shift handoffs.
@@ -168,7 +168,7 @@ More important, in this order:
 13. `patterns` (It stops halfway, fails sometimes, or works only here): intermittent link flaps and slow nodes.
 
 Less important:
-- `writing` (written updates in channels), `angry` (strategic customers under pressure), `roleplay`, `dc-basics` and `hw-safety` (working with on-site staff), `stories`, `project`, `why` (why shift work, why Vultr), `recruiter` (shift fit), `questions`, `offer`, `ready`, `risk`, `rounds-fde` (only for the title; its content does not fit this job).
+- `writing` (Written answers and ticket exercises: updates in channels), `angry` (Angry customers, and saying no), `roleplay` (The interviewer plays the customer), `dc-basics` and `hw-safety` (working with on-site staff), `stories`, `project`, `why` (why shift work, why Vultr), `recruiter` (shift fit), `questions`, `offer`, `ready` (Find risks before they hurt: proactive detection), `rounds-fde` (only for the title; its content does not fit this job).
 
 Can skip, with evidence:
 - `code-puzzle`: the January 2026 Vultr report says the technical part had no puzzles, and the posting asks for scripting, not algorithms [candidate reports only]. The evidence is one report that does not name its role, so keep `scripts`.
@@ -186,7 +186,7 @@ Not on the site yet: GPU server operations (nvidia-smi and rocm-smi output, DCGM
 The skill gap on GPU, BMC and fabrics is the main risk, then the shift pattern. No clearance or citizenship wording appears.
 
 ### Cited Findings
-- Missing or partial: GPU server operations (HGX/DGX, nvidia-smi, DCGM), BMC/IPMI and bare metal, networking (VLANs, BGP, InfiniBand/RDMA); strong: customer support, Python and Bash, Kubernetes (report 100, section B).
+- Missing: GPU server operations (HGX/DGX, Instinct, nvidia-smi, DCGM) and networking (VLANs, BGP, InfiniBand/RDMA). Partial: BMC/IPMI and bare metal. Strong: supporting customers directly, written communication in real-time channels, Python and Bash, Kubernetes (report 100, section B).
 - Shifts: fixed 5 × 8-hour shifts with rotating weekends, possibly overnight US hours; the tracker notes "fixed 24/7 shifts incl. weekends (owner OK)" (posting; tracker row 100).
 - Several Vultr applications at once (#26, #100, and #190 if sent) (tracker).
 - Pay: the top of the range fell from $160,000 to $150,000 between 2026-12-22 and 2026-12-23 (JD file; Ashby feed).

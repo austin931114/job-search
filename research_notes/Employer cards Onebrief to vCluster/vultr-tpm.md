@@ -74,7 +74,7 @@ No questions from a Vultr interview are on record. The likely questions below co
 - Likely follow-up chain for the density-change question [inferred from JD, not reported]: which designs must be redone; who must agree; what it does to procurement lead times and the construction date; how you record the change.
 
 ### Inferences
-- Report 026 recommends a one-page "design intake and tracking plan" as a case study to bring: an intake form (source, contract reference, MW, rack density, due date), priority rules, an allocation table by specialty, a weekly status note and a dashboard of active builds and blockers (report 026, section F).
+- Report 026 recommends a one-page "design intake and tracking plan" as a case study to bring: an intake form (source, customer contract reference, MW, rack density, due date), priority rules, an architect allocation table by specialty (electrical, mechanical, network), a weekly status note to Construction and Procurement, and a dashboard of active builds and blockers (report 026, section F).
 
 ### Gaps
 - Follow-up depth: no reports either way.
@@ -89,7 +89,7 @@ The role sits in Infrastructure Program Management, works "alongside the Directo
 - Infrastructure Program Management had 3 listed jobs on 2026-12-23: this one, the Sr. TPM for Data Center & Network Delivery and the Manager, TPM, Data Center Delivery. Data center site roles were open in nine US states plus Chennai, India, and Construction & Delivery had 3 listed jobs (same feed; see `vultr-fde.md`, section 6).
 
 ### Inferences
-- Reporting line is not stated. Report 026 suggests asking whether the role reports to the Director (report 026, section "questions").
+- Reporting line is not stated. Report 026 suggests asking whether the role reports to the Director (report 026, "Verification priorities").
 
 ### Gaps
 - Reporting line and team size: not found.
@@ -131,7 +131,7 @@ A privately held cloud and GPU provider founded by David Aninowsky, valued at $3
 Ask about the intake sources, the architect pool, the tools, the handoff to delivery, and the day-one domain bar.
 
 ### Cited Findings
-- Facts behind them: sections 2 and 4; report 026's own questions ("Ask how much data center design knowledge is expected on day one").
+- Facts behind them: sections 2 and 4; report 026's "Verification priorities" ("Ask how much data center design knowledge is expected on day one.").
 
 ### Inferences
 1. "Where do design requirements come from today, customer contracts, site deals or internal plans, and how many active designs does the team carry?"
@@ -167,7 +167,7 @@ More important, in this order:
 11. `rounds-dc` (Data center interviews): how data center employers hire.
 
 Less important:
-- `vendors` and `dc-supply` (Procurement and lead times), `hw` (what is in a server BOM), `changes`, `delay`, `capex`, `dash` (trackers and dashboards), `excel`, `vague`, `leader` (a director or senior leader round), `why`, `recruiter`, `questions`, `offer`, `p6` (Vultr's delivery TPMs name Smartsheet and Jira Plans, not P6).
+- `vendors` (Vendors, contracts and buying) and `dc-supply` (Lead times, stock and freight): Procurement is one of the audiences; `hw` (what is in a server BOM); `changes` (Change orders and cost reports); `delay` (Delays and recovery schedules); `capex`; `dash` (Improve a dashboard); `excel`; `vague` (Break down a vague problem); `leader` (The talk with a founder or a senior leader); `why`; `recruiter`; `questions`; `offer`; `p6` (Primavera P6 schedules: Vultr's delivery TPMs name Smartsheet and Jira Plans, not P6).
 
 Can skip, with evidence:
 - `code-puzzle`: the January 2026 Vultr report had no puzzles and the posting asks for no coding [candidate reports only].
