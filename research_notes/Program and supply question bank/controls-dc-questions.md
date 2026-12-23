@@ -2,7 +2,7 @@
 
 How to read this file. Each question has an id. C ids are candidate reports, R ids are recruiter guides or vendor lists, and O ids are older reports that do not count toward the 70. "Snippet" means the text came from a search result snippet or the search tool's summary of it, not from a page I could open. Glassdoor (every country mirror), Indeed, AmbitionBox and NodeFlair refused automated reads (HTTP 403 or a rate-limited safety check). The search tool refuses Reddit. The coordinator ruled out the built-in browser. So every Glassdoor row is a snippet. "Mapping not shown" means the snippet named the question but did not show which page in a set of results held it. In that case the URL given is the most likely page in the set, not a confirmed one. No candidate, recruiter or interviewer names are recorded. No test item text is recorded.
 
-Counts in one line. 97 distinct candidate-reported questions (C01 to C98, with C69 to C71 brought over from the earlier topic check). 24 of them have a 2024 to 2026 date shown. 73 are undated Glassdoor items whose year I could not check. Add 37 recruiter or vendor questions, mostly dated 2026, and 16 older items that are listed but not counted. The 70 target is met only if undated candidate reports are counted. Counting only rows with a date shown, the bank has 24 candidate questions plus 30 dated recruiter questions.
+Counts in one line. 98 distinct candidate-reported questions (C01 to C98, with C69 to C71 brought over from the earlier topic check). 24 of them have a 2024 to 2026 date shown. 74 are undated Glassdoor items whose year I could not check. Add 37 recruiter or vendor questions, mostly dated 2026, and 16 older items that are listed but not counted. The 70 target is met only if undated candidate reports are counted. Counting only rows with a date shown, the bank has 24 candidate questions plus 30 dated recruiter questions.
 
 ## 1. What technical questions are asked, question by question
 
@@ -116,7 +116,7 @@ Columns follow the brief. "Kind" is technical, situational, behavioral, practica
 | C97 | What are the benefits of different data center cooling designs? Questions on heat exchangers and Bernoulli's equation. | technical | not shown | Amazon | not shown | not shown | [Glassdoor, mapping not shown](https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW84616674.htm) | candidate review, snippet |
 | C98 | A rack power sizing question. | technical | Technical Program Manager | not shown | not shown | not shown | [Glassdoor page](https://static.glassdoor.fr/Interview/technical-program-manager-interview-questions-SRCH_KO0,25_IP45.htm) | question page, snippet (first seen in the earlier check) |
 
-C ids run to C98. There is no gap in the numbering, and each row is one distinct question, so the candidate total is 98. I recount it in section 5. The count of 97 in the header was written before C98 was added, so 98 is correct.
+C ids run from C01 to C98 with no gaps, and each row is one distinct question, so the candidate total is 98 (recounted in section 5c).
 
 #### 1b. Recruiter guides and vendor lists (counted, tagged "vendor list"; weaker evidence than candidate reports)
 
@@ -356,15 +356,15 @@ Recruiter and vendor guides, written as explicit follow-ups:
 
 | Source type | Questions | Notes |
 |---|---|---|
-| Candidate review on Glassdoor, single review page, snippet | 44 (C01 to C05, C09, C10, C34 to C42, C47, C48, C72 to C94, C97) | 22 of these have a 2024 to 2026 date shown |
-| Candidate report on a Glassdoor question listing page, snippet | 54 (C06 to C08, C11 to C33, C43 to C46, C49 to C71 except C47 and C48, C95, C96, C98) | 2 dated (C39 shares a row with dated reviews; C95 dated Sep 2025); the rest undated |
+| Candidate review on Glassdoor, single review page, snippet | 42 (C01 to C05, C09, C10, C34 to C42, C47, C48, C72 to C94, C97) | 23 of these have a 2024 to 2026 date shown |
+| Candidate report on a Glassdoor question listing page, snippet | 56 (C06 to C08, C11 to C33, C43 to C46, C49 to C71, C95, C96, C98) | 1 dated (C95, Sep 2025); the rest undated. C03 and C39 also cite a question page as a second report |
 | Recruiter guide (iRecruit, 2026) | 30 (R01 to R30) | all dated 2026 |
 | Vendor list (Ten Six) | 7 (R31 to R37) | undated, page copyright 2026 |
 | Forum (Blind, Planning Planet), older or undated | 5 (O07 to O10, O16), not counted | Blind threads read in full; Planning Planet from snippets |
 | Older Glassdoor reviews | 11 (O01 to O06, O11 to O15), not counted | before 2024 |
 | Excluded | 0 | LockedIn AI pages call themselves "AI-generated practice snapshot, not a verified candidate account" ([LockedIn AI](https://www.lockedinai.com/company-details/DLR/a859430b-bc79-441a-976f-d1ccaf23ed90)), so their Digital Realty capacity design questions are left out. A PracHub page on a Microsoft rack-sizing design prompt is not cited because its address quotes the prompt. Dataford and DCGeeks are used only for process notes, if at all. |
 
-The two candidate types add up to 98: 44 single-review rows and 54 question-page rows. The 24 dated candidate rows are C01 to C05, C35 to C42, C47, C72, C75, C76, C78, C82, C86, C88, C93, C94 and C95.
+The two candidate types add up to 98: 42 single-review rows and 56 question-page rows. The 24 dated candidate rows are C01 to C05, C35 to C42, C47, C72, C75, C76, C78, C82, C86, C88, C93, C94 and C95.
 
 ### Inferences
 - With undated items counted, the bank holds 98 candidate questions and 37 recruiter or vendor questions, well above 70. With only dated items counted, it holds 24 candidate questions plus 30 dated recruiter questions (54). Undated candidate rows should carry a lower weight when the site scores questions.
