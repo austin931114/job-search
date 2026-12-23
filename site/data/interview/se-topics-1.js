@@ -22,8 +22,8 @@
       table: {
         head: ["Round", "In 22 jobs", "Usual length", "What it decides"],
         rows: [
-          ["Recruiter call", "Nearly all", "30 minutes [[gl_loop dbx_pdf]]", "Pay, place, dates, and whether you know the company"],
-          ["Hiring manager", "Nearly all", "30 to 60 minutes [[gl_hm dbx_pdf]]", "Your past work, and why you want this job"],
+          ["Recruiter call", "15", "30 minutes [[gl_loop dbx_pdf]]", "Pay, place, dates, and whether you know the company"],
+          ["Hiring manager", "13", "30 to 60 minutes. GitLab and Databricks print an hour, Mistral 30 minutes [[gl_hm dbx_pdf mistral]]", "Your past work, and why you want this job"],
           ["Technical: a talk, a design or live code", "A design in 6, code in 3", "45 to 90 minutes", "What you know, and how clearly you explain it"],
           ["A case, or work at home", "10", "It varies, so ask", "How you get from a problem to a plan"],
           ["Demo or presentation", "15", "GitLab: 60 to 90 minutes. Databricks: one hour, after two or three interviews of one hour [[gl_panel gl_loop dbx_pdf]]", "How you deal with a customer"],
@@ -32,7 +32,7 @@
         ]
       },
       more: [
-        "**The second column** counts 22 jobs whose employers print the steps in a posting or a guide. Most of these companies are small. [[tally]] Many write only \"technical interview\", so ask what it is.",
+        "**The second column** counts 22 jobs whose employers print the steps in a posting or a guide. Most of these companies are small. [[tally]] Many write only \"technical interview\", so ask what it is. Of the 22, 12 name a recruiter or a talent team and 3 more start with an intro call. 11 name a manager and 2 more a head of team or a vice president. At several small companies a founder takes the first call. [[tally]]",
         "**Databricks prints its steps in more than 60 postings:** recruiter, hiring manager, design and architecture, live coding, then a presentation where you build, demo and pitch. [[tally dbx_post]]",
         "**The lists differ.** GrowthBook wants a demo of any technical product, and no algorithm puzzles. [[growthbook]] Deepgram asks for a live demo and the architecture of a technical win from your past. [[deepgram]] Fivetran ends with a mock demo, for an architect who looks after customers once they have bought. [[fivetran]] Backblaze has four conversations, asks about a proof of concept that you ran, and names no demo at all. [[backblaze]]",
         "**Why this tag.** Employers print these steps themselves. In a survey of 103 pre-sales managers, mostly from late 2022, about 95% used a hiring manager interview, 89% a senior leader, 82% a panel and 81% a demo. [[survey]] The panel and the demo can be one meeting.",
@@ -165,7 +165,7 @@
       title: "The hiring manager, and your past work",
       terms: ["trade-off", "starting-value", "technical-win"],
       see: "design#t-ownproject support#t-y-resume bi#t-walkthrough",
-      what: "You spend 30 to 60 minutes with your future manager. Expect questions about why you want this job, what you did before, and how you handled real situations. [[gl_hm]] Some managers go deep into one project, until they reach the end of what you did yourself.",
+      what: "You spend 30 to 60 minutes with your future manager. GitLab and Databricks print an hour, and Mistral 30 minutes. [[gl_hm dbx_pdf mistral]] Expect questions about why you want this job, what you did before, and how you handled real situations. [[gl_hm]] Some managers go deep into one project, until they reach the end of what you did yourself.",
       table: {
         head: ["Level", "They ask", "Have ready"],
         rows: [
@@ -268,7 +268,7 @@
       },
       more: ["**Why this tag.** AWS says that its interviews focus on these questions, and that brain teasers are not used. [[aws_hire]] A former AWS solutions architect counts three behavioral rounds out of five. [[raj]] A Cresta recruiter says that this round decides more forward deployed offers than people expect. [[cresta]]",
         "**Snowflake names the ones to prepare:** a conflict, a project that went off track, a hard decision, a failure, and a time when things were unclear. [[snow_tips]]",
-        "**Some companies add a talk about their values,** such as GitLab, Mistral and Roboflow. [[tally]] Read their page on values, and have one story for each value that you really share."],
+        "**Some companies add a talk about their values,** such as GitLab, Mistral and Roboflow. [[tally]] Read their page on values, and have one story for each value that you really share. GitLab set its six CREDIT values aside in 2026. Its page on values now shows three operating principles: speed with quality, an ownership mindset, and customer outcomes. [[gl_values]]"],
       breaks: [
         "A general answer. \"I would have a conversation with them\" is a process, not a story. [[cresta]]",
         "Two minutes of background before anything happens.",
@@ -576,7 +576,7 @@
         "Have one real test ready to talk about: what you measured, what surprised you, and how you told them."
       ],
       next: [
-        { q: "\"What if it fails?\"", a: "Say so plainly, and why. A clear no after three weeks saves both sides money. GitLab records one of three results: win, loss or inconclusive. [[gl_pov]]" },
+        { q: "\"What if it fails?\"", a: "Say so plainly, and why. A clear no after three weeks saves both sides money. GitLab's playbook names three outcomes: a technical win, a technical loss, or inconclusive. Its sales record keeps only successful or unsuccessful. [[gl_pov]]" },
         { q: "\"We need one more month.\"", a: "Ask which question the month would answer. A new question gets a new test and a new date. No question means that it is time to decide." },
         { q: "\"Do we need a test at all?\"", a: "Not always. A talk with another customer, a workshop or a test account can settle it faster." }
       ],
@@ -666,7 +666,7 @@
         "Prepare what you would say when a colleague has promised too much. That is the question below."
       ],
       next: [
-        { q: "\"How many account executives would you support?\"", a: "Ask them. In January 2023, Sourcegraph's public handbook said three for each solutions engineer. [[sourcegraph_nums]] The head of a software company wrote four in 2023, without a source. [[psc_metric]]" },
+        { q: "\"How many account executives would you support?\"", a: "Ask them. In January 2023, Sourcegraph's public handbook said three for each customer engineer, its name for the job. [[sourcegraph_nums]] The head of a software company wrote four in 2023, without a source. [[psc_metric]]" },
         { q: "\"The demo is tomorrow, and you know nothing about the customer.\"", a: "Ask for ten minutes with the account executive or the customer today. Three questions are enough to choose what to show." }
       ],
       q: "On a call, the account executive tells the customer that the product can do something it cannot do. What do you do?",
@@ -763,7 +763,7 @@
           ["AI", "Is our data used to train a model? How long is it kept, and where does the model run? [[kore1]]"]
         ]
       },
-      more: ["**Why this tag.** Requests for proposal are named in 2% of solutions engineer postings, and security reviews in 3%. [[tally]] Managers rated this part of the job second lowest, at 5.8 out of 10. [[survey]] The first five areas come from a pre-sales community guide. [[psc_sec]] The questions about AI are new: a staffing firm says that they now come up in nearly every security review at large companies, so practice them in plain words. [[kore1]]"],
+      more: ["**Why this tag.** Requests for proposal are named in 2% of solutions engineer postings, and security reviews in 3%. [[tally]] Managers rated filling in requests for proposal second lowest of nine parts of the job, at 5.8 out of 10. The survey did not ask about security questionnaires. [[survey]] The first five areas come from a pre-sales community guide. [[psc_sec]] The questions about AI are new: a staffing firm says that they now come up in nearly every security review at large companies, so practice them in plain words. [[kore1]]"],
       breaks: [
         "Guessing an answer about security. It ends up in a contract.",
         "Answering every request, also the ones that you cannot win.",
@@ -771,7 +771,7 @@
       ],
       checks: [
         "Ask about the security review on the first call: how it works, and how long it takes. [[psc_sec]]",
-        "Learn the order for a written answer: the answer first, then the context, then the gap if there is one. [[psc_rfp]]",
+        "Learn the order for a written answer: the answer first, then the context. Be honest about any gap. [[psc_rfp]]",
         "Know what a **SOC 2** report is: a report by an outside auditor on how a company protects data."
       ],
       next: [

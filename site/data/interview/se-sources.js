@@ -1,5 +1,5 @@
 // Solutions engineer and forward deployed engineer interview guide, part 1: the title, the headings this guide uses, and every
-// source it cites. Each page was opened on 2026-12-22. Load this file before the other se-*.js files.
+// source it cites. Each page was opened on 2026-12-22 or 2026-12-23. Load this file before the other se-*.js files.
 // In the texts, [[key]] points to one of these sources. g is the group on the page, from the strongest evidence to the weakest.
 window.INTERVIEW = window.INTERVIEW || {};
 (function () {
@@ -30,7 +30,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       simStep: "Say your next line, then open",
       fix: "What good looks like:",
       tell: "Words you can use:",
-      sourcesSub: "{n} sources, from the strongest evidence to the weakest. An employer's own page is the strongest. A candidate report is one person's experience. Each page was opened on 2026-12-22.",
+      sourcesSub: "{n} sources, from the strongest evidence to the weakest. An employer's own page is the strongest. A candidate report is one person's experience. Each page was opened on 2026-12-22 or 2026-12-23.",
       sourcesTip: "Tap one to open the page.",
       footer: "Unofficial study notes. Every customer, question and case here is made up for practice. Nothing is copied from an employer's assessment. Not affiliated with any employer or site named here."
     },
@@ -40,10 +40,12 @@ window.INTERVIEW = window.INTERVIEW || {};
       gl_panel: { g: OWN, t: "GitLab: solutions architect panel, with its grading list", u: "https://gitlab-com.gitlab.io/customer-success/solutions-architecture/sa-candidate-experience/panel_instructions/" },
       gl_hm: { g: OWN, t: "GitLab: solutions architect hiring manager interview", u: "https://gitlab-com.gitlab.io/customer-success/solutions-architecture/sa-candidate-experience/hm_instructions/" },
       gl_peer: { g: OWN, t: "GitLab: solutions architect technical peer interview", u: "https://gitlab-com.gitlab.io/customer-success/solutions-architecture/sa-candidate-experience/peer_instructions/" },
+      gl_values: { g: OWN, t: "GitLab handbook: operating principles, which replaced its values page (2026)", u: "https://handbook.gitlab.com/handbook/company/operating-principles/" },
       elastic: { g: OWN, t: "Elastic: how we hire", u: "https://www.elastic.co/careers/how-we-hire" },
       posthog: { g: OWN, t: "PostHog handbook: sales and customer success hiring", u: "https://posthog.com/handbook/people/hiring-process/sales-cs-hiring" },
       posthog_csm: { g: OWN, t: "PostHog: hiring technical customer success managers (October 2026)", u: "https://posthog.com/blog/hiring-technical-csms" },
       aws_hire: { g: OWN, t: "AWS: how we hire", u: "https://aws.amazon.com/careers/how-we-hire/" },
+      aws_sa: { g: OWN, t: "AWS: solutions architect posting, Commercial MidMarket (December 2026)", u: "https://www.amazon.jobs/en/jobs/10631479/solutions-architect-commercial-midmarket" },
       dbx_arch: { g: OWN, t: "Databricks: solutions architect posting that prints its rounds (December 2026)", u: "https://databricks.com/company/careers/open-positions/job?gh_jid=8819053002" },
       dbx_post: { g: OWN, t: "Databricks: solutions engineer posting that prints its rounds (December 2026)", u: "https://databricks.com/company/careers/open-positions/job?gh_jid=8918561002" },
       dbx_prep: { g: OWN, t: "Databricks: interview process and tips", u: "https://www.databricks.com/company/careers/interview-prep" },
@@ -60,6 +62,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       pal_code: { g: OWN, t: "Palantir: writing good code", u: "https://www.palantir.com/careers/getting-hired/writing-good-code/" },
       pal_solve: { g: OWN, t: "Palantir: solving technical problems", u: "https://www.palantir.com/careers/getting-hired/solving-technical-problems/" },
       pal_eff: { g: OWN, t: "Palantir: analyzing the efficiency of code", u: "https://www.palantir.com/careers/getting-hired/analyzing-the-efficiency-of-code/" },
+      pal_students: { g: OWN, t: "Palantir: students and early talent, with its interview timeline", u: "https://www.palantir.com/careers/students-and-early-talent/" },
       sierra: { g: OWN, t: "Sierra: the AI-native interview", u: "https://sierra.ai/blog/the-ai-native-interview" },
       anth_ai: { g: OWN, t: "Anthropic: guidance on candidates' use of AI", u: "https://www.anthropic.com/candidate-ai-guidance" },
       dd_ai: { g: OWN, t: "Datadog: AI rules for interviews (May 2026)", u: "https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/" },
@@ -76,6 +79,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       snow_tips: { g: OWN, t: "Snowflake: three things that hiring managers want you to know (August 2026)", u: "https://careers.snowflake.com/us/en/blogarticle/3-things-snowflake-hiring-managers-wish-you-knew-before-interviewing" },
       grafana: { g: OWN, t: "Grafana Labs: careers page with the interview steps", u: "https://grafana.com/careers/" },
       amz_csm: { g: OWN, t: "Amazon: customer success manager interview", u: "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/customer-success-manager" },
+      amz_ai: { g: OWN, t: "Amazon: how it uses AI in hiring, with an AI assistant in the coding test for software engineers (January 2026)", u: "https://www.aboutamazon.com/news/workplace/artificial-intelligence-resume-jobs-hiring-amazon" },
+      cresta_job: { g: OWN, t: "Cresta: senior forward deployed engineer (AI Agent), United States, remote (2026)", u: "https://job-boards.greenhouse.io/cresta/jobs/4759347008" },
       // Postings that print their own steps. All 54 are in the table steps.tsv next to research note 31.
       deepgram: { g: OWN, t: "Deepgram: solutions engineer posting that prints its steps (December 2026)", u: "https://jobs.ashbyhq.com/Deepgram/d28f0a61-4a59-4817-b101-3457077b01b7" },
       growthbook: { g: OWN, t: "GrowthBook: solutions engineer posting that prints its steps", u: "https://www.ycombinator.com/companies/growthbook/jobs/cu5k8va-founding-solutions-engineer" },
@@ -115,6 +120,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       psc_inside: { g: HIRE, t: "PreSales Collective: inside the hiring process (July 2023, the same survey)", u: "https://www.presalescollective.com/content/inside-the-presales-hiring-process" },
       gh_ai: { g: HIRE, t: "Greenhouse: survey of 2,950 job seekers on AI interviews (2026, sells such tools)", u: "https://www.greenhouse.com/blog/2026-candidate-ai-interview-report" },
       pragmatic: { g: HIRE, t: "The Pragmatic Engineer, a newsletter: hiring of forward deployed engineers (May 2026)", u: "https://newsletter.pragmaticengineer.com/p/the-pulse-forward-deployed-engineering-887" },
+      google_pilot: { g: HIRE, t: "Entrepreneur: Google tests AI in one interview round (May 2026, citing Business Insider)", u: "https://www.entrepreneur.com/business-news/google-is-testing-a-new-rule-transform-job-interviews" },
       psc_best: { g: HIRE, t: "PreSales Collective: how to hire pre-sales people", u: "https://www.presalescollective.com/content/how-to-hire-the-best-presales-talent" },
       psc_pay: { g: HIRE, t: "PreSales Collective: what to know about pay plans", u: "https://www.presalescollective.com/content/what-to-know-about-compensation-plans" },
       psc_metric: { g: HIRE, t: "PreSales Collective: nine technical sales numbers", u: "https://www.presalescollective.com/content/9-key-technical-sales-metrics-your-team-needs-to-know" },

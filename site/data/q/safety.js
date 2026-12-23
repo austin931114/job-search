@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "A coworker says: \"I touched the board and felt no shock, so there was no ESD damage.\" Why is this wrong?",
     "o": [
       "ESD only damages power supplies",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "What is a latent ESD defect?",
     "o": [
       "A part that is dead on arrival",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "Why does a wrist strap ground cord have a resistor, most often 1 megohm, in it?",
     "o": [
       "To make the strap more comfortable",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "How often should a wrist strap that you wear every day be tested, if there is no continuous monitor?",
     "o": [
       "Once a year",
@@ -135,6 +147,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "A customer asks you to open the rack PDU and replace a breaker because the electrician is busy. You are a server technician. What do you do?",
     "o": [
       "Do it carefully with insulated gloves",
@@ -166,6 +181,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "Before working near exposed energized parts, what does OSHA 1910.333 say about rings and watches?",
     "o": [
       "Nothing",
@@ -197,6 +215,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "Does OSHA set a maximum weight that one worker may lift?",
     "o": [
       "Yes, 50 lb",
@@ -228,6 +249,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "According to the HPE ProLiant service guide, how many people are required to install a server into a rack?",
     "o": [
       "One, if it is a 1U server",
@@ -259,6 +283,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "Data halls are loud. Under OSHA 1910.95, at what 8-hour average noise level must an employer run a hearing conservation program?",
     "o": [
       "70 dBA",
@@ -290,6 +317,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "Under NIST SP 800-88 Rev. 2, degaussing a hard drive is which kind of sanitization?",
     "o": [
       "Clear",
@@ -321,6 +351,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "You climb a stepladder to reach overhead cable tray. What does OSHA 1910.23 require?",
     "o": [
       "Carry tools in both hands",
@@ -352,6 +385,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "Uptime Institute's 2026 outage report looked at outages where human error played a part. Which cause did the most respondents name?",
     "o": [
       "Staff failing to follow procedures",

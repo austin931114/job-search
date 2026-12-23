@@ -1,5 +1,5 @@
 // Quiz questions, primary topic Fault diagnosis. Original practice questions written from the source in s.
-// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// Fields: id, t (primary topic), topics, roles, imp (more, less or skip per role), q, x (exhibit), o (options), a (right option indexes), e (explanation),
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
@@ -250,7 +250,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-tech"
     ],
     "imp": {
-      "dc-tech": "more"
+      "dc-tech": "less"
     },
     "q": "CompTIA Server+ SK0-005 lists an 8-step troubleshooting method. Which step comes right before \"document findings, actions, and outcomes\"?",
     "o": [
@@ -318,7 +318,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-tech"
     ],
     "imp": {
-      "dc-tech": "more"
+      "dc-tech": "less"
     },
     "q": "Each time a server loses power, its clock goes back to a default date. What part is most likely failing?",
     "o": [
@@ -352,7 +352,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-tech"
     ],
     "imp": {
-      "dc-tech": "more"
+      "dc-tech": "skip"
     },
     "q": "On a Linux server with rasdaemon, which command shows memory error counts per DIMM?",
     "o": [
@@ -408,6 +408,74 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://man.archlinux.org/man/freeipmi_interpret_sel.conf.5.en.txt",
     "from": [
       "technician-prep:dg-12"
+    ]
+  },
+  {
+    "id": "dg-13",
+    "t": "diag",
+    "topics": [
+      "diag"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "After a memory upgrade, a server's fans spin but it never finishes POST and shows no video. Reseating the new DIMMs did not help. What is the next step?",
+    "o": [
+      "Strip it to the minimum configuration, such as one processor, one DIMM in the first slot and one power supply, then add parts back one at a time",
+      "Replace the system board",
+      "Reinstall the operating system",
+      "Update the BMC firmware while the server is stuck"
+    ],
+    "a": [
+      0
+    ],
+    "e": "When reseating does not help, cut the server down to the fewest parts it needs to start. Dell's manuals call this the minimum configuration to POST, for example one processor in socket 1, one DIMM in socket A1, one power supply and the system board. If it POSTs like that, add parts back one at a time until the fault returns: the last part added is the suspect. Read the SEL and any diagnostic LEDs first, and record each step in the ticket.",
+    "w": [
+      "",
+      "Nothing yet points at the board, and a board swap is slow and costly. Prove it with the minimum configuration first.",
+      "The operating system has not even started: the server fails before it loads.",
+      "A firmware update during a fault adds a second change, and it can fail. Change one thing at a time."
+    ],
+    "s": "https://www.dell.com/support/manuals/en-us/poweredge-r660/r660_ism_pub/minimum-configuration-to-post?guid=guid-2ae0356f-12c2-4de0-b6fb-51507857e022&lang=en-us",
+    "from": [
+      "dc-it-2026-12-23:dg-13"
+    ]
+  },
+  {
+    "id": "dg-14",
+    "t": "diag",
+    "topics": [
+      "diag"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "A server beeps in a pattern at power-on and stops. A coworker reads its meaning from a beep code chart for another brand of computer. What is wrong with that?",
+    "o": [
+      "Beep and POST codes differ by vendor and firmware, so look up the exact code in this server's own manual",
+      "Nothing: beep codes are the same on all computers",
+      "Beep codes only matter on desktop computers",
+      "The pattern can be ignored, because only the operating system log matters"
+    ],
+    "a": [
+      0
+    ],
+    "e": "POST codes and beep codes are set by the firmware vendor, and they differ between vendors and even between firmware generations. Write down the exact pattern or code, then look it up in the manual for this server or board, such as Supermicro's guide to the AMI POST codes on its boards. CompTIA Server+ lists POST codes among the signs of a hardware failure.",
+    "w": [
+      "",
+      "Codes differ between firmware vendors and versions, so a chart for another brand can point you to the wrong part.",
+      "Servers report POST errors too: by beeps, codes on the screen, LEDs, an LCD panel or the BMC log.",
+      "The fault happens before the operating system starts, so the operating system has no log of it."
+    ],
+    "s": "https://www.supermicro.com/manuals/other/AMI_AptioV_BIOS_POST_Codes_for_SM_Motherboards.pdf",
+    "from": [
+      "dc-it-2026-12-23:dg-14"
     ]
   }
 ]);
