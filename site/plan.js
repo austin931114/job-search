@@ -7,7 +7,10 @@
 // A block is a few subjects: learn them (short answer first), take a quiz on them, then say the follow-ups out loud.
 // The blocks are the same, in the same order, for every time left: a longer time only adds blocks at the end, so the first
 // hour is the same in all four. That is also why a tick is saved per job and round, not per time left:
-// state.planDone['card:<id>:<kind>' or 'job:<id>:<kind>'][<block key>] = '2026-12-23'.
+// state.planDone['card:<id>:<kind>', 'job:<id>:<kind>' or 'mix:<name>'][<block key>] = '2026-12-23'.
+// Each subject is learned in one of two modes, quick review or deep dive (modeOf below), which sets how long it takes.
+// A mix (state.mixes[name]) is a plan whose subjects the owner chose: it starts from a job family's round, an employer
+// card or nothing, adds subjects and groups, drops others, and keeps a name. prepare.html?mix=<name>&time=.. opens it.
 (function () {
   'use strict';
   function split(s) { return (s || '').split(/\s+/).filter(Boolean); }
@@ -15,6 +18,9 @@
   function SM() { return window.StudyMap; }
   function kind(id) { return PL().kinds.filter(function (k) { return k.id === id; })[0] || null; }
   function time(id) { return PL().times.filter(function (t) { return t.id === id; })[0] || null; }
+  function P() { return window.Prep; }
+  function stored() { return P() && P().load ? P().load() : {}; }
+  function allSubjects() { return [].concat.apply([], (window.SUBJECTS || []).map(function (g) { return g.list.map(function (x) { return x.id; }); })); }
   function card(id) { return (window.CARDS || []).filter(function (c) { return c.id === id; })[0] || null; }
   function cardText(id) { return (window.CARD || {})[id] || null; }
   function cardFile(id) { return card(id) ? 'data/card/' + id + '.js' : ''; }
@@ -82,13 +88,19 @@
   // Its More important read items (picks.plan): t3 a topic with 3 follow-ups, p2 a pattern with 2 More important questions, s a section.
   function itemsOf(id) { return split(SM().picks(id).plan).map(function (x) { return { k: x.charAt(0), n: Number(x.slice(1)) || 0 }; }); }
   function learnOf(x) { var S = PL().set; return x.k === 't' ? S.topic : x.k === 'p' ? S.pattern + x.n : S.section; }
+  // In a deep dive every item takes longer, in proportion: the subject's full reading time of its More important parts
+  // (picks.more) instead of the quick review's minutes, and never less than those.
+  function scale(id, mode) {
+    var quick = itemsOf(id).reduce(function (a, x) { return a + learnOf(x); }, 0);
+    return mode === 'deep' && quick ? Math.max(1, (SM().picks(id).more || 0) / quick) : 1;
+  }
   // A subject with more to learn than learnMost is split into parts of about the same size: [from, to) ranges of its items.
-  function parts(id) {
-    var its = itemsOf(id), S = PL().set, total = its.reduce(function (a, x) { return a + learnOf(x); }, 0), n = Math.max(1, Math.ceil(total / S.learnMost));
+  function parts(id, mode) {
+    var its = itemsOf(id), S = PL().set, f = scale(id, mode), total = its.reduce(function (a, x) { return a + learnOf(x) * f; }, 0), n = Math.max(1, Math.ceil(total / S.learnMost - 0.001));
     if (n === 1 || its.length < 2) return [[0, its.length]];
     var out = [], start = 0, acc = 0, goal = total / n;
     its.forEach(function (x, i) {
-      acc += learnOf(x);
+      acc += learnOf(x) * f;
       if (out.length < n - 1 && i + 1 < its.length && acc >= goal * (out.length + 1) - 0.001) { out.push([start, i + 1]); start = i + 1; }
     });
     out.push([start, its.length]);
@@ -96,13 +108,14 @@
   }
   // The pieces of one subject in a plan: one for each part. say: minutes of saying out loud (follow-ups, the role's follow-up
   // chains, and a story for a subject about you).
-  function pieces(id, role) {
-    var S = PL().set, its = itemsOf(id), k = SM().picks(id), nq = split(k.q).length, g = SM().groupOf(id);
-    var story = split(PL().storyGroups).indexOf(g && g.id) >= 0, drill = ((k.drill || {})[role] || [0])[0], ps = parts(id);
+  function pieces(id, role, mode) {
+    mode = mode === 'deep' ? 'deep' : 'quick';
+    var S = PL().set, its = itemsOf(id), k = SM().picks(id), nq = split(k.q).length, g = SM().groupOf(id), f = scale(id, mode);
+    var story = split(PL().storyGroups).indexOf(g && g.id) >= 0, drill = ((k.drill || {})[role] || [0])[0], ps = parts(id, mode);
     return ps.map(function (r, i) {
       var mine = its.slice(r[0], r[1]), last = i === ps.length - 1;
       var follow = mine.filter(function (x) { return x.k === 't'; }).reduce(function (a, x) { return a + x.n; }, 0);
-      return { id: id, part: i + 1, of: ps.length, from: r[0], to: r[1], items: mine.length, learn: mine.reduce(function (a, x) { return a + learnOf(x); }, 0),
+      return { id: id, mode: mode, part: i + 1, of: ps.length, from: r[0], to: r[1], items: mine.length, learn: Math.round(mine.reduce(function (a, x) { return a + learnOf(x); }, 0) * f),
         q: nq, follow: follow, drill: last ? drill : 0, story: story && last, say: follow * S.followUp + (last ? drill + (story ? S.story : 0) : 0) };
     }).filter(function (p) { return p.learn || p.q || p.say; });
   }
