@@ -11,7 +11,7 @@
     { id: "case", title: "The analysis case" },
     { id: "gtm", title: "GTM engineering" },
     { id: "growth", title: "Growth operations at a government contractor" },
-    { id: "end", title: "What you can leave out" }
+    { id: "end", title: "What to keep short, and what you can leave out" }
   ];
   G.topics = [
     {
@@ -304,7 +304,7 @@
       group: "gtm",
       imp: "more",
       title: "Enrichment, signals, scoring and routing",
-      terms: ["enrichment-waterfall", "intent-signal", "lead-scoring", "round-robin"],
+      terms: ["enrichment-waterfall", "intent-signal", "lead-scoring", "round-robin", "data-credits", "claygent"],
       see: "design#t-crm design#t-sync",
       what: "**Enrichment** adds facts to a record from outside sources, such as company size or a work email. A **signal** is an event that suggests a good time to reach out, such as a new funding round or a job posting. **Scoring** ranks the accounts, and **routing** sends each one to an owner or an email sequence.",
       table: {
@@ -320,7 +320,11 @@
       more: [
         "**Keep the evidence.** For each enriched field, keep where it came from and when. When two sources disagree, have a rule, and send close calls to review.",
         "**Match on something stable.** A website domain is a better key than a company name, but one company can own many domains, and one domain can cover many locations.",
-        "**Test a score on the past.** Score last year's accounts with the new model, and check that the deals you won rank near the top. If they don't, the score is a guess."
+        "**Test a score on the past.** Score last year's accounts with the new model, and check that the deals you won rank near the top. If they don't, the score is a guess.",
+        "**How Clay works, in short.** Clay is a table tool for GTM data. Its rows are companies or people from a source: Clay's own search, a CRM, a webhook or a CSV file. [[qb4_clay_sources]] Each column you add is a step: an enrichment from one of many data providers, an AI research step, or a call to another tool's API. [[qb4_clay_http]]",
+        "**Waterfalls and credits in Clay.** A waterfall asks several providers in a set order and stops at the first valid answer. You pay credits only for the provider that finds a match, and a validation step costs credits too. [[qb4_clay_waterfall qb4_clay_email]] Clay counts Actions for the work it runs, one for each record enriched or exported, and Data Credits for data or AI bought from providers through Clay. With your own provider key, the Data Credits go away, but the Action stays. [[qb4_clay_credits]]",
+        "**AI research, and writing back.** Claygent, Clay's agent, takes inputs and instructions, researches public web pages, and writes a structured answer with its reasoning. [[qb4_claygent]] Results can go back to the CRM. With HubSpot, look a record up before you create one, and an update needs the record's HubSpot ID. [[qb4_clay_hubspot]]",
+        "**Limits to know.** Clay's documentation, read in December 2026, says a table holds at most 50,000 rows on every plan, and an import that reaches the limit stops there without an error. [[qb4_clay_sources]]"
       ],
       breaks: [
         "Overwriting good data in the CRM with worse data from an outside source.",
@@ -330,11 +334,15 @@
       checks: [
         "Build a tiny version: 50 company domains, a made-up lookup, a score from three fields, and a routing rule. Test it on 10 accounts you know.",
         "Explain the difference between fit and intent in two sentences.",
-        "Say what you'd do when two sources give two different sizes for one company."
+        "Say what you'd do when two sources give two different sizes for one company.",
+        "Explain Clay in three sentences: a table of rows, columns that enrich in a waterfall, and the two kinds of credits.",
+        "Practice telling a buyer what Clay does, in under a minute: what it does, for whom, and the result."
       ],
       next: [
+        { q: "\"How do you know a signal is worth anything?\"", a: "Compare how often accounts with and without it turned into meetings in the past." },
         { q: "\"Enrichment costs money per lookup. How do you keep the cost down?\"", a: "Look up only accounts that pass a cheap first filter, reuse results, and stop at the first source that answers." },
-        { q: "\"How do you know a signal is worth anything?\"", a: "Compare how often accounts with and without it turned into meetings in the past." }
+        { q: "\"Now it must run on 200,000 accounts. What changes?\"", a: "Split the work into batches, and check the cost and the miss rate after the first one. Skip accounts enriched recently. In Clay, one table holds at most 50,000 rows, so plan several tables." },
+        { q: "\"Some accounts match nothing. Then what?\"", a: "They go to a review list with the reason, a person checks a sample each week, and the share of misses is one of the numbers I report. One named person owns that list." }
       ],
       q: "\"Design a lead score for us in five minutes.\"",
       a: "First, what is the score for? I'll assume it's to decide which new accounts a seller calls first. I'd split it into two parts. Fit: does this account look like the customers we already win? That's things like size, industry and the region we sell in. Intent: is it showing interest now? That's a visit to the pricing page, a reply, or a job posting for the role our product helps. I'd give a few points for each, no more than five or six inputs, so a seller can see why an account ranks high. Then I'd test it on last year's accounts: the deals we won should mostly be in the top part. If they aren't, I change the weights before anyone uses it. I'd also keep a rule that accounts with an owner go to that owner, whatever the score says. After a month, I'd check meetings booked by score band.",
@@ -375,7 +383,9 @@
         "Turn one of your past projects into a before and after with one number."
       ],
       next: [
-        { q: "\"Pipeline went up 30% after your project. Was it you?\"", a: "Compare with the control group or the same months last year, and check whether something else changed, such as a new seller or a price cut." }
+        { q: "\"Pipeline went up 30% after your project. Was it you?\"", a: "Compare with the control group or the same months last year, and check whether something else changed, such as a new seller or a price cut." },
+        { q: "\"Is outbound worth what it costs us?\"", a: "Work out the cost per meeting booked and per dollar of pipeline: tools, data and people's time, divided by the meetings. Then compare with other channels over the same months." },
+        { q: "\"A sequence books meetings, but few turn into deals. Keep it?\"", a: "Follow those meetings to opportunities and wins. If the cost per won deal is above other channels, change the list or the message before sending more." }
       ],
       q: "\"Our reply rate fell from 6% to 3% last month. What do you check?\"",
       a: "First I'd check that it's real. Did we change how we count, for example from delivered to sent, or did tracking break? If the number is real, I'd look at delivery before the message. How many emails bounced, and are we landing in spam? A rise in spam complaints or a new sending domain would explain a sudden drop. Then the list: did we start sending to a new segment, or buy contacts that are older? I'd compare the reply rate by segment and by sequence, to see whether the drop is everywhere or in one place. If it's one sequence, I'd look at what changed in its text or timing. If it's everywhere at once, delivery is the most likely cause. I'd report what I found with the numbers by segment, and propose one change with a small test group first.",
@@ -420,6 +430,7 @@
       ],
       next: [
         { q: "\"Which matters more, win rate by count or by value?\"", a: "Both. By count shows how well we choose and write bids. By value shows whether we win the large ones. Show them side by side." },
+        { q: "\"Finance's award total for last month is $4 million below the CRM's. Where do you start?\"", a: "Match the two lists by contract number, then sort each difference by its cause: timing, a different value, or a contract missing on one side, with the amount of each." },
         { q: "\"How would you make the monthly review faster?\"", a: "One source for the numbers, a check against Finance before the meeting, and a page that shows only what changed and what needs a decision." }
       ],
       q: "\"Leadership says our win rate is 45%, but Finance says it's 30%. Why might both be right?\"",
@@ -460,7 +471,9 @@
         "Learn one simple way to name the stages of a federal pursuit: identify, qualify, capture, proposal, submit, award. Companies name and split them differently, so ask how this one does."
       ],
       next: [
-        { q: "\"How would you keep PWin honest?\"", a: "Show when each was last changed, ask the capture lead to confirm at each gate, and compare past PWin with what we actually won." }
+        { q: "\"How would you keep PWin honest?\"", a: "Show when each was last changed, ask the capture lead to confirm at each gate, and compare past PWin with what we actually won." },
+        { q: "\"Last year our bids had an average PWin of 60%, and we won 30% of them. What does that tell you?\"", a: "The estimates run high. Compare them by capture lead and by kind of bid, show the gap at the next gate, and ask about any PWin far above what similar bids won." },
+        { q: "\"A capture lead won't lower a PWin. What do you do?\"", a: "I don't change it myself. I show its history next to what similar bids won, note the disagreement at the gate, and let the leaders who own the decision weigh it." }
       ],
       q: "\"What would you put on one slide for a gate review?\"",
       a: "The decision we're asking for, at the top: go on to the next stage or stop. Then the facts in one place: the customer and the contract, the value and how we counted it, the expected date of the request for proposal, and our PWin with the date it was last updated. Next, what it costs us to bid, in money and in the people we'd need, because those people can't work on another bid at the same time. Then the main risks, such as a strong incumbent or a gap in our team, with what we're doing about each one. Last, the open actions from the last gate, each with an owner and a date. Before the meeting I'd check that every number matches the CRM and the capture plan, so nobody argues about the numbers instead of the decision.",
@@ -535,7 +548,7 @@
       group: "growth",
       imp: "more",
       title: "The weekly leadership update",
-      terms: ["status-report", "pwin"],
+      terms: ["status-report", "pwin", "dynamic-dashboard"],
       see: "incident#t-adv-leaders",
       what: "Leaders read a short update every week: what changed in the pipeline, why, and what needs their decision. The Leidos posting asks for weekly leadership updates, executive briefings and dashboards, and for automating recurring reports with approved AI tools. [[leidos_job]]",
       table: {
@@ -550,7 +563,8 @@
       why: "Executive reporting is named in 3 of 8 growth operations postings, and it is a main duty at Leidos, together with automating it. [[count leidos_job]]",
       more: [
         "**Automate the gathering, check the numbers.** An AI tool can draft the update from a CRM export. Before it goes out, check every number against the source totals, and read every sentence that names a customer or an amount.",
-        "**The posting calls them \"5-15\" updates.** It doesn't define the term, so ask what format they expect. [[leidos_job]]"
+        "**The posting calls them \"5-15\" updates.** It doesn't define the term, so ask what format they expect. [[leidos_job]]",
+        "**A dashboard instead of a page.** One RevOps lead describes a hands-on task in a sandbox: design a dashboard, to show you can reach and use the data. [[qb4_hs_community]] In Salesforce, a report starts from a report type, which sets the records and fields it can use, and each dashboard part shows one source report. [[qb4_th_reports]] Build it the way a leader reads: the headline number, then what moved, then the detail."
       ],
       breaks: [
         "A long list of everything, so the one important change is lost.",
@@ -562,7 +576,9 @@
         "List the checks you'd run before sending an AI-drafted report."
       ],
       next: [
-        { q: "\"A leader says the update is too long.\"", a: "Cut it to the headline and the decisions, and move the rest to a linked page." }
+        { q: "\"A leader says the update is too long.\"", a: "Cut it to the headline and the decisions, and move the rest to a linked page." },
+        { q: "\"Could that linked page be a CRM dashboard?\"", a: "Yes: open deals grouped by stage and by close month, filtered by owner, in four or five charts, each fed by one report. I'd check each chart's total against its report before I share it." },
+        { q: "\"Each manager should see only their own team.\"", a: "A Salesforce dashboard shows data the way its running user sees it. A dynamic dashboard uses whoever is logged in, so each manager sees their own team. [[qb4_th_reports]]" }
       ],
       q: "\"How would you automate our weekly pipeline update without making mistakes?\"",
       a: "I'd split it into the parts a machine is good at and the parts a person must check. First, one source: a saved export or report from the CRM that runs at the same time each week, so the numbers always come from the same place. Then a script or a spreadsheet works out what changed since last week: new pursuits, submissions, awards, losses and big changes in value or PWin. An approved AI tool can turn that list into a short draft with a headline. Before anything goes out, I check the totals against the CRM and, for awards, against Finance. I read every sentence that names a customer or an amount, because a fluent sentence can still carry a wrong number. I'd keep a short log of corrections, and if the same mistake shows up twice, I'd fix the step that makes it.",
@@ -574,22 +590,22 @@
     {
       id: "leaveout",
       group: "end",
-      imp: "skip",
-      title: "What you can leave out",
+      imp: "less",
+      title: "What to keep short, and what you can leave out",
       terms: ["on-target-earnings"],
-      what: "Some subjects look important for these jobs but rarely come up in the interviews we read. Learn the words, and spend your time elsewhere.",
+      what: "Some subjects look important for these jobs but rarely come up in the interviews we read. That is not proof that they never come up, so learn the words and the logic, and keep them short. Two can be left out, because the postings give them to other teams or don't need them.",
       table: {
-        head: ["Leave out", "Why"],
+        head: ["Subject", "Tag", "Why"],
         rows: [
-          ["Commission math", "0 of 21 descriptions. It shows up only in Excel practice questions and exercises [[count]]"],
-          ["Clay, LeanData, Gong, Clari and Tableau, for sales operations", "Named in none of the 3 postings and none of the 21 descriptions. For GTM engineers, Clay is different [[count gtmcount]]"],
-          ["Salesforce limits and product trivia", "No report asks for it"],
-          ["A take-home for Leidos", "0 of 4 reports and 0 of 8 postings mention one [[count]]"],
-          ["Writing or pricing proposals", "Proposal and pricing teams do it. The Leidos posting doesn't list it, and a capture analyst posting names Pricing and Proposals as teams the analyst works with [[leidos_job capture_job]]"],
-          ["The security clearance process", "The Leidos growth operations posting needs no clearance [[leidos_job]]"]
+          ["Commission math", "Less important", "0 of 21 descriptions. It shows up only in Excel practice questions and exercises [[count]], and in 0 of 51 rows of the later question bank [[qb4_bank]]"],
+          ["Clay, LeanData, Gong, Clari and Tableau, for sales operations", "Less important", "Named in none of the 3 postings and none of the 21 descriptions [[count]]. For GTM engineers, Clay is More important: see the topic Enrichment, signals, scoring and routing [[gtmcount qb4_bank]]"],
+          ["Salesforce limits and product trivia", "Less important", "No sales operations report asks for them, but a prep site's list for Salesforce solutions architects asks about governor limits [[qb4_prepfully]]. Know the few in the topic Bulk changes without breaking production"],
+          ["A take-home for Leidos", "Less important", "0 of 4 reports and 0 of 8 postings mention one [[count]]. The 3 Leidos rows in the later bank ask about your past and why Leidos [[qb4_bank]]"],
+          ["Writing or pricing proposals", "Can skip", "Proposal and pricing teams do it. The Leidos posting doesn't list it, and a capture analyst posting names Pricing and Proposals as teams the analyst works with [[leidos_job capture_job]]"],
+          ["The security clearance process", "Can skip", "The Leidos growth operations posting needs no clearance [[leidos_job]]"]
         ]
       },
-      why: "Each row has no interview evidence in our count. If a recruiter names one of them, it moves up.",
+      why: "Four rows have no interview report in our counts: 0 of 21 process descriptions [[count]], and 0 of 51 GTM and operations rows in the 2026-12-23 question bank (research note 45) ask about commission math, OTE, Salesforce limits or a Leidos take-home. [[qb4_bank]] No report is not proof that a round never asks, so they are Less important, not Can skip. The last two rows are Can skip, because the postings give the work to other teams or don't need it. If a recruiter names one, it moves up.",
       breaks: ["Spending an evening on commission formulas while the case and its walkthrough go unpracticed."],
       checks: [
         "Know the words only: OTE is on-target earnings, the pay at 100% of quota. An accelerator pays a higher rate above quota. A clawback takes back commission already paid, for example when the money is not collected or a signed contract changes, such as an early cancellation. [[varicent]]",

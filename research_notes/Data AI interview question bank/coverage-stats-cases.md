@@ -346,3 +346,201 @@ Questions in `site/data/q/aiml.js`, tagged analyst and data-ai. Subject ai/ml.
 6. **cs-06.** It gives $400 of lifetime margin by counting the first year in full. If margin comes at the end of each year from the customers still there, the same inputs give $100 x 0.75 / 0.25 = $300. The question says "roughly" and offers no $300, so it is not wrong, but the explanation should name its timing, because interviewers use both.
 
 Checked and found right: bi#q-stats-1 (standard error 0.62 points, range -0.01 to 2.41), bi#s-uneven and bi#stats (p = 0.00003 for 5,210 against 4,790, and p = 0.42 for 5,040 against 4,960), ana-st-01 and ana-k01 (the rules of 16 and 21), ana-st-05 (64%), ana-c03 (break-even at 1.33%), ana-cr-01, and the peeking figure in bi#stats (26.1% when testing after every one of 150 observations), which matches Evan Miller's "How Not To Run an A/B Test" (https://www.evanmiller.org/how-not-to-run-an-ab-test.html, read 2026-12-23).
+
+## 5. After the new guides (2026-12-23)
+
+A second pass, the same day, after the site gained the interview guide `analytics` (Statistics, tests, metrics and cases; roles analyst and data-ai). It is in `site/data/interview/analytics-*.js`: 37 topics in six groups (cases, ab, stats, product, ba, rounds), each with an opening question, a model answer, 3 or 4 follow-ups in `next`, and worked tables in `more`; 54 drills in `analytics-practice.js`; and a quick review with answer steps in `analytics-review.js`. All of it was read in full. The other items new in the updated inventory were searched for these rows too. Only three touch them: `aieng#e-offline` and `aieng#e-online` (offline and online evaluation of an LLM feature) and the study guide section `psk-adtech` (the ad auction, CPM and fill rate). The `coding` and `dataeng` guides hold nothing for these rows.
+
+How this pass was scored:
+
+- The rules are the same as in the first pass. Covered rows stayed Covered: no item cited in section 1 was removed, because no quiz, exercise or study guide line for statistics or cases changed between the two inventories. Every Shallow and Missing row was scored again.
+- Drills are named analytics#p0 to analytics#p53 in file order, as in the inventory's IP lines. Topics are named analytics#id.
+- One rule is now written down. Where a row reports a follow-up, the site must teach that exact twist. Where a row has no follow-ups and relies on the bank's usual chain, the idea is enough. For example, ST-021 reports "time of day as categories". The site shows how to enter a category (region), but it never shows a numeric input whose effect is not a straight line, so ST-021 stays Shallow. ST-022 to ST-024 rely only on the chain's "categories versus linear" step, and the categories paragraph in analytics#st-regression answers that step.
+- The worked numbers in all 37 topics and 54 drills were checked again by hand, and all of them are right (see the end of this section).
+
+### Rows whose score changed (82)
+
+| Q-ID | Before | After | Items |
+|---|---|---|---|
+| ST-004 | Shallow | Covered | analytics#st-tests, analytics#st-pvalue, analytics#st-errors |
+| ST-005 | Shallow | Covered | analytics#st-tests (its opening question, worked to t = 2.0 and a one-sided p) |
+| ST-006 | Shallow | Covered | analytics#st-pvalue (both intervals and the difference, with the formula), analytics#p30, analytics#p49 |
+| ST-007 | Shallow | Covered | analytics#st-errors (its opening question), analytics#p9 |
+| ST-008 | Missing | Covered | analytics#st-sd (its opening question, and the standard error), analytics#p4, analytics#p5 |
+| ST-009 | Missing | Covered | analytics#st-sd |
+| ST-010 | Missing | Covered | analytics#rd-gov (PROC FREQ, TABLES a*b, CHISQ), analytics#p8 |
+| ST-011 | Shallow | Covered | analytics#st-sd (shape of daily searches or minutes, and the three numbers to report) |
+| ST-012 | Shallow | Covered | analytics#st-sd |
+| ST-014 | Missing | Shallow | analytics#st-bayes, analytics#p14, analytics#p43 |
+| ST-015 | Shallow | Covered | analytics#st-bayes (the coupon, with its variance), analytics#p44 |
+| ST-016 | Missing | Covered | analytics#st-bayes (each person at 10% against exactly one click), analytics#p15 |
+| ST-017 | Missing | Covered | analytics#c-return (NPV, and two projects with uncertain payoffs), analytics#p16 |
+| ST-018 | Missing | Covered | analytics#st-bayes (one and two re-rolls), analytics#p17 |
+| ST-019 | Missing | Shallow | analytics#c-ev |
+| ST-020 | Shallow | Covered | analytics#st-regression (its opening question, with R-squared) |
+| ST-022 | Shallow | Covered | analytics#st-tests, analytics#st-regression, analytics#st-logistic |
+| ST-023 | Shallow | Covered | analytics#st-regression, analytics#st-causal, the analytics guide's answer steps |
+| ST-024 | Shallow | Covered | analytics#st-logistic (checks on unseen data), analytics#rd-capone (what is wrong with a model) |
+| ST-025 | Shallow | Covered | analytics#st-logistic, analytics#c-card (default chance of a new segment) |
+| ST-026 | Shallow | Covered | analytics#st-regression (ranking features) |
+| ST-027 | Missing | Covered | analytics#st-regression (VIF and remedies), analytics#p35 |
+| ST-028 | Missing | Covered | analytics#st-causal (the SQL, tested) |
+| ST-029 | Missing | Shallow | analytics#p40 |
+| ST-032 | Missing | Shallow | analytics#p39 |
+| ST-033 | Shallow | Covered | analytics#c-ev (expected value per person, mail from the top), analytics#st-logistic |
+| ST-034 | Shallow | Covered | analytics#ab-defend |
+| ST-035 | Shallow | Covered | analytics#ab-strat, analytics#ab-design, analytics#pr-notest (methods from strongest to weakest) |
+| ST-039 | Shallow | Covered | analytics#ab-strat (ramp, uneven split), analytics#ab-network (users who affect each other), analytics#ab-design |
+| ST-040 | Shallow | Covered | analytics#ab-strat (several versions, Bonferroni), analytics#st-tests (ANOVA) |
+| ST-041 | Shallow | Covered | analytics#ab-network (content from people who are not friends) |
+| ST-044 | Shallow | Covered | analytics#ab-network (its opening question: drivers, switchback) |
+| ST-046 | Shallow | Covered | analytics#pr-notest (holdout), analytics#ab-did, analytics#c-churn (value and cost by channel) |
+| ST-047 | Shallow | Covered | analytics#ab-strat (a 2 x 2 design for the disclosure and the bonus) |
+| ST-051 | Shallow | Covered | analytics#ab-pitfalls (peeking, novelty), analytics#ab-design, analytics#ab-readout (a guardrail that falls) |
+| ST-053 | Shallow | Covered | analytics#ab-defend, analytics#ab-pitfalls |
+| ST-054 | Shallow | Covered | analytics#ab-did (another change in the same city), analytics#pr-notest |
+| ST-055 | Shallow | Covered | analytics#ab-pitfalls, analytics#ab-network |
+| ST-056 | Shallow | Covered | analytics#ab-readout (its opening question), analytics#ab-strat, analytics#p47 |
+| ST-058 | Shallow | Covered | analytics#ab-readout (all, one segment or no one), analytics#c-churn |
+| ST-059 | Missing | Shallow | analytics#pr-notest |
+| ST-060 | Shallow | Covered | analytics#ab-did (parallel trends, other changes, the computation, standard errors, the payoff) |
+| ST-061 | Shallow | Covered | analytics#ab-did |
+| ST-062 | Shallow | Covered | analytics#pr-notest, analytics#st-causal |
+| ST-070 | Shallow | Covered | analytics#pr-drop (calls per user), analytics#pr-success |
+| ST-073 | Shallow | Covered | analytics#ab-readout (the SQL, tested) |
+| ST-077 | Shallow | Covered | analytics#pr-drop (change in rate times share of traffic) |
+| ST-078 | Shallow | Covered | analytics#ab-network, analytics#pr-drop |
+| ST-079 | Shallow | Covered | analytics#c-churn (cohorts at the same age), analytics#st-causal |
+| ST-081 | Shallow | Covered | analytics#pr-case (signs of an unmet need for group calls) |
+| ST-082 | Shallow | Covered | analytics#pr-case, analytics#pr-success |
+| ST-083 | Shallow | Covered | analytics#pr-case (sizing, competing strategies), analytics#pr-drop |
+| ST-084 | Shallow | Covered | analytics#pr-case |
+| ST-085 | Shallow | Covered | analytics#pr-success, analytics#ab-design |
+| ST-086 | Shallow | Covered | analytics#pr-case (its opening question) |
+| ST-087 | Shallow | Covered | analytics#pr-success (the dispute feature, a target, the outcome after filing) |
+| ST-089 | Shallow | Covered | analytics#pr-case (two leaders disagree) |
+| ST-091 | Shallow | Covered | analytics#c-breakeven (the best price, numbers heard) |
+| ST-092 | Shallow | Covered | analytics#c-breakeven, c-cannibal, c-return, c-capacity, c-deals |
+| ST-093 | Shallow | Covered | as ST-092 |
+| ST-095 | Shallow | Covered | analytics#c-deals |
+| ST-096 | Shallow | Covered | analytics#c-deals |
+| ST-097 | Shallow | Covered | analytics#c-deals |
+| ST-098 | Shallow | Covered | analytics#c-cannibal |
+| ST-100 | Shallow | Covered | analytics#c-breakeven (Year 2 with new rent) |
+| ST-101 | Shallow | Covered | analytics#c-cannibal (30% off a rental), analytics#p18 |
+| ST-102 | Shallow | Covered | analytics#c-return, analytics#p22 |
+| ST-103 | Shallow | Covered | analytics#c-return (payback, price and life) |
+| ST-105 | Shallow | Covered | analytics#c-income, analytics#c-return |
+| ST-106 | Shallow | Covered | analytics#c-capacity (ride capacity, a skip pass tested by day) |
+| ST-110 | Shallow | Covered | analytics#c-ev (its opening question) |
+| ST-112 | Shallow | Covered | analytics#c-capacity (its opening question) |
+| ST-115 | Shallow | Covered | analytics#c-ev, analytics#c-capacity |
+| ST-116 | Shallow | Covered | analytics#c-deals (loyalty card, break-even share) |
+| ST-118 | Shallow | Covered | analytics#c-deals (loss leader) |
+| ST-119 | Shallow | Covered | analytics#c-deals (the mulch promotion) |
+| ST-120 | Shallow | Covered | analytics#c-ev, analytics#c-return |
+| ST-121 | Shallow | Covered | analytics#c-card |
+| ST-122 | Shallow | Covered | analytics#c-card, analytics#p51 |
+| ST-124 | Shallow | Covered | analytics#c-card (which segment gets cashback) |
+| ST-125 | Shallow | Covered | analytics#pr-north (users who reached it against similar users, then a test), analytics#c-churn |
+| ST-126 | Shallow | Covered | analytics#c-churn |
+
+Rows that changed: 69 went from Shallow to Covered, 8 from Missing to Covered, and 5 from Missing to Shallow. The 12 rows that were Shallow and are still Shallow are listed under the remaining gaps below.
+
+### Counts after
+
+Before: 31 Covered, 81 Shallow, 13 Missing. After: 108 Covered, 17 Shallow, 0 Missing (125 rows scored). Capital One: before 6, 37 and 4; after 37 Covered and 10 Shallow.
+
+| Topic tag | Rows scored | Before: Covered / Shallow / Missing | After: Covered / Shallow / Missing |
+|---|---|---|---|
+| business-case-profit | 28 | 3 / 25 / 0 | 23 / 5 / 0 |
+| product-case | 10 | 0 / 10 / 0 | 8 / 2 / 0 |
+| stats-probability-bayes | 6 | 0 / 1 / 5 | 4 / 2 / 0 |
+| ab-design | 17 | 8 / 9 / 0 | 16 / 1 / 0 |
+| stats-regression | 8 | 0 / 7 / 1 | 7 / 1 / 0 |
+| ab-pitfalls | 5 | 0 / 5 / 0 | 4 / 1 / 0 |
+| ab-quasi | 4 | 0 / 3 / 1 | 3 / 1 / 0 |
+| ml-basics-analyst | 3 | 1 / 1 / 1 | 2 / 1 / 0 |
+| guesstimate | 1 | 0 / 1 / 0 | 0 / 1 / 0 |
+| new:math-calculus | 1 | 0 / 0 / 1 | 0 / 1 / 0 |
+| new:weighted-average-mix | 1 | 0 / 1 / 0 | 0 / 1 / 0 |
+| metrics-define | 10 | 9 / 1 / 0 | 10 / 0 / 0 |
+| metrics-diagnose-drop | 5 | 3 / 2 / 0 | 5 / 0 / 0 |
+| stats-clt-distributions | 5 | 1 / 2 / 2 | 5 / 0 / 0 |
+| ab-readout | 4 | 1 / 3 / 0 | 4 / 0 / 0 |
+| case-credit-risk | 4 | 1 / 3 / 0 | 4 / 0 / 0 |
+| case-churn-ltv | 3 | 0 / 3 / 0 | 3 / 0 / 0 |
+| stats-pvalue | 3 | 3 / 0 / 0 | 3 / 0 / 0 |
+| stats-tests-choice | 3 | 1 / 2 / 0 | 3 / 0 / 0 |
+| new:stat-software | 1 | 0 / 0 / 1 | 1 / 0 / 0 |
+| new:stats-in-sql | 1 | 0 / 0 / 1 | 1 / 0 / 0 |
+| stats-ci | 1 | 0 / 1 / 0 | 1 / 0 / 0 |
+| stats-errors-power | 1 | 0 / 1 / 0 | 1 / 0 / 0 |
+| **All rows** | 125 | 31 / 81 / 13 | 108 / 17 / 0 |
+| Capital One rows | 47 | 6 / 37 / 4 | 37 / 10 / 0 |
+
+### Gaps that remain, ranked
+
+17 rows, all Shallow. They are ranked by tag, with the most Shallow rows first. The example numbers are made up and were checked by hand.
+
+**1. business-case-profit: 5 (ST-099, ST-104, ST-108, ST-111, ST-114). Subject data/bizcase.**
+
+- **ST-099 (deepen analytics#c-cannibal).** Two things are still missing. First, keeping both burgers against replacing the beef one: if beef is dropped, you save its costs but lose the margin of every beef buyer who does not switch. Second, a price for a target margin once fixed costs are included: with a $5.50 cost and $30,000 a month fixed over 8,000 burgers, the full cost is $9.25 a burger, so a 40% margin needs a price of 9.25 / 0.6 = $15.42.
+- **ST-104 (deepen analytics#c-return).** A way to decide when a government buys the power. A government compares the cost per MWh over the plant's life, how reliable the supply is, and its policy goals, such as emissions and local jobs. The seller's question then becomes the lowest contract price that still earns 10%: $6.87M a year divided by the output.
+- **ST-108 (deepen analytics#c-capacity, which today covers rides at a park, not ride sharing).** What one trip earns, and driver utilization. The platform earns its take rate times the fare, minus its costs for each trip. A driver gets the rest of each fare, times the trips per hour, and utilization sets the trips per hour. At a $15 fare, a 25% take and 2.5 trips an hour, a driver grosses 0.75 x 15 x 2.5 = $28.13 an hour before costs.
+- **ST-111 (deepen analytics#c-ev).** The lowest price at which to sell a show. Sell only if the price, plus the profit from reinvesting it, is at least the value you give up. If keeping the show is worth $10M and reinvested money earns 20%, the lowest price is 10 / 1.2, about $8.33M. analytics#c-ev already covers the reported follow-ups (renew or replace, and the break-even chance).
+- **ST-114 (a new cases topic, or deepen analytics#c-capacity).** What one order earns for a grocery delivery startup, and prices that differ by region. Each order earns the basket times its margin, plus the delivery fee, minus the costs of picking, delivery and payment. Take a $60 basket at a 25% margin with a $5 fee, $6 of picking, $8 of delivery and $1.80 of payment: 15 + 5 - 6 - 8 - 1.80 = $4.20 an order. Where delivery costs more, the fee or the minimum basket has to rise.
+
+**2. product-case: 2 (ST-080, ST-088). Subject data/metrics.**
+
+- **ST-080 (deepen analytics#pr-case, at its Clarify step).** The reported follow-up asks whether you are judging one feature, one screen or the whole app. Say it first, because each level needs a different main metric. For example: time spent on one feature, sessions on one screen that include an interaction, or weekly active users who post or message.
+- **ST-088 (deepen analytics#pr-case, follow-up 3).** The site only says to ask which goal applies, but the reported follow-up wants you to choose one. Look at where people who do not subscribe meet the feature. If they see it locked, its job is to make them subscribe. If only subscribers ever see it, its job is to keep them. Revenue comes from both, so it is the result, not the goal of one feature.
+
+**3. stats-probability-bayes: 2 (ST-014, ST-019). Subjects data/stats and data/bizcase.**
+
+- **ST-014 (deepen analytics#st-bayes, in its first line).** The formula is missing, as are the words prior and posterior. The formula is P(A given B) = P(B given A) x P(A) / P(B), where P(A) is the prior and P(A given B) the posterior. On the topic's fraud table: 0.9 x 0.01 / 0.0585, about 15%.
+- **ST-019 (a chart in analytics#c-ev, or an exercise with a chart in `site/data/scen/mc.js`, which already draws charts, tagged analyst).** No item gives a chart to read the probabilities or shares from. The math is taught.
+
+**4. Tags with one row each.**
+
+- **ab-design, ST-042 (a new analytics topic in group ab). Subject data/stats.** How to evaluate ads ranking. The nearest items are aieng#e-offline and aieng#e-online (for LLM features) and psk-adtech (the auction, not ranking). Offline, check on held-out logs how well the model's predicted clicks rank what users later clicked (AUC, log loss). Online, run an A/B test with metrics for each side: users (ads hidden, engagement over weeks), advertisers (conversions, cost per conversion) and the platform (revenue per 1,000 impressions), with ad load as a guardrail.
+- **stats-regression, ST-021 (deepen the categories paragraph in analytics#st-regression). Subject data/stats.** Spotting a number that should not be a straight line. Entered as 0 to 23, hour of day forces the effect to change by the same amount every hour, from midnight to 11 pm. Delays peak in the evening, so put hour in as bands (morning, midday, evening, night) or as indicator columns. Both of the other reported follow-ups, logistic regression and multicollinearity, are now Covered.
+- **ab-pitfalls, ST-052 (deepen analytics#ab-network). Subject data/stats.** The reported follow-up: how to estimate the correlation within clusters before the test. Take a past period of the metric and split its variance into the part between clusters and the part within them (a one-way ANOVA by cluster). ICC = between / (between + within). The contamination check, how many control users deal with treated ones, is also missing.
+- **ab-quasi, ST-059 (deepen analytics#pr-notest, which covers measuring a launch without a test, not building recommendations without one). Subject data/stats.** First evaluate candidate models on past data: does the model rank near the top what users later clicked? Show new users a popular list until they have history, then switch to personal lists and keep a small holdout.
+- **ml-basics-analyst, ST-032 (turn analytics#p39 into a topic, or term cards). Subject ai/ml.** Today each model gets one line. ARIMA: the AR part uses past values, I differences the series to remove the trend, and the MA part uses past forecast errors. It fits one steady series, which must be stationary after differencing. A random forest averages many trees, each built on a bootstrap sample of rows with random features at each split. It captures effects that are not a straight line and effects that combine, it needs no scaling, and it overfits less than one tree. But it is hard to explain, and it cannot predict beyond the range of the training data.
+- **new:math-calculus, ST-029 (deepen analytics#p40). Subject data/stats.** Sketching a function from its slope and curvature. Where f' > 0 the curve rises, and where f' < 0 it falls. Where f'' > 0 it bends up, and where f'' < 0 it bends down. A point with f' = 0 is a peak if f'' < 0 there and a valley if f'' > 0. Where f'' changes sign, the curve has an inflection point.
+- **guesstimate, ST-107 (deepen analytics#c-income). Subject data/bizcase.** The reported follow-up: revenue from season pass holders against single visitors. Visit days = pass holders x their visits each + single visits. 50,000 holders who come 8 times each, plus 600,000 single visits, make 1,000,000 visit days. Tickets and passes then bring 50,000 x $150 + 600,000 x $70 = $49.5M. The walk down to net income is now Covered.
+- **new:weighted-average-mix, ST-094 (a chart, as for ST-019). Subject data/bizcase.** The weighted average and the mix shift are taught in analytics#c-ev and analytics#p52, with the analyst tag, but no item asks you to read them off a chart.
+
+### Covered rows whose notes in section 1 are now resolved
+
+- ST-036 and ST-067: analytics#pr-north names and defines a North Star metric.
+- ST-045: a holdout and a region comparison are now taught (analytics#pr-notest, analytics#ab-did).
+- ST-109: analytics#c-deals works a partnership case, so the Can skip tag on ana-c02 no longer leaves a gap.
+- Still open: ST-037, because the name "minimum detectable effect" appears nowhere on the site. analytics#ab-design says "the smallest effect worth finding". ST-071 is also still open: no item notes that credit outcomes arrive months later, or says which early signals to watch.
+
+### The data-ai role gap
+
+For these rows it is closed. A correction to section 4, item 4 comes first, because it changes how big that gap ever was. The site files data scientist jobs under the role analyst, not data-ai: in `site/data/paths.js`, the data scientist job family (`data-sci`) has `role: 'analyst'`. So the first pass's "data-ai" flags, on 53 data scientist rows, measured the tagging rule this review was given, not what the site shows a data scientist, whose pages use the analyst role.
+
+Where things stand now:
+
+- **Data scientist titles.** The data scientist family's statistics round and case round both list the analytics guide to review. The subjects data/stats, data/bizcase, data/metrics and biz/credit link its topics. Every Covered or Shallow row now has an analytics item among its best items, or an aieng one for ST-042, and both guides carry analyst and data-ai. No row now lacks the right role tag.
+- **The data-ai role itself (the data engineer, AI engineer and software engineer families).** Part of the gap is still open. None of the 76 statistics, case, metrics and credit quiz questions and exercises carries data-ai. The RT lines still give data-ai no statistics or case tier, and those three families do not list the analytics guide. That matters little for these rows, which are data scientist, analyst and statistician questions.
+
+### Section 4, after the new guides
+
+- Items 1 and 2 (the evidence lines in ana-stats, "Designing a test" and "Errors in a test") have not changed and are still out of date.
+- Item 3 (ana-hiring names logistic regression) is resolved: analytics#st-logistic teaches it.
+- Item 4: see the correction above.
+- Item 5 (ana-c02 tagged Can skip) has not changed, but it no longer matters (see ST-109 above).
+- Item 6 (cs-06, which does not say which timing it uses) has not changed.
+
+### Checks on the new items
+
+- **Numbers checked and found right.** The topics: lamp break-even and the price table; the burger case and its break-even of about 9,230; the margin ratios; the capital recovery factor (0.1175 at 10% over 20 years, and 0.1061 over 30); the 172,000 and 196,000 MWh; the expected NPVs; the voucher rows, the -$5,650 and the 18% break-even share; the series tie at 5 / 17; the income statement and operating leverage; the card portfolio ($280, $50.4M, $43.2M); 78,400 per group; chi-square 14.4 (p 0.00015) and 0.9 (p 0.34); the uneven split factors 1.56 and 2.78; the design effects 1.98 and 20.95; the South interval of -3.6 to +1.6 points; the 0.0 to 2.0 point interval at p 0.049; t = 2.0 with a one-sided p of 0.023; the regression range of $0.54 to $4.26; the odds 2% to 2.55% and 20% to 24.3%; the Bayes results 15%, 48% and 62%; the die values 4.25 and 4.67; the funnel 12.6% to 10.1%. The drills: p14 (14%), p16 ($4,132), p20 (6.9%), p21 (chi-square 18), p22 (0.2505), p30, p43 (42%), p44 (about 2%), p45 (45,000), p47, p48 (0.46), p49 (0.04 to 2.96 points) and the rest. Also aieng#e-online: z = 2.31, p = 0.021.
+- **Sources checked.** Microsoft Research's SRM article gives about 6% of tests and a p-value threshold of 0.0005, as ab-pitfalls says. Evan Miller's article says ten peeks turn a nominal 1% into about 5%, as the peeking row says. Not checked: Penn State's example of one point moving r from 0.73 to -0.96 (analytics#st-causal), because the page did not load (certificate error).
+- **Minor wording to tidy. None of it is wrong.**
+  - The quick review says the 50,600 against 49,400 split has "a chi-square p of about 0.0001", while ab-pitfalls says 0.00015. Both round 0.000148. Using 0.00015 in both would be consistent.
+  - analytics#st-sd gives the population standard deviation (0.7 and 6.9) without saying so. The sample formula gives 0.76 and 7.3.
+  - The mulch loss leader in analytics#c-deals assumes one bag per buyer, 10,000 buyers. Saying so would make the 5.6% break-even easy to follow.

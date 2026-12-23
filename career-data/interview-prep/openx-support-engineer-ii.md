@@ -10,7 +10,7 @@
 **Evidence strength:** Weak: no report exists for any OpenX support, solutions or account role, so the steps are inferred from the posting, two closed 2025 OpenX support postings and the posting for the team's new leader.
 **Process in one line:** inferred: recruiter, hiring manager, one or two technical rounds, perhaps a partner email or mock call, then a senior leader; about 4 to 5 remote conversations, time to offer unknown.
 **Study first:** [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech), [When two numbers disagree](../../site/subject.html?id=reconcile), [SQL](../../site/subject.html?id=sql)
-**Biggest risk:** the posting asks for 3 to 5 years of technical support and working knowledge of programmatic ads; you have neither a support title nor ad tech work, and said so on the form.
+**Biggest risk:** the posting asks for 3 to 5 years of technical support and working knowledge of programmatic ads; you have neither a support title nor ad tech work.
 
 ## The 15-minute version (More important)
 
@@ -18,7 +18,7 @@
 - No OpenX support interview has been published; the 8 reports found are engineering, so every step here is inferred (as of 2026-12-23; [20] to [24]). Ask the recruiter for the steps, any exercise, and the hours.
 - The one exercise to practice: "A publisher's report shows 15% fewer impressions than their ad server." Agree on the metric and time zone, compare by day, ad unit and demand partner in SQL, then check filtered traffic, timeouts and where each system counts; then answer "the time zones match" and "you cannot get their logs" [inferred from JD]. The `adtech` subject works this case.
 - Second exercise: "A deal is not delivering." Check the deal ID setup in the buyer's DSP, the deal floor against the bids, the allowed buyer seats (`wseat`), `private_auction`, and the blocks (`bcat`, `badv`) (as of 2026-12-23; [17]).
-- Biggest gap and the answer: "My titles were engineering, but I built support tooling and chased wrong numbers to their cause. Ad tech is new; I have studied the OpenRTB auction, Prebid and deals." Give the base target you gave on the form, $100,000 (as of 2026-12-18; [4]).
+- Biggest gap and the answer: "My titles were engineering, but I built support tooling and chased wrong numbers to their cause. Ad tech is new; I have studied the OpenRTB auction, Prebid and deals." On pay, ask for the range at the recruiter screen and give a number inside the posted base, $89,000 to $105,000 (as of 2026-12-18; [1]).
 - The posting bans "AI slop" in code and customer answers (as of 2026-12-18; [1]): have one story of AI output you checked.
 - Why OpenX: a new CEO, Robert Horler, since 2026-11-02, and a new Global Head of Customer Success Engineering asked to build discrepancy and reporting tools (as of 2026-12-23; [3], [8]). This seat helps build them.
 
@@ -28,7 +28,7 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter screen | Call; length not reported | Recruiter | Support years, ad tech, base target, hours | All 2025 to 2026 engineering loops opened with one [20] to [23]; form [4] |
+| 1 | Recruiter screen | Call; length not reported | Recruiter | Support years, ad tech, pay, hours | All 2025 to 2026 engineering loops opened with one [20] to [23]; posting [1] |
 | 2 | Hiring manager | Video call | A Support Engineering manager | Queue work against SLAs, a hard case, tools you built | Engineering loops [20], [23]; topics inferred from JD [1] |
 | 3 | Technical round, maybe two | Video call; live SQL or browser work not reported | Support engineers or solutions architects [inferred] | SQL, discrepancies, HTTP, developer tools, ad tech | One coding round in 2025 [23]; JD [1]; 2025 posting [6] |
 | 4 | Partner email or mock call | Not reported | Not reported | Writing and calls with partners | Inferred from JD only [1] |
@@ -37,7 +37,7 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- What they probe [inferred from JD]: years in support (3 to 5 asked) and customer-facing work (2 or more); ad tech and base target (both on the form); hours across time zones (as of 2026-12-18; [1], [4]).
+- What they probe [inferred from JD]: years in support (3 to 5 asked) and customer-facing work (2 or more); ad tech; pay; hours across time zones (as of 2026-12-18; [1]).
 - Reported: in 2025 and 2026 engineering loops, one recruiter asked only general questions, and two candidates felt their background went unread (as of 2026-12-23; [20] to [22]) [candidate reports only]. Say your two best facts first.
 - Follow-up depth: not reported.
 - What a strong answer shows: an honest count of support-like work, then what you have learned about OpenRTB and Prebid.
@@ -103,7 +103,7 @@ In order of importance:
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [First reply, updates and handover](../../site/subject.html?id=reply) `reply`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`.
 - Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (JavaScript's event loop and promises).
 - Less important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`, [Linux in short](../../site/subject.html?id=linux-short) `linux-short`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (BigQuery), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Salesforce, Jira, Charles).
-- Less important: [Networking in short](../../site/subject.html?id=net-short) `net-short`: TCP/IP is a nice-to-have, and networking came up in 11 of 15 support accounts elsewhere ([26]). Also `incident`, `angry`, `dash`, `recruiter`, `why`, `stories`, `questions` and `offer`.
+- Less important: [Networking in short](../../site/subject.html?id=net-short) `net-short`: TCP/IP is a nice-to-have, and networking came up in 11 of 15 support accounts elsewhere ([26]). Also `incident`, `angry`, `dash`, `recruiter`, `why`, `stories`, `questions`, `offer` and `hire-pay` (the pay question).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; the posting asks for scripts, not algorithms.
 - Can skip: none with evidence; no source shows an OpenX round that leaves a topic out. Subjects the posting does not name are left off.
 
@@ -129,7 +129,7 @@ All read 2026-12-23 unless stated.
 1. OpenX (Lever), "Support Engineer II", https://jobs.lever.co/openx/7d625db5-f42d-44ed-94c3-f345b7affed4, created 2026-12-16, read 2026-12-18 (copy in career-data/jds/). employer page
 2. OpenX, Lever postings API, https://api.lever.co/v0/postings/openx?mode=json (14 postings). employer page
 3. OpenX (Lever), "Global Head of Customer Success Engineering", https://jobs.lever.co/openx/a7aac3e0-a41f-4388-a4cb-680bf8a5eab3, created 2026-10-29. employer page
-4. Repository files: career-data/reports/048-openx-2026-12-18.md and career-data/application-drafts/048-openx-2026-12-18.md (evaluation and form answers, 2026-12-18). other
+4. Repository file: career-data/reports/048-openx-2026-12-18.md (evaluation report, 2026-12-18). other
 5. Built In, copy of OpenX "Director, Support Engineering", https://builtin.com/job/director-support-engineering/7445999, removed 2025-12-01. employer page
 6. Built In, copy of OpenX "Support Engineer II (adtech buy side and data partners)", https://builtin.com/job/support-engineer-ii-adtech-buy-side-and-data-partners/6549393, removed 2025-07-26. employer page
 7. OpenX, Careers, https://www.openx.com/company/careers/. employer page

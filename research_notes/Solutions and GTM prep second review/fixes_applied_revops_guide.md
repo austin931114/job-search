@@ -19,6 +19,8 @@ How the fixes were applied:
 
 ## 1. Fixes
 
+Items in a list (more, breaks, checks) are counted from 1, as in the rounds note. The pipeline note counts them from 0, so its forecast.more.1 is item 2 here.
+
 | Fix ID | File and place | Result | Note |
 |---|---|---|---|
 | RA-1 | topics-1.js, loop, table, row Hiring manager, column How often | applied | Now "3 of 21, and 30 minutes at Clipboard", citing count and clip_job. |
@@ -105,7 +107,7 @@ How the fixes were applied:
 5. **Commission math (RA-21, RB-9 and RX-1).** RA-21 changed idea 19 and RB-9 the leaveout table, so both now point to general Excel practice material. RX-1 targets the same sentence as RA-21, so the point was applied once, and RX-1 is logged as already done. "Tests for commission analysts" no longer occurs in the four files.
 6. **New source lines.** shipley_capture (RB-2), sf_forecasting (RC-6) and sf_mergeui (RC-10) were each added once, before the text that cites them. None of the three keys was defined before. No other fix adds a source line. The guide's sources go from 69 to 72.
 7. **Unused sources.** No fix removed the last citation of a source, so no source line was removed. RC-17 took th_terr out of a table cell, but territory what (after RC-16) and its s field still cite it. RC-19 took revhero out of a routing item, but the routing table still cites it. `check-data.js` reports no unused revops source.
-8. **Changes by other sessions.** After the pipeline note was written, another session added "as of December 2026" in three places in topics-2.js (commits 41acd8d and 4334d7b). Two of them were the Current texts of RC-5 and RC-16, which were adapted and keep the date. The third, the HubSpot row of the dupes table, is in no fix. While I worked, another session added a `QB` variable for question bank links to sources.js (commit 6a2d2fb). It touches none of these fixes, and all 62 edits were confirmed still in place afterwards.
+8. **Changes by other sessions.** After the pipeline note was written, another session added "as of December 2026" in three places in topics-2.js (commits 41acd8d and 4334d7b). Two of them were the Current texts of RC-5 and RC-16, which were adapted and keep the date. The third, the HubSpot row of the dupes table, is in no fix. After my last edit, another session added a `QB` variable for question bank links to sources.js (commit 6a2d2fb). It touches none of these fixes, and a script then confirmed that all 62 edits are still in place.
 
 ## 3. The same wording in other places
 
@@ -151,6 +153,13 @@ Other checks after the last edit:
   - otexts.com/fpp3/toolbox.html#sec-accuracy (the chapter "The forecaster's toolbox")
   - shipleywins.com/blogs/cap-mgmt ("What Does a Capture Manager Do? Role and Skills")
   - the two Salesforce Help pages for sf_forecasting and sf_mergeui. These draw their text by script, so curl sees only the page titled "Salesforce Help", as the reviewers found. Only the address was confirmed.
+
+A final re-run a few minutes later (`check_final.txt`) gave 116 problems, 26 of them naming the revops guide. None comes from these fixes. All 26 come from the question bank session, which was adding to the same files at the time (commits 0ee09c2 to 290e75c, and an uncommitted change to topics-1.js):
+
+- 22 new qb4_ sources in sources.js that nothing cites yet.
+- 4 term ids added to gtmloop and enrich (gtm-motion, ideal-customer-profile, data-credits, claygent) that have no term card yet.
+
+They were left for that session to finish. On the same run, a script confirmed that all 62 edits from this step are still in place, the five revops files still load, and `render.js revops` still prints "hits: 0" (page length 295,031).
 
 ## 5. Counts
 

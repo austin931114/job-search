@@ -15,11 +15,11 @@
 ## The 15-minute version (More important)
 
 - Evidence is thin. The only Fraud Intelligence Team (FIT) Analyst report describes long behavioral rounds and a take-home that took about 3 days; the candidate was turned down after 3 of about 5 steps (year not confirmed; as of 2026-12-23; [7]) [candidate reports only]. Other SentiLink loops ran 7 to 10 conversations (as of 2026-12-23; [7] [10]) [candidate reports only].
-- What decides it: judgment on ambiguous fraud cases, explained clearly, plus the four values. FIT analysts label cases at scale, size new fraud patterns and write narratives for partners (as of 2026-12-12; [1]).
-- The one exercise: the only follow-up chain on record, from a data science interview, went from reading a model result, to what you would do next, to how you would advise the client (date not shown; [9]) [candidate reports only]. Practice it on an insurance case: a new policy application scores high for synthetic identity; what do you check first, what would change your mind, which label do you give and how sure are you, what do you tell the carrier [inferred from JD]. Add a SQL query for applications that share a phone, email or address within days [inferred from JD].
-- The take-home's content, time limit and AI rule are unknown (as of 2026-12-23; [7]). When it comes, ask the recruiter for all three, and the expected output.
-- Biggest gap: no fraud, identity or insurance work, against 2 to 3 years asked in fraud, risk or a related analytical field (as of 2026-12-22; [1] [18]). Say fraud is new (the Deep understanding value ends "Don't BS"; [3]), then bridge: classifiers you measured (patent classification from 62 to 71 percent), the Llama threat classifier and CVE database at CrowdStrike, and data checks that cut validation time 50 percent ([18] [22]).
-- For "why us": SentiLink was the first company live on eCBSV, the Social Security Administration's consent-based SSN check, and checks more than 3 million identities a day (as of 2026-12-12; [1] [5]). Insurance is a new push: FIT seats for insurance, healthcare, public sector and AML opened in December, and an insurance account executive role on 2026-12-10 (as of 2026-12-23; [2]).
+- What decides it: judgment on ambiguous fraud cases, explained clearly, plus the four values (Follow through, Deep understanding, Whatever it takes, Do something smart). FIT analysts label cases at scale, size new fraud patterns and write narratives for partners (as of 2026-12-12; [1]).
+- The one exercise: the only follow-up chain on record, from a data science interview, went from reading a model result, to what you would do next, to how you would advise the client (date not shown; as of 2026-12-23; [9]) [candidate reports only]. Practice it on an insurance case: a new policy application scores high for synthetic identity; what do you check first, what would change your mind, which label do you give and how sure are you, what do you tell the carrier [inferred from JD]. Add a SQL query for applications that share a phone, email or address within days [inferred from JD].
+- The take-home's content, time limit and AI rule are unknown: no report gives them (as of 2026-12-23; [7] [20]). When it comes, ask the recruiter for all three, and the expected output.
+- Biggest gap: no fraud, identity or insurance work, against 2 to 3 years asked in fraud, risk or a related analytical field (as of 2026-12-22; [1] [18]). Say fraud is new (the Deep understanding value ends "Don't BS"; as of 2026-12-23; [3]), then bridge: classifiers you measured (patent classification from 62 to 71 percent), the Llama threat classifier and CVE database at CrowdStrike, and data checks that cut validation time 50 percent ([18] [22]).
+- For "why us": SentiLink was the first company live on eCBSV, the Social Security Administration's consent-based SSN check, and checks more than 3 million identities a day (as of 2026-12-12; [1] [5]). Insurance is a new push: FIT seats for insurance, healthcare, public sector and anti-money-laundering (AML) opened in December, and an insurance account executive role on 2026-12-10 (as of 2026-12-23; [2]).
 - Expect "why this level?": the job is built for early-career people who learn fast (as of 2026-12-12; [1]). Answer with the pull toward fraud and the paths from FIT into Product, Data Science or Solutions that the posting names.
 
 ## Interview steps, in order (More important)
@@ -33,7 +33,7 @@ Typical: about 5 steps in the FIT report, 7 to 10 in other roles' loops, 3 to 4 
 | 3 | Take-home | About 3 days of work for one FIT candidate; limit and AI rule not reported | The team | Find, label and size fraud; write it up | [7] [candidate reports only] |
 | 4 | Long behavioral rounds | Several video rounds | Not reported | The four values | [6] [7] [candidate reports only] |
 | 5 | Possible fraud case or founders round | A fraud case walk-through in a 10-round loop; founding members at the end of another loop (roles not named) | Founders in one loop | Fraud judgment, fit | [7] [candidate reports only] |
-| 6 | Background check | Named in 11 percent of Glassdoor reports | Not applicable | Not applicable | [6] |
+| 6 | Background check | Named in 11 percent of Glassdoor reports | Not applicable | Not applicable | [6] [candidate reports only] |
 
 ## What each round tests, and how to prepare (More important)
 
@@ -59,7 +59,7 @@ Typical: about 5 steps in the FIT report, 7 to 10 in other roles' loops, 3 to 4 
 
 ### Fraud case and data rounds (Less important)
 - Reported: a fraud case walk-through, an easy LeetCode-style question and product data science questions (10-round loop, role not named; [7]); a fraud-specific FIT round in a backend engineer's onsite (June 2024, older source; [8]); a Data Scientist who found the technical questions easy (April 2026; [9]) (as of 2026-12-23) [candidate reports only].
-- A live SQL round for FIT analysts: no reports either way; the Model Risk Analyst's live coding ([10]) keeps SQL and Python on the list.
+- A live SQL round for FIT analysts: no reports either way; the Model Risk Analyst's live coding ([10]) [candidate reports only] keeps SQL and Python on the list.
 
 ### Founders round (Less important)
 - One loop ended with founding members (role not named; as of 2026-12-23; [7]) [candidate reports only]. The CEO is Naftali Harris (as of 2026-12-15; [15]). Keep answers to results, cost and risk.
