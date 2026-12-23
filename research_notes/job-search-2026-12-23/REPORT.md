@@ -136,7 +136,7 @@ The routine ran in the afternoon: scanner, title review, JazzHR reader, the wide
 | Built In (helper) | about 430 listing cards on 53 pages, then 41 follow-ups (20 not reached) | 6 Apply, 7 Consider; its Merative lead was confirmed by hand |
 | Local boards (helper) | M.C. Dean (RSS), NOVA, Arlington County, 8 local governments, NOVEC | 1 Apply (Town of Vienna), 2 Consider (NOVEC); nothing new at M.C. Dean since 12-17 |
 | Boards read by hand in Chrome | Equinix, CyrusOne, Vantage, QTS, Cisco, Freddie Mac, Fannie Mae, JCI, TransUnion, Rosendin, MWAA, NRECA, PBS, Merative, Thomson Reuters, Red Hat, Unisys, Exostar | Apply: Cisco, Merative, Equinix (title question). Consider: MWAA, Exostar, a second Merative job |
-| Public-board sweep (`scan-ats-full.mjs --since 2` on Lever, Ashby, BambooHR, Paylocity, Workable, JOIN) | still running when this was written | its finds go to the next triage |
+| Public-board sweep (`scan-ats-full.mjs --since 2` on Lever, Ashby, BambooHR, Paylocity, Workable, JOIN) | finished at 1:12 p.m.: 45 new (Workable's company list was empty) | 1 Apply, 3 Consider, 1 owner call; 40 fail or held (section 4.6) |
 
 ### 4.2 Apply (24, best first)
 
@@ -217,6 +217,26 @@ The routine ran in the afternoon: scanner, title review, JazzHR reader, the wide
 - Town of Herndon returned HTTP 403, City of Falls Church needs JavaScript, and Manassas Park has no job list.
 - Built In blocks keyword search and its state filter in robots.txt. Its Apply button asks for a name and email before it shows the employer link, so it was not used.
 - Not confirmed on the employer's own page: Zero Networks (Apply), Penn Foster and Braid (Consider). Not found on the employer's site at all: VSP Vision Care Business Data Analyst, Willis Towers Watson Business Analyst 3, Fortive (Censis) Data Specialist, Precisely Sales Engineer, Nielsen IT Support Specialist II, Schneider Electric EcoCare Customer Success Manager.
+
+### 4.6 Public-board sweep (finished 1:12 p.m.)
+
+The sweep added 45 postings to `pipeline.md`. Each one that was not ruled out by title or pay was read on the employer's own board.
+
+| Verdict | Score | Company | Role | Place | Pay | Notes |
+|---|---|---|---|---|---|---|
+| Apply | 3.5 | Wambi | DevOps Engineer | Remote US | $120,000-$180,000 | CV matches Terraform, Kubernetes with Helm, Docker, GitHub Actions; gaps: Amazon ECS and EKS, Argo CD, Terragrunt, on-call |
+| Consider | 3.3 | Mindray North America | Associate Install Project Manager | Home-based, anywhere in the US | $80,000-$100,000 | field role, travel 20-30%; prefers healthcare project management |
+| Consider | 3.2 | Wambi | DevOps Engineer (contract) | Remote US | not posted | same work as the full-time posting; pick one |
+| Consider | 3.0 | Workyard | Software Implementation Specialist | Remote US, Central time hours | $70,000-$80,000 plus equity | asks 5+ years of SaaS implementation |
+| Owner call | about 3.4 | ClassLink | Agentic Data Engineer, IC3 | Remote US, quarterly in-person meetings | not posted | the text says "Senior Data Engineer", 5+ years, leads and mentors |
+
+Ruled out (40):
+- Pay above the $150,000 ceiling: Stuut Sales Engineer ($200,000-$240,000), Omni AI Engineer ($160,000-$270,000), Rune Technologies Backend Software Engineer ($190,000-$230,000), Proof Enterprise Customer Success Manager ($150,000-$225,000, also 8+ years).
+- Pay below the floor: Orases Digital Project Coordinator ($60,000-$72,000).
+- Lead titles: Talkiatry, Agile Defense, Crux Climate, Pulse Learning (3 postings) and BJAK (4 Product Lead postings).
+- Requirements the CV does not meet: MeridianLink Software Engineer L2 (production Elixir and Phoenix), Sardine Fraud Ops Analyst (4+ years in fraud), Lighting Maintenance Project Manager/Estimator in Alexandria (5+ years estimating for a roadway or electrical contractor), BJAK mobile developers (3).
+- Outside the target roles: 5 bilingual call-center postings (Frontline Call Center, Central BDC), a SANS event planner, a temporary content project manager (Come and See).
+- Held at the employer cap: 12 BJAK product engineer, product manager and technical product owner postings. BJAK already has 2 applications in 30 days (062 on 12-21, 076 on 12-22), so these wait for the owner's yes or for 2027-01-20.
 
 ## 5. Batch 5
 
