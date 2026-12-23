@@ -61,7 +61,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "A canary deployment exposes a small share of traffic to the new version for a set time, then shifts the rest. CodeDeploy offers canary configurations for Lambda and ECS, such as 10 percent for 5 minutes and then the rest, and can roll back when a CloudWatch alarm fires.",
+    "e": "A canary deployment exposes a small share of traffic to the new version for a set time, then shifts the rest. CodeDeploy offers canary configurations for Lambda and ECS, such as 10 percent for 5 minutes and then the rest, and can roll back when a CloudWatch alarm fires. Since October 2025, ECS also has canary and linear deployments built in, with no CodeDeploy needed.",
     "w": [
       "",
       "All at once updates every target together, so a bad version reaches every user.",

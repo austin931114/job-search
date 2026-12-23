@@ -77,7 +77,7 @@ Typical: not published. Together the two reports show at least 4 steps after the
 - Round style: not reported, and whether a separate values round exists is not reported.
 - What the behavioral side will likely look for [inferred from JD]: calm with enterprise customers, a hard issue owned until it was fixed, a good escalation, teaching others, comfort with startup pace, and real willingness to do on-call.
 - Stories to have ready:
-  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: reproduce first, then fix, the same order as a support ticket.
+  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: find the cause, fix it, and check the count against the source, the same habits a support ticket needs.
   - [Community] Guiding the Aden/Hive open-source project: reviewing strangers' code and setting CI/CD practice, close to reading a customer's setup.
   - [Standards] Normalized CVE database at CrowdStrike: your link to vulnerability data.
   - [Leadership] Technical lead and product owner at Proptimal: a good escalation reads like a good spec.

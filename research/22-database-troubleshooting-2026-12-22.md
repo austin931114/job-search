@@ -4,7 +4,7 @@ Written 2026-12-22. This guide covers the database problems that support enginee
 
 **Updated the same day** with a second round of research: 116 candidate reports, 20 sources from the hiring side, how people who got such jobs prepared, and [15 more topics](#more-topics-interviews-ask-about) that the first version missed. To practice, open the Databases guide on the practice site: `site/interview.html?guide=db`.
 
-I checked the facts that day against the current documentation for PostgreSQL 19, MySQL 8.4, MongoDB 9.0, Snowflake, DynamoDB and Amazon RDS.
+I checked the facts that day against the current documentation for PostgreSQL 19, MySQL 8.4, MongoDB 9.0, Snowflake, DynamoDB and Amazon RDS (versions as of December 2026; MySQL 9.7, released in April 2026, is the newer long-term MySQL line).
 
 ## The short version
 
@@ -60,7 +60,7 @@ No source measures how often a topic comes up, so I can't prove that anything is
 - **Level 2** is what you need for follow-up questions.
 - **Level 3** is internals, edge cases and exact numbers. Read it for database-specialist roles. Don't memorize defaults you can look up.
 
-**Real output.** Blocks marked "Real output" come from tests I ran on made-up tables, using PostgreSQL 16.15 and SQLAlchemy 2.1.10 on one laptop. Your timings will differ. I ran every PostgreSQL query in this guide. I did not run the MySQL, MongoDB, Snowflake or DynamoDB commands. Those come from their documentation.
+**Real output.** Blocks marked "Real output" come from tests I ran on made-up tables, using PostgreSQL 16.15 and SQLAlchemy 2.1.10 on one laptop (the newest 16.x release was 16.16 as of December 2026). Your timings will differ. I ran every PostgreSQL query in this guide. I did not run the MySQL, MongoDB, Snowflake or DynamoDB commands. Those come from their documentation.
 
 **Links.** The link in parentheses after a sentence is the page that supports it. PG means the PostgreSQL documentation. "Weak evidence" marks anything that rests only on an anonymous report or a project wiki.
 

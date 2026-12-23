@@ -1876,7 +1876,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "DynamoDB item",
       "item size"
     ],
-    "short": "One record in a DynamoDB table, like a row, made of attributes and identified by its primary key, with a maximum size of 400 KB.",
+    "short": "One record in a DynamoDB table, like a row, made of attributes and identified by its primary key, with a maximum size of 400 KB (as of December 2026).",
     "more": "The 400 KB includes attribute names as well as values. Item size also sets the cost of each read and write, because capacity units are charged per 4 KB read or 1 KB written, rounded up.",
     "ex": "An app fails to save a document with embedded images because the item passes 400 KB. The images go to Amazon S3, and the item keeps their S3 keys.",
     "test": "Item over 400 KB: move the large part to S3 and keep a pointer in the item. Long attribute names add size, and cost, to every item.",

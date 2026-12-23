@@ -53,7 +53,7 @@ Typical: not published. The steps below are inferred, three to five rounds; time
   - daily rollups, Celery schedules, indexes and query tuning.
 - Must-haves: 4+ years building and running production web apps; strong Python and Django (DRF, ORM, migrations) and PostgreSQL (query plans, indexing, data migrations); strong React and JavaScript or TypeScript; CI/CD and Docker with at least basic Kubernetes ([1]).
 - Likely questions [inferred from JD]: a slow report page (read EXPLAIN ANALYZE and add the right index); change a Django model and migrate the data safely; a nightly Celery rollup failed; how a typed API contract catches a breaking change.
-- A strong answer starts from the symptom, shows the plan or the log, changes one thing, and says how to roll back. Stories: [Performance] Warehouse performance at Yatta Ops for query tuning, and [Capacity] Platform capacity at Volvo Cars for Kubernetes and Helm.
+- A strong answer starts from the symptom, shows the plan or the log, changes one thing, and says how to roll back. Stories: [Performance] Warehouse performance at Yatta Ops for database work (warehouse performance up 20%), and [Capacity] Platform capacity at Volvo Cars for Kubernetes and Helm.
 
 ### Practical exercise (More important)
 - Not reported. The posting's plan: by day 30, run the full stack locally and ship a first fix through CI and preview; the platform is being moved into one repository (a monorepo) with a typed API contract ([1]). An exercise in an existing codebase, or a pull request review, fits that [inferred from JD].
@@ -80,9 +80,9 @@ Typical: not published. The steps below are inferred, three to five rounds; time
 - The posting's own signals (as of 2026-12-20; [1]): good production judgment; clear written communication; taking over an existing codebase and improving it safely; AI coding tools backed by careful tests and code review; security awareness under HIPAA and SOC 2.
 - Round style: not reported.
 - Stories to have ready:
-  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: a production problem found, fixed and explained.
-  - [Leadership] Technical lead and product owner at Proptimal: customer feedback turned into shipped changes.
-  - [Capacity] Platform capacity at Volvo Cars: careful changes to a running platform.
+  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: a data problem found, fixed and checked against the source.
+  - [Leadership] Technical lead and product owner at Proptimal: requirements turned into specs, work assigned and code reviewed.
+  - [Capacity] Platform capacity at Volvo Cars: Kubernetes clusters and Helm-deployed services run with autoscaling, logging and metrics.
   - [Deployment] Cancer-detection model on AWS: your computer vision exposure.
 
 ## Company facts (Less important; the first three bullets More important)
@@ -144,7 +144,7 @@ Missing from the site:
 - PostgreSQL query plans (partial; [3]): PostgreSQL and SQL Server, with warehouse performance up 20% at Yatta Ops; query plan work is not stated. Practice EXPLAIN ANALYZE on a slow query first.
 - React and TypeScript (partial; [3]): React and Next.js are in your skills, but there is no TypeScript project.
 - Travel (unknown; [3], [4]): ask on the first call; the limit is about 30%.
-- On-call from about day 60 ([3]): a willingness question, not a skill gap.
+- On-call from about day 60 (a risk in the report; [3]): decide whether you accept it before the first call, then ask what usually breaks.
 - Hospital supply chain, PAR and ERP (nice to have, missing; [3]): your IEOR degree is related background only. Learn the basics before the customer round.
 - Computer vision (nice to have, partial; [3]): a semantic segmentation model for cancer detection, at 91% accuracy.
 

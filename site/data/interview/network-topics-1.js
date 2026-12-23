@@ -489,6 +489,11 @@
         "`dig www.example.com` shows the status, the answer and the TTL.",
         "`dig +trace www.example.com` walks the path from the root servers by itself."
       ],
+      next: [
+        { q: "What do you read in the output of dig?", a: "The status first: NOERROR, NXDOMAIN or SERVFAIL. Then the answer section, with the address and the TTL in seconds. The line SERVER says who answered. The flag `aa` means that the answer came from a server that holds the zone itself, not from a saved copy. [[man-dig rfc-1035]]" },
+        { q: "The name works for you, but not for one user. Where do you look?", a: "At their side, because the record itself is fine. Which resolver does their device ask, and does it have an old copy? Is there a line for the name in their hosts file? Is it a company name that only the internal DNS knows? I compare `dig name @their-resolver` with `dig name @authoritative-server`. [[man-dig man-hosts rfc-1034]]" },
+        { q: "People say a DNS change needs time to propagate. What really happens?", a: "Nothing is pushed out to the world. First the provider's own name servers get the change, which at Route 53 usually takes less than a minute. After that, every resolver that saved the old answer keeps using it until its TTL runs out. So the old TTL decides how long the change takes. [[r53-best-practices-dns rfc-1034]]" }
+      ],
       q: "A user types your domain name. What happens until the first packet reaches your server?",
       a: "The browser first looks in its own saved answers, and the operating system does the same. If there is nothing, the device asks a resolver, usually the one from the company or the internet provider. If the resolver has no copy, it asks step by step. A root server names the servers for .com. Those name the servers for my domain. My name servers give the real address, together with a TTL, the time that others may keep it. The resolver saves the answer and passes it on. Then the browser opens a TCP connection to that address. So when a name fails, I ask who gave the wrong answer: my name servers, or somebody with an old copy. The site I work on at Proptimal uses Cloudflare for DNS, with the CDN in front. So the address that users get is not the one of my app. It is important to know that before you test.",
       basis: "work",
@@ -535,6 +540,11 @@
         "Somebody wrote down the IP address of a load balancer. Those addresses change."
       ],
       checks: ["Run `dig` twice. If the TTL counts down, you see a saved copy.", "Compare it with `dig www.example.com @<authoritative server>`."],
+      next: [
+        { q: "Which TTL would you choose for a record?", a: "It is a trade-off. A short TTL means that changes reach users fast, but resolvers ask more often, which costs more queries. A long one is faster and cheaper for users, but a change takes longer. AWS names 60 or 120 seconds for records that must move fast in a failover, and an hour to a day for records that rarely change, such as NS and MX. [[r53-best-practices-dns]]" },
+        { q: "You lowered the TTL in time, but a few users still reach the old server. Why?", a: "Something on their side keeps the answer longer. A program can have its own cache; Java is the known case, and AWS says to set its TTL by hand. Or the user has the old address in the hosts file. Ask the user to empty the saved answers, test with `dig`, and look at the hosts file. [[sdk-for-java-developer-guide-jvm-ttl-dns man-hosts man-dig]]" },
+        { q: "How do you empty the DNS cache on a computer?", a: "On Windows, `ipconfig /flushdns`. On Linux with systemd-resolved, `resolvectl flush-caches`. The browser may keep its own copy, so test again in a new window or with `curl`. [[man-ipconfig man-resolvectl]]" }
+      ],
       q: "You will move a site to a new IP address on Saturday at 10:00. How do you prepare DNS?",
       a: "I start days before. I look at the TTL. If it is one day, I lower it to 60 seconds at least one day before the move. The old TTL has to run out first, so that everyone has picked up the short one. On Saturday I check that the new server works. I use curl with the resolve option, so that I test the real name against the new address before users see it. Then I change the record. Within a minute or two most users are on the new server. I keep the old server running, because some programs keep addresses longer than they should. I watch its log. When nobody comes any more, I turn it off and raise the TTL again. At Proptimal I use Cloudflare for DNS, so I would do the same steps there.",
       basis: "work",

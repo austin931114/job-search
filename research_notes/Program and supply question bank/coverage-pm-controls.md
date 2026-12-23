@@ -206,3 +206,110 @@ One row per item in the "Undated or older" lists of `pm-tpm-questions.md`, secti
 | U63 | Booz Allen, older: project demands against client expectations | Stakeholders | pm-stakeholders (Saying no or negotiating scope) | Covered | |
 | U64 | Meta PM: about to miss a deadline (B) | Delay and recovery | pm-s02 | Covered | |
 | U65 | Meta PM: pushback from a team | Stakeholders | pm-s03; pm-j06 | Covered | |
+
+## 2. controls-dc-questions.md (counted rows: C01 to C98 and R01 to R37)
+
+Role codes here: Ctrl for project controls, scheduler, planner and cost roles; Procore; DC for data center construction, facilities, capacity and commissioning roles. Source codes: C rows are candidate reports (reviews or question pages, seen as snippets); R01 to R30 are recruiter guides and R31 to R37 a consultancy's vendor list.
+
+### 2a. Candidate-reported questions (C rows)
+
+| id | Short question | Topic | Role | Best site item | Score | What is missing |
+|---|---|---|---|---|---|---|
+| C01 | Define the critical path and how it is calculated | Critical path and CPM | Ctrl | pm-planning (Worked example: critical path); quizzes plan-07 to plan-10; pm-m01 | Covered | |
+| C02 | Do you value schedule health checks, and why | Schedule health | Ctrl | pm-p6 (Checking a schedule's health) | Covered | |
+| C03 | Free float against total float | Float | Ctrl | pm-planning (Worked example: critical path); pm-p6 (Critical path in P6: float or longest path) | Covered | |
+| C04 | How you build the critical path in P6 | Critical path and CPM | Ctrl | pm-p6 (Critical path in P6: float or longest path) | Covered | Knowledge only; there is no hands-on P6 file |
+| C05 | When you last built a baseline schedule | Baselines | Ctrl | pm-planning (Milestones, baselines and change control); pm-p6 (The parts of a P6 project) | Covered | |
+| C06 | What the critical path means | Critical path and CPM | Ctrl | as C01 | Covered | |
+| C07 | How you accelerate a schedule | Compression and what-if | Ctrl | pm-planning (Shortening the schedule) | Covered | |
+| C08 | Have you used what-if analysis | Compression and what-if | Ctrl | pm-delay (Measure the impact: a time impact analysis, done in a copy) | Covered | |
+| C09 | Your P6 workflow and how you work with field teams | P6 use | Ctrl | pm-p6 (A monthly update, step by step) | Covered | Field coordination (look-ahead with superintendents) is thin |
+| C10 | P6, past construction work and controls questions | P6 use | Ctrl | pm-p6; pm-changes | Covered | |
+| C11 | How familiar you are with P6 and whether you can make it work | P6 use | Ctrl | pm-p6 (Say it in 60 seconds; If the interview has a practical test) | Covered | |
+| C12 | Have you had P6 training | P6 use | Ctrl | pm-p6 (Certification is not covered) | Shallow | No note on training routes or how to answer "no formal training" |
+| C13 | Experience with Primavera P6 | P6 use | Ctrl | pm-p6 (Say it in 60 seconds) | Covered | |
+| C14 | Schedules and Primavera knowledge | P6 use | Ctrl | pm-p6 | Covered | |
+| C15 | Engineering, procurement and construction (EPC) sequencing in P6 | P6 use | Ctrl | pm-dcbuild (What drives the schedule); dcc-c08 | Shallow | Data center long-lead logic exists; no EPC phase logic (engineering deliverables feed procurement, then construction) |
+| C16 | You cannot get correct update data from others | Update data | Ctrl | pm-p6 (A monthly update, step by step) | Shallow | No method for bad inputs: check against field walks and daily reports, show the gap, escalate |
+| C17 | Many PMs want immediate schedule updates | Update data | Ctrl | dcc-b15; pm-stakeholders (Communication plan) | Shallow | No item on a fixed update cycle and triage of urgent requests for a scheduler |
+| C18 | A material shortage | Supply constraints | Ctrl | dcc-mrp (Working the shortage report); pm-dcbuild (When equipment is late); pm-j01 | Covered | |
+| C19 | Do you build resource-loaded schedules | Resource loading | Ctrl | pm-planning (Resource leveling) | Shallow | No resource or cost loading in P6 (resources, curves, histograms) |
+| C20 | Which KPIs drive the schedule, impact, mitigation | Schedule KPIs | Ctrl | pm-p6 (Checking a schedule's health: BEI, CPLI); pm-cost (Choosing KPIs) | Shallow | No scheduler KPI set: float erosion, critical path changes, finish date trend |
+| C21 | When and how you change the initial baseline | Baselines | Ctrl | pm-planning (Milestones, baselines and change control); baseline term in t/planning | Shallow | Only "rare, through change control"; no criteria or P6 steps |
+| C22 | Sudden changes during the project | Change control | Ctrl | pm-risk (Change control); pm-delay (Measure the impact) | Covered | |
+| C23 | When a re-baseline is needed | Baselines | Ctrl | as C21; pm-r02 | Shallow | As C21 |
+| C24 | Forecasting approaches | Cost forecasts | Ctrl | pm-cost (Formulas; Other EAC forms and TCPI); dcc-forecast | Covered | |
+| C25 | Delay analysis questions | Delay and recovery | Ctrl | pm-delay (Measure the impact: a time impact analysis) | Shallow | Only TIA; no windows, as-planned against as-built, or concurrent delay |
+| C26 | Handle a delayed project | Delay and recovery | Ctrl | pm-delay (Recover the time; Report it) | Covered | |
+| C27 | A time you missed a deadline (B) | Behavioral | Ctrl | pm-s02; dcc-b02 | Covered | |
+| C28 | Your schedule is not tracking: fix it | Delay and recovery | Ctrl | pm-delay (Recover the time) | Covered | |
+| C29 | What a three-week look-ahead is | Look-ahead | Ctrl | pm-p6 (The parts of a P6 project, one mention) | Shallow | Named once; not explained (who builds it, how it ties to the master schedule) |
+| C30 | A time you improved a process (B) | Behavioral | Ctrl | pm-s08 | Covered | |
+| C31 | Technical case studies answered aloud | Practical test | Ctrl | dcc-analysis (Working a scenario out loud) | Covered | |
+| C32 | Draw a critical path schedule by hand | Practical test | Ctrl | pm-planning (Worked example: critical path); pm-m01 | Covered | |
+| C33 | A CPM quiz of about 20 activities | Practical test | Ctrl | as C32 | Covered | No timed drill at that size |
+| C34 | What float and CPM are | Float | Ctrl | as C01 and C03 | Covered | |
+| C35 | A time you worked on a team (B) | Behavioral | Ctrl | pm-s03; dcc-b06 | Covered | |
+| C36 | A time you made a mistake (B) | Behavioral | Ctrl | pm-s09; dcc-b04 | Covered | |
+| C37 | Why this employer | Fit | Ctrl | all-b04 | Covered | |
+| C38 | When earned value misleads though the arithmetic is right | Earned value | Ctrl | pm-cost (Measuring EV honestly); quiz cost-04 | Covered | |
+| C39 | Earned value concepts and whether you used them | Earned value | Ctrl | pm-cost (The three numbers; Formulas; Worked example: earned value) | Covered | |
+| C40 | Which earned value tools you have used | Earned value | Ctrl | none beyond P6 | Shallow | No EV tools (Cobra, P6 earned value fields, EVMS software) |
+| C41 | What you know about P6 layouts | P6 use | Ctrl | pm-p6 (The parts of a P6 project) | Shallow | Layouts named; no steps (columns, filters, grouping, Gantt bars) |
+| C42 | Which newer tools you know | Tools | Ctrl | pm-procore; DCMA checks named with Acumen and SmartPM | Shallow | No item on newer controls tools and dashboards |
+| C43 | P6 scheduling together with EVM | Earned value | Ctrl | pm-p6 and pm-cost, taught apart | Shallow | No cost loading or EV method per activity in P6 |
+| C44 | What value EVM adds | Earned value | Ctrl | pm-cost (Say it in 60 seconds) | Covered | |
+| C45 | CPI and SPI | Earned value | Ctrl | pm-cost (Formulas); pm-m02 | Covered | |
+| C46 | Budgeting and forecasting experience; forecast a budget | Cost forecasts | Ctrl | pm-capex (Track the budget every month); pm-cost | Covered | |
+| C47 | Find discrepancies in cash flow projections | Cost forecasts | Ctrl | pm-changes (Cash flow, billing and retainage) | Shallow | S-curve defined; no check of a cash flow against the schedule and commitments |
+| C48 | Calculate unbilled amounts (two reports) | Billing | Ctrl | pm-changes (Cash flow, billing and retainage) | Shallow | Under and over billing defined; no calculation (earned revenue by percent complete minus billed to date) |
+| C49 | Best way to monitor progress; Excel formulas you use | Progress and Excel | Ctrl | dcc-analysis (Excel functions that come up); pm-cost (Measuring EV honestly) | Covered | |
+| C50 | Filter data in Excel live to answer lead-time questions | Practical test | Ctrl | dcc-analysis (A timed Excel test; Excel functions that come up) | Covered | |
+| C51 | A timed 1.5-hour assessment before the interview | Practical test | Ctrl | dcc-analysis (A timed Excel test); pm-p6 (If the interview has a practical test) | Shallow | Format notes only; no mock test of that length |
+| C52 | How you use P6 as a controls engineer | P6 use | Ctrl | pm-p6 | Covered | |
+| C53 | Put change control in place | Change control | Ctrl | pm-risk (Change control); pm-changes (From event to change order) | Covered | |
+| C54 | Respond to project changes (billable and non-billable change orders) | Change control | Ctrl | pm-changes (From event to change order; The change log) | Covered | |
+| C55 | The client wants to cut specs to save cost | Change control | Ctrl | pm-changes (From event to change order) | Shallow | No value engineering: what the cut saves, what it risks, who approves |
+| C56 | A change order far higher than you expected | Change control | Ctrl | pm-changes (From event to change order: check quantities, rates and markups); dcc-negotiate | Covered | |
+| C57 | What project controls mean to you | Fit | Ctrl | pm-p6, pm-changes and pm-cost subtitles | Shallow | No 60-second definition tying cost, schedule, change, risk and reporting |
+| C58 | Which systems control actual cost on running jobs | Cost systems | Ctrl | pm-procore (The link to accounting) | Shallow | Only the Procore to ERP link; no job cost system or cost code flow |
+| C59 | Budget against forecast; how to build a budget | Cost forecasts | Ctrl | pm-capex (Track the budget every month); pm-cost (The cost baseline; Contingency reserve and management reserve) | Shallow | The difference is taught; building a budget from the estimate is not |
+| C60 | Get financials ready in time for management | Cost forecasts | Ctrl | pm-capex (Track the budget every month: accruals) | Shallow | No month-end close calendar or cut-off rules |
+| C61 | Estimating, cost reports, benchmarking, cash flow, Excel, forecasting, then a cost sheet | Practical test | Ctrl | pm-changes (Worked example: one cost code; The monthly cost report) | Shallow | No benchmarking item and no cost-sheet exercise |
+| C62 | A cost estimate with no data to back it | Estimation | Ctrl | pm-planning (Estimating) | Shallow | As pm-tpm row 83 |
+| C63 | KPIs, status reporting and teamwork | Status reporting | Ctrl | pm-cost (Choosing KPIs); pm-stakeholders (Status report structure) | Covered | |
+| C64 | Systems you used; guiding young engineers (B) | Behavioral | Ctrl | cc-07; ep-06 (teaching) | Covered | Flag: teaching prompts belong to other roles |
+| C65 | Travel 70 percent and 10 straight long shifts | Fit | Ctrl | dcc-b24 | Covered | |
+| C66 | A time you disagreed with management (B) | Behavioral | Ctrl | pm-s04; dcc-b13 | Covered | |
+| C67 | Several deadlines at once, and the outcome (B) | Behavioral | Ctrl | dcc-b15 | Covered | |
+| C68 | A time you took over a project (B) | Behavioral | Ctrl | pm-s12; pm-r01 | Covered | |
+| C69 | Tell a client progress was overstated and they were overbilled | Billing | Ctrl | pm-changes (Cash flow, billing and retainage); pm-p05 | Covered | |
+| C70 | Tell your manager about a delay, with a report | Delay and recovery | Ctrl | pm-delay (Report it) | Covered | |
+| C71 | Re-forecast or re-baseline when progress drifts | Baselines | Ctrl | pm-cost (Other EAC forms and TCPI); baseline term | Shallow | No decision rule for re-forecast against re-baseline |
+| C72 | What you know about Procore and how you used it | Procore | Procore | pm-procore | Covered | |
+| C73 | Procore and ERP accounting, then a mock Procore demo | Procore | Procore | pm-procore (The link to accounting); q/demo (solutions) | Shallow | No Procore demo storyline for a construction team |
+| C74 | Experience with PM software such as Procore | Procore | Procore | pm-procore (Say it in 60 seconds) | Covered | |
+| C75 | Walk through the electrical chain | DC electrical and mechanical | DC | dcc-power (From the utility to the server); pm-datacenter (The power chain) | Covered | |
+| C76 | Project requirements changed (B) | Behavioral | DC | pm-s11 | Covered | |
+| C77 | Ready to travel most of the time | Fit | DC | dcc-b24 | Covered | |
+| C78 | Controls background, a past project, schedule and vendor management | Stakeholders and vendors | DC | pm-p6; pm-vendors; pm-s06 | Covered | |
+| C79 | Why redundancy matters (two reports) | DC electrical and mechanical | DC | dcc-power (Redundancy); pm-datacenter (Redundancy: what each level survives) | Covered | |
+| C80 | Run a project from scratch | Running a project | DC | pm-planning (From charter to schedule); pm-w04 | Covered | |
+| C81 | What you know about hyperscale data centers | DC industry | DC | dcc-capacity (Lease types and deal sizes); t/capacity | Shallow | One line on size; nothing on hyperscale build programs, standard designs or owner-furnished buying |
+| C82 | Your leadership style (B) | Behavioral | DC | none | Missing | No leadership style prompt |
+| C83 | Favorite and least favorite projects; your management style (B) | Behavioral | DC | none | Missing | As C82 |
+| C84 | What attracted you to this employer | Fit | DC | all-b04; dcc-b25 | Covered | |
+| C85 | Juggle priorities; when to bring in stakeholders (B) | Behavioral | DC | dcc-b15; pm-stakeholders (Stakeholder analysis) | Covered | |
+| C86 | Stakeholders with competing priorities (B) | Behavioral | DC | pm-s03; pm-j02 | Covered | |
+| C87 | Lessons from complex projects on aggressive schedules (B) | Behavioral | DC | pm-s01; pm-risk (Decision log and lessons learned) | Covered | |
+| C88 | HVAC and electrical questions from three interviewers | DC electrical and mechanical | DC | dcc-power; dcc-cooling; pm-datacenter | Covered | At basics depth |
+| C89 | Verify a design, a procurement problem, judge materials | DC industry | DC | dcc-proc; pm-vendors (Submittals, change orders and acceptance) | Shallow | No design verification (reviews, calculations, mockups) or materials judgment |
+| C90 | A key vendor's delivery slipped (B) | Behavioral | DC | pm-s06; dcc-b23; pm-j01 | Covered | |
+| C91 | Hot work on an electrical distribution system in an emergency | DC electrical and mechanical | DC | dct-safe (Electrical work: qualified persons, lockout/tagout and arc flash) | Shallow | No energized work permit, justification test or emergency procedure |
+| C92 | The refrigeration cycle; working safely with electricity | DC electrical and mechanical | DC | t/cooling (CRAC and DX terms: compressor, condenser); dct-safe | Shallow | The four steps of the cycle are not explained |
+| C93 | Energy efficiency indicators and their role | Capacity and energy | DC | dcc-cooling (PUE; WUE and CUE); dcc-c04 | Covered | |
+| C94 | Your method for an analytical report | Capacity and energy | DC | dcc-analysis (Working a scenario out loud); pm-stakeholders (Writing for executives); dcc-w02 | Covered | |
+| C95 | Dealt with big data to solve a problem (B) | Behavioral | DC | dcc-b11; dcc-b12 | Covered | |
+| C96 | Plan capacity with constraints | Capacity and energy | DC | dcc-capacity (The capacity stack; Forecasting a run-out date); dcc-c03; pm-m03 | Covered | |
+| C97 | Cooling designs, heat exchangers, Bernoulli's equation | DC electrical and mechanical | DC | dcc-cooling (How heat leaves the hall); t/cooling | Shallow | Heat exchanger is a term only; Bernoulli has no hit |
+| C98 | A rack power sizing question | Capacity and energy | DC | dcc-c01; dcc-power (Units and the 80% rule); dct-rack (Power) | Covered | |
