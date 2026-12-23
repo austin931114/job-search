@@ -1,6 +1,6 @@
 # Interview cards, Acquia to ELLKAY: index
 
-As of 2026-12-23. This set has one card for each job the owner applied to at an employer whose name falls between Acquia and ELLKAY: 31 cards for 27 employers. Names are sorted in case-sensitive order, so ElevenLabs sorts after ELLKAY and its card is in the ElevenLabs to Oddball set.
+As of 2026-12-23. This set has one card for each job you applied to at an employer whose name falls between Acquia and ELLKAY: 31 cards for 27 employers. Names are sorted in case-sensitive order, so ElevenLabs sorts after ELLKAY and its card is in the ElevenLabs to Oddball set.
 
 The cards are sorted by the tracker's score, highest first. Each card takes about 15 minutes to read. Read "The 15-minute version" first, then the section for the round that comes next.
 
@@ -57,7 +57,7 @@ These subjects apply to every card, so most cards don't repeat them:
 
 ## How sure these cards are (More important)
 
-- Glassdoor refused direct reads, so nearly every Glassdoor report in this set was read as a search summary. A summary shows only part of the review. The exceptions are CoreSite, where 3 Glassdoor reports were read in full, and Capital One, where 4 data scientist reports on other sites were read in full.
+- Glassdoor refused most direct reads, so nearly every Glassdoor report in this set was read as a search summary. A summary shows only part of the review. The exceptions are CoreSite, where 3 Glassdoor reports were read in full, and Capital One, where 4 data scientist reports on other sites were read in full.
 - A claim that rests only on candidate reports is flagged [candidate reports only]. A guess from the posting is flagged [inferred from JD]. Facts carry an "as of" date and a numbered source.
 - Mandarin sources (1point3acres and other Chinese-language posts) were not searched for any card in this set, because the web search budget for this turn ran out. Each card's Sources line says "not searched".
 - Online tests: the cards give topics and depth only, never the wording of a question. No card links another candidate's take-home work.
@@ -77,17 +77,17 @@ These subjects apply to every card, so most cards don't repeat them:
 ## Site topics missing for more than one employer (Less important)
 
 Each card ends its site topics with a "Missing from the site" list. These gaps came up for more than one employer:
-1. Vulnerability management: reading a CVE, why two scanners report different counts for one image, CVSS, EPSS and CISA's list of known exploited vulnerabilities, and how a posture platform removes duplicate findings. ArmorCode, Chainguard, CircleCI.
-2. Running Kubernetes yourself: RKE2 and Rancher, controllers and Crossplane, and support bundles for a self-hosted install. Alarm.com (DevOps), Appian, CircleCI.
-3. Healthcare beyond the basics in `health`: C-CDA documents, billing (eligibility checks and claim denials) and ePrescribing (Canvas Medical); CommonWell, QHINs and archiving old clinical systems (ELLKAY); member eligibility data for employer reports (Carrot); hospital supply levels and the MMIS (Chooch).
+1. Vulnerability management: reading a CVE (the public record of one security flaw), why two scanners report different counts for one image, how flaws are ranked (CVSS severity scores, EPSS odds of being exploited, and CISA's list of flaws known to be exploited), and how a posture platform removes duplicate findings. ArmorCode, Chainguard, CircleCI.
+2. Running Kubernetes yourself: RKE2 and Rancher (Kubernetes you install on your own servers), controllers and Crossplane (programs that keep resources matching what you declared), and support bundles (the logs and settings a customer sends from a self-hosted install). Alarm.com (DevOps), Appian, CircleCI.
+3. Healthcare beyond the basics in `health`: C-CDA documents (the clinical summaries that health record systems exchange), billing (eligibility checks and claim denials) and ePrescribing (Canvas Medical); CommonWell and QHINs (national networks for sharing patient records) and archiving old clinical systems (ELLKAY); member eligibility data for employer reports (Carrot); hospital supply levels and the MMIS, the hospital's materials system (Chooch).
 4. Crypto: exchanges, stablecoins, staking and custody (Coinbase, both jobs), and how onchain data looks as table rows (Dune).
-5. Fintech risk: fraud and identity types and how fraud loss is measured (Affirm, Analyst), and KYC and AML checks (BJAK, Applied AI Engineer).
+5. Fintech risk: fraud and identity types and how fraud loss is measured (Affirm, Analyst), and KYC and AML checks, that is, knowing who the customer is and screening for money laundering (BJAK, Applied AI Engineer).
 6. Feature engineering and model checks: encoding categories, fitting on the training data only, and multicollinearity. Capital One, Dataiku.
-7. Retail item and sales data: UPC and PLU codes, case packs, price batches and supplier EDI (ECRS), and sell-through reports from retail partners (BaubleBar).
+7. Retail item and sales data: UPC and PLU codes (barcode and produce numbers), case packs, price batches and supplier EDI (files suppliers send in a standard format) (ECRS), and sell-through reports from retail partners (BaubleBar).
 8. Python web backends: Django, Django REST Framework and Celery. Canvas Medical, Chooch.
-9. Cloud and storage cost: cost allocation, commitments, accruals and forecasts (Acquia), and egress and cost per TB (Backblaze).
-10. Snowflake beyond SQL, and data delivered as a warehouse share: Cortex and Streamlit (Bold Orange), and Snowflake, BigQuery and Databricks shares (Dune).
-11. Control audits: SOX IT general controls, and SOC 1 and SOC 2 reports. Alarm.com (Program Manager), Coinbase (Custody).
+9. Cloud and storage cost: cost allocation, commitments (Reserved Instances and Savings Plans), accruals and forecasts (Acquia), and egress (the fee for data leaving a cloud) and cost per TB (Backblaze).
+10. Snowflake beyond SQL, and data delivered as a warehouse share: Snowflake's AI functions (Cortex) and data apps (Streamlit) (Bold Orange), and Snowflake, BigQuery and Databricks shares (Dune).
+11. Control audits: SOX IT general controls (the change and access checks that a public company's auditors test), and SOC 1 and SOC 2 reports (an auditor's report on a provider's controls). Alarm.com (Program Manager), Coinbase (Custody).
 12. CI services other than GitHub Actions and Jenkins: CircleCI's own concepts (CircleCI) and Bamboo (Alarm.com, DevOps).
 13. Work tracking across a program: Jira and Confluence (Alarm.com, Program Manager) and Asana (ELLKAY).
 14. Industry basics, a different industry each time: workplace software and digital signage (Appspace), county human services (Beam), malvertising (Confiant), life sciences and manufacturing (Dataiku), nonprofit fundraising and finance systems (American Forests), insurance (BJAK, AI Finance Agent), and hospital supply (Chooch).
@@ -106,4 +106,4 @@ These turned up while the cards were made. The tracker and the reports belong to
 - Six researchers each covered 4 to 6 employers and saved notes in `research_notes/Employer interview cards Acquia to ELLKAY/`. Six writers turned the notes into cards, using `_card-template.md` in that folder, which has the same layout as the ElevenLabs to Oddball set.
 - Role titles and scores come from `career-data/data/applications.md` (rows with status Applied, Assessment or Interview).
 - Subject ids were checked against `site/data/subjects.js` as of 2026-12-23, after it gained the `hire-*`, `worktools`, `health`, `adtech`, `gcp`, `langs` and `advise` subjects.
-- Every card was checked for: no em or en dashes, valid subject and study sheet ids, all header fields and sections, and a length of 120 to 240 lines.
+- Every card was checked for: no em or en dashes, valid subject and study sheet ids, no subject listed twice, all header fields and sections, and a length under 240 lines (the cards run 145 to 186).
