@@ -4,6 +4,8 @@ Researched 2026-12-23. Inputs read: `career-data/reports/167-imanage-2026-12-23.
 
 Method: Glassdoor list pages showed the first page, then a sign-in wall; single review pages could still be read in a browser without signing in. Indeed showed a security check (not bypassed). Comparably refused automated fetches (HTTP 403). Web searches used for iManage: 9.
 
+Card facts: tracker #167, score 3.2/5, status Applied (2026-12-23, batch 5), legitimacy High Confidence, URL https://job-boards.greenhouse.io/imanage/jobs/4563437009 (as of 2026-12-23; [report 167](../../career-data/reports/167-imanage-2026-12-23.md)). Card file: `career-data/interview-prep/imanage-customer-success-manager-closing-folders.md`. Suggested study sheet: `site/prepare.html?job=implementation` (`solutions` second).
+
 ## 1. Interview steps in order, number of rounds, time to offer
 
 ### Takeaway

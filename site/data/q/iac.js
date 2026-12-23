@@ -349,7 +349,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "S3 native locking stores a lock object beside the state file. Locking through a DynamoDB table is deprecated. Turn on bucket versioning too, so you can recover an earlier state.",
+    "e": "S3 native locking stores a lock object beside the state file. Locking through a DynamoDB table is deprecated, though it still works in Terraform 1.17 (December 2026). Turn on bucket versioning too, so you can recover an earlier state.",
     "w": [
       "",
       "Encryption comes from the encrypt setting and the bucket's own encryption.",

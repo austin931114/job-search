@@ -6,6 +6,8 @@ Name warning: Glassdoor and search engines mix Solera Health (Glassdoor employer
 
 Method: Glassdoor list pages were behind a sign-in wall, but the list pages still carried links to single reviews, which could be read in a browser without signing in. GlobeNewswire and Becker's refused automated fetches (HTTP 403). Web searches used for Solera Health: 7.
 
+Card facts: tracker #170, score 3.2/5, status Applied (2026-12-23, batch 5), legitimacy High Confidence, URL https://job-boards.greenhouse.io/solera/jobs/8508306 (as of 2026-12-23; [report 170](../../career-data/reports/170-solera-health-2026-12-23.md)). Card file: `career-data/interview-prep/solera-health-client-success-manager.md`. Suggested study sheet: `site/prepare.html?job=implementation` (`pm` second).
+
 ## 1. Interview steps in order, number of rounds, time to offer
 
 ### Takeaway

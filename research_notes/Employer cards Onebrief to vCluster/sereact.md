@@ -4,6 +4,8 @@ Researched 2026-12-23. Inputs read: `career-data/reports/169-sereact-2026-12-23.
 
 Method: Sereact's whole Ashby job board was downloaded from the public posting API on 2026-12-23 (`https://api.ashbyhq.com/posting-api/job-board/sereact?includeCompensation=true`, 47 postings); 18 of them carry an interview plan and 3 senior ones a "HOW WE HIRE" note, which is the best evidence here. Glassdoor list pages were behind a sign-in wall; one single review page and the summary statistics were read in a browser without signing in. The Robot Report refused automated fetches (HTTP 403). Web searches used for Sereact: 6.
 
+Card facts: tracker #169, score 3.3/5, status Applied (2026-12-23, batch 5), legitimacy High Confidence, URL https://jobs.ashbyhq.com/sereact/6b930054-a810-4321-8709-5863474c2ba0 (as of 2026-12-23; [report 169](../../career-data/reports/169-sereact-2026-12-23.md)). Card file: `career-data/interview-prep/sereact-customer-success-manager-north-america.md`. Suggested study sheet: `site/prepare.html?job=implementation`.
+
 ## 1. Interview steps in order, number of rounds, time to offer
 
 ### Takeaway

@@ -99,7 +99,11 @@
     "**Three classes.** Guaranteed: requests equal limits for CPU and memory, in every container or once for the whole Pod. BestEffort: nothing is set. Burstable: the rest. [[k-qos]]",
     "**To see the slowing down,** compare `container_cpu_cfs_throttled_periods_total` with `container_cpu_cfs_periods_total`. [[cadvisor]]"
   ]);
-  add('pull', null, [
+  add('pull', [
+    { q: "How does a Pod get the login for a private registry?", a: "From a Secret made with `kubectl create secret docker-registry`, named under `imagePullSecrets` in the Pod. The Secret has to be in the Pod's own namespace, so you make it once per namespace. To save repeating it, put `imagePullSecrets` on the service account, and every Pod that uses that account gets it. On EKS with ECR, the node's IAM role usually does the pulling instead. [[k-images a-ecrpull]]" },
+    { q: "Which pull policy would you use?", a: "When you don't set one, Pods get `IfNotPresent`: the node pulls only if it doesn't have the image. `Always` makes the runtime ask the registry for the tag's digest at every start, but it downloads only the layers the node lacks. `Never` uses only what's on the node. With a tag that's never reused, `IfNotPresent` is safe and spares the registry. [[k-images]]" },
+    { q: "Many new nodes start at once and hit the registry's limit.", a: "Each node pulls on its own, so a big scale-up multiplies the pulls. Log in for the pulls, because Docker Hub allows more with an account, or keep the images in your own registry. A smaller image also pulls faster on every new node. [[d-hub k-images]]" }
+  ], [
     "With `:latest` or no tag, Kubernetes asks the registry at every start. With any other tag, it uses the copy that's on the node. Since version 1.35, for a private image, the node also checks that this Pod's own login has pulled that image before. If the Pod brings a login the node hasn't used for it, such as a new pull secret, the node asks the registry again. So a bad login can fail even when the image is already on the node. [[k-images]]",
     "Once you've fixed the cause, delete the Pod if you don't want to wait for the next try. [[k-images]]"
   ]);
@@ -113,7 +117,11 @@
     "The waiting time starts small again once the container has run for 10 minutes without a problem. [[k-life]]",
     "Exit 139 is 128 + 11. The program touched memory that isn't its own (a segmentation fault). [[bash-exit]]"
   ]);
-  add('oomk', null, [
+  add('oomk', [
+    { q: "How do you tell a kill at the limit from a node that ran out of memory?", a: "A kill at the limit shows on the container: Last State Terminated, Reason OOMKilled, exit code 137, and the Pod stays where it is and restarts. When the whole node runs low, the kubelet evicts Pods instead. They show `Evicted` with a message that names the resource, and their replacements go to other nodes. [[k-mem k-evict]]" },
+    { q: "Should every container have a memory limit?", a: "In most teams, yes. CPU over its limit is only slowed down, but memory has no such brake, so one container without a limit can take the node's memory from the others. Set the request near normal use, and the limit with room above the peak. With requests equal to limits the Pod is in the Guaranteed class. [[k-res k-qos]]" },
+    { q: "Memory climbs slowly for days. How do you show that it's a leak?", a: "Put the container's memory next to its restarts over a week. A saw tooth that drops only at restarts, whatever the traffic, points to a leak. Then I'd repeat it in a test with the same traffic and compare memory snapshots taken some time apart, to see which objects keep growing." }
+  ], [
     "On current clusters (cgroup v2), all processes in the container are killed together. [[k-kubelet k-cgroups]]",
     "The kernel acts when memory gets tight, so a container can be over its limit for a moment before it's killed. [[k-res]]"
   ]);
