@@ -29,13 +29,14 @@ Typical: 3 to 4 rounds of 30 to 60 minutes each, usually on Zoom or Google Meet,
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | First-round interview | 30 to 60 minutes on Zoom or Google Meet; the first step after the resume review | Not stated; probably the hiring manager or a support lead [inferred] | Not stated; background, why Databento [inferred] | [3] [9] employer pages |
-| 2 | Technical or troubleshooting interview | Not stated for this role; one of the 3 to 4 rounds of 30 to 60 minutes | Not stated | API troubleshooting, Python, logs and the docs [inferred from JD] | [3]; [1] |
-| 3 | Behavioral interview | About an hour | Not stated | Attention to detail, concise and honest communication, staying in jobs | [3] employer page |
+| 2 | Technical or troubleshooting interview (inferred) | Not stated for this role; one of the 3 to 4 rounds of 30 to 60 minutes. The FAQ says the take-home used to stand in for a live technical round, so expect a live one [inferred from the FAQ] | Not stated; the older help article names talks with 2 to 3 team members ([9]) | API troubleshooting, Python, logs and the docs [inferred from JD] | [3] [9]; [1] |
+| 3 | Behavioral interview | About an hour | Not stated | Attention to detail, concise and honest communication, staying in jobs (the FAQ's criteria for applications [inferred]) | [3] employer page |
 | 4 | Written exercise (take-home) | Dropped for most roles; where used, about an hour, graded on writing, organization, correctness and research under a time limit. Not known for this role | None | A clear written answer or a doc fix [inferred from JD] | [3]; [12] [candidate reports only, other roles] |
-| 5 | References and offer | 2 professional references, usually former managers, near the offer; titles may change at the offer to match experience | Your former managers | Your track record | [3] employer page |
+| 5 | References and offer | 2 professional references, usually former managers, near the offer; on rare occasions the title changes at the offer to match experience | Your former managers | Your track record | [3] employer page |
 
-- Before round 1: apply on Databento's own site; a human, not AI, reviews every application; only selected candidates are contacted, with no feedback or informational calls before the first round; no external recruiters; rejected candidates may reapply after 6 to 12 months ([3]).
-- The form asked for a start date, a few words on why you are interested, and sponsorship ([2]). Official email comes only from @databento.com or us.greenhouse-mail.io; the posting warns of fake interviews ([1]).
+- Corrected on 2026-12-23 (review): step 2 now rests on the FAQ's line that the take-home replaced a live technical round, and the help article's older shape (a first round, a take-home, then 2 to 3 team members) is added; neither names this role's rounds ([3] [9]).
+- Before round 1: apply on Databento's own site; a human, not AI, reviews every application; only selected candidates are contacted, with no feedback or informational calls before the first round; no external recruiters; rejected candidates may reapply after 6 to 12 months; its applicant tracking system may flag as spam someone who applies to many jobs at once or too often ([3]).
+- The form asked for a start date, a few words on why you are interested, and sponsorship ([2]). Official email comes only from @databento.com or us.greenhouse-mail.io; the posting warns of fake interviews that ask you to buy things ([1]).
 - Online test: not reported for any Databento role ([12]).
 - Posting check: open on 2026-12-23, pay range unchanged ([2] [13]). 20 of the 22 postings show the same 2026-12-18 update date, which likely reflects a board-wide update, not a change to this job ([2]) [inferred].
 

@@ -14,11 +14,11 @@
 
 ## The 15-minute version (More important)
 
-- What decides it: a mid-level Power BI developer on Snowflake who owns the semantic layer and reports for the Data Analytics team: semantic models and DAX, SQL and stored procedures, running the Power BI service (workspaces, deployment pipelines, row-level security, refresh schedules), and numbers that reconcile with Finance (general ledger, budgets, forecasts, project profitability) (as of 2026-12-22; [1]).
+- What decides it: a Power BI developer (3+ years required) on Snowflake or a similar cloud warehouse who owns the semantic layer and reports for the Data Analytics team: semantic models and DAX, SQL and stored procedures, running the Power BI service (workspaces, deployment pipelines, row-level security, refresh schedules), and numbers that reconcile with Finance (general ledger, budgets, forecasts, project profitability) (as of 2026-12-22; [1]).
 - Process: no report exists for a BI role. Other roles describe an HR or recruiter screen, the hiring manager, then team members or leaders, about 3 rounds, about 22 days on average (as of 2026-12-23; [8]) [candidate reports only]. Older engineering and geospatial reports put a general round first and a technical or panel round second (older sources, 2021 and 2023; [9] [10]).
 - The one exercise: "The project profitability dashboard does not match the general ledger." Check posting period against work date, journal entries and accruals made by hand, overhead allocation, filters and refresh time; then compare row by row and put a dollar figure on each cause [inferred from JD].
 - Biggest gap and answer: Power BI and DAX (required, missing; as of 2026-12-22; [2]). Say: "Power BI is new to me. The model underneath is the part I know: star schemas, a clear grain, one definition per measure, and totals tested against finance. The DAX I would learn first is measures, filter context and CALCULATE, on top of a proper date table." Do not claim DAX you have not written.
-- CLEAR: the application includes a CLEAR identity check through Greenhouse. Greenhouse's FAQ says CLEAR checks identity only and does not screen, score or influence hiring decisions; it needs a free MyGreenhouse account, a government ID and a selfie, finished within 14 days of the email (as of 2026-10-30; [7]). Those steps are yours to do.
+- CLEAR: the form says that, if you are selected, a CLEAR identity check is required before any offer (as of 2026-12-23; [1]). Greenhouse's FAQ says CLEAR checks identity only and does not screen, score or influence hiring decisions; it needs a free MyGreenhouse account, a government ID and a selfie, finished within 14 days of the email, or 10 days after you start it (as of 2026-10-30; [7]). Those steps are yours to do.
 - Values, by their names: Supportive, Focused, Progressive, Industry Leading, High Performing and Balanced (as of 2026-12-23; [3]).
 - Why Woolpert: a 1911 architecture, engineering and geospatial firm with 3,500+ staff in 75+ locations (as of 2026-12-23; [3]), No. 36 on ENR's 2026 Top 500 Design Firms under President and CEO Neil Churman (as of 2026-04-24; [12]), and growing by acquisition, from Bluesky and Dawood in 2025 to UMC Architects and B-Global Tech in 2026 ([5] [13] [14] [15]). Many acquired firms mean many source systems, which is why reconciliation and governance sit at the center of this job [inferred].
 
@@ -31,7 +31,7 @@ Typical: about 3 rounds; about 22 days on average across Woolpert; one older rep
 | 1 | HR or recruiter screen | Phone or video; length not reported | HR or a recruiter | Background, remote work, pay, start date | [8] [candidate reports only] |
 | 2 | Hiring manager | Not reported | The Director of Data Analytics, the job's manager | A report you built; work with Finance; one semantic model | [1]; [8] |
 | 3 | Technical or team interview | Not reported; a live Power BI build or test: no reports either way | Team members or leaders | DAX, star schema, SQL, row-level security, refresh, reconciliation | [8] [9] [10]; [inferred from JD] |
-| 4 | CLEAR identity check | Online, through MyGreenhouse; within 14 days of the email or 10 days of starting | No interviewer | Identity only | [2] [7] |
+| 4 | CLEAR identity check | Online, through MyGreenhouse, if you are selected, before any offer; within 14 days of the email, or 10 days after you start it | No interviewer | Identity only | [1] [2] [7] |
 
 Interns reported a drug test and a background check, from a sample of three interviews (year not visible; [8]) [candidate reports only]; whether that applies to salaried remote hires is not stated.
 
@@ -40,7 +40,7 @@ Interns reported a drug test and a background check, from a sample of three inte
 ### HR or recruiter screen (More important)
 - Reported: a high-level talk with HR first (January 2026, an environmental health and safety role); another candidate was asked whether the job is a stepping stone; follow-ups: not reported (as of 2026-12-23; [8]) [candidate reports only].
 - Likely [inferred from JD]: remote work, pay, start date, and your Power BI experience.
-- Your angle: if pay comes up, give a number inside the posted range of $75,400 to $94,300 (as of 2026-12-22; [1]); see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay). Answer the stepping-stone question with what you want to build over a few years: Snowflake and Power BI reporting that Finance and operations trust.
+- Your angle: if pay comes up, give a number inside the posted range of $75,400 to $94,300 (as of 2026-12-23; [1]) that matches the salary you gave on the form (check the tracker note, [16]); see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay). Answer the stepping-stone question with what you want to build over a few years: Snowflake and Power BI reporting that Finance and operations trust.
 
 ### Hiring manager, Director of Data Analytics (More important)
 - Reported for other roles: "Tell me about a recent project completion", and which past experience makes you a fit (Civil Engineer in Training, February 2023); follow-ups: not reported (older source, 2023; [10]) [candidate reports only].

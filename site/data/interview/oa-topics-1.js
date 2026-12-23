@@ -74,12 +74,12 @@
           ["How long, and is it one sitting?", "The clocks of Codility and CodeSignal never pause [[cod_time cs_faq]]"],
           ["May I use AI tools, the documentation or web search?", "The rule differs by round, even inside one employer [[snow_ai twilio_ai]]"],
           ["Is it proctored: a webcam, screen recording, a locked browser or a desktop app?", "HackerRank's desktop app needs macOS permissions that you set up in advance [[hr_app]]"],
-          ["How many attempts, and what happens if my connection drops?", "CodeSignal allows 1 to 3 attempts in 180 days [[cs_cooldown]]. HireVue retakes are the employer's decision [[hv_retake]]"]
+          ["How many attempts, and what happens if my connection drops?", "CodeSignal allows 1 to 3 attempts in 180 days [[cs_cooldown]]. HireVue retakes are a setting that the employer chooses [[hv_explain]]"]
         ]
       },
       why: "Every rule that costs points by surprise (a paste that raises a flag, an attempt used up, an AI tool that is banned in this round) is printed somewhere before the test. One email finds it.",
       more: [
-        "**Ask for an accommodation before you start, not after.** Virginia law gives a right to a reasonable accommodation through a timely, good faith interactive process [[va_accom]], and the Justice Department's guidance names online tests and games [[ada_ai]]. HireVue shows its request button before the interview starts. [[hv_faq]]",
+        "**Ask for an accommodation before you start, not after.** Virginia law gives a right to a reasonable accommodation through a timely, good faith interactive process [[va_accom]], and the Justice Department's guidance names online tests and games [[ada_ai]]. In HireVue's sample notice, sent before the interview, a button relaxes the time limits for a disability, and other requests go to the employer, which decides. [[hv_explain]]",
         "**Ask whether a recent score can be shared instead.** CodeSignal's Assessment Hub can send your best verified score to a new employer. Its Decline button cannot be undone. [[cs_hub]]",
         "**Read the rules screen at the start.** HackerRank's onboarding screen says whether its AI assistant is on for that test. [[hr_oct25]]"
       ],
@@ -115,11 +115,11 @@
         rows: [
           ["CodeSignal", "Latest Chrome or Firefox", "500 Kb/s [[cs_tech]]", "A government photo ID for proctored tests. The clock never stops"],
           ["HackerRank", "Latest Chrome or Firefox", "Uninterrupted", "One monitor in Proctor Mode. The desktop app needs macOS 12 or later and refuses virtual machines [[hr_desktop]]"],
-          ["CoderPad", "Chrome, Firefox or Edge 132 and later, Safari 18 and later [[cp_browsers]]", "Not stated", "Stay in full screen. No phones"],
-          ["Karat", "Chrome or Firefox", "15 Mbps [[karat_faq]]", "A recorded video call. No tablets"],
-          ["Codility", "Chrome, Firefox, Safari 17 and later, Edge. Chrome for recording [[cod_devices]]", "Run its setup check", "A second monitor blocks proctored tests [[cod_integrity]]"],
-          ["TestGorilla", "Chrome, on a laptop", "1.5 Mbps down, 2 Mbps up [[tg_devices]]", "Webcam snapshots. One display"],
-          ["HireVue", "Any", "0.35 Mbps up and down [[hv_faq]]", "Camera near the top of the screen, light in front of you"],
+          ["CoderPad", "Chrome, Firefox or Edge 132 and later, Safari 18 and later [[cp_browsers]]", "Not stated", "Full screen, if the employer turns it on. No phones"],
+          ["Karat", "Chrome or Firefox", "15 Mbps recommended, though slower can work [[karat_faq]]", "A recorded video call. No tablets"],
+          ["Codility", "Chrome, Firefox, Safari 17 and later, Edge [[cod_devices]]. With video proctoring, Chrome, Edge 137 or Opera 118 and later, not Safari or Firefox [[cod_setup]]", "Run its setup check. The clock starts after it", "A second display stops a proctored test from starting [[cod_setup]]"],
+          ["TestGorilla", "Chrome, on a laptop or desktop", "1.5 Mbps down, 2 Mbps up [[tg_devices]]", "Webcam snapshots. One display"],
+          ["HireVue", "None named. A computer, tablet or phone", "0.35 Mbps up and down [[hv_faq]]", "Camera near the top of the screen, light in front of you"],
           ["Alex, Mercor", "Latest Chrome for Mercor, not Firefox [[mercor]]", "10 Mbps or 5G for Alex [[alex_faq]]", "Turn off VPNs and browser extensions"]
         ]
       },
@@ -131,7 +131,7 @@
         "Starting a new attempt after a dropped connection, on a platform that limits attempts."
       ],
       checks: [
-        "Unplug the second monitor. Use wired Ethernet or strong Wi-Fi of at least 15 Mbps, which clears Karat's mark.",
+        "Unplug the second monitor. Use wired Ethernet or strong Wi-Fi of at least 15 Mbps, the speed that Karat recommends.",
         "Keep the latest Chrome as the default and Firefox as a backup. Turn off VPNs and extensions.",
         "Quit mail, chat and AI apps, and turn on Do Not Disturb.",
         "Photo ID on the desk, charger plugged in, camera at eye level, light in front of you, and a headset for any video round.",

@@ -15,8 +15,8 @@ None of the five employers publishes its interview steps for these roles. Meridi
 - Evio may use automated or AI-assisted tools to review applications and detect fraud, with human reviewers involved ([posting](https://job-boards.greenhouse.io/evio/jobs/4765515005)).
 - Evio says it never conducts text-only interviews and sends official mail only from @evio.com ([posting](https://job-boards.greenhouse.io/evio/jobs/4765515005); [board intro](https://boards-api.greenhouse.io/v1/boards/evio)).
 - Evio publishes no interview steps, candidate guide or test platform; the board intro only invites candidates to ask about the culture ([board intro](https://boards-api.greenhouse.io/v1/boards/evio)).
-- One undated Glassdoor interview review under the profile "EVIO" describes three rounds: technical; technical and personal with "the VP"; HR. The question list was cut off in the summary, and the page returned 403 ([Glassdoor RVW77431437, search summary](https://www.glassdoor.co.nz/Interview/EVIO-Interview-E1150032-RVW77431437.htm)).
-- Evio's team page lists no VP titles, so that report may be for another company named EVIO ([Evio team](https://www.evio.com/team)).
+- No candidate report exists for Evio Pharmacy Solutions. The Glassdoor employer page "EVIO" (E1150032) belongs to another company in India: review RVW77431437 (three rounds: technical; technical and personal with "the VP"; HR) is a 2019 sales manager interview in Andheri, and the other reports are project engineer interviews in Mumbai and Hyderabad (2022 and 2023, with PLC and HMI questions). Checked again on 2026-12-23 as search summaries; the pages return 403 ([Glassdoor RVW77431437, search summary](https://www.glassdoor.co.nz/Interview/EVIO-Interview-E1150032-RVW77431437.htm); [Glassdoor EVIO interviews, search summary](https://www.glassdoor.com/Interview/EVIO-Interview-Questions-E1150032.htm)).
+- Evio's team page lists no VP titles either ([Evio team](https://www.evio.com/team)).
 
 #### EverHealth (EverCommerce), Data Engineer (Remote, US) (R-106798)
 - The posting (posted 2026-12-18) was still open on 2026-12-23, and the Workday job data showed applications allowed ([Workday posting](https://evercommerce.wd1.myworkdayjobs.com/EverCommerce_Careers/job/Remote--US/EverHealth---Data-Engineer--Remote--US-_R-106798)).
@@ -69,12 +69,12 @@ None of the five employers publishes its interview steps for these roles. Meridi
 ## 2. What does each round test, and how many candidate reports were used per employer?
 
 ### Takeaway
-Report counts: Evio 1 (undated, employer uncertain), EverHealth 8 (6 DrChrono, 2 EverCommerce; 1 from 2025), Inovalon 7 (all for other roles; 1 from 2025), Machinify 0, MeridianLink 7 entries (6 or 7 distinct; 1 from 2025; 1 for this exact title, from 2021). No report shows how deep the follow-up questions went, so every card must lean on the postings, marked as inferred.
+Report counts: Evio 0 (the one "EVIO" report found is for another company in India), EverHealth 8 (6 DrChrono, 2 EverCommerce; 1 from 2025), Inovalon 7 (all for other roles; 1 from 2025), Machinify 0, MeridianLink 7 entries (6 or 7 distinct; 1 from 2025; 1 for this exact title, from 2021). No report shows how deep the follow-up questions went, so every card must lean on the postings, marked as inferred.
 
 ### Cited Findings
 
-#### Evio (1 report, 0 from 2025 or 2026)
-- The one report names its rounds but its questions were cut off in the summary ([Glassdoor RVW77431437, search summary](https://www.glassdoor.co.nz/Interview/EVIO-Interview-E1150032-RVW77431437.htm)).
+#### Evio (0 reports)
+- No candidate report exists; the Glassdoor "EVIO" report first counted here is a 2019 sales manager interview in India at another company ([Glassdoor RVW77431437, search summary](https://www.glassdoor.co.nz/Interview/EVIO-Interview-E1150032-RVW77431437.htm)).
 - The posting lists the skills the work needs: Python REST APIs and Lambda behind API Gateway; parameterized, read-only SQL on Redshift or PostgreSQL checked against expected results; unit and integration tests covering missing data and error responses; HTTP, REST, JSON, Git; reviewed Terraform into AWS; logs and monitoring; sign-in and role-based access with tests of allowed and denied access; testing AI-assisted workflows against known answers and approved data fields; Codex as an approved coding tool whose output must be checked ([posting](https://job-boards.greenhouse.io/evio/jobs/4765515005)).
 
 #### EverHealth (8 reports, 1 from 2025 or 2026; 0 for data engineers)
@@ -114,7 +114,7 @@ Evio's AI work, as far as public sources show, is building approved API connecto
 ### Cited Findings
 
 #### Evio: test platform and AI work
-- No source names a coding test or platform (no reports either way) ([posting](https://job-boards.greenhouse.io/evio/jobs/4765515005); [Glassdoor RVW77431437, search summary](https://www.glassdoor.co.nz/Interview/EVIO-Interview-E1150032-RVW77431437.htm)).
+- No source names a coding test or platform (no reports either way) ([posting](https://job-boards.greenhouse.io/evio/jobs/4765515005)).
 - The AI duties: connect approved APIs to internal applications and enterprise AI tools; test AI-assisted workflows against known answers; check that responses include only approved data fields; use synthetic or approved non-PHI data for AI integration testing; keep PHI in approved AWS environments; use Codex and verify its code ([posting](https://job-boards.greenhouse.io/evio/jobs/4765515005)).
 - Example projects: dashboards that track file processing, and tools that give drug reference and pricing information with sources and effective dates ([posting](https://job-boards.greenhouse.io/evio/jobs/4765515005)).
 - Evio's home, about, solutions and news pages do not mention AI; product analytics are described as data science algorithms (Evio Compass) and cloud dashboards (Evio Insights) ([Evio solutions](https://www.evio.com/solutions); [Evio about](https://www.evio.com/about); [Evio news](https://www.evio.com/news)).
@@ -227,7 +227,7 @@ Two ownership changes matter: MeridianLink went private under Centerbridge on 20
 #### Evio
 - Founded by Blue Cross plans to work on specialty and other high-cost drugs; owned by six plans: Blue Cross Blue Shield of Massachusetts, Blue Cross Blue Shield of Michigan, Blue Shield of California, Highmark, Independence Blue Cross and Wellmark ([Evio about](https://www.evio.com/about); [Evio home](https://www.evio.com)).
 - Wellmark joined on 2025-03-06 as the sixth owner and first new investor in four years ([PR Newswire](https://www.prnewswire.com/news-releases/evio-pharmacy-solutions-announces-wellmark-as-its-newest-health-plan-investor-in-effort-to-address-high-cost-medications-302393207.html)).
-- Products: Evio Insights and Evio Compass (analytics on medical and pharmacy claims, run on the Aetion Evidence Platform), contracting with drug makers (direct purchase and value-based), Evio Connect (drug and site-of-care advice inside the prescriber's EHR), Evio Engage (outcomes, rebate and warranty reporting) ([Evio solutions](https://www.evio.com/solutions)).
+- Products: claims analytics, namely real-world evidence studies run on the Aetion Evidence Platform and delivered in the Evio Insights portal (more than 20 million lives of medical and pharmacy claims, five years of data), and Evio Compass, which runs algorithms across medical and pharmacy claims to find high-risk patients; Evio also uses Panalgo IHD Analytics for its evidence work ([Evio about](https://www.evio.com/about)); contracting with drug makers (direct purchase and value-based), Evio Connect (drug and site-of-care advice inside the prescriber's EHR), Evio Engage (outcomes, rebate and warranty reporting) ([Evio solutions](https://www.evio.com/solutions)).
 - Evio Access for drug makers launched 2025-02-25 ([Evio](https://www.evio.com/article/announcingevioaccess)).
 - January 2025: owner-plan members gained access to an adalimumab biosimilar under a direct purchase deal announced 2024-10-01 ([PR Newswire, 2024](https://www.prnewswire.com/news-releases/evio-announces-groundbreaking-direct-purchase-agreement-for-adalimumab-biosimilar-302263346.html)).
 - February 2026: Blue Cross Blue Shield of Michigan said it works with Evio to get biosimilars at low prices; about 99% of its members on Humira and Stelara moved to biosimilars, and savings were $80 million in 2025 ([MI Blues Perspectives, 2026-02-17](https://bcbsm.mibluedaily.com/stories/pharmacy/blue-cross-blue-shield-of-michigan-biosimilar-program-saves-members-customers-over-90-on-specialty-drugs-in-2025)).
