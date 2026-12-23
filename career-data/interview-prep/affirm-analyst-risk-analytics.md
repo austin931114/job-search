@@ -53,7 +53,7 @@ Before any call, AI tools help review applications (Greenhouse Talent Matching, 
 - A strong answer links your SQL, Python and classifier work to fraud decisions in one minute. This posting shows no pay ([1]); if the form asked for a number, give the same one (see the tracker note).
 
 ### Online test (More important)
-- Reported: in one 2025 loop, round 2 was an online test of mostly SQL questions, platform not named; one summary dates it April 2025 and another December 2025, and they may describe one review; one summary of that loop also mentions a take-home it called not too hard ([12]) [candidate reports only].
+- Reported: in one 2025 loop, round 2 was an online test of mostly SQL questions, platform not named; two summaries date it April 2025 (one names a Data Analyst review of 2025-04-13 that took 4 weeks), one December 2025, and one ties its five-metrics question to a Data Analyst review dated May 2026, and they may all describe one review; one summary of that loop also mentions a take-home it called not too hard ([12]) [candidate reports only]. The review's number fits spring 2025 [inferred].
 - Topics and depth only: SQL. No analyst report gives the platform, the length or the number of tasks, so ask the recruiter which test it is and what its rules are [inferred].
 - Follow-up depth: not reported; a timed test has no follow-ups of its own [inferred].
 - A strong answer: practice timed SQL on joins, grouping, window functions and dates, and check the columns, their order and the rounding against the question before you submit.
