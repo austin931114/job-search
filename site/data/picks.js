@@ -7,7 +7,7 @@
 // PLACES, for each topic, pattern, case and section: its title, the subject that shows it (empty: only its own guide), and its tag.
 // GUIDE_NAMES: the short name of each interview guide.
 window.PICKS = {
-  "recruiter": {"more":14,"less":0,"cases":0,"q":"","ex":"","term":"","files":"interview/se-sources interview/se-topics-1 interview/hire-sources interview/hire-topics-1","plan":"t3 t2 t9"},
+  "recruiter": {"more":15,"less":0,"cases":0,"q":"","ex":"","term":"","files":"interview/se-sources interview/se-topics-1 interview/hire-sources interview/hire-topics-1","plan":"t3 t2 t9"},
   "why": {"more":16,"less":8,"cases":0,"q":"so-50 sp-03","ex":"","term":"","files":"interview/support-sources interview/support-topics-2 interview/support-patterns interview/se-sources interview/se-topics-1","plan":"t4 t14 p5"},
   "project": {"more":23,"less":4,"cases":0,"q":"","ex":"","term":"","files":"interview/support-sources interview/support-topics-2 interview/se-sources interview/se-topics-1 interview/bi-sources interview/bi-topics-4 interview/design-sources interview/design-topics-1 interview/design-topics-4","plan":"t4 t7 t5 t7 t4"},
   "stories": {"more":25,"less":32,"cases":0,"q":"sp-15 sp-18 sp-22","ex":"","term":"star-method star-r growth-mindset","files":"interview/network-sources interview/network-topics-1 interview/network-topics-3 interview/support-sources interview/support-topics-2 interview/se-sources interview/se-topics-1 interview/se-patterns guide/support guide/analyst guide/solutions guide/support-deploy","plan":"t5 t5 t7 t3 p7"},

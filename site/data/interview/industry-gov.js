@@ -74,7 +74,7 @@
       terms: ["fiscal-year", "continuing-resolution", "public-grant", "outcome-measure", "book-to-bill", "idiq", "arr"],
       see: "revops#t-govpipe revops#t-feddata bi#t-saas",
       what: "Counties live on local property taxes and a **fiscal year** that starts July 1. Federal contractors live on contracts paid from yearly spending laws, on a year that starts October 1. Nonprofits mix agency contracts, grants and donations.",
-      why: "More important: the money calendar and the county budget facts touch all 8 employers and all 9 applications. The postings name money and proof, not rules: outcomes in 5 of the 9, Power BI in 4, grants in 2. [[count]]",
+      why: "More important: the money calendar and the county budget facts touch all 8 employers. The postings name money and proof, not rules: outcomes in 5 of the 9, Power BI in 4, grants in 2. [[count]]",
       table: {
         head: ["Metric", "Formula or meaning", "A real number with its date"],
         rows: [

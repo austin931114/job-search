@@ -121,11 +121,11 @@ A row can count under several topics, so the row counts add up to more than 594.
 | 15 | Algorithms: graphs, heaps, two pointers, recursion | 24 | 2 | 24 | 0 | 0 | Covered |
 
 **1. Business and profit cases.** Covered: all 33 scored rows. 9 of the 11 unscored rows are Capital One case reports with no date; the other 2 describe a round, not a question: a Capital One Power Day with four cases (ST-113) and a case from a Prosper hiring manager (ST-128). Before, only 6 were Covered.
-- **Where:** [the statistics, tests and cases guide](../site/interview.html?guide=analytics): `analytics#c-breakeven` (break-even and profit, with the numbers read aloud), `c-cannibal`, `c-return`, `c-capacity`, `c-deals`, `c-ev`, `c-income`, `c-card`, `rd-capone`, `rd-takehome`; drills `p18`, `p22`, `p56` to `p60` and `p63` (the cost and benefit of fixing a fee bug, ST-117, added in the review of 2026-12-23); and the exercise `ana-m08` (a weighted average and a mix shift).
+- **Where:** [the statistics, tests and cases guide](../site/interview.html?guide=analytics): `analytics#c-breakeven` (break-even and profit, with the numbers read aloud), `c-cannibal`, `c-return`, `c-capacity`, `c-deals`, `c-ev`, `c-income`, `c-card`, `rd-capone`, `rd-takehome`; drills `p19`, `p23`, `p57` to `p61` and `p64` (the cost and benefit of fixing a fee bug, ST-117, added in the review of 2026-12-23); and the exercise `ana-m08` (a weighted average and a mix shift).
 - **Follow-ups:** work out the profit or break-even, then say how sensitive it is to the inputs, then name the risks and levers, then go or no-go, sometimes with a test ([stats-cases][b-st]). Break-even means the volume at which revenue just covers costs.
 
-**2. AI-assisted coding rounds.** You code with an AI tool, then explain and check what it wrote. Covered: all 37 scored rows. The last one open was PY-079: a maze with keys and doors plus a suffix problem, with AI allowed. `coding#bfs` and drill `p40` cover the maze, and drill `p87`, added in the review of 2026-12-23, covers the suffix part with a backward trie. The title is senior level, which the owner skips, so `p87` is Less important.
-- **Where:** `coding#airound` (a timed round with an AI assistant allowed), `aitasks`, `debugrepo`, `review`, `stages`, `service`, `apibuild`, `classes`; drills `p66` to `p69` and `p72` to `p74`.
+**2. AI-assisted coding rounds.** You code with an AI tool, then explain and check what it wrote. Covered: all 37 scored rows. The last one open was PY-079: a maze with keys and doors plus a suffix problem, with AI allowed. `coding#bfs` and drill `p41` cover the maze, and drill `p88`, added in the review of 2026-12-23, covers the suffix part with a backward trie. The title is senior level, which the owner skips, so `p88` is Less important.
+- **Where:** `coding#airound` (a timed round with an AI assistant allowed), `aitasks`, `debugrepo`, `review`, `stages`, `service`, `apibuild`, `classes`; drills `p67` to `p70` and `p73` to `p75`.
 - **Follow-ups:** how did you check the AI's code, then a new requirement or operator, then add tests and explain each change ([python-coding][b-py]). 32 of the 36 rows with this tag in the Python bank name a software engineer title, 2 are AI engineer rows, and 2 are rounds open to several engineering roles (Canva, AngelList).
 
 **3. Power BI, Tableau and dashboards.** Covered: all 31 scored rows. A review on 2026-12-23 closed the last two:
@@ -135,7 +135,7 @@ A row can count under several topics, so the row counts add up to more than 594.
 - **Follow-ups:** the Power BI data model, then DAX filter context. DAX is Power BI's formula language, and filter context is the set of filters a measure is computed under. Tableau rows ask about moving reports to Power BI. Dashboard rows ask what leaders need on one screen ([bi-ba-employers][b-bi]).
 
 **4. SQL joins, NULLs, fan-out and dedup.** Covered: all 32 scored rows. Fan-out is a join that multiplies rows because a key repeats; dedup means keeping one row per key.
-- **Where:** `coding#fanout` (row counts with repeated keys, NULL keys and a change of grain), `latest`, `reconcile`, `selfjoin`, `debug`; drills `p0`, `p1`, `p5`.
+- **Where:** `coding#fanout` (row counts with repeated keys, NULL keys and a change of grain), `latest`, `reconcile`, `selfjoin`, `debug`; drills `p1`, `p2`, `p6`.
 - **Follow-ups:** predict the row count when keys repeat or are NULL, then move a filter from WHERE into ON and say what changes, then find why a multi-join lost rows, then rewrite with EXISTS. For dedup, number the rows with ROW_NUMBER before a FULL OUTER JOIN ([sql][b-sql]).
 
 **5. Metrics: define, diagnose a drop, product cases.** Covered: all 29 scored rows.
@@ -143,7 +143,7 @@ A row can count under several topics, so the row counts add up to more than 594.
 - **Follow-ups:** a North Star metric (the one number that tracks the value users get), then how to define success, then guardrail metrics that must not get worse, then defend a trade-off between them ([stats-cases][b-st]).
 
 **6. Practical builds.** A small service, an API client, an in-memory store or a parser, built live. Covered: all 29 scored rows. The last one open was PY-002: a Stripe round where drawing the route on a map took the candidate the most time. Reading the docs and calling the API were covered, and the review of 2026-12-23 added the drawing step to a follow-up in `coding#apibuild` (matplotlib, or a text map, then a check of the output).
-- **Where:** `coding#service`, `apibuild`, `api`, `stages`, `lru`, `ratelimit`; drills `p43`, `p54`, `p65`, `p76`; `aieng#d-live`.
+- **Where:** `coding#service`, `apibuild`, `api`, `stages`, `lru`, `ratelimit`; drills `p44`, `p55`, `p66`, `p77`; `aieng#d-live`.
 - **Follow-ups:** more parts are added, then a harder level such as login, then a talk about scaling ([python-coding][b-py]).
 
 **7. Agent design and agent failures.** Covered: all 26 scored rows. An agent is an LLM that calls tools in a loop until a task is done.
@@ -151,7 +151,7 @@ A row can count under several topics, so the row counts add up to more than 594.
 - **Follow-ups:** define "agentic", then design one for a named business process, then which framework and why, then state, memory and routing, then failures: loops, tool timeouts and multi-agent systems with nobody checking. Personal data comes up last ([ai-llm][b-ai]).
 
 **8. SQL totals by group.** GROUP BY, HAVING, ratios and share of total. Covered: all 27.
-- **Where:** `coding#having`, `history`, `strings`, `speed`, `dates`; drill `p15`.
+- **Where:** `coding#having`, `history`, `strings`, `speed`, `dates`; drill `p16`.
 - **Follow-ups:** the grain changes (an employee in two departments), then "any other way?", then edge cases added partway, then make it faster. Grain is what one row stands for. In one Amazon business intelligence engineer report, a dashboard question came after the SQL ([sql][b-sql]).
 
 **9. RAG design, chunking and debugging.** RAG (retrieval-augmented generation) is an assistant that looks up documents before it answers. 26 of 27 Covered. AI-051 is Shallow and lab only: LoRA from first principles, asked by an LLM core team. LoRA is a way to fine-tune a model by training two small matrices instead of the full weights. `aieng#b-lab` gives the formula and the count of trained numbers. It does not explain why a low rank works, why one matrix starts at zero, or how the result is merged back.
@@ -172,7 +172,7 @@ A row can count under several topics, so the row counts add up to more than 594.
 - **Follow-ups:** a streaming chatbot, then streaming behind a load balancer, then storage, then a fallback model when the rate limit hits, then memory and security. GPU batching appears only in Anthropic rows ([ai-llm][b-ai]).
 
 **12. Statistics: probability, regression, distributions.** Covered: all 24 scored rows. Before, only 4 were Covered.
-- **Where:** `analytics#st-bayes`, `st-regression`, `st-logistic`, `st-sd`, `st-tests`, `st-pvalue`, `st-errors`, `st-causal`, `c-ev`; drills `p39`, `p40`, `p54`; the exercise `ana-m07` (Bayes read off a bar chart).
+- **Where:** `analytics#st-bayes`, `st-regression`, `st-logistic`, `st-sd`, `st-tests`, `st-pvalue`, `st-errors`, `st-causal`, `c-ev`; drills `p40`, `p41`, `p55`; the exercise `ana-m07` (Bayes read off a bar chart).
 - **Follow-ups:** critique a model's output for someone who is not a statistician, then which inputs are coded wrongly (a category treated as a number), then which model gives a probability (logistic regression), then what correlated inputs do to the model ([stats-cases][b-st]). The regression rows come almost all from Capital One's statistics role play.
 
 **13. A/B test design and pitfalls.** Covered: all 26.
@@ -183,8 +183,8 @@ A row can count under several topics, so the row counts add up to more than 594.
 - **Where:** `aieng#e-offline`, `e-online`, `e-judge`, `e-halluc`, `e-regress`, `d-monitor`, `ps-govern`, `a-secure`, `ps-metrics`.
 - **Follow-ups:** how do you check an answer, then grade retrieval and the answer separately, then how big the eval set should be, then the eval pipeline, then benchmarks, then production metrics. No US candidate report names an LLM-as-judge (a model that grades another model's answers) or prompt injection ([ai-llm][b-ai]). The site still teaches both, because postings name them.
 
-**15. Algorithms: graphs, heaps, two pointers, recursion.** Covered: all 24. PY-079, the same senior-level row as in topic 2, was closed by drill `p87`.
-- **Where:** `coding#bfs`, `heap`, `twoptr`, `window`, `intervals`, `backtrack`, `tree`, `greedy`, `hashmap`, `lru`; drills `p10`, `p11`, `p40`, `p44`, `p47`, `p48`, `p53`, `p56`, `p75`, `p87`.
+**15. Algorithms: graphs, heaps, two pointers, recursion.** Covered: all 24. PY-079, the same senior-level row as in topic 2, was closed by drill `p88`.
+- **Where:** `coding#bfs`, `heap`, `twoptr`, `window`, `intervals`, `backtrack`, `tree`, `greedy`, `hashmap`, `lru`; drills `p11`, `p12`, `p41`, `p45`, `p48`, `p49`, `p54`, `p57`, `p76`, `p88`.
 - **Follow-ups:** the time and space cost, then a faster bound such as O(n log k) with a heap, then write it in SQL, then a bigger version of the same puzzle, such as more robots or a larger map ([python-coding][b-py]). An LRU cache (keep recent items, and drop the least recently used one when full) is the most repeated named problem.
 
 Topics 16 to 27 are fully Covered except one. LLM basics (20 rows) has 4 Shallow lab-only rows: AI-051, AI-056 (RoPE, the way some models encode word position), AI-085 (a custom attention variant with its cost) and AI-088. Excel (13 rows) is Covered since the review on 2026-12-23 added `dai-ex-13` for BI-107 (blank IDs when you flag duplicates). The others are fully Covered: stakeholders and numbers that disagree (24 rows), data models (23), SQL dates and retention (22), requirements and Agile (21), Python dicts and strings (19), SQL window functions (18), Python classes (15), data engineering take-homes and tools (14), debugging an existing repo (13), and AI product sense (12).
@@ -212,7 +212,7 @@ The full list is in [site-changes][changes]. Four new interview guides:
   - coding: `history`, `reconcile`, `service`, `apibuild` and `aitasks`.
   - dataeng: `docs`.
   - aieng: `d-live` and `d-recsys`.
-- **Added to dataeng in the review of 2026-12-23:** 12 sources (the Kafka 4.0 and 4.2 release announcements; Snowflake's pages on version 4 of its Kafka connector and on CREATE INDEX; four Databricks pages on Delta Lake, table history, job task dependencies and table update triggers; PostgreSQL's page on partial indexes; three Redshift pages on unsupported features, sort keys and distribution styles) and 2 drills (`p54`, a 15 minute window count in plain Python; `p55`, indexes for a type 2 dimension), so it lists 145 sources and 56 drills (133 and 54 as first built).
+- **Added to dataeng in the review of 2026-12-23:** 12 sources (the Kafka 4.0 and 4.2 release announcements; Snowflake's pages on version 4 of its Kafka connector and on CREATE INDEX; four Databricks pages on Delta Lake, table history, job task dependencies and table update triggers; PostgreSQL's page on partial indexes; three Redshift pages on unsupported features, sort keys and distribution styles) and 2 drills (`p55`, a 15 minute window count in plain Python; `p56`, indexes for a type 2 dimension), so it lists 145 sources and 56 drills (133 and 54 as first built).
 
 Items added to shared files:
 
@@ -249,9 +249,9 @@ The study map ([research/34][r34] explains it):
 | Subject `ai-biz` in `paths.js` | none | the bizops and ai-eng technical rounds | 0 |
 | Topic tier "Python and pandas for analysts" | none | analyst | 0 |
 
-**Changed in the review of 2026-12-23 (analytics guide).** `ba-push` and `ba-leaders` moved from Less to More important, because the postings name them: 3 of the 13 analyst postings ask to manage multiple priorities (Affirm's among them, with row BI-033), and 8 of the 13 ask for presenting or explaining findings to leaders, stakeholders or partners; Navy Federal's business analyst posting names both. Rows: BI-120, BI-144, BI-091, BI-124, BI-125, BI-090 and BI-149. The analytics guide now has 21 More and 20 Less important topics, and its new drill `p63` (More) makes the drills 25 and 39. The table above keeps the tags as first set.
+**Changed in the review of 2026-12-23 (analytics guide).** `ba-push` and `ba-leaders` moved from Less to More important, because the postings name them: 3 of the 13 analyst postings ask to manage multiple priorities (Affirm's among them, with row BI-033), and 8 of the 13 ask for presenting or explaining findings to leaders, stakeholders or partners; Navy Federal's business analyst posting names both. Rows: BI-120, BI-144, BI-091, BI-124, BI-125, BI-090 and BI-149. The analytics guide now has 21 More and 20 Less important topics, and its new drill `p64` (More) makes the drills 25 and 39. The table above keeps the tags as first set.
 
-**Checked in the review of 2026-12-23 (dataeng guide).** No dataeng tag changed. `spark` and `kafka` stay More important for data engineer interviews: Spark is named in 5 of the 8 saved data engineer postings and required in 3, Kafka, Kinesis or Flink in 4 and required in 2, and screens asked Spark basics directly (DE-027, DE-028, DE-048). Their `why` lines now add that neither is named in the 5 saved analytics engineer and BI postings, so both are Less important for those interviews. The new drills `p54` (More) and `p55` (Less) make the dataeng drills 42 and 14.
+**Checked in the review of 2026-12-23 (dataeng guide).** No dataeng tag changed. `spark` and `kafka` stay More important for data engineer interviews: Spark is named in 5 of the 8 saved data engineer postings and required in 3, Kafka, Kinesis or Flink in 4 and required in 2, and screens asked Spark basics directly (DE-027, DE-028, DE-048). Their `why` lines now add that neither is named in the 5 saved analytics engineer and BI postings, so both are Less important for those interviews. The new drills `p55` (More) and `p56` (Less) make the dataeng drills 42 and 14.
 
 Where the Less important topics sit:
 - **analytics:** `ab-defend`, `ab-did`, `ab-network`, `ab-strat`, every `ba` topic except `ba-story`, `ba-push` and `ba-leaders`, `c-capacity`, `c-churn`, `c-income`, `pr-north`, `pr-notest`, `rd-gov`, `rd-takehome`, `st-causal`, `st-errors`, `st-tests`.

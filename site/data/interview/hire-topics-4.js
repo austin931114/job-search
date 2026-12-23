@@ -40,7 +40,7 @@
       ],
       next: [
         { q: "\"I can't tell you the client yet.\"", a: "\"I understand. I'll need the client name and the requisition number before I agree to be submitted, so I don't end up submitted twice.\"" },
-        { q: "\"Can you send references now?\"", a: "\"Glad to, after the client interview.\" A request for references before any interview is a warning sign." }
+        { q: "\"Can you send references now?\"", a: "\"Glad to, after the client interview.\" One recruiting firm lists a request for references before any interview as a warning sign: an agency may be collecting names to recruit, and your references get calls they didn't expect." }
       ],
       q: "A recruiter calls about a contract AI engineer role in Reston: \"Is this a good time? Tell me a bit about yourself, and what you're looking for.\"",
       a: "Yes, this is a good time. I'm a [your title] with [years] years of experience in [the three skills this role names first]. Most recently I [one result, with its number]. I'm open to contract work, including contract-to-hire, for roles like [the kind of role], and I can start [your start date]. [Your two work authorization answers, in one sentence.] Before we talk about rate, could you tell me who the client is, the requisition number, whether it's W2 or corp-to-corp, how long the contract runs, and how many days a week are onsite in Reston? Then I can tell you whether it fits, and give you my rate for that setup.",
@@ -111,7 +111,7 @@
       more: [
         "**Don't count vacation twice.** The factors already include paid leave, because BLS counts paid time off as a benefit. Use either the factor or a reduced count of about 1,920 paid hours, not both.",
         "**What the agency keeps.** Kforce, a large IT staffing firm, reported that its technology contractors billed about $91 an hour in the third quarter of 2026, and that it kept 26.7% of that revenue after pay, payroll taxes and some benefits. [[kforce_10q]] If those costs are 10% to 15% of pay, the markup on the worker's pay is roughly 50% to 57%. That is an estimate from one firm's figures, not a number Kforce gives.",
-        "**Public rate caps.** Virginia's state IT contract publishes maximum bill rates by role and region. In Northern Virginia the cap for a level 2 AI engineer is $123.16 an hour, and for a level 2 data scientist $114.18. After a 40% to 60% markup, that leaves roughly $71 to $88 an hour of W2 pay, and actual bill rates are often below the caps. [[vita_rate]]",
+        "**Public rate caps.** Virginia's state IT contract publishes maximum bill rates by role and region. In Northern Virginia the cap for a level 2 AI engineer is $123.16 an hour, and for a level 2 data scientist $114.18. [[vita_rate]] If the agency's markup is 40% to 60% (an assumption for illustration; no public figure exists for this contract), that leaves roughly $71 to $88 an hour of W2 pay, and actual bill rates can be below the caps.",
         "**Say the rate as a range tied to the tax type.** \"For this role I'm looking at $88 to $95 an hour on W2, depending on benefits and paid time off. What range does the client have?\" Then confirm the rate in writing before you confirm the right to represent, because the submitted rate is hard to raise later.",
         "**Don't give your current salary.** Your target rate is what matters. Virginia bars private employers from seeking pay history. The law does not name staffing agencies, but an agency that would hire you onto its own W2 payroll fits its definition of an employer, and the state labor department says a recruiter's posting for an employer must show the range. [[doli_pay]] \"Virginia's pay rules: posted ranges and no salary history\" has the law."
       ],
@@ -145,7 +145,7 @@
         rows: [
           ["How long before the client decides, and is that in writing?", "A falling fee gives the client a reason to wait until it reaches zero"],
           ["Is there a conversion fee, and when does it end?", "180 calendar days at 40 hours a week is about 1,029 hours, near the common 1,040"],
-          ["What salary band and benefits does the full-time job have?", "Conversion often brings a salary below the hourly rate times 2,080"],
+          ["What salary band and benefits does the full-time job have?", "A conversion salary is usually below the hourly rate times 2,080, because benefits now come with it (one recruiting firm's observation, and the arithmetic below)"],
           ["What happens if they don't convert me?", "An extension, the end, or a move to another client"],
           ["When do benefits start on the contract?", "Insight Global, for example, starts them on day 31 [[insight_consult]]"]
         ]
@@ -188,9 +188,11 @@
         ]
       },
       more: [
-        "**A typical RTR email.** \"I give the agency the exclusive right to submit my resume to the client named here, for this position and requisition, at this rate on W2. This covers only this position for 30 days, or until it is filled or closed. I have not applied to this position directly or through another agency.\" You reply that you confirm, or you sign a form.",
+        "**What an RTR email might say** (an illustration, not a quote). \"I give the agency the exclusive right to submit my resume to the client named here, for this position and requisition, at this rate on W2. This covers only this position for 30 days, or until it is filled or closed. I have not applied to this position directly or through another agency.\" You reply that you confirm, or you sign a form.",
         "**Exclusivity limits one job only.** You can still work with other agencies on other jobs and other clients.",
-        "**Who owns you when two agencies submit.** By one recruiting firm's account, usually the first complete, timestamped submission backed by an RTR, but each client's contract and system decide. [[leon_dup]] If you applied to the employer directly, tell every agency before they submit you."
+        "**Who owns you when two agencies submit.** By one recruiting firm's account, usually the first complete, timestamped submission backed by an RTR, but each client's contract and system decide. [[leon_dup]] If you applied to the employer directly, tell every agency before they submit you.",
+        "**If a duplicate happens anyway.** Tell the agency that submitted you second, in writing, that you are already submitted through the first one, and ask it to withdraw its submission. The same recruiting firm gives that advice; no client's rules were found that spell it out. [[leon_dup]]",
+        "**Two more warning signs.** An agency you can't verify (no real website, address or believable recruiter profiles), and \"resume parking\": an agency collects RTRs to block other agencies but never submits you. One recruiting firm lists both. [[leon_rtr]] Ask when the submission went in, and whether the client has seen your resume."
       ],
       breaks: [
         "Confirming an RTR with the client left blank.",

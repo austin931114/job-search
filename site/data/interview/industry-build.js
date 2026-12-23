@@ -107,7 +107,7 @@
       terms: ["guaranteed-maximum-price", "design-build", "construction-backlog", "firm-fixed-price", "change-order"],
       see: "hire#t-switch bi#t-powerbi",
       what: "A builder is paid by the building owner but buys most of the work from trade subcontractors and suppliers, so it keeps a thin margin. The **contract type** decides who pays when costs run over. Profit then depends on pricing every change, billing accurately and keeping the schedule.",
-      why: "Less important: 3 employers and 3 applications in the tracker (Holder, Woolpert and Hilton), plus 5 M.C. Dean jobs approved but, as of December 2026, not yet sent [[count]]. The nine saved postings name P6 (5), procurement or lead times, bids and cost loading (4 each) and change orders (3), but no GMP [[count]].",
+      why: "Less important: 3 employers in the tracker (Holder, Woolpert and Hilton), plus M.C. Dean jobs approved but, as of December 2026, not yet sent [[count]]. The nine saved postings name P6 (5), procurement or lead times, bids and cost loading (4 each) and change orders (3), but no GMP [[count]].",
       table: {
         head: ["Metric", "Formula or meaning", "A real number, with its date"],
         rows: [

@@ -174,7 +174,7 @@
         ]
       },
       more: [
-        "**Label it so nobody is surprised.** A 2026 resume guide advises putting Freelance, Self-employed or Independent contractor in the title, and warns that presenting freelance work as a permanent job can hurt at the reference check. [[resumeworded]]",
+        "**Label it so nobody is surprised.** A 2026 guide from a resume-tools company advises putting Freelance, Self-employed or Independent contractor in the title, and warns that presenting freelance work as a permanent job can hurt at the reference check. [[resumeworded]]",
         "**Overlap with a full-time job.** If you took contract projects while you had a full-time job, list them as their own entry, with true dates and a part-time label, so the overlap is visible. Be ready to say the work was done outside work hours and, if true, allowed by your employer. No authoritative source covers this; it is common practice.",
         "**Collect the documents now.** The background check comes after the offer, and missing papers slow it down. Ask two clients now whether they will take a reference call."
       ],
@@ -492,7 +492,7 @@
       imp: "less",
       title: "Startup stock options, in plain words",
       terms: ["vesting-cliff", "strike-price"],
-      what: "A stock option is the right to buy common shares at a fixed strike price. For an incentive stock option (ISO) the law requires a strike of at least the fair market value on the grant date, which a private company sets with a 409A valuation. [[usc422 cfr409a]] Most grants vest over four years with a one-year cliff, and most must be exercised within about 90 days of leaving; three months after leaving is also the deadline to keep ISO tax treatment. [[usc422]] Private options can't be sold easily, sit behind investors' liquidation preferences, and shrink with each funding round, so value them at zero in the base case.",
+      what: "A stock option is the right to buy common shares at a fixed strike price. For an incentive stock option (ISO) the law requires a strike of at least the fair market value on the grant date, which a private company sets with a 409A valuation. [[usc422 cfr409a]] Grants commonly vest over four years with a one-year cliff, and many must be exercised within about 90 days of leaving (common terms reported by Carta, an equity software company, seen here only in summaries). Three months after leaving is also the legal deadline to keep ISO tax treatment. [[usc422]] Private options can't be sold easily, sit behind investors' liquidation preferences, and shrink with each funding round, so value them at zero in the base case.",
       table: {
         head: ["Ask", "Why it matters"],
         rows: [

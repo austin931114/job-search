@@ -170,7 +170,7 @@
         ]
       },
       more: [
-        "**Why this tag.** It is in almost every process, and the manager's view usually decides whether you go on. At Amazon, the rounds after the phone screens have 2 to 7 interviewers. [[amz]] Booz Allen asks candidates to prepare stories about solving problems and choosing tools, and to ask questions back. [[booz]]",
+        "**Why this tag.** It is in almost every process, and the manager's view often carries the most weight, by recruiters' accounts rather than data. At Amazon, the rounds after the phone screens have 2 to 7 interviewers. [[amz]] Booz Allen asks candidates to prepare stories about solving problems and choosing tools, and to ask questions back. [[booz]]",
         "**Each interviewer writes a separate scorecard.** In Ashby's data, 38% of pairs of scorecards for the same candidate differ by one point or more. [[ashby]] Don't assume that a story you told the recruiter reached the manager.",
         "**Details only you would know.** In Greenhouse's 2025 survey, 74% of US hiring managers were more concerned about fake credentials, deepfakes or misrepresented experience than a year before. [[gh_2025]] The small details of your own project are the best proof that it is yours."
       ],
@@ -243,7 +243,7 @@
       group: "after",
       imp: "more",
       title: "Thank-you notes and follow-up timing",
-      what: "Send a short email the same day, and ask at the end of every round when you will hear back. Hiring is slow: Greenhouse puts the average US time to fill a job at about 62 days, with 19 days from applying to a first interview. [[gh_tth]] Silence after an interview is normal. In Ashby's data, it takes about 21 days to close out an interviewed candidate who is not hired, and about 6 days for one who was never interviewed. The report does not say when the candidate hears. [[ashby]]",
+      what: "Send a short email the same day, and ask at the end of every round when you will hear back. Hiring is slow: Greenhouse, a hiring software vendor, puts the average US time to fill a job at about 62 days in its customers' data, with 19 days from applying to a first interview. [[gh_tth]] Silence after an interview is normal. In Ashby's data, it takes about 21 days to close out an interviewed candidate who is not hired, and about 6 days for one who was never interviewed. The report does not say when the candidate hears. [[ashby]] The follow-up timing below is common career-guide advice, not a measured rule.",
       table: {
         head: ["When", "Do this"],
         rows: [

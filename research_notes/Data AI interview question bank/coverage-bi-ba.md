@@ -688,9 +688,9 @@ Together with the 105 scored rows, that accounts for all 160.
 | BI-132 | Shallow | Covered | IT analytics#ba-uat (entry and exit criteria, scripts from the criteria, defect severity and priority, change requests) |
 | BI-134 | Shallow | Covered | IT analytics#c-income (which line to grow first by gross profit), IT analytics#c-cannibal (a discount on a thin margin needs 4 times the volume), IT analytics#rd-takehome (answer first), T mix-shift |
 | BI-149 | Shallow | Covered | IT analytics#rd-takehome (answer first, rows removed and one total checked, limits, one slide per part) |
-| BI-156 | Shallow | Covered | IT analytics#ba-story (Definition of Ready against Definition of Done), IP analytics#p42 |
+| BI-156 | Shallow | Covered | IT analytics#ba-story (Definition of Ready against Definition of Done), IP analytics#p43 |
 | BI-157 | Shallow | Covered | IT analytics#ba-story (next: a story and criteria for checking insurance before a visit) |
-| BI-158 | Missing | Covered | IT analytics#ba-jira (epic, story, task, bug, subtask; levels above epic on Premium and Enterprise), IP analytics#p11 |
+| BI-158 | Missing | Covered | IT analytics#ba-jira (epic, story, task, bug, subtask; levels above epic on Premium and Enterprise), IP analytics#p12 |
 | BI-159 | Missing | Shallow | IT analytics#ba-jira (next: board columns, one work type per kind of item, one priority rule). Still missing: setting up a workflow, and using capacity with velocity to choose sprint work. G pm-delivery covers velocity only, for pm. |
 | BI-160 | Missing | Covered | IT analytics#ba-epic (a table comparing a user story and a use case) |
 

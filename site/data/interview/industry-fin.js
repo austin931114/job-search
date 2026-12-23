@@ -127,7 +127,7 @@
       terms: ["rltc", "payment-stablecoin", "authorization", "interchange", "four-party"],
       see: "bi#t-case design#t-retries",
       what: "Payments companies keep a small slice of a very large flow: interchange on card purchases, merchant fees, trading fees or software fees. Card banks and BNPL (buy now, pay later) lenders also earn interest on loans, and stablecoin issuers earn interest on their reserves. So the numbers that matter are volume, the share kept as revenue, credit and fraud losses, and the approval rate.",
-      why: "6 employers and 9 applications: Affirm (2), Capital One (1), Coinbase (2), Spreedly (1), Dune (1) and BJAK (2). Their 9 postings name Python (6), SQL (4), LLMs or AI agents (4), and fraud, risk, compliance, stablecoins and payments (3 each), but no law and no card rule. [[count]]",
+      why: "6 employers: Affirm, Capital One, Coinbase, Spreedly, Dune and BJAK. Their 9 postings name Python (6), SQL (4), LLMs or AI agents (4), and fraud, risk, compliance, stablecoins and payments (3 each), but no law and no card rule. [[count]]",
       table: {
         head: ["Metric", "Formula or meaning", "A real number with its date"],
         rows: [
@@ -186,7 +186,7 @@
       terms: ["net-charge-off", "synthetic-identity", "combined-ratio", "fico", "precision-recall", "score-cutoff"],
       see: "design#t-aieval se#t-evals",
       what: "Banks and credit unions earn the spread between what loans pay and what deposits cost, and they lose money on bad loans and fraud. Their vendors, such as loan software and identity checks, charge per application or per check, so they sell more fraud caught and more good customers approved. A home insurer earns when premiums beat claims and expenses.",
-      why: "6 employers and 9 applications: Navy Federal (4), MeridianLink, SentiLink, Socure, Kin and Sardine, plus Lendistry, approved but not yet sent. Of the 12 postings for this group, Capital One's and Lendistry's included, 4 name credit unions, 4 AI agents, 4 governance, fairness or explainability, 4 fraud and 3 personal data (PII). [[count]]",
+      why: "6 employers: Navy Federal, MeridianLink, SentiLink, Socure, Kin and Sardine, plus Lendistry, approved but not yet sent. Of the 12 postings for this group, Capital One's and Lendistry's included, 4 name credit unions, 4 AI agents, 4 governance, fairness or explainability, 4 fraud and 3 personal data (PII). [[count]]",
       table: {
         head: ["Metric", "Formula or meaning", "A real number with its date"],
         rows: [

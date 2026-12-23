@@ -57,7 +57,7 @@ The coordinator's list, written from the builders' reports and checked against `
   - AI-090: an API for batched sampling.
 - **Python, none since a review on 2026-12-23.** It closed the last 2 rows:
   - PY-002, drawing the route on a map: the follow-up on unfamiliar docs in `coding#apibuild` now ends with the drawing step.
-  - PY-079, a suffix or trie problem: the drill `coding#p87`, Less important because the title is senior level, which the owner skips.
+  - PY-079, a suffix or trie problem: the drill `coding#p88`, Less important because the title is senior level, which the owner skips.
 - **BI, none since a review on 2026-12-23.** It closed the last 3 rows:
   - BI-102, a Tableau visual that Power BI lacks: a new follow-up on `bi#tableau`.
   - BI-107, blank IDs when you flag duplicates: the quiz item `dai-ex-13`.
