@@ -704,5 +704,185 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "data-ai-prep:llm-20"
     ]
+  },
+  {
+    "id": "llm-21",
+    "t": "llm",
+    "topics": [
+      "llm"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "solutions": "less"
+    },
+    "q": "Your team has the three jobs in the exhibit. Which of them should you send through a batch API, such as the Claude Message Batches API or the OpenAI Batch API? A batch API takes many model requests as one job, runs them in the background, and returns the results later at a lower price.",
+    "x": "(a) Each night, summarize the 8,000 support tickets closed that day\n    for a report that managers read the next morning.\n(b) A chat assistant on the member website answers questions\n    while the member waits.\n(c) Each week, run 2,000 test questions through the model to score\n    a new prompt before it goes live.",
+    "o": [
+      "(a) and (c)",
+      "All three, because most batches finish within an hour",
+      "Only (b), because the chat has the most traffic",
+      "Only (a), because batch results come back in a different order from the requests, which spoils a test run"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A batch API fits work that nobody waits on, where results within a day are fine. Both providers charge half the normal price for batch requests (checked 2026-12-23). Anthropic says most Claude batches finish within 1 hour, but a batch can take up to 24 hours, and requests still unfinished then expire. OpenAI also works to a 24-hour window. So the chat in (b), where a member waits for each reply, stays on the normal API. Results can come back in any order, so you match each one to its request by the `custom_id` you gave it, and both providers name evaluations among the uses. Limits that interviews ask about, checked 2026-12-23: a Claude batch holds up to 100,000 requests or 256 MB, and its results stay available for 29 days; an OpenAI batch holds up to 50,000 requests or 200 MB.",
+    "w": [
+      "",
+      "Most batches finish within an hour, but a batch can take up to 24 hours. A member in a chat cannot wait that long.",
+      "Heavy traffic is not the test. A batch suits work that can wait, and a chat reply must come in seconds.",
+      "Each result carries the `custom_id` you gave its request, so you can match results to test questions in any order. Both providers list evaluations as a use."
+    ],
+    "s": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+    "from": [
+      "data-ai-verify:llm-21"
+    ]
+  },
+  {
+    "id": "llm-22",
+    "t": "llm",
+    "topics": [
+      "llm"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "solutions": "less"
+    },
+    "q": "Your team runs the same support assistant on the OpenAI API and on the Claude Messages API. Every request starts with 5,000 tokens of policy text and tool definitions that never change, then the user's question. Prompt caching lets the provider reuse its work on the opening part of a prompt when the next request starts the same way, so repeat calls cost less and answer sooner. Which two statements are true (checked 2026-12-23)? (Select 2)",
+    "o": [
+      "On the OpenAI API, caching is on by default for supported models. On the Claude Messages API, you turn it on with `cache_control`, once at the top level of the request or on blocks you choose.",
+      "Both APIs find a repeated block anywhere in the prompt, so the order of the parts does not matter.",
+      "On both, a cache hit needs the opening part of the prompt to match exactly, so the fixed text goes first and anything that changes per request, such as a timestamp, goes after it.",
+      "On the Claude API a cached prefix lasts 24 hours by default, so a job that runs once a day reuses it."
+    ],
+    "a": [
+      0,
+      2
+    ],
+    "e": "OpenAI turns prompt caching on by default for supported models. It caches a prefix, the opening part of the prompt, of at least 1,024 tokens on GPT-5.6 and later models; cached input costs up to 95 percent less, and the usage shows `cached_tokens`. On the Claude Messages API you opt in with `cache_control`: once at the top level, where Claude puts the cache breakpoint on the last block it can cache, or on up to 4 blocks you choose. Claude builds the prefix in the order tools, system, messages, and a change at one level invalidates that level and everything after it. A cache read costs a tenth of the normal input price or less, depending on the model; a write costs 1.25 times the input price with the default 5-minute lifetime and 2 times with the 1-hour one. The usage shows `cache_read_input_tokens` and `cache_creation_input_tokens`. A prompt below the model's minimum (512 tokens on Claude Opus 5.6, for example) is processed without caching and without an error. On both, the rule is the same: fixed parts first, changing parts last. All figures checked 2026-12-23.",
+    "w": [
+      "",
+      "Caching works only on the opening part of the prompt. Text that changes early in the prompt makes everything after it miss the cache.",
+      "",
+      "The Claude default is 5 minutes, refreshed free each time the cache is used. A 1-hour lifetime costs more to write, and a job that runs once a day finds the cache gone."
+    ],
+    "s": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "from": [
+      "data-ai-verify:llm-22"
+    ]
+  },
+  {
+    "id": "llm-23",
+    "t": "llm",
+    "topics": [
+      "llm"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "solutions": "less"
+    },
+    "q": "You review three services that call the OpenAI API, listed in the exhibit. What is the best plan for them (checked 2026-12-23)?",
+    "x": "1. A new support assistant, not built yet. It needs web search\n   and file search.\n2. A ticket summarizer on the Chat Completions API. It works well.\n3. A help bot whose code still calls the Assistants API\n   (threads, runs and file search).",
+    "o": [
+      "Build 1 on the Responses API, leave 2 on Chat Completions for now, and rebuild 3 on the Responses API with the Conversations API",
+      "Move all three to the Responses API this week, because Chat Completions was shut down along with the Assistants API",
+      "Build 1 on the Assistants API, because it has threads and file search built in, and leave 2 and 3 as they are",
+      "Build 1 and rebuild 3 on Chat Completions, because the Responses API cannot keep a conversation between calls"
+    ],
+    "a": [
+      0
+    ],
+    "e": "OpenAI recommends the Responses API for all new projects. Chat Completions, the older API that takes the list of chat messages on every call, remains supported, so you can move one flow at a time. The Assistants API was shut down on August 26, 2026, a year after its deprecation notice, and is no longer available, so service 3 has already stopped working; its replacements are the Responses API and the Conversations API (all checked 2026-12-23). In Responses, input and output are items, units such as a message, a function call or a function call output, instead of a list of chat messages. Responses can keep state: it stores responses by default (`store: true`), a follow-up can point at the last one with `previous_response_id`, and the Conversations API holds a long-running conversation. It has built-in tools such as web search, file search, code interpreter and remote MCP servers. Structured output moves from `response_format` to `text.format`.",
+    "w": [
+      "",
+      "Only the Assistants API was shut down. OpenAI says Chat Completions remains supported, so a working service can wait.",
+      "The Assistants API was shut down on August 26, 2026 and is no longer available. New work cannot start there.",
+      "Responses keeps state with `previous_response_id` or the Conversations API, and it has built-in file search."
+    ],
+    "s": "https://developers.openai.com/api/docs/guides/migrate-to-responses",
+    "from": [
+      "data-ai-verify:llm-23"
+    ]
+  },
+  {
+    "id": "llm-24",
+    "t": "llm",
+    "topics": [
+      "llm"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "imp": {
+      "data-ai": "less"
+    },
+    "q": "Your code asks Claude to think within a fixed token budget: `\"thinking\": {\"type\": \"enabled\", \"budget_tokens\": 8000}`. After you switch to a newer Claude model, every request fails with a 400 error, the status code for a request that the API will not accept. What should you change?",
+    "o": [
+      "Remove `budget_tokens`, send `\"thinking\": {\"type\": \"adaptive\"}`, and set how much work Claude does with `output_config.effort`, choosing the level by testing it on your own prompts",
+      "Lower `budget_tokens` so that it sits well below `max_tokens`",
+      "Set `display` to `\"omitted\"`, so that the response carries no thinking text",
+      "Stay on the older model, because a token budget is the only way to cap what thinking costs"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With adaptive thinking, Claude decides for each request whether to think and for how long, and you set no token budget. The old setting, `\"enabled\"` with `budget_tokens`, is called extended thinking, and Anthropic marks it deprecated. Effort, at `output_config.effort` (`low`, `medium`, `high`, `xhigh` or `max`), is the main control: a lower level scales down the whole response, thinking included. Anthropic's migration guide says not to translate the old budget into a level; compare levels on your own tests. Also leave room in `max_tokens`, the hard limit on thinking and text together, and handle replies with no thinking block, because Claude may decide not to think. Thinking is billed as output tokens. Which models do what, checked 2026-12-23 on Anthropic's thinking configuration page: `\"enabled\"` returns a 400 error on Fable 5.2, 5.1 and 5, Mythos 5.2, 5.1 and 5, Opus 5.6, 5.5, 5, 4.8 and 4.7, Sonnet 5.6, 5.5 and 5, and Haiku 5.5. Opus 4.6 and Sonnet 4.6 still accept it, marked deprecated. Mythos Preview accepts both types. Opus 4.5 and Haiku 4.5 have only extended thinking and return a 400 error for `\"adaptive\"`.",
+    "w": [
+      "",
+      "The newer models refuse the `\"enabled\"` type itself, whatever the budget, so a smaller number still fails.",
+      "`display` changes only which text comes back, not what Claude does or what you pay, and `\"enabled\"` still fails.",
+      "`max_tokens` is a hard limit on thinking and text together, and a lower effort level thinks less. Extended thinking is deprecated even where it still works."
+    ],
+    "s": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration",
+    "from": [
+      "data-ai-verify:llm-24"
+    ]
+  },
+  {
+    "id": "llm-25",
+    "t": "llm",
+    "topics": [
+      "llm"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "imp": {
+      "data-ai": "less"
+    },
+    "q": "A teammate's prototype finds similar documents with a FAISS IVF index (`nlist` 4,096, `nprobe` 8). FAISS is an open-source library for vector search. The documents now move to Azure AI Search. Which two statements are true (checked 2026-12-23)? (Select 2)",
+    "o": [
+      "Azure AI Search offers HNSW, an approximate graph index, and exhaustive KNN, an exact scan of every vector, but not IVF, so you tune HNSW's `m`, `efConstruction` and `efSearch` instead of `nlist` and `nprobe`.",
+      "To see how many true neighbors the approximate search misses, you run the same queries with `\"exhaustive\": true` on the HNSW field and compare the results.",
+      "You set `nprobe` to 8 in the vector profile, so each query visits as many clusters as in the prototype.",
+      "You choose exhaustive KNN for the large index, because it is the faster approximate method."
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "IVF (inverted file index) splits the vectors into `nlist` clusters, each around a center point called a centroid. A query is compared with the centroids, and only the `nprobe` nearest clusters are searched, so a small `nprobe` is fast but can miss neighbors in other clusters; FAISS notes that `nprobe` equal to `nlist` gives the same result as brute force, only slower. The index needs a training step to find the clusters. HNSW (Hierarchical Navigable Small World) links each vector to near neighbors in a graph with several layers, and a query moves from the top layer down. Both are approximate nearest neighbor (ANN) methods, which give up a little accuracy for speed. The pgvector docs sum up the tradeoff: IVFFlat builds faster and uses less memory, while HNSW has a better tradeoff between speed and recall, the share of the true nearest neighbors that a search returns, but builds more slowly and uses more memory. Microsoft's docs, which now title the service Foundry IQ (Azure AI Search), list two algorithms, HNSW and exhaustive KNN (checked 2026-12-23). Exhaustive KNN computes the distance to every vector, so it is exact but computationally intensive, and it suits small to medium data sets. A field indexed with HNSW also accepts `\"exhaustive\": true` at query time, which gives exact results to compare with.",
+    "w": [
+      "",
+      "",
+      "The vector profile names an algorithm, HNSW or exhaustive KNN, and HNSW has no clusters to probe. `nlist` and `nprobe` are IVF settings.",
+      "Exhaustive KNN is exact, not approximate. It checks every vector, so it is the slow choice for a large index."
+    ],
+    "s": "https://learn.microsoft.com/en-us/azure/search/vector-search-ranking",
+    "from": [
+      "data-ai-verify:llm-25"
+    ]
   }
 ]);
