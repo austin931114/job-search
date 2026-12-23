@@ -117,7 +117,7 @@ Missing from the site:
 
 - Over the 0 to 2 years asked: "I want the hands-on seat: QA, experiments and dashboards on live agents. The posting says success means scoping your own deep-dives within a year, and that is the path I want."
 - No insurance, Looker, Databricks or contact-center tools: "New to me. I have used SQL, Tableau and BigQuery, so Looker is a short step, and I would start by listening to calls and shadowing agents, as the posting asks."
-- A/B tests not in your record: "My statistics background covers test design; I would keep one change per test, randomize, and set the sample size before starting."
+- A/B tests not in your record: "I know how a clean test is built: one change per test, random assignment, and the sample size set before starting. I would follow Kin's test and control setup."
 - Voice AI QA: "My agents were text-based. The QA loop is the same: a test set from real cases, a scorecard, and a fix that is re-tested."
 
 ## Sources (Can skip)

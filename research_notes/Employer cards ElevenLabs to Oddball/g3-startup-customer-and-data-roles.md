@@ -228,7 +228,7 @@ Evolv has the heaviest history for a candidate to know: a fired CEO and a revenu
 - 2026-08: Field Financials and Fieldguide MCP, rolling out to customers since July 2026 ([CPA Practice Advisor](https://www.cpapracticeadvisor.com/?p=188469), search summary); 2026-08-20: MindBridge partnership ([CPA Practice Advisor](https://www.cpapracticeadvisor.com/2026/08/20/mindbridge-and-fieldguide-partner-to-modernize-audits/188860/), search summary).
 - 2026-12-08: Field Auditor for SOX and Fieldguide for Tax (beta; phased rollout from 2027) ([CPA Practice Advisor](https://www.cpapracticeadvisor.com/2026/12/08/fieldguide-launches-field-auditor-for-sox-brings-ai-agents-to-tax/195446/), search summary).
 - CEO Jin Chang, co-founder, earlier five years at EY in audit and advisory ([Y Combinator](https://ycombinator.com/companies/fieldguide), search summary). No layoffs found.
-- Open roles on 2026-12-23 include Implementation Consultant, Audit ($115K to $130K), Customer Success Engineer, Audit and Advisory ($146K to $163K), and Product Support Representative ($52K to $75K, posted 2026-12-22) ([Ashby API](https://api.ashbyhq.com/posting-api/job-board/fieldguide?includeCompensation=true)).
+- Open roles on 2026-12-23 include Implementation Consultant, Audit ($115K to $130K), Customer Success Engineer, Audit, and Customer Success Engineer, Advisory ($146K to $163K each), and Product Support Representative ($52K to $75K, posted 2026-12-22) ([Ashby API](https://api.ashbyhq.com/posting-api/job-board/fieldguide?includeCompensation=true)).
 
 **Freestar**
 - Publisher monetization (header bidding and programmatic); fully remote; 170+ employees in over 10 countries ([Freestar careers](https://freestar.com/careers/)).

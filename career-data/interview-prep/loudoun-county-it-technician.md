@@ -19,7 +19,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: an HR screen, a hiring manager review of up to two weeks, sometimes a phone screen, then one or more panels; no total length is given (as of 2025-07; [1]).
+Typical: an HR screen, a hiring manager review of up to two weeks, sometimes a phone screen, then one or more panels; no total length is given (as of 2025-07; [1], linked from [2]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|

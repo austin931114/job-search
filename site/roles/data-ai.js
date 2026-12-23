@@ -317,7 +317,7 @@ window.ROLES.push({
       "tier": "less",
       "minutes": 40,
       "name": "LLM applications",
-      "why": "<b>Navy Federal.</b> The posting asks for agents and chatbots on Azure AI Foundry (now Microsoft Foundry), RAG, evaluation datasets, monitoring and Responsible AI controls.",
+      "why": "<b>Every AI engineer job, and Navy Federal.</b> For AI engineer titles this is More important: 8 of 11 target AI postings name RAG and 8 name agents, and agents come up in 14 of 30 AI engineer interview reports. The Navy Federal posting asks for agents and chatbots on Azure AI Foundry (now Microsoft Foundry), RAG, evaluation datasets, monitoring and Responsible AI controls.",
       "links": [
         [
           "Terms",

@@ -230,7 +230,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 165 | Equinix | Senior Associate Engineer, Product Software | 3.6 | Workday (sign-in) | Prepared |
 | 166 | Testlio | Data Quality Analyst, Measurement Operations (contract) | 3.3 | Greenhouse | Applied |
 | 167 | iManage | Customer Success Manager, Closing Folders (West Coast) | 3.2 | Greenhouse | Applied |
-| 168 | Sardine | IT Helpdesk Technician | 3.0 | Ashby | Prepared |
+| 168 | Sardine | IT Helpdesk Technician | 3.0 | Ashby | Applied |
 | 169 | Sereact | Customer Success Manager - North America | 3.3 | Ashby | Applied |
 | 170 | Solera Health | Client Success Manager | 3.2 | Greenhouse | Applied |
 | 171 | Cambium Learning Group | Lifecycle Customer Success Manager | 3.2 | Workday (sign-in) | Prepared |
