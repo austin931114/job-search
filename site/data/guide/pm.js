@@ -4199,7 +4199,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Procore's AI tools",
         "tier": "less",
-        "p": "As of December 2026, Procore calls its AI layer **Procore Helix**. **Procore Assist** answers questions about project data. **Agent Builder**, in open beta since October 2025, builds agents from a plain-language description. An agent here is an AI helper that carries out one task, such as drafting an RFI."
+        "p": "As of December 2026, Procore calls its AI layer **Procore Helix**. **Procore Assist** answers questions about project data. **Agent Builder**, in open beta since October 2025, builds agents from a plain-language description. An agent here is an AI helper that carries out one task: Procore's ready-made ones include an RFI Creation Agent and a Daily Log Agent."
       },
       {
         "h": "Say it in 60 seconds",

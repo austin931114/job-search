@@ -3180,7 +3180,6 @@ window.BEHAVIORAL = {
     "analyst",
     "bi-ae",
     "dc-capacity",
-    "dc-tech",
     "devops",
     "pm"
    ],

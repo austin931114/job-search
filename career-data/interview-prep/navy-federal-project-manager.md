@@ -14,7 +14,7 @@
 
 ## The 15-minute version (More important)
 
-- The posting closed on 2026-12-21 at 11:59 PM Eastern, three days after it opened; on 2026-12-23 it was no longer in Navy Federal's job feed and the job page said the job is no longer available (as of 2026-12-23; [4] [5]). The posting text was not saved, so this card uses the summary in report 054.
+- The posting closed at the end of 2026-12-21, three days after it opened; on 2026-12-23 it was no longer in Navy Federal's job feed and the job page said the job is no longer available (as of 2026-12-23; [4] [5]). The posting text was not saved, so this card uses the summary in report 054.
 - What decides it: a phone screen, then a formal panel. The one project manager report describes the hiring manager plus a neutral person from another department, asking standard behavioral questions such as how you prioritize tasks (as of 2024-09; [10]) [candidate reports only, 1 of 8].
 - Practice this: "A project is slipping because another team is late." Say how you saw it early, what you told the sponsor, which options you offered (scope, date, people), and what you changed afterward. An older Navy Federal panel asked nearly this (date unclear: 2014 in one search summary, a May 2022 Pensacola interview in another; [10]) [candidate reports only, 1 of 8].
 - Biggest gaps (report 054): no project manager title, no PMP, no MS Project or Smartsheet. Honest answer: you led a team as technical lead and product owner (specs, assignments, reviews); say which planning tools you used and that you would learn the team's tool.
@@ -45,21 +45,21 @@ Case, take-home or tool test: not reported.
 - Follow-up depth: not reported.
 
 ### Panel interview (More important)
-- What they probe (the posting, as summarized in report 054): schedules, budgets, risk, stakeholder communication, MS Project or Smartsheet, PMP preferred, at an entry to mid level working "under the guidance of senior project managers" (as of 2026-12-21; [4]). A Navy Federal security and fraud project manager posting uses the same phrase and lists Smartsheet and MS Project (date not shown; [11]).
+- What they probe (the posting, as summarized in report 054): schedules, budgets, risk, stakeholder communication, MS Project or Smartsheet, PMP preferred, at an entry to mid level working "under the guidance of senior project managers" (as of 2026-12-21; [4]). A Navy Federal SkillBridge fellowship posting for a security and fraud project manager also puts the work under senior project managers' oversight and lists MS Project and Smartsheet (a job-board copy dated 2026-07-17, read only as search summaries; [11]).
 - Questions reported, paraphrased:
   - How do you prioritize tasks? (as of 2024-09; [10]) [candidate reports only, 1 of 8]
-  - What would you do if you could not finish a project on time because you were waiting on someone else's work? (as of 2014; [10]) [candidate reports only, 1 of 8] [2014 source; the panel style matches 2024 reports]
+  - What would you do if you could not finish a project on time because you were waiting on someone else's work? (2014 or 2022: the search summaries disagree; [10]) [candidate reports only, 1 of 8]; the panel style matches the 2024 report.
   - Prioritizing work, handling conflict, and past relevant experience (as of 2023; [10]) [candidate reports only, 1 of 8]
   - Being a team player, organization, conflict management and leadership (date not shown; [10]) [candidate reports only, 1 of 8]
 - Likely questions [inferred from JD]: build a schedule for a new project and find its critical path; a sponsor adds scope two weeks before launch; a status report that has to give bad news; how you track a budget; how you get work from people who do not report to you; how you use MS Project or Smartsheet.
-- Follow-up depth: not reported. In the 2014 report the questions were printed for the candidate to follow, which suggests a set list (as of 2014; [10]) [candidate reports only, 1 of 8]. One reviewer found the STAR-only format robotic and advised preparing for a conversation too [10] [candidate reports only, 1 of 8].
+- Follow-up depth: not reported. In the report with the waiting question, the questions were printed for the candidate to follow, which suggests a set list (2014 or 2022; [10]) [candidate reports only, 1 of 8]. One reviewer found the STAR-only format robotic and advised preparing for a conversation too (date not shown; [10]) [candidate reports only, 1 of 8].
 - What a strong answer shows:
   - A clear method: scope, schedule, risks, a status rhythm, and early warnings.
   - Your own part and a number (dates held, hours saved, defects cut).
   - Members first: you protect member impact when you trade scope or dates.
 
 ### Offer and background check (Less important)
-- The panel picks, the recruiter calls with a verbal offer, a letter follows by email, and the start waits on a background check of employment, education, criminal and credit history (as of 2026-12-23; [2]).
+- The panel picks, the recruiter calls with a verbal offer, a letter follows by email, and the start waits on a background check of employment, education, criminal and credit history (as of 2026-12-23; [2]). The FAQ says most checks finish within several business days (as of 2026-12-23; [2]).
 
 ## Values and the behavioral round (More important)
 
@@ -76,7 +76,7 @@ Case, take-home or tool test: not reported.
 - (More important) Navy Federal is a not-for-profit credit union for the military community, founded in 1933, with more than 15 million members, a workforce of over 25,000 and 383 locations (as of 2026-05; [3] [6]).
 - (More important) The job: project manager, entry to mid level, hybrid with at least 3 days on site in Vienna or Pensacola; pay range $79,200 to $124,500 (as of 2026-12-21; [4]). The team was not named in report 054.
 - (More important) Leadership: CEO Dietrich Kuhlmann, a retired Navy rear admiral, since 2024 (as of 2026-08; [8]).
-- Regulators: the CFPB's November 2024 overdraft order was terminated in mid-2025 (as of 2025-07; [9]).
+- Regulators: the CFPB's November 2024 overdraft order (more than $95 million) was terminated on 2025-07-01 (as of 2026-12-23; [9]).
 - Other 2026 news: Fortune's 100 Best Companies to Work For for the 15th year in a row (April), No. 1 in a US customer experience ranking (July), and interest-free loans for members during federal shutdowns (as of 2026-12-23; [6] [7]). No layoffs found.
 
 ## Five questions to ask (More important)

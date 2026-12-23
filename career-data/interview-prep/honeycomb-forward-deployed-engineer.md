@@ -5,7 +5,7 @@
 **Report:** [009](../reports/009-honeycomb-2026-12-16.md)
 **Tracker:** #9, score 4.3/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 3 Glassdoor reviews (other roles, read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (2 searches on 2026-12-23, none found), 1 other candidate report (title line only), 8 employer pages, 9 news and other (4 candidate reports in all, 1 of them from 2025 or 2026; none for this title)
+**Sources:** 3 Glassdoor reviews (other roles, read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (2 searches on 2026-12-23, none found), 1 other candidate report (title line only), 9 employer pages, 9 news and other (4 candidate reports in all, 1 of them from 2025 or 2026; none for this title)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no candidate has reported this loop (the title was first posted 2026-11-30); Honeycomb's engineering leaders describe their take-home and debrief, and 3 Glassdoor summaries cover other roles. Mandarin sources searched 2026-12-23, none found.
 
@@ -27,7 +27,7 @@ Typical: 4 to 6 steps; about 4 weeks in one New York report (date not shown; [5]
 | 2 | Hiring manager talk | One report: talks with managers before the exercise | FDE manager | Experience, customer work | [5] [candidate reports only, 1 of 3] |
 | 3 | Exercise | A coding challenge in a fixed time window from a GitHub repo, returned as a zip or private pull request; the SRE team uses a pull request review instead; one report: about 1.5 hours; a prep site: a 48-hour window with AI allowed | None | Time management, steady progress, judgment | [3] [4] employer statements; [5]; [7] |
 | 4 | Debrief of the exercise | Live, about 60 minutes (prep site) | Two team members | Your approach and the unfinished parts | [3]; [7] |
-| 5 | Cross-functional interviews | Not reported for this title; the 2021 loop was cross-functional, with time kept for your questions | People from other teams, leaders | Values, customer judgment | [8] [2021 source] |
+| 5 | Cross-functional interviews | Not reported for this title; one New York software engineer report describes a final panel of about four one-hour interviews: a review of the take-home, architecture and design, and two on people and culture (as of 2024-04; [5]) [candidate reports only, read as a search summary]; the 2021 loop was cross-functional, with time kept for your questions | People from other teams, leaders | Values, customer judgment | [5]; [8] [2021 source] |
 
 ## What each round tests, and how to prepare (More important)
 
@@ -129,7 +129,7 @@ Missing from the site: Refinery and dynamic sampling (the site has one line on h
 2. Honeycomb, "About", https://www.honeycomb.io/about/, read 2026-12-23. employer page
 3. Yeka newsletter, interview with Honeycomb's VP of Engineering (title as of 2025) on hiring, https://yeka.substack.com/p/hiring-from-within-fast-delivery, 2025-04-22, read 2026-12-23. other (interview with an employer leader)
 4. Deep Engineering, "SRE hiring interviews measure depreciating skills", https://deepengineering.net/p/sre-hiring-interviews-measure-depreciating-skills, 2026-07-29, read 2026-12-23. news
-5. Glassdoor, Honeycomb.io interview reviews (software engineer, AI engineer, senior technical support engineer), https://www.glassdoor.ca/Interview/Honeycomb-Interview-E3970329-RVW102319250.htm, https://www.glassdoor.co.in/Interview/Honeycomb-Interview-E3970329-RVW99949509.htm and https://www.glassdoor.ca/Interview/Honeycomb-Interview-E3970329-RVW100677823.htm, dates not shown, read as search summaries 2026-12-23. candidate report
+5. Glassdoor, Honeycomb.io interview reviews (software engineer, AI engineer, senior technical support engineer), https://www.glassdoor.ca/Interview/Honeycomb-Interview-E3970329-RVW102319250.htm, https://www.glassdoor.co.in/Interview/Honeycomb-Interview-E3970329-RVW99949509.htm and https://www.glassdoor.ca/Interview/Honeycomb-Interview-E3970329-RVW100677823.htm, dates not shown, read as search summaries 2026-12-23; a search summary on 2026-12-23 also described a New York software engineer review dated 2024-04 with a four-interview final panel, not tied to one link (it may be one of the three). candidate report
 6. Honeycomb blog, "Observations on the enterprise of hiring", https://www.honeycomb.io/blog/observations-on-the-enterprise-of-hiring, older, now returns 404 (read through the repo's note research_notes/Solutions and GTM prep verification/coverage_fde_implementation.md), read 2026-12-23. employer page
 7. TechPrep, "Honeycomb interview process", https://www.techprep.app/blog/honeycomb-interview-process, 2026, read as a search summary 2026-12-23. other (prep site)
 8. LeadDev, slides by Honeycomb's VP of Engineering on hiring for culture add, https://leaddev.com/sites/default/files/2021-11/hiring%20for%20culture%20add%20not%20culture%20fit.pdf, 2021-11, read 2026-12-23. other
@@ -144,3 +144,5 @@ Missing from the site: Refinery and dynamic sampling (the site has one line on h
 17. Honeycomb blog, Honeycomb and Embrace strategic partnership, https://www.honeycomb.io/blog/honeycomb-and-embrace-launch-strategic-partnership, 2026-05, read 2026-12-23. employer page
 18. TechEdge AI, "Honeycomb expands AI SRE as MCP usage surges 200x", https://techedgeai.com/honeycomb-expands-ai-sre-as-mcp-usage-surges-200x/, 2026, read 2026-12-23. news
 19. Taro, Honeycomb software engineer interview, New York, 2025-04-13, accepted offer, https://www.jointaro.com/interviews/companies/honeycomb/experiences/software-engineer-new-york-new-york-april-13-2025-accepted-offer-positive-224f4293/, title line only (rate-limited), read 2026-12-23. candidate report
+20. Honeycomb, team page for Christine Yen (lists her as CEO; the About page names her only as a co-founder), https://www.honeycomb.io/teammember/christine-yen, read 2026-12-23. employer page
+21. Glassdoor, a review on the same "Honeycomb" employer page about C++ and CAD geometry (BRep topology), probably another company named Honeycomb, https://www.glassdoor.ie/Interview/Honeycomb-Interview-E3970329-RVW96672732.htm, 2025-08, read as a search summary 2026-12-23. candidate report (not counted)

@@ -1907,15 +1907,15 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Procore's AI is called Procore Helix: Procore Assist answers questions about project data, ready-made agents such as an RFI Creation Agent do set jobs, and Agent Builder (open beta since October 2025) builds agents from plain-language prompts.",
-          "A redesigned Permissions page arrived on October 13, 2026, and more tools got granular permissions in 2026; templates and levels work as \"Procore administration\" describes."
+          "More tools got granular permissions in 2026, such as Tasks in January and Company and Project Documents on December 15, so an admin can allow one action, such as uploading files, without giving Admin. Templates and levels work as \"Procore administration\" describes.",
+          "A redesigned Permissions page, for permission templates and granular permissions, has been an open beta since October 13, 2026: admins opt in through Procore Explore, so a company that has not opted in still uses the older page (as of December 2026)."
         ],
         "tier": "more"
       },
       {
         "h": "Good to know",
         "ul": [
-          "Deleting an Open RFI no longer changes its status to Recycled (since January 2025).",
+          "Procore's AI (Procore Helix, Procore Assist and Agent Builder) and the January 2025 change to deleted RFIs are in \"Procore administration\".",
           "Procore bought Datagrid in January 2026."
         ],
         "tier": "less"
@@ -1924,12 +1924,14 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A project manager should see the budget but not change it. How do you set that up in Procore?",
-        "a": "Give them Read Only on the Budget tool in their permissions template, and add a granular permission only for an action they really need. The redesigned Permissions page of October 2026 is where you set it."
+        "a": "Give them Read Only on the Budget tool in their permissions template, and add a granular permission only for an action they really need. You set it in the Permissions tool, on the redesigned page if the company opted in to its beta."
       }
     ],
     "sources": [
       { "title": "Procore: new AI innovations", "url": "https://www.procore.com/press/procore-advances-the-future-of-construction-with-new-ai-innovations", "why": "Helix, Assist and Agent Builder." },
-      { "title": "Procore: redesigned permissions", "url": "https://www.procore.com/whats-new/permissions-a-redesigned-permissions-experience", "why": "The new Permissions page." },
+      { "title": "Procore: redesigned permissions", "url": "https://www.procore.com/whats-new/permissions-a-redesigned-permissions-experience", "why": "The new Permissions page, an opt-in open beta from October 13, 2026." },
+      { "title": "Procore: granular permissions for Tasks", "url": "https://www.procore.com/whats-new/introducing-granular-permissions-for-tasks", "why": "January 1, 2026." },
+      { "title": "Procore: granular permissions for Documents", "url": "https://www.procore.com/whats-new/control-documents-access-with-granular-permissions", "why": "December 15, 2026." },
       { "title": "Procore: RFI user guide", "url": "https://support.procore.com/products/online/user-guide/project-level/rfi", "why": "Deleting an Open RFI." },
       { "title": "Procore acquires Datagrid", "url": "https://www.procore.com/press/procore-acquires-datagrid", "why": "January 2026." }
     ]

@@ -227,6 +227,12 @@ All items are [candidate reports only] unless marked, and were read as search su
 - No US experienced-hire software engineer report with round-level detail in this pass.
 - Jointaro, Comparably and Interview Query could not be read.
 
+### Review 2026-12-23
+- The Spanish networking report is misattributed. The review's search summaries (2026-12-23) tie the knowledge test on networking and cloud, and the SQL and Python programming test (one exercise prepared ahead, one done on the spot, after two get-acquainted interviews), to review RVW92723507, an Associate Solution Engineer, dated 2024-11-11 in most summaries (one said March 2026), no offer (https://www.glassdoor.com/Interview/Appian-Interview-E27819-RVW92723507.htm). RVW29366667 could not be found. So the networking bullet, the networking follow-up line and the two inferences above that call it an old cloud loop from about 2019 are wrong on role and date.
+- It is not the only Appian report that tests networking: a Technical Support candidate (interviewed March 2023, review 2023-04-06, about two weeks) had a hiring manager screen on Linux commands, terminal commands for opening ports, and IP addresses and DNS (https://www.glassdoor.co.uk/Interview/Appian-Interview-E27819-RVW75243866.htm, search summary, 2026-12-23).
+- Test platform (contradiction 3 above): a Chennai developer (August 2025) took the online test on Glider AI, five mostly Java questions in 60 minutes (search summary of the Developer page cited above as P10, 2026-12-23). Appian itself still names no platform, and no US software engineer report names one.
+- A Senior Software Engineer report, date not shown, asked how HTTP and HTTPS work beside a sliding window problem (search summary, 2026-12-23).
+
 ## 3. Appspace: Junior Sales Engineer (row 38)
 
 ### Takeaway

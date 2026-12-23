@@ -18,7 +18,7 @@
 - What decides it: can you design, build and test an AI agent conversation for a customer (intents and journeys, a persona, prompts, testing, multimodal experiences), and can you lead a design workshop (as of 2026-12-21; [1]). Voice flows and the handover to a person are likely parts of that work [inferred from JD].
 - The one case to practice: in 20 minutes, design a virtual agent for one use case (for example, a customer who wants to change a delivery date): intents, the happy path, two failure paths, the handover to a human agent, and how you would test it. Then present it as you would in a customer workshop [inferred from JD].
 - Biggest gap: no CCaaS, ACD or IVR work and no conversation designer title (report 065). Honest answer: you have built LLM agents with a person in the loop and measured them, and you have learned how Cognigy builds agents and the contact center words (see Gaps).
-- For "why NiCE": AI annual recurring revenue grew 46% to $392 million (as of 2026-11-04; [9]), and on the results call the CEO called Cognigy "the key growth driver" within AI (as of 2026-11-04; [19]).
+- For "why NiCE": AI annual recurring revenue grew 46% to $392 million (as of 2026-11-04; [9]), and on the results call the CEO said that within AI, Cognigy "continues to be the key growth driver" (the transcript spells it "NICE Cognitive"; as of 2026-11-04; [19]).
 - If pay comes up: give the same number you gave on the form (see the tracker note). The posted range is $102,080 to $125,280 a year, and the role may also be eligible for an annual bonus (as of 2026-12-23; [1]).
 
 ## Interview steps, in order (More important)
@@ -111,12 +111,13 @@ In order of importance:
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: back-end calls and model choice.
 - Less important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: when an LLM is the wrong tool, for the "when would you use an LLM instead" follow-up, and how to rank a customer's use cases.
 - Less important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: older NiCE engineering reports had an aptitude or numeracy test.
+- Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: its row for this job says no process is printed, and no NiCE rule on AI tools was found, so ask the recruiter.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no conversation designer title (report 065).
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
 - Conversation design for voice and chat (intents, slots, reprompts, confirmations, personas, handover to a person): the core of the posting; no subject covers it.
-- Contact center basics (CCaaS, ACD, IVR, routing, containment): preferred in the posting; no subject mentions them (keyword check, 2026-12-23).
+- Contact center basics (CCaaS, ACD, IVR, routing, containment): preferred in the posting; no subject explains them (keyword check, 2026-12-23: contact center software appears only as one customer experience row in [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas)).
 - Cognigy and CXone basics: the platform this team builds on.
 
 ## Gaps and how to answer them (Less important)
@@ -146,3 +147,4 @@ Missing from the site:
 16. Glassdoor, six NiCE reports (AI Solution Architect; Senior AI Product Manager, 2026-05; Lead Implementation Engineer, 2026; Solutions Consultant, 2024-11; two software engineers, 2025 to 2026) and the software engineer aggregate of 39 interviews, for example https://www.glassdoor.com.au/Interview/NiCE-Interview-E5674-RVW101211626.htm and https://www.glassdoor.com.hk/Interview/NiCE-Interview-E5674-RVW103545498.htm (which page holds which report was not identifiable), read 2026-12-23 as search summaries. candidate report
 17. Glassdoor, two older NiCE engineering reports (a Pune aptitude test with technical, HR and director rounds; a 2017 recruiter call, numeracy test and hiring manager round), for example https://www.glassdoor.co.uk/Interview/NiCE-Support-Engineer-Interview-Questions-EI_IE5674.0,4_KO5,21.htm, read 2026-12-23 as search summaries. candidate report
 18. Glassdoor, four Cognigy reports (two take-home tasks, dates not shown; Technical Support Engineer, Berlin, 2026-03; Software Developer, London, 2024-10), https://www.glassdoor.ca/Interview/Cognigy-Interview-Questions-E3307003.htm, read 2026-12-23 as search summaries. candidate report
+19. Benzinga, "NICE Q3 2026 Earnings Call Transcript" (on Webull), https://www.webull.com/news/15866020560724992, 2026-11-04, read 2026-12-23. news

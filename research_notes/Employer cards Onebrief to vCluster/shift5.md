@@ -114,15 +114,14 @@ Shift5 is a Rosslyn, Virginia company of about 100 people that captures and anal
 ## 6. Clearance, citizenship and export control
 
 ### Takeaway
-This posting has no clearance, citizenship, ITAR, EAR or "U.S. person" wording, and the form asks only work authorization and sponsorship. Several other Shift5 jobs do ask for clearances. A green card holder counts as a "U.S. person" under ITAR, so export control alone would not exclude this candidate.
+This posting has no clearance, citizenship, ITAR, EAR or "U.S. person" wording, and the form asks only work authorization and sponsorship. Several other Shift5 jobs do ask for clearances, so the question may come up.
 
 ### Cited Findings
 - The Revenue Operations Specialist posting and form: no clearance, citizenship, export-control or "U.S. person" wording (read 2026-12-23; [posting](https://job-boards.greenhouse.io/shift5/jobs/6261970004), report 175).
-- Other Shift5 postings on the same board ask for "eligibility for clearance" with TS/SCI preferred (Senior Reverse Engineer), a Secret clearance or the ability to obtain one (Senior Technical Project Manager), an active Secret (Solutions Engineer) and an active clearance (Systems Engineer) (as of 2026-12-23; [Greenhouse API with content](https://boards-api.greenhouse.io/v1/boards/shift5/jobs?content=true)).
-- ITAR defines "U.S. person" to include a lawful permanent resident (22 CFR 120.62; [Cornell LII](https://www.law.cornell.edu/cfr/text/22/120.62)). The definition has not changed in substance in years.
+- Other Shift5 postings on the same board ask for clearance eligibility with TS/SCI preferred (Senior Reverse Engineer), a Secret clearance or the ability to obtain one (Senior Technical Project Manager), an active Secret (Solutions Engineer) and an active clearance (Systems Engineer) (as of 2026-12-23; [Greenhouse API with content](https://boards-api.greenhouse.io/v1/boards/shift5/jobs?content=true)).
 
 ### Inferences
-- If a recruiter raises clearance, the honest answer is that the candidate is a permanent resident who cannot hold a clearance but is a U.S. person for export control. Ask whether any part of the job needs access to classified data or spaces.
+- If the job needs a clearance or U.S. citizenship, settle it at the first call (see `hire-auth`, Work authorization and citizenship). Ask whether any part of the job needs access to classified data or spaces, now or later.
 
 ### Gaps
 - None for the posting itself. Whether the job could later require a clearance is unknown.
