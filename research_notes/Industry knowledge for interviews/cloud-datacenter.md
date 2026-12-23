@@ -950,11 +950,11 @@ Three things changed the industry in 2025 and 2026:
 
 ## 5. A 60-second spoken answer to "What do you know about our industry?"
 
-Spoken answer, 157 words, about one minute at a normal speaking pace. Sources are in sections 2 to 4.
+Spoken answer, 156 words, about one minute at a normal speaking pace. Sources are in sections 2 to 4.
 
-> Here is how I see the industry. AI now drives demand for computing, and the hardest limits are power and memory, not land. In Loudoun County, where I live, data centers draw at least 3 gigawatts, and since March 2025 new ones need a county board vote. PJM, the regional grid operator, cleared four capacity auctions in a row at the price cap, and the latest fell about 16 gigawatts short of its target. Spending is enormous: Amazon expects about 220 billion dollars of capital spending in 2026, Microsoft about 170 billion. That money flows to campus builders, colocation providers, GPU clouds, fiber networks and memory makers. Memory is the other tight link: Micron's quarterly revenue more than quadrupled in a year, and its HBM is sold out for 2027. So the work that matters is forecasting capacity, buying long-lead equipment early, and billing and supporting customers well. That is where my data and AI skills fit.
+> Here is how I see the industry. AI now drives demand for computing, and the hardest limits are power and memory, not land. In Loudoun County, where I live, data centers draw at least 3 gigawatts, and since March 2025 new ones need a county board vote. PJM, the grid operator, cleared four capacity auctions in a row at the price cap, and the latest fell about 16 gigawatts short of its target. Spending is enormous: Amazon expects about 220 billion dollars of capital spending in 2026, Microsoft about 170 billion. That money flows to campus builders, colocation providers, GPU clouds, fiber networks and memory makers. Memory is the other tight link: Micron's quarterly revenue more than quadrupled in a year, and its HBM is sold out for 2027. So the work that matters is forecasting capacity, buying long-lead equipment early, and billing and supporting customers well. That is where my data and AI skills fit.
 
-To tailor it, put the employer's sentence below in place of the sentence that starts "That money flows". The tailored answer stays between 164 and 171 words.
+To tailor it, put the employer's sentence below in place of the sentence that starts "That money flows". The tailored answer stays between 163 and 170 words.
 
 One sentence per employer, to put in place of "That money flows ...":
 - **CoreSite:** "At CoreSite, customers stay for interconnection, the cross connects and cloud on-ramps inside the building, and data center revenue grew 17% in the third quarter of 2026."
