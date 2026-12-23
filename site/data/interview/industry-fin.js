@@ -34,7 +34,7 @@
     fin_sec_coin: { g: REG, t: "SEC: Release 2025-47 on dismissing the civil case against Coinbase, February 27, 2025", u: "https://www.sec.gov/newsroom/press-releases/2025-47" },
     fin_occ_coin: { g: REG, t: "OCC: Corporate Decision #1370, preliminary conditional approval of Coinbase National Trust Company, April 2, 2026", u: "https://www.occ.gov/topics/charters-and-licensing/interpretations-and-actions/2026/cd1370.pdf" },
     fin_fincen_cvc: { g: REG, t: "FinCEN: FIN-2019-G001, its rules applied to business models with convertible virtual currencies, May 9, 2019", u: "https://www.fincen.gov/system/files/2019-05/FinCEN%20Guidance%20CVC%20FINAL%20508.pdf" },
-    fin_nfcu_order: { g: REG, t: "CFPB: Order terminating the Navy Federal Credit Union consent order, filed July 1, 2025", u: "https://files.consumerfinance.gov/f/documents/cfpb_navy-federal-credit-union_termination-of-consent-order_2025-07.pdf" },
+    fin_nfcu_order: { g: REG, t: "CFPB: Order terminating the Navy Federal Credit Union consent order, signed June 30, 2025 and filed July 1, 2025", u: "https://files.consumerfinance.gov/f/documents/cfpb_navy-federal-credit-union_termination-of-consent-order_2025-07.pdf" },
     fin_nfha: { g: REG, t: "US District Court for the District of Columbia: complaint in National Fair Housing Alliance v. CFPB, No. 1:26-cv-01820, filed May 27, 2026 (copy on NFHA's site)", u: "https://nationalfairhousing.org/wp-content/uploads/2026/05/1-NFHA-et-al-v.-CFPB-et-al.pdf" },
     fin_oliver: { g: REG, t: "US Court of Appeals for the Fourth Circuit: Oliver v. Navy Federal Credit Union, No. 24-1656, decided February 9, 2026", u: "https://www.ca4.uscourts.gov/opinions/241656.P.pdf" },
     // Employers' own filings, pages and postings

@@ -50,7 +50,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
      "part": "who",
-     "p": "Who needs this. Solutions engineer: More important, Honeycomb FDE: the posting asks for hands-on observability work, a working grasp of tracing, SLOs and sampling, and instrumenting real apps; its bonus list names OpenTelemetry, Honeycomb and Refinery. DevOps: Less important, No open devops posting names OpenTelemetry or sampling. The Datadog part is More important: TherapyNotes uses Datadog for monitoring and observability. Cloud support: Less important, No open support posting names tracing. The Datadog part is More important: Nash asks you to watch Datadog dashboards, alerts and logs. Data and AI: Less important, Appian (#154, software engineer) asks for observability work (metrics, logs, alerts, SLOs) with Prometheus and Grafana, not OpenTelemetry."
+     "p": "Who needs this. Solutions engineer: More important, Honeycomb FDE: the posting asks for hands-on observability work, a working grasp of tracing, SLOs and sampling, and instrumenting real apps; its bonus list names OpenTelemetry, Honeycomb and Refinery. DevOps: Less important, No open devops posting names OpenTelemetry or sampling. The Datadog part is More important: TherapyNotes uses Datadog for monitoring and observability. Cloud support: Less important, No open support posting names tracing. The Datadog part is More important: Nash asks you to watch Datadog dashboards, alerts and logs. Data and AI: Less important, Appian (software engineer) asks for observability work (metrics, logs, alerts, SLOs) with Prometheus and Grafana, not OpenTelemetry."
     },
     {
      "part": "followups",
@@ -105,7 +105,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: why the job needs it",
      "tier": "more",
-     "p": "The Honeycomb Forward Deployed Engineer posting asks for hands-on experience with observability tooling, a working understanding of distributed tracing, SLOs and sampling, and experience instrumenting real applications in a language such as Python; its bonus list names OpenTelemetry, Honeycomb and Refinery. Its exercise is a timed coding task or a pull request review with a debrief by two engineers, and the card expects missing spans and attributes to come up there. Nash (#85, support) asks you to watch Datadog dashboards, alerts and logs, and TherapyNotes (#91, devops) uses Datadog for monitoring. Dynatrace appears only in a Navy Federal posting that has closed, so its part is Less important."
+     "p": "The Honeycomb Forward Deployed Engineer posting asks for hands-on experience with observability tooling, a working understanding of distributed tracing, SLOs and sampling, and experience instrumenting real applications in a language such as Python; its bonus list names OpenTelemetry, Honeycomb and Refinery. Its exercise is a timed coding task or a pull request review with a debrief by two engineers, and the card expects missing spans and attributes to come up there. Nash (support) asks you to watch Datadog dashboards, alerts and logs, and TherapyNotes (devops) uses Datadog for monitoring. Dynatrace appears only in a Navy Federal posting that has closed, so its part is Less important."
     },
     {
      "part": "deep",
@@ -159,22 +159,22 @@ window.GUIDE = (window.GUIDE || []).concat([
       "rows": [
        [
         "Honeycomb, Refinery, OpenTelemetry",
-        "Honeycomb FDE (#9): tracing, SLOs, sampling, instrumentation",
+        "Honeycomb FDE: tracing, SLOs, sampling, instrumentation",
         "More important (solutions)"
        ],
        [
         "Datadog",
-        "Nash (#85, support): dashboards, alerts, logs; TherapyNotes (#91, devops); Spreedly (#56) uses it with Sentry (card)",
+        "Nash (support): dashboards, alerts, logs; TherapyNotes (devops); Spreedly uses it with Sentry (card)",
         "More important (support, devops)"
        ],
        [
         "Grafana, Prometheus",
-        "Alarm.com (#110), Vultr FDE (#100), Appian (#154), Databento (#161)",
+        "Alarm.com, Vultr FDE, Appian, Databento",
         "Covered in Monitoring, targets and alerts"
        ],
        [
         "Dynatrace",
-        "Only Navy Federal Platform Engineer (#40), which has closed",
+        "Only Navy Federal Platform Engineer, which has closed",
         "Less important"
        ]
       ]
@@ -277,7 +277,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Datadog: dashboards and log search",
      "tier": "more",
      "ul": [
-      "More important for Nash (#85) and TherapyNotes (#91). The Agent and log collection are in \"Monitoring, targets and alerts\".",
+      "More important for Nash and TherapyNotes. The Agent and log collection are in \"Monitoring, targets and alerts\".",
       "Search: `service:checkout status:error` uses reserved attributes (`host`, `source`, `status`, `service`, `trace_id`, `message`) without `@`. Other attributes take `@`: `@http.status_code:[500 TO 599]`, `@http.response_time:>100`. A space means AND, `OR` is written in capitals, and `-` excludes a term. `*:timeout` searches every attribute.",
       "Facets: tags and attributes you mark for filtering and grouping. Numeric comparisons and ranges need a facet. A new facet fills only for logs that arrive after you create it.",
       "Pipelines parse incoming logs with processors, such as the Grok parser and the status and date remappers. Integration pipelines can't be edited; clone them.",

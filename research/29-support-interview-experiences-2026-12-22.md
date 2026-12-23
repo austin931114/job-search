@@ -165,7 +165,6 @@ Glassdoor, Reddit, Medium, LeetCode, Quora, Zhihu, Dcard, PTT, Naukri and Taro r
 [ms2]: https://www.geeksforgeeks.org/interview-experiences/microsoft-interview-experience-for-support-engineer-2/
 [az]: https://www.teamblind.com/post/Prepararion-for-Support-Engineer-Support-Escalation-Engineer-role---Azure-Networking-Support-Engineer-in-MICROSOFT-fjE0N5dF
 [gtse]: https://www.teamblind.com/post/cloud-tse-troubleshooting-questions-vjvmnqsj
-[gt20]: https://amansharmablogblog.wordpress.com/2020/05/25/my-journey-to-google/
 [gtx]: https://www.teamblind.com/post/interview-tomorrow-for-technical-solutions-engineer-at-google-xep3jaqh
 [gq]: https://www.teamblind.com/post/google-tse-interview-technical-solution-engineer-n1zwt8eu
 [st]: https://www.teamblind.com/post/technical-solutions-engineer-at-stripe-5jnb64dx
@@ -189,7 +188,6 @@ Glassdoor, Reddit, Medium, LeetCode, Quora, Zhihu, Dcard, PTT, Naukri and Taro r
 [ex]: https://buttondown.com/supportnotes/archive/deeper-dive-technical-exercises
 [pair]: https://news.ycombinator.com/item?id=33345158
 [nick]: https://www.linkedin.com/pulse/interviewing-aws-advice-tips-from-250-interviews-nick-matthews
-[eason]: https://easoncao.com/aws-cloud-support-engineer-interview-tips-and-required-skills/
 [dep21]: https://www.teamblind.com/post/tips-for-clearing-amz-cloud-support-engineer-deployment-4efdxxdr
 [l4]: https://www.teamblind.com/post/Amazon-Cloud-Support-Engineer-rkJKnVDL
 [csa]: https://www.tipszon.com/2022/03/how-to-prepare-for-amazon-cloud-support-associate-interview.html
@@ -198,11 +196,8 @@ Glassdoor, Reddit, Medium, LeetCode, Quora, Zhihu, Dcard, PTT, Naukri and Taro r
 [meta]: https://reliabilitywhisperer.substack.com/p/2025-meta-from-prep-to-offer-my-meta
 [nde]: https://www.teamblind.com/post/aws-nde-ii-prep-and-my-experience-pkz7n1dp
 [ais]: https://ais.blog/becoming-happiness-engineer/
-[eason5]: https://easoncao.com/five-years-at-amazon-as-cloud-support-engineer-in-aws/
 [mdb]: https://www.mongodb.com/company/blog/culture/technical-services-engineering-at-mongo-db-meet-alex-bevilacqua
-[sonar]: https://www.sonarsource.com/blog/supp-engr-joe-ting/
 [redgate]: https://www.red-gate.com/blog/working/a-day-in-the-life-of-a-product-support-engineer/
-[leo]: https://leozzmc.github.io/en/posts/c0ef3a5f.html
 [gldev]: https://about.gitlab.com/blog/working-for-gitlab-a-support-engineers-perspective/
 [labs]: https://jacobian.org/2021/dec/24/wst-labs/
 [school]: https://news.ycombinator.com/item?id=33360114

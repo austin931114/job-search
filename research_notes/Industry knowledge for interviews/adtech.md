@@ -477,7 +477,7 @@ All web pages below were opened or seen on 2026-12-23. "Opened" means I read the
 | Comcast exits NBCUniversal and Sky in 12-month tax-free spin (PPC Land) | https://ppc.land/comcast-exits-nbcuniversal-and-sky-in-12-month-tax-free-spin/ | 2026 (announcement 2026-06-29) |
 | Robert Horler becomes OpenX's third CEO since January (PPC Land) | https://ppc.land/robert-horler-becomes-openxs-third-ceo-since-january/ | 2026-11-02 |
 | OpenX rebrands as the Intelligent SSP to cut ad complexity (IT Brief Australia) | https://itbrief.com.au/story/openx-rebrands-as-the-intelligent-ssp-to-cut-ad-complexity | 2026-04-15 |
-| Stagwell Inc. Form 10-Q, quarter ended 2026-09-30 (SEC) | https://www.sec.gov/Archives/edgar/data/0000876883/000087688326000033/stgw-20260930.htm | 2026 (filing date not shown) |
+| Stagwell Inc. Form 10-Q, quarter ended 2026-09-30 (SEC) | https://www.sec.gov/Archives/edgar/data/0000876883/000087688326000033/stgw-20260930.htm | 2026-10-29 (filing date on the EDGAR index) |
 | Freestar home page | https://freestar.com/ | not dated |
 | Confiant MAQ Index 2026 | https://confiant.com/maqindex | 2026 (covers 2025) |
 | Bold Orange home page | https://boldorange.com/ | not dated |
