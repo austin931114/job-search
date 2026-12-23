@@ -116,26 +116,26 @@ Study sheet for the job family: [Software engineer](../../site/prepare.html?job=
 In order of importance:
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: live LeetCode easy to medium rounds are the most reported part.
 - More important: [TCP, UDP and ports](../../site/subject.html?id=tcp) `tcp`: TCP/IP basics are required, and the handshake is what you read in a packet capture.
+- More important: [Layers, IP addresses and subnet math](../../site/subject.html?id=ip) `ip`: TCP/IP basics are required; /16 and /24 blocks, reserved ranges and overlapping addresses.
 - More important: [Connected networks: peering, VPN, Direct Connect](../../site/subject.html?id=hybrid) `hybrid`: the team's domain; it covers IKE and IPsec phases, BGP basics, "tunnel up, nothing flows" and overlapping ranges.
 - More important: [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`: routes, iptables and nftables on the server itself.
+- More important: [Network commands](../../site/subject.html?id=net-tools) `net-tools`: packet captures are named; tcpdump and the other tools for one-sided debugging.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: basic Kubernetes is required; node drains matter for pods that hold tunnels.
 - More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: changing a live system with staged rollouts and a way back is required.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: STAR questions that drill down.
 - More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: the networking will go past what you know, and the posting wants learners.
-- Less important: [Network commands](../../site/subject.html?id=net-tools) `net-tools`: tcpdump and the other tools for one-sided debugging.
-- Less important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: keeping tenants apart on shared gateways.
-- Less important: [VPC: subnets, route tables and gateways](../../site/subject.html?id=vpc) `vpc`: Elastic IPs and ENIs for fixed egress.
-- Less important: [Layers, IP addresses and subnet math](../../site/subject.html?id=ip) `ip`: /16 and /24 blocks and reserved ranges.
-- Less important: [DNS](../../site/subject.html?id=dns) `dns`: each VPN pod configures DNS; DNS-based routing for conflicts.
-- Less important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: metrics, logs, alerts and SLOs are a duty.
-- Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: the on-call rotation.
-- Less important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: design questions in senior reports, and design reviews in the job.
+- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why Appian" is a reported question.
+- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a short talk with an executive is reported in the final round.
+- More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: keeping tenants apart on shared gateways.
+- More important: [VPC: subnets, route tables and gateways](../../site/subject.html?id=vpc) `vpc`: Elastic IPs and ENIs for fixed egress.
+- More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: metrics, logs, alerts and SLOs are a duty.
+- More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: the on-call rotation.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI coding tools are a required qualification.
+- More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: design reviews and design notes are duties, and senior reports had a design question.
+- More important: [DNS](../../site/subject.html?id=dns) `dns`: each VPN pod configures DNS, and DNS-based routing is one fix for address conflicts; the posting says it will teach DNS.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Prometheus, Grafana, Pulumi, Libreswan and strongSwan, which the posting names and your CV does not; its worked examples are support and sales tools.
+- More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: the posting asks for Go or Python; Python covers it, but be ready for "do you know Go?".
 - Less important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: one candidate was asked how HTTP and HTTPS work.
-- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the short executive talk.
-- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why Appian" is a reported question.
-- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI coding tools are a required qualification.
-- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Prometheus, Grafana, Pulumi, Libreswan and strongSwan, which the posting names and your CV does not; its worked examples are support and sales tools.
-- Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: the posting asks for Go or Python; Python covers it, but be ready for "do you know Go?".
 
 Missing from the site:
 - Running IPsec yourself on Linux with Libreswan or strongSwan, BGP daemons such as FRR or Bird, and policy-based versus route-based tunnels. Appian Cloud runs LibreSwan, and static VPN uses policy-based tunnels ([5]); the `hybrid` topics on IKE and BGP describe AWS Site-to-Site VPN only.

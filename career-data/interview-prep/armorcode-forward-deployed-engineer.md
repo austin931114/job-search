@@ -112,25 +112,25 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 In order of importance:
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the likely build exercise on scanner findings.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: REST APIs, JSON and webhooks are required.
+- More important: [SQL](../../site/subject.html?id=sql) `sql`: SQL is required with the APIs.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: triage assistants and remediation workflows are named duties.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: judgment about AI limits and checking outputs is required.
+- More important: [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`: application security is required; the common web app flaws that AppSec scanners find.
+- More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD pipelines and DevSecOps are named; its DevSecOps topic covers SAST, DAST and dependency scanning.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keeping findings and Jira or ServiceNow tickets in step.
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a task came in the last technical round in 2024, and the posting asks for tested, documented code.
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: choosing between custom code, configuration and a product change, and turning field builds into product features, are named duties.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a CEO round is reported in 2024 and 2026.
 - More important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: executive readouts and presenting to CISOs.
+- More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: scoping in ambiguous settings with little oversight is required.
+- More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: protecting customer data in every build is a named duty.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting expects AI coding tools, with every line reviewed.
+- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: time to first value, CSAT or NPS and net revenue retention are the success measures.
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the posting names the 5H values; tell stories that show them.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Jira, ServiceNow and Jenkins are named and none is in your CV; it explains Jira issues, workflows and JQL, and how to answer about a tool you have not used.
 - Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how FDE loops run elsewhere, since ArmorCode has no FDE report.
-- Less important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: its DevSecOps topic covers SAST, DAST and dependency scanning in CI/CD.
 - Less important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: inspecting an API call in Chrome's developer tools was asked in a 2024 support loop.
-- Less important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: customer data separation and security reviews.
-- Less important: [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`: the common web app flaws that AppSec scanners find.
-- Less important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: scoping in ambiguous settings with little oversight.
-- Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a task came in the last technical round in 2024.
-- Less important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: time to first value, CSAT or NPS and net revenue retention are the success measures.
-- Less important: [SQL](../../site/subject.html?id=sql) `sql`: SQL is required.
-- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting expects AI coding tools, with every line reviewed.
-- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Jira, ServiceNow and Jenkins are named and none is in your CV; it explains Jira issues, workflows and JQL, and how to answer about a tool you have not used.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted and the form did not ask; ask for the range first.
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the 5H behavioral questions.
 
 Missing from the site:
 - ASPM and CSPM: what an application security posture platform does with findings from many scanners (remove duplicates, link each finding to an asset and an owner, rank by business context), and what cloud posture tools check. The `pipeline` subject's DevSecOps topic covers SAST, DAST, dependency and container scanning from GitLab's side; no page mentions ASPM or CSPM.

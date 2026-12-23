@@ -19,7 +19,7 @@
 - The one exercise: explain single sign-on, SAML, OpenID Connect and MFA in plain words, then customer identity (CIAM) against workforce identity. A 2023 CSM loop asked "Do you know what CIAM is?", and a 2026 Technical Account Manager loop asked SAML and OIDC fundamentals (as of 2026-06-08; [20], [21]) [candidate reports only].
 - A possible test: 2 of 4 CSM reports had an emailed reasoning test. Only test-prep sellers name the Criteria CCAT (50 questions in 15 minutes); Ping's posting and pages name no test (as of 2026-12-23; [2], [15], [16], [20]) [candidate reports only]. It is timed reasoning, not an algorithm puzzle: practice one 15-minute set.
 - Biggest gap: 4 years in customer success and Salesforce or Gainsight are required, and you have neither (as of 2026-12-22; [1], [27]). Answer: "My customer work is as a consultant and solution engineer, and I built a support classifier that cut processing time 90% at Volvo Cars. I have not owned a CSM book or used Gainsight, so I would learn your health score and CRM first."
-- Why us: Ping is putting identity controls on AI agents. In December 2026 it extended Identity for AI to agents acting for consumers, such as a retailer deciding whether to allow, confirm or deny an agent's purchase (as of 2026-12-08; [10]). Your LLM agent with human approval is a natural link.
+- Why us: Ping is putting identity controls on AI agents; in December 2026 it extended Identity for AI to agents acting for consumers, such as a retailer choosing to allow, confirm or deny an agent's purchase (as of 2026-12-08; [10]). Your LLM agent with human approval is the link.
 - Confirm early: $76,000 to $95,000 plus variable, so the bottom is under your $80,000 floor; some after-hours or weekend coverage; occasional travel (as of 2026-12-22; [1]). 2026 reports for other roles describe weeks of silence, so follow up politely (as of 2026-06-08; [21]) [candidate reports only].
 
 ## Interview steps, in order (More important)
@@ -52,7 +52,7 @@ Every row rests on candidate reports only. The 2024 US candidate was told 2 to 3
 ### VP or manager of Customer Success (More important)
 - Reported (2 reports, a 2024 CSM loop and a November 2024 Renewal Specialist loop): how do you manage and prioritize your book of business; follow-ups: not reported (as of 2025-01-10; [18], [22]) [candidate reports only].
 - Likely [inferred from JD]: How would you run customer communication in a sign-in outage? Which signals in support cases, surveys and renewal history show risk? How would you raise use of a feature the customer paid for and does not use? What have you done in Salesforce or Gainsight?
-- Vocabulary: a Ping Manager of Customer Success posting measured renewal rate, churn in dollars and percent, at-risk ARR, expansion, success plan reviews, EBRs and health score coverage (posting removed 2026-07-23; [14]).
+- Vocabulary from a Ping Manager of Customer Success posting: renewal rate, churn, at-risk ARR, expansion, success plans, EBRs, health scores (posting removed 2026-07-23; [14]).
 - One level deeper: how you tier accounts and what you do each week per tier; in an outage, who you call first, how often you update, and what the closing note says.
 
 ### Senior or principal CSM (More important)
@@ -88,14 +88,14 @@ Every row rests on candidate reports only. The 2024 US candidate was told 2 to 3
 4. "How is after-hours and weekend coverage scheduled, and what did the last major incident look like from the CSM's seat?" ([1])
 5. "How are customers taking up the 2026 Identity for AI releases, and does the CSM lead those adoption conversations?" ([6], [10])
 
-Spare: "How has the customer success team changed in 2026, and how long has this book had the same CSM?" ([26])
+Spare: "How has the CS team changed in 2026, and how long has this book had one CSM?" ([26])
 
 ## Site topics to study for this job (More important)
 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
 - More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SAML and OIDC in a 2026 TAM loop, CIAM in a 2023 CSM loop.
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: success plans, health scores, EBRs, churn. The site's CSM card calls the job advisory ("guides and enables but does not change the customer's systems"); Ping wants a hands-on technical resource who leads incident communication, so prepare that version. Its line that renewal strategy supports a renewals manager does match Ping.
+- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: success plans, health scores, EBRs, churn. The site's CSM card calls the job advisory ("guides and enables but does not change the customer's systems"); Ping wants a hands-on technical resource who leads incident communication, so prepare that version. Its renewal line (supporting a renewals manager) does match Ping.
 - More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: a week across many accounts, a renewal at risk, a mock business review.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the posting's first duty.
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: a reasoning test in 2 of 4 CSM reports.
@@ -139,7 +139,7 @@ Missing from the site:
 17. Blind, Ping Identity layoff threads, https://www.teamblind.com/company/Ping-Identity/posts/ping-identity-layoffs, 2023 to 2024, read as a search summary. other
 18. Glassdoor, Ping CSM interviews (summary of 6, and the US report of June 2024), https://www.glassdoor.com/Interview/Ping-Identity-Customer-Success-Manager-Interview-Questions-EI_IE380907.0,13_KO14,38.htm, accessed 2026-12-23. candidate reports
 19. Glassdoor, Ping interview summary (229 interviews), https://www.glassdoor.com/Interview/Ping-Identity-Interview-Questions-E380907.htm, accessed 2026-12-23. other
-20. Glassdoor, review RVW18156209 and the CSM reports on its page (London 2023, Melbourne 2021, Denver 2017), https://www.glassdoor.com/Interview/Ping-Identity-Interview-E380907-RVW18156209.htm; the CIAM question from a search summary of https://www.glassdoor.sg/Interview/Ping-Identity-Interview-E380907-RVW18156209.htm. candidate reports
+20. Glassdoor, review RVW18156209 and the CSM reports on its page (London 2023, Melbourne 2021, Denver 2017), https://www.glassdoor.com/Interview/Ping-Identity-Interview-E380907-RVW18156209.htm; CIAM question from a search summary of its .sg copy, 2026-12-23. candidate reports
 21. Glassdoor, review RVW104306284 (Technical Account Manager, March 2026), https://www.glassdoor.com/Interview/Ping-Identity-Interview-E380907-RVW104306284.htm, 2026-06-08. candidate report
 22. Glassdoor, review RVW94230924 (Renewal Specialist, November 2024, and one from 2019), https://www.glassdoor.com/Interview/Ping-Identity-Interview-E380907-RVW94230924.htm, 2025-01-10. candidate reports
 23. Glassdoor, review RVW95337947 (Senior Support Engineer), https://www.glassdoor.com/Interview/Ping-Identity-Interview-E380907-RVW95337947.htm, 2025-02-25. candidate report

@@ -123,17 +123,17 @@ In order of importance:
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: Grafana dashboards and alerts.
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Bash or PowerShell scripting, and the likely test.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: troubleshooting escalations with limited direction.
-- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Jenkins, Bamboo, ArgoCD, RKE2 and Grafana, which the posting names and your CV does not; its worked examples are support and sales tools, not build tools.
-- Less important: [Azure operations](../../site/subject.html?id=azure) `azure`: its Azure topic covers AKS, ACR and Azure Pipelines.
-- Less important: [Operating system basics](../../site/subject.html?id=os) `os`: includes the topic on Windows Server and PowerShell for a Linux person.
-- Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: the on-call rotation.
+- More important: [Linux in short](../../site/subject.html?id=linux-short) `linux-short`: Windows Server or Linux administration is required, and Alarm.com engineering loops report Linux questions.
+- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the posting asks for a programming language, and HackerRank tests appear in Alarm.com engineering loops.
+- More important: [Docker](../../site/subject.html?id=docker) `docker`: containers in build and release environments.
+- More important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure and AKS are named; its Azure topic covers AKS, ACR and Azure Pipelines.
+- More important: [Operating system basics](../../site/subject.html?id=os) `os`: Windows Server and PowerShell are named; it includes the topic on them for a Linux person.
+- More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: the on-call rotation.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Jenkins, Bamboo, ArgoCD, RKE2 and Grafana, which the posting names and your CV does not; its worked examples are support and sales tools, not build tools.
 - Less important: [After the incident](../../site/subject.html?id=postmortem) `postmortem`: blameless reviews.
-- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: HackerRank in Alarm.com engineering loops.
-- Less important: [Docker](../../site/subject.html?id=docker) `docker`: containers in build and release environments.
-- Less important: [Git](../../site/subject.html?id=git) `git`: GitOps starts with Git.
+- Less important: [Git](../../site/subject.html?id=git) `git`: GitOps starts with Git; the GitOps topics themselves are in `pipeline`.
 - Less important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: defending tool choices.
 - Less important: [DevOps and platform interviews, round by round](../../site/subject.html?id=rounds-devops) `rounds-devops`: how these loops run elsewhere.
-- Less important: [Linux in short](../../site/subject.html?id=linux-short) `linux-short`: Linux administration basics.
 - Less important: [CloudFormation and CDK](../../site/subject.html?id=cfn) `cfn`: the posting names Terraform for infrastructure as code and Azure or AWS as clouds, not CloudFormation; no reports either way.
 
 Missing from the site:

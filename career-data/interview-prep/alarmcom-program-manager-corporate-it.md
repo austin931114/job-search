@@ -119,21 +119,21 @@ Study sheet for the job family: [Program or project manager](../../site/prepare.
 In order of importance:
 - More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: executive and operational reporting and program reviews are core duties.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: risk assessments on every medium and large initiative; it also covers the RAID log.
+- More important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: executive communications, and sound decisions without the full picture, are named duties.
 - More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: scope and accurate project plans with business and technical experts.
 - More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: Agile, Scrum and Kanban are required; Kanban is covered here.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: you must build the KPIs, not only read them.
+- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: executive and operational reports that you build yourself are a named duty.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Jira and Confluence are required and UiPath is named, and none is in your CV; it explains Jira issues, workflows, JQL, filters and boards, and how to answer about a tool you have not used.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a project walk-through is reported across Alarm.com roles.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a behavioral loop with no coding.
+- More important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure IT infrastructure projects are the first duty named.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: using AI and automation to cut manual work is a duty, and AI tools for documentation, reporting and automation are preferred.
+- More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk`: Corporate IT runs the service desk, and ITSM and change control are preferred; it has the ITIL and change board terms.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the move from engineering into program management is the biggest gap; no reports either way on how hard they probe it.
-- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why Alarm.com" was asked in the Product Manager reports; the "why us" bullet above gives the company part.
+- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: one 2023 Product Manager report asked "why Alarm.com"; the "why us" bullet above gives the company part.
 - Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how other employers run this loop, since Alarm.com has no report.
-- Less important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: executive communications and options.
-- Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: executive dashboards.
-- Less important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure IT infrastructure projects.
-- Less important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk`: Corporate IT runs the service desk; ITIL and change board terms.
-- Less important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: SaaS tools, contracts and renewals.
-- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI for documentation, reporting and automation is a preferred skill.
+- Less important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`: Corporate IT runs many SaaS tools, but the posting does not name buying or contracts.
 - Less important: [Primavera P6 schedules](../../site/subject.html?id=p6) `p6`: a construction scheduling tool that the posting does not name (it names Jira and Confluence); no reports either way.
 
 Missing from the site:

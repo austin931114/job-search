@@ -6,7 +6,7 @@
   var G = window.INTERVIEW.aieng;
   G.topics = (G.topics || []).concat([
     {
-      id: "p-nollm", group: "product", imp: "more",
+      id: "ps-nollm", group: "product", imp: "more",
       title: "When not to use an LLM, and how to prove it",
       why: "An Autodesk principal engineer asked a candidate to justify an LLM where if-else rules could map requests to an API call (AI-047) [[autodesk]]. BJAK's finance agent posting asks for judgment on AI against rules or human review, and 3 of the 7 AI engineer postings ask for it [[depth]]. Only 1 row in our count, but tagged More important because every other design answer depends on this judgment.",
       what: "Use plain code when the answer is already known or the rule is simple. Use an LLM when the input is messy language that rules cannot cover. Prove the choice by running both on the same test set and comparing accuracy, cost and speed.",
@@ -43,7 +43,7 @@
       s: "o_latency rulesml autodesk"
     },
     {
-      id: "p-metrics", group: "product", imp: "more",
+      id: "ps-metrics", group: "product", imp: "more",
       title: "Success metrics for an AI feature, and fixing one that users call useless",
       why: "Asked as how to define success metrics for an AI feature (credited to Perplexity), how to fix a tutor feature that users call useless and how to fix confident wrong answers (credited to Google DeepMind and Google), and how to measure an LLM project's efficiency and quality (NVIDIA) (AI-103, AI-112, AI-107, AI-110) [[aced_ai]] [[aced_pm]]. 9 rows in our count are product sense, most of them for product manager titles [[bank]], and 3 of the 5 AI business postings ask for measuring value [[depth]].",
       what: "Pick one success metric that shows the user's job got done, a few guardrail metrics that must not get worse, and the quality and cost numbers under them. When users call a feature useless, find out who and why before you change the model.",
@@ -79,7 +79,7 @@
       s: "m365_usage aced_pm aced_ai"
     },
     {
-      id: "p-prompt", group: "product", imp: "more",
+      id: "ps-prompt", group: "product", imp: "more",
       title: "Writing a prompt as a skill: structure, examples, output format and testing",
       why: "A prompt-writing task was part of ServiceNow's campus online test, Tredence asked for a detailed prompt for a complex case written live (AI-050, AI-062), and making output more creative is credited to Google and Apple (AI-108) [[servicenow]] [[tredence]] [[aced_pm]]. 4 of the 5 AI business postings ask for prompting, and NICE asks for writing and improving prompts that shape agent behavior [[depth]].",
       what: "A good prompt gives the role, the task, the context it needs, the rules, the output format and a few examples, in a clear order. It is written for a test set, not for one example, and it is changed only when the test set shows the change helps.",
@@ -149,7 +149,7 @@
       s: "c_prompt c_promptov o_struct servicenow tredence"
     },
     {
-      id: "p-intake", group: "product", imp: "more",
+      id: "ps-intake", group: "product", imp: "more",
       title: "Use case intake and prioritization (AI business analyst and enablement)",
       why: "Our bank has almost no question-level reports for AI business analyst and enablement titles, so this tag rests on the postings: 3 of 5 ask for discovery, requirements and workshops (QTS, ELLKAY, NICE), and all 5 ask for building, configuring or testing agents [[depth]]. Tagged More important because discovery is the core skill those postings name, but it is not checked against interview reports.",
       what: "Intake is how ideas for AI use cases come in and get sorted. You ask every idea the same questions, score value against effort and risk, and pick a few to pilot, each with a baseline and a success measure.",
@@ -183,7 +183,7 @@
       s: "depth copilot_studio"
     },
     {
-      id: "p-rollout", group: "product", imp: "less",
+      id: "ps-rollout", group: "product", imp: "less",
       title: "Rolling out an enterprise assistant: adoption, training and return on investment",
       why: "From the postings, not from interview reports: QTS asks for scaling Microsoft 365 Copilot, prompt coaching and adoption measures, Leidos for responsible AI adoption, and ELLKAY for time saved, throughput and cost avoided [[depth]]. Our bank has no question-level report for these titles, so it is tagged Less important, below intake and governance.",
       what: "A rollout moves from a pilot group to everyone in waves, with training, a champion in each team, and numbers for adoption and value. Licenses that nobody uses are the most common waste.",
@@ -217,7 +217,7 @@
       s: "m365_usage pp_dlp depth"
     },
     {
-      id: "p-govern", group: "product", imp: "more",
+      id: "ps-govern", group: "product", imp: "more",
       title: "Governance and data risk: who may use what, and what must be reviewed",
       why: "Asked as how to balance speed against safety and when to delay a launch (credited to OpenAI, for a product manager), as designing an AI system that screens resumes (credited to Microsoft), and in Handshake's question on keeping personal data from an outside provider (AI-113, AI-111, AI-007) [[aced_pm]] [[handshake]]. An Altimetrik question on governance in the product lifecycle is undated and left out of our count (AI-081) [[bank]]. 4 of the 7 AI engineer postings and 3 of the 5 AI business postings ask for governance, privacy or human oversight [[depth]].",
       what: "AI governance is the set of rules for which AI tools and data may be used, which uses need a review, who is accountable, and how the results are checked over time. It works best as a few clear gates in the normal product process, not as a separate committee for everything.",

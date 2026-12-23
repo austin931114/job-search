@@ -121,23 +121,23 @@ In order of importance:
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: discovery and technical qualification are the first duties named.
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: the most likely special round.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the posting asks you to present technical concepts in an accessible way.
-- More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere, including junior SE loops, since Appspace has no report.
+- More important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: the posting says documentation won't always have the answer, and it values how you learn over what you know.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: proofs of concept and RFP answers are duties.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why a junior sales engineer role after 4+ years of engineering is the first red-flag question in the evaluation.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting asks for 1 to 2 years, and the evaluation's first red-flag question is why a junior role after 4+ years of engineering.
+- More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, and the posting says a range may be shared early; ask for it first.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: working with an account executive, including one who over-promises.
-- More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: single sign-on is the integration buyers ask about first [inferred from JD].
+- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: a consultative approach and work with Product and Sales are named.
+- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integrations and solution design are named; keep Appspace and a customer's systems in step.
+- Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: single sign-on is the integration buyers ask about first [inferred from JD]; the posting does not name it.
+- Less important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere, including junior SE loops, since Appspace has no report.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why Appspace; the "why us" bullet above gives the company part.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a mock discovery call is a role-play.
 - Less important: [The technical talk without code](../../site/subject.html?id=tech-talk) `tech-talk`: how content gets from an editor to a screen.
-- Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: integrations and data flow.
-- Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keeping Appspace and a customer's systems in step.
-- Less important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: RFP security questions.
-- Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: the posting says documentation won't always have the answer.
+- Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the API side of integrations; the posting does not name APIs.
+- Less important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: security questions inside RFPs [inferred from JD].
 - Less important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: Appspace's assistants and agents act within user permissions.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: an AI-forward product; say how you check AI answers.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the behavioral questions.
-- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: you work with Product and Sales, so practice turning down a request with options and bringing a prospect's need to the product team with evidence.
-- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, and the posting says a range may be shared early; ask for it first.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the posting names no coding test, and coding questions appear only in Appspace developer reports; no reports either way for this role.
 
 Missing from the site:

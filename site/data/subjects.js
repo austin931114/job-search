@@ -32,7 +32,7 @@ window.SUBJECTS = [
     { id: 'tech-talk', name: 'The technical talk without code', can: 'Say how an order gets from a click into a dashboard, and where it can get lost.',
       read: 'se#screen', also: 'network#openq' },
     { id: 'ai-tools', name: 'AI tools, in the interview and at work', can: 'Say how you use AI, how you check its answers, and ask for the rules before a round.',
-      read: 'support#y-ai incident#ai-work devops#ai se#aicoding revops#aiwork psk-aicode aieng#p-prompt', deeper: 'sup-aitools', also: 'bi#ai bi#live', all: 'aitools' },
+      read: 'support#y-ai incident#ai-work devops#ai se#aicoding revops#aiwork psk-aicode aieng#ps-prompt', deeper: 'sup-aitools', also: 'bi#ai bi#live', all: 'aitools' },
     { id: 'worktools', name: 'Tools in the posting that you have not used', can: 'Say plainly what you have used, explain how the named tool works, and tie it to a tool you know.',
       read: 'psk-tools', deeper: 'psk-power' },
     { id: 'takehome', name: 'Take-home work and trial days', can: 'Plan the hours, hand in something small that works, and defend every choice in it.',
@@ -338,7 +338,7 @@ window.SUBJECTS = [
     { id: 'agents', name: 'Agents that act, and their limits', can: 'Say when fixed steps are better, and keep the dangerous actions behind code and a person.',
       read: 'design#agents design#guardrails aieng#a-define aieng#a-design aieng#a-frame aieng#a-state aieng#a-fail aieng#a-secure aieng#a-loop', deeper: 'psk-frameworks', cases: 'design#s-refund design#s-emails se#ss-21', topics: 'llm design evals aitools', find: '\\bagents?\\b|tool call|guardrail|prompt injection|approv', q: 'design-29 design-30 design-31 design-32 design-33' },
     { id: 'aieval', name: 'Does the AI work? Test sets and graders', can: 'Build a small test set from real cases, score it, and say which number stops a launch.',
-      read: 'design#aieval se#evals aieng#e-offline aieng#e-halluc aieng#e-judge aieng#e-regress aieng#e-online aieng#d-monitor aieng#p-metrics', deeper: 'sol-evals', all: 'evals' },
+      read: 'design#aieval se#evals aieng#e-offline aieng#e-halluc aieng#e-judge aieng#e-regress aieng#e-online aieng#d-monitor aieng#ps-metrics', deeper: 'sol-evals', all: 'evals' },
     { id: 'aicost', name: 'Which model, how fast, how much', can: 'Name four ways to make an AI feature cheaper after it works.',
       read: 'design#modelcost aieng#d-cost aieng#d-stream aieng#d-store aieng#d-lb', topics: 'llm design aiml', find: '\\btokens?\\b|cheaper|smaller model|prompt cach|batch (API|job|process)|inference cost', q: 'design-34' },
     { id: 'ml', name: 'Machine learning basics', can: 'Explain overfitting, precision and recall, and how you split data.',
@@ -346,7 +346,7 @@ window.SUBJECTS = [
     { id: 'aidata', name: 'Data for AI tools, and AI-written SQL', can: 'Make tables that an AI tool can read, and check the SQL that it writes.',
       read: 'bi#ai', deeper: 'ae-aid', cases: 'bi#s-assistant', all: 'aidata' },
     { id: 'ai-biz', name: 'AI at work: use cases, value and rules', can: 'Say when an LLM is the wrong tool, rank use cases by value and risk, measure a rollout, and name the reviews that a risky use needs.',
-      read: 'aieng#p-intake aieng#p-nollm aieng#p-govern aieng#p-rollout' }
+      read: 'aieng#ps-intake aieng#ps-nollm aieng#ps-govern aieng#ps-rollout' }
   ] },
 
   { id: 'code', name: 'Coding', list: [
