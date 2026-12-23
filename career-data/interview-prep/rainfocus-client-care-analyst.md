@@ -20,7 +20,7 @@
 - The one exercise: three tickets at once. A client's registration page is down an hour before registration opens; a confirmation email has a typo; an admin cannot export a report. Rank them, write the first reply to the top one (the problem, the next step, the time of your next update), and say when you bring in engineering [inferred from JD].
 - Evidence is thin: no Client Care or support report exists at RainFocus (as of 2026-12-23; [14]). Reports from the same department (2024 to 2026) describe a recruiter screen, then the manager, peers and a department leader, sometimes HR ([16], [18]) [candidate reports only].
 - Biggest gap: no support desk title and no Salesforce in your CV (as of 2026-12-23; [3]). Answer: "I have not worked a ticket queue as an analyst. I built the GPT classifier that cut support processing time 90% at Volvo Cars, so I know where a queue loses time, and I trace faults to the root cause. Salesforce cases are new to me; the habits are not."
-- Why us: RainFocus was a Leader in Gartner's 2026 Magic Quadrant for Event Marketing and Management Platforms for the third year (2026-03-30), and launched Nexus AI agents (2026-01-20), MCP connections for event data (2026-07-08) and an Anthropic Connector that manages attendees, sessions, exhibitors and meetings from Claude (2026-11-10) (as of 2026-12-23; [8], [9]). Your LLM agent work fits the tickets these bring.
+- Why us: RainFocus was a Leader in Gartner's 2026 Magic Quadrant for Event Marketing and Management Platforms for the third year (2026-03-30), and launched Nexus AI agents (2026-01-20), MCP connections for event data (2026-07-08) and an Anthropic Connector for managing events from Claude (2026-11-10) (as of 2026-12-23; [8], [9]). Your LLM agent work fits the tickets these bring.
 
 ## Interview steps, in order (More important)
 
@@ -41,7 +41,7 @@ Typical: 3 to 4 rounds. Glassdoor's RainFocus average is 21 days from 60 intervi
 ### Recruiter screen (More important)
 - Reported: "My experience with Saas technology" (Solutions Consultant, 2026; [16]); a summary of your background and how it relates to the job (Project Manager, 2024, older; [18]) [candidate reports only]. One 2024 screen ended with the recruiter saying the candidate lacked tech project experience, among 800+ applicants ([18]); a search summary describes a rejection two days after a screen ([20]) [candidate reports only]. Follow-up depth: not reported.
 - Likely [inferred from JD]: "How do you feel about 24/7 shifts and on-call?"; "Why event technology, and why RainFocus?"
-- Your angle: the pay and shift questions first; then 60 seconds on support automation, root-cause troubleshooting and client work.
+- Your angle: pay and shifts first; then 60 seconds on support automation, root-cause troubleshooting and client work.
 
 ### Hiring manager: troubleshooting and case ownership (More important)
 - What they probe [inferred from JD]: severity during a live event, structured troubleshooting of a web platform, written updates, and keeping ownership when others join ([1]).
@@ -49,7 +49,7 @@ Typical: 3 to 4 rounds. Glassdoor's RainFocus average is 21 days from 60 intervi
   - "Attendees say registration fails sometimes." Likely follow-ups: which browser data you ask for (a HAR file, console errors), how you repeat the path yourself, when you suspect payment or an integration.
   - "A client's Salesforce or Marketo sync stopped creating leads. What do you check?"
   - "Write a case update for a problem you have not solved yet."
-- Reported (1 report, 2019, Implementation Analyst, older, kept only because it tests question-asking): a game of 20 yes-or-no questions to guess what the interviewer had in mind ([19]) [candidate reports only]. The posting asks you to ask relevant questions and challenge clients appropriately ([1]), so practice narrowing a vague report with yes-or-no questions.
+- Reported (1 report, 2019, Implementation Analyst, older, kept because it tests question-asking): 20 yes-or-no questions to guess what the interviewer had in mind ([19]) [candidate reports only]. The posting asks you to ask relevant questions ([1]); practice narrowing a vague report that way.
 - Follow-up depth: not reported. Prepare the exact data you ask for, the test you run, and the time of your next update.
 
 ### Panel with analysts and a leader (More important)
@@ -57,15 +57,15 @@ Typical: 3 to 4 rounds. Glassdoor's RainFocus average is 21 days from 60 intervi
 - Likely [inferred from JD]: a knowledge base article or document others used; staying calm in an interrupt-driven day; ownership when engineering takes over.
 
 ### Possible work exercise (Less important)
-- No reports either way for this job. In the same department, a 2026 Solutions Consultant handed in a work product that showed decision making, and a 2024 one presented an assignment to a director, judged on content and how systematically it was presented ([16]) [candidate reports only]. Here the likely form is a written customer update or a ticket triage [inferred from JD].
+- No reports either way for this job. Solutions Consultants were judged on decision making, content and how systematically they presented ([16]) [candidate reports only]. Here the likely form is a written customer update or a ticket triage [inferred from JD].
 
 ## Values and the behavioral round (Less important)
 
-- The FOCUS values, names exact and meanings paraphrased: Forward-Thinking (challenge the usual way, welcome new ideas); Optimistic (assume good intent); Customer-Centric (invest in customers' success); Unified (one team); Stewards (a high-trust place where people bring their best) (as of 2026-12-23; [6]). The posting wants "a strong alignment to the RainFocus core values" (as of 2026-12-22; [1]).
-- Traits the posting asks for: initiative, turning vague ideas into concrete deliverables, ranking competing deadlines, quick adaptation, team player, self-starter ([1]).
+- The FOCUS values, names exact: Forward-Thinking (challenge the usual way, welcome new ideas); Optimistic (assume good intent); Customer-Centric (invest in customers' success); Unified (one team); Stewards (a high-trust place where people bring their best) (as of 2026-12-23; [6]). The posting wants "a strong alignment to the RainFocus core values" (as of 2026-12-22; [1]).
+- The posting also asks for initiative, turning vague ideas into deliverables, ranking competing deadlines and quick adaptation ([1]).
 - Round style and scoring: not reported.
 - Stories to have ready:
-  - Customer-Centric and Optimistic: an unhappy client you turned around. The story bank lists this as still needed; use a real event only.
+  - Customer-Centric: an unhappy client you turned around (still needed in the story bank; real events only).
   - Stewards: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 to all 301 rows).
   - Unified: pulling engineers in while keeping ownership of the case.
   - Forward-Thinking: [Efficiency] Support processing time at Volvo Cars (90% cut).
@@ -73,9 +73,9 @@ Typical: 3 to 4 rounds. Glassdoor's RainFocus average is 21 days from 60 intervi
 ## Company facts (Less important; the first three bullets More important)
 
 - (More important) What it sells: an event marketing platform for in-person, virtual and hybrid events: registration, content management and exhibitor activation from one dashboard, first-party attendee data, and integrations with sales and marketing tools (as of 2025-10-09; [10]).
-- (More important) Customers: Fortune 500 companies such as Adobe, Cisco, IBM, Oracle and VMware (as of 2026-12-22; [1]); the reliability page adds Red Hat, Broadcom, NetApp, Keurig Dr Pepper, Diageo and PCMA, 2026 case studies on ServiceNow Knowledge 2026, Ellucian Live and Jamf, and SOC, ISO/IEC 27001, PCI DSS, GDPR and CCPA compliance (as of 2026-12-23; [7]).
+- (More important) Customers: Fortune 500 companies such as Adobe, Cisco, IBM, Oracle and VMware (as of 2026-12-22; [1]); the reliability page adds Red Hat, Broadcom, NetApp, Diageo and PCMA, 2026 case studies such as ServiceNow Knowledge 2026, and SOC, ISO/IEC 27001, PCI DSS, GDPR and CCPA compliance (as of 2026-12-23; [7]).
 - (More important) The team: Client Success department, Shared Services team ([1]). Field work belongs to other Client Success teams: Event Delivery (part-time on-site badging and shipping in Lindon, Utah), Project Management (travel up to 20% to client events, weekends included), Solution Consulting and One Time Implementation (as of 2026-12-23; [5]). So this job is probably desk-only [inference]; confirm.
-- 2025 and 2026 news: Adobe Digital Experience B2B Technology Partner of the Year (2025-03-18); an "AI-native" investment plan (2025-10-09); a Base module for small, repeatable events (2025-12-17); Nexus AI agents (2026-01-20); Gartner Leader (2026-03-30); a Forrester Leader for virtual event platforms (2026-06-23); MCP connections (2026-07-08); Adobe Workfront and Experience Manager integrations (2026-07-14); a Sales Module (2026-07-30); the Inc. 5000 for the sixth time (2026-08-11); the Anthropic Connector (2026-11-10); No. 381 on the Deloitte Technology Fast 500, citing 151% revenue growth (2026-11-19) (as of 2026-12-23; [8], [9]).
+- More 2025 and 2026 news: Adobe B2B Technology Partner of the Year (2025-03-18); a Base module for small, repeatable events (2025-12-17); a Forrester Leader for virtual event platforms (2026-06-23); Adobe Workfront and Experience Manager integrations (2026-07-14); a Sales Module (2026-07-30); the Inc. 5000 for the sixth time (2026-08-11); No. 381 on the Deloitte Technology Fast 500, citing 151% revenue growth (2026-11-19) (as of 2026-12-23; [8], [9]).
 - Leadership and owners: CEO JR Sherman (as of 2025-10-09; [10]). JMI Equity led a $40M growth investment in January 2019 and KKR led a Series C in September 2021 (older sources, still the latest funding found; [11], [12]). Headquarters: Lehi, Utah (as of 2026-12-23; [6]).
 - No 2025 or 2026 layoffs were found (as of 2026-12-23; [22]).
 

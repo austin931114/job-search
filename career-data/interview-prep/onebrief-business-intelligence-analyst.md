@@ -16,7 +16,7 @@
 
 - What decides it: whether you can own a metrics catalog in which every number traces to its source: reviewable SQL, bad data caught early, SaaS metrics that match finance reports, and AI-written SQL checked against the data. Six-month goals: a versioned catalog, a pipeline map, no conflicting definitions, automated checks (as of 2026-12-22; [1]).
 - The process for this job is unknown. Engineering candidates had a recruiter call on role and pay, then live coding in CoderPad (as of 2026-12-23; [7]) [candidate reports only]. Ask what the technical step is and whether AI assistants are allowed in it, since the job expects them ([1]).
-- The one exercise: 45 minutes of SQL in a plain editor. Monthly active users per customer organization with the change from last month (a CTE and a window function), then debug a query whose totals are too high (a join that repeats rows), then say how you would check an AI-written version against raw row counts [inferred from JD].
+- The one exercise: 45 minutes of SQL in a plain editor: monthly active users per customer organization with the change from last month (a CTE and a window function), a query whose totals are too high (a join that repeats rows), and how you would check an AI-written version [inferred from JD].
 - Biggest gap: ARR, retention and unit economics are required, and your CV shows no SaaS metrics work (as of 2026-12-22; [1] [2]). Say: "I have not owned SaaS finance metrics. I build numbers from source tables and tie them to an independent total, as with the Excel export I verified against a separate recalculation engine. For a contract business I would define ARR from contract dates first and reconcile it to what Finance books."
 - Clearance: only preferred; no citizenship line; the form notes that not all roles need one (as of 2026-12-22; [1] [2]). You are a U.S. person under the export rules but cannot hold a clearance (as of 2026-12-23; [18] [21]), so answer the clearance question with a plain no. Postings that say "U.S. citizen required" or need a clearance stay closed to you.
 - Why Onebrief: the Army chose its planning software for Next Generation Command and Control (NGC2) work in 2026, after a $200 million Series D at a $2.15 billion valuation and the purchase of the simulation startup Battle Road Digital in January (as of 2026-10-20; [12] [13]). Fast growth plus an acquisition is why teams count "active user" and "ARR" differently, which this job fixes [inferred].
@@ -55,19 +55,19 @@ Typical [inferred from JD]: about 4 to 5 rounds; time to offer for business role
 
 ### Hiring manager, Business Operations (More important)
 - No reports. Likely [inferred from JD]: "How would you build our metrics catalog?" Follow-ups: who owns each definition, how lineage is recorded, how versions change, which checks run automatically and who gets the alert. "When did you tell a leader the data could not support a conclusion?" "Scope this vague question from Product."
-- Your angle: turn the six-month list ([1]) into a plan: list the most requested metrics, write one definition each with an owner, map each to its source tables, add tests, then publish self-serve versions.
+- Your angle: turn the six-month list ([1]) into a plan: the most requested metrics first, one definition and owner each, mapped to source tables, tested, then self-serve.
 
 ### Finance, Product or Sales talks (More important)
 - No reports. Likely [inferred from JD]: "Two reports show different ARR for one quarter. Why?" Follow-ups: booked versus recognized revenue; contract start and end dates; multi-year orders; which report Finance signs; where the agreed definition lives. "How would you measure feature adoption for pricing and packaging?" Follow-ups: per seat versus per unit; cohorts by contract start; cohort profit when cost data is thin.
-- Context: revenue comes through purchase orders, enterprise contracts and an IDIQ (Company facts), so ARR likely means contract periods and license counts per unit [inferred].
+- Context: revenue comes through purchase orders, enterprise contracts and an IDIQ (Company facts), so ARR likely rests on contract periods and license counts [inferred].
 
 ## Values and the behavioral round (More important)
 
 - Onebrief's own site publishes no values list (as of 2026-12-23; [3]). Its own Internal Events Manager posting described taking ownership, seeking excellence and playing to win, with the seriousness and camaraderie of an Olympic team (as of 2025-12-09; [5]). The CEO's January 2026 post gives the mission as making military command "superhuman" (as of 2026-01-23; [4]).
-- Built In's culture page, which may be company-written, mentions documented operating principles without naming them, and describes initiative, open communication and a low-ego, team-driven culture with open debate (as of 2026-11-30; [6]).
+- Built In's culture page, which may be company-written, mentions operating principles without naming them and describes a low-ego, team-driven culture with open debate (as of 2026-11-30; [6]).
 - What the round likely looks for [inferred from JD]: ownership without being told; candor about what the data can support (the posting asks for transparent caveats); accuracy under time pressure; a real reason to want defense work ([1]). Employee reviews praise a "one team one fight" culture; some describe fading trust and urgent requests from other time zones (years not visible; [11]) [employee reviews only].
 - Stories: ownership and accuracy, [Data Accuracy] Lost rows in the Proptimal extraction pipeline; checks on every load, [Automation] Validation automation at Stampin' Up!; AI output you verify, [Agentic] Human-in-the-loop LLM agent at Proptimal and [Finance] Excel export for a financial modeling platform; self-serve reporting, [Reporting] KPI dashboards for Aden. Not in the story bank yet: a time you told someone the data could not support the claim they wanted.
-- Do not invent a military link. A plain reason works: planning software that saves staff hours, and the data that proves it.
+- Do not invent a military link: planning software that saves staff hours, and the data that proves it, is reason enough.
 
 ## Company facts (Less important; the first three bullets More important)
 
@@ -123,7 +123,7 @@ Missing from the site:
 4. Onebrief blog, "Grant's Take", https://onebrief.com/content-hub/onebrief-acquires-battle-road-blog, 2026-01-23. employer page
 5. Built In, Onebrief "Internal Events Manager" posting, https://builtin.com/job/internal-events-manager/7633423, removed 2025-12-09. employer page
 6. Built In Charlotte, Onebrief culture and values, https://builtincharlotte.com/company/onebrief/faq/culture-values, updated 2026-11-30. other
-7. Glassdoor, Onebrief interview questions (engineering, 2022 to 2026), https://www.glassdoor.ca/Interview/Onebrief-Interview-Questions-E4302037.htm, accessed 2026-12-23 as search summaries. candidate reports
+7. Glassdoor, Onebrief interview questions (engineering, 2022 to 2026), https://www.glassdoor.ca/Interview/Onebrief-Interview-Questions-E4302037.htm, search summaries, 2026-12-23. candidate reports
 8. Glassdoor, review RVW91942850, https://www.glassdoor.com/Interview/Onebrief-Interview-E4302037-RVW91942850.htm, search summary. candidate report
 9. Glassdoor, reviews RVW97625325 and RVW102973850, https://www.glassdoor.ca/Interview/Onebrief-Interview-E4302037-RVW97625325.htm and https://www.glassdoor.co.nz/Interview/Onebrief-Interview-E4302037-RVW102973850.htm, search summaries. candidate reports
 10. Jointaro, Onebrief Senior Software Engineer, May 2025, https://www.jointaro.com/interviews/companies/onebrief/experiences/senior-software-engineer-austin-texas-may-1-2025-no-offer-negative-8d8b13d6/, search summary. candidate report

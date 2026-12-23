@@ -30,7 +30,7 @@
         "Naming tools without saying what they are for.",
         "Claiming an area, and then failing the second question about it.",
         "A guess that sounds like a fact.",
-        "The wrong balance between technical depth and selling. With a missing experience, it is one of the two reasons for a no that come up most in our second count, though every count there is small. [[tally_se]] One Google customer engineer did well on the technical questions and poorly on the sales ones. [[c_gce19]] Another was too technical in the role-related round: the panel wanted a short message for executives, and depth only when it asked. [[c_gce20]]",
+        "The wrong balance between technical depth and selling. With a missing experience and weak answers about yourself, it is among the reasons for a no that come up most in our second count, though every count there is small. [[tally_se]] One Google customer engineer was told by the recruiter that they did well on the technical questions but were a bit lacking on the sales ones. [[c_gce19]] Another, replying in a 2020 thread, was turned down as too technical in the role-related round, and thought that the interviewers wanted messages for executives, with depth only when needed. [[c_gce20]]",
         "Talking about a model and never about the code around it. In one report, an OpenAI candidate was asked if they had used its API, and was turned down for showing too little backend work. [[qb2_oai_be]]"
       ],
       checks: [
@@ -755,8 +755,8 @@
           ["A paid day or a day of shadowing", "0", "2"],
           ["Questions on mapping data, going live or troubleshooting", "0", "0"]
         ] },
-        "**What employers print.** Ashby gives a take-home, then a 30-minute deep dive on it with two implementation specialists. [[ashby_impl]] In 2 of its 4 postings it also has a 60-minute mock customer call. [[ashby_spec tally_fde]] Agave prints a mock onboarding call of 30 minutes, with a team member as the customer. [[agave]] MeridianLink says that its video interview may include an exercise for the job. [[meridian]]",
-        "**The job and the interview differ.** Postings name mapping data, going live and troubleshooting often, but no report for these titles asks about them. [[tally_fde]] Learn them for the job, and practice the case, the test and the call for the interview.",
+        "**What employers print.** In one Ashby posting, now closed, a take-home came first, then a 30-minute deep dive on it with two implementation specialists. [[ashby_impl]] Two other Ashby postings, one of them still open, have a 60-minute mock call instead, and a fourth has a 45-minute mock call about a customer escalation. [[ashby_spec ashby_jobs tally_fde]] Agave prints a mock onboarding call of 30 minutes, with a team member as the customer. [[agave]] MeridianLink says that its virtual interview may include a skills-based exercise for the job. [[meridian]]",
+        "**The job and the interview differ.** Of 28 implementation postings, more than half name troubleshooting and half name going live, but no report for these titles asks about them, or about mapping data. [[tally_fde]] Learn them for the job, and practice the case, the test and the call for the interview.",
         "**One take-home in full.** One take-home for a job in professional services had four parts: a kickoff call with a played customer, a written recap, a build, and a call to show the result. We found it in a private person's account, so we do not name or link it."
       ],
       breaks: [
@@ -793,17 +793,17 @@
       table: {
         head: ["Employer", "What is printed or reported"],
         rows: [
-          ["Palantir, printed for students and new graduates", "A coding test on HackerRank, a 30-minute recruiter chat, a 30 to 45 minute technical interview with an engineer, then two one-hour interviews, learning and decomposition, and a hiring manager interview based on them [[pal_students]]"],
-          ["Palantir, reported for strategists", "A talk about motivation, a vague problem, a new query language or a data case [[pf_pal]]. Lately some candidates build a demo in Foundry at home and record a short video about it. A prep guide calls this recent and not universal [[ac_palds tally_fde]]"],
+          ["Palantir, printed for engineering students and new graduates", "A coding test on HackerRank, a 30-minute recruiter chat, a 30 to 45 minute technical interview with an engineer, then two one-hour interviews, learning and decomposition, and a hiring manager interview based on them [[pal_students]]"],
+          ["Palantir, reported for strategists", "A talk about motivation, a vague problem, a new query language or a data case [[pf_pal]]. Lately some candidates build a demo in Foundry at home over about a week, then record a short video about it or present it live. A prep guide calls this recent and not universal [[ac_palds tally_fde]]"],
           ["Palantir's partner firms", "Firms that deliver Foundry projects for clients, such as Unit8, hire deployment strategists too, and run their own interviews [[unit8 tally_fde]]. Two reports from partner firms, both for engineering titles, had live coding or a coding project in Foundry [[tally_fde]]"],
           ["Sierra", "Values, a take-home that you present, a talk about designing an agent, the hiring manager [[ac_sierra]]"],
           ["Cursor", "Teach a large group with a live demo, then defend the result of a pilot to executives. No coding [[ac_cursor]]"],
           ["OpenAI", "Fast questions on product and project decisions, then a presentation [[c_oaids]]"],
-          ["Mistral, printed", "Most 2026 postings: 45 minutes on business sense, 60 minutes deep on LLMs, a panel on work that you prepare at home, a 30 minute value talk, then references. One Palo Alto posting for physics uses the panel for a customer meeting to play and a use case to scope [[mistral mistral_jobs]]"]
+          ["Mistral, printed", "Most 2026 postings: a recruiter call, 30 minutes with the hiring manager, 45 minutes on business sense, 60 minutes deep on LLMs (on physics AI in two of them), a panel on work that you prepare at home, a 30 minute value talk, then references. One Palo Alto posting for physics uses the panel for a customer meeting to play and a use case to scope [[mistral mistral_jobs]]"]
         ]
       },
       more: [
-        "**Foundry is Palantir's data platform.** Palantir's own postings say deployment strategist. [[pal_ds_pay]] \"Foundry deployment strategist\" is a title that some of its partner firms use. [[tally_fde]] Unit8's posting for the United States asked for skill with Foundry and with AIP, Palantir's AI platform. [[unit8]]",
+        "**Foundry is Palantir's data platform.** Palantir's own postings say deployment strategist. [[pal_ds_pay]] \"Foundry deployment strategist\" is a title that at least one of its partner firms uses. [[tally_fde]] Unit8's posting for the United States asked for skill with Foundry and with AIP, Palantir's AI platform. [[unit8]]",
         "**Pay.** Palantir's own postings in Chicago pay deployment strategists $110,000 to $170,000 a year, and forward deployed software engineers $135,000 to $200,000. Both may add restricted stock. [[pal_ds_pay pal_fdse_pay]] Unit8's posting paid $130,000 to $180,000 before it was removed in October 2026. [[unit8]]"
       ],
       breaks: [
@@ -815,7 +815,7 @@
         "Prepare one example of a pilot result with before, after, cost, and what else could explain it.",
         "Teach something to a group of three or more people, and ask them what was unclear.",
         "Write one page for an executive: the result, the decision that you want, the risk.",
-        "For Palantir, be ready to build a small demo in Foundry over about a week, and to show it in a short recorded video. Partner firms seem to test what their client work needs, Foundry work and code, so have a small Foundry project to show them. [[tally_fde]]"
+        "For Palantir, be ready to build a small demo in Foundry over about a week, and to show it in a short recorded video or live. [[ac_palds]] Partner firms seem to test what their client work needs, Foundry work and code, so have a small Foundry project to show them. [[tally_fde]]"
       ],
       next: [
         { q: "\"How do you get people to use it?\"", a: "Start with one team that wants it. Let them show it to the others." },

@@ -54,7 +54,7 @@ Typical: 5 to 6 interviews (one undated report); 4 weeks with a referral and abo
 - Likely chains [inferred from JD and docs]:
   - Memory: a leaf is near its memory limit; which tables live in memory (rowstore); how you see what uses it; what you tell the customer meanwhile.
   - Host: one node is slow; CPU is fine, so disk I/O with iostat, then throughput with iperf3; you cannot log in, so what you ask the customer for.
-  - Pipeline: a Kafka or S3 pipeline stopped loading; how you find the failing batch and the error.
+  - Pipeline: a Kafka or S3 pipeline stopped loading; find the failing batch and its error.
 - Timed algorithm test: none reported for support through 2023; no reports either way since; engineering loops have data structures rounds ([10]).
 
 ### Customer role play (More important)
@@ -74,17 +74,17 @@ Typical: 5 to 6 interviews (one undated report); 4 weeks with a referral and abo
 ## Company facts (Less important; the first three bullets More important)
 
 - (More important) What it sells: a distributed SQL database for transactions, analytics and AI, wire-compatible with MySQL, as the Helios cloud service or Self-Managed, including on Kubernetes through the SingleStore Operator; more than 400 customers (as of 2026-12-23; [1], [19], [23]; customer count as of 2025-09-04; [11]).
-- (More important) Numbers, from the release for the quarter ended July 2025: ARR over $123 million, up 23% year over year; total net new ARR up 34%; managed and cloud services more than 35% of ARR; net retention 114%, gross retention 95%; more than $150 million in cash and no debt (as of 2025-09-04; [11]). Report 011 says 34% ARR growth: that figure is net new ARR.
-- (More important) Ownership and leaders: a growth buyout led by Vector Capital, announced 2025-09-10 and closed by 2025-10-16; CEO Raj Verma, CEO since September 2020, stayed; a new CFO, CHRO and General Counsel were named 2025-12-17, in a post that says SingleStore is building an enterprise AI platform ([12] to [15]). Report 011 calls the deal pending; it has closed.
-- Launches: AI and ML Functions, Zero Copy Attach and Aura Analyst (as of 2025-10-01; [16]); version 9.0 generally available 2025-10-15, with vector and full-text search changes ([18]). The press page lists no 2026 release (as of 2026-12-23; [17]).
+- (More important) Numbers for Q2 of fiscal 2026: ARR over $123 million, up 23% year over year; total net new ARR up 34%; managed and cloud services more than 35% of ARR; net retention 114%, gross retention 95%; more than $150 million in cash and no debt (as of 2025-09-04; [11]). Report 011 says 34% ARR growth: that figure is net new ARR.
+- (More important) Ownership and leaders: a growth buyout led by Vector Capital, announced 2025-09-10 and closed by 2025-10-16; CEO Raj Verma, CEO since September 2020, stayed; a new CFO, CHRO and General Counsel were named 2025-12-17, in a post that says SingleStore is building an enterprise AI platform (as of 2025-12-17; [12] to [15]). Report 011 calls the deal pending; it has closed.
+- Launches: AI and ML Functions, Zero Copy Attach and Aura Analyst (as of 2025-10-01; [16]); version 9.0 generally available, with vector and full-text search changes (as of 2025-10-15; [18]). The press page lists no 2026 release (as of 2026-12-23; [17]).
 - The team: the Support Engineering Team, frontline experts on critical customer issues, working with development, query performance engineering, product management and infrastructure SREs; Greenhouse department "Technical Support", Remote-US, requisition COG00072 (as of 2026-12-23; [1]). A second Support Engineer requisition is open in India, COG00073 (as of 2026-12-16; [3]).
-- Stability: the last layoff on TrueUp is September 2022; headcount estimates run from about 320 to 623 (as of 2026-12-23; [24]). Glassdoor 3.9 from 461 reviews, Indeed 1.9 from 56 (as of 2026-12-16; [3]). MemSQL renamed itself SingleStore on 2020-10-27 ([25]).
+- Stability: TrueUp's last recorded layoff is September 2022, and it counts about 320 staff (as of 2026-12-23; [24]). Glassdoor 3.9 from 461 reviews, Indeed 1.9 from 56 (as of 2026-12-16; [3]). MemSQL became SingleStore on 2020-10-27 (search summary; [25]).
 
 ## Five questions to ask (More important)
 
 1. Earlier support postings mentioned an on-call rotation that can include weekends and holidays. Is this seat on a rotation, how often, and how is it paid or given back? [4], [5]
 2. The hours are 9 to 6 Pacific. How does the US team split coverage with India, and is an earlier start possible on Eastern time? [1], [3] [inferred from JD]
-3. Cloud is now more than a third of ARR. What share of tickets comes from Helios versus Self-Managed, and how many Self-Managed customers run the Kubernetes Operator? [11], [23]
+3. Cloud is more than a third of ARR. What share of tickets comes from Helios versus Self-Managed, and how many customers run the Kubernetes Operator? [11], [23]
 4. When does a ticket go to query performance engineering or the infrastructure SREs, and what must a bug report hold before they accept it? [1] [inferred from JD]
 5. Since AI and ML Functions, Zero Copy Attach and Aura Analyst shipped, what new tickets has the team seen, and how does a new engineer learn internals such as memory allocation in the first 90 days? [1], [16]
 
@@ -97,11 +97,11 @@ In order of importance:
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: unfamiliar scenarios and the code base the posting says you will navigate.
 - More important: [CPU, memory and load](../../site/subject.html?id=load) `load`, [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`, [Disks, mounts and full disks](../../site/subject.html?id=disk) `disk` and [Network commands](../../site/subject.html?id=net-tools) `net-tools`: memory pressure, large logs, system I/O, throughput (iperf3), all hands-on.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`.
-- More important: [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`: the base for row and column storage and distributed SQL.
+- More important: [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`: the base for row and column storage.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`, [Replicas, failover and backups](../../site/subject.html?id=db-copies) `db-copies` (aggregator failover), [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change` (9.0 to 9.1 to 10), [Database products: Redis and MongoDB](../../site/subject.html?id=db-products) `db-products` (the site's only shard key material is MongoDB's), `db-locks`, `db-connect`.
 - Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s` and [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: the posting's solid Kubernetes ask.
 - Less important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts` (the 2017 log script), [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream` (Kafka pipelines), `process`, `linux-net`, `linux-inside`.
-- Less important: `incident`, `reply`, `angry`, `explain`; `aws-core`, `survive`, `design-cloud`, `design-blocks` (bottlenecks and single points of failure); `recruiter`, `why`, `stories`, `questions`, `offer`, `limit`.
+- Less important: `incident`, `reply`, `angry`, `explain`, `aws-core`, `survive`, `design-cloud`, `design-blocks`, `recruiter`, `why`, `stories`, `questions`, `offer`, `limit`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for support since 2023; one light session.
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
@@ -117,9 +117,9 @@ Missing from the site:
 
 - 4+ years of support: "No support title. I built a classifier that cut support processing time 90% and a support chatbot at Volvo Cars, and I have debugged pipelines and dashboards for users since 2023."
 - MySQL: not in your CV; PostgreSQL and SQL Server are. "Any MySQL client connects to SingleStore, and I read plans in PostgreSQL and SQL Server; MySQL's EXPLAIN shows a full scan as type ALL."
-- Memory allocators: "I have not tuned one. I would start from which tables are rowstore, what the memory limit is, and which queries use the most."
-- Kubernetes: a strength. Kubernetes and Helm with HA, autoscaling, logging and metrics at Volvo Cars.
-- Hours and on-call: the owner's call; ask before the technical rounds.
+- Memory allocators: "I have not tuned one. I would start from which tables are rowstore and which queries use the most memory."
+- Kubernetes: a strength (Kubernetes and Helm with HA and autoscaling at Volvo Cars).
+- Hours and on-call: your call; ask early.
 
 ## Sources (Can skip)
 
