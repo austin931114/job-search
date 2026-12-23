@@ -96,6 +96,7 @@ Typical: about 3 to 4 rounds over 3 to 6 weeks [inferred]. Candidate timelines f
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation). Its "API build, for integration engineers" round fits, though the sheet is written for customer-facing roles ([27]).
 
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keep systems in step and prove both agree, the heart of the job ([1]).
+- More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: its Integration engineer part is the site's closest round guide for this job (as of 2026-12-23).
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: integration tickets, errors and alerts ([1]).
 - More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: IAM integrations; its deeper reading covers SCIM ([27]).
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` and [Data quality](../../site/subject.html?id=quality) `quality`: ETL tools and data integrity are required ([1]).

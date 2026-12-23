@@ -1730,5 +1730,78 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "basis": "original",
     "from": ["se-fde:sef-s20"]
+  },
+  {
+    "id": "sef-b05",
+    "type": "debug",
+    "roles": ["solutions"],
+    "imp": {"solutions": "more"},
+    "topics": ["livecoding"],
+    "title": "The route finder that takes the long way",
+    "area": "Reading code",
+    "scenario": "A colleague's function returns the number of steps from `start` to `goal` on a grid, where \"#\" is a wall. On an open grid of 3 rows and 4 columns, it says that the square right below the start is 7 steps away. It should be 1. Read the code and find the cause.",
+    "exhibit": "def steps(grid, start, goal):\n    todo = [(start, 0)]\n    seen = set()\n    while todo:\n        (r, c), n = todo.pop()\n        if (r, c) == goal:\n            return n\n        seen.add((r, c))\n        for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < len(grid) and 0 <= nc < len(grid[0]) and grid[nr][nc] != \"#\" and (nr, nc) not in seen:\n                todo.append(((nr, nc), n + 1))\n    return -1\n\nsteps([\"....\", \"....\", \"....\"], (0, 0), (1, 0))  ->  7, and it should be 1",
+    "options": [
+      {"t": "The bounds check is wrong: `len(grid[0])` should be `len(grid)`.", "why": "Wrong. Rows are checked against the number of rows, and columns against the length of a row, which is right. A wrong bound would lose squares. It would not make the path longer."},
+      {"t": "`todo.pop()` takes the newest square, so the search goes deep first and returns the first path that it finds, not the shortest. Use a queue, `collections.deque` with `popleft()`, and mark a square as seen when you add it.", "why": "Right. Taking the oldest square first visits the squares in order of their distance, so the first time the goal comes out, its count is the lowest. Marking a square when it is added also stops it from going into the list many times."},
+      {"t": "The moves are in the wrong order. Put `(1, 0)` last, so that the search tries going down first.", "why": "Wrong. It happens to fix this one example, because pop() takes the last move added. The square to the right of the start then comes out 9 steps away. The order of the moves should never decide the answer."},
+      {"t": "`seen` is a set, so the order of the squares is lost. Use a list.", "why": "Wrong. `seen` only answers \"was I here before?\", and a set does that fastest. The order that matters is the order of `todo`."}
+    ],
+    "a": 1,
+    "src": "https://docs.python.org/3/library/collections.html#collections.deque",
+    "from": ["se-fde:sef-b05"]
+  },
+  {
+    "id": "sef-b06",
+    "type": "write",
+    "roles": ["solutions"],
+    "imp": {"solutions": "more"},
+    "topics": ["livecoding"],
+    "title": "Review a pull request without AI",
+    "scenario": "You review a pull request for a small service, and no AI tools are allowed. The new function should fetch the price of each item from another service. Write your comments for the author: each fault, why it matters, and a fix. Aim for 100 to 220 words.",
+    "exhibit": "import asyncio\nimport time\nimport httpx\n\nasync def fetch_prices(ids):\n    prices = {}\n    for id in ids:\n        client = httpx.AsyncClient()\n        r = client.get(f\"https://prices.example.com/items/{id}\")\n        prices[id] = r.json()[\"price\"]\n        time.sleep(0.5)\n    return prices",
+    "checks": [
+      {"label": "Names the missing await", "re": "await"},
+      {"label": "Names the sleep that blocks", "re": "time\\.sleep|block"},
+      {"label": "Asks for one client that gets closed", "re": "(one|single|shared|same) client|async with|aclose|clos(e|ed|ing)"},
+      {"label": "Suggests running the calls together", "re": "gather|concurr|at the same time|together|in parallel|semaphore|TaskGroup"},
+      {"label": "Asks for error handling", "re": "raise_for_status|status|error|KeyError|timeout|retry"},
+      {"label": "Asks for a test", "re": "test"},
+      {"label": "Length between 80 and 240 words", "len": [80, 240]}
+    ],
+    "rubric": [
+      "Is each comment one fault, what it does, and a fix?",
+      "Does the fault that breaks it come first, and the naming point last?",
+      "Would the author know what to change without asking you?"
+    ],
+    "model": "1. `client.get(...)` is not awaited, so `r` is a coroutine and `r.json()` fails on the first item. Write `r = await client.get(...)`.\n\n2. There is a new `AsyncClient` for every id, and none is closed. That opens new connections each time and leaves them open. Create one client with `async with httpx.AsyncClient() as client:` around the loop.\n\n3. `time.sleep(0.5)` blocks the event loop, so nothing else in the service runs for that half second. If the pause is for the price service's rate limit, use `await asyncio.sleep(0.5)`.\n\n4. The calls run one after another, so 200 ids take over 100 seconds. Run them together with `asyncio.gather`, with an `asyncio.Semaphore` to stay under the provider's limit.\n\n5. There is no error handling. Call `r.raise_for_status()`, and decide what a missing price means: skip the item and log it, or fail the whole request.\n\nSmall: `id` hides a built-in name, so `item_id` is clearer.\n\nCould you add a test with a fake client, for a 500 error and for a missing price?",
+    "src": "https://www.python-httpx.org/async/",
+    "from": ["se-fde:sef-b06"]
+  },
+  {
+    "id": "sef-l01",
+    "type": "write",
+    "roles": ["solutions"],
+    "imp": {"solutions": "more"},
+    "topics": ["seloop"],
+    "title": "A query language you have never seen",
+    "scenario": "A learning round gives you a page about a tool that you have never used, and then asks questions about it. Here the tool is Tally, a small query language, made up for this exercise. Read the page and the table once, for five minutes. Then answer on paper, without running anything:\n\n1. What does this return? FROM orders, then KEEP total > 50, then COUNT BY city.\n2. Write a Tally query for the total of the orders over 30 in each city, and give its result.\n3. Why does FROM orders, then COUNT BY city, then KEEP total > 50 not work?\n4. A new rule: KEEP may now come after COUNT BY, and then it tests the new column, as in KEEP n >= 2. Write a query for the cities with two or more orders over 50.\n\nSay what you assume wherever the page does not say.",
+    "exhibit": "TALLY reads one table at a time. Each line works on the rows that the line above it left.\n\n  FROM orders          start with the table orders\n  KEEP city = \"Leeds\"  keep only the rows where the test is true\n  KEEP total > 50      several KEEP lines must all be true\n  COUNT BY city        one row for each city, with a column n\n  SUM total BY city    one row for each city, with a column sum_total\n  TOP 3 BY n           the 3 rows with the highest n\n\nThe table orders:\n  id  city   total\n  1   Leeds  80\n  2   York   20\n  3   Leeds  40\n  4   Hull   95\n  5   York   60\n  6   Leeds  70",
+    "checks": [
+      {"label": "Question 1: Leeds 2, Hull 1, York 1", "re": "Leeds[^\\n]{0,20}\\b2\\b"},
+      {"label": "Question 2: keeps the orders over 30 before the sum", "re": "KEEP total > ?30[\\s\\S]{0,40}SUM total BY city"},
+      {"label": "Question 2: Leeds comes to 190", "re": "190"},
+      {"label": "Question 3: the column total is gone after COUNT BY", "re": "(no|not|gone|only)[^.\\n]{0,60}(total|column)|(total|column)[^.\\n]{0,60}(gone|left|no longer|not there|missing)"},
+      {"label": "Question 4: KEEP n >= 2 comes after COUNT BY", "re": "COUNT BY city[\\s\\S]{0,20}KEEP n ?>= ?2"},
+      {"label": "Says what you assume", "re": "assum|I take it|I read it"}
+    ],
+    "rubric": [
+      "Did you work each answer out from the page, row by row, instead of guessing from SQL?",
+      "Did you say where the page was silent, and what you assumed there?",
+      "When the new rule came, did you check whether it changed any earlier answer?"
+    ],
+    "model": "1. Leeds 2, Hull 1, York 1. The KEEP line leaves orders 1, 4, 5 and 6, and COUNT BY counts them for each city.\n\n2. FROM orders\n   KEEP total > 30\n   SUM total BY city\nLeeds 190, Hull 95, York 60. KEEP comes first, so the sum only sees the orders over 30.\n\n3. After COUNT BY city, each row has only city and n. The column total is gone, so the test has nothing to read. I assume that Tally gives an error rather than an empty result, and I would ask which one it is.\n\n4. FROM orders\n   KEEP total > 50\n   COUNT BY city\n   KEEP n >= 2\nOnly Leeds, with n 2. The first KEEP tests orders and the second tests cities, so the order of the lines is the whole point. The new rule does not change my first three answers.",
+    "basis": "original",
+    "from": ["se-fde:sef-l01"]
   }
 ]);

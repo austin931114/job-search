@@ -78,7 +78,6 @@ Typical: 4 or 5 steps over a few weeks; summaries range from about one day to fi
 ## Values and the behavioral round (More important)
 
 - Changed on 2026-12-23 from Less important: two behavioral questions are now reported for nearby roles ([15] [17] [candidate reports only]), and Dataiku said in a reply that it had moved to competency-based hiring, which scores structured answers against set skills [18].
-
 - Six values on the careers page: Diversity of people & perspective; Tolerance & open-mindedness; Accountable camaraderie (trusting and supporting each other regardless of function); Work-life balance (counting progress, not hours); Dedicated to learning; Conscious long-term responsibility (as of 2026-12-23; [3]). An earlier check removed an invented gloss for Accountable camaraderie, so use the page's own wording (as of 2026-12-16; [13]).
 - No scoring guide is published (as of 2026-12-23; [12] [23]); the reply above is the only hint of how answers are scored. A culture interview appears in reports ([9] [candidate reports only]).
 - Stories to have ready [inferred from JD]:
@@ -118,19 +117,23 @@ In order of importance:
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the POCs and evaluations the posting names, with an end date and a measure for success.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: proving an AI result in the POCs and evaluations the posting names.
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: leading the agreed course of action in a POC, which the posting names, and a customer request beyond it.
+- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting asks for industry-specific use cases and the business value each delivers; this ranks use cases by value and risk and names the reviews a risky use needs.
 - More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: the classic ML lifecycle; its longer texts are the site's Dataiku platform section (Flow, recipes, LLM Mesh, deployment) and PyTorch basics.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic orchestration with a person in control, Dataiku's 2026 message; its longer text covers LangChain, LangGraph and LlamaIndex, which the posting names.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: RAG pipelines are named in the posting.
-- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for AWS Bedrock, Azure Foundry, GCP Vertex AI, TensorFlow and Hugging Face, named in the posting and not in your CV.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for AWS Bedrock, Azure Foundry, GCP Vertex AI, TensorFlow and Hugging Face, named in the posting and not in your CV, and for the reported question on your experience with Dataiku.
 - More important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: GCP Vertex AI is named in the posting; this gives the Google match for the AWS services you know.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: talking to every level of the customer's team, which the posting names, and the business personas in the role-play.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: talking to C-level executives, which the posting names, and the director final.
 - More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: Financial Services is one of the three verticals the posting names; material for a demo story.
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: two behavioral questions are reported for nearby roles (a misalignment of expectations; credibility with senior stakeholders), and Dataiku says it scores answers against set skills.
+- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: a background question is reported for a nearby role (Customer Success Manager); for this job, your background in pre-sales is the biggest gap.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the pull toward pre-sales and proof you have done some of it, for the biggest gap (no quota or deal history).
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why Dataiku.
 - Less important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: the usual order and what each round is judged on.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: practice for the persona part of the role-play.
 - Less important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: cost per run, an early question in enterprise AI deals.
+- Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Kubernetes experience is reported only for a Technical Support Engineer (Tokyo), and a prep site's design question names it; the posting does not.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; the posting names ML and agent frameworks but no coding round.
 
 Missing from the site:

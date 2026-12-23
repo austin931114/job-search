@@ -95,7 +95,7 @@ Stories to have ready:
 
 Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job=solutions). The exercise is an analyst take-home, so also read [Data analyst](../../site/prepare.html?job=data-analyst).
 
-- More important: [Excel](../../site/subject.html?id=excel) `excel` and [SQL](../../site/subject.html?id=sql) `sql`: the take-home in the stand-in loops can be answered in a spreadsheet or with SQL.
+- More important: [Excel](../../site/subject.html?id=excel) `excel`, [SQL](../../site/subject.html?id=sql) `sql`, and the Google Sheets part (QUERY, XLOOKUP and pivot tables) of [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the take-home in the stand-in loops can be answered in a spreadsheet or with SQL, and the reports name Google Sheets (on the site as of 2026-12-23).
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [Data quality](../../site/subject.html?id=quality) `quality`: convincing a skeptical prospect and "Troubleshoot data quality issues".
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the week-long take-home in the stand-in loops.
 - More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase` and [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the review's trends and forecast; sampling, bias and error ranges behind a panel estimate.
@@ -108,8 +108,6 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 
 Missing from the site:
 - Alternative data basics: what a card or receipt panel is; panel size, coverage and who is missing; how a panel estimate is scaled to a company's revenue; backtesting an estimate against reported results; seasonality and calendar shifts in weekly data; and MNPI (material non-public information) as a term investors use. This is the job's whole domain.
-- Google Sheets: the stand-in reports name it for the take-home, and the site covers only Excel.
-
 Where the site and the record differ: the site does not mention YipitData. Report 060 suggests reading about "email receipts"; YipitData's own pages say "receipts" and "consumer receipts" ([3] [13]).
 
 ## Gaps and how to answer them (Less important)
