@@ -406,7 +406,9 @@ window.ROLES.push({
     "case": "Business case",
     "rank": "Put in order",
     "judge": "Most and least effective",
-    "write": "Written summary"
+    "write": "Written summary",
+    "calc": "Work out the numbers",
+    "script": "Write the Python"
   },
   "scenarioNotes": {
     "mc": "A table or chart and one best reading of it.",
@@ -414,7 +416,9 @@ window.ROLES.push({
     "case": "A business problem worked step by step to a number and a recommendation.",
     "rank": "Steps of a method in the right order.",
     "judge": "A workplace situation and four responses.",
-    "write": "A finding explained to a manager in a few sentences."
+    "write": "A finding explained to a manager in a few sentences.",
+    "calc": "Numbers to work out by hand or in a spreadsheet, with each step shown.",
+    "script": "A small pandas task to write and run on the rows shown."
   },
   "scenarioHowTitle": "How the checking works",
   "scenarioHow": "<ul>\n<li><b>Read the data</b> and <b>most and least effective</b> items are scored, with a reason under every option.</li>\n<li><b>SQL exercises</b> do not run your query. The page looks for the clauses a correct query needs, then shows a model query, the result it returns on the sample rows, and why. Each model query was run against the sample rows in SQLite when the item was written. Compare your result with the expected one line by line.</li>\n<li><b>Business cases</b> check each number you enter and show the working. A case interview also scores how you structure the problem and explain it aloud, which a page cannot hear. Say your reasoning out loud as you go, then compare it with the model answer.</li>\n<li><b>Written summaries</b> get keyword checks, a self-check list, and a model answer. \"Copy for Claude feedback\" copies the task, your answer, and the criteria.</li>\n</ul>\n<p class=\"muted small\">No employer in this track publishes how it scores a work sample. Use the reasons to learn the method, not to memorize answers.</p>",

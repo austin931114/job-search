@@ -429,16 +429,18 @@ window.ROLES.push({
     "sql": "Write the SQL",
     "design": "Design prompt",
     "debug": "Debug a failure",
-    "rank": "Put in order"
+    "rank": "Put in order",
+    "script": "Write the Python"
   },
   "scenarioTiers": {
     "sql": "more",
     "design": "more",
     "debug": "more",
-    "rank": "less"
+    "rank": "less",
+    "script": "more"
   },
   "scenarioHowTitle": "How to use these items",
-  "scenarioHow": "<ol>\n<li><b>SQL.</b> Read the tables, then write your query in the box before you look at anything else. Say your plan out loud first: the grain of the result, the edge cases (ties, NULLs, missing days), then the query. The page then shows the expected result and a model query. Every model query was run in SQLite and uses syntax PostgreSQL also accepts.</li>\n<li><b>Design.</b> Set a timer for the suggested minutes. Write or say your answer: the questions you would ask first, the design, the trade-offs, how it fails, and how you would test it. Then tick the rubric and read the model answer.</li>\n<li><b>Debug.</b> Choose the most likely cause. Each option shows why it is right or wrong.</li>\n<li><b>Order.</b> Put the steps in order. The score counts the pairs in the right order.</li>\n</ol>\n<p class=\"muted small\">No employer in this track publishes a scoring rubric for these rounds. The rubrics here are a study aid built from the official documentation each item cites.</p>",
+  "scenarioHow": "<ol>\n<li><b>SQL.</b> Read the tables, then write your query in the box before you look at anything else. Say your plan out loud first: the grain of the result, the edge cases (ties, NULLs, missing days), then the query. The page then shows the expected result and a model query. Every model query was run in SQLite and uses syntax PostgreSQL also accepts.</li>\n<li><b>Design.</b> Set a timer for the suggested minutes. Write or say your answer: the questions you would ask first, the design, the trade-offs, how it fails, and how you would test it. Then tick the rubric and read the model answer.</li>\n<li><b>Debug.</b> Choose the most likely cause. Each option shows why it is right or wrong.</li>\n<li><b>Order.</b> Put the steps in order. The score counts the pairs in the right order.</li>\n<li><b>Python.</b> Write the script in your own editor and run it before you open the model answer. The plain Python answers were run. Most pandas answers were checked against the pandas docs instead, because pandas was not installed where they were written, and each explanation says which.</li>\n</ol>\n<p class=\"muted small\">No employer in this track publishes a scoring rubric for these rounds. The rubrics here are a study aid built from the official documentation each item cites.</p>",
   "old": {
     "dir": "data-ai-prep",
     "key": "dataAiPrep.v1",
