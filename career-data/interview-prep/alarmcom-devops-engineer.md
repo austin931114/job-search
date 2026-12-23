@@ -71,7 +71,7 @@ Typical: 3 to 5 steps over 2 to 5 weeks [inferred from JD and candidate reports]
   - Honest mapping for the tools you lack: ArgoCD pulls the desired state from Git into the cluster; a Jenkinsfile is a pipeline written as code, like a GitHub Actions workflow.
 
 ### Take-home (Less important)
-- Not reported. The research could not confirm whether the DevOps loop includes one; ask the recruiter.
+- Not reported, and the research could not confirm whether the DevOps loop includes one: no reports either way. Ask the recruiter.
 - Follow-up depth: not reported.
 
 ### Panel or final round (Less important)
@@ -79,7 +79,7 @@ Typical: 3 to 5 steps over 2 to 5 weeks [inferred from JD and candidate reports]
 - Likely questions [inferred from JD]: a production incident you drove to resolution, and a time you helped another team fix their pipeline.
 - Follow-up depth: not reported.
 
-## Values and the behavioral round (Less important)
+## Values and the behavioral round (More important)
 
 - Alarm.com's postings name "Keep It Fun" as a core value, described as a strong sense of community, and say employees work in the office 4 days a week (as of 2026-12-22; [1]).
 - The careers page uses three themes (solve problems that matter, make your mark, grow with the best), a people-first culture, and the Alarm.com Impactful Manager Program (AIM) for leaders; it lists no formal values and no hiring steps (as of 2026-12-23; [3]).
@@ -123,6 +123,7 @@ In order of importance:
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: Grafana dashboards and alerts.
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Bash or PowerShell scripting, and the likely test.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: troubleshooting escalations with limited direction.
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Jenkins, Bamboo, ArgoCD, RKE2 and Grafana, which the posting names and your CV does not; its worked examples are support and sales tools, not build tools.
 - Less important: [Azure operations](../../site/subject.html?id=azure) `azure`: its Azure topic covers AKS, ACR and Azure Pipelines.
 - Less important: [Operating system basics](../../site/subject.html?id=os) `os`: includes the topic on Windows Server and PowerShell for a Linux person.
 - Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: the on-call rotation.
@@ -133,11 +134,11 @@ In order of importance:
 - Less important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: defending tool choices.
 - Less important: [DevOps and platform interviews, round by round](../../site/subject.html?id=rounds-devops) `rounds-devops`: how these loops run elsewhere.
 - Less important: [Linux in short](../../site/subject.html?id=linux-short) `linux-short`: Linux administration basics.
-- Can skip: [CloudFormation and CDK](../../site/subject.html?id=cfn) `cfn`: the posting names Terraform for infrastructure as code.
+- Less important: [CloudFormation and CDK](../../site/subject.html?id=cfn) `cfn`: the posting names Terraform for infrastructure as code and Azure or AWS as clouds, not CloudFormation; no reports either way.
 
 Missing from the site:
-- RKE2, Rancher's Kubernetes that you run yourself, next to AKS: who runs the control plane, upgrades and etcd backups on RKE2. The site covers AKS in its Azure topic but never names RKE2 or Rancher.
-- Atlassian Bamboo: build plans, stages and deployment projects. The posting lists it next to Jenkins and GitHub Actions; the site covers only those two.
+- RKE2, Rancher's Kubernetes that you run yourself, next to AKS: who runs the control plane, upgrades and etcd backups on RKE2. The site covers AKS in its Azure topic but never names RKE2 or Rancher; `worktools` gives only the way to answer about a tool you have not used.
+- Atlassian Bamboo: build plans, stages and deployment projects. The posting lists it next to Jenkins and GitHub Actions; the site covers only those two, and `worktools` does not cover build tools.
 - .NET builds on Windows build agents (dotnet build or MSBuild, NuGet packages), if their builds are .NET, as the C#, PowerShell and Windows Server lines suggest [inferred from JD]. The site's Windows topic covers PowerShell commands and service checks, not builds.
 
 ## Gaps and how to answer them (Less important)

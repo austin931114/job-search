@@ -118,7 +118,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "logical_date"
     ],
     "short": "The time range a DAG run is responsible for.",
-    "more": "The logical date is `data_interval_start`. With `CronDataIntervalTimetable`, the interval is the previous window and the run starts after it closes: the run for 2020-01-01 starts after 2020-01-02 00:00. With `CronTriggerTimetable`, the Airflow 3 default for a cron string, start and end are both the trigger time unless you set `interval`.",
+    "more": "The logical date is `data_interval_start`. With `CronDataIntervalTimetable`, the interval is the previous window and the run starts after it closes: the run for 2020-01-01 starts after 2020-01-02 00:00. With `CronTriggerTimetable`, the Airflow 3 default for a cron string (as of December 2026), start and end are both the trigger time unless you set `interval`.",
     "ex": "Filter source rows with `ts >= data_interval_start AND ts < data_interval_end` so a rerun of a date reads the same rows.",
     "vs": "The wall clock (`datetime.now()`) changes on every rerun; the data interval of a run never changes.",
     "test": "Say that a backfilled run must read its own interval, never the current time.",
@@ -151,7 +151,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "CronDataIntervalTimetable"
     ],
     "short": "The object that decides when DAG runs happen and what data interval each run gets.",
-    "more": "In Airflow 3, `[scheduler] create_cron_data_intervals` is False, so a bare cron string resolves to `CronTriggerTimetable`, a point in time with a zero-width interval. `CronDataIntervalTimetable` keeps the Airflow 2 style window between schedule boundaries. `CronTriggerTimetable` accepts an optional `interval` that ends at the trigger time.",
+    "more": "In Airflow 3, `[scheduler] create_cron_data_intervals` is False (as of December 2026), so a bare cron string resolves to `CronTriggerTimetable`, a point in time with a zero-width interval. `CronDataIntervalTimetable` keeps the Airflow 2 style window between schedule boundaries. `CronTriggerTimetable` accepts an optional `interval` that ends at the trigger time.",
     "ex": "`schedule=CronTriggerTimetable('0 0 * * *', timezone='UTC', interval=timedelta(days=1))` gives a 1 day interval ending at midnight.",
     "vs": "The schedule string is what you write; the timetable is how Airflow interprets it into runs and intervals.",
     "test": "Know the Airflow 3 default and why interval-based SQL can return zero rows after an upgrade.",
@@ -183,7 +183,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "catchup_by_default"
     ],
     "short": "Whether the scheduler creates runs for missed schedule times between `start_date` and now.",
-    "more": "In Airflow 3, `catchup_by_default` is False, so missed runs are not created unless the DAG sets `catchup=True`. With catchup off, the scheduler creates only the latest run.",
+    "more": "In Airflow 3, `catchup_by_default` is False (as of December 2026), so missed runs are not created unless the DAG sets `catchup=True`. With catchup off, the scheduler creates only the latest run.",
     "ex": "A new DAG with `start_date` 2026-01-01 deployed on 2026-12-16 gets one run, not about 350.",
     "vs": "A backfill creates past runs on demand for a range you choose, with its own concurrency limit.",
     "test": "Name the version: the default changed to False in Airflow 3.",
@@ -390,7 +390,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "asset-aware scheduling"
     ],
     "short": "A logical grouping of data, named by a URI, used to trigger DAGs when producers update it.",
-    "more": "A producer task lists the asset in `outlets`, and a consumer DAG uses the asset in `schedule`. Airflow treats the URI as a string and does not inspect the data. The concept was called a dataset before Airflow 3.0.",
+    "more": "A producer task lists the asset in `outlets`, and a consumer DAG uses the asset in `schedule`. Airflow treats the URI as a string and does not inspect the data. The concept was called a dataset before Airflow 3.0. Airflow 3.2 added asset partitions, so a Dag can run when one partition is updated, and since Airflow 3.4 an asset-triggered Dag creates one run per asset event by default.",
     "ex": "`orders = Asset('s3://lake/orders')`; producer task `outlets=[orders]`; consumer DAG `schedule=orders`.",
     "vs": "A sensor polls for a condition; an asset schedule reacts to an asset event emitted by an Airflow task.",
     "test": "Know the rename (dataset to asset in Airflow 3) and that Airflow does not check the data content.",
@@ -455,7 +455,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sla_miss_callback"
     ],
     "short": "An Airflow 3.1 feature that runs a callback when a DAG run passes a time threshold.",
-    "more": "You set a reference point (such as `DAGRUN_QUEUED_AT`, `DAGRUN_LOGICAL_DATE`, `FIXED_DATETIME`, or `AVERAGE_RUNTIME`), an interval, and a callback. The SLA feature from Airflow 2 was removed in 3.0, and Deadline Alerts were added in 3.1. The docs mark them as experimental.",
+    "more": "You set a reference point (such as `DAGRUN_QUEUED_AT`, `DAGRUN_LOGICAL_DATE`, `FIXED_DATETIME`, or `AVERAGE_RUNTIME`), an interval, and a callback. The SLA feature from Airflow 2 was removed in 3.0, and Deadline Alerts were added in 3.1. As of December 2026 (Airflow 3.4.1), the docs still mark them as experimental.",
     "ex": "Alert to Slack if a run has not finished 15 minutes after it was queued.",
     "vs": "`on_failure_callback` fires when a task or run fails; a deadline fires when a run is late, even if it is still running.",
     "test": "Do not propose `sla` on Airflow 3; name Deadline Alerts and the version.",
@@ -807,7 +807,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "loaded_at_field"
     ],
     "short": "A dbt check of how old the newest loaded data in a source is.",
-    "more": "dbt selects `max(loaded_at_field)` and the current time and compares the age with `warn_after` and `error_after`, each a `count` and a `period`. Without `loaded_at_field`, dbt uses warehouse metadata where the adapter supports it. On dbt v1 releases, run `dbt source freshness`. In dbt v2, the docs recommend `dbt freshness`, which checks sources and models, and call `dbt source freshness` a legacy command that checks sources only.",
+    "more": "dbt selects `max(loaded_at_field)` and the current time and compares the age with `warn_after` and `error_after`, each a `count` and a `period`. Without `loaded_at_field`, dbt uses warehouse metadata where the adapter supports it. On dbt v1 releases, run `dbt source freshness`. In dbt v2 (as of December 2026), the docs recommend `dbt freshness`, which checks sources and models, and call `dbt source freshness` a legacy command that checks sources only.",
     "ex": "`warn_after: {count: 6, period: hour}`, `error_after: {count: 12, period: hour}`: 9 hour old data warns.",
     "vs": "A volume check asks whether enough rows arrived; freshness asks when the newest row arrived.",
     "test": "Choose `loaded_at_field` as the load timestamp, not the business event time, when late events are normal.",

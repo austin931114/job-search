@@ -35,6 +35,7 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
 
 ### Recruiter or HR screen (Less important)
 - What they probe: not reported. The application form asked for a target salary and whether you can work core hours of 9:00 am to 6:00 pm Eastern ([1] [12]). Likely: why BaubleBar, the remote setup, pay [inferred from JD].
+- Follow-up depth: not reported.
 - What a strong answer shows: for pay, give the same number you gave on the form (see the tracker note); the posted starting range is $105,000 to $115,000 ([1]). Then ask for the steps and whether there is a SQL test or a take-home.
 
 ### SQL and data modeling (More important)
@@ -44,6 +45,7 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
   - Design a fact table for order lines and wholesale shipments. What does one row mean?
   - A join doubled a revenue total. Why, and how do you prove it?
   - A product's price or category changes. How do you keep history (a slowly changing dimension)?
+- Follow-up depth: not reported.
 - What a strong answer shows:
   - The grain said first and the total checked at the end.
   - Warehouse work with a number: data warehouse performance up 20% and automated ETL for SQL Server at Yatta Ops (cv.md).
@@ -55,6 +57,7 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
   - A Power BI total does not match NetSuite or Shopify. How do you find the cause?
   - How do you change a model that other models and reports depend on?
   - What would you add to a table so that an AI tool answers questions about it correctly?
+- Follow-up depth: not reported.
 - What a strong answer shows:
   - Checks that run on every load: parallel validation scripts and Great Expectations checks that cut validation time 50% at Stampin' Up! (cv.md; [12]).
   - A trace to the root cause: the lost-rows fix, 40 of 301 rows read at first, then all 301 (cv.md; [12]).
@@ -63,6 +66,7 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
 ### Final or leader round (Less important)
 - What it asks: not reported for data roles. Older reports for other roles describe in-person rounds, sometimes with the co-founders, the COO and the CTO [candidate reports only] ([6]).
 - Likely focus [inferred from JD]: business partnership, meaning consistent metric definitions across E-Commerce, Wholesale, Merchandising, Marketing, Supply Chain, Operations and Finance ([1]).
+- Follow-up depth: not reported.
 - What a strong answer shows: a short "why us" built on the collegiate and wholesale growth ([4]), and one example of turning a business question into a data structure.
 
 ## Values and the behavioral round (Less important)
@@ -99,26 +103,32 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
 
 Study sheet for the job family: [Analytics engineer or BI engineer](../../site/prepare.html?job=analytics-eng)
 
+No report covers this role, so the tags follow the job description (no reports either way). The posting names more topics than fit under More important; those marked "named in the posting" below are Less important only because they are secondary to SQL and modeling.
+
 In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: the posting's most important skill, with grain and duplication named.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: staging to reporting layers; its topics include a retail sales star and a daily inventory snapshot.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: discrepancies between reports and source systems.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: tests and documentation are a listed duty.
-- More important: [dbt](../../site/subject.html?id=dbt) `dbt`: in the stack and not in cv.md.
+- More important: [Git](../../site/subject.html?id=git) `git`: practical Git is a required qualification, and branches, pull requests and reviews are a listed duty.
+- More important: [dbt](../../site/subject.html?id=dbt) `dbt`: in the stack and the team's standards, and not in cv.md.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: dbt, Snowflake, Fivetran and Power BI are not in cv.md, and the posting says the exact stack is not required.
 - More important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: what these rounds usually ask, since BaubleBar prints no steps.
-- Less important: [Git](../../site/subject.html?id=git) `git`: branches, pull requests and reviews are named.
-- Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: metadata and semantic context for Snowflake Cortex AI.
-- Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: consistent definitions across seven business teams.
-- Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is the warehouse.
-- Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: the BI tool in the stack.
-- Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: failed transformations and scheduled jobs.
+- Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: named in the posting: metadata and semantic context for Snowflake Cortex AI.
+- Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: named in the posting: consistent definitions across seven business teams.
+- Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: named in the posting: Snowflake is the warehouse.
+- Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: named in the posting: the BI tool in the stack.
+- Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: named in the posting: failed transformations and scheduled jobs.
 - Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: refactoring existing models and reasoning about unexpected results.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: for business partners who ask why a number changed.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: only if the recruiter names a take-home.
+- Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: its deeper read, Ecommerce basics, walks an online order from cart to refund and defines conversion rate and average order value; e-commerce data and Shopify are on the posting's helpful list.
+- Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: its topic on files and SFTP covers nightly file feeds, which the posting lists as helpful.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the report reads the seat as a little junior for you; have a true reason this seat fits.
 
 Missing from the site:
-- Retail and wholesale source data (Shopify orders, NetSuite records, Klaviyo events, and retailer sell-through and inventory files sent by SFTP or EDI): the posting lists these platforms and file feeds as helpful, and `model` covers only a retail sales star and a daily inventory snapshot.
-- Fivetran basics (connectors, sync schedules, schema changes, re-syncs): Fivetran is in the stack, and the site has only one line on its default sync.
+- Retail and wholesale business data (what sell-through reports from retail partners, NetSuite records and Klaviyo events contain, and how they join to Shopify orders): the posting lists retail, wholesale and inventory data and these platforms as helpful. `model`, `payments` and `design-connect` cover a retail sales star, the online order flow and file feeds, and `worktools` covers only how to answer about a platform you have not used.
+- Fivetran basics (connectors, sync schedules, schema changes, re-syncs): Fivetran is in the stack; the site has one line on its default sync, and `worktools` covers only how to answer about a tool you have not used.
 
 ## Gaps and how to answer them (Less important)
 

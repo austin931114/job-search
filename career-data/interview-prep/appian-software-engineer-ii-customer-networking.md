@@ -70,7 +70,7 @@ Typical: 3 to 4 steps over 3 to 8 weeks [inferred from JD and candidate reports]
   - The learning attitude the posting asks for: what you know, where it ends, and how you would find out.
 
 ### Take-home (Less important)
-- Not reported for any Appian software engineer report seen.
+- Not reported for any Appian software engineer report seen: no reports either way. Ask the recruiter.
 - Follow-up depth: not reported.
 
 ### Final round ("superday" or onsite) (More important)

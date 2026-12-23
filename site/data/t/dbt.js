@@ -640,7 +640,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt compile"
     ],
     "short": "The command that runs models, tests, snapshots, and seeds together in DAG order.",
-    "more": "A failed upstream test makes downstream nodes skip. `dbt run` only builds models, `dbt test` only tests, and `dbt compile` writes SQL to `target/` without materializing. In dbt v2, `dbt build` runs all unit tests first.",
+    "more": "A failed upstream test makes downstream nodes skip. `dbt run` only builds models, `dbt test` only tests, and `dbt compile` writes SQL to `target/` without materializing. In dbt v2, `dbt build` runs all unit tests first (as of December 2026).",
     "ex": "`dbt build --select stg_orders+`",
     "vs": "`dbt run` then `dbt test` does not stop bad data from flowing to children.",
     "test": "Explain SKIP in the output after a test error.",
@@ -783,9 +783,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt OSS"
     ],
     "short": "The two generations of dbt named in the live docs: v1 in Python and v2 in Rust.",
-    "more": "dbt v2 is the current default install, adds static analysis, and connects through ADBC with no Python runtime. dbt v1 remains supported. `dbt-oss` is the Apache 2.0 runtime. The dbt platform is the hosted service for scheduling, CI/CD, docs, and monitoring.",
-    "ex": "`python -m pip install dbt` installs v2.",
-    "vs": "Job posts and older material may say dbt Core or Fusion. The live docs prose does not use those names. It says dbt v1 and dbt v2.",
+    "more": "As of December 2026, dbt v2 is the default install, adds static analysis, and connects through ADBC with no Python runtime. dbt v1 remains supported. `dbt-oss` is the Apache 2.0 runtime. The dbt platform is the hosted service for scheduling, CI/CD, docs, and monitoring.",
+    "ex": "`python -m pip install dbt` installs v2 (as of December 2026).",
+    "vs": "Job posts and older material may say dbt Core or Fusion. Since September 2026, dbt Labs calls the full v2 distribution (the former Fusion engine) just dbt, and the Apache 2.0 build of v2 dbt OSS (the former dbt Core v2). The Python line is still called dbt Core v1, and dbt Labs says 1.13 will be its last minor release with meaningful new features.",
     "test": "Know that v2 is stricter: unknown config keys and missing macros now fail at parse.",
     "see": [
       "dbt-slim-ci",

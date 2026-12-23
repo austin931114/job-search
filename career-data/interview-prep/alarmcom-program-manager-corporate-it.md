@@ -63,7 +63,7 @@ Company-wide stage mix, from Glassdoor's summary of 65 Software Engineer intervi
   - Honesty about tools: name the planning tools you really used, and do not claim Jira or Confluence if you have not used them.
 
 ### Take-home (Less important)
-- Not reported. No source mentions one for any non-engineering role at Alarm.com.
+- Not reported. No source mentions one for any non-engineering role at Alarm.com: no reports either way. Ask the recruiter.
 - Follow-up depth: not reported.
 
 ### Panel or final round (More important)

@@ -5,7 +5,7 @@
 **Report:** [001](../reports/001-coresite-2026-12-15.md)
 **Tracker:** #1, score 4.2/5, status Applied (as of 2026-12-23); applied about 2026-12-15 (the exact date was not recorded; the owner confirmed the application on 2026-12-17)
 **Researched:** 2026-12-23
-**Sources:** 3 Glassdoor reviews read in full (first page only) plus the page's statistics, and 2 more read as search summaries; 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched); 0 other candidate reports (Indeed blocked the fetch); 12 employer pages and releases, the posting included; 2 news and other; 5 local research files (5 candidate reports in all, 4 of them from 2025 or 2026)
+**Sources:** 3 Glassdoor reviews read in full (first page only) plus the page's statistics, and 2 more read as search summaries; 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched); 0 1point3acres or other Mandarin posts (not searched); 0 other candidate reports (Indeed blocked the fetch); 12 employer pages and releases, the posting included; 2 news and other; 5 local research files (5 candidate reports in all, 4 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: 3 Glassdoor reports read in full, the page's statistics and 2 search summaries agree with each other, but all of them are for other CoreSite roles; none is for a capacity, inventory or analyst role.
 
@@ -41,26 +41,35 @@ Typical: 2 to 4 rounds after the application; about 17 days on average across 34
 ### Recruiter screen (More important)
 - Reported at CoreSite: "walk me through your resume" (as of 2026-12-23; [1]). The question what you know about CoreSite appears in search summaries of CoreSite reports ([2] [candidate reports only]).
 - Likely questions [inferred from JD]: why an analyst seat after engineering titles; the finance or business operations background the posting asks for; the Reston schedule, which the posting does not state [3] [4].
+- Follow-up depth: not reported for the recruiter screen. The 2026 Procurement Manager report calls all three of its rounds conversational, with no trick questions ([1] [candidate reports only, 1 of 3]).
 - A strong answer: one minute that leads with automation and accuracy (validation time cut 50%, support processing time cut 90%, rows read rising from 40 to all 301) and names the Data Center Intelligence program (as of 2026-12-15; [3] [4]). Then ask whether AutoCAD and Revit are needed on day one, which inventory tool the team uses, and whether the equipment mitigation tasks are analysis and coordination rather than hands-on work [4].
 - Pay: the posted base is $96,000 to $113,200, plus an annual bonus and equity tied to individual and company performance (as of 2026-12-15; [3]). The evaluation suggests asking where an offer would land in that range, the bonus target and the form of the equity [4]. If a form asked you for a number, give the same one again.
 
 ### Hiring manager (More important)
 - What they probe: past project examples, asked in a conversational way ([1] [candidate reports only]); handling stakeholders with competing priorities, reported for other roles ([4] [candidate reports only]).
 - Likely questions [inferred from JD]: how you would update a floor plan after a customer moves into a new cage, and which inventory (DCIM) tools you have used, both predicted by the evaluation (as of 2026-12-15; [4]); how you would find highly utilized electrical equipment and research ways to relieve it; how you would make a capacity report faster and more accurate [3].
+- Follow-up depth: not reported. In the same Procurement Manager report the hiring manager round was conversational, with no trick questions ([1] [candidate reports only, 1 of 3]).
 - A strong answer: for the floor plan, say plainly that you have no CAD experience, then explain how you would keep the inventory record and the drawing in step and check one against the other [inferred from JD]. For utilization, bridge from the Volvo Cars platform work (autoscaling, logging and metrics on Kubernetes) as the compute-side version, and say that facility power is new to you [4].
 
-### Skills or online test (Less important)
-- No report says what CoreSite's skills test holds for an analyst (as of 2026-12-23; [1]). Earlier research found no published Excel test, case or written exercise at any data center employer it checked (as of 2026-12-23; [18]).
+### Skills or online test (More important)
+- No reports either way on its content: no report says what CoreSite's skills test holds for an analyst (as of 2026-12-23; [1]), and earlier research found no published Excel test, case or written exercise at any data center employer it checked (as of 2026-12-23; [18]). The posting names Excel, Tableau or Power BI, inventory software and capacity dashboards, so prepare for those [3].
+- Follow-up depth: not reported.
 - Prepare [inferred from JD]: a table of halls with contracted and measured power; a utilization trend; a run-out estimate; one clear chart. State your assumptions and check the totals before you present.
 
 ### Panel or on-site day (More important)
 - What they probe: broad, loosely structured questions; in one panel the candidate felt expected to steer (interviewed Apr 2026; [1] [candidate reports only]). Several departments in one day (Program Manager, Nov 2025; [2] [candidate reports only]).
 - Likely audience [inferred from JD]: Product, Sales Engineering and General Management, who all read the capacity dashboards [3]. Expect each to ask what the numbers tell them and how fresh they are.
+- Follow-up depth: the Apr 2026 Salesforce Developer panel asked broad, loosely structured questions, and the candidate felt expected to steer; the report describes no deeper follow-up questions ([1] [candidate reports only, 1 of 3]).
 - A strong answer: bring the case study the evaluation recommends, the Proptimal lost-rows fix, with a clear symptom, a careful diagnosis, a fix, and numbers for accuracy (40 to all 301 rows) and speed (87s to 29s); close by mapping it to reconciling inventory records against drawings (as of 2026-12-15; [4]).
 - If automation comes up: an April 2026 candidate said CoreSite developers did not use AI tools, citing security ([1] [candidate reports only]); CoreSite replied that it reviews AI carefully and uses it where the benefit outweighs the risk for each department (as of 2026-12-23; [1]). Pitch automation with controls and approvals built in.
 
-### Take-home and offer checks (Can skip)
-- No take-home is reported. The checks come after the offer letter is signed and need no study (as of 2026-12-15; [3]).
+### Take-home (Less important)
+- No reports either way: no CoreSite report mentions a take-home, and the posting names none (as of 2026-12-23; [1] [3]). If one comes, expect the same Excel or dashboard work as the skills test [inferred from JD].
+- Follow-up depth: not reported.
+
+### Offer checks (Can skip)
+- The posting places the background check and the drug test after the offer letter is signed, so they test nothing you can study (as of 2026-12-15; [3]).
+- Follow-up depth: not reported (a check, not an interview).
 
 ## Values and the behavioral round (More important)
 
@@ -98,14 +107,16 @@ Typical: 2 to 4 rounds after the application; about 17 days on average across 34
 Study sheet for the job family: [Data center capacity](../../site/prepare.html?job=dc-capacity)
 
 In order of importance:
-- More important: [Capacity planning](../../site/subject.html?id=dc-capacity) `dc-capacity`: when a hall runs out and whether space or power ends first, the core of the inventory and dashboard work.
+- More important: [Capacity planning](../../site/subject.html?id=dc-capacity) `dc-capacity`: when a hall runs out and whether space or power ends first, the core of the inventory and dashboard work; its longer text now covers DCIM tools (space, power and cooling records, stranded capacity).
 - More important: [Power and cooling](../../site/subject.html?id=dc-power) `dc-power`: the power path from the utility to the rack, for the schematics and for the highly utilized equipment duty.
 - More important: [Data center and colocation basics](../../site/subject.html?id=dc-basics) `dc-basics`: racks, power, cooling and cross-connects in plain words, for the recruiter and the panel.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: the most likely skills task.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the capacity and inventory dashboards for three teams.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer about AutoCAD, Revit, an inventory (DCIM) tool and Power BI, the posting's tools that are not in your CV.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: inventory records, drawings and readings that do not match.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: candidates report being asked what they know about CoreSite.
-- More important: [Data center interviews](../../site/subject.html?id=rounds-dc) `rounds-dc`: what planners are asked, and in which order.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the evaluation's red-flag question on moving from AI engineering to an analyst seat.
+- Less important: [Data center interviews](../../site/subject.html?id=rounds-dc) `rounds-dc`: what planners are asked, and in which order.
 - Less important: [Data quality](../../site/subject.html?id=quality) `quality`: the checks that keep reports accurate.
 - Less important: [Delivery and capacity forecasts](../../site/subject.html?id=dc-forecast) `dc-forecast`: trends in capacity use.
 - Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau is named in the posting.
@@ -113,22 +124,22 @@ In order of importance:
 - Less important: [Data center construction and commissioning](../../site/subject.html?id=dc-build) `dc-build`: how new halls such as DE3 come online.
 - Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: presenting to General Management.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: CoreSite is cautious about AI tools.
-- Can skip: [Server hardware, drives and RAID](../../site/subject.html?id=hw) `hw`: technician work, not this job.
-- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no coding round is reported.
+- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: 2 of the 3 reports read in full describe no reply after the last round.
 
 Missing from the site:
-- AutoCAD and Revit drawing work: reading and updating a floor plan, a cage or cabinet layout, and electrical and mechanical schematics. No subject covers drawing software, and the site's capacity role page says the track does not teach it.
-- Colocation order tracking: how an order for space, power or a cross connect moves from signature to installation, and which counts and intervals to trend. The posting asks for order management tracking; the capacity guide forecasts from contracts and the sales pipeline but does not cover order tracking.
+- AutoCAD and Revit drawing work: reading and updating a floor plan, a cage or cabinet layout, and electrical and mechanical schematics. Tools in the posting that you have not used gives the method for an honest answer but does not cover these tools, and the site's capacity role page says the track does not teach drawing software.
+- Colocation order tracking: how an order for space, power or a cross connect moves from signature to installation, and which counts and intervals to trend. The posting asks for order management tracking; the capacity guide forecasts from contracts and the sales pipeline, and its DCIM text covers maintenance work orders, not customer orders.
 
 ## Gaps and how to answer them (Less important)
 
 From the evaluation report (as of 2026-12-15; [4]):
-- AutoCAD and Revit (high, missing): "I have not used AutoCAD or Revit. I keep technical records standardized in other tools, and I would want to pair with someone on the first drawing updates." Mention a course only once you have really started one.
-- Inventory (DCIM) software (high, missing): "None by name. I keep records accurate in SQL Server and PostgreSQL data models, with Great Expectations checks and automated ETL." Ask which tool CoreSite uses, and read its public docs before the next round.
+- AutoCAD and Revit (high, missing): "I have not used AutoCAD or Revit. I keep technical records standardized in other tools, and I would want to pair with someone on the first drawing updates." Mention a course only once you have really started one. The method is in Tools in the posting that you have not used.
+- Inventory (DCIM) software (high, missing): "None by name. I keep records accurate in SQL Server and PostgreSQL data models, with Great Expectations checks and automated ETL." Ask which tool CoreSite uses, and read its public docs before the next round. The DCIM part of Capacity planning gives the words that come with these tools.
 - Space and power domain (critical, partial): "Facility power is new to me. On the compute side I ran Kubernetes clusters with autoscaling, logging and metrics; it is the same loop: measure use, find hot spots, plan ahead."
 - Finance or business operations background (critical, partial): lead with business outcomes (support processing time down 90%, validation time down 50%, a formula-driven Excel export for a financial modeling platform) and the master's in industrial engineering and operations research; call it operations analysis done through engineering work.
 - Highly utilized electrical equipment (meaningful, missing): part of the domain gap; ask how the team flags it today.
 - Power BI (not in your CV; Tableau is): say that you have built KPI dashboards and used Tableau, and that you have not used Power BI.
+- Moving from AI engineering to an analyst seat: the evaluation's red-flag questions include why you would move from AI engineering to an analyst role, and whether an engineer will get bored with inventory and dashboards. Give the pull toward operations analytics inside data center operations, and name the Data Center Intelligence program and the process automation as the parts you want to own [4]. See A new kind of job, less pay, or "overqualified".
 
 ## Sources (Can skip)
 

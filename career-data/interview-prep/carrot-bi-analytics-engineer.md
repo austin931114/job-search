@@ -5,7 +5,7 @@
 **Report:** [055](../reports/055-carrot-2026-12-21.md)
 **Tracker:** #55, score 4.4/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([3], [4])
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (read as search summaries; all for other Carrot jobs, none for BI or analytics engineering), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 9 employer pages, 9 news and other (4 candidate reports in all, 3 of them from 2025 or 2026); plus 4 source entries that are files in this repository
+**Sources:** 4 Glassdoor reviews (read as search summaries; all for other Carrot jobs, none for BI or analytics engineering), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 9 employer pages, 9 news and other (4 candidate reports in all, 3 of them from 2025 or 2026); plus 4 source entries that are files in this repository
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed, peer-tech
 **Evidence strength:** Medium: the posting prints this job's four steps and their lengths, but no candidate report covers a BI or analytics engineer job at Carrot, so what each round asks is inferred.
 
@@ -40,20 +40,24 @@ Typical: 4 steps after the application, about 3 hours of live time; time from ap
 - What they probe: not reported. Likely why Carrot's mission, remote setup and pay [inferred from JD].
 - Pay: the form answers recorded in the evaluation report include no pay figure ([3]); the posted base is $98,000 to $125,000 plus equity, with no bonus (as of 2026-11-19; [1]).
 - Ask what the performance task looks like, and where it falls in the order.
+- Follow-up depth: not reported; no reports either way for this job.
 
 ### Hiring manager interview (More important)
 - What they probe [inferred from JD]: a data model you built, a dashboard leaders used, and how you check a metric before it ships. The posting calls the job executional: gather requirements, answer ad hoc and recurring requests, and build the dashboards leaders rely on (as of 2026-11-19; [1]).
+- Follow-up depth: not reported. No reports either way for this job, so the tag follows the posting's must-haves.
 - A strong answer says what one row of each table means, how you tested the totals, who used the dashboard, and which decision it changed. Stories: [Performance] Warehouse performance at Yatta Ops and [Reporting] KPI dashboards for Aden.
 
 ### Cross-functional panel interviews (More important)
 - What they probe [inferred from JD]: partners from teams that use reports (finance, customer success, member or clinical operations) ask how you handle requests that conflict, how you define a metric, and how you deliver an urgent analysis.
 - Health data context: Carrot says Carrot Intelligence uses only grouped, de-identified data, and that individual conversations are never shared with employers (as of 2026-04; [9], [15]). Expect a question on reporting health data safely [inferred from JD].
+- Follow-up depth: not reported. No reports either way for this job, so the tag follows the posting's must-haves.
 - A strong answer defines one metric so that two teams get the same number, explains how you rank or push back on requests, and hides small counts in reports that employers see.
 
 ### Performance task (More important)
 - Format, tools and AI rules: not reported. Length: 60 minutes ([1]).
 - The must-haves it can test: intermediate to advanced SQL (joins, CTEs, window functions); a BI tool such as Tableau, Looker, DOMO or Power BI; basic statistics (experiment design, hypothesis testing, significance, probability, distributions) (as of 2026-11-19; [1]).
 - Practice, from the evaluation report: a window-function query (running totals, rank within a group), a reusable member or claims data model, and a simple A/B test with a judgment on significance, each with a short write-up under a timer ([3]). For BI rounds at other employers, see the repository study in [23].
+- Follow-up depth: not reported. No reports either way for this job, so the tag follows the posting, which names the task and its length.
 
 ## Values and the behavioral round (Less important)
 
@@ -105,20 +109,22 @@ In order of importance:
 - Less important: [dbt](../../site/subject.html?id=dbt) `dbt`: nice to have, and named in the posting.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: two teams with two numbers.
 - Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: two of the BI tools the posting lists.
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Looker, DOMO or Power BI, which you have not used, with a short part on DOMO.
 - Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: another listed tool; go deeper only if Carrot uses it.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: timed tasks and the rules on AI at other employers.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: an ad hoc request about a number that moved.
-- Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: its de-identification and small cell terms fit health data.
+- Less important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: claims data, claims that arrive late, HIPAA and Safe Harbor de-identification; healthcare data is a nice-to-have in the posting.
+- Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: its small cell terms fit reports that employers see.
 - Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is in Carrot's data engineering postings.
 
 Missing from the site:
-- Benefits and claims data for BI: members, eligibility, claims and plan sponsors, and per-member metrics in employer reports. Carrot sells to employers and health plans and runs AI over claims data ([1], [10]); no subject covers claims or eligibility data.
+- Benefits data for employer reports: members and their eligibility periods, employer customers, and per-member metrics. Carrot sells to employers and health plans ([1]); `health` now covers claims, claims that arrive late and de-identification, but no subject covers member or eligibility data.
 
 ## Gaps and how to answer them (Less important)
 
 - dbt (nice to have, missing; [3]): "I have not used dbt. My SQL work already comes with tests: at Stampin' Up! I cut validation time 50% with automation scripts and Great Expectations data quality checks. dbt is SQL plus tests and docs, so I would learn it fast." Read up on dbt models, tests, sources and docs before the panel.
-- Healthcare or regulated data (nice to have, missing; [3]): the closest is cybersecurity vulnerability (CVE) data at CrowdStrike. "I have not worked with health data. I would follow your rules on grouped, de-identified reporting from day one."
-- BI tools (partial; [3]): Tableau is in your skills, and you built KPI dashboards for Aden; no Looker, DOMO or Power BI. The posting never names Carrot's tool, so ask.
+- Healthcare or regulated data (nice to have, missing; [3]): the closest is cybersecurity vulnerability (CVE) data at CrowdStrike. "I have not worked with health data. I would follow your rules on grouped, de-identified reporting from day one." `health` covers HIPAA, claims basics and de-identification.
+- BI tools (partial; [3]): Tableau is in your skills, and you built KPI dashboards for Aden; no Looker, DOMO or Power BI. The posting never names Carrot's tool, so ask; `worktools` shows how to answer about a tool you have not used.
 - The 60-minute performance task (flag; [3]): practice a timed SQL and short write-up exercise.
 - High-growth experience (partial; [3]): a pre-launch startup (Proptimal) and an open-source AI company (Aden).
 

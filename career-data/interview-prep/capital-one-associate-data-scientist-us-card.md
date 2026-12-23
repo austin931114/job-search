@@ -5,7 +5,7 @@
 **Report:** [042](../reports/042-capital-one-ds-2026-12-18.md)
 **Tracker:** #42, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-18 ([4])
 **Researched:** 2026-12-23
-**Sources:** about 6 Glassdoor reviews (read as search summaries), 1 Blind post (read as a search summary), 0 Reddit threads, 0 LeetCode Discuss posts, 7 other candidate reports (aced.io and PracHub: 4 read in full, 1 read in full by an earlier session, 2 read as search summaries), 12 employer pages, 7 news and other (about 14 candidate reports in all, at least 6 of them from 2025 or 2026); plus 6 source entries that are files in this repository
+**Sources:** about 6 Glassdoor reviews (read as search summaries), 1 Blind post (read as a search summary), 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 7 other candidate reports (aced.io and PracHub: 4 read in full, 1 read in full by an earlier session, 2 read as search summaries), 12 employer pages, 7 news and other (about 14 candidate reports in all, at least 6 of them from 2025 or 2026); plus 6 source entries that are files in this repository
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Strong: Capital One publishes the outline of its process, and 4 data scientist reports read in full (3 dated 2025 or 2026) describe a 90-minute notebook test and a Power Day of three or four interviews; none is for this requisition, and the Power Day mix differs between reports.
 
@@ -41,29 +41,35 @@ Typical: 4 to 6 steps after the application: an online test, a recruiter call, o
 - Reported format: CodeSignal, 90 minutes, four tasks in Jupyter-style notebooks, scored by hidden tests; pacing was the hard part (probably 2025, and 2026-08; [23], [25]) [candidate reports only, 2 read in full].
 - Reported topic areas: cleaning and merging tables in pandas (CSV files, SQL-style merges), computing metrics and summary statistics, feature preparation (missing values, ordinal encoding, fitting versus transforming), and a basic model with a train and test split, judged on imbalanced data by precision and recall ([23], [25]) [candidate reports only].
 - An intern report: three of the four tasks were pandas work on a real-world table (search summary, date not shown; [28]). A November 2026 principal-level candidate lost about 20 of the 90 minutes when the notebook did not load, and still passed (search summary; [27]) [candidate reports only].
+- Follow-up depth: does not apply. Hidden tests score the notebook, and no interviewer is present ([23], [25]) [candidate reports only].
 - Strong preparation: timed pandas drills (merge, groupby, missing values, encoding); a scikit-learn split with the transform fitted on the training data only; then precision and recall on an imbalanced target.
 
 ### Statistics role play (More important)
 - Reported: critique a flawed model and explain its problems to a non-technical stakeholder; the topics were encoding variables, choosing a model that gives probabilities, and multicollinearity ([23]) [candidate reports only, 1 read in full]. One Glassdoor reviewer says Power Day leaned heavily on statistics (search summary; [29]) [candidate reports only].
+- Follow-up depth: the reports name the topics, not how far each question went. Read together, they put statistics and the cases where interviewers push hardest ([23], [29]) [candidate reports only].
 - A strong answer gives plain words first, then the fix: what is wrong, why it matters to the business, and what you would change. Practice p-values, A/B tests, overfitting and multicollinearity in plain words.
 
 ### Business cases (More important)
 - Reported case themes: revenue from given assumptions and an income statement ([23]); pricing and capacity for an amusement park ([24]); network economics, with net value per customer, break-even with fixed and variable costs, and a graph of demand against price and profit ([26]); insurance, with the target customer, the break-even claim rate and choosing risk groups ([26]) [candidate reports only, 3 reports]. One summary describes briefing a pretend client after 15 minutes with slides ([29]) [candidate reports only].
 - Capital One says the case is a made-up scenario like the work of the job ([9]); its AI and machine learning case uses products the public can see and needs no financial background ([6]); strategy cases have a numbers part, and calculators are allowed when appropriate ([10]). It advises candidates to explain their process and use feedback during the interview ([7]).
+- Follow-up depth: one case was led by the interviewer through the income statement ([23]); an older Glassdoor summary counts about ten follow-ups on machine learning and data problems in one case (mixed years, mostly before 2024; search summary; [29]) [candidate reports only].
 - A strong answer gives a structure first, does the arithmetic out loud, and ends with a recommendation that weighs cost against risk. Prepare one fraud case and one credit case: class imbalance, the threshold, the cost of a false positive against a false negative, precision, recall and AUC.
 
 ### Technical round: code review or data challenge deep dive (More important)
 - Code review, reported once: basic shell scripting, explaining a Python class, judging unit test coverage, and finding maintainability problems in a script ([23]) [candidate reports only]. Another report had a coding-style case ([24]).
-- Data challenge deep dive: walk through your slides. The follow-ups went to why Python or R, which packages and charts, how one variable was used, and which part you enjoyed most ([24]) [candidate reports only]. That is the reported depth: your choices, not proofs.
-- Older Glassdoor text (mixed years, mostly before 2024): easy algorithm-style coding with harder SQL, and a case with about ten follow-ups on machine learning and data problems (search summary; [29]) [candidate reports only].
+- Data challenge deep dive: walk through your slides ([24]) [candidate reports only].
+- Older Glassdoor text (mixed years, mostly before 2024): easy algorithm-style coding with harder SQL (search summary; [29]) [candidate reports only].
+- Follow-up depth: on the data challenge, the follow-ups went to why Python or R, which packages and charts, how one variable was used, and which part you enjoyed most: your choices, not proofs ([24]). For the code review: not reported [candidate reports only].
 - A strong answer reads the code aloud, names the risk in each problem, and proposes the test you would add.
 
 ### Job fit and hiring manager (More important)
 - Every candidate has one or two job fit interviews on Power Day, and behavioral interviews assess skills such as problem solving, influence or results focus (checked 2026-12-16; [5]).
 - Reported content: team preferences and an ethics question about AI and customers ([23]); helping others, a mistake and an achievement ([24]) [candidate reports only].
+- Follow-up depth: not reported.
 
 ### Team matching (Less important)
 - After Power Day, HR shares results with hiring managers, and an interested team sets up a short call ([26]); one candidate was invited the same night ([24]); a Senior Data Scientist in August 2025 was rejected after matching stalled (search summary; [29]) [candidate reports only].
+- Follow-up depth: not reported; the reports describe only a short get-to-know-you call ([26]).
 
 ## Values and the behavioral round (More important)
 
@@ -113,9 +119,11 @@ In order of importance:
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a model's flaw explained to a business partner.
 - Less important: [Walk me through your project](../../site/subject.html?id=project) `project`: the data challenge deep dive and one full model story.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: job fit stories.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: "why Associate?" and "why data science, after engineering titles?", both likely questions in the report.
 - Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: who earns what on a card payment, for the network move.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: SQL-style merges, and the harder SQL in older reports.
 - Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: PySpark is in the posting.
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer "have you used Databricks?" and tie it to your Spark work.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the Data Science Challenge, if it is assigned.
 - Less important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: Capital One's analyst process, the nearest family on the site.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: older reports mention easy puzzle-style coding; the data science test reported in 2025 and 2026 is pandas.
@@ -126,11 +134,11 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- Databricks and PySpark (high, partial; [3]): "I have built Spark ETL pipelines and used SparkSQL; I have not used Databricks." Say PySpark only if your Stampin' Up! pipelines were written in it; your CV does not say. An hour in a Databricks community notebook lets you describe it honestly.
+- Databricks and PySpark (high, partial; [3]): "I have built Spark ETL pipelines and used SparkSQL; I have not used Databricks." Say PySpark only if your Stampin' Up! pipelines were written in it; your CV does not say. An hour in a Databricks community notebook lets you describe it honestly; `worktools` shows how to frame the answer.
 - Clustering and sentiment analysis (high, partial; [3]): classification is the center of your model work, and NLP text classification is close to sentiment. Say plainly that you have not shipped a clustering model.
 - Credit card domain (meaningful, missing; [3]): learn card revenue (interest, interchange, fees), losses (charge-offs), response rate in marketing, approval rate in acquisitions, and fraud precision against customer friction.
 - Engineering titles, not data science (likely question; [3]): "My model work is data science work: three classifiers and a segmentation model deployed on AWS. I want more of my time on modeling and its business use."
-- Why Associate (likely question; [3]): "It matches the work in the posting and my goal of modeling full time, and the pay range fits."
+- Why Associate (likely question; [3]): "It matches the work in the posting and my goal of modeling full time, and the pay range fits." `hire-fit` covers this question and the one above.
 - A likely coding round (flag; [3]): practice 10 to 15 easy and medium Python and SQL problems under a timer, plus the pandas drills above.
 - Office days (flag; [3]): the report calls the commute borderline. Settle your answer on three days a week in McLean before the screen.
 

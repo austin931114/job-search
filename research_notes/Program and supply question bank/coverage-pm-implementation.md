@@ -8,7 +8,7 @@ Status: done. All 82 dated rows and 73 undated items are scored. No site file wa
 - Running a project (part A) is well covered where the site is strongest: change control, status and bad news, risk and the RAID log, earned value, schedules and vendors. The gaps in part A are the money questions that ask for options (a budget cut, an overrun with a fixed date, P&L), the IT project manager go-live scenarios, and methods asked in practice (running Scrum events, the SDLC).
 - Implementation (part B) is covered for scope fights, discovery, data checks and customer handling, mostly in the solutions guides. The gaps are testing (test plans, UAT with open defects, parallel runs), a worked onboarding plan for the role-play, and the about-you questions that candidates reported (book of business, how your work was measured).
 - Capital projects and the owner's side (part C) is the weakest part: 9 of 23 Covered. Change orders, cost reports and bid leveling are covered. Owner's representatives, MEP, closeout, an operating hotel, change order entitlement, contract review and contractor notices are missing or shallow.
-- Reach matters as much as content. Go-live, cutover and hypercare material sits in the solutions guides (`design#golive`, `design#migrate`, `se#impl`), which IT project manager readers (role `pm`) are not sent to. Capital projects titles route to the program manager family in `site/data/paths.js`, whose study sheets do not list the subjects `changes` or `delay`, so the change order and delay sections are not on their path.
+- Reach matters as much as content. Go-live, cutover and hypercare material sits in the solutions guides (`design#golive`, `design#migrate`, `se#impl`), which IT project manager readers (role `pm`) are not sent to. Capital projects titles route to the program manager family in `site/data/paths.js`, whose study sheets do not list the subjects `changes` or `delay`, so the change order and delay sections are in the `pm` guide but not on the study sheets those readers follow.
 
 ## Method
 
@@ -373,6 +373,7 @@ Where a recorded chain exists it is used and named. Where none exists, the follo
 
 - `site/data/paths.js` sends "Implementation Project Manager" and other implementation titles to the implementation family (role `solutions`), which lists `onboarding`, `design-live`, `plan` and `pm-people`. It sends "IT Project Manager" and "capital projects" titles to the program manager family (role `pm`), whose sheets list `plan`, `pm-risk`, `pm-people`, `stories`, `pm-budget`, `pm-agile`, `vendors`, `capex` and others, but not `changes`, `delay`, `p6`, `onboarding` or `design-live`.
 - So two Covered scores rest on items the job family is not sent to: P26 (cutover and go-live, in the solutions guides) for IT project manager readers, and P65, P70, P77 (change orders and cost reports, in `pm-changes`) for capital projects readers. Adding those subjects to the program manager sheets would fix reach without new text.
+- `dcc-proc` is on the program manager path after all: the subject `vendors` reads `pm-vendors` and `dcc-proc`, so P73 and the contract terms cited for P81 reach `pm` readers.
 - P52 is Covered only in the data guides (`dai-mod`), which the implementation sheets do not list.
 
 ## 6. Limits

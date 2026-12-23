@@ -62,7 +62,7 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
   - Adjacent experience told concretely (who the client was, what you built, how you explained it), since a lack of experience sank one final round ([12]).
 
 ### Take-home (Less important)
-- Not reported for any Appspace role seen.
+- Not reported for any Appspace role seen: no reports either way. The careers page says some specialty roles add a skills assessment ([2]), so ask the recruiter.
 - Follow-up depth: not reported.
 
 ### Mock demo (More important)
