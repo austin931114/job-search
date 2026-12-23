@@ -1,5 +1,5 @@
 // Quiz questions, primary topic Rack, power, and cabling. Original practice questions written from the source in s.
-// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// Fields: id, t (primary topic), topics, roles, imp (more, less or skip per role), q, x (exhibit), o (options), a (right option indexes), e (explanation),
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "How tall is one rack unit (1U) in a standard 19-inch rack?",
     "o": [
       "1 in (25.4 mm)",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "You are filling an empty rack. Where do the heaviest devices go?",
     "o": [
       "At the top, so they are easy to reach",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "You need to service two servers in the same rack. Both are on sliding rails. What is the rule?",
     "o": [
       "Pull both out at once to save time",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "Which IEC 60320 connector pair is rated 16 A (IEC) and is common on high-power servers and PDUs?",
     "o": [
       "C13 and C14",
@@ -114,14 +126,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "C13/C14 are rated 10 A and C19/C20 are rated 16 A under IEC. North American C19/C20 cordsets are often rated 20 A. The two pairs are keyed differently and do not mate.",
+    "e": "Under IEC, C13/C14 are rated 10 A and C19/C20 16 A. North American (UL) ratings are higher: 15 A for C13 and 20 A for C19. The two pairs are keyed differently and do not mate.",
     "w": [
-      "C13 and C14 are 10 A.",
+      "C13 and C14 are rated 10 A under IEC, 15 A in North America.",
       "",
       "C7 and C8 are small figure-8 connectors for low power.",
       "C5 and C6 are small cloverleaf connectors for low power."
     ],
-    "s": "https://kb.netapp.com/on-prem/ontap/OHW/OHW-KBs/What_are_AC_power_cables_and_common_IEC_60320_connector_types",
+    "s": "https://www.interpower.com/ic/designers/in-depth-product-line-information/More-Information-on-IEC-60320-C13-Connectors.html",
     "from": [
       "technician-prep:rk-06"
     ]
@@ -135,6 +147,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "A server has two power supplies on A and B feeds. Both supplies need replacing. What does the Lenovo procedure say?",
     "o": [
       "Pull both, then install both new ones",
@@ -166,6 +181,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "What is Cisco's rule before you connect a fiber connector?",
     "o": [
       "Blow on it",
@@ -197,6 +215,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "A link light is off and someone suggests looking into the optic to see if it is lit. What is the correct response?",
     "o": [
       "Look quickly with one eye",
@@ -228,6 +249,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "What should you never use to clean a fiber connector, according to the FOA?",
     "o": [
       "Lint-free wipes",
@@ -259,6 +283,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "A fiber connector has a green body. Another has a blue body. Can you mate them?",
     "o": [
       "Yes, colour does not matter",
@@ -290,6 +317,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "What is the standard reach of 10GBASE-SR on OM4 multimode fiber?",
     "o": [
       "33 m",
@@ -321,6 +351,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "TIA-606 labelling: where should a patch cable be labelled?",
     "o": [
       "Only at the switch end",
@@ -352,6 +385,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "A Cisco transceiver reading shows Rx power of -40.0 dBm. What does that most likely mean?",
     "o": [
       "Strong signal",
@@ -372,6 +408,74 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html",
     "from": [
       "technician-prep:rk-15"
+    ]
+  },
+  {
+    "id": "rk-16",
+    "t": "rack",
+    "topics": [
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "less"
+    },
+    "q": "A new 10GBASE-T copper link must run 90 m through the cable tray, plus patch cords. Which cable category supports 10 Gb/s over that whole channel?",
+    "o": [
+      "Cat6A",
+      "Cat6",
+      "Cat5e",
+      "Any category, if the patch cords are short"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A copper Ethernet channel is at most 100 m: a 90 m permanent link plus patch cords. Cat6A carries 10GBASE-T over the full 100 m. Cat6 carries it only about 55 m, and as little as 37 m in bundles with heavy alien crosstalk, so a 90 m run needs Cat6A.",
+    "w": [
+      "",
+      "Cat6 reaches only about 55 m at 10 Gb/s.",
+      "Cat5e is meant for 1 Gb/s, not 10GBASE-T over this distance.",
+      "The category of the permanent link limits the speed, whatever the patch cords are."
+    ],
+    "s": "https://www.panduit.com/content/dam/panduit/en/copper-systems/documents/coat9-sa-eng-extending-reach-copper-cabling-white-paper/extending-reach-copper-cabling-white-paper-coat9-sa-eng.pdf",
+    "from": [
+      "dc-it-2026-12-23:rk-16"
+    ]
+  },
+  {
+    "id": "rk-17",
+    "t": "rack",
+    "topics": [
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "less"
+    },
+    "q": "A 100G optic in a switch takes one connector that holds 12 fibers, instead of a pair of LC fibers. What is that connector?",
+    "o": [
+      "MPO, also sold as MTP",
+      "SC",
+      "RJ45",
+      "ST"
+    ],
+    "a": [
+      0
+    ],
+    "e": "MPO connectors hold 12 or 24 fibers in one connector. Parallel optics for 40G and 100G send and receive on several fibers at once, and trunk cables between patch panels use MPO too. Polarity matters: each transmit fiber has to reach a receive fiber at the other end. Inspect and clean MPO end faces like any other fiber.",
+    "w": [
+      "",
+      "SC is a single-fiber push-pull connector, larger than LC.",
+      "RJ45 is the copper Ethernet jack, not a fiber connector.",
+      "ST is an older single-fiber connector with a twist lock."
+    ],
+    "s": "https://www.thefoa.org/tech/ref/testing/test/test-MPO.html",
+    "from": [
+      "dc-it-2026-12-23:rk-17"
     ]
   }
 ]);

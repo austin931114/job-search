@@ -173,10 +173,10 @@ Outside the reports, a [VMware candidate][hn_vmware] was told that the business 
 
 ## How others prepared
 
-People who got the offer:
+People who got the offer, or passed the loop:
 
 - **Anduril, forward deployed.** Notes, mock interviews, and practice again and again.
-- **AWS, technical account manager.** They wrote 22 stories, [used 13 of them, and recorded more than 75 practice runs][amir].
+- **AWS, technical account manager, a loop they passed.** The post does not say if an offer followed. They wrote 22 stories, [used 13 of them, and recorded more than 75 practice runs][amir].
 - **IBM, an internship in customer success.** They came with specific stories, so the answers stayed concrete.
 - **Datadog, sales engineer.** A [software engineer][oscar] sent the panel an agenda with a made-up company, and gave each of the five people a role with its own worries.
 - **Databricks, forward deployed.** The [vague problem was the round that mattered most][c_dbx]: the people, the scope and the number to move, before any architecture.
@@ -197,10 +197,10 @@ No source says how many hours of preparation are enough. Treat every number abou
 
 | Employer | Rule |
 |---|---|
-| [Google][google] | Not allowed during interviews |
+| [Google][google] | Not allowed during interviews, says its hiring page. In May 2026 Google said that it would test Gemini in one round for some software engineers ([Entrepreneur][google_pilot]). Whether the test has started is not confirmed |
 | [Anthropic][anth_ai] | Not in live interviews and not in take-homes, unless they say so |
 | [Snowflake][snow_ai] | Not live, not in take-homes, and not for the answers on its application form |
-| Amazon, Palantir | Not allowed, say two prep guides ([Amazon][ac_aws], [Palantir][ac_pal]). I found no page by the employers themselves that settles it |
+| Amazon, Palantir | Not allowed, say two prep guides ([Amazon][ac_aws], [Palantir][ac_pal]). Palantir publishes no rule of its own. Since January 2026, [Amazon's][amz_ai] online coding test for software development engineers comes with an AI assistant, so ask what your own round allows |
 | [Datadog][dd_ai] | Not live, except in AI coding interviews that they announce. For a take-home, research and structure are fine. Hidden use can end the application |
 | [OpenAI][openai] | Depends on the interview |
 | [Stripe][ac_stripe], forward deployed | Allowed in the last coding round, says a prep guide |
@@ -214,7 +214,7 @@ You may also be interviewed by an AI. In a [survey by Greenhouse][gh_ai], which 
 
 ## Similar jobs
 
-- **Solutions architect.** At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At AWS and Google Cloud it is pre-sales too, with more design. Microsoft's [cloud solution architect](https://careers.microsoft.com/v2/global/en/locations/dc-metro.html) works mostly after the sale, so bring stories about getting people to use something. Amazon adds an online assessment and many questions on its Leadership Principles, and many teams there ask for a presentation or a written sample, says a [prep guide][ac_aws]. [One former architect][raj] says to build it around the customer's problem. A [former hiring manager there][exaws] says that a list of services fails. They want a few decisions, each with a reason from the customer's limits, such as cost or time.
+- **Solutions architect.** At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At AWS the account solutions architect advises the customer from the first meeting through production and after, so the job is before and after the sale, with more design ([AWS posting][aws_sa]). Google Cloud's version was not checked. Microsoft's [cloud solution architect](https://careers.microsoft.com/v2/global/en/locations/dc-metro.html) works mostly after the sale, so bring stories about getting people to use something. Amazon adds an online assessment and many questions on its Leadership Principles, and many teams there ask for a presentation or a written sample, says a [prep guide][ac_aws]. [One former architect][raj] says to build it around the customer's problem. A [former hiring manager there][exaws] says that a list of services fails. They want a few decisions, each with a reason from the customer's limits, such as cost or time.
 - **Technical account manager and customer success.** Numbers about the accounts you looked after (Cursor), a presentation made from customer data (PagerDuty), and questions about how you keep customers and measure success (eBay). ClickHouse adds live SQL. A customer success manager at [Amazon][amz_csm] works with the companies whose products Amazon.com sells, not with AWS customers.
 - **Implementation.** Few accounts of these interviews exist. The postings name kickoff, data mapping, training and going live, so the cases on the site practice those. [Agave][agave] prints a mock onboarding call.
 - **Deployment strategist.** It differs a lot between companies: a vague problem at Palantir, live SQL at Scale AI, a chain of prompts, each working on the last answer, and AI design at Distyl, a presentation and a live agent design at Sierra, a panel with work prepared at home at [Mistral][mistral].
@@ -299,3 +299,6 @@ The Bureau of Labor Statistics counts all sales engineers in the United States. 
 [amz_csm]: https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/customer-success-manager
 [agave]: https://www.ycombinator.com/companies/agave/jobs/CU8TDs5-customer-solutions-engineer
 [quota]: https://www.quotacrushersagency.com/post/sales-engineer-hiring-guide/
+[amz_ai]: https://www.aboutamazon.com/news/workplace/artificial-intelligence-resume-jobs-hiring-amazon
+[aws_sa]: https://www.amazon.jobs/en/jobs/10631479/solutions-architect-commercial-midmarket
+[google_pilot]: https://www.entrepreneur.com/business-news/google-is-testing-a-new-rule-transform-job-interviews

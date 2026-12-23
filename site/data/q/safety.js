@@ -1,5 +1,5 @@
 // Quiz questions, primary topic Safety and procedure. Original practice questions written from the source in s.
-// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// Fields: id, t (primary topic), topics, roles, imp (more, less or skip per role), q, x (exhibit), o (options), a (right option indexes), e (explanation),
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
@@ -408,6 +408,74 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2026.AnnualOutageAnalysis.pdf",
     "from": [
       "technician-prep:sf-12"
+    ]
+  },
+  {
+    "id": "sf-13",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "less"
+    },
+    "q": "You are about to replace a DIMM in a server. Does OSHA's lockout/tagout standard (1910.147) require you to put a lock on its power?",
+    "o": [
+      "Not if you unplug the cords and keep the plugs under your exclusive control while you work",
+      "Yes: every piece of electrical equipment needs a lock, even when it is unplugged",
+      "Only if the server has two power supplies",
+      "No, because the parts inside a server run on low voltage"
+    ],
+    "a": [
+      0
+    ],
+    "e": "OSHA 1910.147 does not cover work on cord-and-plug equipment when unplugging it controls the hazard and the plug stays under the exclusive control of the employee doing the work. So unplugging both cords and keeping them under your control is how a server is made safe. Lockout/tagout is for energy that cannot be controlled that way, such as hard-wired equipment, and only authorized employees apply the locks.",
+    "w": [
+      "",
+      "The standard itself leaves out cord-and-plug equipment when unplugging controls the hazard and the plug stays under the worker's exclusive control.",
+      "The number of power supplies does not decide it. With two supplies, both cords must come out, or the server is still live.",
+      "The power supplies take line voltage, and the rule is about controlling the energy source, not its voltage inside."
+    ],
+    "s": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+    "from": [
+      "dc-it-2026-12-23:sf-13"
+    ]
+  },
+  {
+    "id": "sf-14",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "less"
+    },
+    "q": "A failed SSD must be sanitized before it leaves the site, and it still accepts commands. Which method does NIST SP 800-88 Rev. 2 say does not work on it?",
+    "o": [
+      "Degaussing",
+      "The drive's own sanitize command",
+      "Cryptographic erase",
+      "Physical destruction, such as shredding"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Degaussing erases magnetic media with a strong magnetic field, so NIST counts it as purge only for magnetic drives. It does nothing to the flash memory in an SSD. For an SSD, purge uses the drive's own sanitize commands, such as a block erase or a cryptographic erase, and destroy means shredding, disintegrating or a similar method. Rev. 2 also says that multi-pass overwrites are not needed.",
+    "w": [
+      "",
+      "The drive's sanitize command is a purge method for SSDs.",
+      "Cryptographic erase is a purge method when the drive encrypts all its data and the key is destroyed.",
+      "Destroy works when it breaks the memory chips themselves, though it also ends the drive's life."
+    ],
+    "s": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf",
+    "from": [
+      "dc-it-2026-12-23:sf-14"
     ]
   }
 ]);

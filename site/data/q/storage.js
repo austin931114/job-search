@@ -1,5 +1,5 @@
 // Quiz questions, primary topic Drives and RAID. Original practice questions written from the source in s.
-// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// Fields: id, t (primary topic), topics, roles, imp (more, less or skip per role), q, x (exhibit), o (options), a (right option indexes), e (explanation),
 // w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {
@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "What is the minimum number of drives for RAID 5, and how many drive failures can it survive?",
     "o": [
       "2 drives, survives 1",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "Which RAID level survives any two drive failures at once?",
     "o": [
       "RAID 0",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "Eight 4 TB drives are in RAID 10. About how much usable capacity is there?",
     "o": [
       "32 TB",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "A RAID 5 array is degraded with one failed drive, which shows a fault LED in bay 3. A remote engineer asks you to pull bay 4. What do you do?",
     "o": [
       "Pull bay 4 as asked",
@@ -135,6 +147,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "With Linux software RAID, what is the order to replace a failed member `/dev/sdc` in `/dev/md0`?",
     "o": [
       "`--add` the new disk, then `--fail` the old one",
@@ -166,6 +181,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "skip"
+    },
     "q": "`mdadm --detail --test /dev/md0` returns exit status 1. What does that mean?",
     "o": [
       "The array is fine",
@@ -197,6 +215,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "`smartctl -H /dev/sda` reports the overall health status as failing. What does the smartctl man page say this means?",
     "o": [
       "The drive is healthy",
@@ -228,6 +249,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "skip"
+    },
     "q": "In `smartctl -A` output, SMART attribute 197 is rising on a hard drive. What is it?",
     "o": [
       "Power-on hours",
@@ -259,6 +283,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "With a Broadcom MegaRAID controller, which StorCLI action helps you find the physical drive to replace?",
     "o": [
       "`/c0/e252/s3 start locate`",
@@ -290,6 +317,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "Before you remove a hot-swap drive from a Lenovo SR650 V3, what does the procedure tell you to do with data?",
     "o": [
       "Nothing",
@@ -321,6 +351,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "skip"
+    },
     "q": "On a Supermicro SYS-822GA-NGR3, a drive carrier LED is red and blinks once a second. What does the system manual say it means?",
     "o": [
       "Drive failure",
@@ -352,6 +385,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "Which file shows the state of Linux software RAID arrays, including a running resync or recovery?",
     "o": [
       "`/etc/fstab`",
@@ -372,6 +408,74 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://man.archlinux.org/man/mdadm.8.en",
     "from": [
       "technician-prep:st-12"
+    ]
+  },
+  {
+    "id": "st-13",
+    "t": "storage",
+    "topics": [
+      "storage"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "less"
+    },
+    "q": "A server's RAID controller is a SAS controller. The spare on the shelf is a SATA drive of the right size. Can the controller run it?",
+    "o": [
+      "Yes: a SAS controller accepts SATA drives, but check that the array allows mixing them",
+      "No: SAS controllers accept only SAS drives",
+      "Only after the server is rebooted into its setup screen",
+      "Only NVMe drives work with SAS controllers"
+    ],
+    "a": [
+      0
+    ],
+    "e": "SAS controllers accept SATA drives, but a SATA controller cannot run SAS drives. Whether one array may mix SAS and SATA members is set by the controller and the vendor, and CompTIA Server+ lists mismatched drives as a cause of storage problems. So a replacement should normally match the failed drive's interface, size and speed.",
+    "w": [
+      "",
+      "SAS controllers are built to accept SATA drives as well.",
+      "The controller finds a hot-swap drive without a reboot, and a reboot while the array is degraded adds risk.",
+      "NVMe drives normally connect over PCIe, not through a SAS controller."
+    ],
+    "s": "https://www.seagate.com/support/kb/connecting-sata-drive-to-sas-controller-006170en/",
+    "from": [
+      "dc-it-2026-12-23:st-13"
+    ]
+  },
+  {
+    "id": "st-14",
+    "t": "storage",
+    "topics": [
+      "storage"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "A RAID 5 array of six drives is rebuilding onto a new drive after one failure. Before the rebuild finishes, a second drive fails. What happens?",
+    "o": [
+      "The array fails, and its data must come from a backup",
+      "Nothing: RAID 5 survives two failures",
+      "The rebuild starts again from the beginning and completes",
+      "The array turns itself into RAID 6"
+    ],
+    "a": [
+      0
+    ],
+    "e": "RAID 5 keeps one drive's worth of parity, so it survives one failure. Until the rebuild reaches 100%, the array has no redundancy left, and a second failure loses it. That is why a degraded RAID 5 is handled with care: no reboots, no wrong pulls, and a rebuild that starts as soon as possible. RAID 6 would have survived, because it keeps two sets of parity. And because RAID is not a backup, the data has to come from one.",
+    "w": [
+      "",
+      "RAID 5 survives one failure. RAID 6 survives two.",
+      "With two members missing, the parity cannot recreate the data, so there is nothing to rebuild from.",
+      "A controller does not change the RAID level of an array by itself."
+    ],
+    "s": "https://www.redhat.com/sysadmin/raid-intro",
+    "from": [
+      "dc-it-2026-12-23:st-14"
     ]
   }
 ]);

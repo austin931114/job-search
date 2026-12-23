@@ -40,7 +40,7 @@
             [
               "DirectQuery",
               "Very large or near-live data",
-              "Depends on the source's speed; 1 million rows and 225 seconds per query [[pbi-refresh]]"
+              "Depends on the source's speed. A query can return at most 1 million rows, and the service stops a query after 4 minutes [[pbi-dq]]"
             ],
             ["Direct Lake", "Large tables in Microsoft Fabric", "Needs Fabric capacity [[pbi-lake]]"]
           ] },
@@ -257,7 +257,7 @@
       q: "What is LookML?",
       a: "LookML is how you describe your data to Looker, in code. A view maps to a table and lists its dimensions, which you group by, and its measures, which are the totals. An Explore says which views can be joined and how. A business user picks fields, and Looker writes the SQL. So the definition of revenue lives in one file, under version control, and every dashboard uses it. The two things I check first are the primary key on each view and the relationship on each join. If one session has many fee lines, that join is one to many. Looker needs both settings to avoid counting energy twice. If the relationship is wrong, totals can be wrong with no error. If the key has repeats, Looker checks it when it adds up after a join, and shows an error. For heavy queries I would build the table in dbt, or use a persistent derived table.",
       basis: "know",
-      s: "lk-what lk-terms lk-sym lk-pk lk-derived",
+      s: "lk-what lk-terms lk-sym lk-pk lk-pkerror lk-derived",
       deep: [
         "**Defaults:** `relationship` is `many_to_one`. [[lk-rel]] Join type is `left_outer`. [[lk-type]] Leaving the default on a one-to-many join is an easy mistake.",
         "**Symmetric aggregates need a primary key on both sides** of the join. [[lk-pk]] For a key made of several columns, make one dimension that joins them together. [[lk-pk]] In Looker's own example, the right total is 124.84 and a plain sum after the join gives 223.44. [[lk-sym]]",

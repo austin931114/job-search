@@ -43,7 +43,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "One table that holds rows of different sizes, such as days and months.",
     "more": "Anyone who adds up the column counts the same sales twice, and nothing looks wrong.",
-    "ex": "Snowflake shows a table with daily and monthly rows. The assistant's totals came out exactly 2.00 times too high.",
+    "ex": "Snowflake shows a table with daily and monthly rows. Two of the assistant's totals came out exactly 2.00 times too high.",
     "vs": "A repeated row is the same thing twice. Mixed grain is the same money at two levels.",
     "test": "Exactly double is the sign. Split the table in two, or add a column that names the level.",
     "see": [

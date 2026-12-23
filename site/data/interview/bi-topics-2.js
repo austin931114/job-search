@@ -79,7 +79,7 @@
         "**`dbt build`** runs tests along with models, in order. If a test fails, everything downstream is skipped. [[dbt-build]]",
         "**`dbt retry`** restarts from the point of failure. It does nothing if the last run succeeded or if no model ran. [[dbt-retry]]",
         "**Python models** can only be tables or incremental. [[dbt-mat]]",
-        "**Versions.** dbt v2.0 came out on September 14, 2026. [[dbt-versions]] The certification guide still covers dbt Core 1.11. [[dbt-exam]] Say which version you have used."
+        "**Versions.** dbt v2.0 came out on September 14, 2026. [[dbt-versions]] The certification exam page lists dbt 1.11 as its supported version, and its newest study guide file is labeled 1.12, so the exam still tests dbt v1. [[dbt-exam dbt-exam-guide]] Say which version you have used."
       ] },
     { id: "dbttests", group: "dbt", imp: "more", title: "dbt tests, unit tests and contracts",
       why: "The tag is for analytics engineer titles. BI titles rarely ask for dbt. Eight of the ten published rubrics grade tests or data checks (our count). Tests are one of seven areas on dbt's exam, and contracts are part of another. [[dbt-exam]] One published rubric counts it against you when tests pass only because they check nothing.",
