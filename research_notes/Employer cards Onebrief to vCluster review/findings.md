@@ -105,7 +105,7 @@ What this is: a second check of the 43 interview cards (42 employers; Vultr has 
 
 ## Study lists
 
-- Every subject id in the 43 cards and in the index exists in `site/data/subjects.js` (225 subjects and 46 sheet ids): no problems.
+- Every subject id in the 43 cards and in the index exists in `site/data/subjects.js` (225 subjects and 46 sheet ids): no problems. Re-checked at 18:15, after other sessions had added subjects (239 by then): still no problems.
 - More important comes before Less important in every card, and every Can skip gives a reason.
 - A sample of subject pages, including subjects added on 2026-12-23 (industry primers, online tests and hiring), opened on the study site with a scratch answers file, with no console errors.
 - `site/data/` was not changed, as the task said. Another session refreshed the site's card copies at 17:50; since then the Recidiviz and UserGems cards changed, so their copies in `site/data/card/` are out of date. `node tools/card-digest.js --check` says so, and `node tools/card-digest.js` writes them again.
