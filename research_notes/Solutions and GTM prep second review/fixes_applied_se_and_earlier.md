@@ -34,7 +34,7 @@ Places are given by topic and field, because the other sessions kept adding line
 | RE-20 | coverage_fde_implementation.md, ProServe takeaway, phone screen line | count note | Not edited. |
 | RE-21 | coverage_fde_implementation.md, ProServe takeaway, coding line | count note | Not edited. |
 | RE-22 | coverage_fde_implementation.md, ProServe table, row Some coding | count note | Not edited. |
-| RE-23 | se-topics-2.js, enablement, what | applied | As written. A later step may add to this text. The note added at 13:11 (enablement, more, item 3, on Copilot Studio) was not touched. |
+| RE-23 | se-topics-2.js, enablement, what | applied | As written. A later step may add to this text. |
 | RE-24 | se-topics-2.js, enablement, more, item 1 | no change | |
 | RE-25 | se-topics-2.js, enablement, more, item 3 | no change | |
 | RE-26 | se-topics-1.js, pilot, why | applied | |
@@ -85,15 +85,15 @@ Places are given by topic and field, because the other sessions kept adding line
 - Old: `Mistral has a talk of 45 minutes on business sense for both kinds of job. [[mistral tally]]`
 - New: `Mistral has a talk of 45 minutes on business sense in its solution architect postings. [[tally]]`
 
-The key mistral was dropped from this sentence, because that source is an AI deployment strategist posting, which cannot back a claim about solution architect postings. The key tally stays: research/31 and its table `steps.tsv` list Mistral's 3 Solution Architect postings with the 45-minute talk. mistral is still cited in three other places (the loopse table, manager, what, and the strategist table), so no source became unused. The side note itself is not in `earlier_fixes_check.md` as it is saved on this computer: its text and its git history were searched. It was applied as the task described it.
+The key mistral was dropped from this sentence, because that source is an AI deployment strategist posting, which cannot back a claim about solution architect postings. The key tally stays: research/31 and its table `steps.tsv` list Mistral's 3 Solution Architect postings with the 45-minute talk. mistral is still cited in three other places (a row of the loopse table, the what field of manager, and a row of the strategist table), so no source became unused. The side note is not in either review note, or anywhere else in this folder, as saved on this computer (the git history of `earlier_fixes_check.md` was searched too). It was applied as the task described it.
 
 ## 2. Conflicts settled
 
 - **RE fixes and RF fixes on the same text.** None. No RF fix touches a text that an RE fix changes, so no two texts had to be merged.
 - **RF-8 against V-132.** The second review of the guide calls the Amazon sentence in aicoding Correct (V-132). The review of the earlier fixes calls it Partly right (B-18) and wrote RF-8, because the article gives no start date. No RE entry touches the sentence, so RF-8 was applied. Its new text, that Amazon said in January 2026 that its technical assessments for software development engineers now let candidates work with an AI assistant, also matches how V-132 reads the same article (published 2026-01-22). The title of the source amz_ai was left as it is: it gives the article's month, not a start date.
-- **The side note against B-85 and V-121.** As the task gives it, the side note says that only Mistral's Solution Architect postings print the 45-minute talk. B-85 (in the same note) and V-121 say that 21 or 22 of Mistral's 24 AI deployment strategist postings print it too, and `steps.tsv` files those postings under forward deployed jobs. The new sentence names the solution architect postings without saying "only", so it is true either way, and it does not contradict the Mistral row of the strategist table, which RE-41 changed.
+- **The side note against B-85 and V-121.** As the task gives it, the side note says that Mistral's forward deployed postings print no steps, and that only its Solution Architect postings print the 45-minute talk. B-85 (in `earlier_fixes_check.md`) and V-121 say that 22 of Mistral's 24 AI deployment strategist postings print their steps, and B-85 counts 21 of them with the 45-minute business talk; `steps.tsv` files those postings under forward deployed jobs. The new sentence names the solution architect postings without saying "only", so it is true either way, and it does not contradict the Mistral row of the strategist table, which RE-41 changed.
 - **RE-9 and RE-47.** RE-9 reports what the Blind reply says: an AWS partner architect works with an account manager. RE-47 says who owns the business side at AWS, from AWS postings: a partner development manager. The review's own note on RE-47 names both, so both texts were kept as written.
-- **RE-12 and RE-18 on the loop.** RE-18 now says only that 4 of the 9 reports describe the loop, because one of them gives the loop in hours, not in interviews. The loop row, as RE-12 wrote it, still pairs "4 or 5 interviews of about an hour" with "4 of 9 reports". The reviewers wrote that cell themselves, so it was left as written. A later review may want to look at it.
+- **RE-12 and RE-18 on the loop.** RE-18 now says that 4 of the 9 reports describe the loop, not that 4 had a loop of 4 or 5 interviews, because one of them (R1) gives the loop in hours. RE-12's new cell already says that one candidate was told 5 to 7 hours in all, so the loop row (third cell "4 of 9 reports") and the why field agree, and both stand as written.
 - **Model answers.** No fix changes a model answer (field a). After the fixes, all 75 model answers in the guide have 75 to 225 words. The six that the review counted keep their counts, without [[keys]]: junior 191, partner 168, integration 203, delivery 194, enablement 176, leaveout 158.
 - **Unused sources.** No fix removed the last citation of a source. `check-data.js` names none of the keys that these fixes touch as unused, and ashby_jobs is cited once.
 
@@ -122,7 +122,7 @@ The key mistral was dropped from this sentence, because that source is an AI dep
 
 ### Found in files I do not own (not edited)
 
-Line numbers as of 14:20 on 2026-12-23; other sessions are still editing some of these files.
+Line numbers as of the last search on 2026-12-23; other sessions are still editing some of these files.
 
 Named by the reviewers:
 

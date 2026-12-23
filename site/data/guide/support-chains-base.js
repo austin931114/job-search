@@ -18,7 +18,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <div class="callout">
           <span class="label">In one minute</span>
           <ul>
-            <li>A route table takes the most specific route that matches: a /24 wins over a /16. For addresses inside the VPC's own range, the local route always wins.</li>
+            <li>A route table takes the most specific route that matches: a /24 wins over a /16. For addresses inside the VPC's own range, the local route is used, unless a route for a whole subnet's range sends them to a NAT gateway, a network interface or a Gateway Load Balancer endpoint for inspection, or the local route's target was replaced.</li>
             <li>A security group is stateful: when it lets a request in, the reply may go out. A network ACL is stateless: the reply needs its own rule, for ports 1024 to 65535.</li>
             <li>In a flow log, ACCEPT on the request and REJECT on the reply points at the network ACL.</li>
             <li>A private subnet reaches the internet through a NAT gateway. The NAT gateway itself sits in a public subnet, which has a route to an internet gateway.</li>
@@ -35,7 +35,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
           <p><b>One subnet sends traffic for the office the wrong way. How does a VPC decide where a packet goes?</b></p>
-          <p>Every subnet uses one route table. If nobody linked a table to the subnet, it uses the VPC's main route table. For each packet, AWS looks at the destination address and takes the most specific route that matches it, the one with the longest prefix. So a route for 10.20.5.0/24 wins over a route for 10.20.0.0/16, and both win over 0.0.0.0/0, which matches every address. Addresses inside the VPC's own range always follow the local route. Only when two routes have exactly the same prefix does the kind of route matter: a static route, which a person or a tool added, wins over a propagated route, which was learned from a VPN or Direct Connect. So I first find the table that this subnet really uses, and then I read it with the destination address in mind.</p>
+          <p>Every subnet uses one route table. If nobody linked a table to the subnet, it uses the VPC's main route table. For each packet, AWS looks at the destination address and takes the most specific route that matches it, the one with the longest prefix. So a route for 10.20.5.0/24 wins over a route for 10.20.0.0/16, and both win over 0.0.0.0/0, which matches every address. Addresses inside the VPC's own range follow the local route, unless a route for a whole subnet's range sends them through an inspection appliance, or the local route's target was replaced. Only when two routes have exactly the same prefix does the kind of route matter: a static route, which a person or a tool added, wins over a propagated route, which was learned from a VPN or Direct Connect. So I first find the table that this subnet really uses, and then I read it with the destination address in mind.</p>
         </div>
         <details class="model"><summary>Follow-up 1: "Two routes match: 10.20.0.0/16 to a peering connection, and 10.20.5.0/24 to the virtual private gateway. Where does a packet for 10.20.5.10 go, and how do you check it?"</summary>
           <p>It goes to the virtual private gateway, because /24 is a longer prefix than /16. The length of the prefix decides first. The kind of route only breaks a tie. To see the table that the subnet really uses, I ask for it by the subnet's ID. If the answer is empty, the subnet has no table of its own, and it uses the main route table.</p>
@@ -157,7 +157,7 @@ $ tracepath -n example.com | tail -1
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0">VPC endpoints, and the bucket policy that locks everyone out <span class="tier tier-less">Less important</span></h3>
+        <h3 style="margin-top:0">VPC endpoints, and the bucket policy that locks everyone out <span class="tier tier-more">More important</span></h3>
         <p class="small muted"><b>Less important.</b> No counted report names VPC endpoints. They come up in the deployment area whenever private instances use S3, and AWS warns about the lock-out in this chain.</p>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
@@ -492,7 +492,7 @@ fl-0abc123   ALL   cloud-watch-logs</pre>
         <div class="callout">
           <span class="label">In one minute</span>
           <ul>
-            <li>Read the two status checks first. A failed system check is the AWS host: a stop and start moves the instance. A failed instance check is inside your instance: you fix it.</li>
+            <li>Read the status checks first. Three run on every instance. A failed system check is the AWS host: a stop and start moves the instance. A failed instance check is inside your instance: you fix it. A failed attached EBS check (StatusCheckFailed_AttachedEBS, on Nitro instances) means a volume can't complete I/O.</li>
             <li>Get the system log and the screenshot before you change anything. They show the boot messages even when SSH never starts.</li>
             <li>The serial console works without any network, but only on Nitro instances, after an admin allowed it, and with a user that has a password.</li>
             <li>With no way in, stop the instance, attach its root volume to a helper instance in the same Availability Zone, fix the file, and put the volume back under the same device name.</li>

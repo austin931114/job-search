@@ -19,12 +19,12 @@
 - The one exercise to practice [inferred from JD]: "Authorizations started failing on one gateway this morning." Pull the transaction's transcript (Spreedly's readable record of the exchange with the gateway), read the gateway response and Spreedly's mapped error code, check test versus production; then "the transcript shows a timeout, whose side is it?", "the gateway never got the request", and "what do you tell the merchant?" ([9]).
 - Know the pitch, because "What do you know about Spreedly?" was asked in 2024 and 2025 ([19]) [candidate reports only]: an open payments platform with a vault, 140+ gateways, Composer 2.0 routing rules and Checkout SDKs; on average 7.9% of failed transactions succeed at once when retried on a second gateway (as of 2026-12-23; [1], [6]).
 - Biggest gaps: payments, Ruby on Rails and mobile SDKs. Answer: "Not in a payments job yet. I have learned the card lifecycle, tokens and 3DS, and I debug from the request, the response and the logs. I read Python stack traces daily, and a Rails trace reads the same way: find the first frame in the app's own code."
-- Location and authorization: the posting says "Remote, United States"; Spreedly does not sponsor and does not support remote staff living in New York, neither of which affects you; finalists pass a background and reference check (as of 2026-12-23; [1], [2]).
+- Location and authorization: the posting says "Remote, United States"; Spreedly does not sponsor visas and does not support remote staff living in New York; finalists pass a background and reference check (as of 2026-12-23; [1], [2]).
 - Why Spreedly: the support team is tiered (Tier 1 round the clock, Tier 2 deeper investigations), and this seat adds engineering depth and lays groundwork for a possible Tier 3 (as of 2026-12-23; [1], [3]). A chance to shape that tier.
 
 ## Interview steps, in order (More important)
 
-Typical: about 2 weeks (July 2025, Durham) [candidate reports only; [19]]; two 2023 reports say it can drag for weeks ([19]). Search summaries tie the 2025 step lists to different reviews, so treat the mapping as loose ([19]).
+Typical: about 2 weeks (July 2025, Durham; [19]) [candidate reports only]; two 2023 reports say it can drag for weeks ([19]). Search summaries tie the 2025 step lists to different reviews, so treat the mapping as loose ([19]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|

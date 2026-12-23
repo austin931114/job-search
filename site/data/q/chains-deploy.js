@@ -115,22 +115,22 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "less"
     },
-    "q": "A root CloudFormation stack is in UPDATE_ROLLBACK_FAILED. The resource that cannot roll back is a queue with the logical ID Queue, inside a nested stack whose logical ID in the root template is Messaging. Which command is right?",
+    "q": "A root CloudFormation stack is in UPDATE_ROLLBACK_FAILED. The resource that cannot roll back is a queue with the logical ID Queue, inside a nested stack. The root template gives that nested stack the logical ID Messaging, and its stack ID shows its own name, Root-Messaging-1A2B3C4D5E6F. Which command is right?",
     "o": [
-      "continue-update-rollback on the root stack, with --resources-to-skip Messaging.Queue",
+      "continue-update-rollback on the root stack, with --resources-to-skip Root-Messaging-1A2B3C4D5E6F.Queue",
       "continue-update-rollback on the nested stack's own name, with --resources-to-skip Queue",
-      "Create a change set on the root stack that fixes the queue.",
+      "continue-update-rollback on the root stack, with --resources-to-skip Messaging.Queue",
       "continue-update-rollback on the root stack, with --resources-to-skip Queue"
     ],
     "a": [
       0
     ],
-    "e": "Run it on the root stack. A resource inside a nested stack is named NestedStackName.ResourceLogicalID, where NestedStackName is the logical ID of the nested stack resource in the parent template.",
+    "e": "Run it on the root stack. A resource inside a nested stack is named NestedStackName.ResourceLogicalID, where NestedStackName is the nested stack's own name from its stack ID or ARN, not the logical ID that the parent template gives it.",
     "w": [
       "",
       "The docs say not to give the name of a nested stack; run the command on the root.",
-      "A stack in UPDATE_ROLLBACK_FAILED cannot take an update or a change set.",
-      "A resource in a nested stack must be prefixed with the nested stack's logical ID."
+      "Messaging is the logical ID in the root template. The prefix must be the nested stack's own name, from its stack ID or ARN.",
+      "A resource in a nested stack must be prefixed with the nested stack's own name, from its stack ID or ARN."
     ],
     "s": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ContinueUpdateRollback.html",
     "from": [

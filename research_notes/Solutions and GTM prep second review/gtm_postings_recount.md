@@ -126,7 +126,7 @@ Y means the posting's text names the item under the definitions in 1.4, after th
 | 4 | Mento | GTM Engineer | https://jobs.ashbyhq.com/mento/e62d2e80-53cd-448f-bfda-d7b28d48e41d | N | Y | Y | Y | N | Y | Y | N | N | Y | Y | N |
 | 5 | Relace | GTM Engineer | https://www.ycombinator.com/companies/relace/jobs/9cATbuj-gtm-engineer | N | Y | Y | N | Y | Y | N | N | N | N | N | N |
 | 6 | Pump.co | GTM Engineer | https://www.ycombinator.com/companies/pump-co/jobs/iU84mqZ-gtm-engineer | Y | Y | Y | Y | Y | Y | N | Y | Y | Y | Y | N |
-| 7 | HUD | GTM Engineer Intern (Summer 2027) | https://www.ycombinator.com/companies/hud/jobs/CKb9GL5-gtm-engineer-intern-summer-2027 | Y | N | N | N | N | Y | N | Y | N | Y | Y | N |
+| 7 | HUD | GTM Engineer Intern (Summer 2027) | https://www.ycombinator.com/companies/hud/jobs/CKb9GL5-gtm-engineer-intern-summer-2027 | Y | N | N | N | N | Y | N | Y | N | Y | N | N |
 | 8 | HUD | GTM Engineer | https://www.ycombinator.com/companies/hud/jobs/S4iMOoe-gtm-engineer | Y | Y | N | Y | Y | N | N | N | Y | N | Y | Y: 2 technical interviews, work trial (5 days, pay not stated) |
 | 9 | Bluejay | GTM Engineer | https://www.ycombinator.com/companies/bluejay/jobs/bJ6qvpe-gtm-engineer | Y | Y | Y | Y | Y | Y | N | Y | N | N | Y | Y: CEO call, paid take-home, review with live jam, team, references |
 | 10 | RamAIn | Founding GTM Engineer | https://www.ycombinator.com/companies/ramain/jobs/hqvmyKN-founding-gtm-engineer | Y | Y | Y | Y | Y | Y | Y | Y | Y | N | Y | N |
@@ -136,12 +136,12 @@ Y means the posting's text names the item under the definitions in 1.4, after th
 | 14 | Drata | GTM Engineer | https://jobs.ashbyhq.com/drata/21436d34-e51b-41e4-b249-e6491465e34e | Y | Y | Y | Y | N | N | N | Y | N | Y | Y | N |
 | 15 | Lumos | GTM Engineer | https://jobs.ashbyhq.com/lumos/c45521e0-5007-46be-af9d-81f94b5a2334 | Y | N | Y | Y | Y | N | N | Y | Y | Y | Y | N |
 | 16 | Wafer | GTM Engineer | https://jobs.ashbyhq.com/wafer/2c4cc400-f85c-435a-8904-b981c6f5ed56 | N | Y | Y | N | Y | N | N | N | Y | N | Y | N |
-| 17 | Edra | GTM Engineer | https://jobs.ashbyhq.com/edra/a85223f1-dd24-426c-be18-4073d3f9337d | Y | Y | Y | N | N | Y | Y | N | N | N | Y | N |
+| 17 | Edra | GTM Engineer | https://jobs.ashbyhq.com/edra/a85223f1-dd24-426c-be18-4073d3f9337d | Y | Y | Y | N | N | Y | Y | N | N | N | N | N |
 | 18 | Fireworks AI | GTM Engineer | https://jobs.ashbyhq.com/fireworks/01166f87-1b1f-4e2e-8b7d-be6708566434 | Y | N | Y | N | N | Y | N | Y | N | Y | Y | N |
 | 19 | Fireworks AI | GTM Engineer, Marketing & SDR | https://jobs.ashbyhq.com/fireworks/04e5e023-d9cc-4785-b410-7364d4f4fe15 | Y | Y | Y | Y | Y | Y | N | Y | N | Y | N | N |
 | 20 | Echelon | GTM Engineer | https://jobs.ashbyhq.com/echelon/ea75f54e-8346-4b7f-93e2-3a6200ffb6f5 | Y | Y | Y | N | N | Y | Y | Y | Y | Y | Y | N |
 | 21 | EasyLlama | GTM Engineer | https://jobs.ashbyhq.com/easyllama.com/8d0f6ffe-9e20-493f-a8fe-d0453a9d3ba5 | Y | Y | N | Y | Y | Y | N | Y | Y | Y | Y | N |
-| 22 | AgentPhone | Founding GTM Engineer | https://www.ycombinator.com/companies/agentphone/jobs/u7rMAaC-founding-gtm-engineer | N | Y | N | N | N | Y | N | N | N | N | Y | N |
+| 22 | AgentPhone | Founding GTM Engineer | https://www.ycombinator.com/companies/agentphone/jobs/u7rMAaC-founding-gtm-engineer | N | Y | N | N | N | Y | N | N | N | N | N | N |
 | 23 | Rovi Health | Founding GTM Engineer | https://www.ycombinator.com/companies/rovi-health/jobs/8xkizlu-founding-gtm-engineer | N | N | N | N | N | N | N | N | N | N | N | N |
 | 24 | Legion Health | Go-to-Market (GTM) Engineer (backed by Y Combinator, $5M+ ARR, $23M+ raised) | https://www.ycombinator.com/companies/legion-health/jobs/KPlIlQz-go-to-market-gtm-engineer-backed-by-y-combinator-5m-arr-23m-raised | Y | Y | Y | Y | Y | Y | N | Y | Y | Y | Y | Y: founder interview, systems deep dive, references |
 | 25 | Enumerate | GTM Engineer | https://job-boards.greenhouse.io/enumerate/jobs/4546478009 | Y | Y | Y | Y | Y | N | N | Y | Y | Y | Y | N |
@@ -150,7 +150,7 @@ Y means the posting's text names the item under the definitions in 1.4, after th
 | 28 | LeanScale | GTM Engineer | https://jobs.ashbyhq.com/leanscale/347ca32c-272a-4bfe-b67a-ed517ee2cd6a | Y | N | N | N | N | N | N | N | N | Y | N | N |
 | 29 | Reason | GTM Engineer | https://www.ycombinator.com/companies/reason/jobs/Sd6rTgj-gtm-engineer | N | N | N | N | Y | N | N | N | Y | N | Y | Y: founder call, live sprint (45 min), paid work trial (1 to 3 days) |
 | 30 | Trellis AI | GTM Engineer | https://www.ycombinator.com/companies/trellis-ai/jobs/8fi0h9j-gtm-engineer | Y | Y | Y | N | Y | Y | N | Y | Y | Y | Y | N |
-| | Total Y | | | 20 | 22 | 22 | 17 | 18 | 17 | 5 | 14 | 15 | 18 | 25 | 5 |
+| | Total Y | | | 20 | 22 | 22 | 17 | 18 | 17 | 5 | 14 | 15 | 18 | 22 | 5 |
 
 ## 3. Counts and shares, next to the site's numbers
 

@@ -48,7 +48,7 @@ window.GUIDE = (window.GUIDE || []).concat([
 | stats count_distinct(@requestId) by bin(30m)</pre>
         </details>
         <details class="model"><summary>Follow-up 3: "The failures happen only on cold starts. What is the layer below?"</summary>
-          <p>The init phase, the code that runs outside the handler when a new environment starts. Init is limited to 10 seconds. If it takes longer, Lambda tries init again at the first call, inside the function's own timeout. Look for INIT_REPORT lines with a timeout status, and for the error "Function times out during Init phase (Sandbox.Timedout)". Usual causes: a large package, loading a big file at import, or a slow network call during init.</p>
+          <p>The init phase, the code that runs outside the handler when a new environment starts. Init is limited to 10 seconds. If it takes longer, Lambda tries init again at the first call, inside the function's own timeout. Look for INIT_REPORT lines with a timeout status. The caller gets "Task timed out after N seconds"; the Lambda troubleshooting guide lists this case as "Function times out during Init phase (Sandbox.Timedout)". Usual causes: a large package, loading a big file at import, or a slow network call during init.</p>
           <pre class="exhibit">INIT_REPORT Init Duration: ... ms Phase: init Status: timeout</pre>
         </details>
         <p class="small"><b>Key terms:</b> <b>execution environment</b> (the small isolated machine where one copy of the function runs, one call at a time), <b>cold start</b> (a call that must first create a new environment and run the init code), <b>REPORT line</b> (the summary line Lambda writes at the end of each call), <b>Logs Insights</b> (the CloudWatch tool that runs queries over many log streams), <b>init phase</b> (the start-up work before the first call in an environment).</p>
@@ -141,7 +141,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       </div>
 
       <div class="card">
-        <h3>Cold starts: what are your options? <span class="tier tier-less">Less important</span></h3>
+        <h3>Cold starts: what are your options? <span class="tier tier-more">More important</span></h3>
         <div class="callout">
           <span class="label">Say it in 60 seconds</span>
           <p><b>"Cold starts make the first calls slow. What can a customer do?"</b></p>
