@@ -417,32 +417,32 @@
       imp: "less",
       title: "CoderPad: timed Screen tests and live pads",
       terms: ["hidden-test-case"],
-      what: "CoderPad has two products. Screen is a timed test with questions set per question. Interview is a live coding pad that you share with an interviewer. A Screen question that times out is submitted automatically and keeps its points, but the graders differ from the checks that you can run.",
+      what: "CoderPad has two products. Screen is a timed test with a time limit on each question. Interview is a live coding pad that you share with an interviewer. A Screen question that times out is submitted automatically and keeps its points, but the graders differ from the checks that you can run.",
       table: {
         head: ["Part", "What to know"],
         rows: [
-          ["Scoring", "Automatic submit at time-out. The graders are not the visible checks [[cp_screen]]"],
-          ["Proctoring", "Full screen with a 10-second grace period, question text that can't be copied, timers on multiple choice, and AI follow-up questions about your code. Webcam proctoring is in beta for Enterprise customers [[cp_cheat]]"],
-          ["Help allowed", "Stack Overflow and Google for programming help in Screen. AI Assist only where the employer turns it on [[cp_cand]]"],
+          ["Scoring", "Automatic submit at time-out. The graders are not the visible checks. Some employers add a Request retake button to the results email [[cp_screen]]"],
+          ["Proctoring", "Question text can't be copied, and multiple-choice questions are timed by default. If the employer turns them on: full screen with a 10-second grace period, and one follow-up question that ChatGPT asks about part of your code. Webcam proctoring only for Enterprise customers, on request [[cp_cheat]]"],
+          ["Help allowed", "Stack Overflow and Google for programming help in Screen, but nobody else may solve it [[cp_screen]]. AI Assist only where the employer turns it on [[cp_cand]]"],
           ["Live pads", "AI Assist in Ask, Edit and Plan modes, and every prompt is saved in the playback [[cp_ai]]"]
         ]
       },
-      why: "No employer in your tracker is known to use it. Meta's AI-enabled coding round runs on CoderPad, but Meta is not on your list. [[meta_hi]]",
+      why: "No employer in your tracker is known to use it. Meta's AI-enabled coding round runs on CoderPad, but Meta is not on your list. [[meta_hi cp_meta]]",
       breaks: [
-        "Leaving full screen for more than 10 seconds.",
-        "Switching languages on a question that has a database attached.",
+        "Leaving full screen for more than 10 seconds, when the test runs in full screen.",
+        "Switching languages on a question that has a database attached, which can cut off the database.",
         "A phone on the desk.",
         "The Dvorak keyboard layout, which it doesn't support."
       ],
       checks: [
         "Write your own edge-case tests, because the graders differ from the visible checks.",
         "Keep the code runnable at every moment, since time-out submits what is there.",
-        "Look up syntax freely where the guide allows it.",
-        "Be ready to explain every line for the AI follow-up questions.",
+        "Look up syntax freely where the guide allows it, and practice in CoderPad's free sandbox, which has no AI Assist. [[cp_prep]]",
+        "Be ready to explain any part of your code, in case the employer turned on the AI follow-up question.",
         "In a live pad with AI Assist on, say what you ask it and why you accept or reject the answer. The interviewer can replay it."
       ],
       q: "In a CoderPad Screen test, your function passes all the visible checks with 10 minutes left. What do you do with the time?",
-      a: "I don't stop, because the graders are not the same as the checks I can see. I write a few cases of my own: an empty input, one item, duplicates, the largest input that the task allows, and any special value it mentions, such as zero or a negative number. I run each one and compare the result with what I work out by hand. If one fails, I fix it and run all the visible checks again, so that I don't break them. I keep the code runnable at every step, because if time runs out CoderPad submits whatever is there. I stay in full screen the whole time. And I make sure that I can explain each line, since CoderPad can ask AI follow-up questions about my code after I submit.",
+      a: "I don't stop, because the graders are not the same as the checks I can see. I write a few cases of my own: an empty input, one item, duplicates, the largest input that the task allows, and any special value it mentions, such as zero or a negative number. I run each one and compare the result with what I work out by hand. If one fails, I fix it and run all the visible checks again, so that I don't break them. I keep the code runnable at every step, because if time runs out CoderPad submits whatever is there. If the test runs in full screen, I stay in it the whole time. And I make sure that I can explain each part of my code, since the employer can turn on a follow-up question that an AI asks about it.",
       basis: "know",
       s: "cp_screen cp_cheat"
     },
@@ -456,18 +456,18 @@
       table: {
         head: ["Part", "What to know"],
         rows: [
-          ["Classic", "45 to 60 minutes, 10 to 20 of introduction and 30 to 45 of coding. ChatGPT only for documentation lookups, and only if you tell the interviewer [[karat_faq]]"],
-          ["NextGen", "50 minutes in a project with several files, with Karat's built-in AI assistant only, in Python, Java, JavaScript, TypeScript or Ruby. A demo editor opens 48 hours ahead [[karat_nextgen]]"],
+          ["Classic", "45 to 60 minutes, at least half of it coding: 10 to 20 of introduction and 30 to 45 of coding. ChatGPT only for documentation lookups, never for an approach or a solution, and only if you tell the interviewer [[karat_faq karat_best]]"],
+          ["NextGen", "About an hour, with 50 minutes on a project with several files, Karat's built-in AI assistant only and no web search, in Python, Java, JavaScript, TypeScript or Ruby. A demo editor opens up to 48 hours ahead [[karat_nextgen]]"],
           ["Scoring", "Mainly progress through the parts. Optimal code comes second. A slight penalty when the interviewer has to point out an edge case [[karat_best]]"],
-          ["Integrity", "Recorded. Flags don't change the score or stop the interview [[karat_integrity]]"]
+          ["Integrity and a redo", "Recorded. Flags don't change the score or stop the interview, you are not told of them, and the employer decides [[karat_integrity]]. Where the employer offers a Redo, an email after the interview gives you 24 hours to ask for one, and both results go to the employer [[karat_redo]]"]
         ]
       },
       why: "Exiger's own recruiter posting names Karat for technical assessments, but not for which roles. [[exiger_job]] No other employer in your tracker is known to use it.",
       breaks: [
         "Spending ten minutes looking for a better approach before anything works.",
         "Saying \"done\" before checking edge cases.",
-        "A tablet, or a connection under 15 Mbps.",
-        "Using an outside AI tool in a NextGen interview."
+        "A tablet, or a slow connection.",
+        "Using an outside AI tool or a web search in a NextGen interview."
       ],
       checks: [
         "Get each part working quickly, because progress is the main score.",
@@ -493,11 +493,11 @@
         rows: [
           ["Time", "30 minutes to 2 hours, no pause [[cod_time]]"],
           ["Scoring", "Correctness and scalability tested separately after you finish. Code must compile [[cod_score]]"],
-          ["Integrity", "A similarity check against more than 12 million assessments, not for SQL. A second monitor blocks proctored tests. AI on or off per task [[cod_integrity]]"],
+          ["Integrity", "A similarity check against more than 12 million assessments, for coding tasks only: not SQL, project, bug-fix or multiple-choice tasks [[cod_integrity]]. A second display stops a proctored test from starting [[cod_setup]]. AI on or off per task [[cod_ai]]"],
           ["Libraries", "Standard libraries only [[cod_libs]]"]
         ]
       },
-      why: "Six threads name Codility for Microsoft software engineers, 2 problems in 80 to 110 minutes, but none for procurement, which is your Microsoft role [[ms_blind]]. Optum has 1 report.",
+      why: "Blind threads, most of them old, name Codility for Microsoft software engineers: the 2022 thread cited here describes 2 problems in 70 minutes, and others 2 to 4 problems in 60 to 140 minutes. None is for procurement, which is your Microsoft role [[ms_blind]]. Optum has 1 report.",
       breaks: [
         "Code that doesn't compile when time runs out.",
         "A second monitor during a proctored test.",
@@ -509,6 +509,7 @@
         "Design for large inputs, because scalability is tested on its own.",
         "Use the whole time. Time used doesn't count against you.",
         "Test corner cases yourself, because the correctness tests check them.",
+        "If the invitation asks for the Codility App (macOS or Windows), install it the day before [[cod_cand]]. For a proctored test, run the setup check first: the clock starts after it [[cod_setup]].",
         "Practice on the 30-minute demo test and its lessons. [[cod_demo cod_lessons]]"
       ],
       q: "Your Codility solution is correct but uses a loop inside a loop on a list that can hold 100,000 items. You have 25 minutes left. What do you do?",

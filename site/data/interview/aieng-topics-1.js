@@ -109,7 +109,8 @@
       more: [
         "Anthropic's guide warns that frameworks can hide the prompts and responses, which makes bugs harder to find, and suggests starting with direct API calls [[a_agents]].",
         "MCP in plain words: the host (your AI app) runs one client for each server. A server offers tools, resources (data to read) and prompts. A local server talks over standard input and output, a remote one over HTTP, and the messages are JSON-RPC 2.0 [[mcp_arch]].",
-        "MCP changes fast. The 2026-07-28 version of the docs makes every request carry its own protocol version and capabilities, and marks roots, sampling and logging as deprecated [[mcp_arch]]. Check the current version before you claim a detail."
+        "MCP changes fast. Its 2026-07-28 version (the current one as of December 2026) is stateless: there is no `initialize` handshake and no session, every request carries its own protocol version and the client's capabilities, and a client asks a server what it offers with `server/discover`. So a remote server can sit behind an ordinary load balancer with no sticky sessions [[mcp_arch]].",
+        "The same version marks roots, sampling and logging as deprecated. Under MCP's new policy of at least 12 months' notice, they can be removed in the first version released on or after July 28, 2027 [[mcp_deprec]]. Check the current version before you claim a detail."
       ],
       breaks: [
         "Saying MCP replaces tool calling. The model still calls tools. MCP standardizes where the tools come from and how they are called.",
@@ -117,7 +118,7 @@
         "Trusting any MCP server. A server is code with access to your data. Check who wrote it, and give it only the scopes it needs [[mcp_sec]]."
       ],
       checks: [
-        "Write the plain loop first (see the topic Writing the tool loop yourself). Move to a framework when resuming or pausing gets hard.",
+        "Write the plain loop first (see \"Writing the tool loop yourself\"). Move to a framework when resuming or pausing gets hard.",
         "List what the framework does that your loop does not. If the list is short, keep the loop.",
         "Before you connect an MCP server, list its tools and the scopes its token asks for."
       ],
@@ -129,7 +130,7 @@
         { q: "Which checkpointer would you run in production?", a: "Not the in-memory one, which is lost on a restart. LangGraph's docs name a Postgres saver for production and SQLite for local development [[lg_persist]]." },
         { q: "What can go wrong with MCP security?", a: "A server can pass a user's token on to another API without checking it was issued for itself, which the MCP guide calls token passthrough. Ask only for the scopes a task needs [[mcp_sec]]." }
       ],
-      s: "a_agents lg_overview lg_persist llamaindex mcp_arch mcp_sec point72 infosys_agent"
+      s: "a_agents lg_overview lg_persist llamaindex mcp_arch mcp_deprec mcp_sec point72 infosys_agent"
     },
     {
       id: "a-state", group: "agents", imp: "more",

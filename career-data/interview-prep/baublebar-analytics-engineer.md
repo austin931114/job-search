@@ -128,8 +128,10 @@ In order of importance:
 - More important: [Payment networks](../../site/subject.html?id=payments) `payments`: read its deeper part, Ecommerce basics (an order from cart to refund, conversion rate, average order value); the posting lists e-commerce data and Shopify as helpful.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: APIs are on the posting's helpful list.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and semi-structured data are on the posting's helpful list.
+- Less important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the role works closely with analytics leadership, so a hiring manager round is likely; walk through one modeling project in depth (no reports either way; added 2026-12-23, review).
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: for business partners who ask why a number changed.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: only if the recruiter names a take-home.
+- Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: if the recruiter names a timed SQL test, ask which one it is, how long, and whether AI help is allowed (no reports either way; added 2026-12-23, review).
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the report reads the seat as a little junior for you; have a true reason this seat fits.
 
 Missing from the site:

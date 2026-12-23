@@ -3,7 +3,7 @@
 **URL:** https://jobs.ashbyhq.com/beam-up/66ffad68-9106-4a5b-a6a6-278d51a1cae1
 **Legitimacy:** High Confidence (evaluation report, Block G): Beam's own Ashby board, posted pay, posted 2026-12-22 ([14]).
 **Report:** [139](../reports/139-beam-2026-12-22.md)
-**Tracker:** #139, score 3.5/5, status Applied (applied 2026-12-23; as of 2026-12-23)
+**Tracker:** #139, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-23 in the owner-approved batch 4 of that day
 **Researched:** 2026-12-23
 **Sources:** 3 Glassdoor reviews on the "Beam (UK)" page (read as search summaries, none read in full; probably this Beam, not confirmed; 1 is for a London Customer Success Manager in 2026), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found, and these sites refuse direct reads), 0 other candidate reports, 7 employer pages, 6 news and other (1 news report, 2 job board copies of older Beam postings, 1 set of UK public contract notices, 1 funding profile, 1 podcast listing), plus the local evaluation report (3 candidate reports in all, 1 of them from 2025 or 2026; the other 2 are undated)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed, founder

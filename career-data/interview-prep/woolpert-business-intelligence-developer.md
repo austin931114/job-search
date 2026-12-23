@@ -5,7 +5,7 @@
 **Report:** [066](../reports/066-woolpert-2026-12-22.md)
 **Tracker:** #66, score 3.6/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([16])
 **Researched:** 2026-12-23
-**Sources:** 8 Glassdoor reviews (interview reports for other roles, read as search summaries, one by title only; none for a BI or data role), 0 Blind posts (not searched), 0 Reddit threads (searched; none returned), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched with "面经"), 0 other candidate reports (Indeed searched; none found), 6 employer pages, 5 news and other (8 candidate reports in all, 2 of them from 2025 or 2026); plus 2 repository files. Blind was not searched.
+**Sources:** 8 Glassdoor reviews (interview reports for other roles, read as search summaries, one by title only; none for a BI or data role), 0 Blind posts (not searched), 0 Reddit threads (searched; none returned), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched with "面经"), 0 other candidate reports (Indeed searched; none found), 7 employer pages, 5 news and other (8 candidate reports in all, 2 of them from 2025 or 2026); plus 2 repository files. Blind was not searched.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Woolpert publishes no hiring steps and no BI or data interview report exists, so the process comes from other roles and the content from the posting.
 **Process in one line:** other roles describe an HR or recruiter screen, then the hiring manager, then team members or leaders, about 3 rounds in about 22 days on average; for this job expect the Director of Data Analytics and a technical round on Power BI, SQL and reconciliation (inferred), plus a CLEAR identity check before any offer.
@@ -63,21 +63,21 @@ Interns reported a drug test and a background check, from a sample of three inte
 
 ## Values and the behavioral round (Less important)
 
-Woolpert's about page names six values and defines two (as of 2026-12-23; [3]):
+Woolpert's about page names and defines six values (as of 2026-12-23; [3]):
 - Supportive (respecting, trusting, developing and investing in one another): [Community] Guiding the Aden/Hive open-source project.
-- Focused: not in the story bank yet: a week when requests competed, the rule you used and who you told.
+- Focused (aligned with the company's mission, vision and strategy, and knowing how you contribute): not in the story bank yet: a week when requests competed, the rule you used and who you told.
 - Progressive (joining design excellence with new geospatial services): learning a new tool fast; your Power BI answer belongs here.
-- Industry Leading and High Performing: a measured result, such as [Automation] Validation automation at Stampin' Up! (validation time cut 50%) or the 20% warehouse gain.
-- Balanced: working well in a flexible, remote setup.
+- Industry Leading (people who excel in their fields) and High Performing (financial success and meeting yearly and long-term goals): a measured result, such as [Automation] Validation automation at Stampin' Up! (validation time cut 50%) or the 20% warehouse gain.
+- Balanced (weighing short- and long-term effects on clients, staff and company results): a trade-off you made between cost and quality, such as [Cost] Prompt caching at Proptimal (prompt tokens cut 69% per agent turn).
 
 The careers page offers Freedom to Work (staff choose where they work) and the Principal Program (staff who lead and innovate can own shares) (as of 2026-12-23; [4]). The posting adds Great Place to Work certification and flexible paid time off (as of 2026-12-22; [1]). One older candidate found some interviewers condescending and the firm behind the times (year not visible; [8]) [candidate reports only]. No report lists Woolpert's behavioral questions.
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it is: an architecture, engineering, geospatial, data and technology, and planning and consulting firm serving aviation, cities, defense, healthcare, maritime, national governments, surface transportation, and water, energy and resources; founded 1911 (as of 2026-12-23; [3]). The posting's location data names Dayton, Ohio (as of 2026-12-22; [1]).
+- (More important) What it is: an architecture, engineering, geospatial, data and technology, and planning and consulting firm serving aviation, cities, corporate and institutional clients, data centers and advanced manufacturing, defense, healthcare, maritime, national governments, surface transportation, and water, energy and resources; founded 1911 (as of 2026-12-23; [3]). The posting's location data names Dayton, Ohio (as of 2026-12-22; [1]).
 - (More important) The team: Data Analytics, under the Director of Data Analytics. The job owns the semantic layer and reports, takes curated data from Data Engineering, and turns needs from BI analysts and business users into reports, at mid-level with moderate supervision (as of 2026-12-22; [1]).
-- (More important) Leaders and growth: Neil Churman, president since early 2024, became CEO on 2025-01-23 (as of 2025-01-23; [6]) and is still President and CEO (as of 2026-04-24; [12]). Acquisitions: Bluesky International, the UK's largest aerial survey firm (aerial images, lidar, 3D mapping), on 2025-05-13 ([13]); Dawood Engineering of Harrisburg, Pennsylvania, on 2025-07-22 ([14]); UMC Architects of the UK on 2026-04-21 ([15]); B-Global Tech, for data centers, on 2026-11-17, which on 2026-12-10 was hired for an independent design review of a modular AI data center for Hitachi (as of 2026-12-23; [5]).
-- Work authorization: no citizenship or clearance line; Woolpert does not sponsor visas and applicants must already be allowed to work (as of 2026-12-22; [1] [2]), which does not affect a green card holder.
+- (More important) Leaders and growth: Neil Churman, president since early 2024, became CEO on 2025-01-23 (as of 2025-01-23; [6]) and is still President and CEO (as of 2026-12-23; [12] [17]). Acquisitions: Bluesky International, the UK's largest aerial survey firm (aerial images, lidar, 3D mapping), on 2025-05-13 ([13]); Dawood Engineering of Harrisburg, Pennsylvania, on 2025-07-22 ([14]); UMC Architects of the UK on 2026-04-21 ([15]); B-Global Tech, for data centers, on 2026-11-17, which on 2026-12-10 was hired for an independent design review of a modular AI data center for Hitachi (as of 2026-12-23; [5]).
+- Work authorization: no citizenship or clearance line; Woolpert does not sponsor visas and applicants must already be allowed to work (as of 2026-12-23; [1] [2]).
 
 ## Five questions to ask (More important)
 
@@ -117,9 +117,9 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-1. Woolpert on Greenhouse, "Business Intelligence Developer", https://job-boards.greenhouse.io/woolpert/jobs/4541376009, read 2026-12-22 ([saved copy](../jds/066-2026-12-22_woolpert_business-intelligence-developer.md)). employer page
+1. Woolpert on Greenhouse, "Business Intelligence Developer", https://job-boards.greenhouse.io/woolpert/jobs/4541376009, read 2026-12-22, and again 2026-12-23 through Greenhouse's public API: still open, text, pay and form unchanged ([saved copy](../jds/066-2026-12-22_woolpert_business-intelligence-developer.md)). employer page
 2. Evaluation report 066, [../reports/066-woolpert-2026-12-22.md](../reports/066-woolpert-2026-12-22.md), 2026-12-22 (form steps, CV match). repository file
-3. Woolpert, About, https://woolpert.com/about-us/, accessed 2026-12-23. employer page
+3. Woolpert, About, https://woolpert.com/about/, accessed 2026-12-23. employer page
 4. Woolpert, Careers, https://woolpert.com/careers/, accessed 2026-12-23. employer page
 5. Woolpert, News, https://woolpert.com/news/, accessed 2026-12-23 (titles read). employer page
 6. Woolpert, Woolpert appoints Neil Churman as chief executive officer, https://woolpert.com/news/woolpert-appoints-neil-churman-as-chief-executive-officer/, 2025-01-23. employer page
@@ -133,3 +133,4 @@ Missing from the site:
 14. Woolpert, Woolpert acquires Dawood, https://woolpert.com/news/woolpert-acquires-dawood-award-winning-pennsylvania-based-infrastructure-and-geospatial-firm/, 2025-07-22. employer page
 15. PR Newswire, Woolpert acquires UMC Architects, https://tools.prnewswire.com/en-us/live/20813/release/20260421EN38614, 2026-04-21, search summary. news
 16. Tracker row #66, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
+17. Woolpert, Leadership, https://woolpert.com/about/leadership/, accessed 2026-12-23. employer page

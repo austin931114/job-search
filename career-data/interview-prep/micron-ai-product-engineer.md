@@ -8,6 +8,9 @@
 **Sources:** 9 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 3 1point3acres or other Mandarin posts, 1 other candidate reports, 8 employer pages, 4 news and other (13 candidate reports in all, 6 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Micron publishes interview tips only for students and new graduates, and the 13 reports (read as search summaries or the visible part of a page) are for other Micron engineering, data and AI roles, none for this title.
+**Process in one line:** a recruiter screen, possibly an online test (HackerRank, says a prep site; not confirmed), a hiring manager round of 30 minutes or more, then a technical panel of team members: 2 to 3 rounds after the recruiter and about 4 weeks to an offer in Manassas reports for other engineering roles (candidate reports only; none for this title).
+**Study first:** [Walk me through your project](../../site/subject.html?id=project), [Agents that act, and their limits](../../site/subject.html?id=agents), [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval)
+**Biggest risk:** no semiconductor background and no product you owned through adoption, for a posting that has been open 97 days, so the team may have moved on or changed the scope.
 
 ## The 15-minute version (More important)
 
@@ -20,7 +23,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 2 to 3 rounds after the recruiter for Manassas engineers; about 4 weeks from first contact to offer in one Manassas report, and 15 to 22 days in Glassdoor's averages by role (as of 2025-04; [13] [14]) [candidate reports only]. No source covers this title.
+Typical: 2 to 3 rounds after the recruiter for Manassas engineers (as of 2025-04; [13] [14]); about 4 weeks from first contact to offer in one Manassas report (date not shown; [14]); and 15 to 21 days in Glassdoor's averages, with 19 days across 55 Engineer interviews (date not shown; Glassdoor pages read 2026-12-23 as a search summary) [candidate reports only]. No source covers this title.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -44,6 +47,7 @@ Typical: 2 to 3 rounds after the recruiter for Manassas engineers; about 4 weeks
 - Micron's advice to students: brush up on "coding, reasoning or core concepts" (as of 2026-11-25; [2]).
 - Other Micron software roles reported an online test of about 20 minutes on job-related questions, and an online quiz with coding, SQL and Java basics (dates not shown; [20]) [candidate reports only, 2 of 13].
 - Platform: HackerRank for 60 to 90 minutes, says a prep site ([11]); SHL, claims a test-prep vendor ([12]). Micron confirms neither.
+- The same prep site says AI coding assistants are not allowed in the test, and that many experienced candidates skip it and go from the recruiter to a live technical phone screen of 45 to 60 minutes (date not shown; [11]). Micron confirms neither, so ask the recruiter.
 - Follow-up depth: not applicable (no interviewer).
 - Prepare a timed Python task on a messy file, and SQL joins, grouping and window functions: the posting names Python and SQL (as of 2026-09-17; [1]).
 
@@ -125,12 +129,13 @@ In order of importance:
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: API design is named; this subject is more about using APIs.
 - Less important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: Micron measures AI payback, so cost can come up.
 - Less important: [Semiconductor fab basics](../../site/subject.html?id=fab) `fab`: the posting asks for semiconductor or related experience, but this team serves business functions.
-- Less important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: a prep site says the online test is on HackerRank, 60 to 90 minutes; Micron has not confirmed it.
+- Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: its row for this job says no process is printed; Micron's only AI rule found covers application materials.
+- Less important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code` and [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: a prep site says the online test is on HackerRank, 60 to 90 minutes, with no AI assistants allowed; Micron has not confirmed it.
 - Less important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: a test-prep vendor claims SHL; not confirmed.
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- Semiconductor memory basics (DRAM, NAND, HBM, and what a fab's front end does): the posting asks for semiconductor industry experience, and `fab` covers only cleanrooms, wafers and tool installs. Now on the site: why memory is scarce in 2026 and HBM is sold out for 2027, with a sentence for this job, in [Cloud, data centers and chips](../../site/subject.html?id=ind-dc).
+- Semiconductor memory basics (what DRAM, NAND and HBM are and how they differ): the posting asks for semiconductor industry experience, and the site names these chips only in a table row. Now on the site: a fab's front end at outline level (deposition, lithography, etch, implant, polishing, measurement) in [Semiconductor fab basics](../../site/subject.html?id=fab), and why memory is scarce in 2026 and HBM is sold out for 2027, with a sentence for this job, in [Cloud, data centers and chips](../../site/subject.html?id=ind-dc).
 - Now on the site: product owner work after launch for an internal AI tool (training, rollout in waves, adoption measures) in [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz).
 
 ## Gaps and how to answer them (Less important)
@@ -154,11 +159,11 @@ Missing from the site:
 8. Micron, "Micron advances made-in-America memory manufacturing expansion", https://micron.gcs-web.com/news-releases/news-release-details/micron-advances-made-america-memory-manufacturing-expansion, 2026-05-22, read 2026-12-23 as a search summary. employer page
 9. Stock Analysis, Apple and Micron memory agreement for Virginia, https://stockanalysis.com/news/apple-micron-modem-memory-virginia/, 2026-12, read 2026-12-23 as a search summary. news
 10. The Register, Micron ends the Crucial consumer business, https://www.theregister.com/2025/12/03/micron_cuts_crucial/, 2025-12-03, read 2026-12-23 as a search summary. news
-11. techprep, "Micron online assessment", https://www.techprep.app/companies/micron/rounds/online-assessment, date not shown, read 2026-12-23. news and other (prep site)
+11. techprep, "Micron online assessment", https://www.techprep.app/companies/micron/rounds/online-assessment, date not shown, read 2026-12-23 (the page refused a direct read on 2026-12-23; checked as a search summary). news and other (prep site)
 12. JobTestPrep, "Micron Technology preparation", https://www.jobtestprep.co.uk/micron-technology-inc-preparation, date not shown, read 2026-12-23. news and other (test-prep vendor)
 13. Glassdoor, Micron interview, Planning Engineer, Manassas, https://www.glassdoor.co.uk/Interview/Micron-Technology-Interview-E1648-RVW96775514.htm, 2025-04-18, read 2026-12-23 as a search summary. candidate report
 14. Glassdoor, Micron interview, Engineer, Manassas (offer accepted), https://www.glassdoor.co.uk/Interview/Micron-Technology-Interview-E1648-RVW95416693.htm, date not shown, read 2026-12-23 as a search summary. candidate report
-15. Taro, Micron Engineer, Manassas, https://www.jointaro.com/interviews/companies/micron-technology/experiences/engineer-manassas-virginia-february-27-2025-accepted-offer-positive-a418377c, 2025-02-27, read 2026-12-23 as a search summary. candidate report
+15. Taro, Micron Engineer, Manassas, https://www.jointaro.com/interviews/companies/micron-technology/experiences/engineer-manassas-virginia-february-27-2025-accepted-offer-positive-a418377c, 2025-02-27, read 2026-12-23 as a search summary; it may be a copy of the same interview as [14]. candidate report
 16. Glassdoor, "Micron Technology Data Science interview questions" (data scientist), https://www.glassdoor.sg/Interview/Micron-Technology-Data-Science-Interview-Questions-EI_IE1648.0,17_KO18,30.htm, 2025-03, read 2026-12-23 as a search summary. candidate report
 17. Glassdoor, "Micron Technology Data Science Intern interview questions", https://www.glassdoor.co.in/Interview/Micron-Technology-Data-Science-Intern-Interview-Questions-EI_IE1648.0,17_KO18,37.htm, date not shown, read 2026-12-23 as a search summary. candidate report
 18. Glassdoor, "Micron Technology Data Science Engineer interview questions" (Hyderabad), https://www.glassdoor.sg/Interview/Micron-Technology-Data-Science-Engineer-Interview-Questions-EI_IE1648.0,17_KO18,39.htm, 2026-05, read 2026-12-23 as a search summary. candidate report

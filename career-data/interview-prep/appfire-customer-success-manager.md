@@ -24,21 +24,23 @@
 
 ## Interview steps, in order (More important)
 
-Typical: six steps on Appfire's join page (as of 2026-12-23; [2]). About two weeks in one 2025 CSM report, and about six rounds (another summary says seven) in one 2026 Málaga loop ([12]) [candidate reports only]. Time from application to offer: not reported beyond that. No report is for this posting (published 2026-12-23): the steps come from Appfire's own page and from reports for a CSM (2), a Senior CSM (1) and two loops whose role is not shown ([12]). How sure: Medium on the steps, Low on what each round asks.
+Typical: six steps on Appfire's join and careers pages (as of 2026-12-23; [2] [3]). About two weeks in one 2025 CSM report, and about six rounds (another summary says seven) in one 2026 Málaga loop ([12]) [candidate reports only]. Time from application to offer: Glassdoor's average for all roles is 27 days (search summaries, 2026-12-23; [12]) [candidate reports only]; nothing more specific was found. No report is for this posting (published 2026-12-23): the steps come from Appfire's own page and from reports for a CSM (2), a Senior CSM (1) and two loops whose role is not shown ([12]). How sure: Medium on the steps, Low on what each round asks.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | First conversation | A screen; length not reported | Talent acquisition | What made you apply (reported); the form's topics [inferred from JD] | [2] employer page; [12] [candidate reports only]; [1] form |
+| 1 | First conversation | A talk about the role, your experience and what you want next (Appfire); length not reported | A Talent Acquisition Partner | What made you apply (reported); the form's topics [inferred from JD] | [2] [3] employer pages; [12] [candidate reports only]; [1] form |
 | 2 | Meet the hiring manager | Not reported | The customer success hiring manager [inferred] | A time a customer was struggling (reported); portfolio, renewals and risk [inferred from JD] | [2]; [12] [candidate reports only] |
-| 3 | Show us your craft | Content not described by Appfire or any report; one careers-page summary puts it just before the background check | Not reported | A sample of the work, probably an account plan, a renewal-risk review or a mock business review [inferred from JD and the join page] | [2] [3] |
+| 3 | Show us your craft | Appfire: a case study, a technical assessment or an interview deep-dive, depending on the role; Appfire tells you which one and how to prepare. No candidate report describes it | Not reported | For a CSM, probably a case study: an account plan, a renewal-risk review or a mock business review [inferred from JD and the careers page] | [2] [3] |
 | 4 | Meet the team | Málaga, 2026: customer success people at several levels, then the VP of Partnerships | CSMs and customer success leaders | Fit and the work [inferred] | [2]; [12] [candidate reports only] |
 | 5 | Senior leader, possible | Not on the join page. Málaga, 2026: last, the CRO, in a personal talk (family, way of life) rather than a commercial one | The CRO, in one loop | Fit | [12] [candidate reports only, 1 loop] |
 | 6 | Background check and offer | One undated report (role not shown) had a step to verify credentials | Not reported | Checks | [2]; [12] [candidate reports only] |
 
-- The sixth step on the join page is the first week ([2]). The order may vary by role: the careers-page summary put the craft step right before the background check and offer, with no separate team step ([3]).
-- Other reports ([12]) [candidate reports only]: a CSM in March 2026 called the interview uncomfortable, with one interviewer who seemed disengaged; a Senior CSM in Barcelona (March 2026, through a referral) called it very positive; one undated report (role not shown) had four virtual stages (a recruiter screen, then technical and hiring manager interviews) and a fifth step to verify credentials. Glassdoor's page shows 34 interview ratings, a mixed experience and average difficulty (seen in a search summary, 2026-12-23); no percentages were seen.
+- The sixth step on the join page is the first week ([2]). The careers page lists the same six steps in the same order, with "meet the team" as the fourth, and calls them six steps with no surprises ([3]).
+  - Corrected on 2026-12-23 (review): the card said a careers-page summary dropped the team step, so the order might vary by role. Search summaries of appfire.com/careers on 2026-12-23 show all six steps in this order ([3]).
+- Other reports ([12]) [candidate reports only]: a CSM in March 2026 called the interview uncomfortable, with one interviewer who seemed disengaged; a Senior CSM in Barcelona (March 2026, through a referral) called it very positive; one undated report (role not shown) had four virtual stages (a recruiter screen, then technical and hiring manager interviews) and a fifth step to verify credentials. Glassdoor's interview pages, for all roles (search summaries, 2026-12-23): 34 ratings and a mixed experience on one page; 37 to 39 interviews on others, 50% to 51.3% positive, difficulty 2.66 to 2.68 of 5, and 27 days on average to hire. The same summaries also showed an HR screen, then the hiring manager, the team and last an area manager (role and date not shown), a CSM process of about 3 weeks (date not shown) and a Manager, Customer Success loop in May 2026 that ended in a declined offer; they are not counted, because they may repeat the reports above.
+  - Corrected on 2026-12-23 (review): the card said no percentages were seen; the statistics above come from search summaries read on 2026-12-23 ([12]).
 - Online test or take-home: not reported. A third-party guide for Customer Success Engineer (not CSM) claims 4 steps and 67% behavioral questions; it is an aggregator, not counted ([13]).
-- The form (as of 2026-12-23; [1]) asked for desired pay in fixed bands, a start date, your time zone, whether you have worked with channel or partner-led accounts, whether you have worked in a technical SaaS environment, your years in customer success or account management, a privacy notice acknowledgment, and your location and eligibility without sponsorship. Give the same answers you gave on the form; on pay, give the same band you chose on the form (see the tracker note; [15]).
+- The form (as of 2026-12-23; [1]) asked for desired pay in fixed bands, a start date, your time zone, whether you have worked with channel or partner-led accounts, whether you have worked in a technical SaaS environment, your years in customer success or account management, a privacy notice acknowledgment, and your location and eligibility without sponsorship. Give the same answers you gave on the form, including the same pay band; the tracker note does not record them, so look them up in the application draft (../application-drafts/202-appfire-2026-12-23.md; [17]).
 - Posting check: open on 2026-12-23 (requisition 916, rolling applications), pay unchanged since the evaluation; a twin CSM posting for Canada was published the same day ([1] [14]).
 
 ## What each round tests, and how to prepare (More important)
@@ -46,7 +48,7 @@ Typical: six steps on Appfire's join page (as of 2026-12-23; [2]). About two wee
 ### First conversation (More important)
 - Reported, paraphrased: what motivated you to apply (CSM, review dated 2025-04-22, through an employee referral; the review does not say which round asked it, and the summaries may merge two April 2025 reviews; [12]) [candidate reports only].
 - Follow-up depth: not reported.
-- Employer prep pages: the join page lists this step first and promises no surprises in the process, and says nothing more about it ([2]).
+- Employer prep pages: the join and careers pages list this step first, as a talk with a Talent Acquisition Partner about the role, your experience and what you want next, and promise no surprises in the process ([2] [3]).
 - Likely [inferred from JD]: follow-ups on the form's questions above; the pay plan, since part of it is commission (base $71,925 to $102,750; on-target earnings $95,900 to $139,000; as of 2026-12-23; [1]).
 - A strong answer: one reason that fits your past (technical customers, developer tooling, data) and one Appfire fact (the Data Center deadline, or the CRO who now leads customer success), then say plainly that renewals and Salesforce would be new ([5] [8] [14]).
 
@@ -64,7 +66,7 @@ Typical: six steps on Appfire's join page (as of 2026-12-23; [2]). About two wee
 ### Show us your craft (More important)
 - Reported: nothing; no candidate report describes this step ([12]).
 - Follow-up depth: not reported.
-- Employer prep pages: the join page names the step, "show us your craft", and says nothing about what it contains ([2] [3]). Ask at the first call: the format, the length, who the audience is, how much prep time you get, and whether AI tools are allowed.
+- Employer prep pages: Appfire says this step is a case study, a technical assessment or an interview deep-dive, depending on the role, and that it will tell you which one and how to prepare (careers page, search summary, as of 2026-12-23; [3]). Ask at the first call which form a CSM gets, the length, who the audience is, how much prep time you get, and whether AI tools are allowed.
 - Prepare [inferred from JD]: a 15-minute account review or account plan for a mid-market customer on Data Center: their goals; three numbers (usage, open escalations, the renewal date); the risks; the path to Cloud and its timing; one expansion idea to bring to Sales; next steps with owners and dates. Put your assumptions on one slide.
 - The dates to use (Atlassian, as of 2025-09-08; [8]): no new Data Center subscriptions or apps for new customers after 2026-03-30; existing customers' last purchases of new licenses, apps and expansions on 2028-03-30; end of life on 2029-03-28, when Data Center licenses and their app licenses expire and become read-only. A June 2026 Appfire blog, seen in the same search summaries as the migration page, says most enterprise migrations take 12 to 24 months ([7]).
 
@@ -79,7 +81,7 @@ Typical: six steps on Appfire's join page (as of 2026-12-23; [2]). About two wee
 
 ## Values and the behavioral round (More important)
 
-- Values (careers page, seen as a search summary, as of 2026-12-23; [3]): Move as one; Lead with integrity; Stay grounded and stay curious; Create with purpose; Own the outcome. The culture page calls them character-forward ([4]). An older list of seven values on The Muse, such as "be human", is probably out of date ([9]).
+- Values (careers page, seen as a search summary, as of 2026-12-23; [3]): Move as one; Lead with integrity; Stay grounded, stay curious; Create with purpose; Own the outcome. The culture page calls them character-forward ([4]). An older list of seven values on The Muse, such as "be human", is probably out of date ([9]).
 - Style: the reports describe behavioral questions about customers, and one final talk was personal ([12]) [candidate reports only].
 - Stories to have ready [inferred from JD]:
   - Spotting a risk in data before it turns into churn: no story-bank heading is about churn; [Reporting] KPI dashboards for Aden is the closest, if it holds a true example.

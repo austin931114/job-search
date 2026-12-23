@@ -122,6 +122,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       o_data: { g: DOC, t: "OpenAI API: your data (training use and retention)", u: OA + "your-data" },
       mcp_arch: { g: DOC, t: "Model Context Protocol: architecture overview", u: "https://modelcontextprotocol.io/docs/learn/architecture" },
       mcp_sec: { g: DOC, t: "Model Context Protocol: security best practices", u: "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices" },
+      mcp_deprec: { g: DOC, t: "Model Context Protocol 2026-07-28: deprecated features and the earliest removal date", u: "https://modelcontextprotocol.io/specification/2026-07-28/deprecated" },
       lg_overview: { g: DOC, t: "LangGraph overview", u: LG + "overview" },
       lg_persist: { g: DOC, t: "LangGraph: persistence, checkpointers and stores", u: LG + "persistence" },
       lg_interrupts: { g: DOC, t: "LangGraph: interrupts for a person in the loop", u: LG + "interrupts" },

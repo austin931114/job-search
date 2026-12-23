@@ -5,7 +5,7 @@
 **Report:** [017](../reports/017-salesforce-2026-12-16.md)
 **Tracker:** #17, score 4.2/5, status Applied (as of 2026-12-23); applied 2026-12-17
 **Researched:** 2026-12-23
-**Sources:** 9 Glassdoor reviews (7 for the FDE title, read directly on 2026-12-23; 2 pages for nearby platform roles, read as search summaries), 3 Blind posts, 0 Reddit threads (not searched: blocked), 1 LeetCode Discuss post (nearby software engineer role; none for FDE), 0 1point3acres or other Mandarin posts (searched twice, none found), 2 other candidate reports (Taro, nearby AI Engineer role), 14 employer pages, 12 news and other (15 candidate reports in all, all of them from 2025 or 2026). Not searched: Reddit and Indeed (both blocked).
+**Sources:** 9 Glassdoor reviews (7 for the FDE title, read directly on 2026-12-23; 2 pages for nearby platform roles, read as search summaries), 3 Blind posts, 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched; none for FDE), 0 1point3acres or other Mandarin posts (searched twice, none found), 2 other candidate reports (Taro, nearby AI Engineer role), 13 employer pages, 11 news and other (14 candidate reports in all, all of them from 2025 or 2026). Not searched: Reddit and Indeed.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: seven Glassdoor FDE reviews and three Blind threads from 2025 and 2026, plus Salesforce's own 2026 candidate pages, agree on the shape, but no report gives the test's length or a full follow-up chain.
 **Process in one line:** recruiter call, hiring manager on one past AI project, a timed HackerRank test, one or two technical rounds on your AI work, agentic AI and the Salesforce platform, a final round on requirements, and an in-person interview at a Salesforce office before any offer; about 4 to 5 rounds over 4 weeks to 2 months.
@@ -37,7 +37,7 @@ Salesforce prints no FDE process. The posting's Job Category is Sales (as of 202
 | 6 | Final round | Not reported; prep guides say a panel | Not reported | Requirements (2025); Salesforce experience (2026) | [13] [candidate reports only]; [22] |
 | 7 | On-site at a Salesforce office, possibly the same step as 6 | Required before any offer; half a day for engineers, travel paid | Not stated for FDE | A demo and a project in one December 2026 report | [2] [3]; [13] [candidate reports only] |
 
-Typical: 4 to 5 rounds. Glassdoor FDE reports list 4 rounds (a test and 2 interviews) and 5 rounds including HackerRank; a nearby software engineer loop had HackerRank, then a four-round final [candidate reports only] (as of 2026-03-03 and 2026-03-25; [13] [21]); two prep guides give 4 stages ([22] [23]). Time to offer: Glassdoor's FDE page averages 29 days across 8 reviews (35 for Salesforce overall), and candidates report 4 weeks to 2 months [candidate reports only] (read 2026-12-23; [13]); engineering decisions come 1 to 2 weeks after the loop ([3]).
+Typical: 4 to 5 rounds; Glassdoor FDE reports list 4 rounds (a test and 2 interviews) and 5 rounds including HackerRank [candidate reports only] (as of 2026-03-03 and 2026-03-25; [13]). Time to offer: Glassdoor's FDE page averages 29 days across 8 reviews (35 for Salesforce overall), and candidates report 4 weeks to 2 months [candidate reports only] (read 2026-12-23; [13]); engineering decisions come 1 to 2 weeks after the loop ([3]).
 
 ## What each round tests, and how to prepare (More important)
 
@@ -68,14 +68,14 @@ Typical: 4 to 5 rounds. Glassdoor FDE reports list 4 rounds (a test and 2 interv
 
 ## Values and the behavioral round (More important)
 
-- Values: Trust (called the #1 value), Customer Success, Innovation, Equality and Sustainability (read 2026-12-23; [5]). Questions are behavioral, competency-based or situational ([2]), in the "Tell us about a time when..." style of an older page (older source, same style as the 2026 pages; [6]).
+- Values: Trust (called the #1 value), Customer Success, Innovation, Equality and Sustainability (read 2026-12-23; [5]). Questions are behavioral, competency-based or situational ([2]).
 - The engineering roadmap asks for STAR answers and 3 to 5 story types: a hard technical challenge, an innovation, cross-team work, quality, and ambiguity ([3]); the sales roadmap asks for an AI story ([4]). Salesforce's people chief said hiring looks for "builder archetypes" (as of 2026-09-18; [32]).
 
 Stories to have ready: Trust, the approval step you kept on an AI action before it touched customer data ([Agentic]); Customer Success, support time at Volvo Cars ([Efficiency]); Innovation, prompt caching ([Cost]); ambiguity and quality, the lost rows ([Data Accuracy]); cross-team work, leading 4 engineers at Proptimal ([Leadership]); a builder story, the Aden/Hive open-source project ([Community]).
 
 ## Company facts (Less important; the first three bullets More important)
 
-- The FDE team: some FDEs work alone, others in pods (a Deployment Strategist finds the use case, two FDEs build and deploy the agent). Onboarding is "Ready in Six", six weeks ending in a two-week on-site course (as of 2025-11-19; [7] [9]); the growth path runs to pod thought leader, then FDE leadership (as of 2025-11-14; [8]).
+- The FDE team: in a pod, the Deployment Strategist finds the use case and the two FDEs build and deploy the agent; onboarding is "Ready in Six", six weeks ending in a two-week on-site course (as of 2025-11-19; [7] [9]); the growth path runs to pod thought leader, then FDE leadership (as of 2025-11-14; [8]).
 - The product: Dreamforce in October 2025 launched Agentforce 360, renamed Data Cloud to Data 360, and introduced Agentforce Builder with Agent Script, a way to control an agent in code (search summaries, as of 2025-10; [24] [25]).
 - Latest numbers: Marc Benioff is Chair and CEO. In the quarter to 2026-10-31, revenue was $11.6 billion, up 13%, including $470 million from Informatica (bought 2025-11-18; [12]); Salesforce counted 15.2 billion Agentic Work Units to date (its measure of tasks done by agents) and gave no Agentforce ARR figure, after passing $500 million a year earlier (as of 2026-12-02 and 2025-12-03; [11] [33] [10]).
 - Jobs: Benioff said support headcount fell from about 9,000 to about 5,000 as AI agents took on work (as of 2025-09-02; [26] [27]). About 1,000 cuts were reported in February 2026, some on the Agentforce AI team, and 86 in June 2026, found in a California filing rather than announced (as of 2026-02-10 and 2026-06-10; [28] [29] [30] [31]).
@@ -127,7 +127,6 @@ Where the site differs: `rounds-fde` cites one report for Salesforce's timed cod
 3. Explore your interview roadmap (software engineer interviews, page footer 2026), Trailhead by Salesforce, accessed 2026-12-23, https://trailhead.salesforce.com/content/learn/modules/strategies-for-successful-software-engineer-interviews-26/explore-your-interview-roadmap (employer page)
 4. Ace your sales interview (page footer 2026), Trailhead by Salesforce, accessed 2026-12-23, https://trailhead.salesforce.com/content/learn/modules/strategies-for-a-successful-sales-team-interview/ace-your-sales-interview (employer page)
 5. Our values, Salesforce, accessed 2026-12-23, https://www.salesforce.com/company/our-values/ (employer page)
-6. Interviewing, Salesforce, older page (it mentions COVID-19), accessed 2026-12-23, https://www.salesforce.com/company/careers/interviewing/ (employer page)
 7. Today's Hottest Role: Forward Deployed Engineer, Salesforce blog, 2025-11-19, https://www.salesforce.com/blog/forward-deployed-engineer/ (employer page)
 8. From Code to Career, Salesforce blog, 2025-11-14, https://www.salesforce.com/blog/from-code-to-career-fde-career-growth/ (employer page)
 9. FDEs back to build Agentforce, Salesforce blog, 2025-11-15, https://www.salesforce.com/blog/fdes-back-to-build-agentforce/ (employer page)
@@ -142,9 +141,7 @@ Where the site differs: `rounds-fde` cites one report for Salesforce's timed cod
 18. Salesforce AI Engineer, United States, Taro, 2026-08-25, https://www.jointaro.com/interviews/companies/salesforce/experiences/ai-engineer-united-states-august-25-2026-no-offer-neutral-35bebce3/ (candidate report, nearby role)
 19. Salesforce Technical Architect interview questions, Glassdoor, 2025 reports read as search summaries 2026-12-23, https://www.glassdoor.com.au/Interview/Salesforce-Technical-Architect-Interview-Questions-EI_IE11159.0,10_KO11,30.htm (candidate report, nearby role)
 20. Salesforce Technical Consultant interview questions, Glassdoor, 2025 reports read as search summaries 2026-12-23, https://www.glassdoor.com/Interview/Salesforce-Technical-Consultant-Interview-Questions-EI_IE11159.0,10_KO11,31.htm (candidate report, nearby role)
-21. Salesforce, Mid-Level, Interview Experience (Full Stack Software Engineer), LeetCode Discuss, probably 2025, read as a search summary 2026-12-23, https://leetcode.com/discuss/interview-question/6377788/Salesforce-oror-Mid-Level-oror-Interview-Experience-(Full-Stack-Software-Engineer)/ (candidate report, nearby role)
 22. Salesforce forward deployed engineer interview questions, Scaler, 2026-10-28 (it labels its own sample questions "author inference"), https://www.scaler.com/topics/salesforce-forward-deployed-engineer-interview-questions/ (other: prep site)
-23. Does Salesforce hire forward deployed engineers?, FDE Academy, 2026-08-29, https://fde.academy/blog/does-salesforce-hire-forward-deployed-engineers (other: prep site; no sources given)
 24. Build and optimize agents with new Agentforce 360 features, Salesforce Developers blog, 2025-10, read as a search summary 2026-12-23, https://developer.salesforce.com/blogs/2025/10/build-and-optimize-agents-with-new-agentforce-360-features (employer page)
 25. Salesforce Data 360 and agentic AI at Dreamforce, SiliconANGLE, 2025-10-16, read as a search summary 2026-12-23, https://siliconangle.com/2025-10-16/salesforce-data-360-agentic-ai-dreamforce/ (news)
 26. Salesforce CEO confirms 4,000 layoffs, NBC News, 2025-09, read as a search summary 2026-12-23, https://www.nbcnews.com/business/business-news/salesforce-ceo-confirms-4000-layoffs-need-less-heads-ai-rcna228703 (news)

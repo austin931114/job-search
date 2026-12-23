@@ -112,15 +112,15 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 
 In order of importance:
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: L1 resolves common cases and escalates the rest with reproduction steps ([1]); searching for a fault out loud is the core of the job [inferred from JD].
-- More important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: a download that stops halfway, a live session that drops sometimes, a script that works on one machine only; troubleshooting is the named duty ([1]) [inferred from JD].
-- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: API usage is the first named issue, and the docs cover rate and size limits ([1] [7]).
 - More important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: comparing a call that works with one that fails is daily L1 work ([1]) [inferred from JD].
-- More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: authentication is a named L1 issue, and the docs cover API keys ([1] [7]).
+- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: API usage is the first named issue, and the docs cover rate and size limits ([1] [7]).
 - More important: [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`: an API error starts with its status code ([1]) [inferred from JD].
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: accurate ticket status and escalations with context are named duties ([1]).
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: docs, FAQ and onboarding improvements and occasional tutorials are duties ([1]), and the FAQ grades written work on writing, organization, correctness and research ([3]).
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: Databento weighs concise and honest communication ([3]), and the posting asks for strong technical communication ([1]).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the behavioral interview runs about an hour ([3]).
+- More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: authentication is a named L1 issue, and the docs cover API keys ([1] [7]).
+- More important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: a download that stops halfway, a live session that drops sometimes, a script that works on one machine only; troubleshooting is the named duty ([1]) [inferred from JD].
 - More important: [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: the FAQ says frequent job changes count against a candidate and resume consistency can matter ([3]).
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: Databento weighs the quality of your work and hands-on practice over titles ([3]); bring the market data agent ([13]).
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the form asked why you are interested ([2]).
@@ -134,20 +134,24 @@ In order of importance:
 - More important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`: Grafana and Prometheus are named as a plus ([1]).
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: gdb, perf, eBPF, Wireshark, Loki and Sentry are named and not in your CV ([13]).
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: customer onboarding is a named L1 issue, and onboarding materials are a named duty ([1]).
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: an L1 title sits below your engineering level ([13]).
 - More important: [Pay, references and the offer](../../site/subject.html?id=offer) `offer`: two references, usually former managers, come near the offer ([3]), and an L1 offer may land low in a wide range ([1] [13]).
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: an L1 title sits below your engineering level ([13]); the posting does not name it; no reports either way.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual support rounds at other employers; no reports either way for Databento.
 - Less important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the first round is probably with the hiring manager or a support lead [inferred]; no reports either way.
 - Less important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: Databento uses no external recruiters ([3]), but the one-minute introduction and "which rounds come next" still apply; no reports either way.
+- Less important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the posting prefers familiarity with trading and market data ([1]), and no industry subject covers market data, so use its one-minute shape with the facts under Company facts; no reports either way.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: market data and the deeper tools (gdb, perf, eBPF) can pass what you know; no reports either way.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: plausible for a first point of contact, but not reported; no reports either way.
 - Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: not reported; no reports either way.
 - Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: Databento runs a status page ([6]), but incidents are not named in the posting; no reports either way.
 - Less important: [TLS and certificates](../../site/subject.html?id=tls) `tls`: a broken certificate chain is a common cause of a failed API call [inferred]; not named; no reports either way.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: billing is a named L1 issue and Databento prices by usage with credits ([1] [7]); this subject explains usage pricing for the industry, not a billing ticket; no reports either way.
+- Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the FAQ says most take-homes were dropped because of AI ([3]), so if a written exercise or test comes, ask its AI rule first; no reports either way.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the FAQ says most roles no longer have one; where used, about an hour ([3]).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: not named; no reports either way.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: only selected candidates are contacted, with no feedback before the first round ([3]), so a note before then gets no answer.
+
+Changed on 2026-12-23 (review): `api-fault`, `api`, `http`, `reply`, `writing`, `explain` and `stories` moved above `signin` and `patterns`, since the API case and the written work decide the loop; `hire-fit` moved to Less important, because the posting does not name it; `ind-how` and `oa-ai` were added.
 
 Missing from the site (checked 2026-12-23 with greps of site/data/subjects.js, the subject id list and the texts in site/data):
 - Market data basics: the order book and the schemas built from it (MBO, MBP-1, MBP-10, TBBO, BBO, trades, OHLCV bars); futures, options and equities; venues and publishers; live versus historical data; symbology and instrument IDs; exchange timestamps. No text in site/data mentions an order book, OHLCV, symbology, bid and ask, or futures.
