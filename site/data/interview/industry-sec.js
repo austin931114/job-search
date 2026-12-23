@@ -72,7 +72,7 @@
       title: "Security money: subscriptions, renewals and trust",
       terms: ["nrr", "grr", "arr", "health-score", "remediation-sla", "kev", "third-party-risk"],
       see: "se#t-tam bi#t-saas support#t-a-churn",
-      what: "Seven of the eight employers sell something that repeats: software subscriptions, monthly cloud fees billed through dealers, or a yearly fee for each domain name. Only Tevora sells projects. The buyer is usually a security leader (a CISO, the chief information security officer), an IT team or a compliance team; Tevora says it has spent 20+ years \"Supporting CISOs\" [[sec_tevora]]. Alarm.com sells only through the dealers that install its systems [[sec_alarm]]. Customers pay for trust, so renewals depend on reliable service, fast fixes and proof.",
+      what: "At least 9 of the 11 employers sell something that repeats: software subscriptions, monthly cloud fees billed through dealers, or a yearly fee for each domain name. Tevora sells projects, and Shift5's model was not checked. The buyer is usually a security leader (a CISO, the chief information security officer), an IT team or a compliance team; Tevora says it has spent 20+ years \"Supporting CISOs\" [[sec_tevora]]. Alarm.com sells only through the dealers that install its systems [[sec_alarm]]. Customers pay for trust, so renewals depend on reliable service, fast fixes and proof.",
       why: "More important: at least 9 of the 11 employers in this group earn recurring revenue (not Tevora, which sells projects; Shift5's model was not checked), and the 12 postings name renewal (4 of them), adoption (4), SLAs (4) and customer health (3) more often than any standard. [[count]]",
       table: {
         head: ["Metric", "Formula or meaning", "A real number with its date"],
@@ -208,7 +208,7 @@
         ]
       },
       more: [
-        "**AI on both sides.** Four of the eight employers build with or for AI agents: ArmorCode's Anya agents, Exiger's \"agentic workforce\", Chainguard's software for AI agents and Verisign's LLM platform [[sec_armor_job sec_exiger_job sec_cg_job sec_vrsn_job]]. On attackers, Recorded Future counted 103 AI-enabled incidents from July 31, 2025 to July 31, 2026: AI mostly speeds up familiar attacks, and fully autonomous attacks remain rare. [[sec_rf]]",
+        "**AI on both sides.** Four of the 11 employers build with or for AI agents: ArmorCode's Anya agents, Exiger's \"agentic workforce\", Chainguard's software for AI agents and Verisign's LLM platform [[sec_armor_job sec_exiger_job sec_cg_job sec_vrsn_job]]. On attackers, Recorded Future counted 103 AI-enabled incidents from July 31, 2025 to July 31, 2026: AI mostly speeds up familiar attacks, and fully autonomous attacks remain rare. [[sec_rf]]",
         {
           title: "Coming up",
           items: [

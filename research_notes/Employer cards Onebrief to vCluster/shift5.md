@@ -33,12 +33,12 @@ Shift5 publishes no interview process. Glassdoor has 10 Shift5 interview reports
 ## 2. What each round tests (reports counted in Coverage)
 
 ### Takeaway
-Reports show that Shift5 checks mission fit (why defense and operational technology), your background, and practical work (a case study presented to the team for a Data Analyst in 2025, homework for a field engineer in 2024, tests for engineers). For this role the JD adds the real bar: building a Salesforce CRM around government contracting, Tableau revenue dashboards, data hygiene, and sales enablement (playbooks, SLAs, training) without authority over the sellers.
+Reports show that Shift5 checks mission fit (why defense and operational technology), your background, and practical work (homework for a field engineer in 2024, tests for engineers, and a case study presented to the team for a Data Analyst in 2025, which is not re-read). For this role the JD adds the real bar: building a Salesforce CRM around government contracting, Tableau revenue dashboards, data hygiene, and sales enablement (playbooks, SLAs, training) without authority over the sellers.
 
 ### Cited Findings
-- Mission fit: a software engineer (2025-02-14) was asked why they want to work there, which they read as how they feel about working at a defense contractor; a Data Analyst (2025-02-18) was asked about experience in defense and avionics [candidate reports only] (Glassdoor, read directly 2026-12-23).
-- Background: "tell me about your development background" (Senior Software Engineer, posted 2026-03-30 about an interview "a while back"); tell me about yourself (Marketing, interviewed 2020-11) [candidate reports only] (Glassdoor).
-- Practical work: a case study on provided materials, presented to the team with a deliverable (Data Analyst, 2025); homework before the second interview (Field Engineer, 2024); a Codility test on coding a small web service in Python (Software Engineer, interviewed 2020-02) [candidate reports only] (Glassdoor).
+- Mission fit: a software engineer (2025-02-14) was asked why they want to work there, which they read as how they feel about working at a defense contractor; a Data Analyst (2025-02-18) was asked about experience in defense and avionics [candidate reports only; the defense-contractor question re-checked through a search summary, the Data Analyst one not re-read] (Glassdoor).
+- Background: your development background (Senior Software Engineer, posted 2026-03-30 about an older interview); tell me about yourself (Marketing, interviewed 2020-11) [candidate reports only; not re-read] (Glassdoor).
+- Practical work: homework before the second interview (Field Engineer, 2024); a coding test on a small Python web service (Software Engineer, 2021 review; the platform not re-read); a case study on provided materials, presented to the team with a deliverable (Data Analyst, 2025; not re-read) [candidate reports only] (Glassdoor).
 - JD duties, in paraphrase: keep the current CRM in Monday.com running while assessing, auditing and putting in a CRM stack that scales; dashboards for pipeline health, forecasting and revenue; data-backed recommendations to leadership; sales playbooks, internal SLAs and ongoing sales training; one GTM stack across sales, marketing and product marketing (as of 2026-12-23; [posting](https://job-boards.greenhouse.io/shift5/jobs/6261970004)).
 - JD requirements, in paraphrase: 3+ years in revenue operations; deep hands-on work building and running Salesforce instances, with Salesforce Administrator experience or certification strongly preferred; Tableau dashboards, reports and data models; familiarity with government contracting and federal GTM tools (TechnoMile, GovWin, Usul, Belisar, Monday.com); influence over sales teams without direct reporting authority (same source).
 - JD success measures, in paraphrase: a CRM built around government contracting workflows; "100% data integrity" across gating, pricing, contract execution and customer handoffs between RevOps, Growth, Contracts and Finance; SLAs such as marketing-to-sales handoffs. The role partners directly with Growth, Mission and Finance (same source).
@@ -48,19 +48,19 @@ Reports show that Shift5 checks mission fit (why defense and operational technol
 - Expect the hiring manager to test the Monday.com to Salesforce question directly: what you would audit, what you would move, and in what order. Expect a "build me the first pipeline dashboard" discussion, with stages, forecast categories and how federal deals differ (long cycles, contract vehicles, fiscal-year timing).
 
 ### Gaps
-- No report shows a Shift5 case or presentation for a sales or revenue operations role; the 2025 Data Analyst case is the closest.
+- No report shows a Shift5 case or presentation for a sales or revenue operations role; the 2025 Data Analyst case (not re-read) is the closest.
 
 ## 3. Reported questions and follow-up depth
 
 ### Takeaway
-Only one question per report is shown, and none comes from a sales role: why defense, experience in defense and avionics, your background, how you use data modeling, how you would grow the company. Follow-up depth is not described in any report found. 1point3acres and other Mandarin sources had no Shift5 posts (the hits were for Sift, a different company).
+Only one question per report is shown, and none comes from a sales role: why defense, experience in defense and avionics, your background, how you use data modeling, how you would grow the company. Search summaries re-checked the why-defense and data modeling questions; the others are not re-read. Follow-up depth is not described in any report found. 1point3acres and other Mandarin sources had no Shift5 posts (the hits were for Sift, a different company).
 
 ### Cited Findings
 - Why do you want to work here, read by the candidate as how they feel about working at a defense contractor (Software Engineer, 2025-02-14). Depth: one follow-up implied [candidate reports only] (Glassdoor).
-- "What is your experience in defense and avionics?" (Data Analyst, 2025-02-18). Depth: not reported [candidate reports only] (Glassdoor).
-- Tell me about your development background (Senior Software Engineer, posted 2026-03-30); the reviewer was later told they missed an error in the editor. Depth: not reported [candidate reports only] (Glassdoor).
-- How do you use data modeling (Analytics Engineer, 2023-09-05) and how do you grow the company (HR Business Partner, 2024-01-03). Depth: not reported [candidate reports only] (Glassdoor).
-- Tests: Codility (Software Engineer, interviewed 2020-02) and a coding challenge (Embedded Software Engineer, 2021-04); content reported only by topic [candidate reports only] (Glassdoor).
+- Your experience in defense and avionics (Data Analyst, 2025-02-18). Depth: not reported [candidate reports only; not re-read] (Glassdoor).
+- Tell me about your development background (Senior Software Engineer, posted 2026-03-30); the reviewer was later told they missed an error in the editor. Depth: not reported [candidate reports only; not re-read] (Glassdoor).
+- How do you use data modeling (Analytics Engineer, 2023-09-05; re-checked through a search summary) and how do you grow the company (HR Business Partner, 2024-01-03; not re-read). Depth: not reported [candidate reports only] (Glassdoor).
+- Tests: a coding test (Software Engineer, interviewed 2020-02; the platform, Codility, not re-read) and a coding challenge (Embedded Software Engineer, 2021-04); content reported only by topic [candidate reports only] (Glassdoor).
 - Mandarin sources: "Shift5 面经" searched once (2026-12-23); 1point3acres results were about Sift, a different company; nothing on Shift5.
 
 ### Inferences (questions [inferred from JD], with likely follow-up chains)
@@ -161,8 +161,8 @@ Less important:
 - `pm-people` and `plan`: rolling out playbooks and training.
 - `excel`, `sql`.
 - `hire-fit` (A new kind of job, less pay, or "overqualified").
-- `leader` (The talk with a founder or a senior leader): finals with the CEO are reported (2020, 2024).
-- `oa-code-other` (CoderPad, Karat, Codility and TestGorilla): engineers got Codility or coding tests (2020, 2021); no reports either way for this role.
+- `leader` (The talk with a founder or a senior leader): finals with the CEO are reported (2024, re-checked; 2020, not re-read).
+- `oa-code-other` (CoderPad, Karat, Codility and TestGorilla): engineers got a coding test first (2021 reviews; the platform not re-read); no reports either way for this role.
 
 Can skip: none. Note a conflict: the site's `leaveout` topic in `site/data/interview/revops-topics-1.js` lists "Clay, LeanData, Gong, Clari and Tableau, for sales operations" and "Salesforce limits and product trivia" as things to leave out. For Shift5 those rows do not apply: the posting requires Tableau data models and deep Salesforce administration. The topic's own rule says a row "moves up" when the employer names it.
 
@@ -178,13 +178,13 @@ Missing from the site (grep of `site/data/`, 2026-12-23):
 - Required and missing: 3+ years of revenue operations, Salesforce administration, federal sales, and sales playbooks and training (report 175).
 - Posted 2026-11-16; five weeks old when applied, so the loop may be far along (report 175).
 - Defense context: other Shift5 jobs ask for clearances; this one does not. Be ready for a clearance question anyway (section 6).
-- A software engineer (2025-02-14) described gaps of 1 to 2 weeks between rounds and a 2-month process, and was declined after the final for not being senior enough [candidate reports only].
-- Hours: an Analytics Engineer candidate (2023-09-05) was told the job would easily mean over 40 hours a week [candidate reports only]. Ask about a normal week.
+- A software engineer (2025-02-14) described a 2-month process with long gaps between rounds, and was declined after the final for not being senior enough [candidate reports only; the loop re-checked through a search summary; the date of the seniority point not re-read].
+- Hours: an Analytics Engineer candidate (2023-09-05) declined after hearing the expected hours (over 40 a week, not re-read) and a lower pay range than expected [candidate reports only]. Ask about a normal week.
 - Remote is allowed, but the HQ is in Rosslyn; in-person meetings are possible (report 175).
 
 ## Coverage
 
-- Candidate reports counted (review of 2026-12-23): Glassdoor's 10 Shift5 interview reviews, public text read directly from the two list pages and four single-review pages (posted 2026: 1; 2025: 2; 2024: 3; 2023: 1; 2021: 3); Interview Query's guide, not re-read (too many requests), probably the 2025-02-14 review retold. In all 10 distinct reports, 3 from 2025 or 2026. None is for sales or revenue operations; the business roles are Data Analyst (2025), Analytics Engineer (2023), Marketing (2021), HR Business Partner (2024) and Office Manager (2024). The earlier version of these notes counted about 9 from search summaries and dated some questions wrongly.
+- Candidate reports counted (review of 2026-12-23): Glassdoor's 10 Shift5 interview reviews, read 2026-12-23 from the two list pages and four single-review pages (posted 2026: 1; 2025: 2; 2024: 3; 2023: 1; 2021: 3); search summaries later the same day re-checked four of them (Field Engineer 2024, Analytics Engineer 2023, software engineers 2021 and 2025), and facts from the other six are marked not re-read; Interview Query's guide, not re-read (too many requests), probably the 2025-02-14 review retold. In all 10 distinct reports, 3 from 2025 or 2026. None is for sales or revenue operations; the business roles are Data Analyst (2025), Analytics Engineer (2023), Marketing (2021), HR Business Partner (2024) and Office Manager (2024). The earlier version of these notes counted about 9 from search summaries and dated some questions wrongly.
 - Mandarin sources: "Shift5 面经" searched once; no Shift5 posts.
 - Not searched or not found: Blind, Reddit, LeetCode Discuss, Indeed, ClearanceJobs and LinkedIn posts by employees (not searched separately).
 - Employer pages read: careers, company, platform, insights, the Series C release, the two CEO releases, the posting, the Greenhouse board with content.

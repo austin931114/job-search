@@ -46,7 +46,7 @@ The recruiter and hiring manager check motivation, communication and coachabilit
 - Hiring manager and director: no question content reported for Talkdesk.
 - Panel: a demo against a made-up client's pain points (2025 to 2026 reports); objection handling, for example a prospect whose current system already integrates with Salesforce; describing a complex deal (a 2023 Solutions Engineer review, not the associate title) [candidate reports only] (search summaries read 2026-12-23).
 - The posting's bar: support discovery, demos and technical sales; prepare and deliver demos that show measurable business outcomes; document requirements, integration needs, risks and next steps; explain technical concepts in a clear, simple, business-oriented way; a "high level of curiosity, coachability, initiative, and willingness to learn", and a "go- getter attitude"; AI experience "strongly preferred"; familiarity with Salesforce, Zendesk, ServiceNow, Amazon Connect, Genesys, NICE or Five9 "is a plus" (as of 2026-12-17; JD file).
-- No coding or design round appears in any Talkdesk or Salesforce associate SE report the site's tally used (as of 2026-12-22; `site/data/interview/se-topics-2.js`, line 824). This session's reports agree: the 2023, 2025 and 2026 accounts list each step and none includes code [candidate reports only].
+- No coding or design round appears in any Talkdesk or Salesforce associate SE report the site's tally used (as of 2026-12-22; `site/data/interview/se-topics-2.js`, section "junior", now line 908). This session's reports agree: the 2023, 2025 and 2026 accounts list each step and none includes code [candidate reports only].
 
 ### Inferences
 - The panel likely scores three things: discovery before the demo, a demo built around the client's pain with one measurable outcome, and composure under objections.
@@ -174,7 +174,7 @@ Ask about the territory's hours, the first six months, which products lead in th
 Study the demo, discovery and the solutions engineer round guide first. Coding and system design can be skipped, with evidence from the reports. The contact center domain and Talkdesk's products are not on the site.
 
 ### Cited Findings
-- Evidence for each pick: sections 1 to 4. Skip evidence: no coding or design round in any Talkdesk or Salesforce associate report (`site/data/interview/se-topics-2.js`, line 824; this session's 2023 to 2026 reports, section 2), and the posting asks for no coding (JD file).
+- Evidence for each pick: sections 1 to 4. Skip evidence: no coding or design round in any Talkdesk or Salesforce associate report (`site/data/interview/se-topics-2.js`, section "junior", now line 908; this session's 2023 to 2026 reports, section 2), and the posting asks for no coding (JD file).
 - A search of `site/data/` on 2026-12-23 found no mention of CCaaS, IVR, Genesys, Five9 or Amazon Connect, and "contact center" only in an AWS throughput example. The site does have a discovery role-play about a clinic's call center whose contract is ending (`site/data/interview/se-scenarios.js`), which fits Talkdesk's healthcare focus.
 
 ### Inferences
