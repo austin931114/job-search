@@ -8,7 +8,7 @@
 **Sources:** 9 Glassdoor reviews (6 read in full, one of them a 2021 report not used; 3 seen only as search snippets), 0 Blind posts (one search, nothing), 0 Reddit threads (one search, nothing), 0 LeetCode Discuss posts (not searched: no coding in this job), 0 1point3acres or other Mandarin posts (one search for "iManage 面经", nothing), 0 other candidate reports, 6 employer pages (one is iManage's own post on interviewing), 8 news and other (9 candidate reports in all, 5 of them from 2025 or 2026; none for a customer success job); plus 5 repository files. Not searched or blocked: Indeed (security check, not bypassed), Comparably (HTTP 403, snippet only), RepVue, Law.com and Legaltech News.
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: no candidate has reported an iManage customer success interview; the steps come from 2025 and 2026 reports for support, intern and project roles, and the values from iManage's own post on interviewing.
-**Process in one line:** likely a recruiter or HR screen, the hiring manager, one or two team interviews, sometimes a department head; about 3 to 4 short video rounds over 3 to 5 weeks (company average 24 days).
+**Process in one line:** likely a recruiter or HR screen, the hiring manager, one or two team interviews, sometimes a department head; about 3 to 5 short video rounds over 3 to 5 weeks (company average 24 days).
 **Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [The mock demo](../../site/subject.html?id=demo), [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories)
 **Biggest risk:** the form asked whether you are in Pacific time and you answered No, so the screen may end there unless you offer a fixed window of Pacific hours.
 
@@ -34,7 +34,7 @@ Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 in
 | 4 | Department head | About 30 minutes (December 2025 snippet, role not shown) | Head of the department | Values, judgment, your questions | [11] [candidate reports only] |
 | 5 | Presentation or training sample (possible) | No reports either way for this job | Not reported | Training and demo skill | [6], [8], [22] |
 
-- iManage's one Customer Success Engineer report listed phone, skills test, one on one, presentation and panel stages (as of 2026-12-23; [8]) [candidate reports only], and 5 of 7 customer success jobs elsewhere that print their steps include a presentation ([22]). Prepare a training sample.
+- iManage's one Customer Success Engineer report listed phone, skills test, one on one, presentation and panel stages (as of 2026-12-23; [8]) [candidate reports only], and 5 of 7 customer success jobs elsewhere that print their steps include a presentation ([22]).
 - This application counts toward iManage's limit of two in any 30 days, and the form showed an AI Talent Matching notice (as of 2026-12-22; [1], [3]).
 
 ## What each round tests, and how to prepare (More important)
@@ -58,7 +58,7 @@ Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 in
 ### Team or panel, department head, and a possible training sample (More important)
 - Reported (1 report, 2026, Technical Support Engineer): a panel with pairs of engineers, scenario questions, culture fit and problem solving valued over set answers; questions and follow-ups not listed (as of 2026-11-09; [6]) [candidate reports only]. One December 2025 snippet (role not shown) ends four 30-minute rounds with the head of the department ([11]) [candidate reports only].
 - Likely scenarios [inferred from JD]: a practice group with low use; an unhappy partner; a training that went badly; "What do you know about how a deal closes?" (a checklist of conditions, signature pages from each party, then a closing book). Follow-up depth: not reported.
-- Training sample: no reports either way; the job is built on training ([1]), so prepare the 10-minute training and a one-slide account plan [inferred from JD]. Interviewers value thoughtful questions and answers tied to customer outcomes (as of 2026-12-23; [5]).
+- Training sample: no reports either way; the job is built on training ([1]), so prepare the 10-minute training and a one-slide account plan [inferred from JD]. iManage's recruiter says interviewers value thoughtful questions and answers tied to customer outcomes (as of 2026-12-23; [5]).
 
 ## Values and the behavioral round (More important)
 

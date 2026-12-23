@@ -47,7 +47,7 @@ Typical: 3 to 4 conversations over 2 to 4 weeks. Glassdoor's Solera Health avera
 ### Hiring manager (More important)
 - Reported (1 report, 2025, Client Success Director): how you have overcome challenging clients and won them over; follow-ups not reported (as of 2025-10-23; [12]) [candidate reports only]. Reported (2022, older): how you manage competing priorities ([12]) [candidate reports only].
 - Likely questions [inferred from JD]:
-  - The January 1 checklist above. Likely follow-ups: which item slips, who you tell first, what you write to the client.
+  - The January 1 checklist (the one exercise). Follow-ups: which item slips, who you tell first, what you write to the client.
   - "A client wants an engagement and outcomes report by Friday." Follow-ups: how you check the numbers before sending, what you do when two data sources disagree, how you protect member data.
   - "Tell me about keeping a CRM or tracker accurate across many accounts."
 - Follow-up depth: not reported. Prepare the item, the owner, the date and the message you would send.

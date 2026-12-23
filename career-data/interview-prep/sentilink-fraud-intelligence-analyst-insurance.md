@@ -5,7 +5,7 @@
 **Report:** [135](../reports/135-sentilink-2026-12-22.md)
 **Tracker:** #135, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-23 ([19])
 **Researched:** 2026-12-23
-**Sources:** about 16 Glassdoor reviews (15 to 17, since some search summaries may repeat one review; 3 opened, the rest search summaries; 1 for a FIT Analyst), 0 Blind posts (searched; [12]), 0 Reddit threads (searched; not reachable), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "SentiLink 面经"), 0 other candidate reports, 6 employer pages, 5 news and other (about 16 candidate reports in all, 7 of them from 2025 or 2026); plus 5 repository files. Indeed showed no results.
+**Sources:** about 16 Glassdoor reviews (15 to 17, since some search summaries may repeat one review; 3 opened, the rest search summaries; 1 for a Fraud Intelligence Team (FIT) Analyst), 0 Blind posts (searched; [12]), 0 Reddit threads (searched; not reachable), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "SentiLink 面经"), 0 other candidate reports, 6 employer pages, 6 news and other (about 16 candidate reports in all, 7 of them from 2025 or 2026); plus 5 repository files. Indeed showed no results.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: one FIT Analyst report exists, seen only as a search summary with its year unconfirmed; the other reports are for engineering, data science, model risk and sales roles.
 **Process in one line:** no published steps; the one FIT report describes long behavioral rounds and a take-home that took about 3 days, about 5 steps in all; SentiLink loops average 27 days.
@@ -48,7 +48,7 @@ Typical: about 5 steps in the FIT report, 7 to 10 in other roles' loops, 3 to 4 
 - Follow-up depth: model result, then next step, then advice to the client (date not shown; [9]) [candidate reports only]. Prepare two levels under each answer: "how would you prove it with data?" and "what would you tell Product to change?" [inferred from JD].
 
 ### Take-home (More important)
-- Reported: about 3 days of work for the FIT take-home (as of 2026-12-23; [7]). Other roles: a Senior Solutions Engineer answered a mock customer email within 24 hours after reading API documentation, and one engineer said a timed take-home needed AI tools to finish (one candidate's view, not a SentiLink rule; undated; [7]) [candidate reports only].
+- Reported: about 3 days of work for the FIT take-home (as of 2026-12-23; [7]) [candidate reports only]. Other roles: a Senior Solutions Engineer answered a mock customer email within 24 hours after reading API documentation, and one engineer said a timed take-home needed AI tools to finish (one candidate's view, not a SentiLink rule; undated; [7]) [candidate reports only].
 - Unknown: content, time limit, tool (SQL, spreadsheet or Python) and AI rule. Ask all four.
 - Likely [inferred from JD]: a small set of applications to label one by one with a reason, a pattern to find and size, and a short write-up for a partner.
 - How SentiLink states results, worth copying: precision and recall in the riskiest top 10, 25 and 50 basis points of applications, each scored only with data available when it was submitted, labels agreed with the partner, accounts aged 6 months or more (as of 2026-05-05; [4]).

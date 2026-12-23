@@ -83,7 +83,7 @@ window.ROLES.push({
       "tier": "less",
       "minutes": 25,
       "guide": "ana-sales",
-      "who": "Cisco, sales operations"
+      "who": "Clipboard, Kin, Leidos"
     },
     {
       "id": "ba",
@@ -286,8 +286,8 @@ window.ROLES.push({
       "key": "cs",
       "tier": "less",
       "minutes": 25,
-      "name": "Cisco: sales operations",
-      "why": "Forecast categories, pipeline coverage, quota capacity, bookings versus revenue. The posting stresses process and program execution more than coding.",
+      "name": "Sales and revenue operations: Clipboard, Kin, Leidos",
+      "why": "Forecast categories, pipeline coverage, quota capacity, bookings versus revenue. The Cisco posting this step was written for has closed; the open applications are Clipboard (sales operations, with a take-home), Kin Insurance (revenue operations) and Leidos (growth operations). The interview guide on revenue operations covers the whole round.",
       "links": [
         [
           "Terms",
@@ -304,6 +304,10 @@ window.ROLES.push({
         [
           "Guide",
           "guide.html#ana-sales"
+        ],
+        [
+          "Interview guide",
+          "interview.html?guide=revops"
         ]
       ],
       "topics": [

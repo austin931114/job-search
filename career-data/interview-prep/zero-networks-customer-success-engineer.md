@@ -19,7 +19,7 @@
 - The product: it manages the firewalls built into Windows and Linux machines from one place, learns every connection for about 30 days, then writes and enforces rules, keeping admin ports closed until a just-in-time check (as of 2026-12-23; [9]).
 - The one exercise: "A customer enforced last week, and a nightly backup job now fails." Find the blocked connection, add a rule or move the asset back to learning, prevent a repeat, and tell the customer; the public scripts show the real moves, such as extending learning and listing simulated blocks (as of 2026-12-23; [13]).
 - Biggest gap: Active Directory, PowerShell and Windows administration are missing from your CV; REST APIs, Python and Linux fit (as of 2026-12-23; [3], [14]). Answer: "I have not run Active Directory or written PowerShell at work. I use REST APIs and Python every day, and your PowerShell module wraps the same REST API, so I am learning PowerShell through it."
-- Ask about level and location at the first call. Comeet's experience-level field says Senior, the posting asks 3+ years, the Israel twin asks 5+ years, and base pay is $130,000 to $160,000; "Ideal candidate is based in Charlotte, but we are open to other remote locations" (as of 2026-12-23; [1], [5]). Ask whether this is a senior role (you skip those) and whether remote from Virginia is fine.
+- Ask about level and location at the first call. Comeet's experience-level field says Senior, the posting asks 3+ years, its Ramat Gan twin asks 5+ years, and base pay is $130,000 to $160,000; "Ideal candidate is based in Charlotte, but we are open to other remote locations" (as of 2026-12-23; [1], [5]). Ask whether this is a senior role (you skip those) and whether remote from Virginia is fine.
 - Why us, and the CEO: two of three customer-facing reports went up to the CEO (as of 2026-12-23; [19], [20]) [candidate reports only]. Revenue rose 100% in a year, net dollar retention is above 120%, and the median time to a segmented asset is 45 days (company figures; as of 2026-09-04; [27]).
 
 ## Interview steps, in order (More important)
@@ -35,7 +35,7 @@ Typical: 4 to 5 conversations. Glassdoor's company average is 13 days from 24 in
 | 5 | CEO | Not reported | Co-Founder and CEO Benny Lakunishok | Fit, pressure, motivation [inferred] | [19], [20] [candidate reports only]; [8] |
 | 6 | HR | Not reported | HR | Offer details | [19] (June 2024) [candidate reports only] |
 
-- The June 2024 Customer Engineer loop took 4 weeks with good communication; the candidate declined the offer (as of 2024-06-26; [19]). A 2026 sales loop went up to the founder and CEO and ended with a pitch to a panel that tested pressure and objections (as of 2026-08-18; [20]) [candidate reports only].
+- Reported loops [candidate reports only]: the June 2024 Customer Engineer loop took 4 weeks with good communication, and the candidate declined the offer (as of 2024-06-26; [19]); a 2026 sales loop went up to the founder and CEO and ended with a pitch to a panel that tested pressure and objections (as of 2026-08-18; [20]).
 - A training or presentation exercise: no reports either way; training is a core duty ([1]).
 - Zero Networks prints no hiring process (as of 2026-12-23; [5], [6]). R&D candidates in 2025 and 2026 report no answer after final rounds ([21], [22]) [candidate reports only].
 
@@ -99,7 +99,7 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: training and calming an admin.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (CEO rounds in 2 of 3 customer-facing reports) and [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit` (Active Directory depth).
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (MFA and identity providers), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`, [The mock demo](../../site/subject.html?id=demo) `demo` (presales overlap in 2024), [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`.
+- Less important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` (MFA and identity providers), [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`, [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [Networking on a Linux server](../../site/subject.html?id=linux-net) `linux-net`, [The mock demo](../../site/subject.html?id=demo) `demo` (presales overlap in 2024).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no customer-facing report mentions one, but Customer Engineer stages include a skills test ([19]) [candidate reports only].
 - Can skip: none; no report shows what the CSE rounds leave out ([17]).
 
@@ -114,10 +114,10 @@ Missing from the site:
 
 - Active Directory (must have; missing, [3]): learn users, groups, OUs, Group Policy, service accounts and Kerberos; say what you learned, never that you ran it.
 - PowerShell (must have; Python yes, [3]): "Python today; PowerShell through your module, which calls the same REST API."
-- Windows and Mac (must have; Linux and Docker yes, [3]): name the Linux work and the Windows basics studied.
+- Windows and Mac (must have; Linux and Docker yes, [3]): name the Linux work and the Windows basics you studied.
 - 3+ years in customer success or support (partial, [3]): client-facing solution engineering and the Volvo Cars support classifier; not a CSM title.
 - Training (a plus; partial, [3]): offer a first-training plan.
-- Level and location (flag, [1], [5]): ask; do not argue the tag.
+- Level and location (flag, [1], [5]): ask; do not argue Comeet's Senior tag.
 
 ## Sources (Can skip)
 

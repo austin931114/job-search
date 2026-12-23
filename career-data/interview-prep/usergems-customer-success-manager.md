@@ -32,7 +32,7 @@
 | 4 | Work sample | A presentation (2024) or a mock account review (2026 or 2025); brief and length not reported | Not reported | Running an account: value, risk, plan | CSM 2024 and 2026 [13] |
 | 5 | Final | Video | Head of CS and another team lead (2026); the CEO (2024) | Judgment and fit | CSM 2024 and 2026 [13] |
 
-Every row rests on candidate reports only. Glassdoor's CSM page (5 interviews) names one-on-one 33%, phone 27%, skills test 20%, presentation 13% and group panel 7%; 20% of CSM candidates rated the experience positive (as of 2026-12-23; [11]) [candidate reports only]. One 2026 applicant for another role heard nothing for 32 days (as of 2026-10-18; [16]).
+UserGems' careers and role pages describe no interview process (as of 2026-12-23; [2], [3]). Every row rests on candidate reports only. Across all 18 UserGems reports the average is 23 days, and CSM is the slowest title (as of 2026-12-23; [12]). Glassdoor's CSM page (5 interviews) names one-on-one 33%, phone 27%, skills test 20%, presentation 13% and group panel 7%; 20% of CSM candidates rated the experience positive (as of 2026-12-23; [11]) [candidate reports only]. One 2026 applicant for another role heard nothing for 32 days (as of 2026-10-18; [16]).
 
 ## What each round tests, and how to prepare (More important)
 
@@ -107,7 +107,7 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- Customer success years with metrics: "My customer-facing work is as a solution engineer and consultant. My numbers are the ones I built and measured: dashboards, a 90% cut in support processing time. A retention target is new, and I want to own one."
+- Customer success years with metrics: "My customer-facing work is as a solution engineer and consultant. My numbers are the ones I built and measured: dashboards, a 90% cut in support processing time. A retention target is new, and I want to own one." ([18])
 - Salesforce: say plainly you have not used it; explain accounts, contacts and opportunities, and tie them to the CRM-like data you modeled.
 - Renewals and upsell: "I have not sold. I have found where a team gets stuck and built what fixed it, which is how I would find upsell: a team that hits a limit or a workaround it keeps using."
 - Evergreen listing: it went up on 2024-10-13, so ask whether there is a start date and a book waiting (as of 2026-12-22; [1]).

@@ -5,7 +5,7 @@
 **Report:** [077](../reports/077-socure-2026-12-22.md)
 **Tracker:** #77, score 3.6/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([19])
 **Researched:** 2026-12-23
-**Sources:** 10 to 14 Glassdoor reviews (all search summaries; some may repeat one review), 0 Blind posts (searched: 16 posts, none about interviews; [9]), 0 Reddit threads (searched; not reachable), 0 LeetCode Discuss posts (searched: one unanswered question), 0 1point3acres or other Mandarin posts (searched "Socure 面经"), 1 other candidate report (a PracHub summary, October 2026), 6 employer pages, 7 news and other (11 to 15 candidate reports in all, 4 to 5 of them from 2025 or 2026; none names Client Analysis); plus 5 repository files. Indeed showed no results.
+**Sources:** 10 to 14 Glassdoor reviews (all search summaries; some may repeat one review), 0 Blind posts (searched: 16 posts, none about interviews; [9]), 0 Reddit threads (searched; not reachable), 0 LeetCode Discuss posts (searched: one unanswered question), 0 1point3acres or other Mandarin posts (searched "Socure 面经"), 1 other candidate report (a PracHub summary, October 2026), 6 employer pages, 8 news and other (11 to 15 candidate reports in all, 4 to 5 of them from 2025 or 2026; none names Client Analysis); plus 5 repository files. Indeed showed no results.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: summaries of Socure data scientist loops from 2024 to 2026 agree on one pattern, but none names Client Analysis and none was read in full.
 **Process in one line:** recruiter call, a live SQL and Python screen (sometimes PySpark), hiring manager, a take-home comparing classification models (billed at 2 hours, about 3 in practice), a panel where you present it, then a VP; about 4 to 6 rounds over 2 to 5 weeks.
@@ -16,7 +16,7 @@
 
 - Evidence is medium for Socure data scientist loops and none for Client Analysis. The pattern: recruiter call, a live SQL and Python screen, hiring manager, take-home, a panel where you present it, then a VP; about 4 to 6 rounds over 2 to 5 weeks; several candidates were ghosted (as of 2026-12-23; [7] [11]) [candidate reports only].
 - Timed algorithm risk: PySpark was tested without notice in a round billed as Python and SQL (January 2025), and one round had a LeetCode-medium problem plus PySpark plus SQL (November 2025) (as of 2025-11; [7]) [candidate reports only]. Ask the recruiter what the screen covers, on which platform, and whether PySpark is in scope; then practice window-function SQL and one medium Python problem a day.
-- What decides it: explaining how Socure's fraud and identity models perform on a client's own data, to bank risk teams and to Socure's sales staff. The team sits in the Commercial department, works with Sales, Solution Consultants and Account Managers before and after a sale, and earns a $75,000 incentive on top of base (as of 2026-12-23; [1] [2]).
+- What decides it: explaining how Socure's fraud and identity models perform on a client's own data, to bank risk teams and to Socure's sales staff. The team sits in the Commercial department, works with Sales, Solution Consultants, Account Managers and Technical Account Managers before and after a sale, and pays a $75,000 commission on top of base (as of 2026-12-23; [1] [2] [17]).
 - The one exercise: a client readout. Score a client's past applications; table the fraud caught and good customers flagged at review rates of 1, 3 and 5 percent; pick a threshold and say what it trades; explain AUC and what it hides; end on one slide [inferred from JD]. Socure's marketing states results this way, for example 98 percent of fraud in the riskiest 5 percent with a false reject rate under 1 percent for DocV Omega (search summary; as of 2026-12-23; [14]).
 - Biggest gap: fraud and identity experience is strongly preferred, and backtesting, threshold tuning, SHAP, Databricks and Snowflake are not on your CV (as of 2026-12-22; [18]). Say so, then bridge with measured classifiers (62 to 71 percent), the CrowdStrike threat classifier, and Spark ETL on Azure, and show you can read a score band table.
 - For "why us": ARR was $364 million at Q2 2026, up 63 percent, with net dollar retention of 133 percent; an August 2026 round valued Socure at $5.2 billion; it bought Fravity (now RiskOS_Agents) and Qlarifi, and customers doubled to more than 6,000 by Q3 2026 (as of 2026-10-15; [4] [5] [13]). Compete to win is a value, and this team supplies the numbers for head-to-head deals ([3]).
@@ -24,12 +24,12 @@
 
 ## Interview steps, in order (More important)
 
-Typical: one reviewer called it a standard four-round process starting with an HR call (undated); a guide lists six stages from 5 summaries dated 2024-07 to 2026-10, all unconfirmed; summaries put it at 2 to 4 weeks; one candidate was promised a reply within 72 hours and got none (April 2024) (as of 2026-12-23; [7] [11]) [candidate reports only]. Your application consented to identity verification and to Socure keeping contact data for 5 years, so expect an identity check during hiring (as of 2026-12-22; [18]).
+Typical: one reviewer called it a standard four-round process starting with an HR call (undated); a guide lists six stages from 5 summaries dated 2024-07 to 2026-10, all unconfirmed; summaries put it at 2 to 4 weeks; one candidate was promised a reply within 72 hours and got none (April 2024); an Associate Machine Learning Engineer's process took 4 days (August 2025) (as of 2026-12-23; [7] [8] [11]) [candidate reports only]. Your application consented to identity verification and to Socure keeping contact data for 5 years, so expect an identity check during hiring (as of 2026-12-22; [18]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter call | About 30 minutes (a guide's estimate) | A recruiter | Projects you owned, impact, ambiguity, AI use; hub and travel | [11] [candidate reports only]; length [12] |
-| 2 | Technical screen | Live, about 60 minutes (a guide's estimate); platform not named | A data scientist | Two window-function SQL questions, one medium Python problem, PySpark at times | [7] [candidate reports only] |
+| 2 | Technical screen | Live, about 60 minutes (a guide's estimate); platform not named | A data scientist | Two window-function SQL questions, one medium Python problem, PySpark at times | [7] [candidate reports only]; length [12] |
 | 3 | Hiring manager | Length not reported | The hiring manager | Fit, ML basics, past work | [7] [candidate reports only] |
 | 4 | Take-home | Billed at 2 hours, about 3 to do well; a guide says 3 to 6 hours (unconfirmed) | Done alone | Compare classification models, prepare data, short business case, slides | [7] [11] [candidate reports only] |
 | 5 | Panel presentation | A panel of four (May 2024) | Data scientists; sales staff possible [inferred] | Defend your approach and reasoning | [7] [candidate reports only] |
@@ -39,11 +39,11 @@ Typical: one reviewer called it a standard four-round process starting with an H
 
 ### Recruiter call (Less important)
 - Reported (1 summary, October 2026): end-to-end projects you owned, quantified impact, ambiguous problems, trade-offs, and how you use AI in daily work; follow-ups not reported (as of 2026-10; [11]) [candidate reports only].
-- Likely [inferred from JD]: you must live within 45 miles of a hub; 30 percent travel; the incentive; why client-facing data science ([1]).
+- Likely [inferred from JD]: you must live near a hub; 30 percent travel; the commission; why client-facing data science ([1]).
 - Ask: the screen's topics and platform, whether PySpark is in scope, and the take-home's time limit and AI rule.
 
 ### Technical screen: SQL, Python and maybe PySpark (More important)
-- Reported (4 reports, 2024 to 2025): two SQL ranking questions and an easy-to-medium Python question (April 2024); two PARTITION BY questions (May 2024); PySpark without notice (January 2025); one LeetCode-medium problem, PySpark questions and SQL, then a hiring manager (November 2025) (as of 2025-11; [7] [8]) [candidate reports only]. A guide adds pandas-style tasks: removing duplicates, running totals, period-over-period change, cohort retention ([11]) [candidate reports only].
+- Reported (4 reports, 2024 to 2025): two SQL ranking questions and an easy-to-medium Python question (April 2024); two PARTITION BY questions (May 2024); PySpark without notice (January 2025); one LeetCode-medium problem, PySpark questions and SQL, then a hiring manager (November 2025) (as of 2025-11; [7]) [candidate reports only]. A guide adds pandas-style tasks: removing duplicates, running totals, period-over-period change, cohort retention ([11]) [candidate reports only].
 - Follow-up depth: not recorded for the live rounds.
 - Prepare: ROW_NUMBER, RANK, LAG and running sums over PARTITION BY; one medium Python problem in 25 minutes, talking as you go; PySpark DataFrame basics (select, filter, groupBy, join, a window).
 
@@ -90,7 +90,7 @@ Stories from your story bank ([22]):
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: identity verification and fraud scores, document verification (DocV Omega), and the RiskOS decision platform (the former Effectiv), plus RiskOS_Agents from Fravity (as of 2026-08-27; [4]). More than 6,000 customers at Q3 2026, after 3,000+ joined through channel partners; new customers included Binance.US, SoFi, Circle and Stellar; 180 public sector organizations (as of 2026-10-15; [13]).
+- (More important) What it sells: identity verification and fraud scores, document verification (DocV Omega), and the RiskOS decision platform (the former Effectiv), plus RiskOS_Agents from Fravity (as of 2026-10-15; [4] [13]). More than 6,000 customers at Q3 2026, after 3,000+ joined through channel partners; new customers included Binance.US, SoFi, Circle and Stellar; 180 public sector organizations (as of 2026-10-15; [13]).
 - (More important) The team: Data Science, Client Analysis, listed under the Commercial department while Socure's other data scientist jobs sit under AI and Data (as of 2026-12-23; [2]). It analyzes customer data sets, explains how Socure's models perform, helps customers build risk policies, tells data stories before and after a sale, automates analysis and sometimes builds models. Named tools: PySpark, pandas, H2O, SHAP, SQL, Redshift, Snowflake, Databricks, EMR, Airflow, SFTP and PGP files, webhooks, Tableau, Looker; and backtesting, out-of-time analysis, threshold tuning and model and rule QA (as of 2026-12-22; [1]). The team posted roles at least three times: a senior one (removed 2025-07-28), a DS II (removed 2026-06-17) and this one (as of 2026-12-23; [17]).
 - (More important) Growth: Q2 2026 ARR $364 million, up 63 percent, net dollar retention 133 percent; an August 2026 investment at a $5.2 billion valuation led by Summit Partners with Goldman Sachs Alternatives, Wells Fargo, Docusign and others, mixing new capital with an employee share tender; Socure gave no size, and two outlets report $156 million (as of 2026-08-27; [4] [15]). Q3 2026: $42.7 million new bookings, $34.2 million renewed across 75 customers, logo churn 0.4 percent, tracking toward about $450 million ARR at year end (as of 2026-10-15; [13]).
 - Deals: Qlarifi, a real-time buy now, pay later credit database, used with the Identity Graph and RiskOS to spot loan stacking and first-party fraud (2025-12-05; [5]); Effectiv for $136 million (agreed 2024-10-24; older source, still true; [6]).
@@ -102,7 +102,7 @@ Stories from your story bank ([22]):
 
 1. Walk me through a typical prospect analysis: what the client sends, how long from file to readout, and who presents it? [the posting's SFTP and reporting tools; [1]]
 2. Which result moves a deal most: fraud caught at the same approval rate, fewer manual reviews, or dollars saved? How do you handle a client whose fraud labels are weak? [[1]]
-3. How is the $75,000 incentive earned: new deals supported, renewals or upsell? [[1]]
+3. How is the $75,000 commission earned: new deals supported, renewals or upsell? [[1]]
 4. With RiskOS_Agents and Qlarifi's data in the platform, what new client analyses will the team run in 2027? [[4] [5]]
 5. This team posted roles in 2025, mid-2026 and now. Is this seat new or a backfill, and what would a strong first six months look like? [[17]]
 
@@ -134,7 +134,7 @@ Missing from the site:
 - Unsupervised learning (required with supervised; partial, no clustering on the CV; [18]): say what you have shipped (supervised classifiers) and what you have not, then how you would use clustering on a client file.
 - Databricks and Snowflake (missing; [18]): Spark ETL on Azure, BigQuery and Synapse are the nearest.
 - Backtesting, threshold tuning and SHAP (partial; [18]): learn the out-of-time split and a score band table first.
-- Travel up to about 30 percent and two office days: at your limit; ask how travel is spread across the year ([1]).
+- Travel up to about 30 percent and two office days in Tysons: ask how the travel is spread across the year ([1]).
 
 ## Sources (Can skip)
 

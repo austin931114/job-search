@@ -180,7 +180,7 @@
       level: "medium",
       imp: "less",
       q: "A take-home says \"about four hours\". You need ten to finish it. What do you do?",
-      a: "Stop near four, hand in what runs, and write down what you left out and what you would do next. If you did use more time, say so. They compare people, and they plan with your estimate later."
+      a: "First ask who reviews it and what a strong hand-in looks like, including the optional parts. Then stop near four, hand in what runs, and write down what you left out and what you would do next. If you did use more time, say so. They compare people, and they plan with your estimate later. One exception is reported: a Glean reviewer expected the optional bonus part and a copy running in the cloud, so if the answer is yes, a small version of both beats more polish elsewhere. [[qb2_glean]]"
     },
     {
       level: "medium",

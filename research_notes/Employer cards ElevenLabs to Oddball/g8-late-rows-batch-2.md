@@ -1,6 +1,6 @@
 # Interview research: NICE (Product Solution Consultant), Evio (Software Engineer, AWS / Python), Launchmetrics (Customer Success Manager), applied 2026-12-23
 
-Researched 2026-12-23 for three interview cards in career-data/interview-prep/: nice-product-solution-consultant.md, evio-software-engineer-aws-python.md and launchmetrics-customer-success-manager.md. Status: IN PROGRESS (skeleton written first; filled in as the searches run). Sources read only without signing in. No leaked or confidential test questions are recorded here; tests and take-homes are described by kind, length and topic only.
+Researched 2026-12-23 for three interview cards in career-data/interview-prep/: nice-product-solution-consultant.md, evio-software-engineer-aws-python.md and launchmetrics-customer-success-manager.md. Status: complete (2026-12-23). Web searches run: about 17 for NICE, about 8 for Evio and about 12 for Launchmetrics; all worked, none was blocked by a budget or usage limit. Pages that refused to load (Glassdoor, Business Wire, A-Team Insight, FashionNetwork, cfnews, Medium and accessnewswire returned 403; Dataford returned 429; one Evio job board copy returned 410) were used only as search summaries, and are marked so. Sources read only without signing in. No leaked or confidential test questions are recorded here; tests and take-homes are described by kind, length and topic only.
 
 Legend: [E] employer page, [N] news or other, [C] candidate report, [M] Mandarin-language post, [L] local file in this repository. "Read as search summary" means only the search result text was visible.
 
@@ -19,7 +19,14 @@ All three were applied 2026-12-23 in batch 5. NICE and Evio are second applicati
 
 ## Q1. Interview steps in order, number of rounds and time to offer
 
-(Working notes, NICE part first; the Takeaway and Gaps for all three are written at the end.)
+### Takeaway
+- NICE prints no steps for any presales job. NICE presales, sales engineer and solution architect reports describe 3 to 5 interviews that end in a demo or presentation of 30 to 60 minutes to several NICE people; a 2025 Actimize sales engineer loop had five interviews. About 20 days to hire across NiCE (Glassdoor aggregate) and about two weeks at NICE Actimize (Indeed). 11 candidate reports used (10 Glassdoor, 1 Indeed), 2 from 2025 or 2026, none for this exact title, 0 Mandarin.
+- Evio prints no steps, and no candidate report exists for Evio Pharmacy Solutions on any site searched; the Glassdoor page "EVIO" is another company. The postings give only the application review (with AI-assisted tools and people), a never-text-only interview rule, and, for the associate posting, review in the first week of January. 0 candidate reports, 0 Mandarin.
+- Launchmetrics prints five steps on its careers page and on the talent pool posting: intro call with People Ops, meet and greet with the hiring manager, skills assessment project, culture fit meeting with possible teammates, leadership interview. Its London CSM opening prints four (no leadership interview). Glassdoor shows about 7 days from one user. 1 candidate report used (undated), 0 Mandarin. For a talent pool, the steps start only when an opening arises.
+
+### Cited Findings
+
+(Working notes, NICE part first; the Launchmetrics steps are under Q3, with the talent pool.)
 
 #### NICE, Product Solution Consultant (working notes)
 - The posting is still live: Greenhouse API shows department "Actimize - Sales", job string "Sales.Pre-Sales.Product Pre-Sales", updated and first published 2026-12-22 (read 2026-12-23). The posting prints no interview steps. Its form asks desired base salary, sponsorship, current address, relatives at NICE, past NICE work, and two "research purposes only" questions [E]: [Greenhouse API, job 5076535101](https://boards-api.greenhouse.io/v1/boards/nice/jobs/5076535101)
@@ -45,9 +52,50 @@ All three were applied 2026-12-23 in batch 5. NICE and Evio are second applicati
 - Closed Evio postings from 2026 show the team's stack: Senior Full Stack Engineer (AWS/Cloud Native), removed 2026-05-22, $155,000 to $170,000: Python first, Node.js as needed, React and TypeScript, Lambda, Step Functions, Glue (PySpark), API Gateway, ECS and Fargate with ECR, S3, Redshift, Apache Iceberg, GitHub Actions, CDK or Terraform, HIPAA, mentoring [E, copy on Built In]: [Built In, Evio Senior Full Stack Engineer](https://builtin.com/job/senior-full-stack-engineer-aws-cloud-native/8908464). Data Engineer (Remote), removed 2026-05-07, $130,000 to $150,000, 10+ years: Glue, Lambda, Step Functions, Redshift, Aurora, S3, MWAA (Airflow), RDS PostgreSQL, Python, SQL, stored procedures; medical claims and Rx claims experience required [E, copy on Built In]: [Built In, Evio Data Engineer](https://builtin.com/job/data-engineer-remote/8174665)
 - Nearby evidence, not Evio (prep site; the page calls itself an AI-generated practice snapshot, so not counted as a candidate report): an Elevance Health senior data engineer loop dated 2026-03-13: recruiter screen; 60-minute SQL and Python screen; 75-minute system design with a principal data engineer (a platform to ingest and serve claims and provider data, PHI handling, data quality; pushed on slowly changing provider attributes, late-arriving claims, batch plus incremental loads, a heavy aggregation); 90-minute panel with STAR questions on stakeholder conflict and regulated work; also how to minimize PHI access [N, third-party, not checked]: [LockedIn AI, Elevance Health snapshot](https://www.lockedinai.com/company-details/ELV/239996aa-c33f-4f53-bd31-089e543969c4). Similar snapshots exist for CareFirst BlueCross BlueShield (EDI 837 claim feeds in nightly batch loads) and Humana (a 90-minute data architecture round), read as search summaries only [N, third-party].
 
+### Inferences
+- NICE: the likely order is recruiter, hiring manager, peers or account executives, then the demo or presentation, perhaps followed by a leader. This rests on NICE presales and sales engineer reports for other titles, not on this job.
+- Evio: a 5-step guess (application review, recruiter or HR call, technical rounds, maybe a test or take-home, a final or leader round) is only a frame; nothing confirms the technical format. A January 2027 reply is likely, because the associate posting from the same team reviews in the first week of January.
+- Launchmetrics: the printed steps can be trusted, but whether a talent pool application ever turns into interviews cannot be told from any source.
+
+### Gaps
+- No report for any of the three exact titles. Glassdoor pages could be read only as search summaries, so dates and outcomes are partly missing.
+- No Mandarin post for any of the three employers (searches with 面试, 面经, 一亩三分地 and 小红书 terms, 2026-12-23).
+- Time to offer for Evio: not found. For Launchmetrics, it rests on one Glassdoor user.
+
 ## Q2. What each round tests: employer pages and candidate reports, reported questions and follow-up depth
 
-(filled in below as research runs)
+### Takeaway
+Reported questions are few and shallow for all three, and no source gives follow-up depth for any round. The best-evidenced round is NICE's demo or presentation. Evio rounds are known only from the posting. Launchmetrics' skills assessment is not described for customer success; its product management hiring uses a business case as homework with about a week.
+
+### Cited Findings
+- NICE (all read as Glassdoor search summaries, 2026-12-23; links under Q1):
+  - Solutions Engineer, Atlanta: a walk through the resume; 4 interviews and a presentation [C, date not shown].
+  - Sales Engineer: a 30 to 60 minute demo of a product of the candidate's choice to several NICE employees, meant to show technical and customer skills [C, one summary dates it 2024].
+  - NICE Actimize Sr. Sales Engineer: five interviews; the peer interview worried the candidate, with no detail given [C, 2025].
+  - Solutions Consultant: the most challenging task the candidate had had [C, 2024-11]; AI Solution Architect: why NICE, and the future of AI [C, date not shown, reused from the NICE AI card].
+  - NICE Actimize Specialist, PS Sales Operations: describe the sales process [C, date not shown].
+  - NICE Actimize Solution Architect: a timed architecture exercise and a 30-minute presentation of a business problem and its solution [C, 2014, older].
+  - Follow-up depth: not reported in any of them.
+  - The posting itself names what the technical talks cover: architecture, sizing, deployment models (cloud, hybrid, on premises), integration and security; Teams and Microsoft 365 capture; SIPREC and SBC capture; POC success criteria and sign-off; RFI and RFP answers [L]: career-data/jds/184-2026-12-23_nice_product-solution-consultant.md
+- Evio: no reported question for any role. The posting names the content: Python and SQL with views, stored procedures and triggers; Glue ETL, Step Functions, Lambda, Kinesis, S3, Redshift and RDS; caching, partitioning and batching; HIPAA; CI/CD and infrastructure as code; mentoring [L]: career-data/jds/186-2026-12-23_evio_software-engineer-aws-python.md. The only round detail near this job is the LockedIn AI snapshot of another insurer (Q1), which the page itself calls AI-generated [N, not counted].
+- Launchmetrics:
+  - A first HR call on work experience and the CV (Glassdoor aggregate, one user) [C].
+  - The most interesting thing the candidate works on now (Madrid, role and date not shown; easy, negative, no offer; the candidate found it too basic and not followed through) [C]: links under Q3.
+  - Product management hiring: HR pre-qualification call, soft-skills interview with a self-evaluation, business case homework with about a week, fitted to the squad and the level [E, employee blog, date not shown, read as search summary].
+  - What the CSM work asks, from the London opening: brand performance reports from quantitative and qualitative data, coverage monitoring analysis, account reviews that show value and ROI, Excel, telling a story with data [E]: [Launchmetrics, Customer Success Manager, London](https://careers.launchmetrics.com/jobs/8777321-customer-success-manager)
+
+### Inferences
+- NICE: the demo round likely decides the loop; the peer round likely tests architecture and sizing for capture and archiving, since the posting leads with them.
+- Evio: expect a SQL and Python round and an AWS data design round on claims, because the posting and Evio's 2026 data engineer and full stack postings all center on them.
+- Launchmetrics: the skills assessment is most likely a data-to-story task (an account review or a brand performance report), presented to the hiring manager.
+
+### Gaps
+- No follow-up depth for any round of any of the three.
+- No description of the Launchmetrics customer success skills assessment (format, length, data given).
+- No Evio technical round detail of any kind.
+
+## Q5 pointer
+The questions to ask, the site subjects and the missing site topics are under Q5.
 
 ## Q3. Role-specific questions (NICE presales loop and DCGA product line; Evio loop compared with the associate AI loop; Launchmetrics CSM work, talent pool and case)
 

@@ -32,7 +32,7 @@
 | 3 | Practical task (likely) | Not reported for this job; a 2025 sales loop had a practical exercise or presentation | Not reported | Mapping, transforming and checking data | AE 2025 [6]; inferred from JD |
 | 4 | Team or cross-functional conversations | Not reported for this job; a 2025 sales loop met cross-functional stakeholders | Likely a senior consultant or a CSM | Fit, communication | AE 2025 [6] |
 
-Typical: 3 to 4 rounds. The 2025 and 2026 reports took 2 weeks (sales) to 2 months (infrastructure, three interviews); Glassdoor's company average is 21 days over 79 interviews, and one-on-one (27%), phone (19%), group panel (15%), presentation (14%) and skills test (11%) lead the named stages (as of 2026-12-23; [6], [8], [10]) [candidate reports only]. Glassdoor's customer-side pages (3 Implementation Consultant and 3 Client Success Manager reports) were last updated in 2022 and could not be read (as of 2026-12-23; [11], [12]).
+Typical: 3 to 4 rounds. The 2025 and 2026 reports took 2 weeks (sales) to 2 months (infrastructure, three interviews); Glassdoor's company average is 21 days over 79 interviews, and one-on-one (27%), phone (19%), group panel (15%), presentation (14%) and skills test (11%) lead the named stages (as of 2026-12-23; [6], [8], [10]) [candidate reports only]. Glassdoor's customer-side pages (3 Implementation Consultant and 3 Client Success Manager reports) were last updated in 2022 and could not be read (as of 2026-12-23; [11], [12]). An older Berlin developer loop, kept only for its shape, had a phone screen, a team lead, a code challenge and team members over 2 weeks (as of August 2019; [9]) [candidate reports only].
 
 ## What each round tests, and how to prepare (More important)
 

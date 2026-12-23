@@ -234,7 +234,9 @@
       },
       more: [
         "**This split comes from an open guide** for forward deployed interviews. [[dg_fde]]",
-        "**Why this tag.** 19 of the 76 reports have a take-home: 12 forward deployed, 4 customer success and 3 solutions architect. Of the 54 jobs that print their steps, 14 name work at home. [[tally]] Published exercises run from 90 minutes to about four hours. [[cassi ethyca matic]] ClickHouse says three to four hours, and gives you three working days. [[clickhouse]] OpenAI gives about a week to hand it in, but a prep guide says that the building may take only a few hours. [[ac_openai]]",
+        "**Why this tag.** 19 of the 76 reports have a take-home: 12 forward deployed, 4 customer success and 3 solutions architect. Of the 54 jobs that print their steps, 14 name work at home. [[tally]] Published exercises run from 90 minutes to about four hours. [[cassi ethyca matic]] ClickHouse says three to four hours, and gives you three working days. [[clickhouse]] OpenAI gives about a week to hand it in, but a prep guide says that the building may take only a few hours. [[ac_openai]] In the question bank of 2026-12-23 (research note 45), 25 of 417 rows are a take-home or a build task and its defense. [[qb2_bank]]",
+        "**Optional parts and a running copy can count.** In one Glean report, the hiring manager called the coding bar low, but the reviewer expected the optional bonus part and a copy running in the cloud. A 2026 report from Glean adds a 90-minute presentation of the work. These are two reports, so ask your own recruiter what counts. [[qb2_glean qb2_glean2]]",
+        "**A take-home exam is another form.** One Salesforce AI engineer got two coding questions, one question to answer in writing, and theory questions with choices to pick from, all at home. [[qb2_sf_exam]] Prepare it like a timed test, with the method in the topic Online tests.",
         "**Some ask you to build nothing.** Ethyca wants you to find faults in a product that you do not know, and to say what to do about them. [[ethyca]] Clicks Health wants written instructions for an AI agent, and the places where you expect it to fail. [[clicks]] Terminal gives 72 hours for a case, and then you present it. [[terminal]]"
       ],
       breaks: [
@@ -245,7 +247,7 @@
       ],
       checks: [
         "Read the rule on AI tools before you start. Anthropic and Snowflake want take-homes done without them. [[anth_ai snow_ai]]",
-        "Ask how long they expect it to take. Stop there, and write down what you would do next.",
+        "Ask how long they expect it to take, who reviews it, and whether the optional parts count. Then stop near that time, and write down what you would do next.",
         "Start the readme with four lines: what it does, how to run it, what you chose, what you left out.",
         "Ask a friend to run it with nothing but the readme.",
         "Read some exercises that employers have published, to see the form: Polar, Ethyca, Diagrid, Cassi, Matic. The last three also print what they grade. [[polar ethyca diagrid cassi matic]] If a page asks you not to do the task before your interview, respect that. WorkOS's does. [[workos]]"
@@ -253,7 +255,9 @@
       next: [
         { q: "\"Why did you build it this way?\"", a: "The user, the option you turned down, and the reason. In that order." },
         { q: "\"What breaks first with real customers?\"", a: "Have an honest answer ready: the slowest part, the part without tests, the part you copied." },
-        { q: "\"Please change it now.\"", a: "Expect this. Keep the project open, know how to run it, and say your plan before you type." }
+        { q: "\"Please change it now.\"", a: "Expect this. Keep the project open, know how to run it, and say your plan before you type." },
+        { q: "\"There was an optional bonus part. Why did you leave it out?\"", a: "Give the reason in one line, and what it would take. Better still, ask before you start if optional parts count. In one Glean report, the reviewer expected the bonus part, so if time allows, hand in a small version of it. [[qb2_glean]]" },
+        { q: "\"Can we try it on our side, right now?\"", a: "Have a link that works, or one command in the readme that starts it on a clean computer. The same Glean reviewer expected a copy running in the cloud. A working link says more about real use than one more feature. [[qb2_glean]]" }
       ],
       q: "Present your take-home in three minutes.",
       a: "\"The question was how to help a travel company answer booking questions faster. I chose one kind of question, changes to a booking, because it was the largest group in the sample. Here's the result: on 40 test questions it gave the right answer to 34, and it passed 4 on to a person. Two were wrong, and I'll show you both. It works in three steps. It finds the booking, it checks the change rules in plain code, and only then does a model write the reply. I kept the rules out of the model on purpose, because a wrong fee costs money. I also tried one big prompt that did everything. It was quicker to build, but it got nine wrong. What I left out: refunds, other languages and a login. With two more weeks I'd do refunds first, because they're the second largest group. It took me about five hours. Would you like to see it run, or the two wrong answers?\"",

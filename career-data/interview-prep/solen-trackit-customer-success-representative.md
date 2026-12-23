@@ -19,7 +19,7 @@
 - The one exercise: the case study. A candidate for a Solen sourcing job completed an assignment and presented it to the interviewers (as of 2026-12-23; [10]) [candidate reports only]. For this job, practice three short pieces for one agency problem: the reply to the customer, the escalation ticket, and a one-page rollout and training plan for a new module [inferred from JD].
 - The second exercise: the career-history deep dive. For each job: what you were hired to do, the result with a number, the low point, and why you left (Solen names the step but no questions; as of 2026-12-23; [2]).
 - Know the customer: Trackit, founded in 2013, sells cloud operations and compliance software to more than 100 US and Canadian transit agencies (as of 2026-03-11; [7]). Its modules center on safety reporting and PTASP support, attendance and discipline, training, claims, drug and alcohol records and vehicle inspection (as of 2026-12-23; [4], [6]). They do not include run cutting or extraboard, which the evaluation report suggested; Scheduling is one module, so it is a second layer.
-- Biggest gap: no customer success title, and a profile more technical than the job. Answer: "I built a support chatbot and a GPT classifier that cut support processing time 90% at Volvo Cars, so I know what fast answers and clear tickets save. I want the customer side now: owning the agency's problem until it is fixed. My technical depth makes my tickets and release tests better."
+- Biggest gap: no customer success title, and a profile more technical than the job. Answer: "I built a support chatbot and a GPT classifier that cut support processing time 90% at Volvo Cars, so I know what fast answers and clear tickets save. I want the customer side now: owning the agency's problem until it is fixed. My technical depth makes my tickets and release tests better." ([12])
 - Why us: Solen buys founder-built software to keep for the long term, with permanent capital and no exit timeline, and Trackit's president said customers keep the same support from the same people after the deal (as of 2026-12-23; [3], [4]). Training and support come with every Trackit license, so the support team carries the customer relationship (as of 2026-12-23; [6]).
 - Confirm early: the pay range (not posted); how much travel to agencies and conferences (as of 2026-12-22; [1]). There is no citizenship or clearance wording, and the job is remote in the US or Canada (as of 2026-12-22; [1]).
 
@@ -111,10 +111,10 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- No customer success title: "The parts of this job I have done sat inside engineering work: a support chatbot, a classifier that cut support processing time 90%, and client work as a solution engineer for Aden."
+- No customer success title: "The parts of this job I have done sat inside engineering work: a support chatbot, a classifier that cut support processing time 90%, and client work as a solution engineer for Aden." ([12])
 - Less technical than your background: say why you want it (the customer, the closed loop), and that technical depth helps with escalations and release testing, where the evaluation report rates your match strong ([12]). Make clear you are not using the job as a stopgap.
 - No transit experience: "I have not worked with transit agencies. I learned what PTASP asks of them and which Trackit modules hold those records, and I would start by learning how your top agencies use them."
-- Pay: not posted. Ask for the range on the first call and answer with a range of your own ([1]).
+- Pay: not posted (as of 2026-12-22; [1]). Ask for the range on the first call and answer with a range of your own.
 
 ## Sources (Can skip)
 

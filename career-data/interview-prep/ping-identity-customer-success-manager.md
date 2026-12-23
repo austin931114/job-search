@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: about 4 rounds over 3 to 4 weeks. Glassdoor's CSM page averages 25 days over 6 interviews, and IQ and personality tests are 11% each of the named stages (as of 2026-12-23; [18]) [candidate reports only].
+Typical: about 4 rounds over 3 to 4 weeks. Glassdoor averages 25 days for CSMs (6 interviews). IQ and personality tests are 11% each of CSM stages and 13% each across all 229 Ping reports, where presentations are 9% (as of 2026-12-23; [18], [19]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -52,7 +52,7 @@ Every row rests on candidate reports only.
 ### VP or manager of Customer Success (More important)
 - Reported (2 reports, a 2024 CSM loop and a November 2024 Renewal Specialist loop): how do you manage and prioritize your book of business; follow-ups: not reported (as of 2025-01-10; [18], [22]) [candidate reports only].
 - Likely [inferred from JD]: How would you run customer communication in a sign-in outage? Which signals in support cases, surveys and renewal history show risk? How would you raise use of a feature the customer paid for and does not use? What have you done in Salesforce or Gainsight?
-- Vocabulary from a Ping Manager of Customer Success posting: renewal rate, churn, at-risk ARR, expansion, success plans, EBRs, health scores (posting removed 2026-07-23; [14]).
+- Vocabulary from a Ping Manager of Customer Success posting: renewal rate, churn, at-risk ARR, expansion, success plans, EBRs, health scores (as of 2026-07-23, when it was removed; [14]).
 - One level deeper: how you tier accounts and what each tier gets weekly; in an outage, who you call first, how often you update, what the closing note says.
 
 ### Senior or principal CSM (More important)
@@ -67,7 +67,7 @@ Every row rests on candidate reports only.
 
 ## Values and the behavioral round (Less important)
 
-- Ping's values, listed without descriptions: Customer Obsessed, Extraordinary Results, Take Ownership, Think Big, Win Together, Respect Individuality (as of 2026-12-23; [4]). The posting repeats Respect Individuality (as of 2026-12-22; [1]).
+- Ping's values (names only): Customer Obsessed, Extraordinary Results, Take Ownership, Think Big, Win Together, Respect Individuality (as of 2026-12-23; [4]). The posting repeats Respect Individuality (as of 2026-12-22; [1]).
 - Style: experience-based dialogue (2017); no structured behavioral questions in the 2024 VP round (as of 2024-06-19; [18], [20]). Nearby loops asked how you manage a diverse workload (2025) and how you win buy-in from upstream teams whose processes break things downstream (2026) (as of 2026-05-19; [23], [24]) [candidate reports only].
 - Stories: Customer Obsessed and Extraordinary Results, [Efficiency] Support processing time at Volvo Cars; Take Ownership, [Data Accuracy] Lost rows in the Proptimal extraction pipeline; Think Big, [Agentic] Human-in-the-loop LLM agent at Proptimal; Win Together, [Leadership] Technical lead and product owner at Proptimal; Respect Individuality, work across languages and cultures, including fluent Mandarin.
 - Needed, not in the story bank: an unhappy customer or stakeholder, and a change you led that people you did not manage resisted (the buy-in question).
@@ -76,7 +76,7 @@ Every row rests on candidate reports only.
 
 - (More important) What it sells: identity and access management (single sign-on, MFA, customer identity, identity for AI agents) to large enterprises, including "more than half of the Fortune 100"; headquarters in Denver (as of 2026-12-22; [1]; product map [5]).
 - (More important) The team: the CSM is a named technical resource. Separate open roles cover renewals (a renewals account manager owns the renewal portfolio and sends quotes at least 90 days ahead), Technical Account Managers, Support Account Managers and support engineers; a Senior CSM with the same duties pays $98,057 to $130,000 plus variable (as of 2026-12-23; [3]). A former employee wrote that new CS leadership brought layoffs and made staff interview for their own jobs (as of 2026-02-19; [26]) [employee reports only].
-- (More important) Ownership and leaders: founded in 2002 in Denver by Andre Durand and Bryan Field-Elliot; Thoma Bravo took it private in a deal that closed on 2022-10-18 (about $2.8 billion) and combined ForgeRock with Ping on 2023-08-23 (as of 2026-12-23; [13]). Older facts, still true: Thoma Bravo still publishes Ping releases (as of 2026-01-07; [12]). Andre Durand is CEO and founder (as of 2026-01-06; [8]).
+- (More important) Ownership and leaders: founded in 2002 in Denver by Andre Durand and Bryan Field-Elliot; Thoma Bravo took it private (closed 2022-10-18, about $2.8 billion) and combined ForgeRock with Ping on 2023-08-23 (as of 2026-12-23; [13]). These older facts still hold: Thoma Bravo still publishes Ping releases (as of 2026-01-07; [12]). Andre Durand is CEO and founder (as of 2026-01-06; [8]).
 - News: bought Keyless, privacy-preserving biometrics (agreed 2025-10-30, live 2026-01-07; [7], [9]); a new Chief Revenue Officer from Slack over sales, marketing, solutions engineering, channels and revenue operations, in a release that does not mention customer success (as of 2026-01-06; [8]); Runtime Identity for AI agents (2026-06-16), a Leader in Gartner's 2026 Magic Quadrant for customer identity (2026-10-30), Identity for AI for consumer agents (2026-12-08) (as of 2026-12-23; [6], [10]).
 - Layoffs: none in Ping's newsroom for 2025 or 2026 (as of 2026-12-23; [6]); employees on Blind put the 2023 to 2024 cuts at 10 to 15% (as of 2026-12-23; [17]) [employee reports only]. A 2026 candidate was told of a yearly restructuring (as of 2026-06-08; [21]) [candidate reports only].
 
@@ -115,7 +115,7 @@ Missing from the site:
 
 - 4 years in customer success: "My customer-facing years are as a consultant and solution engineer. I have not held the CSM title; here is how I would run a book: tiers, a weekly routine, early risk signals."
 - Salesforce or Gainsight: say plainly you have not used them, explain how a CS tool builds a health score, and tie it to your KPI dashboards for Aden.
-- Identity and access management: "I have not run an IAM product. I have built pipelines that pull from OAuth REST APIs and worked on cybersecurity threat data at CrowdStrike." Add that you studied SAML, OIDC and MFA once it is true.
+- Identity and access management: "I have not run an IAM product. I have built pipelines that pull from OAuth REST APIs and worked on cybersecurity threat data at CrowdStrike." Add that you studied SAML, OIDC and MFA once it is true ([27]).
 - Pay: ask how large the variable part is; the posting does not say (as of 2026-12-22; [1]).
 
 ## Sources (Can skip)
@@ -144,7 +144,7 @@ Missing from the site:
 22. Glassdoor, review RVW94230924 (Renewal Specialist, November 2024, and one from 2019), https://www.glassdoor.com/Interview/Ping-Identity-Interview-E380907-RVW94230924.htm, 2025-01-10. candidate reports
 23. Glassdoor, review RVW95337947 (Senior Support Engineer), https://www.glassdoor.com/Interview/Ping-Identity-Interview-E380907-RVW95337947.htm, 2025-02-25. candidate report
 24. Glassdoor, review RVW104031728 (Service Design Lead, April 2026), https://www.glassdoor.com/Interview/Ping-Identity-Interview-E380907-RVW104031728.htm, 2026-05-19. candidate report
-25. Glassdoor, Technical Support Engineer report (Melbourne, January 2025), read as a search summary 2026-12-23; first result https://www.glassdoor.it/Colloquio/Ping-Identity-Colloquio-E380907-RVW94127378.htm, not opened. candidate report
+25. Glassdoor, Technical Support Engineer report (Melbourne, January 2025), search summary 2026-12-23; https://www.glassdoor.it/Colloquio/Ping-Identity-Colloquio-E380907-RVW94127378.htm (not opened). candidate report
 26. Glassdoor, Ping employee reviews (2026), https://www.glassdoor.com/Reviews/Employee-Review-Ping-Identity-E380907-RVW102887552.htm, accessed 2026-12-23. other
 27. Evaluation report 151, [../reports/151-ping-identity-2026-12-22.md](../reports/151-ping-identity-2026-12-22.md), 2026-12-22. repository file
 28. Tracker row #151, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file

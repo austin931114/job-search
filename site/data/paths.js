@@ -91,7 +91,7 @@ window.PATHS = {
       ] },
 
     { id: 'support', name: 'Support engineer at a software company', short: 'Software support', role: 'support',
-      match: '^(?!.*program support).*support (engineer|specialist|analyst)|technical support|product support|customer (support|service|incident)|help ?desk|\\bIT (support|technician|analyst|specialist)|systems? admin|customer reliability|data support',
+      match: '^(?!.*program support).*support (engineer|specialist|analyst)|technical support|product support|customer (support|service|incident)|help ?desk|\\bIT (support|technician|analyst|specialist)|systems? admin|customer reliability|data support|(client|customer) care',
       also: ['Technical Support Engineer', 'Product Support Engineer', 'Customer Reliability Engineer', 'IT Support'],
       about: 'You help the customers of one product. You read logs, rebuild the fault, and write the answer.',
       sure: 'Counted in 15 reports that can be read in full. Most are from India, from 2020 to 2024, and 9 of them from people who came straight from college. They show what the rounds are made of, and not how hard they are. (Research note 29)',
@@ -321,7 +321,7 @@ window.PATHS = {
 
     // ------------------------------------------------------------ business and projects
     { id: 'bizops', name: 'Business, sales or revenue operations', short: 'Business operations', role: 'analyst',
-      match: '(business|sales|revenue|commercial|growth|gtm|go-to-market|marketing) (operations|ops|systems|process|technology)|business development operations|\\bbd operations|(sales|revenue|business|commercial) strategy (and|&) operations|capture analyst|\\brevops\\b|\\bgtm\\b|business analyst|business process|salesforce|\\bcrm\\b|\\berp\\b|sales compensation|growth engineer|ai business|applications? analyst|technology analyst|quotation|incentive|\\bhris\\b|revenue (specialist|analyst)',
+      match: '(business|sales|revenue|commercial|growth|gtm|go-to-market|marketing) (operations|ops|systems|process|technology)|business development operations|\\bbd operations|(sales|revenue|business|commercial) strategy (and|&) operations|capture analyst|\\brevops\\b|\\bgtm\\b|business analyst|business process|salesforce|\\bcrm\\b|\\berp\\b|sales compensation|growth engineer|ai business|applications? analyst|technology analyst|quotation|incentive|\\bhris\\b|revenue (specialist|analyst)|(product|people)( ai)? operations',
       also: ['Sales Operations Analyst', 'Revenue Operations Analyst', 'Growth Operations Analyst', 'Business Operations Analyst', 'Business Analyst'],
       about: 'You keep the numbers, the tools and the processes of a sales or business team in order.',
       sure: 'Counted in 21 process descriptions: a case in 16, a take-home in 9, a walkthrough or presentation in 7, and a timed SQL or Excel test in 1. Most come from summaries of review sites. Clipboard prints its steps. For growth operations at a government contractor: 8 postings, and 4 Leidos reports for other jobs: 2 from 2017 and 2018, and 2 with no date. In the 2026 question bank (51 GTM and operations questions from 2024 to 2026), Excel came up more often than SQL: a live Excel test at Figment, Excel functions at Signifyd, and formulas and pivot tables at Salesforce. (Research notes 11, 36 and 45)',

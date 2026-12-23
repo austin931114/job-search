@@ -38,7 +38,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
 - Likely questions [inferred from JD]: Walk me through your AWS work: which services, for how long, at what scale? Have you worked with medical or pharmacy claims, or HL7? Tell me about leading other engineers. Why Evio?
 - Follow-up depth: not reported. Expect "which of those ran in production?" after any list of services [inferred from JD].
 - What a strong answer shows:
-  - The same facts you gave on the form, in the same order (report 186 records them): where your cloud work was Azure, which AWS services you used, and that Glue, Step Functions and MWAA are not yet used on the job.
+  - The same facts you gave on the form, in the same order (report 186 records them): that most of your cloud work was on Azure, which AWS services you used, and that you have not yet used Glue, Step Functions or MWAA on the job.
   - Technical leadership: you led a team of 4 engineers as technical lead and reviewed code ([Leadership] Technical lead and product owner at Proptimal).
   - Why Evio: drug costs and biosimilars ([13]), and claims analytics that six owner plans use ([1] [9]).
 
@@ -48,7 +48,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
   - From pharmacy claims that include reversals, find each member's paid amount per month for one drug, and the top prescribers.
   - Turn that into a view; then a stored procedure that rebuilds a summary table each night. When would you use a trigger, and why do many teams avoid them?
   - In Python: read a daily claims file with bad rows, remove duplicates on claim number and fill date, and count what you rejected and why.
-- Follow-up depth: not reported for Evio. A prep site's AI-generated snapshot of a 2026 data engineer loop at another health insurer gave hints on an overlapping date window in SQL and asked how to scale a Python job that flattens nested claims JSON ([16]) [third-party, not checked; another employer].
+- Follow-up depth: not reported for Evio. A prep site's AI-generated snapshot of a 2026 data engineer loop at another health insurer describes a 60-minute SQL and Python screen: a 30-day readmission query with window functions, then how to scale a Python job that flattens nested claims JSON, with Spark ([16]) [third-party, not checked; another employer].
 - What a strong answer shows:
   - Counts reconciled against the source before any total is trusted: [Data Accuracy] Lost rows in the Proptimal extraction pipeline.
   - A SQL Server warehouse made 20% faster, with automated ETL: [Performance] Warehouse performance at Yatta Ops. Stored procedures are not in your CV (report 186), so say which SQL objects you really wrote.
@@ -68,7 +68,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
   - The Azure to AWS map said plainly: Synapse and Data Lake Storage to Redshift and S3, Spark jobs to Glue, the same Terraform habits.
   - [Capacity] Platform capacity at Volvo Cars: Terraform, Kubernetes, autoscaling, logging and metrics.
 
-### Leadership and team round (Less important)
+### Final or leader round: leadership and team (Less important)
 - What they probe [inferred from JD]: technical guidance and mentoring, architecture decisions, backend standards, and work with product managers and analysts (as of 2026-12-22; [1]).
 - Likely questions [inferred from JD]: How do you review a junior engineer's pipeline? Tell me about a design you changed after pushback. How do you set CI/CD standards for a team?
 - Follow-up depth: not reported.
@@ -90,7 +90,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells, and to whom: help with high-cost drugs for health plans: claims analytics (Evio Insights and Evio Compass, on the Aetion Evidence Platform), contracts with drug makers, Evio Connect advice inside the prescriber's EHR, and Evio Engage reporting (as of 2026-12-23; [9]). Owned by six Blue Cross plans; Wellmark joined in 2025 (as of 2026-12-22; [1]). A founding investor in Synergie Medication Collective, a Blue Cross drug contracting company for drugs given in a clinic (as of 2023-01-05; [15]) [2023 source, fact unchanged]; Evio's CEO sits on Synergie's board (as of 2026-12-23; [8]). LinkedIn shows the 11 to 50 size band (as of 2026-12-23; [18]).
+- (More important) What it sells, and to whom: help with high-cost drugs for health plans: claims analytics (Evio Insights and Evio Compass, on the Aetion Evidence Platform), contracts with drug makers, Evio Connect advice inside the prescriber's EHR, and Evio Engage reporting (as of 2026-12-23; [9]). Owned by six Blue Cross plans (as of 2026-12-22; [1]); Wellmark joined in 2025 (as of 2025-03-06; [14]). A founding investor in Synergie Medication Collective, a Blue Cross drug contracting company for drugs given in a clinic (as of 2023-01-05; [15]) [2023 source, fact unchanged]; Evio's CEO sits on Synergie's board (as of 2026-12-23; [8]). LinkedIn shows the 11 to 50 size band (as of 2026-12-23; [18]).
 - (More important) The team: Technology, led by a Head of Technology; no CTO is listed (as of 2026-12-23; [8]). It is hiring three roles at once: this one, Associate AI Software Engineer and Systems Analyst (as of 2026-12-23; [2]). The 2026 postings show the stack: Python first, Lambda, Step Functions, Glue (PySpark), API Gateway, ECS and Fargate, S3, Redshift, Iceberg, Aurora, MWAA, GitHub Actions, CDK or Terraform (as of 2026-05; [6] [7]).
 - (More important) News: no 2026 press release, funding, layoff, acquisition or leadership change found (as of 2026-12-23; [11]). The latest dated items: Evio Access for drug makers (2025-02; [12]), Wellmark as sixth owner (2025-03; [14]), and Blue Cross Blue Shield of Michigan's 2025 biosimilar results (2026-02; [13]).
 - Claims standards for context: X12 837 version 5010 for medical claims, except retail pharmacy (as of 2026-03-16; [19]); NCPDP D.0 for retail pharmacy until F6, which may be used from 2027-08-14 and is the only one allowed from 2028-04-14 (as of 2026-12-23; [10]). The Systems Analyst posting names NDC and HCPCS drug reference codes, rebate operations and drug contracting (as of 2026-10-26; [5]).
@@ -133,7 +133,7 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- Multi-year, AWS-only work (missing, report 186): say what the form answer said: most of your cloud work was on Azure, which AWS services you used, and that Glue, Step Functions and MWAA you know from study. Then map the pattern. Do not stretch any AWS claim.
+- Multi-year, AWS-only work (missing, report 186): say what the form answer said: most of your cloud work was on Azure, which AWS services you used, and that you have not yet used Glue, Step Functions or MWAA on the job. Then map the pattern. Do not stretch any AWS claim.
 - Health care claims data (required, missing): "I have not worked with claims." Then show the habits: reconcile counts, reject bad rows with reasons, handle reversals and late records, and keep PHI to the minimum a task needs ([20]).
 - 5+ years with technical leadership (partial, report 186): your years fall short; lead with the technical lead role and the code reviews.
 - Stored procedures, API Gateway and Glue (partial): name what you used in production and what you studied, separately.

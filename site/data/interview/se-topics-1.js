@@ -287,7 +287,7 @@
       imp: "more",
       title: "Behavioral questions",
       terms: ["bar-raiser", "root-cause"],
-      see: "support#t-y-stories",
+      see: "support#t-y-stories support#t-g-fail",
       what: "These questions start with \"Tell me about a time\". They ask for one real case, not for your opinion. They come up in every kind of loop, sometimes as a full round and sometimes inside a technical one.",
       table: {
         head: ["Have a story where", "It fits questions about"],
@@ -297,12 +297,16 @@
           ["Something failed because of you", "Mistakes, learning"],
           ["The plan changed halfway", "Change, deadlines, unclear work"],
           ["You learned something fast", "New tools, gaps in your experience"],
-          ["You took something from start to end", "Ownership, results"]
+          ["You took something from start to end", "Ownership, results"],
+          ["Someone gave you a strong reason not to go ahead", "Objections, persuasion"],
+          ["You handed work to someone and let them own it", "Delegation, leading"],
+          ["Something you built or explained helped a customer say yes", "Sales, value, customers"]
         ]
       },
       more: ["**Why this tag.** AWS says that its interviews focus on these questions, and that brain teasers are not used. [[aws_hire]] A former AWS solutions architect counts three behavioral rounds out of five. [[raj]] A Cresta recruiter says that this round decides more forward deployed offers than people expect. [[cresta]]",
         "**Snowflake names the ones to prepare:** a conflict, a project that went off track, a hard decision, a failure, and a time when things were unclear. [[snow_tips]]",
-        "**Some companies add a talk about their values,** such as GitLab, Mistral and Roboflow. [[tally]] Read their page on values, and have one story for each value that you really share. GitLab set its six CREDIT values aside in 2026. Its page on values now shows three operating principles: speed with quality, an ownership mindset, and customer outcomes. [[gl_values]]"],
+        "**Some companies add a talk about their values,** such as GitLab, Mistral and Roboflow. [[tally]] Read their page on values, and have one story for each value that you really share. GitLab set its six CREDIT values aside in 2026. Its page on values now shows three operating principles: speed with quality, an ownership mindset, and customer outcomes. [[gl_values]]",
+        "**Stories that our question bank adds.** A time you handled an objection, at Glean. [[qb1_glean_obj]] A time you handed work to someone else, in Airbnb's values round for integration engineers. [[qb1_airbnb]] A time you helped sales win a deal, at PwC, from a list of users' questions. [[qb1_pf_sol2]] Each of these rests on one report, and the practice prompts have one for each. Palantir also asked one candidate which weakness could stop them in the job, then to go deeper, and how it would show with a customer or a team. [[c_palds]] And Stripe asked how you would make decisions on a client's behalf. [[qb1_stripe_cl]]"],
       breaks: [
         "A general answer. \"I would have a conversation with them\" is a process, not a story. [[cresta]]",
         "Two minutes of background before anything happens.",
@@ -318,7 +322,11 @@
       next: [
         { q: "What was your part in it?", a: "One decision that was yours, and who did the rest." },
         { q: "What would you do differently?", a: "One real change. Then say where you have already done it that way." },
-        { q: "What did the customer say?", a: "One sentence that they really said, good or bad." }
+        { q: "What did the customer say?", a: "One sentence that they really said, good or bad." },
+        { q: "\"Which weakness could get in your way in this job?\"", a: "One real weakness that matters here, not a strength in disguise. Say the moment it would show, such as giving a date on a customer call too fast, and the habit that catches it now." },
+        { q: "And \"When did it last show, and who noticed?\"", a: "A recent case with a cost, such as a teammate who had to redo work, or a customer who waited. Then what you changed, and how you know that it helps." },
+        { q: "And \"Why do you think you do that?\"", a: "Go one level down, to the cause, such as wanting to please the customer in the moment. Name the cause and the rule that you follow now: \"I never give a date on the call. I give it by the end of the day.\"" },
+        { q: "\"The client is away, and something must be decided for them today. How do you choose?\"", a: "Weigh what they would want, whether it can be undone, and the cost and the risk. Decide alone only inside limits that you agreed with them before. Tell them the same day, and write it down." }
       ],
       q: "Tell me about a time you had to tell a customer something they did not want to hear.",
       a: "A customer wanted ten years of history loaded before their launch, and I told them that it wouldn't be ready. It was a small retailer, and the launch was four weeks away. My first tests showed two date formats in the old records, and about one record in twelve was wrong. I could have said, \"We'll try.\" I called their operations lead the same day. I showed three bad records and what they would do to the first report. Then I gave two choices: launch with two clean years, or move the date by three weeks. They weren't happy. They asked for both, and I said that I couldn't promise that. They took the two years. We launched on time, and the rest was loaded five weeks later. What I learned is to test the oldest data first. Now I ask for a sample of the worst records before I name any date.",
@@ -351,7 +359,8 @@
       more: [
         "**Why this tag.** 34 of the 54 jobs that print their steps name a founder, an executive or another senior leader: 10 of 22 solutions jobs, 18 of 25 forward deployed ones and 6 of 7 in customer success. In 23 of them it is one of the last steps. In the others it is the first call or a round in the middle, so prepare it early. [[tally]] In the survey, about 89% of pre-sales managers used a senior manager besides the hiring manager. About 17% call that a strong sign, and another 56% a good one. Together that is as much as for the demo. [[survey]]",
         "**Salespeople count, too.** One hiring guide wants the account executive you would work with in the room for 40 minutes. [[kore1]] The survey's author says that their yes helps a lot. [[psc_inside]] Grafana Labs adds a talk with somebody from another team for sales and senior jobs. [[grafana]]",
-        "**The table is our own reading.** No employer prints it."
+        "**The table is our own reading.** No employer prints it.",
+        "**Questions about what you want.** Palantir's screens have asked which problem you would choose to solve, and what you would build with unlimited resources. [[qb1_pal_ds1 qb1_pal_ds2]] One intern's behavioral screen ended on what they want in their career and what they would like to create one day. [[qb1_pal_goal]] Palantir's own page says that its onsite interviews ask what you are passionate about. [[pal_hired]] OpenAI asked one solutions architect candidate whether they were used to working with executives. [[qb1_oai_exec]] Short answers to all of these are in this topic's follow-up questions."
       ],
       breaks: [
         "Treating it as a formality, because the technical rounds are done.",
@@ -370,8 +379,14 @@
       next: [
         { q: "\"What would you change about our product?\"", a: "One thing that you met when you used it, who it slows down, and what you would try first. Then ask if they have tried it." },
         { q: "\"Why should we take you, and not somebody who has done this for ten years?\"", a: "Do not argue against the ten years. Say what you bring that this job needs now, with one proof, and what you would have to learn." },
-        { q: "\"What do you want to do in three years?\"", a: "Something that this company could give you. A founder also wants to hear that you will finish what you start." }
+        { q: "\"What do you want to do in three years?\"", a: "Something that this company could give you. A founder also wants to hear that you will finish what you start." },
+        { q: "\"If you could work on any problem at all, which would you pick?\"", a: "A real one that you have touched, such as how clinics schedule their staff, and why it matters to you. Then connect it to their customers. Keep it to 30 or 45 seconds." },
+        { q: "And \"When does work count as impact, for you?\"", a: "When people feel the change, and you can show it with a number: hours saved, errors gone, a decision made faster. Give one example of your own, and say that you check it weeks after the launch, not on launch day." },
+        { q: "And \"What would you like to build one day?\"", a: "One thing, with a reason from your past, such as a tool that lets small clinics use their own data. Then say what this job would teach you on the way there." },
+        { q: "\"Have you worked with senior executives?\"", a: "Give the honest share and your closest example. Then say what you change for them: you start with the decision, its cost and its risk, on one page, and you keep the detail for their questions." },
+        { q: "\"What do you care about enough to do in your own time?\"", a: "One thing, proof that you really spend time on it, and why it fits this job. A list of five interests sounds like none." }
       ],
+      see: "se#t-why hire#t-switch",
       q: "The founder has half an hour and starts with: \"So, why you, and why here?\"",
       a: "\"Because of [one customer problem that this company solves], and because [where you met this problem yourself]. At [a former company], [who had the problem] lost [what it cost them]. [Only if it is true: Nobody had asked me to look at it.] I [what you did in one sentence], and [the number] went from [before] to [after]. That taught me what I'm good at: I find out what is really in the way, and I stay until people use the thing. As for here, I tried your product this week. [One thing] was better than I expected. [One thing] stopped me for ten minutes, and I think it would stop [a kind of customer] as well. I'd like to work on problems like that, close to the people who have them. What I don't have yet is [your gap]. I'd close it by [how]. May I ask you something, too? When a customer asks for something that doesn't fit your plan, how do you decide?\" Then I'd stop. The whole answer takes about a minute and a half, and it leaves them something to pick up.",
       basis: "frame",
@@ -687,7 +702,8 @@
         ]
       },
       more: ["**Why this tag.** Managers rated working in account teams 9.2 out of 10, about the same as demos at 9.1 and above every other part of the job. [[survey]] Account executives are named in 31% of solutions engineer postings and in 3% of forward deployed ones, so there this topic matters less. [[tally]]",
-        "**How much it matters in the job.** A working sales engineer wrote in 2026 that everything depends on how well you get along with your account executive. With a good one it is the best job, and without that it is hard, tiring work. [[hn_se]]"],
+        "**How much it matters in the job.** A working sales engineer wrote in 2026 that everything depends on how well you get along with your account executive. With a good one it is the best job, and without that it is hard, tiring work. [[hn_se]]",
+        "**When you are the seller.** Some jobs hold both halves, such as a technical account executive. PostHog's technical interview for that job asks about talks with engineers, prospecting and closing, and long customer relationships. [[posthog]] Prospecting means finding the companies and the people to contact. Closing means getting to a signed yes."],
       breaks: [
         "Jokes about salespeople. Your interviewer may be one.",
         "Taking over the call, or not saying a word in it.",
@@ -701,8 +717,12 @@
       ],
       next: [
         { q: "\"How many account executives would you support?\"", a: "Ask them. In January 2023, Sourcegraph's public handbook said three for each customer engineer, its name for the job. [[sourcegraph_nums]] The head of a software company wrote four in 2023, without a source. [[psc_metric]]" },
-        { q: "\"The demo is tomorrow, and you know nothing about the customer.\"", a: "Ask for ten minutes with the account executive or the customer today. Three questions are enough to choose what to show." }
+        { q: "\"The demo is tomorrow, and you know nothing about the customer.\"", a: "Ask for ten minutes with the account executive or the customer today. Three questions are enough to choose what to show." },
+        { q: "For a technical account executive job: \"How would you find new customers for us?\"", a: "Start from signals: free accounts that grow fast, a team that hits a limit, or a company that uses a tool next to ours. Pick ten, find the person who has the problem, and write a short note about their own use, not a pitch." },
+        { q: "And \"The first call went well. How do you get to a yes?\"", a: "Agree with them on what a yes needs: the problem in their words, a test with success criteria, the person who signs, and a date. Then ask for the decision plainly: \"If the test passes by the 14th, will you sign?\"" },
+        { q: "And \"They said yes, and then nothing happened for three weeks.\"", a: "Ask your champion, the person inside who wants it, what changed and who else must agree now. Offer one small step that keeps it moving, such as a call with their security team, and set a date to decide whether to go on." }
       ],
+      see: "se#t-tam se#t-objections",
       q: "On a call, the account executive tells the customer that the product can do something it cannot do. What do you do?",
       a: "If nobody is about to decide on it, I don't correct them in front of the customer. I say, \"Let me add some detail there. I want to check how it works for your case, and I'll write to you today.\" That is true, and it keeps the door open. Right after the call I talk to the account executive alone. I say what the product does today and what it doesn't. I assume it was a mistake, because it nearly always is. Then we agree on who tells the customer, and it happens the same day, in writing. \"We said this. Today it does that. Here is how other customers handle it.\" If the customer is about to sign because of that feature, I say it on the call, politely. I'd rather lose the deal than have them find out in the first week. Later I'd offer the account executive a ten-minute check before big calls. That's cheaper for both of us.",
       basis: "sample",

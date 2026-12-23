@@ -5,7 +5,7 @@
 **Report:** [095](../reports/095-tevora-2026-12-22.md)
 **Tracker:** #95, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([26])
 **Researched:** 2026-12-23
-**Sources:** about 11 Glassdoor reviews (9 read one by one, about 2 from search summaries), 0 Blind posts (searched: 1 company review, no interview posts), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Tevora 面经 面试"), 0 other candidate reports, 8 employer pages, 7 news and other (about 11 candidate reports in all, 1 of them from 2025 or 2026; the only Project Manager report is from 2020); plus 3 employee reviews, a Blind company page and 2 repository files. Indeed was not searched (blocked).
+**Sources:** about 11 Glassdoor reviews (9 read one by one, about 2 from search summaries), 0 Blind posts (searched: 1 company review, no interview posts; [23]), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Tevora 面经 面试"), 0 other candidate reports, 8 employer pages, 7 news and other (about 11 candidate reports in all, 1 of them from 2025 or 2026; the only Project Manager report is from 2020); plus 3 employee reviews, a Blind company page and 2 repository files. Indeed was not searched (blocked).
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: the only Project Manager report is from 2020, and the one report from 2025 or 2026 is for the entry consultant program.
 **Process in one line:** recruiter screen, possibly a written exercise, the hiring manager or team managers, then a director or team round, then a likely background check; about 3 to 4 rounds over 3 to 4 weeks.
@@ -101,10 +101,10 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - Coordinator years and CAPM: lead with the Proptimal team lead work; say whether you plan to start CAPM, as the evaluation report suggests ([25]).
-- Information security: your CrowdStrike CVE database and threat classifier show interest; learn the framework names before the panel.
+- Information security: your CrowdStrike CVE database and threat classifier show interest ([25]); learn the framework names before the panel.
 - Citizenship and federal work, if asked: "I am a permanent resident, so I am a U.S. person for export control. I cannot hold a security clearance, and this posting asks for none. If the job touches CMMC assessments, how does Tevora apply the Tier 3 rule?" Behind it: 22 CFR 120.62 (the ITAR), 15 CFR 772.1 and BIS FAQ A.6 (the deemed export rule), and 32 CFR 117.10(k) (non-citizens are kept out of classified work except for rare Limited Access Authorizations) (as of 2026-12-23; [14], [15]). Still open: whether "participating" in 170.9, which the rule does not define, covers a PM; the Defense Department's FAQ answer on non-U.S. citizens (not readable); and the list of Tier 3 equivalents that the CMMC accreditation body expected in 2024, which was not found (as of 2026-12-23; [10], [11], [12], [13]).
 - Background check: the sister coordinator posting requires a driver's license and no bankruptcies or negative credit reports; expect similar checks (as of 2026-12-23; [2]) [inferred].
-- Pay: your form agreed to the posted range ([25], [26]).
+- Pay: your form agreed to the posted range (as of 2026-12-22; [25]).
 
 ## Sources (Can skip)
 

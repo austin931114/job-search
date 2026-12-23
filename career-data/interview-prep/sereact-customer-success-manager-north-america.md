@@ -53,7 +53,7 @@ Typical: about 4 steps after the application; plan for 5 to 8 weeks. Glassdoor's
 ### Technical fit interview (More important)
 - What they probe: a deeper look at your skills and problem solving for the role ([5]); here, station numbers and what you do when one drops [inferred from JD].
 - Likely questions [inferred from JD]:
-  - The KPI drop above. Likely follow-ups: how you tell a station problem from an upstream one, who you bring in, what you tell the site leader, what you promise.
+  - The picks-per-hour drop (the one exercise). Follow-ups: how you tell a station problem from an upstream one, who you bring in, what you tell the site leader.
   - "Build a QBR for a third-party logistics (3PL) customer with 6 stations." Follow-up: how you show return on investment (labor hours saved, cost per pick) to a VP of operations.
   - "The renewal is in 90 days and the operators distrust the robots. What is your plan?"
 - What goes wrong at real sites: at a June 2026 panel, two European customers said pilot to production took about six months; one would have spent more time on AutoStore and warehouse system integration, the other on change management (as of 2026-06-12; [12]). Use these as your risk list.
