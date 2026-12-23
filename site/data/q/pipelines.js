@@ -94,7 +94,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "In Airflow 3, `[scheduler] create_cron_data_intervals` is False, so a bare cron string resolves to `CronTriggerTimetable`. Its data interval start and end both equal the trigger time, so a half-open range on them is empty. Use `CronDataIntervalTimetable` for the old behavior (the interval is the previous window, and the run starts after it closes), or give `CronTriggerTimetable` an `interval`.",
+    "e": "In Airflow 3, `[scheduler] create_cron_data_intervals` is False (as of December 2026), so a bare cron string resolves to `CronTriggerTimetable`. Its data interval start and end both equal the trigger time, so a half-open range on them is empty. Use `CronDataIntervalTimetable` for the old behavior (the interval is the previous window, and the run starts after it closes), or give `CronTriggerTimetable` an `interval`.",
     "w": [
       "The interval fields still exist; keys such as `execution_date` were removed.",
       "`catchup` decides whether missed past runs are created; it does not change the interval of a run that exists.",
@@ -129,7 +129,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "The Airflow 3 upgrade guide says `catchup_by_default` is now False. With catchup off, missed scheduled times between `start_date` and now are not created. To fill history in a controlled way, run `airflow backfill create --dag-id ... --from-date ... --to-date ...`, or set `catchup=True` on the DAG.",
+    "e": "The Airflow 3 upgrade guide says `catchup_by_default` is now False (still so in Airflow 3.4.1, December 2026). With catchup off, missed scheduled times between `start_date` and now are not created. To fill history in a controlled way, run `airflow backfill create --dag-id ... --from-date ... --to-date ...`, or set `catchup=True` on the DAG.",
     "w": [
       "A past `start_date` is normal; it is the earliest date the schedule can produce runs for.",
       "",
