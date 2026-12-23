@@ -299,3 +299,24 @@ M.C. Dean's iCIMS site was offline on 2026-12-22 (the same iCIMS outage that blo
 Each job has a tracker row (`Applied`, `Evaluated` with a note on what it waits for, or `SKIP`). Running total: 61 + 3 = 64 applications.
 
 Later on 2026-12-22 the owner approved all 5 held M.C. Dean jobs, which goes over the new cap of 2 applications per employer in 30 days. iCIMS (M.C. Dean and PenFed) still did not resolve at that time.
+
+## 10. Amazon allowed again
+
+The owner said "i can also apply to other amazon job now". The rule against Amazon and AWS postings is removed from `_profile.md`, `profile.yml`, `blacklist.md` and `AGENTS.md`. The cap of 2 applications per employer in 30 days still applies to Amazon. The AWS Support Engineer II application (row 117) already counts toward it.
+
+A pull of amazon.jobs found 2,410 Virginia postings, 2,212 of them with a Northern Virginia location. After removing Senior, Lead and Principal titles, clearance or citizenship requirements, more than 5 required years, and pay mostly above $150,000, 156 were left in the owner's target families. Ten are added to `pipeline.md` as a shortlist:
+
+| Job ID | Role | Why |
+|---|---|---|
+| 10634707 | System Development Engineer I, Central Infrastructure Analytics | 1+ year; Redshift data lake, Python, CI/CD; best level fit |
+| 10610625 | Data Engineer, Central InfraOps Analytics | 3+ years data engineering, ETL, SQL |
+| 10603466 | Forward Deployed Engineer | AI agents, RAG, evals; likely coding test |
+| 10495910 | Associate Delivery Consultant, AI/ML (ProServe) | entry level, Python and cloud |
+| 10579918 | Delivery Consultant, Data (ProServe) | 3+ years cloud architecture; ETL |
+| 10434525 | Delivery Consultant, AI/ML (ProServe) | needs 3+ years customer-facing work (gap) |
+| 10610055 | Data Scientist II, Ads Technology | 2+ years data scientist |
+| 10631566 | Data Scientist II, Talent Acquisition science | 2+ years data scientist; evaluating AI systems |
+| 10610540 | Systems Automation Engineer, Data Center Operations | Linux admin, 24/7 (gap) |
+| 10630493 | Technical Program Manager, Availability Product | program management |
+
+Not shortlisted: Support Engineer II and III (the same pipeline as the application already in progress), the "AMZ" numbered postings (Business Intel Engineer II, Business Analyst III, Sales Operations II; these read as labor-certification ads for a named worker), and the Jr. Software Development Engineer program (students only). Amazon does not post pay for Virginia.
