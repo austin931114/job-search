@@ -7,7 +7,8 @@ that are safe, and use them to make the site better for learning and easier to l
 away.
 
 **Answer.** Nothing new was installed. The two skills that pass every test are Anthropic's `learn` and
-`skill-creator`, and both were already installed. Every other candidate fails at least one test:
+`skill-creator`, and both were already installed. Every other candidate fails at least one test, or could not be
+read in full before the search stopped:
 
 - Most come from GitHub or skills.sh, not from Anthropic or the owner's catalog.
 - Some fire on requests that are not about studying, or change every session through a hook.
@@ -46,7 +47,7 @@ at the weekly limit before answering, so they wait for it (section 6).
 
 - **Where we looked:**
   - the owner's claude.ai catalog: SearchSkills found nothing; SearchPlugins found 10 study plugins in the Anthropic
-    Directory, all from community authors;
+    Directory, 9 from community authors and 1 (Studytote) from a partner;
   - Anthropic's official plugin marketplace (the local copy, 316 plugins);
   - the skills already on this computer;
   - the public lists: skills.sh, three "awesome" lists and web search, 15 skills read in full.
@@ -58,10 +59,10 @@ at the weekly limit before answering, so they wait for it (section 6).
   Nothing from another source was downloaded or installed: its text was read on the web as data.
 - **What stopped early.** The agent vetting the catalog plugins reached the weekly limit before it wrote its notes.
   It had finished Study Desk and was still reading these:
-  - the education library (26 of its study skills);
+  - the education library;
   - learning-framework and learning-tutor;
-  - the connector plugins;
-  - a few more catalog finds: Adaptive Tutor, Agora Learning, interview-sim, Socratic Tutor and Anthropic's law-student.
+  - Learning App Design, whose files it had not found;
+  - five more finds: Adaptive Tutor, Agora Learning, interview-sim, Socratic Tutor and Anthropic's law-student.
 
   Its work so far is saved, and it can go on after 2026-12-30.
 
@@ -71,8 +72,8 @@ at the weekly limit before answering, so they wait for it (section 6).
 
 | Skill | What it does | Verdict |
 |---|---|---|
-| `anthropic-skills:learn` | Teaching and tutoring: diagnose first, one step per turn, quizzes and flashcards on request. SKILL.md and a licence file, no scripts | **Passes. Already installed.** It triggers on "quiz me" too, so the voice-quiz description says it takes over in this repository, where only it records answers |
-| `anthropic-skills:skill-creator` | Writing and testing skills | **Passes. Already installed.** Used to build voice-quiz: the test cases in `evals/`, a test run by a separate agent, the description |
+| `anthropic-skills:learn` | Teaching and tutoring: diagnose first, one step per turn, quizzes and flashcards on request. SKILL.md (13,448 bytes) and a licence file, no scripts | **Passes. Already installed.** It triggers on "quiz me" too, so the voice-quiz description says it takes over in this repository, where only it records answers |
+| `anthropic-skills:skill-creator` | Writing and testing skills. 18 files (284 KB), with Python scripts for benchmarks, a review page and packaging | **Passes. Already installed.** Used to build voice-quiz: the test cases in `evals/`, a test run by a separate agent, the description. Only its instructions and test format were used; none of its scripts was run |
 | `learning-output-style`, `explanatory-output-style` (official marketplace) | Change Claude's answers into teaching mode | **Fail (b).** A SessionStart hook adds its instructions to every session, whatever the request |
 | `learn-with-coursera` (official marketplace, by Coursera) | Courses through a Coursera connector | **Fails (c).** It works through a connector that sends requests to Coursera |
 | `law-student` (Anthropic, legal plugins) | Flashcards for law school | Not checked: the catalog agent stopped. Off topic for this site |
@@ -83,10 +84,11 @@ at the weekly limit before answering, so they wait for it (section 6).
 |---|---|---|
 | Study Desk (Naji Kayal) | 6 skills: study cards, exam, explain, grade, plan, quiz | **Not installed.** The agent found SKILL.md files only, with no scripts, hooks, connectors or network use, so (a) and (c) hold. But one trigger phrase is very broad ("is this right?"), so (b) fails as written. It is the only catalog candidate close to passing. Adding it needs the owner's click on its catalog card, and the voice quiz already covers what it would add here |
 | Claude Education Skills Library (Gareth Manning) | 165 skills | **Fails (b).** 164 of its 165 skills fire on their own |
-| learning-tutor | A tutor skill plus a Stop hook | **Fails (b)** as far as checked: a Stop hook runs after every reply, whatever the request. Not fully read |
+| learning-tutor (shuaige white) | A tutor skill plus a Stop hook | **Fails (b)** as far as checked: a Stop hook runs after every reply, whatever the request. Not fully read |
 | learning-framework (Choi Hee Chul) | 13 skills, one named `learn` | Not finished. Its `learn` would compete with Anthropic's skill of the same name |
-| StudyPath, Noteflix Study Loop, Anchrs Flashcards, Studytote, Learning App Design | Study tools that work through remote connectors (Learning App Design through Subframe) | **Fail (c).** Each sends data to its own service |
-| Loopky flashcards | Flashcards | Not finished |
+| StudyPath, Noteflix Study Loop, Anchrs Flashcards, Studytote | Study tools that work through their own remote connectors | **Fail (c).** Each sends the study material to its own service |
+| Learning App Design (Better Designs) | 3 skills for designing a learning app, with an optional Subframe connector | **Not vetted.** Its files were not found to read, so it cannot pass (c). Of the catalog finds it is the closest to building a learning site |
+| Loopky flashcards (Joao Victor Sena) | 1 skill that builds decks for the separate Loopky phone app | Not finished. Its decks are studied in that app, outside this site's answer log |
 
 ### Other sources (not downloaded; methods read as data)
 
@@ -103,7 +105,7 @@ at the weekly limit before answering, so they wait for it (section 6).
 | memento-flashcards (NousResearch) | github.com/NousResearch/hermes-agent | Free answers graded correct, partial or incorrect; feedback names what was missed. One script downloads video transcripts |
 | coding-tutor (EveryInc) | skills.every.to | Fails (c) on its own terms: it downloads and runs scripts from a server that can change them |
 | tutor (bevibing), learn (Bhala-Srinivash), memory-retrieval-learning (lyndonkl), mock-interview (careerforge), anki (terkelg), interview-simulator (curiositech), check-understanding (rohitg00) | skills.sh and GitHub | Fair multiple-choice rules; explain back, then apply it to a new case; ask before writing a card; scores that spread out; link every miss to its study page. Most have broad triggers, and some write day plans, which the owner's notes rule out |
-| Set aside: four more | skills.sh | Failed the registry's security audits, or contradict themselves on scheduling |
+| Set aside: four more | skills.sh and GitHub | Two failed a registry security audit, one adds cards without asking, and one contradicts itself on scheduling |
 
 No public skill schedules with a real spaced-repetition library; the ones that schedule do the arithmetic in chat.
 Scheduling belongs in the site's code, which is where `review.js` puts it.
@@ -166,7 +168,7 @@ the 1-hour scenario was run both before and after them.
 
 | Record | Where it lives | Read by |
 |---|---|---|
-| `qstats` in the browser's storage | one browser only | quiz.html (Missed, Second pass, unseen first), map.js (subject progress, the questions of a subject quiz), index.html |
+| `qstats` in the browser's storage | one browser only | quiz.html (Missed, Second pass, unseen first), map.js (subject progress, the questions of a subject quiz), index.html, plan.js as a fallback |
 | The answer log: `private/answers.jsonl` through serve.js, plus this browser's unsent answers | every device | study.html, plan.js (the missed questions of a review block) |
 
 So a question missed on the iPad, or by voice, is on the laptop's Study next but not in the laptop's quiz Missed
@@ -204,8 +206,10 @@ Options are shuffled on screen, so the position of the right option gives nothin
 - It is at least 30 percent longer than every other option in 395 (19.5 percent), and at least twice as long in 177.
 - By role, at least 30 percent longer: analyst 35.6 percent, dc-tech 34.1, data-ai 17.8, pm 14.9, dc-capacity
   14.8, support 12.9, devops 10.7, solutions 10.7, bi-ae 9.9.
-- In some families the right option is the longest almost every time: the Deployment chains 94 percent, the data
-  chains 92, the web chains 90 (audit, support role).
+- The files with the most: salesops.js 28, itsupport.js 25, chains-deploy.js 16, linux.js 13, bi.js 13, cloud.js 13,
+  llm.js 13. The support role has 127, the solutions role 38.
+- The audit found families of the support role where the right option is the longest 82 to 100 percent of the time
+  (`02-learner-audit.md`, finding 15).
 
 ## 6. The change list
 
@@ -311,8 +315,9 @@ so each one waits for it, or for whoever picks up its files after 2026-12-30.
     - Change: in `map.js` `quizIds()`, balance the questions across the subjects (`Learn.interleave`).
     - Method: mixing. S.
 18. **"Only More important" works on cases.**
-    - Change: the case blocks need their tags (22 of 48 Deployment cases are Less important and stay visible), and
-      `check-data.js` should check it.
+    - Where: the filter in `subject.html` line 130. The case blocks carry no tag, so 22 of the 48 Deployment cases
+      are Less important and stay visible.
+    - Change: tag every case and question block, and have `check-data.js` check that each tagged item can be hidden.
     - Method: less to read. S.
 19. **Keyboard and voice control.**
     - Change: Enter works from the guess box, a G key, options named "Option A: ..." for VoiceOver and Voice

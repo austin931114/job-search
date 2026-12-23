@@ -22,7 +22,7 @@ What follows from it:
 
 Fix: `site/learn/review.js` works out missed, due and mastered from the log alone, with the rules of study.html, so
 the pages can share one answer. A test on 4,000 made-up answers gives the same status and due flag as study.html for
-all 300 questions in it. `node .claude/skills/voice-quiz/test.mjs` now holds that check with 11 others; it starts
+all 300 questions in it. `node .claude/skills/voice-quiz/test.mjs` now holds that check with 13 others; it starts
 serve.js on a free port with a temporary log, so it never touches the real one.
 
 ## 2. A short schedule for an interview within 2 days

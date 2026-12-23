@@ -112,6 +112,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       va_veto: { g: PREP, t: "IAPP news: Virginia's governor vetoes the AI bill (2025-03-25)", u: "https://iapp.org/news/a/virginia-governor-vetoes-ai-bill" },
       va_hb1514: { g: LAW, t: "Virginia's legislature: HB 1514 (2026), on automated decision systems in public employers' hiring, which died in committee", u: "https://lis.virginia.gov/bill-details/20261/HB1514" },
       ada_ai: { g: LAW, t: "US Justice Department: AI and disability discrimination in hiring", u: "https://www.ada.gov/resources/ai-guidance/" },
+      eeoc_ugesp: { g: LAW, t: "EEOC: final rule rescinding the selection standards of the Uniform Guidelines, the four-fifths rule among them, approved 2026-12-08", u: "https://www.eeoc.gov/newsroom/eeoc-approves-final-rule-rescinding-uniform-guidelines-employee-selection-procedures" },
+      fr_eeoc: { g: LAW, t: "Federal Register: the EEOC's documents since 2026-12-01, with no rule on the Uniform Guidelines yet on 2026-12-23", u: "https://www.federalregister.gov/documents/search?conditions%5Bagencies%5D%5B%5D=equal-employment-opportunity-commission&conditions%5Bpublication_date%5D%5Bgte%5D=12%2F01%2F2026&order=newest" },
       usahire: { g: LAW, t: "OPM: USA Hire", u: "https://www.opm.gov/agency-services/talent-systems/usa-hire/" },
 
       // Test vendors' own pages and fact sheets: CodeSignal

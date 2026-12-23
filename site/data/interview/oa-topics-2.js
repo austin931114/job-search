@@ -342,7 +342,7 @@
         rows: [
           ["Time per answer", "Set by the employer: preparation from none to 5 minutes or unlimited, and retakes on or off [[hv_explain]]. In HireVue's own study, candidates used about 1 minute 45 seconds of a 3-minute limit [[liff]]"],
           ["Scoring", "Rev.ai turns speech into text. Then one of 19 competency models, built on RoBERTa, scores each answer on a 5-level scale, with an average correlation of 0.69 with expert raters. Short or unclear answers go to a person, and you can opt out of AI scoring [[hv_explain]]"],
-          ["Fairness", "Models are retrained about yearly and must pass the four-fifths rule: no group's pass rate may fall below 80% of the highest group's [[hv_explain]]"],
+          ["Fairness", "Models are retrained about yearly and must pass the four-fifths rule: no group's pass rate may fall below 80% of the highest group's [[hv_explain]]. The rule comes from the federal Uniform Guidelines of 1978, whose selection standards the EEOC voted on 2026-12-08 to rescind. The change starts 30 days after it appears in the Federal Register, which it had not by 2026-12-23 [[eeoc_ugesp fr_eeoc]]"],
           ["Proctoring", "HireVue already flags browser switching, pasting from AI tools and live AI answer writing. In November 2026 it added ID checks with a live face check, and IP and VPN signals. A flag goes to a person [[hv_fraud hv_cheat]]"],
           ["Retakes", "The employer's decision: retakes are a setting that it turns on or off [[hv_explain]]"]
         ]
